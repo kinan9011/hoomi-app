@@ -39,6 +39,9 @@ class AppTheme {
           onSurface: colors.ink,
           outline: colors.hairline,
           error: colors.danger,
+          // The seed's onError was derived for the seed's own error tone, not
+          // for [HoomiColors.danger]; pick whichever of black/white reads on it.
+          onError: HoomiColors.readableOn(colors.danger),
         );
 
     // 3. Build HoomiTypography instance with density-shifted semantic text styles.
@@ -102,6 +105,8 @@ class AppTheme {
     AppearanceState state,
     Brightness brightness,
   ) {
+    // hasCustomAccent validates the #RRGGBB shape, so the parse below can't
+    // throw on a corrupt persisted value.
     if (!state.hasCustomAccent) {
       return HoomiColors.forAccent(state.accentPalette, brightness);
     }
@@ -115,8 +120,12 @@ class AppTheme {
     final softH = HSLColor.fromColor(seed).hue;
     final deepL = isDark ? 0.65 : 0.42;
     final deepC = isDark ? 0.13 : 0.10;
-    final accentInkL = isDark ? 0.15 : 0.98;
-    final accentInkC = isDark ? 0.01 : 0.01;
+    // accentInk is text/icons drawn ON the accent (onPrimary). It must follow
+    // the seed's own lightness, not the theme brightness: a user-picked
+    // yellow in light mode needs dark ink, a navy in dark mode needs light.
+    final seedIsLight = HoomiColors.readableOn(seed) == Colors.black;
+    final accentInkL = seedIsLight ? 0.15 : 0.98;
+    const accentInkC = 0.01;
     return base.copyWith(
       accent: seed,
       accentSoft: HoomiColors.oklchToColor(softL, softC, softH),

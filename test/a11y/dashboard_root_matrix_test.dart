@@ -1,10 +1,12 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
@@ -191,6 +193,23 @@ final _alerts = [
   ),
 ];
 
+/// Exercises the upcoming strip's chips (long title, Today label) across
+/// the whole width/RTL/text-scale matrix.
+List<UpcomingEvent> _upcoming() => [
+  UpcomingEvent(
+    date: DateTime.now(),
+    title: 'Annual boiler service with a long descriptive title',
+    icon: Icons.build_outlined,
+    route: Routes.maintenance_,
+  ),
+  UpcomingEvent(
+    date: DateTime.now().add(const Duration(days: 2)),
+    title: 'Streaming renewal',
+    icon: Icons.subscriptions_outlined,
+    route: Routes.items_,
+  ),
+];
+
 final _loadedState = DashboardState(
   stats: DashboardSection<GroupStatistics>.loaded(_stats),
   recentItems: DashboardSection<List<RecentDashboardItem>>.loaded(_recentItems),
@@ -234,7 +253,7 @@ void main() {
         subscriptionStatusNotifierProvider.overrideWith(
           (ref) => _FreeSubscriptionStatusNotifier(),
         ),
-        dashboardUpcomingProvider.overrideWith((ref) async => const []),
+        dashboardUpcomingProvider.overrideWith((ref) async => _upcoming()),
         enabledModulesProvider.overrideWithValue(
           HoomiModule.values.map((m) => m.id).toSet(),
         ),
@@ -245,12 +264,14 @@ void main() {
         screenBuilder: () => const DashboardScreen(),
         overrides: overrides,
         settle: false,
+        // Plus the two-column desktop layout (and the 3-column gate).
+        widths: const [...kMatrixWidths, 1200, 1600],
       );
     },
   );
 
   testWidgets(
-    'DashboardScreen meets tap-target and label guidelines at 390/en',
+    'DashboardScreen meets tap-target and label guidelines at 390 and 1200/en',
     (tester) async {
       SharedPreferences.setMockInitialValues(const {});
       final prefs = await SharedPreferences.getInstance();
@@ -285,7 +306,7 @@ void main() {
         subscriptionStatusNotifierProvider.overrideWith(
           (ref) => _FreeSubscriptionStatusNotifier(),
         ),
-        dashboardUpcomingProvider.overrideWith((ref) async => const []),
+        dashboardUpcomingProvider.overrideWith((ref) async => _upcoming()),
         enabledModulesProvider.overrideWithValue(
           HoomiModule.values.map((m) => m.id).toSet(),
         ),
@@ -300,6 +321,19 @@ void main() {
         locale: kMatrixLocaleEn,
       );
 
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+
+      // Same checks in the two-column layout.
+      await pumpScreenAt(
+        tester,
+        screenBuilder: () => const DashboardScreen(),
+        overrides: overrides,
+        settle: false,
+        width: 1200,
+        locale: kMatrixLocaleEn,
+      );
+      expect(find.byKey(const ValueKey('dashboard-masonry')), findsOneWidget);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },

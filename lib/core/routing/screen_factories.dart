@@ -111,7 +111,6 @@ import '../../features/shopping/ui/shopping_store_detail_screen.dart';
 import '../../features/shopping/ui/shopping_stores_screen.dart';
 import '../../features/shopping/ui/shopping_templates_screen.dart';
 import '../../features/shopping/ui/shopping_trip_screen.dart';
-import '../../features/supplies/ui/supplies_batches_screen.dart';
 import '../../features/supplies/ui/supplies_categories_screen.dart';
 import '../../features/supplies/ui/supplies_list_screen.dart';
 import '../../features/supplies/ui/supply_item_create_screen.dart';
@@ -211,10 +210,14 @@ final Map<String, ScreenFactory> screenFactories = {
       const SuppliesCategoriesScreen(showAppBar: true),
   'pantrySuppliesDetail': (c, s) =>
       SupplyItemDetailScreen(itemId: s.pathParameters['id']!),
+  // Batches are managed on the detail screen; the old link keeps working.
   'pantrySuppliesBatches': (c, s) =>
-      SuppliesBatchesScreen(itemId: s.pathParameters['id']!, showAppBar: true),
-  'pantrySuppliesEdit': (c, s) =>
-      SupplyItemCreateScreen(initial: s.extra as SupplyItemOut?),
+      SupplyItemDetailScreen(itemId: s.pathParameters['id']!),
+  // `extra` is lost on reload/deep link: the screen loads the item by id.
+  'pantrySuppliesEdit': (c, s) => SupplyItemCreateScreen(
+    itemId: s.pathParameters['id'],
+    initial: s.extra as SupplyItemOut?,
+  ),
   'shoppingRoot': (c, s) {
     final showCreate = s.uri.queryParameters['showCreate'] == 'true';
     return ShoppingListsScreen(showCreateSheet: showCreate, showAppBar: false);
@@ -267,7 +270,8 @@ final Map<String, ScreenFactory> screenFactories = {
   'printingScanPrinting': (c, s) => const PrintingQRScanScreen(),
   'printingManufacturers': (c, s) => const PrintingManufacturersScreen(),
   'printingPrinters': (c, s) => const PrintingPrintersListScreen(),
-  'printingPrintersCreate': (c, s) => const PrintingPrintersListScreen(),
+  'printingPrintersCreate': (c, s) =>
+      const PrintingPrintersListScreen(openCreate: true),
   'printingPrinterDetail': (c, s) =>
       PrintingPrinterDetailScreen(printerId: s.pathParameters['id']!),
   'printingPrinterEdit': (c, s) =>

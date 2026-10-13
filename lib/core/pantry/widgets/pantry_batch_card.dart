@@ -28,6 +28,11 @@ class PantryBatchCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final locale = Localizations.localeOf(context).toString();
+    // Locale-formatted: `num.toString()` showed `2.0` / `1.5` in de and ar.
+    final quantity = (NumberFormat.decimalPattern(
+      locale,
+    )..maximumFractionDigits = 3).format(batch.quantity);
 
     return HoomiCard(
       child: Column(
@@ -37,18 +42,23 @@ class PantryBatchCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '${batch.quantity} $unitName',
+                  '$quantity $unitName',
                   style: textTheme.titleMedium,
                 ),
               ),
               if (batch.purchaseDate != null)
-                Text(
-                  l10n.pantryBatchPurchasedOn(
-                    DateFormat.yMMMd(
-                      Localizations.localeOf(context).toString(),
-                    ).format(batch.purchaseDate!),
+                // Flexible: an unbounded date label overflowed the row at
+                // narrow widths / large text scale.
+                Flexible(
+                  child: Text(
+                    l10n.pantryBatchPurchasedOn(
+                      DateFormat.yMMMd(locale).format(batch.purchaseDate!),
+                    ),
+                    textAlign: TextAlign.end,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
                   ),
-                  style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
             ],
           ),
@@ -60,31 +70,31 @@ class PantryBatchCard extends StatelessWidget {
             ),
           ],
           SizedBox(height: HoomiSpacing.sm),
-          Row(
-            children: [
-              const Spacer(),
-              SizedBox(
-                height: 44,
-                child: TextButton(
+          // OverflowBar wraps instead of overflowing at large text scale;
+          // a fixed 44px height used to clip scaled labels (TextButton
+          // already guarantees a 48px tap target).
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: OverflowBar(
+              spacing: HoomiSpacing.xs,
+              overflowAlignment: OverflowBarAlignment.end,
+              children: [
+                TextButton(
                   onPressed: onEdit,
                   child: Text(
                     l10n.pantryBatchEditAction,
                     style: TextStyle(color: colors.accent),
                   ),
                 ),
-              ),
-              SizedBox(width: HoomiSpacing.xs),
-              SizedBox(
-                height: 44,
-                child: TextButton(
+                TextButton(
                   onPressed: onDelete,
                   child: Text(
                     l10n.pantryBatchDeleteAction,
                     style: TextStyle(color: colors.danger),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

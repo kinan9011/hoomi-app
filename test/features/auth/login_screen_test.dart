@@ -3,13 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:hoomi_app/core/api/server_config_provider.dart' as serverConfig;
+import 'package:hoomi_app/core/api/server_config_provider.dart'
+    as server_config;
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
+import 'package:hoomi_app/features/auth/data/social_login.dart';
+import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/auth/ui/login_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -151,6 +154,10 @@ void _setLargeSurface(WidgetTester tester) {
 }
 
 void main() {
+  // Without mock values SharedPreferences.getInstance() never completes
+  // inside testWidgets' fake-async zone and the first test hangs.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('login heading and server field render', (tester) async {
     _setLargeSurface(tester);
     addTearDown(tester.view.resetPhysicalSize);
@@ -169,7 +176,7 @@ void main() {
         serverConfigControllerProvider.overrideWith(
           (ref) => _TestServerConfigController('http://localhost:7745'),
         ),
-        serverConfig.sharedPreferencesProvider.overrideWithValue(
+        server_config.sharedPreferencesProvider.overrideWithValue(
           await SharedPreferences.getInstance(),
         ),
       ]),
@@ -177,7 +184,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Server URL'), findsOneWidget);
+    expect(find.text('SERVER URL'), findsOneWidget);
   });
 
   testWidgets('invalid server url shows invalidServerUrlError', (tester) async {
@@ -354,6 +361,55 @@ void main() {
     );
     expect(find.text('https://demo.hoomi.app'), findsOneWidget);
     expect(find.text('user@example.com'), findsOneWidget);
+  });
+
+  testWidgets('provider buttons open the PKCE sign-in in the browser (A1)', (
+    tester,
+  ) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _TestAuthController(
+      read: container.read,
+      tokenStore: _FakeTokenStore(),
+    );
+    final opened = <Uri>[];
+
+    await tester.pumpWidget(
+      _wrap(const LoginScreen(onCreateAccount: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+        authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
+        serverConfigControllerProvider.overrideWith(
+          (ref) => _TestServerConfigController('https://hoomi.test'),
+        ),
+        server_config.sharedPreferencesProvider.overrideWithValue(
+          await SharedPreferences.getInstance(),
+        ),
+        socialAuthProvidersProvider.overrideWith(
+          (ref) async => const [
+            AuthProviderInfo(slug: 'oidc', buttonText: 'Company SSO'),
+            AuthProviderInfo(slug: 'google', displayName: 'Google'),
+          ],
+        ),
+        externalUrlLauncherProvider.overrideWithValue((uri) async {
+          opened.add(uri);
+          return true;
+        }),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Company SSO'), findsOneWidget);
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+
+    final uri = opened.single;
+    expect(uri.path, endsWith('/api/v1/users/login/google'));
+    expect(uri.queryParameters['redirect_uri'], 'hoomi://auth/callback');
+    expect(uri.queryParameters['code_challenge_method'], 'S256');
+    expect(uri.queryParameters['code_challenge'], hasLength(43));
   });
 }
 

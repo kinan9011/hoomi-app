@@ -25,6 +25,7 @@ import 'widgets/printing_catalog_import_sheet.dart';
 import 'widgets/printing_catalog_json_preview_sheet.dart';
 import 'widgets/printing_filament_form_dialog.dart';
 import 'widgets/printing_list_enums.dart';
+import 'widgets/printing_number_input.dart';
 
 class PrintingCatalogScreen extends ConsumerStatefulWidget {
   const PrintingCatalogScreen({super.key});
@@ -38,6 +39,7 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
   late final TextEditingController _searchController;
   final _searchFocusNode = FocusNode();
   PrintingViewMode _viewMode = PrintingViewMode.grid;
+  bool _bulkImporting = false;
 
   @override
   void initState() {
@@ -153,8 +155,11 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
               title: Row(
                 children: [
                   if (state.selectedCount > 0)
-                    Text(
-                      '${l10n.printingCatalogTitle} (${state.selectedCount})',
+                    Flexible(
+                      child: Text(
+                        '${l10n.printingCatalogTitle} (${state.selectedCount})',
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     )
                   else ...[
                     Expanded(
@@ -210,40 +215,16 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   const SizedBox(width: HoomiSpacing.xs),
-                                  Stack(
-                                    alignment: Alignment.center,
-                                    children: [
-                                      IconButton(
-                                        icon: const Icon(Icons.tune_outlined),
-                                        tooltip:
-                                            l10n.printingCatalogFilterTitle,
-                                        onPressed: () =>
-                                            _showFilterSheet(context),
-                                      ),
-                                      if (activeFilterCount > 0)
-                                        Positioned(
-                                          top: 4,
-                                          right: 4,
-                                          child: Container(
-                                            width: 16,
-                                            height: 16,
-                                            decoration: BoxDecoration(
-                                              color: colors.accent,
-                                              shape: BoxShape.circle,
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                '$activeFilterCount',
-                                                style: TextStyle(
-                                                  fontSize: 10,
-                                                  fontWeight: FontWeight.w700,
-                                                  color: colors.accentInk,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                    ],
+                                  IconButton(
+                                    icon: Badge(
+                                      isLabelVisible: activeFilterCount > 0,
+                                      label: Text('$activeFilterCount'),
+                                      backgroundColor: colors.accent,
+                                      textColor: colors.accentInk,
+                                      child: const Icon(Icons.tune_outlined),
+                                    ),
+                                    tooltip: l10n.printingCatalogFilterTitle,
+                                    onPressed: () => _showFilterSheet(context),
                                   ),
                                 ],
                               ),
@@ -327,22 +308,41 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
                             visualDensity: VisualDensity.compact,
                           ),
                         ),
-                        const Spacer(),
-                        if (state.selectedCount > 0) ...[
-                          TextButton.icon(
-                            key: const ValueKey('catalogClearSelection'),
-                            onPressed: controller.clearSelection,
-                            icon: const Icon(Icons.clear_all, size: 18),
-                            label: Text(l10n.printingCatalogClearSelection),
+                        const SizedBox(width: HoomiSpacing.sm),
+                        // Flexible + ellipsis: next to the view toggle the
+                        // German/Arabic label used to overflow the row.
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: state.selectedCount > 0
+                                ? TextButton.icon(
+                                    key: const ValueKey(
+                                      'catalogClearSelection',
+                                    ),
+                                    onPressed: controller.clearSelection,
+                                    icon: const Icon(Icons.clear_all, size: 18),
+                                    label: Text(
+                                      l10n.printingCatalogClearSelection,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  )
+                                : TextButton.icon(
+                                    key: const ValueKey('catalogSelectAll'),
+                                    onPressed:
+                                        controller.toggleVisibleSelection,
+                                    icon: const Icon(
+                                      Icons.select_all,
+                                      size: 18,
+                                    ),
+                                    label: Text(
+                                      l10n.printingCatalogSelectAll,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
                           ),
-                        ] else ...[
-                          TextButton.icon(
-                            key: const ValueKey('catalogSelectAll'),
-                            onPressed: controller.toggleVisibleSelection,
-                            icon: const Icon(Icons.select_all, size: 18),
-                            label: Text(l10n.printingCatalogSelectAll),
-                          ),
-                        ],
+                        ),
                       ],
                     ),
                   ),
@@ -383,8 +383,8 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
               state: state,
               controller: controller,
               l10n: l10n,
+              importing: _bulkImporting,
               onBulkImport: () => _bulkImport(controller),
-              isDesktop: isDesktop,
             )
           : null,
     );
@@ -423,7 +423,7 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
       chips.add(
         InputChip(
           label: Text(
-            '${l10n.printingCatalogFilterDiameter}: ${state.filterDiameter} mm',
+            '${l10n.printingCatalogFilterDiameter}: ${printingNum(context, state.filterDiameter!)}',
           ),
           onDeleted: () => controller.setFilters(clearDiameter: true),
         ),
@@ -508,7 +508,9 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
             child: Padding(
               padding: const EdgeInsets.only(top: HoomiSpacing.xl2),
               child: ErrorView(
-                message: "${l10n.printingCatalogError}: ${state.error}",
+                // Raw exception text is not user-facing; the message already
+                // tells the user what to do.
+                message: l10n.printingCatalogError,
                 retryLabel: l10n.retry,
                 onRetry: controller.refresh,
               ),
@@ -519,6 +521,13 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
     }
 
     if (items.isEmpty) {
+      // Filters alone used to show the "catalog is empty" copy with a
+      // refresh button that could never help; offer to clear them instead.
+      final hasFilters =
+          (state.filterMaterial?.isNotEmpty ?? false) ||
+          (state.filterManufacturer?.isNotEmpty ?? false) ||
+          state.filterDiameter != null;
+      final filtered = state.query.isNotEmpty || hasFilters;
       return SliverFillRemaining(
         hasScrollBody: false,
         child: Center(
@@ -528,17 +537,29 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
               padding: const EdgeInsets.only(top: HoomiSpacing.xl2),
               child: EmptyStateView(
                 icon: Icons.inventory_2_outlined,
-                title: state.query.isEmpty
-                    ? l10n.printingCatalogEmptyInitialTitle
-                    : l10n.printingCatalogEmptyFilterTitle,
-                subtitle: state.query.isEmpty
-                    ? l10n.printingCatalogEmptyInitialBody
-                    : l10n.printingCatalogEmptyFilterBody(state.query),
-                action: FilledButton.icon(
-                  onPressed: controller.refresh,
-                  icon: const Icon(Icons.refresh),
-                  label: Text(l10n.printingCatalogRefreshSemantic),
-                ),
+                title: filtered
+                    ? l10n.printingCatalogEmptyFilterTitle
+                    : l10n.printingCatalogEmptyInitialTitle,
+                subtitle: state.query.isNotEmpty
+                    ? l10n.printingCatalogEmptyFilterBody(state.query)
+                    : hasFilters
+                    ? l10n.printingCatalogEmptyFiltersBody
+                    : l10n.printingCatalogEmptyInitialBody,
+                action: hasFilters
+                    ? FilledButton.icon(
+                        onPressed: () => controller.setFilters(
+                          clearMaterial: true,
+                          clearManufacturer: true,
+                          clearDiameter: true,
+                        ),
+                        icon: const Icon(Icons.filter_alt_off_outlined),
+                        label: Text(l10n.printingCatalogFilterClear),
+                      )
+                    : FilledButton.icon(
+                        onPressed: controller.refresh,
+                        icon: const Icon(Icons.refresh),
+                        label: Text(l10n.printingCatalogRefreshSemantic),
+                      ),
               ),
             ),
           ),
@@ -595,7 +616,8 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
         sliver: SliverGrid(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
-            mainAxisExtent: 170,
+            // Height follows text scale so large fonts don't overflow.
+            mainAxisExtent: 64 + MediaQuery.textScalerOf(context).scale(116),
             crossAxisSpacing: HoomiSpacing.sm,
             mainAxisSpacing: HoomiSpacing.sm,
           ),
@@ -687,7 +709,13 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
           isSubmitting: busy,
           error: lastError,
           onSubmit: (url) async {
-            setSheet(() {
+            // The user can close the sheet mid-request; never setState on a
+            // disposed StatefulBuilder.
+            void update(VoidCallback fn) {
+              if (sheetContext.mounted) setSheet(fn);
+            }
+
+            update(() {
               busy = true;
               lastError = null;
             });
@@ -711,23 +739,17 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
                 mapped,
                 sourceFormat: preview.sourceFormat,
               );
+              // The preview banner on the screen confirms the switch.
               if (sheetContext.mounted) Navigator.of(sheetContext).pop();
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(l10n.printingCatalogJsonPreviewSource),
-                  ),
-                );
-              }
             } on AppException catch (e) {
-              setSheet(() {
+              update(() {
                 busy = false;
                 lastError = e.message;
               });
-            } catch (e) {
-              setSheet(() {
+            } catch (_) {
+              update(() {
                 busy = false;
-                lastError = e.toString();
+                lastError = l10n.commonActionFailed;
               });
             }
           },
@@ -739,7 +761,8 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
   Future<void> _bulkImport(PrintingCatalogController controller) async {
     final l10n = AppLocalizations.of(context)!;
     final selected = controller.current.selected.values.toList();
-    if (selected.isEmpty || selected.length > 100) return;
+    if (_bulkImporting || selected.isEmpty || selected.length > 100) return;
+    setState(() => _bulkImporting = true);
     try {
       final result = await ref
           .read(printingRepositoryProvider)
@@ -747,7 +770,11 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
             selected
                 .map(
                   (item) => CatalogCandidate(
-                    externalId: item.id,
+                    // Same key the single import uses (upstream SKU), so the
+                    // backend's "already imported" check matches either path.
+                    externalId: (item.externalId?.isNotEmpty ?? false)
+                        ? item.externalId!
+                        : item.id,
                     manufacturerExternalId: item.manufacturer,
                     manufacturerName: item.manufacturer,
                     name: item.name,
@@ -788,9 +815,15 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l10n.printingCatalogBulkImportFailed(error.toString())),
+          content: Text(
+            l10n.printingCatalogBulkImportFailed(
+              error is AppException ? error.message : l10n.commonActionFailed,
+            ),
+          ),
         ),
       );
+    } finally {
+      if (mounted) setState(() => _bulkImporting = false);
     }
   }
 
@@ -801,21 +834,102 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
     await ref.read(printingFilamentsControllerProvider.notifier).refresh();
     if (!mounted) return;
 
-    final l10n = AppLocalizations.of(context)!;
-    context.go(Routes.printingMaterials_);
+    final l10n = AppLocalizations.of(this.context)!;
+    final messenger = ScaffoldMessenger.of(this.context);
+    // go() disposes this screen, so `mounted` is false by the next frame and
+    // the edit dialog never opened. Host it on the root navigator instead.
+    final rootNavigator = Navigator.of(this.context, rootNavigator: true);
+    this.context.go(Routes.printingMaterials_);
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.printingImportSuccessSnackbar(result.name))),
-    );
+    if (result.imported) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            l10n.printingImportSuccessSnackbar(result.filament.name),
+          ),
+        ),
+      );
+    }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        showDialog<void>(
-          context: context,
-          builder: (_) => PrintingFilamentFormDialog(existing: result),
-        );
-      }
+      if (!rootNavigator.mounted) return;
+      showDialog<void>(
+        context: rootNavigator.context,
+        builder: (_) => PrintingFilamentFormDialog(existing: result.filament),
+      );
     });
+  }
+}
+
+/// First catalog color, or null when absent/malformed.
+Color? _catalogColor(ExternalFilament item) {
+  final hex =
+      item.colorHex ?? (item.colors.isNotEmpty ? item.colors.first : null);
+  if (hex == null || hex.isEmpty) return null;
+  final clean = hex.replaceFirst('#', '');
+  final value = int.tryParse(clean.length == 6 ? 'ff$clean' : clean, radix: 16);
+  return value == null ? null : Color(value);
+}
+
+String _density(BuildContext context, ExternalFilament item) =>
+    item.density == null ? '—' : '${printingNum(context, item.density!)} g/cm³';
+
+String _diameter(BuildContext context, ExternalFilament item) =>
+    item.diameter == null ? '—' : '${printingNum(context, item.diameter!)} mm';
+
+/// Density + diameter, wrapping instead of overflowing on narrow cards.
+class _CatalogSpecs extends StatelessWidget {
+  const _CatalogSpecs({required this.item});
+
+  final ExternalFilament item;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final style = theme.textTheme.bodySmall?.copyWith(
+      color: colors.inkMuted,
+      fontSize: 11,
+    );
+    Widget spec(IconData icon, String text) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 12, color: colors.inkMuted),
+        const SizedBox(width: HoomiSpacing.xs),
+        Flexible(
+          child: Text(text, style: style, overflow: TextOverflow.ellipsis),
+        ),
+      ],
+    );
+    return Wrap(
+      spacing: HoomiSpacing.md,
+      runSpacing: HoomiSpacing.xs,
+      children: [
+        spec(Icons.scale_outlined, _density(context, item)),
+        spec(Icons.straighten_outlined, _diameter(context, item)),
+      ],
+    );
+  }
+}
+
+class _CatalogSwatch extends StatelessWidget {
+  const _CatalogSwatch({required this.item, required this.size});
+
+  final ExternalFilament item;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: _catalogColor(item) ?? colors.surfaceAlt,
+        shape: BoxShape.circle,
+        border: Border.all(color: colors.hairline, width: 1.5),
+      ),
+    );
   }
 }
 
@@ -845,16 +959,25 @@ class _PreviewSourceBanner extends StatelessWidget {
         color: colors.surfaceAlt,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      child: Row(
+      // Wrap: the long "back" label drops to its own line on phones instead
+      // of squeezing the source text to a few letters per line.
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Icon(Icons.cloud_outlined, size: 18, color: colors.inkMuted),
-          const SizedBox(width: HoomiSpacing.xs),
-          Expanded(
-            child: Text(
-              '${l10n.printingCatalogJsonPreviewSource}'
-              '${sourceFormat.isNotEmpty ? ' · $sourceFormat' : ''}',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.cloud_outlined, size: 18, color: colors.inkMuted),
+              const SizedBox(width: HoomiSpacing.xs),
+              Flexible(
+                child: Text(
+                  '${l10n.printingCatalogJsonPreviewSource}'
+                  '${sourceFormat.isNotEmpty ? ' · $sourceFormat' : ''}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
           ),
           TextButton.icon(
             key: const ValueKey('catalogPreviewBack'),
@@ -885,19 +1008,6 @@ class _CatalogListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
-    final density = item.density == null
-        ? '—'
-        : '${item.density!.toStringAsFixed(2)} g/cm³';
-    final diameter = item.diameter == null
-        ? '—'
-        : '${item.diameter!.toStringAsFixed(2)} mm';
-
-    final filamentColor =
-        _parseHex(
-          item.colorHex ??
-              (item.colors.isNotEmpty == true ? item.colors.first : null),
-        ) ??
-        colors.surfaceAlt;
 
     return HoomiCard(
       onTap: onTap,
@@ -906,15 +1016,7 @@ class _CatalogListRow extends StatelessWidget {
         children: [
           Checkbox(value: selected, onChanged: (_) => onSelected()),
           const SizedBox(width: HoomiSpacing.xs),
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              color: filamentColor,
-              shape: BoxShape.circle,
-              border: Border.all(color: colors.hairline, width: 1.5),
-            ),
-          ),
+          _CatalogSwatch(item: item, size: 32),
           const SizedBox(width: HoomiSpacing.md),
           Expanded(
             child: Padding(
@@ -933,67 +1035,25 @@ class _CatalogListRow extends StatelessWidget {
                   const SizedBox(height: HoomiSpacing.xs),
                   Text(
                     '${item.manufacturer} · ${item.material}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colors.inkMuted,
                     ),
                   ),
                   const SizedBox(height: HoomiSpacing.xs),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.scale_outlined,
-                        size: 12,
-                        color: colors.inkMuted,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        density,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkMuted,
-                          fontSize: 11,
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.md),
-                      Icon(
-                        Icons.straighten_outlined,
-                        size: 12,
-                        color: colors.inkMuted,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        diameter,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkMuted,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ),
+                  _CatalogSpecs(item: item),
                 ],
               ),
             ),
           ),
-          IconButton(
-            icon: Icon(Icons.chevron_right, color: colors.inkMuted),
-            onPressed: onTap,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            child: Icon(Icons.chevron_right, color: colors.inkMuted),
           ),
         ],
       ),
     );
-  }
-
-  Color? _parseHex(String? hexStr) {
-    if (hexStr == null || hexStr.isEmpty) return null;
-    final buffer = StringBuffer();
-    if (hexStr.length == 6 || hexStr.length == 7) {
-      buffer.write('ff');
-    }
-    buffer.write(hexStr.replaceFirst('#', ''));
-    try {
-      return Color(int.parse(buffer.toString(), radix: 16));
-    } catch (_) {
-      return null;
-    }
   }
 }
 
@@ -1014,141 +1074,72 @@ class _CatalogGridCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
-    final density = item.density == null
-        ? '—'
-        : '${item.density!.toStringAsFixed(2)} g/cm³';
-    final diameter = item.diameter == null
-        ? '—'
-        : '${item.diameter!.toStringAsFixed(2)} mm';
-
-    final filamentColor =
-        _parseHex(
-          item.colorHex ??
-              (item.colors.isNotEmpty == true ? item.colors.first : null),
-        ) ??
-        colors.surfaceAlt;
 
     return HoomiCard(
       onTap: onTap,
-      padding: EdgeInsets.zero,
-      child: Stack(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        HoomiSpacing.md,
+        HoomiSpacing.xs,
+        HoomiSpacing.xs,
+        HoomiSpacing.md,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        color: filamentColor,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: colors.hairline, width: 1.5),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.05),
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        item.material,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: colors.inkMuted,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Expanded(
-                  child: Text(
-                    item.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      height: 1.2,
-                    ),
-                  ),
-                ),
-                Text(
-                  item.manufacturer,
+          // Checkbox lives in the header row (not a Positioned overlay) so
+          // it never covers the material label, in LTR or RTL.
+          Row(
+            children: [
+              _CatalogSwatch(item: item, size: 24),
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(
+                child: Text(
+                  item.material,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
+                  style: theme.textTheme.labelMedium?.copyWith(
                     color: colors.inkMuted,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.scale_outlined,
-                      size: 12,
-                      color: colors.inkMuted,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      density,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                        fontSize: 10,
-                      ),
-                    ),
-                    const Spacer(),
-                    Icon(
-                      Icons.straighten_outlined,
-                      size: 12,
-                      color: colors.inkMuted,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      diameter,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                        fontSize: 10,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+              ),
+              Checkbox(value: selected, onChanged: (_) => onSelected()),
+            ],
           ),
-          Positioned(
-            top: 4,
-            right: 4,
-            child: Checkbox(
-              value: selected,
-              onChanged: (_) => onSelected(),
-              visualDensity: VisualDensity.compact,
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.sm),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      item.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        height: 1.2,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    item.manufacturer,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  _CatalogSpecs(item: item),
+                ],
+              ),
             ),
           ),
         ],
       ),
     );
-  }
-
-  Color? _parseHex(String? hexStr) {
-    if (hexStr == null || hexStr.isEmpty) return null;
-    final buffer = StringBuffer();
-    if (hexStr.length == 6 || hexStr.length == 7) {
-      buffer.write('ff');
-    }
-    buffer.write(hexStr.replaceFirst('#', ''));
-    try {
-      return Color(int.parse(buffer.toString(), radix: 16));
-    } catch (_) {
-      return null;
-    }
   }
 }
 
@@ -1189,30 +1180,24 @@ class _CatalogTableView extends StatelessWidget {
         }),
         columns: [
           DataColumn(
-            label: Row(
-              children: [
-                const SizedBox(width: HoomiSpacing.md),
-                Text(l10n.printingFilamentName),
-              ],
+            label: Padding(
+              padding: const EdgeInsetsDirectional.only(start: HoomiSpacing.md),
+              child: Text(l10n.printingFilamentName),
             ),
           ),
           DataColumn(label: Text(l10n.printingFilamentMaterial)),
-          const DataColumn(label: Text('Manufacturer')),
-          const DataColumn(label: Text('Density')),
-          const DataColumn(label: Text('Diameter')),
+          DataColumn(label: Text(l10n.printingFilamentManufacturer)),
+          DataColumn(label: Text(l10n.printingFilamentDensity), numeric: true),
+          DataColumn(label: Text(l10n.printingFilamentDiameter), numeric: true),
         ],
         rows: items.map((item) {
           final isSelected = selectedIds.contains(item.id);
-          final density = item.density == null
-              ? '—'
-              : '${item.density!.toStringAsFixed(2)} g/cm³';
-          final diameter = item.diameter == null
-              ? '—'
-              : '${item.diameter!.toStringAsFixed(2)} mm';
-
           return DataRow(
             selected: isSelected,
-            onSelectChanged: (_) => onToggleSelected(item),
+            // Row tap opens the import sheet like list/grid; the checkbox
+            // handles selection (the row used to only toggle selection, so
+            // a single import was unreachable from the table).
+            onSelectChanged: (_) => onTap(item),
             cells: [
               DataCell(
                 Row(
@@ -1222,22 +1207,7 @@ class _CatalogTableView extends StatelessWidget {
                       value: isSelected,
                       onChanged: (_) => onToggleSelected(item),
                     ),
-                    Container(
-                      width: 16,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color:
-                            _parseHex(
-                              item.colorHex ??
-                                  (item.colors.isNotEmpty == true
-                                      ? item.colors.first
-                                      : null),
-                            ) ??
-                            colors.surfaceAlt,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: colors.hairline),
-                      ),
-                    ),
+                    _CatalogSwatch(item: item, size: 16),
                     const SizedBox(width: HoomiSpacing.sm),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 250),
@@ -1252,27 +1222,25 @@ class _CatalogTableView extends StatelessWidget {
               ),
               DataCell(Text(item.material)),
               DataCell(Text(item.manufacturer)),
-              DataCell(Text(density)),
-              DataCell(Text(diameter)),
+              DataCell(
+                Text(
+                  item.density == null
+                      ? '—'
+                      : printingNum(context, item.density!),
+                ),
+              ),
+              DataCell(
+                Text(
+                  item.diameter == null
+                      ? '—'
+                      : printingNum(context, item.diameter!),
+                ),
+              ),
             ],
           );
         }).toList(),
       ),
     );
-  }
-
-  Color? _parseHex(String? hexStr) {
-    if (hexStr == null || hexStr.isEmpty) return null;
-    final buffer = StringBuffer();
-    if (hexStr.length == 6 || hexStr.length == 7) {
-      buffer.write('ff');
-    }
-    buffer.write(hexStr.replaceFirst('#', ''));
-    try {
-      return Color(int.parse(buffer.toString(), radix: 16));
-    } catch (_) {
-      return null;
-    }
   }
 }
 
@@ -1281,79 +1249,111 @@ class _PaginationFooter extends StatelessWidget {
     required this.state,
     required this.controller,
     required this.l10n,
+    required this.importing,
     required this.onBulkImport,
-    required this.isDesktop,
   });
 
   final PrintingCatalogState state;
   final PrintingCatalogController controller;
   final AppLocalizations l10n;
+  final bool importing;
   final VoidCallback onBulkImport;
-  final bool isDesktop;
 
   @override
   Widget build(BuildContext context) {
-    return BottomAppBar(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
-          child: Row(
+    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final selection = state.selectedCount > 0
+        ? Wrap(
+            spacing: HoomiSpacing.md,
+            runSpacing: HoomiSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              if (state.selectedCount > 0) ...[
+              Text(
+                l10n.printingCatalogSelectedCount(state.selectedCount),
+                style: textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              FilledButton.icon(
+                onPressed: state.isOverSelectionCap || importing
+                    ? null
+                    : onBulkImport,
+                icon: importing
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.download),
+                label: Text(l10n.printingCatalogBulkImport),
+              ),
+              // The disabled button used to give no reason.
+              if (state.isOverSelectionCap)
                 Text(
-                  l10n.printingCatalogSelectedCount(state.selectedCount),
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+                  l10n.printingCatalogSelectionCapHint(100),
+                  style: textTheme.bodySmall?.copyWith(color: colors.danger),
                 ),
-                const SizedBox(width: HoomiSpacing.md),
-                FilledButton.icon(
-                  onPressed: state.isOverSelectionCap ? null : onBulkImport,
-                  icon: const Icon(Icons.download),
-                  label: Text(l10n.printingCatalogBulkImport),
-                ),
-              ] else if (isDesktop) ...[
-                const Spacer(),
-              ],
-
-              if (!isDesktop && state.selectedCount > 0) const Spacer(),
-
-              if (state.totalPages > 1) ...[
-                if (isDesktop && state.selectedCount == 0) const Spacer(),
-                if (isDesktop && state.selectedCount > 0) const Spacer(),
-
-                IconButton(
-                  tooltip: l10n.printingCatalogPaginationPrev,
-                  onPressed: state.page <= 1
-                      ? null
-                      : () => controller.goToPage(state.page - 1),
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.sm,
-                  ),
-                  child: Text(
-                    l10n.printingCatalogPageIndicator(
-                      state.page,
-                      state.totalPages,
-                    ),
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.printingCatalogPaginationNext,
-                  onPressed: state.page >= state.totalPages
-                      ? null
-                      : () => controller.goToPage(state.page + 1),
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ],
             ],
+          )
+        : null;
+    final pagination = state.totalPages > 1
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                tooltip: l10n.printingCatalogPaginationPrev,
+                onPressed: state.page <= 1
+                    ? null
+                    : () => controller.goToPage(state.page - 1),
+                icon: const Icon(Icons.chevron_left),
+              ),
+              Flexible(
+                child: Text(
+                  l10n.printingCatalogPageIndicator(
+                    state.page,
+                    state.totalPages,
+                  ),
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodyMedium,
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.printingCatalogPaginationNext,
+                onPressed: state.page >= state.totalPages
+                    ? null
+                    : () => controller.goToPage(state.page + 1),
+                icon: const Icon(Icons.chevron_right),
+              ),
+            ],
+          )
+        : null;
+
+    // Material + Wrap instead of a fixed-height BottomAppBar Row: selection
+    // and pagination used to overflow side by side on phones.
+    return Material(
+      elevation: 3,
+      color: colors.surface,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.md,
+            vertical: HoomiSpacing.sm,
+          ),
+          child: Center(
+            // heightFactor 1: a plain Center would take the whole screen
+            // height inside bottomNavigationBar.
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1000),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                runSpacing: HoomiSpacing.xs,
+                children: [?selection, ?pagination],
+              ),
+            ),
           ),
         ),
       ),

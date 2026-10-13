@@ -75,6 +75,53 @@ void main() {
         'password': ['must not be empty'],
       });
     });
+
+    // Regression: the Hoomi backend sends `{"error": ..., "fields": {...}}`,
+    // which the mapper never read, so field errors were always empty.
+    test('reads backend 422 `fields` and `error`', () {
+      final exception = ApiErrorMapper.map(
+        _dioExceptionWithStatusCode(
+          422,
+          data: const {
+            'error': 'Validation Error',
+            'fields': {'name': 'is required'},
+          },
+        ),
+      );
+
+      expect(exception.message, 'Validation Error');
+      expect((exception as ValidationException).fieldErrors, {
+        'name': ['is required'],
+      });
+    });
+
+    // Regression: the mapper's English placeholders were shown verbatim,
+    // bypassing the caller's localized fallback.
+    test('userErrorMessage prefers the fallback over placeholders', () {
+      final network = ApiErrorMapper.map(
+        DioException.connectionError(
+          requestOptions: RequestOptions(path: '/status'),
+          reason: 'offline',
+        ),
+      );
+      expect(userErrorMessage(network, 'localized'), 'localized');
+      expect(
+        userErrorMessage(
+          ApiErrorMapper.map(_dioExceptionWithStatusCode(500)),
+          'localized',
+        ),
+        'localized',
+      );
+      expect(
+        userErrorMessage(
+          ApiErrorMapper.map(
+            _dioExceptionWithStatusCode(409, data: const {'error': 'Taken'}),
+          ),
+          'localized',
+        ),
+        'Taken',
+      );
+    });
   });
 }
 

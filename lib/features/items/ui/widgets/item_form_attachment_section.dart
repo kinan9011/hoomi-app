@@ -1,10 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
@@ -47,7 +44,8 @@ class ItemFormAttachmentSection extends StatefulWidget {
     required this.onReorderQueuedPhotos,
     required this.onRenameSaved,
     required this.onDeleteSaved,
-    required this.onUndoDeleteSaved,
+    this.failedDraftIds = const <String>{},
+    this.onRetryUpload,
   });
 
   final String itemId;
@@ -68,7 +66,10 @@ class ItemFormAttachmentSection extends StatefulWidget {
   final void Function(int oldIndex, int newIndex) onReorderQueuedPhotos;
   final void Function(String attachmentId, String title) onRenameSaved;
   final void Function(String attachmentId) onDeleteSaved;
-  final void Function(ItemAttachment attachment) onUndoDeleteSaved;
+
+  /// Drafts whose last upload failed; their rows offer [onRetryUpload].
+  final Set<String> failedDraftIds;
+  final VoidCallback? onRetryUpload;
 
   @override
   State<ItemFormAttachmentSection> createState() =>
@@ -79,7 +80,9 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
   /// Returns true if current platform uses pointer (desktop/web) for drag.
   bool get _isDesktop =>
       kIsWeb ||
-      (!kIsWeb && (Platform.isLinux || Platform.isMacOS || Platform.isWindows));
+      defaultTargetPlatform == TargetPlatform.linux ||
+      defaultTargetPlatform == TargetPlatform.macOS ||
+      defaultTargetPlatform == TargetPlatform.windows;
 
   void _showCategoryThenSourceSheet(BuildContext context) {
     showAttachmentCategorySheet(
@@ -92,20 +95,8 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
           // ignore: use_build_context_synchronously
           context,
           category: category,
-          onDraftReady: (draft) {
-            const int maxAttachmentBytes = 25 * 1024 * 1024; // 25 MB
-            final fileSize = File(draft.filePath).lengthSync();
-            if (fileSize > maxAttachmentBytes) {
-              final l10n = AppLocalizations.of(context)!;
-              ScaffoldMessenger.of(context)
-                ..clearSnackBars()
-                ..showSnackBar(
-                  SnackBar(content: Text(l10n.fileTooLargeAttachment)),
-                );
-              return;
-            }
-            widget.onAddQueued(category, draft);
-          },
+          // Size/type checks happen in the source sheet (works on web too).
+          onDraftReady: (draft) => widget.onAddQueued(category, draft),
         );
       },
     );
@@ -136,6 +127,24 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
     }
   }
 
+  Widget _queuedRow(String category, ItemMediaUploadDraft draft, {Key? key}) {
+    final id = draft.draftId;
+    final failed = id != null && widget.failedDraftIds.contains(id);
+    return AttachmentQueuedRow(
+      key: key,
+      draft: draft,
+      categoryLabel: _categoryDisplayName(
+        AppLocalizations.of(context)!,
+        category,
+      ),
+      isUploading: id != null && widget.uploadingDraftIds.contains(id),
+      isUploadFailed: failed,
+      onRetry: failed ? widget.onRetryUpload : null,
+      onDelete: () => widget.onRemoveQueued(category, id ?? ''),
+      onRename: (title) => widget.onRenameQueued(category, id ?? '', title),
+    );
+  }
+
   Widget _buildPhotoCategory(
     BuildContext context,
     AppLocalizations l10n,
@@ -161,47 +170,25 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
                   Tooltip(
                     message: l10n.attachmentReorderTooltip,
                     child: Semantics(
-                      label: 'Reorder ${draft.name}',
+                      label: l10n.itemFormReorderAttachmentLabel(draft.name),
                       button: true,
                       child: ReorderableDragStartListener(
                         index: entry.key,
-                        child: const Icon(Icons.drag_handle),
+                        child: const SizedBox(
+                          width: 48,
+                          height: 48,
+                          child: Icon(Icons.drag_handle),
+                        ),
                       ),
                     ),
                   ),
-                  Expanded(
-                    child: AttachmentQueuedRow(
-                      draft: draft,
-                      isUploading:
-                          draft.draftId != null &&
-                          widget.uploadingDraftIds.contains(draft.draftId),
-                      onDelete: () =>
-                          widget.onRemoveQueued('photo', draft.draftId ?? ''),
-                      onRename: (title) => widget.onRenameQueued(
-                        'photo',
-                        draft.draftId ?? '',
-                        title,
-                      ),
-                    ),
-                  ),
+                  Expanded(child: _queuedRow('photo', draft)),
                 ],
               )
             : ReorderableDelayedDragStartListener(
                 key: key,
                 index: entry.key,
-                child: AttachmentQueuedRow(
-                  draft: draft,
-                  isUploading:
-                      draft.draftId != null &&
-                      widget.uploadingDraftIds.contains(draft.draftId),
-                  onDelete: () =>
-                      widget.onRemoveQueued('photo', draft.draftId ?? ''),
-                  onRename: (title) => widget.onRenameQueued(
-                    'photo',
-                    draft.draftId ?? '',
-                    title,
-                  ),
-                ),
+                child: _queuedRow('photo', draft),
               );
       }),
     ];
@@ -211,6 +198,21 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
       title: Text(_categoryDisplayName(l10n, 'photo')),
       initiallyExpanded: true,
       children: [
+        if (photoDrafts.length > 1 ||
+            (photoDrafts.isNotEmpty && savedPhotos.isEmpty))
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: HoomiSpacing.sm,
+              bottom: HoomiSpacing.xs,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                AppLocalizations.of(context)!.itemFormCoverPhotoHint,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ),
         if (reorderableChildren.isNotEmpty)
           ReorderableListView(
             buildDefaultDragHandles: false,
@@ -228,7 +230,6 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
             itemId: widget.itemId,
             onRename: (title) => widget.onRenameSaved(attachment.id, title),
             onDelete: () => widget.onDeleteSaved(attachment.id),
-            onUndo: () => widget.onUndoDeleteSaved(attachment),
           ),
         ),
       ],
@@ -253,16 +254,10 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
       children: [
         ...drafts.asMap().entries.map((entry) {
           final draft = entry.value;
-          return AttachmentQueuedRow(
+          return _queuedRow(
+            category,
+            draft,
             key: ValueKey(draft.draftId ?? 'draft_${category}_${entry.key}'),
-            draft: draft,
-            isUploading:
-                draft.draftId != null &&
-                widget.uploadingDraftIds.contains(draft.draftId),
-            onDelete: () =>
-                widget.onRemoveQueued(category, draft.draftId ?? ''),
-            onRename: (title) =>
-                widget.onRenameQueued(category, draft.draftId ?? '', title),
           );
         }),
         ...saved.map(
@@ -272,7 +267,6 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
             itemId: widget.itemId,
             onRename: (title) => widget.onRenameSaved(attachment.id, title),
             onDelete: () => widget.onDeleteSaved(attachment.id),
-            onUndo: () => widget.onUndoDeleteSaved(attachment),
           ),
         ),
       ],
@@ -285,42 +279,45 @@ class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
     final theme = Theme.of(context);
     final hasAny = _hasAnyAttachments();
 
-    // Group saved attachments by category
+    // Group saved attachments by category; unknown types land in the
+    // generic bucket instead of silently disappearing.
     final savedByCategory = <String, List<ItemAttachment>>{};
     for (final attachment in widget.savedAttachments) {
-      savedByCategory.putIfAbsent(attachment.type, () => []).add(attachment);
+      final category = _kCategoryOrder.contains(attachment.type)
+          ? attachment.type
+          : 'attachment';
+      savedByCategory.putIfAbsent(category, () => []).add(attachment);
     }
 
     return HoomiCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header row
-          Row(
+          // Header: wraps the button under the title when space is tight
+          // rather than squeezing the title into one letter per line.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.xs,
             children: [
-              Expanded(
-                child: Text(
-                  l10n.attachmentsSection,
-                  style: theme.textTheme.titleLarge,
-                ),
-              ),
-              Semantics(
-                label: 'Add attachment',
-                child: TextButton.icon(
-                  onPressed: () => _showCategoryThenSourceSheet(context),
-                  icon: const Icon(Icons.attach_file_outlined),
-                  label: Text(l10n.itemFormAddAttachment),
-                ),
+              Text(l10n.attachmentsSection, style: theme.textTheme.titleMedium),
+              TextButton.icon(
+                onPressed: () => _showCategoryThenSourceSheet(context),
+                icon: const Icon(Icons.add_photo_alternate_outlined),
+                label: Text(l10n.itemFormAddAttachment),
               ),
             ],
           ),
-          const SizedBox(height: HoomiSpacing.sm),
-          // Empty state
           if (!hasAny)
-            EmptyStateView(
-              icon: Icons.attach_file_outlined,
-              title: l10n.attachmentsSection,
-              subtitle: l10n.attachmentsEmptySection,
+            Padding(
+              padding: const EdgeInsets.only(top: HoomiSpacing.xs),
+              child: Text(
+                l10n.itemFormAttachmentsNone,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
             )
           else ...[
             // Per-category sections in canonical order

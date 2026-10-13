@@ -63,8 +63,11 @@ void main() {
 
     expect(find.text('Could not load categories. Try again.'), findsOneWidget);
     final retryButton = find.widgetWithText(FilledButton, 'Retry');
-    expect(retryButton, findsOneWidget,
-        reason: 'retry button must render when onRetry + retryLabel are set');
+    expect(
+      retryButton,
+      findsOneWidget,
+      reason: 'retry button must render when onRetry + retryLabel are set',
+    );
 
     await tester.tap(retryButton);
     await tester.pumpAndSettle();

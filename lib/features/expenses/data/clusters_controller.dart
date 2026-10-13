@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../models/expenses_models.dart';
 import '../models/expenses_v23_models.dart';
 import 'expenses_repository.dart';
 
@@ -70,17 +71,22 @@ class ClustersListController extends StateNotifier<ClustersListState> {
     load();
   }
 
+  int _generation = 0;
+
   Future<void> load() async {
+    final generation = ++_generation;
+    final filter = state.statusFilter;
     state = state.copyWith(
       status: ClustersListStatus.loading,
       clearError: true,
     );
     try {
       final clusters = await _repository.fetchClusters(
-        status: state.statusFilter,
+        status: filter,
         cancelToken: _cancelToken,
       );
-      if (!mounted) return;
+      // A newer load (e.g. a quick filter switch) owns the state now.
+      if (!mounted || generation != _generation) return;
       state = state.copyWith(
         status: ClustersListStatus.loaded,
         clusters: clusters,
@@ -88,11 +94,11 @@ class ClustersListController extends StateNotifier<ClustersListState> {
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       printError(e, null, '[ClustersListController] load failed');
       state = state.copyWith(status: ClustersListStatus.error, error: e);
     } catch (e, st) {
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       printError(e, st, '[ClustersListController] load failed');
       state = state.copyWith(status: ClustersListStatus.error, error: e);
     }
@@ -171,17 +177,21 @@ class NormalizationRulesController
     load();
   }
 
+  int _generation = 0;
+
   Future<void> load() async {
+    final generation = ++_generation;
+    final active = state.active;
     state = state.copyWith(
       status: NormalizationRulesStatus.loading,
       clearError: true,
     );
     try {
       final rules = await _repository.fetchNormalizationRules(
-        active: state.active,
+        active: active,
         cancelToken: _cancelToken,
       );
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       state = state.copyWith(
         status: NormalizationRulesStatus.loaded,
         rules: rules,
@@ -189,11 +199,11 @@ class NormalizationRulesController
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       printError(e, null, '[NormalizationRulesController] load failed');
       state = state.copyWith(status: NormalizationRulesStatus.error, error: e);
     } catch (e, st) {
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       printError(e, st, '[NormalizationRulesController] load failed');
       state = state.copyWith(status: NormalizationRulesStatus.error, error: e);
     }
@@ -213,6 +223,28 @@ final normalizationRulesControllerProvider =
       );
       controller.load();
       return controller;
+    });
+
+// ─── Category options for the accept dialog ─────────────────────────────────
+
+/// Categories offered when accepting a cluster (the rule can also set the
+/// category). Failures degrade to an empty list — the picker then only
+/// offers "None".
+final clusterCategoryOptionsProvider =
+    FutureProvider.autoDispose<List<CategoryOut>>((ref) async {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      try {
+        final list = await ref
+            .read(expensesRepositoryProvider)
+            .fetchCategories(cancelToken: cancelToken);
+        return [
+          ...list,
+        ]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      } catch (e, st) {
+        printError(e, st, '[Clusters] category options load failed');
+        return const <CategoryOut>[];
+      }
     });
 
 // ─── Cluster action (accept / reject) ────────────────────────────────────────
@@ -289,6 +321,8 @@ class ClusterActionController extends StateNotifier<ClusterActionState> {
     Future<MerchantClusterOut> Function() action,
     String id,
   ) async {
+    // One mutation at a time — a second tap must not double-submit.
+    if (state.inFlightId != null) return null;
     state = state.copyWith(inFlightId: id, clearError: true);
     try {
       final cluster = await action();

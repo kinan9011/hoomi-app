@@ -170,6 +170,9 @@ class AppDatabase extends _$AppDatabase {
       );
     },
     onUpgrade: (m, from, to) async {
+      // `createTable` always builds the *current* schema, so a table it
+      // creates must skip the later `addColumn` steps for that table —
+      // re-adding an existing column aborts the whole upgrade.
       if (from < 2) {
         await m.createTable(outboxEntries);
         await customStatement(
@@ -178,9 +181,11 @@ class AppDatabase extends _$AppDatabase {
         );
       }
       if (from < 3) {
-        await m.addColumn(outboxEntries, outboxEntries.idempotencyKey);
-        await m.addColumn(outboxEntries, outboxEntries.sessionId);
-        await m.addColumn(outboxEntries, outboxEntries.status);
+        if (from >= 2) {
+          await m.addColumn(outboxEntries, outboxEntries.idempotencyKey);
+          await m.addColumn(outboxEntries, outboxEntries.sessionId);
+          await m.addColumn(outboxEntries, outboxEntries.status);
+        }
         await customStatement(
           'CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_idempotency_key '
           'ON outbox_entries (idempotency_key)',
@@ -197,7 +202,7 @@ class AppDatabase extends _$AppDatabase {
           'ON conflict_records (group_id, entity_type, entity_id)',
         );
       }
-      if (from < 5) {
+      if (from >= 2 && from < 5) {
         await m.addColumn(outboxEntries, outboxEntries.baselineUpdatedAt);
         await m.addColumn(outboxEntries, outboxEntries.baselineDeleted);
       }
@@ -212,16 +217,16 @@ class AppDatabase extends _$AppDatabase {
     beforeOpen: (details) async {
       await customStatement('PRAGMA journal_mode = WAL');
       await customStatement('PRAGMA foreign_keys = ON');
-      if (details.wasCreated) {
-        await customStatement(
-          'CREATE INDEX IF NOT EXISTS idx_cached_group_type_entity '
-          'ON cached_entities (group_id, entity_type, entity_id)',
-        );
-        await customStatement(
-          'CREATE INDEX IF NOT EXISTS idx_sync_cursors_group_id '
-          'ON sync_cursors (group_id)',
-        );
-      }
+      // Idempotent, so run on every open: databases created before these
+      // indexes existed get them too, not only fresh installs.
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_cached_group_type_entity '
+        'ON cached_entities (group_id, entity_type, entity_id)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_sync_cursors_group_id '
+        'ON sync_cursors (group_id)',
+      );
     },
   );
 }

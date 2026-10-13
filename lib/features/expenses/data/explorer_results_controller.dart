@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
-import '../models/transaction_list_out.dart';
+import '../models/expenses_models.dart';
 import 'expenses_repository.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
@@ -24,14 +24,15 @@ class ExplorerResultsState {
       error = null;
 
   final ExplorerResultsStatus status;
-  // Backend returns a paginated TransactionListOut (transactions + summary
-  // totals) for explorer results — the screen renders those transactions.
-  final TransactionListOut? result;
+  // Backend returns `AmountsQueryRow[]` (OpenAPI `getExplorerResults`):
+  // income/expense/net per dimension for the explorer's chart type. Trend
+  // and heatmap explorers always yield an empty list (time-based charts).
+  final List<AmountsQueryRow>? result;
   final Object? error;
 
   ExplorerResultsState copyWith({
     ExplorerResultsStatus? status,
-    TransactionListOut? result,
+    List<AmountsQueryRow>? result,
     Object? error,
     bool clearError = false,
   }) {
@@ -76,6 +77,8 @@ class ExplorerResultsController extends StateNotifier<ExplorerResultsState> {
   final String explorerId;
 
   Future<void> load() async {
+    // Re-run taps while a run is in flight would only race each other.
+    if (state.status == ExplorerResultsStatus.loading) return;
     state = state.copyWith(
       status: ExplorerResultsStatus.loading,
       clearError: true,

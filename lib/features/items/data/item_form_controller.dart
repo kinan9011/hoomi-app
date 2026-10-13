@@ -1,9 +1,12 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/analytics/analytics_service.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/offline/client_id_generator.dart';
+import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -15,8 +18,45 @@ enum ItemFormValidationError {
   requiredName,
   requiredLocation,
   requiredQuantity,
-  requiredValue,
+  invalidWholeNumber,
+  invalidNumber,
+  invalidAssetId,
+  dateBeforePurchase,
+  dateBeforeStart,
 }
+
+/// Fields that can carry a validation error, in on-screen order so the form
+/// can scroll to the first one.
+enum ItemFormField {
+  name,
+  quantity,
+  value,
+  lowStockThreshold,
+  location,
+  assetId,
+  warrantyExpires,
+  insuranceValue,
+  insuranceEndDate,
+  soldPrice,
+  soldDate,
+}
+
+/// Parses a user-typed amount in any app locale ("12,50" in de, "١٢٫٥" in ar).
+/// Returns null for blank or unparseable input.
+num? parseItemFormNumber(String raw, String locale) =>
+    parsePantryNumber(raw, locale);
+
+/// Like [parseItemFormNumber] but only accepts whole numbers.
+int? parseItemFormWholeNumber(String raw, String locale) {
+  final value = parsePantryNumber(raw, locale);
+  if (value == null || value != value.truncate()) return null;
+  return value.toInt();
+}
+
+String _foldDigits(String raw) => raw.replaceAllMapped(RegExp('[٠-٩۰-۹]'), (m) {
+  final c = m[0]!.codeUnitAt(0);
+  return String.fromCharCode(0x30 + c - (c >= 0x06F0 ? 0x06F0 : 0x0660));
+});
 
 class ItemFormArgs {
   const ItemFormArgs.create({
@@ -56,37 +96,32 @@ class ItemFormArgs {
 }
 
 class ItemFormValidationErrors {
-  const ItemFormValidationErrors({
-    this.name,
-    this.locationId,
-    this.quantity,
-    this.value,
-  });
+  const ItemFormValidationErrors([this.byField = const {}]);
 
-  final ItemFormValidationError? name;
-  final ItemFormValidationError? locationId;
-  final ItemFormValidationError? quantity;
-  final ItemFormValidationError? value;
+  final Map<ItemFormField, ItemFormValidationError> byField;
 
-  bool get hasAny =>
-      name != null || locationId != null || quantity != null || value != null;
+  ItemFormValidationError? operator [](ItemFormField field) => byField[field];
 
-  ItemFormValidationErrors copyWith({
-    ItemFormValidationError? name,
-    bool clearName = false,
-    ItemFormValidationError? locationId,
-    bool clearLocationId = false,
-    ItemFormValidationError? quantity,
-    bool clearQuantity = false,
-    ItemFormValidationError? value,
-    bool clearValue = false,
-  }) {
-    return ItemFormValidationErrors(
-      name: clearName ? null : (name ?? this.name),
-      locationId: clearLocationId ? null : (locationId ?? this.locationId),
-      quantity: clearQuantity ? null : (quantity ?? this.quantity),
-      value: clearValue ? null : (value ?? this.value),
-    );
+  ItemFormValidationError? get name => byField[ItemFormField.name];
+  ItemFormValidationError? get locationId => byField[ItemFormField.location];
+  ItemFormValidationError? get quantity => byField[ItemFormField.quantity];
+  ItemFormValidationError? get value => byField[ItemFormField.value];
+
+  bool get hasAny => byField.isNotEmpty;
+
+  /// The first field with an error, in on-screen order.
+  ItemFormField? get first {
+    for (final field in ItemFormField.values) {
+      if (byField.containsKey(field)) return field;
+    }
+    return null;
+  }
+
+  ItemFormValidationErrors without(Iterable<ItemFormField> fields) {
+    final remaining = {...byField}..removeWhere((k, _) => fields.contains(k));
+    return remaining.length == byField.length
+        ? this
+        : ItemFormValidationErrors(remaining);
   }
 }
 
@@ -137,7 +172,8 @@ class ItemFormState {
     required this.soldPriceText,
     this.soldDate,
     required this.soldNotes,
-    this.conflictItemId,
+    this.duplicateMatches,
+    this.offlineCreateQueued = false,
     required this.queuedMediaByCategory,
     required this.savedAttachments,
     required this.uploadingDraftIds,
@@ -155,7 +191,7 @@ class ItemFormState {
       itemId = null,
       name = '',
       locationId = '',
-      quantityText = '',
+      quantityText = args.isEdit ? '' : '1',
       valueText = '',
       tagIds = const <String>[],
       condition = '',
@@ -195,7 +231,8 @@ class ItemFormState {
       soldPriceText = '',
       soldDate = null,
       soldNotes = '',
-      conflictItemId = null,
+      duplicateMatches = null,
+      offlineCreateQueued = false,
       queuedMediaByCategory = const <String, List<ItemMediaUploadDraft>>{},
       savedAttachments = const <ItemAttachment>[],
       uploadingDraftIds = const <String>{},
@@ -252,7 +289,13 @@ class ItemFormState {
   final String soldPriceText;
   final DateTime? soldDate;
   final String soldNotes;
-  final String? conflictItemId;
+
+  /// Set when the backend rejected the save as a possible duplicate (409).
+  final List<ItemDuplicateMatch>? duplicateMatches;
+
+  /// True when a create was only queued in the offline outbox (client id):
+  /// attachments and the extended fields could not be sent yet.
+  final bool offlineCreateQueued;
 
   // Phase 14 fields
   final Map<String, List<ItemMediaUploadDraft>> queuedMediaByCategory;
@@ -341,8 +384,9 @@ class ItemFormState {
     DateTime? soldDate,
     bool setSoldDate = false,
     String? soldNotes,
-    String? conflictItemId,
-    bool clearConflictItemId = false,
+    List<ItemDuplicateMatch>? duplicateMatches,
+    bool clearDuplicateMatches = false,
+    bool? offlineCreateQueued,
     Map<String, List<ItemMediaUploadDraft>>? queuedMediaByCategory,
     List<ItemAttachment>? savedAttachments,
     Set<String>? uploadingDraftIds,
@@ -416,9 +460,10 @@ class ItemFormState {
       soldPriceText: soldPriceText ?? this.soldPriceText,
       soldDate: setSoldDate ? soldDate : (soldDate ?? this.soldDate),
       soldNotes: soldNotes ?? this.soldNotes,
-      conflictItemId: clearConflictItemId
+      duplicateMatches: clearDuplicateMatches
           ? null
-          : (conflictItemId ?? this.conflictItemId),
+          : (duplicateMatches ?? this.duplicateMatches),
+      offlineCreateQueued: offlineCreateQueued ?? this.offlineCreateQueued,
       queuedMediaByCategory:
           queuedMediaByCategory ?? this.queuedMediaByCategory,
       savedAttachments: savedAttachments ?? this.savedAttachments,
@@ -461,15 +506,21 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     required CancelToken cancelToken,
   }) : _repository = repository,
        _cancelToken = cancelToken,
-       super(ItemFormState.initial(args));
+       super(ItemFormState.initial(args)) {
+    _baseline = _snapshot(state);
+  }
 
   final ItemsRepository _repository;
   final CancelToken _cancelToken;
 
-  // Undo support for deleted saved attachments.
-  // Keyed by attachmentId so that sequential deletes each preserve the
-  // correct original index for their own undo (WR-05).
-  final Map<String, int> _deletedAttachmentIndices = {};
+  /// Form values as last loaded/saved; drives [hasUnsavedChanges].
+  late List<Object?> _baseline;
+
+  /// Asset ID as loaded; only a value the user typed is validated.
+  String _loadedAssetId = '';
+
+  /// Locale used to parse numbers typed in the form; set by [save].
+  String _locale = 'en';
 
   Future<void> load() async {
     if (!state.isEditMode || state.args.itemId == null) {
@@ -484,12 +535,16 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         state.args.itemId!,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
       state = _stateFromDetail(detail);
+      _loadedAssetId = state.assetId;
+      _baseline = _snapshot(state);
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[ItemFormController] load failed');
       state = state.copyWith(status: ItemFormStatus.failure, error: e);
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[ItemFormController] load failed');
       state = state.copyWith(status: ItemFormStatus.failure, error: error);
     }
@@ -584,14 +639,24 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       soldDate: soldDate,
       setSoldDate: setSoldDate,
       soldNotes: soldNotes,
-      validationErrors: state.validationErrors.copyWith(
-        clearName: name != null,
-        clearLocationId: locationId != null,
-        clearQuantity: quantityText != null,
-        clearValue: valueText != null,
-      ),
+      validationErrors: state.validationErrors.without([
+        if (name != null) ItemFormField.name,
+        if (locationId != null) ItemFormField.location,
+        if (quantityText != null) ItemFormField.quantity,
+        if (valueText != null) ItemFormField.value,
+        if (lowStockThresholdText != null || itemType != null)
+          ItemFormField.lowStockThreshold,
+        if (assetId != null) ItemFormField.assetId,
+        if (insuranceValueText != null) ItemFormField.insuranceValue,
+        if (soldPriceText != null) ItemFormField.soldPrice,
+        if (setPurchaseTime || setWarrantyExpires || lifetimeWarranty != null)
+          ItemFormField.warrantyExpires,
+        if (setPurchaseTime || setSoldDate) ItemFormField.soldDate,
+        if (setInsuranceStartDate || setInsuranceEndDate)
+          ItemFormField.insuranceEndDate,
+      ]),
       clearError: true,
-      clearConflictItemId: true,
+      clearDuplicateMatches: true,
       hasPartialMediaFailure: false,
       failedMedia: const <ItemMediaUploadDraft>[],
     );
@@ -682,6 +747,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       ItemAttachmentUpdateRequest(type: att.type, title: newTitle),
       cancelToken: _cancelToken,
     );
+    if (!mounted) return;
     // updateAttachment returns the updated ItemDetail; extract updated attachment
     final updatedAtt = detail.attachments.firstWhere(
       (a) => a.id == attachmentId,
@@ -701,25 +767,13 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     final list = state.savedAttachments;
     final index = list.indexWhere((a) => a.id == attachmentId);
     if (index < 0) return;
-    // Capture index only after the network call succeeds so that a failed
-    // delete does not poison the undo index for a subsequent undo.
     await _repository.deleteAttachment(
       itemId,
       attachmentId,
       cancelToken: _cancelToken,
     );
-    _deletedAttachmentIndices[attachmentId] = index;
+    if (!mounted) return;
     final updated = List<ItemAttachment>.from(list)..removeAt(index);
-    state = state.copyWith(savedAttachments: updated);
-  }
-
-  /// Re-insert a previously deleted attachment at its original position (undo).
-  void undoDeleteAttachment(String itemId, ItemAttachment deleted) {
-    final index =
-        _deletedAttachmentIndices[deleted.id] ?? state.savedAttachments.length;
-    _deletedAttachmentIndices.remove(deleted.id);
-    final updated = List<ItemAttachment>.from(state.savedAttachments)
-      ..insert(index.clamp(0, state.savedAttachments.length), deleted);
     state = state.copyWith(savedAttachments: updated);
   }
 
@@ -732,6 +786,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         attachmentId,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
 
       // purchasePrice: always overwrite if OCR has a value (receipt is authoritative)
       // vendor/purchaseDate: only fill if currently empty (T-14-04 guard)
@@ -771,6 +826,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       );
     } catch (e) {
       printLog('[ItemFormController] _ocrReceiptSilent: $e');
+      if (!mounted) return;
       // Signal failure — UI listens for ocrFailed to show a toast.
       state = state.copyWith(clearOcrSuccessResult: true, ocrFailed: true);
     }
@@ -827,10 +883,70 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     state = state.copyWith(queuedMedia: nextDrafts);
   }
 
-  Future<void> save() async {
+  /// True when the user changed anything since the form was loaded, or has
+  /// attachments queued that were not uploaded yet.
+  bool get hasUnsavedChanges =>
+      !listEquals(_snapshot(state), _baseline) ||
+      state.queuedMediaDerived.isNotEmpty ||
+      state.queuedMedia.isNotEmpty;
+
+  List<Object?> _snapshot(ItemFormState s) => [
+    s.name,
+    s.locationId,
+    s.quantityText,
+    s.valueText,
+    s.tagIds.join(','),
+    s.condition,
+    s.description,
+    s.barcode,
+    s.notes,
+    s.purchaseFrom,
+    s.purchaseTime,
+    s.serialNumber,
+    s.modelNumber,
+    s.manufacturer,
+    s.itemType,
+    s.lowStockThresholdText,
+    s.insured,
+    s.insuranceProvider,
+    s.insurancePolicyNumber,
+    s.insuranceStartDate,
+    s.insuranceEndDate,
+    s.insuranceValueText,
+    s.insuranceNotes,
+    s.lifetimeWarranty,
+    s.warrantyExpires,
+    s.warrantyDetails,
+    s.archived,
+    s.syncChildItemsLocations,
+    s.customFields.length,
+    ...s.customFields,
+    s.parentId,
+    s.assetId,
+    s.soldTo,
+    s.soldPriceText,
+    s.soldDate,
+    s.soldNotes,
+  ];
+
+  /// Validates and saves. [locale] is the UI locale used to parse typed
+  /// numbers ("12,50" in de). [skipDuplicateCheck] is set when the user
+  /// confirmed a 409 duplicate warning (create, or an edit that renamed).
+  Future<void> save({
+    String locale = 'en',
+    bool skipDuplicateCheck = false,
+  }) async {
+    // Double-submit guard: a second tap / Ctrl+S while a save is in flight
+    // must not create a second item.
+    if (state.status == ItemFormStatus.submitting) return;
+    _locale = locale;
+
     final validationErrors = _validate();
     if (validationErrors.hasAny) {
-      state = state.copyWith(validationErrors: validationErrors);
+      state = state.copyWith(
+        validationErrors: validationErrors,
+        clearDuplicateMatches: true,
+      );
       return;
     }
 
@@ -839,77 +955,97 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       validationErrors: const ItemFormValidationErrors(),
       clearError: true,
       clearSavedItemId: true,
-      clearConflictItemId: true,
+      clearDuplicateMatches: true,
       hasPartialMediaFailure: false,
       failedMedia: const <ItemMediaUploadDraft>[],
     );
 
     try {
-      final isCreate = state.isCreateMode;
+      // A create whose POST already succeeded (and a later step failed) has
+      // its server id in state.itemId: a retry must update that item rather
+      // than create a duplicate.
+      final isCreate = state.isCreateMode && state.itemId == null;
       final savedItemId = isCreate
-          ? await _createThenUpload()
-          : await _updateThenUpload();
+          ? await _createThenUpload(skipDuplicateCheck)
+          : await _updateThenUpload(skipDuplicateCheck);
+      if (!mounted) return;
 
       if (isCreate) {
         AnalyticsService.instance.logEvent('item_create');
       }
 
+      _baseline = _snapshot(state);
       state = state.copyWith(
         status: ItemFormStatus.success,
         savedItemId: savedItemId,
       );
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[ItemFormController] save failed');
-      if (error is DioException) {
-        printLog(
-          '[ItemFormController] save response body: '
-          '${error.response?.data}',
-        );
-      }
-      String? conflictId;
-      if (error is DioException && error.response?.statusCode == 409) {
-        final data = error.response?.data;
-        if (data is Map<String, dynamic>) {
-          final rawId = data['itemId'] ?? data['id'];
-          conflictId = rawId is String ? rawId : null;
-        }
-      }
       state = state.copyWith(
         status: ItemFormStatus.failure,
         error: error,
-        conflictItemId: conflictId,
+        duplicateMatches: ItemDuplicateMatch.fromError(error),
       );
     }
   }
 
-  Future<String> _createThenUpload() async {
-    final created = await _repository.createItem(
-      ItemCreateRequest(
-        name: state.name.trim(),
-        quantity: int.tryParse(state.quantityText.trim()) ?? 0,
-        description: state.description.trim(),
-        locationId: state.locationId.trim(),
-        tagIds: state.tagIds,
-        serialNumber: state.serialNumber.trim(),
-        itemType: _normalizeItemType(state.itemType),
-        condition: _normalizeCondition(state.condition),
-        barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
-        parentId: state.parentId,
-      ),
-      cancelToken: _cancelToken,
-    );
+  Future<String> _createThenUpload(bool skipDuplicateCheck) async {
+    // No cancel token: a create must not be aborted half-way because the
+    // user navigated away (the POST is not idempotent).
+    final ItemSummary created;
+    try {
+      created = await _repository.createItem(
+        ItemCreateRequest(
+          name: state.name.trim(),
+          quantity: _parseInt(state.quantityText) ?? 0,
+          description: state.description.trim(),
+          locationId: state.locationId.trim(),
+          tagIds: state.tagIds,
+          serialNumber: state.serialNumber.trim(),
+          itemType: _normalizeItemType(state.itemType),
+          condition: _normalizeCondition(state.condition),
+          barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
+          parentId: state.parentId,
+          skipDuplicateCheck: skipDuplicateCheck,
+        ),
+      );
+    } on QueuedOfflineException catch (e) {
+      // Never-sent create parked in the outbox: saved, will sync. There is
+      // no id to attach files / extended fields to yet.
+      if (mounted) {
+        state = state.copyWith(offlineCreateQueued: true, error: e);
+      }
+      return '';
+    }
+    if (!mounted) return created.id;
+
+    // The offline outbox handed back a placeholder (client id): the server
+    // row does not exist yet, so attachments and the PUT with the extended
+    // fields cannot target it. Report it instead of failing on a bogus id.
+    if (ClientIdGenerator.isClientId(created.id)) {
+      state = state.copyWith(
+        itemId: created.id,
+        offlineCreateQueued: true,
+        error: const QueuedOfflineException(),
+      );
+      return created.id;
+    }
+
+    state = state.copyWith(itemId: created.id);
 
     // Upload media (including OCR receipt scan) first so the OCR-detected
     // purchase price/vendor/date land in `state` BEFORE the PUT body is built.
     await _uploadQueuedMedia(created.id);
 
+    // Same name as the POST, so the server skips its duplicate check.
     return _putItem(
       created.id,
-      _buildUpdateRequest(itemId: created.id, assetId: created.assetId),
+      _buildUpdateRequest(createdAssetId: created.assetId),
     );
   }
 
-  Future<String> _updateThenUpload() async {
+  Future<String> _updateThenUpload(bool skipDuplicateCheck) async {
     final itemId = state.itemId ?? state.args.itemId;
     if (itemId == null) {
       throw StateError('Edit mode requires an item ID.');
@@ -919,7 +1055,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     // is built; otherwise OCR-derived values would be silently dropped on save.
     await _uploadQueuedMedia(itemId);
 
-    return _putItem(itemId, _buildUpdateRequest(itemId: itemId));
+    return _putItem(
+      itemId,
+      _buildUpdateRequest(skipDuplicateCheck: skipDuplicateCheck),
+    );
   }
 
   /// PUTs [request] and returns the saved item's id. A write that was queued
@@ -928,30 +1067,34 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   /// UI can tell the user it will sync later.
   Future<String> _putItem(String itemId, ItemUpdateRequest request) async {
     try {
-      final updated = await _repository.updateItem(
-        itemId,
-        request,
-        cancelToken: _cancelToken,
-      );
-      return updated.id;
+      final updated = await _repository.updateItem(itemId, request);
+      return updated.id.isEmpty ? itemId : updated.id;
     } on QueuedOfflineException catch (e) {
-      state = state.copyWith(error: e);
+      if (mounted) state = state.copyWith(error: e);
       return itemId;
     }
   }
 
   ItemUpdateRequest _buildUpdateRequest({
-    required String itemId,
-    String? assetId,
+    String? createdAssetId,
+    bool skipDuplicateCheck = false,
   }) {
+    final typedAssetId = _foldDigits(state.assetId.trim());
+    final assetId = typedAssetId.isNotEmpty
+        ? typedAssetId
+        : (createdAssetId?.isNotEmpty ?? false)
+        ? createdAssetId
+        : null;
+    final consumable = _normalizeItemType(state.itemType) == 'consumable';
     return ItemUpdateRequest(
-      assetId:
-          assetId ??
-          (state.assetId.trim().isEmpty ? null : state.assetId.trim()),
+      // The server checks only a changed name/serial (IT8): a rename may
+      // answer 409 with matches, then "Save anyway" retries with true.
+      skipDuplicateCheck: skipDuplicateCheck,
+      assetId: assetId,
       parentId: state.parentId,
       name: state.name.trim(),
       description: state.description.trim(),
-      quantity: int.tryParse(state.quantityText.trim()) ?? 0,
+      quantity: _parseInt(state.quantityText) ?? 0,
       insured: state.insured,
       insuranceProvider: state.insuranceProvider.trim(),
       insurancePolicyNumber: state.insurancePolicyNumber.trim(),
@@ -967,7 +1110,8 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       modelNumber: state.modelNumber.trim(),
       manufacturer: state.manufacturer.trim(),
       lifetimeWarranty: state.lifetimeWarranty,
-      warrantyExpires: state.warrantyExpires,
+      // An expiry hidden behind "lifetime warranty" must not be persisted.
+      warrantyExpires: state.lifetimeWarranty ? null : state.warrantyExpires,
       warrantyDetails: state.warrantyDetails.trim(),
       purchaseTime: state.purchaseTime,
       purchaseFrom: state.purchaseFrom.trim(),
@@ -976,8 +1120,12 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       fields: state.customFields,
       itemType: _normalizeItemType(state.itemType),
       condition: _normalizeCondition(state.condition),
-      lowStockThreshold: _parseInt(state.lowStockThresholdText) ?? 0,
-      barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
+      lowStockThreshold: consumable
+          ? _parseInt(state.lowStockThresholdText) ?? 0
+          : 0,
+      // PUT: omitted/null keeps the stored barcode, "" clears it — always
+      // send the field so clearing it in the form sticks.
+      barcode: state.barcode.trim(),
       soldTo: state.soldTo.trim(),
       soldPrice: _parseNum(state.soldPriceText),
       soldTime: state.soldDate,
@@ -996,9 +1144,12 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     }
 
     final failed = <ItemMediaUploadDraft>[];
+    final uploaded = <ItemMediaUploadDraft>[];
     final drafts = _resolvePrimaryDrafts(allDrafts);
 
-    for (final draft in drafts) {
+    for (var i = 0; i < drafts.length; i++) {
+      if (!mounted) return;
+      final draft = drafts[i];
       // Emit uploadingDraftIds for per-draft progress
       if (draft.draftId != null) {
         state = state.copyWith(
@@ -1011,6 +1162,8 @@ class ItemFormController extends StateNotifier<ItemFormState> {
           draft,
           cancelToken: _cancelToken,
         );
+        if (!mounted) return;
+        uploaded.add(allDrafts[i]);
         // Refresh saved attachments so the UI reflects the just-uploaded
         // file without needing to leave and re-enter the form.
         state = state.copyWith(savedAttachments: detail.attachments);
@@ -1027,13 +1180,28 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         printLog('[ItemFormController] _uploadQueuedMedia: $e');
         failed.add(draft);
       } finally {
-        if (draft.draftId != null) {
+        if (draft.draftId != null && mounted) {
           state = state.copyWith(
             uploadingDraftIds: Set<String>.from(state.uploadingDraftIds)
               ..remove(draft.draftId),
           );
         }
       }
+    }
+    if (!mounted) return;
+
+    // Drop what reached the server so a retry only re-sends the failures.
+    if (uploaded.isNotEmpty) {
+      bool wasUploaded(ItemMediaUploadDraft d) => uploaded.any(
+        (u) => u.draftId != null ? u.draftId == d.draftId : identical(u, d),
+      );
+      state = state.copyWith(
+        queuedMediaByCategory: {
+          for (final entry in state.queuedMediaByCategory.entries)
+            entry.key: entry.value.where((d) => !wasUploaded(d)).toList(),
+        },
+        queuedMedia: state.queuedMedia.where((d) => !wasUploaded(d)).toList(),
+      );
     }
 
     if (failed.isNotEmpty) {
@@ -1048,9 +1216,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   List<ItemMediaUploadDraft> _resolvePrimaryDrafts(
     List<ItemMediaUploadDraft> drafts,
   ) {
-    final hasPrimaryPhoto = drafts.any(
-      (draft) => draft.type == 'photo' && draft.primary,
-    );
+    // Never steal the cover from a photo the item already has.
+    final hasPrimaryPhoto =
+        drafts.any((draft) => draft.type == 'photo' && draft.primary) ||
+        state.savedAttachments.any((a) => a.isPhoto && a.primary);
     if (hasPrimaryPhoto) {
       return drafts;
     }
@@ -1069,26 +1238,79 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   }
 
   ItemFormValidationErrors _validate() {
-    final quantity = _parseInt(state.quantityText);
-    final value = _parseNum(state.valueText);
+    final errors = <ItemFormField, ItemFormValidationError>{};
 
-    return ItemFormValidationErrors(
-      name: state.name.trim().isEmpty
-          ? ItemFormValidationError.requiredName
-          : null,
-      locationId: state.locationId.trim().isEmpty
-          ? ItemFormValidationError.requiredLocation
-          : null,
-      quantity: quantity == null
-          ? ItemFormValidationError.requiredQuantity
-          : null,
-      value: value == null ? ItemFormValidationError.requiredValue : null,
-    );
+    if (state.name.trim().isEmpty) {
+      errors[ItemFormField.name] = ItemFormValidationError.requiredName;
+    }
+
+    if (state.quantityText.trim().isEmpty) {
+      errors[ItemFormField.quantity] = ItemFormValidationError.requiredQuantity;
+    } else if ((_parseInt(state.quantityText) ?? -1) < 0) {
+      errors[ItemFormField.quantity] =
+          ItemFormValidationError.invalidWholeNumber;
+    }
+
+    void checkAmount(ItemFormField field, String text) {
+      if (text.trim().isEmpty) return;
+      final value = _parseNum(text);
+      if (value == null || value < 0) {
+        errors[field] = ItemFormValidationError.invalidNumber;
+      }
+    }
+
+    checkAmount(ItemFormField.value, state.valueText);
+
+    if (_normalizeItemType(state.itemType) == 'consumable' &&
+        state.lowStockThresholdText.trim().isNotEmpty &&
+        (_parseInt(state.lowStockThresholdText) ?? -1) < 0) {
+      errors[ItemFormField.lowStockThreshold] =
+          ItemFormValidationError.invalidWholeNumber;
+    }
+
+    if (state.locationId.trim().isEmpty) {
+      errors[ItemFormField.location] = ItemFormValidationError.requiredLocation;
+    }
+
+    // Backend parses asset IDs as digits with optional dashes (000-123).
+    final assetId = _foldDigits(state.assetId.trim());
+    if (assetId.isNotEmpty &&
+        state.assetId != _loadedAssetId &&
+        !RegExp(r'^[0-9-]*[0-9][0-9-]*$').hasMatch(assetId)) {
+      errors[ItemFormField.assetId] = ItemFormValidationError.invalidAssetId;
+    }
+
+    final purchase = state.purchaseTime;
+    bool before(DateTime? date, DateTime? reference) =>
+        date != null &&
+        reference != null &&
+        DateTime(
+          date.year,
+          date.month,
+          date.day,
+        ).isBefore(DateTime(reference.year, reference.month, reference.day));
+
+    if (!state.lifetimeWarranty && before(state.warrantyExpires, purchase)) {
+      errors[ItemFormField.warrantyExpires] =
+          ItemFormValidationError.dateBeforePurchase;
+    }
+    checkAmount(ItemFormField.insuranceValue, state.insuranceValueText);
+    if (before(state.insuranceEndDate, state.insuranceStartDate)) {
+      errors[ItemFormField.insuranceEndDate] =
+          ItemFormValidationError.dateBeforeStart;
+    }
+    checkAmount(ItemFormField.soldPrice, state.soldPriceText);
+    if (before(state.soldDate, purchase)) {
+      errors[ItemFormField.soldDate] =
+          ItemFormValidationError.dateBeforePurchase;
+    }
+
+    return ItemFormValidationErrors(errors);
   }
 
-  int? _parseInt(String value) => int.tryParse(value.trim());
+  int? _parseInt(String value) => parseItemFormWholeNumber(value, _locale);
 
-  num? _parseNum(String value) => num.tryParse(value.trim());
+  num? _parseNum(String value) => parseItemFormNumber(value, _locale);
 
   String _normalizeItemType(String? value) {
     return value?.trim() == 'consumable' ? 'consumable' : 'durable';
@@ -1107,6 +1329,11 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     return _allowedConditions.contains(lower) ? lower : value.trim();
   }
 
+  /// The backend stores "no price" as 0, so show it as an empty field.
+  /// Prices are nullable (IT15): null = unknown (empty field), 0 is a real
+  /// zero and stays visible.
+  static String _amountText(num? value) => value?.toString() ?? '';
+
   ItemFormState _stateFromDetail(ItemDetail detail) {
     return state.copyWith(
       status: ItemFormStatus.ready,
@@ -1114,7 +1341,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       name: detail.name,
       locationId: detail.location?.id ?? '',
       quantityText: detail.quantity.toString(),
-      valueText: detail.purchasePrice?.toString() ?? '',
+      valueText: _amountText(detail.purchasePrice),
       tagIds: detail.tags.map((tag) => tag.id).toList(growable: false),
       condition: _normalizeCondition(detail.condition),
       description: detail.description ?? '',
@@ -1137,7 +1364,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       setInsuranceStartDate: true,
       insuranceEndDate: detail.insuranceEndDate,
       setInsuranceEndDate: true,
-      insuranceValueText: detail.insuranceValue?.toString() ?? '',
+      insuranceValueText: _amountText(detail.insuranceValue),
       insuranceNotes: detail.insuranceNotes ?? '',
       lifetimeWarranty: detail.lifetimeWarranty,
       warrantyExpires: detail.warrantyExpires,
@@ -1154,7 +1381,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       parentName: detail.parent?.name,
       assetId: detail.assetId,
       soldTo: detail.soldTo ?? '',
-      soldPriceText: detail.soldPrice?.toString() ?? '',
+      soldPriceText: _amountText(detail.soldPrice),
       soldDate: detail.soldTime,
       setSoldDate: true,
       soldNotes: detail.soldNotes ?? '',

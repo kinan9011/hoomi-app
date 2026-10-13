@@ -2,66 +2,117 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../auth/auth_controller.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
+
+/// Which users the admin list shows.
+enum AdminUserFilter { all, blocked, superusers }
+
+/// How the admin user list is ordered.
+enum AdminUserSort { name, email, newest }
 
 class UsersState {
   const UsersState({
     required this.users,
-    required this.searchQuery,
-    required this.currentPage,
-    required this.hasMore,
-    required this.isLoadingMore,
+    this.searchQuery = '',
+    this.filter = AdminUserFilter.all,
+    this.sort = AdminUserSort.name,
     this.actionUserId,
-    this.sectionError,
   });
 
   const UsersState.initial()
     : users = const AsyncLoading(),
       searchQuery = '',
-      currentPage = 1,
-      hasMore = true,
-      isLoadingMore = false,
-      actionUserId = null,
-      sectionError = null;
+      filter = AdminUserFilter.all,
+      sort = AdminUserSort.name,
+      actionUserId = null;
 
+  /// Every user the backend returned, folded one per user.
   final AsyncValue<List<AdminUser>> users;
   final String searchQuery;
-  final int currentPage;
-  final bool hasMore;
-  final bool isLoadingMore;
+  final AdminUserFilter filter;
+  final AdminUserSort sort;
+
+  /// The user a block/unblock/delete is running for; one at a time.
   final String? actionUserId;
-  final String? sectionError;
+
+  /// [users] after search, filter and sort. The backend has no query
+  /// parameters for any of these, so they run here.
+  List<AdminUser> get visibleUsers {
+    final all = users.valueOrNull ?? const <AdminUser>[];
+    final q = searchQuery.trim().toLowerCase();
+    final list = all.where((u) {
+      switch (filter) {
+        case AdminUserFilter.blocked:
+          if (!u.isBlocked) return false;
+        case AdminUserFilter.superusers:
+          if (!u.isSuperuser) return false;
+        case AdminUserFilter.all:
+          break;
+      }
+      if (q.isEmpty) return true;
+      return u.name.toLowerCase().contains(q) ||
+          u.email.toLowerCase().contains(q) ||
+          u.memberships.any(
+            (m) =>
+                m.groupName.toLowerCase().contains(q) ||
+                m.roleName.toLowerCase().contains(q),
+          );
+    }).toList();
+    int byName(AdminUser a, AdminUser b) =>
+        _displayName(a).toLowerCase().compareTo(_displayName(b).toLowerCase());
+    switch (sort) {
+      case AdminUserSort.name:
+        list.sort(byName);
+      case AdminUserSort.email:
+        list.sort(
+          (a, b) => a.email.toLowerCase().compareTo(b.email.toLowerCase()),
+        );
+      case AdminUserSort.newest:
+        list.sort((a, b) {
+          final aj = a.joinedAt;
+          final bj = b.joinedAt;
+          if (aj == null && bj == null) return byName(a, b);
+          if (aj == null) return 1;
+          if (bj == null) return -1;
+          return bj.compareTo(aj);
+        });
+    }
+    return list;
+  }
+
+  static String _displayName(AdminUser u) =>
+      u.name.trim().isEmpty ? u.email : u.name;
 
   UsersState copyWith({
     AsyncValue<List<AdminUser>>? users,
     String? searchQuery,
-    int? currentPage,
-    bool? hasMore,
-    bool? isLoadingMore,
+    AdminUserFilter? filter,
+    AdminUserSort? sort,
     String? actionUserId,
     bool clearActionUserId = false,
-    String? sectionError,
-    bool clearSectionError = false,
   }) {
     return UsersState(
       users: users ?? this.users,
       searchQuery: searchQuery ?? this.searchQuery,
-      currentPage: currentPage ?? this.currentPage,
-      hasMore: hasMore ?? this.hasMore,
-      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      filter: filter ?? this.filter,
+      sort: sort ?? this.sort,
       actionUserId: clearActionUserId
           ? null
           : (actionUserId ?? this.actionUserId),
-      sectionError: clearSectionError
-          ? null
-          : (sectionError ?? this.sectionError),
     );
   }
 }
 
+/// The signed-in admin's user id. The backend refuses to block or delete
+/// it, so the user list hides those actions for this row.
+final adminCurrentUserIdProvider = Provider.autoDispose<String?>(
+  (ref) => ref.watch(authControllerProvider.select((s) => s.user?.id)),
+);
+
 final usersControllerProvider =
-    StateNotifierProvider<UsersController, UsersState>((ref) {
+    StateNotifierProvider.autoDispose<UsersController, UsersState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return UsersController(
@@ -80,162 +131,95 @@ class UsersController extends StateNotifier<UsersState> {
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
-  static const _pageSize = 20;
 
+  /// Loads every user. A refresh keeps the current list on screen.
   Future<void> load() async {
-    state = state.copyWith(
-      users: const AsyncLoading(),
-      currentPage: 1,
-      hasMore: true,
-    );
+    if (!state.users.hasValue) {
+      state = state.copyWith(users: const AsyncLoading());
+    }
     try {
-      final result = await _repository.fetchUsers(
-        page: 1,
-        pageSize: _pageSize,
-        query: state.searchQuery,
-        cancelToken: _cancelToken,
-      );
-      state = state.copyWith(users: AsyncData(result.items), currentPage: 1);
+      final users = await _repository.fetchUsers(cancelToken: _cancelToken);
+      if (!mounted) return;
+      state = state.copyWith(users: AsyncData(users));
     } on DioException catch (e, st) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, st, '[UsersController] load failed');
-      state = state.copyWith(users: AsyncError(e, st));
+      if (mounted) state = state.copyWith(users: AsyncError(e, st));
     } catch (e, st) {
       printError(e, st, '[UsersController] load failed');
-      state = state.copyWith(users: AsyncError(e, st));
+      if (mounted) state = state.copyWith(users: AsyncError(e, st));
     }
   }
 
-  Future<void> loadMore() async {
-    if (state.isLoadingMore || !state.hasMore) return;
-    final existingItems = (state.users as AsyncData<List<AdminUser>>).value;
-    state = state.copyWith(isLoadingMore: true);
+  void setSearchQuery(String query) {
+    state = state.copyWith(searchQuery: query);
+  }
+
+  void setFilter(AdminUserFilter filter) {
+    state = state.copyWith(filter: filter);
+  }
+
+  void setSort(AdminUserSort sort) {
+    state = state.copyWith(sort: sort);
+  }
+
+  /// Returns true when the backend accepted the change.
+  Future<bool> blockUser(String userId) => _act(
+    userId,
+    'blockUser',
+    () => _repository.blockUser(userId, cancelToken: _cancelToken),
+    (users) => [
+      for (final u in users) u.id == userId ? u.copyWith(isBlocked: true) : u,
+    ],
+  );
+
+  /// Returns true when the backend accepted the change.
+  Future<bool> unblockUser(String userId) => _act(
+    userId,
+    'unblockUser',
+    () => _repository.unblockUser(userId, cancelToken: _cancelToken),
+    (users) => [
+      for (final u in users) u.id == userId ? u.copyWith(isBlocked: false) : u,
+    ],
+  );
+
+  /// Returns true when the backend accepted the change.
+  Future<bool> deleteUser(String userId) => _act(
+    userId,
+    'deleteUser',
+    () => _repository.deleteUser(userId, cancelToken: _cancelToken),
+    (users) => users.where((u) => u.id != userId).toList(),
+  );
+
+  /// Runs one user mutation, guarded against double submits, then applies
+  /// [update] locally so the list keeps its scroll position.
+  Future<bool> _act(
+    String userId,
+    String name,
+    Future<void> Function() request,
+    List<AdminUser> Function(List<AdminUser>) update,
+  ) async {
+    if (state.actionUserId != null) return false;
+    state = state.copyWith(actionUserId: userId);
     try {
-      final nextPage = state.currentPage + 1;
-      final result = await _repository.fetchUsers(
-        page: nextPage,
-        pageSize: _pageSize,
-        query: state.searchQuery,
-        cancelToken: _cancelToken,
-      );
-      state = state.copyWith(
-        users: AsyncData([...existingItems, ...result.items]),
-        currentPage: nextPage,
-        hasMore: result.items.length == _pageSize,
-        isLoadingMore: false,
-      );
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[UsersController] loadMore failed');
-      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
-    } catch (e) {
-      printError(e, null, '[UsersController] loadMore failed');
-      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
+      await request();
+    } on DioException catch (e, st) {
+      if (e.type != DioExceptionType.cancel) {
+        printError(e, st, '[UsersController] $name failed');
+      }
+      if (mounted) state = state.copyWith(clearActionUserId: true);
+      return false;
+    } catch (e, st) {
+      printError(e, st, '[UsersController] $name failed');
+      if (mounted) state = state.copyWith(clearActionUserId: true);
+      return false;
     }
-  }
-
-  Future<void> setSearchQuery(String query) async {
-    state = state.copyWith(searchQuery: query, currentPage: 1);
-    await load();
-  }
-
-  Future<void> blockUser(String userId) async {
-    if (state.actionUserId != null) return;
-    state = state.copyWith(actionUserId: userId, clearSectionError: true);
-    try {
-      await _repository.blockUser(userId, cancelToken: _cancelToken);
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[UsersController] blockUser failed');
-      state = state.copyWith(
-        clearActionUserId: true,
-        sectionError: e.toString(),
-      );
-      return;
-    } catch (e) {
-      printError(e, null, '[UsersController] blockUser failed');
-      state = state.copyWith(
-        clearActionUserId: true,
-        sectionError: e.toString(),
-      );
-      return;
-    }
-    state = state.copyWith(clearActionUserId: true);
-  }
-
-  Future<void> unblockUser(String userId) async {
-    if (state.actionUserId != null) return;
-    state = state.copyWith(actionUserId: userId, clearSectionError: true);
-    try {
-      await _repository.unblockUser(userId, cancelToken: _cancelToken);
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[UsersController] unblockUser failed');
-      state = state.copyWith(
-        clearActionUserId: true,
-        sectionError: e.toString(),
-      );
-      return;
-    } catch (e) {
-      printError(e, null, '[UsersController] unblockUser failed');
-      state = state.copyWith(
-        clearActionUserId: true,
-        sectionError: e.toString(),
-      );
-      return;
-    }
-    state = state.copyWith(clearActionUserId: true);
-  }
-
-  Future<void> deleteUser(String userId) async {
-    if (state.actionUserId != null) return;
-    state = state.copyWith(actionUserId: userId, clearSectionError: true);
-    try {
-      await _repository.deleteUser(userId, cancelToken: _cancelToken);
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[UsersController] deleteUser failed');
-      state = state.copyWith(
-        clearActionUserId: true,
-        sectionError: e.toString(),
-      );
-      return;
-    } catch (e) {
-      printError(e, null, '[UsersController] deleteUser failed');
-      state = state.copyWith(
-        clearActionUserId: true,
-        sectionError: e.toString(),
-      );
-      return;
-    }
-    state = state.copyWith(clearActionUserId: true);
-  }
-
-  Future<void> assignRole(String userId, String role) async {
-    if (state.actionUserId != null) return;
-    state = state.copyWith(actionUserId: userId, clearSectionError: true);
-    try {
-      await _repository.assignRole(userId, role, cancelToken: _cancelToken);
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[UsersController] assignRole failed');
-      state = state.copyWith(
-        clearActionUserId: true,
-        sectionError: e.toString(),
-      );
-      return;
-    } catch (e) {
-      printError(e, null, '[UsersController] assignRole failed');
-      state = state.copyWith(
-        clearActionUserId: true,
-        sectionError: e.toString(),
-      );
-      return;
-    }
-    state = state.copyWith(clearActionUserId: true);
+    if (!mounted) return true;
+    final current = state.users.valueOrNull;
+    state = state.copyWith(
+      users: current == null ? null : AsyncData(update(current)),
+      clearActionUserId: true,
+    );
+    return true;
   }
 }

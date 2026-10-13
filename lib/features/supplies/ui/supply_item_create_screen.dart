@@ -1,16 +1,19 @@
 // Stock quantity, expiry, and price are derived from server-side batches.
-// This form intentionally updates item metadata only. Stock is added from the
-// detail screen through the existing restock and batch contracts.
+// Create can open with a first batch (`firstBatch`); edits change item
+// metadata only. Stock changes happen on the detail screen.
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_unit_dropdown.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/widgets/error_view.dart';
 import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
+import 'package:hoomi_app/core/widgets/loading_view.dart';
 import 'package:hoomi_app/core/widgets/one_ui.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../../food/ui/widgets/food_location_picker.dart';
@@ -23,11 +26,74 @@ import '../models/supplies_models.dart';
 import 'widgets/supplies_category_picker_sheet.dart';
 import 'widgets/supply_icon_picker.dart';
 
-class SupplyItemCreateScreen extends ConsumerStatefulWidget {
+/// Create (no id) or edit (id) a supply. The edit route passes the item as
+/// `extra`, which is gone after a reload or deep link, so the item is then
+/// loaded by [itemId] instead of opening an empty create form.
+class SupplyItemCreateScreen extends ConsumerWidget {
   const SupplyItemCreateScreen({
     super.key,
+    this.itemId,
     this.initial,
     this.showAppBar = true,
+  });
+
+  final String? itemId;
+  final SupplyItemOut? initial;
+  final bool showAppBar;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final id = itemId;
+    if (initial != null || id == null) {
+      return _SupplyItemForm(initial: initial, showAppBar: showAppBar);
+    }
+
+    final provider = suppliesDetailControllerProvider(id);
+    final state = ref.watch(provider);
+    final detail = state.detail;
+    if (detail != null) {
+      return _SupplyItemForm(
+        key: ValueKey<String>(id),
+        initial: detail,
+        showAppBar: showAppBar,
+      );
+    }
+
+    final l10n = AppLocalizations.of(context)!;
+    final failed =
+        state.status == SuppliesDetailStatus.failure ||
+        state.status == SuppliesDetailStatus.notFound;
+    return Scaffold(
+      appBar: showAppBar
+          ? AppBar(
+              leading: const BackButton(),
+              title: Text(l10n.pantrySuppliesEditItemTitle),
+            )
+          : null,
+      body: SafeArea(
+        top: !showAppBar,
+        child: failed
+            ? ErrorView(
+                message: state.status == SuppliesDetailStatus.notFound
+                    ? l10n.pantrySuppliesDetailNotFound
+                    : l10n.pantrySuppliesDetailError,
+                retryLabel: l10n.retry,
+                onRetry: ref.read(provider.notifier).retry,
+              )
+            : LoadingView(
+                message: l10n.pantrySuppliesDetailLoading,
+                semanticsLabel: l10n.pantrySuppliesDetailLoading,
+              ),
+      ),
+    );
+  }
+}
+
+class _SupplyItemForm extends ConsumerStatefulWidget {
+  const _SupplyItemForm({
+    super.key,
+    required this.initial,
+    required this.showAppBar,
   });
 
   final SupplyItemOut? initial;
@@ -36,12 +102,10 @@ class SupplyItemCreateScreen extends ConsumerStatefulWidget {
   bool get isEditMode => initial != null;
 
   @override
-  ConsumerState<SupplyItemCreateScreen> createState() =>
-      _SupplyItemCreateScreenState();
+  ConsumerState<_SupplyItemForm> createState() => _SupplyItemFormState();
 }
 
-class _SupplyItemCreateScreenState
-    extends ConsumerState<SupplyItemCreateScreen> {
+class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
   static const double _contentMaxWidth = 1120;
   static const double _wideLayoutBreakpoint = 900;
 
@@ -52,6 +116,8 @@ class _SupplyItemCreateScreenState
   late final TextEditingController _descriptionController;
   late final TextEditingController _notesController;
   late final TextEditingController _lowStockController;
+  final TextEditingController _initialQuantityController =
+      TextEditingController();
 
   PantryUnit _selectedUnit = PantryUnit.piece;
   String? _selectedCategoryId;
@@ -71,7 +137,9 @@ class _SupplyItemCreateScreenState
       text: (initial?.lowStockThreshold ?? 0).toString(),
     );
     _selectedUnit = initial?.unit ?? PantryUnit.piece;
-    _selectedCategoryId = initial?.categoryId;
+    // The API returns the category object only (no `categoryId`); reading
+    // the missing field made every edit clear the category.
+    _selectedCategoryId = initial?.category?.id ?? initial?.categoryId;
     _selectedLocationId = initial?.location?.id;
     _icon = initial?.icon ?? '';
   }
@@ -83,6 +151,7 @@ class _SupplyItemCreateScreenState
     _descriptionController.dispose();
     _notesController.dispose();
     _lowStockController.dispose();
+    _initialQuantityController.dispose();
     super.dispose();
   }
 
@@ -380,6 +449,23 @@ class _SupplyItemCreateScreenState
   }
 
   Widget _buildStockInformation(BuildContext context, AppLocalizations l10n) {
+    if (!widget.isEditMode) {
+      return HoomiOneUiFormSection(
+        title: l10n.pantrySuppliesCreateStockSectionTitle,
+        description: l10n.pantrySuppliesInitialQuantityHelper,
+        child: TextFormField(
+          controller: _initialQuantityController,
+          keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
+          // Supplies quantities are integers on the backend.
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          decoration: InputDecoration(
+            labelText: l10n.pantrySuppliesInitialQuantityLabel,
+          ),
+        ),
+      );
+    }
+
     final colorScheme = Theme.of(context).colorScheme;
     return HoomiOneUiInteractionBlock(
       child: Row(
@@ -388,23 +474,11 @@ class _SupplyItemCreateScreenState
           Icon(Icons.info_outline, color: colorScheme.onSurfaceVariant),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.pantrySuppliesCreateStockSectionTitle,
-                  style: HoomiOneUi.subheader(
-                    context,
-                  )?.copyWith(color: colorScheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  l10n.pantrySuppliesCreateStockHint,
-                  style: HoomiOneUi.subList(
-                    context,
-                  )?.copyWith(color: colorScheme.onSurfaceVariant),
-                ),
-              ],
+            child: Text(
+              l10n.pantrySuppliesEditStockHint,
+              style: HoomiOneUi.subList(
+                context,
+              )?.copyWith(color: colorScheme.onSurfaceVariant),
             ),
           ),
         ],
@@ -445,6 +519,8 @@ class _SupplyItemCreateScreenState
     final messenger = ScaffoldMessenger.of(context);
     final controller = ref.read(suppliesControllerProvider.notifier);
     final threshold = int.parse(_lowStockController.text.trim());
+    final openingStock =
+        int.tryParse(_initialQuantityController.text.trim()) ?? 0;
 
     final bool success;
     try {
@@ -458,6 +534,7 @@ class _SupplyItemCreateScreenState
             locationId: _selectedLocationId,
             unit: _selectedUnit,
             lowStockThreshold: threshold,
+            barcode: widget.initial!.barcode,
             notes: _notesController.text.trim(),
             icon: _icon,
           ),
@@ -473,6 +550,15 @@ class _SupplyItemCreateScreenState
             lowStockThreshold: threshold,
             notes: _notesController.text.trim(),
             icon: _icon,
+            firstBatch: openingStock > 0
+                ? SupplyItemBatchCreate(
+                    quantity: openingStock,
+                    batchNumber: '',
+                    lotNumber: '',
+                    manufacturer: '',
+                    notes: '',
+                  )
+                : null,
           ),
         );
       }
@@ -491,22 +577,25 @@ class _SupplyItemCreateScreenState
 
     if (!mounted) return;
     if (!success) {
+      final error = ref.read(suppliesControllerProvider).createError;
       messenger
         ..clearSnackBars()
         ..showSnackBar(
           SnackBar(
-            content: Text(l10n.pantrySuppliesCreateError),
+            // 409: the name is unique per household.
+            content: Text(
+              error is ConflictException
+                  ? l10n.pantrySuppliesNameTaken
+                  : l10n.pantrySuppliesCreateError,
+            ),
             behavior: SnackBarBehavior.floating,
           ),
         );
       return;
     }
 
-    if (widget.isEditMode) {
-      ref.invalidate(suppliesDetailControllerProvider(widget.initial!.id));
-    } else {
-      await controller.refresh();
-    }
+    // The controller reported the write; list and detail reload themselves.
+    if (!widget.isEditMode) await controller.refresh();
     controller.clearCreateFeedback();
     if (!mounted) return;
 

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../../core/api/app_exception.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/empty_state_view.dart';
 import '../../../../../core/widgets/loading_view.dart';
@@ -43,6 +44,9 @@ class WardrobeSavedViewsSheet extends ConsumerWidget {
                     ),
                   ),
                   IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
@@ -67,15 +71,29 @@ class WardrobeSavedViewsSheet extends ConsumerWidget {
                     : ReorderableListView.builder(
                         scrollController: scrollController,
                         itemCount: state.savedViews.length,
+                        // Members cannot reorder — no drag handles for them.
+                        buildDefaultDragHandles: canManage,
                         onReorder: canManage
-                            ? (oldIndex, newIndex) {
+                            ? (oldIndex, newIndex) async {
                                 final ids = [
                                   for (final v in state.savedViews) v.id,
                                 ];
                                 if (newIndex > oldIndex) newIndex -= 1;
                                 final id = ids.removeAt(oldIndex);
                                 ids.insert(newIndex, id);
-                                controller.reorderSavedViews(ids);
+                                final messenger = ScaffoldMessenger.of(context);
+                                final ok = await controller.reorderSavedViews(
+                                  ids,
+                                );
+                                if (!ok) {
+                                  messenger.showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        l10n.wardrobeSavedViewUpdateError,
+                                      ),
+                                    ),
+                                  );
+                                }
                               }
                             : (_, _) {},
                         itemBuilder: (context, index) {
@@ -184,10 +202,27 @@ class _SavedViewTile extends ConsumerWidget {
               icon: Icon(
                 view.pinned ? Icons.push_pin : Icons.push_pin_outlined,
               ),
-              onPressed: () => controller.pinSavedView(view.id, !view.pinned),
+              onPressed: () async {
+                final messenger = ScaffoldMessenger.of(context);
+                final ok = await controller.pinSavedView(view.id, !view.pinned);
+                if (!ok) {
+                  final limit =
+                      ref.read(wardrobeItemsControllerProvider).savedViewError
+                          is ConflictException;
+                  messenger.showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        limit
+                            ? l10n.wardrobeSavedViewPinLimitError
+                            : l10n.wardrobeSavedViewPinError,
+                      ),
+                    ),
+                  );
+                }
+              },
             )
           : Icon(view.pinned ? Icons.push_pin : Icons.push_pin_outlined),
-      title: Text(view.name),
+      title: Text(view.name, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: view.isBuiltin
           ? Text(l10n.wardrobeSavedViewBuiltinBadge)
           : null,
@@ -232,8 +267,14 @@ class _SavedViewTile extends ConsumerWidget {
           title: l10n.wardrobeSavedViewRenameTitle,
           initial: view.name,
         );
-        if (name == null || name.trim().isEmpty) return;
-        await controller.updateSavedView(view.id, name: name.trim());
+        if (name == null || name.trim().isEmpty || !context.mounted) return;
+        final messenger = ScaffoldMessenger.of(context);
+        final ok = await controller.updateSavedView(view.id, name: name.trim());
+        if (!ok) {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.wardrobeSavedViewUpdateError)),
+          );
+        }
       case _SavedViewAction.delete:
         final confirmed = await showDialog<bool>(
           context: context,
@@ -248,10 +289,12 @@ class _SavedViewTile extends ConsumerWidget {
                 ),
               ),
               FilledButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                child: Text(
-                  MaterialLocalizations.of(context).deleteButtonTooltip,
+                style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                  foregroundColor: Theme.of(context).colorScheme.onError,
                 ),
+                onPressed: () => Navigator.of(context).pop(true),
+                child: Text(l10n.delete),
               ),
             ],
           ),

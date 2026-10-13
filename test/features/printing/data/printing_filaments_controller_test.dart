@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/printing/data/printing_filaments_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 
 class _FakeRepo implements PrintingRepository {
@@ -13,6 +14,7 @@ class _FakeRepo implements PrintingRepository {
   int createCalls = 0;
   int updateCalls = 0;
   int deleteCalls = 0;
+  FilamentUpdate? lastUpdate;
 
   @override
   Future<List<FilamentOut>> fetchFilaments({CancelToken? cancelToken}) async {
@@ -42,13 +44,17 @@ class _FakeRepo implements PrintingRepository {
     CancelToken? cancelToken,
   }) async {
     updateCalls += 1;
+    lastUpdate = request;
     return updateResult ??
         FilamentOut(id: id, name: 'updated', material: 'PLA');
   }
 
+  Object? deleteError;
+
   @override
   Future<void> deleteFilament(String id, {CancelToken? cancelToken}) async {
     deleteCalls += 1;
+    if (deleteError != null) throw deleteError!;
   }
 
   @override
@@ -140,5 +146,44 @@ void main() {
       controller.state.mutationStatus,
       PrintingFilamentMutationStatus.success,
     );
+  });
+
+  test('deleteFilament rethrows after recording the failure', () async {
+    final repo = _FakeRepo()
+      ..result = [_filament('mat-1', 'Polymaker')]
+      ..deleteError = const FilamentHasSpoolsException(message: 'linked');
+    final controller = _controller(repo);
+    await controller.load();
+
+    await expectLater(
+      controller.deleteFilament('mat-1'),
+      throwsA(isA<FilamentHasSpoolsException>()),
+    );
+    expect(
+      controller.state.mutationStatus,
+      PrintingFilamentMutationStatus.failure,
+    );
+  });
+
+  test('updateFilament no longer echoes stored extraFields (PRT6)', () async {
+    // The PUT leaves omitted keys alone; the repository drops the empty map.
+    final repo = _FakeRepo()
+      ..result = [
+        const FilamentOut(
+          id: 'mat-1',
+          name: 'PLA',
+          material: 'PLA',
+          extraFields: {'vendorSku': 'X1'},
+        ),
+      ];
+    final controller = _controller(repo);
+    await controller.load();
+
+    await controller.updateFilament(
+      'mat-1',
+      const FilamentUpdate(name: 'PLA+', material: 'PLA'),
+    );
+
+    expect(repo.lastUpdate!.extraFields, isEmpty);
   });
 }

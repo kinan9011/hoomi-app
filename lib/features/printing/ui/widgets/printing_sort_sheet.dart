@@ -30,7 +30,7 @@ class PrintingSortSheet extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    l10n.foodSortBy, // Reusing localized string for "Sort by"
+                    l10n.sort,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -38,6 +38,7 @@ class PrintingSortSheet extends StatelessWidget {
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
@@ -87,12 +88,11 @@ class PrintingSortSheet extends StatelessWidget {
   String _labelFor(PrintingSortKey key, AppLocalizations l10n) {
     switch (key) {
       case PrintingSortKey.name:
-        return l10n.printingFilamentName; // "Filament Name"
+        return l10n.printingFilamentName;
       case PrintingSortKey.weight:
-        return l10n.printingInventoryStatWeight; // "Weight"
+        return l10n.printingInventoryStatWeight;
       case PrintingSortKey.material:
-        return l10n
-            .printingSpoolUnknownFilament; // We'll just reuse a string or use "Material" if available. Wait, I should just hardcode fallback if no exact string, or use a known one. I'll use `printingSpoolFormFilamentTitle`.
+        return l10n.printingFilamentMaterial;
     }
   }
 }

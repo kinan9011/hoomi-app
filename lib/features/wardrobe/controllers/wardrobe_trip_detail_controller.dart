@@ -2,17 +2,50 @@
 //
 // Manages single trip packing list, pack states, advisory warnings, and
 // item seeding from Looks.
+//
+// Packing findings: `GET /trips/{id}` returns the whole ledger plus
+// `current_findings` (the latest run, clean runs included, minus dismissed
+// findings; WR36). Only the current findings are kept and shown.
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
 import '../data/wardrobe_trips_repository.dart';
 import '../models/wardrobe_secondary_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_trips_controller.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeTripDetailStatus { initial, loading, loaded, notFound, failure }
+
+/// Pack-state counters derived from the rows, the same numbers the backend
+/// keeps in `packed_count`/`missing_count`/`returned_count`.
+WardrobeTrip tripWithCounters(
+  WardrobeTrip trip,
+  List<WardrobePackListItem> items,
+) {
+  var packed = 0;
+  var missing = 0;
+  var returned = 0;
+  for (final item in items) {
+    switch (item.state) {
+      case WardrobePackState.packed:
+        packed++;
+      case WardrobePackState.missing:
+        missing++;
+      case WardrobePackState.returned:
+        returned++;
+    }
+  }
+  return trip.copyWith(
+    packedCount: packed,
+    missingCount: missing,
+    returnedCount: returned,
+  );
+}
 
 class WardrobeTripDetailState {
   const WardrobeTripDetailState({
@@ -28,8 +61,7 @@ class WardrobeTripDetailState {
     required this.pendingRemoveItemIds,
     required this.evaluateWarningsStatus,
     this.evaluateWarningsError,
-    required this.dismissFindingStatus,
-    this.dismissFindingError,
+    required this.pendingDismissFindingIds,
     required this.updateTripStatus,
     this.updateTripError,
     required this.addFromLookStatus,
@@ -49,8 +81,7 @@ class WardrobeTripDetailState {
       pendingRemoveItemIds = const <String>{},
       evaluateWarningsStatus = WardrobeMutationStatus.idle,
       evaluateWarningsError = null,
-      dismissFindingStatus = WardrobeMutationStatus.idle,
-      dismissFindingError = null,
+      pendingDismissFindingIds = const <String>{},
       updateTripStatus = WardrobeMutationStatus.idle,
       updateTripError = null,
       addFromLookStatus = WardrobeMutationStatus.idle,
@@ -59,6 +90,9 @@ class WardrobeTripDetailState {
   final WardrobeTripDetailStatus status;
   final WardrobeTrip? trip;
   final List<WardrobePackListItem> items;
+
+  /// The trip's current findings (`current_findings`), minus findings
+  /// dismissed since the last load.
   final List<WardrobePackingFinding> findings;
   final bool isRefreshing;
   final Object? error;
@@ -68,12 +102,23 @@ class WardrobeTripDetailState {
   final Set<String> pendingRemoveItemIds;
   final WardrobeMutationStatus evaluateWarningsStatus;
   final Object? evaluateWarningsError;
-  final WardrobeMutationStatus dismissFindingStatus;
-  final Object? dismissFindingError;
+  final Set<String> pendingDismissFindingIds;
   final WardrobeMutationStatus updateTripStatus;
   final Object? updateTripError;
   final WardrobeMutationStatus addFromLookStatus;
   final Object? addFromLookError;
+
+  /// Findings to show: the latest run, minus dismissed ones.
+  List<WardrobePackingFinding> get activeFindings => findings;
+
+  /// Items packed, missing or returned (everything but `planned`).
+  int get packedOrDoneCount => items
+      .where(
+        (i) =>
+            i.state == WardrobePackState.packed ||
+            i.state == WardrobePackState.returned,
+      )
+      .length;
 
   WardrobeTripDetailState copyWith({
     WardrobeTripDetailStatus? status,
@@ -92,9 +137,7 @@ class WardrobeTripDetailState {
     WardrobeMutationStatus? evaluateWarningsStatus,
     Object? evaluateWarningsError,
     bool clearEvaluateWarningsError = false,
-    WardrobeMutationStatus? dismissFindingStatus,
-    Object? dismissFindingError,
-    bool clearDismissFindingError = false,
+    Set<String>? pendingDismissFindingIds,
     WardrobeMutationStatus? updateTripStatus,
     Object? updateTripError,
     bool clearUpdateTripError = false,
@@ -120,10 +163,8 @@ class WardrobeTripDetailState {
       evaluateWarningsError: clearEvaluateWarningsError
           ? null
           : (evaluateWarningsError ?? this.evaluateWarningsError),
-      dismissFindingStatus: dismissFindingStatus ?? this.dismissFindingStatus,
-      dismissFindingError: clearDismissFindingError
-          ? null
-          : (dismissFindingError ?? this.dismissFindingError),
+      pendingDismissFindingIds:
+          pendingDismissFindingIds ?? this.pendingDismissFindingIds,
       updateTripStatus: updateTripStatus ?? this.updateTripStatus,
       updateTripError: clearUpdateTripError
           ? null
@@ -143,11 +184,26 @@ final wardrobeTripDetailControllerProvider = StateNotifierProvider.autoDispose
     ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeTripDetailController(
+      final controller = WardrobeTripDetailController(
         tripId: tripId,
         repository: ref.watch(wardrobeTripsRepositoryProvider),
         cancelToken: cancelToken,
+        onTripChanged: (trip) {
+          // Keep the trips list (counters, destination, dates) in step
+          // without refetching it; only when it is already alive.
+          if (ref.exists(wardrobeTripsControllerProvider)) {
+            ref.read(wardrobeTripsControllerProvider.notifier).upsertTrip(trip);
+          }
+        },
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) =>
+            e is WsEventWardrobeTripMutation &&
+            wardrobeEventIsFor(e.id, tripId),
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeTripDetailController
@@ -156,13 +212,16 @@ class WardrobeTripDetailController
     required this.tripId,
     required WardrobeTripsRepository repository,
     required CancelToken cancelToken,
+    void Function(WardrobeTrip trip)? onTripChanged,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onTripChanged = onTripChanged,
        super(const WardrobeTripDetailState.initial());
 
   final String tripId;
   final WardrobeTripsRepository _repository;
   final CancelToken _cancelToken;
+  final void Function(WardrobeTrip trip)? _onTripChanged;
 
   Future<void> load() => _fetch(showLoading: true);
 
@@ -195,8 +254,8 @@ class WardrobeTripDetailController
       state = state.copyWith(
         status: WardrobeTripDetailStatus.loaded,
         trip: response.trip,
-        items: response.items,
-        findings: response.findings,
+        items: _sorted(response.items),
+        findings: response.currentFindings,
         clearError: true,
       );
     } on NotFoundException catch (e) {
@@ -209,39 +268,76 @@ class WardrobeTripDetailController
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[WardrobeTripDetailController] load failed');
-      state = state.copyWith(
-        status: WardrobeTripDetailStatus.failure,
-        error: e,
-      );
+      _failLoad(e, showLoading: showLoading);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[WardrobeTripDetailController] load failed');
-      state = state.copyWith(
-        status: WardrobeTripDetailStatus.failure,
-        error: error,
-      );
+      _failLoad(error, showLoading: showLoading);
     }
   }
 
+  /// A failed pull-to-refresh keeps the loaded trip on screen.
+  void _failLoad(Object error, {required bool showLoading}) {
+    final keep = !showLoading && state.trip != null;
+    state = state.copyWith(
+      status: keep ? state.status : WardrobeTripDetailStatus.failure,
+      error: error,
+    );
+  }
+
+  static List<WardrobePackListItem> _sorted(List<WardrobePackListItem> items) {
+    final indexed = items.indexed.toList()
+      ..sort((a, b) {
+        final byPosition = a.$2.position.compareTo(b.$2.position);
+        return byPosition != 0 ? byPosition : a.$1.compareTo(b.$1);
+      });
+    return [for (final entry in indexed) entry.$2];
+  }
+
+  /// Applies new pack rows, refreshes the trip counters from them and tells
+  /// the trips list.
+  void _setItems(List<WardrobePackListItem> items) {
+    final trip = state.trip;
+    final updatedTrip = trip == null ? null : tripWithCounters(trip, items);
+    state = state.copyWith(items: items, trip: updatedTrip);
+    if (updatedTrip != null) _onTripChanged?.call(updatedTrip);
+  }
+
+  int get _nextPosition => state.items.isEmpty
+      ? 0
+      : state.items.map((i) => i.position).reduce((a, b) => a > b ? a : b) + 1;
+
   Future<bool> addPackItem(WardrobeAddPackItemRequest request) async {
+    final added = await addPackItems([request.itemId].whereType<String>());
+    return added > 0;
+  }
+
+  /// Adds every item in [itemIds] to the pack list (in order, at the end).
+  /// Returns how many were added; stops at the first failure and keeps the
+  /// rows that were already added.
+  Future<int> addPackItems(Iterable<String> itemIds) async {
+    final ids = itemIds.toList(growable: false);
+    if (ids.isEmpty) return 0;
     state = state.copyWith(
       addItemStatus: WardrobeMutationStatus.submitting,
       clearAddItemError: true,
     );
+    var added = 0;
     try {
-      final item = await _repository.addPackItem(
-        tripId,
-        request,
-        cancelToken: _cancelToken,
-      );
-      if (!mounted) return true;
-      state = state.copyWith(
-        addItemStatus: WardrobeMutationStatus.success,
-        items: [...state.items, item],
-      );
-      return true;
+      for (final itemId in ids) {
+        final item = await _repository.addPackItem(
+          tripId,
+          WardrobeAddPackItemRequest(itemId: itemId, position: _nextPosition),
+          cancelToken: _cancelToken,
+        );
+        if (!mounted) return added + 1;
+        added++;
+        _setItems([...state.items, item]);
+      }
+      state = state.copyWith(addItemStatus: WardrobeMutationStatus.success);
+      return added;
     } catch (error) {
-      if (!mounted) return false;
+      if (!mounted) return added;
       printError(
         error,
         null,
@@ -251,7 +347,7 @@ class WardrobeTripDetailController
         addItemStatus: WardrobeMutationStatus.failure,
         addItemError: error,
       );
-      return false;
+      return added;
     }
   }
 
@@ -276,10 +372,12 @@ class WardrobeTripDetailController
       );
       if (!mounted) return true;
       state = state.copyWith(
-        items: state.items
+        pendingItemStateIds: {...state.pendingItemStateIds}..remove(packItemId),
+      );
+      _setItems(
+        state.items
             .map((item) => item.id == packItemId ? updated : item)
             .toList(growable: false),
-        pendingItemStateIds: {...state.pendingItemStateIds}..remove(packItemId),
       );
       return true;
     } catch (error) {
@@ -309,11 +407,13 @@ class WardrobeTripDetailController
       );
       if (!mounted) return true;
       state = state.copyWith(
-        items: state.items
-            .where((item) => item.id != packItemId)
-            .toList(growable: false),
         pendingRemoveItemIds: {...state.pendingRemoveItemIds}
           ..remove(packItemId),
+      );
+      _setItems(
+        state.items
+            .where((item) => item.id != packItemId)
+            .toList(growable: false),
       );
       return true;
     } catch (error) {
@@ -331,7 +431,9 @@ class WardrobeTripDetailController
     }
   }
 
-  Future<bool> addItemsFromLook(String lookId) async {
+  /// Seeds the pack list from a Look. Returns the number of rows added, or
+  /// null on failure.
+  Future<int?> addItemsFromLook(String lookId) async {
     state = state.copyWith(
       addFromLookStatus: WardrobeMutationStatus.submitting,
       clearAddFromLookError: true,
@@ -342,14 +444,12 @@ class WardrobeTripDetailController
         WardrobeAddFromLookRequest(lookId: lookId),
         cancelToken: _cancelToken,
       );
-      if (!mounted) return true;
-      state = state.copyWith(
-        addFromLookStatus: WardrobeMutationStatus.success,
-        items: [...state.items, ...newItems],
-      );
-      return true;
+      if (!mounted) return newItems.length;
+      state = state.copyWith(addFromLookStatus: WardrobeMutationStatus.success);
+      _setItems([...state.items, ...newItems]);
+      return newItems.length;
     } catch (error) {
-      if (!mounted) return false;
+      if (!mounted) return null;
       printError(
         error,
         null,
@@ -359,25 +459,33 @@ class WardrobeTripDetailController
         addFromLookStatus: WardrobeMutationStatus.failure,
         addFromLookError: error,
       );
-      return false;
+      return null;
     }
   }
 
-  Future<bool> evaluateWarnings() async {
+  /// Runs "Check packing". Returns the number of findings the run reported,
+  /// or null on failure.
+  Future<int?> evaluateWarnings() async {
+    if (state.evaluateWarningsStatus == WardrobeMutationStatus.submitting) {
+      return null;
+    }
     state = state.copyWith(
       evaluateWarningsStatus: WardrobeMutationStatus.submitting,
       clearEvaluateWarningsError: true,
     );
     try {
-      await _repository.evaluateWarnings(tripId, cancelToken: _cancelToken);
-      if (!mounted) return true;
+      final result = await _repository.evaluateWarnings(
+        tripId,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return result.findings.length;
       state = state.copyWith(
         evaluateWarningsStatus: WardrobeMutationStatus.success,
       );
       await _fetch(showLoading: false);
-      return true;
+      return result.findings.length;
     } catch (error) {
-      if (!mounted) return false;
+      if (!mounted) return null;
       printError(
         error,
         null,
@@ -387,14 +495,14 @@ class WardrobeTripDetailController
         evaluateWarningsStatus: WardrobeMutationStatus.failure,
         evaluateWarningsError: error,
       );
-      return false;
+      return null;
     }
   }
 
   Future<bool> dismissFinding(String findingId) async {
+    if (state.pendingDismissFindingIds.contains(findingId)) return false;
     state = state.copyWith(
-      dismissFindingStatus: WardrobeMutationStatus.submitting,
-      clearDismissFindingError: true,
+      pendingDismissFindingIds: {...state.pendingDismissFindingIds, findingId},
     );
     try {
       await _repository.dismissFinding(
@@ -404,9 +512,10 @@ class WardrobeTripDetailController
       );
       if (!mounted) return true;
       state = state.copyWith(
-        dismissFindingStatus: WardrobeMutationStatus.success,
+        pendingDismissFindingIds: {...state.pendingDismissFindingIds}
+          ..remove(findingId),
         findings: state.findings
-            .map((f) => f.id == findingId ? f.copyWith(dismissed: true) : f)
+            .where((f) => f.id != findingId)
             .toList(growable: false),
       );
       return true;
@@ -418,14 +527,16 @@ class WardrobeTripDetailController
         '[WardrobeTripDetailController] dismissFinding failed',
       );
       state = state.copyWith(
-        dismissFindingStatus: WardrobeMutationStatus.failure,
-        dismissFindingError: error,
+        pendingDismissFindingIds: {...state.pendingDismissFindingIds}
+          ..remove(findingId),
       );
       return false;
     }
   }
 
-  Future<bool> updateTrip(WardrobeTripUpdateRequest request) async {
+  /// Saves the trip. `PUT /trips/{id}` replaces every field (empty strings
+  /// clear them), so the whole trip is always sent.
+  Future<bool> updateTrip(WardrobeTripWriteRequest request) async {
     state = state.copyWith(
       updateTripStatus: WardrobeMutationStatus.submitting,
       clearUpdateTripError: true,
@@ -437,10 +548,12 @@ class WardrobeTripDetailController
         cancelToken: _cancelToken,
       );
       if (!mounted) return true;
+      final withCounters = tripWithCounters(updated, state.items);
       state = state.copyWith(
         updateTripStatus: WardrobeMutationStatus.success,
-        trip: updated,
+        trip: withCounters,
       );
+      _onTripChanged?.call(withCounters);
       return true;
     } catch (error) {
       if (!mounted) return false;

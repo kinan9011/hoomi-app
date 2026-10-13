@@ -35,21 +35,26 @@ class PrintingLowStockRow extends StatelessWidget {
           Icon(Icons.warning_amber_outlined, color: colors.warning, size: 18),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
+            // Ink text on the tinted background: warning-on-warning text
+            // failed contrast; the icon carries the warning color.
             child: Text(
               filamentName,
-              style: TextStyle(
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w600,
-                color: colors.warning,
+                color: colors.ink,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          const SizedBox(width: HoomiSpacing.sm),
           Text(
             l10n.printingLowStockAmount(
               spool.weightRemaining.toStringAsFixed(0),
             ),
-            style: TextStyle(fontSize: 13, color: colors.warning),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
           ),
         ],
       ),

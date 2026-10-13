@@ -11,6 +11,7 @@
 // care.md), so this form deliberately does not offer a clear action.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../core/theme/hoomi_colors.dart';
@@ -18,6 +19,7 @@ import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../models/wardrobe_lifecycle_models.dart';
 import '../wardrobe_item_format.dart';
+import 'wardrobe_section_card.dart';
 
 const List<String> kWardrobeWashTemps = [
   'wash_cold',
@@ -131,27 +133,18 @@ class WardrobeCareSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // ─── Care instructions ────────────────────────────────────────────
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Text(
-                l10n.wardrobeCareInstructionsHeading,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            if (canManage)
-              TextButton(
-                onPressed: () => _openEditCare(context),
-                child: Text(
-                  hasCareRow
-                      ? l10n.wardrobeCareEditAction
-                      : l10n.wardrobeCareSetUpAction,
-                ),
-              ),
-          ],
+        _SubsectionHeader(
+          title: l10n.wardrobeCareInstructionsHeading,
+          action: canManage
+              ? TextButton(
+                  onPressed: () => _openEditCare(context),
+                  child: Text(
+                    hasCareRow
+                        ? l10n.wardrobeCareEditAction
+                        : l10n.wardrobeCareSetUpAction,
+                  ),
+                )
+              : null,
         ),
         if (!hasCareRow)
           Text(
@@ -164,22 +157,14 @@ class WardrobeCareSection extends StatelessWidget {
         const Divider(),
         const SizedBox(height: HoomiSpacing.sm),
         // ─── Wash history ──────────────────────────────────────────────────
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.wardrobeWashHistoryHeading,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            if (canManage)
-              TextButton(
-                onPressed: hasCareRow ? () => _openLogWash(context) : null,
-                child: Text(l10n.wardrobeWashLogAction),
-              ),
-          ],
+        _SubsectionHeader(
+          title: l10n.wardrobeWashHistoryHeading,
+          action: canManage
+              ? TextButton(
+                  onPressed: hasCareRow ? () => _openLogWash(context) : null,
+                  child: Text(l10n.wardrobeWashLogAction),
+                )
+              : null,
         ),
         if (!hasCareRow && canManage)
           Text(
@@ -229,22 +214,14 @@ class WardrobeCareSection extends StatelessWidget {
         const Divider(),
         const SizedBox(height: HoomiSpacing.sm),
         // ─── Damage notes ──────────────────────────────────────────────────
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.wardrobeDamageNotesHeading,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            if (canManage)
-              TextButton(
-                onPressed: () => _openLogDamage(context),
-                child: Text(l10n.wardrobeDamageLogAction),
-              ),
-          ],
+        _SubsectionHeader(
+          title: l10n.wardrobeDamageNotesHeading,
+          action: canManage
+              ? TextButton(
+                  onPressed: () => _openLogDamage(context),
+                  child: Text(l10n.wardrobeDamageLogAction),
+                )
+              : null,
         ),
         if (damageNotes.isEmpty)
           Text(
@@ -303,23 +280,26 @@ class _CareFields extends StatelessWidget {
       if (care.washTemp != null)
         (
           l10n.wardrobeCareWashTempLabel,
-          formatWardrobeEnumValue(care.washTemp!),
+          wardrobeCareValueLabel(l10n, care.washTemp!),
         ),
       if (care.washProcess != null)
         (
           l10n.wardrobeCareWashProcessLabel,
-          formatWardrobeEnumValue(care.washProcess!),
+          wardrobeCareValueLabel(l10n, care.washProcess!),
         ),
       if (care.bleach != null)
-        (l10n.wardrobeCareBleachLabel, formatWardrobeEnumValue(care.bleach!)),
+        (
+          l10n.wardrobeCareBleachLabel,
+          wardrobeCareValueLabel(l10n, care.bleach!),
+        ),
       if (care.dry != null)
-        (l10n.wardrobeCareDryLabel, formatWardrobeEnumValue(care.dry!)),
+        (l10n.wardrobeCareDryLabel, wardrobeCareValueLabel(l10n, care.dry!)),
       if (care.iron != null)
-        (l10n.wardrobeCareIronLabel, formatWardrobeEnumValue(care.iron!)),
+        (l10n.wardrobeCareIronLabel, wardrobeCareValueLabel(l10n, care.iron!)),
       if (care.professionalCare != null)
         (
           l10n.wardrobeCareProfessionalCareLabel,
-          formatWardrobeEnumValue(care.professionalCare!),
+          wardrobeCareValueLabel(l10n, care.professionalCare!),
         ),
       if (care.intervalDays != null)
         (
@@ -346,30 +326,32 @@ class _CareFields extends StatelessWidget {
       );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return WardrobeDetailRows(rows: rows);
+  }
+}
+
+/// Sub-heading + optional action. A Wrap rather than Row/Expanded so a long
+/// (German) heading never gets squeezed next to the button.
+class _SubsectionHeader extends StatelessWidget {
+  const _SubsectionHeader({required this.title, this.action});
+
+  final String title;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: HoomiSpacing.sm,
       children: [
-        for (final row in rows)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 160,
-                  child: Text(
-                    row.$1,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.inkSoft,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Text(row.$2, style: theme.textTheme.bodyMedium),
-                ),
-              ],
-            ),
-          ),
+        Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        ?action,
       ],
     );
   }
@@ -423,16 +405,26 @@ class _EditCareDialogState extends State<_EditCareDialog> {
   }) {
     return DropdownButtonFormField<String?>(
       initialValue: value,
+      isExpanded: true,
       decoration: InputDecoration(labelText: label),
       items: [
         DropdownMenuItem<String?>(
           value: null,
-          child: Text(widget.l10n.wardrobeCareNoChange),
+          // Empty = "leave unchanged" server-side (care.md); for a first
+          // set-up there is nothing to keep, so it reads "Not set".
+          child: Text(
+            widget.care == null
+                ? widget.l10n.wardrobeFormNotSetOption
+                : widget.l10n.wardrobeCareNoChange,
+          ),
         ),
         for (final option in options)
           DropdownMenuItem<String?>(
             value: option,
-            child: Text(formatWardrobeEnumValue(option)),
+            child: Text(
+              wardrobeCareValueLabel(widget.l10n, option),
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
       ],
       onChanged: onChanged,
@@ -443,67 +435,70 @@ class _EditCareDialogState extends State<_EditCareDialog> {
   Widget build(BuildContext context) {
     final l10n = widget.l10n;
     return AlertDialog(
+      scrollable: true,
       title: Text(
         widget.care == null
             ? l10n.wardrobeCareSetUpAction
             : l10n.wardrobeCareEditAction,
       ),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _dropdown(
-              label: l10n.wardrobeCareWashTempLabel,
-              value: _washTemp,
-              options: kWardrobeWashTemps,
-              onChanged: (v) => setState(() => _washTemp = v),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _dropdown(
+            label: l10n.wardrobeCareWashTempLabel,
+            value: _washTemp,
+            options: kWardrobeWashTemps,
+            onChanged: (v) => setState(() => _washTemp = v),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          _dropdown(
+            label: l10n.wardrobeCareWashProcessLabel,
+            value: _washProcess,
+            options: kWardrobeWashProcesses,
+            onChanged: (v) => setState(() => _washProcess = v),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          _dropdown(
+            label: l10n.wardrobeCareBleachLabel,
+            value: _bleach,
+            options: kWardrobeBleach,
+            onChanged: (v) => setState(() => _bleach = v),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          _dropdown(
+            label: l10n.wardrobeCareDryLabel,
+            value: _dry,
+            options: kWardrobeDry,
+            onChanged: (v) => setState(() => _dry = v),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          _dropdown(
+            label: l10n.wardrobeCareIronLabel,
+            value: _iron,
+            options: kWardrobeIron,
+            onChanged: (v) => setState(() => _iron = v),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          _dropdown(
+            label: l10n.wardrobeCareProfessionalCareLabel,
+            value: _professionalCare,
+            options: kWardrobeProfessionalCare,
+            onChanged: (v) => setState(() => _professionalCare = v),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          TextField(
+            controller: _intervalController,
+            keyboardType: TextInputType.number,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(4),
+            ],
+            decoration: InputDecoration(
+              labelText: l10n.wardrobeCareIntervalDaysLabel,
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            _dropdown(
-              label: l10n.wardrobeCareWashProcessLabel,
-              value: _washProcess,
-              options: kWardrobeWashProcesses,
-              onChanged: (v) => setState(() => _washProcess = v),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            _dropdown(
-              label: l10n.wardrobeCareBleachLabel,
-              value: _bleach,
-              options: kWardrobeBleach,
-              onChanged: (v) => setState(() => _bleach = v),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            _dropdown(
-              label: l10n.wardrobeCareDryLabel,
-              value: _dry,
-              options: kWardrobeDry,
-              onChanged: (v) => setState(() => _dry = v),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            _dropdown(
-              label: l10n.wardrobeCareIronLabel,
-              value: _iron,
-              options: kWardrobeIron,
-              onChanged: (v) => setState(() => _iron = v),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            _dropdown(
-              label: l10n.wardrobeCareProfessionalCareLabel,
-              value: _professionalCare,
-              options: kWardrobeProfessionalCare,
-              onChanged: (v) => setState(() => _professionalCare = v),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _intervalController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeCareIntervalDaysLabel,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
       actions: [
         TextButton(
@@ -605,6 +600,7 @@ class _LogDamageDialogState extends State<_LogDamageDialog> {
         controller: _noteController,
         minLines: 2,
         maxLines: 4,
+        maxLength: 2000,
         autofocus: true,
         decoration: InputDecoration(labelText: l10n.wardrobeDamageNoteLabel),
       ),

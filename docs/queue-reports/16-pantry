@@ -1,0 +1,111 @@
+ Bugs fixed
+
+  Crashes and data loss
+  - "Locations" tile opened the wrong screen. The dashboard tile opened an item detail screen for an item called "locations" and sent a bad request.
+    The route was declared after /pantry/food/:id in manifest.yaml, so it got shadowed. The regression test missed it because it checked an old
+    path. Both are fixed.
+  - Deleting from a detail screen crashed (food and supplies). It was a null error while the screen animated away.
+  - Editing a supply wiped its category and barcode. The backend never sends the field the form read the category from, and the update request had
+    no barcode field.
+  - The supply edit page could create a duplicate. On a deep link or web refresh it opened as a "create" form. It now loads the item by its id.
+  - The food edit form could blank an item. If you saved before the item finished loading, empty fields were sent. It now shows a loading or error
+    state until the item arrives.
+  - Tapping Save twice created two items on both create forms.
+  - Prices were in the wrong unit. The backend stores cents; the app sent and showed whole units, so 3 saved as 3 cents and 2.99 was rejected.
+    Prices now also use the household currency instead of the one implied by the app language.
+  - Decimal quantities failed. The backend only accepts whole numbers, so all quantity inputs now do too.
+  - Supplies restock always failed. The app sent extra fields the backend rejects.
+
+  Stale or wrong data
+  - The offline cache always showed old data. Lists, detail, categories, batches and stats all read the cache first and the cache was never cleared.
+    New items didn't appear and deleted ones came back. Both modules now fetch fresh data first and use the cache only when offline.
+  - Changes didn't reach other screens. The real-time refresh never fires (the backend sends a different message format). One shared refresh signal
+    now updates lists, dashboards, stats and the open detail screen after any change, and when you come back online.
+  - Filters on the food list emptied the dashboard. An "Expired" filter could make the pantry look empty there. The dashboard now has its own
+    unfiltered data.
+  - Switching household kept showing the previous household's items.
+  - Supplies "Clear filters" didn't clear category or location.
+  - Search only covered the first loaded page. Search now runs on the server too. Supplies were also sending the wrong search parameter name.
+  - "Load more" could stop working for the rest of the session, and supplies could show duplicate rows.
+  - Failed loads were silent. They now show the inline error banner and progress bar that already existed in the UI.
+  - Quick actions on the food list showed success even when they failed.
+  - "Mark consumed" hid items that still had stock. The backend only consumes one batch, so the item now stays with its remaining stock.
+  - An applied change could be reported as failed. If the reload after consume, restock or a batch change failed, users would retry and double the
+    stock.
+  - "View history" on an item showed the whole household log.
+  - Opening a location in "By location" ignored the location.
+  - The dashboard Scan tile did nothing with the scan. It now opens the create form, looks the barcode up and prefills it.
+
+  UI/UX improvements
+
+  - Batch forms are shorter. Quantity, price and dates come first; the other details sit under "More options". Restock asks only for quantity.
+  - Save errors appear inside the open sheet instead of in a snackbar hidden behind it, and you keep what you typed.
+  - New supplies take an optional starting quantity. You no longer have to open the item afterwards to add stock.
+  - Missing feedback added for failed deletes and batch deletes.
+  - The batches screens were unreachable. They're now linked from item detail when an item has more than one batch.
+  - Scanning in the form only fills empty fields, so it never overwrites what you typed.
+  - Removed hard-coded Roboto font titles in supplies. They ignored the theme font and had no Arabic letters.
+  - Fixed padding direction in two sheets so they lay out correctly right-to-left.
+
+  Localization
+
+  - Added 46 missing German and 22 missing Arabic Pantry strings, plus 5 new strings in all three languages.
+  - Fixed plurals ("1 active filters", "1 days", "warning(s)") and the missing Arabic plural forms.
+  - Server error text (English only) is no longer shown to users.
+
+  Tests
+
+  - Pantry tests: 104 pass. At the start, 72 passed, 2 failed, and one test file didn't compile.
+  - 6 old detail-screen tests were already failing on clean master; they now pass against the current UI.
+  - 3 tests updated to new behaviour: they asserted the old "failed reload means failed change" logic.
+  - 2 offline-cache tests changed: they expected cache-first reads; the replacements cover the online, offline and "not found" cases.
+  - New: test/features/pantry/pantry_audit_regressions_test.dart (8 tests) and a price-in-cents check in the detail screen tests.
+  - Regression check: I ran the dashboard, routing and shell suites on clean master and on this branch. The same 45 tests fail on both (none in
+    Pantry code), and the route-collision test now passes.
+  - flutter analyze: Pantry code has 0 errors and 0 warnings. The 35 errors that remain repo-wide are existing test failures in calendar, expenses
+    and dashboard.
+
+  Remaining issues
+
+  - Backend bugs I didn't touch (separate repo):
+    - GET /food/categories and /supplies/categories are likely to return 500 because of a column-name mismatch. The audit found this by reading the
+      code; it hasn't been run.
+    - Batch updates can't clear text fields or dates.
+    - Over-consuming returns a generic 500 instead of a clear error.
+    - The food price-history route is broken.
+    - No food or supplies real-time events are sent.
+    - The audit log can't be filtered by item, so item history filters only the pages already loaded.
+    - The list has no "no location" filter, so that bucket opens the full list.
+  - Not done:
+    - Large duplicated code between food and supplies (the categories screens are 98% identical). Merging them is a big refactor I left out.
+    - Food still joins quantity and unit by hand in 6 places.
+    - Supplies "All" chip looks selected while other filters are active.
+    - No warning before leaving a form with unsaved changes.
+    - Sorting still only covers loaded pages.
+  - Security: a real test-account password was cleared from code in an earlier wave but is still in git history. It still needs rotating.
+
+  Want me to commit this on pantry-audit and run it on a device?
+
+✻ Brewed for 40m 49s · done Sonntag, 10:45
+
+✻ Claude resuming /loop wakeup (Oct 11 10:45am)
+
+● This was the reminder I scheduled while the audits were running, and there's nothing left for it to check. All five audit agents and the baseline
+  run finished before my last report, and their findings are already in it.
+
+  ┌──────────────────────────────────┬─────────────────────────────────────────────┬────────────────────────────────────────────────────────────┐
+  │              Check               │               Start (master)                │                     Now (pantry-audit)                     │
+  ├──────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │ Pantry tests                     │ 72 pass, 2 fail, 1 test file wouldn't       │ 104 pass                                                   │
+  │                                  │ compile                                     │                                                            │
+  ├──────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │ flutter analyze on Pantry code   │ 1 error (a test that didn't compile), 2     │ 0 errors, 0 warnings                                       │
+  │                                  │ warnings                                    │                                                            │
+  ├──────────────────────────────────┼─────────────────────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │ Dashboard, routing and shell     │ 46 failures                                 │ 45 failures (the same ones; the route-collision test now   │
+  │ suites                           │                                             │ passes)                                                    │
+  └──────────────────────────────────┴─────────────────────────────────────────────┴────────────────────────────────────────────────────────────┘
+
+  I've stopped the reminder. The changes are still uncommitted on pantry-audit, and I haven't run the app on a device yet.
+
+  Do you want me to commit them, and then run the app on a device to check the main flows by hand?

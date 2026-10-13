@@ -1,20 +1,33 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 
-import '../../../core/logging/logs.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import 'reports_repository.dart';
 
+/// Thrown by [CachedReportsRepository] when the network request failed but a
+/// previously generated copy of the same report is stored on the device.
+///
+/// Callers can still share [bytes], but must tell the user the file is the
+/// copy saved at [savedAt] rather than a fresh report.
+class CachedReportFallback implements Exception {
+  const CachedReportFallback({required this.bytes, required this.savedAt});
+
+  final Uint8List bytes;
+  final DateTime savedAt;
+
+  @override
+  String toString() => 'CachedReportFallback(savedAt: $savedAt)';
+}
+
 /// Cache-aware decorator for [ReportsRepository].
 ///
-/// Phase 162 / OFFREAD-06 + ROLLOUT-04: report PDFs/CSVs are cached so the
-/// last result can be re-shared offline. New reports are NOT generated while
-/// offline — that's enforced at the UI layer via [OfflineGuard] wrapping the
-/// reports screen, plus the inner repository's network call will fail when
-/// offline anyway.
+/// Phase 162 / OFFREAD-06 + ROLLOUT-04. Reports are always generated from the
+/// network so the user never silently shares stale values. The last result
+/// per report (and per filter set) is stored; when the network fails it is
+/// surfaced as a [CachedReportFallback] so the UI can offer it explicitly.
 class CachedReportsRepository implements ReportsRepository {
   CachedReportsRepository({
     required ReportsRepository inner,
@@ -32,11 +45,25 @@ class CachedReportsRepository implements ReportsRepository {
   final int? Function() activeGroupId;
   final DateTime Function() _clock;
 
-  int? _gid() => activeGroupId();
-  String _hashParams(Map<String, Object?> p) =>
-      p.entries.map((e) => '${e.key}=${e.value}').join('&').hashCode.toString();
+  /// Stable cache key: the filter values themselves, order-independent.
+  static String insuranceCacheId({
+    required List<String> locationIds,
+    required List<String> tagIds,
+    required bool insuredOnly,
+    String? lang,
+  }) {
+    final locations = [...locationIds]..sort();
+    final tags = [...tagIds]..sort();
+    final base =
+        'pdf:l=${locations.join(',')};t=${tags.join(',')};i=$insuredOnly';
+    return lang == null || lang.isEmpty ? base : '$base;lang=$lang';
+  }
 
-  Future<Map<String, dynamic>?> _read(int g, String type, String id) async {
+  Future<CachedReportFallback?> _readFallback(
+    int g,
+    String type,
+    String id,
+  ) async {
     final row =
         await (db.select(db.cachedEntities)
               ..where((t) => t.groupId.equals(g))
@@ -45,9 +72,11 @@ class CachedReportsRepository implements ReportsRepository {
             .getSingleOrNull();
     if (row == null) return null;
     try {
-      final v = jsonDecode(row.payloadJson);
-      return v is Map<String, dynamic> ? v : null;
-    } catch (_) {
+      return CachedReportFallback(
+        bytes: base64Decode(row.payloadJson),
+        savedAt: DateTime.fromMillisecondsSinceEpoch(row.updatedAt),
+      );
+    } on FormatException {
       return null;
     }
   }
@@ -70,25 +99,27 @@ class CachedReportsRepository implements ReportsRepository {
             updatedAt: _clock().millisecondsSinceEpoch,
           ),
         );
-    return;
   }
 
-  /// Returns the timestamp of the most recently cached report for the given
-  /// type, used by the staleness pill on the reports screen.
-  Future<DateTime?> lastFetchedAtFor(String type) async {
-    final g = _gid();
-    if (g == null) return null;
-    final query = db.select(db.cachedEntities)
-      ..where((t) => t.groupId.equals(g))
-      ..where((t) => t.entityType.equals(type))
-      ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]);
-    final row = await query.getSingleOrNull();
-    if (row == null) return null;
-    return DateTime.fromMillisecondsSinceEpoch(row.updatedAt, isUtc: true);
+  Future<Uint8List> _networkFirst(
+    String type,
+    String id,
+    Future<Uint8List> Function() fetch,
+  ) async {
+    final g = activeGroupId();
+    try {
+      final fresh = await fetch();
+      if (g != null) await _writeBytes(g, type, id, fresh);
+      return fresh;
+    } on NetworkException {
+      final cached = g == null ? null : await _readFallback(g, type, id);
+      if (cached == null) rethrow;
+      throw cached;
+    }
   }
 
   Future<void> invalidateAll() async {
-    final g = _gid();
+    final g = activeGroupId();
     if (g == null) return;
     await (db.delete(db.cachedEntities)
           ..where((t) => t.groupId.equals(g))
@@ -101,97 +132,33 @@ class CachedReportsRepository implements ReportsRepository {
     List<String> locationIds = const [],
     List<String> tagIds = const [],
     bool insuredOnly = false,
+    String? lang,
     CancelToken? cancelToken,
-  }) async {
-    final g = _gid();
-    final h = _hashParams({
-      'locations': locationIds.join(','),
-      'tags': tagIds.join(','),
-      'insured': insuredOnly,
-    });
-    final id = 'pdf:$h';
-
-    if (g != null) {
-      final hit = await _read(g, _insuranceType, id);
-      if (hit != null) {
-        final capturedG = g;
-        scheduleMicrotask(
-          () => _maybeRefreshInsurance(
-            capturedG,
-            id,
-            locationIds: locationIds,
-            tagIds: tagIds,
-            insuredOnly: insuredOnly,
-          ),
-        );
-        final payload = hit['payload'];
-        if (payload is String) {
-          return Uint8List.fromList(base64Decode(payload));
-        }
-      }
-    }
-
-    final fresh = await _inner.getInsurancePdf(
-      locationIds: locationIds,
-      tagIds: tagIds,
-      insuredOnly: insuredOnly,
-      cancelToken: cancelToken,
-    );
-    if (g != null) {
-      await _writeBytes(g, _insuranceType, id, fresh);
-    }
-    return fresh;
-  }
-
-  Future<void> _maybeRefreshInsurance(
-    int g,
-    String id, {
-    required List<String> locationIds,
-    required List<String> tagIds,
-    required bool insuredOnly,
-  }) async {
-    try {
-      final fresh = await _inner.getInsurancePdf(
+  }) {
+    return _networkFirst(
+      _insuranceType,
+      insuranceCacheId(
         locationIds: locationIds,
         tagIds: tagIds,
         insuredOnly: insuredOnly,
-      );
-      await _writeBytes(g, _insuranceType, id, fresh);
-    } catch (e) {
-      printLog('[CachedReportsRepository] refresh insurance failed: $e');
-    }
+        lang: lang,
+      ),
+      () => _inner.getInsurancePdf(
+        locationIds: locationIds,
+        tagIds: tagIds,
+        insuredOnly: insuredOnly,
+        lang: lang,
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   @override
-  Future<Uint8List> getBomCsv({CancelToken? cancelToken}) async {
-    final g = _gid();
-    const id = 'csv';
-
-    if (g != null) {
-      final hit = await _read(g, _bomType, id);
-      if (hit != null) {
-        final capturedG = g;
-        scheduleMicrotask(() => _maybeRefreshBom(capturedG));
-        final payload = hit['payload'];
-        if (payload is String) {
-          return Uint8List.fromList(base64Decode(payload));
-        }
-      }
-    }
-
-    final fresh = await _inner.getBomCsv(cancelToken: cancelToken);
-    if (g != null) {
-      await _writeBytes(g, _bomType, id, fresh);
-    }
-    return fresh;
-  }
-
-  Future<void> _maybeRefreshBom(int g) async {
-    try {
-      final fresh = await _inner.getBomCsv();
-      await _writeBytes(g, _bomType, 'csv', fresh);
-    } catch (e) {
-      printLog('[CachedReportsRepository] refresh bom failed: $e');
-    }
+  Future<Uint8List> getBomCsv({CancelToken? cancelToken}) {
+    return _networkFirst(
+      _bomType,
+      'csv',
+      () => _inner.getBomCsv(cancelToken: cancelToken),
+    );
   }
 }

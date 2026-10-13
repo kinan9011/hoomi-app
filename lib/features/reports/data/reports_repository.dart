@@ -20,11 +20,16 @@ class ReportsRepository {
     List<String> locationIds = const [],
     List<String> tagIds = const [],
     bool insuredOnly = false,
+    String? lang,
     CancelToken? cancelToken,
   }) async {
+    // [lang] localizes headings and the date (en/de; others fall back to
+    // English server-side). Location filters include sub-locations.
     final queryParameters = <String, dynamic>{};
-    if (locationIds.isNotEmpty)
+    if (lang != null && lang.isNotEmpty) queryParameters['lang'] = lang;
+    if (locationIds.isNotEmpty) {
       queryParameters['location_id'] = locationIds.join(',');
+    }
     if (tagIds.isNotEmpty) queryParameters['tag_id'] = tagIds.join(',');
     if (insuredOnly) queryParameters['insured_only'] = 'true';
 

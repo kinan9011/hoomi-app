@@ -154,14 +154,19 @@ void main() {
         FilamentUpdate(name: 'PLA', material: 'PLA', manufacturerId: null),
       );
 
-      verify(
-        () => dio.put<Map<String, dynamic>>(
-          PrintingApiPaths.material('mat-1'),
-          data: any(named: 'data'),
-          options: any(named: 'options'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
+      final body =
+          verify(
+                () => dio.put<Map<String, dynamic>>(
+                  PrintingApiPaths.material('mat-1'),
+                  data: captureAny(named: 'data'),
+                  options: any(named: 'options'),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as Map<String, dynamic>;
+      // PRT6: omitted = unchanged, so an unedited extraFields map stays out
+      // of the body instead of wiping the stored one.
+      expect(body.containsKey('extraFields'), isFalse);
     });
 
     test('deleteFilament maps 409 to FilamentHasSpoolsException', () async {

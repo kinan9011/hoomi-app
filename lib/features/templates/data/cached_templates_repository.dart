@@ -1,12 +1,11 @@
 // ignore_for_file: prefer_initializing_formals
 
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/events/local_mutation_event.dart';
-import '../../../core/logging/logs.dart';
 import '../../../core/offline/client_id_generator.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../../../core/offline/outbox_controller.dart';
@@ -159,6 +158,9 @@ class CachedTemplatesRepository implements TemplatesRepository {
 
   // ─── Read methods ────────────────────────────────────────────────────
 
+  /// Network-first: the server answer is cached for offline use and the cache
+  /// is served only when the server is unreachable. (A cache-first list never
+  /// showed templates created on another device.)
   @override
   Future<TemplatesPage> fetchTemplates({
     int page = 1,
@@ -173,8 +175,18 @@ class CachedTemplatesRepository implements TemplatesRepository {
         cancelToken: cancelToken,
       );
     }
-    final hit = await _readList(groupId);
-    if (hit != null) {
+    try {
+      final result = await _inner.fetchTemplates(
+        page: page,
+        pageSize: pageSize,
+        cancelToken: cancelToken,
+      );
+      await _writeList(groupId, result.items);
+      return result;
+    } catch (error) {
+      if (!_servesCache(error)) rethrow;
+      final hit = await _readList(groupId);
+      if (hit == null) rethrow;
       return TemplatesPage(
         items: hit,
         total: hit.length,
@@ -182,13 +194,6 @@ class CachedTemplatesRepository implements TemplatesRepository {
         pageSize: hit.length,
       );
     }
-    final result = await _inner.fetchTemplates(
-      page: page,
-      pageSize: pageSize,
-      cancelToken: cancelToken,
-    );
-    await _writeList(groupId, result.items);
-    return result;
   }
 
   @override
@@ -200,24 +205,24 @@ class CachedTemplatesRepository implements TemplatesRepository {
     if (groupId == null) {
       return _inner.fetchTemplate(id, cancelToken: cancelToken);
     }
-    final hit = await _readEntry(groupId, id);
-    if (hit != null) {
-      unawaited(_refreshDetail(groupId, id));
+    try {
+      final result = await _inner.fetchTemplate(id, cancelToken: cancelToken);
+      await _writeEntry(groupId, result);
+      return result;
+    } catch (error) {
+      if (error is NotFoundException) {
+        await _deleteEntry(groupId, id);
+        rethrow;
+      }
+      if (!_servesCache(error)) rethrow;
+      final hit = await _readEntry(groupId, id);
+      if (hit == null) rethrow;
       return hit;
     }
-    final result = await _inner.fetchTemplate(id, cancelToken: cancelToken);
-    await _writeEntry(groupId, result);
-    return result;
   }
 
-  Future<void> _refreshDetail(int groupId, String id) async {
-    try {
-      final fresh = await _inner.fetchTemplate(id);
-      await _writeEntry(groupId, fresh);
-    } catch (e) {
-      printLog('[CachedTemplatesRepository] refresh $id failed: $e');
-    }
-  }
+  static bool _servesCache(Object error) =>
+      error is NetworkException || error is ServerException;
 
   // ─── Write methods ───────────────────────────────────────────────────
 
@@ -317,17 +322,28 @@ class CachedTemplatesRepository implements TemplatesRepository {
   // ─── Sub-resource methods (pass through) ────────────────────────────
 
   @override
-  Future<void> duplicateTemplate(String id, {CancelToken? cancelToken}) =>
-      _inner.duplicateTemplate(id, cancelToken: cancelToken);
+  Future<ItemTemplateOut> duplicateTemplate(
+    String id, {
+    required String name,
+    CancelToken? cancelToken,
+  }) => _inner.duplicateTemplate(id, name: name, cancelToken: cancelToken);
 
   @override
   Future<ItemSummary> createItemFromTemplate(
     String id, {
-    String? locationId,
+    required String name,
+    required String locationId,
+    String description = '',
+    List<String> tagIds = const [],
+    int? quantity,
     CancelToken? cancelToken,
   }) => _inner.createItemFromTemplate(
     id,
+    name: name,
     locationId: locationId,
+    description: description,
+    tagIds: tagIds,
+    quantity: quantity,
     cancelToken: cancelToken,
   );
 }

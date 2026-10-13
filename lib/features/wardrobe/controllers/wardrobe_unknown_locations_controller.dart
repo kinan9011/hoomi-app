@@ -1,11 +1,6 @@
 // Wardrobe unknown-location queue (Phase 3, task 6). `GET /locations/unknown`
-// returns bare `wardrobe_profile_id`s with no item-card hydration — the UI
-// must do its own hydration (see location.md / the Phase 0 blockers
-// ledger). This controller resolves those profile ids against the already-
-// fetched item list by calling `GET /items/{id}/location` per item — a
-// bounded, disclosed hydration cost proportional to the wardrobe's total
-// item count, not a per-search-hit N+1 (that anti-pattern guard is about
-// search hits specifically).
+// returns card-ready rows `{items: [{item_id, name, wardrobe_type}], ...}`,
+// ordered by name — one request, no per-item hydration.
 //
 // Deliberately on-demand (triggered when the user opens the queue), not
 // run automatically on every dashboard load.
@@ -13,6 +8,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_items_repository.dart';
 import '../models/wardrobe_core_models.dart';
 
@@ -27,16 +23,16 @@ class WardrobeUnknownQueueState {
 
   const WardrobeUnknownQueueState.initial()
     : status = WardrobeUnknownQueueStatus.initial,
-      unplacedItems = const <WardrobeItem>[],
+      unplacedItems = const <WardrobeUnknownLocationItem>[],
       error = null;
 
   final WardrobeUnknownQueueStatus status;
-  final List<WardrobeItem> unplacedItems;
+  final List<WardrobeUnknownLocationItem> unplacedItems;
   final Object? error;
 
   WardrobeUnknownQueueState copyWith({
     WardrobeUnknownQueueStatus? status,
-    List<WardrobeItem>? unplacedItems,
+    List<WardrobeUnknownLocationItem>? unplacedItems,
     Object? error,
     bool clearError = false,
   }) {
@@ -48,15 +44,14 @@ class WardrobeUnknownQueueState {
   }
 }
 
-/// Cheap banner signal — just the unknown-profile-id count, no hydration.
-/// The full [WardrobeUnknownLocationsController] hydration only runs when
-/// the user actually opens the queue sheet.
+/// Banner signal — the number of items with no known location.
 final wardrobeUnknownLocationCountProvider = FutureProvider.autoDispose<int>((
   ref,
 ) async {
+  ref.watch(activeGroupIdProvider.select((id) => id));
   final repository = ref.watch(wardrobeItemsRepositoryProvider);
   final result = await repository.fetchUnknownLocations();
-  return result.profileIds.length;
+  return result.items.length;
 });
 
 final wardrobeUnknownLocationsControllerProvider =
@@ -64,6 +59,7 @@ final wardrobeUnknownLocationsControllerProvider =
       WardrobeUnknownLocationsController,
       WardrobeUnknownQueueState
     >((ref) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       return WardrobeUnknownLocationsController(
         ref.watch(wardrobeItemsRepositoryProvider),
       );
@@ -76,7 +72,7 @@ class WardrobeUnknownLocationsController
 
   final WardrobeItemsRepository _repository;
 
-  Future<void> load(List<WardrobeItem> allItems) async {
+  Future<void> load() async {
     state = state.copyWith(
       status: WardrobeUnknownQueueStatus.loading,
       clearError: true,
@@ -84,41 +80,9 @@ class WardrobeUnknownLocationsController
     try {
       final unknown = await _repository.fetchUnknownLocations();
       if (!mounted) return;
-      final unknownIds = unknown.profileIds.toSet();
-      if (unknownIds.isEmpty || allItems.isEmpty) {
-        state = state.copyWith(
-          status: WardrobeUnknownQueueStatus.loaded,
-          unplacedItems: const <WardrobeItem>[],
-        );
-        return;
-      }
-
-      final resolved = await Future.wait(
-        allItems.map((item) async {
-          try {
-            final location = await _repository.fetchItemLocation(item.id);
-            return (item, location);
-          } catch (error) {
-            printError(
-              error,
-              null,
-              '[WardrobeUnknownLocationsController] location hydration failed for ${item.id}',
-            );
-            return (item, null);
-          }
-        }),
-      );
-      if (!mounted) return;
-
-      final unplaced = [
-        for (final entry in resolved)
-          if (entry.$2 != null &&
-              unknownIds.contains(entry.$2!.wardrobeProfileId))
-            entry.$1,
-      ];
       state = state.copyWith(
         status: WardrobeUnknownQueueStatus.loaded,
-        unplacedItems: unplaced,
+        unplacedItems: unknown.items,
       );
     } catch (error) {
       if (!mounted) return;

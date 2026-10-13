@@ -61,4 +61,56 @@ void main() {
 
     expect(captured.join('\n'), contains('Navy blazer'));
   });
+
+  // Regression: only a top-level `api_key` was masked; login and nested
+  // bodies logged passwords and tokens verbatim in debug builds.
+  test('passwords and tokens are redacted at any depth', () {
+    final captured = <String>[];
+    final original = debugPrint;
+    debugPrint = (message, {wrapWidth}) {
+      if (message != null) captured.add(message);
+    };
+    addTearDown(() => debugPrint = original);
+
+    LoggingInterceptor().onRequest(
+      RequestOptions(
+        path: '/api/v1/users/login',
+        data: {
+          'username': 'me@example.com',
+          'Password': 'hunter2',
+          'nested': [
+            {'token': 'tok-123'},
+          ],
+        },
+      ),
+      _RecordingHandler(),
+    );
+    LoggingInterceptor().onRequest(
+      RequestOptions(
+        path: '/api/v1/users/self/change-password',
+        data: {'current': 'old-pw', 'new': 'new-pw'},
+      ),
+      _RecordingHandler(),
+    );
+
+    LoggingInterceptor().onRequest(
+      RequestOptions(
+        path: '/api/v1/shopping/lists/1/sse',
+        queryParameters: {'access_token': 'sse-hex'},
+      ),
+      _RecordingHandler(),
+    );
+
+    final logged = captured.join('\n');
+    expect(logged, contains('me@example.com'));
+    for (final secret in [
+      'hunter2',
+      'tok-123',
+      'old-pw',
+      'new-pw',
+      'sse-hex',
+    ]) {
+      expect(logged, isNot(contains(secret)));
+    }
+  });
 }

@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
+import 'package:hoomi_app/features/tags/data/tags_repository.dart';
+import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/printing/data/printing_filaments_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_locations_controller.dart';
@@ -31,6 +33,8 @@ Widget _wrap({
       printingFilamentsControllerProvider.overrideWith((ref) => filaments),
       printingSpoolsControllerProvider.overrideWith((ref) => spools),
       printingLocationsControllerProvider.overrideWith((ref) => locations),
+      // The picker renders the shared location tree (taxonomy controller).
+      taxonomyControllerProvider.overrideWith((ref) => _StubTaxonomy()),
     ],
     child: MaterialApp(
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
@@ -94,6 +98,36 @@ class _StubLocations extends PrintingLocationsController {
   @override
   Future<void> refresh() async {}
 }
+
+class _StubTaxonomy extends TaxonomyController {
+  _StubTaxonomy()
+    : super(
+        locationsRepository: _MockLocationsRepo(),
+        tagsRepository: _MockTagsRepo(),
+        cancelToken: CancelToken(),
+      ) {
+    state = const TaxonomyState(
+      locationTree: [
+        LocationTreeNode(id: 'kitchen', name: 'Kitchen'),
+        LocationTreeNode(id: 'garage', name: 'Garage'),
+      ],
+      tags: [],
+      locationsStatus: TaxonomyLoadStatus.loaded,
+      tagsStatus: TaxonomyLoadStatus.empty,
+      isRefreshing: false,
+      mutationStatus: TaxonomyMutationStatus.idle,
+      expandedLocationIds: <String>{},
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+class _MockTagsRepo extends Mock implements TagsRepository {}
 
 void main() {
   testWidgets('tapping the location cell opens the location picker sheet', (

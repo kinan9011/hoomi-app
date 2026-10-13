@@ -3,45 +3,78 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/offline/group_id_hash.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../models/location_models.dart';
 import 'locations_repository.dart';
 
 /// Cache-aware decorator for [LocationsRepository].
 ///
-/// Phase 162 / OFFREAD-05: read-only cache for `locations`. Mutations
-/// fall through to the inner repository.
+/// - Reads are network-first: a successful fetch is returned and written
+///   through to the per-group cache. The cached copy is served only when the
+///   device is known to be offline or the request got no usable response
+///   (no connection / 5xx). Serving the cache first left the tree and lists
+///   frozen at their first fetch (nothing ever refreshed them), so a created,
+///   renamed or deleted location never showed up.
+/// - The tree is always fetched and cached unfiltered (the backend ignores
+///   the catalog filter on `/locations/tree` anyway) and filtered locally.
+/// - Mutations go to the network and update or drop the affected rows.
 class CachedLocationsRepository implements LocationsRepository {
   CachedLocationsRepository({
     required LocationsRepository inner,
     required this.db,
     required this.activeGroupId,
     DateTime Function()? clock,
+    bool Function()? isOnline,
     Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
        _clock = clock ?? DateTime.now,
+       _isOnline = isOnline ?? _alwaysOnline,
        _refreshCooldown = refreshCooldown;
+
+  static bool _alwaysOnline() => true;
 
   static const _treeType = 'location_tree';
   static const _detailType = 'location_detail';
   static const _listType = 'location_list';
   static const _catalogType = 'location_catalog';
   static const _floorPlanType = 'location_floor_plan';
+  static const _treeId = 'tree';
+  static const _catalogId = 'catalog';
 
   final LocationsRepository _inner;
   final AppDatabase db;
   final int? Function() activeGroupId;
   final DateTime Function() _clock;
+  final bool Function() _isOnline;
   final Duration _refreshCooldown;
 
   final Set<String> _trackedKeys = <String>{};
   DateTime? _lastRefreshAt;
 
+  /// True when [error] means "no usable response from the server", so the
+  /// cached copy is the best available answer. 4xx answers are real answers
+  /// (deleted, forbidden, invalid) and are rethrown.
+  static bool canServeCache(Object error) {
+    if (error is NetworkException || error is ServerException) return true;
+    if (error is DioException) {
+      if (error.type == DioExceptionType.cancel) return false;
+      final status = error.response?.statusCode;
+      return status == null || status >= 500;
+    }
+    return false;
+  }
+
   int? _gid() => activeGroupId();
   String _key(String type, int g, String id) => '$type:item:$g:$id';
-  String _hashParams(Map<String, Object?> p) =>
-      p.entries.map((e) => '${e.key}=${e.value}').join('&').hashCode.toString();
+
+  // FNV-1a, not String.hashCode: the key is persisted, so it must be the same
+  // in the next app run for offline reads to find the row.
+  String _hashParams(Map<String, Object?> p) => groupIdHash(
+    p.entries.map((e) => '${e.key}=${e.value}').join('&'),
+  ).toString();
 
   Future<Map<String, dynamic>?> _read(int g, String type, String id) async {
     final row =
@@ -66,18 +99,23 @@ class CachedLocationsRepository implements LocationsRepository {
     String id,
     Map<String, dynamic> payload,
   ) async {
-    await db
-        .into(db.cachedEntities)
-        .insertOnConflictUpdate(
-          CachedEntitiesCompanion.insert(
-            id: '$g:$type:$id',
-            groupId: g,
-            entityType: type,
-            entityId: id,
-            payloadJson: jsonEncode(payload),
-            updatedAt: _clock().millisecondsSinceEpoch,
-          ),
-        );
+    try {
+      await db
+          .into(db.cachedEntities)
+          .insertOnConflictUpdate(
+            CachedEntitiesCompanion.insert(
+              id: '$g:$type:$id',
+              groupId: g,
+              entityType: type,
+              entityId: id,
+              payloadJson: jsonEncode(payload),
+              updatedAt: _clock().millisecondsSinceEpoch,
+            ),
+          );
+    } catch (e) {
+      // A cache write failure must never fail the read that produced it.
+      printLog('[CachedLocationsRepository] cache write $type:$id failed: $e');
+    }
   }
 
   Future<void> _drop(int g, String type, String id) async {
@@ -88,6 +126,58 @@ class CachedLocationsRepository implements LocationsRepository {
         .go();
   }
 
+  /// Network-first read with cache fallback. [decode] returns null for an
+  /// unusable payload; a non-null record (even holding a null value, e.g.
+  /// "no floor plan") is a hit.
+  Future<T> _networkFirst<T>({
+    required int g,
+    required String type,
+    required String id,
+    required Future<T> Function() fetch,
+    required Map<String, dynamic> Function(T value) encode,
+    required ({T value})? Function(Map<String, dynamic> payload) decode,
+    Future<({T value})?> Function()? offlineFallback,
+  }) async {
+    _trackedKeys.add(_key(type, g, id));
+
+    Future<({T value})?> cached() async {
+      final hit = await _read(g, type, id);
+      ({T value})? decoded;
+      if (hit != null) {
+        try {
+          decoded = decode(hit);
+        } catch (_) {
+          decoded = null;
+        }
+      }
+      return decoded ?? await offlineFallback?.call();
+    }
+
+    if (!_isOnline()) {
+      final local = await cached();
+      if (local != null) return local.value;
+    }
+
+    try {
+      final fresh = await fetch();
+      // A group switch while the request was in flight must not file the
+      // old group's payload under the new one.
+      if (_gid() == g) await _write(g, type, id, encode(fresh));
+      return fresh;
+    } catch (error, stackTrace) {
+      if (!canServeCache(error)) rethrow;
+      final local = await cached();
+      if (local != null) {
+        printLog(
+          '[CachedLocationsRepository] $type:$id read failed, serving cache: '
+          '$error',
+        );
+        return local.value;
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
   Future<void> refreshTrackedKeys() async {
     final now = _clock();
     final last = _lastRefreshAt;
@@ -95,13 +185,29 @@ class CachedLocationsRepository implements LocationsRepository {
     _lastRefreshAt = now;
 
     for (final key in _trackedKeys.toList(growable: false)) {
+      final g = _gid();
+      if (g == null) return;
       try {
-        final g = _gid();
-        if (g == null) continue;
         if (key.startsWith('$_detailType:item:$g:')) {
           final id = key.substring('$_detailType:item:$g:'.length);
           final loc = await _inner.getLocation(id);
-          await _write(g, _detailType, id, loc.toJson());
+          if (_gid() == g) await _write(g, _detailType, id, loc.toJson());
+        } else if (key == _key(_treeType, g, _treeId)) {
+          final tree = await _inner.fetchLocationTree();
+          if (_gid() == g) {
+            await _write(g, _treeType, _treeId, _encodeTree(tree));
+          }
+        } else if (key == _key(_catalogType, g, _catalogId)) {
+          final catalog = await _inner.fetchCatalog();
+          if (_gid() == g) {
+            await _write(g, _catalogType, _catalogId, catalog.toJson());
+          }
+        } else if (key.startsWith('$_floorPlanType:item:$g:floor:')) {
+          final id = key.substring('$_floorPlanType:item:$g:floor:'.length);
+          final plan = await _inner.fetchFloorPlan(id);
+          if (_gid() == g) {
+            await _write(g, _floorPlanType, 'floor:$id', _encodeFloor(plan));
+          }
         }
       } catch (e) {
         printLog('[CachedLocationsRepository] refresh $key failed: $e');
@@ -133,6 +239,27 @@ class CachedLocationsRepository implements LocationsRepository {
     _trackedKeys.clear();
   }
 
+  Map<String, dynamic> _encodeTree(List<LocationTreeNode> nodes) => {
+    'nodes': nodes.map((n) => n.toJson()).toList(growable: false),
+  };
+
+  Map<String, dynamic> _encodeFloor(FloorPlan? plan) =>
+      plan == null ? {'present': false} : plan.toJson();
+
+  List<LocationTreeNode> _decodeTreeNodes(Object? rawNodes) {
+    if (rawNodes is! List) return const <LocationTreeNode>[];
+    final nodes = <LocationTreeNode>[];
+    for (final value in rawNodes) {
+      if (value is! Map || _isDeletedPayload(value)) continue;
+      try {
+        nodes.add(LocationTreeNode.fromJson(_cleanTreeMap(value)));
+      } catch (_) {
+        // Skip malformed nodes while retaining usable cached siblings.
+      }
+    }
+    return nodes;
+  }
+
   @override
   Future<List<LocationTreeNode>> fetchLocationTree({
     CancelToken? cancelToken,
@@ -147,42 +274,49 @@ class CachedLocationsRepository implements LocationsRepository {
         assignedModules: assignedModules,
       );
     }
-    final h = _hashParams({
-      'itemTypes': itemTypes.join(','),
-      'modules': assignedModules.join(','),
-    });
-    final id = 'tree:$h';
-    _trackedKeys.add(_key(_treeType, g, id));
-    final hit = await _read(g, _treeType, id);
-    if (hit != null) {
-      final nodes = hit['nodes'];
-      if (nodes is List) {
-        return nodes
-            .whereType<Map<String, dynamic>>()
-            .map(LocationTreeNode.fromJson)
-            .toList(growable: false);
+    if (itemTypes.isNotEmpty || assignedModules.isNotEmpty) {
+      // The server filters; only the unfiltered tree is cached, so a failed
+      // or offline read filters that copy instead.
+      Object? failure;
+      StackTrace? failureStack;
+      if (_isOnline()) {
+        try {
+          return await _inner.fetchLocationTree(
+            cancelToken: cancelToken,
+            itemTypes: itemTypes,
+            assignedModules: assignedModules,
+          );
+        } catch (error, stackTrace) {
+          if (!canServeCache(error)) rethrow;
+          failure = error;
+          failureStack = stackTrace;
+        }
       }
-      return const <LocationTreeNode>[];
-    }
-
-    try {
-      final result = await _inner.fetchLocationTree(
+      final nodes = (await _read(g, _treeType, _treeId))?['nodes'];
+      if (nodes is List) {
+        return filterLocationTree(
+          _decodeTreeNodes(nodes),
+          itemTypes: itemTypes,
+          assignedModules: assignedModules,
+        );
+      }
+      if (failure != null) Error.throwWithStackTrace(failure, failureStack!);
+      return _inner.fetchLocationTree(
         cancelToken: cancelToken,
         itemTypes: itemTypes,
         assignedModules: assignedModules,
       );
-      await _write(g, _treeType, id, {
-        'nodes': result.map((n) => n.toJson()).toList(growable: false),
-      });
-      return result;
-    } catch (error, stackTrace) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
-        rethrow;
-      }
-      final local = await _searchLocationTree(g, itemTypes, assignedModules);
-      if (local != null) return local;
-      Error.throwWithStackTrace(error, stackTrace);
     }
+    return _networkFirst<List<LocationTreeNode>>(
+      g: g,
+      type: _treeType,
+      id: _treeId,
+      fetch: () => _inner.fetchLocationTree(cancelToken: cancelToken),
+      encode: _encodeTree,
+      decode: (payload) => payload['nodes'] is List
+          ? (value: _decodeTreeNodes(payload['nodes']))
+          : null,
+    );
   }
 
   @override
@@ -192,26 +326,14 @@ class CachedLocationsRepository implements LocationsRepository {
   }) async {
     final g = _gid();
     if (g == null) return _inner.getLocation(id, cancelToken: cancelToken);
-    _trackedKeys.add(_key(_detailType, g, id));
-    final hit = await _read(g, _detailType, id);
-    if (hit != null) {
-      final capturedG = g;
-      final capturedId = id;
-      scheduleMicrotask(() => _maybeRefreshDetail(capturedG, capturedId));
-      return LocationSummary.fromJson(hit);
-    }
-    final loc = await _inner.getLocation(id, cancelToken: cancelToken);
-    await _write(g, _detailType, id, loc.toJson());
-    return loc;
-  }
-
-  Future<void> _maybeRefreshDetail(int g, String id) async {
-    try {
-      final loc = await _inner.getLocation(id);
-      await _write(g, _detailType, id, loc.toJson());
-    } catch (e) {
-      printLog('[CachedLocationsRepository] refresh detail $id failed: $e');
-    }
+    return _networkFirst<LocationSummary>(
+      g: g,
+      type: _detailType,
+      id: id,
+      fetch: () => _inner.getLocation(id, cancelToken: cancelToken),
+      encode: (loc) => loc.toJson(),
+      decode: (payload) => (value: LocationSummary.fromJson(payload)),
+    );
   }
 
   @override
@@ -235,87 +357,43 @@ class CachedLocationsRepository implements LocationsRepository {
       'itemTypes': itemTypes.join(','),
       'modules': assignedModules.join(','),
     });
-    final id = 'list:$h';
-    _trackedKeys.add(_key(_listType, g, id));
-    final hit = await _read(g, _listType, id);
-    if (hit != null) {
-      final items = hit['items'];
-      if (items is List) {
-        return items
-            .whereType<Map<String, dynamic>>()
-            .map(LocationSummary.fromJson)
-            .toList(growable: false);
-      }
-      return const <LocationSummary>[];
-    }
-
-    try {
-      final result = await _inner.fetchLocations(
+    return _networkFirst<List<LocationSummary>>(
+      g: g,
+      type: _listType,
+      id: 'list:$h',
+      fetch: () => _inner.fetchLocations(
         filterChildren: filterChildren,
         cancelToken: cancelToken,
         itemTypes: itemTypes,
         assignedModules: assignedModules,
-      );
-      await _write(g, _listType, id, {
+      ),
+      encode: (result) => {
         'items': result.map((l) => l.toJson()).toList(growable: false),
-      });
-      return result;
-    } catch (error, stackTrace) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
-        rethrow;
-      }
-      final local = await _searchLocations(
-        g,
-        filterChildren: filterChildren,
-        itemTypes: itemTypes,
-        assignedModules: assignedModules,
-      );
-      if (local != null) return local;
-      Error.throwWithStackTrace(error, stackTrace);
-    }
+      },
+      decode: (payload) {
+        final items = payload['items'];
+        if (items is! List) return null;
+        return (
+          value: items
+              .whereType<Map<String, dynamic>>()
+              .map(LocationSummary.fromJson)
+              .toList(growable: false),
+        );
+      },
+      offlineFallback: () async {
+        final local = await _searchLocations(
+          g,
+          filterChildren: filterChildren,
+          itemTypes: itemTypes,
+          assignedModules: assignedModules,
+        );
+        return local == null ? null : (value: local);
+      },
+    );
   }
 
-  Future<List<LocationTreeNode>?> _searchLocationTree(
-    int groupId,
-    List<String> itemTypes,
-    List<String> assignedModules,
-  ) async {
-    final rows =
-        await (db.select(db.cachedEntities)
-              ..where((t) => t.groupId.equals(groupId))
-              ..where((t) => t.entityType.equals(_treeType))
-              ..where((t) => t.deleted.equals(0)))
-            .get();
-    if (rows.isEmpty) return null;
-
-    rows.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-    for (final row in rows) {
-      Object? decoded;
-      try {
-        decoded = jsonDecode(row.payloadJson);
-      } catch (_) {
-        continue;
-      }
-      final rawNodes = decoded is Map ? decoded['nodes'] : null;
-      if (rawNodes is! List) continue;
-      final nodes = <LocationTreeNode>[];
-      for (final value in rawNodes) {
-        if (value is! Map || _isDeletedPayload(value)) continue;
-        try {
-          nodes.add(LocationTreeNode.fromJson(_cleanTreeMap(value)));
-        } catch (_) {
-          // Skip malformed nodes while retaining usable cached siblings.
-        }
-      }
-      return filterLocationTree(
-        nodes,
-        itemTypes: itemTypes,
-        assignedModules: assignedModules,
-      );
-    }
-    return const <LocationTreeNode>[];
-  }
-
+  /// Offline answer for a list query no cached row matches exactly: merge
+  /// every cached list/detail row of the group and filter locally.
   Future<List<LocationSummary>?> _searchLocations(
     int groupId, {
     required bool filterChildren,
@@ -357,15 +435,41 @@ class CachedLocationsRepository implements LocationsRepository {
       }
     }
 
+    // `filterChildren` means "top-level only" on the server
+    // (`location_children IS NULL`). List rows carry no parent, so use the
+    // cached tree to learn which ids are nested.
+    final nestedIds = filterChildren
+        ? await _nestedLocationIds(groupId)
+        : const <String>{};
+
     return byId.values
         .where((location) {
-          if (filterChildren && location.children.isNotEmpty) return false;
+          if (filterChildren &&
+              (location.parent != null || nestedIds.contains(location.id))) {
+            return false;
+          }
           if (!_matchesCatalog(location.itemTypes, itemTypes)) {
             return false;
           }
           return _matchesCatalog(location.assignedModules, assignedModules);
         })
         .toList(growable: false);
+  }
+
+  Future<Set<String>> _nestedLocationIds(int groupId) async {
+    final hit = await _read(groupId, _treeType, _treeId);
+    final ids = <String>{};
+    void visit(LocationTreeNode node) {
+      for (final child in node.children) {
+        ids.add(child.id);
+        visit(child);
+      }
+    }
+
+    for (final root in _decodeTreeNodes(hit?['nodes'])) {
+      visit(root);
+    }
+    return ids;
   }
 
   bool _matchesCatalog(List<String> available, List<String> requested) =>
@@ -401,25 +505,14 @@ class CachedLocationsRepository implements LocationsRepository {
   Future<LocationCatalog> fetchCatalog({CancelToken? cancelToken}) async {
     final g = _gid();
     if (g == null) return _inner.fetchCatalog(cancelToken: cancelToken);
-    final id = 'catalog';
-    _trackedKeys.add(_key(_catalogType, g, id));
-    final hit = await _read(g, _catalogType, id);
-    if (hit != null) {
-      scheduleMicrotask(() => _maybeRefreshCatalog(g));
-      return LocationCatalog.fromJson(hit);
-    }
-    final result = await _inner.fetchCatalog(cancelToken: cancelToken);
-    await _write(g, _catalogType, id, result.toJson());
-    return result;
-  }
-
-  Future<void> _maybeRefreshCatalog(int g) async {
-    try {
-      final result = await _inner.fetchCatalog();
-      await _write(g, _catalogType, 'catalog', result.toJson());
-    } catch (e) {
-      printLog('[CachedLocationsRepository] refresh catalog failed: $e');
-    }
+    return _networkFirst<LocationCatalog>(
+      g: g,
+      type: _catalogType,
+      id: _catalogId,
+      fetch: () => _inner.fetchCatalog(cancelToken: cancelToken),
+      encode: (catalog) => catalog.toJson(),
+      decode: (payload) => (value: LocationCatalog.fromJson(payload)),
+    );
   }
 
   @override
@@ -431,80 +524,117 @@ class CachedLocationsRepository implements LocationsRepository {
     if (g == null) {
       return _inner.fetchFloorPlan(locationId, cancelToken: cancelToken);
     }
-    final id = 'floor:$locationId';
-    _trackedKeys.add(_key(_floorPlanType, g, id));
-    final hit = await _read(g, _floorPlanType, id);
-    if (hit != null) {
-      final capturedG = g;
-      final capturedId = locationId;
-      scheduleMicrotask(() => _maybeRefreshFloor(capturedG, capturedId));
-      if (hit['present'] == false) return null;
-      return FloorPlan.fromJson(hit);
-    }
-    final result = await _inner.fetchFloorPlan(
-      locationId,
-      cancelToken: cancelToken,
+    return _networkFirst<FloorPlan?>(
+      g: g,
+      type: _floorPlanType,
+      id: 'floor:$locationId',
+      fetch: () => _inner.fetchFloorPlan(locationId, cancelToken: cancelToken),
+      encode: _encodeFloor,
+      decode: (payload) => payload['present'] == false
+          ? (value: null)
+          : (value: FloorPlan.fromJson(payload)),
     );
-    await _write(
-      g,
-      _floorPlanType,
-      id,
-      result == null ? {'present': false} : result.toJson(),
-    );
-    return result;
   }
 
-  Future<void> _maybeRefreshFloor(int g, String id) async {
-    try {
-      final result = await _inner.fetchFloorPlan(id);
-      await _write(
-        g,
-        _floorPlanType,
-        'floor:$id',
-        result == null ? {'present': false} : result.toJson(),
-      );
-    } catch (e) {
-      printLog('[CachedLocationsRepository] refresh floor $id failed: $e');
-    }
-  }
-
-  // Mutations bypass cache.
   @override
   Future<LocationSummary> createLocation(
     LocationCreateInput input, {
     CancelToken? cancelToken,
-  }) => _inner.createLocation(input, cancelToken: cancelToken);
+  }) async {
+    final g = _gid();
+    final created = await _inner.createLocation(
+      input,
+      cancelToken: cancelToken,
+    );
+    if (g != null && _gid() == g) {
+      await _write(g, _detailType, created.id, created.toJson());
+    }
+    return created;
+  }
 
   @override
   Future<LocationSummary> updateLocation(
     String id,
     LocationUpdateInput input, {
     CancelToken? cancelToken,
-  }) => _inner.updateLocation(id, input, cancelToken: cancelToken);
+  }) async {
+    final updated = await _inner.updateLocation(
+      id,
+      input,
+      cancelToken: cancelToken,
+    );
+    // The PUT response has no totalPrice; drop the row so the next read
+    // fetches the full detail instead of serving a half-filled copy.
+    await invalidateLocation(id);
+    return updated;
+  }
 
   @override
-  Future<void> deleteLocation(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteLocation(id, cancelToken: cancelToken);
+  Future<void> deleteLocation(
+    String id, {
+    LocationItemsOnDelete items = LocationItemsOnDelete.none,
+    CancelToken? cancelToken,
+  }) async {
+    await _inner.deleteLocation(id, items: items, cancelToken: cancelToken);
+    final g = _gid();
+    if (g == null) return;
+    await _drop(g, _detailType, id);
+    await _drop(g, _floorPlanType, 'floor:$id');
+  }
 
   @override
   Future<FloorPlan> uploadFloorPlan(
     String locationId,
     String filePath, {
+    String? filename,
     CancelToken? cancelToken,
-  }) => _inner.uploadFloorPlan(locationId, filePath, cancelToken: cancelToken);
+  }) async {
+    final g = _gid();
+    final plan = await _inner.uploadFloorPlan(
+      locationId,
+      filePath,
+      filename: filename,
+      cancelToken: cancelToken,
+    );
+    if (g != null && _gid() == g) {
+      await _write(g, _floorPlanType, 'floor:$locationId', plan.toJson());
+    }
+    return plan;
+  }
 
   @override
   Future<void> updateFloorPlanMarkers(
     String locationId,
     List<FloorPlanMarker> markers, {
     CancelToken? cancelToken,
-  }) => _inner.updateFloorPlanMarkers(
-    locationId,
-    markers,
-    cancelToken: cancelToken,
-  );
+  }) async {
+    final g = _gid();
+    await _inner.updateFloorPlanMarkers(
+      locationId,
+      markers,
+      cancelToken: cancelToken,
+    );
+    if (g == null || _gid() != g) return;
+    final id = 'floor:$locationId';
+    final hit = await _read(g, _floorPlanType, id);
+    if (hit == null || hit['present'] == false) return;
+    try {
+      final plan = FloorPlan.fromJson(hit).copyWith(markers: markers);
+      await _write(g, _floorPlanType, id, plan.toJson());
+    } catch (_) {
+      await _drop(g, _floorPlanType, id);
+    }
+  }
 
   @override
-  Future<void> deleteFloorPlan(String locationId, {CancelToken? cancelToken}) =>
-      _inner.deleteFloorPlan(locationId, cancelToken: cancelToken);
+  Future<void> deleteFloorPlan(
+    String locationId, {
+    CancelToken? cancelToken,
+  }) async {
+    final g = _gid();
+    await _inner.deleteFloorPlan(locationId, cancelToken: cancelToken);
+    if (g != null && _gid() == g) {
+      await _write(g, _floorPlanType, 'floor:$locationId', {'present': false});
+    }
+  }
 }

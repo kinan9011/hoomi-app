@@ -8768,6 +8768,10 @@ MeterStatsOut _$MeterStatsOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MeterStatsOut {
   String get meterId => throw _privateConstructorUsedError;
+
+  /// ISO code the money fields are in: the contract's currency, else the
+  /// household's (D9). Null/empty from older servers.
+  String? get currency => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodStart => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
@@ -8802,6 +8806,7 @@ abstract class $MeterStatsOutCopyWith<$Res> {
   @useResult
   $Res call({
     String meterId,
+    String? currency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
@@ -8838,6 +8843,7 @@ class _$MeterStatsOutCopyWithImpl<$Res, $Val extends MeterStatsOut>
   @override
   $Res call({
     Object? meterId = null,
+    Object? currency = freezed,
     Object? periodStart = null,
     Object? periodEnd = null,
     Object? consumed = null,
@@ -8856,6 +8862,10 @@ class _$MeterStatsOutCopyWithImpl<$Res, $Val extends MeterStatsOut>
                 ? _value.meterId
                 : meterId // ignore: cast_nullable_to_non_nullable
                       as String,
+            currency: freezed == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String?,
             periodStart: null == periodStart
                 ? _value.periodStart
                 : periodStart // ignore: cast_nullable_to_non_nullable
@@ -8951,6 +8961,7 @@ abstract class _$$MeterStatsOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String meterId,
+    String? currency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
@@ -8989,6 +9000,7 @@ class __$$MeterStatsOutImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? meterId = null,
+    Object? currency = freezed,
     Object? periodStart = null,
     Object? periodEnd = null,
     Object? consumed = null,
@@ -9007,6 +9019,10 @@ class __$$MeterStatsOutImplCopyWithImpl<$Res>
             ? _value.meterId
             : meterId // ignore: cast_nullable_to_non_nullable
                   as String,
+        currency: freezed == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String?,
         periodStart: null == periodStart
             ? _value.periodStart
             : periodStart // ignore: cast_nullable_to_non_nullable
@@ -9061,6 +9077,7 @@ class __$$MeterStatsOutImplCopyWithImpl<$Res>
 class _$MeterStatsOutImpl implements _MeterStatsOut {
   const _$MeterStatsOutImpl({
     required this.meterId,
+    this.currency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
@@ -9083,6 +9100,11 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
 
   @override
   final String meterId;
+
+  /// ISO code the money fields are in: the contract's currency, else the
+  /// household's (D9). Null/empty from older servers.
+  @override
+  final String? currency;
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime periodStart;
@@ -9136,7 +9158,7 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
 
   @override
   String toString() {
-    return 'MeterStatsOut(meterId: $meterId, periodStart: $periodStart, periodEnd: $periodEnd, consumed: $consumed, costToDate: $costToDate, prepaidToDate: $prepaidToDate, balance: $balance, projection: $projection, deviceBreakdown: $deviceBreakdown, timeSeries: $timeSeries, anomalies: $anomalies, comparison: $comparison)';
+    return 'MeterStatsOut(meterId: $meterId, currency: $currency, periodStart: $periodStart, periodEnd: $periodEnd, consumed: $consumed, costToDate: $costToDate, prepaidToDate: $prepaidToDate, balance: $balance, projection: $projection, deviceBreakdown: $deviceBreakdown, timeSeries: $timeSeries, anomalies: $anomalies, comparison: $comparison)';
   }
 
   @override
@@ -9145,6 +9167,8 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
         (other.runtimeType == runtimeType &&
             other is _$MeterStatsOutImpl &&
             (identical(other.meterId, meterId) || other.meterId == meterId) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
             (identical(other.periodStart, periodStart) ||
                 other.periodStart == periodStart) &&
             (identical(other.periodEnd, periodEnd) ||
@@ -9179,6 +9203,7 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
   int get hashCode => Object.hash(
     runtimeType,
     meterId,
+    currency,
     periodStart,
     periodEnd,
     consumed,
@@ -9209,6 +9234,7 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
 abstract class _MeterStatsOut implements MeterStatsOut {
   const factory _MeterStatsOut({
     required final String meterId,
+    final String? currency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
@@ -9229,6 +9255,11 @@ abstract class _MeterStatsOut implements MeterStatsOut {
 
   @override
   String get meterId;
+
+  /// ISO code the money fields are in: the contract's currency, else the
+  /// household's (D9). Null/empty from older servers.
+  @override
+  String? get currency;
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodStart;

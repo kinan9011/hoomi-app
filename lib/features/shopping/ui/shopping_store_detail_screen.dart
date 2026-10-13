@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/adaptive_shell.dart';
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
@@ -10,7 +13,8 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
+import '../../../core/pantry/pantry_enums.dart';
+import '../data/shopping_repository.dart';
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_aisle_row.dart';
@@ -37,6 +41,8 @@ class _ShoppingStoreDetailScreenState
     extends ConsumerState<ShoppingStoreDetailScreen> {
   bool _isAisleMutationInProgress = false;
   bool _isStoreMutationInProgress = false;
+  bool _isLoadingDetail = true;
+  StoreDetailLoadResult? _detailResult;
 
   @override
   void initState() {
@@ -55,10 +61,27 @@ class _ShoppingStoreDetailScreenState
     }
   }
 
-  Future<void> _loadStore() {
-    return ref
+  Future<void> _loadStore() async {
+    final storeId = widget.storeId;
+    if (mounted) setState(() => _isLoadingDetail = true);
+    final result = await ref
         .read(shoppingStoresControllerProvider.notifier)
-        .loadStoreDetail(widget.storeId);
+        .loadStoreDetail(storeId);
+    // Ignore a late answer for a store this screen no longer shows.
+    if (!mounted || storeId != widget.storeId) return;
+    setState(() {
+      _isLoadingDetail = false;
+      _detailResult = result;
+    });
+  }
+
+  /// Back to wherever the user came from, or the store list after a deep link.
+  void _leave() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(Routes.shoppingStores_);
+    }
   }
 
   @override
@@ -67,12 +90,9 @@ class _ShoppingStoreDetailScreenState
     final store = state.stores
         .where((candidate) => candidate.id == widget.storeId)
         .firstOrNull;
-    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: widget.showAppBar
-          ? _buildAppBar(context, l10n, state.status)
-          : null,
+      appBar: widget.showAppBar ? AppBar(leading: shellLeading(context)) : null,
       body: HoomiFoldAwarePane(
         child: SafeArea(
           top: !widget.showAppBar,
@@ -91,14 +111,6 @@ class _ShoppingStoreDetailScreenState
     );
   }
 
-  PreferredSizeWidget _buildAppBar(
-    BuildContext context,
-    AppLocalizations l10n,
-    ShoppingStoresStatus state,
-  ) {
-    return AppBar(leading: const BackButton());
-  }
-
   List<Widget> _buildSlivers(
     BuildContext context,
     ShoppingStoresStatus status,
@@ -106,7 +118,13 @@ class _ShoppingStoreDetailScreenState
   ) {
     final l10n = AppLocalizations.of(context)!;
 
-    if (status == ShoppingStoresStatus.loading && store == null) {
+    final notFound =
+        store == null && _detailResult == StoreDetailLoadResult.notFound;
+    final detailFailed =
+        !_isLoadingDetail && _detailResult == StoreDetailLoadResult.failed;
+    final failed = detailFailed || status == ShoppingStoresStatus.failure;
+
+    if (store == null && !notFound && (_isLoadingDetail || !failed)) {
       return <Widget>[
         SliverPadding(
           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -127,7 +145,6 @@ class _ShoppingStoreDetailScreenState
     }
 
     if (store == null) {
-      final failed = status == ShoppingStoresStatus.failure;
       return <Widget>[
         SliverPadding(
           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -143,13 +160,11 @@ class _ShoppingStoreDetailScreenState
         SliverFillRemaining(
           hasScrollBody: false,
           child: ErrorView(
-            message: failed
-                ? l10n.shoppingStoresLoadFailure
-                : l10n.shoppingStoreNotFound,
-            onRetry: failed
-                ? _loadStore
-                : () => Navigator.of(context).maybePop(),
-            retryLabel: failed ? l10n.shoppingRetry : l10n.shoppingGoBack,
+            message: notFound
+                ? l10n.shoppingStoreNotFound
+                : l10n.shoppingStoresLoadFailure,
+            onRetry: notFound ? _leave : _loadStore,
+            retryLabel: notFound ? l10n.shoppingGoBack : l10n.shoppingRetry,
           ),
         ),
       ];
@@ -189,9 +204,11 @@ class _ShoppingStoreDetailScreenState
           ),
         ),
       ),
-      if (status == ShoppingStoresStatus.loading)
+      if (status == ShoppingStoresStatus.loading || _isLoadingDetail)
         const SliverToBoxAdapter(child: LinearProgressIndicator(minHeight: 2)),
-      if (status == ShoppingStoresStatus.failure)
+      // Only the detail fetch matters once the store is on screen; a failed
+      // list refresh elsewhere must not flag this page.
+      if (detailFailed)
         SliverPadding(
           padding: const EdgeInsetsDirectional.fromSTEB(
             HoomiSpacing.md,
@@ -219,7 +236,7 @@ class _ShoppingStoreDetailScreenState
             onReorder: (oldIndex, newIndex) =>
                 _reorderAisles(store, oldIndex, newIndex),
             onDeleteAisle: (index) => _deleteAisle(store, index),
-            onEditStore: () => _showEditSheet(context, store),
+            onAddAisle: actionsDisabled ? null : () => _addAisle(store),
             onEditMapping: () => _openMappingEditor(context, store),
           ),
         ),
@@ -246,6 +263,8 @@ class _ShoppingStoreDetailScreenState
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
 
+    // The controller applies the new order optimistically, so the list does
+    // not snap back while saving; it rolls back if the save fails.
     setState(() => _isAisleMutationInProgress = true);
     final succeeded = await _updateStore(
       store,
@@ -316,6 +335,42 @@ class _ShoppingStoreDetailScreenState
     );
   }
 
+  Future<void> _addAisle(StoreOut store) async {
+    if (_isAisleMutationInProgress) return;
+    final l10n = AppLocalizations.of(context)!;
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => _AddAisleDialog(
+        defaultName: l10n.shoppingStoreAisleNumber(store.aisles.length + 1),
+      ),
+    );
+    if (name == null || !mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    final normalized = normalizeStoreAisles(
+      store.aisles,
+      store.aisleCategoryMap,
+    );
+    final aisles = _renumberAisles([
+      ...normalized.aisles,
+      StoreAisle(id: newStoreAisleId(), name: name, position: 0),
+    ]);
+
+    setState(() => _isAisleMutationInProgress = true);
+    final succeeded = await _updateStore(
+      store,
+      aisles: aisles,
+      aisleCategoryMap: normalized.categoryMap,
+    );
+    if (!mounted) return;
+    setState(() => _isAisleMutationInProgress = false);
+    if (!succeeded) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.shoppingStoreAddAisleFailed)),
+      );
+    }
+  }
+
   List<StoreAisle> _renumberAisles(List<StoreAisle> aisles) {
     return <StoreAisle>[
       for (var i = 0; i < aisles.length; i++) aisles[i].copyWith(position: i),
@@ -326,27 +381,20 @@ class _ShoppingStoreDetailScreenState
     StoreOut store, {
     required List<StoreAisle> aisles,
     required Map<String, List<String>> aisleCategoryMap,
-  }) async {
-    try {
-      await ref
-          .read(shoppingStoresControllerProvider.notifier)
-          .updateStore(
-            store.id,
-            StoreUpdate(
-              name: store.name,
-              description: store.description,
-              address: store.address,
-              color: store.color,
-              aisles: aisles,
-              aisleCategoryMap: aisleCategoryMap,
-            ),
-          );
-      if (!mounted) return false;
-      return ref.read(shoppingStoresControllerProvider).mutationStatus ==
-          ShoppingMutationStatus.success;
-    } catch (_) {
-      return false;
-    }
+  }) {
+    return ref
+        .read(shoppingStoresControllerProvider.notifier)
+        .updateStore(
+          store.id,
+          StoreUpdate(
+            name: store.name,
+            description: store.description,
+            address: store.address,
+            color: store.color,
+            aisles: aisles,
+            aisleCategoryMap: aisleCategoryMap,
+          ),
+        );
   }
 
   void _openMappingEditor(BuildContext context, StoreOut store) {
@@ -396,29 +444,16 @@ class _ShoppingStoreDetailScreenState
     );
     if (confirmed != true || !mounted) return;
 
-    final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _isStoreMutationInProgress = true);
 
-    var succeeded = false;
-    try {
-      final stateBefore = ref.read(shoppingStoresControllerProvider);
-      await ref
-          .read(shoppingStoresControllerProvider.notifier)
-          .deleteStore(store.id);
-      if (!mounted) return;
-      final stateAfter = ref.read(shoppingStoresControllerProvider);
-      succeeded =
-          stateAfter.mutationStatus == ShoppingMutationStatus.success ||
-          (stateBefore.stores.any((candidate) => candidate.id == store.id) &&
-              !stateAfter.stores.any((candidate) => candidate.id == store.id));
-    } catch (_) {
-      succeeded = false;
-    }
+    final succeeded = await ref
+        .read(shoppingStoresControllerProvider.notifier)
+        .deleteStore(store.id);
 
     if (!mounted) return;
     if (succeeded) {
-      navigator.pop();
+      _leave();
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.shoppingStoreDeleted)),
       );
@@ -494,7 +529,7 @@ class _StoreDetailContent extends StatelessWidget {
     required this.aisleMutationInProgress,
     required this.onReorder,
     required this.onDeleteAisle,
-    required this.onEditStore,
+    required this.onAddAisle,
     required this.onEditMapping,
   });
 
@@ -503,7 +538,7 @@ class _StoreDetailContent extends StatelessWidget {
   final bool aisleMutationInProgress;
   final void Function(int oldIndex, int newIndex) onReorder;
   final ValueChanged<int> onDeleteAisle;
-  final VoidCallback onEditStore;
+  final VoidCallback? onAddAisle;
   final VoidCallback onEditMapping;
 
   @override
@@ -515,10 +550,11 @@ class _StoreDetailContent extends StatelessWidget {
           mutationInProgress: aisleMutationInProgress,
           onReorder: onReorder,
           onDeleteAisle: onDeleteAisle,
-          onEditStore: onEditStore,
+          onAddAisle: onAddAisle,
         );
         final mapping = _MappingPanel(
           mappedCategoryCount: mappedCategoryCount,
+          hasAisles: store.aisles.isNotEmpty,
           onEdit: onEditMapping,
         );
 
@@ -529,6 +565,8 @@ class _StoreDetailContent extends StatelessWidget {
               aisles,
               const SizedBox(height: HoomiSpacing.md),
               mapping,
+              const SizedBox(height: HoomiSpacing.md),
+              _StoreListsPanel(storeId: store.id),
             ],
           );
         }
@@ -538,7 +576,16 @@ class _StoreDetailContent extends StatelessWidget {
           children: [
             Expanded(flex: 2, child: aisles),
             const SizedBox(width: HoomiSpacing.md),
-            Expanded(child: mapping),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  mapping,
+                  const SizedBox(height: HoomiSpacing.md),
+                  _StoreListsPanel(storeId: store.id),
+                ],
+              ),
+            ),
           ],
         );
       },
@@ -552,14 +599,14 @@ class _AislesPanel extends StatelessWidget {
     required this.mutationInProgress,
     required this.onReorder,
     required this.onDeleteAisle,
-    required this.onEditStore,
+    required this.onAddAisle,
   });
 
   final StoreOut store;
   final bool mutationInProgress;
   final void Function(int oldIndex, int newIndex) onReorder;
   final ValueChanged<int> onDeleteAisle;
-  final VoidCallback onEditStore;
+  final VoidCallback? onAddAisle;
 
   @override
   Widget build(BuildContext context) {
@@ -598,9 +645,9 @@ class _AislesPanel extends StatelessWidget {
                 ),
                 const SizedBox(width: HoomiSpacing.sm),
                 IconButton(
-                  onPressed: mutationInProgress ? null : onEditStore,
-                  tooltip: l10n.shoppingEditStore,
-                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: onAddAisle,
+                  tooltip: l10n.shoppingStoreAddAisleTitle,
+                  icon: const Icon(Icons.add),
                 ),
               ],
             ),
@@ -631,10 +678,10 @@ class _AislesPanel extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: HoomiSpacing.md),
-                    TextButton.icon(
-                      onPressed: onEditStore,
+                    FilledButton.tonalIcon(
+                      onPressed: onAddAisle,
                       icon: const Icon(Icons.add),
-                      label: Text(l10n.shoppingAdd),
+                      label: Text(l10n.shoppingStoreAddAisleTitle),
                     ),
                   ],
                 ),
@@ -649,7 +696,8 @@ class _AislesPanel extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final aisle = store.aisles[index];
                   return ShoppingAisleRow(
-                    key: ValueKey(aisle.id ?? 'aisle-$index'),
+                    // Index-qualified: legacy aisles may share an empty id.
+                    key: ValueKey('${aisle.id}-$index'),
                     aisle: aisle,
                     reorderIndex: index,
                     reorderEnabled: !mutationInProgress,
@@ -665,13 +713,102 @@ class _AislesPanel extends StatelessWidget {
   }
 }
 
+/// Non-template lists tied to a store (`GET /shopping/lists?storeId=`),
+/// archived ones left out.
+final _storeListsProvider = FutureProvider.autoDispose
+    .family<List<ShoppingListOut>, String>((ref, storeId) async {
+      final lists = await ref
+          .read(shoppingRepositoryProvider)
+          .fetchLists(ShoppingListQuery(storeId: storeId, isTemplate: false));
+      return lists
+          .where(
+            (l) =>
+                !l.isTemplate &&
+                l.storeId == storeId &&
+                l.status != ShoppingListStatus.archived,
+          )
+          .toList(growable: false);
+    });
+
+class _StoreListsPanel extends ConsumerWidget {
+  const _StoreListsPanel({required this.storeId});
+
+  final String storeId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
+    final lists = ref.watch(_storeListsProvider(storeId));
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        border: Border.all(color: colors.hairlineSoft),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SectionHeader(label: l10n.shoppingStoreListsTitle),
+            const SizedBox(height: HoomiSpacing.xs),
+            lists.when(
+              loading: () => const LinearProgressIndicator(),
+              error: (_, _) => HoomiInlineErrorBanner(
+                message: l10n.shoppingListsLoadFailure,
+                retryLabel: l10n.shoppingRetry,
+                onRetry: () => ref.invalidate(_storeListsProvider(storeId)),
+              ),
+              data: (items) => items.isEmpty
+                  ? Text(
+                      l10n.shoppingStoreListsEmpty,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colors.inkMuted,
+                      ),
+                    )
+                  : Column(
+                      children: [
+                        for (final list in items)
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.checklist_outlined),
+                            title: Text(
+                              list.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle: Text(
+                              l10n.shoppingHeaderCheckedCount(
+                                list.checkedCount,
+                                list.itemCount,
+                              ),
+                            ),
+                            onTap: () => context.push(
+                              Routes.shoppingListDetail_(id: list.id),
+                            ),
+                          ),
+                      ],
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _MappingPanel extends StatelessWidget {
   const _MappingPanel({
     required this.mappedCategoryCount,
+    required this.hasAisles,
     required this.onEdit,
   });
 
   final int mappedCategoryCount;
+  final bool hasAisles;
   final VoidCallback onEdit;
 
   @override
@@ -703,20 +840,72 @@ class _MappingPanel extends StatelessWidget {
             ),
             const SizedBox(height: HoomiSpacing.md),
             Text(
-              l10n.shoppingMappedCategoriesCount(mappedCategoryCount),
+              hasAisles
+                  ? l10n.shoppingMappedCategoriesCount(mappedCategoryCount)
+                  : l10n.shoppingNoAislesToMap,
               style: theme.textTheme.labelLarge?.copyWith(
                 color: colors.inkMuted,
               ),
             ),
             const SizedBox(height: HoomiSpacing.md),
             FilledButton.tonalIcon(
-              onPressed: onEdit,
+              onPressed: hasAisles ? onEdit : null,
               icon: const Icon(Icons.tune),
               label: Text(l10n.shoppingEdit),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _AddAisleDialog extends StatefulWidget {
+  const _AddAisleDialog({required this.defaultName});
+
+  final String defaultName;
+
+  @override
+  State<_AddAisleDialog> createState() => _AddAisleDialogState();
+}
+
+class _AddAisleDialogState extends State<_AddAisleDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final name = _controller.text.trim();
+    Navigator.of(context).pop(name.isEmpty ? widget.defaultName : name);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AlertDialog(
+      title: Text(l10n.shoppingStoreAddAisleTitle),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        textCapitalization: TextCapitalization.words,
+        textInputAction: TextInputAction.done,
+        decoration: InputDecoration(hintText: widget.defaultName),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.shoppingCancel),
+        ),
+        FilledButton(
+          onPressed: _submit,
+          child: Text(l10n.shoppingStoreAddAisle),
+        ),
+      ],
     );
   }
 }

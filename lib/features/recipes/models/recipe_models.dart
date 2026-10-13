@@ -437,13 +437,38 @@ class AddToListRequest with _$AddToListRequest {
       _$AddToListRequestFromJson(json);
 }
 
+/// An ingredient add-to-list did not add (the server embeds the full
+/// ingredient; only what the UI shows is read).
+@freezed
+class AddToListSkipped with _$AddToListSkipped {
+  const factory AddToListSkipped({
+    @Default('') String id,
+    @Default('') String name,
+
+    /// `not-selected`, `excluded`, `available`, `unsupported-unit` or
+    /// `zero-quantity`.
+    @Default('') String reason,
+  }) = _AddToListSkipped;
+
+  factory AddToListSkipped.fromJson(Map<String, dynamic> json) =>
+      _$AddToListSkippedFromJson(json);
+}
+
 @freezed
 class AddToListResponse with _$AddToListResponse {
   @JsonSerializable(explicitToJson: true)
   const factory AddToListResponse({
     @Default(<ShoppingItemOut>[]) List<ShoppingItemOut> created,
-    @Default(<RecipeIngredientOut>[]) List<RecipeIngredientOut> skipped,
+    @Default(<AddToListSkipped>[]) List<AddToListSkipped> skipped,
   }) = _AddToListResponse;
+
+  const AddToListResponse._();
+
+  /// Skipped rows the user did not deselect themselves: the ones worth
+  /// reporting (unsupported unit, zero quantity, already in stock).
+  List<AddToListSkipped> get notAdded => skipped
+      .where((s) => s.reason != 'not-selected' && s.reason != 'excluded')
+      .toList(growable: false);
 
   factory AddToListResponse.fromJson(Map<String, dynamic> json) =>
       _$AddToListResponseFromJson(json);
@@ -530,10 +555,29 @@ class MealPlanCreate with _$MealPlanCreate {
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     required MealSlot mealSlot,
     String? notes,
+
+    /// Overrides the recipe's servings for this entry (`null` = default).
+    int? servings,
   }) = _MealPlanCreate;
 
   factory MealPlanCreate.fromJson(Map<String, dynamic> json) =>
       _$MealPlanCreateFromJson(json);
+}
+
+/// `PUT /meal-plans/{id}` body: replaces date, slot, notes and servings
+/// (omitted notes/servings are cleared). The recipe stays the same.
+@freezed
+class MealPlanUpdate with _$MealPlanUpdate {
+  const factory MealPlanUpdate({
+    required String plannedDate,
+    @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
+    required MealSlot mealSlot,
+    String? notes,
+    int? servings,
+  }) = _MealPlanUpdate;
+
+  factory MealPlanUpdate.fromJson(Map<String, dynamic> json) =>
+      _$MealPlanUpdateFromJson(json);
 }
 
 @freezed
@@ -547,6 +591,12 @@ class MealPlanOut with _$MealPlanOut {
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     required MealSlot mealSlot,
     String? notes,
+
+    /// Entry-specific servings; `null` means [recipeServings].
+    int? servings,
+
+    /// The recipe's default servings (0 from servers that predate it).
+    @Default(0) int recipeServings,
   }) = _MealPlanOut;
 
   factory MealPlanOut.fromJson(Map<String, dynamic> json) =>
@@ -561,16 +611,88 @@ class RecipeQuery {
   final List<String>? tag;
   final bool? favorites;
 
-  const RecipeQuery({this.categoryId, this.q, this.tag, this.favorites});
+  /// Server sort key: `name` (default), `updated` (newest first) or
+  /// `cookTime`.
+  final String? sort;
 
+  /// 1-based page. With [page] or [pageSize] set, `GET /recipes` answers
+  /// with a `{page, pageSize, total, items}` envelope instead of an array.
+  final int? page;
+  final int? pageSize;
+
+  static const String sortName = 'name';
+  static const String sortUpdated = 'updated';
+
+  /// Page size of the main recipe list (server max is 200).
+  static const int defaultPageSize = 50;
+
+  const RecipeQuery({
+    this.categoryId,
+    this.q,
+    this.tag,
+    this.favorites,
+    this.sort,
+    this.page,
+    this.pageSize,
+  });
+
+  /// Same filters and sort, another page.
+  RecipeQuery withPage(int? page, int? pageSize) => RecipeQuery(
+    categoryId: categoryId,
+    q: q,
+    tag: tag,
+    favorites: favorites,
+    sort: sort,
+    page: page,
+    pageSize: pageSize,
+  );
+
+  /// Query string for `GET /recipes` (backend `repo.RecipeQuery`, decoded by
+  /// gorilla/schema): `categoryId`, `favorites`, `q`, a **repeated** `tag`
+  /// (`tag=a&tag=b`, any of them, case-insensitive by name), `sort` and
+  /// `page`/`pageSize`. A comma-joined `tag=a,b` would be read as one tag
+  /// named "a,b" and match nothing.
   Map<String, dynamic> toQueryParameters() {
     final params = <String, dynamic>{};
-    if (categoryId != null) params['categoryId'] = categoryId!;
-    if (q != null) params['q'] = q!;
-    if (tag != null && tag!.isNotEmpty) params['tag'] = tag!.join(',');
-    if (favorites != null) params['favorites'] = favorites!;
+    final category = categoryId?.trim();
+    if (category != null && category.isNotEmpty) {
+      params['categoryId'] = category;
+    }
+    final search = q?.trim();
+    if (search != null && search.isNotEmpty) params['q'] = search;
+    final tags = tag
+        ?.map((t) => t.trim())
+        .where((t) => t.isNotEmpty)
+        .toSet()
+        .toList(growable: false);
+    if (tags != null && tags.isNotEmpty) params['tag'] = tags;
+    // `favorites=false` is the same as no filter server-side.
+    if (favorites == true) params['favorites'] = true;
+    // `name` is the server default; omitting it keeps cache keys stable.
+    if (sort != null && sort != sortName) params['sort'] = sort;
+    if (page != null && page! > 0) params['page'] = page;
+    if (pageSize != null && pageSize! > 0) params['pageSize'] = pageSize;
     return params;
   }
+
+  /// Stable string form of [toQueryParameters], used as a cache key.
+  String get cacheKey {
+    final params = toQueryParameters();
+    final keys = params.keys.toList()..sort();
+    return keys
+        .map((k) {
+          final v = params[k];
+          return '$k=${v is List ? (List.of(v)..sort()).join('|') : v}';
+        })
+        .join('&');
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is RecipeQuery && other.cacheKey == cacheKey;
+
+  @override
+  int get hashCode => cacheKey.hashCode;
 }
 
 class MealPlanQuery {

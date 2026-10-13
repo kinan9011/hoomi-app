@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/app_exception.dart';
@@ -8,6 +7,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_spool_detail_controller.dart';
 import '../../models/printing_models.dart';
+import 'printing_number_input.dart';
 import 'printing_weight_gauge.dart';
 
 /// Modal bottom sheet for recording spool consumption.
@@ -66,7 +66,7 @@ class _PrintingWeightAdjustSheetState
 
   Future<void> _submitByWeight() async {
     final text = _weightCtrl.text.trim();
-    final value = double.tryParse(text);
+    final value = parsePrintingDecimal(text);
     final l10n = AppLocalizations.of(context)!;
     if (value == null || value < 0) {
       setState(() => _weightError = l10n.printingWeightAdjustErrorNegative);
@@ -92,7 +92,7 @@ class _PrintingWeightAdjustSheetState
 
   Future<void> _submitByLength() async {
     final text = _lengthCtrl.text.trim();
-    final value = double.tryParse(text);
+    final value = parsePrintingDecimal(text);
     final l10n = AppLocalizations.of(context)!;
     if (value == null || value < 0) {
       setState(() => _lengthError = l10n.printingWeightAdjustErrorNegative);
@@ -117,7 +117,7 @@ class _PrintingWeightAdjustSheetState
 
   Future<void> _submitByScale() async {
     final text = _grossCtrl.text.trim();
-    final value = double.tryParse(text);
+    final value = parsePrintingDecimal(text);
     final l10n = AppLocalizations.of(context)!;
     final spool = ref
         .read(printingSpoolDetailControllerProvider(widget.spoolId))
@@ -151,9 +151,10 @@ class _PrintingWeightAdjustSheetState
       printingSpoolDetailControllerProvider(widget.spoolId),
     );
     if (state.mutationStatus == PrintingMutationStatus.success) {
+      final messenger = ScaffoldMessenger.of(context);
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Weight updated successfully.')),
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.printingWeightAdjustSuccess)),
       );
       return;
     }
@@ -207,9 +208,9 @@ class _PrintingWeightAdjustSheetState
       return;
     }
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Failed to adjust weight. Try again.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.printingWeightAdjustError)));
   }
 
   Future<void> _onRetryPressed() async {
@@ -241,16 +242,17 @@ class _PrintingWeightAdjustSheetState
     final s = spoolState.spool;
     final weightTotal = s?.weightTotal ?? widget.currentWeight;
     final weightUsed = s?.weightUsed ?? 0.0;
-    final totalStr = weightTotal.toStringAsFixed(0);
-    final usedStr = weightUsed.toStringAsFixed(0);
+    final remaining = (weightTotal - weightUsed).clamp(0.0, weightTotal);
 
     return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          left: HoomiSpacing.lg,
-          right: HoomiSpacing.lg,
-          top: HoomiSpacing.lg,
-          bottom: MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
+      // Scrollable so the fixed-height tab body never overflows on short
+      // screens, with the keyboard up, or at large text scales.
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          HoomiSpacing.lg,
+          HoomiSpacing.lg,
+          HoomiSpacing.lg,
+          MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -275,17 +277,22 @@ class _PrintingWeightAdjustSheetState
             ),
             const SizedBox(height: HoomiSpacing.xs),
             Text(
-              'Spool total: $totalStr g  (used: $usedStr g)',
+              l10n.printingWeightAdjustCapacityHint(
+                remaining.toStringAsFixed(0),
+                weightTotal.toStringAsFixed(0),
+                weightUsed.toStringAsFixed(0),
+              ),
               style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            PrintingWeightGauge(
-              remaining: (weightTotal - weightUsed).clamp(0.0, weightTotal),
-              initial: weightTotal,
-            ),
+            PrintingWeightGauge(remaining: remaining, initial: weightTotal),
             const SizedBox(height: HoomiSpacing.md),
             TabBar(
               controller: _tabController,
+              // Scrollable so long German/Arabic labels keep their width
+              // instead of wrapping letter by letter.
+              isScrollable: true,
+              tabAlignment: TabAlignment.center,
               labelStyle: textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -371,9 +378,7 @@ class _ByWeightTab extends StatelessWidget {
           TextField(
             controller: controller,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
-            ],
+            inputFormatters: [printingDecimalFormatter],
             decoration: InputDecoration(
               labelText: l10n.printingWeightAdjustFieldWeightUsed,
               errorText: errorText,
@@ -431,9 +436,7 @@ class _ByLengthTab extends StatelessWidget {
           TextField(
             controller: controller,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
-            ],
+            inputFormatters: [printingDecimalFormatter],
             decoration: InputDecoration(
               labelText: l10n.printingWeightAdjustFieldLengthUsed,
               errorText: errorText,
@@ -498,9 +501,7 @@ class _FromScaleTab extends StatelessWidget {
           TextField(
             controller: controller,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
-            ],
+            inputFormatters: [printingDecimalFormatter],
             decoration: InputDecoration(
               labelText: l10n.printingWeightAdjustFieldGrossWeight,
               errorText: errorText,

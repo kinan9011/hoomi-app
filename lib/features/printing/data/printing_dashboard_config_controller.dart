@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -48,6 +49,7 @@ final printingDashboardConfigControllerProvider =
       PrintingDashboardConfigController,
       PrintingDashboardConfigState
     >((ref) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingDashboardConfigController(
@@ -84,7 +86,9 @@ class PrintingDashboardConfigController
       if (!mounted) return;
       state = state.copyWith(
         status: PrintingDashboardConfigStatus.loaded,
-        widgets: config.widgets,
+        // List position drives reorder indices; keep it equal to `order`.
+        widgets: [...config.widgets]
+          ..sort((a, b) => a.order.compareTo(b.order)),
         clearError: true,
       );
     } on DioException catch (error) {
@@ -128,8 +132,9 @@ class PrintingDashboardConfigController
               : w,
         )
         .toList(growable: false);
+    final previous = state.widgets;
     state = state.copyWith(widgets: next);
-    await _persist(next);
+    await _persist(next, previous);
   }
 
   /// Reorder a single widget (used by ReorderableListView). Index is into the
@@ -147,13 +152,18 @@ class PrintingDashboardConfigController
       for (var i = 0; i < next.length; i++)
         WidgetConfig(id: next[i].id, visible: next[i].visible, order: i),
     ];
+    final previous = state.widgets;
     state = state.copyWith(widgets: renumbered);
-    await _persist(renumbered);
+    await _persist(renumbered, previous);
   }
 
-  /// Persist the current widget list. Reverts local state on failure.
-  Future<void> _persist(List<WidgetConfig> widgets) async {
-    final snapshot = state.widgets;
+  /// Persist [widgets]. Reverts local state to [snapshot] on failure (the
+  /// snapshot used to be taken after the optimistic write, so the revert
+  /// was a no-op).
+  Future<void> _persist(
+    List<WidgetConfig> widgets,
+    List<WidgetConfig> snapshot,
+  ) async {
     try {
       await _repository.updateDashboardConfig(
         DashboardConfigUpdate(widgets: widgets),

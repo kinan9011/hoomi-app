@@ -9,11 +9,13 @@ import '../../../../core/routing/generated/manifest.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/meta_chip.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/item_detail_controller.dart';
 import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
+import 'condition_entry_tile.dart';
 import 'item_attachment_row.dart';
 
 final itemSubItemsProvider = FutureProvider.autoDispose
@@ -33,6 +35,7 @@ class ItemDetailSections extends ConsumerWidget {
     required this.showAll,
     this.onSetPrimary,
     this.canWrite = true,
+    this.canEditQuantity = true,
     this.onPreviewAttachment,
     this.onDownloadAttachment,
     this.onDeleteAttachment,
@@ -44,6 +47,7 @@ class ItemDetailSections extends ConsumerWidget {
   final bool showAll;
   final void Function(String attachmentId)? onSetPrimary;
   final bool canWrite;
+  final bool canEditQuantity;
   final void Function(ItemAttachment)? onPreviewAttachment;
   final void Function(ItemAttachment)? onDownloadAttachment;
   final void Function(ItemAttachment)? onDeleteAttachment;
@@ -85,10 +89,23 @@ class ItemDetailSections extends ConsumerWidget {
     Widget detailRow(IconData icon, String label, String value) =>
         _DetailRow(icon: icon, label: label, value: value, colors: colors);
 
+    final pathChips = path.isNotEmpty
+        ? path
+        : [
+            if (item.location != null)
+              ItemPathEntry(
+                type: ItemPathEntryType.location,
+                id: item.location!.id,
+                name: item.location!.name,
+              ),
+          ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if ((item.description ?? '').isNotEmpty)
+        _ItemHeaderCard(item: item, canEditQuantity: canEditQuantity),
+        const SizedBox(height: HoomiSpacing.md),
+        if ((item.description ?? '').isNotEmpty) ...[
           HoomiCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,6 +122,8 @@ class ItemDetailSections extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: HoomiSpacing.md),
+        ],
         // ── Location section ───────────────────────────────────────────────
         HoomiCard(
           child: Column(
@@ -115,10 +134,17 @@ class ItemDetailSections extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: HoomiSpacing.sm),
+              if (pathChips.isEmpty)
+                Text(
+                  l10n.itemDetailsNoLocation,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+                ),
               Wrap(
                 spacing: HoomiSpacing.xs,
                 runSpacing: HoomiSpacing.xs,
-                children: path
+                children: pathChips
                     .map(
                       (entry) => entry.id == item.id
                           ? Chip(label: Text(entry.name))
@@ -138,26 +164,28 @@ class ItemDetailSections extends ConsumerWidget {
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        HoomiCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.itemTagsSection,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Wrap(
-                spacing: HoomiSpacing.xs,
-                runSpacing: HoomiSpacing.xs,
-                children: item.tags
-                    .map((entry) => Chip(label: Text(entry.name)))
-                    .toList(growable: false),
-              ),
-            ],
+        if (item.tags.isNotEmpty) ...[
+          HoomiCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.itemTagsSection,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                Wrap(
+                  spacing: HoomiSpacing.xs,
+                  runSpacing: HoomiSpacing.xs,
+                  children: item.tags
+                      .map((entry) => Chip(label: Text(entry.name)))
+                      .toList(growable: false),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
+          const SizedBox(height: HoomiSpacing.md),
+        ],
 
         // ── Information section ────────────────────────────────────────────
         HoomiCard(
@@ -169,14 +197,6 @@ class ItemDetailSections extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: HoomiSpacing.sm),
-              if ((item.description ?? '').isNotEmpty) ...[
-                detailRow(
-                  Icons.notes_outlined,
-                  l10n.itemFormDescriptionLabel,
-                  item.description!,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-              ],
               if ((item.serialNumber ?? '').isNotEmpty) ...[
                 detailRow(
                   Icons.fingerprint_outlined,
@@ -201,61 +221,24 @@ class ItemDetailSections extends ConsumerWidget {
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
               ],
-              if ((item.condition ?? '').isNotEmpty)
+              if ((item.condition ?? '').isNotEmpty) ...[
                 detailRow(
-                  Icons.star_outline,
+                  Icons.fact_check_outlined,
                   l10n.itemFormConditionLabel,
-                  item.condition!,
+                  ConditionEntryTile.conditionLabel(l10n, item.condition!),
                 ),
+                const SizedBox(height: HoomiSpacing.sm),
+              ],
               detailRow(
-                Icons.star_outline,
+                Icons.add_circle_outline,
                 l10n.createdAt,
                 dateFmt.format(item.createdAt.toLocal()),
               ),
+              const SizedBox(height: HoomiSpacing.sm),
               detailRow(
-                Icons.star_outline,
+                Icons.update,
                 l10n.updatedAt,
                 dateFmt.format(item.updatedAt.toLocal()),
-              ),
-              // ── Inline quantity control (ITEM-09) ──────────────────────
-              const SizedBox(height: HoomiSpacing.sm),
-              Consumer(
-                builder: (context, ref, _) {
-                  final controller = ref.read(
-                    itemDetailControllerProvider(item.id).notifier,
-                  );
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 44,
-                        height: 44,
-                        child: IconButton(
-                          icon: const Icon(Icons.remove_outlined),
-                          tooltip: l10n.decreaseQuantityTooltip,
-                          onPressed: item.quantity <= 1
-                              ? null
-                              : () => controller.patchQuantity(-1),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Text(
-                        '${item.quantity}',
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      SizedBox(
-                        width: 44,
-                        height: 44,
-                        child: IconButton(
-                          icon: const Icon(Icons.add_outlined),
-                          tooltip: l10n.increaseQuantityTooltip,
-                          onPressed: () => controller.patchQuantity(1),
-                        ),
-                      ),
-                    ],
-                  );
-                },
               ),
             ],
           ),
@@ -408,13 +391,7 @@ class ItemDetailSections extends ConsumerWidget {
               for (final field in item.fields)
                 ListTile(
                   title: Text(field.name),
-                  subtitle: Text(
-                    field.textValue.isNotEmpty
-                        ? field.textValue
-                        : field.numberValue != 0
-                        ? field.numberValue.toString()
-                        : field.booleanValue.toString(),
-                  ),
+                  subtitle: Text(_customFieldValue(l10n, field)),
                 ),
           ],
         ),
@@ -424,29 +401,24 @@ class ItemDetailSections extends ConsumerWidget {
           Consumer(
             builder: (context, ref, _) {
               final subItemsAsync = ref.watch(itemSubItemsProvider(item.id));
-              final hasSubItems = subItemsAsync.maybeWhen(
-                data: (s) => s.isNotEmpty,
+              // Only show the section once we know there is something to
+              // show (or something went wrong) — no spinner flash for the
+              // common no-children case.
+              final hide = subItemsAsync.maybeWhen(
+                data: (s) => s.isEmpty,
+                error: (_, _) => false,
                 orElse: () => true,
               );
-              if (!hasSubItems) return const SizedBox.shrink();
+              if (hide) return const SizedBox.shrink();
               return ExpansionTile(
                 initiallyExpanded: true,
                 title: Text(l10n.subItemsSectionLabel),
                 children: subItemsAsync.when(
-                  loading: () => [
-                    const SizedBox(
-                      height: 20,
-                      child: Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    ),
-                  ],
+                  loading: () => const [],
                   error: (e, _) => [
                     HoomiInlineErrorBanner(
-                      message: AppLocalizations.of(
-                        context,
-                      )!.analyticsSectionError,
-                      retryLabel: AppLocalizations.of(context)!.commonRetry,
+                      message: l10n.itemDetailSubItemsError,
+                      retryLabel: l10n.commonRetry,
                       onRetry: () =>
                           ref.invalidate(itemSubItemsProvider(item.id)),
                     ),
@@ -511,6 +483,94 @@ class ItemDetailSections extends ConsumerWidget {
           ],
         ],
       ],
+    );
+  }
+}
+
+String _customFieldValue(AppLocalizations l10n, ItemCustomField field) {
+  return switch (field.type) {
+    'boolean' =>
+      field.booleanValue ? l10n.itemDetailFieldYes : l10n.itemDetailFieldNo,
+    'number' => NumberFormat.decimalPattern().format(field.numberValue),
+    _ =>
+      field.textValue.isNotEmpty ? field.textValue : l10n.nullFieldPlaceholder,
+  };
+}
+
+/// Top-of-page summary: name, asset ID and the inline quantity stepper.
+class _ItemHeaderCard extends ConsumerWidget {
+  const _ItemHeaderCard({required this.item, required this.canEditQuantity});
+
+  final ItemDetail item;
+  final bool canEditQuantity;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final controller = ref.read(itemDetailControllerProvider(item.id).notifier);
+    final assetId = item.assetId.trim();
+
+    return HoomiCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(item.name, style: theme.textTheme.headlineSmall),
+          if (assetId.isNotEmpty || item.archived) ...[
+            const SizedBox(height: HoomiSpacing.xs),
+            Wrap(
+              spacing: HoomiSpacing.xs,
+              runSpacing: HoomiSpacing.xs,
+              children: [
+                if (assetId.isNotEmpty)
+                  HoomiMetaChip(
+                    icon: Icons.qr_code_2,
+                    label: '${l10n.itemFormAssetIdLabel} $assetId',
+                  ),
+                if (item.archived)
+                  HoomiMetaChip(
+                    icon: Icons.archive_outlined,
+                    label: l10n.itemFormArchivedLabel,
+                  ),
+              ],
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.sm),
+          // ── Inline quantity control (ITEM-09) ────────────────────────────
+          // Label in an Expanded, stepper sized to its content: the label
+          // wraps before the buttons get squeezed.
+          Row(
+            children: [
+              Expanded(
+                child: Text(l10n.quantity, style: theme.textTheme.titleMedium),
+              ),
+              if (canEditQuantity)
+                IconButton(
+                  icon: const Icon(Icons.remove_outlined),
+                  tooltip: l10n.decreaseQuantityTooltip,
+                  onPressed: item.quantity <= 1
+                      ? null
+                      : () => controller.patchQuantity(-1),
+                ),
+              ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 32),
+                child: Text(
+                  '${item.quantity}',
+                  key: const Key('itemDetailQuantity'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleLarge,
+                ),
+              ),
+              if (canEditQuantity)
+                IconButton(
+                  icon: const Icon(Icons.add_outlined),
+                  tooltip: l10n.increaseQuantityTooltip,
+                  onPressed: () => controller.patchQuantity(1),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

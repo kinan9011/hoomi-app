@@ -39,13 +39,17 @@ class TransactionSelectionBar extends StatelessWidget {
               onPressed: onClear,
             ),
             const SizedBox(width: HoomiSpacing.xs),
-            Text(
-              l10n.expensesTransactionsAllSelected(selectedCount),
-              style: HoomiOneUi.mainList(
-                context,
-              )?.copyWith(fontWeight: FontWeight.w700, color: colors.ink),
+            Expanded(
+              child: Text(
+                l10n.expensesTransactionsAllSelected(selectedCount),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: HoomiOneUi.mainList(
+                  context,
+                )?.copyWith(fontWeight: FontWeight.w700, color: colors.ink),
+              ),
             ),
-            const Spacer(),
+            const SizedBox(width: HoomiSpacing.xs),
             FilledButton.icon(
               style: FilledButton.styleFrom(
                 backgroundColor: colors.danger,

@@ -2,56 +2,64 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/auth_controller.dart';
 import '../controllers/trash_controller.dart';
+import '../models/settings_models.dart';
+import 'widgets/settings_error_text.dart';
 
 class TrashScreen extends ConsumerWidget {
-  const TrashScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const TrashScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final state = ref.watch(trashControllerProvider);
     final notifier = ref.read(trashControllerProvider.notifier);
+    final canManage =
+        ref.watch(authControllerProvider).user?.can('items:delete') ?? false;
+    final items = state.data.valueOrNull ?? const <TrashItem>[];
 
     return ResponsiveScaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(title: Text(l10n.trashTitle)),
-      floatingActionButton: state.data.maybeWhen(
-        data: (items) => items.isEmpty
-            ? null
-            : FloatingActionButton.extended(
-                onPressed: state.isSubmitting
-                    ? null
-                    : () => _onRestoreAll(context, ref, l10n),
-                icon: const Icon(Icons.restore),
-                label: Text(l10n.trashRestoreAll),
-              ),
-        orElse: () => null,
+      appBar: AppBar(
+        title: Text(l10n.trashTitle),
+        actions: [
+          if (canManage && items.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.delete_sweep_outlined),
+              tooltip: l10n.settingsTrashEmptyAction,
+              onPressed: state.isSubmitting
+                  ? null
+                  : () => _onEmptyTrash(context, ref, l10n),
+            ),
+        ],
       ),
+      floatingActionButton: canManage && items.isNotEmpty
+          ? FloatingActionButton.extended(
+              onPressed: state.isSubmitting
+                  ? null
+                  : () => _onRestoreAll(context, ref, l10n),
+              icon: const Icon(Icons.restore),
+              label: Text(l10n.trashRestoreAll),
+            )
+          : null,
       body: RefreshIndicator(
-        onRefresh: () async => notifier.load(),
+        onRefresh: notifier.load,
         child: state.data.when(
           loading: () => const LoadingView(),
           error: (e, _) => ErrorView(
-            message: l10n.trashLoadError,
+            message: settingsErrorText(l10n, e, fallback: l10n.trashLoadError),
             retryLabel: l10n.trashRetry,
-            onRetry: () => notifier.load(),
+            onRetry: notifier.load,
           ),
           data: (items) {
             if (items.isEmpty) {
@@ -64,71 +72,56 @@ class TrashScreen extends ConsumerWidget {
             return CustomScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
-                SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // When optional app bar support is enabled, hide this page header so the
-                      // title and navigation action remain single-source.
-                      HoomiOneUiViewingHeader(
-                        title: l10n.trashTitle,
-                        subtitle: l10n.trashEmptyHint,
-                      ),
-                      if (state.sectionError != null) ...[
-                        HoomiInlineErrorBanner(
-                          message: l10n.settingsActionError,
-                          retryLabel: l10n.retry,
-                          onRetry: () => notifier.load(),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(
+                    HoomiSpacing.md,
+                    HoomiSpacing.sm,
+                    HoomiSpacing.md,
+                    HoomiSpacing.sm,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          l10n.trashRetentionHint,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
                         ),
-                        const SizedBox(height: HoomiSpacing.md),
+                        if (state.sectionError != null) ...[
+                          const SizedBox(height: HoomiSpacing.sm),
+                          HoomiInlineErrorBanner(
+                            message: settingsErrorText(
+                              l10n,
+                              state.sectionError,
+                            ),
+                            retryLabel: l10n.retry,
+                            onRetry: notifier.load,
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.only(bottom: 80),
+                  padding: const EdgeInsets.only(bottom: 96),
                   sliver: SliverList.separated(
                     itemCount: items.length,
-                    itemBuilder: (context, i) {
-                      final item = items[i];
-                      return ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: Icon(
-                          _iconForType(item.type),
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                        title: Text(
-                          item.name,
-                          style: HoomiOneUi.mainList(context),
-                        ),
-                        subtitle: Text(
-                          item.locationName ?? _formatDate(item.deletedAt),
-                          style: HoomiOneUi.subList(
-                            context,
-                          )?.copyWith(color: colorScheme.onSurfaceVariant),
-                        ),
-                        trailing: state.isSubmitting
-                            ? const SizedBox(
-                                width: 24,
-                                height: 24,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : IconButton(
-                                icon: const Icon(Icons.restore),
-                                tooltip: l10n.trashRestore,
-                                onPressed: () =>
-                                    _onRestore(context, ref, l10n, item.id),
-                              ),
-                      );
-                    },
-                    separatorBuilder: (context, index) {
-                      final colors = Theme.of(
+                    itemBuilder: (context, i) => _TrashTile(
+                      item: items[i],
+                      busy: state.busyIds.contains(items[i].id),
+                      canManage: canManage,
+                    ),
+                    separatorBuilder: (context, _) => Divider(
+                      height: 1,
+                      color: Theme.of(
                         context,
-                      ).extension<HoomiColors>()!;
-                      return Divider(height: 1, color: colors.hairlineSoft);
-                    },
+                      ).extension<HoomiColors>()!.hairlineSoft,
+                    ),
                   ),
                 ),
               ],
@@ -139,37 +132,34 @@ class TrashScreen extends ConsumerWidget {
     );
   }
 
-  IconData _iconForType(String type) {
-    switch (type) {
-      case 'location':
-        return Icons.location_on;
-      default:
-        return Icons.inventory_2;
-    }
-  }
-
-  String _formatDate(DateTime dt) {
-    return DateFormat('MMM d, y').format(dt);
-  }
-
-  Future<void> _onRestore(
+  Future<void> _onEmptyTrash(
     BuildContext context,
     WidgetRef ref,
     AppLocalizations l10n,
-    String id,
-  ) async {
-    await ref.read(trashControllerProvider.notifier).restoreItem(id);
-    if (!context.mounted) return;
-    final state = ref.read(trashControllerProvider);
-    if (state.sectionError == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.trashRestoreSuccess)));
-    } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.trashRestoreError)));
-    }
+  ) {
+    final messenger = ScaffoldMessenger.of(context);
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_sweep_outlined,
+        title: l10n.settingsTrashEmptyTitle,
+        description: l10n.settingsTrashEmptyBody,
+        destructiveLabel: l10n.settingsTrashEmptyAction,
+        keepLabel: l10n.cancel,
+        onConfirm: () async {
+          final deleted = await ref
+              .read(trashControllerProvider.notifier)
+              .emptyTrash();
+          if (deleted != null) {
+            messenger.showSnackBar(
+              SnackBar(content: Text(l10n.settingsTrashEmptied(deleted))),
+            );
+          }
+        },
+      ),
+    );
   }
 
   Future<void> _onRestoreAll(
@@ -194,19 +184,125 @@ class TrashScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (confirmed != true) return;
-    if (!context.mounted) return;
-    await ref.read(trashControllerProvider.notifier).restoreAll();
-    if (!context.mounted) return;
-    final state = ref.read(trashControllerProvider);
-    if (state.sectionError == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.trashRestoreSuccess)));
-    } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.trashRestoreError)));
-    }
+    if (confirmed != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = await ref
+        .read(trashControllerProvider.notifier)
+        .restoreAll();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          failed == 0 ? l10n.trashRestoreSuccess : l10n.trashRestoreError,
+        ),
+      ),
+    );
+  }
+}
+
+class _TrashTile extends ConsumerWidget {
+  const _TrashTile({
+    required this.item,
+    required this.busy,
+    required this.canManage,
+  });
+
+  final TrashItem item;
+  final bool busy;
+  final bool canManage;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final format = DateFormat.yMMMd(l10n.localeName);
+    final details = [
+      if (item.locationName?.isNotEmpty ?? false) item.locationName!,
+      l10n.trashDeletedOn(format.format(item.deletedAt.toLocal())),
+    ].join(' · ');
+
+    return ListTile(
+      leading: Icon(
+        Icons.inventory_2_outlined,
+        color: colorScheme.onSurfaceVariant,
+      ),
+      title: Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            details,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          if (item.expiresAt != null)
+            Text(
+              l10n.trashPurgesOn(format.format(item.expiresAt!.toLocal())),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.error,
+              ),
+            ),
+        ],
+      ),
+      trailing: !canManage
+          ? null
+          : busy
+          ? const SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.restore),
+                  tooltip: l10n.trashRestore,
+                  onPressed: () => _restore(context, ref),
+                ),
+                IconButton(
+                  icon: Icon(
+                    Icons.delete_forever_outlined,
+                    color: colorScheme.error,
+                  ),
+                  tooltip: l10n.trashDeleteForever,
+                  onPressed: () => _confirmDelete(context, ref),
+                ),
+              ],
+            ),
+    );
+  }
+
+  Future<void> _restore(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await ref
+        .read(trashControllerProvider.notifier)
+        .restoreItem(item.id);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(ok ? l10n.trashRestoreSuccess : l10n.trashRestoreError),
+      ),
+    );
+  }
+
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_forever_outlined,
+        title: l10n.trashDeleteForeverTitle(item.name),
+        description: l10n.trashDeleteForeverBody,
+        destructiveLabel: l10n.trashDeleteForever,
+        keepLabel: l10n.cancel,
+        onConfirm: () => ref
+            .read(trashControllerProvider.notifier)
+            .deletePermanently(item.id),
+      ),
+    );
   }
 }

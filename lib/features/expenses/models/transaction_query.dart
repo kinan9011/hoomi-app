@@ -9,6 +9,17 @@ enum TransactionSortDir { asc, desc }
 
 enum TagFilterMode { anyOf, allOf, excludeAny, excludeAll }
 
+extension TagFilterModeWire on TagFilterMode {
+  /// Backend `tagFilterMode` value (`any-of|all-of|exclude-any|exclude-all`).
+  /// Any other value makes the backend silently drop the tag filter.
+  String get wireValue => switch (this) {
+    TagFilterMode.anyOf => 'any-of',
+    TagFilterMode.allOf => 'all-of',
+    TagFilterMode.excludeAny => 'exclude-any',
+    TagFilterMode.excludeAll => 'exclude-all',
+  };
+}
+
 enum TransactionView { list, calendar }
 
 class TransactionQuery {
@@ -24,7 +35,8 @@ class TransactionQuery {
     this.tagIds = const <String>[],
     this.tagFilterMode = TagFilterMode.anyOf,
     this.sort = TransactionSort.date,
-    this.sortDir = TransactionSortDir.asc,
+    // Newest first: the list is primarily used to check recent entries.
+    this.sortDir = TransactionSortDir.desc,
   });
 
   factory TransactionQuery.empty() =>
@@ -91,14 +103,14 @@ class TransactionQuery {
   Map<String, dynamic> toApiJson() => <String, dynamic>{
     if (accountId != null) 'accountId': accountId,
     if (categoryId != null) 'categoryId': categoryId,
-    if (type != null) 'type': type!.name,
+    if (type != null) 'type': type!.wireValue,
     if (startTime != null)
       'startTime': startTime!.millisecondsSinceEpoch.toString(),
     if (endTime != null) 'endTime': endTime!.millisecondsSinceEpoch.toString(),
     if (keyword != null && keyword!.trim().isNotEmpty)
       'keyword': keyword!.trim(),
     if (tagIds.isNotEmpty) 'tagIds': tagIds,
-    if (tagIds.isNotEmpty) 'tagFilterMode': tagFilterMode.name,
+    if (tagIds.isNotEmpty) 'tagFilterMode': tagFilterMode.wireValue,
     if (sort != TransactionSort.date) 'sort': sort.name,
     'sortDir': sortDir.name,
     'page': page,

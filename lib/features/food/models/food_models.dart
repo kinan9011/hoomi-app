@@ -54,15 +54,17 @@ class FoodCategoryOut with _$FoodCategoryOut {
 class FoodItemBatchCreate with _$FoodItemBatchCreate {
   @JsonSerializable(explicitToJson: true)
   const factory FoodItemBatchCreate({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
+    required num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+
+    /// Major currency units (e.g. 2.49). The wire value is integer cents.
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     required String batchNumber,
     required String lotNumber,
     required String manufacturer,
@@ -81,25 +83,23 @@ class FoodItemBatchCreate with _$FoodItemBatchCreate {
 
 @freezed
 class FoodItemBatchUpdate with _$FoodItemBatchUpdate {
+  /// Full-form batch PUT. The server treats an omitted field as unchanged and
+  /// `""` as "clear" (F4), so every field is sent: a null date goes out as
+  /// `""` and clears the stored date.
   @JsonSerializable(explicitToJson: true)
   const factory FoodItemBatchUpdate({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
+    required num quantity,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+
+    /// Major currency units (e.g. 2.49). The wire value is integer cents;
+    /// null goes out as 0 (no price), since an omitted price is "unchanged".
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson) num? price,
     required String batchNumber,
     required String lotNumber,
     required String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? purchaseDate,
     required String notes,
   }) = _FoodItemBatchUpdate;
@@ -115,8 +115,9 @@ class FoodItemBatchOut with _$FoodItemBatchOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+
+    /// Major currency units (e.g. 2.49). The wire value is integer cents.
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     required String batchNumber,
     required String lotNumber,
     required String manufacturer,
@@ -194,8 +195,9 @@ class FoodItemOut with _$FoodItemOut {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     required int lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+
+    /// Major currency units (e.g. 2.49). The wire value is integer cents.
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     required String barcode,
     required String notes,
     required String icon,
@@ -219,10 +221,35 @@ class FoodItemOut with _$FoodItemOut {
 
 // ─── Query + Paginated Models ─────────────────────────────────────────────────
 
+/// `locationId` value for "items without a location" (list filter) — the
+/// by-location endpoint reports that bucket with an empty id and name.
+const String kFoodNoLocationId = 'none';
+
 @freezed
 class FoodItemQuery with _$FoodItemQuery {
   const FoodItemQuery._();
 
+  /// `GET /api/v1/food/items` query. The backend reads exactly these keys
+  /// and silently drops anything else:
+  /// - [q]: case-insensitive search over name, description and notes.
+  /// - [name]: name-only "contains" filter, AND-ed with [q] when both set.
+  /// - [locationId]: a location id, or [kFoodNoLocationId] for items
+  ///   without a location.
+  /// - [expired]: an unconsumed batch expires today or earlier.
+  /// - [expiringSoon]: an unconsumed batch expires **tomorrow or earlier**
+  ///   (already-expired included). For "within N days, not yet expired"
+  ///   use [expiresWithinDays].
+  /// - [expiresWithinDays]: an unconsumed batch expires in (today,
+  ///   today + N], "today" in the group's time zone — the stats window.
+  /// - [lowStock]: threshold > 0 and active quantity <= threshold.
+  /// - [includeConsumed]: also list fully consumed items (server default:
+  ///   hidden).
+  /// - [sort]: `name` (default), `createdAt`, `expiryDate`, `quantity`,
+  ///   `price`, `category` or `location`; [order] `asc`/`desc` (default asc,
+  ///   createdAt desc).
+  /// - [limit]: page size, server default 12, max 200. [offset]: page start.
+  /// Boolean filters are sent only when `true` — `false` means "no filter"
+  /// on the server too.
   const factory FoodItemQuery({
     String? q,
     String? name,
@@ -233,20 +260,40 @@ class FoodItemQuery with _$FoodItemQuery {
     String? locationId,
     int? limit,
     int? offset,
+    String? sort,
+    String? order,
+    int? expiresWithinDays,
+    bool? includeConsumed,
   }) = _FoodItemQuery;
+
+  static const String sortByName = 'name';
+  static const String sortByCreatedAt = 'createdAt';
+  static const String sortByExpiryDate = 'expiryDate';
 
   factory FoodItemQuery.fromJson(Map<String, dynamic> json) =>
       _$FoodItemQueryFromJson(json);
 
   Map<String, dynamic> toQueryParameters() {
     final params = <String, dynamic>{};
-    if (q != null && q!.isNotEmpty) params['q'] = q!;
-    if (name != null && name!.isNotEmpty) params['name'] = name!;
-    if (categoryId != null) params['categoryId'] = categoryId!;
-    if (expired != null) params['expired'] = expired!;
-    if (expiringSoon != null) params['expiringSoon'] = expiringSoon!;
-    if (lowStock != null) params['lowStock'] = lowStock!;
-    if (locationId != null) params['locationId'] = locationId!;
+    final search = q?.trim();
+    if (search != null && search.isNotEmpty) params['q'] = search;
+    final nameTerm = name?.trim();
+    if (nameTerm != null && nameTerm.isNotEmpty) params['name'] = nameTerm;
+    if (categoryId != null && categoryId!.isNotEmpty) {
+      params['categoryId'] = categoryId!;
+    }
+    if (locationId != null && locationId!.isNotEmpty) {
+      params['locationId'] = locationId!;
+    }
+    if (expired == true) params['expired'] = true;
+    if (expiringSoon == true) params['expiringSoon'] = true;
+    if (lowStock == true) params['lowStock'] = true;
+    if (expiresWithinDays != null && expiresWithinDays! >= 0) {
+      params['expiresWithinDays'] = expiresWithinDays!;
+    }
+    if (includeConsumed == true) params['includeConsumed'] = true;
+    if (sort != null && sort!.isNotEmpty) params['sort'] = sort!;
+    if (order != null && order!.isNotEmpty) params['order'] = order!;
     if (limit != null) params['limit'] = limit!;
     if (offset != null) params['offset'] = offset!;
     return params;
@@ -269,7 +316,8 @@ class FoodItemPaginatedResult with _$FoodItemPaginatedResult {
 @freezed
 class ConsumeRequest with _$ConsumeRequest {
   const factory ConsumeRequest({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
+    required num quantity,
   }) = _ConsumeRequest;
 
   factory ConsumeRequest.fromJson(Map<String, dynamic> json) =>
@@ -298,7 +346,9 @@ class FoodStats with _$FoodStats {
   const factory FoodStats({
     required int totalItems,
     required int expiringSoon,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+
+    /// Sum of active batch prices in major currency units (wire: cents).
+    @JsonKey(fromJson: _centsOrZeroFromJson, toJson: _centsOrZeroToJson)
     @Default(0)
     num stockValue,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
@@ -351,6 +401,24 @@ class FoodLocationSummary with _$FoodLocationSummary {
       _$FoodLocationSummaryFromJson(json);
 }
 
+// ─── Price History ────────────────────────────────────────────────────────────
+
+/// One batch price change (`GET /food/items/{id}/price-history`, newest
+/// first, at most 10). Prices are major currency units (wire: cents).
+@freezed
+class FoodPriceHistoryOut with _$FoodPriceHistoryOut {
+  const factory FoodPriceHistoryOut({
+    required String id,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? previousPrice,
+  }) = _FoodPriceHistoryOut;
+
+  factory FoodPriceHistoryOut.fromJson(Map<String, dynamic> json) =>
+      _$FoodPriceHistoryOutFromJson(json);
+}
+
 // ─── Audit Log Models ─────────────────────────────────────────────────────────
 
 @freezed
@@ -390,14 +458,27 @@ class FoodAuditLogPaginatedResult with _$FoodAuditLogPaginatedResult {
 class FoodAuditLogQuery with _$FoodAuditLogQuery {
   const FoodAuditLogQuery._();
 
-  const factory FoodAuditLogQuery({int? limit, int? offset}) =
-      _FoodAuditLogQuery;
+  /// [foodItemId] keeps one item's entries; [action] is added, consumed,
+  /// restocked or deleted; [from] is an RFC 3339 instant (inclusive). Server
+  /// caps [limit] at 200.
+  const factory FoodAuditLogQuery({
+    String? foodItemId,
+    String? action,
+    String? from,
+    int? limit,
+    int? offset,
+  }) = _FoodAuditLogQuery;
 
   factory FoodAuditLogQuery.fromJson(Map<String, dynamic> json) =>
       _$FoodAuditLogQueryFromJson(json);
 
   Map<String, dynamic> toQueryParameters() {
     final params = <String, dynamic>{};
+    if (foodItemId != null && foodItemId!.isNotEmpty) {
+      params['foodItemId'] = foodItemId!;
+    }
+    if (action != null && action!.isNotEmpty) params['action'] = action!;
+    if (from != null && from!.isNotEmpty) params['from'] = from!;
     if (limit != null) params['limit'] = limit!;
     if (offset != null) params['offset'] = offset!;
     return params;
@@ -465,7 +546,34 @@ num? _nullableNumFromJson(Object? value) {
   return null;
 }
 
-Object? _nullableNumToJson(num? value) => value;
+/// Integer cents on the wire → major currency units in the app. The backend
+/// has no "unset" price (it stores 0), so 0 reads as "no price".
+num? _centsFromJson(Object? value) {
+  final cents = _nullableNumFromJson(value);
+  if (cents == null || cents == 0) return null;
+  return cents / 100;
+}
+
+/// Major currency units → integer cents (the backend decodes into int64 and
+/// rejects fractional numbers).
+int? _centsToJson(num? value) {
+  if (value == null || !value.isFinite) return null;
+  return (value * 100).round();
+}
+
+num _centsOrZeroFromJson(Object? value) =>
+    (_nullableNumFromJson(value) ?? 0) / 100;
+
+int _centsOrZeroToJson(num value) => value.isFinite ? (value * 100).round() : 0;
+
+int _centsOrClearToJson(num? value) => _centsToJson(value) ?? 0;
+
+String _dateOrClearToJson(DateTime? value) => apiDateOnlyOrNull(value) ?? '';
+
+/// Food quantities are fractional (`float64`) on the backend; whole values
+/// still go out as ints so the body stays compact and stable.
+num _wireQuantityToJson(num value) =>
+    value.isFinite && value == value.truncateToDouble() ? value.toInt() : value;
 
 num _numFromJson(Object? value) => _nullableNumFromJson(value) ?? 0;
 

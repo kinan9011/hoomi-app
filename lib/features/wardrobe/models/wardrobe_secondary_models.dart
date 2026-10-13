@@ -8,6 +8,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../core/utils/calendar_days.dart';
 import 'wardrobe_planning_models.dart';
 
 export 'wardrobe_planning_models.dart' show WardrobeRuleFinding;
@@ -33,6 +34,24 @@ DateTime _dateTimeFromJson(Object? value) =>
 String? _nullableDateTimeToJson(DateTime? dt) => dt?.toUtc().toIso8601String();
 
 String _dateTimeToJson(DateTime dt) => dt.toUtc().toIso8601String();
+
+// Trip dates are calendar days (WR46): the server returns `start_day` /
+// `end_day` as `YYYY-MM-DD` next to the UTC-midnight `start_date` /
+// `end_date`, and accepts `YYYY-MM-DD` on write. Read the day when present,
+// and always hold it as a UTC-midnight value.
+Object? _readStartDay(Map<dynamic, dynamic> json, String key) =>
+    json['start_day'] ?? json[key];
+Object? _readEndDay(Map<dynamic, dynamic> json, String key) =>
+    json['end_day'] ?? json[key];
+
+DateTime _tripDayFromJson(Object? value) =>
+    calendarDate(_dateTimeFromJson(value));
+
+String _tripDayToJson(DateTime value) {
+  final day = calendarDate(value);
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${day.year.toString().padLeft(4, '0')}-${two(day.month)}-${two(day.day)}';
+}
 
 // ─── Trips & Packing ─────────────────────────────────────────────────────────
 
@@ -68,9 +87,17 @@ class WardrobeTrip with _$WardrobeTrip {
     required String id,
     required String groupId,
     required String destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readStartDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     required DateTime startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readEndDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     required DateTime endDate,
     String? weatherSnapshot,
     String? activitiesJson,
@@ -84,20 +111,30 @@ class WardrobeTrip with _$WardrobeTrip {
     required DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime updatedAt,
+    // WR36: time of the latest warnings run (clean runs included); null
+    // until the first run.
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastEvaluatedAt,
   }) = _WardrobeTrip;
 
   factory WardrobeTrip.fromJson(Map<String, dynamic> json) =>
       _$WardrobeTripFromJson(json);
 }
 
+/// Body of `POST /trips` and `PUT /trips/{id}`. The PUT is a full replace
+/// (both dates required, every other field overwritten), so updates send
+/// this complete request too. Dates go out as `YYYY-MM-DD` calendar days.
 @freezed
 class WardrobeTripWriteRequest with _$WardrobeTripWriteRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeTripWriteRequest({
     required String destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     required DateTime startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     required DateTime endDate,
     String? weatherSnapshot,
     String? activitiesJson,
@@ -108,32 +145,6 @@ class WardrobeTripWriteRequest with _$WardrobeTripWriteRequest {
 
   factory WardrobeTripWriteRequest.fromJson(Map<String, dynamic> json) =>
       _$WardrobeTripWriteRequestFromJson(json);
-}
-
-@freezed
-class WardrobeTripUpdateRequest with _$WardrobeTripUpdateRequest {
-  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-  const factory WardrobeTripUpdateRequest({
-    String? destination,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-    String? weatherSnapshot,
-    String? activitiesJson,
-    String? luggageCapacity,
-    bool? laundryAvailable,
-    String? notes,
-  }) = _WardrobeTripUpdateRequest;
-
-  factory WardrobeTripUpdateRequest.fromJson(Map<String, dynamic> json) =>
-      _$WardrobeTripUpdateRequestFromJson(json);
 }
 
 @freezed
@@ -220,6 +231,13 @@ class WardrobePackingFinding with _$WardrobePackingFinding {
     DateTime? dismissedAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime evaluatedAt,
+    // WR36/WR37: stable identity across runs (dismissals share it), the
+    // machine-readable reason, and whether the row is a current warning
+    // (latest run, not dismissed).
+    String? key,
+    String? code,
+    @Default(<String, dynamic>{}) Map<String, dynamic> params,
+    @Default(false) bool current,
   }) = _WardrobePackingFinding;
 
   factory WardrobePackingFinding.fromJson(Map<String, dynamic> json) =>
@@ -233,6 +251,9 @@ class WardrobeTripDetailResponse with _$WardrobeTripDetailResponse {
     required WardrobeTrip trip,
     @Default(<WardrobePackListItem>[]) List<WardrobePackListItem> items,
     @Default(<WardrobePackingFinding>[]) List<WardrobePackingFinding> findings,
+    // WR36: the latest run minus dismissed findings, computed server-side.
+    @Default(<WardrobePackingFinding>[])
+    List<WardrobePackingFinding> currentFindings,
   }) = _WardrobeTripDetailResponse;
 
   factory WardrobeTripDetailResponse.fromJson(Map<String, dynamic> json) =>
@@ -244,6 +265,8 @@ class WardrobeTripsListResponse with _$WardrobeTripsListResponse {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeTripsListResponse({
     @Default(<WardrobeTrip>[]) List<WardrobeTrip> trips,
+    // WR45: `GET /trips?limit=&offset=` pages; true when more rows follow.
+    @Default(false) bool hasMore,
   }) = _WardrobeTripsListResponse;
 
   factory WardrobeTripsListResponse.fromJson(Map<String, dynamic> json) =>
@@ -364,6 +387,9 @@ class WardrobeWishlistItem with _$WardrobeWishlistItem {
       _$WardrobeWishlistItemFromJson(json);
 }
 
+/// Body of `POST /wishlist` and `PUT /wishlist/{id}`. The PUT is a full
+/// replace, so updates send this complete request too. Money is in integer
+/// minor units (cents).
 @freezed
 class WardrobeWishlistWriteRequest with _$WardrobeWishlistWriteRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
@@ -388,32 +414,6 @@ class WardrobeWishlistWriteRequest with _$WardrobeWishlistWriteRequest {
 
   factory WardrobeWishlistWriteRequest.fromJson(Map<String, dynamic> json) =>
       _$WardrobeWishlistWriteRequestFromJson(json);
-}
-
-@freezed
-class WardrobeWishlistUpdateRequest with _$WardrobeWishlistUpdateRequest {
-  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-  const factory WardrobeWishlistUpdateRequest({
-    String? product,
-    String? url,
-    String? desiredSize,
-    String? desiredColour,
-    String? fabricNote,
-    int? targetPriceMinor,
-    String? currency,
-    String? priority,
-    String? reason,
-    int? expectedOutfitCount,
-    String? availability,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? purchaseDeadline,
-  }) = _WardrobeWishlistUpdateRequest;
-
-  factory WardrobeWishlistUpdateRequest.fromJson(Map<String, dynamic> json) =>
-      _$WardrobeWishlistUpdateRequestFromJson(json);
 }
 
 @freezed
@@ -469,6 +469,8 @@ class WardrobeWishlistListResponse with _$WardrobeWishlistListResponse {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeWishlistListResponse({
     @Default(<WardrobeWishlistItem>[]) List<WardrobeWishlistItem> items,
+    // WR45: `GET /wishlist?limit=&offset=` pages; true when more rows follow.
+    @Default(false) bool hasMore,
   }) = _WardrobeWishlistListResponse;
 
   factory WardrobeWishlistListResponse.fromJson(Map<String, dynamic> json) =>
@@ -583,6 +585,12 @@ class WardrobeResaleListing with _$WardrobeResaleListing {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? delistedAt,
+    // Seller-declared condition ("" / null = not stated) and the backend's
+    // suggested asking price (null when no purchase price is recorded).
+    String? condition,
+    String? suggestedCondition,
+    int? suggestedPriceMinor,
+    String? suggestedCurrency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -636,6 +644,7 @@ class WardrobeResaleCreateListingRequest
     @Default('') String listingUrl,
     required int initialAskingPriceMinor,
     int? minPriceMinor,
+    String? condition,
   }) = _WardrobeResaleCreateListingRequest;
 
   factory WardrobeResaleCreateListingRequest.fromJson(
@@ -659,6 +668,11 @@ class WardrobeResaleUpdateListingRequest
     )
     DateTime? listingDate,
     int? minPriceMinor,
+    String? condition,
+
+    /// Only `listed` is accepted: moves a draft or delisted listing to listed
+    /// (WR19). A draft also becomes listed when [platform] is set.
+    @JsonKey(includeIfNull: false) String? status,
   }) = _WardrobeResaleUpdateListingRequest;
 
   factory WardrobeResaleUpdateListingRequest.fromJson(

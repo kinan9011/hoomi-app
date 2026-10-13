@@ -48,12 +48,13 @@ class TemplatesMatchState {
 
 // ─── Provider (family by keyword; null = idle) ────────────────────────────────
 
-final templatesMatchControllerProvider =
-    StateNotifierProvider.family<
-      TemplatesMatchController,
-      TemplatesMatchState,
-      String
-    >((ref, keyword) {
+// autoDispose: one family entry per typed keyword — keeping them alive would
+// leak a controller (and its result list) for every keystroke.
+final templatesMatchControllerProvider = StateNotifierProvider.autoDispose
+    .family<TemplatesMatchController, TemplatesMatchState, String>((
+      ref,
+      keyword,
+    ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return TemplatesMatchController(

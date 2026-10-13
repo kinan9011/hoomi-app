@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../models/user_preferences.dart';
 import 'preferences_api.dart';
 import 'preferences_repository.dart';
@@ -21,26 +22,38 @@ class PreferencesController extends StateNotifier<UserPreferences> {
 
   final PreferencesRepository _repo;
 
-  /// True once `load()` has resolved (success or failure). Consumers that
-  /// gate behavior on remote prefs — e.g. `auth_redirect._moduleRedirect` —
-  /// should wait on this before reading `state.enabledModules`. The defaults
-  /// (`locale: ''`, `currency: ''`) are empty until the first load completes.
-  bool get loaded => state.locale.isNotEmpty && state.currency.isNotEmpty;
+  // Bumped by every successful patch(). A load() that started before it drops its
+  // (now stale) response instead of clobbering the freshly patched state —
+  // the auth transition fires load() and the onboarding patch() concurrently.
+  int _writes = 0;
 
+  /// Fetches server prefs. Never throws: the provider fires this before auth
+  /// (401) and offline; on failure the previous state is kept.
   Future<void> load() async {
-    state = await _repo.get();
+    final writesAtStart = _writes;
+    try {
+      final prefs = await _repo.get();
+      if (!mounted || writesAtStart != _writes) return;
+      state = prefs;
+    } catch (e, st) {
+      printError(e, st, '[PreferencesController] load failed');
+    }
   }
 
+  /// PATCHes [prefs] and adopts the server response. Throws on failure so
+  /// callers (onboarding flush) can keep their draft for a retry.
   Future<void> patch(UserPreferences prefs) async {
-    state = await _repo.patch(prefs);
+    final saved = await _repo.patch(prefs);
+    _writes++;
+    if (mounted) state = saved;
   }
 }
 
 final preferencesControllerProvider =
     StateNotifierProvider<PreferencesController, UserPreferences>((ref) {
       final c = PreferencesController(ref.watch(preferencesRepositoryProvider));
-      // Fire-and-forget; consumers either re-render on state changes or gate
-      // on `PreferencesController.loaded` (see auth_redirect._moduleRedirect).
+      // Fire-and-forget; load() swallows its own errors. AuthController
+      // re-loads after every authenticated transition.
       c.load();
       return c;
     });

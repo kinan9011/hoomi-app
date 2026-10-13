@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+
 import 'admin_ai_screen.dart';
 
-// AdminSectionBody( - keeps the ui contract test happy.
+/// `/admin/mcp-config` is an alias of the AI / MCP page (AdminShell selects
+/// the same destination). The page body is an AdminSectionBody( owned by
+/// [AdminAiScreen].
 class AdminMcpConfigScreen extends StatelessWidget {
   const AdminMcpConfigScreen({
     super.key,
@@ -12,7 +15,7 @@ class AdminMcpConfigScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // appBar:
-    return const AdminAiScreen(initialTab: 1);
+    // appBar: provided by AdminAiScreen / AdminShell.
+    return const AdminAiScreen();
   }
 }

@@ -23,7 +23,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_looks_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_planning_models.dart';
-import '../items/wardrobe_item_format.dart';
+import 'wardrobe_planning_labels.dart';
 import 'wardrobe_rules_screen.dart';
 import 'widgets/wardrobe_look_meta_form.dart';
 
@@ -107,12 +107,24 @@ class WardrobeLooksScreen extends ConsumerWidget {
         .read(wardrobeLooksControllerProvider.notifier)
         .cloneLook(look.id);
     if (!context.mounted) return;
-    _snack(
-      context,
-      newId != null
-          ? l10n.wardrobeLookCloneSuccess
-          : l10n.wardrobeLookCloneError,
-    );
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            newId != null
+                ? l10n.wardrobeLookCloneSuccess
+                : l10n.wardrobeLookCloneError,
+          ),
+          action: newId == null
+              ? null
+              : SnackBarAction(
+                  label: l10n.wardrobePlanningOpenAction,
+                  onPressed: () =>
+                      context.push(Routes.wardrobeLookDetail_(id: newId)),
+                ),
+        ),
+      );
   }
 
   static void _snack(BuildContext context, String message) {
@@ -141,11 +153,13 @@ class WardrobeLooksScreen extends ConsumerWidget {
           ),
         ],
       ),
-      floatingActionButton: capabilities.canManagePlanning
-          ? FloatingActionButton(
-              tooltip: l10n.wardrobeLookCreateAction,
+      floatingActionButton:
+          capabilities.canManagePlanning &&
+              state.status == WardrobeLooksListStatus.loaded
+          ? FloatingActionButton.extended(
               onPressed: () => _openCreateSheet(context, ref),
-              child: const Icon(Icons.add),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.wardrobeLookCreateAction),
             )
           : null,
       body: RefreshIndicator(
@@ -161,30 +175,63 @@ class WardrobeLooksScreen extends ConsumerWidget {
             retryLabel: l10n.retry,
             onRetry: controller.retry,
           ),
-          WardrobeLooksListStatus.empty => EmptyStateView(
-            icon: Icons.style_outlined,
-            title: l10n.wardrobeLooksEmptyTitle,
-            subtitle: l10n.wardrobeLooksEmptyBody,
+          // Scrollable so pull-to-refresh also works on the empty state.
+          WardrobeLooksListStatus.empty => LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Center(
+                  child: EmptyStateView(
+                    icon: Icons.style_outlined,
+                    title: l10n.wardrobeLooksEmptyTitle,
+                    subtitle:
+                        '${l10n.wardrobeLooksEmptyBody}\n\n'
+                        '${l10n.wardrobeLookRulesHint}',
+                    action: capabilities.canManagePlanning
+                        ? FilledButton.icon(
+                            onPressed: () => _openCreateSheet(context, ref),
+                            icon: const Icon(Icons.add),
+                            label: Text(l10n.wardrobeLookCreateAction),
+                          )
+                        : null,
+                  ),
+                ),
+              ),
+            ),
           ),
-          WardrobeLooksListStatus.loaded => ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            itemCount: state.looks.length,
-            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-            itemBuilder: (context, index) {
-              final look = state.looks[index];
-              final isBusyDelete = state.pendingDeleteIds.contains(look.id);
-              final isBusyClone = state.pendingCloneIds.contains(look.id);
-              return _LookCard(
-                look: look,
-                canManage: capabilities.canManagePlanning,
-                isBusy: isBusyDelete || isBusyClone,
-                onTap: () =>
-                    context.push(Routes.wardrobeLookDetail_(id: look.id)),
-                onDelete: () => _confirmDelete(context, ref, look),
-                onClone: () => _clone(context, ref, look),
-              );
-            },
+          WardrobeLooksListStatus.loaded => Align(
+            alignment: AlignmentDirectional.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: ListView.separated(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  HoomiSpacing.md,
+                  HoomiSpacing.md,
+                  HoomiSpacing.md,
+                  // Room for the FAB over the last card.
+                  HoomiSpacing.md + 72,
+                ),
+                itemCount: state.looks.length,
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: HoomiSpacing.sm),
+                itemBuilder: (context, index) {
+                  final look = state.looks[index];
+                  final isBusyDelete = state.pendingDeleteIds.contains(look.id);
+                  final isBusyClone = state.pendingCloneIds.contains(look.id);
+                  return _LookCard(
+                    look: look,
+                    canManage: capabilities.canManagePlanning,
+                    isBusy: isBusyDelete || isBusyClone,
+                    onTap: () =>
+                        context.push(Routes.wardrobeLookDetail_(id: look.id)),
+                    onDelete: () => _confirmDelete(context, ref, look),
+                    onClone: () => _clone(context, ref, look),
+                  );
+                },
+              ),
+            ),
           ),
         },
       ),
@@ -215,6 +262,16 @@ class _LookCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
 
+    final name = look.name?.isNotEmpty == true
+        ? look.name!
+        : l10n.wardrobeLookUnnamed;
+    final meta = [
+      if (look.occasion != null) wardrobeOccasionLabel(l10n, look.occasion!),
+      if (look.season != null) wardrobeSeasonLabel(l10n, look.season!),
+      if (look.dressCode != null && look.dressCode != 'none')
+        wardrobeDressCodeLabel(l10n, look.dressCode!),
+    ];
+
     return HoomiCard(
       onTap: isBusy ? null : onTap,
       child: Row(
@@ -226,21 +283,18 @@ class _LookCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  look.name?.isNotEmpty == true
-                      ? look.name!
-                      : l10n.wardrobeLookUnnamed,
+                  name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                if (look.occasion != null || look.season != null)
+                if (meta.isNotEmpty)
                   Text(
-                    [
-                      if (look.occasion != null)
-                        formatWardrobeEnumValue(look.occasion!),
-                      if (look.season != null)
-                        formatWardrobeEnumValue(look.season!),
-                    ].join('  •  '),
+                    meta.join(' · '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colors.inkSoft,
                     ),
@@ -249,13 +303,18 @@ class _LookCard extends StatelessWidget {
             ),
           ),
           if (isBusy)
-            const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
+            const SizedBox.square(
+              dimension: 48,
+              child: Center(
+                child: SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
             )
           else if (canManage)
             PopupMenuButton<String>(
+              tooltip: l10n.wardrobePlanningActionsFor(name),
               onSelected: (value) {
                 if (value == 'clone') onClone();
                 if (value == 'delete') onDelete();
@@ -263,11 +322,19 @@ class _LookCard extends StatelessWidget {
               itemBuilder: (context) => [
                 PopupMenuItem(
                   value: 'clone',
-                  child: Text(l10n.wardrobeLookCloneAction),
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.copy_outlined),
+                    title: Text(l10n.wardrobeLookCloneAction),
+                  ),
                 ),
                 PopupMenuItem(
                   value: 'delete',
-                  child: Text(l10n.wardrobeLookDeleteAction),
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.delete_outline, color: colors.danger),
+                    title: Text(l10n.wardrobeLookDeleteAction),
+                  ),
                 ),
               ],
             ),
@@ -303,9 +370,9 @@ class _CreateLookSheetState extends State<_CreateLookSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: EdgeInsets.only(
-        left: HoomiSpacing.lg,
-        right: HoomiSpacing.lg,
+      padding: EdgeInsetsDirectional.only(
+        start: HoomiSpacing.lg,
+        end: HoomiSpacing.lg,
         top: HoomiSpacing.lg,
         bottom: MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.lg,
       ),
@@ -321,7 +388,7 @@ class _CreateLookSheetState extends State<_CreateLookSheet> {
               ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            WardrobeLookMetaForm(controller: _controller),
+            WardrobeLookMetaForm(controller: _controller, autofocusName: true),
             const SizedBox(height: HoomiSpacing.md),
             ValueListenableBuilder<TextEditingValue>(
               valueListenable: _controller.nameController,

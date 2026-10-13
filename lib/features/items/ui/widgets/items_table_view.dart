@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
@@ -11,6 +12,9 @@ class ItemsTableView extends StatefulWidget {
     required this.onSort,
     required this.onRowTap,
     this.onSelectionChanged,
+    this.selectedItemIds,
+    this.onToggleSelection,
+    this.onSelectAll,
   });
 
   final List<ItemSummary> items;
@@ -19,37 +23,59 @@ class ItemsTableView extends StatefulWidget {
   final ValueChanged<String> onRowTap;
   final ValueChanged<Set<String>>? onSelectionChanged;
 
+  /// Controlled selection. When set, the checkboxes reflect this set and
+  /// report through [onToggleSelection]/[onSelectAll] — so ticking rows
+  /// drives the host's bulk-action bar. Otherwise selection is local.
+  final Set<String>? selectedItemIds;
+  final ValueChanged<String>? onToggleSelection;
+  final ValueChanged<bool>? onSelectAll;
+
   @override
   State<ItemsTableView> createState() => _ItemsTableViewState();
 }
 
 class _ItemsTableViewState extends State<ItemsTableView> {
-  final Set<String> _selectedItems = {};
+  final Set<String> _localSelection = {};
+
+  bool get _controlled => widget.selectedItemIds != null;
+
+  Set<String> get _selectedItems => widget.selectedItemIds ?? _localSelection;
 
   void _onSelectAll(bool? selected) {
+    if (_controlled) {
+      widget.onSelectAll?.call(selected == true);
+      return;
+    }
     setState(() {
       if (selected == true) {
-        _selectedItems.addAll(widget.items.map((e) => e.id));
+        _localSelection.addAll(widget.items.map((e) => e.id));
       } else {
-        _selectedItems.clear();
+        _localSelection.clear();
       }
     });
-    if (widget.onSelectionChanged != null) {
-      widget.onSelectionChanged!(_selectedItems);
-    }
+    widget.onSelectionChanged?.call(_localSelection);
   }
 
   void _onRowSelected(bool? selected, String id) {
+    if (_controlled) {
+      widget.onToggleSelection?.call(id);
+      return;
+    }
     setState(() {
       if (selected == true) {
-        _selectedItems.add(id);
+        _localSelection.add(id);
       } else {
-        _selectedItems.remove(id);
+        _localSelection.remove(id);
       }
     });
-    if (widget.onSelectionChanged != null) {
-      widget.onSelectionChanged!(_selectedItems);
-    }
+    widget.onSelectionChanged?.call(_localSelection);
+  }
+
+  String _valueText(BuildContext context, ItemSummary item) {
+    final value = item.insuranceValue ?? item.purchasePrice;
+    if (value == null) return '—';
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return NumberFormat.simpleCurrency(locale: locale).format(value);
   }
 
   @override
@@ -70,7 +96,8 @@ class _ItemsTableViewState extends State<ItemsTableView> {
               ),
               const SizedBox(height: 16),
               Text(
-                'No items found',
+                l10n.itemsNoResultsTitle,
+                textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: Theme.of(context).disabledColor,
                 ),
@@ -86,48 +113,38 @@ class _ItemsTableViewState extends State<ItemsTableView> {
         if (constraints.maxWidth < 600) {
           return _buildMobileView(l10n);
         } else {
-          return _buildDesktopView(l10n);
+          return _buildDesktopView(l10n, constraints.maxWidth);
         }
       },
     );
   }
 
   Widget _buildMobileView(AppLocalizations l10n) {
+    final theme = Theme.of(context);
     return Column(
       children: widget.items.map((item) {
-        final num? valueNum = item.insuranceValue ?? item.purchasePrice;
-        final String valueText = valueNum != null
-            ? '\$${valueNum.toStringAsFixed(2)}'
-            : '—';
-
         final isSelected = _selectedItems.contains(item.id);
 
         return Card(
-          margin: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+          margin: const EdgeInsets.symmetric(vertical: 6.0),
           elevation: isSelected ? 2 : 0,
           color: isSelected
-              ? Theme.of(
-                  context,
-                ).colorScheme.primaryContainer.withValues(alpha: 0.3)
-              : Theme.of(context).colorScheme.surfaceContainerLowest,
+              ? theme.colorScheme.primaryContainer.withValues(alpha: 0.3)
+              : theme.colorScheme.surfaceContainerLowest,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: isSelected
-                ? BorderSide(
-                    color: Theme.of(context).colorScheme.primary,
-                    width: 1.5,
-                  )
-                : BorderSide(
-                    color: Theme.of(context).colorScheme.outlineVariant,
-                  ),
+                ? BorderSide(color: theme.colorScheme.primary, width: 1.5)
+                : BorderSide(color: theme.colorScheme.outlineVariant),
           ),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12.0,
-              vertical: 4.0,
+            contentPadding: const EdgeInsetsDirectional.only(
+              start: 4.0,
+              end: 12.0,
             ),
             leading: Checkbox(
               value: isSelected,
+              semanticLabel: item.name,
               onChanged: (val) => _onRowSelected(val, item.id),
             ),
             title: Text(
@@ -136,17 +153,15 @@ class _ItemsTableViewState extends State<ItemsTableView> {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
+            // Value moves under the name: as a ListTile trailing it took the
+            // title's width on 320dp at 2x text.
             subtitle: Text(
-              '${item.itemType ?? '—'} • ${item.location?.name ?? '—'}',
-              maxLines: 1,
+              [
+                item.location?.name ?? '—',
+                _valueText(context, item),
+              ].join(' • '),
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
-            ),
-            trailing: Text(
-              valueText,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: Theme.of(context).colorScheme.primary,
-              ),
             ),
             onTap: () => widget.onRowTap(item.id),
           ),
@@ -155,7 +170,7 @@ class _ItemsTableViewState extends State<ItemsTableView> {
     );
   }
 
-  Widget _buildDesktopView(AppLocalizations l10n) {
+  Widget _buildDesktopView(AppLocalizations l10n, double maxWidth) {
     final int? sortColumnIndex;
     final bool sortAscending;
 
@@ -177,13 +192,15 @@ class _ItemsTableViewState extends State<ItemsTableView> {
         sortAscending = true;
     }
 
+    final headerStyle = Theme.of(context).textTheme.titleSmall;
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       physics: const ClampingScrollPhysics(),
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          minWidth: MediaQuery.of(context).size.width,
-        ),
+        // The parent's width, not the window's: the list pads its content,
+        // so the window width always forced a sliver of horizontal scroll.
+        constraints: BoxConstraints(minWidth: maxWidth),
         child: DataTable(
           sortColumnIndex: sortColumnIndex,
           sortAscending: sortAscending,
@@ -195,31 +212,19 @@ class _ItemsTableViewState extends State<ItemsTableView> {
           ),
           columns: [
             DataColumn(
-              label: Text(
-                l10n.itemsTableColName,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              label: Text(l10n.itemsTableColName, style: headerStyle),
               onSort: widget.sort == ItemsSort.name
                   ? null
                   : (col, asc) => widget.onSort(ItemsSort.name),
             ),
             DataColumn(
-              label: Text(
-                l10n.itemsTableColCategory,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              label: Text(l10n.itemsTableColCategory, style: headerStyle),
             ),
             DataColumn(
-              label: Text(
-                l10n.itemsTableColLocation,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              label: Text(l10n.itemsTableColLocation, style: headerStyle),
             ),
             DataColumn(
-              label: Text(
-                l10n.itemsTableColValue,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              label: Text(l10n.itemsTableColValue, style: headerStyle),
               numeric: true,
               onSort: (col, asc) => widget.onSort(
                 widget.sort == ItemsSort.valueHigh
@@ -228,17 +233,10 @@ class _ItemsTableViewState extends State<ItemsTableView> {
               ),
             ),
             DataColumn(
-              label: Text(
-                l10n.itemsTableColCondition,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              label: Text(l10n.itemsTableColCondition, style: headerStyle),
             ),
           ],
           rows: widget.items.map((item) {
-            final num? valueNum = item.insuranceValue ?? item.purchasePrice;
-            final String valueText = valueNum != null
-                ? '\$${valueNum.toStringAsFixed(2)}'
-                : '—';
             final isSelected = _selectedItems.contains(item.id);
 
             return DataRow(
@@ -258,7 +256,14 @@ class _ItemsTableViewState extends State<ItemsTableView> {
               }),
               cells: [
                 DataCell(
-                  Text(item.name, overflow: TextOverflow.ellipsis),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 280),
+                    child: Text(
+                      item.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   onTap: () => widget.onRowTap(item.id),
                 ),
                 DataCell(
@@ -266,11 +271,18 @@ class _ItemsTableViewState extends State<ItemsTableView> {
                   onTap: () => widget.onRowTap(item.id),
                 ),
                 DataCell(
-                  Text(item.location?.name ?? '—'),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 200),
+                    child: Text(
+                      item.location?.name ?? '—',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   onTap: () => widget.onRowTap(item.id),
                 ),
                 DataCell(
-                  Text(valueText),
+                  Text(_valueText(context, item)),
                   onTap: () => widget.onRowTap(item.id),
                 ),
                 DataCell(

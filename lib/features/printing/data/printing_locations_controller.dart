@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../../locations/data/locations_repository.dart';
 import '../../locations/models/location_models.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 enum PrintingLocationsStatus { initial, loading, loaded, empty, failure }
 
@@ -103,6 +104,7 @@ final printingLocationsControllerProvider =
     StateNotifierProvider<PrintingLocationsController, PrintingLocationsState>((
       ref,
     ) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final repo = ref.watch(locationsRepositoryProvider);
       return PrintingLocationsController(repo);
     });

@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/utils/calendar_days.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
@@ -153,9 +154,7 @@ class _BatchExpiryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final today = DateUtils.dateOnly(DateTime.now());
-    final expiry = DateUtils.dateOnly(expiryDate);
-    final days = expiry.difference(today).inDays;
+    final days = daysUntilExpiry(expiryDate, DateTime.now());
     final locale = Localizations.localeOf(context).toString();
     final label = switch (days) {
       < 0 => l10n.foodBatchExpired,

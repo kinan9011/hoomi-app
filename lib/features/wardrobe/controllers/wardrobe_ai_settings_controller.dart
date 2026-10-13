@@ -9,6 +9,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
+import '../data/wardrobe_ai_availability_provider.dart';
 import '../data/wardrobe_ai_repository.dart';
 import '../models/wardrobe_ai_models.dart';
 import 'wardrobe_mutation_status.dart';
@@ -23,6 +25,7 @@ class WardrobeAiSettingsState {
     required this.testStatus,
     this.testResult,
     this.testError,
+    this.flagSubmitting = false,
   });
 
   const WardrobeAiSettingsState.initial()
@@ -33,7 +36,8 @@ class WardrobeAiSettingsState {
       saveError = null,
       testStatus = WardrobeMutationStatus.idle,
       testResult = null,
-      testError = null;
+      testError = null,
+      flagSubmitting = false;
 
   final bool loading;
   final WardrobeAiSettings? settings;
@@ -43,6 +47,9 @@ class WardrobeAiSettingsState {
   final WardrobeMutationStatus testStatus;
   final WardrobeAiConnectionTestResult? testResult;
   final Object? testError;
+
+  /// A per-group flag PUT is in flight — both switches are disabled.
+  final bool flagSubmitting;
 
   WardrobeAiSettingsState copyWith({
     bool? loading,
@@ -56,6 +63,8 @@ class WardrobeAiSettingsState {
     WardrobeAiConnectionTestResult? testResult,
     Object? testError,
     bool clearTestError = false,
+    bool clearTestResult = false,
+    bool? flagSubmitting,
   }) {
     return WardrobeAiSettingsState(
       loading: loading ?? this.loading,
@@ -64,8 +73,9 @@ class WardrobeAiSettingsState {
       saveStatus: saveStatus ?? this.saveStatus,
       saveError: clearSaveError ? null : (saveError ?? this.saveError),
       testStatus: testStatus ?? this.testStatus,
-      testResult: testResult ?? this.testResult,
+      testResult: clearTestResult ? null : (testResult ?? this.testResult),
       testError: clearTestError ? null : (testError ?? this.testError),
+      flagSubmitting: flagSubmitting ?? this.flagSubmitting,
     );
   }
 }
@@ -75,19 +85,25 @@ final wardrobeAiSettingsControllerProvider =
       WardrobeAiSettingsController,
       WardrobeAiSettingsState
     >((ref) {
+      // Settings are per group — reload after a collection switch.
+      ref.watch(activeGroupIdProvider);
       return WardrobeAiSettingsController(
         ref.watch(wardrobeAiRepositoryProvider),
+        // The AI inbox/tools gate (`providerReady`, `generativeEnabled`) is
+        // derived from these settings; keep it in step with every write.
+        onSettingsChanged: () => ref.invalidate(wardrobeAiAvailabilityProvider),
       );
     });
 
 class WardrobeAiSettingsController
     extends StateNotifier<WardrobeAiSettingsState> {
-  WardrobeAiSettingsController(this._repository)
+  WardrobeAiSettingsController(this._repository, {this.onSettingsChanged})
     : super(const WardrobeAiSettingsState.initial()) {
     load();
   }
 
   final WardrobeAiRepository _repository;
+  final void Function()? onSettingsChanged;
 
   Future<void> load() async {
     state = state.copyWith(loading: true, clearError: true);
@@ -135,10 +151,13 @@ class WardrobeAiSettingsController
           clearApiKey: clearApiKey,
         ),
       );
+      onSettingsChanged?.call();
       if (!mounted) return true;
       state = state.copyWith(
         settings: updated,
         saveStatus: WardrobeMutationStatus.success,
+        // A connection test result belongs to the previous configuration.
+        clearTestResult: true,
       );
       return true;
     } catch (error, stackTrace) {
@@ -161,39 +180,39 @@ class WardrobeAiSettingsController
 
   /// Single-field PUT on the dedicated flag route — deliberately not a
   /// full settings save, to avoid racing a concurrent settings-form edit.
-  Future<void> setGenerativeFlag(bool enabled) async {
-    final current = state.settings;
-    if (current == null) return;
-    try {
-      await _repository.setSuggestionsFlag(enabled);
-      if (!mounted) return;
-      state = state.copyWith(
-        settings: current.copyWith(generativeEnabled: enabled),
-      );
-    } catch (error, stackTrace) {
-      printError(
-        error,
-        stackTrace,
-        '[WardrobeAiSettingsController] setGenerativeFlag',
-      );
-    }
-  }
+  /// Returns `false` on failure (the switch keeps its previous value).
+  Future<bool> setGenerativeFlag(bool enabled) => _setFlag(
+    () => _repository.setSuggestionsFlag(enabled),
+    (current) => current.copyWith(generativeEnabled: enabled),
+    'setGenerativeFlag',
+  );
 
-  Future<void> setPerceptionFlag(bool enabled) async {
-    final current = state.settings;
-    if (current == null) return;
+  Future<bool> setPerceptionFlag(bool enabled) => _setFlag(
+    () => _repository.setPerceptionFlag(enabled),
+    (current) => current.copyWith(perceptionEnabled: enabled),
+    'setPerceptionFlag',
+  );
+
+  Future<bool> _setFlag(
+    Future<Object?> Function() call,
+    WardrobeAiSettings Function(WardrobeAiSettings current) apply,
+    String label,
+  ) async {
+    if (state.settings == null || state.flagSubmitting) return false;
+    state = state.copyWith(flagSubmitting: true);
     try {
-      await _repository.setPerceptionFlag(enabled);
-      if (!mounted) return;
+      await call();
+      onSettingsChanged?.call();
+      if (!mounted) return true;
       state = state.copyWith(
-        settings: current.copyWith(perceptionEnabled: enabled),
+        settings: apply(state.settings!),
+        flagSubmitting: false,
       );
+      return true;
     } catch (error, stackTrace) {
-      printError(
-        error,
-        stackTrace,
-        '[WardrobeAiSettingsController] setPerceptionFlag',
-      );
+      printError(error, stackTrace, '[WardrobeAiSettingsController] $label');
+      if (mounted) state = state.copyWith(flagSubmitting: false);
+      return false;
     }
   }
 
@@ -209,6 +228,7 @@ class WardrobeAiSettingsController
     state = state.copyWith(
       testStatus: WardrobeMutationStatus.submitting,
       clearTestError: true,
+      clearTestResult: true,
     );
     try {
       final result = await _repository.testSettings(
@@ -225,6 +245,7 @@ class WardrobeAiSettingsController
         testResult: result,
       );
       if (result.persisted) {
+        onSettingsChanged?.call();
         unawaited(load());
       }
     } catch (error, stackTrace) {

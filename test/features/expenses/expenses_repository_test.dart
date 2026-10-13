@@ -96,8 +96,8 @@ void main() {
       expect(adapter.lastPost, '/api/v1/expenses/accounts');
     });
 
-    test('updateAccount PATCHes /accounts/{id}', () async {
-      adapter.onPatch = (_, __) => {
+    test('updateAccount PUTs /accounts/{id}', () async {
+      adapter.onPut = (_, _) => {
         'id': 'a1',
         'name': 'Renamed',
         'category': '',
@@ -117,7 +117,7 @@ void main() {
         const AccountUpdate(status: AccountStatus.archived),
       );
       expect(updated.status, AccountStatus.archived);
-      expect(adapter.lastPatch, '/api/v1/expenses/accounts/a1');
+      expect(adapter.lastPut, '/api/v1/expenses/accounts/a1');
     });
 
     test('deleteAccount DELETEs /accounts/{id}', () async {
@@ -235,7 +235,7 @@ void main() {
         expect(adapter.lastGet, '/api/v1/expenses/transactions');
         expect(adapter.lastGetQuery, {
           'accountId': 'a1',
-          'sortDir': 'asc',
+          'sortDir': 'desc',
           'page': 1,
           'pageSize': 25,
         });
@@ -324,6 +324,26 @@ void main() {
       },
     );
 
+    test('updateTransaction PUTs /transactions/{id} (backend has no PATCH)',
+        () async {
+      adapter.onPut = (_, body) {
+        adapter.lastPutBody = body;
+        return {
+          'id': 'tx1',
+          'type': 'expense',
+          'accountId': 'a1',
+          'amount': '1250',
+        };
+      };
+      final out = await repo.updateTransaction(
+        'tx1',
+        const TransactionUpdate(amount: '1250'),
+      );
+      expect(out.amount, '1250');
+      expect(adapter.lastPut, '/api/v1/expenses/transactions/tx1');
+      expect((adapter.lastPutBody as Map)['amount'], '1250');
+    });
+
     test('setTransactionLocation PUTs /transactions/{id}/location', () async {
       adapter.onPut = (_, body) {
         adapter.lastPutBody = body;
@@ -361,7 +381,7 @@ void main() {
     });
 
     test('getTransactionTags GETs /transactions/{id}/tags', () async {
-      adapter.onGet = (_, __) => [
+      adapter.onGet = (_, _) => [
         {
           'id': 't1',
           'name': 'Groceries',
@@ -382,7 +402,7 @@ void main() {
 
   group('Picture sub-resources (Phase 102 — API-04)', () {
     test('fetchPictures GETs /transactions/{id}/pictures', () async {
-      adapter.onGet = (_, __) => [
+      adapter.onGet = (_, _) => [
         {
           'id': 'pic1',
           'transactionId': 'tx1',
@@ -512,7 +532,7 @@ void main() {
     });
 
     test('updateTagGroup PUTs /tag-groups/{id}', () async {
-      adapter.onPut = (_, __) => {
+      adapter.onPut = (_, _) => {
         'id': 'g1',
         'name': 'Renamed',
         'displayOrder': 0,
@@ -560,7 +580,7 @@ void main() {
 
   group('Tags (Phase 103 — API-06)', () {
     test('fetchTags GETs /tags', () async {
-      adapter.onGet = (_, __) => [
+      adapter.onGet = (_, _) => [
         {
           'id': 't1',
           'name': 'Groceries',
@@ -579,7 +599,7 @@ void main() {
     });
 
     test('fetchTags with tagGroupId sends ?tagGroupId query', () async {
-      adapter.onGet = (_, __) => [];
+      adapter.onGet = (_, _) => [];
       await repo.fetchTags(tagGroupId: 'g1');
       expect(adapter.lastGet, '/api/v1/expenses/tags');
       expect(adapter.lastGetQuery, {'tagGroupId': 'g1'});
@@ -615,7 +635,7 @@ void main() {
     });
 
     test('updateTag PUTs /tags/{id}', () async {
-      adapter.onPut = (_, __) => {
+      adapter.onPut = (_, _) => {
         'id': 't1',
         'name': 'NewName',
         'color': '#000000',
@@ -692,7 +712,7 @@ void main() {
     };
 
     test('fetchTemplates GETs /templates with optional templateType', () async {
-      adapter.onGet = (_, __) => [templateJson('tpl1')];
+      adapter.onGet = (_, _) => [templateJson('tpl1')];
       final tpls = await repo.fetchTemplates(templateType: 'recurring');
       expect(tpls, hasLength(1));
       expect(tpls.first.name, 'Salary');
@@ -748,7 +768,7 @@ void main() {
     });
 
     test('matchTemplates GETs /templates/match with ?keyword', () async {
-      adapter.onGet = (_, __) => [templateJson('tpl1')];
+      adapter.onGet = (_, _) => [templateJson('tpl1')];
       final tpls = await repo.matchTemplates(keyword: 'Salary');
       expect(tpls, hasLength(1));
       expect(adapter.lastGet, '/api/v1/expenses/templates/match');
@@ -910,7 +930,7 @@ void main() {
     });
 
     test('refreshExchangeRates POSTs /exchange-rates/refresh', () async {
-      adapter.onPost = (_, __) => [
+      adapter.onPost = (_, _) => [
         {'source': 'ECB', 'count': 5},
         {'source': 'CBR', 'count': 0, 'error': '503 upstream'},
       ];
@@ -927,9 +947,10 @@ void main() {
         adapter.onGet = (_) => [
           {
             'id': 'h1',
+            // Go `json:",string"` on rate + fetchedAtMs (ctrl_expenses.go).
             'rate': '10700000000',
             'sourceName': 'ECB',
-            'fetchedAtMs': 1700000000000,
+            'fetchedAtMs': '1700000000000',
             'deltaPct': -0.5,
           },
         ];
@@ -943,6 +964,8 @@ void main() {
         expect(history, hasLength(1));
         expect(history.first.id, 'h1');
         expect(history.first.deltaPct, -0.5);
+        expect(history.first.rate, 10700000000);
+        expect(history.first.fetchedAtMs, 1700000000000);
         expect(adapter.lastGet, '/api/v1/expenses/exchange-rates/history');
         expect(adapter.lastGetQuery, {
           'fromCurrency': 'EUR',
@@ -1031,7 +1054,7 @@ void main() {
     });
 
     test('createImportRule POSTs /import/rules', () async {
-      adapter.onPost = (_, __) => {'id': 'r-new'};
+      adapter.onPost = (_, _) => {'id': 'r-new'};
       final out = await repo.createImportRule(
         const ImportRuleCreate(
           payeePattern: '*netflix*',
@@ -1044,7 +1067,7 @@ void main() {
     });
 
     test('updateImportRule PUTs /import/rules/{id}', () async {
-      adapter.onPut = (_, __) => {'id': 'r1'};
+      adapter.onPut = (_, _) => {'id': 'r1'};
       final out = await repo.updateImportRule(
         'r1',
         const ImportRuleCreate(
@@ -1258,7 +1281,7 @@ void main() {
     });
 
     test('updateExplorer PUTs /analysis-configs/{id}', () async {
-      adapter.onPut = (_, __) => {
+      adapter.onPut = (_, _) => {
         'id': 'exp4',
         'name': 'Renamed',
         'settingsJson': '{}',
@@ -1282,27 +1305,21 @@ void main() {
     });
 
     test('fetchExplorerResults GETs /analysis-configs/{id}/results', () async {
-      adapter.onGet = (_) => {
-        'transactions': [
-          {
-            'id': 't1',
-            'type': 'expense',
-            'accountId': 'a1',
-            'amount': '200',
-            'merchant': 'Food',
-          },
-        ],
-        'totalCount': 1,
-        'page': 1,
-        'pageSize': 50,
-        'totalIncome': '0',
-        'totalExpense': '200',
-        'totalNet': '-200',
-      };
+      adapter.onGet = (_) => [
+        {
+          'dimensionId': 'c1',
+          'dimensionName': 'Food',
+          'totalIncome': '0',
+          'totalExpense': '200',
+          'net': '-200',
+          'transactionCount': 3,
+        },
+      ];
       final result = await repo.fetchExplorerResults('exp6');
-      expect(result.transactions, hasLength(1));
-      expect(result.transactions.first.merchant, 'Food');
-      expect(result.totalExpense, '200');
+      expect(result, hasLength(1));
+      expect(result.first.dimensionName, 'Food');
+      expect(result.first.totalExpense, '200');
+      expect(result.first.transactionCount, 3);
       expect(adapter.lastGet, '/api/v1/expenses/analysis-configs/exp6/results');
     });
   });
@@ -1379,10 +1396,10 @@ void main() {
 /// Minimal mock adapter that records the last request and returns canned data.
 class MockAdapter implements HttpClientAdapter {
   // Use Function type to allow flexible return shapes from tests.
-  Function onGet = (_, [__]) => null;
-  Function onPost = (_, __) => null;
-  Function onPatch = (_, __) => null;
-  Function onPut = (_, __) => null;
+  Function onGet = (_, [_]) => null;
+  Function onPost = (_, _) => null;
+  Function onPatch = (_, _) => null;
+  Function onPut = (_, _) => null;
   void Function(String path)? onDelete;
   Function onDeleteJson = (_) => <String, dynamic>{};
   Function onGetRaw = (_) => null;

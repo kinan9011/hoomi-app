@@ -46,7 +46,12 @@ class _ActivityTabViewState extends ConsumerState<ActivityTabView>
     final l10n = AppLocalizations.of(context)!;
 
     // Full-screen loading on first load.
-    if (state.status == ActivityTabStatus.loading && state.entries.isEmpty) {
+    // `initial` is the frame before the post-frame load fires. With a
+    // filter active, keep the chip row visible while it reloads.
+    if ((state.status == ActivityTabStatus.loading ||
+            state.status == ActivityTabStatus.initial) &&
+        state.entries.isEmpty &&
+        state.selectedFilter == null) {
       return const LoadingView();
     }
 
@@ -67,11 +72,22 @@ class _ActivityTabViewState extends ConsumerState<ActivityTabView>
     if (state.entries.isEmpty &&
         state.status == ActivityTabStatus.loaded &&
         state.selectedFilter == null) {
-      return Center(
-        child: EmptyStateView(
-          icon: Icons.history_outlined,
-          title: l10n.activityEmptyTitle,
-          subtitle: l10n.activityEmptyBody,
+      return RefreshIndicator(
+        onRefresh: controller.load,
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Center(
+                child: EmptyStateView(
+                  icon: Icons.history_outlined,
+                  title: l10n.activityEmptyTitle,
+                  subtitle: l10n.activityEmptyBody,
+                ),
+              ),
+            ),
+          ),
         ),
       );
     }
@@ -85,61 +101,87 @@ class _ActivityTabViewState extends ConsumerState<ActivityTabView>
         ),
         Expanded(
           child: state.entries.isEmpty
-              ? Center(
-                  child: EmptyStateView(
-                    icon: Icons.history_outlined,
-                    title: l10n.activityEmptyTitle,
-                    subtitle: l10n.activityEmptyBody,
-                  ),
-                )
-              : ListView.separated(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  itemCount: state.entries.length + 1, // +1 for footer slot
-                  separatorBuilder: (context, _) => const Divider(height: 1),
-                  itemBuilder: (context, index) {
-                    if (index < state.entries.length) {
-                      return ActivityEventTile(entry: state.entries[index]);
-                    }
-                    // Footer: load-more or all-loaded indicator.
-                    if (state.hasMore) {
-                      return Column(
-                        children: [
-                          if (state.isLoadingMore)
-                            const Padding(
-                              padding: EdgeInsets.symmetric(
+              ? (state.status == ActivityTabStatus.failure
+                    ? ErrorView(
+                        message: l10n.activityLoadError,
+                        onRetry: controller.load,
+                        retryLabel: l10n.activityReloadAction,
+                      )
+                    : state.status == ActivityTabStatus.loaded
+                    ? Center(
+                        child: EmptyStateView(
+                          icon: Icons.history_outlined,
+                          title: l10n.itemDetailActivityFilterEmptyTitle,
+                          subtitle: l10n.itemDetailActivityFilterEmptyBody,
+                        ),
+                      )
+                    : const LoadingView())
+              : RefreshIndicator(
+                  onRefresh: controller.load,
+                  child: ListView.separated(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.md,
+                    ),
+                    itemCount: state.entries.length + 1, // +1 for footer slot
+                    separatorBuilder: (context, _) => const Divider(height: 1),
+                    itemBuilder: (context, index) {
+                      if (index < state.entries.length) {
+                        return ActivityEventTile(entry: state.entries[index]);
+                      }
+                      // Footer: load-more or all-loaded indicator.
+                      if (state.hasMore) {
+                        return Column(
+                          children: [
+                            if (state.isLoadingMoreError &&
+                                !state.isLoadingMore)
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  top: HoomiSpacing.sm,
+                                ),
+                                child: Text(
+                                  l10n.activityLoadError,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Theme.of(context).colorScheme.error,
+                                  ),
+                                ),
+                              ),
+                            if (state.isLoadingMore)
+                              const Padding(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: HoomiSpacing.sm,
+                                ),
+                                child: LinearProgressIndicator(),
+                              ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
                                 vertical: HoomiSpacing.sm,
                               ),
-                              child: LinearProgressIndicator(),
+                              // D-13: explicit load-more button, not infinite scroll.
+                              child: TextButton(
+                                onPressed: state.isLoadingMore
+                                    ? null
+                                    : controller.loadMore,
+                                child: Text(l10n.activityLoadMoreAction),
+                              ),
                             ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: HoomiSpacing.sm,
-                            ),
-                            // D-13: explicit load-more button, not infinite scroll.
-                            child: TextButton(
-                              onPressed: state.isLoadingMore
-                                  ? null
-                                  : controller.loadMore,
-                              child: Text(l10n.activityLoadMoreAction),
-                            ),
-                          ),
-                        ],
+                          ],
+                        );
+                      }
+                      // All pages loaded.
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: HoomiSpacing.md,
+                        ),
+                        child: Text(
+                          l10n.activityAllLoaded,
+                          style: Theme.of(context).textTheme.bodySmall,
+                          textAlign: TextAlign.center,
+                        ),
                       );
-                    }
-                    // All pages loaded.
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: HoomiSpacing.md,
-                      ),
-                      child: Text(
-                        l10n.activityAllLoaded,
-                        style: Theme.of(context).textTheme.bodySmall,
-                        textAlign: TextAlign.center,
-                      ),
-                    );
-                  },
+                    },
+                  ),
                 ),
         ),
       ],

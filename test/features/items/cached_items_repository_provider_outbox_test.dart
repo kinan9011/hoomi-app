@@ -1,6 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/network/connectivity_service.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/offline_database_provider.dart';
 import 'package:hoomi_app/core/offline/outbox_controller_provider.dart';
@@ -17,6 +18,8 @@ void main() {
     container = ProviderContainer(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
+        // Plain-Dart test: no binding for the connectivity platform channel.
+        onlineStatusProvider.overrideWith((ref) => Stream.value(true)),
       ],
     );
   });
@@ -32,7 +35,10 @@ void main() {
     container.read(activeGroupIdProvider.notifier).state = 'group-abc';
     await Future<void>.delayed(const Duration(milliseconds: 5));
 
-    expect(container.read(outboxActiveGroupIdProvider), groupIdHash('group-abc'));
+    expect(
+      container.read(outboxActiveGroupIdProvider),
+      groupIdHash('group-abc'),
+    );
   });
 
   test('clearing the active group resets the outbox group', () async {
@@ -40,7 +46,10 @@ void main() {
 
     container.read(activeGroupIdProvider.notifier).state = 'group-xyz';
     await Future<void>.delayed(const Duration(milliseconds: 5));
-    expect(container.read(outboxActiveGroupIdProvider), groupIdHash('group-xyz'));
+    expect(
+      container.read(outboxActiveGroupIdProvider),
+      groupIdHash('group-xyz'),
+    );
 
     container.read(activeGroupIdProvider.notifier).state = null;
     await Future<void>.delayed(const Duration(milliseconds: 5));

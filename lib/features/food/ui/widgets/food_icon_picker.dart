@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'food_picker_surface.dart';
 
 class FoodIconPicker extends StatelessWidget {
   const FoodIconPicker({
@@ -122,42 +123,15 @@ class FoodIconPicker extends StatelessWidget {
   }
 
   Future<void> _show(BuildContext context) async {
-    final isWide = MediaQuery.sizeOf(context).width >= 720;
-    final String? picked;
-
-    if (isWide) {
-      picked = await showDialog<String>(
-        context: context,
-        builder: (dialogContext) => Dialog(
-          clipBehavior: Clip.antiAlias,
-          child: SizedBox(
-            width: 600,
-            height: 620,
-            child: _IconGrid(
-              icons: _icons,
-              selected: value,
-              showDragHandle: false,
-            ),
-          ),
-        ),
-      );
-    } else {
-      picked = await showModalBottomSheet<String>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(HoomiSpacing.radiusXl),
-          ),
-        ),
-        builder: (_) => SizedBox(
-          height: MediaQuery.sizeOf(context).height * 0.72,
-          child: _IconGrid(icons: _icons, selected: value),
-        ),
-      );
-    }
-
+    final picked = await showFoodPickerSurface<String>(
+      context: context,
+      sheetHeightFactor: 0.72,
+      builder: (_, showDragHandle) => _IconGrid(
+        icons: _icons,
+        selected: value,
+        showDragHandle: showDragHandle,
+      ),
+    );
     if (picked != null) onChanged(picked);
   }
 }
@@ -176,7 +150,6 @@ class _IconGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
 
     return SafeArea(
       top: false,
@@ -190,38 +163,9 @@ class _IconGrid extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (showDragHandle) ...[
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: colorScheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusFull,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-            ] else
-              const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.foodIconPickerTitle,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.commonClose,
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
-                ),
-              ],
+            FoodPickerHeader(
+              title: l10n.foodIconPickerTitle,
+              showDragHandle: showDragHandle,
             ),
             const SizedBox(height: HoomiSpacing.sm),
             Expanded(

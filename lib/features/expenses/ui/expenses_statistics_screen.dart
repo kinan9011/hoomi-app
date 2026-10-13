@@ -35,11 +35,14 @@ class _ExpensesStatisticsScreenState
   late DateTime _from;
   late DateTime _to;
   TransactionType? _type;
-  AmountsGroupBy _groupBy = AmountsGroupBy.category;
+  late AmountsGroupBy _groupBy;
 
   @override
   void initState() {
     super.initState();
+    // The controller outlives this screen (non-autoDispose provider), so
+    // mirror its groupBy instead of resetting the segmented button.
+    _groupBy = ref.read(statisticsControllerProvider.notifier).amountsGroupBy;
     final now = DateTime.now();
     _to = DateTime(now.year, now.month, now.day, 23, 59, 59);
     _from = DateTime(now.year - 1, now.month, now.day);
@@ -88,12 +91,30 @@ class _ExpensesStatisticsScreenState
     final controller = ref.read(statisticsControllerProvider.notifier);
     final locale = Localizations.localeOf(context).toString();
     final dateFmt = DateFormat.yMMMd(locale);
+    final accountNames =
+        ref.watch(statisticsAccountNamesProvider).valueOrNull ?? const {};
+    // Keep the previous charts on screen while a filter change reloads, so
+    // the dashboard doesn't flash to a spinner on every tweak.
+    final hasPreviousData =
+        state.lastQuery != null &&
+        (state.categories.isNotEmpty ||
+            state.monthly.isNotEmpty ||
+            state.assetTrends.isNotEmpty ||
+            state.sankey.isNotEmpty ||
+            state.heatmap.isNotEmpty ||
+            state.amounts.isNotEmpty);
+    final isReloading =
+        state.status == StatisticsSectionStatus.loading && hasPreviousData;
 
     Widget body;
     switch (state.status) {
       case StatisticsSectionStatus.idle:
       case StatisticsSectionStatus.loading:
-        body = const LoadingView();
+        if (!isReloading) {
+          body = const LoadingView();
+          break;
+        }
+        body = _dashboard(l10n, state, controller, accountNames);
         break;
       case StatisticsSectionStatus.error:
         body = ErrorView(
@@ -102,65 +123,7 @@ class _ExpensesStatisticsScreenState
         );
         break;
       case StatisticsSectionStatus.loaded:
-        body = RefreshIndicator(
-          onRefresh: () async => _reload(),
-          child: ListView(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-            children: [
-              _SectionCard(
-                title: l10n.expensesStatisticsCategoriesTitle,
-                child: ExpensesCategoriesPieChart(rows: state.categories),
-              ),
-              _SectionCard(
-                title: _monthlyTitle(l10n, ref),
-                child: ExpensesMonthlyBarChart(rows: state.monthly),
-              ),
-              _SectionCard(
-                title: l10n.expensesStatisticsAssetTrendsTitle,
-                child: ExpensesAssetTrendsLineChart(rows: state.assetTrends),
-              ),
-              _SectionCard(
-                title: l10n.expensesStatisticsSankeyTitle,
-                child: ExpensesSankeyChart(rows: state.sankey),
-              ),
-              _SectionCard(
-                title: l10n.expensesStatisticsHeatmapTitle,
-                child: ExpensesHeatmapChart(rows: state.heatmap),
-              ),
-              _SectionCard(
-                title: l10n.expensesStatisticsAmountsTitle,
-                child: Column(
-                  children: [
-                    SegmentedButton<AmountsGroupBy>(
-                      segments: [
-                        ButtonSegment(
-                          value: AmountsGroupBy.account,
-                          label: Text(l10n.expensesStatisticsGroupByAccount),
-                        ),
-                        ButtonSegment(
-                          value: AmountsGroupBy.category,
-                          label: Text(l10n.expensesStatisticsGroupByCategory),
-                        ),
-                        ButtonSegment(
-                          value: AmountsGroupBy.tag,
-                          label: Text(l10n.expensesStatisticsGroupByTag),
-                        ),
-                      ],
-                      selected: {_groupBy},
-                      onSelectionChanged: (sel) {
-                        setState(() => _groupBy = sel.first);
-                        controller.setAmountsGroupBy(sel.first);
-                      },
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    ExpensesAmountsChart(rows: state.amounts),
-                  ],
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-            ],
-          ),
-        );
+        body = _dashboard(l10n, state, controller, accountNames);
         break;
     }
 
@@ -184,7 +147,9 @@ class _ExpensesStatisticsScreenState
                   children: [
                     FilterChip(
                       label: Text(
-                        '${dateFmt.format(_from)} → ${dateFmt.format(_to)}',
+                        // En dash reads correctly in both LTR and RTL; an
+                        // arrow would point the wrong way in Arabic.
+                        '${dateFmt.format(_from)} – ${dateFmt.format(_to)}',
                         overflow: TextOverflow.ellipsis,
                       ),
                       avatar: const Icon(Icons.calendar_today, size: 16),
@@ -220,9 +185,80 @@ class _ExpensesStatisticsScreenState
                 ),
               ),
             ),
+            if (isReloading) const LinearProgressIndicator(minHeight: 2),
             Expanded(child: body),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _dashboard(
+    AppLocalizations l10n,
+    StatisticsState state,
+    StatisticsController controller,
+    Map<String, String> accountNames,
+  ) {
+    return RefreshIndicator(
+      onRefresh: () async => _reload(),
+      child: ListView(
+        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+        children: [
+          _SectionCard(
+            title: l10n.expensesStatisticsCategoriesTitle,
+            child: ExpensesCategoriesPieChart(rows: state.categories),
+          ),
+          _SectionCard(
+            title: _monthlyTitle(l10n, ref),
+            child: ExpensesMonthlyBarChart(rows: state.monthly),
+          ),
+          _SectionCard(
+            title: l10n.expensesStatisticsAssetTrendsTitle,
+            child: ExpensesAssetTrendsLineChart(
+              rows: state.assetTrends,
+              accountNames: accountNames,
+            ),
+          ),
+          _SectionCard(
+            title: l10n.expensesStatisticsSankeyTitle,
+            child: ExpensesSankeyChart(rows: state.sankey),
+          ),
+          _SectionCard(
+            title: l10n.expensesStatisticsHeatmapTitle,
+            child: ExpensesHeatmapChart(rows: state.heatmap),
+          ),
+          _SectionCard(
+            title: l10n.expensesStatisticsAmountsTitle,
+            child: Column(
+              children: [
+                SegmentedButton<AmountsGroupBy>(
+                  segments: [
+                    ButtonSegment(
+                      value: AmountsGroupBy.account,
+                      label: Text(l10n.expensesStatisticsGroupByAccount),
+                    ),
+                    ButtonSegment(
+                      value: AmountsGroupBy.category,
+                      label: Text(l10n.expensesStatisticsGroupByCategory),
+                    ),
+                    ButtonSegment(
+                      value: AmountsGroupBy.tag,
+                      label: Text(l10n.expensesStatisticsGroupByTag),
+                    ),
+                  ],
+                  selected: {_groupBy},
+                  onSelectionChanged: (sel) {
+                    setState(() => _groupBy = sel.first);
+                    controller.setAmountsGroupBy(sel.first);
+                  },
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                ExpensesAmountsChart(rows: state.amounts),
+              ],
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.lg),
+        ],
       ),
     );
   }

@@ -66,9 +66,9 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
         body: SafeArea(
           child: Center(
             child: ErrorView(
-              message: l10n.printingPrinterNotFound,
-              retryLabel: l10n.printingPrinterNotFoundAction,
-              onRetry: () => Navigator.of(context).maybePop(),
+              message: l10n.printingPrinterErrorState,
+              retryLabel: l10n.retry,
+              onRetry: notifier.refresh,
             ),
           ),
         ),
@@ -237,7 +237,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SectionHeader(label: 'Auto-tracked jobs'),
+                      SectionHeader(label: l10n.printingPrinterAutoJobsTitle),
                       PrintingPrinterAutoJobsSection(printer: printer),
                     ],
                   ),
@@ -340,7 +340,6 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
     AppLocalizations l10n,
     PrintingPrinterDetailController notifier,
   ) async {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final printer = ref
         .read(printingPrinterDetailControllerProvider(printerId))
         .printer;
@@ -358,38 +357,42 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              l10n.printingPrinterDeleteTooltip,
-              style: TextStyle(color: colors.danger),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
             ),
+            child: Text(l10n.printingPrinterDeleteTooltip),
           ),
         ],
       ),
     );
 
-    if (confirmed != true) return;
+    if (confirmed != true || !context.mounted) return;
 
     // Route through the list controller (spool pattern) so the list
-    // refreshes after the user pops back. The detail controller's delete()
-    // is preserved for non-list callers.
-    await ref
-        .read(printingPrintersControllerProvider.notifier)
-        .deletePrinter(printerId);
-    if (!context.mounted) return;
-    final listState = ref.read(printingPrintersControllerProvider);
-    if (listState.mutationStatus == PrintingPrintersMutationStatus.success) {
-      context.pop();
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.printingPrinterDeletedSnackbar)),
-        );
-    } else if (listState.mutationStatus ==
-        PrintingPrintersMutationStatus.failure) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_errorMessage(l10n, listState.error))),
+    // refreshes after the user pops back. deletePrinter rethrows on failure.
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref
+          .read(printingPrintersControllerProvider.notifier)
+          .deletePrinter(printerId);
+    } catch (error) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(_errorMessage(l10n, error))),
       );
+      return;
     }
+    if (!context.mounted) return;
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(Routes.printingPrinters_);
+    }
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(content: Text(l10n.printingPrinterDeletedSnackbar)),
+      );
   }
 
   Future<void> _onToggle(

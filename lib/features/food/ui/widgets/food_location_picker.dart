@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../locations/models/location_models.dart';
+import 'food_picker_surface.dart';
 
 class FoodLocationPicker extends StatelessWidget {
   const FoodLocationPicker({
@@ -49,45 +50,14 @@ class FoodLocationPicker extends StatelessWidget {
   }
 
   Future<void> _show(BuildContext context) async {
-    final isWide = MediaQuery.sizeOf(context).width >= 720;
-    final _LocationPickerResult? result;
-
-    if (isWide) {
-      result = await showDialog<_LocationPickerResult>(
-        context: context,
-        builder: (dialogContext) => Dialog(
-          clipBehavior: Clip.antiAlias,
-          child: SizedBox(
-            width: 560,
-            height: 620,
-            child: _LocationSheet(
-              locations: locations,
-              selectedLocationId: selectedLocationId,
-              showDragHandle: false,
-            ),
-          ),
-        ),
-      );
-    } else {
-      result = await showModalBottomSheet<_LocationPickerResult>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(HoomiSpacing.radiusXl),
-          ),
-        ),
-        builder: (_) => SizedBox(
-          height: MediaQuery.sizeOf(context).height * 0.78,
-          child: _LocationSheet(
-            locations: locations,
-            selectedLocationId: selectedLocationId,
-          ),
-        ),
-      );
-    }
-
+    final result = await showFoodPickerSurface<_LocationPickerResult>(
+      context: context,
+      builder: (_, showDragHandle) => _LocationSheet(
+        locations: locations,
+        selectedLocationId: selectedLocationId,
+        showDragHandle: showDragHandle,
+      ),
+    );
     if (result != null) onSelected(result.id);
   }
 }
@@ -152,38 +122,9 @@ class _LocationSheetState extends State<_LocationSheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (widget.showDragHandle) ...[
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: colorScheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusFull,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-            ] else
-              const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.location,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.commonClose,
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
-                ),
-              ],
+            FoodPickerHeader(
+              title: l10n.location,
+              showDragHandle: widget.showDragHandle,
             ),
             const SizedBox(height: HoomiSpacing.sm),
             TextField(

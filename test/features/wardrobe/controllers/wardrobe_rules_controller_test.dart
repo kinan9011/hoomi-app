@@ -166,4 +166,57 @@ void main() {
     expect(ok, isFalse);
     expect(controller.state.rules, [_rule]);
   });
+
+  group('setEnabled', () {
+    test('resends the whole rule with the new enabled flag', () async {
+      await controller.load();
+      when(
+        () => repository.updateRule(
+          'rule-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _rule.copyWith(enabled: true));
+
+      final ok = await controller.setEnabled(_rule, true);
+
+      expect(ok, isTrue);
+      expect(controller.state.rules.single.enabled, isTrue);
+      final sent =
+          verify(
+                () => repository.updateRule(
+                  'rule-1',
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as WardrobeRuleWriteRequest;
+      expect(sent.toJson(), {
+        'kind': 'clashes_with',
+        'subject_kind': 'category',
+        'subject_value': 'formal',
+        'target_kind': 'category',
+        'target_value': 'activewear',
+        'severity': 'block',
+        'reason': "Don't mix",
+        'enabled': true,
+      });
+    });
+
+    test('rolls the switch back when the update fails', () async {
+      await controller.load();
+      when(
+        () => repository.updateRule(
+          'rule-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const ForbiddenException(message: 'forbidden'));
+
+      final ok = await controller.setEnabled(_rule, true);
+
+      expect(ok, isFalse);
+      expect(controller.state.rules.single.enabled, isFalse);
+    });
+  });
 }

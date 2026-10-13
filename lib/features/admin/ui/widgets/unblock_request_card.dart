@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/unblock_requests_controller.dart';
 import '../../models/admin_models.dart';
+import 'admin_feedback.dart';
 
 class UnblockRequestCard extends ConsumerWidget {
   const UnblockRequestCard({super.key, required this.request});
@@ -18,31 +22,73 @@ class UnblockRequestCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colorScheme = theme.colorScheme;
+    final hoomiColors = theme.extension<HoomiColors>();
     final isActing = ref.watch(
       unblockRequestsControllerProvider.select(
         (state) => state.actionRequestId == request.id,
       ),
     );
-    final notifier = ref.read(unblockRequestsControllerProvider.notifier);
+    final anyActing = ref.watch(
+      unblockRequestsControllerProvider.select(
+        (state) => state.actionRequestId != null,
+      ),
+    );
+    final name = request.userName.trim().isEmpty
+        ? request.userEmail
+        : request.userName;
+    final requestedOn = DateFormat.yMMMd(
+      l10n.localeName,
+    ).add_jm().format(request.createdAt.toLocal());
+
+    final (statusLabel, statusColor) = switch (request.status) {
+      'approved' => (
+        l10n.adminUnblockFilterApproved,
+        hoomiColors?.success ?? colorScheme.primary,
+      ),
+      'denied' => (
+        l10n.adminUnblockFilterDenied,
+        hoomiColors?.danger ?? colorScheme.error,
+      ),
+      _ => (
+        l10n.adminUnblockFilterPending,
+        hoomiColors?.warning ?? colorScheme.tertiary,
+      ),
+    };
+    final adminReason = request.adminReason?.trim() ?? '';
 
     return HoomiCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CircleAvatar(
-                radius: 18,
-                child: Text(_initials(request.userName)),
+              ExcludeSemantics(
+                child: CircleAvatar(radius: 18, child: Text(_initials(name))),
               ),
               const SizedBox(width: HoomiSpacing.sm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(request.userName, style: textTheme.titleMedium),
                     Text(
-                      request.userEmail,
+                      name,
+                      style: textTheme.titleMedium,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (name != request.userEmail)
+                      Text(
+                        request.userEmail,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Text(
+                      l10n.adminUnblockRequestedOn(requestedOn),
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -53,92 +99,147 @@ class UnblockRequestCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            request.reason,
-            style: textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+          HoomiStatusPill(label: statusLabel, color: statusColor),
+          if (request.message.trim().isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            SelectableText(request.message, style: textTheme.bodyMedium),
+          ],
+          if (adminReason.isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(
+              l10n.adminUnblockAdminReason(adminReason),
+              style: textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+                fontStyle: FontStyle.italic,
+              ),
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.sm,
-            children: [
-              if (isActing)
-                const SizedBox.square(
+          ],
+          if (request.status == 'pending') ...[
+            const SizedBox(height: HoomiSpacing.md),
+            if (isActing)
+              const Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: SizedBox.square(
                   dimension: 24,
                   child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              else ...[
-                TextButton.icon(
-                  onPressed: () =>
-                      _onDeny(context, notifier, l10n, colorScheme),
-                  icon: const Icon(Icons.cancel_outlined),
-                  label: Text(l10n.adminDeny),
-                  style: TextButton.styleFrom(
-                    foregroundColor: colorScheme.error,
+                ),
+              )
+            else
+              OverflowBar(
+                alignment: MainAxisAlignment.end,
+                overflowAlignment: OverflowBarAlignment.end,
+                spacing: HoomiSpacing.sm,
+                overflowSpacing: HoomiSpacing.sm,
+                children: [
+                  TextButton.icon(
+                    onPressed: anyActing ? null : () => _onDeny(context, ref),
+                    icon: const Icon(Icons.cancel_outlined),
+                    label: Text(l10n.adminDeny),
+                    style: TextButton.styleFrom(
+                      foregroundColor: colorScheme.error,
+                    ),
                   ),
-                ),
-                FilledButton.icon(
-                  onPressed: () => notifier.approveRequest(request.id),
-                  icon: const Icon(Icons.check_circle_outlined),
-                  label: Text(l10n.adminApprove),
-                ),
-              ],
-            ],
-          ),
+                  FilledButton.icon(
+                    onPressed: anyActing
+                        ? null
+                        : () => _onApprove(context, ref),
+                    icon: const Icon(Icons.check_circle_outlined),
+                    label: Text(l10n.adminApprove),
+                  ),
+                ],
+              ),
+          ],
         ],
       ),
     );
   }
 
-  Future<void> _onDeny(
-    BuildContext context,
-    UnblockRequestsController notifier,
-    AppLocalizations l10n,
-    ColorScheme colorScheme,
-  ) async {
-    String reason = '';
-    final result = await showDialog<String?>(
+  Future<void> _onApprove(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await ref
+        .read(unblockRequestsControllerProvider.notifier)
+        .approveRequest(request.id);
+    if (!context.mounted) return;
+    showAdminSnackBar(
+      context,
+      ok ? l10n.adminUnblockApprovedToast : l10n.adminUnblockActionError,
+    );
+  }
+
+  Future<void> _onDeny(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final reason = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.adminDenyTitle),
-        content: StatefulBuilder(
-          builder: (context, setState) => TextField(
-            maxLines: 3,
-            decoration: InputDecoration(
-              hintText: AppLocalizations.of(
-                context,
-              )!.adminUnblockOptionalReason,
-            ),
-            onChanged: (v) => setState(() => reason = v),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, reason),
-            style: FilledButton.styleFrom(
-              backgroundColor: colorScheme.error,
-              foregroundColor: colorScheme.onError,
-            ),
-            child: Text(l10n.adminDeny),
-          ),
-        ],
-      ),
+      builder: (_) => const _DenyDialog(),
     );
-    if (result != null) {
-      await notifier.denyRequest(request.id, result.isNotEmpty ? result : '');
-    }
+    if (reason == null || !context.mounted) return;
+    final ok = await ref
+        .read(unblockRequestsControllerProvider.notifier)
+        .denyRequest(request.id, reason);
+    if (!context.mounted) return;
+    showAdminSnackBar(
+      context,
+      ok ? l10n.adminUnblockDeniedToast : l10n.adminUnblockActionError,
+    );
   }
 
-  String _initials(String userName) {
+  static String _initials(String userName) {
     final trimmed = userName.trim();
     if (trimmed.isEmpty) return '?';
     return trimmed[0].toUpperCase();
+  }
+}
+
+/// Asks for an optional reason. Pops the reason (possibly empty) on deny,
+/// null on cancel.
+class _DenyDialog extends StatefulWidget {
+  const _DenyDialog();
+
+  @override
+  State<_DenyDialog> createState() => _DenyDialogState();
+}
+
+class _DenyDialogState extends State<_DenyDialog> {
+  final _reason = TextEditingController();
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+    return AlertDialog(
+      title: Text(l10n.adminDenyTitle),
+      content: TextField(
+        controller: _reason,
+        autofocus: true,
+        minLines: 2,
+        maxLines: 4,
+        maxLength: 500,
+        textCapitalization: TextCapitalization.sentences,
+        decoration: InputDecoration(
+          labelText: l10n.adminUnblockOptionalReason,
+          helperText: l10n.adminUnblockDenyHelper,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _reason.text.trim()),
+          style: FilledButton.styleFrom(
+            backgroundColor: colorScheme.error,
+            foregroundColor: colorScheme.onError,
+          ),
+          child: Text(l10n.adminDeny),
+        ),
+      ],
+    );
   }
 }

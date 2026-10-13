@@ -2,19 +2,16 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
-import '../../../core/websocket/websocket_event.dart';
-import '../../../core/websocket/websocket_provider.dart';
 import '../models/supplies_models.dart';
 import 'supplies_detail_controller.dart';
 import 'supplies_repository.dart';
+import 'supplies_sync.dart';
 
 // ─── Status Enum ─────────────────────────────────────────────────────────────
 
 enum SuppliesStatus { initial, loading, loaded, empty, failure }
 
-// Sort keys — mirror Vue's `supplies_page` sort controls (client-side only).
-// ponytail: server-side sorting not exposed by /supplies/items GET,
-// so we sort the loaded page in-memory like Vue does.
+// Sort keys; the names are the `sort` values of GET /supplies/items.
 enum SuppliesSortKey { name, quantity, category, location, expiry, price }
 
 // ─── State ────────────────────────────────────────────────────────────────────
@@ -64,34 +61,6 @@ class SuppliesState {
 
   bool get hasMore => items.length < total;
 
-  /// Items sorted by [sortKey]/[sortAsc]. Cheap — Vue does the same client-side.
-  List<SupplyItemOut> get sortedItems {
-    final dir = sortAsc ? 1 : -1;
-    final list = [...items];
-    list.sort((a, b) {
-      final cmp = switch (sortKey) {
-        SuppliesSortKey.name => a.name.compareTo(b.name),
-        SuppliesSortKey.quantity => (a.quantity as Comparable).compareTo(
-          b.quantity as Comparable,
-        ),
-        SuppliesSortKey.category => (a.category?.name ?? '').compareTo(
-          b.category?.name ?? '',
-        ),
-        SuppliesSortKey.location => (a.location?.name ?? '').compareTo(
-          b.location?.name ?? '',
-        ),
-        SuppliesSortKey.expiry => (a.expiryDate ?? '9999').compareTo(
-          b.expiryDate ?? '9999',
-        ),
-        SuppliesSortKey.price => (a.price ?? 0).toDouble().compareTo(
-          (b.price ?? 0).toDouble(),
-        ),
-      };
-      return cmp * dir;
-    });
-    return list;
-  }
-
   SuppliesState copyWith({
     SupplyItemQuery? query,
     List<SupplyItemOut>? items,
@@ -132,16 +101,20 @@ final suppliesControllerProvider =
     StateNotifierProvider<SuppliesController, SuppliesState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      final controller = SuppliesController(
+      late final SuppliesController controller;
+      controller = SuppliesController(
         repository: ref.read(suppliesRepositoryProvider),
         cancelToken: cancelToken,
+        onWrite: () => notifySuppliesDataChanged(ref, source: controller),
       )..load();
 
-      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
-        next.whenData((event) {
-          event.mapOrNull(suppliesMutated: (_) => ref.invalidateSelf());
-        });
-      });
+      // Group switch rebuilds the provider; writes elsewhere and other
+      // devices' writes reload silently, keeping search/filters/sort.
+      watchSuppliesDataChanges(
+        ref,
+        onChange: controller.reloadSilently,
+        owner: () => controller,
+      );
 
       return controller;
     });
@@ -152,13 +125,20 @@ class SuppliesController extends StateNotifier<SuppliesState> {
   SuppliesController({
     required SuppliesRepository repository,
     required CancelToken cancelToken,
+    void Function()? onWrite,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onWrite = onWrite,
        super(const SuppliesState.initial());
 
   final SuppliesRepository _repository;
   final CancelToken _cancelToken;
+
+  /// Reports a successful write so the detail/category screens reload.
+  final void Function()? _onWrite;
   int _requestId = 0;
+
+  void _notifyWrite() => _onWrite?.call();
 
   Future<void> load() async {
     await _loadPage(
@@ -188,6 +168,19 @@ class SuppliesController extends StateNotifier<SuppliesState> {
 
   Future<void> retry() => load();
 
+  /// Reloads the first page without a loading state or error banner churn
+  /// (another screen or device changed supplies).
+  Future<void> reloadSilently() {
+    if (!mounted || state.status == SuppliesStatus.initial) {
+      return Future<void>.value();
+    }
+    return _loadPage(
+      query: state.query.copyWith(page: 1),
+      showLoadingState: false,
+      refreshing: true,
+    );
+  }
+
   Future<void> loadMore() async {
     if (state.isLoadingMore || !state.hasMore) {
       return;
@@ -207,7 +200,13 @@ class SuppliesController extends StateNotifier<SuppliesState> {
         cancelToken: _cancelToken,
       );
       if (requestId != _requestId) return;
-      final combined = [...state.items, ...page.items];
+      // After a local delete the page window shifts by one; skip rows that
+      // are already shown instead of duplicating them.
+      final shown = {for (final item in state.items) item.id};
+      final combined = [
+        ...state.items,
+        ...page.items.where((item) => !shown.contains(item.id)),
+      ];
       state = state.copyWith(
         query: nextQuery,
         items: combined,
@@ -231,46 +230,54 @@ class SuppliesController extends StateNotifier<SuppliesState> {
     }
   }
 
-  // Passing null for any parameter preserves the existing value for that filter.
-  // To remove all active filters entirely, call clearFilters() instead.
+  /// Replaces the server-side filters. Null clears a filter (the old
+  /// "null keeps the current value" rule made "All categories" and "Clear
+  /// filters" no-ops).
   Future<void> applyFilters({
-    String? categoryId,
-    String? locationId,
-    bool? lowStock,
-    int? pageSize,
+    required String? categoryId,
+    required String? locationId,
+    required bool lowStock,
   }) {
     return _applyQuery(
       state.query.copyWith(
-        categoryId: categoryId ?? state.query.categoryId,
-        locationId: locationId ?? state.query.locationId,
-        lowStock: lowStock ?? state.query.lowStock,
-        pageSize: pageSize ?? state.query.pageSize,
+        categoryId: categoryId,
+        locationId: locationId,
+        lowStock: lowStock ? true : null,
         page: 1,
       ),
     );
   }
 
   Future<void> clearFilters() {
-    state = state.copyWith(sortKey: SuppliesSortKey.name, sortAsc: true);
-    return _applyQuery(const SupplyItemQuery());
+    return _applyQuery(
+      SupplyItemQuery(
+        search: state.query.search,
+        sort: state.query.sort,
+        order: state.query.order,
+      ),
+    );
   }
 
-  // Client-side only — backend doesn't accept `?name=`.
-  // Reset to page 1 so pagination doesn't drift on visible result set.
-  void setClientSearch(String? value) {
-    state = state.copyWith(query: state.query.copyWith(search: value, page: 1));
+  /// Server-side search over name, description and category name. A no-op
+  /// when the term did not change.
+  Future<void> search(String value) {
+    final term = value.trim();
+    if (term == (state.query.search ?? '')) return Future<void>.value();
+    return _applyQuery(
+      state.query.copyWith(search: term.isEmpty ? null : term, page: 1),
+    );
   }
 
-  void setSort(SuppliesSortKey key) {
-    if (state.sortKey == key) {
-      state = state.copyWith(sortAsc: !state.sortAsc);
-    } else {
-      state = state.copyWith(sortKey: key, sortAsc: true);
-    }
-  }
-
-  void applySort(SuppliesSortKey key, bool asc) {
+  /// Server-side sort, so the order holds across every page.
+  Future<void> applySort(SuppliesSortKey key, bool asc) {
     state = state.copyWith(sortKey: key, sortAsc: asc);
+    return _applyQuery(
+      state.query.copyWith(
+        sort: key.name,
+        order: asc ? 'asc' : 'desc',
+        page: 1,
+      ),
+    );
   }
 
   Future<bool> createItem(SupplyItemCreate request) async {
@@ -290,6 +297,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
         status: SuppliesStatus.loaded,
         createStatus: SuppliesMutationStatus.success,
       );
+      _notifyWrite();
       return true;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
@@ -337,6 +345,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
         items: next,
         createStatus: SuppliesMutationStatus.success,
       );
+      _notifyWrite();
       return true;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
@@ -375,6 +384,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
         status: next.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
         createStatus: SuppliesMutationStatus.success,
       );
+      _notifyWrite();
       return true;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
@@ -404,7 +414,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
     try {
       final updated = await _repository.restockSupplyItem(
         id,
-        SupplyRestockRequest(quantity: quantity, notes: '', purchaseDate: null),
+        SupplyRestockRequest(quantity: quantity),
         cancelToken: _cancelToken,
       );
       final next = [
@@ -415,6 +425,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
         items: next,
         createStatus: SuppliesMutationStatus.success,
       );
+      _notifyWrite();
       return true;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;

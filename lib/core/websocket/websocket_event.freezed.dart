@@ -39,6 +39,18 @@ WsEvent _$WsEventFromJson(Map<String, dynamic> json) {
       return WsEventShoppingMutated.fromJson(json);
     case 'recipeMutated':
       return WsEventRecipeMutated.fromJson(json);
+    case 'templateMutated':
+      return WsEventTemplateMutated.fromJson(json);
+    case 'subscriptionsMutation':
+      return WsEventSubscriptionsMutation.fromJson(json);
+    case 'wardrobeMutation':
+      return WsEventWardrobeMutation.fromJson(json);
+    case 'wardrobePlanMutation':
+      return WsEventWardrobePlanMutation.fromJson(json);
+    case 'wardrobeTripMutation':
+      return WsEventWardrobeTripMutation.fromJson(json);
+    case 'wardrobeWishlistMutation':
+      return WsEventWardrobeWishlistMutation.fromJson(json);
     case 'printingSpoolLow':
       return WsEventPrintingSpoolLow.fromJson(json);
     case 'printingSpoolEmpty':
@@ -103,6 +115,16 @@ mixin _$WsEvent {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -161,6 +183,16 @@ mixin _$WsEvent {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -215,6 +247,16 @@ mixin _$WsEvent {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -272,6 +314,16 @@ mixin _$WsEvent {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -323,6 +375,14 @@ mixin _$WsEvent {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -369,6 +429,13 @@ mixin _$WsEvent {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -520,6 +587,16 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -582,6 +659,16 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -640,6 +727,16 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -704,6 +801,16 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -759,6 +866,14 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -809,6 +924,13 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -963,6 +1085,16 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -1025,6 +1157,16 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -1083,6 +1225,16 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -1147,6 +1299,16 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -1202,6 +1364,14 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -1252,6 +1422,13 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -1406,6 +1583,16 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -1468,6 +1655,16 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -1526,6 +1723,16 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -1590,6 +1797,16 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -1645,6 +1862,14 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -1695,6 +1920,13 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -1820,6 +2052,16 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -1882,6 +2124,16 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -1940,6 +2192,16 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -2004,6 +2266,16 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -2059,6 +2331,14 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -2109,6 +2389,13 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -2224,6 +2511,16 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -2286,6 +2583,16 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -2344,6 +2651,16 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -2408,6 +2725,16 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -2463,6 +2790,14 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -2513,6 +2848,13 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -2629,6 +2971,16 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -2691,6 +3043,16 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -2749,6 +3111,16 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -2813,6 +3185,16 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -2868,6 +3250,14 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -2918,6 +3308,13 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -3035,6 +3432,16 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -3097,6 +3504,16 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -3155,6 +3572,16 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -3219,6 +3646,16 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -3274,6 +3711,14 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -3324,6 +3769,13 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -3440,6 +3892,16 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -3502,6 +3964,16 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -3560,6 +4032,16 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -3624,6 +4106,16 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -3679,6 +4171,14 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -3729,6 +4229,13 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -3845,6 +4352,16 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -3907,6 +4424,16 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -3965,6 +4492,16 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -4029,6 +4566,16 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -4084,6 +4631,14 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -4134,6 +4689,13 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -4250,6 +4812,16 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -4312,6 +4884,16 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -4370,6 +4952,16 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -4434,6 +5026,16 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -4489,6 +5091,14 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -4539,6 +5149,13 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -4655,6 +5272,16 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -4717,6 +5344,16 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -4775,6 +5412,16 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -4839,6 +5486,16 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -4894,6 +5551,14 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -4944,6 +5609,13 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -4995,6 +5667,3091 @@ abstract class WsEventRecipeMutated implements WsEvent {
 
   factory WsEventRecipeMutated.fromJson(Map<String, dynamic> json) =
       _$WsEventRecipeMutatedImpl.fromJson;
+}
+
+/// @nodoc
+abstract class _$$WsEventTemplateMutatedImplCopyWith<$Res> {
+  factory _$$WsEventTemplateMutatedImplCopyWith(
+    _$WsEventTemplateMutatedImpl value,
+    $Res Function(_$WsEventTemplateMutatedImpl) then,
+  ) = __$$WsEventTemplateMutatedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$WsEventTemplateMutatedImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventTemplateMutatedImpl>
+    implements _$$WsEventTemplateMutatedImplCopyWith<$Res> {
+  __$$WsEventTemplateMutatedImplCopyWithImpl(
+    _$WsEventTemplateMutatedImpl _value,
+    $Res Function(_$WsEventTemplateMutatedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventTemplateMutatedImpl implements WsEventTemplateMutated {
+  const _$WsEventTemplateMutatedImpl({final String? $type})
+    : $type = $type ?? 'templateMutated';
+
+  factory _$WsEventTemplateMutatedImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WsEventTemplateMutatedImplFromJson(json);
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.templateMutated()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventTemplateMutatedImpl);
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )
+    printingSpoolUpdated,
+    required TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )
+    printingFilamentCreated,
+    required TResult Function(String id) printingFilamentUpdated,
+    required TResult Function(String id) printingFilamentDeleted,
+    required TResult Function(String id, String name)
+    printingManufacturerCreated,
+    required TResult Function(String id) printingManufacturerUpdated,
+    required TResult Function(String id) printingManufacturerDeleted,
+    required TResult Function(String id, String filamentId, double weightTotal)
+    printingSpoolCreated,
+    required TResult Function(String id) printingSpoolDeleted,
+    required TResult Function(String action, List<String> ids)
+    printingSpoolBatch,
+    required TResult Function(String id, String name, String? moonrakerUrl)
+    printingPrinterCreated,
+    required TResult Function(String id) printingPrinterUpdated,
+    required TResult Function(String id) printingPrinterDeleted,
+    required TResult Function(String groupId) printingSettingsUpdated,
+    required TResult Function(String id, String name)
+    printingLabelPresetCreated,
+    required TResult Function(String id) printingLabelPresetUpdated,
+    required TResult Function(String id) printingLabelPresetDeleted,
+  }) {
+    return templateMutated();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult? Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult? Function(String id)? printingFilamentUpdated,
+    TResult? Function(String id)? printingFilamentDeleted,
+    TResult? Function(String id, String name)? printingManufacturerCreated,
+    TResult? Function(String id)? printingManufacturerUpdated,
+    TResult? Function(String id)? printingManufacturerDeleted,
+    TResult? Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult? Function(String id)? printingSpoolDeleted,
+    TResult? Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult? Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult? Function(String id)? printingPrinterUpdated,
+    TResult? Function(String id)? printingPrinterDeleted,
+    TResult? Function(String groupId)? printingSettingsUpdated,
+    TResult? Function(String id, String name)? printingLabelPresetCreated,
+    TResult? Function(String id)? printingLabelPresetUpdated,
+    TResult? Function(String id)? printingLabelPresetDeleted,
+  }) {
+    return templateMutated?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult Function(String id)? printingFilamentUpdated,
+    TResult Function(String id)? printingFilamentDeleted,
+    TResult Function(String id, String name)? printingManufacturerCreated,
+    TResult Function(String id)? printingManufacturerUpdated,
+    TResult Function(String id)? printingManufacturerDeleted,
+    TResult Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult Function(String id)? printingSpoolDeleted,
+    TResult Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult Function(String id)? printingPrinterUpdated,
+    TResult Function(String id)? printingPrinterDeleted,
+    TResult Function(String groupId)? printingSettingsUpdated,
+    TResult Function(String id, String name)? printingLabelPresetCreated,
+    TResult Function(String id)? printingLabelPresetUpdated,
+    TResult Function(String id)? printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (templateMutated != null) {
+      return templateMutated();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
+    required TResult Function(WsEventPrintingSpoolUpdated value)
+    printingSpoolUpdated,
+    required TResult Function(WsEventPrintingFilamentCreated value)
+    printingFilamentCreated,
+    required TResult Function(WsEventPrintingFilamentUpdated value)
+    printingFilamentUpdated,
+    required TResult Function(WsEventPrintingFilamentDeleted value)
+    printingFilamentDeleted,
+    required TResult Function(WsEventPrintingManufacturerCreated value)
+    printingManufacturerCreated,
+    required TResult Function(WsEventPrintingManufacturerUpdated value)
+    printingManufacturerUpdated,
+    required TResult Function(WsEventPrintingManufacturerDeleted value)
+    printingManufacturerDeleted,
+    required TResult Function(WsEventPrintingSpoolCreated value)
+    printingSpoolCreated,
+    required TResult Function(WsEventPrintingSpoolDeleted value)
+    printingSpoolDeleted,
+    required TResult Function(WsEventPrintingSpoolBatch value)
+    printingSpoolBatch,
+    required TResult Function(WsEventPrintingPrinterCreated value)
+    printingPrinterCreated,
+    required TResult Function(WsEventPrintingPrinterUpdated value)
+    printingPrinterUpdated,
+    required TResult Function(WsEventPrintingPrinterDeleted value)
+    printingPrinterDeleted,
+    required TResult Function(WsEventPrintingSettingsUpdated value)
+    printingSettingsUpdated,
+    required TResult Function(WsEventPrintingLabelPresetCreated value)
+    printingLabelPresetCreated,
+    required TResult Function(WsEventPrintingLabelPresetUpdated value)
+    printingLabelPresetUpdated,
+    required TResult Function(WsEventPrintingLabelPresetDeleted value)
+    printingLabelPresetDeleted,
+  }) {
+    return templateMutated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult? Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult? Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult? Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult? Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult? Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult? Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult? Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult? Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult? Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult? Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult? Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult? Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult? Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult? Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult? Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult? Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+  }) {
+    return templateMutated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (templateMutated != null) {
+      return templateMutated(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventTemplateMutatedImplToJson(this);
+  }
+}
+
+abstract class WsEventTemplateMutated implements WsEvent {
+  const factory WsEventTemplateMutated() = _$WsEventTemplateMutatedImpl;
+
+  factory WsEventTemplateMutated.fromJson(Map<String, dynamic> json) =
+      _$WsEventTemplateMutatedImpl.fromJson;
+}
+
+/// @nodoc
+abstract class _$$WsEventSubscriptionsMutationImplCopyWith<$Res> {
+  factory _$$WsEventSubscriptionsMutationImplCopyWith(
+    _$WsEventSubscriptionsMutationImpl value,
+    $Res Function(_$WsEventSubscriptionsMutationImpl) then,
+  ) = __$$WsEventSubscriptionsMutationImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String? id, String? action});
+}
+
+/// @nodoc
+class __$$WsEventSubscriptionsMutationImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventSubscriptionsMutationImpl>
+    implements _$$WsEventSubscriptionsMutationImplCopyWith<$Res> {
+  __$$WsEventSubscriptionsMutationImplCopyWithImpl(
+    _$WsEventSubscriptionsMutationImpl _value,
+    $Res Function(_$WsEventSubscriptionsMutationImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = freezed, Object? action = freezed}) {
+    return _then(
+      _$WsEventSubscriptionsMutationImpl(
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        action: freezed == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventSubscriptionsMutationImpl
+    implements WsEventSubscriptionsMutation {
+  const _$WsEventSubscriptionsMutationImpl({
+    this.id,
+    this.action,
+    final String? $type,
+  }) : $type = $type ?? 'subscriptionsMutation';
+
+  factory _$WsEventSubscriptionsMutationImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WsEventSubscriptionsMutationImplFromJson(json);
+
+  @override
+  final String? id;
+  @override
+  final String? action;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.subscriptionsMutation(id: $id, action: $action)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventSubscriptionsMutationImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.action, action) || other.action == action));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, action);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WsEventSubscriptionsMutationImplCopyWith<
+    _$WsEventSubscriptionsMutationImpl
+  >
+  get copyWith =>
+      __$$WsEventSubscriptionsMutationImplCopyWithImpl<
+        _$WsEventSubscriptionsMutationImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )
+    printingSpoolUpdated,
+    required TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )
+    printingFilamentCreated,
+    required TResult Function(String id) printingFilamentUpdated,
+    required TResult Function(String id) printingFilamentDeleted,
+    required TResult Function(String id, String name)
+    printingManufacturerCreated,
+    required TResult Function(String id) printingManufacturerUpdated,
+    required TResult Function(String id) printingManufacturerDeleted,
+    required TResult Function(String id, String filamentId, double weightTotal)
+    printingSpoolCreated,
+    required TResult Function(String id) printingSpoolDeleted,
+    required TResult Function(String action, List<String> ids)
+    printingSpoolBatch,
+    required TResult Function(String id, String name, String? moonrakerUrl)
+    printingPrinterCreated,
+    required TResult Function(String id) printingPrinterUpdated,
+    required TResult Function(String id) printingPrinterDeleted,
+    required TResult Function(String groupId) printingSettingsUpdated,
+    required TResult Function(String id, String name)
+    printingLabelPresetCreated,
+    required TResult Function(String id) printingLabelPresetUpdated,
+    required TResult Function(String id) printingLabelPresetDeleted,
+  }) {
+    return subscriptionsMutation(id, action);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult? Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult? Function(String id)? printingFilamentUpdated,
+    TResult? Function(String id)? printingFilamentDeleted,
+    TResult? Function(String id, String name)? printingManufacturerCreated,
+    TResult? Function(String id)? printingManufacturerUpdated,
+    TResult? Function(String id)? printingManufacturerDeleted,
+    TResult? Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult? Function(String id)? printingSpoolDeleted,
+    TResult? Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult? Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult? Function(String id)? printingPrinterUpdated,
+    TResult? Function(String id)? printingPrinterDeleted,
+    TResult? Function(String groupId)? printingSettingsUpdated,
+    TResult? Function(String id, String name)? printingLabelPresetCreated,
+    TResult? Function(String id)? printingLabelPresetUpdated,
+    TResult? Function(String id)? printingLabelPresetDeleted,
+  }) {
+    return subscriptionsMutation?.call(id, action);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult Function(String id)? printingFilamentUpdated,
+    TResult Function(String id)? printingFilamentDeleted,
+    TResult Function(String id, String name)? printingManufacturerCreated,
+    TResult Function(String id)? printingManufacturerUpdated,
+    TResult Function(String id)? printingManufacturerDeleted,
+    TResult Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult Function(String id)? printingSpoolDeleted,
+    TResult Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult Function(String id)? printingPrinterUpdated,
+    TResult Function(String id)? printingPrinterDeleted,
+    TResult Function(String groupId)? printingSettingsUpdated,
+    TResult Function(String id, String name)? printingLabelPresetCreated,
+    TResult Function(String id)? printingLabelPresetUpdated,
+    TResult Function(String id)? printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (subscriptionsMutation != null) {
+      return subscriptionsMutation(id, action);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
+    required TResult Function(WsEventPrintingSpoolUpdated value)
+    printingSpoolUpdated,
+    required TResult Function(WsEventPrintingFilamentCreated value)
+    printingFilamentCreated,
+    required TResult Function(WsEventPrintingFilamentUpdated value)
+    printingFilamentUpdated,
+    required TResult Function(WsEventPrintingFilamentDeleted value)
+    printingFilamentDeleted,
+    required TResult Function(WsEventPrintingManufacturerCreated value)
+    printingManufacturerCreated,
+    required TResult Function(WsEventPrintingManufacturerUpdated value)
+    printingManufacturerUpdated,
+    required TResult Function(WsEventPrintingManufacturerDeleted value)
+    printingManufacturerDeleted,
+    required TResult Function(WsEventPrintingSpoolCreated value)
+    printingSpoolCreated,
+    required TResult Function(WsEventPrintingSpoolDeleted value)
+    printingSpoolDeleted,
+    required TResult Function(WsEventPrintingSpoolBatch value)
+    printingSpoolBatch,
+    required TResult Function(WsEventPrintingPrinterCreated value)
+    printingPrinterCreated,
+    required TResult Function(WsEventPrintingPrinterUpdated value)
+    printingPrinterUpdated,
+    required TResult Function(WsEventPrintingPrinterDeleted value)
+    printingPrinterDeleted,
+    required TResult Function(WsEventPrintingSettingsUpdated value)
+    printingSettingsUpdated,
+    required TResult Function(WsEventPrintingLabelPresetCreated value)
+    printingLabelPresetCreated,
+    required TResult Function(WsEventPrintingLabelPresetUpdated value)
+    printingLabelPresetUpdated,
+    required TResult Function(WsEventPrintingLabelPresetDeleted value)
+    printingLabelPresetDeleted,
+  }) {
+    return subscriptionsMutation(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult? Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult? Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult? Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult? Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult? Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult? Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult? Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult? Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult? Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult? Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult? Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult? Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult? Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult? Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult? Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult? Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+  }) {
+    return subscriptionsMutation?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (subscriptionsMutation != null) {
+      return subscriptionsMutation(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventSubscriptionsMutationImplToJson(this);
+  }
+}
+
+abstract class WsEventSubscriptionsMutation implements WsEvent {
+  const factory WsEventSubscriptionsMutation({
+    final String? id,
+    final String? action,
+  }) = _$WsEventSubscriptionsMutationImpl;
+
+  factory WsEventSubscriptionsMutation.fromJson(Map<String, dynamic> json) =
+      _$WsEventSubscriptionsMutationImpl.fromJson;
+
+  String? get id;
+  String? get action;
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WsEventSubscriptionsMutationImplCopyWith<
+    _$WsEventSubscriptionsMutationImpl
+  >
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$WsEventWardrobeMutationImplCopyWith<$Res> {
+  factory _$$WsEventWardrobeMutationImplCopyWith(
+    _$WsEventWardrobeMutationImpl value,
+    $Res Function(_$WsEventWardrobeMutationImpl) then,
+  ) = __$$WsEventWardrobeMutationImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String? entity, String? action, String? id});
+}
+
+/// @nodoc
+class __$$WsEventWardrobeMutationImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventWardrobeMutationImpl>
+    implements _$$WsEventWardrobeMutationImplCopyWith<$Res> {
+  __$$WsEventWardrobeMutationImplCopyWithImpl(
+    _$WsEventWardrobeMutationImpl _value,
+    $Res Function(_$WsEventWardrobeMutationImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? entity = freezed,
+    Object? action = freezed,
+    Object? id = freezed,
+  }) {
+    return _then(
+      _$WsEventWardrobeMutationImpl(
+        entity: freezed == entity
+            ? _value.entity
+            : entity // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        action: freezed == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventWardrobeMutationImpl implements WsEventWardrobeMutation {
+  const _$WsEventWardrobeMutationImpl({
+    this.entity,
+    this.action,
+    this.id,
+    final String? $type,
+  }) : $type = $type ?? 'wardrobeMutation';
+
+  factory _$WsEventWardrobeMutationImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WsEventWardrobeMutationImplFromJson(json);
+
+  @override
+  final String? entity;
+  @override
+  final String? action;
+  @override
+  final String? id;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.wardrobeMutation(entity: $entity, action: $action, id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventWardrobeMutationImpl &&
+            (identical(other.entity, entity) || other.entity == entity) &&
+            (identical(other.action, action) || other.action == action) &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, entity, action, id);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WsEventWardrobeMutationImplCopyWith<_$WsEventWardrobeMutationImpl>
+  get copyWith =>
+      __$$WsEventWardrobeMutationImplCopyWithImpl<
+        _$WsEventWardrobeMutationImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )
+    printingSpoolUpdated,
+    required TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )
+    printingFilamentCreated,
+    required TResult Function(String id) printingFilamentUpdated,
+    required TResult Function(String id) printingFilamentDeleted,
+    required TResult Function(String id, String name)
+    printingManufacturerCreated,
+    required TResult Function(String id) printingManufacturerUpdated,
+    required TResult Function(String id) printingManufacturerDeleted,
+    required TResult Function(String id, String filamentId, double weightTotal)
+    printingSpoolCreated,
+    required TResult Function(String id) printingSpoolDeleted,
+    required TResult Function(String action, List<String> ids)
+    printingSpoolBatch,
+    required TResult Function(String id, String name, String? moonrakerUrl)
+    printingPrinterCreated,
+    required TResult Function(String id) printingPrinterUpdated,
+    required TResult Function(String id) printingPrinterDeleted,
+    required TResult Function(String groupId) printingSettingsUpdated,
+    required TResult Function(String id, String name)
+    printingLabelPresetCreated,
+    required TResult Function(String id) printingLabelPresetUpdated,
+    required TResult Function(String id) printingLabelPresetDeleted,
+  }) {
+    return wardrobeMutation(entity, action, id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult? Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult? Function(String id)? printingFilamentUpdated,
+    TResult? Function(String id)? printingFilamentDeleted,
+    TResult? Function(String id, String name)? printingManufacturerCreated,
+    TResult? Function(String id)? printingManufacturerUpdated,
+    TResult? Function(String id)? printingManufacturerDeleted,
+    TResult? Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult? Function(String id)? printingSpoolDeleted,
+    TResult? Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult? Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult? Function(String id)? printingPrinterUpdated,
+    TResult? Function(String id)? printingPrinterDeleted,
+    TResult? Function(String groupId)? printingSettingsUpdated,
+    TResult? Function(String id, String name)? printingLabelPresetCreated,
+    TResult? Function(String id)? printingLabelPresetUpdated,
+    TResult? Function(String id)? printingLabelPresetDeleted,
+  }) {
+    return wardrobeMutation?.call(entity, action, id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult Function(String id)? printingFilamentUpdated,
+    TResult Function(String id)? printingFilamentDeleted,
+    TResult Function(String id, String name)? printingManufacturerCreated,
+    TResult Function(String id)? printingManufacturerUpdated,
+    TResult Function(String id)? printingManufacturerDeleted,
+    TResult Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult Function(String id)? printingSpoolDeleted,
+    TResult Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult Function(String id)? printingPrinterUpdated,
+    TResult Function(String id)? printingPrinterDeleted,
+    TResult Function(String groupId)? printingSettingsUpdated,
+    TResult Function(String id, String name)? printingLabelPresetCreated,
+    TResult Function(String id)? printingLabelPresetUpdated,
+    TResult Function(String id)? printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (wardrobeMutation != null) {
+      return wardrobeMutation(entity, action, id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
+    required TResult Function(WsEventPrintingSpoolUpdated value)
+    printingSpoolUpdated,
+    required TResult Function(WsEventPrintingFilamentCreated value)
+    printingFilamentCreated,
+    required TResult Function(WsEventPrintingFilamentUpdated value)
+    printingFilamentUpdated,
+    required TResult Function(WsEventPrintingFilamentDeleted value)
+    printingFilamentDeleted,
+    required TResult Function(WsEventPrintingManufacturerCreated value)
+    printingManufacturerCreated,
+    required TResult Function(WsEventPrintingManufacturerUpdated value)
+    printingManufacturerUpdated,
+    required TResult Function(WsEventPrintingManufacturerDeleted value)
+    printingManufacturerDeleted,
+    required TResult Function(WsEventPrintingSpoolCreated value)
+    printingSpoolCreated,
+    required TResult Function(WsEventPrintingSpoolDeleted value)
+    printingSpoolDeleted,
+    required TResult Function(WsEventPrintingSpoolBatch value)
+    printingSpoolBatch,
+    required TResult Function(WsEventPrintingPrinterCreated value)
+    printingPrinterCreated,
+    required TResult Function(WsEventPrintingPrinterUpdated value)
+    printingPrinterUpdated,
+    required TResult Function(WsEventPrintingPrinterDeleted value)
+    printingPrinterDeleted,
+    required TResult Function(WsEventPrintingSettingsUpdated value)
+    printingSettingsUpdated,
+    required TResult Function(WsEventPrintingLabelPresetCreated value)
+    printingLabelPresetCreated,
+    required TResult Function(WsEventPrintingLabelPresetUpdated value)
+    printingLabelPresetUpdated,
+    required TResult Function(WsEventPrintingLabelPresetDeleted value)
+    printingLabelPresetDeleted,
+  }) {
+    return wardrobeMutation(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult? Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult? Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult? Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult? Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult? Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult? Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult? Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult? Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult? Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult? Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult? Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult? Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult? Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult? Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult? Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult? Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+  }) {
+    return wardrobeMutation?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (wardrobeMutation != null) {
+      return wardrobeMutation(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventWardrobeMutationImplToJson(this);
+  }
+}
+
+abstract class WsEventWardrobeMutation implements WsEvent {
+  const factory WsEventWardrobeMutation({
+    final String? entity,
+    final String? action,
+    final String? id,
+  }) = _$WsEventWardrobeMutationImpl;
+
+  factory WsEventWardrobeMutation.fromJson(Map<String, dynamic> json) =
+      _$WsEventWardrobeMutationImpl.fromJson;
+
+  String? get entity;
+  String? get action;
+  String? get id;
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WsEventWardrobeMutationImplCopyWith<_$WsEventWardrobeMutationImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$WsEventWardrobePlanMutationImplCopyWith<$Res> {
+  factory _$$WsEventWardrobePlanMutationImplCopyWith(
+    _$WsEventWardrobePlanMutationImpl value,
+    $Res Function(_$WsEventWardrobePlanMutationImpl) then,
+  ) = __$$WsEventWardrobePlanMutationImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String? entity, String? action, String? id});
+}
+
+/// @nodoc
+class __$$WsEventWardrobePlanMutationImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventWardrobePlanMutationImpl>
+    implements _$$WsEventWardrobePlanMutationImplCopyWith<$Res> {
+  __$$WsEventWardrobePlanMutationImplCopyWithImpl(
+    _$WsEventWardrobePlanMutationImpl _value,
+    $Res Function(_$WsEventWardrobePlanMutationImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? entity = freezed,
+    Object? action = freezed,
+    Object? id = freezed,
+  }) {
+    return _then(
+      _$WsEventWardrobePlanMutationImpl(
+        entity: freezed == entity
+            ? _value.entity
+            : entity // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        action: freezed == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventWardrobePlanMutationImpl implements WsEventWardrobePlanMutation {
+  const _$WsEventWardrobePlanMutationImpl({
+    this.entity,
+    this.action,
+    this.id,
+    final String? $type,
+  }) : $type = $type ?? 'wardrobePlanMutation';
+
+  factory _$WsEventWardrobePlanMutationImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WsEventWardrobePlanMutationImplFromJson(json);
+
+  @override
+  final String? entity;
+  @override
+  final String? action;
+  @override
+  final String? id;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.wardrobePlanMutation(entity: $entity, action: $action, id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventWardrobePlanMutationImpl &&
+            (identical(other.entity, entity) || other.entity == entity) &&
+            (identical(other.action, action) || other.action == action) &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, entity, action, id);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WsEventWardrobePlanMutationImplCopyWith<_$WsEventWardrobePlanMutationImpl>
+  get copyWith =>
+      __$$WsEventWardrobePlanMutationImplCopyWithImpl<
+        _$WsEventWardrobePlanMutationImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )
+    printingSpoolUpdated,
+    required TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )
+    printingFilamentCreated,
+    required TResult Function(String id) printingFilamentUpdated,
+    required TResult Function(String id) printingFilamentDeleted,
+    required TResult Function(String id, String name)
+    printingManufacturerCreated,
+    required TResult Function(String id) printingManufacturerUpdated,
+    required TResult Function(String id) printingManufacturerDeleted,
+    required TResult Function(String id, String filamentId, double weightTotal)
+    printingSpoolCreated,
+    required TResult Function(String id) printingSpoolDeleted,
+    required TResult Function(String action, List<String> ids)
+    printingSpoolBatch,
+    required TResult Function(String id, String name, String? moonrakerUrl)
+    printingPrinterCreated,
+    required TResult Function(String id) printingPrinterUpdated,
+    required TResult Function(String id) printingPrinterDeleted,
+    required TResult Function(String groupId) printingSettingsUpdated,
+    required TResult Function(String id, String name)
+    printingLabelPresetCreated,
+    required TResult Function(String id) printingLabelPresetUpdated,
+    required TResult Function(String id) printingLabelPresetDeleted,
+  }) {
+    return wardrobePlanMutation(entity, action, id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult? Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult? Function(String id)? printingFilamentUpdated,
+    TResult? Function(String id)? printingFilamentDeleted,
+    TResult? Function(String id, String name)? printingManufacturerCreated,
+    TResult? Function(String id)? printingManufacturerUpdated,
+    TResult? Function(String id)? printingManufacturerDeleted,
+    TResult? Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult? Function(String id)? printingSpoolDeleted,
+    TResult? Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult? Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult? Function(String id)? printingPrinterUpdated,
+    TResult? Function(String id)? printingPrinterDeleted,
+    TResult? Function(String groupId)? printingSettingsUpdated,
+    TResult? Function(String id, String name)? printingLabelPresetCreated,
+    TResult? Function(String id)? printingLabelPresetUpdated,
+    TResult? Function(String id)? printingLabelPresetDeleted,
+  }) {
+    return wardrobePlanMutation?.call(entity, action, id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult Function(String id)? printingFilamentUpdated,
+    TResult Function(String id)? printingFilamentDeleted,
+    TResult Function(String id, String name)? printingManufacturerCreated,
+    TResult Function(String id)? printingManufacturerUpdated,
+    TResult Function(String id)? printingManufacturerDeleted,
+    TResult Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult Function(String id)? printingSpoolDeleted,
+    TResult Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult Function(String id)? printingPrinterUpdated,
+    TResult Function(String id)? printingPrinterDeleted,
+    TResult Function(String groupId)? printingSettingsUpdated,
+    TResult Function(String id, String name)? printingLabelPresetCreated,
+    TResult Function(String id)? printingLabelPresetUpdated,
+    TResult Function(String id)? printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (wardrobePlanMutation != null) {
+      return wardrobePlanMutation(entity, action, id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
+    required TResult Function(WsEventPrintingSpoolUpdated value)
+    printingSpoolUpdated,
+    required TResult Function(WsEventPrintingFilamentCreated value)
+    printingFilamentCreated,
+    required TResult Function(WsEventPrintingFilamentUpdated value)
+    printingFilamentUpdated,
+    required TResult Function(WsEventPrintingFilamentDeleted value)
+    printingFilamentDeleted,
+    required TResult Function(WsEventPrintingManufacturerCreated value)
+    printingManufacturerCreated,
+    required TResult Function(WsEventPrintingManufacturerUpdated value)
+    printingManufacturerUpdated,
+    required TResult Function(WsEventPrintingManufacturerDeleted value)
+    printingManufacturerDeleted,
+    required TResult Function(WsEventPrintingSpoolCreated value)
+    printingSpoolCreated,
+    required TResult Function(WsEventPrintingSpoolDeleted value)
+    printingSpoolDeleted,
+    required TResult Function(WsEventPrintingSpoolBatch value)
+    printingSpoolBatch,
+    required TResult Function(WsEventPrintingPrinterCreated value)
+    printingPrinterCreated,
+    required TResult Function(WsEventPrintingPrinterUpdated value)
+    printingPrinterUpdated,
+    required TResult Function(WsEventPrintingPrinterDeleted value)
+    printingPrinterDeleted,
+    required TResult Function(WsEventPrintingSettingsUpdated value)
+    printingSettingsUpdated,
+    required TResult Function(WsEventPrintingLabelPresetCreated value)
+    printingLabelPresetCreated,
+    required TResult Function(WsEventPrintingLabelPresetUpdated value)
+    printingLabelPresetUpdated,
+    required TResult Function(WsEventPrintingLabelPresetDeleted value)
+    printingLabelPresetDeleted,
+  }) {
+    return wardrobePlanMutation(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult? Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult? Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult? Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult? Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult? Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult? Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult? Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult? Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult? Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult? Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult? Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult? Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult? Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult? Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult? Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult? Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+  }) {
+    return wardrobePlanMutation?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (wardrobePlanMutation != null) {
+      return wardrobePlanMutation(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventWardrobePlanMutationImplToJson(this);
+  }
+}
+
+abstract class WsEventWardrobePlanMutation implements WsEvent {
+  const factory WsEventWardrobePlanMutation({
+    final String? entity,
+    final String? action,
+    final String? id,
+  }) = _$WsEventWardrobePlanMutationImpl;
+
+  factory WsEventWardrobePlanMutation.fromJson(Map<String, dynamic> json) =
+      _$WsEventWardrobePlanMutationImpl.fromJson;
+
+  String? get entity;
+  String? get action;
+  String? get id;
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WsEventWardrobePlanMutationImplCopyWith<_$WsEventWardrobePlanMutationImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$WsEventWardrobeTripMutationImplCopyWith<$Res> {
+  factory _$$WsEventWardrobeTripMutationImplCopyWith(
+    _$WsEventWardrobeTripMutationImpl value,
+    $Res Function(_$WsEventWardrobeTripMutationImpl) then,
+  ) = __$$WsEventWardrobeTripMutationImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String? entity, String? action, String? id});
+}
+
+/// @nodoc
+class __$$WsEventWardrobeTripMutationImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventWardrobeTripMutationImpl>
+    implements _$$WsEventWardrobeTripMutationImplCopyWith<$Res> {
+  __$$WsEventWardrobeTripMutationImplCopyWithImpl(
+    _$WsEventWardrobeTripMutationImpl _value,
+    $Res Function(_$WsEventWardrobeTripMutationImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? entity = freezed,
+    Object? action = freezed,
+    Object? id = freezed,
+  }) {
+    return _then(
+      _$WsEventWardrobeTripMutationImpl(
+        entity: freezed == entity
+            ? _value.entity
+            : entity // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        action: freezed == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventWardrobeTripMutationImpl implements WsEventWardrobeTripMutation {
+  const _$WsEventWardrobeTripMutationImpl({
+    this.entity,
+    this.action,
+    this.id,
+    final String? $type,
+  }) : $type = $type ?? 'wardrobeTripMutation';
+
+  factory _$WsEventWardrobeTripMutationImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WsEventWardrobeTripMutationImplFromJson(json);
+
+  @override
+  final String? entity;
+  @override
+  final String? action;
+  @override
+  final String? id;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.wardrobeTripMutation(entity: $entity, action: $action, id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventWardrobeTripMutationImpl &&
+            (identical(other.entity, entity) || other.entity == entity) &&
+            (identical(other.action, action) || other.action == action) &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, entity, action, id);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WsEventWardrobeTripMutationImplCopyWith<_$WsEventWardrobeTripMutationImpl>
+  get copyWith =>
+      __$$WsEventWardrobeTripMutationImplCopyWithImpl<
+        _$WsEventWardrobeTripMutationImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )
+    printingSpoolUpdated,
+    required TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )
+    printingFilamentCreated,
+    required TResult Function(String id) printingFilamentUpdated,
+    required TResult Function(String id) printingFilamentDeleted,
+    required TResult Function(String id, String name)
+    printingManufacturerCreated,
+    required TResult Function(String id) printingManufacturerUpdated,
+    required TResult Function(String id) printingManufacturerDeleted,
+    required TResult Function(String id, String filamentId, double weightTotal)
+    printingSpoolCreated,
+    required TResult Function(String id) printingSpoolDeleted,
+    required TResult Function(String action, List<String> ids)
+    printingSpoolBatch,
+    required TResult Function(String id, String name, String? moonrakerUrl)
+    printingPrinterCreated,
+    required TResult Function(String id) printingPrinterUpdated,
+    required TResult Function(String id) printingPrinterDeleted,
+    required TResult Function(String groupId) printingSettingsUpdated,
+    required TResult Function(String id, String name)
+    printingLabelPresetCreated,
+    required TResult Function(String id) printingLabelPresetUpdated,
+    required TResult Function(String id) printingLabelPresetDeleted,
+  }) {
+    return wardrobeTripMutation(entity, action, id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult? Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult? Function(String id)? printingFilamentUpdated,
+    TResult? Function(String id)? printingFilamentDeleted,
+    TResult? Function(String id, String name)? printingManufacturerCreated,
+    TResult? Function(String id)? printingManufacturerUpdated,
+    TResult? Function(String id)? printingManufacturerDeleted,
+    TResult? Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult? Function(String id)? printingSpoolDeleted,
+    TResult? Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult? Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult? Function(String id)? printingPrinterUpdated,
+    TResult? Function(String id)? printingPrinterDeleted,
+    TResult? Function(String groupId)? printingSettingsUpdated,
+    TResult? Function(String id, String name)? printingLabelPresetCreated,
+    TResult? Function(String id)? printingLabelPresetUpdated,
+    TResult? Function(String id)? printingLabelPresetDeleted,
+  }) {
+    return wardrobeTripMutation?.call(entity, action, id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult Function(String id)? printingFilamentUpdated,
+    TResult Function(String id)? printingFilamentDeleted,
+    TResult Function(String id, String name)? printingManufacturerCreated,
+    TResult Function(String id)? printingManufacturerUpdated,
+    TResult Function(String id)? printingManufacturerDeleted,
+    TResult Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult Function(String id)? printingSpoolDeleted,
+    TResult Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult Function(String id)? printingPrinterUpdated,
+    TResult Function(String id)? printingPrinterDeleted,
+    TResult Function(String groupId)? printingSettingsUpdated,
+    TResult Function(String id, String name)? printingLabelPresetCreated,
+    TResult Function(String id)? printingLabelPresetUpdated,
+    TResult Function(String id)? printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (wardrobeTripMutation != null) {
+      return wardrobeTripMutation(entity, action, id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
+    required TResult Function(WsEventPrintingSpoolUpdated value)
+    printingSpoolUpdated,
+    required TResult Function(WsEventPrintingFilamentCreated value)
+    printingFilamentCreated,
+    required TResult Function(WsEventPrintingFilamentUpdated value)
+    printingFilamentUpdated,
+    required TResult Function(WsEventPrintingFilamentDeleted value)
+    printingFilamentDeleted,
+    required TResult Function(WsEventPrintingManufacturerCreated value)
+    printingManufacturerCreated,
+    required TResult Function(WsEventPrintingManufacturerUpdated value)
+    printingManufacturerUpdated,
+    required TResult Function(WsEventPrintingManufacturerDeleted value)
+    printingManufacturerDeleted,
+    required TResult Function(WsEventPrintingSpoolCreated value)
+    printingSpoolCreated,
+    required TResult Function(WsEventPrintingSpoolDeleted value)
+    printingSpoolDeleted,
+    required TResult Function(WsEventPrintingSpoolBatch value)
+    printingSpoolBatch,
+    required TResult Function(WsEventPrintingPrinterCreated value)
+    printingPrinterCreated,
+    required TResult Function(WsEventPrintingPrinterUpdated value)
+    printingPrinterUpdated,
+    required TResult Function(WsEventPrintingPrinterDeleted value)
+    printingPrinterDeleted,
+    required TResult Function(WsEventPrintingSettingsUpdated value)
+    printingSettingsUpdated,
+    required TResult Function(WsEventPrintingLabelPresetCreated value)
+    printingLabelPresetCreated,
+    required TResult Function(WsEventPrintingLabelPresetUpdated value)
+    printingLabelPresetUpdated,
+    required TResult Function(WsEventPrintingLabelPresetDeleted value)
+    printingLabelPresetDeleted,
+  }) {
+    return wardrobeTripMutation(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult? Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult? Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult? Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult? Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult? Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult? Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult? Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult? Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult? Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult? Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult? Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult? Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult? Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult? Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult? Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult? Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+  }) {
+    return wardrobeTripMutation?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (wardrobeTripMutation != null) {
+      return wardrobeTripMutation(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventWardrobeTripMutationImplToJson(this);
+  }
+}
+
+abstract class WsEventWardrobeTripMutation implements WsEvent {
+  const factory WsEventWardrobeTripMutation({
+    final String? entity,
+    final String? action,
+    final String? id,
+  }) = _$WsEventWardrobeTripMutationImpl;
+
+  factory WsEventWardrobeTripMutation.fromJson(Map<String, dynamic> json) =
+      _$WsEventWardrobeTripMutationImpl.fromJson;
+
+  String? get entity;
+  String? get action;
+  String? get id;
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WsEventWardrobeTripMutationImplCopyWith<_$WsEventWardrobeTripMutationImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$WsEventWardrobeWishlistMutationImplCopyWith<$Res> {
+  factory _$$WsEventWardrobeWishlistMutationImplCopyWith(
+    _$WsEventWardrobeWishlistMutationImpl value,
+    $Res Function(_$WsEventWardrobeWishlistMutationImpl) then,
+  ) = __$$WsEventWardrobeWishlistMutationImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String? entity, String? action, String? id});
+}
+
+/// @nodoc
+class __$$WsEventWardrobeWishlistMutationImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventWardrobeWishlistMutationImpl>
+    implements _$$WsEventWardrobeWishlistMutationImplCopyWith<$Res> {
+  __$$WsEventWardrobeWishlistMutationImplCopyWithImpl(
+    _$WsEventWardrobeWishlistMutationImpl _value,
+    $Res Function(_$WsEventWardrobeWishlistMutationImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? entity = freezed,
+    Object? action = freezed,
+    Object? id = freezed,
+  }) {
+    return _then(
+      _$WsEventWardrobeWishlistMutationImpl(
+        entity: freezed == entity
+            ? _value.entity
+            : entity // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        action: freezed == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventWardrobeWishlistMutationImpl
+    implements WsEventWardrobeWishlistMutation {
+  const _$WsEventWardrobeWishlistMutationImpl({
+    this.entity,
+    this.action,
+    this.id,
+    final String? $type,
+  }) : $type = $type ?? 'wardrobeWishlistMutation';
+
+  factory _$WsEventWardrobeWishlistMutationImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WsEventWardrobeWishlistMutationImplFromJson(json);
+
+  @override
+  final String? entity;
+  @override
+  final String? action;
+  @override
+  final String? id;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.wardrobeWishlistMutation(entity: $entity, action: $action, id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventWardrobeWishlistMutationImpl &&
+            (identical(other.entity, entity) || other.entity == entity) &&
+            (identical(other.action, action) || other.action == action) &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, entity, action, id);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WsEventWardrobeWishlistMutationImplCopyWith<
+    _$WsEventWardrobeWishlistMutationImpl
+  >
+  get copyWith =>
+      __$$WsEventWardrobeWishlistMutationImplCopyWithImpl<
+        _$WsEventWardrobeWishlistMutationImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )
+    printingSpoolUpdated,
+    required TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )
+    printingFilamentCreated,
+    required TResult Function(String id) printingFilamentUpdated,
+    required TResult Function(String id) printingFilamentDeleted,
+    required TResult Function(String id, String name)
+    printingManufacturerCreated,
+    required TResult Function(String id) printingManufacturerUpdated,
+    required TResult Function(String id) printingManufacturerDeleted,
+    required TResult Function(String id, String filamentId, double weightTotal)
+    printingSpoolCreated,
+    required TResult Function(String id) printingSpoolDeleted,
+    required TResult Function(String action, List<String> ids)
+    printingSpoolBatch,
+    required TResult Function(String id, String name, String? moonrakerUrl)
+    printingPrinterCreated,
+    required TResult Function(String id) printingPrinterUpdated,
+    required TResult Function(String id) printingPrinterDeleted,
+    required TResult Function(String groupId) printingSettingsUpdated,
+    required TResult Function(String id, String name)
+    printingLabelPresetCreated,
+    required TResult Function(String id) printingLabelPresetUpdated,
+    required TResult Function(String id) printingLabelPresetDeleted,
+  }) {
+    return wardrobeWishlistMutation(entity, action, id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult? Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult? Function(String id)? printingFilamentUpdated,
+    TResult? Function(String id)? printingFilamentDeleted,
+    TResult? Function(String id, String name)? printingManufacturerCreated,
+    TResult? Function(String id)? printingManufacturerUpdated,
+    TResult? Function(String id)? printingManufacturerDeleted,
+    TResult? Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult? Function(String id)? printingSpoolDeleted,
+    TResult? Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult? Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult? Function(String id)? printingPrinterUpdated,
+    TResult? Function(String id)? printingPrinterDeleted,
+    TResult? Function(String groupId)? printingSettingsUpdated,
+    TResult? Function(String id, String name)? printingLabelPresetCreated,
+    TResult? Function(String id)? printingLabelPresetUpdated,
+    TResult? Function(String id)? printingLabelPresetDeleted,
+  }) {
+    return wardrobeWishlistMutation?.call(entity, action, id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      bool previousAutoArchived,
+      bool autoArchived,
+      bool autoArchiveEmpty,
+    )?
+    printingSpoolUpdated,
+    TResult Function(
+      String id,
+      String name,
+      String material,
+      String? manufacturerId,
+    )?
+    printingFilamentCreated,
+    TResult Function(String id)? printingFilamentUpdated,
+    TResult Function(String id)? printingFilamentDeleted,
+    TResult Function(String id, String name)? printingManufacturerCreated,
+    TResult Function(String id)? printingManufacturerUpdated,
+    TResult Function(String id)? printingManufacturerDeleted,
+    TResult Function(String id, String filamentId, double weightTotal)?
+    printingSpoolCreated,
+    TResult Function(String id)? printingSpoolDeleted,
+    TResult Function(String action, List<String> ids)? printingSpoolBatch,
+    TResult Function(String id, String name, String? moonrakerUrl)?
+    printingPrinterCreated,
+    TResult Function(String id)? printingPrinterUpdated,
+    TResult Function(String id)? printingPrinterDeleted,
+    TResult Function(String groupId)? printingSettingsUpdated,
+    TResult Function(String id, String name)? printingLabelPresetCreated,
+    TResult Function(String id)? printingLabelPresetUpdated,
+    TResult Function(String id)? printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (wardrobeWishlistMutation != null) {
+      return wardrobeWishlistMutation(entity, action, id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
+    required TResult Function(WsEventPrintingSpoolUpdated value)
+    printingSpoolUpdated,
+    required TResult Function(WsEventPrintingFilamentCreated value)
+    printingFilamentCreated,
+    required TResult Function(WsEventPrintingFilamentUpdated value)
+    printingFilamentUpdated,
+    required TResult Function(WsEventPrintingFilamentDeleted value)
+    printingFilamentDeleted,
+    required TResult Function(WsEventPrintingManufacturerCreated value)
+    printingManufacturerCreated,
+    required TResult Function(WsEventPrintingManufacturerUpdated value)
+    printingManufacturerUpdated,
+    required TResult Function(WsEventPrintingManufacturerDeleted value)
+    printingManufacturerDeleted,
+    required TResult Function(WsEventPrintingSpoolCreated value)
+    printingSpoolCreated,
+    required TResult Function(WsEventPrintingSpoolDeleted value)
+    printingSpoolDeleted,
+    required TResult Function(WsEventPrintingSpoolBatch value)
+    printingSpoolBatch,
+    required TResult Function(WsEventPrintingPrinterCreated value)
+    printingPrinterCreated,
+    required TResult Function(WsEventPrintingPrinterUpdated value)
+    printingPrinterUpdated,
+    required TResult Function(WsEventPrintingPrinterDeleted value)
+    printingPrinterDeleted,
+    required TResult Function(WsEventPrintingSettingsUpdated value)
+    printingSettingsUpdated,
+    required TResult Function(WsEventPrintingLabelPresetCreated value)
+    printingLabelPresetCreated,
+    required TResult Function(WsEventPrintingLabelPresetUpdated value)
+    printingLabelPresetUpdated,
+    required TResult Function(WsEventPrintingLabelPresetDeleted value)
+    printingLabelPresetDeleted,
+  }) {
+    return wardrobeWishlistMutation(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult? Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult? Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult? Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult? Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult? Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult? Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult? Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult? Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult? Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult? Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult? Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult? Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult? Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult? Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult? Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult? Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+  }) {
+    return wardrobeWishlistMutation?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
+    TResult Function(WsEventPrintingFilamentCreated value)?
+    printingFilamentCreated,
+    TResult Function(WsEventPrintingFilamentUpdated value)?
+    printingFilamentUpdated,
+    TResult Function(WsEventPrintingFilamentDeleted value)?
+    printingFilamentDeleted,
+    TResult Function(WsEventPrintingManufacturerCreated value)?
+    printingManufacturerCreated,
+    TResult Function(WsEventPrintingManufacturerUpdated value)?
+    printingManufacturerUpdated,
+    TResult Function(WsEventPrintingManufacturerDeleted value)?
+    printingManufacturerDeleted,
+    TResult Function(WsEventPrintingSpoolCreated value)? printingSpoolCreated,
+    TResult Function(WsEventPrintingSpoolDeleted value)? printingSpoolDeleted,
+    TResult Function(WsEventPrintingSpoolBatch value)? printingSpoolBatch,
+    TResult Function(WsEventPrintingPrinterCreated value)?
+    printingPrinterCreated,
+    TResult Function(WsEventPrintingPrinterUpdated value)?
+    printingPrinterUpdated,
+    TResult Function(WsEventPrintingPrinterDeleted value)?
+    printingPrinterDeleted,
+    TResult Function(WsEventPrintingSettingsUpdated value)?
+    printingSettingsUpdated,
+    TResult Function(WsEventPrintingLabelPresetCreated value)?
+    printingLabelPresetCreated,
+    TResult Function(WsEventPrintingLabelPresetUpdated value)?
+    printingLabelPresetUpdated,
+    TResult Function(WsEventPrintingLabelPresetDeleted value)?
+    printingLabelPresetDeleted,
+    required TResult orElse(),
+  }) {
+    if (wardrobeWishlistMutation != null) {
+      return wardrobeWishlistMutation(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventWardrobeWishlistMutationImplToJson(this);
+  }
+}
+
+abstract class WsEventWardrobeWishlistMutation implements WsEvent {
+  const factory WsEventWardrobeWishlistMutation({
+    final String? entity,
+    final String? action,
+    final String? id,
+  }) = _$WsEventWardrobeWishlistMutationImpl;
+
+  factory WsEventWardrobeWishlistMutation.fromJson(Map<String, dynamic> json) =
+      _$WsEventWardrobeWishlistMutationImpl.fromJson;
+
+  String? get entity;
+  String? get action;
+  String? get id;
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WsEventWardrobeWishlistMutationImplCopyWith<
+    _$WsEventWardrobeWishlistMutationImpl
+  >
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -5136,6 +8893,16 @@ class _$WsEventPrintingSpoolLowImpl implements WsEventPrintingSpoolLow {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -5203,6 +8970,16 @@ class _$WsEventPrintingSpoolLowImpl implements WsEventPrintingSpoolLow {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -5266,6 +9043,16 @@ class _$WsEventPrintingSpoolLowImpl implements WsEventPrintingSpoolLow {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -5335,6 +9122,16 @@ class _$WsEventPrintingSpoolLowImpl implements WsEventPrintingSpoolLow {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -5390,6 +9187,14 @@ class _$WsEventPrintingSpoolLowImpl implements WsEventPrintingSpoolLow {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -5440,6 +9245,13 @@ class _$WsEventPrintingSpoolLowImpl implements WsEventPrintingSpoolLow {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -5612,6 +9424,16 @@ class _$WsEventPrintingSpoolEmptyImpl implements WsEventPrintingSpoolEmpty {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -5674,6 +9496,16 @@ class _$WsEventPrintingSpoolEmptyImpl implements WsEventPrintingSpoolEmpty {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -5732,6 +9564,16 @@ class _$WsEventPrintingSpoolEmptyImpl implements WsEventPrintingSpoolEmpty {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -5796,6 +9638,16 @@ class _$WsEventPrintingSpoolEmptyImpl implements WsEventPrintingSpoolEmpty {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -5851,6 +9703,14 @@ class _$WsEventPrintingSpoolEmptyImpl implements WsEventPrintingSpoolEmpty {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -5901,6 +9761,13 @@ class _$WsEventPrintingSpoolEmptyImpl implements WsEventPrintingSpoolEmpty {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -6119,6 +9986,16 @@ class _$WsEventPrintingSpoolUpdatedImpl implements WsEventPrintingSpoolUpdated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -6187,6 +10064,16 @@ class _$WsEventPrintingSpoolUpdatedImpl implements WsEventPrintingSpoolUpdated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -6251,6 +10138,16 @@ class _$WsEventPrintingSpoolUpdatedImpl implements WsEventPrintingSpoolUpdated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -6321,6 +10218,16 @@ class _$WsEventPrintingSpoolUpdatedImpl implements WsEventPrintingSpoolUpdated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -6376,6 +10283,14 @@ class _$WsEventPrintingSpoolUpdatedImpl implements WsEventPrintingSpoolUpdated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -6426,6 +10341,13 @@ class _$WsEventPrintingSpoolUpdatedImpl implements WsEventPrintingSpoolUpdated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -6627,6 +10549,16 @@ class _$WsEventPrintingFilamentCreatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -6689,6 +10621,16 @@ class _$WsEventPrintingFilamentCreatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -6747,6 +10689,16 @@ class _$WsEventPrintingFilamentCreatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -6811,6 +10763,16 @@ class _$WsEventPrintingFilamentCreatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -6866,6 +10828,14 @@ class _$WsEventPrintingFilamentCreatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -6916,6 +10886,13 @@ class _$WsEventPrintingFilamentCreatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -7085,6 +11062,16 @@ class _$WsEventPrintingFilamentUpdatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -7147,6 +11134,16 @@ class _$WsEventPrintingFilamentUpdatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -7205,6 +11202,16 @@ class _$WsEventPrintingFilamentUpdatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -7269,6 +11276,16 @@ class _$WsEventPrintingFilamentUpdatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -7324,6 +11341,14 @@ class _$WsEventPrintingFilamentUpdatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -7374,6 +11399,13 @@ class _$WsEventPrintingFilamentUpdatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -7536,6 +11568,16 @@ class _$WsEventPrintingFilamentDeletedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -7598,6 +11640,16 @@ class _$WsEventPrintingFilamentDeletedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -7656,6 +11708,16 @@ class _$WsEventPrintingFilamentDeletedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -7720,6 +11782,16 @@ class _$WsEventPrintingFilamentDeletedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -7775,6 +11847,14 @@ class _$WsEventPrintingFilamentDeletedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -7825,6 +11905,13 @@ class _$WsEventPrintingFilamentDeletedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -7996,6 +12083,16 @@ class _$WsEventPrintingManufacturerCreatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -8058,6 +12155,16 @@ class _$WsEventPrintingManufacturerCreatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -8116,6 +12223,16 @@ class _$WsEventPrintingManufacturerCreatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -8180,6 +12297,16 @@ class _$WsEventPrintingManufacturerCreatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -8235,6 +12362,14 @@ class _$WsEventPrintingManufacturerCreatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -8285,6 +12420,13 @@ class _$WsEventPrintingManufacturerCreatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -8452,6 +12594,16 @@ class _$WsEventPrintingManufacturerUpdatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -8514,6 +12666,16 @@ class _$WsEventPrintingManufacturerUpdatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -8572,6 +12734,16 @@ class _$WsEventPrintingManufacturerUpdatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -8636,6 +12808,16 @@ class _$WsEventPrintingManufacturerUpdatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -8691,6 +12873,14 @@ class _$WsEventPrintingManufacturerUpdatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -8741,6 +12931,13 @@ class _$WsEventPrintingManufacturerUpdatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -8905,6 +13102,16 @@ class _$WsEventPrintingManufacturerDeletedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -8967,6 +13174,16 @@ class _$WsEventPrintingManufacturerDeletedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -9025,6 +13242,16 @@ class _$WsEventPrintingManufacturerDeletedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -9089,6 +13316,16 @@ class _$WsEventPrintingManufacturerDeletedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -9144,6 +13381,14 @@ class _$WsEventPrintingManufacturerDeletedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -9194,6 +13439,13 @@ class _$WsEventPrintingManufacturerDeletedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -9376,6 +13628,16 @@ class _$WsEventPrintingSpoolCreatedImpl implements WsEventPrintingSpoolCreated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -9438,6 +13700,16 @@ class _$WsEventPrintingSpoolCreatedImpl implements WsEventPrintingSpoolCreated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -9496,6 +13768,16 @@ class _$WsEventPrintingSpoolCreatedImpl implements WsEventPrintingSpoolCreated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -9560,6 +13842,16 @@ class _$WsEventPrintingSpoolCreatedImpl implements WsEventPrintingSpoolCreated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -9615,6 +13907,14 @@ class _$WsEventPrintingSpoolCreatedImpl implements WsEventPrintingSpoolCreated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -9665,6 +13965,13 @@ class _$WsEventPrintingSpoolCreatedImpl implements WsEventPrintingSpoolCreated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -9827,6 +14134,16 @@ class _$WsEventPrintingSpoolDeletedImpl implements WsEventPrintingSpoolDeleted {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -9889,6 +14206,16 @@ class _$WsEventPrintingSpoolDeletedImpl implements WsEventPrintingSpoolDeleted {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -9947,6 +14274,16 @@ class _$WsEventPrintingSpoolDeletedImpl implements WsEventPrintingSpoolDeleted {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -10011,6 +14348,16 @@ class _$WsEventPrintingSpoolDeletedImpl implements WsEventPrintingSpoolDeleted {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -10066,6 +14413,14 @@ class _$WsEventPrintingSpoolDeletedImpl implements WsEventPrintingSpoolDeleted {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -10116,6 +14471,13 @@ class _$WsEventPrintingSpoolDeletedImpl implements WsEventPrintingSpoolDeleted {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -10290,6 +14652,16 @@ class _$WsEventPrintingSpoolBatchImpl implements WsEventPrintingSpoolBatch {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -10352,6 +14724,16 @@ class _$WsEventPrintingSpoolBatchImpl implements WsEventPrintingSpoolBatch {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -10410,6 +14792,16 @@ class _$WsEventPrintingSpoolBatchImpl implements WsEventPrintingSpoolBatch {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -10474,6 +14866,16 @@ class _$WsEventPrintingSpoolBatchImpl implements WsEventPrintingSpoolBatch {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -10529,6 +14931,14 @@ class _$WsEventPrintingSpoolBatchImpl implements WsEventPrintingSpoolBatch {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -10579,6 +14989,13 @@ class _$WsEventPrintingSpoolBatchImpl implements WsEventPrintingSpoolBatch {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -10763,6 +15180,16 @@ class _$WsEventPrintingPrinterCreatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -10825,6 +15252,16 @@ class _$WsEventPrintingPrinterCreatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -10883,6 +15320,16 @@ class _$WsEventPrintingPrinterCreatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -10947,6 +15394,16 @@ class _$WsEventPrintingPrinterCreatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -11002,6 +15459,14 @@ class _$WsEventPrintingPrinterCreatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -11052,6 +15517,13 @@ class _$WsEventPrintingPrinterCreatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -11219,6 +15691,16 @@ class _$WsEventPrintingPrinterUpdatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -11281,6 +15763,16 @@ class _$WsEventPrintingPrinterUpdatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -11339,6 +15831,16 @@ class _$WsEventPrintingPrinterUpdatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -11403,6 +15905,16 @@ class _$WsEventPrintingPrinterUpdatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -11458,6 +15970,14 @@ class _$WsEventPrintingPrinterUpdatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -11508,6 +16028,13 @@ class _$WsEventPrintingPrinterUpdatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -11670,6 +16197,16 @@ class _$WsEventPrintingPrinterDeletedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -11732,6 +16269,16 @@ class _$WsEventPrintingPrinterDeletedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -11790,6 +16337,16 @@ class _$WsEventPrintingPrinterDeletedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -11854,6 +16411,16 @@ class _$WsEventPrintingPrinterDeletedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -11909,6 +16476,14 @@ class _$WsEventPrintingPrinterDeletedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -11959,6 +16534,13 @@ class _$WsEventPrintingPrinterDeletedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -12121,6 +16703,16 @@ class _$WsEventPrintingSettingsUpdatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -12183,6 +16775,16 @@ class _$WsEventPrintingSettingsUpdatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -12241,6 +16843,16 @@ class _$WsEventPrintingSettingsUpdatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -12305,6 +16917,16 @@ class _$WsEventPrintingSettingsUpdatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -12360,6 +16982,14 @@ class _$WsEventPrintingSettingsUpdatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -12410,6 +17040,13 @@ class _$WsEventPrintingSettingsUpdatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -12581,6 +17218,16 @@ class _$WsEventPrintingLabelPresetCreatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -12643,6 +17290,16 @@ class _$WsEventPrintingLabelPresetCreatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -12701,6 +17358,16 @@ class _$WsEventPrintingLabelPresetCreatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -12765,6 +17432,16 @@ class _$WsEventPrintingLabelPresetCreatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -12820,6 +17497,14 @@ class _$WsEventPrintingLabelPresetCreatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -12870,6 +17555,13 @@ class _$WsEventPrintingLabelPresetCreatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -13036,6 +17728,16 @@ class _$WsEventPrintingLabelPresetUpdatedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -13098,6 +17800,16 @@ class _$WsEventPrintingLabelPresetUpdatedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -13156,6 +17868,16 @@ class _$WsEventPrintingLabelPresetUpdatedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -13220,6 +17942,16 @@ class _$WsEventPrintingLabelPresetUpdatedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -13275,6 +18007,14 @@ class _$WsEventPrintingLabelPresetUpdatedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -13325,6 +18065,13 @@ class _$WsEventPrintingLabelPresetUpdatedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -13488,6 +18235,16 @@ class _$WsEventPrintingLabelPresetDeletedImpl
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function() templateMutated,
+    required TResult Function(String? id, String? action) subscriptionsMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobePlanMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeTripMutation,
+    required TResult Function(String? entity, String? action, String? id)
+    wardrobeWishlistMutation,
     required TResult Function(
       String spoolId,
       String filamentName,
@@ -13550,6 +18307,16 @@ class _$WsEventPrintingLabelPresetDeletedImpl
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function()? templateMutated,
+    TResult? Function(String? id, String? action)? subscriptionsMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult? Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult? Function(
       String spoolId,
       String filamentName,
@@ -13608,6 +18375,16 @@ class _$WsEventPrintingLabelPresetDeletedImpl
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function()? templateMutated,
+    TResult Function(String? id, String? action)? subscriptionsMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobePlanMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeTripMutation,
+    TResult Function(String? entity, String? action, String? id)?
+    wardrobeWishlistMutation,
     TResult Function(
       String spoolId,
       String filamentName,
@@ -13672,6 +18449,16 @@ class _$WsEventPrintingLabelPresetDeletedImpl
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventTemplateMutated value) templateMutated,
+    required TResult Function(WsEventSubscriptionsMutation value)
+    subscriptionsMutation,
+    required TResult Function(WsEventWardrobeMutation value) wardrobeMutation,
+    required TResult Function(WsEventWardrobePlanMutation value)
+    wardrobePlanMutation,
+    required TResult Function(WsEventWardrobeTripMutation value)
+    wardrobeTripMutation,
+    required TResult Function(WsEventWardrobeWishlistMutation value)
+    wardrobeWishlistMutation,
     required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
     required TResult Function(WsEventPrintingSpoolEmpty value)
     printingSpoolEmpty,
@@ -13727,6 +18514,14 @@ class _$WsEventPrintingLabelPresetDeletedImpl
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventTemplateMutated value)? templateMutated,
+    TResult? Function(WsEventSubscriptionsMutation value)?
+    subscriptionsMutation,
+    TResult? Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult? Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult? Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult? Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult? Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,
@@ -13777,6 +18572,13 @@ class _$WsEventPrintingLabelPresetDeletedImpl
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventTemplateMutated value)? templateMutated,
+    TResult Function(WsEventSubscriptionsMutation value)? subscriptionsMutation,
+    TResult Function(WsEventWardrobeMutation value)? wardrobeMutation,
+    TResult Function(WsEventWardrobePlanMutation value)? wardrobePlanMutation,
+    TResult Function(WsEventWardrobeTripMutation value)? wardrobeTripMutation,
+    TResult Function(WsEventWardrobeWishlistMutation value)?
+    wardrobeWishlistMutation,
     TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
     TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     TResult Function(WsEventPrintingSpoolUpdated value)? printingSpoolUpdated,

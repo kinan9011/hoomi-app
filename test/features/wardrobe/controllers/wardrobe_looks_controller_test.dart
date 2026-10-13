@@ -148,4 +148,29 @@ void main() {
     expect(newId, 'look-3');
     expect(controller.state.looks, hasLength(2));
   });
+
+  test('deleting the last look switches to the empty state', () async {
+    await controller.load();
+    when(
+      () => repository.deleteLook(
+        'look-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async =>
+          const WardrobeLookDeleteResponse(deleted: true, id: 'look-1'),
+    );
+
+    expect(await controller.deleteLook('look-1'), isTrue);
+    expect(controller.state.status, WardrobeLooksListStatus.empty);
+  });
+
+  test('summary reads dress_code from the ent row', () {
+    final summary = WardrobeLookSummary.fromRawRow(const {
+      'id': 'look-9',
+      'name': 'Gala',
+      'dress_code': 'black_tie',
+    });
+    expect(summary.dressCode, 'black_tie');
+  });
 }

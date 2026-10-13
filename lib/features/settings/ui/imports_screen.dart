@@ -13,12 +13,7 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class ImportsScreen extends ConsumerStatefulWidget {
-  const ImportsScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const ImportsScreen({super.key});
 
   @override
   ConsumerState<ImportsScreen> createState() => _ImportsScreenState();
@@ -33,7 +28,6 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
     final theme = Theme.of(context);
 
     return ResponsiveScaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.importsTitle)),
       body: AbsorbPointer(
         absorbing: _busy,
@@ -169,10 +163,15 @@ class _SectionCard extends StatelessWidget {
               children: [
                 Icon(icon, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
-                Text(
-                  title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      title,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -181,7 +180,7 @@ class _SectionCard extends StatelessWidget {
             Text(description, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 12),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: FilledButton.tonalIcon(
                 onPressed: onPressed,
                 icon: Icon(actionIcon),

@@ -7,7 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
 import '../models/printing_models.dart';
+import 'printing_filaments_controller.dart';
+import 'printing_manufacturers_controller.dart';
 import 'printing_repository.dart';
+import 'printing_spools_controller.dart';
 
 enum PrintingBackupExportStatus { idle, exporting, success, failure }
 
@@ -92,6 +95,18 @@ final printingBackupControllerProvider =
       return PrintingBackupController(
         repository: ref.read(printingRepositoryProvider),
         cancelToken: cancelToken,
+        // An import merges rows server-side; refresh the open lists.
+        onImported: () {
+          if (ref.exists(printingSpoolsControllerProvider)) {
+            ref.read(printingSpoolsControllerProvider.notifier).load();
+          }
+          if (ref.exists(printingFilamentsControllerProvider)) {
+            ref.read(printingFilamentsControllerProvider.notifier).load();
+          }
+          if (ref.exists(printingManufacturersControllerProvider)) {
+            ref.read(printingManufacturersControllerProvider.notifier).load();
+          }
+        },
       );
     });
 
@@ -99,12 +114,15 @@ class PrintingBackupController extends StateNotifier<PrintingBackupState> {
   PrintingBackupController({
     required PrintingRepository repository,
     required CancelToken cancelToken,
+    void Function()? onImported,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onImported = onImported,
        super(const PrintingBackupState.initial());
 
   final PrintingRepository _repository;
   final CancelToken _cancelToken;
+  final void Function()? _onImported;
 
   Future<BackupExportResponse?> exportBackup() async {
     state = state.copyWith(
@@ -173,6 +191,7 @@ class PrintingBackupController extends StateNotifier<PrintingBackupState> {
         importStatus: PrintingBackupImportStatus.success,
         lastImport: result,
       );
+      _onImported?.call();
       return result;
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return null;

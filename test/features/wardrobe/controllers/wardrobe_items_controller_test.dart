@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_items_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
@@ -108,6 +109,90 @@ void main() {
 
       controller.setTypeFilter(null);
       expect(controller.state.visibleItems, hasLength(2));
+    });
+
+    test('visibleItems follows the user sort choice client-side, '
+        'including newest first by created_at (WR1)', () async {
+      final coat = WardrobeItem(
+        id: 'item-3',
+        groupId: 'g',
+        name: 'alpine coat',
+        createdAt: DateTime.utc(2026, 10, 1),
+        attributes: const WardrobeItemAttributes(wardrobeType: 'clothing'),
+      );
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [_shoes, _blazer, coat]);
+      await controller.load();
+
+      // Default: name A–Z, case-insensitive.
+      expect(controller.state.visibleItems.map((i) => i.name), [
+        'alpine coat',
+        'Navy blazer',
+        'Running shoes',
+      ]);
+
+      controller.setSort(WardrobeItemsSort.nameDesc);
+      expect(controller.state.visibleItems.map((i) => i.name), [
+        'Running shoes',
+        'Navy blazer',
+        'alpine coat',
+      ]);
+
+      controller.setSort(WardrobeItemsSort.type);
+      expect(controller.state.visibleItems.map((i) => i.id), [
+        'item-3', // clothing: alpine coat
+        'item-1', // clothing: Navy blazer
+        'item-2', // shoes
+      ]);
+
+      controller.setSort(WardrobeItemsSort.newest);
+      expect(controller.state.visibleItems.first.id, 'item-3');
+    });
+
+    test('refresh also reloads saved views', () async {
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_blazer]);
+      when(
+        () =>
+            repository.fetchSavedViews(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => const [
+          WardrobeSavedView(id: 'v1', userId: 'u', groupId: 'g', name: 'V'),
+        ],
+      );
+
+      await controller.refresh();
+
+      expect(controller.state.savedViews, hasLength(1));
+    });
+
+    test('scheduleQuietReload coalesces a burst into one request and never '
+        'shows the loading state', () async {
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_blazer]);
+      await controller.load();
+      clearInteractions(repository);
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_blazer, _shoes]);
+
+      final statuses = <WardrobeItemsStatus>[];
+      final sub = controller.stream.listen((s) => statuses.add(s.status));
+      controller
+        ..scheduleQuietReload(delay: const Duration(milliseconds: 10))
+        ..scheduleQuietReload(delay: const Duration(milliseconds: 10))
+        ..scheduleQuietReload(delay: const Duration(milliseconds: 10));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await sub.cancel();
+
+      verify(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).called(1);
+      expect(controller.state.items, hasLength(2));
+      expect(statuses, isNot(contains(WardrobeItemsStatus.loading)));
     });
   });
 
@@ -279,6 +364,116 @@ void main() {
       );
       expect(controller.state.searchStatus, WardrobeSearchStatus.idle);
     });
+
+    test('typing shows the loading state during the debounce (no "no '
+        'matches" flash before the request fires)', () {
+      controller.setSearchQuery('bla');
+      expect(controller.state.isSearching, isTrue);
+      expect(controller.state.searchStatus, WardrobeSearchStatus.loading);
+    });
+
+    test('the type filter is sent with the search and changing it re-runs '
+        'the search', () async {
+      final sent = <WardrobeSearchRequest>[];
+      when(
+        () => repository.search(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((invocation) async {
+        sent.add(invocation.positionalArguments.first as WardrobeSearchRequest);
+        return const WardrobeSearchResponse(
+          hits: [
+            WardrobeSearchHit(
+              itemId: 'item-2',
+              name: 'Running shoes',
+              wardrobeType: 'shoes',
+            ),
+          ],
+        );
+      });
+
+      controller.setTypeFilter('shoes');
+      controller.setSearchQuery('run');
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      expect(sent.single.query, 'run');
+      expect(sent.single.filters?['item_type']?.value, 'shoes');
+
+      controller.setTypeFilter('bag');
+      await Future<void>.delayed(Duration.zero);
+      expect(sent, hasLength(2));
+      expect(sent.last.filters?['item_type']?.value, 'bag');
+      // A stale hit of another type is hidden client-side meanwhile.
+      expect(controller.state.visibleSearchHits, isEmpty);
+
+      controller.setTypeFilter(null);
+      await Future<void>.delayed(Duration.zero);
+      expect(sent.last.filters, isNull);
+    });
+
+    test('loadMoreSearchResults failure keeps the hits and records the '
+        'error for the retry affordance', () async {
+      when(
+        () => repository.search(
+          any(that: predicate<WardrobeSearchRequest>((r) => r.cursor == null)),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const WardrobeSearchResponse(
+          hits: [WardrobeSearchHit(itemId: 'item-1', name: 'x')],
+          nextCursor: 'c1',
+        ),
+      );
+      when(
+        () => repository.search(
+          any(that: predicate<WardrobeSearchRequest>((r) => r.cursor == 'c1')),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('page 2 down'));
+
+      controller.setSearchQuery('x');
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      await controller.loadMoreSearchResults();
+
+      expect(controller.state.searchHits, hasLength(1));
+      expect(controller.state.hasMoreSearchResults, isTrue);
+      expect(controller.state.isSearchingMore, isFalse);
+      expect(controller.state.searchError, isNotNull);
+    });
+
+    test('a 400 on a page request (stale cursor) restarts the search from '
+        'page one (WR6)', () async {
+      var firstPages = 0;
+      when(
+        () => repository.search(
+          any(that: predicate<WardrobeSearchRequest>((r) => r.cursor == null)),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {
+        firstPages++;
+        return WardrobeSearchResponse(
+          hits: [WardrobeSearchHit(itemId: 'item-$firstPages', name: 'x')],
+          nextCursor: firstPages == 1 ? 'old-cursor' : null,
+        );
+      });
+      when(
+        () => repository.search(
+          any(
+            that: predicate<WardrobeSearchRequest>(
+              (r) => r.cursor == 'old-cursor',
+            ),
+          ),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const ValidationException(message: 'invalid cursor'));
+
+      controller.setSearchQuery('x');
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      await controller.loadMoreSearchResults();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(firstPages, 2);
+      expect(controller.state.searchHits.single.itemId, 'item-2');
+      expect(controller.state.hasMoreSearchResults, isFalse);
+      expect(controller.state.searchError, isNull);
+    });
   });
 
   group('saved views', () {
@@ -383,6 +578,34 @@ void main() {
 
       expect(ok, isTrue);
       expect(controller.state.savedViews.single.pinned, isTrue);
+    });
+
+    test('a 409 pin (limit of 4 reached) keeps the view unpinned and '
+        'exposes the ConflictException (WR8)', () async {
+      const unpinned = WardrobeSavedView(
+        id: 'view-1',
+        userId: 'u',
+        groupId: 'g',
+        name: 'Shoes',
+      );
+      when(
+        () =>
+            repository.fetchSavedViews(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [unpinned]);
+      await controller.loadSavedViews();
+      when(
+        () => repository.pinSavedView(
+          'view-1',
+          true,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const ConflictException(message: 'pin limit'));
+
+      final ok = await controller.pinSavedView('view-1', true);
+
+      expect(ok, isFalse);
+      expect(controller.state.savedViews.single.pinned, isFalse);
+      expect(controller.state.savedViewError, isA<ConflictException>());
     });
 
     test(

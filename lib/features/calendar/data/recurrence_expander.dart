@@ -1,3 +1,4 @@
+import '../../../core/utils/calendar_days.dart';
 import '../../items/models/item_models.dart';
 
 /// One occurrence of a maintenance entry in the calendar view.
@@ -22,39 +23,33 @@ class CalendarOccurrence {
   String toString() => 'CalendarOccurrence($entryId, $date)';
 }
 
-/// Expands a maintenance entry's recurrence rule into the set of dates
-/// it occupies within `[rangeStart, rangeEnd]`.
-///
-/// The math is exact-day: `scheduledDate + k * recurringIntervalDays` for
-/// `k >= 0`. The server's stored-entry behavior is the source of truth
-/// (a completion of a recurring entry creates a new entry at the next
-/// `+N` date), so the local expansion produces the same set of dates the
-/// server's stored entries would occupy after all completions. This is
-/// the algorithm the integration test in
-/// `test/integration/tier2_recurring_sync_test.dart` proves.
+/// Expands a maintenance entry into the dates it occupies within
+/// `[rangeStart, rangeEnd]` (both inclusive).
 ///
 /// Rules:
-/// - `entry.scheduledDate == null` => empty list (no base date, no expansion).
-/// - `recurringIntervalDays <= 0` => at most one occurrence (the entry's
-///   own `scheduledDate`, if it falls within range).
+/// - A completed entry is one occurrence on its `completedDate` — the day the
+///   work was done, which is also the date its card shows. Completing a
+///   recurring entry makes the server create the follow-up entry
+///   (once, on completion), so expanding the completed one too would
+///   duplicate it. Entries logged as already done have no `scheduledDate` at
+///   all, so anchoring on it hid them.
+/// - A scheduled entry without `scheduledDate` has no date => empty list.
+/// - `recurringIntervalDays <= 0` => at most one occurrence on `scheduledDate`.
 /// - `recurringIntervalDays > 0` => `scheduledDate + k * N` for `k >= 0`,
-///   bounded by the range. The entry's own `scheduledDate` is always
-///   included (k=0) if it falls within range.
+///   bounded by the range — the dates the server's follow-up entries will
+///   occupy as each one is completed.
 ///
-/// The function never throws. The caller is responsible for composing
-/// the synthetic occurrences with the cached stored-entry list to dedup
-/// against any entries the server has already created from prior
-/// completions.
+/// The function never throws.
 List<CalendarOccurrence> expandMaintenanceOccurrences({
   required MaintenanceEntrySummary entry,
   required DateTime rangeStart,
   required DateTime rangeEnd,
-  Set<String> storedEntryIdsForDedup = const <String>{},
 }) {
-  final base = entry.scheduledDate;
+  final completed = entry.completedDate;
+  final base = completed ?? entry.scheduledDate;
   if (base == null) return const <CalendarOccurrence>[];
 
-  final baseUtc = DateTime.utc(base.year, base.month, base.day);
+  final baseUtc = calendarDate(base);
   final startUtc = DateTime.utc(
     rangeStart.year,
     rangeStart.month,
@@ -62,7 +57,7 @@ List<CalendarOccurrence> expandMaintenanceOccurrences({
   );
   final endUtc = DateTime.utc(rangeEnd.year, rangeEnd.month, rangeEnd.day);
 
-  final interval = entry.recurringIntervalDays;
+  final interval = completed == null ? entry.recurringIntervalDays : 0;
   if (interval <= 0) {
     if (baseUtc.isBefore(startUtc) || baseUtc.isAfter(endUtc)) {
       return const <CalendarOccurrence>[];
@@ -73,7 +68,12 @@ List<CalendarOccurrence> expandMaintenanceOccurrences({
   }
 
   final out = <CalendarOccurrence>[];
-  for (var k = 0; ; k++) {
+  // Jump straight to the first occurrence in range instead of stepping from
+  // an entry scheduled years ago one interval at a time.
+  var k = baseUtc.isBefore(startUtc)
+      ? (startUtc.difference(baseUtc).inDays / interval).ceil()
+      : 0;
+  for (; ; k++) {
     final occ = baseUtc.add(Duration(days: interval * k));
     if (occ.isAfter(endUtc)) break;
     if (!occ.isBefore(startUtc)) {

@@ -7,9 +7,11 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/events/local_mutation_event.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/offline/client_id_generator.dart';
+import '../../../core/offline/group_id_hash.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
@@ -22,20 +24,15 @@ import 'items_repository.dart';
 /// Cache-aware decorator that wraps [ItemsRepository] with a Drift-backed
 /// per-group read cache.
 ///
-/// Phase 158 (Items Pilot) keeps the read path narrow:
-///
-/// - Read methods check the cache first. On hit, return immediately and
-///   schedule a non-blocking background refresh via [scheduleMicrotask].
-///   On miss, fetch from the network and write through to the cache.
-/// - Mutations enqueue to the outbox (Phase 159) and apply the
-///   optimistic local update. The actual network call still happens —
-///   Phase 160 lets the sync engine own it; today both run.
-/// - Binary endpoints (QR, label, asset IDs by image) and search-live
-///   lookups skip the cache entirely.
-///
-/// The decorator never blocks the caller on a network round-trip once a
-/// cache row exists. The invariant is enforced by [_readJson] returning
-/// before any await on `_inner`.
+/// - Reads are network-first: a successful fetch is returned and written
+///   through to the cache. The cached copy (or, for lists, a local search
+///   over cached rows) is served only when the device is known to be offline
+///   or the request got no usable response (no connection / 5xx). Serving
+///   the cache first left lists, lending, maintenance and condition history
+///   stale after every write, with no refresh for list queries at all.
+/// - Mutations enqueue to the outbox and dispatch immediately; only a
+///   request that never reached the server stays queued for the sync engine.
+/// - Binary endpoints (QR, label) and search-live lookups skip the cache.
 class CachedItemsRepository implements ItemsRepository {
   CachedItemsRepository({
     required ItemsRepository inner,
@@ -46,6 +43,7 @@ class CachedItemsRepository implements ItemsRepository {
     PendingSyncRegistry? pendingSyncRegistry,
     PendingSyncGuard? pendingSyncGuard,
     DateTime Function()? clock,
+    bool Function()? isOnline,
     Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
        _outbox = outbox,
@@ -53,7 +51,23 @@ class CachedItemsRepository implements ItemsRepository {
        _pendingSyncRegistry = pendingSyncRegistry,
        _pendingSyncGuard = pendingSyncGuard,
        _clock = clock ?? DateTime.now,
+       _isOnline = isOnline ?? _alwaysOnline,
        _refreshCooldown = refreshCooldown;
+
+  static bool _alwaysOnline() => true;
+
+  /// True when [error] means "no usable response from the server", so the
+  /// cached copy is the best available answer. 4xx answers are real answers
+  /// (deleted, forbidden, invalid) and are rethrown.
+  static bool canServeCache(Object error) {
+    if (error is NetworkException || error is ServerException) return true;
+    if (error is DioException) {
+      if (error.type == DioExceptionType.cancel) return false;
+      final status = error.response?.statusCode;
+      return status == null || status >= 500;
+    }
+    return false;
+  }
 
   static const _entityType = 'item';
 
@@ -65,6 +79,7 @@ class CachedItemsRepository implements ItemsRepository {
   final PendingSyncRegistry? _pendingSyncRegistry;
   final PendingSyncGuard? _pendingSyncGuard;
   final DateTime Function() _clock;
+  final bool Function() _isOnline;
   final Duration _refreshCooldown;
 
   /// Cache keys the decorator has touched since construction or the last
@@ -81,7 +96,9 @@ class CachedItemsRepository implements ItemsRepository {
   String _itemsListKey(int groupId, ItemsQuery query) {
     final params = query.toQueryParameters();
     final stable = params.entries.map((e) => '${e.key}=${e.value}').join('&');
-    return 'items:list:$groupId:${stable.hashCode}';
+    // FNV-1a, not String.hashCode: the key is persisted, so it must be the
+    // same in the next app run for offline reads to find the row.
+    return 'items:list:$groupId:${groupIdHash(stable)}';
   }
 
   String _itemsDetailKey(int groupId, String id) => 'items:detail:$groupId:$id';
@@ -243,7 +260,70 @@ class CachedItemsRepository implements ItemsRepository {
     _trackedKeys.clear();
   }
 
-  // ─── Cached read methods ─────────────────────────────────────────────
+  // ─── Cached read methods (network-first) ─────────────────────────────
+
+  /// Fetches from the network and writes through to the cache row
+  /// [entityId]. Serves the cached copy (then [offlineFallback]) only when
+  /// offline or when the request got no usable response.
+  Future<T> _networkFirst<T>({
+    required int groupId,
+    required String entityId,
+    required Future<T> Function() fetch,
+    required String? Function(T value) encode,
+    required T Function(String json) decode,
+    Future<T?> Function()? offlineFallback,
+  }) async {
+    if (!_isOnline()) {
+      final cached = await _decodeCached(groupId, entityId, decode);
+      if (cached != null) return cached;
+      final local = await offlineFallback?.call();
+      if (local != null) return local;
+    }
+
+    try {
+      final fresh = await fetch();
+      final payload = encode(fresh);
+      if (payload != null) await _safeWrite(groupId, entityId, payload);
+      return fresh;
+    } catch (error, stackTrace) {
+      if (!canServeCache(error)) rethrow;
+      final cached =
+          await _decodeCached(groupId, entityId, decode) ??
+          await offlineFallback?.call();
+      if (cached != null) {
+        printLog(
+          '[CachedItemsRepository] $entityId read failed, serving cache: '
+          '$error',
+        );
+        return cached;
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  Future<T?> _decodeCached<T>(
+    int groupId,
+    String entityId,
+    T Function(String json) decode,
+  ) async {
+    try {
+      final raw = await _readJson(groupId, entityId);
+      return raw == null ? null : decode(raw);
+    } catch (e) {
+      // A row written by an older model version must not fail the read.
+      printLog('[CachedItemsRepository] unreadable cache row $entityId: $e');
+      return null;
+    }
+  }
+
+  /// Cache writes are best-effort: a full disk must not fail a good fetch.
+  Future<void> _safeWrite(int groupId, String entityId, String json) async {
+    try {
+      await _writeJson(groupId, entityId, json);
+    } catch (e) {
+      printLog('[CachedItemsRepository] cache write $entityId failed: $e');
+    }
+  }
 
   @override
   Future<ItemsPage> fetchItems(
@@ -256,29 +336,14 @@ class CachedItemsRepository implements ItemsRepository {
     }
     final key = _itemsListKey(groupId, query);
     _track(key);
-
-    final hit = await _readJson(groupId, key);
-    if (hit != null) {
-      // Non-blocking background refresh is intentionally NOT scheduled for
-      // list queries because the cache key embeds a hash we cannot reverse
-      // to the original query. The user-facing read will hit cache and
-      // return immediately; the next manual refresh or live mutation will
-      // re-fetch.
-      return ItemsPage.fromJson(_decodeMap(hit));
-    }
-
-    try {
-      final page = await _inner.fetchItems(query, cancelToken: cancelToken);
-      await _writeJson(groupId, key, _encodeItemsPage(page));
-      return page;
-    } catch (error, stackTrace) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
-        rethrow;
-      }
-      final local = await _searchItems(groupId, query);
-      if (local != null) return local;
-      Error.throwWithStackTrace(error, stackTrace);
-    }
+    return _networkFirst(
+      groupId: groupId,
+      entityId: key,
+      fetch: () => _inner.fetchItems(query, cancelToken: cancelToken),
+      encode: _encodeItemsPage,
+      decode: (json) => ItemsPage.fromJson(_decodeMap(json)),
+      offlineFallback: () => _searchItems(groupId, query),
+    );
   }
 
   @override
@@ -287,29 +352,14 @@ class CachedItemsRepository implements ItemsRepository {
     if (groupId == null) {
       return _inner.fetchItem(id, cancelToken: cancelToken);
     }
-    final key = _itemsDetailKey(groupId, id);
-    _track(key);
-
-    final hit = await _readJson(groupId, id);
-    if (hit != null) {
-      final capturedGroupId = groupId;
-      final capturedId = id;
-      scheduleMicrotask(() => _maybeRefreshDetail(capturedGroupId, capturedId));
-      return ItemDetail.fromJson(_decodeMap(hit));
-    }
-
-    final detail = await _inner.fetchItem(id, cancelToken: cancelToken);
-    await _writeJson(groupId, id, _encodeItemDetail(detail));
-    return detail;
-  }
-
-  Future<void> _maybeRefreshDetail(int groupId, String id) async {
-    try {
-      final detail = await _inner.fetchItem(id);
-      await _writeJson(groupId, id, _encodeItemDetail(detail));
-    } catch (e) {
-      printLog('[CachedItemsRepository] refresh detail $id failed: $e');
-    }
+    _track(_itemsDetailKey(groupId, id));
+    return _networkFirst(
+      groupId: groupId,
+      entityId: id,
+      fetch: () => _inner.fetchItem(id, cancelToken: cancelToken),
+      encode: _encodeItemDetail,
+      decode: (json) => ItemDetail.fromJson(_decodeMap(json)),
+    );
   }
 
   @override
@@ -321,17 +371,14 @@ class CachedItemsRepository implements ItemsRepository {
     if (groupId == null) {
       return _inner.fetchItemPath(id, cancelToken: cancelToken);
     }
-    final key = _itemsPathKey(groupId, id);
-    _track(key);
-
-    final hit = await _readJson(groupId, 'path:$id');
-    if (hit != null) {
-      return _decodePathList(hit);
-    }
-
-    final path = await _inner.fetchItemPath(id, cancelToken: cancelToken);
-    await _writeJson(groupId, 'path:$id', _encodePathList(path));
-    return path;
+    _track(_itemsPathKey(groupId, id));
+    return _networkFirst(
+      groupId: groupId,
+      entityId: 'path:$id',
+      fetch: () => _inner.fetchItemPath(id, cancelToken: cancelToken),
+      encode: _encodePathList,
+      decode: _decodePathList,
+    );
   }
 
   @override
@@ -344,18 +391,13 @@ class CachedItemsRepository implements ItemsRepository {
       return _inner.fetchLendingRecords(itemId, cancelToken: cancelToken);
     }
     _track(_itemsLendingKey(groupId, itemId));
-
-    final hit = await _readJson(groupId, 'lending:$itemId');
-    if (hit != null) {
-      return _decodeLendingList(hit);
-    }
-
-    final records = await _inner.fetchLendingRecords(
-      itemId,
-      cancelToken: cancelToken,
+    return _networkFirst(
+      groupId: groupId,
+      entityId: 'lending:$itemId',
+      fetch: () => _inner.fetchLendingRecords(itemId, cancelToken: cancelToken),
+      encode: _encodeLendingList,
+      decode: _decodeLendingList,
     );
-    await _writeJson(groupId, 'lending:$itemId', _encodeLendingList(records));
-    return records;
   }
 
   @override
@@ -368,22 +410,14 @@ class CachedItemsRepository implements ItemsRepository {
       return _inner.fetchConditionEntries(itemId, cancelToken: cancelToken);
     }
     _track(_itemsConditionKey(groupId, itemId));
-
-    final hit = await _readJson(groupId, 'condition:$itemId');
-    if (hit != null) {
-      return _decodeConditionList(hit);
-    }
-
-    final entries = await _inner.fetchConditionEntries(
-      itemId,
-      cancelToken: cancelToken,
+    return _networkFirst(
+      groupId: groupId,
+      entityId: 'condition:$itemId',
+      fetch: () =>
+          _inner.fetchConditionEntries(itemId, cancelToken: cancelToken),
+      encode: _encodeConditionList,
+      decode: _decodeConditionList,
     );
-    await _writeJson(
-      groupId,
-      'condition:$itemId',
-      _encodeConditionList(entries),
-    );
-    return entries;
   }
 
   @override
@@ -396,22 +430,13 @@ class CachedItemsRepository implements ItemsRepository {
       return _inner.fetchItemMaintenance(id, cancelToken: cancelToken);
     }
     _track(_itemsMaintenanceKey(groupId, id));
-
-    final hit = await _readJson(groupId, 'maintenance:$id');
-    if (hit != null) {
-      return _decodeMaintenanceList(hit);
-    }
-
-    final entries = await _inner.fetchItemMaintenance(
-      id,
-      cancelToken: cancelToken,
+    return _networkFirst(
+      groupId: groupId,
+      entityId: 'maintenance:$id',
+      fetch: () => _inner.fetchItemMaintenance(id, cancelToken: cancelToken),
+      encode: _encodeMaintenanceList,
+      decode: _decodeMaintenanceList,
     );
-    await _writeJson(
-      groupId,
-      'maintenance:$id',
-      _encodeMaintenanceList(entries),
-    );
-    return entries;
   }
 
   @override
@@ -424,20 +449,13 @@ class CachedItemsRepository implements ItemsRepository {
       return _inner.getItemByAssetId(assetId, cancelToken: cancelToken);
     }
     _track(_itemsAssetKey(groupId, assetId));
-
-    final hit = await _readJson(groupId, 'asset:$assetId');
-    if (hit != null) {
-      return _decodeSummary(hit);
-    }
-
-    final summary = await _inner.getItemByAssetId(
-      assetId,
-      cancelToken: cancelToken,
+    return _networkFirst<ItemSummary?>(
+      groupId: groupId,
+      entityId: 'asset:$assetId',
+      fetch: () => _inner.getItemByAssetId(assetId, cancelToken: cancelToken),
+      encode: (summary) => summary == null ? null : _encodeSummary(summary),
+      decode: _decodeSummary,
     );
-    if (summary != null) {
-      await _writeJson(groupId, 'asset:$assetId', _encodeSummary(summary));
-    }
-    return summary;
   }
 
   @override
@@ -450,18 +468,14 @@ class CachedItemsRepository implements ItemsRepository {
       return _inner.fetchItemsByAssetId(assetId, cancelToken: cancelToken);
     }
     _track(_itemsAssetPageKey(groupId, assetId));
-
-    final hit = await _readJson(groupId, 'asset-page:$assetId');
-    if (hit != null) {
-      return ItemsPage.fromJson(_decodeMap(hit));
-    }
-
-    final page = await _inner.fetchItemsByAssetId(
-      assetId,
-      cancelToken: cancelToken,
+    return _networkFirst(
+      groupId: groupId,
+      entityId: 'asset-page:$assetId',
+      fetch: () =>
+          _inner.fetchItemsByAssetId(assetId, cancelToken: cancelToken),
+      encode: _encodeItemsPage,
+      decode: (json) => ItemsPage.fromJson(_decodeMap(json)),
     );
-    await _writeJson(groupId, 'asset-page:$assetId', _encodeItemsPage(page));
-    return page;
   }
 
   @override
@@ -471,15 +485,13 @@ class CachedItemsRepository implements ItemsRepository {
       return _inner.fetchTrashItems(cancelToken: cancelToken);
     }
     _track(_itemsTrashKey(groupId));
-
-    final hit = await _readJson(groupId, 'trash');
-    if (hit != null) {
-      return TrashItemsResult.fromJson(_decodeMap(hit));
-    }
-
-    final result = await _inner.fetchTrashItems(cancelToken: cancelToken);
-    await _writeJson(groupId, 'trash', _encodeTrash(result));
-    return result;
+    return _networkFirst(
+      groupId: groupId,
+      entityId: 'trash',
+      fetch: () => _inner.fetchTrashItems(cancelToken: cancelToken),
+      encode: _encodeTrash,
+      decode: (json) => TrashItemsResult.fromJson(_decodeMap(json)),
+    );
   }
 
   @override
@@ -491,17 +503,13 @@ class CachedItemsRepository implements ItemsRepository {
       return _inner.fetchActiveLendingCount(cancelToken: cancelToken);
     }
     _track(_itemsLendingActiveKey(groupId));
-
-    final hit = await _readJson(groupId, 'lending-active');
-    if (hit != null) {
-      return ActiveLendingResponse.fromJson(_decodeMap(hit));
-    }
-
-    final result = await _inner.fetchActiveLendingCount(
-      cancelToken: cancelToken,
+    return _networkFirst(
+      groupId: groupId,
+      entityId: 'lending-active',
+      fetch: () => _inner.fetchActiveLendingCount(cancelToken: cancelToken),
+      encode: _encodeActiveLending,
+      decode: (json) => ActiveLendingResponse.fromJson(_decodeMap(json)),
     );
-    await _writeJson(groupId, 'lending-active', _encodeActiveLending(result));
-    return result;
   }
 
   // ─── Mutations + non-cached reads: pass through to _inner ────────────
@@ -512,6 +520,15 @@ class CachedItemsRepository implements ItemsRepository {
     CancelToken? cancelToken,
   }) => _inner.bulkEdit(request, cancelToken: cancelToken);
 
+  /// Creates the item on the server and returns the server row. Only when
+  /// the request never reached the server (offline) does it return an
+  /// optimistic `client-` placeholder whose outbox row the sync engine
+  /// replays later.
+  ///
+  /// The old fire-and-forget POST always returned the placeholder, even
+  /// online — so the form's follow-up media upload and PUT targeted a
+  /// `client-` id the server rejects (400), and a 409 duplicate warning or a
+  /// 422 was swallowed while the row stayed pending forever.
   @override
   Future<ItemSummary> createItem(
     ItemCreateRequest request, {
@@ -524,10 +541,43 @@ class CachedItemsRepository implements ItemsRepository {
 
     final clientId = ClientIdGenerator.generate();
     final groupId = _groupId();
-    final now = _clock();
 
-    // Optimistic local cache entry so the rest of the UI sees the row
-    // before the network round-trip completes.
+    final record = await outbox.enqueue(
+      entityType: _entityType,
+      entityId: clientId,
+      operation: OutboxOperation.create,
+      payload: {'id': clientId, 'request': request.toJson()},
+    );
+
+    final ItemSummary created;
+    try {
+      // dispatch() marks the clientId in flight (so SyncEngine.flushOutbox
+      // cannot POST it a second time — F-004), marks the row synced on
+      // success, and discards it on a server rejection.
+      created = await outbox.dispatch(
+        record,
+        () => _inner.createItem(request, cancelToken: cancelToken),
+      );
+    } on QueuedOfflineException {
+      return _queueOfflineCreate(groupId, clientId, request);
+    }
+
+    if (groupId != null) {
+      await _safeWrite(groupId, created.id, _encodeSummary(created));
+    }
+    _fireLocalMutation(groupId, OutboxOperation.create, created.id);
+    return created;
+  }
+
+  /// Offline create: an optimistic cache row keyed by [clientId] so lists
+  /// and the detail screen show the item until the sync engine replays the
+  /// still-pending outbox row (and swaps the row for the server one).
+  Future<ItemSummary> _queueOfflineCreate(
+    int? groupId,
+    String clientId,
+    ItemCreateRequest request,
+  ) async {
+    final now = _clock();
     final placeholder = ItemSummary(
       id: clientId,
       assetId: '',
@@ -536,85 +586,23 @@ class CachedItemsRepository implements ItemsRepository {
       quantity: request.quantity,
       createdAt: now,
       updatedAt: now,
+      itemType: request.itemType.isEmpty ? null : request.itemType,
+      condition: request.condition.isEmpty ? null : request.condition,
+      barcode: request.barcode,
     );
-
     if (groupId != null) {
-      await _writeJson(
+      await _safeWrite(
         groupId,
         clientId,
-        _jsonCodec.encode(placeholder.toJson()),
+        _jsonCodec.encode({
+          ...placeholder.toJson(),
+          'locationId': request.locationId,
+          if (request.parentId != null) 'parentId': request.parentId,
+        }),
       );
     }
-
-    final record = await outbox.enqueue(
-      entityType: _entityType,
-      entityId: clientId,
-      operation: OutboxOperation.create,
-      payload: {'id': clientId, 'request': request.toJson()},
-    );
     _pendingSyncRegistry?.markPending(clientId);
     _fireLocalMutation(groupId, OutboxOperation.create, clientId);
-
-    // F-004 audit: mark the row as dispatching BEFORE firing the background
-    // network call so SyncEngine.flushOutbox skips this clientId for the
-    // duration of the in-flight call. Without this guard the direct POST and
-    // the SyncEngine POST can both hit the backend with the same clientId and
-    // collide on the primary key.
-    outbox.markDispatching(clientId);
-
-    // Fire the network call in the background — Phase 159 lets it
-    // succeed or fail without blocking the caller. The outbox is
-    // durable regardless of network outcome.
-    unawaited(
-      _inner
-          .createItem(request, cancelToken: cancelToken)
-          .then(
-            (serverItem) {
-              if (groupId != null) {
-                // ponytail: cache write-through is best-effort; the outbox
-                // remains the source of truth for the sync engine. The
-                // placeholder row is replaced by one keyed on the server id
-                // so a later pull doesn't leave a client- duplicate behind.
-                _writeJson(
-                  groupId,
-                  serverItem.id,
-                  _jsonCodec.encode(serverItem.toJson()),
-                ).then((_) => _deleteCached(groupId, clientId)).catchError((
-                  Object e,
-                ) {
-                  printLog('[CachedItemsRepository] write-through failed: $e');
-                });
-              }
-              // Offline edits queued against the placeholder must now hit
-              // the real row.
-              unawaited(
-                outbox.remapEntityId(clientId, serverItem.id).catchError((
-                  Object e,
-                ) {
-                  printLog('[CachedItemsRepository] remap failed: $e');
-                }),
-              );
-              // This direct dispatch already resolved the mutation — mark the
-              // outbox row synced now so SyncEngine.flushOutbox never replays
-              // it as a duplicate create.
-              unawaited(
-                outbox.markSynced(record.id).catchError((Object e) {
-                  printLog('[CachedItemsRepository] markSynced failed: $e');
-                }),
-              );
-            },
-            onError: (Object e, StackTrace st) {
-              printLog('[CachedItemsRepository] createItem network failed: $e');
-            },
-          )
-          .whenComplete(() {
-            // F-004 audit: clear the dispatching flag whether the call
-            // succeeded or failed so SyncEngine can pick up the row on the
-            // next flush if the row is still pending.
-            outbox.markDispatchComplete(clientId);
-          }),
-    );
-
     return placeholder;
   }
 
@@ -635,17 +623,22 @@ class CachedItemsRepository implements ItemsRepository {
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.update,
-      payload: {'id': id, 'kind': 'put', 'request': request.toJson()},
+      // A replay can't ask the user about a duplicate-name 409, so the
+      // queued copy always skips the check; the live call below doesn't.
+      payload: {
+        'id': id,
+        'kind': 'put',
+        'request': request.copyWith(skipDuplicateCheck: true).toJson(),
+      },
       baselineUpdatedAt: baseline.updatedAt,
       baselineDeleted: baseline.deleted,
     );
-    _fireLocalMutation(groupId, OutboxOperation.update, id);
-
-    final result = await outbox.dispatch(
+    return _dispatchUpdate(
       record,
+      groupId,
+      id,
       () => _inner.updateItem(id, request, cancelToken: cancelToken),
     );
-    return result;
   }
 
   @override
@@ -669,13 +662,33 @@ class CachedItemsRepository implements ItemsRepository {
       baselineUpdatedAt: baseline.updatedAt,
       baselineDeleted: baseline.deleted,
     );
-    _fireLocalMutation(groupId, OutboxOperation.update, id);
-
-    final result = await outbox.dispatch(
+    return _dispatchUpdate(
       record,
+      groupId,
+      id,
       () => _inner.patchItem(id, request, cancelToken: cancelToken),
     );
-    return result;
+  }
+
+  /// Dispatches a queued update. Listeners are told only once the server
+  /// has the change (or it is queued offline) — firing before the request
+  /// made them re-fetch the old row. The server response is written through
+  /// so the detail cache never serves the pre-edit item.
+  Future<ItemDetail> _dispatchUpdate(
+    OutboxRecord record,
+    int? groupId,
+    String id,
+    Future<ItemDetail> Function() call,
+  ) async {
+    try {
+      final result = await _outbox!.dispatch(record, call);
+      if (groupId != null) {
+        await _safeWrite(groupId, result.id, _encodeItemDetail(result));
+      }
+      return result;
+    } finally {
+      _fireLocalMutation(groupId, OutboxOperation.update, id);
+    }
   }
 
   @override
@@ -815,8 +828,10 @@ class CachedItemsRepository implements ItemsRepository {
       _inner.fetchCustomFieldNames(cancelToken: cancelToken);
 
   @override
-  Future<List<String>> fetchCustomFieldValues({CancelToken? cancelToken}) =>
-      _inner.fetchCustomFieldValues(cancelToken: cancelToken);
+  Future<List<String>> fetchCustomFieldValues(
+    String field, {
+    CancelToken? cancelToken,
+  }) => _inner.fetchCustomFieldValues(field, cancelToken: cancelToken);
 
   @override
   Future<LendingRecord> createLendingRecord(
@@ -898,6 +913,10 @@ class CachedItemsRepository implements ItemsRepository {
   @override
   Future<void> restoreTrashItem(String id, {CancelToken? cancelToken}) =>
       _inner.restoreTrashItem(id, cancelToken: cancelToken);
+
+  @override
+  Future<int> purgeTrash({CancelToken? cancelToken}) =>
+      _inner.purgeTrash(cancelToken: cancelToken);
 
   Future<ItemsPage?> _searchItems(int groupId, ItemsQuery query) async {
     final rows =

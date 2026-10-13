@@ -22,6 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../../expenses/data/expenses_repository.dart';
 import '../../expenses/models/expenses_models.dart';
+import '../models/expenses_money.dart';
 
 // Wire values used by the backend's `templateType` field. Kept as named
 // constants so the import parser and the form serializer stay in lock-step.
@@ -46,6 +47,39 @@ String _scheduleTypeWire(ScheduleType s) {
       return 'every-n-days';
   }
 }
+
+// ─── Money units ──────────────────────────────────────────────────────────────
+//
+// The backend stores template `amount` / `relatedAccountAmount` as int64
+// minor units (cents) serialised as strings (`json:"amount,string"`), exactly
+// like transactions. The form edits major units ("12.50"); convert at the
+// wire boundary. Sending "12.50" verbatim is rejected by the backend and
+// sending "12" stores 0.12.
+
+/// "12.5" → "1250". Blank / unparseable input → "0".
+String templateAmountToMinor(String major) {
+  final parsed = parseExpensesAmount(major);
+  return parsed == null ? '0' : expensesMajorToMinor(parsed);
+}
+
+/// "1250" → "12.5"; "1200" → "12"; "0" / blank → "".
+String templateAmountFromMinor(String minor) {
+  final cents = int.tryParse(minor.trim());
+  if (cents == null || cents == 0) return '';
+  final major = cents / 100;
+  return major == major.truncateToDouble()
+      ? major.toInt().toString()
+      : major.toStringAsFixed(2);
+}
+
+/// Display value (major units) of a template's wire amount.
+double templateAmountMajor(String minor) => (int.tryParse(minor) ?? 0) / 100;
+
+int? _intOrNull(Object? v) =>
+    v is num ? v.toInt() : (v is String ? int.tryParse(v.trim()) : null);
+
+String? _stringOrNull(Object? v) =>
+    v == null ? null : (v is String ? v : v.toString());
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -226,19 +260,20 @@ class TemplateForm {
 
   /// Build the [TemplateCreate] body. When [isScheduled] is false the schedule
   /// fields are flattened to safe zero values so the backend stores the row as
-  /// a one-off template.
+  /// a one-off template. [amount] / [relatedAccountAmount] are major units in
+  /// the form and minor units (cents) on the wire.
   TemplateCreate toCreateBody({required bool isScheduled}) {
     final type = isScheduled ? _templateTypeScheduled : _templateTypeNormal;
     return TemplateCreate(
-      name: name,
+      name: name.trim(),
       templateType: type,
       transactionType: transactionType,
       accountId: accountId,
       categoryId: categoryId,
-      amount: amount,
+      amount: templateAmountToMinor(amount),
       relatedAccountId: relatedAccountId,
-      relatedAccountAmount: relatedAccountAmount,
-      comment: comment,
+      relatedAccountAmount: templateAmountToMinor(relatedAccountAmount),
+      comment: comment.trim(),
       scheduleType: isScheduled ? scheduleType : ScheduleType.daily,
       scheduleInterval: isScheduled ? scheduleInterval : 0,
       scheduleNextTime: isScheduled ? scheduleNextTime : '0',
@@ -258,14 +293,14 @@ class TemplateForm {
   /// Build the [TemplateUpdate] body. Same flattening rules as [toCreateBody].
   TemplateUpdate toUpdateBody({required bool isScheduled}) {
     return TemplateUpdate(
-      name: name,
+      name: name.trim(),
       transactionType: transactionType,
       accountId: accountId,
       categoryId: categoryId,
-      amount: amount,
+      amount: templateAmountToMinor(amount),
       relatedAccountId: relatedAccountId,
-      relatedAccountAmount: relatedAccountAmount,
-      comment: comment,
+      relatedAccountAmount: templateAmountToMinor(relatedAccountAmount),
+      comment: comment.trim(),
       scheduleType: isScheduled ? scheduleType : ScheduleType.daily,
       scheduleInterval: isScheduled ? scheduleInterval : 0,
       scheduleNextTime: isScheduled ? scheduleNextTime : '0',
@@ -287,7 +322,8 @@ class TemplateForm {
 /// Recognised codes:
 ///   `name`, `amountMissing`, `amountNumeric`, `amountNegative`,
 ///   `transferDest`, `transferSameAccount`,
-///   `scheduleInterval`, `scheduleNext`.
+///   `scheduleInterval`, `scheduleNext`, `scheduleAccount`,
+///   `scheduleDayOfMonth`, `scheduleEndBeforeStart`, `scheduleOccurrences`.
 Set<String>? validateTemplateForm(
   TemplateForm form, {
   bool isScheduled = true,
@@ -302,7 +338,7 @@ Set<String>? validateTemplateForm(
   if (amount.isEmpty) {
     errors.add('amountMissing');
   } else {
-    final parsed = num.tryParse(amount);
+    final parsed = parseExpensesAmount(amount);
     if (parsed == null) {
       errors.add('amountNumeric');
     } else if (parsed < 0) {
@@ -320,11 +356,30 @@ Set<String>? validateTemplateForm(
   }
 
   if (isScheduled) {
+    // interval 0 makes the backend's no-backfill advance loop spin forever.
     if (form.scheduleInterval <= 0) {
       errors.add('scheduleInterval');
     }
     if (form.scheduleNextTime.trim().isEmpty || form.scheduleNextTime == '0') {
       errors.add('scheduleNext');
+    }
+    // The scheduler cannot post a template without an account
+    // (`PostTemplate`: "has no account_id").
+    if (form.accountId == null || form.accountId!.isEmpty) {
+      errors.add('scheduleAccount');
+    }
+    final dom = form.scheduleDayOfMonth;
+    if (dom != null && (dom < 1 || dom > 31)) {
+      errors.add('scheduleDayOfMonth');
+    }
+    if (form.scheduleStartDate > 0 &&
+        form.scheduleEndDate > 0 &&
+        form.scheduleEndDate < form.scheduleStartDate) {
+      errors.add('scheduleEndBeforeStart');
+    }
+    final occ = form.scheduleOccurrenceCount;
+    if (occ != null && occ < 1) {
+      errors.add('scheduleOccurrences');
     }
   }
 
@@ -614,8 +669,14 @@ class TemplatesPageState {
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
+// autoDispose: templates, accounts and categories are group-scoped and must not
+// leak across a collection switch. The templates screen (and the routed form
+// screen) keep it alive while open and call `load()`.
 final templatesPageControllerProvider =
-    StateNotifierProvider<TemplatesPageController, TemplatesPageState>((ref) {
+    StateNotifierProvider.autoDispose<
+      TemplatesPageController,
+      TemplatesPageState
+    >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return TemplatesPageController(
@@ -672,6 +733,7 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
   // ─── Loading ──────────────────────────────────────────────────────────────
 
   Future<void> load() async {
+    if (state.loading) return;
     state = state.copyWith(loading: true, clearError: true);
     try {
       final results = await Future.wait([
@@ -721,9 +783,16 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
         form.toCreateBody(isScheduled: isScheduled),
         cancelToken: _cancelToken,
       );
-      await _reloadTemplates();
+      // The mutation succeeded; a failed refresh must not report failure
+      // (the user would retry and create a duplicate).
+      await _reloadTemplatesSafely();
       if (!mounted) return false;
-      state = state.copyWith(mutationInFlight: false, clearActiveForm: true);
+      // Show the tab the new template landed in.
+      state = state.copyWith(
+        mutationInFlight: false,
+        clearActiveForm: true,
+        tab: isScheduled ? TemplatesPageTab.scheduled : TemplatesPageTab.normal,
+      );
       return true;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
@@ -755,7 +824,9 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
         form.toUpdateBody(isScheduled: isScheduled),
         cancelToken: _cancelToken,
       );
-      await _reloadTemplates();
+      // The mutation succeeded; a failed refresh must not report failure
+      // (the user would retry and create a duplicate).
+      await _reloadTemplatesSafely();
       if (!mounted) return false;
       state = state.copyWith(mutationInFlight: false, clearActiveForm: true);
       return true;
@@ -773,29 +844,76 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
     }
   }
 
-  Future<void> delete(String id) async {
+  /// Returns `true` when the template was deleted.
+  Future<bool> delete(String id) async {
     state = state.copyWith(mutationInFlight: true, clearMutationError: true);
     try {
       await _repository.deleteTemplate(id, cancelToken: _cancelToken);
-      await _reloadTemplates();
-      if (!mounted) return;
-      state = state.copyWith(mutationInFlight: false);
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (e.type == DioExceptionType.cancel) return false;
+      if (!mounted) return false;
       printError(e, null, '[TemplatesPageController] delete failed');
       state = state.copyWith(mutationInFlight: false, mutationError: e);
+      return false;
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted) return false;
       printError(e, null, '[TemplatesPageController] delete failed');
       state = state.copyWith(mutationInFlight: false, mutationError: e);
+      return false;
+    }
+    // Deleted server-side: drop it locally right away, then best-effort
+    // refresh (a refresh failure must not report the delete as failed).
+    if (!mounted) return true;
+    state = state.copyWith(
+      mutationInFlight: false,
+      templates: state.templates
+          .where((t) => t.id != id)
+          .toList(growable: false),
+    );
+    await _reloadTemplatesSafely();
+    return true;
+  }
+
+  /// Pause / resume a template (`isActive`). Partial update: every other
+  /// field is null and therefore left untouched by the backend.
+  Future<bool> setActive(String id, bool isActive) async {
+    state = state.copyWith(mutationInFlight: true, clearMutationError: true);
+    try {
+      final updated = await _repository.updateTemplate(
+        id,
+        TemplateUpdate(isActive: isActive),
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return false;
+      state = state.copyWith(
+        mutationInFlight: false,
+        templates: state.templates
+            .map((t) => t.id == id ? updated.copyWith(tagIds: t.tagIds) : t)
+            .toList(growable: false),
+      );
+      return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      if (!mounted) return false;
+      printError(e, null, '[TemplatesPageController] setActive failed');
+      state = state.copyWith(mutationInFlight: false, mutationError: e);
+      return false;
+    } catch (e) {
+      if (!mounted) return false;
+      printError(e, null, '[TemplatesPageController] setActive failed');
+      state = state.copyWith(mutationInFlight: false, mutationError: e);
+      return false;
     }
   }
 
   /// Client-side duplicate: fetch the original, post a new template with a
-  /// `(copy)` suffix and identical fields. Returns the new [TemplateOut] on
-  /// success, `null` on failure (mutationError is set).
-  Future<TemplateOut?> duplicate(String id) async {
+  /// copy name (localised by the caller via [nameBuilder]) and identical
+  /// fields. Returns the new [TemplateOut] on success, `null` on failure
+  /// (mutationError is set).
+  Future<TemplateOut?> duplicate(
+    String id, {
+    String Function(String name)? nameBuilder,
+  }) async {
     state = state.copyWith(mutationInFlight: true, clearMutationError: true);
     try {
       final original = await _repository.fetchTemplate(
@@ -804,7 +922,7 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
       );
       if (!mounted) return null;
       final body = TemplateCreate(
-        name: '${original.name} (copy)',
+        name: nameBuilder?.call(original.name) ?? '${original.name} (copy)',
         templateType: original.templateType.isEmpty
             ? _templateTypeScheduled
             : original.templateType,
@@ -841,7 +959,19 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
         body,
         cancelToken: _cancelToken,
       );
-      await _reloadTemplates();
+      // Carry the tags over too — a duplicate without tags is surprising.
+      if (original.tagIds.isNotEmpty) {
+        try {
+          await _repository.setTemplateTags(
+            created.id,
+            AssignTagsRequest(tagIds: original.tagIds),
+            cancelToken: _cancelToken,
+          );
+        } catch (e) {
+          printError(e, null, '[TemplatesPageController] duplicate tags');
+        }
+      }
+      await _reloadTemplatesSafely();
       if (!mounted) return null;
       state = state.copyWith(mutationInFlight: false);
       return created;
@@ -892,6 +1022,14 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
     }
   }
 
+  Future<void> _reloadTemplatesSafely() async {
+    try {
+      await _reloadTemplates();
+    } catch (e) {
+      printError(e, null, '[TemplatesPageController] reload failed');
+    }
+  }
+
   Future<void> _reloadTemplates() async {
     final tpls = await _repository.fetchTemplates(cancelToken: _cancelToken);
     if (!mounted) return;
@@ -908,12 +1046,14 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
     try {
       decoded = jsonDecode(json);
     } catch (e) {
+      // The import dialog reports this; no mutationError so the screen does
+      // not show a second, generic snackbar.
       final result = TemplatesImportResult(
         imported: 0,
         failed: 1,
         error: e.toString(),
       );
-      state = state.copyWith(importResult: result, mutationError: e);
+      state = state.copyWith(importResult: result);
       return result;
     }
     if (decoded is! List) {
@@ -922,10 +1062,7 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
         failed: 1,
         error: 'Expected JSON array',
       );
-      state = state.copyWith(
-        importResult: result,
-        mutationError: 'Expected JSON array',
-      );
+      state = state.copyWith(importResult: result);
       return result;
     }
     var imported = 0;
@@ -943,7 +1080,7 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
         failed++;
       }
     }
-    await _reloadTemplates();
+    await _reloadTemplatesSafely();
     final result = TemplatesImportResult(imported: imported, failed: failed);
     if (!mounted) return result;
     state = state.copyWith(importResult: result);
@@ -971,23 +1108,49 @@ class TemplatesPageController extends StateNotifier<TemplatesPageState> {
       orElse: () => ScheduleType.daily,
     );
     final templateType =
-        (json['templateType'] as String?) ?? _templateTypeScheduled;
+        _stringOrNull(json['templateType']) == _templateTypeNormal
+        ? _templateTypeNormal
+        : _templateTypeScheduled;
+    final isScheduled = templateType == _templateTypeScheduled;
+    final interval = _intOrNull(json['scheduleInterval']) ?? 0;
+    final nextTime = _intOrNull(json['scheduleNextTime']) ?? 0;
+    // A scheduled row with interval 0 would hang the backend scheduler (its
+    // advance loop never moves past "now"), and one without a next run would
+    // post immediately — reject both instead of guessing.
+    if (isScheduled && (interval <= 0 || nextTime <= 0)) {
+      throw const FormatException('scheduled template needs interval + next');
+    }
+    // Amounts in an export are wire values (minor units) — keep them as-is.
     return TemplateCreate(
       name: name,
       templateType: templateType,
       transactionType: type,
-      accountId: json['accountId'] as String?,
-      categoryId: json['categoryId'] as String?,
-      amount: (json['amount'] as String?) ?? '0',
-      relatedAccountId: json['relatedAccountId'] as String?,
-      relatedAccountAmount: (json['relatedAccountAmount'] as String?) ?? '0',
-      comment: (json['comment'] as String?) ?? '',
-      scheduleType: schedule,
-      scheduleInterval: (json['scheduleInterval'] as int?) ?? 0,
-      scheduleNextTime: (json['scheduleNextTime'] as String?) ?? '0',
+      accountId: _stringOrNull(json['accountId']),
+      categoryId: _stringOrNull(json['categoryId']),
+      amount: (_intOrNull(json['amount']) ?? 0).toString(),
+      relatedAccountId: _stringOrNull(json['relatedAccountId']),
+      relatedAccountAmount: (_intOrNull(json['relatedAccountAmount']) ?? 0)
+          .toString(),
+      comment: _stringOrNull(json['comment']) ?? '',
+      scheduleType: isScheduled ? schedule : ScheduleType.daily,
+      scheduleInterval: isScheduled ? interval : 0,
+      scheduleNextTime: isScheduled ? nextTime.toString() : '0',
       autoExecute: (json['autoExecute'] as bool?) ?? false,
       isActive: (json['isActive'] as bool?) ?? true,
+      scheduleDaysOfWeek: _stringOrNull(json['scheduleDaysOfWeek']) ?? '',
+      scheduleDayOfMonth: _positiveOrNull(json['scheduleDayOfMonth']),
+      scheduleMonthAnchor: _positiveOrNull(json['scheduleMonthAnchor']),
+      scheduleDayAnchor: _positiveOrNull(json['scheduleDayAnchor']),
+      scheduleTimezone: _stringOrNull(json['scheduleTimezone']) ?? '',
+      scheduleStartDate: _intOrNull(json['scheduleStartDate']) ?? 0,
+      scheduleEndDate: _intOrNull(json['scheduleEndDate']) ?? 0,
+      scheduleOccurrenceCount: _positiveOrNull(json['scheduleOccurrenceCount']),
     );
+  }
+
+  static int? _positiveOrNull(Object? v) {
+    final n = _intOrNull(v);
+    return (n == null || n <= 0) ? null : n;
   }
 
   // ─── Import-rule mutations ────────────────────────────────────────────────

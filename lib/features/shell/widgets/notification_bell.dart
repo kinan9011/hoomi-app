@@ -17,14 +17,19 @@ class NotificationBell extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final unreadCount = ref.watch(notificationsControllerProvider).unreadCount;
 
+    final countLabel = unreadCount > 99 ? '99+' : '$unreadCount';
+
     return Badge(
       isLabelVisible: unreadCount > 0,
-      label: Text(unreadCount > 99 ? '99+' : '$unreadCount'),
+      label: Text(countLabel),
       child: IconButton(
         icon: Icon(
           unreadCount > 0 ? Icons.notifications : Icons.notifications_outlined,
         ),
-        tooltip: l10n.notifBell,
+        // Screen readers skip the badge; put the count in the label.
+        tooltip: unreadCount > 0
+            ? '${l10n.notifBell} ($countLabel)'
+            : l10n.notifBell,
         onPressed: () => context.push(Routes.notifications_),
       ),
     );

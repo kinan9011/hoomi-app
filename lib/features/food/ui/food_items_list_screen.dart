@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
@@ -24,16 +25,20 @@ import 'widgets/food_columns_sheet.dart';
 import 'widgets/food_filter_sheet.dart';
 import 'widgets/food_item_card.dart';
 import 'widgets/food_item_grid_card.dart';
+import 'widgets/food_item_visuals.dart';
 import 'widgets/food_list_enums.dart';
 import 'widgets/food_quick_filter_chips.dart';
 import 'widgets/food_sort_sheet.dart';
 import 'widgets/food_table_view.dart';
 
+/// Pantry food list. Shell-hosted (manifest `pantryFood`: the shell draws the
+/// back AppBar), so this screen never builds its own AppBar.
+///
+/// Optional query parameters (from the by-location screen):
+/// `locationId` + `locationName` filter by a location, `noLocation=true`
+/// shows only items without a location (server filter `locationId=none`).
 class FoodItemsListScreen extends ConsumerStatefulWidget {
-  const FoodItemsListScreen({super.key, this.showAppBar = false});
-
-  /// Keeps the screen embeddable in shells that already provide navigation.
-  final bool showAppBar;
+  const FoodItemsListScreen({super.key});
 
   @override
   ConsumerState<FoodItemsListScreen> createState() =>
@@ -45,15 +50,21 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   static const double _headerActionBreakpoint = 700;
   static const double _maxContentWidth = 1320;
 
+  /// "Expiring soon" window — the same 7 days the expiry stats count.
+  static const int _expiringWindowDays = 7;
+
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
 
   final Set<String> _pendingItemActions = <String>{};
 
   FoodViewMode _viewMode = FoodViewMode.list;
-  FoodSortKey _sortKey = FoodSortKey.name;
-  bool _sortAscending = true;
-  bool _isApplyingQuickFilter = false;
+  bool _isApplyingFilter = false;
+  bool _routeArgsHandled = false;
+
+  /// Display name for the location filter when it came in via the route.
+  String? _routeLocationName;
+
   Set<FoodTableColumn> _visibleColumns = <FoodTableColumn>{
     FoodTableColumn.name,
     FoodTableColumn.category,
@@ -61,12 +72,48 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     FoodTableColumn.expiry,
   };
 
+  FoodController get _controller => ref.read(foodControllerProvider.notifier);
+
   @override
   void initState() {
     super.initState();
-    _searchController = TextEditingController();
+    // The search term lives in the (app-lifetime) controller query; restore
+    // it so a returning user sees why the list is narrowed.
+    _searchController = TextEditingController(
+      text: ref.read(foodControllerProvider).query.q ?? '',
+    );
     _searchFocusNode = FocusNode()..addListener(_handleSearchFocusChanged);
     unawaited(_loadUiPreferences());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_routeArgsHandled) return;
+    _routeArgsHandled = true;
+    Map<String, String> params;
+    try {
+      params = GoRouterState.of(context).uri.queryParameters;
+    } catch (_) {
+      return; // Not hosted by GoRouter (e.g. embedded in a test harness).
+    }
+    final locationId = params['locationId'];
+    final noLocation = params['noLocation'] == 'true';
+    if (locationId == null && !noLocation) return;
+
+    _routeLocationName = noLocation ? null : params['locationName'];
+    // Opened for one location: show exactly that bucket, nothing else.
+    _searchController.clear();
+    final next = FoodItemQuery(
+      locationId: noLocation ? kFoodNoLocationId : locationId,
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if ((ref.read(foodControllerProvider).query.q ?? '').isNotEmpty) {
+        _controller.setSearch('');
+      }
+      unawaited(_applyQuery(next));
+    });
   }
 
   @override
@@ -79,9 +126,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   }
 
   void _handleSearchFocusChanged() {
-    if (mounted) {
-      setState(() {});
-    }
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadUiPreferences() async {
@@ -91,11 +136,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       final storedColumns = await preferences.getString(
         Env.keyFoodVisibleColumns,
       );
-
-      if (!mounted) {
-        return;
-      }
-
+      if (!mounted) return;
       setState(() {
         if (storedMode != null) {
           _viewMode = FoodViewMode.values.firstWhere(
@@ -113,36 +154,16 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   }
 
   Set<FoodTableColumn> _decodeColumns(String raw) {
-    final columns = <FoodTableColumn>{FoodTableColumn.name};
-    for (final name in raw.split(',')) {
-      for (final column in FoodTableColumn.values) {
-        if (column.name == name) {
-          columns.add(column);
-          break;
-        }
-      }
-    }
-    return columns;
+    final names = raw.split(',').toSet();
+    return <FoodTableColumn>{
+      FoodTableColumn.name,
+      ...FoodTableColumn.values.where((column) => names.contains(column.name)),
+    };
   }
 
-  void _persistViewMode(FoodViewMode mode) {
+  void _persist(String key, String value) {
     try {
-      ref
-          .read(serverPreferencesStoreProvider)
-          .setString(Env.keyFoodViewMode, mode.name);
-    } catch (_) {
-      // Preference writes are best-effort only.
-    }
-  }
-
-  void _persistVisibleColumns(Set<FoodTableColumn> columns) {
-    try {
-      ref
-          .read(serverPreferencesStoreProvider)
-          .setString(
-            Env.keyFoodVisibleColumns,
-            columns.map((column) => column.name).join(','),
-          );
+      unawaited(ref.read(serverPreferencesStoreProvider).setString(key, value));
     } catch (_) {
       // Preference writes are best-effort only.
     }
@@ -152,16 +173,8 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(foodControllerProvider);
-    final viewport = MediaQuery.sizeOf(context);
-    final isDesktop = viewport.width >= _desktopBreakpoint;
-    final showHeaderAction = viewport.width >= _headerActionBreakpoint;
-    final showInlineHeaderAction = !widget.showAppBar && showHeaderAction;
-    final activeFilterCount = _activeFilterCount(state);
-    final visibleItems = _sortedItems(_locallyFilteredItems(state.items));
-    final sidePadding = HoomiOneUi.horizontalInset(
-      context,
-      maxWidth: _maxContentWidth,
-    );
+    final activeFilterCount = _activeFilterCount(state.query);
+    final visibleItems = _locallyFilteredItems(state.items);
 
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
@@ -172,150 +185,142 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         const SingleActivator(LogicalKeyboardKey.escape): _clearOrDismissSearch,
       },
       child: FocusTraversalGroup(
-        child: Scaffold(
-          appBar: widget.showAppBar ? _buildAppBar(l10n) : null,
-          floatingActionButton: showInlineHeaderAction
-              ? null
-              : showHeaderAction
-              ? FloatingActionButton.extended(
-                  tooltip: l10n.addFoodItemTooltip,
-                  onPressed: _openCreateItem,
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.foodAddItem),
-                )
-              : FloatingActionButton(
-                  tooltip: l10n.addFoodItemTooltip,
-                  onPressed: _openCreateItem,
-                  child: const Icon(Icons.add),
-                ),
-          body: SafeArea(
-            top: !widget.showAppBar,
-            child: RefreshIndicator.adaptive(
-              onRefresh: _refresh,
-              child: CustomScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: <Widget>[
-                  if (!widget.showAppBar)
-                    SliverToBoxAdapter(
-                      child: HoomiOneUiSliverContent(
-                        maxWidth: _maxContentWidth,
-                        padding: const EdgeInsets.fromLTRB(
-                          HoomiSpacing.md,
-                          HoomiSpacing.lg,
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                        ),
-                        child: _FoodPageHeader(
-                          l10n: l10n,
-                          showAction: showHeaderAction,
-                          onAddPressed: _openCreateItem,
-                        ),
-                      ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final showHeaderAction = width >= _headerActionBreakpoint;
+            final sidePadding = HoomiOneUi.horizontalInset(
+              context,
+              maxWidth: _maxContentWidth,
+            );
+
+            return Scaffold(
+              floatingActionButton: showHeaderAction
+                  ? null
+                  : FloatingActionButton(
+                      tooltip: l10n.addFoodItemTooltip,
+                      onPressed: _openCreateItem,
+                      child: const Icon(Icons.add),
                     ),
-                  SliverToBoxAdapter(
-                    child: HoomiOneUiSliverContent(
-                      maxWidth: _maxContentWidth,
-                      padding: EdgeInsets.fromLTRB(
-                        HoomiSpacing.md,
-                        widget.showAppBar ? HoomiSpacing.md : 0,
-                        HoomiSpacing.md,
-                        HoomiSpacing.md,
+              body: SafeArea(
+                top: false,
+                child: RefreshIndicator.adaptive(
+                  onRefresh: _refresh,
+                  child: CustomScrollView(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: <Widget>[
+                      SliverToBoxAdapter(
+                        child: HoomiOneUiSliverContent(
+                          maxWidth: _maxContentWidth,
+                          padding: const EdgeInsets.fromLTRB(
+                            HoomiSpacing.md,
+                            HoomiSpacing.lg,
+                            HoomiSpacing.md,
+                            HoomiSpacing.md,
+                          ),
+                          child: _FoodPageHeader(
+                            l10n: l10n,
+                            showAction: showHeaderAction,
+                            onAddPressed: _openCreateItem,
+                          ),
+                        ),
                       ),
-                      child: _FoodItemsToolbar(
+                      SliverToBoxAdapter(
+                        child: HoomiOneUiSliverContent(
+                          maxWidth: _maxContentWidth,
+                          padding: const EdgeInsets.fromLTRB(
+                            HoomiSpacing.md,
+                            0,
+                            HoomiSpacing.md,
+                            HoomiSpacing.md,
+                          ),
+                          child: _FoodItemsToolbar(
+                            l10n: l10n,
+                            searchController: _searchController,
+                            searchFocusNode: _searchFocusNode,
+                            activeFilterCount: activeFilterCount,
+                            shownCount: visibleItems.length,
+                            totalCount: math.max(
+                              state.total,
+                              state.items.length,
+                            ),
+                            viewMode: _viewMode,
+                            quickFilter: _quickFilterFor(state.query),
+                            sortKey: FoodSortKeyX.fromQuery(state.query),
+                            sortAscending: state.query.order != 'desc',
+                            showViewLabels: width >= _desktopBreakpoint,
+                            isApplyingFilter: _isApplyingFilter,
+                            activeFilterChips: _activeFilterChips(l10n, state),
+                            onSearchChanged: _onSearchChanged,
+                            onClearSearch: _clearOrDismissSearch,
+                            onFilterPressed: _showFilterSheet,
+                            onSortPressed: _showSortSheet,
+                            onManageCategoriesPressed: () =>
+                                context.push(Routes.pantryFoodCategories_),
+                            onQuickFilterChanged: _applyQuickFilter,
+                            onViewModeChanged: _changeViewMode,
+                            onColumnsPressed: _showColumnsSheet,
+                          ),
+                        ),
+                      ),
+                      if (state.status == FoodStatus.failure &&
+                          state.items.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: HoomiOneUiSliverContent(
+                            maxWidth: _maxContentWidth,
+                            padding: const EdgeInsets.fromLTRB(
+                              HoomiSpacing.md,
+                              0,
+                              HoomiSpacing.md,
+                              HoomiSpacing.md,
+                            ),
+                            child: HoomiInlineErrorBanner(
+                              message: l10n.foodItemsError,
+                              retryLabel: l10n.retry,
+                              onRetry: _refresh,
+                            ),
+                          ),
+                        ),
+                      ..._buildContentSlivers(
                         l10n: l10n,
-                        searchController: _searchController,
-                        searchFocusNode: _searchFocusNode,
+                        state: state,
+                        visibleItems: visibleItems,
                         activeFilterCount: activeFilterCount,
-                        visibleItemCount: visibleItems.length,
-                        viewMode: _viewMode,
-                        quickFilter: _quickFilterFor(state),
-                        sortKey: _sortKey,
-                        sortAscending: _sortAscending,
-                        showViewLabels: isDesktop,
-                        isApplyingQuickFilter: _isApplyingQuickFilter,
-                        onSearchChanged: (_) => setState(() {}),
-                        onClearSearch: _clearOrDismissSearch,
-                        onFilterPressed: _showFilterSheet,
-                        onSortPressed: _showSortSheet,
-                        onManageCategoriesPressed: () =>
-                            context.push(Routes.pantryFoodCategories_),
-                        onQuickFilterChanged: _applyQuickFilter,
-                        onViewModeChanged: _changeViewMode,
-                        onColumnsPressed: _showColumnsSheet,
+                        sidePadding: sidePadding,
+                        width: width,
+                        height: constraints.maxHeight,
                       ),
-                    ),
+                      if (state.items.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: HoomiOneUiSliverContent(
+                            maxWidth: _maxContentWidth,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: HoomiSpacing.md,
+                            ),
+                            child: ItemsPaginationFooter(
+                              hasMore: state.hasMore,
+                              isLoadingMore: state.isLoadingMore,
+                              appendError: state.appendError,
+                              onLoadMore: _controller.loadMore,
+                              onRetryLoadMore: _controller.loadMore,
+                            ),
+                          ),
+                        ),
+                      // Room for the FAB over the last row.
+                      const SliverToBoxAdapter(
+                        child: SizedBox(height: HoomiSpacing.md * 6),
+                      ),
+                    ],
                   ),
-                  if (state.status == FoodStatus.loading &&
-                      state.items.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: Semantics(
-                        label: l10n.foodItemsLoading,
-                        child: const LinearProgressIndicator(minHeight: 2),
-                      ),
-                    ),
-                  if (state.status == FoodStatus.failure &&
-                      state.items.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: HoomiOneUiSliverContent(
-                        maxWidth: _maxContentWidth,
-                        padding: const EdgeInsets.fromLTRB(
-                          HoomiSpacing.md,
-                          0,
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                        ),
-                        child: HoomiInlineErrorBanner(
-                          message: l10n.foodItemsError,
-                          retryLabel: l10n.retry,
-                          onRetry: _refresh,
-                        ),
-                      ),
-                    ),
-                  ..._buildContentSlivers(
-                    l10n: l10n,
-                    state: state,
-                    visibleItems: visibleItems,
-                    activeFilterCount: activeFilterCount,
-                    sidePadding: sidePadding,
-                    viewportHeight: viewport.height,
-                    viewportWidth: viewport.width,
-                  ),
-                  if (state.items.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: HoomiOneUiSliverContent(
-                        maxWidth: _maxContentWidth,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.md,
-                        ),
-                        child: ItemsPaginationFooter(
-                          hasMore: state.hasMore,
-                          isLoadingMore: state.isLoadingMore,
-                          appendError: state.appendError,
-                          onLoadMore: ref
-                              .read(foodControllerProvider.notifier)
-                              .loadMore,
-                          onRetryLoadMore: ref
-                              .read(foodControllerProvider.notifier)
-                              .loadMore,
-                        ),
-                      ),
-                    ),
-                  const SliverToBoxAdapter(
-                    child: SizedBox(height: HoomiSpacing.md * 6),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
-  }
-
-  PreferredSizeWidget _buildAppBar(AppLocalizations l10n) {
-    return AppBar(title: Text(l10n.foodItemsTitle));
   }
 
   List<Widget> _buildContentSlivers({
@@ -324,8 +329,8 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     required List<FoodItemOut> visibleItems,
     required int activeFilterCount,
     required double sidePadding,
-    required double viewportHeight,
-    required double viewportWidth,
+    required double width,
+    required double height,
   }) {
     if (state.status == FoodStatus.loading && state.items.isEmpty) {
       return <Widget>[
@@ -352,11 +357,9 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       ];
     }
 
-    final hasSearch = _searchController.text.trim().isNotEmpty;
-    final hasActiveFilters = activeFilterCount > 0;
-    final isFiltered = hasSearch || hasActiveFilters;
-
     if (visibleItems.isEmpty) {
+      final isFiltered =
+          _searchController.text.trim().isNotEmpty || activeFilterCount > 0;
       final emptyState = EmptyStateView(
         icon: isFiltered
             ? Icons.search_off_outlined
@@ -366,47 +369,38 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
             ? l10n.foodItemsFilteredEmptyBody
             : l10n.foodItemsEmptyBody,
         action: FilledButton.icon(
-          onPressed: isFiltered
-              ? () => _clearSearchAndFilters(hasActiveFilters)
-              : _openCreateItem,
+          onPressed: isFiltered ? _clearSearchAndFilters : _openCreateItem,
           icon: Icon(isFiltered ? Icons.filter_alt_off_outlined : Icons.add),
-          label: Text(isFiltered ? l10n.foodClearFilters : l10n.foodAddItem),
+          label: Text(
+            isFiltered ? l10n.foodClearFilters : l10n.foodAddItem,
+            maxLines: 2,
+            textAlign: TextAlign.center,
+          ),
         ),
       );
 
-      if (state.items.isEmpty) {
-        return <Widget>[
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: sidePadding),
-              child: emptyState,
-            ),
-          ),
-        ];
-      }
-
       return <Widget>[
         SliverToBoxAdapter(
-          child: SizedBox(
-            height: math.max(360, viewportHeight * 0.5),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: math.max(320, height * 0.5)),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: sidePadding),
-              child: emptyState,
+              child: Center(child: emptyState),
             ),
           ),
         ),
       ];
     }
 
+    final padding = EdgeInsets.symmetric(horizontal: sidePadding);
     switch (_viewMode) {
       case FoodViewMode.grid:
         return <Widget>[
           SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: sidePadding),
+            padding: padding,
             sliver: SliverGrid(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: _gridColumnCount(viewportWidth),
+                crossAxisCount: _gridColumnCount(width - sidePadding * 2),
                 mainAxisExtent: _gridCardExtent(),
                 crossAxisSpacing: HoomiSpacing.sm,
                 mainAxisSpacing: HoomiSpacing.sm,
@@ -429,7 +423,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         return <Widget>[
           SliverToBoxAdapter(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: sidePadding),
+              padding: padding,
               child: FoodTableView(
                 items: visibleItems,
                 visibleColumns: _visibleColumns,
@@ -444,7 +438,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       case FoodViewMode.list:
         return <Widget>[
           SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: sidePadding),
+            padding: padding,
             sliver: SliverList.separated(
               itemCount: visibleItems.length,
               separatorBuilder: (context, index) =>
@@ -471,127 +465,186 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     return 278 + math.max(0, scaledBodyHeight - 16) * 5;
   }
 
+  /// Columns from the space actually available (not the window), so the grid
+  /// stays readable next to a navigation rail.
   int _gridColumnCount(double width) {
-    if (width < 600) {
-      return 1;
-    }
-    if (width < 900) {
-      return 2;
-    }
-    if (width < 1200) {
-      return 3;
-    }
-    return 4;
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    return (width / (260 * math.max(1, textScale * 0.8))).floor().clamp(1, 4);
   }
 
-  int _activeFilterCount(FoodState state) {
+  int _activeFilterCount(FoodItemQuery query) {
     return <bool>[
-      state.query.categoryId != null,
-      state.query.locationId != null,
-      state.query.expired == true,
-      state.query.expiringSoon == true,
-      state.query.lowStock == true,
+      query.categoryId != null,
+      query.locationId != null,
+      query.expired == true,
+      query.expiringSoon == true || query.expiresWithinDays != null,
+      query.lowStock == true,
     ].where((active) => active).length;
   }
 
-  FoodQuickFilter _quickFilterFor(FoodState state) {
-    if (state.query.expired == true) {
-      return FoodQuickFilter.expired;
-    }
-    if (state.query.expiringSoon == true) {
+  FoodQuickFilter _quickFilterFor(FoodItemQuery query) {
+    if (query.expired == true) return FoodQuickFilter.expired;
+    if (query.expiresWithinDays != null || query.expiringSoon == true) {
       return FoodQuickFilter.expiring;
     }
-    if (state.query.lowStock == true) {
-      return FoodQuickFilter.lowStock;
-    }
+    if (query.lowStock == true) return FoodQuickFilter.lowStock;
     return FoodQuickFilter.all;
   }
 
-  Future<void> _applyQuickFilter(FoodQuickFilter filter) async {
-    if (_isApplyingQuickFilter) {
-      return;
+  /// Removable chips for the filters the quick chips don't already show.
+  List<Widget> _activeFilterChips(AppLocalizations l10n, FoodState state) {
+    final query = state.query;
+    String? nameFrom(String? Function(FoodItemOut item) pick) {
+      for (final item in state.items) {
+        final name = pick(item);
+        if (name != null) return name;
+      }
+      return null;
     }
 
+    Widget chip({
+      required IconData icon,
+      required String label,
+      required VoidCallback onDeleted,
+    }) {
+      return InputChip(
+        avatar: Icon(icon, size: 18),
+        label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        deleteButtonTooltipMessage: l10n.foodRemoveFilterTooltip,
+        onDeleted: _isApplyingFilter ? null : onDeleted,
+      );
+    }
+
+    final locationId = query.locationId;
+    final categoryId = query.categoryId;
+    return <Widget>[
+      if (locationId == kFoodNoLocationId)
+        chip(
+          icon: Icons.location_off_outlined,
+          label: l10n.foodByLocationNoLocation,
+          onDeleted: () =>
+              unawaited(_applyQuery(query.copyWith(locationId: null))),
+        )
+      else if (locationId != null)
+        chip(
+          icon: Icons.place_outlined,
+          label:
+              _routeLocationName ??
+              nameFrom(
+                (item) => item.location?.id == locationId
+                    ? item.location?.name
+                    : null,
+              ) ??
+              l10n.foodFilterLocation,
+          onDeleted: () {
+            _routeLocationName = null;
+            unawaited(_applyQuery(query.copyWith(locationId: null)));
+          },
+        ),
+      if (categoryId != null)
+        chip(
+          icon: Icons.category_outlined,
+          label:
+              nameFrom(
+                (item) => item.category?.id == categoryId
+                    ? item.category?.name
+                    : null,
+              ) ??
+              l10n.foodFilterCategory,
+          onDeleted: () =>
+              unawaited(_applyQuery(query.copyWith(categoryId: null))),
+        ),
+    ];
+  }
+
+  /// Applies every server-side filter of [query] (search term untouched).
+  Future<void> _applyQuery(FoodItemQuery query) async {
     final l10n = AppLocalizations.of(context)!;
-    final query = ref.read(foodControllerProvider).query;
-    setState(() => _isApplyingQuickFilter = true);
-
+    setState(() => _isApplyingFilter = true);
     try {
-      await ref
-          .read(foodControllerProvider.notifier)
-          .applyFilters(
-            categoryId: query.categoryId,
-            locationId: query.locationId,
-            expired: filter == FoodQuickFilter.expired ? true : null,
-            expiringSoon: filter == FoodQuickFilter.expiring ? true : null,
-            lowStock: filter == FoodQuickFilter.lowStock ? true : null,
-          );
+      await _sendFilters(query);
     } catch (_) {
-      if (mounted) {
-        _showSnackBar(l10n.foodFilterApplyError, isError: true);
-      }
+      if (mounted) _showSnackBar(l10n.foodFilterApplyError, isError: true);
     } finally {
-      if (mounted) {
-        setState(() => _isApplyingQuickFilter = false);
-      }
+      if (mounted) setState(() => _isApplyingFilter = false);
     }
   }
 
-  void _focusSearch() {
-    _searchFocusNode.requestFocus();
+  /// One logical filter change. `applyFilters` updates the query
+  /// synchronously before fetching, so a follow-up `setExpiresWithinDays`
+  /// builds on it and supersedes that request (the controller drops stale
+  /// responses) — one effective round-trip.
+  Future<void> _sendFilters(FoodItemQuery query) {
+    final filters = _controller.applyFilters(
+      categoryId: query.categoryId,
+      locationId: query.locationId,
+      expired: query.expired,
+      expiringSoon: null, // superseded by expiresWithinDays (stats window)
+      lowStock: query.lowStock,
+    );
+    if (ref.read(foodControllerProvider).query.expiresWithinDays ==
+        query.expiresWithinDays) {
+      return filters;
+    }
+    unawaited(filters);
+    return _controller.setExpiresWithinDays(query.expiresWithinDays);
   }
+
+  Future<void> _applyQuickFilter(FoodQuickFilter filter) async {
+    if (_isApplyingFilter) return;
+    final query = ref.read(foodControllerProvider).query;
+    await _applyQuery(
+      query.copyWith(
+        expired: filter == FoodQuickFilter.expired ? true : null,
+        expiresWithinDays: filter == FoodQuickFilter.expiring
+            ? _expiringWindowDays
+            : null,
+        lowStock: filter == FoodQuickFilter.lowStock ? true : null,
+      ),
+    );
+  }
+
+  void _onSearchChanged(String value) {
+    setState(() {}); // instant local narrowing of the loaded page
+    _controller.setSearch(value); // debounced server search across pages
+  }
+
+  void _focusSearch() => _searchFocusNode.requestFocus();
 
   void _clearOrDismissSearch() {
     if (_searchController.text.isNotEmpty) {
       _searchController.clear();
-      setState(() {});
+      _onSearchChanged('');
       return;
     }
     _searchFocusNode.unfocus();
   }
 
-  Future<void> _clearSearchAndFilters(bool hasActiveFilters) async {
+  Future<void> _clearSearchAndFilters() async {
     final l10n = AppLocalizations.of(context)!;
-
-    if (_searchController.text.isNotEmpty) {
-      _searchController.clear();
-      setState(() {});
-    }
-
-    if (!hasActiveFilters) {
-      return;
-    }
-
+    _searchController.clear();
+    setState(() {
+      _routeLocationName = null;
+      _isApplyingFilter = true;
+    });
     try {
-      await ref
-          .read(foodControllerProvider.notifier)
-          .applyFilters(
-            categoryId: null,
-            locationId: null,
-            expired: null,
-            expiringSoon: null,
-            lowStock: null,
-          );
+      await _controller.clearFilters();
     } catch (_) {
-      if (mounted) {
-        _showSnackBar(l10n.foodFilterClearError, isError: true);
-      }
+      if (mounted) _showSnackBar(l10n.foodFilterClearError, isError: true);
+    } finally {
+      if (mounted) setState(() => _isApplyingFilter = false);
     }
   }
 
   void _changeViewMode(FoodViewMode mode) {
-    if (_viewMode == mode) {
-      return;
-    }
+    if (_viewMode == mode) return;
     setState(() => _viewMode = mode);
-    _persistViewMode(mode);
+    _persist(Env.keyFoodViewMode, mode.name);
   }
 
   List<FoodItemOut> _locallyFilteredItems(List<FoodItemOut> items) {
     final term = _searchController.text.trim().toLowerCase();
-    if (term.isEmpty) {
-      return items;
-    }
+    if (term.isEmpty) return items;
 
     return items
         .where((item) {
@@ -602,117 +655,54 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         .toList(growable: false);
   }
 
-  List<FoodItemOut> _sortedItems(List<FoodItemOut> items) {
-    if (items.length < 2) {
-      return items;
-    }
-
-    final result = <FoodItemOut>[...items];
-    final direction = _sortAscending ? 1 : -1;
-
-    int compareNullable<T>(
-      T? first,
-      T? second,
-      int Function(T first, T second) compare,
-    ) {
-      if (first == null && second == null) {
-        return 0;
-      }
-      if (first == null) {
-        return 1;
-      }
-      if (second == null) {
-        return -1;
-      }
-      return compare(first, second) * direction;
-    }
-
-    int compareItems(FoodItemOut first, FoodItemOut second) {
-      final comparison = switch (_sortKey) {
-        FoodSortKey.name =>
-          first.name.toLowerCase().compareTo(second.name.toLowerCase()) *
-              direction,
-        FoodSortKey.category => compareNullable<String>(
-          first.category?.name,
-          second.category?.name,
-          (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
-        ),
-        FoodSortKey.quantity =>
-          first.quantity.compareTo(second.quantity) * direction,
-        FoodSortKey.price => compareNullable<num>(
-          first.price,
-          second.price,
-          (a, b) => a.compareTo(b),
-        ),
-        FoodSortKey.expiry => compareNullable<DateTime>(
-          first.expiryDate,
-          second.expiryDate,
-          (a, b) => a.compareTo(b),
-        ),
-        FoodSortKey.location => compareNullable<String>(
-          first.location?.name,
-          second.location?.name,
-          (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
-        ),
-      };
-
-      if (comparison != 0) {
-        return comparison;
-      }
-      return first.id.compareTo(second.id);
-    }
-
-    result.sort(compareItems);
-    return result;
-  }
-
   Future<void> _refresh() async {
     final l10n = AppLocalizations.of(context)!;
     try {
-      await ref.read(foodControllerProvider.notifier).refresh();
+      await _controller.refresh();
     } catch (_) {
-      if (mounted) {
-        _showSnackBar(l10n.foodRefreshError, isError: true);
-      }
+      if (mounted) _showSnackBar(l10n.foodRefreshError, isError: true);
     }
   }
 
-  void _openCreateItem() {
-    context.push(Routes.pantryFoodNew_);
-  }
+  void _openCreateItem() => context.push(Routes.pantryFoodNew_);
 
-  void _openItem(String id) {
-    context.push(Routes.pantryFoodDetail_(id: id));
-  }
+  void _openItem(String id) => context.push(Routes.pantryFoodDetail_(id: id));
 
-  Future<void> _markConsumed(String id) async {
-    if (_pendingItemActions.contains(id)) {
-      return;
-    }
-
-    final l10n = AppLocalizations.of(context)!;
+  Future<void> _runItemAction(
+    String id, {
+    required Future<void> Function(String id) action,
+    required String success,
+    required String failure,
+    String? conflict,
+  }) async {
     setState(() => _pendingItemActions.add(id));
-
+    String? error;
     try {
-      await ref.read(foodControllerProvider.notifier).markConsumed(id);
-      if (mounted) {
-        _showSnackBar(l10n.foodMarkConsumedSuccess);
-      }
-    } catch (_) {
-      if (mounted) {
-        _showSnackBar(l10n.foodMarkConsumedError, isError: true);
-      }
+      await action(id); // rethrows on failure
+    } catch (e) {
+      error = conflict != null && e is ConflictException ? conflict : failure;
     } finally {
       if (mounted) {
         setState(() => _pendingItemActions.remove(id));
+        _showSnackBar(error ?? success, isError: error != null);
       }
     }
   }
 
+  Future<void> _markConsumed(String id) async {
+    if (_pendingItemActions.contains(id)) return;
+    final l10n = AppLocalizations.of(context)!;
+    await _runItemAction(
+      id,
+      action: _controller.markConsumed,
+      success: l10n.foodMarkConsumedSuccess,
+      failure: l10n.foodMarkConsumedError,
+      conflict: l10n.foodMarkConsumedNothingLeft,
+    );
+  }
+
   Future<void> _deleteItem(String id) async {
-    if (_pendingItemActions.contains(id)) {
-      return;
-    }
+    if (_pendingItemActions.contains(id)) return;
 
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
@@ -739,33 +729,18 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       ),
     );
 
-    if (confirmed != true || !mounted) {
-      return;
-    }
-
-    setState(() => _pendingItemActions.add(id));
-
-    try {
-      await ref.read(foodControllerProvider.notifier).deleteItem(id);
-      if (mounted) {
-        _showSnackBar(l10n.foodDeleteSuccess);
-      }
-    } catch (_) {
-      if (mounted) {
-        _showSnackBar(l10n.foodDeleteError, isError: true);
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _pendingItemActions.remove(id));
-      }
-    }
+    if (confirmed != true || !mounted) return;
+    await _runItemAction(
+      id,
+      action: _controller.deleteItem,
+      success: l10n.foodDeleteSuccess,
+      failure: l10n.foodDeleteError,
+    );
   }
 
   void _showSnackBar(String message, {bool isError = false}) {
     final colorScheme = Theme.of(context).colorScheme;
-    final messenger = ScaffoldMessenger.of(context);
-
-    messenger
+    ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
         SnackBar(
@@ -780,8 +755,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   }
 
   Future<void> _showFilterSheet() async {
-    final currentState = ref.read(foodControllerProvider);
-    final controller = ref.read(foodControllerProvider.notifier);
+    final currentQuery = ref.read(foodControllerProvider).query;
 
     await showModalBottomSheet<void>(
       context: context,
@@ -790,7 +764,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       showDragHandle: true,
       constraints: const BoxConstraints(maxWidth: 720),
       builder: (sheetContext) => FoodFilterSheet(
-        initialQuery: currentState.query,
+        initialQuery: currentQuery,
         onApply:
             ({
               required String? categoryId,
@@ -799,12 +773,19 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
               bool? lowStock,
               String? locationId,
             }) {
-              return controller.applyFilters(
-                categoryId: categoryId,
-                expired: expired,
-                expiringSoon: expiringSoon,
-                lowStock: lowStock,
-                locationId: locationId,
+              if (locationId != currentQuery.locationId) {
+                _routeLocationName = null;
+              }
+              return _sendFilters(
+                FoodItemQuery(
+                  categoryId: categoryId,
+                  locationId: locationId,
+                  expired: expired,
+                  lowStock: lowStock,
+                  expiresWithinDays: expiringSoon == true
+                      ? _expiringWindowDays
+                      : null,
+                ),
               );
             },
       ),
@@ -816,19 +797,31 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       context: context,
       useSafeArea: true,
       showDragHandle: true,
+      isScrollControlled: true,
       constraints: const BoxConstraints(maxWidth: 620),
-      builder: (sheetContext) =>
-          FoodSortSheet(currentKey: _sortKey, currentAsc: _sortAscending),
+      builder: (sheetContext) {
+        final query = ref.read(foodControllerProvider).query;
+        return FoodSortSheet(
+          currentKey: FoodSortKeyX.fromQuery(query),
+          currentAsc: query.order != 'desc',
+        );
+      },
     );
 
-    if (selection == null || !mounted) {
-      return;
+    if (selection == null || !mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    setState(() => _isApplyingFilter = true);
+    try {
+      // Server-side, so the order holds across every page.
+      await _controller.setSort(
+        selection.key.wireSort,
+        order: selection.asc ? 'asc' : 'desc',
+      );
+    } catch (_) {
+      if (mounted) _showSnackBar(l10n.foodFilterApplyError, isError: true);
+    } finally {
+      if (mounted) setState(() => _isApplyingFilter = false);
     }
-
-    setState(() {
-      _sortKey = selection.key;
-      _sortAscending = selection.asc;
-    });
   }
 
   Future<void> _showColumnsSheet() async {
@@ -841,11 +834,12 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       builder: (sheetContext) => FoodColumnsSheet(
         initialColumns: _visibleColumns,
         onApply: (columns) {
-          if (!mounted) {
-            return;
-          }
+          if (!mounted) return;
           setState(() => _visibleColumns = columns);
-          _persistVisibleColumns(columns);
+          _persist(
+            Env.keyFoodVisibleColumns,
+            columns.map((column) => column.name).join(','),
+          );
         },
       ),
     );
@@ -866,7 +860,6 @@ class _FoodPageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -875,7 +868,7 @@ class _FoodPageHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
+              FoodHeading(
                 l10n.foodItemsTitle,
                 style: theme.textTheme.headlineLarge?.copyWith(
                   fontWeight: FontWeight.w800,
@@ -884,8 +877,10 @@ class _FoodPageHeader extends StatelessWidget {
               const SizedBox(height: HoomiSpacing.xs),
               Text(
                 l10n.foodItemsSubtitle,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ],
@@ -893,10 +888,16 @@ class _FoodPageHeader extends StatelessWidget {
         ),
         if (showAction) ...<Widget>[
           const SizedBox(width: HoomiSpacing.md),
-          FilledButton.icon(
-            onPressed: onAddPressed,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.foodAddItem),
+          Flexible(
+            child: FilledButton.icon(
+              onPressed: onAddPressed,
+              icon: const Icon(Icons.add),
+              label: Text(
+                l10n.foodAddItem,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ),
         ],
       ],
@@ -910,13 +911,15 @@ class _FoodItemsToolbar extends StatelessWidget {
     required this.searchController,
     required this.searchFocusNode,
     required this.activeFilterCount,
-    required this.visibleItemCount,
+    required this.shownCount,
+    required this.totalCount,
     required this.viewMode,
     required this.quickFilter,
     required this.sortKey,
     required this.sortAscending,
     required this.showViewLabels,
-    required this.isApplyingQuickFilter,
+    required this.isApplyingFilter,
+    required this.activeFilterChips,
     required this.onSearchChanged,
     required this.onClearSearch,
     required this.onFilterPressed,
@@ -931,13 +934,15 @@ class _FoodItemsToolbar extends StatelessWidget {
   final TextEditingController searchController;
   final FocusNode searchFocusNode;
   final int activeFilterCount;
-  final int visibleItemCount;
+  final int shownCount;
+  final int totalCount;
   final FoodViewMode viewMode;
   final FoodQuickFilter quickFilter;
   final FoodSortKey sortKey;
   final bool sortAscending;
   final bool showViewLabels;
-  final bool isApplyingQuickFilter;
+  final bool isApplyingFilter;
+  final List<Widget> activeFilterChips;
   final ValueChanged<String> onSearchChanged;
   final VoidCallback onClearSearch;
   final VoidCallback onFilterPressed;
@@ -952,6 +957,41 @@ class _FoodItemsToolbar extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
+    // Buttons keep their natural width and wrap onto a new run when the row
+    // is too narrow (phones, German, 2x text); labels ellipsize instead of
+    // being squeezed into one letter per line.
+    final actions = <Widget>[
+      FilledButton.tonalIcon(
+        onPressed: onFilterPressed,
+        icon: Badge(
+          isLabelVisible: activeFilterCount > 0,
+          label: Text('$activeFilterCount'),
+          child: const Icon(Icons.tune_outlined),
+        ),
+        label: Text(
+          activeFilterCount > 0
+              ? l10n.foodActiveFiltersCount(activeFilterCount)
+              : l10n.foodFilterTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+      OutlinedButton.icon(
+        onPressed: onSortPressed,
+        icon: Icon(sortAscending ? Icons.arrow_upward : Icons.arrow_downward),
+        label: Text(
+          sortKey.label(l10n),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+      IconButton.outlined(
+        tooltip: l10n.foodCategoriesManage,
+        onPressed: onManageCategoriesPressed,
+        icon: const Icon(Icons.category_outlined),
+      ),
+    ];
+
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLow,
@@ -962,97 +1002,74 @@ class _FoodItemsToolbar extends StatelessWidget {
         padding: const EdgeInsets.all(HoomiSpacing.md),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final compactActions = constraints.maxWidth < 680;
+            // Side-by-side needs room for the search field next to three
+            // buttons whose labels grow with the text scale.
+            final textScale = MediaQuery.textScalerOf(context).scale(1);
+            final stacked =
+                constraints.maxWidth < 680 * math.max(1, textScale * 0.8);
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                if (compactActions) ...<Widget>[
+                if (stacked) ...<Widget>[
                   _buildSearchField(context),
                   const SizedBox(height: HoomiSpacing.sm),
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: _FilterButton(
-                          l10n: l10n,
-                          activeFilterCount: activeFilterCount,
-                          onPressed: onFilterPressed,
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: onSortPressed,
-                          icon: Icon(
-                            sortAscending
-                                ? Icons.arrow_upward
-                                : Icons.arrow_downward,
-                          ),
-                          label: Text(_sortLabel(l10n, sortKey)),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      IconButton.outlined(
-                        tooltip: l10n.foodCategoriesManage,
-                        onPressed: onManageCategoriesPressed,
-                        icon: const Icon(Icons.category_outlined),
-                      ),
-                    ],
+                  Wrap(
+                    spacing: HoomiSpacing.sm,
+                    runSpacing: HoomiSpacing.sm,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: actions,
                   ),
                 ] else
                   Row(
                     children: <Widget>[
                       Expanded(child: _buildSearchField(context)),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      _FilterButton(
-                        l10n: l10n,
-                        activeFilterCount: activeFilterCount,
-                        onPressed: onFilterPressed,
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      OutlinedButton.icon(
-                        onPressed: onSortPressed,
-                        icon: Icon(
-                          sortAscending
-                              ? Icons.arrow_upward
-                              : Icons.arrow_downward,
-                        ),
-                        label: Text(_sortLabel(l10n, sortKey)),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      IconButton.outlined(
-                        tooltip: l10n.foodCategoriesManage,
-                        onPressed: onManageCategoriesPressed,
-                        icon: const Icon(Icons.category_outlined),
-                      ),
+                      for (final action in actions) ...<Widget>[
+                        const SizedBox(width: HoomiSpacing.sm),
+                        action,
+                      ],
                     ],
                   ),
                 const SizedBox(height: HoomiSpacing.md),
-                Stack(
-                  alignment: AlignmentDirectional.centerEnd,
+                Row(
                   children: <Widget>[
-                    FoodQuickFilterChips(
-                      selected: quickFilter,
-                      enabled: !isApplyingQuickFilter,
-                      onSelected: onQuickFilterChanged,
-                      padding: EdgeInsetsDirectional.only(
-                        end: isApplyingQuickFilter ? 38 : 0,
+                    Expanded(
+                      child: FoodQuickFilterChips(
+                        selected: quickFilter,
+                        enabled: !isApplyingFilter,
+                        onSelected: onQuickFilterChanged,
                       ),
                     ),
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 180),
-                      child: isApplyingQuickFilter
-                          ? const SizedBox.square(
-                              key: ValueKey<String>('quick-filter-loading'),
-                              dimension: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                      child: isApplyingFilter
+                          ? Padding(
+                              key: const ValueKey<String>('filter-loading'),
+                              padding: const EdgeInsetsDirectional.only(
+                                start: HoomiSpacing.sm,
+                              ),
+                              child: SizedBox.square(
+                                dimension: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  semanticsLabel: l10n.foodItemsLoading,
+                                ),
+                              ),
                             )
                           : const SizedBox.shrink(
-                              key: ValueKey<String>('quick-filter-idle'),
+                              key: ValueKey<String>('filter-idle'),
                             ),
                     ),
                   ],
                 ),
+                if (activeFilterChips.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Wrap(
+                    spacing: HoomiSpacing.sm,
+                    runSpacing: HoomiSpacing.sm,
+                    children: activeFilterChips,
+                  ),
+                ],
                 const SizedBox(height: HoomiSpacing.md),
                 Divider(height: 1, color: colorScheme.outlineVariant),
                 const SizedBox(height: HoomiSpacing.md),
@@ -1062,10 +1079,13 @@ class _FoodItemsToolbar extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   alignment: WrapAlignment.spaceBetween,
                   children: <Widget>[
-                    Text(
-                      l10n.foodItemsVisibleCount(visibleItemCount),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        l10n.foodItemsShowingCount(shownCount, totalCount),
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                     Wrap(
@@ -1073,38 +1093,38 @@ class _FoodItemsToolbar extends StatelessWidget {
                       runSpacing: HoomiSpacing.sm,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: <Widget>[
-                        _ViewToggle(
-                          l10n: l10n,
-                          viewMode: viewMode,
+                        HoomiViewToggle<FoodViewMode>(
+                          options: <HoomiViewOption<FoodViewMode>>[
+                            HoomiViewOption<FoodViewMode>(
+                              value: FoodViewMode.list,
+                              icon: Icons.view_agenda_outlined,
+                              label: l10n.foodViewList,
+                            ),
+                            HoomiViewOption<FoodViewMode>(
+                              value: FoodViewMode.grid,
+                              icon: Icons.grid_view_outlined,
+                              label: l10n.foodViewGrid,
+                            ),
+                            HoomiViewOption<FoodViewMode>(
+                              value: FoodViewMode.table,
+                              icon: Icons.table_rows_outlined,
+                              label: l10n.foodViewTable,
+                            ),
+                          ],
+                          selected: viewMode,
                           showLabels: showViewLabels,
                           onChanged: onViewModeChanged,
                         ),
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 180),
-                          transitionBuilder: (child, animation) =>
-                              SizeTransition(
-                                sizeFactor: animation,
-                                axis: Axis.horizontal,
-                                child: FadeTransition(
-                                  opacity: animation,
-                                  child: child,
-                                ),
-                              ),
-                          child: viewMode == FoodViewMode.table
-                              ? ActionChip(
-                                  key: const ValueKey<String>('columns'),
-                                  tooltip: l10n.columns,
-                                  avatar: const Icon(
-                                    Icons.view_column_outlined,
-                                    size: 18,
-                                  ),
-                                  label: Text(l10n.columns),
-                                  onPressed: onColumnsPressed,
-                                )
-                              : const SizedBox.shrink(
-                                  key: ValueKey<String>('no-columns'),
-                                ),
-                        ),
+                        if (viewMode == FoodViewMode.table)
+                          ActionChip(
+                            tooltip: l10n.columns,
+                            avatar: const Icon(
+                              Icons.view_column_outlined,
+                              size: 18,
+                            ),
+                            label: Text(l10n.columns),
+                            onPressed: onColumnsPressed,
+                          ),
                       ],
                     ),
                   ],
@@ -1132,17 +1152,13 @@ class _FoodItemsToolbar extends StatelessWidget {
         labelText: l10n.foodItemsSearchLabel,
         hintText: l10n.foodItemsSearchHint,
         prefixIcon: const Icon(Icons.search_outlined),
-        suffixIcon: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 150),
-          child: showClearButton
-              ? IconButton(
-                  key: const ValueKey<String>('clear-search'),
-                  tooltip: l10n.foodSearchClearTooltip,
-                  onPressed: onClearSearch,
-                  icon: const Icon(Icons.clear),
-                )
-              : const SizedBox.shrink(key: ValueKey<String>('search-empty')),
-        ),
+        suffixIcon: showClearButton
+            ? IconButton(
+                tooltip: l10n.foodSearchClearTooltip,
+                onPressed: onClearSearch,
+                icon: const Icon(Icons.clear),
+              )
+            : null,
         filled: true,
         fillColor: colorScheme.surfaceContainerHighest,
         border: OutlineInputBorder(
@@ -1155,82 +1171,6 @@ class _FoodItemsToolbar extends StatelessWidget {
         ),
       ),
       onChanged: onSearchChanged,
-    );
-  }
-
-  String _sortLabel(AppLocalizations l10n, FoodSortKey key) {
-    return switch (key) {
-      FoodSortKey.name => l10n.name,
-      FoodSortKey.category => l10n.category,
-      FoodSortKey.quantity => l10n.quantity,
-      FoodSortKey.price => l10n.price,
-      FoodSortKey.expiry => l10n.expiry,
-      FoodSortKey.location => l10n.location,
-    };
-  }
-}
-
-class _FilterButton extends StatelessWidget {
-  const _FilterButton({
-    required this.l10n,
-    required this.activeFilterCount,
-    required this.onPressed,
-  });
-
-  final AppLocalizations l10n;
-  final int activeFilterCount;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final label = activeFilterCount > 0
-        ? l10n.foodActiveFiltersCount(activeFilterCount)
-        : l10n.foodFilterTitle;
-
-    return HoomiFilterButton(
-      label: label,
-      activeFilterCount: activeFilterCount,
-      onPressed: onPressed,
-    );
-  }
-}
-
-class _ViewToggle extends StatelessWidget {
-  const _ViewToggle({
-    required this.l10n,
-    required this.viewMode,
-    required this.showLabels,
-    required this.onChanged,
-  });
-
-  final AppLocalizations l10n;
-  final FoodViewMode viewMode;
-  final bool showLabels;
-  final ValueChanged<FoodViewMode> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return HoomiViewToggle<FoodViewMode>(
-      options: <HoomiViewOption<FoodViewMode>>[
-        HoomiViewOption<FoodViewMode>(
-          value: FoodViewMode.list,
-          icon: Icons.view_agenda_outlined,
-          label: l10n.foodViewList,
-        ),
-        HoomiViewOption<FoodViewMode>(
-          value: FoodViewMode.grid,
-          icon: Icons.grid_view_outlined,
-          label: l10n.foodViewGrid,
-        ),
-        HoomiViewOption<FoodViewMode>(
-          value: FoodViewMode.table,
-          icon: Icons.table_rows_outlined,
-          label: l10n.foodViewTable,
-        ),
-      ],
-      selected: viewMode,
-      showLabels: showLabels,
-      onChanged: onChanged,
     );
   }
 }

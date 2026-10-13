@@ -5,44 +5,45 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'admin_models.freezed.dart';
 part 'admin_models.g.dart';
 
-/// A user returned by GET /api/v1/admin/users.
+/// One user of the instance, folded from the per-collection rows that
+/// GET /api/v1/admin/users returns (one `MemberDetail` per membership).
 @freezed
 class AdminUser with _$AdminUser {
   const factory AdminUser({
-    @JsonKey(name: 'userId') required String id,
-    @JsonKey(name: 'userName') required String name,
-    @JsonKey(name: 'userEmail') required String email,
-    required bool isBlocked,
-    required bool isSuperuser,
-    @JsonKey(name: 'roleName') required String role,
+    required String id,
+    required String name,
+    required String email,
+    @Default(false) bool isBlocked,
+    @Default(false) bool isSuperuser,
+    @Default(false) bool has2fa,
+    DateTime? joinedAt,
+    @Default([]) List<AdminUserMembership> memberships,
   }) = _AdminUser;
-
-  factory AdminUser.fromJson(Map<String, dynamic> json) =>
-      _$AdminUserFromJson(json);
 }
 
-/// Paginated list of users returned by GET /api/v1/admin/users.
+/// A collection the [AdminUser] belongs to, with their role there.
 @freezed
-class PaginatedUsers with _$PaginatedUsers {
-  const factory PaginatedUsers({
-    required List<AdminUser> items,
-    required int total,
-    required int page,
-    required int pageSize,
-  }) = _PaginatedUsers;
-
-  factory PaginatedUsers.fromJson(Map<String, dynamic> json) =>
-      _$PaginatedUsersFromJson(json);
+class AdminUserMembership with _$AdminUserMembership {
+  const factory AdminUserMembership({
+    required String groupId,
+    required String groupName,
+    required String roleId,
+    required String roleName,
+  }) = _AdminUserMembership;
 }
 
-/// An unblock request returned by GET /api/v1/admin/unblock-requests.
+/// An unblock request returned by GET /api/v1/admin/unblock-requests
+/// (backend `repo.UnblockRequestOut`).
 @freezed
 class UnblockRequest with _$UnblockRequest {
   const factory UnblockRequest({
     required String id,
-    required String userName,
-    required String userEmail,
-    required String reason,
+    @Default('') String userId,
+    @Default('') String userName,
+    @Default('') String userEmail,
+    @Default('') String message,
+    @Default('pending') String status,
+    String? adminReason,
     required DateTime createdAt,
   }) = _UnblockRequest;
 
@@ -50,7 +51,8 @@ class UnblockRequest with _$UnblockRequest {
       _$UnblockRequestFromJson(json);
 }
 
-/// A subscription tier returned by GET /api/v1/admin/subscriptions/tiers.
+/// A subscription tier returned by GET /api/v1/admin/subscription/tiers
+/// (backend `repo.SubscriptionTierOut`). Limits use 0 for "unlimited".
 /// Named AdminSubscriptionTier to avoid collision with enum SubscriptionTier
 /// in lib/features/payments/models/subscription_models.dart.
 @freezed
@@ -58,70 +60,97 @@ class AdminSubscriptionTier with _$AdminSubscriptionTier {
   const factory AdminSubscriptionTier({
     required String id,
     required String name,
-    @Default({}) Map<String, dynamic> limits,
-    required double price,
-    String? stripeLink,
+    @Default('') String slug,
+    @Default('') String description,
+    @Default(0) int sortOrder,
+    @Default(false) bool isDefault,
+    @Default(false) bool isTrial,
+    @Default(true) bool isActive,
+    @Default(0) int maxCollections,
+    @Default(0) int maxMembersPerCollection,
+    @Default(0) int maxGuestsPerCollection,
+    @Default(0) int storageLimitMb,
+    @Default(0) int aiCallsPerMonth,
+    @Default(0) int apiRequestsPerMinute,
+    @Default(0) int apiRequestsPerHour,
+    @Default(0) int trialDurationDays,
+    @Default('') String stripeLink,
+    String? billingInterval,
+    @Default(0) int priceCents,
+    @Default('usd') String currency,
   }) = _AdminSubscriptionTier;
 
   factory AdminSubscriptionTier.fromJson(Map<String, dynamic> json) =>
       _$AdminSubscriptionTierFromJson(json);
 }
 
-/// Request body for POST /api/v1/admin/subscriptions/tiers
-/// and PUT /api/v1/admin/subscriptions/tiers/:id.
+/// Request body for POST /api/v1/admin/subscription/tiers
+/// and PUT /api/v1/admin/subscription/tiers/:id. Fields the form does not
+/// edit (allowedModules, priceDisplay, stripePriceIds) are left out so an
+/// update keeps them.
 @freezed
 class AdminSubscriptionTierInput with _$AdminSubscriptionTierInput {
   const factory AdminSubscriptionTierInput({
     required String name,
-    @Default({}) Map<String, dynamic> limits,
-    required double price,
-    String? stripeLink,
+    required String slug,
+    @Default('') String description,
+    @Default(0) int sortOrder,
+    @Default(false) bool isDefault,
+    @Default(false) bool isTrial,
+    @Default(true) bool isActive,
+    @Default(0) int maxCollections,
+    @Default(0) int maxMembersPerCollection,
+    @Default(0) int maxGuestsPerCollection,
+    @Default(0) int storageLimitMb,
+    @Default(0) int aiCallsPerMonth,
+    @Default(0) int apiRequestsPerMinute,
+    @Default(0) int apiRequestsPerHour,
+    @Default(0) int trialDurationDays,
+    @Default('') String stripeLink,
+    // null = no interval on create; the Go *pointer leaves it unchanged on
+    // update (the backend cannot clear it).
+    String? billingInterval,
+    @Default(0) int priceCents,
+    @Default('usd') String currency,
   }) = _AdminSubscriptionTierInput;
 
   factory AdminSubscriptionTierInput.fromJson(Map<String, dynamic> json) =>
       _$AdminSubscriptionTierInputFromJson(json);
 }
 
-/// Paginated list of subscription tiers returned by GET /api/v1/admin/subscriptions/tiers.
-@freezed
-class PaginatedSubscriptionTiers with _$PaginatedSubscriptionTiers {
-  const factory PaginatedSubscriptionTiers({
-    required List<AdminSubscriptionTier> items,
-    required int total,
-    required int page,
-    required int pageSize,
-  }) = _PaginatedSubscriptionTiers;
-
-  factory PaginatedSubscriptionTiers.fromJson(Map<String, dynamic> json) =>
-      _$PaginatedSubscriptionTiersFromJson(json);
-}
-
-/// A user subscription returned by GET /api/v1/admin/subscriptions/users.
+/// One row of GET /api/v1/admin/subscription/users: every user, with their
+/// subscription or null when they have none.
 @freezed
 class UserSubscription with _$UserSubscription {
+  const UserSubscription._();
+
   const factory UserSubscription({
     required String userId,
-    required String userEmail,
-    required String tierId,
-    required String tierName,
+    @Default('') String userName,
+    @Default('') String userEmail,
+    AdminUserSubscriptionDetail? subscription,
   }) = _UserSubscription;
 
   factory UserSubscription.fromJson(Map<String, dynamic> json) =>
       _$UserSubscriptionFromJson(json);
+
+  String? get tierId => subscription?.tierId;
 }
 
-/// Paginated list of user subscriptions returned by GET /api/v1/admin/subscriptions/users.
+/// Backend `repo.UserSubscriptionOut`, trimmed to what the admin UI shows.
 @freezed
-class PaginatedUserSubscriptions with _$PaginatedUserSubscriptions {
-  const factory PaginatedUserSubscriptions({
-    required List<UserSubscription> items,
-    required int total,
-    required int page,
-    required int pageSize,
-  }) = _PaginatedUserSubscriptions;
+class AdminUserSubscriptionDetail with _$AdminUserSubscriptionDetail {
+  const factory AdminUserSubscriptionDetail({
+    required String tierId,
+    @Default('') String status,
+    DateTime? expiresAt,
+    @Default('') String assignedBy,
+    String? notes,
+    AdminSubscriptionTier? tier,
+  }) = _AdminUserSubscriptionDetail;
 
-  factory PaginatedUserSubscriptions.fromJson(Map<String, dynamic> json) =>
-      _$PaginatedUserSubscriptionsFromJson(json);
+  factory AdminUserSubscriptionDetail.fromJson(Map<String, dynamic> json) =>
+      _$AdminUserSubscriptionDetailFromJson(json);
 }
 
 /// A collection returned by GET /api/v1/admin/collections.
@@ -132,6 +161,7 @@ class AdminCollection with _$AdminCollection {
     required String name,
     @Default([]) List<String> owners,
     @Default(0) int memberCount,
+    @Default(false) bool require2fa,
     required DateTime createdAt,
   }) = _AdminCollection;
 
@@ -144,14 +174,16 @@ class AdminCollection with _$AdminCollection {
 typedef SubscriptionTier = AdminSubscriptionTier;
 typedef SubscriptionTierInput = AdminSubscriptionTierInput;
 
-/// Branding settings returned by GET /api/v1/admin/branding.
+/// Branding settings returned by GET /api/v1/branding (`BrandingInfo`).
+///
+/// `logoUrl` is a server-relative path (`/api/v1/branding/logo`) once a
+/// custom logo is uploaded; `hasCustomLogo` tells the two cases apart.
 @freezed
 class BrandingSettings with _$BrandingSettings {
   const factory BrandingSettings({
-    required String appName,
-    @Default('') String supportUrl,
-    @Default('') String privacyUrl,
+    @Default('') String appName,
     String? logoUrl,
+    @Default(false) bool hasCustomLogo,
     @Default([]) List<SupportLink> supportLinks,
     HelpLinks? helpLinks,
   }) = _BrandingSettings;
@@ -186,14 +218,11 @@ class HelpLinks with _$HelpLinks {
       _$HelpLinksFromJson(json);
 }
 
-/// Request body for PUT /api/v1/admin/branding.
+/// Request body for PUT /api/v1/branding. The backend decodes only
+/// `appName` (`BrandingUpdateBody`); there is no support/privacy URL field.
 @freezed
 class BrandingInput with _$BrandingInput {
-  const factory BrandingInput({
-    required String appName,
-    required String supportUrl,
-    required String privacyUrl,
-  }) = _BrandingInput;
+  const factory BrandingInput({required String appName}) = _BrandingInput;
 
   factory BrandingInput.fromJson(Map<String, dynamic> json) =>
       _$BrandingInputFromJson(json);
@@ -202,121 +231,223 @@ class BrandingInput with _$BrandingInput {
 // --- Phase 28 @freezed models (Wave 1 codegen) ---
 
 /// Landing page content returned by GET /api/v1/admin/landing-page.
+///
+/// PUT replaces the whole document (hero, features, testimonials, CTA), so
+/// [source] keeps the full GET body and the repository merges `mode` and
+/// `customHtml` into it instead of wiping the visual-mode content.
 @freezed
 class LandingPageContent with _$LandingPageContent {
   const factory LandingPageContent({
     @Default('visual') String mode,
     @Default('') String customHtml,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default({})
+    Map<String, dynamic> source,
   }) = _LandingPageContent;
   factory LandingPageContent.fromJson(Map<String, dynamic> json) =>
       _$LandingPageContentFromJson(json);
 }
 
-/// An authentication provider returned by GET /api/v1/admin/auth/providers.
+/// An OIDC / OAuth2 sign-in provider (`repo.AuthProviderOut`).
+///
+/// The backend keys update/delete by [slug], never by [id], and never returns
+/// the client secret (`json:"-"`).
 @freezed
 class AuthProvider with _$AuthProvider {
   const factory AuthProvider({
-    required String id,
-    required String name,
-    required String clientId,
-    String? clientSecret,
-    String? callbackUrl,
+    @Default('') String id,
+    required String slug,
+    @Default('oidc') String type,
+    String? preset,
     @Default(false) bool enabled,
+    @Default('') String displayName,
+    @Default('') String clientId,
+    String? issuerUrl,
+    String? authUrl,
+    String? tokenUrl,
+    String? userinfoUrl,
+    @Default([]) List<String> scopes,
+    @Default(false) bool autoRegister,
+    @Default(false) bool autoRedirect,
+    @Default([]) List<String> allowedDomains,
+    @Default([]) List<String> allowedGroups,
+    String? groupClaim,
+    @Default('email') String emailClaim,
+    @Default('name') String nameClaim,
+    String? buttonText,
   }) = _AuthProvider;
   factory AuthProvider.fromJson(Map<String, dynamic> json) =>
       _$AuthProviderFromJson(json);
 }
 
-/// Request body for POST/PUT /api/v1/admin/auth/providers.
+/// Request body for POST/PUT /api/v1/admin/auth/providers
+/// (`repo.AuthProviderCreate`). PUT replaces every field, so edits must start
+/// from the existing provider. An empty [clientSecret] on PUT keeps the stored
+/// secret.
 @freezed
 class AuthProviderInput with _$AuthProviderInput {
   const factory AuthProviderInput({
-    required String name,
-    required String clientId,
-    required String clientSecret,
-    String? callbackUrl,
+    required String slug,
+    @Default('oidc') String type,
+    String? preset,
     @Default(true) bool enabled,
+    required String displayName,
+    required String clientId,
+    @Default('') String clientSecret,
+    String? issuerUrl,
+    String? authUrl,
+    String? tokenUrl,
+    String? userinfoUrl,
+    @Default([]) List<String> scopes,
+    @Default(false) bool autoRegister,
+    @Default(false) bool autoRedirect,
+    @Default([]) List<String> allowedDomains,
+    @Default([]) List<String> allowedGroups,
+    String? groupClaim,
+    @Default('email') String emailClaim,
+    @Default('name') String nameClaim,
+    String? buttonText,
   }) = _AuthProviderInput;
   factory AuthProviderInput.fromJson(Map<String, dynamic> json) =>
       _$AuthProviderInputFromJson(json);
 }
 
-/// MCP configuration settings.
+/// Per-group MCP (AI access) configuration from GET/PUT /api/v1/mcp/config.
+/// Wire keys are snake_case; `access_level` is one of `read_only`,
+/// `read_write`, `full`. [modules] is passed through untouched.
 @freezed
 class McpConfig with _$McpConfig {
-  const factory McpConfig({@Default({}) Map<String, dynamic> settings}) =
-      _McpConfig;
+  const factory McpConfig({
+    @Default(1) int version,
+    @Default(false) bool enabled,
+    @JsonKey(name: 'access_level') @Default('read_only') String accessLevel,
+    @Default({}) Map<String, dynamic> modules,
+    @JsonKey(name: 'admin_operations') @Default(false) bool adminOperations,
+  }) = _McpConfig;
   factory McpConfig.fromJson(Map<String, dynamic> json) =>
       _$McpConfigFromJson(json);
 }
 
-/// A backup file entry.
+/// A completed export from GET /api/v1/backups/files (`repo.BackupJobOut`).
+/// The archive itself streams from GET /api/v1/backups/files/{id}.
 @freezed
 class BackupFile with _$BackupFile {
+  const BackupFile._();
+
   const factory BackupFile({
     required String id,
-    required String filename,
-    required int size,
-    required DateTime createdAt,
-    required String downloadUrl,
+    @Default('completed') String status,
+    @Default('full') String mode,
+    @Default([]) List<String> modules,
+    @JsonKey(name: 'file_size') @Default(0) int size,
+    @Default('manual') String source,
+    String? error,
+    @JsonKey(name: 'created_at') required DateTime createdAt,
+    @JsonKey(name: 'completed_at') DateTime? completedAt,
   }) = _BackupFile;
   factory BackupFile.fromJson(Map<String, dynamic> json) =>
       _$BackupFileFromJson(json);
+
+  /// Mirrors the backend's `Content-Disposition` file name.
+  String get filename {
+    final d = createdAt.toUtc();
+    String two(int v) => v.toString().padLeft(2, '0');
+    return 'hoomi-backup-${d.year}-${two(d.month)}-${two(d.day)}.zip';
+  }
+
+  bool get isScheduled => source == 'scheduled';
 }
 
-/// A backup job (export/import) returned by POST /api/v1/backups/export.
+/// An export/import job from GET /api/v1/backups/jobs/{id}.
+/// POST export/import only return `{"job_id": ...}`.
 @freezed
 class BackupJob with _$BackupJob {
+  const BackupJob._();
+
   const factory BackupJob({
     required String id,
-    required String status,
-    @Default(0.0) double progress,
+    @Default('export') String type,
+    @Default('pending') String status,
+    Map<String, dynamic>? progress,
+    String? error,
   }) = _BackupJob;
   factory BackupJob.fromJson(Map<String, dynamic> json) =>
       _$BackupJobFromJson(json);
+
+  bool get isRunning => status == 'pending' || status == 'running';
+  bool get isFailed => status == 'failed';
+
+  /// 0..1 from `modules_done / modules_total`; 0 when unknown.
+  double get fraction {
+    final total = (progress?['modules_total'] as num?)?.toDouble() ?? 0;
+    final done = (progress?['modules_done'] as num?)?.toDouble() ?? 0;
+    if (total <= 0) return 0;
+    return (done / total).clamp(0, 1).toDouble();
+  }
 }
 
-/// Request body for POST /api/v1/backups/export.
-@freezed
-class BackupExportRequest with _$BackupExportRequest {
-  const factory BackupExportRequest({@Default([]) List<String> modules}) =
-      _BackupExportRequest;
-  factory BackupExportRequest.fromJson(Map<String, dynamic> json) =>
-      _$BackupExportRequestFromJson(json);
-}
-
-/// A scheduled backup entry.
+/// A scheduled backup (`kernel.BackupScheduleOut`). [destinations] come back
+/// with masked credentials; sending them back unchanged keeps the stored ones.
 @freezed
 class BackupSchedule with _$BackupSchedule {
   const factory BackupSchedule({
     required String id,
-    required String label,
-    required String cron,
-    DateTime? nextRun,
+    required String name,
+    @Default(false) bool enabled,
+    @Default('daily') String frequency,
+    @JsonKey(name: 'time_of_day') @Default('02:00') String timeOfDay,
+    @JsonKey(name: 'day_of_week') int? dayOfWeek,
+    @JsonKey(name: 'day_of_month') int? dayOfMonth,
+    @Default([]) List<String> modules,
+    @JsonKey(name: 'include_attachments')
+    @Default(true)
+    bool includeAttachments,
+    @JsonKey(name: 'retention_count') @Default(5) int retentionCount,
+    @Default([]) List<Map<String, dynamic>> destinations,
+    @JsonKey(name: 'last_run_at') DateTime? lastRunAt,
+    @JsonKey(name: 'last_run_status') String? lastRunStatus,
   }) = _BackupSchedule;
   factory BackupSchedule.fromJson(Map<String, dynamic> json) =>
       _$BackupScheduleFromJson(json);
 }
 
-/// Request body for POST/PUT /api/v1/backups/schedules.
+/// Request body for POST/PUT /api/v1/backups/schedules
+/// (`kernel.BackupScheduleInput`).
 @freezed
 class BackupScheduleInput with _$BackupScheduleInput {
   const factory BackupScheduleInput({
-    required String label,
-    required String cron,
+    required String name,
+    @Default(true) bool enabled,
+    @Default('daily') String frequency,
+    @JsonKey(name: 'time_of_day') @Default('02:00') String timeOfDay,
+    @JsonKey(name: 'day_of_week') int? dayOfWeek,
+    @JsonKey(name: 'day_of_month') int? dayOfMonth,
+    @Default([]) List<String> modules,
+    @JsonKey(name: 'include_attachments')
+    @Default(true)
+    bool includeAttachments,
+    @JsonKey(name: 'retention_count') @Default(5) int retentionCount,
+    @Default([]) List<Map<String, dynamic>> destinations,
   }) = _BackupScheduleInput;
   factory BackupScheduleInput.fromJson(Map<String, dynamic> json) =>
       _$BackupScheduleInputFromJson(json);
 }
 
-/// An application module returned by GET /api/v1/admin/modules.
+/// A module from GET /api/v1/admin/modules (`moduleStatusItem`).
+/// [critical] modules cannot be disabled (PUT returns 422); [allowed] is
+/// false when the subscription tier does not include the module.
 @freezed
 class AppModule with _$AppModule {
   const factory AppModule({
     required String id,
     required String name,
-    required String description,
+    @Default('') String description,
+    @Default('') String icon,
+    @Default('') String version,
+    @Default(false) bool critical,
     @Default(false) bool enabled,
+    @Default(true) bool allowed,
+    @Default(false) bool warning,
   }) = _AppModule;
   factory AppModule.fromJson(Map<String, dynamic> json) =>
       _$AppModuleFromJson(json);

@@ -80,8 +80,8 @@ _$WardrobeImportPreviewImpl _$$WardrobeImportPreviewImplFromJson(
   Map<String, dynamic> json,
 ) => _$WardrobeImportPreviewImpl(
   sourceId: json['source_id'] as String,
-  sourceType: json['source_type'] as String,
-  sourceRef: json['source_ref'] as String,
+  sourceType: json['source_type'] as String? ?? '',
+  sourceRef: json['source_ref'] as String? ?? '',
   fields:
       (json['fields'] as List<dynamic>?)
           ?.map((e) => WardrobeImportField.fromJson(e as Map<String, dynamic>))
@@ -283,6 +283,7 @@ _$WardrobeRedactedItemImpl _$$WardrobeRedactedItemImplFromJson(
   name: json['name'] as String,
   description: json['description'] as String?,
   category: json['category'] as String?,
+  categoryOther: json['category_other'] as String?,
   primaryColor: json['primary_color'] as String?,
   secondaryColors:
       (json['secondary_colors'] as List<dynamic>?)
@@ -324,6 +325,7 @@ Map<String, dynamic> _$$WardrobeRedactedItemImplToJson(
   'name': instance.name,
   'description': instance.description,
   'category': instance.category,
+  'category_other': instance.categoryOther,
   'primary_color': instance.primaryColor,
   'secondary_colors': instance.secondaryColors,
   'pattern': instance.pattern,

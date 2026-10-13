@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/subscription_tracker_api_paths.dart';
 import '../../../core/logging/logs.dart';
@@ -11,6 +13,12 @@ import '../models/subscription_tracker_models.dart';
 
 const int _csvImportMaxBytes = 5 * 1024 * 1024;
 const int _importRowCap = 500;
+const int _listPageSize = 100;
+
+/// Body for POST actions without input (cancel/reactivate/resume). The Go
+/// handlers decode a JSON body unconditionally; an empty body fails with EOF
+/// (500), so `{}` must be sent.
+const Map<String, dynamic> _emptyBody = <String, dynamic>{};
 
 class CsvTooLargeException implements Exception {
   const CsvTooLargeException(this.sizeBytes, this.maxBytes);
@@ -56,60 +64,32 @@ class SubscriptionTrackerRepository {
     return PaginatedSubscriptions.fromJson(response.data ?? const {});
   }
 
-  /// Returns all matching subscriptions across pagination, honoring the server's
-  /// 100-row cap (divergence #1). Pass `unbounded: true` to skip the cap for
-  /// export flows only.
+  /// Returns every subscription matching [query], paging through the
+  /// server's 100-row cap. Pass `unbounded: true` (export flows only) to get
+  /// everything in one request.
   Future<List<TrackedSubscriptionOut>> fetchAllSubscriptions({
     SubscriptionListQuery query = const SubscriptionListQuery(),
     CancelToken? cancelToken,
   }) async {
-    final merged = <TrackedSubscriptionOut>[];
-    final baseQuery = query.unbounded
-        ? query
-        : SubscriptionListQuery(
-            search: query.search,
-            category: query.category,
-            tag: query.tag,
-            status: query.status,
-            due: query.due,
-            active: query.active,
-            pausedOnly: query.pausedOnly,
-            risk: query.risk,
-            sortKey: query.sortKey,
-            sortAsc: query.sortAsc,
-            visibility: query.visibility,
-            limit: 100,
-            offset: 0,
-            unbounded: false,
-          );
-    var offset = 0;
-    while (true) {
-      final pageQuery = SubscriptionListQuery(
-        search: baseQuery.search,
-        category: baseQuery.category,
-        tag: baseQuery.tag,
-        status: baseQuery.status,
-        due: baseQuery.due,
-        active: baseQuery.active,
-        pausedOnly: baseQuery.pausedOnly,
-        risk: baseQuery.risk,
-        sortKey: baseQuery.sortKey,
-        sortAsc: baseQuery.sortAsc,
-        visibility: baseQuery.visibility,
-        limit: baseQuery.unbounded ? null : 100,
-        offset: baseQuery.unbounded ? null : offset,
-        unbounded: baseQuery.unbounded,
-      );
+    if (query.unbounded) {
       final page = await fetchSubscriptions(
-        query: pageQuery,
+        query: query,
+        cancelToken: cancelToken,
+      );
+      return page.data;
+    }
+    const pageSize = _listPageSize;
+    final merged = <TrackedSubscriptionOut>[];
+    var offset = 0;
+    // Hard stop guards against a server that ignores `offset`.
+    for (var guard = 0; guard < 100; guard++) {
+      final page = await fetchSubscriptions(
+        query: query.page(limit: pageSize, offset: offset),
         cancelToken: cancelToken,
       );
       merged.addAll(page.data);
-      if (pageQuery.unbounded) break;
-      if (page.data.isEmpty) break;
-      if (page.data.length < 100) break;
-      // ponytail: prefer isEmpty.
-      offset += 100;
+      offset += page.data.length;
+      if (page.data.length < pageSize || offset >= page.total) break;
     }
     return merged;
   }
@@ -158,13 +138,18 @@ class SubscriptionTrackerRepository {
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
   }
 
+  /// A 404 means another device already deleted it: the goal state.
   Future<void> deleteSubscription(String id, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.delete<void>(
-        SubscriptionTrackerApiPaths.subscription(id),
-        cancelToken: cancelToken,
-      ),
-    );
+    try {
+      await _guard(
+        () => _dio.delete<void>(
+          SubscriptionTrackerApiPaths.subscription(id),
+          cancelToken: cancelToken,
+        ),
+      );
+    } on NotFoundException {
+      return;
+    }
   }
 
   // ─── Lifecycle Actions ───────────────────────────────────────────────────────
@@ -176,6 +161,7 @@ class SubscriptionTrackerRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.cancel(id),
+        data: _emptyBody,
         cancelToken: cancelToken,
       ),
     );
@@ -189,6 +175,7 @@ class SubscriptionTrackerRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.reactivate(id),
+        data: _emptyBody,
         cancelToken: cancelToken,
       ),
     );
@@ -203,9 +190,9 @@ class SubscriptionTrackerRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.pause(id),
-        data: pauseUntil != null
-            ? TrackedSubscriptionPauseInput(pauseUntil: pauseUntil).toJson()
-            : null,
+        // Always a JSON object: the handler decodes the body even when no
+        // pause date is given, and an empty body fails with EOF.
+        data: TrackedSubscriptionPauseInput(pauseUntil: pauseUntil).toJson(),
         cancelToken: cancelToken,
       ),
     );
@@ -219,6 +206,7 @@ class SubscriptionTrackerRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.resume(id),
+        data: _emptyBody,
         cancelToken: cancelToken,
       ),
     );
@@ -353,6 +341,9 @@ class SubscriptionTrackerRepository {
     return SubscriptionCalendarOut.fromJson(response.data ?? const {});
   }
 
+  /// `GET /subscriptions/monthly-history`. The backend only reads `months`
+  /// (1..24); [from], [to], [category] and [active] are accepted for API
+  /// compatibility but are not sent because the server would ignore them.
   Future<List<MonthlySpend>> fetchMonthlyHistory({
     int months = 12,
     DateTime? from,
@@ -361,16 +352,10 @@ class SubscriptionTrackerRepository {
     bool? active,
     CancelToken? cancelToken,
   }) async {
-    final queryParams = <String, dynamic>{'months': months.clamp(1, 24)};
-    if (from != null) queryParams['from'] = from.toIso8601String();
-    if (to != null) queryParams['to'] = to.toIso8601String();
-    if (category != null) queryParams['category'] = category;
-    if (active != null) queryParams['active'] = active;
-
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         SubscriptionTrackerApiPaths.monthlyHistory,
-        queryParameters: queryParams,
+        queryParameters: {'months': months.clamp(1, 24)},
         cancelToken: cancelToken,
       ),
     );
@@ -535,7 +520,7 @@ class SubscriptionTrackerRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.export,
-        data: request.toJson(),
+        data: normalizeExportRequest(request),
         cancelToken: cancelToken,
       ),
     );
@@ -591,6 +576,43 @@ class SubscriptionTrackerRepository {
       ),
     );
     return SubscriptionsImportResult.fromJson(response.data ?? const {});
+  }
+
+  /// Maps app-side filter values onto the export handler's vocabulary:
+  /// `status` ∈ {active, cancelled, paused} (anything else = all) and
+  /// `due` ∈ {all, 7, 30, 90} (anything else is rejected with 400).
+  @visibleForTesting
+  static Map<String, dynamic> normalizeExportRequest(
+    SubscriptionExportRequest request,
+  ) {
+    final json = request.toJson()..removeWhere((_, v) => v == null);
+    final status = switch (request.status?.trim().toLowerCase()) {
+      'active' => 'active',
+      'cancelled' || 'canceled' || 'inactive' => 'cancelled',
+      'paused' => 'paused',
+      _ => null,
+    };
+    if (status == null) {
+      json.remove('status');
+    } else {
+      json['status'] = status;
+    }
+    final due = switch (request.due?.trim().toLowerCase()) {
+      '7' || '7d' => '7',
+      '30' || '30d' => '30',
+      '90' || '90d' => '90',
+      _ => null,
+    };
+    if (due == null) {
+      json.remove('due');
+    } else {
+      json['due'] = due;
+    }
+    final category = request.category?.trim();
+    if (category == null || category.isEmpty) json.remove('category');
+    final search = request.search?.trim();
+    if (search == null || search.isEmpty) json.remove('search');
+    return json;
   }
 
   // ─── Guard ──────────────────────────────────────────────────────────────────

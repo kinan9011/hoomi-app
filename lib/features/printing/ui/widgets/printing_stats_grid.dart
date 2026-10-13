@@ -64,9 +64,11 @@ class PrintingStatsGrid extends ConsumerWidget {
                 label: l10n.printingStatsTotalSpend,
                 value: isLoading
                     ? null
-                    : NumberFormat.compactSimpleCurrency().format(
-                        stats?.totalSpend ?? 0,
-                      ),
+                    // No currency symbol: the app has no printing currency
+                    // setting, and compactSimpleCurrency() forced "$".
+                    : NumberFormat.compact(
+                        locale: Localizations.localeOf(context).toString(),
+                      ).format(stats?.totalSpend ?? 0),
               ),
             ),
             SizedBox(

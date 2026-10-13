@@ -4,23 +4,27 @@ import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 
 void main() {
   group('SubscriptionStatus', () {
-    test(
-      'fromJson round-trips correctly',
-      () {},
-      skip: 'Wave 0 stub — implement in plan 9.1',
-    );
+    test('fromJson round-trips, including selfHost', () {
+      const status = SubscriptionStatus(
+        tier: SubscriptionTier.selfHost,
+        isActive: true,
+        expiresAt: '2027-01-01T00:00:00Z',
+      );
+      expect(SubscriptionStatus.fromJson(status.toJson()), status);
+    });
 
-    test(
-      'free() factory defaults to Free tier',
-      () {},
-      skip: 'Wave 0 stub — implement in plan 9.1',
-    );
+    test('free() factory defaults to an active Free tier', () {
+      final free = SubscriptionStatus.free();
+      expect(free.tier, SubscriptionTier.free);
+      expect(free.isActive, isTrue);
+    });
 
-    test(
-      'hasAccess returns true for Self-Host on Premium gate',
-      () {},
-      skip: 'Wave 0 stub — implement in plan 9.1',
-    );
+    test('Self-Host passes the Premium gate', () {
+      expect(
+        SubscriptionTier.selfHost.hasAccess(SubscriptionTier.premium),
+        isTrue,
+      );
+    });
   });
 
   group('SubscriptionTierAccess.hasAccess', () {

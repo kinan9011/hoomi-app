@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_api_paths.dart';
-import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/profile/data/security_repository.dart';
 
 /// Minimal Dio adapter that captures the last request path and returns a
@@ -36,16 +35,12 @@ class _CapturingAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
-/// Minimal TokenResponse-compatible JSON for refreshToken.
-final _tokenJson = {
-  'token': 'tok_abc',
-  'expiresAt': DateTime(2030).toIso8601String(),
-  'attachmentToken': null,
-  'twoFactorRequired': false,
+/// `GET /users/self/webauthn` body with one passkey.
+final _webauthnListJson = <String, dynamic>{
+  'items': [
+    {'id': 'cred-1', 'name': 'Pixel', 'createdAt': '2026-10-01T10:00:00Z'},
+  ],
 };
-
-/// Minimal WebAuthnRegisterOptions-compatible JSON for beginWebAuthnRegistration.
-final _webauthnBeginJson = <String, dynamic>{};
 
 /// Void response adapter.
 class _VoidAdapter implements HttpClientAdapter {
@@ -89,41 +84,26 @@ void main() {
     });
   });
 
-  group('AuthRepository refresh path', () {
-    test('refreshToken calls POST /api/v1/users/refresh', () async {
-      final adapter = _CapturingAdapter(_tokenJson);
+  group('SecurityRepository passkeys (PR5)', () {
+    test('fetchPasskeys calls GET /api/v1/users/self/webauthn', () async {
+      final adapter = _CapturingAdapter(_webauthnListJson);
       final dio = Dio(BaseOptions(baseUrl: 'https://test.local'));
       dio.httpClientAdapter = adapter;
-      final repo = AuthRepository(dio);
+      final repo = SecurityRepository(dio);
 
-      await repo.refreshToken();
+      final passkeys = await repo.fetchPasskeys();
 
-      expect(adapter.lastPath, equals(AuthApiPaths.refresh));
+      expect(adapter.lastPath, equals(AuthApiPaths.webauthnList));
+      expect(passkeys.single.id, 'cred-1');
     });
-  });
 
-  group('SecurityRepository WebAuthn stubs', () {
-    test(
-      'beginWebAuthnRegistration calls POST /api/v1/users/self/webauthn/register/begin',
-      () async {
-        final adapter = _CapturingAdapter(_webauthnBeginJson);
-        final dio = Dio(BaseOptions(baseUrl: 'https://test.local'));
-        dio.httpClientAdapter = adapter;
-        final repo = SecurityRepository(dio);
-
-        await repo.beginWebAuthnRegistration();
-
-        expect(adapter.lastPath, equals(AuthApiPaths.webauthnBegin));
-      },
-    );
-
-    test('deleteWebAuthnCredential calls DELETE with credential id', () async {
+    test('deletePasskey calls DELETE with credential id', () async {
       final adapter = _VoidAdapter();
       final dio = Dio(BaseOptions(baseUrl: 'https://test.local'));
       dio.httpClientAdapter = adapter;
       final repo = SecurityRepository(dio);
 
-      await repo.deleteWebAuthnCredential('cred-123');
+      await repo.deletePasskey('cred-123');
 
       expect(adapter.lastMethod, equals('DELETE'));
       expect(

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/logging/logs.dart';
@@ -11,6 +10,7 @@ import '../../data/printing_repository.dart';
 import '../../data/printing_spools_controller.dart';
 import '../../models/printing_models.dart';
 import 'printing_filament_picker_sheet.dart';
+import 'printing_number_input.dart';
 
 /// Client-side row cap for the batch-create form. Matches the server
 /// hard-limit of 50 rows per request (`repo_spool.go:282-350`).
@@ -100,8 +100,9 @@ class _PrintingBatchSpoolFormSheetState
       await ref.read(printingSpoolsControllerProvider.notifier).load();
 
       if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context)
+      messenger
         ..clearSnackBars()
         ..showSnackBar(
           SnackBar(
@@ -252,8 +253,8 @@ class _BatchRowState {
   final TextEditingController priceCtrl = TextEditingController();
   final TextEditingController notesCtrl = TextEditingController();
 
-  double get weight => double.tryParse(weightCtrl.text.trim()) ?? 0.0;
-  double get price => double.tryParse(priceCtrl.text.trim()) ?? 0.0;
+  double get weight => parsePrintingDecimal(weightCtrl.text) ?? 0.0;
+  double get price => parsePrintingDecimal(priceCtrl.text) ?? 0.0;
   String get notes => notesCtrl.text.trim();
 
   void dispose() {
@@ -331,9 +332,7 @@ class _BatchRowTile extends ConsumerWidget {
           TextFormField(
             controller: state.weightCtrl,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
-            ],
+            inputFormatters: [printingDecimalFormatter],
             decoration: InputDecoration(
               labelText: l10n.printingInitialWeightLabel,
             ),
@@ -342,7 +341,7 @@ class _BatchRowTile extends ConsumerWidget {
               if (v == null || v.trim().isEmpty) {
                 return l10n.printingBatchSpoolWeightRequired;
               }
-              final n = double.tryParse(v.trim());
+              final n = parsePrintingDecimal(v);
               if (n == null || n <= 0) {
                 return l10n.printingBatchSpoolWeightRequired;
               }
@@ -353,11 +352,16 @@ class _BatchRowTile extends ConsumerWidget {
           TextFormField(
             controller: state.priceCtrl,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
-            ],
-            decoration: const InputDecoration(labelText: 'Price (optional)'),
+            inputFormatters: [printingDecimalFormatter],
+            decoration: InputDecoration(
+              labelText: l10n.printingPriceFieldLabel,
+            ),
             onChanged: (_) => onChanged(),
+            validator: (v) {
+              if (v == null || v.trim().isEmpty) return null;
+              final n = parsePrintingDecimal(v);
+              return n == null || n < 0 ? l10n.printingPriceInvalid : null;
+            },
           ),
           const SizedBox(height: HoomiSpacing.sm),
           TextFormField(

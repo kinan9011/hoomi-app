@@ -21,6 +21,7 @@ SubscriptionStatus _$SubscriptionStatusFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubscriptionStatus {
+  @JsonKey(unknownEnumValue: SubscriptionTier.free)
   SubscriptionTier get tier => throw _privateConstructorUsedError;
   bool get isActive => throw _privateConstructorUsedError;
   String? get expiresAt => throw _privateConstructorUsedError;
@@ -42,7 +43,11 @@ abstract class $SubscriptionStatusCopyWith<$Res> {
     $Res Function(SubscriptionStatus) then,
   ) = _$SubscriptionStatusCopyWithImpl<$Res, SubscriptionStatus>;
   @useResult
-  $Res call({SubscriptionTier tier, bool isActive, String? expiresAt});
+  $Res call({
+    @JsonKey(unknownEnumValue: SubscriptionTier.free) SubscriptionTier tier,
+    bool isActive,
+    String? expiresAt,
+  });
 }
 
 /// @nodoc
@@ -93,7 +98,11 @@ abstract class _$$SubscriptionStatusImplCopyWith<$Res>
   ) = __$$SubscriptionStatusImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({SubscriptionTier tier, bool isActive, String? expiresAt});
+  $Res call({
+    @JsonKey(unknownEnumValue: SubscriptionTier.free) SubscriptionTier tier,
+    bool isActive,
+    String? expiresAt,
+  });
 }
 
 /// @nodoc
@@ -137,7 +146,7 @@ class __$$SubscriptionStatusImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubscriptionStatusImpl implements _SubscriptionStatus {
   const _$SubscriptionStatusImpl({
-    required this.tier,
+    @JsonKey(unknownEnumValue: SubscriptionTier.free) required this.tier,
     required this.isActive,
     this.expiresAt,
   });
@@ -146,6 +155,7 @@ class _$SubscriptionStatusImpl implements _SubscriptionStatus {
       _$$SubscriptionStatusImplFromJson(json);
 
   @override
+  @JsonKey(unknownEnumValue: SubscriptionTier.free)
   final SubscriptionTier tier;
   @override
   final bool isActive;
@@ -192,6 +202,7 @@ class _$SubscriptionStatusImpl implements _SubscriptionStatus {
 
 abstract class _SubscriptionStatus implements SubscriptionStatus {
   const factory _SubscriptionStatus({
+    @JsonKey(unknownEnumValue: SubscriptionTier.free)
     required final SubscriptionTier tier,
     required final bool isActive,
     final String? expiresAt,
@@ -201,6 +212,7 @@ abstract class _SubscriptionStatus implements SubscriptionStatus {
       _$SubscriptionStatusImpl.fromJson;
 
   @override
+  @JsonKey(unknownEnumValue: SubscriptionTier.free)
   SubscriptionTier get tier;
   @override
   bool get isActive;

@@ -49,126 +49,161 @@ Future<bool> _pushStepEdit(
   return ok;
 }
 
+/// "09:42" countdown label.
+String formatStepTimer(Duration remaining) {
+  // Round up so a fresh 5-minute timer reads 05:00, not 04:59.
+  final totalSeconds = (remaining.inMilliseconds + 999) ~/ 1000;
+  final hours = totalSeconds ~/ 3600;
+  final minutes = (totalSeconds % 3600) ~/ 60;
+  final seconds = totalSeconds % 60;
+  final mm = minutes.toString().padLeft(2, '0');
+  final ss = seconds.toString().padLeft(2, '0');
+  return hours > 0 ? '$hours:$mm:$ss' : '$mm:$ss';
+}
+
+/// One recipe step: number, title, body, sub-steps, duration and photo.
+///
+/// When [done] is non-null the row is in cooking mode: tapping toggles the
+/// step and the duration becomes a timer control.
 class RecipeStepRow extends ConsumerWidget {
-  const RecipeStepRow({super.key, required this.recipeId, required this.step});
+  const RecipeStepRow({
+    super.key,
+    required this.recipeId,
+    required this.step,
+    this.done,
+    this.onToggleDone,
+    this.timerRemaining,
+    this.onStartTimer,
+    this.onCancelTimer,
+  });
 
   final String recipeId;
   final RecipeStepOut step;
+  final bool? done;
+  final VoidCallback? onToggleDone;
+
+  /// Time left on this step's running timer; null when none is running.
+  final Duration? timerRemaining;
+  final VoidCallback? onStartTimer;
+  final VoidCallback? onCancelTimer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
+    final cooking = done != null;
+    final isDone = done ?? false;
+    final bodyColor = isDone ? colors.inkMuted : colors.inkSoft;
 
-    final textContent = Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          label: l10n.recipeDetailStepNumber(step.position),
-          child: ExcludeSemantics(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.accentSoft,
-                shape: BoxShape.circle,
-              ),
-              child: SizedBox.square(
-                dimension: 32,
-                child: Center(
-                  child: Text(
-                    '${step.position}',
-                    style: textTheme.titleSmall?.copyWith(
-                      color: colors.accentDeep,
-                      fontWeight: FontWeight.w800,
-                    ),
+    final badge = DecoratedBox(
+      decoration: BoxDecoration(
+        color: isDone ? colors.success : colors.accentSoft,
+        shape: BoxShape.circle,
+      ),
+      child: SizedBox.square(
+        dimension: 32,
+        child: Center(
+          child: isDone
+              ? Icon(Icons.check_rounded, size: 20, color: colors.surface)
+              : Text(
+                  '${step.position}',
+                  style: textTheme.titleSmall?.copyWith(
+                    color: colors.accentDeep,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-              ),
+        ),
+      ),
+    );
+
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (step.title.isNotEmpty) ...[
+          Text(
+            step.title,
+            style: textTheme.titleMedium?.copyWith(
+              color: isDone ? colors.inkMuted : colors.ink,
+              fontWeight: FontWeight.w700,
+              decoration: isDone ? TextDecoration.lineThrough : null,
             ),
           ),
-        ),
+          const SizedBox(height: HoomiSpacing.xs),
+        ],
+        if (step.body.isNotEmpty)
+          Text(
+            step.body,
+            style: textTheme.bodyLarge?.copyWith(color: bodyColor, height: 1.5),
+          ),
+        if (step.subSteps.isNotEmpty) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          for (final subStep in step.subSteps)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(
+                start: HoomiSpacing.sm,
+                bottom: HoomiSpacing.xs,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '•',
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colors.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      subStep.text,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: bodyColor,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ],
+    );
+
+    final textColumn = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ExcludeSemantics(child: badge),
         const SizedBox(width: HoomiSpacing.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (step.title.isNotEmpty) ...[
-                Text(
-                  step.title,
-                  style: textTheme.titleMedium?.copyWith(
-                    color: colors.ink,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-              ],
-              if (step.body.isNotEmpty)
-                Text(
-                  step.body,
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: colors.inkSoft,
-                    height: 1.45,
-                  ),
-                ),
-              if (step.subSteps.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: HoomiSpacing.sm,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final subStep in step.subSteps)
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            bottom: HoomiSpacing.xs,
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '•',
-                                style: textTheme.bodyMedium?.copyWith(
-                                  color: colors.inkMuted,
-                                ),
-                              ),
-                              const SizedBox(width: HoomiSpacing.xs),
-                              Expanded(
-                                child: Text(
-                                  subStep.text,
-                                  style: textTheme.bodyMedium?.copyWith(
-                                    color: colors.inkSoft,
-                                    height: 1.4,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+              // Tapping the text toggles the step while cooking.
+              Semantics(
+                container: true,
+                checked: cooking ? isDone : null,
+                label: l10n.recipeDetailStepNumber(step.position),
+                hint: cooking ? l10n.recipeDetailCookToggleStepHint : null,
+                onTap: cooking ? onToggleDone : null,
+                child: cooking
+                    ? InkWell(
+                        onTap: onToggleDone,
+                        borderRadius: BorderRadius.circular(
+                          HoomiSpacing.radiusMd,
                         ),
-                    ],
-                  ),
-                ),
-              ],
+                        child: details,
+                      )
+                    : details,
+              ),
               if (step.durationMinutes > 0) ...[
                 const SizedBox(height: HoomiSpacing.sm),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.schedule_outlined,
-                      size: 16,
-                      color: colors.inkMuted,
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Text(
-                      l10n.recipeMinutesShort(step.durationMinutes),
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+                _DurationControl(
+                  minutes: step.durationMinutes,
+                  cooking: cooking && !isDone,
+                  remaining: timerRemaining,
+                  onStart: onStartTimer,
+                  onCancel: onCancelTimer,
                 ),
               ],
             ],
@@ -181,24 +216,23 @@ class RecipeStepRow extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final hasImage = step.imagePath.isNotEmpty;
-          final stackImage = hasImage && constraints.maxWidth < 420;
-
-          if (!hasImage) return textContent;
+          if (step.imagePath.isEmpty) return textColumn;
 
           final image = _StepImage(recipeId: recipeId, step: step, ref: ref);
-
-          if (stackImage) {
+          if (constraints.maxWidth < 420) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                textContent,
+                textColumn,
                 const SizedBox(height: HoomiSpacing.md),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 280),
-                    child: AspectRatio(aspectRatio: 4 / 3, child: image),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 48),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 280),
+                      child: AspectRatio(aspectRatio: 4 / 3, child: image),
+                    ),
                   ),
                 ),
               ],
@@ -208,13 +242,83 @@ class RecipeStepRow extends ConsumerWidget {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: textContent),
+              Expanded(child: textColumn),
               const SizedBox(width: HoomiSpacing.md),
-              SizedBox(width: 96, height: 96, child: image),
+              SizedBox(width: 112, height: 112, child: image),
             ],
           );
         },
       ),
+    );
+  }
+}
+
+class _DurationControl extends StatelessWidget {
+  const _DurationControl({
+    required this.minutes,
+    required this.cooking,
+    required this.remaining,
+    required this.onStart,
+    required this.onCancel,
+  });
+
+  final int minutes;
+  final bool cooking;
+  final Duration? remaining;
+  final VoidCallback? onStart;
+  final VoidCallback? onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
+    final label = l10n.recipeMinutesShort(minutes);
+    final left = remaining;
+
+    if (left != null) {
+      return InputChip(
+        avatar: Icon(Icons.timer_outlined, size: 18, color: colors.accentDeep),
+        label: Text(
+          formatStepTimer(left),
+          style: textTheme.labelLarge?.copyWith(
+            color: colors.accentDeep,
+            fontWeight: FontWeight.w700,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+        backgroundColor: colors.accentSoft,
+        side: BorderSide.none,
+        onDeleted: onCancel,
+        deleteIcon: const Icon(Icons.close_rounded, size: 18),
+        deleteButtonTooltipMessage: l10n.recipeDetailTimerCancel,
+        onPressed: onCancel,
+        tooltip: l10n.recipeDetailTimerCancel,
+      );
+    }
+
+    if (cooking && onStart != null) {
+      return ActionChip(
+        avatar: Icon(Icons.play_arrow_rounded, size: 18, color: colors.ink),
+        label: Text(label),
+        tooltip: l10n.recipeDetailTimerStart(minutes),
+        onPressed: onStart,
+      );
+    }
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(Icons.schedule_outlined, size: 16, color: colors.inkMuted),
+        const SizedBox(width: HoomiSpacing.xs),
+        Text(
+          label,
+          style: textTheme.bodySmall?.copyWith(
+            color: colors.inkMuted,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
     );
   }
 }

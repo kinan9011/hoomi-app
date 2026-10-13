@@ -3,8 +3,10 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hidden_amount_text.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../models/expenses_models.dart';
+import '../../models/expenses_money.dart';
 
 /// One UI compliant list item row for an individual transaction.
 class TransactionListRow extends StatelessWidget {
@@ -61,14 +63,18 @@ class TransactionListRow extends StatelessWidget {
         ? tx.merchant
         : (category?.name ?? account?.name ?? '');
     final ts = tx.date;
-    final time = ts == null ? '' : DateFormat.Hm().format(ts);
-    final formattedAmount = double.tryParse(tx.amount) != null
-        ? NumberFormat('#,##0.00').format(double.parse(tx.amount))
-        : tx.amount;
+    final locale = Localizations.localeOf(context).toString();
+    final time = ts == null ? '' : DateFormat.Hm(locale).format(ts);
+    final formattedAmount = formatExpensesMoney(
+      context,
+      tx.displayAmount,
+      currency: account?.currency,
+    );
 
     return Semantics(
       button: true,
-      label: '$title, ${_sign()}$formattedAmount',
+      label:
+          '$title, ${HiddenAmountText.semanticsAmount(context, amount: '${_sign()}$formattedAmount', hidden: tx.hideAmount, revealKey: tx.id)}',
       child: Material(
         color: isSelected
             ? colors.accent.withValues(alpha: 0.08)
@@ -123,11 +129,16 @@ class TransactionListRow extends StatelessWidget {
                       Row(
                         children: [
                           if (category != null) ...[
-                            Text(
-                              category!.name,
-                              style: HoomiOneUi.subList(
-                                context,
-                              )?.copyWith(color: colors.inkMuted, fontSize: 13),
+                            Flexible(
+                              child: Text(
+                                category!.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: HoomiOneUi.subList(context)?.copyWith(
+                                  color: colors.inkMuted,
+                                  fontSize: 13,
+                                ),
+                              ),
                             ),
                             if (tx.comment.isNotEmpty || time.isNotEmpty)
                               Text(
@@ -167,8 +178,10 @@ class TransactionListRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      '${_sign()}$formattedAmount',
+                    HiddenAmountText(
+                      text: '${_sign()}$formattedAmount',
+                      hidden: tx.hideAmount,
+                      revealKey: tx.id,
                       style: HoomiOneUi.mainList(context)?.copyWith(
                         color: _amountColor(context, colors),
                         fontWeight: FontWeight.w700,
@@ -187,8 +200,11 @@ class TransactionListRow extends StatelessWidget {
                           ).colorScheme.surfaceContainerLow,
                           borderRadius: BorderRadius.circular(4),
                         ),
+                        constraints: const BoxConstraints(maxWidth: 120),
                         child: Text(
                           account!.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: HoomiOneUi.subList(context)?.copyWith(
                             color: colors.inkMuted,
                             fontSize: 11,

@@ -96,7 +96,7 @@ class HoomiBottomBar extends StatelessWidget {
     return Center(
       child: Semantics(
         button: true,
-        label: 'Scan QR Code',
+        label: l10n.scanTitle,
         child: GestureDetector(
           onTap: () => context.push(Routes.scan_),
           child: Container(
@@ -136,6 +136,7 @@ class HoomiBottomBar extends StatelessWidget {
         : colorScheme.onSurfaceVariant;
 
     final content = Semantics(
+      button: true,
       selected: isSelected,
       label: dest.label(l10n),
       child: InkWell(
@@ -156,7 +157,15 @@ class HoomiBottomBar extends StatelessWidget {
               style: Theme.of(
                 context,
               ).textTheme.labelSmall!.copyWith(color: color),
-              child: Text(dest.label(l10n), overflow: TextOverflow.ellipsis),
+              // The Semantics above already carries the label.
+              child: ExcludeSemantics(
+                child: Text(
+                  dest.label(l10n),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ),
           ],
         ),
@@ -359,11 +368,16 @@ class _NotchedShell extends HoomiBottomBar {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Text(
-            'Scan', // You can localize this string if needed
-            style: Theme.of(
-              context,
-            ).textTheme.labelSmall?.copyWith(color: hoomiColors.accent),
+          // The scanner FAB above carries the semantic label.
+          ExcludeSemantics(
+            child: Text(
+              l10n.scanTitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: hoomiColors.accent),
+            ),
           ),
           const SizedBox(height: 8),
         ],

@@ -567,7 +567,11 @@ mixin _$WardrobeRuleFinding {
   String? get ruleId => throw _privateConstructorUsedError;
   String? get subjectSummary => throw _privateConstructorUsedError;
   String? get explanation => throw _privateConstructorUsedError;
-  bool get forced => throw _privateConstructorUsedError;
+  bool get forced =>
+      throw _privateConstructorUsedError; // Machine-readable reason (WR37): packing findings and wishlist advice
+  // carry a stable `code` + `params`; the English text is the fallback.
+  String? get code => throw _privateConstructorUsedError;
+  Map<String, dynamic> get params => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeRuleFinding to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -592,6 +596,8 @@ abstract class $WardrobeRuleFindingCopyWith<$Res> {
     String? subjectSummary,
     String? explanation,
     bool forced,
+    String? code,
+    Map<String, dynamic> params,
   });
 }
 
@@ -615,6 +621,8 @@ class _$WardrobeRuleFindingCopyWithImpl<$Res, $Val extends WardrobeRuleFinding>
     Object? subjectSummary = freezed,
     Object? explanation = freezed,
     Object? forced = null,
+    Object? code = freezed,
+    Object? params = null,
   }) {
     return _then(
       _value.copyWith(
@@ -638,6 +646,14 @@ class _$WardrobeRuleFindingCopyWithImpl<$Res, $Val extends WardrobeRuleFinding>
                 ? _value.forced
                 : forced // ignore: cast_nullable_to_non_nullable
                       as bool,
+            code: freezed == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            params: null == params
+                ? _value.params
+                : params // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
           )
           as $Val,
     );
@@ -659,6 +675,8 @@ abstract class _$$WardrobeRuleFindingImplCopyWith<$Res>
     String? subjectSummary,
     String? explanation,
     bool forced,
+    String? code,
+    Map<String, dynamic> params,
   });
 }
 
@@ -681,6 +699,8 @@ class __$$WardrobeRuleFindingImplCopyWithImpl<$Res>
     Object? subjectSummary = freezed,
     Object? explanation = freezed,
     Object? forced = null,
+    Object? code = freezed,
+    Object? params = null,
   }) {
     return _then(
       _$WardrobeRuleFindingImpl(
@@ -704,6 +724,14 @@ class __$$WardrobeRuleFindingImplCopyWithImpl<$Res>
             ? _value.forced
             : forced // ignore: cast_nullable_to_non_nullable
                   as bool,
+        code: freezed == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        params: null == params
+            ? _value._params
+            : params // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
       ),
     );
   }
@@ -719,7 +747,9 @@ class _$WardrobeRuleFindingImpl implements _WardrobeRuleFinding {
     this.subjectSummary,
     this.explanation,
     this.forced = false,
-  });
+    this.code,
+    final Map<String, dynamic> params = const <String, dynamic>{},
+  }) : _params = params;
 
   factory _$WardrobeRuleFindingImpl.fromJson(Map<String, dynamic> json) =>
       _$$WardrobeRuleFindingImplFromJson(json);
@@ -735,10 +765,22 @@ class _$WardrobeRuleFindingImpl implements _WardrobeRuleFinding {
   @override
   @JsonKey()
   final bool forced;
+  // Machine-readable reason (WR37): packing findings and wishlist advice
+  // carry a stable `code` + `params`; the English text is the fallback.
+  @override
+  final String? code;
+  final Map<String, dynamic> _params;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get params {
+    if (_params is EqualUnmodifiableMapView) return _params;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_params);
+  }
 
   @override
   String toString() {
-    return 'WardrobeRuleFinding(severity: $severity, ruleId: $ruleId, subjectSummary: $subjectSummary, explanation: $explanation, forced: $forced)';
+    return 'WardrobeRuleFinding(severity: $severity, ruleId: $ruleId, subjectSummary: $subjectSummary, explanation: $explanation, forced: $forced, code: $code, params: $params)';
   }
 
   @override
@@ -753,7 +795,9 @@ class _$WardrobeRuleFindingImpl implements _WardrobeRuleFinding {
                 other.subjectSummary == subjectSummary) &&
             (identical(other.explanation, explanation) ||
                 other.explanation == explanation) &&
-            (identical(other.forced, forced) || other.forced == forced));
+            (identical(other.forced, forced) || other.forced == forced) &&
+            (identical(other.code, code) || other.code == code) &&
+            const DeepCollectionEquality().equals(other._params, _params));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -765,6 +809,8 @@ class _$WardrobeRuleFindingImpl implements _WardrobeRuleFinding {
     subjectSummary,
     explanation,
     forced,
+    code,
+    const DeepCollectionEquality().hash(_params),
   );
 
   /// Create a copy of WardrobeRuleFinding
@@ -791,6 +837,8 @@ abstract class _WardrobeRuleFinding implements WardrobeRuleFinding {
     final String? subjectSummary,
     final String? explanation,
     final bool forced,
+    final String? code,
+    final Map<String, dynamic> params,
   }) = _$WardrobeRuleFindingImpl;
 
   factory _WardrobeRuleFinding.fromJson(Map<String, dynamic> json) =
@@ -805,7 +853,12 @@ abstract class _WardrobeRuleFinding implements WardrobeRuleFinding {
   @override
   String? get explanation;
   @override
-  bool get forced;
+  bool get forced; // Machine-readable reason (WR37): packing findings and wishlist advice
+  // carry a stable `code` + `params`; the English text is the fallback.
+  @override
+  String? get code;
+  @override
+  Map<String, dynamic> get params;
 
   /// Create a copy of WardrobeRuleFinding
   /// with the given fields replaced by the non-null parameter values.
@@ -831,6 +884,7 @@ mixin _$WardrobeLookWriteRequest {
   String? get notes => throw _privateConstructorUsedError;
   int? get rating => throw _privateConstructorUsedError;
   String? get coverPhotoMetaId => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
   List<WardrobeLookItemInput>? get items => throw _privateConstructorUsedError;
   bool? get forceSave => throw _privateConstructorUsedError;
 
@@ -860,7 +914,7 @@ abstract class $WardrobeLookWriteRequestCopyWith<$Res> {
     String? notes,
     int? rating,
     String? coverPhotoMetaId,
-    List<WardrobeLookItemInput>? items,
+    @JsonKey(includeIfNull: false) List<WardrobeLookItemInput>? items,
     bool? forceSave,
   });
 }
@@ -960,7 +1014,7 @@ abstract class _$$WardrobeLookWriteRequestImplCopyWith<$Res>
     String? notes,
     int? rating,
     String? coverPhotoMetaId,
-    List<WardrobeLookItemInput>? items,
+    @JsonKey(includeIfNull: false) List<WardrobeLookItemInput>? items,
     bool? forceSave,
   });
 }
@@ -1054,7 +1108,7 @@ class _$WardrobeLookWriteRequestImpl implements _WardrobeLookWriteRequest {
     this.notes,
     this.rating,
     this.coverPhotoMetaId,
-    final List<WardrobeLookItemInput>? items,
+    @JsonKey(includeIfNull: false) final List<WardrobeLookItemInput>? items,
     this.forceSave,
   }) : _items = items;
 
@@ -1079,6 +1133,7 @@ class _$WardrobeLookWriteRequestImpl implements _WardrobeLookWriteRequest {
   final String? coverPhotoMetaId;
   final List<WardrobeLookItemInput>? _items;
   @override
+  @JsonKey(includeIfNull: false)
   List<WardrobeLookItemInput>? get items {
     final value = _items;
     if (value == null) return null;
@@ -1159,7 +1214,7 @@ abstract class _WardrobeLookWriteRequest implements WardrobeLookWriteRequest {
     final String? notes,
     final int? rating,
     final String? coverPhotoMetaId,
-    final List<WardrobeLookItemInput>? items,
+    @JsonKey(includeIfNull: false) final List<WardrobeLookItemInput>? items,
     final bool? forceSave,
   }) = _$WardrobeLookWriteRequestImpl;
 
@@ -1183,6 +1238,7 @@ abstract class _WardrobeLookWriteRequest implements WardrobeLookWriteRequest {
   @override
   String? get coverPhotoMetaId;
   @override
+  @JsonKey(includeIfNull: false)
   List<WardrobeLookItemInput>? get items;
   @override
   bool? get forceSave;
@@ -1676,9 +1732,7 @@ WardrobeLookDetail _$WardrobeLookDetailFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$WardrobeLookDetail {
-  @JsonKey(name: 'Look')
   Object? get look => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Items')
   List<WardrobeLookItem> get items => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeLookDetail to a JSON map.
@@ -1698,10 +1752,7 @@ abstract class $WardrobeLookDetailCopyWith<$Res> {
     $Res Function(WardrobeLookDetail) then,
   ) = _$WardrobeLookDetailCopyWithImpl<$Res, WardrobeLookDetail>;
   @useResult
-  $Res call({
-    @JsonKey(name: 'Look') Object? look,
-    @JsonKey(name: 'Items') List<WardrobeLookItem> items,
-  });
+  $Res call({Object? look, List<WardrobeLookItem> items});
 }
 
 /// @nodoc
@@ -1741,10 +1792,7 @@ abstract class _$$WardrobeLookDetailImplCopyWith<$Res>
   ) = __$$WardrobeLookDetailImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    @JsonKey(name: 'Look') Object? look,
-    @JsonKey(name: 'Items') List<WardrobeLookItem> items,
-  });
+  $Res call({Object? look, List<WardrobeLookItem> items});
 }
 
 /// @nodoc
@@ -1778,8 +1826,7 @@ class __$$WardrobeLookDetailImplCopyWithImpl<$Res>
 @JsonSerializable(explicitToJson: true)
 class _$WardrobeLookDetailImpl implements _WardrobeLookDetail {
   const _$WardrobeLookDetailImpl({
-    @JsonKey(name: 'Look') this.look,
-    @JsonKey(name: 'Items')
+    this.look,
     final List<WardrobeLookItem> items = const <WardrobeLookItem>[],
   }) : _items = items;
 
@@ -1787,11 +1834,10 @@ class _$WardrobeLookDetailImpl implements _WardrobeLookDetail {
       _$$WardrobeLookDetailImplFromJson(json);
 
   @override
-  @JsonKey(name: 'Look')
   final Object? look;
   final List<WardrobeLookItem> _items;
   @override
-  @JsonKey(name: 'Items')
+  @JsonKey()
   List<WardrobeLookItem> get items {
     if (_items is EqualUnmodifiableListView) return _items;
     // ignore: implicit_dynamic_type
@@ -1839,18 +1885,16 @@ class _$WardrobeLookDetailImpl implements _WardrobeLookDetail {
 
 abstract class _WardrobeLookDetail implements WardrobeLookDetail {
   const factory _WardrobeLookDetail({
-    @JsonKey(name: 'Look') final Object? look,
-    @JsonKey(name: 'Items') final List<WardrobeLookItem> items,
+    final Object? look,
+    final List<WardrobeLookItem> items,
   }) = _$WardrobeLookDetailImpl;
 
   factory _WardrobeLookDetail.fromJson(Map<String, dynamic> json) =
       _$WardrobeLookDetailImpl.fromJson;
 
   @override
-  @JsonKey(name: 'Look')
   Object? get look;
   @override
-  @JsonKey(name: 'Items')
   List<WardrobeLookItem> get items;
 
   /// Create a copy of WardrobeLookDetail
@@ -2233,9 +2277,7 @@ WardrobeLookCloneResult _$WardrobeLookCloneResultFromJson(
 
 /// @nodoc
 mixin _$WardrobeLookCloneResult {
-  @JsonKey(name: 'NewLookID')
   String get newLookId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Items')
   List<WardrobeLookItem> get items => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeLookCloneResult to a JSON map.
@@ -2255,10 +2297,7 @@ abstract class $WardrobeLookCloneResultCopyWith<$Res> {
     $Res Function(WardrobeLookCloneResult) then,
   ) = _$WardrobeLookCloneResultCopyWithImpl<$Res, WardrobeLookCloneResult>;
   @useResult
-  $Res call({
-    @JsonKey(name: 'NewLookID') String newLookId,
-    @JsonKey(name: 'Items') List<WardrobeLookItem> items,
-  });
+  $Res call({String newLookId, List<WardrobeLookItem> items});
 }
 
 /// @nodoc
@@ -2304,10 +2343,7 @@ abstract class _$$WardrobeLookCloneResultImplCopyWith<$Res>
   ) = __$$WardrobeLookCloneResultImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    @JsonKey(name: 'NewLookID') String newLookId,
-    @JsonKey(name: 'Items') List<WardrobeLookItem> items,
-  });
+  $Res call({String newLookId, List<WardrobeLookItem> items});
 }
 
 /// @nodoc
@@ -2345,11 +2381,10 @@ class __$$WardrobeLookCloneResultImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-@JsonSerializable(explicitToJson: true)
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class _$WardrobeLookCloneResultImpl implements _WardrobeLookCloneResult {
   const _$WardrobeLookCloneResultImpl({
-    @JsonKey(name: 'NewLookID') required this.newLookId,
-    @JsonKey(name: 'Items')
+    required this.newLookId,
     final List<WardrobeLookItem> items = const <WardrobeLookItem>[],
   }) : _items = items;
 
@@ -2357,11 +2392,10 @@ class _$WardrobeLookCloneResultImpl implements _WardrobeLookCloneResult {
       _$$WardrobeLookCloneResultImplFromJson(json);
 
   @override
-  @JsonKey(name: 'NewLookID')
   final String newLookId;
   final List<WardrobeLookItem> _items;
   @override
-  @JsonKey(name: 'Items')
+  @JsonKey()
   List<WardrobeLookItem> get items {
     if (_items is EqualUnmodifiableListView) return _items;
     // ignore: implicit_dynamic_type
@@ -2410,18 +2444,16 @@ class _$WardrobeLookCloneResultImpl implements _WardrobeLookCloneResult {
 
 abstract class _WardrobeLookCloneResult implements WardrobeLookCloneResult {
   const factory _WardrobeLookCloneResult({
-    @JsonKey(name: 'NewLookID') required final String newLookId,
-    @JsonKey(name: 'Items') final List<WardrobeLookItem> items,
+    required final String newLookId,
+    final List<WardrobeLookItem> items,
   }) = _$WardrobeLookCloneResultImpl;
 
   factory _WardrobeLookCloneResult.fromJson(Map<String, dynamic> json) =
       _$WardrobeLookCloneResultImpl.fromJson;
 
   @override
-  @JsonKey(name: 'NewLookID')
   String get newLookId;
   @override
-  @JsonKey(name: 'Items')
   List<WardrobeLookItem> get items;
 
   /// Create a copy of WardrobeLookCloneResult
@@ -3103,15 +3135,15 @@ class __$$WardrobeRuleImplCopyWithImpl<$Res>
 class _$WardrobeRuleImpl implements _WardrobeRule {
   const _$WardrobeRuleImpl({
     required this.id,
-    required this.groupId,
+    this.groupId = '',
     required this.kind,
     required this.subjectKind,
     required this.subjectValue,
     required this.targetKind,
     required this.targetValue,
     required this.severity,
-    required this.reason,
-    this.enabled = true,
+    this.reason = '',
+    this.enabled = false,
   });
 
   factory _$WardrobeRuleImpl.fromJson(Map<String, dynamic> json) =>
@@ -3120,6 +3152,7 @@ class _$WardrobeRuleImpl implements _WardrobeRule {
   @override
   final String id;
   @override
+  @JsonKey()
   final String groupId;
   @override
   final String kind;
@@ -3134,6 +3167,7 @@ class _$WardrobeRuleImpl implements _WardrobeRule {
   @override
   final String severity;
   @override
+  @JsonKey()
   final String reason;
   @override
   @JsonKey()
@@ -3199,14 +3233,14 @@ class _$WardrobeRuleImpl implements _WardrobeRule {
 abstract class _WardrobeRule implements WardrobeRule {
   const factory _WardrobeRule({
     required final String id,
-    required final String groupId,
+    final String groupId,
     required final String kind,
     required final String subjectKind,
     required final String subjectValue,
     required final String targetKind,
     required final String targetValue,
     required final String severity,
-    required final String reason,
+    final String reason,
     final bool enabled,
   }) = _$WardrobeRuleImpl;
 
@@ -6168,7 +6202,11 @@ class __$$WardrobePlanUpdateRequestImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+@JsonSerializable(
+  fieldRename: FieldRename.snake,
+  explicitToJson: true,
+  includeIfNull: false,
+)
 class _$WardrobePlanUpdateRequestImpl implements _WardrobePlanUpdateRequest {
   const _$WardrobePlanUpdateRequestImpl({
     this.lookId,
@@ -6457,7 +6495,12 @@ mixin _$WardrobeReportCandidate {
   int get daysOwned => throw _privateConstructorUsedError;
   int get wears => throw _privateConstructorUsedError;
   int? get costPerWearMinor => throw _privateConstructorUsedError;
-  String? get sourceRuleId => throw _privateConstructorUsedError;
+  String? get sourceRuleId =>
+      throw _privateConstructorUsedError; // WR38: ISO currency of costPerWearMinor (the item's purchase currency).
+  String? get currency =>
+      throw _privateConstructorUsedError; // WR37: stable reason code + params; `reason` is the English fallback.
+  String? get code => throw _privateConstructorUsedError;
+  Map<String, dynamic> get params => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeReportCandidate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -6485,6 +6528,9 @@ abstract class $WardrobeReportCandidateCopyWith<$Res> {
     int wears,
     int? costPerWearMinor,
     String? sourceRuleId,
+    String? currency,
+    String? code,
+    Map<String, dynamic> params,
   });
 }
 
@@ -6514,6 +6560,9 @@ class _$WardrobeReportCandidateCopyWithImpl<
     Object? wears = null,
     Object? costPerWearMinor = freezed,
     Object? sourceRuleId = freezed,
+    Object? currency = freezed,
+    Object? code = freezed,
+    Object? params = null,
   }) {
     return _then(
       _value.copyWith(
@@ -6549,6 +6598,18 @@ class _$WardrobeReportCandidateCopyWithImpl<
                 ? _value.sourceRuleId
                 : sourceRuleId // ignore: cast_nullable_to_non_nullable
                       as String?,
+            currency: freezed == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            code: freezed == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            params: null == params
+                ? _value.params
+                : params // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
           )
           as $Val,
     );
@@ -6573,6 +6634,9 @@ abstract class _$$WardrobeReportCandidateImplCopyWith<$Res>
     int wears,
     int? costPerWearMinor,
     String? sourceRuleId,
+    String? currency,
+    String? code,
+    Map<String, dynamic> params,
   });
 }
 
@@ -6602,6 +6666,9 @@ class __$$WardrobeReportCandidateImplCopyWithImpl<$Res>
     Object? wears = null,
     Object? costPerWearMinor = freezed,
     Object? sourceRuleId = freezed,
+    Object? currency = freezed,
+    Object? code = freezed,
+    Object? params = null,
   }) {
     return _then(
       _$WardrobeReportCandidateImpl(
@@ -6637,6 +6704,18 @@ class __$$WardrobeReportCandidateImplCopyWithImpl<$Res>
             ? _value.sourceRuleId
             : sourceRuleId // ignore: cast_nullable_to_non_nullable
                   as String?,
+        currency: freezed == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        code: freezed == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        params: null == params
+            ? _value._params
+            : params // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
       ),
     );
   }
@@ -6655,7 +6734,10 @@ class _$WardrobeReportCandidateImpl implements _WardrobeReportCandidate {
     this.wears = 0,
     this.costPerWearMinor,
     this.sourceRuleId,
-  });
+    this.currency,
+    this.code,
+    final Map<String, dynamic> params = const <String, dynamic>{},
+  }) : _params = params;
 
   factory _$WardrobeReportCandidateImpl.fromJson(Map<String, dynamic> json) =>
       _$$WardrobeReportCandidateImplFromJson(json);
@@ -6678,10 +6760,24 @@ class _$WardrobeReportCandidateImpl implements _WardrobeReportCandidate {
   final int? costPerWearMinor;
   @override
   final String? sourceRuleId;
+  // WR38: ISO currency of costPerWearMinor (the item's purchase currency).
+  @override
+  final String? currency;
+  // WR37: stable reason code + params; `reason` is the English fallback.
+  @override
+  final String? code;
+  final Map<String, dynamic> _params;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get params {
+    if (_params is EqualUnmodifiableMapView) return _params;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_params);
+  }
 
   @override
   String toString() {
-    return 'WardrobeReportCandidate(itemId: $itemId, name: $name, reason: $reason, metric: $metric, daysOwned: $daysOwned, wears: $wears, costPerWearMinor: $costPerWearMinor, sourceRuleId: $sourceRuleId)';
+    return 'WardrobeReportCandidate(itemId: $itemId, name: $name, reason: $reason, metric: $metric, daysOwned: $daysOwned, wears: $wears, costPerWearMinor: $costPerWearMinor, sourceRuleId: $sourceRuleId, currency: $currency, code: $code, params: $params)';
   }
 
   @override
@@ -6699,7 +6795,11 @@ class _$WardrobeReportCandidateImpl implements _WardrobeReportCandidate {
             (identical(other.costPerWearMinor, costPerWearMinor) ||
                 other.costPerWearMinor == costPerWearMinor) &&
             (identical(other.sourceRuleId, sourceRuleId) ||
-                other.sourceRuleId == sourceRuleId));
+                other.sourceRuleId == sourceRuleId) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.code, code) || other.code == code) &&
+            const DeepCollectionEquality().equals(other._params, _params));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -6714,6 +6814,9 @@ class _$WardrobeReportCandidateImpl implements _WardrobeReportCandidate {
     wears,
     costPerWearMinor,
     sourceRuleId,
+    currency,
+    code,
+    const DeepCollectionEquality().hash(_params),
   );
 
   /// Create a copy of WardrobeReportCandidate
@@ -6743,6 +6846,9 @@ abstract class _WardrobeReportCandidate implements WardrobeReportCandidate {
     final int wears,
     final int? costPerWearMinor,
     final String? sourceRuleId,
+    final String? currency,
+    final String? code,
+    final Map<String, dynamic> params,
   }) = _$WardrobeReportCandidateImpl;
 
   factory _WardrobeReportCandidate.fromJson(Map<String, dynamic> json) =
@@ -6763,7 +6869,13 @@ abstract class _WardrobeReportCandidate implements WardrobeReportCandidate {
   @override
   int? get costPerWearMinor;
   @override
-  String? get sourceRuleId;
+  String? get sourceRuleId; // WR38: ISO currency of costPerWearMinor (the item's purchase currency).
+  @override
+  String? get currency; // WR37: stable reason code + params; `reason` is the English fallback.
+  @override
+  String? get code;
+  @override
+  Map<String, dynamic> get params;
 
   /// Create a copy of WardrobeReportCandidate
   /// with the given fields replaced by the non-null parameter values.

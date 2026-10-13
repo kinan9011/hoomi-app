@@ -226,8 +226,18 @@ class WardrobeCareSearchResponse with _$WardrobeCareSearchResponse {
 /// server-issued token — `lendsvc.hostLendingCreate` is a hardcoded stub at
 /// this backend snapshot (see lending.md blockers), never assume it
 /// references a verifiable cross-system record.
+///
+/// `due_back`, `contact` and `return_notes` are stored since WR27/WR28;
+/// `next_reminder_at` (= due_back - reminder_days) is cleared on return.
+/// Use [dueBack] for "due on"/"overdue" copy, never [nextReminderAt]
+/// directly — that date is `reminderDays` early.
 @freezed
 class WardrobeLendingDetail with _$WardrobeLendingDetail {
+  const WardrobeLendingDetail._();
+
+  /// Server default when `reminder_days <= 0` (lendsvc `LendOut`).
+  static const int defaultReminderDays = 3;
+
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeLendingDetail({
     required String id,
@@ -249,10 +259,36 @@ class WardrobeLendingDetail with _$WardrobeLendingDetail {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? nextReminderAt,
+
+    /// Stored due-back instant (`due_back`). Older rows may lack it; read
+    /// [dueBack] instead.
+    @JsonKey(
+      name: 'due_back',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? storedDueBack,
+
+    /// Who the item was lent to.
+    String? contact,
+
+    /// Notes written when the item came back (separate from the lend-time
+    /// [conditionNotes]).
+    String? returnNotes,
   }) = _WardrobeLendingDetail;
 
   factory WardrobeLendingDetail.fromJson(Map<String, dynamic> json) =>
       _$WardrobeLendingDetailFromJson(json);
+
+  /// The due-back instant: the stored `due_back`, else (rows written before
+  /// WR27) reconstructed as `nextReminderAt + reminderDays`.
+  DateTime? get dueBack {
+    if (storedDueBack != null) return storedDueBack;
+    final reminder = nextReminderAt;
+    if (reminder == null) return null;
+    final days = (reminderDays ?? 0) > 0 ? reminderDays! : defaultReminderDays;
+    return reminder.add(Duration(days: days));
+  }
 }
 
 /// `POST /items/{id}/lend` request. `dueBack` is effectively required
@@ -294,9 +330,9 @@ class WardrobeLendOutResponse with _$WardrobeLendOutResponse {
       _$WardrobeLendOutResponseFromJson(json);
 }
 
-/// `POST /items/{id}/lend/return` request. Both ids are required; a
-/// genuinely nonexistent `lendingDetailId` surfaces as 422, not 404 — see
-/// lending.md blockers.
+/// `POST /items/{id}/lend/return` request. Both ids are required. `notes`
+/// is stored as the lending's `return_notes` (the lend-time note is kept).
+/// Unknown lending → 404; already returned → 409.
 @freezed
 class WardrobeLendReturnRequest with _$WardrobeLendReturnRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
@@ -382,9 +418,8 @@ class WardrobeBorrowRequest with _$WardrobeBorrowRequest {
       _$WardrobeBorrowRequestFromJson(json);
 }
 
-/// `POST /borrowing/{id}/return` request. Idempotency is NOT enforced —
-/// calling twice on an already-returned record just overwrites
-/// `returnedAt` again with no conflict signal.
+/// `POST /borrowing/{id}/return` request. Unknown record → 404; already
+/// returned → 409.
 @freezed
 class WardrobeBorrowReturnRequest with _$WardrobeBorrowReturnRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)

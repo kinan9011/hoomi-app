@@ -95,6 +95,25 @@ final statisticsControllerProvider =
       );
     });
 
+/// Account id → name for the asset-trends legend. One `/accounts` call —
+/// lighter than `accountListControllerProvider`, which also fans out to every
+/// account's live-balance endpoint. Failures degrade to an empty map (the
+/// legend then shows short ids).
+final statisticsAccountNamesProvider =
+    FutureProvider.autoDispose<Map<String, String>>((ref) async {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      try {
+        final accounts = await ref
+            .read(expensesRepositoryProvider)
+            .fetchAccounts(cancelToken: cancelToken);
+        return {for (final a in accounts) a.id: a.name};
+      } catch (error) {
+        printError(error, null, '[Statistics] account names load failed');
+        return const {};
+      }
+    });
+
 // ─── Controller ──────────────────────────────────────────────────────────────
 
 class StatisticsController extends StateNotifier<StatisticsState> {
@@ -139,13 +158,19 @@ class StatisticsController extends StateNotifier<StatisticsState> {
   }
 
   Future<void> _refetchAmounts(StatsQuery query) async {
+    final generation = _loadGeneration;
+    final groupBy = _groupBy;
     try {
       final amounts = await _repository.fetchStatsAmounts(
         _withFiscalYear(query),
-        groupBy: _groupBy,
+        groupBy: groupBy,
         cancelToken: _cancelToken,
       );
-      if (!mounted) return;
+      // Drop the response if a newer load / groupBy switch superseded it —
+      // otherwise a slow reply would paint the wrong grouping.
+      if (!mounted || generation != _loadGeneration || groupBy != _groupBy) {
+        return;
+      }
       state = state.copyWith(amounts: amounts);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
@@ -165,6 +190,10 @@ class StatisticsController extends StateNotifier<StatisticsState> {
     }
   }
 
+  /// Bumped on every [load]; responses from an older generation are ignored
+  /// so quickly changing the filter can't leave stale charts on screen.
+  int _loadGeneration = 0;
+
   /// Fan out to all 6 endpoints in parallel. One failure rolls the whole
   /// dashboard into the error state — partial data would be confusing for
   /// the user (they'd see some charts but not others for the same query).
@@ -172,6 +201,7 @@ class StatisticsController extends StateNotifier<StatisticsState> {
     // Phase 21 (v2.3): inject fiscalYearStart from format preferences so
     // `/statistics/monthly` produces fiscal-year buckets.
     final effective = _withFiscalYear(query);
+    final generation = ++_loadGeneration;
     state = state.copyWith(
       status: StatisticsSectionStatus.loading,
       clearError: true,
@@ -190,7 +220,7 @@ class StatisticsController extends StateNotifier<StatisticsState> {
           cancelToken: _cancelToken,
         ),
       ]);
-      if (!mounted) return;
+      if (!mounted || generation != _loadGeneration) return;
       state = state.copyWith(
         status: StatisticsSectionStatus.loaded,
         categories: results[0] as List<CategoryStatRow>,
@@ -202,14 +232,14 @@ class StatisticsController extends StateNotifier<StatisticsState> {
       );
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (!mounted || generation != _loadGeneration) return;
       printError(error, null, '[StatisticsController] load failed');
       state = state.copyWith(
         status: StatisticsSectionStatus.error,
         error: error,
       );
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || generation != _loadGeneration) return;
       printError(error, null, '[StatisticsController] load failed');
       state = state.copyWith(
         status: StatisticsSectionStatus.error,

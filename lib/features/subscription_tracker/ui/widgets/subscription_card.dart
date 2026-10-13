@@ -1,18 +1,94 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/hoomi_typography.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../models/subscription_tracker_models.dart';
 import 'billing_cycle_badge.dart';
 import 'category_badge.dart';
+import 'subscription_list_enums.dart';
 
-/// List card for SubscriptionListScreen and dashboard upcoming renewals.
+/// One-sentence screen-reader summary shared by the card, grid and table.
+String subscriptionSemanticsLabel(
+  BuildContext context,
+  TrackedSubscriptionOut sub,
+) {
+  final l10n = AppLocalizations.of(context)!;
+  final lifecycle = subscriptionLifecycle(sub);
+  return [
+    sub.name,
+    if (sub.provider.isNotEmpty) sub.provider,
+    formatSubscriptionMoney(context, sub.amount, sub.currency),
+    subscriptionCycleLabel(l10n, sub.billingCycle),
+    subscriptionCategoryLabel(l10n, sub.category),
+    if (lifecycle != SubscriptionLifecycle.active)
+      subscriptionLifecycleLabel(l10n, lifecycle),
+    l10n.subscriptionNextBilling(
+      formatSubscriptionDate(context, sub.nextBilling),
+    ),
+  ].join(', ');
+}
+
+/// Small pill for paused / cancelled subscriptions. Renders nothing for
+/// active ones so the default state stays quiet.
+class SubscriptionStatusPill extends StatelessWidget {
+  const SubscriptionStatusPill({super.key, required this.subscription});
+
+  final TrackedSubscriptionOut subscription;
+
+  @override
+  Widget build(BuildContext context) {
+    final lifecycle = subscriptionLifecycle(subscription);
+    if (lifecycle == SubscriptionLifecycle.active) {
+      return const SizedBox.shrink();
+    }
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final typo = Theme.of(context).extension<HoomiTypography>()!;
+    final color = lifecycle == SubscriptionLifecycle.paused
+        ? colors.warning
+        : colors.danger;
+    final icon = lifecycle == SubscriptionLifecycle.paused
+        ? Icons.pause_circle_outline
+        : Icons.cancel_outlined;
+
+    return Container(
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: 2,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: color),
+          const SizedBox(width: HoomiSpacing.xs),
+          Flexible(
+            child: Text(
+              subscriptionLifecycleLabel(
+                AppLocalizations.of(context)!,
+                lifecycle,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: typo.labelStrong.copyWith(color: colors.ink),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// List card for the subscriptions list and the dashboard's upcoming renewals.
 ///
-/// Composes CategoryBadge + BillingCycleBadge, formats amount with
-/// NumberFormat.currency(), and wraps the card in Semantics for accessibility.
+/// Name and amount share the top row on roomy layouts; on narrow widths or
+/// large text the amount moves under the name so neither is squeezed. Badges
+/// and the next billing date flow in a [Wrap].
 class SubscriptionCard extends StatelessWidget {
   const SubscriptionCard({
     super.key,
@@ -27,127 +103,121 @@ class SubscriptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final typo = Theme.of(context).extension<HoomiTypography>()!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final typo = theme.extension<HoomiTypography>()!;
     final l10n = AppLocalizations.of(context)!;
+    final sub = subscription;
+    final inactive = subscriptionLifecycle(sub) != SubscriptionLifecycle.active;
 
-    final isPaused = subscription.isPaused;
-    final isCancelled = subscription.cancelledAt != null;
+    final amount = Text(
+      formatSubscriptionMoney(context, sub.amount, sub.currency),
+      maxLines: 1,
+      softWrap: false,
+      style: typo.valueFigure.copyWith(
+        color: inactive ? colors.inkSoft : colors.ink,
+      ),
+    );
 
-    final statusLabel = isCancelled
-        ? l10n.subscriptionStatusCancelled
-        : (isPaused
-              ? l10n.subscriptionStatusPaused
-              : l10n.subscriptionStatusActive);
+    final titleBlock = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          sub.name,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: colors.ink,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        if (sub.provider.isNotEmpty)
+          Text(
+            sub.provider,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+          ),
+      ],
+    );
 
-    // Currency-formatted amount with fallback for invalid currency codes.
-    String formattedAmount;
-    try {
-      formattedAmount = NumberFormat.currency(
-        symbol: subscription.currency,
-        decimalDigits: 2,
-      ).format(subscription.amount);
-    } catch (_) {
-      formattedAmount =
-          '${subscription.currency} ${subscription.amount.toStringAsFixed(2)}';
-    }
+    final meta = Wrap(
+      spacing: HoomiSpacing.sm,
+      runSpacing: HoomiSpacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        CategoryBadge(category: sub.category),
+        BillingCycleBadge(billingCycle: sub.billingCycle),
+        if (inactive) SubscriptionStatusPill(subscription: sub),
+        Text(
+          l10n.subscriptionNextBilling(
+            formatSubscriptionDate(context, sub.nextBilling),
+          ),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: colors.inkMuted,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
+    );
 
-    // Next billing date string.
-    final nextBillingStr = DateFormat(
-      'MMM d, y',
-    ).format(subscription.nextBilling);
-    final nextBillingLabel = l10n.subscriptionNextBilling(nextBillingStr);
-
-    final semanticsLabel =
-        '${subscription.name}, $statusLabel, $formattedAmount per ${subscription.billingCycle}';
-
-    return Opacity(
-      opacity: (isPaused || isCancelled) ? 0.6 : 1.0,
-      child: Semantics(
-        label: semanticsLabel,
-        button: true,
+    return Semantics(
+      button: true,
+      label: subscriptionSemanticsLabel(context, sub),
+      excludeSemantics: true,
+      child: Material(
+        color: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.lg),
+          side: BorderSide(color: colors.hairlineSoft),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(HoomiSpacing.lg),
-          child: Container(
-            decoration: BoxDecoration(
-              color: colors.surface,
-              borderRadius: BorderRadius.circular(HoomiSpacing.lg),
-              border: Border.all(color: colors.hairlineSoft, width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: colors.ink.withValues(alpha: 0.02),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
+          child: Padding(
             padding: EdgeInsets.all(density.cardPad),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Left: name, provider, badges
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final stacked =
+                    constraints.maxWidth < 280 ||
+                    HoomiOneUi.isLargeText(context);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (stacked) ...[
+                      titleBlock,
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: amount,
+                        ),
+                      ),
+                    ] else
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Text(
-                              subscription.name,
-                              style: Theme.of(context).textTheme.titleLarge!
-                                  .copyWith(color: colors.ink),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                          Expanded(child: titleBlock),
+                          const SizedBox(width: HoomiSpacing.md),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: constraints.maxWidth * 0.45,
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: amount,
                             ),
                           ),
-                          const SizedBox(width: HoomiSpacing.sm),
-                          CategoryBadge(category: subscription.category),
                         ],
                       ),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      if (subscription.provider.isNotEmpty)
-                        Text(
-                          subscription.provider,
-                          style: Theme.of(context).textTheme.bodySmall!
-                              .copyWith(color: colors.inkSoft),
-                        ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      Row(
-                        children: [
-                          BillingCycleBadge(
-                            billingCycle: subscription.billingCycle,
-                          ),
-                          const SizedBox(width: HoomiSpacing.sm),
-                          Text(
-                            nextBillingLabel,
-                            style: Theme.of(context).textTheme.bodySmall!
-                                .copyWith(
-                                  color: colors.inkMuted,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.md),
-                // Right: amount + chevron
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      formattedAmount,
-                      style: typo.valueFigure.copyWith(color: colors.ink),
-                    ),
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Icon(Icons.chevron_right, size: 20, color: colors.inkMuted),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    meta,
                   ],
-                ),
-              ],
+                );
+              },
             ),
           ),
         ),

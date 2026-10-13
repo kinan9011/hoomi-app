@@ -35,21 +35,17 @@ class WardrobeDedupRepository {
       ),
     );
     final data = response.data;
-    if (data is List) {
-      return data
-          .whereType<Map<String, dynamic>>()
-          .map(WardrobeDedupMatch.fromJson)
-          .toList(growable: false);
-    } else if (data is Map<String, dynamic>) {
-      final list = data['matches'] ?? data['items'] ?? data['candidates'];
-      if (list is List) {
-        return list
-            .whereType<Map<String, dynamic>>()
-            .map(WardrobeDedupMatch.fromJson)
-            .toList(growable: false);
-      }
-    }
-    return const [];
+    final list = switch (data) {
+      List<dynamic>() => data,
+      Map<String, dynamic>() =>
+        data['matches'] ?? data['items'] ?? data['candidates'],
+      _ => null,
+    };
+    if (list is! List) return const [];
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(WardrobeDedupMatch.fromJson)
+        .toList(growable: false);
   }
 
   Future<bool> dismiss(

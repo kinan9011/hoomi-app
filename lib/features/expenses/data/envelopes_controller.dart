@@ -10,6 +10,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../models/expenses_models.dart';
 import '../models/expenses_v23_models.dart';
 import 'expenses_repository.dart';
 
@@ -27,7 +28,9 @@ class EnvelopesListState {
 
   const EnvelopesListState.initial()
     : status = EnvelopesListStatus.idle,
-      statusFilter = 'active',
+      // '' = backend default: everything except archived (active AND
+      // completed). Filtering on 'active' hid completed envelopes entirely.
+      statusFilter = '',
       envelopes = const <EnvelopeOutV2>[],
       error = null;
 
@@ -69,17 +72,22 @@ class EnvelopesListController extends StateNotifier<EnvelopesListState> {
     load();
   }
 
+  int _generation = 0;
+
   Future<void> load() async {
+    final generation = ++_generation;
+    final filter = state.statusFilter;
     state = state.copyWith(
       status: EnvelopesListStatus.loading,
       clearError: true,
     );
     try {
       final list = await _repository.fetchEnvelopes(
-        status: state.statusFilter,
+        status: filter,
         cancelToken: _cancelToken,
       );
-      if (!mounted) return;
+      // A newer load (e.g. the archived toggle) owns the state now.
+      if (!mounted || generation != _generation) return;
       state = state.copyWith(
         status: EnvelopesListStatus.loaded,
         envelopes: list,
@@ -87,11 +95,11 @@ class EnvelopesListController extends StateNotifier<EnvelopesListState> {
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       printError(e, null, '[EnvelopesListController] load failed');
       state = state.copyWith(status: EnvelopesListStatus.error, error: e);
     } catch (e, st) {
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       printError(e, st, '[EnvelopesListController] load failed');
       state = state.copyWith(status: EnvelopesListStatus.error, error: e);
     }
@@ -193,6 +201,7 @@ class EnvelopeFormController extends StateNotifier<EnvelopeFormState> {
 
   Future<void> loadExisting(String id) async {
     if (state.mode != EnvelopeFormMode.edit) return;
+    state = state.copyWith(clearError: true);
     try {
       final env = await _repository.fetchEnvelope(
         id,
@@ -225,6 +234,8 @@ class EnvelopeFormController extends StateNotifier<EnvelopeFormState> {
     bool? rolloverSurplus,
     String? notes,
   }) async {
+    // Double-tap guard: a second submit while saving would create twice.
+    if (state.status == EnvelopeFormStatus.saving) return null;
     state = state.copyWith(status: EnvelopeFormStatus.saving, clearError: true);
     try {
       final EnvelopeOutV2 result;
@@ -318,6 +329,20 @@ final envelopeFormControllerProvider = StateNotifierProvider.autoDispose
       );
     });
 
+// ─── Funding account options ────────────────────────────────────────────────
+
+/// Accounts offered as the envelope's funding account (visible, not deleted).
+/// One `/accounts` call; errors surface so the form can offer a retry.
+final envelopeFundingAccountsProvider =
+    FutureProvider.autoDispose<List<AccountOut>>((ref) async {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final accounts = await ref
+          .read(expensesRepositoryProvider)
+          .fetchAccounts(cancelToken: cancelToken);
+      return accounts.where((a) => !a.deleted).toList(growable: false);
+    });
+
 // ─── Detail (envelope + forecast + funding events) ──────────────────────────
 
 enum EnvelopeDetailSectionStatus { idle, loading, loaded, error }
@@ -378,9 +403,13 @@ class EnvelopeDetailController extends StateNotifier<EnvelopeDetailState> {
   final CancelToken _cancelToken;
   final String _envelopeId;
 
-  Future<void> load() async {
+  Future<void> load({bool silent = false}) async {
+    // `silent` keeps the current content on screen (pull-to-refresh, return
+    // from edit) instead of swapping it for a spinner.
     state = state.copyWith(
-      status: EnvelopeDetailSectionStatus.loading,
+      status: silent && state.envelope != null
+          ? state.status
+          : EnvelopeDetailSectionStatus.loading,
       clearError: true,
     );
     try {

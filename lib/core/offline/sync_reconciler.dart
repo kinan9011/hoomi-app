@@ -34,8 +34,8 @@ class SyncReconciler {
 
   static const _entityType = 'item';
 
-  /// Upserts a detail row for every [serverItems] entry into
-  /// [CachedEntities], then soft-deletes (sets `deleted = 1`) any cached
+  /// Upserts a detail row for every [serverItems] entry not in
+  /// [excludeEntityIds] into [CachedEntities], then soft-deletes (sets `deleted = 1`) any cached
   /// detail row in the same `(groupId, entityType)` slice whose `entityId`
   /// is not present in [serverItems], not in [excludeEntityIds], and not a
   /// still-unsynced `client-` id. Composite cache blobs (rows whose
@@ -47,40 +47,48 @@ class SyncReconciler {
   }) async {
     final serverIds = serverItems.map((s) => s.id).toSet();
 
-    for (final item in serverItems) {
-      await _db
-          .into(_db.cachedEntities)
-          .insertOnConflictUpdate(
-            CachedEntitiesCompanion.insert(
-              id: '$groupId:$_entityType:${item.id}',
-              groupId: groupId,
-              entityType: _entityType,
-              entityId: item.id,
-              payloadJson: jsonEncode(item.toJson()),
-              updatedAt: item.updatedAt.millisecondsSinceEpoch,
-              deleted: const Value(0),
-            ),
-          );
-    }
+    // One transaction: atomic (D-19) and one fsync instead of one per row.
+    await _db.transaction(() async {
+      for (final item in serverItems) {
+        // A row with a pending local mutation keeps its optimistic local
+        // state (an edit, or a delete that removed the row) until the
+        // flush lands — overwriting it here would revert/resurrect it.
+        if (excludeEntityIds.contains(item.id)) continue;
+        await _db
+            .into(_db.cachedEntities)
+            .insertOnConflictUpdate(
+              CachedEntitiesCompanion.insert(
+                id: '$groupId:$_entityType:${item.id}',
+                groupId: groupId,
+                entityType: _entityType,
+                entityId: item.id,
+                payloadJson: jsonEncode(item.toJson()),
+                updatedAt: item.updatedAt.millisecondsSinceEpoch,
+                deleted: const Value(0),
+              ),
+            );
+      }
 
-    final candidates =
-        await (_db.select(_db.cachedEntities)
-              ..where((t) => t.groupId.equals(groupId))
-              ..where((t) => t.entityType.equals(_entityType))
-              ..where((t) => t.deleted.equals(0)))
-            .get();
+      final candidates =
+          await (_db.select(_db.cachedEntities)
+                ..where((t) => t.groupId.equals(groupId))
+                ..where((t) => t.entityType.equals(_entityType))
+                ..where((t) => t.deleted.equals(0)))
+              .get();
 
-    for (final row in candidates) {
-      // Skip composite cache blobs (list/path/lending/etc) — their
-      // entityId starts with 'items:' and they are NOT real items, so a
-      // soft-delete-missing sweep must never touch them.
-      if (row.entityId.startsWith('items:')) continue;
-      if (serverIds.contains(row.entityId)) continue;
-      if (excludeEntityIds.contains(row.entityId)) continue;
-      if (ClientIdGenerator.isClientId(row.entityId)) continue;
+      for (final row in candidates) {
+        // Skip composite cache blobs (list/path/lending/etc) — their
+        // entityId starts with 'items:' and they are NOT real items, so a
+        // soft-delete-missing sweep must never touch them.
+        if (row.entityId.startsWith('items:')) continue;
+        if (serverIds.contains(row.entityId)) continue;
+        if (excludeEntityIds.contains(row.entityId)) continue;
+        if (ClientIdGenerator.isClientId(row.entityId)) continue;
 
-      await (_db.update(_db.cachedEntities)..where((t) => t.id.equals(row.id)))
-          .write(const CachedEntitiesCompanion(deleted: Value(1)));
-    }
+        await (_db.update(_db.cachedEntities)
+              ..where((t) => t.id.equals(row.id)))
+            .write(const CachedEntitiesCompanion(deleted: Value(1)));
+      }
+    });
   }
 }

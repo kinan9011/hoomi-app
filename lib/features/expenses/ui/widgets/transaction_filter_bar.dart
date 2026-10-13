@@ -77,6 +77,15 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
     widget.controller.updateKeyword('');
   }
 
+  /// End is exclusive (next midnight); show the inclusive last day. A
+  /// single-day range (e.g. from the calendar) shows just that day.
+  String _formatRange(BuildContext context, DateTime start, DateTime end) {
+    final fmt = DateFormat.yMd(Localizations.localeOf(context).toString());
+    final last = end.subtract(const Duration(days: 1));
+    if (!last.isAfter(start)) return fmt.format(start);
+    return '${fmt.format(start)} – ${fmt.format(last)}';
+  }
+
   String _typeLabel(TransactionType type, AppLocalizations l10n) =>
       switch (type) {
         TransactionType.modifyBalance =>
@@ -280,7 +289,8 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
                 final picked = await showDateRangePicker(
                   context: context,
                   firstDate: DateTime(2000),
-                  lastDate: DateTime.now().add(const Duration(days: 1)),
+                  // Scheduled / future-dated entries must be filterable too.
+                  lastDate: DateTime(2100),
                   initialDateRange: q.startTime != null && q.endTime != null
                       ? DateTimeRange(
                           start: q.startTime!,
@@ -305,9 +315,9 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
               },
               icon: const Icon(Icons.calendar_today_outlined, size: 18),
               label: Text(
-                q.startTime == null
+                q.startTime == null || q.endTime == null
                     ? l10n.expensesFilterDateAll
-                    : '${DateFormat.yMd().format(q.startTime!)} → ${DateFormat.yMd().format(q.endTime!.subtract(const Duration(days: 1)))}',
+                    : _formatRange(context, q.startTime!, q.endTime!),
               ),
             ),
 
@@ -337,7 +347,7 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
         Row(
           children: [
             Text(
-              '${l10n.expensesTransactionsAllSortDate}:',
+              '${l10n.sort}:',
               style: HoomiOneUi.subList(
                 context,
               )?.copyWith(color: colors.inkMuted),

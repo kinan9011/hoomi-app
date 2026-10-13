@@ -1,9 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../../core/api/server_config_provider.dart';
-import '../../../core/env.dart';
+import '../../../core/api/server_url.dart';
+import '../../../core/logging/logs.dart';
 import 'payment_repository.dart';
+
+/// Error codes the screen maps to localized copy (plus the server's
+/// `store_*` verification codes).
+abstract final class SelfHostWizardError {
+  static const purchase = 'purchase';
+  static const unreachable = 'unreachable';
+}
 
 class SelfHostWizardState {
   const SelfHostWizardState({
@@ -62,17 +71,66 @@ class SelfHostPurchaseController extends StateNotifier<SelfHostWizardState> {
   final PaymentRepository _repo;
   final CancelToken _cancelToken;
 
-  void setError(String? error) {
-    state = state.copyWith(error: error, isLoading: false);
-  }
-
-  Future<void> advanceToPurchaseComplete() async {
-    state = state.copyWith(
-      step: 1,
-      isLoading: false,
-      error: null,
-      healthCheckPassed: null,
-    );
+  /// Step 0 → 1. On the store, waits for the store's verdict: a cancelled or
+  /// failed purchase stays on step 0. Stripe checkout happens in the browser,
+  /// so the wizard moves on once the checkout page has opened.
+  Future<void> purchase() async {
+    if (state.isLoading) return;
+    state = state.copyWith(isLoading: true, error: null);
+    Future<PurchaseDetails>? outcome;
+    try {
+      if (usesStorePurchases) {
+        // Subscribe before starting so a fast store reply isn't missed.
+        outcome = _repo.purchaseUpdates.firstWhere(
+          (p) => p.productID == kSelfHostProductId,
+        );
+        await _repo.startPurchase(
+          productId: kSelfHostProductId,
+          checkoutTier: 'selfhost',
+        );
+        final result = await outcome;
+        if (!mounted) return;
+        switch (result.status) {
+          case PurchaseStatus.purchased:
+          case PurchaseStatus.restored:
+            break;
+          case PurchaseStatus.canceled:
+            state = state.copyWith(isLoading: false);
+            return;
+          case PurchaseStatus.pending:
+          case PurchaseStatus.error:
+            // A server verification refusal keeps its code for the screen.
+            final serverError = result.error?.source == kStoreReceiptErrorSource
+                ? result.error!.code
+                : null;
+            state = state.copyWith(
+              isLoading: false,
+              error: serverError ?? SelfHostWizardError.purchase,
+            );
+            return;
+        }
+      } else {
+        await _repo.startPurchase(
+          productId: kSelfHostProductId,
+          checkoutTier: 'selfhost',
+        );
+      }
+      if (!mounted) return;
+      state = state.copyWith(
+        step: 1,
+        isLoading: false,
+        error: null,
+        healthCheckPassed: null,
+      );
+    } catch (e) {
+      outcome?.ignore();
+      printLog('[SelfHostPurchaseController] purchase failed: $e');
+      if (!mounted) return;
+      state = state.copyWith(
+        isLoading: false,
+        error: SelfHostWizardError.purchase,
+      );
+    }
   }
 
   void returnToUrlStep() {
@@ -85,41 +143,35 @@ class SelfHostPurchaseController extends StateNotifier<SelfHostWizardState> {
   }
 
   Future<void> checkHealth(String url) async {
+    final normalized = normalizeServerUrl(url);
     state = state.copyWith(
       step: 2,
       isLoading: true,
       error: null,
-      serverUrl: url,
+      serverUrl: normalized,
       healthCheckPassed: null,
     );
 
-    final ok = await _repo.checkServerHealth(url, cancelToken: _cancelToken);
-    if (ok) {
-      state = state.copyWith(
-        step: 2,
-        isLoading: false,
-        error: null,
-        serverUrl: url,
-        healthCheckPassed: true,
-      );
-      return;
-    }
-
+    final ok = await _repo.checkServerHealth(
+      normalized,
+      cancelToken: _cancelToken,
+    );
+    if (!mounted) return;
     state = state.copyWith(
-      step: 2,
       isLoading: false,
-      error: 'unreachable',
-      serverUrl: url,
-      healthCheckPassed: false,
+      error: ok ? null : SelfHostWizardError.unreachable,
+      healthCheckPassed: ok,
     );
   }
 
-  Future<void> finishAndSave(ServerPreferencesStore store) async {
+  /// Saves the verified URL through [config] so the app switches servers
+  /// right away (writing the preference alone only took effect on restart).
+  Future<void> finishAndSave(ServerConfigController config) async {
     final serverUrl = state.serverUrl;
     if (serverUrl == null || serverUrl.isEmpty) {
       return;
     }
 
-    await store.setString(Env.keyCustomServerUrl, serverUrl);
+    await config.saveServerUrl(serverUrl);
   }
 }

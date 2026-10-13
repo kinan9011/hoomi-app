@@ -154,4 +154,58 @@ void main() {
 
     verify(() => repository.fetchSettings()).called(2);
   });
+
+  test('a failed flag PUT returns false, keeps the old value and re-enables '
+      'the switches', () async {
+    var changed = 0;
+    final controller = WardrobeAiSettingsController(
+      repository,
+      onSettingsChanged: () => changed++,
+    );
+    await Future<void>.delayed(Duration.zero);
+    final before = controller.state.settings!.generativeEnabled;
+    when(
+      () => repository.setSuggestionsFlag(!before),
+    ).thenThrow(const ServerException(message: 'boom'));
+
+    final ok = await controller.setGenerativeFlag(!before);
+
+    expect(ok, isFalse);
+    expect(controller.state.settings!.generativeEnabled, before);
+    expect(controller.state.flagSubmitting, isFalse);
+    expect(changed, 0);
+  });
+
+  test('every successful write notifies the AI availability gate and a save '
+      'drops the stale connection-test result', () async {
+    var changed = 0;
+    final controller = WardrobeAiSettingsController(
+      repository,
+      onSettingsChanged: () => changed++,
+    );
+    await Future<void>.delayed(Duration.zero);
+    final current = controller.state.settings!;
+    when(() => repository.testSettings(any())).thenAnswer(
+      (_) async => const WardrobeAiConnectionTestResult(status: 'ready'),
+    );
+    when(
+      () => repository.setPerceptionFlag(true),
+    ).thenAnswer((_) async => const WardrobePerceptionFlag(enabled: true));
+    when(
+      () => repository.updateSettings(any()),
+    ).thenAnswer((_) async => current);
+
+    await controller.test();
+    expect(controller.state.testResult, isNotNull);
+    await controller.setPerceptionFlag(true);
+    await controller.save(
+      baseUrl: current.baseUrl,
+      model: current.model,
+      requestTimeoutSeconds: current.requestTimeoutSeconds,
+      providerEnabled: current.providerEnabled,
+    );
+
+    expect(changed, 2);
+    expect(controller.state.testResult, isNull);
+  });
 }

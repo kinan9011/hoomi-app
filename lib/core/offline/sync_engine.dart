@@ -21,6 +21,7 @@ import '../../features/utilities/models/utilities_models.dart';
 import '../../features/wardrobe/data/wardrobe_items_repository.dart';
 import '../../features/wardrobe/models/wardrobe_core_models.dart';
 import '../../features/wardrobe/models/wardrobe_offline_models.dart';
+import '../api/api_date.dart';
 import '../api/app_exception.dart';
 import '../utils/backoff.dart';
 import 'conflict_record_store.dart';
@@ -136,6 +137,19 @@ class SyncEngine {
   /// same pending rows.
   Completer<void>? _flushLock;
 
+  /// The single pending backoff retry. Re-scheduling replaces it, so
+  /// repeated failures never stack parallel retry chains; [dispose]
+  /// cancels it so it never fires into a disposed engine.
+  Timer? _retryTimer;
+
+  bool _disposed = false;
+
+  /// A row whose replay got a server error (5xx) this many times is a
+  /// poison message: it is marked `failed` (retryable from diagnostics)
+  /// instead of blocking every row queued behind it forever. Network
+  /// errors (no response) never count — the device is simply offline.
+  static const maxServerErrorAttempts = 10;
+
   /// Pushes every pending outbox entry for the active group to the server,
   /// strictly one at a time.
   ///
@@ -148,6 +162,7 @@ class SyncEngine {
   /// failure the error is classified (see [_handleDispatchFailure]) and
   /// the loop stops.
   Future<void> flushOutbox() {
+    if (_disposed) return Future<void>.value();
     final existingLock = _flushLock;
     if (existingLock != null) {
       return existingLock.future;
@@ -168,6 +183,9 @@ class SyncEngine {
         if (pending.isEmpty) break;
 
         final record = pending.first;
+        // The API sends the *current* group header; never replay a row
+        // queued under another group (switch raced the pending read).
+        if (_disposed || record.groupId != activeGroupId()) break;
         try {
           await _dispatch(record);
           await outbox.markSynced(record.id);
@@ -178,7 +196,7 @@ class SyncEngine {
           // failure). Leave the row pending, stop this flush loop and
           // schedule a backoff retry — otherwise it would wait for the
           // next connectivity flip. The pull path is not affected.
-          lastError.value = StateError('Sync will retry on the next cycle');
+          _setError(StateError('Sync will retry on the next cycle'));
           await _scheduleRetry(record);
           break;
         } on DioException catch (e) {
@@ -196,19 +214,23 @@ class SyncEngine {
           // Anything else (malformed payload, unsupported operation, a
           // missing repository) can never succeed on replay. Fail this row
           // so it doesn't block every entry queued behind it forever.
-          lastError.value = e;
+          _setError(e);
           developer.log('sync dispatch failed', error: e, stackTrace: st);
           await outbox.markFailed(record.id);
         }
       }
     } catch (error, stackTrace) {
-      lastError.value = error;
+      _setError(error);
       developer.log('sync flush failed', error: error, stackTrace: stackTrace);
     } finally {
-      state.value = lastError.value == null
-          ? SyncEngineState.idle
-          : SyncEngineState.error;
       _flushLock = null;
+      // Disposed mid-flush: the notifiers are gone, but awaiting callers
+      // must still be released.
+      if (!_disposed) {
+        state.value = lastError.value == null
+            ? SyncEngineState.idle
+            : SyncEngineState.error;
+      }
       completer.complete();
     }
   }
@@ -224,7 +246,7 @@ class SyncEngine {
     OutboxRecord record,
     DioException e,
   ) async {
-    lastError.value = e;
+    _setError(e);
     final statusCode = e.response?.statusCode;
 
     if (e.response == null || (statusCode ?? 0) >= 500) {
@@ -232,8 +254,7 @@ class SyncEngine {
       // a 5xx server error. Bump the persisted attempts counter and
       // schedule a retry using the shared backoff formula — the same one
       // WebSocketService._scheduleReconnect uses.
-      await _scheduleRetry(record);
-      return false;
+      return _retryOrFail(record, serverError: e.response != null);
     }
 
     if (statusCode == 401) {
@@ -257,28 +278,49 @@ class SyncEngine {
   /// `WebSocketService._scheduleReconnect` uses.
   Future<void> _scheduleRetry(OutboxRecord record) async {
     await outbox.incrementAttempts(record.id);
+    if (_disposed) return;
+    // Clamp the exponent: `computeBackoff` uses `pow(2, attempt).toInt()`,
+    // which overflows to 0 / negative past ~62 attempts and would turn a
+    // long outage into a zero-delay hot retry loop. 2^10 is far above the
+    // 30s cap anyway.
     final delaySeconds = computeBackoff(
-      record.attempts + 1,
+      min(record.attempts + 1, 10),
       maxDelaySeconds: 30,
     );
-    Timer(Duration(seconds: delaySeconds), flushOutbox);
+    _retryTimer?.cancel();
+    _retryTimer = Timer(Duration(seconds: delaySeconds), flushOutbox);
+  }
+
+  /// Transient-failure transition. A server error (the request got a 5xx
+  /// response) on its [maxServerErrorAttempts]th try is a poison message:
+  /// mark it failed and let the loop move on (returns `true`). Otherwise
+  /// schedule a backoff retry and stop the loop (returns `false`).
+  Future<bool> _retryOrFail(
+    OutboxRecord record, {
+    required bool serverError,
+  }) async {
+    if (serverError && record.attempts + 1 >= maxServerErrorAttempts) {
+      await outbox.markFailed(record.id);
+      return true;
+    }
+    await _scheduleRetry(record);
+    return false;
   }
 
   /// Same three-way classification as [_handleDispatchFailure], for
-  /// repositories (currently only Wardrobe) that throw the already-mapped
-  /// [AppException] rather than a raw [DioException].
+  /// repositories that throw the already-mapped [AppException] (every
+  /// feature repository's `_guard` does) rather than a raw [DioException].
   Future<bool> _handleAppExceptionFailure(
     OutboxRecord record,
     AppException e,
   ) async {
-    lastError.value = e;
+    _setError(e);
 
     if (e is NetworkException || e is ServerException) {
       // Transient: no response, or a 5xx (ServerException also covers the
       // rare unmapped-status catch-all in ApiErrorMapper — treated the
       // same as a 5xx here, since it's never a client-side rejection).
-      await _scheduleRetry(record);
-      return false;
+      return _retryOrFail(record, serverError: e is ServerException);
     }
 
     if (e is SessionExpiredException) {
@@ -337,21 +379,32 @@ class SyncEngine {
         throw StateError('maintenance_entry create not supported');
       case OutboxOperation.update:
         final kind = payload['kind'] as String? ?? 'put';
-        if (kind == 'markComplete') {
-          await repo.markComplete(id, name: payload['name'] as String);
-        } else if (kind == 'snooze') {
-          final newDate = DateTime.parse(payload['newScheduledDate'] as String);
-          await repo.snoozeEntry(
+        final request = payload['request'];
+        if (kind == 'patch' && request is Map<String, dynamic>) {
+          // PATCH body: only the changed fields (complete / snooze).
+          await repo.patchEntry(id, request);
+        } else if (request is Map<String, dynamic>) {
+          // Full-entry PUT body queued by older builds.
+          await repo.updateEntry(id, MaintenanceEntryUpdate.fromJson(request));
+        } else if (kind == 'markComplete' || kind == 'snooze') {
+          // Rows queued by even older builds carry only the name + one date;
+          // PATCH just that date (a PUT would wipe every other field).
+          await repo.patchEntry(
             id,
-            name: payload['name'] as String,
-            newScheduledDate: newDate,
+            kind == 'markComplete'
+                ? {'completedDate': apiDateOnly(record.createdAt.toLocal())}
+                : {
+                    'scheduledDate': apiDateOnly(
+                      DateTime.parse(payload['newScheduledDate'] as String),
+                    ),
+                  },
           );
         } else {
-          // Generic update path is not exposed by the maintenance repo;
-          // skip with a log.
-          developer.log(
+          // Generic update path is not exposed by the maintenance repo.
+          // Throwing fails the row visibly (diagnostics) instead of marking
+          // a mutation that never reached the server as synced.
+          throw StateError(
             'maintenance_entry update with kind=$kind not supported',
-            name: 'SyncEngine',
           );
         }
       case OutboxOperation.delete:
@@ -556,15 +609,22 @@ class SyncEngine {
         // Swap the offline placeholder (keyed by the client- id) for the
         // server row, and repoint queued edits of it at the server id.
         await _writeItemCacheFromServer(
+          groupId: groupId,
           entityId: created.id,
           serverSnapshotJson: jsonEncode(created.toJson()),
         );
-        await (_db.delete(_db.cachedEntities)
-              ..where((t) => t.groupId.equals(groupId))
-              ..where((t) => t.entityType.equals('item'))
-              ..where((t) => t.entityId.equals(record.entityId)))
-            .go();
-        await outbox.remapEntityId(record.entityId, created.id);
+        if (record.entityId != created.id) {
+          await (_db.delete(_db.cachedEntities)
+                ..where((t) => t.groupId.equals(groupId))
+                ..where((t) => t.entityType.equals('item'))
+                ..where((t) => t.entityId.equals(record.entityId)))
+              .go();
+        }
+        await outbox.remapEntityId(
+          record.entityId,
+          created.id,
+          baselineUpdatedAt: created.updatedAt,
+        );
       case OutboxOperation.update:
         final id = record.payload['id'] as String;
         final requestJson = record.payload['request'] as Map<String, dynamic>;
@@ -617,19 +677,11 @@ class SyncEngine {
       final detail = await itemsRepository.fetchItem(entityId);
       serverSnapshotJson = jsonEncode(detail.toJson());
       serverUpdatedAt = detail.updatedAt.toUtc();
-    } on DioException catch (e) {
-      final status = e.response?.statusCode;
-      if (status == 404) {
-        // 404 is a confirmed server-side absence, not a transient failure.
-        // Leave serverSnapshotJson null so the resolver picks the
-        // serverDeletedLocalEdited path.
-        serverSnapshotJson = null;
-        serverUpdatedAt = null;
-      } else {
-        fetchFailed = true;
-      }
-    } catch (_) {
-      fetchFailed = true;
+    } catch (e) {
+      // A 404 is a confirmed server-side absence, not a transient failure:
+      // leave serverSnapshotJson null so the resolver picks the
+      // serverDeletedLocalEdited path. Anything else retries next cycle.
+      fetchFailed = !_isNotFound(e);
     }
     return resolver.resolveItemUpdate(
       baselineUpdatedAt: baselineUpdatedAt,
@@ -639,6 +691,35 @@ class SyncEngine {
       localSnapshotJson: localPayload,
       fetchFailed: fetchFailed,
     );
+  }
+
+  /// Feature repositories map errors to [AppException] in their `_guard`,
+  /// so a 404 arrives as [NotFoundException]; tests and unguarded
+  /// repositories throw the raw [DioException].
+  static bool _isNotFound(Object e) =>
+      e is NotFoundException ||
+      (e is DioException && e.response?.statusCode == 404);
+
+  /// Replays a queued item update and returns the authoritative server
+  /// response (used to refresh the cache).
+  Future<String> _replayItemUpdate({
+    required String entityId,
+    required Map<String, dynamic> requestJson,
+    required String kind,
+  }) async {
+    final ItemDetail response;
+    if (kind == 'patch') {
+      response = await itemsRepository.patchItem(
+        entityId,
+        ItemPatchRequest.fromJson(requestJson),
+      );
+    } else {
+      response = await itemsRepository.updateItem(
+        entityId,
+        ItemUpdateRequest.fromJson(requestJson),
+      );
+    }
+    return jsonEncode(response.toJson());
   }
 
   Future<void> _applyItemResolution({
@@ -652,10 +733,23 @@ class SyncEngine {
     switch (verdict) {
       case ConvergedSync():
         return; // engine marks the outbox row synced
+      case OrdinarySync():
+        // D-05: no conflict — replay, refresh the cache, write no trace.
+        final refreshed = await _replayItemUpdate(
+          entityId: entityId,
+          requestJson: requestJson,
+          kind: kind,
+        );
+        await _writeItemCacheFromServer(
+          groupId: groupId,
+          entityId: entityId,
+          serverSnapshotJson: refreshed,
+        );
       case RetryNextCycle():
         throw _RetryRequestedSignal();
       case LwwServerNewer(:final serverSnapshotJson, :final localSnapshotJson):
         await _writeItemCacheFromServer(
+          groupId: groupId,
           entityId: entityId,
           serverSnapshotJson: serverSnapshotJson,
         );
@@ -667,25 +761,25 @@ class SyncEngine {
           resolvedSnapshotJson: serverSnapshotJson,
         );
       case LwwLocalNewer(:final localSnapshotJson, :final serverSnapshotJson):
-        if (kind == 'patch') {
-          final request = ItemPatchRequest.fromJson(requestJson);
-          await itemsRepository.patchItem(entityId, request);
-        } else {
-          final request = ItemUpdateRequest.fromJson(requestJson);
-          await itemsRepository.updateItem(entityId, request);
-        }
-        // Refresh the cache with the authoritative server response.
-        final refreshed = await itemsRepository.fetchItem(entityId);
-        await _writeItemCacheFromServer(
+        // Cache the authoritative server response of the replay itself —
+        // a separate re-fetch could fail after the write already landed
+        // and re-queue an applied mutation.
+        final refreshed = await _replayItemUpdate(
           entityId: entityId,
-          serverSnapshotJson: jsonEncode(refreshed.toJson()),
+          requestJson: requestJson,
+          kind: kind,
+        );
+        await _writeItemCacheFromServer(
+          groupId: groupId,
+          entityId: entityId,
+          serverSnapshotJson: refreshed,
         );
         await _recordTrace(
           record: record,
           verdict: verdict,
           localSnapshotJson: localSnapshotJson,
           serverSnapshotJson: serverSnapshotJson,
-          resolvedSnapshotJson: jsonEncode(refreshed.toJson()),
+          resolvedSnapshotJson: refreshed,
         );
       case ServerDeletedLocalEdited(:final localSnapshotJson):
         await _softDeleteItem(entityId: entityId, groupId: groupId);
@@ -717,24 +811,20 @@ class SyncEngine {
   }) async {
     final baselineUpdatedAt = record.baselineUpdatedAt;
     String? serverSnapshotJson;
+    DateTime? serverUpdatedAt;
     bool fetchFailed = false;
     try {
       final detail = await itemsRepository.fetchItem(entityId);
       serverSnapshotJson = jsonEncode(detail.toJson());
-    } on DioException catch (e) {
-      final status = e.response?.statusCode;
-      if (status == 404) {
-        // 404 = server-confirmed absence. Both sides deleted (D-09).
-        serverSnapshotJson = null;
-      } else {
-        fetchFailed = true;
-      }
-    } catch (_) {
-      fetchFailed = true;
+      serverUpdatedAt = detail.updatedAt.toUtc();
+    } catch (e) {
+      // 404 = server-confirmed absence. Both sides deleted (D-09).
+      fetchFailed = !_isNotFound(e);
     }
     return resolver.resolveItemDelete(
       baselineUpdatedAt: baselineUpdatedAt,
       serverSnapshotJson: serverSnapshotJson,
+      serverUpdatedAt: serverUpdatedAt,
       localSnapshotJson: jsonEncode({'id': entityId}),
       fetchFailed: fetchFailed,
     );
@@ -749,6 +839,9 @@ class SyncEngine {
     switch (verdict) {
       case ConvergedSync():
         return;
+      case OrdinarySync():
+        // D-05: server unchanged since the baseline — plain delete.
+        await itemsRepository.deleteItem(entityId);
       case RetryNextCycle():
         throw _RetryRequestedSignal();
       case LwwServerNewer(:final serverSnapshotJson, :final localSnapshotJson):
@@ -756,6 +849,7 @@ class SyncEngine {
         // authoritative server snapshot. Then call the delete endpoint so
         // the queue can drain.
         await _writeItemCacheFromServer(
+          groupId: groupId,
           entityId: entityId,
           serverSnapshotJson: serverSnapshotJson,
         );
@@ -800,12 +894,13 @@ class SyncEngine {
     }
   }
 
+  /// Writes into the cache of the outbox row's own [groupId] — never the
+  /// currently active group, which may have changed mid-flush.
   Future<void> _writeItemCacheFromServer({
+    required int groupId,
     required String entityId,
     required String serverSnapshotJson,
   }) async {
-    final groupId = activeGroupId();
-    if (groupId == null) return;
     await _db
         .into(_db.cachedEntities)
         .insertOnConflictUpdate(
@@ -887,6 +982,13 @@ class SyncEngine {
     }
   }
 
+  /// Records [idemKey] only once its delta has actually reached the
+  /// server. Recording it before the network call would turn a transient
+  /// failure into a silent drop: the retry would short-circuit to synced.
+  void _markPhysicalCounterApplied(String idemKey) {
+    if (idemKey.isNotEmpty) _recentlyAppliedPhysicalCounterKeys.add(idemKey);
+  }
+
   Future<void> _dispatchSpoolUse(OutboxRecord record) async {
     final printing = _printingRepository;
     if (printing == null) {
@@ -896,8 +998,7 @@ class SyncEngine {
     final useWeightG = (record.payload['useWeightG'] as num).toDouble();
     final baseline = (record.payload['baselineTotalG'] as num).toDouble();
     final idemKey = record.idempotencyKey;
-    if (idemKey.isNotEmpty &&
-        !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+    if (_recentlyAppliedPhysicalCounterKeys.contains(idemKey)) {
       // Duplicate idempotency key — short-circuit (D-13, T-161-08).
       return;
     }
@@ -928,6 +1029,7 @@ class SyncEngine {
         SpoolUseRequest(useWeightG: consumptionFromMerged),
       );
     }
+    _markPhysicalCounterApplied(idemKey);
     await _recordTrace(
       record: record,
       verdict: additive,
@@ -950,8 +1052,7 @@ class SyncEngine {
     final grossWeightG = (record.payload['grossWeightG'] as num).toDouble();
     final baseline = (record.payload['baselineTotalG'] as num).toDouble();
     final idemKey = record.idempotencyKey;
-    if (idemKey.isNotEmpty &&
-        !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+    if (_recentlyAppliedPhysicalCounterKeys.contains(idemKey)) {
       return;
     }
     final spool = await printing.fetchSpool(id);
@@ -971,6 +1072,7 @@ class SyncEngine {
       id,
       SpoolMeasureRequest(grossWeightG: additive.mergedValue),
     );
+    _markPhysicalCounterApplied(idemKey);
     await _recordTrace(
       record: record,
       verdict: additive,
@@ -992,14 +1094,13 @@ class SyncEngine {
     final value = (record.payload['value'] as num).toDouble();
     final baseline = (record.payload['baselineValue'] as num).toDouble();
     final idemKey = record.idempotencyKey;
-    if (idemKey.isNotEmpty &&
-        !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+    if (_recentlyAppliedPhysicalCounterKeys.contains(idemKey)) {
       return;
     }
-    final readings = await utilities.fetchReadings(meterId);
-    final lastValue = readings.items.isEmpty
+    final latest = await utilities.fetchLatestReading(meterId);
+    final lastValue = latest == null
         ? baseline
-        : (readings.items.first.value as num).toDouble();
+        : (latest.value as num).toDouble();
     final merged = resolver.resolvePhysicalCounter(
       currentServerValue: lastValue,
       localValue: value,
@@ -1018,6 +1119,7 @@ class SyncEngine {
         readingAt: clock(),
       ),
     );
+    _markPhysicalCounterApplied(idemKey);
     await _recordTrace(
       record: record,
       verdict: additive,
@@ -1043,7 +1145,7 @@ class SyncEngine {
   /// post-logout state, not an error.
   Future<void> pullDeltas() async {
     final groupId = activeGroupId();
-    if (groupId == null) return;
+    if (groupId == null || _disposed) return;
 
     state.value = SyncEngineState.pulling;
     lastError.value = null;
@@ -1056,9 +1158,16 @@ class SyncEngine {
           ItemsQuery(page: page, pageSize: pageSize),
         );
         collected.addAll(response.items);
-        if (collected.length >= response.total) break;
+        // An empty page ends the walk even if `total` says otherwise (rows
+        // deleted mid-walk) — otherwise this loops forever.
+        if (response.items.isEmpty || collected.length >= response.total) {
+          break;
+        }
         page++;
       }
+      // The pages were fetched with whatever group header was active; if
+      // the user switched group meanwhile they belong to another group.
+      if (activeGroupId() != groupId) return;
 
       final pending = await outbox.pendingForActiveGroup();
       final excludeEntityIds = pending.map((r) => r.entityId).toSet();
@@ -1085,12 +1194,14 @@ class SyncEngine {
             );
       }
     } catch (error, stackTrace) {
-      lastError.value = error;
+      _setError(error);
       developer.log('sync pull failed', error: error, stackTrace: stackTrace);
     } finally {
-      state.value = lastError.value == null
-          ? SyncEngineState.idle
-          : SyncEngineState.error;
+      if (!_disposed) {
+        state.value = lastError.value == null
+            ? SyncEngineState.idle
+            : SyncEngineState.error;
+      }
     }
   }
 
@@ -1120,8 +1231,14 @@ class SyncEngine {
 
   /// Releases resources. After calling dispose, the engine cannot be used.
   void dispose() {
+    _disposed = true;
+    _retryTimer?.cancel();
     state.dispose();
     lastError.dispose();
+  }
+
+  void _setError(Object? error) {
+    if (!_disposed) lastError.value = error;
   }
 }
 

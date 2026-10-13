@@ -9,175 +9,156 @@ import 'package:hoomi_app/features/admin/models/admin_models.dart';
 
 class MockAdminRepository extends Mock implements AdminRepository {}
 
+AdminUser _user(
+  String id,
+  String name, {
+  bool blocked = false,
+  bool superuser = false,
+  DateTime? joined,
+  String group = 'Home',
+}) => AdminUser(
+  id: id,
+  name: name,
+  email: '${name.toLowerCase()}@test.com',
+  isBlocked: blocked,
+  isSuperuser: superuser,
+  joinedAt: joined,
+  memberships: [
+    AdminUserMembership(
+      groupId: 'g-$group',
+      groupName: group,
+      roleId: 'r1',
+      roleName: 'Owner',
+    ),
+  ],
+);
+
 void main() {
-  late MockAdminRepository mockRepo;
+  late MockAdminRepository repo;
   late ProviderContainer container;
 
-  final tUser = AdminUser(
-    id: 'u1',
-    name: 'Alice',
-    email: 'a@test.com',
-    isBlocked: false,
-    isSuperuser: false,
-    role: 'viewer',
+  final alice = _user('u1', 'Alice', joined: DateTime(2026, 1, 1));
+  final bob = _user(
+    'u2',
+    'Bob',
+    blocked: true,
+    joined: DateTime(2026, 3, 1),
+    group: 'Office',
   );
+  final carol = _user('u3', 'Carol', superuser: true);
 
-  final tPage = PaginatedUsers(items: [tUser], total: 1, page: 1, pageSize: 20);
-
-  final tUser2 = AdminUser(
-    id: 'u2',
-    name: 'Bob',
-    email: 'b@test.com',
-    isBlocked: false,
-    isSuperuser: false,
-    role: 'viewer',
-  );
-
-  final tPage2 = PaginatedUsers(
-    items: [tUser2],
-    total: 2,
-    page: 2,
-    pageSize: 20,
-  );
+  UsersController notifier() =>
+      container.read(usersControllerProvider.notifier);
+  UsersState state() => container.read(usersControllerProvider);
 
   setUp(() {
-    mockRepo = MockAdminRepository();
+    repo = MockAdminRepository();
+    when(
+      () => repo.fetchUsers(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => [alice, bob, carol]);
     container = ProviderContainer(
       overrides: [
         usersControllerProvider.overrideWith(
           (ref) =>
-              UsersController(repository: mockRepo, cancelToken: CancelToken()),
+              UsersController(repository: repo, cancelToken: CancelToken()),
         ),
       ],
     );
+    // autoDispose: keep the provider alive for the whole test.
+    container.listen(usersControllerProvider, (_, _) {});
   });
 
   tearDown(() => container.dispose());
 
-  group('UsersController', () {
-    test(
-      'USR-01: load() sets state.users to AsyncData<List<AdminUser>> when repo returns data',
-      () async {
-        when(
-          () => mockRepo.fetchUsers(
-            page: 1,
-            pageSize: 20,
-            query: '',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
+  test('load() exposes every user', () async {
+    await notifier().load();
+    expect(state().users.valueOrNull, hasLength(3));
+  });
 
-        final notifier = container.read(usersControllerProvider.notifier);
-        await notifier.load();
+  test('a failed refresh after data surfaces an error', () async {
+    await notifier().load();
+    when(
+      () => repo.fetchUsers(cancelToken: any(named: 'cancelToken')),
+    ).thenThrow(Exception('boom'));
+    await notifier().load();
+    expect(state().users.hasError, isTrue);
+  });
 
-        final state = container.read(usersControllerProvider);
-        expect(state.users, isA<AsyncData<List<AdminUser>>>());
-        expect((state.users as AsyncData<List<AdminUser>>).value.length, 1);
-      },
+  test('search matches name, email and collection name client-side', () async {
+    await notifier().load();
+    notifier().setSearchQuery('office');
+    expect(state().visibleUsers.map((u) => u.id), ['u2']);
+    notifier().setSearchQuery('ALICE@');
+    expect(state().visibleUsers.map((u) => u.id), ['u1']);
+  });
+
+  test('filters blocked users and superusers', () async {
+    await notifier().load();
+    notifier().setFilter(AdminUserFilter.blocked);
+    expect(state().visibleUsers.map((u) => u.id), ['u2']);
+    notifier().setFilter(AdminUserFilter.superusers);
+    expect(state().visibleUsers.map((u) => u.id), ['u3']);
+  });
+
+  test('newest sort puts unknown join dates last', () async {
+    await notifier().load();
+    notifier().setSort(AdminUserSort.newest);
+    expect(state().visibleUsers.map((u) => u.id), ['u2', 'u1', 'u3']);
+  });
+
+  test('blockUser marks the user blocked locally without a reload', () async {
+    when(
+      () => repo.blockUser('u1', cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {});
+    await notifier().load();
+
+    expect(await notifier().blockUser('u1'), isTrue);
+
+    expect(
+      state().users.value!.firstWhere((u) => u.id == 'u1').isBlocked,
+      true,
     );
+    expect(state().actionUserId, isNull);
+    verify(
+      () => repo.fetchUsers(cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+  });
 
-    test(
-      'USR-02: loadMore() appends page 2 items to existing list without replacing page 1',
-      () async {
-        when(
-          () => mockRepo.fetchUsers(
-            page: 1,
-            pageSize: 20,
-            query: '',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
-        when(
-          () => mockRepo.fetchUsers(
-            page: 2,
-            pageSize: 20,
-            query: '',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage2);
+  test('deleteUser removes the row', () async {
+    when(
+      () => repo.deleteUser('u2', cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {});
+    await notifier().load();
 
-        final notifier = container.read(usersControllerProvider.notifier);
-        await notifier.load();
-        await notifier.loadMore();
+    expect(await notifier().deleteUser('u2'), isTrue);
+    expect(state().users.value!.map((u) => u.id), ['u1', 'u3']);
+  });
 
-        final state = container.read(usersControllerProvider);
-        final items = (state.users as AsyncData<List<AdminUser>>).value;
-        expect(items.length, 2);
-        expect(items[0].id, 'u1');
-        expect(items[1].id, 'u2');
-      },
+  test('a failed action returns false and keeps the list', () async {
+    when(
+      () => repo.unblockUser('u2', cancelToken: any(named: 'cancelToken')),
+    ).thenThrow(Exception('400 cannot block your own account'));
+    await notifier().load();
+
+    expect(await notifier().unblockUser('u2'), isFalse);
+    expect(state().actionUserId, isNull);
+    expect(
+      state().users.value!.firstWhere((u) => u.id == 'u2').isBlocked,
+      true,
     );
+  });
 
-    test(
-      'USR-03: setSearchQuery() resets currentPage to 1 and triggers reload',
-      () async {
-        when(
-          () => mockRepo.fetchUsers(
-            page: 1,
-            pageSize: 20,
-            query: 'bob',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
+  test('a second action while one runs is ignored', () async {
+    when(
+      () => repo.blockUser(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) => Future.delayed(const Duration(milliseconds: 10)));
+    await notifier().load();
 
-        final notifier = container.read(usersControllerProvider.notifier);
-        await notifier.setSearchQuery('bob');
-
-        final state = container.read(usersControllerProvider);
-        expect(state.currentPage, 1);
-      },
-    );
-
-    test(
-      'USR-04: blockUser(id) calls repo.blockUser then calls load()',
-      () async {
-        when(
-          () =>
-              mockRepo.blockUser('u1', cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) async {});
-        when(
-          () => mockRepo.fetchUsers(
-            page: 1,
-            pageSize: 20,
-            query: '',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
-
-        final notifier = container.read(usersControllerProvider.notifier);
-        await notifier.blockUser('u1');
-
-        verify(
-          () =>
-              mockRepo.blockUser('u1', cancelToken: any(named: 'cancelToken')),
-        ).called(1);
-      },
-    );
-
-    test(
-      'USR-05: deleteUser(id) calls repo.deleteUser then calls load()',
-      () async {
-        when(
-          () =>
-              mockRepo.deleteUser('u1', cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) async {});
-        when(
-          () => mockRepo.fetchUsers(
-            page: 1,
-            pageSize: 20,
-            query: '',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
-
-        final notifier = container.read(usersControllerProvider.notifier);
-        await notifier.deleteUser('u1');
-
-        verify(
-          () =>
-              mockRepo.deleteUser('u1', cancelToken: any(named: 'cancelToken')),
-        ).called(1);
-      },
+    final first = notifier().blockUser('u1');
+    expect(await notifier().deleteUser('u3'), isFalse);
+    expect(await first, isTrue);
+    verifyNever(
+      () => repo.deleteUser(any(), cancelToken: any(named: 'cancelToken')),
     );
   });
 }

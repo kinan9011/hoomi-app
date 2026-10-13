@@ -10,18 +10,23 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/dashboard_controller.dart'
     show DashboardSection, DashboardSectionStatus;
 import '../../models/analytics_models.dart';
+import 'dashboard_inline_error.dart';
 
 /// Standalone card (NOT using AnalyticsSectionShell) that shows the count of
-/// currently lent items and a "View all" FilledButton.
+/// currently lent items and a "View all" button.
 class AnalyticsLentCard extends StatelessWidget {
   const AnalyticsLentCard({
     super.key,
     required this.section,
     required this.title,
+    this.onRetry,
   });
 
   final DashboardSection<ActiveLendingResponse> section;
   final String title;
+
+  /// Reloads the section after a failure. Without it the error has no action.
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -30,50 +35,82 @@ class AnalyticsLentCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     final isLoading =
-        section.status == DashboardSectionStatus.initial ||
-        section.status == DashboardSectionStatus.loading;
-    final isFailure = section.isFailure;
+        !section.hasData &&
+        (section.status == DashboardSectionStatus.initial ||
+            section.status == DashboardSectionStatus.loading);
+    final isFailure = section.isFailure && !section.hasData;
     final count = section.data?.count ?? 0;
+    final items = section.data?.items ?? const <LendingSummary>[];
+
+    final Widget body;
+    if (isLoading) {
+      body = ShimmerBox(
+        baseColor: colorScheme.outlineVariant,
+        highlightColor: colorScheme.surface,
+        child: Container(
+          width: 60,
+          height: 40,
+          decoration: BoxDecoration(
+            color: colorScheme.outlineVariant,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+          ),
+        ),
+      );
+    } else if (isFailure) {
+      body = onRetry == null
+          ? Semantics(
+              label: l10n.analyticsSectionError,
+              child: Icon(Icons.error_outline, color: colorScheme.error),
+            )
+          : DashboardInlineError(
+              message: l10n.analyticsSectionError,
+              retryLabel: l10n.analyticsSectionRetry,
+              onRetry: onRetry!,
+            );
+    } else {
+      body = Semantics(
+        label: l10n.dashboardLentCountSemantics(count),
+        excludeSemantics: true,
+        child: Text(
+          NumberFormat.decimalPattern(
+            Localizations.localeOf(context).toString(),
+          ).format(count),
+          style: theme.textTheme.displaySmall,
+        ),
+      );
+    }
+
+    final showAction = !isLoading && !isFailure && items.isNotEmpty;
 
     return HoomiCard(
       style: HoomiCardStyle.elevated,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: theme.textTheme.titleMedium),
-                const SizedBox(height: HoomiSpacing.xs),
-                if (isLoading)
-                  ShimmerBox(
-                    baseColor: colorScheme.outlineVariant,
-                    highlightColor: colorScheme.surface,
-                    child: Container(
-                      width: 60,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: colorScheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusXs,
-                        ),
-                      ),
-                    ),
-                  )
-                else if (isFailure)
-                  Icon(Icons.error_outline, color: colorScheme.error)
-                else
-                  Text('$count', style: theme.textTheme.displayLarge),
-              ],
-            ),
+          Semantics(
+            header: true,
+            child: Text(title, style: theme.textTheme.titleMedium),
           ),
-          if (!isLoading && !isFailure && count > 0)
-            FilledButton.tonal(
-              onPressed: () =>
-                  _showLentSheet(context, section.data!.items, l10n),
-              child: Text(l10n.analyticsViewAllLent),
-            ),
+          const SizedBox(height: HoomiSpacing.xs),
+          // Wrap: the button drops below the count when the row is too
+          // narrow, instead of squeezing the title into a sliver.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: HoomiSpacing.md,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              if (isFailure && onRetry != null)
+                SizedBox(width: double.infinity, child: body)
+              else
+                body,
+              if (showAction)
+                FilledButton.tonal(
+                  onPressed: () => _showLentSheet(context, items, l10n),
+                  child: Text(l10n.analyticsViewAllLent),
+                ),
+            ],
+          ),
         ],
       ),
     );
@@ -90,30 +127,60 @@ class AnalyticsLentCard extends StatelessWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (context) {
-        final locale = Localizations.localeOf(context).toString();
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        final theme = Theme.of(sheetContext);
+        final locale = Localizations.localeOf(sheetContext).toString();
         final dateFormat = DateFormat.yMMMd(locale);
-        return SafeArea(
+        final now = DateTime.now();
+        final today = DateTime(now.year, now.month, now.day);
+
+        return ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.8,
+          ),
           child: ListView(
             shrinkWrap: true,
-            padding: const EdgeInsets.all(HoomiSpacing.md),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              HoomiSpacing.md,
+              0,
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+            ),
             children: [
-              Text(
-                l10n.analyticsViewAllLent,
-                style: Theme.of(context).textTheme.titleLarge,
+              Semantics(
+                header: true,
+                child: Text(title, style: theme.textTheme.titleLarge),
               ),
               const SizedBox(height: HoomiSpacing.sm),
               for (final item in items)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(item.borrowerName),
-                  subtitle: item.expectedReturnDate != null
-                      ? Text(dateFormat.format(item.expectedReturnDate!))
-                      : null,
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    context.push(Routes.itemsLending_(id: item.itemId));
+                Builder(
+                  builder: (_) {
+                    final due = item.expectedReturnDate;
+                    final overdue = due != null && due.isBefore(today);
+                    return ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.person_outline),
+                      title: Text(
+                        item.borrowerName,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: due == null
+                          ? null
+                          : Text(
+                              l10n.dashboardLentDueBack(dateFormat.format(due)),
+                              style: overdue
+                                  ? TextStyle(color: theme.colorScheme.error)
+                                  : null,
+                            ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () {
+                        Navigator.of(sheetContext).pop();
+                        context.push(Routes.itemsLending_(id: item.itemId));
+                      },
+                    );
                   },
                 ),
             ],

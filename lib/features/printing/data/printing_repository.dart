@@ -80,10 +80,14 @@ class PrintingRepository {
     FilamentUpdate request, {
     CancelToken? cancelToken,
   }) async {
+    // PUT leaves omitted keys untouched (PRT6) but an empty map would wipe
+    // `extraFields`; the form doesn't edit them, so leave the key out.
+    final body = request.toJson();
+    if (request.extraFields.isEmpty) body.remove('extraFields');
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PrintingApiPaths.material(id),
-        data: request.toJson(),
+        data: body,
         cancelToken: cancelToken,
       ),
     );
@@ -199,14 +203,16 @@ class PrintingRepository {
     bool? archived,
     CancelToken? cancelToken,
   }) async {
-    final queryParameters = <String, dynamic>{};
+    // `all=true`: without it the backend pages at 50 (max 500) and every
+    // spool past the first page silently vanished from the app.
+    final queryParameters = <String, dynamic>{'all': true};
     if (archived != null) {
       queryParameters['archived'] = archived;
     }
     final response = await _guard(
       () => _dio.get<dynamic>(
         PrintingApiPaths.spools,
-        queryParameters: queryParameters.isNotEmpty ? queryParameters : null,
+        queryParameters: queryParameters,
         cancelToken: cancelToken,
       ),
     );
@@ -926,7 +932,8 @@ class PrintingRepository {
         queryParameters: queryParameters,
         cancelToken: cancelToken,
       ),
-      statusMap: {409: _mapFilamentNameConflict},
+      // Name clash: 409 `{code: filament_name_conflict, existing, candidate}`.
+      statusMap: {409: (r) => _mapFilamentNameConflict(r, externalId)},
     );
     return FilamentOut.fromJson(response.data ?? const {});
   }
@@ -1397,11 +1404,14 @@ class PrintingRepository {
 
   // ─── Guard ──────────────────────────────────────────────────────────────────
 
-  /// Builds a [FilamentNameConflictException] from a 409 body that looks like
+  /// Builds a [FilamentNameConflictException] from a body that looks like
   /// `{error, candidate, existing}`. Falls back to a generic [ConflictException]
   /// when the body shape is missing or malformed — keeps the caller honest
   /// instead of swallowing the failure.
-  AppException _mapFilamentNameConflict(Response<dynamic> response) {
+  AppException _mapFilamentNameConflict(
+    Response<dynamic> response,
+    String externalId,
+  ) {
     final body = response.data;
     if (body is Map<String, dynamic>) {
       final candidateRaw = body['candidate'];
@@ -1412,7 +1422,7 @@ class PrintingRepository {
         try {
           return FilamentNameConflictException(
             message: (body['error'] as String?) ?? 'filament name conflict',
-            externalId: (externalIdRaw as String?) ?? '',
+            externalId: (externalIdRaw as String?) ?? externalId,
             candidate: CatalogCandidate.fromJson(candidateRaw),
             existing: FilamentOut.fromJson(existingRaw),
             details: body,
@@ -1432,7 +1442,7 @@ class PrintingRepository {
 
   Future<Response<T>> _guard<T>(
     Future<Response<T>> Function() request, {
-    Map<int, AppException Function(Response<dynamic> response)> statusMap =
+    Map<int, AppException? Function(Response<dynamic> response)> statusMap =
         const {},
   }) async {
     try {
@@ -1446,10 +1456,9 @@ class PrintingRepository {
       );
       // If a per-status override is registered, use it instead of the default mapper.
       final response = error.response;
-      if (response != null && statusMap.containsKey(response.statusCode)) {
-        final builder = statusMap[response.statusCode]!;
-        throw builder(response);
-      }
+      final builder = response == null ? null : statusMap[response.statusCode];
+      final mapped = builder?.call(response!);
+      if (mapped != null) throw mapped;
       throw ApiErrorMapper.map(error);
     }
   }

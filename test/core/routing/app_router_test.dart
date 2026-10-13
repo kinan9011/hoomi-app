@@ -5,9 +5,12 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import '../../helpers/test_database.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/app.dart';
+import 'package:hoomi_app/features/dashboard/ui/dashboard_screen.dart';
+import 'package:hoomi_app/features/onboarding/ui/splash_screen.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
@@ -286,6 +289,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...await hoomiAppTestOverrides(),
           authControllerProvider.overrideWith((ref) => controller),
           dashboardControllerProvider.overrideWith(
             (ref) => dashboardController,
@@ -311,6 +315,18 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
+  }
+
+  String routerLocation(WidgetTester tester) {
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HoomiApp)),
+    );
+    return container
+        .read(goRouterProvider)
+        .routeInformationProvider
+        .value
+        .uri
+        .toString();
   }
 
   String currentLocation(WidgetTester tester, Finder finder) {
@@ -376,8 +392,8 @@ void main() {
       initialLocation: Routes.login_,
     );
 
-    expect(find.text('Home Pulse'), findsOneWidget);
-    expect(currentLocation(tester, find.text('Home Pulse')), Routes.dashboard_);
+    expect(find.byType(DashboardScreen), findsOneWidget);
+    expect(routerLocation(tester), Routes.dashboard_);
   });
 
   testWidgets('checking session direct /dashboard renders loading', (
@@ -389,7 +405,8 @@ void main() {
       initialLocation: Routes.dashboard_,
     );
 
-    expect(find.text('Checking your Hoomi session...'), findsOneWidget);
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(routerLocation(tester), startsWith(Routes.loading_));
   });
 
   testWidgets('checking session resolving to unauthenticated leaves loading', (
@@ -411,6 +428,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...await hoomiAppTestOverrides(),
           authControllerProvider.overrideWith((ref) => controller),
           itemsControllerProvider.overrideWith(
             (ref) => _RouterItemsController(),
@@ -428,7 +446,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('Checking your Hoomi session...'), findsOneWidget);
+    expect(find.byType(SplashScreen), findsOneWidget);
 
     controller.state = const AuthState(status: AuthStatus.unauthenticated);
     await tester.pump();
@@ -449,34 +467,44 @@ void main() {
     expect(find.text('Two-Factor Verification'), findsOneWidget);
   });
 
-  testWidgets('authenticated direct routes render placeholders', (
-    tester,
-  ) async {
-    final routes = <String, String>{
-      Routes.dashboard_: 'Home Pulse',
-      Routes.items_: 'No inventory yet',
-      Routes.locations_: 'Locations Coming Next',
-      Routes.pantryRoot_: 'Module Coming Next',
-      Routes.shoppingRoot_: 'Module Coming Next',
-      Routes.recipesRoot_: 'Module Coming Next',
-    };
+  // Cancelling 2FA or signing out of the blocked screen leaves the user
+  // unauthenticated on a public auth route; it must fall back to login.
+  for (final path in [Routes.verifyTwoFactor_, Routes.blocked_]) {
+    testWidgets('unauthenticated direct $path falls back to login', (
+      tester,
+    ) async {
+      await pumpRouterApp(
+        tester,
+        initialState: const AuthState(status: AuthStatus.unauthenticated),
+        initialLocation: path,
+      );
 
-    for (final entry in routes.entries) {
+      expect(find.text('Welcome back'), findsOneWidget);
+    });
+  }
+
+  testWidgets('authenticated direct module roots stay put', (tester) async {
+    for (final route in [
+      Routes.dashboard_,
+      Routes.items_,
+      Routes.locations_,
+      Routes.tags_,
+      Routes.trash_,
+    ]) {
       await pumpRouterApp(
         tester,
         initialState: const AuthState(
           status: AuthStatus.authenticated,
           user: _authenticatedUser,
         ),
-        initialLocation: entry.key,
+        initialLocation: route,
       );
 
-      expect(find.text(entry.value), findsOneWidget);
-      expect(currentLocation(tester, find.text(entry.value)), entry.key);
+      expect(routerLocation(tester), route);
     }
   });
 
-  testWidgets('authenticated direct /scan renders scanner screen', (
+  testWidgets('authenticated direct disabled module root explains why', (
     tester,
   ) async {
     await pumpRouterApp(
@@ -485,15 +513,66 @@ void main() {
         status: AuthStatus.authenticated,
         user: _authenticatedUser,
       ),
-      initialLocation: Routes.scan_,
+      initialLocation: Routes.pantryRoot_,
     );
 
-    expect(
-      find.text('Camera scanning is available on mobile devices'),
-      findsOneWidget,
-    );
-    expect(currentLocation(tester, find.text('Look Up')), Routes.scan_);
+    expect(routerLocation(tester), '${Routes.dashboard_}?moduleOff=pantry');
   });
+
+  testWidgets('unauthenticated direct /expenses/wallets preserves from query', (
+    tester,
+  ) async {
+    // Regression: /expenses/* was missing from the old protected allowlist,
+    // so it rendered without a session and never reached login.
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(status: AuthStatus.unauthenticated),
+      initialLocation: Routes.expensesWallets_,
+    );
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(routerLocation(tester), contains('from=%2Fexpenses%2Fwallets'));
+  });
+
+  testWidgets('authenticated login restores a /trash deep link', (
+    tester,
+  ) async {
+    // /trash was not in the old allowlist, so the restore target was dropped
+    // and the user landed on the dashboard instead.
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(
+        status: AuthStatus.authenticated,
+        user: _authenticatedUser,
+      ),
+      initialLocation: '${Routes.login_}?from=%2Ftrash',
+    );
+
+    expect(routerLocation(tester), Routes.trash_);
+  });
+
+  testWidgets(
+    'authenticated direct /scan renders scanner screen',
+    (tester) async {
+      await pumpRouterApp(
+        tester,
+        initialState: const AuthState(
+          status: AuthStatus.authenticated,
+          user: _authenticatedUser,
+        ),
+        initialLocation: Routes.scan_,
+      );
+
+      expect(
+        find.text('Camera scanning is available on mobile devices'),
+        findsOneWidget,
+      );
+      expect(currentLocation(tester, find.text('Look Up')), Routes.scan_);
+      // Camera scanning follows defaultTargetPlatform (Android in tests); the
+      // manual-entry fallback is what desktop/web render.
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.linux),
+  );
 
   testWidgets('authenticated direct /locations renders locations screen', (
     tester,

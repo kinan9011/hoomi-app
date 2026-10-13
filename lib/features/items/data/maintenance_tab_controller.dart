@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -19,10 +20,8 @@ class MaintenanceTabState {
     this.mutationError,
   });
 
-  // ignore: prefer_initializing_formals
-  const MaintenanceTabState.initial(String itemId)
-    : itemId = itemId,
-      status = MaintenanceTabStatus.initial,
+  const MaintenanceTabState.initial(this.itemId)
+    : status = MaintenanceTabStatus.initial,
       entries = const <MaintenanceEntrySummary>[],
       isSubmitting = false,
       error = null,
@@ -63,6 +62,7 @@ final maintenanceTabControllerProvider = StateNotifierProvider.autoDispose
       ref,
       itemId,
     ) {
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return MaintenanceTabController(
@@ -97,16 +97,18 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
         state.itemId,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
       state = state.copyWith(
         status: MaintenanceTabStatus.loaded,
         entries: entries,
       );
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[MaintenanceTabController] load failed');
       state = state.copyWith(status: MaintenanceTabStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[MaintenanceTabController] load failed');
+      if (!mounted) return;
       state = state.copyWith(
         status: MaintenanceTabStatus.failure,
         error: error,
@@ -114,49 +116,58 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     }
   }
 
-  Future<void> createEntry(MaintenanceEntryCreate request) async {
-    state = state.copyWith(isSubmitting: true, clearMutationError: true);
-
-    try {
-      await _repository.createMaintenanceEntry(
+  /// Returns true when the server accepted the entry.
+  Future<bool> createEntry(MaintenanceEntryCreate request) {
+    return _mutateThenReload(
+      'createEntry',
+      () => _repository.createMaintenanceEntry(
         state.itemId,
         request,
         cancelToken: _cancelToken,
-      );
-      await load();
-      state = state.copyWith(isSubmitting: false);
-    } catch (error) {
-      printError(error, null, '[MaintenanceTabController] createEntry failed');
-      state = state.copyWith(isSubmitting: false, mutationError: error);
-    }
+      ),
+    );
   }
 
-  Future<void> updateEntry(
-    String entryId,
-    MaintenanceEntryUpdate request,
-  ) async {
-    state = state.copyWith(isSubmitting: true, clearMutationError: true);
-
-    try {
-      await _repository.updateMaintenanceEntry(
+  /// Returns true when the server accepted the update.
+  Future<bool> updateEntry(String entryId, MaintenanceEntryUpdate request) {
+    return _mutateThenReload(
+      'updateEntry',
+      () => _repository.updateMaintenanceEntry(
         entryId,
         request,
         cancelToken: _cancelToken,
-      );
-      await load();
-      state = state.copyWith(isSubmitting: false);
+      ),
+    );
+  }
+
+  Future<bool> _mutateThenReload(
+    String label,
+    Future<Object?> Function() mutation,
+  ) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+    try {
+      await mutation();
     } catch (error) {
-      printError(error, null, '[MaintenanceTabController] updateEntry failed');
-      state = state.copyWith(isSubmitting: false, mutationError: error);
+      printError(error, null, '[MaintenanceTabController] $label failed');
+      if (mounted) {
+        state = state.copyWith(isSubmitting: false, mutationError: error);
+      }
+      return false;
     }
+    if (!mounted) return true;
+    // A failed reload must not be reported as a failed save.
+    await load();
+    if (mounted) state = state.copyWith(isSubmitting: false);
+    return true;
   }
 
   // Optimistic mutation: updates state synchronously so the dismissed
   // Dismissible's key disappears from the tree before the next frame,
   // avoiding the "dismissed Dismissible is still part of the tree" assertion.
-  Future<void> deleteEntry(String entryId) async {
+  /// Returns false (and restores the entry) when the server rejected it.
+  Future<bool> deleteEntry(String entryId) async {
     final index = state.entries.indexWhere((e) => e.id == entryId);
-    if (index == -1) return;
+    if (index == -1) return false;
     final removed = state.entries[index];
     final optimistic = state.entries
         .where((e) => e.id != entryId)
@@ -172,10 +183,11 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
         entryId,
         cancelToken: _cancelToken,
       );
-      state = state.copyWith(isSubmitting: false);
+      if (mounted) state = state.copyWith(isSubmitting: false);
+      return true;
     } catch (error) {
       printError(error, null, '[MaintenanceTabController] deleteEntry failed');
-      if (!_cancelToken.isCancelled) {
+      if (mounted && !_cancelToken.isCancelled) {
         final restored = List<MaintenanceEntrySummary>.from(state.entries);
         final insertAt = index.clamp(0, restored.length);
         restored.insert(insertAt, removed);
@@ -185,11 +197,14 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
           mutationError: error,
         );
       }
+      return false;
     }
   }
 
-  Future<void> markComplete(MaintenanceEntrySummary entry) async {
-    await updateEntry(
+  /// PUT replaces every field, so everything not being changed is echoed back
+  /// (dropping `recurringIntervalDays` here used to reset it to 0).
+  Future<bool> markComplete(MaintenanceEntrySummary entry) {
+    return updateEntry(
       entry.id,
       MaintenanceEntryUpdate(
         name: entry.name,
@@ -197,6 +212,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
         cost: entry.cost,
         scheduledDate: entry.scheduledDate,
         description: entry.description,
+        recurringIntervalDays: entry.recurringIntervalDays,
       ),
     );
   }

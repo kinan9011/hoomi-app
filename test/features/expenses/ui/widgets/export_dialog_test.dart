@@ -17,41 +17,94 @@ void main() {
     registerFallbackValue(<String, dynamic>{});
   });
 
-  testWidgets('export button calls repository with filters', (tester) async {
-    when(() => repo.exportTransactionsCsv(
-          query: any(named: 'query'),
-          cancelToken: any(named: 'cancelToken'),
-        )).thenAnswer((_) async => 'a,b\n1,2');
-    await tester.pumpWidget(ProviderScope(
+  Widget host({required ExportCsvSink sink, List<String>? selectedIds}) {
+    return ProviderScope(
       overrides: [expensesRepositoryProvider.overrideWithValue(repo)],
       child: MaterialApp(
         theme: ThemeData(extensions: [HoomiColors.light]),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('en'),
-        home: Builder(
-          builder: (ctx) => ElevatedButton(
-            onPressed: () => showExportDialog(
-              ctx,
-              filters: TransactionQuery.empty().copyWith(accountId: 'a1'),
+        home: Scaffold(
+          body: Builder(
+            builder: (ctx) => ElevatedButton(
+              onPressed: () => showExportDialog(
+                ctx,
+                filters: TransactionQuery.empty().copyWith(accountId: 'a1'),
+                selectedIds: selectedIds,
+                sink: sink,
+              ),
+              child: const Text('open'),
             ),
-            child: const Text('open'),
           ),
         ),
       ),
-    ));
+    );
+  }
+
+  testWidgets('export downloads the filtered CSV and hands it to the sink', (
+    tester,
+  ) async {
+    Map<String, dynamic>? sentQuery;
+    when(
+      () => repo.exportTransactionsCsv(
+        query: any(named: 'query'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((inv) async {
+      sentQuery = inv.namedArguments[#query] as Map<String, dynamic>;
+      return 'a,b\n1,2';
+    });
+    String? sharedCsv;
+    String? sharedName;
+    await tester.pumpWidget(
+      host(
+        selectedIds: const ['t1', 't2'],
+        sink: (csv, name, _) async {
+          sharedCsv = csv;
+          sharedName = name;
+        },
+      ),
+    );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    final l10n = AppLocalizations.of(
-      tester.element(find.byType(AlertDialog)),
-    )!;
-    await tester.tap(
-      find.widgetWithText(FilledButton, l10n.expensesTransactionsAllExport),
-    );
+    expect(find.text('Export 2 selected transactions to CSV?'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Export'));
     await tester.pumpAndSettle();
-    verify(() => repo.exportTransactionsCsv(
-          query: any(named: 'query'),
-          cancelToken: any(named: 'cancelToken'),
-        )).called(1);
+
+    expect(sharedCsv, 'a,b\n1,2');
+    expect(sharedName, endsWith('.csv'));
+    expect(sentQuery!['accountId'], 'a1');
+    expect(sentQuery!['ids'], ['t1', 't2']);
+    // Export returns all rows: paging params are not sent.
+    expect(sentQuery!.containsKey('page'), isFalse);
+    expect(sentQuery!.containsKey('pageSize'), isFalse);
+    // Sheet closes on success.
+    expect(find.widgetWithText(FilledButton, 'Export'), findsNothing);
+  });
+
+  testWidgets('export failure keeps the sheet open with an error', (
+    tester,
+  ) async {
+    when(
+      () => repo.exportTransactionsCsv(
+        query: any(named: 'query'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenThrow(Exception('boom'));
+    var shared = false;
+    await tester.pumpWidget(host(sink: (_, _, _) async => shared = true));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Export'));
+    await tester.pumpAndSettle();
+
+    expect(shared, isFalse);
+    expect(
+      find.text('Could not export transactions. Try again.'),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(FilledButton, 'Export'), findsOneWidget);
   });
 }

@@ -21,7 +21,6 @@ import '../../../features/items/ui/widgets/items_pagination_footer.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/supplies_controller.dart';
 import '../models/supplies_models.dart';
-import 'supply_item_create_screen.dart';
 import 'widgets/supplies_columns_sheet.dart';
 import 'widgets/supplies_filter_sheet.dart';
 import 'widgets/supplies_list_enums.dart';
@@ -59,6 +58,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   late final FocusNode _searchFocusNode;
 
   final Set<String> _pendingItemActions = <String>{};
+  Timer? _searchDebounce;
 
   SupplyViewMode _viewMode = SupplyViewMode.list;
   bool _isApplyingQuickFilter = false;
@@ -76,6 +76,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchFocusNode
       ..removeListener(_handleSearchFocusChanged)
       ..dispose();
@@ -161,10 +162,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
         !HoomiOneUi.isLargeText(context);
     final showInlineHeaderAction = !widget.showAppBar && showHeaderAction;
     final activeFilterCount = _activeFilterCount(state);
-    final visibleItems = _sortedItems(
-      _locallyFilteredItems(state.items),
-      state,
-    );
+    final visibleItems = _locallyFilteredItems(state.items);
     final sidePadding = HoomiOneUi.horizontalInset(
       context,
       maxWidth: _maxContentWidth,
@@ -242,7 +240,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
                         sortAscending: state.sortAsc,
                         showViewLabels: isDesktop,
                         isApplyingQuickFilter: _isApplyingQuickFilter,
-                        onSearchChanged: (_) => setState(() {}),
+                        onSearchChanged: _onSearchChanged,
                         onClearSearch: _clearOrDismissSearch,
                         onFilterPressed: _showFilterSheet,
                         onSortPressed: _showSortSheet,
@@ -528,10 +526,11 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
     ].where((active) => active).length;
   }
 
-  _SuppliesQuickFilter _quickFilterFor(SuppliesState state) {
-    return state.query.lowStock == true
-        ? _SuppliesQuickFilter.lowStock
-        : _SuppliesQuickFilter.all;
+  /// Null (no chip selected) while only a category/location filter is on:
+  /// "All" would claim the list is unfiltered.
+  _SuppliesQuickFilter? _quickFilterFor(SuppliesState state) {
+    if (state.query.lowStock == true) return _SuppliesQuickFilter.lowStock;
+    return _activeFilterCount(state) == 0 ? _SuppliesQuickFilter.all : null;
   }
 
   Future<void> _applyQuickFilter(_SuppliesQuickFilter filter) async {
@@ -545,8 +544,13 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       await ref
           .read(suppliesControllerProvider.notifier)
           .applyFilters(
-            categoryId: query.categoryId,
-            locationId: query.locationId,
+            // "All" really shows everything.
+            categoryId: filter == _SuppliesQuickFilter.all
+                ? null
+                : query.categoryId,
+            locationId: filter == _SuppliesQuickFilter.all
+                ? null
+                : query.locationId,
             lowStock: filter == _SuppliesQuickFilter.lowStock,
           );
     } catch (_) {
@@ -560,10 +564,28 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
 
   void _focusSearch() => _searchFocusNode.requestFocus();
 
+  /// Filters the loaded rows at once, then asks the server (which also
+  /// searches items not loaded yet) after a short pause in typing.
+  void _onSearchChanged(String value) {
+    setState(() {});
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 350), () {
+      if (mounted) {
+        ref.read(suppliesControllerProvider.notifier).search(value);
+      }
+    });
+  }
+
+  void _clearSearch() {
+    _searchDebounce?.cancel();
+    _searchController.clear();
+    setState(() {});
+    ref.read(suppliesControllerProvider.notifier).search('');
+  }
+
   void _clearOrDismissSearch() {
     if (_searchController.text.isNotEmpty) {
-      _searchController.clear();
-      setState(() {});
+      _clearSearch();
       return;
     }
     _searchFocusNode.unfocus();
@@ -571,10 +593,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
 
   Future<void> _clearSearchAndFilters(bool hasActiveFilters) async {
     final l10n = AppLocalizations.of(context)!;
-    if (_searchController.text.isNotEmpty) {
-      _searchController.clear();
-      setState(() {});
-    }
+    if (_searchController.text.isNotEmpty) _clearSearch();
     if (!hasActiveFilters) return;
 
     try {
@@ -608,66 +627,6 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
         .toList(growable: false);
   }
 
-  List<SupplyItemOut> _sortedItems(
-    List<SupplyItemOut> items,
-    SuppliesState state,
-  ) {
-    if (items.length < 2) return items;
-    final result = <SupplyItemOut>[...items];
-    final direction = state.sortAsc ? 1 : -1;
-
-    int compareNullable<T>(
-      T? first,
-      T? second,
-      int Function(T first, T second) compare,
-    ) {
-      if (first == null && second == null) return 0;
-      if (first == null) return 1;
-      if (second == null) return -1;
-      return compare(first, second) * direction;
-    }
-
-    int compareItems(SupplyItemOut first, SupplyItemOut second) {
-      final comparison = switch (state.sortKey) {
-        SuppliesSortKey.name =>
-          first.name.toLowerCase().compareTo(second.name.toLowerCase()) *
-              direction,
-        SuppliesSortKey.category => compareNullable<String>(
-          first.category?.name,
-          second.category?.name,
-          (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
-        ),
-        SuppliesSortKey.quantity =>
-          first.quantity.compareTo(second.quantity) * direction,
-        SuppliesSortKey.price => compareNullable<num>(
-          first.price,
-          second.price,
-          (a, b) => a.compareTo(b),
-        ),
-        SuppliesSortKey.expiry => compareNullable<DateTime>(
-          _parseDate(first.expiryDate),
-          _parseDate(second.expiryDate),
-          (a, b) => a.compareTo(b),
-        ),
-        SuppliesSortKey.location => compareNullable<String>(
-          first.location?.name,
-          second.location?.name,
-          (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
-        ),
-      };
-      if (comparison != 0) return comparison;
-      return first.id.compareTo(second.id);
-    }
-
-    result.sort(compareItems);
-    return result;
-  }
-
-  DateTime? _parseDate(String? value) {
-    if (value == null || value.isEmpty) return null;
-    return DateTime.tryParse(value);
-  }
-
   Future<void> _refresh() async {
     final l10n = AppLocalizations.of(context)!;
     try {
@@ -684,15 +643,9 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   void _openItem(String id) =>
       context.push(Routes.pantrySuppliesDetail_(id: id));
 
-  Future<void> _editItem(SupplyItemOut item) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => SupplyItemCreateScreen(initial: item),
-      ),
-    );
-    if (!mounted) return;
-    await _refresh();
-  }
+  // The edit screen reports the write; this list reloads itself.
+  void _editItem(SupplyItemOut item) =>
+      context.push(Routes.pantrySuppliesEdit_(id: item.id), extra: item);
 
   Future<void> _restockItem(SupplyItemOut item) async {
     if (_pendingItemActions.contains(item.id)) return;
@@ -849,9 +802,11 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
           ),
         );
     if (selection == null || !mounted) return;
-    ref
-        .read(suppliesControllerProvider.notifier)
-        .applySort(selection.key, selection.asc);
+    unawaited(
+      ref
+          .read(suppliesControllerProvider.notifier)
+          .applySort(selection.key, selection.asc),
+    );
   }
 
   Future<void> _showColumnsSheet() async {
@@ -934,7 +889,7 @@ class _SuppliesToolbar extends StatelessWidget {
   final int activeFilterCount;
   final int visibleItemCount;
   final SupplyViewMode viewMode;
-  final _SuppliesQuickFilter quickFilter;
+  final _SuppliesQuickFilter? quickFilter;
   final SuppliesSortKey sortKey;
   final bool sortAscending;
   final bool showViewLabels;
@@ -956,7 +911,8 @@ class _SuppliesToolbar extends StatelessWidget {
     return HoomiOneUiInteractionBlock(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final compactActions = constraints.maxWidth < 680;
+          final compactActions =
+              constraints.maxWidth < 680 || HoomiOneUi.isLargeText(context);
           final narrowActions =
               constraints.maxWidth < 430 ||
               MediaQuery.textScalerOf(context).scale(14) > 18;
@@ -1206,7 +1162,7 @@ class _SuppliesQuickFilterChips extends StatelessWidget {
   });
 
   final AppLocalizations l10n;
-  final _SuppliesQuickFilter selected;
+  final _SuppliesQuickFilter? selected;
   final bool enabled;
   final ValueChanged<_SuppliesQuickFilter> onSelected;
   final EdgeInsetsGeometry padding;

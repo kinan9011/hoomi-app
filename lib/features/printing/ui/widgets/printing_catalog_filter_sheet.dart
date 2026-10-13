@@ -5,6 +5,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_manufacturers_controller.dart';
+import 'printing_number_input.dart';
 
 class PrintingCatalogFilterSheet extends ConsumerStatefulWidget {
   const PrintingCatalogFilterSheet({
@@ -106,6 +107,9 @@ class _PrintingCatalogFilterSheetState
                   ),
                   IconButton(
                     icon: const Icon(Icons.close),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -141,7 +145,7 @@ class _PrintingCatalogFilterSheetState
                       },
                       optionsViewBuilder: (context, onSelected, options) {
                         return Align(
-                          alignment: Alignment.topLeft,
+                          alignment: AlignmentDirectional.topStart,
                           child: Padding(
                             padding: const EdgeInsets.only(top: 4.0),
                             child: Material(
@@ -197,6 +201,7 @@ class _PrintingCatalogFilterSheetState
                                     textEditingController.text.isNotEmpty
                                     ? IconButton(
                                         icon: const Icon(Icons.clear),
+                                        tooltip: l10n.clearSearch,
                                         onPressed: () {
                                           textEditingController.clear();
                                           setState(() {});
@@ -231,7 +236,7 @@ class _PrintingCatalogFilterSheetState
                       runSpacing: HoomiSpacing.sm,
                       children: [
                         ChoiceChip(
-                          label: const Text('All'),
+                          label: Text(l10n.all),
                           selected: _selectedMaterial == null,
                           onSelected: (selected) {
                             if (selected) {
@@ -260,7 +265,7 @@ class _PrintingCatalogFilterSheetState
                           );
                         }),
                         ChoiceChip(
-                          label: const Text('Custom...'),
+                          label: Text(l10n.printingCatalogFilterCustomMaterial),
                           selected: _showCustomMaterial,
                           onSelected: (selected) {
                             setState(() {
@@ -281,7 +286,8 @@ class _PrintingCatalogFilterSheetState
                       TextField(
                         controller: _customMaterialController,
                         decoration: InputDecoration(
-                          hintText: 'e.g. PLA-CF',
+                          hintText:
+                              l10n.printingCatalogFilterCustomMaterialHint,
                           filled: true,
                           fillColor: colors.surfaceAlt,
                           border: OutlineInputBorder(
@@ -324,24 +330,16 @@ class _PrintingCatalogFilterSheetState
                             }
                           },
                         ),
-                        ChoiceChip(
-                          label: const Text('1.75 mm'),
-                          selected: _selectedDiameter == 1.75,
-                          onSelected: (selected) {
-                            if (selected) {
-                              setState(() => _selectedDiameter = 1.75);
-                            }
-                          },
-                        ),
-                        ChoiceChip(
-                          label: const Text('2.85 mm'),
-                          selected: _selectedDiameter == 2.85,
-                          onSelected: (selected) {
-                            if (selected) {
-                              setState(() => _selectedDiameter = 2.85);
-                            }
-                          },
-                        ),
+                        for (final d in const [1.75, 2.85])
+                          ChoiceChip(
+                            label: Text('${printingNum(context, d)} mm'),
+                            selected: _selectedDiameter == d,
+                            onSelected: (selected) {
+                              if (selected) {
+                                setState(() => _selectedDiameter = d);
+                              }
+                            },
+                          ),
                       ],
                     ),
                   ],
@@ -371,8 +369,10 @@ class _PrintingCatalogFilterSheetState
                     child: FilledButton(
                       onPressed: () {
                         final mfr = _manufacturerController.text.trim();
+                        final mat = _selectedMaterial?.trim() ?? '';
                         widget.onApply(
-                          material: _selectedMaterial,
+                          // Empty "Custom…" text means no material filter.
+                          material: mat.isEmpty ? null : mat,
                           manufacturer: mfr.isEmpty ? null : mfr,
                           diameter: _selectedDiameter,
                         );

@@ -54,8 +54,13 @@ void main() {
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const Scaffold(
-            body: ItemPhotoGallery(itemId: 'item-1', photos: []),
+          // The add button is only offered to writers (non-null callback).
+          home: Scaffold(
+            body: ItemPhotoGallery(
+              itemId: 'item-1',
+              photos: const [],
+              onAddPhoto: () {},
+            ),
           ),
         ),
       ),

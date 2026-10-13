@@ -20,6 +20,7 @@ import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/transactions_map_controller.dart';
 import '../models/expenses_models.dart';
+import '../models/expenses_money.dart';
 
 typedef MapLatLng = ({double lat, double lng});
 
@@ -124,7 +125,9 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
         state.status == TransactionsMapStatus.error &&
         !pickMode) {
       content = ErrorView(
-        message: state.error?.toString() ?? l10n.expensesMapLoadError,
+        message: l10n.expensesMapLoadError,
+        onRetry: controller.load,
+        retryLabel: l10n.commonRetry,
       );
     } else if (state.points.isEmpty &&
         state.status == TransactionsMapStatus.loaded &&
@@ -446,7 +449,16 @@ class _PointsList extends StatelessWidget {
         itemCount: state.points.length,
         itemBuilder: (context, index) {
           final p = state.points[index];
-          final title = p.locationName.isEmpty ? p.id : p.locationName;
+          final title = p.locationName.isNotEmpty
+              ? p.locationName
+              : p.comment.isNotEmpty
+              ? p.comment
+              : p.categoryName;
+          // Map point amounts are Int64String cents.
+          final amount = formatExpensesMoney(
+            context,
+            expensesMinorToMajor(p.amount),
+          );
           return ListTile(
             contentPadding: const EdgeInsetsDirectional.symmetric(
               horizontal: HoomiOneUi.minimumSideMargin,
@@ -457,7 +469,14 @@ class _PointsList extends StatelessWidget {
               child: const Icon(Icons.place_outlined),
             ),
             title: Text(
-              '$title · ${p.amount} ${p.categoryName}',
+              [
+                if (title.isNotEmpty) title,
+                amount,
+                if (p.categoryName.isNotEmpty && p.categoryName != title)
+                  p.categoryName,
+              ].join(' · '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: HoomiOneUi.mainList(context),
             ),
             subtitle: Text(

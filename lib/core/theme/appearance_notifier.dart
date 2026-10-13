@@ -56,8 +56,13 @@ class AppearanceState {
   /// persisted for telemetry and fallback.
   final String? customAccentHex;
 
+  /// True only for a well-formed `#RRGGBB` value. A corrupt persisted value
+  /// (e.g. `#`, `#ZZZ`) used to pass a bare `startsWith('#')` check and then
+  /// crash `int.parse` inside the theme builder on every app start.
   bool get hasCustomAccent =>
-      customAccentHex != null && customAccentHex!.startsWith('#');
+      customAccentHex != null && _hexPattern.hasMatch(customAccentHex!);
+
+  static final RegExp _hexPattern = RegExp(r'^#[0-9A-Fa-f]{6}$');
 
   AppearanceState copyWith({
     HoomiAccentPalette? accentPalette,
@@ -97,60 +102,95 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
       final bottomBarStyle = await _prefs.getString(Env.keyBottomBarStyle);
       final themeMode = await _prefs.getString(Env.keyThemeMode);
       final customHex = await _prefs.getString(Env.keyCustomAccentHex);
+      if (_userChanged || !mounted) return;
       state = AppearanceState(
         accentPalette: _parsePalette(palette),
         density: _parseDensity(density),
         cardStyle: _parseCardStyle(cardStyle),
         bottomBarStyle: _parseBottomBarStyle(bottomBarStyle),
         themeMode: _parseThemeMode(themeMode),
-        customAccentHex: customHex,
+        customAccentHex: _normalizeHex(customHex),
       );
     } catch (e) {
       printLog('[AppearanceNotifier] load: $e');
     }
   }
 
-  /// Persists the accent palette selection and updates state immediately.
-  Future<void> setAccentPalette(HoomiAccentPalette p) async {
-    await _prefs.setString(Env.keyAccentPalette, p.name);
-    state = state.copyWith(accentPalette: p);
+  /// Set once any setter runs, so a slow [load] that resolves afterwards
+  /// cannot clobber the user's fresh choice with the stale stored value.
+  bool _userChanged = false;
+
+  /// Applies [next] immediately, then persists. A storage failure is logged,
+  /// not thrown: the choice still applies for this session, and callers
+  /// (settings toggles) don't get an unhandled async error.
+  Future<void> _update(
+    AppearanceState next,
+    Future<void> Function() persist,
+  ) async {
+    _userChanged = true;
+    state = next;
+    try {
+      await persist();
+    } catch (e, st) {
+      printError(e, st, '[AppearanceNotifier] persist failed');
+    }
   }
+
+  /// Persists the accent palette selection and updates state immediately.
+  Future<void> setAccentPalette(HoomiAccentPalette p) => _update(
+    state.copyWith(accentPalette: p),
+    () => _prefs.setString(Env.keyAccentPalette, p.name),
+  );
 
   /// Persists the custom accent color and updates state immediately. The named
   /// [accentPalette] is kept (used as fallback) and the hex is what the theme
   /// builder prefers when present.
-  Future<void> setCustomAccentHex(String? hex) async {
-    if (hex == null || hex.isEmpty) {
-      await _prefs.remove(Env.keyCustomAccentHex);
-      state = state.copyWith(clearCustomAccentHex: true);
-    } else {
-      await _prefs.setString(Env.keyCustomAccentHex, hex);
-      state = state.copyWith(customAccentHex: hex);
+  Future<void> setCustomAccentHex(String? hex) {
+    final normalized = _normalizeHex(hex);
+    if (normalized == null) {
+      return _update(
+        state.copyWith(clearCustomAccentHex: true),
+        () => _prefs.remove(Env.keyCustomAccentHex),
+      );
     }
+    return _update(
+      state.copyWith(customAccentHex: normalized),
+      () => _prefs.setString(Env.keyCustomAccentHex, normalized),
+    );
   }
 
   /// Persists the density selection and updates state immediately.
-  Future<void> setDensity(HoomiDensity d) async {
-    await _prefs.setString(Env.keyDensity, d.name);
-    state = state.copyWith(density: d);
-  }
+  Future<void> setDensity(HoomiDensity d) => _update(
+    state.copyWith(density: d),
+    () => _prefs.setString(Env.keyDensity, d.name),
+  );
 
   /// Persists the card style selection and updates state immediately.
-  Future<void> setCardStyle(HoomiCardStyle s) async {
-    await _prefs.setString(Env.keyCardStyle, s.name);
-    state = state.copyWith(cardStyle: s);
-  }
+  Future<void> setCardStyle(HoomiCardStyle s) => _update(
+    state.copyWith(cardStyle: s),
+    () => _prefs.setString(Env.keyCardStyle, s.name),
+  );
 
   /// Persists the bottom bar style selection and updates state immediately.
-  Future<void> setBottomBarStyle(HoomiBottomBarStyle s) async {
-    await _prefs.setString(Env.keyBottomBarStyle, s.name);
-    state = state.copyWith(bottomBarStyle: s);
-  }
+  Future<void> setBottomBarStyle(HoomiBottomBarStyle s) => _update(
+    state.copyWith(bottomBarStyle: s),
+    () => _prefs.setString(Env.keyBottomBarStyle, s.name),
+  );
 
   /// Persists the theme mode selection and updates state immediately.
-  Future<void> setThemeMode(ThemeMode m) async {
-    await _prefs.setString(Env.keyThemeMode, _serializeThemeMode(m));
-    state = state.copyWith(themeMode: m);
+  Future<void> setThemeMode(ThemeMode m) => _update(
+    state.copyWith(themeMode: m),
+    () => _prefs.setString(Env.keyThemeMode, _serializeThemeMode(m)),
+  );
+
+  /// Canonical `#RRGGBB` (uppercase) or null for empty / malformed input.
+  static String? _normalizeHex(String? raw) {
+    if (raw == null) return null;
+    var hex = raw.trim();
+    if (hex.startsWith('#')) hex = hex.substring(1);
+    if (hex.length == 3) hex = hex.split('').map((c) => '$c$c').join();
+    if (hex.length != 6 || int.tryParse(hex, radix: 16) == null) return null;
+    return '#${hex.toUpperCase()}';
   }
 
   HoomiAccentPalette _parsePalette(String? v) =>

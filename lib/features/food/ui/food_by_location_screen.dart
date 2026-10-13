@@ -8,7 +8,9 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/food_by_location_provider.dart';
 
@@ -17,15 +19,13 @@ part 'widgets/food_by_location_views.dart';
 
 enum _LocationViewMode { list, grid, table }
 
-enum _LocationFilter { all, assigned, unassigned }
-
 enum _LocationSortKey { name, itemCount }
 
+/// Item counts per storage location. Owns its AppBar (manifest
+/// `pantryLocations`: show_drawer/show_back_button false), kept in every
+/// state so the user can always navigate back.
 class FoodByLocationScreen extends ConsumerStatefulWidget {
   const FoodByLocationScreen({super.key});
-
-  // Add `final bool showAppBar` later if this screen also needs to be embedded
-  // inside a parent shell that already supplies its own app bar.
 
   @override
   ConsumerState<FoodByLocationScreen> createState() =>
@@ -33,11 +33,11 @@ class FoodByLocationScreen extends ConsumerStatefulWidget {
 }
 
 class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
+  static const double _maxContentWidth = 1200;
+
   final TextEditingController _searchController = TextEditingController();
-  final FocusNode _searchFocusNode = FocusNode();
 
   String _query = '';
-  _LocationFilter _filter = _LocationFilter.all;
   _LocationSortKey _sortKey = _LocationSortKey.name;
   _LocationViewMode _viewMode = _LocationViewMode.list;
   bool _ascending = true;
@@ -45,7 +45,6 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
   @override
   void dispose() {
     _searchController.dispose();
-    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -61,46 +60,45 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
   void _clearSearch() {
     _searchController.clear();
     setState(() => _query = '');
-    _searchFocusNode.requestFocus();
   }
 
+  /// Opens the food list filtered to [bucket]. The list reads these query
+  /// parameters (`noLocation` becomes the server filter `locationId=none`).
   void _openLocation(_LocationBucket bucket) {
     final queryParameters = bucket.hasLocation
-        ? <String, String>{'locationId': bucket.locationId!}
+        ? <String, String>{
+            'locationId': bucket.locationId!,
+            'locationName': bucket.displayName,
+          }
         : <String, String>{'noLocation': 'true'};
 
     context.push(
-      '${Routes.pantryFood_}?${Uri(queryParameters: queryParameters).query}',
+      Uri(
+        path: Routes.pantryFood_,
+        queryParameters: queryParameters,
+      ).toString(),
     );
   }
 
   List<_LocationBucket> _filterAndSort(List<_LocationBucket> buckets) {
     final normalizedQuery = _query.trim().toLowerCase();
-    final filtered = buckets
-        .where((bucket) {
-          final matchesQuery =
+    final result = buckets
+        .where(
+          (bucket) =>
               normalizedQuery.isEmpty ||
-              bucket.displayName.toLowerCase().contains(normalizedQuery);
-          final matchesFilter = switch (_filter) {
-            _LocationFilter.all => true,
-            _LocationFilter.assigned => bucket.hasLocation,
-            _LocationFilter.unassigned => !bucket.hasLocation,
-          };
-          return matchesQuery && matchesFilter;
-        })
-        .toList(growable: false);
-
-    final sorted = List<_LocationBucket>.of(filtered);
-    sorted.sort((left, right) {
-      final result = switch (_sortKey) {
+              bucket.displayName.toLowerCase().contains(normalizedQuery),
+        )
+        .toList();
+    result.sort((left, right) {
+      final comparison = switch (_sortKey) {
         _LocationSortKey.name => left.displayName.toLowerCase().compareTo(
           right.displayName.toLowerCase(),
         ),
         _LocationSortKey.itemCount => left.count.compareTo(right.count),
       };
-      return _ascending ? result : -result;
+      return _ascending ? comparison : -comparison;
     });
-    return sorted;
+    return result;
   }
 
   @override
@@ -121,24 +119,23 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
         ],
       ),
       body: asyncGroups.when(
+        skipLoadingOnRefresh: true,
         loading: () => LoadingView(message: l10n.foodByLocationLoading),
-        error: (_, __) => ErrorView(
+        error: (_, _) => ErrorView(
           message: l10n.foodByLocationError,
           onRetry: _refresh,
           retryLabel: l10n.foodByLocationRetry,
         ),
         data: (groups) {
-          final buckets = groups
-              .map(
-                (group) => _LocationBucket(
-                  locationId: group.locationId,
-                  locationName: group.locationName,
-                  count: group.count,
-                  noLocationLabel: l10n.foodByLocationNoLocation,
-                ),
-              )
-              .toList(growable: false);
-
+          final buckets = [
+            for (final group in groups)
+              _LocationBucket(
+                locationId: group.locationId,
+                locationName: group.locationName,
+                count: group.count,
+                noLocationLabel: l10n.foodByLocationNoLocation,
+              ),
+          ];
           return _buildLoadedContent(context, buckets);
         },
       ),
@@ -149,148 +146,94 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
     BuildContext context,
     List<_LocationBucket> buckets,
   ) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     final filteredBuckets = _filterAndSort(buckets);
     final totalItems = buckets.fold<int>(
       0,
-      (total, bucket) => total + bucket.count,
+      (sum, bucket) => sum + bucket.count,
     );
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isWide = constraints.maxWidth >= 900;
+    final Widget results;
+    if (buckets.isEmpty || filteredBuckets.isEmpty) {
+      final noMatches = buckets.isNotEmpty;
+      results = SliverFillRemaining(
+        hasScrollBody: false,
+        child: EmptyStateView(
+          icon: noMatches
+              ? Icons.search_off_outlined
+              : Icons.location_off_outlined,
+          title: noMatches
+              ? l10n.foodByLocationNoResultsTitle
+              : l10n.foodByLocationEmpty,
+          subtitle: noMatches ? l10n.foodByLocationNoResultsBody : null,
+          action: noMatches
+              ? FilledButton.icon(
+                  onPressed: _clearSearch,
+                  icon: const Icon(Icons.filter_alt_off_outlined),
+                  label: Text(l10n.foodByLocationClearSearch),
+                )
+              : null,
+        ),
+      );
+    } else {
+      results = switch (_viewMode) {
+        _LocationViewMode.list => _locationListSliver(
+          filteredBuckets,
+          _openLocation,
+        ),
+        _LocationViewMode.grid => _locationGridSliver(
+          context,
+          filteredBuckets,
+          _openLocation,
+        ),
+        _LocationViewMode.table => SliverToBoxAdapter(
+          child: _LocationTable(
+            buckets: filteredBuckets,
+            onOpen: _openLocation,
+          ),
+        ),
+      };
+    }
 
-        return Column(
-          children: [
-            Material(
-              color: colors.surface,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1440),
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      isWide ? HoomiSpacing.lg : HoomiSpacing.md,
-                      HoomiSpacing.md,
-                      isWide ? HoomiSpacing.lg : HoomiSpacing.md,
-                      HoomiSpacing.md,
-                    ),
-                    child: _LocationToolbar(
-                      searchController: _searchController,
-                      searchFocusNode: _searchFocusNode,
-                      query: _query,
-                      filter: _filter,
-                      sortKey: _sortKey,
-                      ascending: _ascending,
-                      viewMode: _viewMode,
-                      totalLocations: buckets.length,
-                      visibleLocations: filteredBuckets.length,
-                      totalItems: totalItems,
-                      onQueryChanged: (value) => setState(() => _query = value),
-                      onClearSearch: _clearSearch,
-                      onFilterChanged: (value) =>
-                          setState(() => _filter = value),
-                      onSortChanged: (value) =>
-                          setState(() => _sortKey = value),
-                      onDirectionChanged: () =>
-                          setState(() => _ascending = !_ascending),
-                      onViewModeChanged: (value) =>
-                          setState(() => _viewMode = value),
-                    ),
-                  ),
-                ),
+    return RefreshIndicator(
+      onRefresh: _refresh,
+      child: CustomScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(
+            child: HoomiOneUiSliverContent(
+              maxWidth: _maxContentWidth,
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: _LocationToolbar(
+                searchController: _searchController,
+                query: _query,
+                sortKey: _sortKey,
+                ascending: _ascending,
+                viewMode: _viewMode,
+                totalLocations: buckets.length,
+                visibleLocations: filteredBuckets.length,
+                totalItems: totalItems,
+                onQueryChanged: (value) => setState(() => _query = value),
+                onClearSearch: _clearSearch,
+                onSortChanged: (value) => setState(() => _sortKey = value),
+                onDirectionChanged: () =>
+                    setState(() => _ascending = !_ascending),
+                onViewModeChanged: (value) => setState(() => _viewMode = value),
               ),
             ),
-            Divider(height: 1, color: colors.hairlineSoft),
-            Expanded(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                switchInCurve: Curves.easeOutCubic,
-                switchOutCurve: Curves.easeInCubic,
-                transitionBuilder: (child, animation) => FadeTransition(
-                  opacity: animation,
-                  child: SlideTransition(
-                    position: Tween<Offset>(
-                      begin: const Offset(0, 0.015),
-                      end: Offset.zero,
-                    ).animate(animation),
-                    child: child,
-                  ),
-                ),
-                child: _buildResults(
-                  context,
-                  key: ValueKey(
-                    '${_viewMode.name}-${_filter.name}-${_sortKey.name}-'
-                    '$_ascending-$_query-${filteredBuckets.length}',
-                  ),
-                  allBuckets: buckets,
-                  filteredBuckets: filteredBuckets,
-                ),
-              ),
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              HoomiOneUi.horizontalInset(context, maxWidth: _maxContentWidth),
+              0,
+              HoomiOneUi.horizontalInset(context, maxWidth: _maxContentWidth),
+              HoomiSpacing.xl,
             ),
-          ],
-        );
-      },
+            sliver: results,
+          ),
+        ],
+      ),
     );
-  }
-
-  Widget _buildResults(
-    BuildContext context, {
-    required Key key,
-    required List<_LocationBucket> allBuckets,
-    required List<_LocationBucket> filteredBuckets,
-  }) {
-    final l10n = AppLocalizations.of(context)!;
-
-    if (allBuckets.isEmpty) {
-      return _RefreshableState(
-        key: key,
-        onRefresh: _refresh,
-        icon: Icons.location_off_outlined,
-        title: l10n.foodByLocationEmpty,
-      );
-    }
-
-    if (filteredBuckets.isEmpty) {
-      return _RefreshableState(
-        key: key,
-        onRefresh: _refresh,
-        icon: Icons.search_off_outlined,
-        title: l10n.foodByLocationNoResultsTitle,
-        body: l10n.foodByLocationNoResultsBody,
-        actionLabel: l10n.foodClearFilters,
-        actionIcon: Icons.filter_alt_off_outlined,
-        onAction: () {
-          _searchController.clear();
-          setState(() {
-            _query = '';
-            _filter = _LocationFilter.all;
-          });
-        },
-      );
-    }
-
-    switch (_viewMode) {
-      case _LocationViewMode.list:
-        return _LocationListView(
-          key: key,
-          buckets: filteredBuckets,
-          onRefresh: _refresh,
-          onOpen: _openLocation,
-        );
-      case _LocationViewMode.grid:
-        return _LocationGridView(
-          key: key,
-          buckets: filteredBuckets,
-          onRefresh: _refresh,
-          onOpen: _openLocation,
-        );
-      case _LocationViewMode.table:
-        return _LocationTableView(
-          key: key,
-          buckets: filteredBuckets,
-          onRefresh: _refresh,
-          onOpen: _openLocation,
-        );
-    }
   }
 }

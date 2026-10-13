@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'food_list_enums.dart';
+import 'food_item_visuals.dart';
 
 class FoodColumnsSheet extends StatefulWidget {
   const FoodColumnsSheet({
@@ -35,6 +36,9 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
+    // Decorative icons cost ~40dp per row; drop them at large text so the
+    // labels keep a full word per line.
+    final showIcons = MediaQuery.textScalerOf(context).scale(1) < 1.5;
 
     return SafeArea(
       top: false,
@@ -60,7 +64,7 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text(
+                        FoodHeading(
                           l10n.foodColumnsTitle,
                           style: theme.textTheme.headlineSmall?.copyWith(
                             fontWeight: FontWeight.w800,
@@ -92,8 +96,8 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
                 children: <Widget>[
                   for (final column in FoodTableColumn.values)
                     CheckboxListTile(
-                      secondary: Icon(_iconFor(column)),
-                      title: Text(_labelFor(l10n, column)),
+                      secondary: showIcons ? Icon(column.icon) : null,
+                      title: Text(column.label(l10n)),
                       subtitle: column == FoodTableColumn.name
                           ? Text(l10n.foodColumnsNameRequired)
                           : null,
@@ -131,27 +135,5 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
         ),
       ),
     );
-  }
-
-  String _labelFor(AppLocalizations l10n, FoodTableColumn column) {
-    return switch (column) {
-      FoodTableColumn.name => l10n.name,
-      FoodTableColumn.category => l10n.category,
-      FoodTableColumn.quantity => l10n.quantity,
-      FoodTableColumn.price => l10n.price,
-      FoodTableColumn.expiry => l10n.expiry,
-      FoodTableColumn.location => l10n.location,
-    };
-  }
-
-  IconData _iconFor(FoodTableColumn column) {
-    return switch (column) {
-      FoodTableColumn.name => Icons.label_outline,
-      FoodTableColumn.category => Icons.category_outlined,
-      FoodTableColumn.quantity => Icons.inventory_2_outlined,
-      FoodTableColumn.price => Icons.payments_outlined,
-      FoodTableColumn.expiry => Icons.event_outlined,
-      FoodTableColumn.location => Icons.place_outlined,
-    };
   }
 }

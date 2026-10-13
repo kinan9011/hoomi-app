@@ -9,12 +9,13 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(geolocatorChannel, (call) async {
-      if (call.method == 'isLocationServiceEnabled') return false;
-      if (call.method == 'checkPermission' || call.method == 'requestPermission') {
-        return 0;
-      }
-      return null;
-    });
+          if (call.method == 'isLocationServiceEnabled') return false;
+          if (call.method == 'checkPermission' ||
+              call.method == 'requestPermission') {
+            return 0;
+          }
+          return null;
+        });
   });
 
   tearDownAll(() {
@@ -27,9 +28,14 @@ void main() {
     expect(await svc.ensurePermission(), LocationPermissionStatus.serviceOff);
   });
 
-  test('getCurrentPosition returns null when permission is not granted', () async {
-    final svc = LocationService();
-    final result = await svc.getCurrentPosition(timeout: const Duration(milliseconds: 1));
-    expect(result, isNull);
-  });
+  test(
+    'getCurrentPosition returns null when permission is not granted',
+    () async {
+      final svc = LocationService();
+      final result = await svc.getCurrentPosition(
+        timeout: const Duration(milliseconds: 1),
+      );
+      expect(result, isNull);
+    },
+  );
 }

@@ -6,7 +6,7 @@ import 'package:hoomi_app/features/locations/ui/widgets/location_bulk_duplicate_
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  testWidgets('submits with count + suffix', (tester) async {
+  testWidgets('submits the name prefix', (tester) async {
     ItemDuplicateRequest? captured;
     await tester.pumpWidget(
       MaterialApp(
@@ -26,9 +26,9 @@ void main() {
         ),
       ),
     );
-    await tester.enterText(find.byKey(const Key('suffixField')), ' (dup)');
+    await tester.enterText(find.byKey(const Key('prefixField')), 'Dup ');
     await tester.tap(find.byKey(const Key('applyButton')));
     await tester.pumpAndSettle();
-    expect(captured?.nameSuffix, ' (dup)');
+    expect(captured?.copyPrefix, 'Dup ');
   });
 }

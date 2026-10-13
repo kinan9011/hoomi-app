@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
@@ -24,11 +25,16 @@ class ExpensesMcpInfoScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        // Drawer entry point → no Back; give the drawer a way in.
+        leading: shellLeading(context),
         title: Text(l10n.expensesMcpTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_outlined),
-            onPressed: controller.probe,
+            tooltip: l10n.commonRetry,
+            onPressed: state.status == McpInfoStatus.loading
+                ? null
+                : controller.probe,
           ),
         ],
       ),
@@ -36,9 +42,9 @@ class ExpensesMcpInfoScreen extends ConsumerWidget {
         child: switch (state.status) {
           McpInfoStatus.loading => const LoadingView(),
           McpInfoStatus.error => ErrorView(
-            message: state.error?.toString() ?? '',
+            message: l10n.expensesMcpProbeError,
             onRetry: controller.probe,
-            retryLabel: 'Retry',
+            retryLabel: l10n.commonRetry,
           ),
           McpInfoStatus.loaded => _LoadedBody(
             info: state.info,
@@ -109,6 +115,7 @@ class _LoadedBody extends StatelessWidget {
           title: l10n.expensesMcpSampleRequest,
           payload:
               'POST ${info.endpoint}\n'
+              'Authorization: Bearer <token>\n'
               'Content-Type: application/json\n\n'
               '{"jsonrpc":"2.0","id":"1","method":"tools/list"}',
           colors: colors,
@@ -138,7 +145,10 @@ class _EndpointCard extends StatelessWidget {
     return Card(
       child: ListTile(
         leading: const Icon(Icons.link),
-        title: Text(endpoint, style: const TextStyle(fontFamily: 'monospace')),
+        title: SelectableText(
+          endpoint,
+          style: const TextStyle(fontFamily: 'monospace'),
+        ),
         trailing: IconButton(
           icon: const Icon(Icons.copy_outlined),
           tooltip: copyLabel,

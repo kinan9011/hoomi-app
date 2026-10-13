@@ -122,7 +122,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Authentication Code'), findsOneWidget);
+    expect(find.text('AUTHENTICATION CODE'), findsOneWidget);
     await tester.enterText(find.byType(EditableText).first, '123456');
     await tester.tap(find.text('Verify Login Code'));
     await tester.pumpAndSettle();
@@ -148,7 +148,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Use Recovery Code'));
+    await tester.tap(find.text('Use a recovery code instead'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'ABCD-EFGH');
     await tester.tap(find.text('Verify Login Code'));

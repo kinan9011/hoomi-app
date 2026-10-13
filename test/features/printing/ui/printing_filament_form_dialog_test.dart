@@ -44,6 +44,7 @@ Widget _wrap({
   PrintingManufacturersController? manufacturers,
   repo.PrintingRepository? repository,
   FilamentOut? existing,
+  Locale? locale,
 }) {
   final overrides = <Override>[
     dioProvider.overrideWithValue(_MockDio()),
@@ -58,6 +59,7 @@ Widget _wrap({
   return ProviderScope(
     overrides: overrides,
     child: MaterialApp(
+      locale: locale,
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -144,7 +146,8 @@ void main() {
 
       expect(filaments.lastCreate, isNull);
       // validation errors visible
-      expect(find.text('Name is required'), findsOneWidget);
+      // Name and material type are both required.
+      expect(find.text('This field is required.'), findsNWidgets(2));
     });
 
     testWidgets(
@@ -168,15 +171,15 @@ void main() {
 
         // Fill required name + material + density.
         await tester.enterText(
-          find.widgetWithText(TextFormField, 'Material name'),
+          find.widgetWithText(TextFormField, 'Material Name'),
           'PLA Pro',
         );
         await tester.enterText(
-          find.widgetWithText(TextFormField, 'Material type'),
+          find.widgetWithText(TextFormField, 'Material Type'),
           'PLA',
         );
         await tester.enterText(
-          find.widgetWithText(TextFormField, 'Density'),
+          find.widgetWithText(TextFormField, 'Density (g/cm3)'),
           '1.24',
         );
         await tester.pumpAndSettle();
@@ -223,16 +226,25 @@ void main() {
       await tester.pumpAndSettle();
 
       // Default type=filament — resin fields (wavelength etc) hidden.
-      expect(find.widgetWithText(TextFormField, 'Wavelength'), findsNothing);
+      expect(
+        find.widgetWithText(TextFormField, 'Wavelength (nm)'),
+        findsNothing,
+      );
 
       // Switch to resin via segmented button.
       await tester.tap(find.text('Resin').first);
       await tester.pumpAndSettle();
 
       // Now resin fields should be visible.
-      expect(find.widgetWithText(TextFormField, 'Wavelength'), findsOneWidget);
+      expect(
+        find.widgetWithText(TextFormField, 'Wavelength (nm)'),
+        findsOneWidget,
+      );
       // And filament temps (e.g. bed temp) hidden.
-      expect(find.widgetWithText(TextFormField, 'Bed temp max'), findsNothing);
+      expect(
+        find.widgetWithText(TextFormField, 'Max Bed Temp (C)'),
+        findsNothing,
+      );
     });
 
     testWidgets(
@@ -270,15 +282,15 @@ void main() {
 
         // Fill required fields so form validation passes.
         await tester.enterText(
-          find.widgetWithText(TextFormField, 'Material name'),
+          find.widgetWithText(TextFormField, 'Material Name'),
           'PLA Pro',
         );
         await tester.enterText(
-          find.widgetWithText(TextFormField, 'Material type'),
+          find.widgetWithText(TextFormField, 'Material Type'),
           'PLA',
         );
         await tester.enterText(
-          find.widgetWithText(TextFormField, 'Density'),
+          find.widgetWithText(TextFormField, 'Density (g/cm3)'),
           '1.24',
         );
 
@@ -312,15 +324,15 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.enterText(
-        find.widgetWithText(TextFormField, 'Material name'),
+        find.widgetWithText(TextFormField, 'Material Name'),
         'PLA Pro',
       );
       await tester.enterText(
-        find.widgetWithText(TextFormField, 'Material type'),
+        find.widgetWithText(TextFormField, 'Material Type'),
         'PLA',
       );
       await tester.enterText(
-        find.widgetWithText(TextFormField, 'Density'),
+        find.widgetWithText(TextFormField, 'Density (g/cm3)'),
         '1.24',
       );
       // Enter whitespace-only externalId.
@@ -340,7 +352,43 @@ void main() {
       expect(filaments.lastCreate!.externalId, isNull);
     });
 
-    testWidgets('colors[] capped at 5', (tester) async {
+    testWidgets('colors[] capped at 5: picker hidden, chip delete re-enables', (
+      tester,
+    ) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      final existing = FilamentOut(
+        id: 'f1',
+        name: 'Rainbow',
+        material: 'PLA',
+        colors: const ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF'],
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments, existing: existing));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Maximum 5 colors'), findsOneWidget);
+      expect(find.byType(HoomiColorPickerField), findsNothing);
+
+      // Remove one color via its chip delete icon.
+      await tester.ensureVisible(find.byType(InputChip).first);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(InputChip).first,
+          matching: find.byIcon(Icons.clear),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(InputChip), findsNWidgets(4));
+      expect(find.text('Maximum 5 colors'), findsNothing);
+      expect(find.byType(HoomiColorPickerField), findsOneWidget);
+    });
+
+    testWidgets('re-confirming the same picker color does not duplicate it', (
+      tester,
+    ) async {
       final filaments = _StubFilaments(
         repository: _repo(),
         cancelToken: CancelToken(),
@@ -348,20 +396,173 @@ void main() {
       await tester.pumpWidget(_wrap(filaments: filaments));
       await tester.pumpAndSettle();
 
-      // Add 5 colors via the picker — each tap opens the dialog and OK
-      // returns the current picker color (the most-recent pick).
-      for (var i = 0; i < 5; i++) {
-        await _addColorViaPicker(tester);
-      }
-
-      // 6th attempt: tapping the picker again should NOT grow the list —
-      // production short-circuits _addColor at length >= 5. The picker
-      // remains tappable, but no new color is appended.
+      // The picker re-emits its initial color on OK/Cancel alike.
       await _addColorViaPicker(tester);
-
-      // Verify the cap message is rendered (production shows it at >=5).
-      expect(find.text('Maximum 5 colors'), findsOneWidget);
+      await _addColorViaPicker(tester);
+      expect(find.byType(InputChip), findsOneWidget);
     });
+
+    testWidgets('accepts decimal comma for density and diameter', (
+      tester,
+    ) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material Name'),
+        'PETG Black',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material Type'),
+        'PETG',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Density (g/cm3)'),
+        '1,27',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Diameter (mm)'),
+        '2,85',
+      );
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Create Material'),
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.pumpAndSettle();
+
+      expect(filaments.lastCreate, isNotNull);
+      expect(filaments.lastCreate!.density, 1.27);
+      expect(filaments.lastCreate!.diameter, 2.85);
+      // Resin-only default (405 nm) must not leak into a filament.
+      expect(filaments.lastCreate!.wavelength, isNull);
+    });
+
+    testWidgets('max print temp below min blocks submit', (tester) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material Name'),
+        'PLA',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material Type'),
+        'PLA',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Min Print Temp (C)'),
+        '220',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Max Print Temp (C)'),
+        '200',
+      );
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Create Material'),
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.pumpAndSettle();
+
+      expect(filaments.lastCreate, isNull);
+      expect(find.text('Max must not be below min'), findsOneWidget);
+    });
+
+    testWidgets('resin: material type optional, filament fields not sent', (
+      tester,
+    ) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Resin').first);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material Name'),
+        'Grey Standard',
+      );
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Create Material'),
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.pumpAndSettle();
+
+      final req = filaments.lastCreate;
+      expect(req, isNotNull);
+      expect(req!.type, 'resin');
+      expect(req.material, 'resin');
+      expect(req.wavelength, 405);
+      expect(req.diameter, isNull);
+    });
+
+    testWidgets(
+      'edit leaves extraFields alone and does not invent a wavelength',
+      (tester) async {
+        final filaments = _StubFilaments(
+          repository: _repo(),
+          cancelToken: CancelToken(),
+        );
+        final existing = FilamentOut(
+          id: 'f1',
+          name: 'PLA Pro',
+          material: 'PLA',
+          diameter: 1.75,
+          extraFields: const {'batch': 'A1'},
+        );
+        await tester.pumpWidget(
+          _wrap(filaments: filaments, existing: existing),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(
+          find.widgetWithText(FilledButton, 'Save Material'),
+        );
+        await tester.tap(find.widgetWithText(FilledButton, 'Save Material'));
+        await tester.pumpAndSettle();
+
+        final req = filaments.lastUpdate;
+        expect(req, isNotNull);
+        // PUT leaves omitted keys untouched (PRT6): the form doesn't edit
+        // extra fields, so it no longer echoes them (the repo drops `{}`).
+        expect(req!.extraFields, isEmpty);
+        expect(req.wavelength, isNull);
+        expect(req.diameter, 1.75);
+      },
+    );
+
+    for (final locale in const [Locale('de'), Locale('ar')]) {
+      testWidgets('renders without overflow at phone width in $locale', (
+        tester,
+      ) async {
+        tester.view.physicalSize = const Size(360, 740);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final filaments = _StubFilaments(
+          repository: _repo(),
+          cancelToken: CancelToken(),
+        );
+        await tester.pumpWidget(_wrap(filaments: filaments, locale: locale));
+        await tester.pumpAndSettle();
+        // Scroll through the whole form so every section lays out.
+        await tester.drag(
+          find.byType(SingleChildScrollView).first,
+          const Offset(0, -3000),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('editing a filament whose manufacturer is missing from the '
         'cached list triggers a post-frame manufacturers refresh '

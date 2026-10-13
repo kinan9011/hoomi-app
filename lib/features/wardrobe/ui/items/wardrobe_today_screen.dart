@@ -2,6 +2,10 @@
 // move to laundry, snap a photo, without leaving the list. Owner-only
 // actions (writes are `requireWardrobeOwner` server-side); members get the
 // read-only list Phase 3 shipped.
+//
+// `GET /wear/today` lists every active item, most-worn first. An item counts
+// as worn today when its `last_worn` falls on the local day (or it was
+// logged in this session and the reload has not landed yet).
 
 import 'dart:async';
 
@@ -20,6 +24,7 @@ import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../controllers/wardrobe_dashboard_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../data/wardrobe_items_repository.dart';
 import '../../data/wardrobe_offline_exceptions.dart';
@@ -39,8 +44,8 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
   _WardrobeTodayStatus _status = _WardrobeTodayStatus.loading;
   List<WardrobeTodayItem> _items = const [];
 
-  // Session-local "logged today" set — the backend has no per-item flag on
-  // this list (see `fetchToday`'s doc comment), only a lifetime count.
+  // Session-local "logged today" set — covers the gap until the reload
+  // brings back the new `worn_today_count`.
   final Set<String> _loggedToday = <String>{};
   final Set<String> _busyItemIds = <String>{};
 
@@ -53,8 +58,12 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
     _load();
   }
 
+  /// Shows the full-screen spinner only on the first load; pull-to-refresh
+  /// and post-action reloads keep the list on screen.
   Future<void> _load() async {
-    setState(() => _status = _WardrobeTodayStatus.loading);
+    if (_items.isEmpty) {
+      setState(() => _status = _WardrobeTodayStatus.loading);
+    }
     try {
       final response = await _repository.fetchToday();
       if (!mounted) return;
@@ -64,7 +73,23 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
       });
     } catch (_) {
       if (!mounted) return;
-      setState(() => _status = _WardrobeTodayStatus.failure);
+      if (_items.isEmpty) {
+        setState(() => _status = _WardrobeTodayStatus.failure);
+      } else {
+        _showSnackbar(AppLocalizations.of(context)!.wardrobeTodayLoadError);
+      }
+    }
+  }
+
+  bool _isWornToday(WardrobeTodayItem item) =>
+      _loggedToday.contains(item.itemId) || item.isWornToday;
+
+  /// Keeps the Wardrobe home overview's "worn today" count current.
+  void _refreshDashboard() {
+    if (ref.exists(wardrobeDashboardControllerProvider)) {
+      unawaited(
+        ref.read(wardrobeDashboardControllerProvider.notifier).refresh(),
+      );
     }
   }
 
@@ -94,6 +119,8 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
             ? l10n.wardrobeDetailWearLogIdempotent
             : l10n.wardrobeDetailWearLogSuccess,
       );
+      _refreshDashboard();
+      unawaited(_load());
     } on WardrobeQueuedOfflineException {
       if (!mounted) return;
       setState(() {
@@ -126,6 +153,7 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
         _busyItemIds.remove(itemId);
       });
       _showSnackbar(l10n.wardrobeDetailMoveSuccess);
+      _refreshDashboard();
       unawaited(_load());
     } on WardrobeQueuedOfflineException {
       if (!mounted) return;
@@ -142,10 +170,19 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
   }
 
   Future<void> _snapPhoto(String itemId) async {
-    final file = await ImagePicker().pickImage(
-      source: ImageSource.camera,
-      imageQuality: 85,
-    );
+    final XFile? file;
+    try {
+      file = await ImagePicker().pickImage(
+        source: ImageSource.camera,
+        imageQuality: 85,
+      );
+    } catch (_) {
+      // No camera (desktop/web) or permission denied.
+      if (mounted) {
+        _showSnackbar(AppLocalizations.of(context)!.wardrobeTodayCameraError);
+      }
+      return;
+    }
     if (file == null || !mounted) return;
     if (_busyItemIds.contains(itemId)) return;
     setState(() => _busyItemIds.add(itemId));
@@ -179,50 +216,99 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
       body: RefreshIndicator(
         onRefresh: _load,
         child: switch (_status) {
-          _WardrobeTodayStatus.loading => LoadingView(
-            message: l10n.wardrobeTodayAction,
-            semanticsLabel: l10n.wardrobeTodayAction,
+          _WardrobeTodayStatus.loading => _ScrollableFill(
+            child: LoadingView(
+              message: l10n.wardrobeTodayAction,
+              semanticsLabel: l10n.wardrobeTodayAction,
+            ),
           ),
-          _WardrobeTodayStatus.failure => ErrorView(
-            message: l10n.wardrobeTodayLoadError,
-            retryLabel: l10n.retry,
-            onRetry: _load,
+          _WardrobeTodayStatus.failure => _ScrollableFill(
+            child: ErrorView(
+              message: l10n.wardrobeTodayLoadError,
+              retryLabel: l10n.retry,
+              onRetry: _load,
+            ),
           ),
-          _WardrobeTodayStatus.loaded when _items.isEmpty => EmptyStateView(
-            icon: Icons.today_outlined,
-            title: l10n.wardrobeTodayEmptyTitle,
-            subtitle: l10n.wardrobeTodayEmptyBody,
+          // The list holds every item, so empty means an empty wardrobe.
+          _WardrobeTodayStatus.loaded when _items.isEmpty => _ScrollableFill(
+            child: EmptyStateView(
+              icon: Icons.checkroom_outlined,
+              title: l10n.wardrobeItemsEmptyTitle,
+              subtitle: l10n.wardrobeItemsEmptyBody,
+              action: canManage
+                  ? FilledButton.icon(
+                      onPressed: () => context.push(Routes.wardrobeItemNew_),
+                      icon: const Icon(Icons.add),
+                      label: Text(l10n.wardrobeAddItemAction),
+                    )
+                  : null,
+            ),
           ),
-          _WardrobeTodayStatus.loaded => ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            itemCount: _items.length + 1,
-            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
-                  child: Text(
-                    l10n.wardrobeTodayWornCountLabel(_loggedToday.length),
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                );
-              }
-              final item = _items[index - 1];
-              return _TodayItemCard(
-                item: item,
-                canManage: canManage,
-                loggedToday: _loggedToday.contains(item.itemId),
-                busy: _busyItemIds.contains(item.itemId),
-                onTap: () =>
-                    context.push(Routes.wardrobeItemDetail_(id: item.itemId)),
-                onWear: () => _logWear(item.itemId),
-                onLaundry: () => _moveToLaundry(item.itemId),
-                onSnapPhoto: () => _snapPhoto(item.itemId),
-              );
-            },
+          _WardrobeTodayStatus.loaded => Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 840),
+              child: ListView.separated(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                itemCount: _items.length + 1,
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: HoomiSpacing.sm),
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          l10n.wardrobeTodayWornCountLabel(
+                            _items.where(_isWornToday).length,
+                          ),
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
+                      ),
+                    );
+                  }
+                  final item = _items[index - 1];
+                  return _TodayItemCard(
+                    item: item,
+                    canManage: canManage,
+                    loggedToday: _isWornToday(item),
+                    justLogged: _loggedToday.contains(item.itemId),
+                    busy: _busyItemIds.contains(item.itemId),
+                    onTap: () => context.push(
+                      Routes.wardrobeItemDetail_(id: item.itemId),
+                    ),
+                    onWear: () => _logWear(item.itemId),
+                    onLaundry: () => _moveToLaundry(item.itemId),
+                    onSnapPhoto: () => _snapPhoto(item.itemId),
+                  );
+                },
+              ),
+            ),
           ),
         },
+      ),
+    );
+  }
+}
+
+/// Lets a non-list state (loading/error/empty) fill the viewport while
+/// staying scrollable, so pull-to-refresh still works.
+class _ScrollableFill extends StatelessWidget {
+  const _ScrollableFill({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Center(child: child),
+        ),
       ),
     );
   }
@@ -233,6 +319,7 @@ class _TodayItemCard extends StatelessWidget {
     required this.item,
     required this.canManage,
     required this.loggedToday,
+    required this.justLogged,
     required this.busy,
     required this.onTap,
     required this.onWear,
@@ -243,6 +330,7 @@ class _TodayItemCard extends StatelessWidget {
   final WardrobeTodayItem item;
   final bool canManage;
   final bool loggedToday;
+  final bool justLogged;
   final bool busy;
   final VoidCallback onTap;
   final VoidCallback onWear;
@@ -303,27 +391,36 @@ class _TodayItemCard extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               else if (loggedToday)
-                Icon(Icons.check_circle, color: colors.success),
+                Icon(
+                  Icons.check_circle,
+                  color: colors.success,
+                  semanticLabel: l10n.wardrobeDetailWearLogSuccess,
+                ),
             ],
           ),
           if (canManage) ...[
             const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+            // Labelled actions (not bare icons) so first-time users know
+            // what each does; Wrap keeps them readable on narrow screens.
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: HoomiSpacing.xs,
               children: [
-                IconButton(
-                  tooltip: l10n.wardrobeTodayWearAction,
+                TextButton.icon(
                   icon: const Icon(Icons.checkroom),
-                  onPressed: (busy || loggedToday) ? null : onWear,
+                  label: Text(l10n.wardrobeTodayWearAction),
+                  // Guards a double tap; a second wear later today is still
+                  // possible from the item detail screen.
+                  onPressed: (busy || justLogged) ? null : onWear,
                 ),
-                IconButton(
-                  tooltip: l10n.wardrobeTodayLaundryAction,
+                TextButton.icon(
                   icon: const Icon(Icons.local_laundry_service_outlined),
+                  label: Text(l10n.wardrobeTodayLaundryAction),
                   onPressed: busy ? null : onLaundry,
                 ),
-                IconButton(
-                  tooltip: l10n.wardrobeTodaySnapPhotoAction,
+                TextButton.icon(
                   icon: const Icon(Icons.camera_alt_outlined),
+                  label: Text(l10n.wardrobeTodaySnapPhotoAction),
                   onPressed: busy ? null : onSnapPhoto,
                 ),
               ],

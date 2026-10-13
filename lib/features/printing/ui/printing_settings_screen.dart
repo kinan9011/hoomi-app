@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
@@ -41,6 +42,7 @@ class PrintingSettingsScreen extends StatefulWidget {
 class _PrintingSettingsScreenState extends State<PrintingSettingsScreen>
     with SingleTickerProviderStateMixin {
   int _selectedIndex = 0;
+  final _visited = <int>{};
   late final TabController _tabController;
 
   @override
@@ -85,78 +87,63 @@ class _PrintingSettingsScreenState extends State<PrintingSettingsScreen>
       ),
     ];
 
-    Widget body = switch (_selectedIndex) {
-      0 => const _GeneralSettingsView(),
-      1 => const _DashboardConfigView(),
-      2 => const _ExtraFieldsView(),
-      3 => const _BackupView(),
-      _ => const SizedBox.shrink(),
-    };
-
-    body = Center(
+    // Tabs stay alive once visited so unsaved General edits survive a
+    // round-trip to another tab; unvisited tabs don't load until opened.
+    _visited.add(_selectedIndex);
+    const views = [
+      _GeneralSettingsView(),
+      _DashboardConfigView(),
+      _ExtraFieldsView(),
+      _BackupView(),
+    ];
+    final body = Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 900),
-        child: body,
+        child: IndexedStack(
+          index: _selectedIndex,
+          sizing: StackFit.expand,
+          children: [
+            for (var i = 0; i < views.length; i++)
+              _visited.contains(i) ? views[i] : const SizedBox.shrink(),
+          ],
+        ),
       ),
     );
 
-    if (isDesktop) {
-      return Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.printingSettingsTitle),
-          centerTitle: false,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(48),
-            child: _MobileTabBar(
-              controller: _tabController,
-              tabs: tabs,
-              colors: colors,
-            ),
-          ),
-        ),
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
-        body: Row(
-          children: [
-            _DesktopNav(
-              selectedIndex: _selectedIndex,
-              tabs: tabs,
-              colors: colors,
-              l10n: l10n,
-              onSelect: (i) {
-                setState(() => _selectedIndex = i);
-                _tabController.index = i;
-              },
-            ),
-            Expanded(child: body),
-          ],
-        ),
-      );
-    }
-
-    // ── Mobile layout ──────────────────────────────────────────────────────
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
       appBar: AppBar(
         title: Text(l10n.printingSettingsTitle),
         centerTitle: false,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(48),
-          child: _MobileTabBar(
-            controller: _tabController,
-            tabs: tabs,
-            colors: colors,
-          ),
-        ),
+        leading: shellLeading(context),
+        // Desktop navigates via the side rail; a second tab bar duplicated it.
+        bottom: isDesktop
+            ? null
+            : PreferredSize(
+                preferredSize: const Size.fromHeight(48),
+                child: _MobileTabBar(
+                  controller: _tabController,
+                  tabs: tabs,
+                  colors: colors,
+                ),
+              ),
       ),
-      body: body,
+      body: isDesktop
+          ? Row(
+              children: [
+                _DesktopNav(
+                  selectedIndex: _selectedIndex,
+                  tabs: tabs,
+                  colors: colors,
+                  onSelect: (i) {
+                    setState(() => _selectedIndex = i);
+                    _tabController.index = i;
+                  },
+                ),
+                Expanded(child: body),
+              ],
+            )
+          : body,
     );
   }
 }
@@ -174,14 +161,12 @@ class _DesktopNav extends StatelessWidget {
     required this.selectedIndex,
     required this.tabs,
     required this.colors,
-    required this.l10n,
     required this.onSelect,
   });
 
   final int selectedIndex;
   final List<_TabMeta> tabs;
   final HoomiColors colors;
-  final AppLocalizations l10n;
   final ValueChanged<int> onSelect;
 
   @override
@@ -191,7 +176,9 @@ class _DesktopNav extends StatelessWidget {
       width: 220,
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        border: Border(right: BorderSide(color: colors.hairline, width: 1)),
+        border: BorderDirectional(
+          end: BorderSide(color: colors.hairline, width: 1),
+        ),
       ),
       child: SafeArea(
         child: Column(
@@ -249,7 +236,7 @@ class _DesktopNavItem extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: HoomiSpacing.md,
-                vertical: 10,
+                vertical: 14,
               ),
               child: Row(
                 children: [
@@ -259,13 +246,17 @@ class _DesktopNavItem extends StatelessWidget {
                     color: selected ? colors.accent : colors.inkMuted,
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
-                  Text(
-                    tab.label,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: selected ? colors.accent : colors.inkSoft,
-                      fontWeight: selected
-                          ? FontWeight.w600
-                          : FontWeight.normal,
+                  Expanded(
+                    child: Text(
+                      tab.label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: selected ? colors.accent : colors.inkSoft,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
                     ),
                   ),
                 ],
@@ -308,7 +299,7 @@ class _MobileTabBar extends StatelessWidget {
                 children: [
                   Icon(t.icon, size: 18),
                   const SizedBox(width: HoomiSpacing.xs),
-                  Text(t.label, style: const TextStyle(fontSize: 13)),
+                  Text(t.label),
                 ],
               ),
             ),
@@ -390,14 +381,26 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
         _autoArchiveEmpty != settings.autoArchiveEmpty ||
         _externalCatalogEnabled != settings.externalCatalogEnabled;
 
-    return Form(
-      key: _formKey,
-      child: CustomScrollView(
-        slivers: [
-          // ── Unsaved Changes Banner ─────────────────────────────────────
-          SliverToBoxAdapter(
-            child: AnimatedCrossFade(
-              firstChild: const SizedBox.shrink(),
+    return PopScope(
+      canPop: !dirty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final navigator = Navigator.of(context);
+        if (await _confirmDiscard(l10n) && mounted) {
+          _discardChanges(settings);
+          navigator.pop();
+        }
+      },
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // ── Unsaved Changes Banner ─────────────────────────────────────
+            // Pinned above the scroll view so Save stays reachable after
+            // scrolling down to the Integrations toggle.
+            AnimatedCrossFade(
+              firstChild: const SizedBox(width: double.infinity),
               secondChild: _UnsavedBanner(
                 l10n: l10n,
                 colors: colors,
@@ -410,165 +413,194 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                   : CrossFadeState.showFirst,
               duration: const Duration(milliseconds: 250),
             ),
-          ),
-
-          SliverPadding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            sliver: SliverList.list(
-              children: [
-                // ── Stock Management ─────────────────────────────────────
-                _SectionHeader(
-                  icon: Icons.inventory_2_outlined,
-                  label: l10n.printingSettingsGeneralSectionStock,
-                  colors: colors,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                HoomiCard(
-                  child: Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.lg),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    sliver: SliverList.list(
                       children: [
-                        _ThresholdSlider(
-                          value: _threshold ?? 0.10,
-                          label: l10n.printingSettingsFieldLowStock,
-                          helper: l10n.printingSettingsLowStockHelper,
-                          enabled: !_submitting,
-                          onChanged: (v) => setState(() => _threshold = v),
+                        // ── Stock Management ─────────────────────────────────────
+                        _SectionHeader(
+                          icon: Icons.inventory_2_outlined,
+                          label: l10n.printingSettingsGeneralSectionStock,
                           colors: colors,
                         ),
-                        Divider(
-                          color: colors.hairline,
-                          height: HoomiSpacing.xl,
+                        const SizedBox(height: HoomiSpacing.sm),
+                        HoomiCard(
+                          child: Padding(
+                            padding: const EdgeInsets.all(HoomiSpacing.lg),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _ThresholdSlider(
+                                  value: _threshold ?? 0.10,
+                                  label: l10n.printingSettingsFieldLowStock,
+                                  helper: l10n.printingSettingsLowStockHelper,
+                                  enabled: !_submitting,
+                                  onChanged: (v) =>
+                                      setState(() => _threshold = v),
+                                  colors: colors,
+                                ),
+                                Divider(
+                                  color: colors.hairline,
+                                  height: HoomiSpacing.xl,
+                                ),
+                                _ToggleRow(
+                                  icon: Icons.archive_outlined,
+                                  title: l10n.printingAutoArchiveEmpty,
+                                  subtitle: l10n.printingAutoArchiveExplanation,
+                                  value: _autoArchiveEmpty ?? true,
+                                  enabled: !_submitting,
+                                  colors: colors,
+                                  onChanged: (v) =>
+                                      setState(() => _autoArchiveEmpty = v),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                        _ToggleRow(
-                          icon: Icons.archive_outlined,
-                          title: l10n.printingAutoArchiveEmpty,
-                          subtitle: l10n.printingAutoArchiveExplanation,
-                          value: _autoArchiveEmpty ?? true,
-                          enabled: !_submitting,
+
+                        const SizedBox(height: HoomiSpacing.lg),
+
+                        // ── Analytics & History ──────────────────────────────────
+                        _SectionHeader(
+                          icon: Icons.bar_chart_rounded,
+                          label: l10n.printingSettingsGeneralSectionAnalytics,
                           colors: colors,
-                          onChanged: (v) =>
-                              setState(() => _autoArchiveEmpty = v),
                         ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        HoomiCard(
+                          child: Padding(
+                            padding: const EdgeInsets.all(HoomiSpacing.lg),
+                            child: _ResponsiveMonthsRow(
+                              analyticsValue: _analyticsMonths ?? 3,
+                              retentionValue: _retentionMonths ?? 12,
+                              analyticsLabel:
+                                  l10n.printingSettingsFieldAnalyticsWindow,
+                              retentionLabel:
+                                  l10n.printingSettingsFieldRetention,
+                              enabled: !_submitting,
+                              analyticsController: _analyticsController,
+                              retentionController: _retentionController,
+                              validator: _validateMonths,
+                              onAnalyticsChanged: (v) =>
+                                  setState(() => _analyticsMonths = v),
+                              onRetentionChanged: (v) =>
+                                  setState(() => _retentionMonths = v),
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: HoomiSpacing.lg),
+
+                        // ── Integrations ─────────────────────────────────────────
+                        _SectionHeader(
+                          icon: Icons.cloud_sync_outlined,
+                          label:
+                              l10n.printingSettingsGeneralSectionIntegrations,
+                          colors: colors,
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        HoomiCard(
+                          child: Padding(
+                            padding: const EdgeInsets.all(HoomiSpacing.md),
+                            child: _ToggleRow(
+                              icon: Icons.cloud_sync_outlined,
+                              title: l10n.printingSettingsCatalogToggleLabel,
+                              subtitle:
+                                  l10n.printingSettingsCatalogToggleHelper,
+                              value: _externalCatalogEnabled ?? false,
+                              enabled: !_submitting,
+                              colors: colors,
+                              onChanged: (v) =>
+                                  setState(() => _externalCatalogEnabled = v),
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: HoomiSpacing.lg),
+
+                        // ── Quick Links ──────────────────────────────────────────
+                        // ToDo: Not yet implemented
+                        // _SectionHeader(
+                        //   icon: Icons.link_rounded,
+                        //   label: l10n.printingSettingsQuickLinks,
+                        //   colors: colors,
+                        // ),
+                        // const SizedBox(height: HoomiSpacing.sm),
+                        // HoomiCard(
+                        //   onTap: () => context.push(Routes.printingLabelPresets_),
+                        //   child: Padding(
+                        //     padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm + 2),
+                        //     child: Row(
+                        //       children: [
+                        //         Container(
+                        //           padding: const EdgeInsets.all(HoomiSpacing.sm),
+                        //           decoration: BoxDecoration(
+                        //             color: colors.accent.withValues(alpha: 0.1),
+                        //             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                        //           ),
+                        //           child: Icon(Icons.label_outline, color: colors.accent, size: 20),
+                        //         ),
+                        //         const SizedBox(width: HoomiSpacing.md),
+                        //         Expanded(
+                        //           child: Text(
+                        //             l10n.printingLabelPresetsSettingsLink,
+                        //             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        //                   fontWeight: FontWeight.w500,
+                        //                 ),
+                        //           ),
+                        //         ),
+                        //         Icon(Icons.chevron_right_rounded, color: colors.inkMuted, size: 20),
+                        //       ],
+                        //     ),
+                        //   ),
+                        // ),
+                        const SizedBox(height: HoomiSpacing.xl),
+
+                        // ── Save Button (bottom fallback for mobile) ─────────────
+                        if (!dirty)
+                          Center(
+                            child: Text(
+                              _footerSummary(l10n, settings),
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(color: colors.inkMuted),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+
+                        const SizedBox(height: HoomiSpacing.xl),
                       ],
                     ),
                   ),
-                ),
-
-                const SizedBox(height: HoomiSpacing.lg),
-
-                // ── Analytics & History ──────────────────────────────────
-                _SectionHeader(
-                  icon: Icons.bar_chart_rounded,
-                  label: l10n.printingSettingsGeneralSectionAnalytics,
-                  colors: colors,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                HoomiCard(
-                  child: Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.lg),
-                    child: _ResponsiveMonthsRow(
-                      analyticsValue: _analyticsMonths ?? 3,
-                      retentionValue: _retentionMonths ?? 12,
-                      analyticsLabel: l10n.printingSettingsFieldAnalyticsWindow,
-                      retentionLabel: l10n.printingSettingsFieldRetention,
-                      enabled: !_submitting,
-                      analyticsController: _analyticsController,
-                      retentionController: _retentionController,
-                      validator: _validateMonths,
-                      onAnalyticsChanged: (v) =>
-                          setState(() => _analyticsMonths = v),
-                      onRetentionChanged: (v) =>
-                          setState(() => _retentionMonths = v),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: HoomiSpacing.lg),
-
-                // ── Integrations ─────────────────────────────────────────
-                _SectionHeader(
-                  icon: Icons.cloud_sync_outlined,
-                  label: l10n.printingSettingsGeneralSectionIntegrations,
-                  colors: colors,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                HoomiCard(
-                  child: Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: _ToggleRow(
-                      icon: Icons.cloud_sync_outlined,
-                      title: l10n.printingSettingsCatalogToggleLabel,
-                      subtitle: l10n.printingSettingsCatalogToggleHelper,
-                      value: _externalCatalogEnabled ?? false,
-                      enabled: !_submitting,
-                      colors: colors,
-                      onChanged: (v) =>
-                          setState(() => _externalCatalogEnabled = v),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: HoomiSpacing.lg),
-
-                // ── Quick Links ──────────────────────────────────────────
-                // ToDo: Not yet implemented
-                // _SectionHeader(
-                //   icon: Icons.link_rounded,
-                //   label: l10n.printingSettingsQuickLinks,
-                //   colors: colors,
-                // ),
-                // const SizedBox(height: HoomiSpacing.sm),
-                // HoomiCard(
-                //   onTap: () => context.push(Routes.printingLabelPresets_),
-                //   child: Padding(
-                //     padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm + 2),
-                //     child: Row(
-                //       children: [
-                //         Container(
-                //           padding: const EdgeInsets.all(HoomiSpacing.sm),
-                //           decoration: BoxDecoration(
-                //             color: colors.accent.withValues(alpha: 0.1),
-                //             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                //           ),
-                //           child: Icon(Icons.label_outline, color: colors.accent, size: 20),
-                //         ),
-                //         const SizedBox(width: HoomiSpacing.md),
-                //         Expanded(
-                //           child: Text(
-                //             l10n.printingLabelPresetsSettingsLink,
-                //             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                //                   fontWeight: FontWeight.w500,
-                //                 ),
-                //           ),
-                //         ),
-                //         Icon(Icons.chevron_right_rounded, color: colors.inkMuted, size: 20),
-                //       ],
-                //     ),
-                //   ),
-                // ),
-                const SizedBox(height: HoomiSpacing.xl),
-
-                // ── Save Button (bottom fallback for mobile) ─────────────
-                if (!dirty)
-                  Center(
-                    child: Text(
-                      _footerSummary(l10n, settings),
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-
-                const SizedBox(height: HoomiSpacing.xl),
-              ],
+                ],
+              ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<bool> _confirmDiscard(AppLocalizations l10n) async {
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.printingSettingsDiscardTitle),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.printingSettingsKeepEditing),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.printingSettingsUnsavedDiscard),
           ),
         ],
       ),
     );
+    return discard ?? false;
   }
 
   void _discardChanges(SettingsOut settings) {
@@ -585,8 +617,9 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
 
   String? _validateMonths(String? v) {
     final l10n = AppLocalizations.of(context)!;
-    if (v == null || v.trim().isEmpty)
+    if (v == null || v.trim().isEmpty) {
       return l10n.printingSettingsMonthsRequired;
+    }
     final parsed = int.tryParse(v.trim());
     if (parsed == null || parsed < 1 || parsed > 120) {
       return l10n.printingSettingsMonthsRange;
@@ -608,7 +641,8 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
 
     if (!previouslyEnabled && externalCatalogEnabled) {
       final accepted = await _showOptInConfirm(l10n);
-      if (accepted == null || !accepted) {
+      if (!mounted) return;
+      if (accepted != true) {
         setState(() => _externalCatalogEnabled = false);
         return;
       }
@@ -715,12 +749,16 @@ class _SectionHeader extends StatelessWidget {
       children: [
         Icon(icon, size: 16, color: colors.accent),
         const SizedBox(width: HoomiSpacing.xs),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: colors.inkSoft,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.5,
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: colors.inkSoft,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.5,
+            ),
           ),
         ),
       ],
@@ -756,49 +794,50 @@ class _UnsavedBanner extends StatelessWidget {
         horizontal: HoomiSpacing.md,
         vertical: HoomiSpacing.sm,
       ),
-      child: Row(
+      // Wrap: on narrow phones / long translations the buttons drop under
+      // the message instead of squeezing it to one letter per line.
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: HoomiSpacing.sm,
+        runSpacing: HoomiSpacing.xs,
         children: [
-          Icon(Icons.edit_note_rounded, size: 18, color: colors.accent),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              l10n.printingSettingsUnsavedBanner,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colors.accent,
-                fontWeight: FontWeight.w600,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.edit_note_rounded, size: 18, color: colors.accent),
+              const SizedBox(width: HoomiSpacing.sm),
+              Flexible(
+                child: Text(
+                  l10n.printingSettingsUnsavedBanner,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.accent,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
-          TextButton(
-            onPressed: submitting ? null : onDiscard,
-            style: TextButton.styleFrom(
-              foregroundColor: colors.inkMuted,
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-              visualDensity: VisualDensity.compact,
-            ),
-            child: Text(l10n.printingSettingsUnsavedDiscard),
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-          FilledButton.icon(
-            onPressed: submitting ? null : onSave,
-            icon: submitting
-                ? const SizedBox(
-                    width: 14,
-                    height: 14,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
-                : const Icon(Icons.save_rounded, size: 16),
-            label: Text(l10n.printingSettingsSave),
-            style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
+          Wrap(
+            spacing: HoomiSpacing.xs,
+            children: [
+              TextButton(
+                onPressed: submitting ? null : onDiscard,
+                style: TextButton.styleFrom(foregroundColor: colors.inkSoft),
+                child: Text(l10n.printingSettingsUnsavedDiscard),
               ),
-              visualDensity: VisualDensity.compact,
-            ),
+              FilledButton.icon(
+                onPressed: submitting ? null : onSave,
+                icon: submitting
+                    ? const SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.save_rounded, size: 16),
+                label: Text(l10n.printingSettingsSave),
+              ),
+            ],
           ),
         ],
       ),
@@ -827,47 +866,27 @@ class _ToggleRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(HoomiSpacing.sm),
-          decoration: BoxDecoration(
-            color: colors.accent.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
-          child: Icon(icon, color: colors.accent, size: 20),
+    // SwitchListTile: whole row is the tap target and is announced as one
+    // labelled switch by screen readers.
+    return SwitchListTile(
+      contentPadding: EdgeInsets.zero,
+      secondary: Container(
+        padding: const EdgeInsets.all(HoomiSpacing.sm),
+        decoration: BoxDecoration(
+          color: colors.accent.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
-        const SizedBox(width: HoomiSpacing.md),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                subtitle,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.inkMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: HoomiSpacing.sm),
-        Switch(
-          value: value,
-          onChanged: enabled ? onChanged : null,
-          activeTrackColor: colors.accent,
-          thumbColor: WidgetStateProperty.all(Colors.white),
-        ),
-      ],
+        child: Icon(icon, color: colors.accent, size: 20),
+      ),
+      title: Text(
+        title,
+        style: Theme.of(
+          context,
+        ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(subtitle),
+      value: value,
+      onChanged: enabled ? onChanged : null,
     );
   }
 }
@@ -1089,7 +1108,7 @@ class _MonthsField extends StatelessWidget {
         fillColor: Theme.of(
           context,
         ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-        suffixText: 'mo',
+        suffixText: AppLocalizations.of(context)!.printingSettingsMonthsSuffix,
       ),
       validator: validator,
       onChanged: (v) {
@@ -1193,12 +1212,14 @@ class _DashboardConfigView extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              _SectionHeader(
-                icon: Icons.dashboard_customize_outlined,
-                label: l10n.printingSettingsSheetDashboardEntry,
-                colors: colors,
+              Expanded(
+                child: _SectionHeader(
+                  icon: Icons.dashboard_customize_outlined,
+                  label: l10n.printingSettingsSheetDashboardEntry,
+                  colors: colors,
+                ),
               ),
-              const Spacer(),
+              const SizedBox(width: HoomiSpacing.sm),
               _CountBadge(
                 count: state.widgets.where((w) => w.visible).length,
                 total: state.widgets.length,
@@ -1261,24 +1282,16 @@ class _DashboardConfigView extends ConsumerWidget {
   }
 
   String _widgetSubtitle(AppLocalizations l10n, String id) {
-    switch (id) {
-      case 'stat_cards':
-        return 'Inventory, cost, and job summary cards';
-      case 'consumption_chart':
-        return 'Filament usage over time';
-      case 'spend_chart':
-        return 'Spending trends';
-      case 'usage_by_type':
-        return 'Breakdown by filament type';
-      case 'cost_by_material':
-        return 'Cost grouped by material';
-      case 'time_by_material':
-        return 'Print hours by material';
-      case 'time_by_printer':
-        return 'Print hours per printer';
-      default:
-        return id;
-    }
+    return switch (id) {
+      'stat_cards' => l10n.printingWidgetStatCardsSubtitle,
+      'consumption_chart' => l10n.printingWidgetConsumptionSubtitle,
+      'spend_chart' => l10n.printingWidgetSpendSubtitle,
+      'usage_by_type' => l10n.printingWidgetUsageByTypeSubtitle,
+      'cost_by_material' => l10n.printingWidgetCostByMaterialSubtitle,
+      'time_by_material' => l10n.printingWidgetTimeByMaterialSubtitle,
+      'time_by_printer' => l10n.printingWidgetTimeByPrinterSubtitle,
+      _ => '',
+    };
   }
 
   IconData _widgetIcon(String id) {
@@ -1427,11 +1440,13 @@ class _WidgetRow extends StatelessWidget {
                 ),
               ),
               // Toggle
-              Switch(
-                value: isVisible,
-                onChanged: onToggle,
-                activeTrackColor: colors.accent,
-                thumbColor: WidgetStateProperty.all(Colors.white),
+              Semantics(
+                label: title,
+                child: Switch(
+                  value: isVisible,
+                  onChanged: onToggle,
+                  activeTrackColor: colors.accent,
+                ),
               ),
               const SizedBox(width: HoomiSpacing.xs),
             ],
@@ -1449,17 +1464,8 @@ class _ExtraFieldsView extends ConsumerWidget {
 
   static const _entityTypes = <String>['manufacturer', 'filament', 'spool'];
 
-  String _label(AppLocalizations l10n, String entityType) {
-    switch (entityType) {
-      case 'manufacturer':
-        return l10n.printingExtraFieldsEntityManufacturer;
-      case 'filament':
-        return l10n.printingExtraFieldsEntityFilament;
-      case 'spool':
-      default:
-        return l10n.printingExtraFieldsEntitySpool;
-    }
-  }
+  String _label(AppLocalizations l10n, String entityType) =>
+      localizedExtraFieldEntity(entityType, l10n);
 
   IconData _entityIcon(String entityType) {
     switch (entityType) {
@@ -1512,14 +1518,15 @@ class _ExtraFieldsView extends ConsumerWidget {
             children: [
               // Entity chip selector
               Expanded(
+                flex: 3,
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
                       for (final e in _entityTypes)
                         Padding(
-                          padding: const EdgeInsets.only(
-                            right: HoomiSpacing.sm,
+                          padding: const EdgeInsetsDirectional.only(
+                            end: HoomiSpacing.sm,
                           ),
                           child: _EntityChip(
                             label: _label(l10n, e),
@@ -1527,8 +1534,9 @@ class _ExtraFieldsView extends ConsumerWidget {
                             selected: state.entityType == e,
                             colors: colors,
                             onTap: () {
-                              if (e != state.entityType)
+                              if (e != state.entityType) {
                                 notifier.setEntityType(e);
+                              }
                             },
                           ),
                         ),
@@ -1537,15 +1545,23 @@ class _ExtraFieldsView extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: HoomiSpacing.sm),
-              FilledButton.icon(
-                icon: const Icon(Icons.add_rounded, size: 18),
-                label: Text(l10n.printingExtraFieldsAddAction),
-                onPressed: () => _showCreate(context, state.entityType),
-                style: FilledButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                    vertical: HoomiSpacing.sm,
+              // Flexible so a long translation ellipsizes instead of
+              // overflowing the row on phones.
+              Flexible(
+                flex: 2,
+                child: FilledButton.icon(
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: Text(
+                    l10n.printingExtraFieldsAddAction,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onPressed: () => _showCreate(context, state.entityType),
+                  style: FilledButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.md,
+                      vertical: HoomiSpacing.sm,
+                    ),
                   ),
                 ),
               ),
@@ -1563,13 +1579,14 @@ class _ExtraFieldsView extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              _SectionHeader(
-                icon: _entityIcon(state.entityType),
-                label:
-                    '${_label(l10n, state.entityType)} ${l10n.printingSettingsExtraFieldsLabel.toLowerCase()}',
-                colors: colors,
+              Expanded(
+                child: _SectionHeader(
+                  icon: _entityIcon(state.entityType),
+                  label: _label(l10n, state.entityType),
+                  colors: colors,
+                ),
               ),
-              const Spacer(),
+              const SizedBox(width: HoomiSpacing.sm),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -1619,7 +1636,7 @@ class _ExtraFieldsView extends ConsumerWidget {
             icon: Icons.extension_outlined,
             title: l10n.printingExtraFieldsNoDataTitle,
             subtitle: l10n.printingExtraFieldsNoDataSubtitle(
-              _label(l10n, entityType).toLowerCase(),
+              _label(l10n, entityType),
             ),
             action: FilledButton.icon(
               icon: const Icon(Icons.add_rounded, size: 18),
@@ -1681,7 +1698,6 @@ class _ExtraFieldsView extends ConsumerWidget {
     PrintingExtraFieldDefsController notifier,
     ExtraFieldDefOut def,
   ) async {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -1694,7 +1710,10 @@ class _ExtraFieldsView extends ConsumerWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: colors.danger),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
             child: Text(l10n.printingExtraFieldsDeleteAction),
           ),
         ],
@@ -1810,7 +1829,7 @@ class _DefRow extends StatelessWidget {
           // Icon
           Container(
             padding: const EdgeInsets.all(10),
-            margin: const EdgeInsets.only(right: HoomiSpacing.md),
+            margin: const EdgeInsetsDirectional.only(end: HoomiSpacing.md),
             decoration: BoxDecoration(
               color: colors.accent.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -1829,6 +1848,8 @@ class _DefRow extends StatelessWidget {
               children: [
                 Text(
                   def.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -1836,9 +1857,11 @@ class _DefRow extends StatelessWidget {
                 const SizedBox(height: HoomiSpacing.xs),
                 Wrap(
                   spacing: HoomiSpacing.sm,
+                  runSpacing: HoomiSpacing.xs,
                   children: [
                     _FieldTypeBadge(
-                      label: '${def.fieldType}$unitSuffix',
+                      label:
+                          '${localizedExtraFieldType(def.fieldType, l10n)}$unitSuffix',
                       colors: colors,
                     ),
                     if (def.choices.isNotEmpty)
@@ -2021,10 +2044,7 @@ class _ExportCard extends ConsumerWidget {
                 ? const SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
+                    child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.download_rounded, size: 20),
             label: Text(l10n.printingBackupExportButton),
@@ -2140,17 +2160,19 @@ class _ImportCard extends ConsumerWidget {
                 ? const SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
+                    child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.upload_rounded, size: 20),
             label: Text(l10n.printingBackupImportButton),
             onPressed: state.isImporting ? null : () => _onImport(context, ref),
             style: FilledButton.styleFrom(
               backgroundColor: colors.warning,
-              foregroundColor: Colors.white,
+              // Readable on the amber fill in both themes.
+              foregroundColor:
+                  ThemeData.estimateBrightnessForColor(colors.warning) ==
+                      Brightness.dark
+                  ? Colors.white
+                  : Colors.black,
               padding: const EdgeInsets.all(HoomiSpacing.md),
             ),
           ),
@@ -2175,16 +2197,23 @@ class _ImportCard extends ConsumerWidget {
     );
     if (result == null ||
         result.files.isEmpty ||
-        result.files.single.path == null)
+        result.files.single.path == null) {
       return;
+    }
     final file = File(result.files.single.path!);
-    if (!context.mounted) return;
-
     final preview = PrintingBackupController.previewFromBytes(
       await file.readAsBytes(),
     );
-
     if (!context.mounted) return;
+
+    // Not JSON / not a printing export: say so instead of offering to
+    // "import 0 records".
+    if (preview.total == 0 && !preview.hasSettings) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(l10n.printingBackupInvalidFile)));
+      return;
+    }
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -2287,11 +2316,13 @@ class _ImportSuccessPanel extends StatelessWidget {
                     size: 14,
                   ),
                   const SizedBox(width: HoomiSpacing.xs),
-                  Text(
-                    l10n.printingBackupImportSkipped(result.skipped),
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                  Flexible(
+                    child: Text(
+                      l10n.printingBackupImportSkipped(result.skipped),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                    ),
                   ),
                 ],
               ),
@@ -2304,11 +2335,13 @@ class _ImportSuccessPanel extends StatelessWidget {
                     size: 14,
                   ),
                   const SizedBox(width: HoomiSpacing.xs),
-                  Text(
-                    l10n.printingBackupImportErrors(result.errors.length),
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: colors.danger),
+                  Flexible(
+                    child: Text(
+                      l10n.printingBackupImportErrors(result.errors.length),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: colors.danger),
+                    ),
                   ),
                 ],
               ),
@@ -2337,11 +2370,13 @@ class _ProgressRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: HoomiSpacing.sm),
-        Text(
-          label,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+          ),
         ),
       ],
     );

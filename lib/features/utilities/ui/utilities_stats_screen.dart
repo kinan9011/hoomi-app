@@ -14,6 +14,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/utilities_repository.dart';
 import '../data/utilities_stats_preferences.dart';
 import '../models/utilities_models.dart';
+import 'widgets/utilities_meter_card.dart';
 
 // ─── Period / Range ───────────────────────────────────────────────────────────
 
@@ -173,7 +174,6 @@ final _comparisonStatsProvider = FutureProvider.autoDispose
           granularity: range.granularity,
           from: priorFrom,
           to: priorTo,
-          compare: 'prior',
         ),
       );
     });
@@ -671,6 +671,7 @@ class _StatsView extends StatelessWidget {
                   showCost: showCost,
                   isCumulative: isCumulative,
                   granularity: actualGranularity,
+                  currency: stats.currency,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(
@@ -922,12 +923,16 @@ class _ChartCard extends StatelessWidget {
     required this.showCost,
     required this.isCumulative,
     required this.granularity,
+    this.currency,
   });
 
   final List<TimeSeriesBucket> series;
   final bool showCost;
   final bool isCumulative;
   final StatsGranularity granularity;
+
+  /// Stats currency (D9) for cost tooltips.
+  final String? currency;
 
   @override
   Widget build(BuildContext context) {
@@ -1124,7 +1129,9 @@ class _ChartCard extends StatelessWidget {
                     return touchedSpots.map((spot) {
                       final isCost = spot.barIndex == 1;
                       return LineTooltipItem(
-                        spot.y.toStringAsFixed(2),
+                        isCost
+                            ? utilitiesMoney(context, spot.y, currency)
+                            : spot.y.toStringAsFixed(2),
                         TextStyle(
                           color: isCost ? colors.warning : colors.accent,
                           fontWeight: FontWeight.bold,

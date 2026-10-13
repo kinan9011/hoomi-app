@@ -16,7 +16,8 @@ import '../../models/item_models.dart';
 import 'item_photo_gallery.dart';
 
 /// A row widget for a saved (already-uploaded) attachment.
-/// Supports swipe-to-dismiss with undo snackbar and inline rename.
+/// Supports confirmed delete (button or swipe) and inline rename. Deleting
+/// hits the server immediately, so there is no undo — the dialog guards it.
 class AttachmentSavedRow extends ConsumerStatefulWidget {
   const AttachmentSavedRow({
     super.key,
@@ -24,14 +25,12 @@ class AttachmentSavedRow extends ConsumerStatefulWidget {
     required this.itemId,
     required this.onRename,
     required this.onDelete,
-    this.onUndo,
   });
 
   final ItemAttachment attachment;
   final String itemId;
   final void Function(String newTitle) onRename;
   final VoidCallback onDelete;
-  final VoidCallback? onUndo;
 
   @override
   ConsumerState<AttachmentSavedRow> createState() => _AttachmentSavedRowState();
@@ -90,22 +89,36 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
     setState(() => _isRenaming = false);
   }
 
-  void _handleDismiss(BuildContext context) {
-    widget.onDelete();
+  Future<bool> _confirmDelete(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l10n.attachmentRemovedSnackbar),
-        duration: const Duration(seconds: 4),
-        action: SnackBarAction(
-          label: l10n.attachmentRemovedUndo,
-          onPressed: () {
-            widget.onUndo?.call();
-          },
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.itemFormDeleteAttachmentTitle),
+        content: Text(
+          l10n.itemFormDeleteAttachmentBody(widget.attachment.title),
         ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.delete),
+          ),
+        ],
       ),
     );
+    if (confirmed == true) widget.onDelete();
+    // The row leaves the list through state once the server delete lands;
+    // never let Dismissible remove it on its own (a failed delete would
+    // leave a dismissed widget in the tree).
+    return false;
   }
 
   Future<bool> _pushEdit(
@@ -159,11 +172,11 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
         color: theme.colorScheme.error,
         child: Icon(Icons.delete_outline, color: theme.colorScheme.onError),
       ),
-      onDismissed: (_) => _handleDismiss(context),
+      confirmDismiss: (_) => _confirmDelete(context),
       child: Semantics(
-        label: '${widget.attachment.title}, ${widget.attachment.type}, saved',
-        child: SizedBox(
-          height: 72,
+        label: widget.attachment.title,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 72),
           child: Row(
             children: [
               const SizedBox(width: HoomiSpacing.sm),
@@ -264,8 +277,10 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
                       GestureDetector(
                         onTap: _startRename,
                         child: Semantics(
-                          label:
-                              'Rename attachment, ${widget.attachment.title}',
+                          button: true,
+                          label: l10n.itemFormRenameAttachmentLabel(
+                            widget.attachment.title,
+                          ),
                           child: Text(
                             widget.attachment.title,
                             maxLines: 1,
@@ -289,7 +304,7 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
               // Delete button
               IconButton(
                 icon: const Icon(Icons.delete_outline),
-                onPressed: () => _handleDismiss(context),
+                onPressed: () => _confirmDelete(context),
                 tooltip: l10n.attachmentDeleteTooltip,
               ),
               const SizedBox(width: HoomiSpacing.xs),

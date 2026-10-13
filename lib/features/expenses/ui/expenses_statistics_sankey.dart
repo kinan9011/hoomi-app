@@ -51,7 +51,8 @@ class ExpensesSankeyChart extends StatelessWidget {
     final maxY = rows.fold<double>(0, (m, r) {
       final total = bySource[r.source]!.fold<double>(
         0,
-        (sum, x) => sum + x.displayValue.abs(),
+        // Wire values are int64 cents — chart in major units.
+        (sum, x) => sum + x.displayValue.abs() / 100,
       );
       return total > m ? total : m;
     });
@@ -64,7 +65,7 @@ class ExpensesSankeyChart extends StatelessWidget {
       double cursor = 0;
       final rods = <BarChartRodStackItem>[];
       for (final flow in flows) {
-        final h = flow.displayValue.abs();
+        final h = flow.displayValue.abs() / 100;
         if (h <= 0) continue;
         rods.add(
           BarChartRodStackItem(
@@ -113,10 +114,15 @@ class ExpensesSankeyChart extends StatelessWidget {
                           }
                           return SideTitleWidget(
                             meta: meta,
-                            child: Text(
-                              sources[i],
-                              style: theme.textTheme.bodySmall,
-                              overflow: TextOverflow.ellipsis,
+                            child: SizedBox(
+                              width: 72,
+                              child: Text(
+                                sources[i],
+                                style: theme.textTheme.bodySmall,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                              ),
                             ),
                           );
                         },
@@ -155,7 +161,13 @@ class ExpensesSankeyChart extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 4),
-                      Text(t, style: theme.textTheme.bodySmall),
+                      Flexible(
+                        child: Text(
+                          t,
+                          style: theme.textTheme.bodySmall,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ],
                   ),
               ],

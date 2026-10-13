@@ -16,23 +16,34 @@ class FeatureRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          label: included
-              ? l10n.payFeatureIncludedSemantic
-              : l10n.payFeatureNotIncludedSemantic,
-          excludeSemantics: true,
-          child: Icon(
-            included ? Icons.check_circle_outline : Icons.remove,
-            size: 16,
-            color: included ? colors.accent : colors.hairline,
+    // One announcement per row ("Premium modules, Not included") instead
+    // of an icon and a label read separately.
+    return MergeSemantics(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            label: included
+                ? l10n.payFeatureIncludedSemantic
+                : l10n.payFeatureNotIncludedSemantic,
+            excludeSemantics: true,
+            child: Icon(
+              included ? Icons.check_circle_outline : Icons.remove,
+              size: 18,
+              color: included ? colors.accent : colors.inkSoft,
+            ),
           ),
-        ),
-        const SizedBox(width: HoomiSpacing.xs),
-        Expanded(child: Text(label, style: theme.textTheme.labelLarge)),
-      ],
+          const SizedBox(width: HoomiSpacing.sm),
+          Expanded(
+            child: Text(
+              label,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: included ? colors.ink : colors.inkSoft,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

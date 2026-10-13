@@ -23,7 +23,8 @@ class WardrobeDashboardCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
     final async = ref.watch(wardrobeDashboardSummaryProvider);
 
     return HoomiCard(
@@ -33,23 +34,52 @@ class WardrobeDashboardCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.checkroom_outlined, color: colors.accent, size: 20),
-              const SizedBox(width: HoomiSpacing.xs),
               Expanded(
-                child: Text(
-                  l10n.wardrobeModule,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                child: Semantics(
+                  button: true,
+                  label: l10n.wardrobeDashboardWidgetOpenTooltip,
+                  excludeSemantics: true,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    onTap: () => context.go(Routes.wardrobeRoot_),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.checkroom_outlined,
+                            color: colors.accent,
+                            size: 20,
+                          ),
+                          const SizedBox(width: HoomiSpacing.xs),
+                          Flexible(
+                            child: Text(
+                              l10n.wardrobeModule,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            Icons.chevron_right,
+                            size: 20,
+                            color: colors.inkMuted,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
+              const SizedBox(width: HoomiSpacing.xs),
               Flexible(
                 child: TextButton(
                   onPressed: () => context.push(Routes.wardrobeToday_),
                   child: Text(
                     l10n.wardrobeDetailLogWearAction,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -111,7 +141,13 @@ class _Content extends StatelessWidget {
             style: theme.textTheme.labelLarge,
           ),
           for (final lending in summary.dueLendings)
-            _LendingRow(lending: lending, colors: colors),
+            _LendingRow(
+              lending: lending,
+              name:
+                  summary.itemNames[lending.itemId] ??
+                  l10n.wardrobeDashboardWidgetUnknownItem,
+              colors: colors,
+            ),
         ],
         if (hasCostPerWear) ...[
           const SizedBox(height: HoomiSpacing.md),
@@ -128,20 +164,26 @@ class _Content extends StatelessWidget {
 }
 
 class _LendingRow extends StatelessWidget {
-  const _LendingRow({required this.lending, required this.colors});
+  const _LendingRow({
+    required this.lending,
+    required this.name,
+    required this.colors,
+  });
 
   final WardrobeLendingDetail lending;
+  final String name;
   final HoomiColors colors;
 
   @override
   Widget build(BuildContext context) {
-    final overdue =
-        lending.nextReminderAt != null &&
-        lending.nextReminderAt!.isBefore(DateTime.now());
+    // nextReminderAt is reminderDays before the due date; use dueBack.
+    final due = lending.dueBack;
+    final overdue = due != null && due.isBefore(DateTime.now());
 
     return InkWell(
       onTap: () => context.push(Routes.wardrobeLending_),
-      child: Padding(
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
         padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
         child: Row(
           children: [
@@ -155,7 +197,7 @@ class _LendingRow extends StatelessWidget {
             const SizedBox(width: HoomiSpacing.xs),
             Expanded(
               child: Text(
-                lending.itemId,
+                name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: overdue ? colors.danger : null),
@@ -188,8 +230,9 @@ class _CostPerWearRow extends StatelessWidget {
     );
 
     return InkWell(
-      onTap: () => context.push(Routes.itemsDetail_(id: row.itemId)),
-      child: Padding(
+      onTap: () => context.push(Routes.wardrobeItemDetail_(id: row.itemId)),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
         padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
         child: Row(
           children: [
@@ -200,8 +243,10 @@ class _CostPerWearRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            if (label != null)
+            if (label != null) ...[
+              const SizedBox(width: HoomiSpacing.sm),
               Text(label, style: TextStyle(color: colors.inkSoft)),
+            ],
           ],
         ),
       ),

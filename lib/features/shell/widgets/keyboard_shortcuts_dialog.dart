@@ -26,7 +26,7 @@ class KeyboardShortcutsDialog extends StatelessWidget {
     final shortcuts = <(String badge, String description)>[
       ('$mod+N', l10n.shortcutsNew),
       ('$mod+S', l10n.shortcutsSave),
-      ('$mod+F', l10n.shortcutsSearch),
+      ('$mod+F / $mod+K', l10n.shortcutsSearch),
       ('$mod+/', l10n.shortcutsHelp),
       ('Esc', l10n.shortcutsEscape),
     ];
@@ -38,6 +38,7 @@ class KeyboardShortcutsDialog extends StatelessWidget {
           context,
         ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
+      scrollable: true,
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),
         child: Column(

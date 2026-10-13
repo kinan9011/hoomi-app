@@ -1,24 +1,71 @@
-enum ScanResultType { hoomiMatch, barcodeMatch, notFound, unknown }
+enum ScanResultType {
+  /// A Hoomi item label (UUID or asset ID) resolved in the current collection.
+  hoomiMatch,
+
+  /// A product barcode matched an item's barcode.
+  barcodeMatch,
+
+  /// A Hoomi location label — open the location.
+  locationMatch,
+
+  /// A 3D-printing spool label — open the spool.
+  spoolMatch,
+
+  /// A barcode with no matching item — offer to create one.
+  notFound,
+
+  /// A Hoomi item/asset label that does not resolve in the current
+  /// collection (deleted, or it belongs to another collection).
+  unavailable,
+
+  /// The lookup failed (offline, server error) — the user can retry.
+  lookupFailed,
+
+  /// Not something Hoomi understands.
+  unknown,
+}
 
 class ScanResult {
-  const ScanResult._({required this.type, this.itemId, this.rawValue});
+  const ScanResult._({required this.type, this.targetId, this.rawValue});
 
   const ScanResult.hoomiMatch(String itemId)
-    : this._(type: ScanResultType.hoomiMatch, itemId: itemId);
+    : this._(type: ScanResultType.hoomiMatch, targetId: itemId);
 
   const ScanResult.barcodeMatch(String itemId, String rawValue)
     : this._(
         type: ScanResultType.barcodeMatch,
-        itemId: itemId,
+        targetId: itemId,
         rawValue: rawValue,
       );
+
+  const ScanResult.locationMatch(String locationId)
+    : this._(type: ScanResultType.locationMatch, targetId: locationId);
+
+  const ScanResult.spoolMatch(String spoolId)
+    : this._(type: ScanResultType.spoolMatch, targetId: spoolId);
 
   const ScanResult.notFound(String rawValue)
     : this._(type: ScanResultType.notFound, rawValue: rawValue);
 
-  const ScanResult.unknown() : this._(type: ScanResultType.unknown);
+  const ScanResult.unavailable(String rawValue)
+    : this._(type: ScanResultType.unavailable, rawValue: rawValue);
+
+  const ScanResult.lookupFailed(String rawValue)
+    : this._(type: ScanResultType.lookupFailed, rawValue: rawValue);
+
+  const ScanResult.unknown([String? rawValue])
+    : this._(type: ScanResultType.unknown, rawValue: rawValue);
 
   final ScanResultType type;
-  final String? itemId;
+
+  /// The resolved item / location / spool ID, when [type] is a match.
+  final String? targetId;
   final String? rawValue;
+
+  /// The resolved item ID for [ScanResultType.hoomiMatch] and
+  /// [ScanResultType.barcodeMatch]; `null` otherwise.
+  String? get itemId => switch (type) {
+    ScanResultType.hoomiMatch || ScanResultType.barcodeMatch => targetId,
+    _ => null,
+  };
 }

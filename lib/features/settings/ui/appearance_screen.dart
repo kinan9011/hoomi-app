@@ -11,35 +11,32 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/settings_card.dart';
 import '../../../l10n/app_localizations.dart';
 import 'widgets/language_selector_tile.dart';
+import 'widgets/settings_choice_chips.dart';
 import 'widgets/theme_selector_tile.dart';
 
 /// Appearance settings screen.
 /// Provides live-preview controls for theme mode, accent palette,
-/// card style, density, and language.
+/// card style, density, bottom bar style and language.
 class AppearanceScreen extends ConsumerWidget {
-  const AppearanceScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const AppearanceScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final appearance = ref.watch(appearanceNotifierProvider);
+    final notifier = ref.read(appearanceNotifierProvider.notifier);
 
     Widget sectionHeader(String label) => Padding(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        HoomiSpacing.xs,
         HoomiSpacing.lg,
-        HoomiSpacing.md,
+        HoomiSpacing.xs,
         HoomiSpacing.sm,
       ),
       child: SectionHeader(label: label),
     );
 
     return ResponsiveScaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.appearance)),
       body: ListView(
         padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -57,113 +54,79 @@ class AppearanceScreen extends ConsumerWidget {
               ...HoomiAccentPalette.values.map(
                 (palette) => _AccentSwatchTile(palette: palette),
               ),
-              _CustomAccentTile(state: ref.watch(appearanceNotifierProvider)),
+              _CustomAccentTile(state: appearance),
             ],
           ),
 
           // ── Card Style ───────────────────────────────────────────────
           sectionHeader(l10n.appearanceCardStyle),
-          SettingsCard(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<HoomiCardStyle>(
-                    segments: [
-                      ButtonSegment(
-                        value: HoomiCardStyle.flat,
-                        label: Text(l10n.appearanceCardFlat),
-                      ),
-                      ButtonSegment(
-                        value: HoomiCardStyle.outlined,
-                        label: Text(l10n.appearanceCardOutlined),
-                      ),
-                      ButtonSegment(
-                        value: HoomiCardStyle.elevated,
-                        label: Text(l10n.appearanceCardElevated),
-                      ),
-                    ],
-                    selected: {ref.watch(appearanceNotifierProvider).cardStyle},
-                    onSelectionChanged: (s) => ref
-                        .read(appearanceNotifierProvider.notifier)
-                        .setCardStyle(s.first),
-                  ),
-                ),
-              ),
+          _ChoiceCard<HoomiCardStyle>(
+            options: [
+              (HoomiCardStyle.flat, l10n.appearanceCardFlat),
+              (HoomiCardStyle.outlined, l10n.appearanceCardOutlined),
+              (HoomiCardStyle.elevated, l10n.appearanceCardElevated),
             ],
+            selected: appearance.cardStyle,
+            onSelected: notifier.setCardStyle,
           ),
 
           // ── Density ──────────────────────────────────────────────────
           sectionHeader(l10n.appearanceDensity),
-          SettingsCard(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<HoomiDensity>(
-                    segments: [
-                      ButtonSegment(
-                        value: HoomiDensity.compact,
-                        label: Text(l10n.appearanceDensityCompact),
-                      ),
-                      ButtonSegment(
-                        value: HoomiDensity.comfortable,
-                        label: Text(l10n.appearanceDensityComfortable),
-                      ),
-                      ButtonSegment(
-                        value: HoomiDensity.cozy,
-                        label: Text(l10n.appearanceDensityCozy),
-                      ),
-                    ],
-                    selected: {ref.watch(appearanceNotifierProvider).density},
-                    onSelectionChanged: (s) => ref
-                        .read(appearanceNotifierProvider.notifier)
-                        .setDensity(s.first),
-                  ),
-                ),
-              ),
+          _ChoiceCard<HoomiDensity>(
+            options: [
+              (HoomiDensity.compact, l10n.appearanceDensityCompact),
+              (HoomiDensity.comfortable, l10n.appearanceDensityComfortable),
+              (HoomiDensity.cozy, l10n.appearanceDensityCozy),
             ],
+            selected: appearance.density,
+            onSelected: notifier.setDensity,
           ),
 
           // ── Bottom Bar Style ──────────────────────────────────────
           sectionHeader(l10n.appearanceBottomBarStyle),
-          SettingsCard(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<HoomiBottomBarStyle>(
-                    segments: [
-                      ButtonSegment(
-                        value: HoomiBottomBarStyle.notched,
-                        label: Text(l10n.appearanceBottomBarNotched),
-                      ),
-                      ButtonSegment(
-                        value: HoomiBottomBarStyle.flat,
-                        label: Text(l10n.appearanceBottomBarFlat),
-                      ),
-                      ButtonSegment(
-                        value: HoomiBottomBarStyle.liquidGlass,
-                        label: Text(l10n.appearanceBottomBarLiquidGlass),
-                      ),
-                    ],
-                    selected: {
-                      ref.watch(appearanceNotifierProvider).bottomBarStyle,
-                    },
-                    onSelectionChanged: (s) => ref
-                        .read(appearanceNotifierProvider.notifier)
-                        .setBottomBarStyle(s.first),
-                  ),
-                ),
+          _ChoiceCard<HoomiBottomBarStyle>(
+            options: [
+              (HoomiBottomBarStyle.notched, l10n.appearanceBottomBarNotched),
+              (HoomiBottomBarStyle.flat, l10n.appearanceBottomBarFlat),
+              (
+                HoomiBottomBarStyle.liquidGlass,
+                l10n.appearanceBottomBarLiquidGlass,
               ),
             ],
+            selected: appearance.bottomBarStyle,
+            onSelected: notifier.setBottomBarStyle,
           ),
           const SizedBox(height: HoomiSpacing.xl),
         ],
       ),
+    );
+  }
+}
+
+class _ChoiceCard<T> extends StatelessWidget {
+  const _ChoiceCard({
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<(T, String)> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsCard(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: SettingsChoiceChips<T>(
+            options: options,
+            selected: selected,
+            onSelected: onSelected,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -175,8 +138,10 @@ class _AccentSwatchTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final appearance = ref.watch(appearanceNotifierProvider);
+    // A custom accent overrides the palette, so no palette is "current".
     final selected =
-        ref.watch(appearanceNotifierProvider).accentPalette == palette;
+        !appearance.hasCustomAccent && appearance.accentPalette == palette;
     final brightness = Theme.of(context).brightness;
     final accentColor = HoomiColors.forAccent(palette, brightness).accent;
     final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
@@ -194,9 +159,12 @@ class _AccentSwatchTile extends ConsumerWidget {
       leading: CircleAvatar(backgroundColor: accentColor, radius: 16),
       title: Text(displayName, style: TextStyle(color: hoomiColors.ink)),
       trailing: selected ? Icon(Icons.check, color: hoomiColors.accent) : null,
-      onTap: () => ref
-          .read(appearanceNotifierProvider.notifier)
-          .setAccentPalette(palette),
+      selected: selected,
+      onTap: () async {
+        final notifier = ref.read(appearanceNotifierProvider.notifier);
+        await notifier.setCustomAccentHex(null);
+        await notifier.setAccentPalette(palette);
+      },
     );
   }
 }
@@ -250,7 +218,8 @@ class _CustomAccentTile extends ConsumerWidget {
         final picked = await showColorPickerDialog(
           context,
           selected,
-          enableOpacity: true,
+          // The theme stores opaque #RRGGBB only.
+          enableOpacity: false,
           pickersEnabled: const <ColorPickerType, bool>{
             ColorPickerType.both: false,
             ColorPickerType.primary: true,

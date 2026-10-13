@@ -395,4 +395,71 @@ void main() {
       expect(controller.state.locationsStatus, TaxonomyLoadStatus.failure);
     },
   );
+
+  group('mutation results', () {
+    LocationSummary created() => LocationSummary(
+      id: 'new',
+      name: 'Kitchen',
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    );
+
+    void stubReload() {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
+    }
+
+    test('createLocation returns true on success', () async {
+      stubReload();
+      when(
+        () => locationsRepository.createLocation(any()),
+      ).thenAnswer((_) async => created());
+      expect(
+        await controller.createLocation(const LocationCreateInput(name: 'K')),
+        isTrue,
+      );
+      expect(controller.state.mutationStatus, TaxonomyMutationStatus.success);
+    });
+
+    test('createLocation returns false and records the error', () async {
+      when(
+        () => locationsRepository.createLocation(any()),
+      ).thenThrow(const ValidationException(message: 'bad'));
+      expect(
+        await controller.createLocation(const LocationCreateInput(name: 'K')),
+        isFalse,
+      );
+      expect(controller.state.mutationStatus, TaxonomyMutationStatus.failure);
+    });
+
+    test('disposal mid-mutation (WebSocket echo rebuilds the provider) '
+        'still reports success and does not throw', () async {
+      final gate = Completer<List<LocationTreeNode>>();
+      when(
+        () => locationsRepository.fetchLocationTree(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) => gate.future);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
+      when(
+        () => locationsRepository.createLocation(any()),
+      ).thenAnswer((_) async => created());
+
+      final result = controller.createLocation(
+        const LocationCreateInput(name: 'K'),
+      );
+      await Future<void>.delayed(Duration.zero);
+      controller.dispose();
+      gate.complete(locationTree);
+      expect(await result, isTrue);
+    });
+  });
 }

@@ -22,6 +22,23 @@ class SecurityEventsSection extends ConsumerStatefulWidget {
 
 class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
   bool _loaded = false;
+  bool _loadingMore = false;
+
+  Future<void> _loadMore() async {
+    setState(() => _loadingMore = true);
+    final ok = await ref
+        .read(securityControllerProvider.notifier)
+        .loadMoreSecurityEvents();
+    if (!mounted) return;
+    setState(() => _loadingMore = false);
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.securityFailedToLoadEvents),
+        ),
+      );
+    }
+  }
 
   void _onExpansionChanged(bool expanded) {
     if (!expanded || _loaded) return;
@@ -34,6 +51,9 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
     final l10n = AppLocalizations.of(context)!;
     final events = ref.watch(
       securityControllerProvider.select((state) => state.securityEvents),
+    );
+    final hasMore = ref.watch(
+      securityControllerProvider.select((state) => state.hasMoreEvents),
     );
 
     return SettingsCard(
@@ -64,7 +84,6 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
                 ),
               ),
               data: (items) {
-                if (!_loaded) return const SizedBox.shrink();
                 if (items.isEmpty) {
                   return EmptyStateView(
                     icon: Icons.shield_outlined,
@@ -73,8 +92,19 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
                 }
                 return Column(
                   children: [
-                    for (final event in items.take(5))
+                    for (final event in items)
                       _EventTile(key: ValueKey(event.id), event: event),
+                    if (hasMore)
+                      Padding(
+                        padding: const EdgeInsets.all(HoomiSpacing.sm),
+                        child: _loadingMore
+                            ? const LoadingView()
+                            : TextButton(
+                                key: const Key('security.events.more'),
+                                onPressed: _loadMore,
+                                child: Text(l10n.profileEventsShowMore),
+                              ),
+                      ),
                   ],
                 );
               },
@@ -101,22 +131,55 @@ class _EventTile extends StatelessWidget {
       ).add_jm().format(event.createdAt),
     ];
 
+    final (icon, label) = _describe(event.eventType, l10n);
     return ListTile(
       contentPadding: const EdgeInsetsDirectional.symmetric(
         horizontal: HoomiSpacing.md,
       ),
-      leading: const Icon(Icons.shield_outlined),
-      title: Text(_eventLabel(event.eventType, l10n)),
+      leading: Icon(icon),
+      title: Text(label),
       subtitle: Text(metadata.join(' · ')),
     );
   }
 
-  String _eventLabel(String type, AppLocalizations l10n) {
-    switch (type.toLowerCase()) {
-      case 'login_success':
-        return l10n.securityEventLoginSuccess;
-      default:
-        return l10n.securityEventUnknown;
-    }
+  /// Backend enum: `ent/schema/security_event.go` `event_type`.
+  static (IconData, String) _describe(String type, AppLocalizations l10n) {
+    return switch (type.toLowerCase()) {
+      'login' ||
+      'login_success' => (Icons.login, l10n.securityEventLoginSuccess),
+      'password_changed' => (Icons.password, l10n.securityEventPasswordChanged),
+      'two_factor_enabled' => (
+        Icons.verified_user_outlined,
+        l10n.securityEventTwoFactorEnabled,
+      ),
+      'two_factor_disabled' => (
+        Icons.gpp_maybe_outlined,
+        l10n.securityEventTwoFactorDisabled,
+      ),
+      'recovery_codes_regenerated' => (
+        Icons.key_outlined,
+        l10n.securityEventRecoveryCodesRegenerated,
+      ),
+      'linked_account_added' => (
+        Icons.link,
+        l10n.securityEventLinkedAccountAdded,
+      ),
+      'linked_account_removed' => (
+        Icons.link_off,
+        l10n.securityEventLinkedAccountRemoved,
+      ),
+      'email_changed' => (
+        Icons.alternate_email,
+        l10n.profileEventEmailChanged,
+      ),
+      'session_revoked' => (Icons.logout, l10n.profileEventSessionRevoked),
+      'login_failed' => (Icons.no_accounts_outlined, l10n.profileEventLoginFailed),
+      'passkey_added' => (Icons.fingerprint, l10n.profileEventPasskeyAdded),
+      'passkey_removed' => (
+        Icons.fingerprint_outlined,
+        l10n.profileEventPasskeyRemoved,
+      ),
+      _ => (Icons.shield_outlined, l10n.securityEventUnknown),
+    };
   }
 }

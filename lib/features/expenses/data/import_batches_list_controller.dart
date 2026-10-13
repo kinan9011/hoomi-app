@@ -38,9 +38,11 @@ class ImportBatchesListState {
 }
 
 final importBatchesListControllerProvider =
-    StateNotifierProvider<ImportBatchesListController, ImportBatchesListState>((
-      ref,
-    ) {
+    // autoDispose: group-scoped data must not survive a collection switch.
+    StateNotifierProvider.autoDispose<
+      ImportBatchesListController,
+      ImportBatchesListState
+    >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ImportBatchesListController(

@@ -22,21 +22,23 @@ class LocationBulkDuplicateSheet extends ConsumerStatefulWidget {
 
 class _LocationBulkDuplicateSheetState
     extends ConsumerState<LocationBulkDuplicateSheet> {
-  TextEditingController? _suffix;
+  TextEditingController? _prefix;
 
   @override
   void dispose() {
-    _suffix?.dispose();
+    _prefix?.dispose();
     super.dispose();
   }
 
-  TextEditingController _ensureSuffix(AppLocalizations l10n) => _suffix ??=
-      TextEditingController(text: l10n.locationBulkDuplicateDefaultSuffix);
+  // Backend only honours `copyPrefix` (suffix is ignored); prefill a
+  // translated prefix so it doesn't fall back to English "Copy of ".
+  TextEditingController _ensurePrefix(AppLocalizations l10n) => _prefix ??=
+      TextEditingController(text: l10n.locationBulkDuplicateDefaultPrefix);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final suffix = _ensureSuffix(l10n);
+    final prefix = _ensurePrefix(l10n);
     final viewInsets = MediaQuery.viewInsetsOf(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -56,10 +58,10 @@ class _LocationBulkDuplicateSheetState
             ),
             const SizedBox(height: HoomiSpacing.md),
             TextField(
-              key: const Key('suffixField'),
-              controller: suffix,
+              key: const Key('prefixField'),
+              controller: prefix,
               decoration: InputDecoration(
-                labelText: l10n.locationBulkDuplicateSuffixLabel,
+                labelText: l10n.locationBulkDuplicatePrefixLabel,
               ),
             ),
             const SizedBox(height: HoomiSpacing.lg),
@@ -67,7 +69,7 @@ class _LocationBulkDuplicateSheetState
               key: const Key('applyButton'),
               onPressed: () => widget.onSubmit(
                 ItemDuplicateRequest(
-                  nameSuffix: suffix.text.isEmpty ? null : suffix.text,
+                  copyPrefix: prefix.text.isEmpty ? null : prefix.text,
                 ),
               ),
               child: Text(l10n.locationBulkDuplicateApply(widget.count)),

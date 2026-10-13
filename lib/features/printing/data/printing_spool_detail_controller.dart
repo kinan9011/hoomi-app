@@ -5,6 +5,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
+import 'printing_spools_controller.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -71,6 +72,12 @@ final printingSpoolDetailControllerProvider = StateNotifierProvider.autoDispose
         spoolId: spoolId,
         repository: ref.read(printingRepositoryProvider),
         cancelToken: cancelToken,
+        // Weight / archive / location edits change list rows too.
+        onSpoolChanged: () {
+          if (ref.exists(printingSpoolsControllerProvider)) {
+            ref.read(printingSpoolsControllerProvider.notifier).load();
+          }
+        },
       )..load();
     });
 
@@ -82,12 +89,31 @@ class PrintingSpoolDetailController
     required String spoolId,
     required PrintingRepository repository,
     required CancelToken cancelToken,
+    void Function()? onSpoolChanged,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onSpoolChanged = onSpoolChanged,
        super(PrintingSpoolDetailState.initial(spoolId));
 
   final PrintingRepository _repository;
   final CancelToken _cancelToken;
+  final void Function()? _onSpoolChanged;
+
+  /// Re-reads the spool after a server-side side effect (print jobs move
+  /// `weightUsed`) and tells the list. Failures keep the current spool.
+  Future<void> _reloadSpool() async {
+    try {
+      final spool = await _repository.fetchSpool(
+        state.spoolId,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(spool: spool);
+    } catch (error) {
+      printError(error, null, '[PrintingSpoolDetailController] reload failed');
+    }
+    if (mounted) _onSpoolChanged?.call();
+  }
 
   // ─── Load / Refresh ─────────────────────────────────────────────────────────
 
@@ -146,8 +172,10 @@ class PrintingSpoolDetailController
 
   Future<void> adjustWeight(WeightAdjustment request) async {
     final current = state.spool;
-    if (current == null) {
-      // No spool loaded — fall back to legacy endpoint.
+    // No spool loaded, or a restore (negative delta, which /use rejects):
+    // PATCH /adjust-weight takes the absolute value and also goes through
+    // the server's atomic ApplyDelta + weight history.
+    if (current == null || request.weightUsed < current.weightUsed - 0.001) {
       state = state.copyWith(
         mutationStatus: PrintingMutationStatus.submitting,
         clearError: true,
@@ -163,6 +191,7 @@ class PrintingSpoolDetailController
           spool: updated,
           mutationStatus: PrintingMutationStatus.success,
         );
+        _onSpoolChanged?.call();
       } on DioException catch (error) {
         if (error.type == DioExceptionType.cancel) return;
         if (!mounted) return;
@@ -195,19 +224,10 @@ class PrintingSpoolDetailController
       return;
     }
 
-    // Route through the atomic primitive with computed delta. Restoration
-    // (negative delta) is rejected — the legacy absolute-setpoint PATCH
-    // accepted new weight < current; the atomic primitive does not.
-    final delta = request.weightUsed - current.weightUsed;
-    if (delta < 0) {
-      state = state.copyWith(
-        mutationStatus: PrintingMutationStatus.failure,
-        error: Exception('Cannot restore weight via consumption endpoint.'),
-      );
-      return;
-    }
-
-    await useSpool(SpoolUseRequest(useWeightG: delta));
+    // Consumption goes through the atomic /use primitive.
+    await useSpool(
+      SpoolUseRequest(useWeightG: request.weightUsed - current.weightUsed),
+    );
   }
 
   /// Atomic consumption by weight OR length. Routes through
@@ -230,6 +250,7 @@ class PrintingSpoolDetailController
         spool: updated,
         mutationStatus: PrintingMutationStatus.success,
       );
+      _onSpoolChanged?.call();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -274,6 +295,7 @@ class PrintingSpoolDetailController
         spool: updated,
         mutationStatus: PrintingMutationStatus.success,
       );
+      _onSpoolChanged?.call();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -302,6 +324,8 @@ class PrintingSpoolDetailController
 
   // ─── Spool Update ──────────────────────────────────────────────────────────
 
+  /// PUT /spools/{id}. Rethrows on failure — callers show the error and
+  /// stay on the form (they used to report success and pop).
   Future<void> updateSpool(SpoolUpdate request) async {
     state = state.copyWith(
       mutationStatus: PrintingMutationStatus.submitting,
@@ -318,9 +342,10 @@ class PrintingSpoolDetailController
         spool: updated,
         mutationStatus: PrintingMutationStatus.success,
       );
+      _onSpoolChanged?.call();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (!mounted) rethrow;
       printError(
         error,
         null,
@@ -330,8 +355,9 @@ class PrintingSpoolDetailController
         mutationStatus: PrintingMutationStatus.failure,
         error: error,
       );
+      rethrow;
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted) rethrow;
       printError(
         error,
         null,
@@ -341,6 +367,7 @@ class PrintingSpoolDetailController
         mutationStatus: PrintingMutationStatus.failure,
         error: error,
       );
+      rethrow;
     }
   }
 
@@ -362,6 +389,8 @@ class PrintingSpoolDetailController
         jobs: [job, ...state.jobs],
         mutationStatus: PrintingMutationStatus.success,
       );
+      // A completed job deducts its weight server-side.
+      await _reloadSpool();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -398,6 +427,8 @@ class PrintingSpoolDetailController
             .toList(growable: false),
         mutationStatus: PrintingMutationStatus.success,
       );
+      // Status changes to/from `completed` move the spool weight.
+      await _reloadSpool();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -436,6 +467,8 @@ class PrintingSpoolDetailController
         jobs: state.jobs.where((j) => j.id != jobId).toList(growable: false),
         mutationStatus: PrintingMutationStatus.success,
       );
+      // Deleting a completed job restores its weight server-side.
+      await _reloadSpool();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;

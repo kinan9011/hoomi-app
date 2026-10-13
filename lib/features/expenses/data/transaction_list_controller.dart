@@ -9,7 +9,10 @@ import '../../../core/logging/logs.dart';
 import '../models/expenses_models.dart';
 import '../models/transaction_list_out.dart';
 import '../models/transaction_query.dart';
+import 'account_list_controller.dart';
 import 'expenses_repository.dart';
+import 'transaction_calendar_controller.dart';
+import 'transaction_detail_controller.dart';
 
 // ─── State ────────────────────────────────────────────────────────────────────
 
@@ -65,6 +68,34 @@ final transactionListControllerProvider = StateNotifierProvider.autoDispose
       controller.load();
       return controller;
     });
+
+/// Refreshes every live transaction view after a create / edit / delete:
+/// the all-transactions list (key `null`), wallet-scoped lists and calendars
+/// for [accountIds], the detail of [transactionId], and wallet balances.
+///
+/// Lists are refreshed in place rather than invalidated: invalidating would
+/// drop the user's filters and orphan the query controller, which holds a
+/// reference to the list notifier.
+void refreshTransactionViews(
+  WidgetRef ref, {
+  Iterable<String?> accountIds = const [],
+  String? transactionId,
+}) {
+  final keys = <String?>{null, ...accountIds.where((id) => id != '')};
+  for (final key in keys) {
+    final list = transactionListControllerProvider(key);
+    if (ref.exists(list)) ref.read(list.notifier).refresh();
+    final calendar = transactionCalendarControllerProvider(key);
+    if (ref.exists(calendar)) ref.read(calendar.notifier).reload();
+  }
+  if (transactionId != null) {
+    final detail = transactionDetailControllerProvider(transactionId);
+    if (ref.exists(detail)) ref.read(detail.notifier).load();
+  }
+  if (ref.exists(accountListControllerProvider)) {
+    ref.read(accountListControllerProvider.notifier).load();
+  }
+}
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

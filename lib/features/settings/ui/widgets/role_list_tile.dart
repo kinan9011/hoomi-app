@@ -1,110 +1,90 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/roles_controller.dart';
 import '../../models/settings_models.dart';
+import 'role_display.dart';
 
+/// One collection role. A system role keeps its name and can't be deleted,
+/// but its permissions are editable — except Owner, which is fully locked.
+/// A custom role can be deleted once nobody holds it.
 class RoleListTile extends ConsumerWidget {
   const RoleListTile({
     super.key,
     required this.role,
     this.onEdit,
-    this.canManage = true,
+    this.canDelete = false,
   });
 
   final GroupRole role;
   final VoidCallback? onEdit;
-  final bool canManage;
+  final bool canDelete;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final state = ref.watch(rolesControllerProvider);
     final l10n = AppLocalizations.of(context)!;
-    final isDeleting = state.deletingId == role.id;
+    final isDeleting = ref.watch(rolesControllerProvider).deletingId == role.id;
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: colorScheme.onSurfaceVariant,
+    );
+    final meta = [
+      if (role.isSystem) l10n.roleSystemLabel,
+      l10n.roleMemberCount(role.userCount),
+    ].join(' · ');
 
     return ListTile(
       leading: Icon(
         role.isSystem ? Icons.lock_outlined : Icons.shield_outlined,
         color: colorScheme.secondary,
       ),
-      title: Text(role.name, style: theme.textTheme.bodyMedium),
+      title: Text(
+        roleDisplayName(l10n, role.name),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            role.description,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+          if (role.description.isNotEmpty)
+            Text(
+              role.description,
+              style: muted,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-          Row(
-            children: [
-              if (role.isSystem)
-                Chip(
-                  label: Text(l10n.roleSystemLabel),
-                  backgroundColor: colorScheme.secondaryContainer,
-                  padding: EdgeInsets.zero,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  labelStyle: theme.textTheme.bodySmall?.copyWith(
-                    color: colorScheme.onSecondaryContainer,
-                  ),
-                ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Text(
-                l10n.roleMemberCount(role.userCount),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
+          Text(meta, style: muted),
         ],
       ),
-      trailing: role.isSystem
-          ? Icon(
-              Icons.lock_outlined,
-              color: colorScheme.onSurfaceVariant,
-              size: 16,
+      onTap: role.isSystem && role.name == 'Owner' ? null : onEdit,
+      trailing: role.isSystem || !canDelete
+          ? null
+          : isDeleting
+          ? const SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
             )
-          : canManage
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (onEdit != null)
-                  IconButton(
-                    icon: const Icon(Icons.edit_outlined),
-                    onPressed: onEdit,
-                    tooltip: l10n.roleEditTooltip,
-                  ),
-                const SizedBox(width: HoomiSpacing.xs),
-                isDeleting
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : IconButton(
-                        icon: Icon(
-                          Icons.delete_outline,
-                          color: colorScheme.error,
-                        ),
-                        onPressed: () => _confirmDelete(context, ref),
-                        tooltip: l10n.roleDeleteTooltip,
-                      ),
-              ],
-            )
-          : null,
+          : IconButton(
+              icon: Icon(Icons.delete_outline, color: colorScheme.error),
+              onPressed: () => _confirmDelete(context, ref),
+              tooltip: l10n.roleDeleteTooltip,
+            ),
     );
   }
 
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
+    if (role.userCount > 0) {
+      // The backend refuses (409) while members still hold the role.
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.roleDeleteInUse(role.userCount))),
+      );
+      return;
+    }
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,

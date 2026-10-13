@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/confirm_delete_sheet.dart';
@@ -267,14 +268,16 @@ class _SuppliesCategoriesScreenState
     final saved = await _showCategoryForm(
       context: context,
       title: l10n.addSupplyCategory,
+      isNameTaken: (name) => ref
+          .read(suppliesCategoriesControllerProvider.notifier)
+          .isNameTaken(name),
       onSubmit: (name, description) async {
         await ref
             .read(suppliesCategoriesControllerProvider.notifier)
             .createCategory(
               SupplyCategoryCreate(name: name, description: description),
             );
-        final state = ref.read(suppliesCategoriesControllerProvider);
-        return state.mutationStatus != SuppliesCategoryMutationStatus.failure;
+        return _savedOrThrowConflict();
       },
     );
 
@@ -293,6 +296,9 @@ class _SuppliesCategoriesScreenState
       title: l10n.pantryCategoryEdit,
       initialName: category.name,
       initialDescription: category.description,
+      isNameTaken: (name) => ref
+          .read(suppliesCategoriesControllerProvider.notifier)
+          .isNameTaken(name, exceptId: category.id),
       onSubmit: (name, description) async {
         await ref
             .read(suppliesCategoriesControllerProvider.notifier)
@@ -300,8 +306,7 @@ class _SuppliesCategoriesScreenState
               category.id,
               SupplyCategoryUpdate(name: name, description: description),
             );
-        final state = ref.read(suppliesCategoriesControllerProvider);
-        return state.mutationStatus != SuppliesCategoryMutationStatus.failure;
+        return _savedOrThrowConflict();
       },
     );
 
@@ -310,16 +315,30 @@ class _SuppliesCategoriesScreenState
     }
   }
 
+  /// The last write's outcome; a 409 (name taken on another device) is
+  /// rethrown so the form can say so.
+  bool _savedOrThrowConflict() {
+    final state = ref.read(suppliesCategoriesControllerProvider);
+    if (state.mutationStatus != SuppliesCategoryMutationStatus.failure) {
+      return true;
+    }
+    final error = state.mutationError;
+    if (error is ConflictException) throw error;
+    return false;
+  }
+
   Future<bool?> _showCategoryForm({
     required BuildContext context,
     required String title,
     required Future<bool> Function(String name, String description) onSubmit,
+    required bool Function(String name) isNameTaken,
     String initialName = '',
     String initialDescription = '',
   }) {
     final isWide = MediaQuery.sizeOf(context).width >= _desktopBreakpoint;
     final form = _CategoryForm(
       title: title,
+      isNameTaken: isNameTaken,
       initialName: initialName,
       initialDescription: initialDescription,
       isDialog: isWide,
@@ -1315,6 +1334,7 @@ class _CategoryForm extends StatefulWidget {
   const _CategoryForm({
     required this.title,
     required this.onSubmit,
+    required this.isNameTaken,
     required this.isDialog,
     this.initialName = '',
     this.initialDescription = '',
@@ -1326,6 +1346,10 @@ class _CategoryForm extends StatefulWidget {
   final bool isDialog;
   final Future<bool> Function(String name, String description) onSubmit;
 
+  /// Rejects a name already in the loaded list up front; a duplicate the
+  /// list didn't know about comes back as a 409.
+  final bool Function(String name) isNameTaken;
+
   @override
   State<_CategoryForm> createState() => _CategoryFormState();
 }
@@ -1335,6 +1359,7 @@ class _CategoryFormState extends State<_CategoryForm> {
   late final TextEditingController _nameController;
   late final TextEditingController _descriptionController;
   bool _isSubmitting = false;
+  String? _submitError;
 
   @override
   void initState() {
@@ -1357,16 +1382,20 @@ class _CategoryFormState extends State<_CategoryForm> {
     if (formState == null || !formState.validate()) return;
 
     FocusScope.of(context).unfocus();
-    setState(() => _isSubmitting = true);
+    setState(() {
+      _isSubmitting = true;
+      _submitError = null;
+    });
 
     var saved = false;
+    var nameTaken = false;
     try {
       saved = await widget.onSubmit(
         _nameController.text.trim(),
         _descriptionController.text.trim(),
       );
-    } catch (_) {
-      saved = false;
+    } catch (error) {
+      nameTaken = error is ConflictException;
     }
 
     if (!mounted) return;
@@ -1377,12 +1406,13 @@ class _CategoryFormState extends State<_CategoryForm> {
       return;
     }
 
+    // Shown in the form: a snackbar would sit under the modal sheet.
     final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(content: Text(l10n.pantrySuppliesCategorySaveError)),
-      );
+    setState(
+      () => _submitError = nameTaken
+          ? l10n.pantrySuppliesCategoryNameTaken
+          : l10n.pantrySuppliesCategorySaveError,
+    );
   }
 
   @override
@@ -1442,9 +1472,16 @@ class _CategoryFormState extends State<_CategoryForm> {
                   labelText: l10n.name,
                   prefixIcon: const Icon(Icons.category_outlined),
                 ),
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? l10n.pantrySuppliesCategoryNameRequired
-                    : null,
+                validator: (value) {
+                  final name = value?.trim() ?? '';
+                  if (name.isEmpty) {
+                    return l10n.pantrySuppliesCategoryNameRequired;
+                  }
+                  if (widget.isNameTaken(name)) {
+                    return l10n.pantrySuppliesCategoryNameTaken;
+                  }
+                  return null;
+                },
                 onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
               ),
               const SizedBox(height: HoomiSpacing.md),
@@ -1463,10 +1500,21 @@ class _CategoryFormState extends State<_CategoryForm> {
                   ),
                 ),
               ),
+              if (_submitError != null) ...[
+                const SizedBox(height: HoomiSpacing.md),
+                Text(
+                  _submitError!,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ],
               const SizedBox(height: HoomiSpacing.lg),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final stackButtons = constraints.maxWidth < 380;
+                  final stackButtons =
+                      constraints.maxWidth < 380 ||
+                      HoomiOneUi.isLargeText(context);
                   final cancelButton = FilledButton.tonal(
                     onPressed: _isSubmitting
                         ? null

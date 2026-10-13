@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/dio_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../logging/logs.dart';
 import '../theme/hoomi_colors.dart';
 import 'shimmer_box.dart';
@@ -65,9 +66,6 @@ class HoomiNetworkImage extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final token = ref.watch(activeAuthTokenProvider);
     final resolvedUrl = _resolvedUrl(accessToken: token);
-    printLog(
-      '[HoomiNetworkImage] url=$resolvedUrl token=${token == null ? "null" : "set (${token.length} chars)"}',
-    );
 
     Widget image = CachedNetworkImage(
       imageUrl: resolvedUrl,
@@ -84,13 +82,27 @@ class HoomiNetworkImage extends ConsumerWidget {
         ),
       ),
       errorWidget: (context, url, error) {
-        printError(error, null, '[HoomiNetworkImage] failed to load $url');
+        // Log the caller's URL, never [url]: the resolved one carries the
+        // access token in its query string.
+        printError(
+          error,
+          null,
+          '[HoomiNetworkImage] failed to load ${this.url}',
+        );
         return errorWidget ??
-            Container(
-              width: width,
-              height: height,
-              color: colors.surfaceAlt,
-              child: Icon(Icons.broken_image_outlined, color: colors.inkMuted),
+            Semantics(
+              image: true,
+              label: AppLocalizations.of(context)?.imageViewerLoadFailed,
+              child: Container(
+                width: width,
+                height: height,
+                alignment: Alignment.center,
+                color: colors.surfaceAlt,
+                child: Icon(
+                  Icons.broken_image_outlined,
+                  color: colors.inkMuted,
+                ),
+              ),
             );
       },
     );

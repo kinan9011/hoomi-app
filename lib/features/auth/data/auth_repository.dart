@@ -2,11 +2,12 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/auth_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
-import '../../admin/models/admin_models.dart' as admin;
 import '../models/auth_models.dart';
+import 'social_login.dart';
 
 final Provider<AuthRepository> authRepositoryProvider =
     Provider<AuthRepository>((ref) {
@@ -19,10 +20,6 @@ class AuthRepository {
   AuthRepository(this._dio);
 
   final Dio _dio;
-
-  // ponytail: memoized per-repo OIDC-disabled flag; backend reports oidc.enabled=false
-  // in /status when OIDC is not configured, so the /auth/providers call returns 404.
-  bool _oidcDisabled = false;
 
   Future<bool> checkServerStatus({CancelToken? cancelToken}) async {
     final response = await _guard(
@@ -47,6 +44,7 @@ class AuthRepository {
           email: email,
           password: password,
           stayLoggedIn: stayLoggedIn,
+          deviceLabel: hoomiDeviceLabel(),
         ).toJson(),
         cancelToken: cancelToken,
       ),
@@ -89,7 +87,11 @@ class AuthRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         AuthApiPaths.twoFaVerify,
-        data: TwoFactorVerifyRequest(method: method, code: code).toJson(),
+        data: TwoFactorVerifyRequest(
+          method: method,
+          code: code,
+          deviceLabel: hoomiDeviceLabel(),
+        ).toJson(),
         options: Options(headers: {'Authorization': pendingToken}),
         cancelToken: cancelToken,
       ),
@@ -98,10 +100,57 @@ class AuthRepository {
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
-  Future<TokenResponse> refreshToken({CancelToken? cancelToken}) async {
+  /// Sign-in providers from `GET /status`: every `authProviders` entry, with
+  /// the instance OIDC provider (slug `oidc`) first when it is enabled.
+  Future<List<AuthProviderInfo>> fetchAuthProviders({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        AuthApiPaths.status,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <String, dynamic>{};
+    final oidc = data['oidc'];
+    return [
+      if (oidc is Map && oidc['enabled'] == true)
+        AuthProviderInfo(
+          slug: 'oidc',
+          buttonText: (oidc['buttonText'] as String?)?.trim(),
+        ),
+      for (final p in data['authProviders'] as List? ?? const [])
+        if (p is Map<String, dynamic> && p['slug'] is String)
+          AuthProviderInfo.fromJson(p),
+    ];
+  }
+
+  /// The browser URL that starts a provider sign-in which returns to the app
+  /// at [socialLoginRedirectUri] with a one-time code (A1, PKCE S256).
+  Uri socialLoginUri(String slug, {required String codeChallenge}) {
+    final base = _dio.options.baseUrl.replaceFirst(RegExp(r'/+$'), '');
+    return Uri.parse(
+      '$base${AuthApiPaths.dynamicLogin}${Uri.encodeComponent(slug)}',
+    ).replace(
+      queryParameters: {
+        'redirect_uri': socialLoginRedirectUri,
+        'code_challenge': codeChallenge,
+        'code_challenge_method': 'S256',
+      },
+    );
+  }
+
+  /// POST /users/login/exchange: redeems the callback's one-time code. 401
+  /// means the code is wrong, used or expired (a wrong verifier burns it).
+  Future<TokenResponse> exchangeLoginCode({
+    required String code,
+    required String codeVerifier,
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        AuthApiPaths.refresh,
+        AuthApiPaths.loginExchange,
+        data: {'code': code, 'code_verifier': codeVerifier},
         cancelToken: cancelToken,
       ),
     );
@@ -114,105 +163,36 @@ class AuthRepository {
     );
   }
 
-  Future<List<OidcProvider>> fetchOidcProviders() async {
-    if (_oidcDisabled) return const [];
-
-    try {
-      final status = await _dio.get<Map<String, dynamic>>(AuthApiPaths.status);
-      final oidc = (status.data?['oidc'] as Map?)?.cast<String, dynamic>();
-      if (oidc != null && oidc['enabled'] == false) {
-        _oidcDisabled = true;
-        return const [];
-      }
-    } catch (_) {
-      // Status probe failed (offline / unexpected schema) — fall through to providers call.
-    }
-
-    try {
-      final r = await _guard(
-        () => _dio.get<dynamic>(AuthApiPaths.authProviders),
-      );
-      final data = r.data;
-      final List<dynamic> items = data is List
-          ? data
-          : ((data as Map<String, dynamic>)['items'] as List?) ?? [];
-      return items
-          .cast<Map<String, dynamic>>()
-          .map(OidcProvider.fromJson)
-          .toList();
-    } catch (e) {
-      // Public endpoint; never block login form on provider fetch failure
-      printLog('[AuthRepository] fetchOidcProviders failed: $e');
-      return [];
-    }
-  }
-
-  Future<void> forgotPassword(String email, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.post<void>(
-        AuthApiPaths.forgotPassword,
-        data: {'email': email},
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
+  /// POST /users/self/unblock-request. The backend reads `message` (not
+  /// `reason`) and answers 409 when a request is already pending.
   Future<void> submitUnblockRequest(
-    String reason, {
+    String message, {
     CancelToken? cancelToken,
   }) async {
     await _guard(
       () => _dio.post<void>(
         AuthApiPaths.unblockRequest,
-        data: {'reason': reason},
+        data: {'message': message},
         cancelToken: cancelToken,
       ),
     );
   }
 
+  /// The caller's latest unblock request, or null when they have none — the
+  /// backend answers 200 with a JSON `null` body in that case. Errors
+  /// propagate so the screen can tell "none yet" from "could not load".
   Future<UnblockRequest?> fetchUnblockRequest({
     CancelToken? cancelToken,
   }) async {
-    try {
-      final r = await _guard(
-        () => _dio.get<Map<String, dynamic>>(
-          AuthApiPaths.unblockRequest,
-          cancelToken: cancelToken,
-        ),
-      );
-      return UnblockRequest.fromJson(r.data ?? const {});
-    } catch (e) {
-      printLog('[AuthRepository] fetchUnblockRequest failed: $e');
-      return null;
-    }
-  }
-
-  /// GET /api/v1/tiers — public (no auth), returns available subscription tiers.
-  /// Used by PaywallScreen before the user is authenticated.
-  Future<List<PublicTier>> fetchPublicTiers({CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () =>
-          _dio.get<dynamic>(AuthApiPaths.publicTiers, cancelToken: cancelToken),
-    );
-    final data = response.data;
-    final List<dynamic> items = data is List
-        ? data
-        : ((data as Map<String, dynamic>)['items'] as List?) ?? [];
-    return items.cast<Map<String, dynamic>>().map(PublicTier.fromJson).toList();
-  }
-
-  /// GET /api/v1/landing-page — public (no auth), returns landing page content.
-  /// Used by pre-auth landing screen to display server-configured content.
-  Future<admin.LandingPageContent> fetchLandingPage({
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        AuthApiPaths.landingPage,
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        AuthApiPaths.unblockRequest,
         cancelToken: cancelToken,
       ),
     );
-    return admin.LandingPageContent.fromJson(response.data ?? const {});
+    final data = r.data;
+    if (data is! Map<String, dynamic>) return null;
+    return UnblockRequest.fromJson(data);
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
@@ -220,6 +200,13 @@ class AuthRepository {
       return await request();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
+      final response = error.response;
+      if (response?.statusCode == 429) {
+        // The auth endpoints are rate limited; surface the server's wait.
+        throw AuthRateLimitedException(
+          retryAfter: _retryAfter(response!.headers.value('retry-after')),
+        );
+      }
       final mapped = error.error;
       if (mapped is Exception) {
         throw mapped;
@@ -228,4 +215,18 @@ class AuthRepository {
       throw ApiErrorMapper.map(error);
     }
   }
+
+  static Duration? _retryAfter(String? header) {
+    final seconds = int.tryParse(header?.trim() ?? '');
+    return seconds == null || seconds < 0 ? null : Duration(seconds: seconds);
+  }
+}
+
+/// HTTP 429 from an auth endpoint (`mwAuthRateLimit`). [retryAfter] comes from
+/// the `Retry-After` header when the server sent one.
+class AuthRateLimitedException extends AppException {
+  const AuthRateLimitedException({this.retryAfter})
+    : super(message: '', code: 'rate_limited');
+
+  final Duration? retryAfter;
 }

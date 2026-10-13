@@ -30,25 +30,23 @@ GoRouter _routerWithPushCapture(
     routes: [
       GoRoute(
         path: '/expenses/transactions',
-        builder: (_, __) => ExpensesTransactionsAllScreen(
-          initialAccountId: initialAccountId,
-        ),
+        builder: (_, _) =>
+            ExpensesTransactionsAllScreen(initialAccountId: initialAccountId),
         routes: [
           GoRoute(
             path: ':txId',
-            builder: (_, state) => Scaffold(
-              body: Text('detail:${state.pathParameters['txId']}'),
-            ),
+            builder: (_, state) =>
+                Scaffold(body: Text('detail:${state.pathParameters['txId']}')),
           ),
           GoRoute(
             path: 'create',
-            builder: (_, __) => const Scaffold(body: Text('create')),
+            builder: (_, _) => const Scaffold(body: Text('create')),
           ),
         ],
       ),
     ],
     redirect: (context, state) {
-      capture(state.uri.path);
+      capture(state.uri.toString());
       return null;
     },
   );
@@ -60,18 +58,22 @@ void main() {
     repo = _MockRepo();
     registerFallbackValue(TransactionQuery.empty());
     registerFallbackValue(<String, dynamic>{});
-    when(() => repo.fetchTransactions(any(),
-        cancelToken: any(named: 'cancelToken'))).thenAnswer(
-      (_) async => const TransactionListOut(),
-    );
-    when(() => repo.fetchAccounts(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const <AccountOut>[]);
-    when(() => repo.fetchCategories(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const <CategoryOut>[]);
-    when(() => repo.fetchTags(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const <TagOut>[]);
-    when(() => repo.fetchTagGroups(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const <TagGroupOut>[]);
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const TransactionListOut());
+    when(
+      () => repo.fetchAccounts(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const <AccountOut>[]);
+    when(
+      () => repo.fetchCategories(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const <CategoryOut>[]);
+    when(
+      () => repo.fetchTags(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const <TagOut>[]);
+    when(
+      () => repo.fetchTagGroups(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const <TagGroupOut>[]);
   });
 
   Widget scopedRouter({
@@ -104,55 +106,67 @@ void main() {
   }
 
   testWidgets('renders summary cards, totals, and FAB', (tester) async {
-    when(() => repo.fetchTransactions(any(),
-        cancelToken: any(named: 'cancelToken'))).thenAnswer(
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
       (_) async => TransactionListOut(
         transactions: [
           TransactionOut(
             id: 'tx1',
             type: TransactionType.expense,
             accountId: 'a1',
-            amount: '50',
+            amount: '5000', // Int64String cents
             merchant: 'Acme',
           ),
         ],
         totalCount: 1,
         totalIncome: '0',
-        totalExpense: '50',
-        totalNet: '-50',
+        totalExpense: '5000',
+        totalNet: '-5000',
       ),
     );
-    when(() => repo.fetchAccounts(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => [
-              AccountOut(
-                id: 'a1',
-                name: 'Main',
-                currency: 'usd',
-                accountType: 'cash',
-                status: AccountStatus.active,
-                balance: '0',
-              ),
-            ]);
+    when(
+      () => repo.fetchAccounts(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => [
+        AccountOut(
+          id: 'a1',
+          name: 'Main',
+          currency: 'usd',
+          accountType: 'cash',
+          status: AccountStatus.active,
+          balance: '0',
+        ),
+      ],
+    );
     _useViewport(tester, logicalSize: const Size(400, 800));
     await tester.pumpWidget(scopedRouter(onPush: (_) {}));
     await tester.pumpAndSettle();
     expect(find.text('All Transactions'), findsOneWidget);
-    expect(find.text('-50'), findsAtLeastNWidgets(1));
+    // Row amount uses the wallet currency; mixed-wallet totals are plain.
+    expect(find.text('-\$50.00'), findsOneWidget);
+    expect(find.text('-50.00'), findsOneWidget);
+    expect(find.text('1 transaction'), findsOneWidget);
   });
 
   testWidgets('account filter pins when initialAccountId set', (tester) async {
     _useViewport(tester, logicalSize: const Size(400, 800));
     await tester.pumpWidget(scopedHome(initialAccountId: 'a1'));
     await tester.pumpAndSettle();
-    verify(() => repo.fetchTransactions(
-          any(that: predicate<TransactionQuery>((q) => q.accountId == 'a1')),
-          cancelToken: any(named: 'cancelToken'),
-        )).called(greaterThan(0));
+    verify(
+      () => repo.fetchTransactions(
+        any(that: predicate<TransactionQuery>((q) => q.accountId == 'a1')),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(greaterThan(0));
   });
 
   testWidgets('tapping row opens detail route', (tester) async {
-    when(() => repo.fetchTransactions(any(),
-        cancelToken: any(named: 'cancelToken'))).thenAnswer(
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
       (_) async => TransactionListOut(
         transactions: [
           TransactionOut(
@@ -178,11 +192,14 @@ void main() {
     expect(pushedPaths, contains('/expenses/transactions/tx1'));
   });
 
-  testWidgets('day-grouping header is localized, not hardcoded English',
-      (tester) async {
+  testWidgets('day-grouping header is localized, not hardcoded English', (
+    tester,
+  ) async {
     final nowMs = DateTime.now().millisecondsSinceEpoch.toString();
-    when(() => repo.fetchTransactions(any(),
-        cancelToken: any(named: 'cancelToken'))).thenAnswer(
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
       (_) async => TransactionListOut(
         transactions: [
           TransactionOut(
@@ -216,5 +233,108 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('اليوم'), findsOneWidget);
     expect(find.text('Today'), findsNothing);
+  });
+
+  List<TransactionOut> manyTx(int n, {int offset = 0}) => [
+    for (var i = 0; i < n; i++)
+      TransactionOut(
+        id: 'tx${i + offset}',
+        type: TransactionType.expense,
+        accountId: 'a1',
+        amount: '100',
+        merchant: 'Shop ${i + offset}',
+      ),
+  ];
+
+  testWidgets('pagination follows the page the list is on', (tester) async {
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((inv) async {
+      final q = inv.positionalArguments.first as TransactionQuery;
+      return TransactionListOut(
+        transactions: manyTx(25, offset: (q.page - 1) * 25),
+        totalCount: 60,
+        page: q.page,
+      );
+    });
+    _useViewport(tester, logicalSize: const Size(400, 800));
+    await tester.pumpWidget(scopedHome());
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 1-25 of 60'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Next page'));
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 26-50 of 60'), findsOneWidget);
+    final prev = tester.widget<IconButton>(
+      find.widgetWithIcon(IconButton, Icons.chevron_left_rounded),
+    );
+    expect(prev.onPressed, isNotNull);
+  });
+
+  testWidgets('deleting a row from the table asks for confirmation first', (
+    tester,
+  ) async {
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => TransactionListOut(transactions: manyTx(1), totalCount: 1),
+    );
+    when(
+      () =>
+          repo.deleteTransaction(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {});
+    _useViewport(tester, logicalSize: const Size(1200, 900));
+    await tester.pumpWidget(scopedHome());
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byTooltip('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete'));
+    await tester.pumpAndSettle();
+    verifyNever(
+      () =>
+          repo.deleteTransaction(any(), cancelToken: any(named: 'cancelToken')),
+    );
+    expect(find.text('Delete Transaction'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+    verify(
+      () =>
+          repo.deleteTransaction('tx0', cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+  });
+
+  testWidgets('empty result with active filters offers to reset them', (
+    tester,
+  ) async {
+    _useViewport(tester, logicalSize: const Size(400, 800));
+    await tester.pumpWidget(scopedHome());
+    await tester.pumpAndSettle();
+    expect(find.text('No transactions yet'), findsOneWidget);
+
+    await tester.enterText(find.byType(SearchBar), 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.text('No transactions match'), findsOneWidget);
+    final reset = find.widgetWithText(OutlinedButton, 'Reset filters');
+    await tester.ensureVisible(reset);
+    await tester.pumpAndSettle();
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    expect(find.text('No transactions yet'), findsOneWidget);
+    // Search field is cleared together with the filters.
+    expect(find.text('zzz'), findsNothing);
+  });
+
+  testWidgets('FAB opens create without an empty accountId', (tester) async {
+    final pushed = <String>[];
+    _useViewport(tester, logicalSize: const Size(400, 800));
+    await tester.pumpWidget(scopedRouter(onPush: pushed.add));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    expect(pushed.last, '/expenses/transactions/create');
   });
 }

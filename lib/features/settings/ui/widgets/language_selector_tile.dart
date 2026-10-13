@@ -1,40 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/locale_notifier.dart';
+import 'settings_choice_chips.dart';
 
-/// A settings tile that allows the user to select the app locale.
-/// Uses a [SegmentedButton] for English and Arabic options.
-/// Selection immediately updates [LocaleNotifier] without restart (D-08).
-/// Only 'en' and 'ar' are passed to setLocale() — asserted by LocaleNotifier.
+/// Settings row for the app language.
+///
+/// "System" clears the override so the app follows the device language;
+/// the others pin English, German or Arabic. Applies without a restart (D-08).
 class LanguageSelectorTile extends ConsumerWidget {
   const LanguageSelectorTile({super.key});
+
+  static const _system = 'system';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final currentLocale = ref.watch(localeNotifierProvider);
-    // null locale means device default — treat as 'en' for display purposes
-    final currentCode = currentLocale?.languageCode ?? 'en';
+    final current = ref.watch(localeNotifierProvider)?.languageCode ?? _system;
+    final notifier = ref.read(localeNotifierProvider.notifier);
 
     return ListTile(
+      leading: const Icon(Icons.translate),
       title: Text(l10n.languageLabel),
       subtitle: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: SegmentedButton<String>(
-          segments: [
-            ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
-            ButtonSegment(value: 'de', label: Text(l10n.languageGerman)),
-            ButtonSegment(value: 'ar', label: Text(l10n.languageArabic)),
+        padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+        child: SettingsChoiceChips<String>(
+          options: [
+            (_system, l10n.themeSystem),
+            ('en', l10n.languageEnglish),
+            ('de', l10n.languageGerman),
+            ('ar', l10n.languageArabic),
           ],
-          selected: {currentCode},
-          multiSelectionEnabled: false,
-          onSelectionChanged: (selection) {
-            ref
-                .read(localeNotifierProvider.notifier)
-                .setLocale(selection.first);
-          },
+          selected: current,
+          onSelected: (code) => code == _system
+              ? notifier.clearLocale()
+              : notifier.setLocale(code),
         ),
       ),
     );

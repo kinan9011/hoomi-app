@@ -1,8 +1,17 @@
-// Wardrobe item create/edit form (Phase 3, task 3) — built from the frozen
-// request contract (items.md): required identity/type fields, categorized
-// attributes, optional purchase/warranty, date-only input, localized
-// minor-unit money, and field-level backend errors. `wardrobe_type` is
-// immutable after create (items.md) — the type field is locked in edit mode.
+// Wardrobe item create/edit form — built from the item write contract
+// (items.md, verified against itemsvc/service.go + handlers/wardrobe_items.go):
+//  - `wardrobe_type` is immutable after create (locked in edit mode).
+//  - category/pattern/size_system/fit/usage_frequency are closed enums; the
+//    "other" choice needs a companion text (category_other, pattern_other,
+//    fit_other, usage_other — max 100 chars).
+//  - PUT replaces every `attributes` sub-field when the object is sent, and
+//    a sent `purchase` fully replaces the stored one (WR14/WR15): an empty
+//    amount or date clears it. The form therefore round-trips the fields it
+//    doesn't edit (payment method, return status, discount/tax/shipping/
+//    refund) from the loaded item, so saving never wipes them.
+//  - "Remove purchase" sends `clear_purchase: true` (WR15).
+
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,14 +20,28 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
 import '../../controllers/wardrobe_items_controller.dart';
 import '../../models/wardrobe_core_models.dart';
+import 'wardrobe_item_detail_screen.dart' show refreshWardrobeListSources;
 import 'wardrobe_item_format.dart';
+
+/// The one per-type `long_tail` key the backend accepts (itemsvc
+/// `longTailFields`); other types have no extra field.
+const Map<String, String> kWardrobeLongTailKeyByType = <String, String>{
+  'perfume': 'fragrance_concentration',
+  'watch': 'watch_movement',
+  'bag': 'bag_capacity_liters',
+};
+
+final RegExp _currencyPattern = RegExp(r'^[A-Z]{3}$');
 
 class WardrobeItemFormScreen extends ConsumerStatefulWidget {
   const WardrobeItemFormScreen({super.key, this.itemId, this.prefill});
@@ -43,78 +66,85 @@ class _WardrobeItemFormScreenState
     extends ConsumerState<WardrobeItemFormScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  late final TextEditingController _nameCtrl;
-  late final TextEditingController _descCtrl;
-  late final TextEditingController _categoryCtrl;
-  late final TextEditingController _primaryColorCtrl;
-  late final TextEditingController _secondaryColorsCtrl;
-  late final TextEditingController _patternCtrl;
-  late final TextEditingController _materialsCtrl;
-  late final TextEditingController _sizeLabelCtrl;
-  late final TextEditingController _sizeSystemCtrl;
-  late final TextEditingController _fitCtrl;
-  late final TextEditingController _usageFrequencyCtrl;
-  late final TextEditingController _seasonsCtrl;
-  late final TextEditingController _occasionsCtrl;
-  late final TextEditingController _styleTagsCtrl;
+  final _nameCtrl = TextEditingController();
+  final _descCtrl = TextEditingController();
+  final _categoryOtherCtrl = TextEditingController();
+  final _primaryColorCtrl = TextEditingController();
+  final _secondaryColorsCtrl = TextEditingController();
+  final _patternOtherCtrl = TextEditingController();
+  final _materialsCtrl = TextEditingController();
+  final _sizeLabelCtrl = TextEditingController();
+  final _fitOtherCtrl = TextEditingController();
+  final _usageOtherCtrl = TextEditingController();
+  final _seasonsCtrl = TextEditingController();
+  final _occasionsCtrl = TextEditingController();
+  final _styleTagsCtrl = TextEditingController();
+  final _longTailCtrl = TextEditingController();
 
-  late final TextEditingController _priceCtrl;
-  late final TextEditingController _currencyCtrl;
-  late final TextEditingController _storeCtrl;
-  late final TextEditingController _orderNumberCtrl;
+  final _priceCtrl = TextEditingController();
+  final _currencyCtrl = TextEditingController();
+  final _storeCtrl = TextEditingController();
+  final _orderNumberCtrl = TextEditingController();
 
   String _wardrobeType = kWardrobeTypes.first;
+  String? _category;
+  String? _pattern;
+  String? _sizeSystem;
+  String? _fit;
+  String? _usageFrequency;
   DateTime? _purchaseDate;
   DateTime? _returnDeadline;
   DateTime? _warrantyExpires;
+
+  /// The item as loaded (edit mode) — the source of every purchase field
+  /// this form doesn't show, so a save round-trips them unchanged.
+  WardrobeItem? _original;
   bool _hydrated = false;
   bool _prefillApplied = false;
   bool _submitting = false;
   Map<String, List<String>> _fieldErrors = const {};
 
+  /// "Remove purchase" was tapped: save sends `clear_purchase: true`.
+  bool _removePurchase = false;
+
+  /// The request as first shown — a pop with a different request asks
+  /// before discarding the edits.
+  String? _baseline;
+
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController();
-    _descCtrl = TextEditingController();
-    _categoryCtrl = TextEditingController();
-    _primaryColorCtrl = TextEditingController();
-    _secondaryColorsCtrl = TextEditingController();
-    _patternCtrl = TextEditingController();
-    _materialsCtrl = TextEditingController();
-    _sizeLabelCtrl = TextEditingController();
-    _sizeSystemCtrl = TextEditingController();
-    _fitCtrl = TextEditingController();
-    _usageFrequencyCtrl = TextEditingController();
-    _seasonsCtrl = TextEditingController();
-    _occasionsCtrl = TextEditingController();
-    _styleTagsCtrl = TextEditingController();
-    _priceCtrl = TextEditingController();
-    _currencyCtrl = TextEditingController();
-    _storeCtrl = TextEditingController();
-    _orderNumberCtrl = TextEditingController();
+    final prefill = widget.prefill;
+    if (!widget.isEditMode && prefill != null) {
+      _prefillApplied = true;
+      _applyPrefill(prefill);
+    }
   }
 
   @override
   void dispose() {
-    _nameCtrl.dispose();
-    _descCtrl.dispose();
-    _categoryCtrl.dispose();
-    _primaryColorCtrl.dispose();
-    _secondaryColorsCtrl.dispose();
-    _patternCtrl.dispose();
-    _materialsCtrl.dispose();
-    _sizeLabelCtrl.dispose();
-    _sizeSystemCtrl.dispose();
-    _fitCtrl.dispose();
-    _usageFrequencyCtrl.dispose();
-    _seasonsCtrl.dispose();
-    _occasionsCtrl.dispose();
-    _styleTagsCtrl.dispose();
-    _priceCtrl.dispose();
-    _currencyCtrl.dispose();
-    _storeCtrl.dispose();
-    _orderNumberCtrl.dispose();
+    for (final controller in [
+      _nameCtrl,
+      _descCtrl,
+      _categoryOtherCtrl,
+      _primaryColorCtrl,
+      _secondaryColorsCtrl,
+      _patternOtherCtrl,
+      _materialsCtrl,
+      _sizeLabelCtrl,
+      _fitOtherCtrl,
+      _usageOtherCtrl,
+      _seasonsCtrl,
+      _occasionsCtrl,
+      _styleTagsCtrl,
+      _longTailCtrl,
+      _priceCtrl,
+      _currencyCtrl,
+      _storeCtrl,
+      _orderNumberCtrl,
+    ]) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
@@ -124,27 +154,49 @@ class _WardrobeItemFormScreenState
       .where((s) => s.isNotEmpty)
       .toList(growable: false);
 
-  void _hydrateFrom(WardrobeItem item) {
-    _wardrobeType = item.attributes.wardrobeType;
+  String? _blankToNull(String raw) {
+    final trimmed = raw.trim();
+    return trimmed.isEmpty ? null : trimmed;
+  }
+
+  String? _nonEmpty(String? value) =>
+      (value == null || value.trim().isEmpty) ? null : value.trim();
+
+  void _hydrateFrom(WardrobeItem item, String locale) {
+    _original = item;
+    final attrs = item.attributes;
+    _wardrobeType = attrs.wardrobeType;
     _nameCtrl.text = item.name;
     _descCtrl.text = item.description ?? '';
-    _categoryCtrl.text = item.attributes.category ?? '';
-    _primaryColorCtrl.text = item.attributes.primaryColor ?? '';
-    _secondaryColorsCtrl.text = item.attributes.secondaryColors.join(', ');
-    _patternCtrl.text = item.attributes.pattern ?? '';
-    _materialsCtrl.text = item.attributes.materials.join(', ');
-    _sizeLabelCtrl.text = item.attributes.sizeLabel ?? '';
-    _sizeSystemCtrl.text = item.attributes.sizeSystem ?? '';
-    _fitCtrl.text = item.attributes.fit ?? '';
-    _usageFrequencyCtrl.text = item.attributes.usageFrequency ?? '';
-    _seasonsCtrl.text = item.attributes.seasons.join(', ');
-    _occasionsCtrl.text = item.attributes.occasions.join(', ');
-    _styleTagsCtrl.text = item.attributes.styleTags.join(', ');
+    _category = _nonEmpty(attrs.category);
+    _categoryOtherCtrl.text = attrs.categoryOther ?? '';
+    _primaryColorCtrl.text = attrs.primaryColor ?? '';
+    _secondaryColorsCtrl.text = attrs.secondaryColors.join(', ');
+    _pattern = _nonEmpty(attrs.pattern);
+    _patternOtherCtrl.text = attrs.patternOther ?? '';
+    _materialsCtrl.text = attrs.materials.join(', ');
+    _sizeLabelCtrl.text = attrs.sizeLabel ?? '';
+    _sizeSystem = _nonEmpty(attrs.sizeSystem);
+    _fit = _nonEmpty(attrs.fit);
+    _fitOtherCtrl.text = attrs.fitOther ?? '';
+    _usageFrequency = _nonEmpty(attrs.usageFrequency);
+    _usageOtherCtrl.text = attrs.usageFrequencyOther ?? '';
+    _seasonsCtrl.text = attrs.seasons.join(', ');
+    _occasionsCtrl.text = attrs.occasions.join(', ');
+    _styleTagsCtrl.text = attrs.styleTags.join(', ');
+    final longTailKey = kWardrobeLongTailKeyByType[_wardrobeType];
+    if (longTailKey != null) {
+      final value = item.longTail[longTailKey];
+      _longTailCtrl.text = value == null ? '' : '$value';
+    }
 
     final purchase = item.purchase;
     if (purchase != null) {
       if (purchase.priceMinor != null) {
-        _priceCtrl.text = (purchase.priceMinor! / 100).toStringAsFixed(2);
+        _priceCtrl.text = formatWardrobeMoneyInput(
+          purchase.priceMinor!,
+          locale,
+        );
       }
       _currencyCtrl.text = purchase.currency;
       _storeCtrl.text = purchase.store ?? '';
@@ -156,288 +208,590 @@ class _WardrobeItemFormScreenState
   }
 
   void _applyPrefill(Map<String, String> prefill) {
+    String? value(String key) => _nonEmpty(prefill[key]);
     void set(TextEditingController controller, String key) {
-      final value = prefill[key];
-      if (value != null && value.trim().isNotEmpty) controller.text = value;
+      final v = value(key);
+      if (v != null) controller.text = v;
     }
 
     set(_nameCtrl, 'name');
     set(_descCtrl, 'description');
-    set(_categoryCtrl, 'category');
     set(_primaryColorCtrl, 'color');
-    set(_patternCtrl, 'pattern');
     set(_materialsCtrl, 'material');
     set(_sizeLabelCtrl, 'size');
-    set(_sizeSystemCtrl, 'size_system');
-    set(_fitCtrl, 'fit');
     set(_storeCtrl, 'store');
-    set(_currencyCtrl, 'currency');
+    final currency = value('currency');
+    if (currency != null) _currencyCtrl.text = currency.toUpperCase();
+
+    // Enum prefills are only taken when they are a value the backend
+    // accepts — an arbitrary scraped string would just 422 on save.
+    String? enumValue(String key, List<String> allowed) {
+      final v = value(key)?.toLowerCase();
+      return (v != null && allowed.contains(v)) ? v : null;
+    }
+
+    _category = enumValue('category', kWardrobeCategories) ?? _category;
+    _pattern = enumValue('pattern', kWardrobePatterns) ?? _pattern;
+    _sizeSystem = enumValue('size_system', kWardrobeSizeSystems) ?? _sizeSystem;
+    _fit = enumValue('fit', kWardrobeFits) ?? _fit;
 
     final priceMinor = int.tryParse(prefill['price'] ?? '');
     if (priceMinor != null) {
-      _priceCtrl.text = (priceMinor / 100).toStringAsFixed(2);
+      _priceCtrl.text = formatWardrobeMoneyInput(priceMinor, 'en');
     }
     final purchaseDate = DateTime.tryParse(prefill['purchase_date'] ?? '');
     if (purchaseDate != null) _purchaseDate = purchaseDate;
+  }
+
+  /// Backend field errors are keyed `name`, `wardrobe_type`,
+  /// `attributes.<field>`, `purchase.<field>` or `long_tail.<key>`.
+  String? _errorFor(List<String> keys) {
+    final messages = <String>[for (final key in keys) ...?_fieldErrors[key]];
+    return messages.isEmpty ? null : messages.join(' ');
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    if (widget.isEditMode && !_hydrated) {
-      final detail = ref.watch(
-        wardrobeItemDetailControllerProvider(widget.itemId!),
-      );
-      if (detail.item != null) {
+    if (widget.isEditMode) {
+      final provider = wardrobeItemDetailControllerProvider(widget.itemId!);
+      // Watched for the form's lifetime: the controller is auto-disposed,
+      // and save goes through it.
+      final detail = ref.watch(provider);
+      if (_hydrated) {
+        // Already filled in; later detail changes don't reset the form.
+      } else if (detail.item != null) {
         _hydrated = true;
-        _hydrateFrom(detail.item!);
+        _hydrateFrom(detail.item!, Localizations.localeOf(context).toString());
         final prefill = widget.prefill;
         if (prefill != null && !_prefillApplied) {
           _prefillApplied = true;
           _applyPrefill(prefill);
         }
-      } else if (detail.status == WardrobeItemDetailStatus.loading) {
+      } else {
+        // Never show an empty edit form: saving it would overwrite the item
+        // with blanks (PUT is a full replace).
+        final Widget body = switch (detail.status) {
+          WardrobeItemDetailStatus.notFound => EmptyStateView(
+            icon: Icons.search_off_outlined,
+            title: l10n.wardrobeDetailNotFoundTitle,
+            subtitle: l10n.wardrobeDetailNotFoundBody,
+          ),
+          WardrobeItemDetailStatus.forbidden => EmptyStateView(
+            icon: Icons.lock_outline,
+            title: l10n.wardrobeDetailForbiddenTitle,
+            subtitle: l10n.wardrobeDetailForbiddenBody,
+          ),
+          WardrobeItemDetailStatus.failure => ErrorView(
+            message: l10n.wardrobeDetailErrorTitle,
+            retryLabel: l10n.retry,
+            onRetry: () => ref.read(provider.notifier).retry(),
+          ),
+          _ => const LoadingView(),
+        };
         return Scaffold(
           appBar: AppBar(title: Text(l10n.wardrobeEditItemTitle)),
-          body: const LoadingView(),
+          body: body,
         );
       }
     }
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.isEditMode
-              ? l10n.wardrobeEditItemTitle
-              : l10n.wardrobeCreateTitle,
-        ),
-      ),
-      body: Form(
-        key: _formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-            HoomiSpacing.xl2,
+    final longTailKey = kWardrobeLongTailKeyByType[_wardrobeType];
+    _baseline ??= _snapshot();
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        if (_snapshot() != _baseline && !await _confirmDiscard()) return;
+        if (context.mounted) Navigator.of(context).pop();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            widget.isEditMode
+                ? l10n.wardrobeEditItemTitle
+                : l10n.wardrobeCreateTitle,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              HoomiOneUiFormSection(
-                focus: true,
-                title: l10n.wardrobeFormNameLabel,
-                description: l10n.wardrobeFormIdentitySectionBody,
+        ),
+        body: Form(
+          key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+              HoomiSpacing.xl2,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    TextFormField(
-                      controller: _nameCtrl,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeFormNameLabel,
-                        errorText: _fieldErrors['name']?.join(' '),
-                      ),
-                      validator: (value) =>
-                          (value == null || value.trim().isEmpty)
-                          ? l10n.wardrobeFormNameRequired
-                          : null,
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    DropdownButtonFormField<String>(
-                      initialValue: _wardrobeType,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeFormTypeLabel,
-                        errorText: _fieldErrors['wardrobe_type']?.join(' '),
-                      ),
-                      items: [
-                        for (final type in kWardrobeTypes)
-                          DropdownMenuItem(
-                            value: type,
-                            child: Text(wardrobeTypeLabel(l10n, type)),
+                    HoomiOneUiFormSection(
+                      focus: true,
+                      title: l10n.wardrobeFormNameLabel,
+                      description: l10n.wardrobeFormIdentitySectionBody,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          TextFormField(
+                            key: const ValueKey('wardrobeFormName'),
+                            controller: _nameCtrl,
+                            maxLength: 255,
+                            textCapitalization: TextCapitalization.sentences,
+                            decoration: InputDecoration(
+                              labelText: l10n.wardrobeFormNameLabel,
+                              counterText: '',
+                              errorText: _errorFor(['name']),
+                            ),
+                            validator: (value) =>
+                                (value == null || value.trim().isEmpty)
+                                ? l10n.wardrobeFormNameRequired
+                                : null,
                           ),
-                      ],
-                      onChanged: widget.isEditMode
-                          ? null
-                          : (value) => setState(
-                              () => _wardrobeType = value ?? _wardrobeType,
+                          _spacer,
+                          DropdownButtonFormField<String>(
+                            key: const ValueKey('wardrobeFormType'),
+                            initialValue: _wardrobeType,
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              labelText: l10n.wardrobeFormTypeLabel,
+                              errorText: _errorFor(['wardrobe_type']),
                             ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    TextFormField(
-                      controller: _descCtrl,
-                      minLines: 2,
-                      maxLines: 4,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeFormDescriptionLabel,
-                        alignLabelWithHint: true,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              HoomiOneUiFormSection(
-                title: l10n.wardrobeFormAttributesSectionTitle,
-                description: l10n.wardrobeFormAttributesSectionBody,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _textField(
-                      _categoryCtrl,
-                      l10n.wardrobeFormCategoryLabel,
-                      key: 'category',
-                    ),
-                    _spacer,
-                    _textField(
-                      _primaryColorCtrl,
-                      l10n.wardrobeFormPrimaryColorLabel,
-                      key: 'primary_color',
-                    ),
-                    _spacer,
-                    _textField(
-                      _secondaryColorsCtrl,
-                      l10n.wardrobeFormSecondaryColorsLabel,
-                    ),
-                    _spacer,
-                    _textField(
-                      _patternCtrl,
-                      l10n.wardrobeFormPatternLabel,
-                      key: 'pattern',
-                    ),
-                    _spacer,
-                    _textField(_materialsCtrl, l10n.wardrobeFormMaterialsLabel),
-                    _spacer,
-                    _textField(_sizeLabelCtrl, l10n.wardrobeFormSizeLabelLabel),
-                    _spacer,
-                    _textField(
-                      _sizeSystemCtrl,
-                      l10n.wardrobeFormSizeSystemLabel,
-                      key: 'size_system',
-                    ),
-                    _spacer,
-                    _textField(_fitCtrl, l10n.wardrobeFormFitLabel, key: 'fit'),
-                    _spacer,
-                    _textField(
-                      _usageFrequencyCtrl,
-                      l10n.wardrobeFormUsageFrequencyLabel,
-                      key: 'usage_frequency',
-                    ),
-                    _spacer,
-                    _textField(_seasonsCtrl, l10n.wardrobeFormSeasonsLabel),
-                    _spacer,
-                    _textField(_occasionsCtrl, l10n.wardrobeFormOccasionsLabel),
-                    _spacer,
-                    _textField(_styleTagsCtrl, l10n.wardrobeFormStyleTagsLabel),
-                  ],
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              HoomiOneUiFormSection(
-                title: l10n.wardrobeFormPurchaseSectionTitle,
-                description: l10n.wardrobeFormPurchaseSectionBody,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _datePickerField(
-                      label: l10n.wardrobeFormPurchaseDateLabel,
-                      value: _purchaseDate,
-                      onPick: (d) => setState(() => _purchaseDate = d),
-                      onClear: () => setState(() => _purchaseDate = null),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: TextFormField(
-                            controller: _priceCtrl,
-                            keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true,
-                            ),
-                            inputFormatters: [
-                              FilteringTextInputFormatter.allow(
-                                RegExp(r'[0-9.,]'),
-                              ),
+                            items: [
+                              for (final type in {
+                                ...kWardrobeTypes,
+                                _wardrobeType,
+                              })
+                                DropdownMenuItem(
+                                  value: type,
+                                  child: Text(
+                                    wardrobeTypeLabel(l10n, type),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
                             ],
+                            onChanged: widget.isEditMode
+                                ? null
+                                : (value) => setState(
+                                    () =>
+                                        _wardrobeType = value ?? _wardrobeType,
+                                  ),
+                          ),
+                          _spacer,
+                          TextFormField(
+                            controller: _descCtrl,
+                            minLines: 2,
+                            maxLines: 4,
+                            textCapitalization: TextCapitalization.sentences,
                             decoration: InputDecoration(
-                              labelText: l10n.wardrobeFormPriceLabel,
-                              errorText: _fieldErrors['price_minor']?.join(' '),
+                              labelText: l10n.wardrobeFormDescriptionLabel,
+                              alignLabelWithHint: true,
                             ),
                           ),
-                        ),
-                        const SizedBox(width: HoomiSpacing.md),
-                        Expanded(
-                          child: TextFormField(
-                            controller: _currencyCtrl,
-                            textCapitalization: TextCapitalization.characters,
-                            decoration: InputDecoration(
-                              labelText: l10n.wardrobeFormCurrencyLabel,
-                              errorText: _fieldErrors['currency']?.join(' '),
+                          if (longTailKey != null) ...[
+                            _spacer,
+                            TextFormField(
+                              key: const ValueKey('wardrobeFormLongTail'),
+                              controller: _longTailCtrl,
+                              maxLength: 500,
+                              keyboardType: longTailKey == 'bag_capacity_liters'
+                                  ? const TextInputType.numberWithOptions(
+                                      decimal: true,
+                                    )
+                                  : TextInputType.text,
+                              decoration: InputDecoration(
+                                labelText: wardrobeLongTailLabel(
+                                  l10n,
+                                  longTailKey,
+                                ),
+                                counterText: '',
+                                errorText: _errorFor([
+                                  'long_tail.$longTailKey',
+                                ]),
+                              ),
                             ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    HoomiOneUiFormSection(
+                      title: l10n.wardrobeFormAttributesSectionTitle,
+                      description: l10n.wardrobeFormAttributesSectionBody,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ..._enumField(
+                            fieldKey: 'category',
+                            label: l10n.wardrobeFormCategoryLabel,
+                            value: _category,
+                            options: kWardrobeCategories,
+                            labelOf: (v) => wardrobeCategoryLabel(l10n, v),
+                            onChanged: (v) => setState(() => _category = v),
+                            otherController: _categoryOtherCtrl,
+                            otherErrorKey: 'attributes.category_other',
                           ),
-                        ),
-                      ],
+                          _spacer,
+                          _textField(
+                            _primaryColorCtrl,
+                            l10n.wardrobeFormPrimaryColorLabel,
+                            errorKeys: const ['attributes.primary_color'],
+                          ),
+                          _spacer,
+                          _textField(
+                            _secondaryColorsCtrl,
+                            l10n.wardrobeFormSecondaryColorsLabel,
+                            errorKeys: const ['attributes.secondary_colors'],
+                            helper: l10n.wardrobeFormListHint,
+                          ),
+                          _spacer,
+                          ..._enumField(
+                            fieldKey: 'pattern',
+                            label: l10n.wardrobeFormPatternLabel,
+                            value: _pattern,
+                            options: kWardrobePatterns,
+                            labelOf: (v) => wardrobePatternLabel(l10n, v),
+                            onChanged: (v) => setState(() => _pattern = v),
+                            otherController: _patternOtherCtrl,
+                            otherErrorKey: 'attributes.pattern_other',
+                          ),
+                          _spacer,
+                          _textField(
+                            _materialsCtrl,
+                            l10n.wardrobeFormMaterialsLabel,
+                            errorKeys: const ['attributes.materials'],
+                            helper: l10n.wardrobeFormListHint,
+                          ),
+                          _spacer,
+                          _textField(
+                            _sizeLabelCtrl,
+                            l10n.wardrobeFormSizeLabelLabel,
+                            errorKeys: const ['attributes.size_label'],
+                          ),
+                          _spacer,
+                          ..._enumField(
+                            fieldKey: 'size_system',
+                            label: l10n.wardrobeFormSizeSystemLabel,
+                            value: _sizeSystem,
+                            options: kWardrobeSizeSystems,
+                            labelOf: (v) => wardrobeSizeSystemLabel(l10n, v),
+                            onChanged: (v) => setState(() => _sizeSystem = v),
+                          ),
+                          _spacer,
+                          ..._enumField(
+                            fieldKey: 'fit',
+                            label: l10n.wardrobeFormFitLabel,
+                            value: _fit,
+                            options: kWardrobeFits,
+                            labelOf: (v) => wardrobeFitLabel(l10n, v),
+                            onChanged: (v) => setState(() => _fit = v),
+                            otherController: _fitOtherCtrl,
+                            otherErrorKey: 'attributes.fit_other',
+                          ),
+                          _spacer,
+                          ..._enumField(
+                            fieldKey: 'usage_frequency',
+                            label: l10n.wardrobeFormUsageFrequencyLabel,
+                            value: _usageFrequency,
+                            options: kWardrobeUsageFrequencies,
+                            labelOf: (v) =>
+                                wardrobeUsageFrequencyLabel(l10n, v),
+                            onChanged: (v) =>
+                                setState(() => _usageFrequency = v),
+                            otherController: _usageOtherCtrl,
+                            otherErrorKey: 'attributes.usage_frequency_other',
+                          ),
+                          _spacer,
+                          _textField(
+                            _seasonsCtrl,
+                            l10n.wardrobeFormSeasonsLabel,
+                            errorKeys: const ['attributes.seasons'],
+                            helper: l10n.wardrobeFormListHint,
+                          ),
+                          _spacer,
+                          _textField(
+                            _occasionsCtrl,
+                            l10n.wardrobeFormOccasionsLabel,
+                            errorKeys: const ['attributes.occasions'],
+                            helper: l10n.wardrobeFormListHint,
+                          ),
+                          _spacer,
+                          _textField(
+                            _styleTagsCtrl,
+                            l10n.wardrobeFormStyleTagsLabel,
+                            errorKeys: const ['attributes.style_tags'],
+                            helper: l10n.wardrobeFormListHint,
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.md),
-                    _textField(
-                      _storeCtrl,
-                      l10n.wardrobeFormStoreLabel,
-                      key: 'store',
-                    ),
-                    _spacer,
-                    _textField(
-                      _orderNumberCtrl,
-                      l10n.wardrobeFormOrderNumberLabel,
-                      key: 'order_number',
-                    ),
-                    _spacer,
-                    _datePickerField(
-                      label: l10n.wardrobeFormReturnDeadlineLabel,
-                      value: _returnDeadline,
-                      onPick: (d) => setState(() => _returnDeadline = d),
-                      onClear: () => setState(() => _returnDeadline = null),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    _datePickerField(
-                      label: l10n.wardrobeFormWarrantyExpiresLabel,
-                      value: _warrantyExpires,
-                      onPick: (d) => setState(() => _warrantyExpires = d),
-                      onClear: () => setState(() => _warrantyExpires = null),
+                    HoomiOneUiFormSection(
+                      title: l10n.wardrobeFormPurchaseSectionTitle,
+                      description: l10n.wardrobeFormPurchaseSectionBody,
+                      child: _purchaseFields(l10n),
                     ),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
+        bottomNavigationBar: HoomiOneUiSubmitBar(
+          isSubmitting: _submitting,
+          submitLabel: widget.isEditMode
+              ? l10n.wardrobeSaveChanges
+              : l10n.wardrobeCreateSubmit,
+          cancelLabel: l10n.cancel,
+          onCancel: _submitting ? null : () => Navigator.of(context).maybePop(),
+          onSubmit: _submitting ? null : _submit,
+        ),
       ),
-      bottomNavigationBar: HoomiOneUiSubmitBar(
-        isSubmitting: _submitting,
-        submitLabel: widget.isEditMode
-            ? l10n.wardrobeSaveChanges
-            : l10n.wardrobeCreateSubmit,
-        cancelLabel: l10n.cancel,
-        onCancel: _submitting ? null : () => context.pop(),
-        onSubmit: _submitting ? null : _submit,
+    );
+  }
+
+  String _snapshot() => jsonEncode(
+    _buildRequest(Localizations.localeOf(context).toString()).toJson(),
+  );
+
+  Future<bool> _confirmDiscard() async {
+    final l10n = AppLocalizations.of(context)!;
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.itemFormDiscardTitle),
+        content: Text(l10n.itemFormDiscardBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.itemFormKeepEditing),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.itemFormDiscardAction),
+          ),
+        ],
       ),
+    );
+    return discard ?? false;
+  }
+
+  void _clearPurchaseFields() {
+    setState(() {
+      _removePurchase = true;
+      _priceCtrl.clear();
+      _currencyCtrl.clear();
+      _storeCtrl.clear();
+      _orderNumberCtrl.clear();
+      _purchaseDate = null;
+      _returnDeadline = null;
+      _warrantyExpires = null;
+    });
+  }
+
+  Widget _purchaseFields(AppLocalizations l10n) {
+    final locale = Localizations.localeOf(context).toString();
+    final price = TextFormField(
+      key: const ValueKey('wardrobeFormPrice'),
+      controller: _priceCtrl,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
+      decoration: InputDecoration(
+        labelText: l10n.wardrobeFormPriceLabel,
+        errorText: _errorFor(['purchase.price_minor', 'price_minor']),
+      ),
+      validator: (value) {
+        final raw = value?.trim() ?? '';
+        if (raw.isEmpty) return null;
+        return parseWardrobeMoneyMinor(raw, locale) == null
+            ? l10n.wardrobeFormPriceInvalid
+            : null;
+      },
+    );
+    final currency = TextFormField(
+      key: const ValueKey('wardrobeFormCurrency'),
+      controller: _currencyCtrl,
+      maxLength: 3,
+      textCapitalization: TextCapitalization.characters,
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp('[a-zA-Z]')),
+        TextInputFormatter.withFunction(
+          (oldValue, newValue) =>
+              newValue.copyWith(text: newValue.text.toUpperCase()),
+        ),
+      ],
+      decoration: InputDecoration(
+        labelText: l10n.wardrobeFormCurrencyLabel,
+        hintText: l10n.wardrobeFormCurrencyHint,
+        counterText: '',
+        errorText: _errorFor(['purchase.currency', 'currency']),
+      ),
+      validator: (value) {
+        final raw = value?.trim() ?? '';
+        if (raw.isEmpty) return null;
+        return _currencyPattern.hasMatch(raw.toUpperCase())
+            ? null
+            : l10n.wardrobeFormCurrencyInvalid;
+      },
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _datePickerField(
+          label: l10n.wardrobeFormPurchaseDateLabel,
+          value: _purchaseDate,
+          onPick: (d) => setState(() => _purchaseDate = d),
+          onClear: () => setState(() => _purchaseDate = null),
+        ),
+        _spacer,
+        LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < 360 ||
+                MediaQuery.textScalerOf(context).scale(1) > 1.4) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [price, _spacer, currency],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 2, child: price),
+                const SizedBox(width: HoomiSpacing.md),
+                Expanded(child: currency),
+              ],
+            );
+          },
+        ),
+        _spacer,
+        _textField(
+          _storeCtrl,
+          l10n.wardrobeFormStoreLabel,
+          errorKeys: const ['purchase.store', 'store'],
+        ),
+        _spacer,
+        _textField(
+          _orderNumberCtrl,
+          l10n.wardrobeFormOrderNumberLabel,
+          errorKeys: const ['purchase.order_number', 'order_number'],
+        ),
+        _spacer,
+        _datePickerField(
+          label: l10n.wardrobeFormReturnDeadlineLabel,
+          value: _returnDeadline,
+          onPick: (d) => setState(() => _returnDeadline = d),
+          onClear: () => setState(() => _returnDeadline = null),
+        ),
+        _spacer,
+        _datePickerField(
+          label: l10n.wardrobeFormWarrantyExpiresLabel,
+          value: _warrantyExpires,
+          onPick: (d) => setState(() => _warrantyExpires = d),
+          onClear: () => setState(() => _warrantyExpires = null),
+        ),
+        if (_original?.purchase != null) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          if (_removePurchase)
+            Text(
+              l10n.wardrobeFormPurchaseRemovedNote,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            )
+          else
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const ValueKey('wardrobeFormRemovePurchase'),
+                icon: const Icon(Icons.delete_outline, size: 18),
+                label: Text(l10n.wardrobeFormRemovePurchase),
+                onPressed: _clearPurchaseFields,
+              ),
+            ),
+        ],
+      ],
     );
   }
 
   Widget get _spacer => const SizedBox(height: HoomiSpacing.md);
 
+  /// A closed-enum dropdown with a "Not set" entry, plus the companion
+  /// "please specify" field when "other" is selected and the backend
+  /// requires it ([otherController] non-null). A stored value the app
+  /// doesn't know is kept as an extra option so editing never silently
+  /// drops it.
+  List<Widget> _enumField({
+    required String fieldKey,
+    required String label,
+    required String? value,
+    required List<String> options,
+    required String Function(String) labelOf,
+    required ValueChanged<String?> onChanged,
+    TextEditingController? otherController,
+    String? otherErrorKey,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final values = <String>{...options, ?value};
+    return [
+      DropdownButtonFormField<String?>(
+        key: ValueKey('wardrobeFormEnum-$fieldKey'),
+        initialValue: value,
+        isExpanded: true,
+        decoration: InputDecoration(
+          labelText: label,
+          errorText: _errorFor(['attributes.$fieldKey', fieldKey]),
+        ),
+        items: [
+          DropdownMenuItem<String?>(
+            value: null,
+            child: Text(l10n.wardrobeFormNotSetOption),
+          ),
+          for (final option in values)
+            DropdownMenuItem<String?>(
+              value: option,
+              child: Text(labelOf(option), overflow: TextOverflow.ellipsis),
+            ),
+        ],
+        onChanged: onChanged,
+      ),
+      if (otherController != null && value == 'other') ...[
+        const SizedBox(height: HoomiSpacing.sm),
+        TextFormField(
+          key: ValueKey('wardrobeFormOther-$fieldKey'),
+          controller: otherController,
+          maxLength: 100,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeFormOtherSpecifyLabel,
+            errorText: otherErrorKey == null
+                ? null
+                : _errorFor([otherErrorKey]),
+          ),
+          validator: (v) => (v == null || v.trim().isEmpty)
+              ? l10n.wardrobeFormOtherSpecifyRequired
+              : null,
+        ),
+      ],
+    ];
+  }
+
   Widget _textField(
     TextEditingController controller,
     String label, {
-    String? key,
+    List<String> errorKeys = const [],
+    String? helper,
   }) {
     return TextFormField(
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
-        errorText: key == null ? null : _fieldErrors[key]?.join(' '),
+        helperText: helper,
+        errorText: _errorFor(errorKeys),
       ),
     );
   }
@@ -486,48 +840,42 @@ class _WardrobeItemFormScreenState
     );
   }
 
-  Future<void> _submit() async {
-    FocusManager.instance.primaryFocus?.unfocus();
-    final formState = _formKey.currentState;
-    if (formState == null || !formState.validate()) return;
-
-    final locale = Localizations.localeOf(context).toString();
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
+  /// Builds the write request. Exposed to the form only; see the file
+  /// header for the round-trip rules.
+  WardrobeItemWriteRequest _buildRequest(String locale) {
+    String? otherText(String? value, TextEditingController controller) =>
+        value == 'other' ? _blankToNull(controller.text) : null;
 
     final attributes = WardrobeItemAttributesInput(
-      category: _categoryCtrl.text.trim().isEmpty
-          ? null
-          : _categoryCtrl.text.trim(),
-      primaryColor: _primaryColorCtrl.text.trim().isEmpty
-          ? null
-          : _primaryColorCtrl.text.trim(),
+      category: _category,
+      categoryOther: otherText(_category, _categoryOtherCtrl),
+      primaryColor: _blankToNull(_primaryColorCtrl.text),
       secondaryColors: _splitCsv(_secondaryColorsCtrl.text),
-      pattern: _patternCtrl.text.trim().isEmpty
-          ? null
-          : _patternCtrl.text.trim(),
+      pattern: _pattern,
+      patternOther: otherText(_pattern, _patternOtherCtrl),
       materials: _splitCsv(_materialsCtrl.text),
-      sizeLabel: _sizeLabelCtrl.text.trim().isEmpty
-          ? null
-          : _sizeLabelCtrl.text.trim(),
-      sizeSystem: _sizeSystemCtrl.text.trim().isEmpty
-          ? null
-          : _sizeSystemCtrl.text.trim(),
-      fit: _fitCtrl.text.trim().isEmpty ? null : _fitCtrl.text.trim(),
-      usageFrequency: _usageFrequencyCtrl.text.trim().isEmpty
-          ? null
-          : _usageFrequencyCtrl.text.trim(),
+      sizeLabel: _blankToNull(_sizeLabelCtrl.text),
+      sizeSystem: _sizeSystem,
+      fit: _fit,
+      fitOther: otherText(_fit, _fitOtherCtrl),
+      usageFrequency: _usageFrequency,
+      usageFrequencyOther: otherText(_usageFrequency, _usageOtherCtrl),
       seasons: _splitCsv(_seasonsCtrl.text),
       occasions: _splitCsv(_occasionsCtrl.text),
       styleTags: _splitCsv(_styleTagsCtrl.text),
     );
 
+    // After "Remove purchase" nothing is round-tripped: a new value typed
+    // afterwards starts a fresh purchase record.
+    final original = _removePurchase ? null : _original?.purchase;
     final priceMinor = parseWardrobeMoneyMinor(_priceCtrl.text, locale);
+    final currency = _blankToNull(_currencyCtrl.text)?.toUpperCase();
     final hasPurchaseInput =
+        original != null ||
         priceMinor != null ||
-        _currencyCtrl.text.trim().isNotEmpty ||
-        _storeCtrl.text.trim().isNotEmpty ||
-        _orderNumberCtrl.text.trim().isNotEmpty ||
+        currency != null ||
+        _blankToNull(_storeCtrl.text) != null ||
+        _blankToNull(_orderNumberCtrl.text) != null ||
         _purchaseDate != null ||
         _returnDeadline != null ||
         _warrantyExpires != null;
@@ -536,27 +884,55 @@ class _WardrobeItemFormScreenState
         ? WardrobeItemPurchaseInput(
             purchaseDate: _purchaseDate,
             priceMinor: priceMinor,
-            currency: _currencyCtrl.text.trim().isEmpty
-                ? null
-                : _currencyCtrl.text.trim().toUpperCase(),
-            store: _storeCtrl.text.trim().isEmpty
-                ? null
-                : _storeCtrl.text.trim(),
-            orderNumber: _orderNumberCtrl.text.trim().isEmpty
-                ? null
-                : _orderNumberCtrl.text.trim(),
+            // Never send an empty currency for an existing purchase: the
+            // backend would reset it to EUR.
+            currency: currency ?? original?.currency,
+            store: _blankToNull(_storeCtrl.text),
+            orderNumber: _blankToNull(_orderNumberCtrl.text),
             returnDeadline: _returnDeadline,
             warrantyExpires: _warrantyExpires,
+            // Not editable here — round-tripped so PUT doesn't wipe them.
+            discountMinor: original?.discountMinor,
+            taxMinor: original?.taxMinor,
+            shippingMinor: original?.shippingMinor,
+            paymentMethod: original?.paymentMethod,
+            returnStatus: original?.returnStatus,
+            refundMinor: original?.refundMinor,
           )
         : null;
 
-    final request = WardrobeItemWriteRequest(
+    final longTailKey = kWardrobeLongTailKeyByType[_wardrobeType];
+    final longTailValue = _blankToNull(_longTailCtrl.text);
+
+    return WardrobeItemWriteRequest(
       name: _nameCtrl.text.trim(),
-      description: _descCtrl.text.trim().isEmpty ? null : _descCtrl.text.trim(),
+      // Always sent: PUT replaces the description, and an empty string is
+      // how a user clears it.
+      description: _descCtrl.text.trim(),
       wardrobeType: _wardrobeType,
       attributes: attributes,
+      longTail: (longTailKey != null && longTailValue != null)
+          ? <String, dynamic>{longTailKey: longTailValue}
+          : null,
       purchase: purchase,
+      clearPurchase: _removePurchase ? true : null,
     );
+  }
+
+  Future<void> _submit() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final formState = _formKey.currentState;
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    if (formState == null || !formState.validate()) {
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(l10n.wardrobeFormFixErrors)));
+      return;
+    }
+
+    final locale = Localizations.localeOf(context).toString();
+    final request = _buildRequest(locale);
 
     setState(() {
       _submitting = true;
@@ -564,24 +940,23 @@ class _WardrobeItemFormScreenState
     });
 
     if (widget.isEditMode) {
-      final controller = ref.read(
-        wardrobeItemDetailControllerProvider(widget.itemId!).notifier,
-      );
-      final ok = await controller.updateItem(request);
+      final provider = wardrobeItemDetailControllerProvider(widget.itemId!);
+      final ok = await ref.read(provider.notifier).updateItem(request);
       if (!mounted) return;
       setState(() => _submitting = false);
       if (!ok) {
-        final error = ref
-            .read(wardrobeItemDetailControllerProvider(widget.itemId!))
-            .updateError;
-        _handleWriteError(error, messenger, l10n);
+        _handleWriteError(ref.read(provider).updateError, messenger, l10n);
         return;
       }
-      ref.invalidate(wardrobeItemsControllerProvider);
+      refreshWardrobeListSources(ref);
       messenger
         ..clearSnackBars()
         ..showSnackBar(SnackBar(content: Text(l10n.wardrobeUpdateSuccess)));
-      context.pop();
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go(Routes.wardrobeItemDetail_(id: widget.itemId!));
+      }
       return;
     }
 
@@ -595,10 +970,13 @@ class _WardrobeItemFormScreenState
       return;
     }
     controller.clearCreateFeedback();
+    ref.invalidate(wardrobeItemsControllerProvider);
     messenger
       ..clearSnackBars()
       ..showSnackBar(SnackBar(content: Text(l10n.wardrobeCreateSuccess)));
-    context.pop();
+    // Land on the new item so photos, location and care can be added
+    // straight away.
+    context.pushReplacement(Routes.wardrobeItemDetail_(id: created.id));
   }
 
   void _handleWriteError(
@@ -606,14 +984,19 @@ class _WardrobeItemFormScreenState
     ScaffoldMessengerState messenger,
     AppLocalizations l10n,
   ) {
+    final fallback = widget.isEditMode
+        ? l10n.wardrobeUpdateError
+        : l10n.wardrobeCreateError;
+    String message;
     if (error is ValidationException && error.fieldErrors.isNotEmpty) {
       setState(() => _fieldErrors = error.fieldErrors);
+      message = l10n.wardrobeFormFixErrors;
+    } else if (error is NotFoundException) {
+      // The item was deleted meanwhile (PUT → 404, WR16).
+      message = l10n.wardrobeDetailNotFoundTitle;
+    } else {
+      message = error == null ? fallback : userErrorMessage(error, fallback);
     }
-    final message = error is AppException
-        ? error.message
-        : (widget.isEditMode
-              ? l10n.wardrobeUpdateError
-              : l10n.wardrobeCreateError);
     messenger
       ..clearSnackBars()
       ..showSnackBar(

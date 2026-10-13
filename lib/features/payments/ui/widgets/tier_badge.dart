@@ -5,6 +5,13 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_status_notifier.dart';
 import '../../models/subscription_models.dart';
 
+String tierLabel(AppLocalizations l10n, SubscriptionTier tier) =>
+    switch (tier) {
+      SubscriptionTier.free => l10n.payTierFree,
+      SubscriptionTier.premium => l10n.payTierPremium,
+      SubscriptionTier.selfHost => l10n.payTierSelfHost,
+    };
+
 class TierBadge extends ConsumerWidget {
   const TierBadge({super.key});
 

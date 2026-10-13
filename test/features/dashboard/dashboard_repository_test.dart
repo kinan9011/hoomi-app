@@ -117,38 +117,77 @@ void main() {
     });
   });
 
+  test('fetchMaintenanceAlerts sends status and limit to the server', () async {
+    adapter.responseData = [
+      {
+        'id': 'm-1',
+        'itemId': 'item-1',
+        'itemName': 'Boiler',
+        'name': 'Service',
+        'scheduledDate': '2026-06-10T00:00:00.000Z',
+      },
+      {
+        'id': 'm-2',
+        'itemId': 'item-2',
+        'itemName': 'Fridge',
+        'name': 'Filter change',
+        'scheduledDate': '2026-06-11T00:00:00.000Z',
+      },
+    ];
+
+    final alerts = await repository.fetchMaintenanceAlerts(limit: 2);
+
+    expect(adapter.lastRequest?.path, '/api/v1/maintenance');
+    expect(adapter.lastRequest?.queryParameters, {
+      'status': 'scheduled',
+      'limit': 2,
+    });
+    expect(alerts.map((a) => a.id), ['m-1', 'm-2']);
+  });
+
   test(
-    'fetchMaintenanceAlerts uses scheduled filter and truncates longer results',
+    'fetchMaintenanceAlerts keeps server order and parses undated entries',
     () async {
+      // The server sorts undated entries last (D1).
       adapter.responseData = [
         {
-          'id': 'm-1',
+          'id': 'soon',
           'itemId': 'item-1',
           'itemName': 'Boiler',
           'name': 'Service',
-          'scheduledDate': '2026-06-10T00:00:00.000Z',
+          'scheduledDate': '2026-06-10',
+          'completedDate': '',
+          'cost': '149.5',
         },
         {
-          'id': 'm-2',
+          'id': 'late',
           'itemId': 'item-2',
           'itemName': 'Fridge',
           'name': 'Filter change',
-          'scheduledDate': '2026-06-11T00:00:00.000Z',
+          'scheduledDate': '2026-06-11',
+          'completedDate': '',
+          'cost': '12.50',
         },
         {
-          'id': 'm-3',
-          'itemId': 'item-3',
-          'itemName': 'HVAC',
-          'name': 'Inspection',
-          'scheduledDate': '2026-06-12T00:00:00.000Z',
+          'id': 'undated',
+          'itemId': 'item-0',
+          'itemName': 'Shelf',
+          'name': 'Tighten',
+          'scheduledDate': '',
+          'completedDate': '',
+          'description': '',
+          'cost': '0',
+          'recurringIntervalDays': 0,
         },
       ];
 
-      final alerts = await repository.fetchMaintenanceAlerts(limit: 2);
-
-      expect(adapter.lastRequest?.path, '/api/v1/maintenance');
-      expect(adapter.lastRequest?.queryParameters, {'status': 'scheduled'});
-      expect(alerts, hasLength(2));
+      final all = await repository.fetchMaintenanceAlerts(
+        limit: DashboardRepository.maxMaintenanceAlerts,
+      );
+      expect(all.map((a) => a.id), ['soon', 'late', 'undated']);
+      expect(all[1].cost, 12.5);
+      expect(all.first.completedDate, isNull);
+      expect(all.last.scheduledDate, isNull);
     },
   );
 

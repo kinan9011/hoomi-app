@@ -12,27 +12,37 @@ import '../../../_shared/providers.dart';
 import '../../data/dashboard_layout_controller.dart';
 
 /// Dismissible card advertising the disabled optional modules, so a user
-/// who skimmed onboarding still discovers what's available.
+/// who skimmed onboarding still discovers what's available. Every chip and
+/// the button open the modules screen in one tap.
 class DiscoverModulesCard extends ConsumerWidget {
   const DiscoverModulesCard({super.key});
 
+  static const int _maxChips = 4;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final dismissed = ref.watch(dashboardDiscoverDismissedProvider);
+    if (dismissed) return const SizedBox.shrink();
     final enabledModules = ref.watch(enabledModulesProvider);
 
     final disabled = HoomiModule.values
         .where((m) => !m.isCore && !enabledModules.contains(m.id))
         .toList(growable: false);
+    if (disabled.isEmpty) return const SizedBox.shrink();
 
-    if (dismissed || disabled.isEmpty) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    void browse() => context.push(Routes.settingsModules_);
+    final hiddenCount = disabled.length - _maxChips;
+
+    Widget chip({required Widget label, Widget? avatar}) =>
+        ActionChip(avatar: avatar, label: label, onPressed: browse);
 
     return HoomiCard(
       style: HoomiCardStyle.outlined,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
@@ -41,7 +51,9 @@ class DiscoverModulesCard extends ConsumerWidget {
               Expanded(
                 child: Text(
                   l10n.dashboardDiscoverTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: theme.textTheme.titleMedium,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
               IconButton(
@@ -54,25 +66,38 @@ class DiscoverModulesCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: HoomiSpacing.xs),
-          Text(l10n.dashboardDiscoverBody(disabled.length)),
+          Text(
+            l10n.dashboardDiscoverBody(disabled.length),
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+          ),
           const SizedBox(height: HoomiSpacing.sm),
           Wrap(
             spacing: HoomiSpacing.sm,
             runSpacing: HoomiSpacing.sm,
             children: [
-              for (final module in disabled.take(4))
-                Chip(
+              for (final module in disabled.take(_maxChips))
+                chip(
                   avatar: Icon(module.icon, size: 18),
-                  label: Text(module.label(l10n)),
+                  label: Text(
+                    module.label(l10n),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
+              if (hiddenCount > 0)
+                chip(label: Text(l10n.dashboardDiscoverMoreCount(hiddenCount))),
             ],
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: FilledButton.tonal(
-              onPressed: () => context.push(Routes.settingsModules_),
-              child: Text(l10n.dashboardDiscoverBrowse),
+              onPressed: browse,
+              child: Text(
+                l10n.dashboardDiscoverBrowse,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ),
         ],

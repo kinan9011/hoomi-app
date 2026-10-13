@@ -7,7 +7,7 @@ import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/explorer_results_controller.dart';
 import 'package:hoomi_app/features/expenses/data/explorers_list_controller.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
-import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
+import 'package:hoomi_app/features/expenses/ui/expenses_explorer_form_screen.dart';
 import 'package:hoomi_app/features/expenses/ui/expenses_explorer_results_screen.dart';
 import 'package:hoomi_app/features/expenses/ui/expenses_explorers_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -26,7 +26,7 @@ void main() {
     );
   }
 
-  Widget _wrap(Widget child, List<Override> overrides) {
+  Widget wrap(Widget child, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp(
@@ -49,7 +49,7 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        _wrap(const ExpensesExplorersScreen(), [
+        wrap(const ExpensesExplorersScreen(), [
           explorersListControllerProvider.overrideWith(
             (ref) => _FakeExplorersController(state),
           ),
@@ -66,7 +66,7 @@ void main() {
         explorers: [],
       );
       await tester.pumpWidget(
-        _wrap(const ExpensesExplorersScreen(), [
+        wrap(const ExpensesExplorersScreen(), [
           explorersListControllerProvider.overrideWith(
             (ref) => _FakeExplorersController(state),
           ),
@@ -84,7 +84,7 @@ void main() {
         error: 'boom',
       );
       await tester.pumpWidget(
-        _wrap(const ExpensesExplorersScreen(), [
+        wrap(const ExpensesExplorersScreen(), [
           explorersListControllerProvider.overrideWith(
             (ref) => _FakeExplorersController(state),
           ),
@@ -95,30 +95,62 @@ void main() {
     });
   });
 
+  group('ExpensesExplorerFormScreen', () {
+    Override listOverride(List<ExplorerOut> explorers) =>
+        explorersListControllerProvider.overrideWith(
+          (ref) => _FakeExplorersController(
+            ExplorersListState(
+              status: ExplorersListStatus.loaded,
+              explorers: explorers,
+            ),
+          ),
+        );
+
+    testWidgets('empty name shows a localized validation message', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrap(const ExpensesExplorerFormScreen(), [listOverride(const [])]),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Enter a name'), findsOneWidget);
+      expect(find.text('!'), findsNothing);
+    });
+
+    testWidgets(
+      'editing a missing explorer shows not-found, not a blank form',
+      (tester) async {
+        await tester.pumpWidget(
+          wrap(const ExpensesExplorerFormScreen(explorerId: 'gone'), [
+            listOverride(const []),
+          ]),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('This explorer no longer exists.'), findsOneWidget);
+        expect(find.byType(TextFormField), findsNothing);
+      },
+    );
+  });
+
   group('ExpensesExplorerResultsScreen', () {
     testWidgets('renders rows from state', (tester) async {
       final state = ExplorerResultsState(
         status: ExplorerResultsStatus.loaded,
-        result: const TransactionListOut(
-          transactions: [
-            TransactionOut(
-              id: 't1',
-              type: TransactionType.expense,
-              accountId: 'a1',
-              amount: '200',
-              merchant: 'Food',
-            ),
-          ],
-          totalCount: 1,
-          totalIncome: '0',
-          totalExpense: '200',
-          totalNet: '-200',
-          page: 1,
-          pageSize: 50,
-        ),
+        result: const [
+          AmountsQueryRow(
+            dimensionId: 'c1',
+            dimensionName: 'Food',
+            totalIncome: '0',
+            totalExpense: '20000',
+            net: '-20000',
+            transactionCount: 4,
+          ),
+        ],
       );
       await tester.pumpWidget(
-        _wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
+        wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
           explorerResultsControllerProvider(
             'e1',
           ).overrideWith((ref) => _FakeResultsController(state)),
@@ -133,16 +165,52 @@ void main() {
         ]),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Food'), findsOneWidget);
+      // Chart axis label + list row.
+      expect(find.text('Food'), findsWidgets);
+      // Cents → major units (200.00), net shown negative.
+      expect(find.text('-200.00'), findsWidgets);
+    });
+
+    testWidgets('time-based explorer explains missing grouped results', (
+      tester,
+    ) async {
+      const state = ExplorerResultsState(
+        status: ExplorerResultsStatus.loaded,
+        result: [],
+      );
+      await tester.pumpWidget(
+        wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
+          explorerResultsControllerProvider(
+            'e1',
+          ).overrideWith((ref) => _FakeResultsController(state)),
+          explorersListControllerProvider.overrideWith(
+            (ref) => _FakeExplorersController(
+              const ExplorersListState(
+                status: ExplorersListStatus.loaded,
+                explorers: [
+                  ExplorerOut(
+                    id: 'e1',
+                    name: 'Trend',
+                    settingsJson: '{"chartType":"trend"}',
+                    displayOrder: 0,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ]),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Open statistics'), findsOneWidget);
     });
 
     testWidgets('renders empty state when no transactions', (tester) async {
       const state = ExplorerResultsState(
         status: ExplorerResultsStatus.loaded,
-        result: TransactionListOut(transactions: [], totalCount: 0),
+        result: [],
       );
       await tester.pumpWidget(
-        _wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
+        wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
           explorerResultsControllerProvider(
             'e1',
           ).overrideWith((ref) => _FakeResultsController(state)),

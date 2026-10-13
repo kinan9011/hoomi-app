@@ -1,12 +1,9 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../../../core/api/server_config_provider.dart';
-import '../../../../core/logging/logs.dart';
+import '../../../../core/api/server_url.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/payment_repository.dart';
@@ -14,6 +11,7 @@ import '../../data/self_host_purchase_controller.dart';
 import '../widgets/health_check_result_view.dart';
 import '../widgets/purchase_loading_button.dart';
 import '../widgets/wizard_step_indicator.dart';
+import '../widgets/store_error_text.dart';
 
 class SelfHostPurchaseScreen extends ConsumerStatefulWidget {
   const SelfHostPurchaseScreen({super.key});
@@ -27,8 +25,6 @@ class _SelfHostPurchaseScreenState
     extends ConsumerState<SelfHostPurchaseScreen> {
   final _urlController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-
-  bool _urlValid = false;
 
   @override
   void dispose() {
@@ -44,54 +40,66 @@ class _SelfHostPurchaseScreenState
     return Scaffold(
       appBar: AppBar(title: Text(l10n.payWizardTitle)),
       body: SafeArea(
-        child: Padding(
+        // Scrolls so the keyboard / large text never overflows a step;
+        // capped width keeps the form readable on tablet and desktop.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            children: [
-              const SizedBox(height: HoomiSpacing.md),
-              WizardStepIndicator(currentStep: state.step, totalSteps: 3),
-              const SizedBox(height: HoomiSpacing.xl),
-              Expanded(
-                child: IndexedStack(
-                  index: state.step,
-                  children: [
-                    _buildStep0(context, state),
-                    _buildStep1(context),
-                    _buildStep2(context, state),
-                  ],
-                ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  WizardStepIndicator(currentStep: state.step, totalSteps: 3),
+                  const SizedBox(height: HoomiSpacing.lg),
+                  switch (state.step) {
+                    0 => _buildPurchaseStep(context, state),
+                    1 => _buildUrlStep(context),
+                    _ => _buildVerifyStep(context, state),
+                  },
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildStep0(BuildContext context, SelfHostWizardState state) {
+  Widget _buildPurchaseStep(BuildContext context, SelfHostWizardState state) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text(l10n.payWizardStep1Label, style: theme.textTheme.headlineSmall),
+        const SizedBox(height: HoomiSpacing.sm),
         Text(
-          l10n.payWizardStep1Label,
-          style: Theme.of(context).textTheme.headlineSmall,
+          l10n.payWizardStep1Body,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
-        const SizedBox(height: HoomiSpacing.md),
+        const SizedBox(height: HoomiSpacing.lg),
         PurchaseLoadingButton(
-          label: Platform.isAndroid || Platform.isIOS
+          label: usesStorePurchases
               ? l10n.payWizardStep1CtaMobile
               : l10n.payWizardStep1CtaDesktop,
           isLoading: state.isLoading,
-          onPressed: state.isLoading ? null : _initiatePurchase,
+          onPressed: ref
+              .read(selfHostPurchaseControllerProvider.notifier)
+              .purchase,
         ),
         if (state.error != null) ...[
           const SizedBox(height: HoomiSpacing.md),
-          Text(
-            state.error == 'purchase' ? l10n.payWizardStep1Error : state.error!,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.error,
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              payStoreErrorText(l10n, state.error) ?? l10n.payWizardStep1Error,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.error,
+              ),
             ),
           ),
         ],
@@ -99,7 +107,7 @@ class _SelfHostPurchaseScreenState
     );
   }
 
-  Widget _buildStep1(BuildContext context) {
+  Widget _buildUrlStep(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
     return Form(
@@ -115,30 +123,35 @@ class _SelfHostPurchaseScreenState
           TextFormField(
             controller: _urlController,
             keyboardType: TextInputType.url,
+            textInputAction: TextInputAction.go,
+            autocorrect: false,
+            // URLs are LTR even in Arabic.
+            textDirection: TextDirection.ltr,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             decoration: InputDecoration(
               labelText: l10n.payWizardStep2FieldLabel,
               helperText: l10n.payWizardStep2FieldHelper,
+              helperMaxLines: 3,
+              errorMaxLines: 3,
+              hintText: 'https://hoomi.example.com',
             ),
             validator: _validateUrl,
-            onChanged: (_) {
-              setState(() {
-                _urlValid = _formKey.currentState?.validate() ?? false;
-              });
-            },
+            onFieldSubmitted: (_) => _advanceToHealthCheck(),
           ),
           const SizedBox(height: HoomiSpacing.md),
           PurchaseLoadingButton(
             label: l10n.payWizardStep2Cta,
             isLoading: false,
-            onPressed: _urlValid ? _advanceToHealthCheck : null,
+            onPressed: _advanceToHealthCheck,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildStep2(BuildContext context, SelfHostWizardState state) {
+  Widget _buildVerifyStep(BuildContext context, SelfHostWizardState state) {
     final l10n = AppLocalizations.of(context)!;
+    final controller = ref.read(selfHostPurchaseControllerProvider.notifier);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -147,43 +160,27 @@ class _SelfHostPurchaseScreenState
           l10n.payWizardStep3Label,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
+        if (state.serverUrl != null) ...[
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            state.serverUrl!,
+            textDirection: TextDirection.ltr,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
         const SizedBox(height: HoomiSpacing.md),
         HealthCheckResultView(
           isChecking: state.isLoading,
           success: state.healthCheckPassed,
-          errorMessage: state.error == 'unreachable'
-              ? l10n.payWizardStep3FailureMsg
-              : state.error,
-          onRetry: () => ref
-              .read(selfHostPurchaseControllerProvider.notifier)
-              .checkHealth(_urlController.text.trim()),
-          onGoBack: () => ref
-              .read(selfHostPurchaseControllerProvider.notifier)
-              .returnToUrlStep(),
+          errorMessage: l10n.payWizardStep3FailureMsg,
+          onRetry: () => controller.checkHealth(state.serverUrl ?? ''),
+          onGoBack: controller.returnToUrlStep,
           onFinish: _finishWizard,
         ),
       ],
     );
-  }
-
-  Future<void> _initiatePurchase() async {
-    final controller = ref.read(selfHostPurchaseControllerProvider.notifier);
-    controller.setError(null);
-
-    try {
-      final repository = ref.read(paymentRepositoryProvider);
-      if (Platform.isLinux || Platform.isMacOS || Platform.isWindows) {
-        await repository.openStripeCheckout('selfhost');
-      } else {
-        final response = await repository.loadProducts({kSelfHostProductId});
-        final product = _firstProduct(response, kSelfHostProductId);
-        await repository.purchaseSelfHost(product);
-      }
-      await controller.advanceToPurchaseComplete();
-    } catch (e) {
-      printLog('[SelfHostPurchaseScreen] _initiatePurchase failed: $e');
-      controller.setError('purchase');
-    }
   }
 
   String? _validateUrl(String? value) {
@@ -192,7 +189,8 @@ class _SelfHostPurchaseScreenState
     if (trimmed.isEmpty) {
       return l10n.payWizardStep2ErrorEmpty;
     }
-    if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
+    // Same rules as the server-URL setting: http(s), a host, no query.
+    if (!validateServerUrl(trimmed).isValid) {
       return l10n.payWizardStep2ErrorFormat;
     }
     return null;
@@ -202,6 +200,7 @@ class _SelfHostPurchaseScreenState
     if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
+    FocusScope.of(context).unfocus();
     ref
         .read(selfHostPurchaseControllerProvider.notifier)
         .checkHealth(_urlController.text.trim());
@@ -209,30 +208,19 @@ class _SelfHostPurchaseScreenState
 
   Future<void> _finishWizard() async {
     final l10n = AppLocalizations.of(context)!;
-    final store = ref.read(serverPreferencesStoreProvider);
+    final messenger = ScaffoldMessenger.of(context);
 
     await ref
         .read(selfHostPurchaseControllerProvider.notifier)
-        .finishAndSave(store);
+        .finishAndSave(ref.read(serverConfigControllerProvider.notifier));
 
     if (!mounted) {
       return;
     }
 
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.payWizardFinishSuccessNote)));
-    context.pop();
-  }
-
-  ProductDetails _firstProduct(
-    ProductDetailsResponse response,
-    String expectedId,
-  ) {
-    if (response.notFoundIDs.contains(expectedId) ||
-        response.productDetails.isEmpty) {
-      throw StateError('Product unavailable.');
-    }
-    return response.productDetails.first;
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.payWizardFinishSuccessNote)),
+    );
+    if (context.canPop()) context.pop();
   }
 }

@@ -1,37 +1,41 @@
-import 'dart:io';
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 
+/// The server-side maintenance actions on the Tools screen.
+enum ToolsAction {
+  ensureAssetIds,
+  setPrimaryPhotos,
+  createMissingThumbnails,
+  zeroItemTimeFields,
+  ensureImportRefs,
+  wipeInventory,
+}
+
 class ToolsState {
-  const ToolsState({
-    this.isLoading = false,
-    this.isSubmitting = false,
-    this.sectionError,
-  });
+  const ToolsState({this.running, this.sectionError});
 
-  const ToolsState.initial()
-    : isLoading = false,
-      isSubmitting = false,
-      sectionError = null;
+  const ToolsState.initial() : running = null, sectionError = null;
 
-  final bool isLoading;
-  final bool isSubmitting;
-  final String? sectionError;
+  /// The action in flight, if any. Only one runs at a time.
+  final ToolsAction? running;
+  final Object? sectionError;
+
+  bool get isSubmitting => running != null;
+
+  /// Kept for callers that predate [running]; nothing loads on open.
+  bool get isLoading => false;
 
   ToolsState copyWith({
-    bool? isLoading,
-    bool? isSubmitting,
-    String? sectionError,
+    ToolsAction? running,
+    bool clearRunning = false,
+    Object? sectionError,
     bool clearSectionError = false,
   }) {
     return ToolsState(
-      isLoading: isLoading ?? this.isLoading,
-      isSubmitting: isSubmitting ?? this.isSubmitting,
+      running: clearRunning ? null : (running ?? this.running),
       sectionError: clearSectionError
           ? null
           : (sectionError ?? this.sectionError),
@@ -60,110 +64,69 @@ class ToolsController extends StateNotifier<ToolsState> {
   final SettingsRepository _repository;
   final CancelToken _cancelToken;
 
-  /// Exports a backup of the specified modules and returns the bytes.
-  /// Returns null on error (sectionError is set).
-  Future<Uint8List?> exportBackup(List<String> modules) async {
-    state = state.copyWith(isSubmitting: true, clearSectionError: true);
-    try {
-      final bytes = await _repository.exportBackup(
-        modules,
+  /// Runs a maintenance action. Returns how many records it changed, or
+  /// null when it failed (then [ToolsState.sectionError] holds the error).
+  Future<int?> run(ToolsAction action) => switch (action) {
+    ToolsAction.ensureAssetIds => _run(
+      action,
+      () => _repository.runEnsureAssetIds(cancelToken: _cancelToken),
+    ),
+    ToolsAction.setPrimaryPhotos => _run(
+      action,
+      () => _repository.runSetPrimaryPhotos(cancelToken: _cancelToken),
+    ),
+    ToolsAction.createMissingThumbnails => _run(
+      action,
+      () => _repository.runCreateMissingThumbnails(cancelToken: _cancelToken),
+    ),
+    ToolsAction.zeroItemTimeFields => _run(
+      action,
+      () => _repository.runZeroItemTimeFields(cancelToken: _cancelToken),
+    ),
+    ToolsAction.ensureImportRefs => _run(
+      action,
+      () => _repository.runEnsureImportRefs(cancelToken: _cancelToken),
+    ),
+    ToolsAction.wipeInventory => wipeInventory('DELETE'),
+  };
+
+  /// Permanently deletes every item. Requires [confirmation] == 'DELETE'
+  /// (the backend has no confirmation of its own). Returns the number of
+  /// deleted items, or null when not confirmed or on error.
+  Future<int?> wipeInventory(
+    String confirmation, {
+    bool wipeTags = false,
+    bool wipeLocations = false,
+    bool wipeMaintenance = false,
+  }) async {
+    if (confirmation != 'DELETE') return null;
+    return _run(
+      ToolsAction.wipeInventory,
+      () => _repository.wipeInventory(
+        wipeTags: wipeTags,
+        wipeLocations: wipeLocations,
+        wipeMaintenance: wipeMaintenance,
         cancelToken: _cancelToken,
-      );
-      state = state.copyWith(isSubmitting: false);
-      return bytes;
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return null;
-      printError(e, null, '[ToolsController] exportBackup failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
+      ),
+    );
+  }
+
+  Future<int?> _run(ToolsAction action, Future<int> Function() call) async {
+    if (state.isSubmitting) return null;
+    state = state.copyWith(running: action, clearSectionError: true);
+    try {
+      final completed = await call();
+      if (mounted) state = state.copyWith(clearRunning: true);
+      return completed;
+    } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return null;
+      }
+      printError(error, null, '[ToolsController] $action failed');
+      if (mounted) {
+        state = state.copyWith(clearRunning: true, sectionError: error);
+      }
       return null;
-    } catch (error) {
-      printError(error, null, '[ToolsController] exportBackup failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
-      return null;
-    }
-  }
-
-  /// Imports a backup archive. Returns true on success, false on error.
-  Future<bool> importBackup(File file, String strategy) async {
-    state = state.copyWith(isSubmitting: true, clearSectionError: true);
-    try {
-      await _repository.importBackup(file, strategy, cancelToken: _cancelToken);
-      state = state.copyWith(isSubmitting: false);
-      return true;
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return false;
-      printError(e, null, '[ToolsController] importBackup failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
-      return false;
-    } catch (error) {
-      printError(error, null, '[ToolsController] importBackup failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
-      return false;
-    }
-  }
-
-  /// Runs a server-side maintenance utility. Returns true on success.
-  Future<bool> runEnsureAssetIds() =>
-      _runUtility(_repository.runEnsureAssetIds);
-  Future<bool> runEnsureImportRefs() =>
-      _runUtility(_repository.runEnsureImportRefs);
-  Future<bool> runZeroItemTimeFields() =>
-      _runUtility(_repository.runZeroItemTimeFields);
-  Future<bool> runSetPrimaryPhotos() =>
-      _runUtility(_repository.runSetPrimaryPhotos);
-  Future<bool> runCreateMissingThumbnails() =>
-      _runUtility(_repository.runCreateMissingThumbnails);
-
-  Future<bool> _runUtility(
-    Future<void> Function({CancelToken? cancelToken}) action,
-  ) async {
-    state = state.copyWith(isSubmitting: true, clearSectionError: true);
-    try {
-      await action(cancelToken: _cancelToken);
-      state = state.copyWith(isSubmitting: false);
-      return true;
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return false;
-      printError(e, null, '[ToolsController] utility action failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
-      return false;
-    } catch (error) {
-      printError(error, null, '[ToolsController] utility action failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
-      return false;
-    }
-  }
-
-  /// Wipes all inventory items. Requires [confirmation] == 'DELETE' to proceed.
-  /// Returns true on success, false if confirmation is wrong or on error.
-  Future<bool> wipeInventory(String confirmation) async {
-    if (confirmation != 'DELETE') return false;
-    state = state.copyWith(isSubmitting: true, clearSectionError: true);
-    try {
-      await _repository.wipeInventory(cancelToken: _cancelToken);
-      state = state.copyWith(isSubmitting: false);
-      return true;
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return false;
-      printError(e, null, '[ToolsController] wipeInventory failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
-      return false;
-    } catch (error) {
-      printError(error, null, '[ToolsController] wipeInventory failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
-      return false;
     }
   }
 }

@@ -38,6 +38,8 @@ _$LocationSummaryImpl _$$LocationSummaryImplFromJson(
           .toList() ??
       const <LocationRelationSummary>[],
   itemCount: (json['itemCount'] as num?)?.toInt() ?? 0,
+  itemCountRecursive: (json['itemCountRecursive'] as num?)?.toInt() ?? 0,
+  totalQuantity: (json['totalQuantity'] as num?)?.toInt() ?? 0,
   totalPrice: json['totalPrice'] as num?,
   itemTypes:
       (json['itemTypes'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -60,6 +62,8 @@ Map<String, dynamic> _$$LocationSummaryImplToJson(
   'parent': instance.parent,
   'children': instance.children,
   'itemCount': instance.itemCount,
+  'itemCountRecursive': instance.itemCountRecursive,
+  'totalQuantity': instance.totalQuantity,
   'totalPrice': instance.totalPrice,
   'itemTypes': instance.itemTypes,
   'assignedModules': instance.assignedModules,
@@ -171,7 +175,7 @@ _$LocationUpdateInputImpl _$$LocationUpdateInputImplFromJson(
   Map<String, dynamic> json,
 ) => _$LocationUpdateInputImpl(
   name: json['name'] as String,
-  description: json['description'] as String? ?? '',
+  description: json['description'] as String?,
   parentId: json['parentId'] as String?,
   itemTypes:
       (json['itemTypes'] as List<dynamic>?)?.map((e) => e as String).toList() ??

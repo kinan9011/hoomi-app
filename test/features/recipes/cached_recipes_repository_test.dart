@@ -1,5 +1,6 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
 import 'package:hoomi_app/core/offline/pending_sync_registry.dart';
@@ -94,27 +95,90 @@ void main() {
     );
   }
 
-  group('fetchRecipes', () {
-    test('cache miss falls through and writes through', () async {
+  const offline = NetworkException(message: 'offline');
+  const notFound = NotFoundException(message: 'gone');
+
+  group('fetchRecipes (network-first)', () {
+    test('online: always hits the network and writes the cache', () async {
+      var calls = 0;
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [summary(id: 'r${++calls}')]);
+
+      final first = await repo.fetchRecipes(const RecipeQuery());
+      final second = await repo.fetchRecipes(const RecipeQuery());
+
+      expect(first.single.id, 'r1');
+      // A refresh / post-mutation reload must see the server's new state,
+      // not the first response replayed from the cache.
+      expect(second.single.id, 'r2');
+      verify(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(2);
+    });
+
+    test('offline: serves the cached rows of the same query', () async {
       when(
         () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [summary(id: 'r1')]);
+      await repo.fetchRecipes(const RecipeQuery(favorites: true));
 
-      final result = await repo.fetchRecipes(const RecipeQuery());
-      expect(result, hasLength(1));
-      expect(result.first.id, 'r1');
-      verify(() => inner.fetchRecipes(any(), cancelToken: null)).called(1);
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(offline);
+      final cached = await repo.fetchRecipes(
+        const RecipeQuery(favorites: true),
+      );
+      expect(cached.single.id, 'r1');
     });
 
-    test('cache hit returns from cache without network', () async {
+    test('a filter never returns another query\'s rows', () async {
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [summary(id: 'r1'), summary(id: 'r2')]);
+      await repo.fetchRecipes(const RecipeQuery());
+
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(offline);
+      // Favorites can not be evaluated offline on summaries -> error.
+      await expectLater(
+        repo.fetchRecipes(const RecipeQuery(favorites: true)),
+        throwsA(isA<NetworkException>()),
+      );
+    });
+
+    test('offline text search filters the cached unfiltered list', () async {
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => [
+          summary(id: 'r1', name: 'Tomato Soup'),
+          summary(id: 'r2', name: 'Bread'),
+        ],
+      );
+      await repo.fetchRecipes(const RecipeQuery());
+
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(offline);
+      final hits = await repo.fetchRecipes(const RecipeQuery(q: 'soup'));
+      expect(hits.map((r) => r.id), ['r1']);
+    });
+
+    test('a non-network error is rethrown, not masked by the cache', () async {
       when(
         () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [summary(id: 'r1')]);
       await repo.fetchRecipes(const RecipeQuery());
-      await Future<void>.delayed(Duration.zero);
-      final r2 = await repo.fetchRecipes(const RecipeQuery());
-      expect(r2.first.id, 'r1');
-      verify(() => inner.fetchRecipes(any(), cancelToken: null)).called(1);
+
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const ValidationException(message: 'bad'));
+      await expectLater(
+        repo.fetchRecipes(const RecipeQuery()),
+        throwsA(isA<ValidationException>()),
+      );
     });
 
     test('group isolation', () async {
@@ -125,21 +189,84 @@ void main() {
       groupId = 2;
       when(
         () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => [summary(id: 'r2')]);
-      final r = await repo.fetchRecipes(const RecipeQuery());
-      expect(r.first.id, 'r2');
+      ).thenThrow(offline);
+      await expectLater(
+        repo.fetchRecipes(const RecipeQuery()),
+        throwsA(isA<NetworkException>()),
+      );
     });
+
+    test(
+      'a group switch mid-request does not cache under the new group',
+      () async {
+        when(
+          () =>
+              inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async {
+          groupId = 2;
+          return [summary(id: 'from-group-1')];
+        });
+        await repo.fetchRecipes(const RecipeQuery());
+        final rows = await db.select(db.cachedEntities).get();
+        expect(rows, isEmpty);
+      },
+    );
   });
 
-  group('fetchRecipe', () {
-    test('cache hit returns from cache', () async {
+  group('fetchRecipe (network-first)', () {
+    test('online: returns the fresh detail, not the cached one', () async {
+      var name = 'Old';
+      when(
+        () => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => detail(id: 'r1', name: name));
+      await repo.fetchRecipe('r1');
+      name = 'New';
+      final d = await repo.fetchRecipe('r1');
+      expect(d.name, 'New');
+    });
+
+    test('offline: serves the cached detail', () async {
       when(
         () => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => detail(id: 'r1'));
       await repo.fetchRecipe('r1');
-      await Future<void>.delayed(Duration.zero);
+      when(
+        () => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(offline);
       final d = await repo.fetchRecipe('r1');
       expect(d.id, 'r1');
+    });
+
+    test('404 drops the cached detail and list entry', () async {
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [summary(id: 'r1'), summary(id: 'r2')]);
+      when(
+        () => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => detail(id: 'r1'));
+      await repo.fetchRecipes(const RecipeQuery());
+      await repo.fetchRecipe('r1');
+
+      when(
+        () => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(notFound);
+      await expectLater(
+        repo.fetchRecipe('r1'),
+        throwsA(isA<NotFoundException>()),
+      );
+
+      when(
+        () => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(offline);
+      await expectLater(
+        repo.fetchRecipe('r1'),
+        throwsA(isA<NetworkException>()),
+      );
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(offline);
+      final list = await repo.fetchRecipes(const RecipeQuery());
+      expect(list.map((r) => r.id), ['r2']);
     });
   });
 
@@ -215,7 +342,12 @@ void main() {
           () =>
               inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => detail(id: 'r1'));
+        when(
+          () =>
+              inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [summary(id: 'r1'), summary(id: 'r2')]);
         await repo.fetchRecipe('r1');
+        await repo.fetchRecipes(const RecipeQuery());
         registry.markPending('r1');
 
         when(
@@ -235,6 +367,14 @@ void main() {
                   ..where((t) => t.entityId.equals('r1')))
                 .get();
         expect(cached, isEmpty);
+
+        // The offline list no longer shows the deleted recipe.
+        when(
+          () =>
+              inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+        ).thenThrow(offline);
+        final list = await repo.fetchRecipes(const RecipeQuery());
+        expect(list.map((r) => r.id), ['r2']);
       },
     );
   });

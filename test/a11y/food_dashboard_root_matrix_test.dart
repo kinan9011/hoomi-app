@@ -1,19 +1,13 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
-import 'package:hoomi_app/features/food/data/food_controller.dart';
+import 'package:hoomi_app/features/food/data/food_overview_data.dart';
 import 'package:hoomi_app/features/food/data/food_expiry_stats_provider.dart';
-import 'package:hoomi_app/features/food/data/food_repository.dart';
 import 'package:hoomi_app/features/food/data/food_stats_provider.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/food/ui/food_dashboard_screen.dart';
 
 import '../helpers/screen_matrix.dart';
-
-/// A FoodRepository backed by an unconfigured Dio (never actually called —
-/// _FakeFoodController overrides every method that would touch it).
-final _stubRepo = FoodRepository(Dio());
 
 final _foodItemFixtures = <FoodItemOut>[
   FoodItemOut(
@@ -78,30 +72,12 @@ final _foodItemFixtures = <FoodItemOut>[
   ),
 ];
 
-/// Fake food controller: seeds state directly, never calls the repository.
-class _FakeFoodController extends FoodController {
-  _FakeFoodController()
-    : super(repository: _stubRepo, cancelToken: CancelToken()) {
-    state = const FoodState.initial().copyWith(
-      items: _foodItemFixtures,
-      total: _foodItemFixtures.length,
-      status: FoodStatus.loaded,
-    );
-  }
-
-  @override
-  Future<void> load() async {}
-
-  @override
-  Future<void> refresh() async {}
-
-  @override
-  Future<void> retry() async {}
-}
-
 List<Override> _buildOverrides() {
   return [
-    foodControllerProvider.overrideWith((ref) => _FakeFoodController()),
+    // The dashboard reads the unfiltered item list, not foodControllerProvider.
+    foodOverviewProvider.overrideWith(
+      (ref) async => FoodOverview.fromItems(_foodItemFixtures),
+    ),
     foodStatsProvider.overrideWith(
       (ref) async => const FoodStats(
         totalItems: 8,

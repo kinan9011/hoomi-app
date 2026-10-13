@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../core/pantry/pantry_enums.dart';
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -15,39 +18,11 @@ import '../../food/ui/food_barcode_scan_screen.dart';
 import '../data/shopping_detail_controller.dart';
 import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../data/shopping_stores_controller.dart';
+import '../data/shopping_trip_groups.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_store_picker.dart';
 import 'widgets/shopping_trip_item_row.dart';
-
-class TripItem {
-  const TripItem({
-    required this.id,
-    required this.name,
-    required this.quantity,
-    required this.unit,
-    required this.checked,
-    required this.aisleOrder,
-  });
-
-  final String id;
-  final String name;
-  final int quantity;
-  final String unit;
-  final bool checked;
-  final int aisleOrder;
-}
-
-class TripGroup {
-  const TripGroup({
-    required this.aisleName,
-    required this.aisleOrder,
-    required this.items,
-  });
-
-  final String aisleName;
-  final int aisleOrder;
-  final List<TripItem> items;
-}
+import 'widgets/shopping_ui_helpers.dart';
 
 class ShoppingTripScreen extends ConsumerStatefulWidget {
   const ShoppingTripScreen({
@@ -80,12 +55,27 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
   @override
   void initState() {
     super.initState();
+    // Keep the screen on while shopping; the phone is held in one hand.
+    unawaited(_setWakelock(true));
     _activeStoreId = widget.storeId;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _loadInitialStore();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    unawaited(_setWakelock(false));
+    super.dispose();
+  }
+
+  /// Best effort: the plugin is missing on some platforms and in tests.
+  static Future<void> _setWakelock(bool enable) async {
+    try {
+      await WakelockPlus.toggle(enable: enable);
+    } catch (_) {}
   }
 
   @override
@@ -199,7 +189,9 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
     required String itemId,
     required bool checked,
   }) async {
-    if (_updatingItemIds.isNotEmpty || _barcodeActionInProgress) return;
+    // Toggles are optimistic, so different items can be checked off in quick
+    // succession; only a second tap on the same in-flight item is ignored.
+    if (_updatingItemIds.contains(itemId) || _barcodeActionInProgress) return;
 
     final listId = widget.listId;
     setState(() => _updatingItemIds.add(itemId));
@@ -269,11 +261,7 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
   }
 
   Future<void> _scanBarcode() async {
-    if (_barcodeActionInProgress ||
-        _updatingItemIds.isNotEmpty ||
-        _activeStoreId == null) {
-      return;
-    }
+    if (_barcodeActionInProgress || _activeStoreId == null) return;
 
     final listId = widget.listId;
     final barcode = await Navigator.of(context).push<String>(
@@ -320,20 +308,30 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
     }
   }
 
+  String _groupLabel(AppLocalizations l10n, TripGroup group) {
+    return switch (group.kind) {
+      TripGroupKind.aisle when group.aisleName.trim().isNotEmpty =>
+        group.aisleName,
+      TripGroupKind.aisle => l10n.shoppingAisleLabel(group.aislePosition!),
+      TripGroupKind.other => l10n.shoppingTripOtherItems,
+      TripGroupKind.notAtStore => l10n.shoppingTripNotAtStore,
+    };
+  }
+
+  void _finishTrip() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      // Opened from a deep link: there is no list screen underneath.
+      context.go(Routes.shoppingListDetail_(id: widget.listId));
+    }
+  }
+
   bool _isDetailReady(ShoppingDetailState state) {
     return state.status != ShoppingDetailStatus.initial &&
         state.status != ShoppingDetailStatus.loading &&
         state.status != ShoppingDetailStatus.failure &&
         state.status != ShoppingDetailStatus.notFound;
-  }
-
-  String _formatMinorUnits(BuildContext context, int value) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    return NumberFormat.currency(
-      locale: locale,
-      symbol: '',
-      decimalDigits: 2,
-    ).format(value / 100).trim();
   }
 
   Widget _buildContent(
@@ -441,7 +439,9 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
                 ),
                 child: Row(
                   children: [
-                    Expanded(child: SectionHeader(label: group.aisleName)),
+                    Expanded(
+                      child: SectionHeader(label: _groupLabel(l10n, group)),
+                    ),
                     const SizedBox(width: HoomiSpacing.sm),
                     Flexible(
                       child: Text(
@@ -481,8 +481,7 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
                     quantity: item.quantity,
                     unit: item.unit,
                     checked: item.checked,
-                    enabled:
-                        _updatingItemIds.isEmpty && !_barcodeActionInProgress,
+                    enabled: !_barcodeActionInProgress,
                     isUpdating: _updatingItemIds.contains(item.id),
                     onToggle: () =>
                         _toggleItem(itemId: item.id, checked: item.checked),
@@ -510,8 +509,26 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
     final effectiveListName = listName == null || listName.isEmpty
         ? l10n.shoppingTripDefaultListName
         : listName;
-    final checkedCount = detailState.list?.checkedCount ?? 0;
-    final itemCount = detailState.list?.itemCount ?? 0;
+    // Count from the items so optimistic toggles move the bar immediately;
+    // the list's own counters only change after the server round trip.
+    final itemCount = detailState.items.length;
+    final checkedCount = detailState.items.where((item) => item.checked).length;
+    final allChecked = itemCount > 0 && checkedCount == itemCount;
+    final progress = itemCount == 0 ? 0.0 : checkedCount / itemCount;
+    final progressBar = ClipRRect(
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+      child: LinearProgressIndicator(
+        value: progress,
+        minHeight: 8,
+        backgroundColor: theme.colorScheme.surfaceContainerHighest,
+      ),
+    );
+    final progressLabel = Text(
+      l10n.shoppingHeaderCheckedCount(checkedCount, itemCount),
+      style: theme.textTheme.labelLarge?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+    );
 
     final titleBlock = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -557,11 +574,18 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
               ),
             ),
           ),
-        TextButton.icon(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.check_rounded),
-          label: Text(l10n.shoppingTripDone),
-        ),
+        if (allChecked)
+          FilledButton.icon(
+            onPressed: _finishTrip,
+            icon: const Icon(Icons.check_rounded),
+            label: Text(l10n.shoppingTripFinish),
+          )
+        else
+          TextButton.icon(
+            onPressed: _finishTrip,
+            icon: const Icon(Icons.check_rounded),
+            label: Text(l10n.shoppingTripDone),
+          ),
       ],
     );
 
@@ -597,54 +621,16 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          l10n.shoppingHeaderCheckedCount(
-                            checkedCount,
-                            itemCount,
-                          ),
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
+                        progressLabel,
                         const SizedBox(height: HoomiSpacing.xs),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(
-                            HoomiSpacing.radiusFull,
-                          ),
-                          child: LinearProgressIndicator(
-                            value: (checkedCount / itemCount).clamp(0.0, 1.0),
-                            minHeight: 8,
-                            backgroundColor:
-                                theme.colorScheme.surfaceContainerHighest,
-                          ),
-                        ),
+                        progressBar,
                       ],
                     )
                   : Row(
                       children: [
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusFull,
-                            ),
-                            child: LinearProgressIndicator(
-                              value: (checkedCount / itemCount).clamp(0.0, 1.0),
-                              minHeight: 8,
-                              backgroundColor:
-                                  theme.colorScheme.surfaceContainerHighest,
-                            ),
-                          ),
-                        ),
+                        Expanded(child: progressBar),
                         const SizedBox(width: HoomiSpacing.md),
-                        Text(
-                          l10n.shoppingHeaderCheckedCount(
-                            checkedCount,
-                            itemCount,
-                          ),
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
+                        progressLabel,
                       ],
                     ),
             ),
@@ -666,8 +652,17 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
     final isOverBudget = budget > 0 && total > budget;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final totalLabel = _formatMinorUnits(context, total);
-    final budgetLabel = _formatMinorUnits(context, budget);
+    final currency = ref.watch(shoppingCurrencyProvider);
+    final totalLabel = formatShoppingMinorAmount(
+      context,
+      total,
+      currency: currency,
+    );
+    final budgetLabel = formatShoppingMinorAmount(
+      context,
+      budget,
+      currency: currency,
+    );
 
     final summary = Column(
       mainAxisSize: MainAxisSize.min,
@@ -708,9 +703,7 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
     );
 
     final scanButton = FilledButton.icon(
-      onPressed: _barcodeActionInProgress || _updatingItemIds.isNotEmpty
-          ? null
-          : _scanBarcode,
+      onPressed: _barcodeActionInProgress ? null : _scanBarcode,
       icon: _barcodeActionInProgress
           ? const SizedBox.square(
               dimension: 18,

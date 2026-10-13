@@ -5,6 +5,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../models/supplies_models.dart';
 import 'supplies_repository.dart';
+import 'supplies_sync.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -112,11 +113,19 @@ final suppliesDetailControllerProvider = StateNotifierProvider.autoDispose
     ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return SuppliesDetailController(
+      late final SuppliesDetailController controller;
+      controller = SuppliesDetailController(
         itemId: itemId,
         repository: ref.read(suppliesRepositoryProvider),
         cancelToken: cancelToken,
+        onWrite: () => notifySuppliesDataChanged(ref, source: controller),
       )..load();
+      watchSuppliesDataChanges(
+        ref,
+        onChange: controller.reloadSilently,
+        owner: () => controller,
+      );
+      return controller;
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
@@ -126,12 +135,19 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     required String itemId,
     required SuppliesRepository repository,
     required CancelToken cancelToken,
+    void Function()? onWrite,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onWrite = onWrite,
        super(SuppliesDetailState.initial(itemId));
 
   final SuppliesRepository _repository;
   final CancelToken _cancelToken;
+
+  /// Reports a successful write so the list/category screens reload.
+  final void Function()? _onWrite;
+
+  void _notifyWrite() => _onWrite?.call();
 
   // ─── Load / Refresh / Retry ─────────────────────────────────────────────────
 
@@ -158,6 +174,13 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
 
   Future<void> retry() => load();
 
+  /// Reloads after a write elsewhere. A failure keeps the shown detail; a
+  /// deletion elsewhere turns into the not-found state.
+  Future<void> reloadSilently() async {
+    if (!mounted || state.detail == null) return;
+    await _loadDetail(refreshing: true);
+  }
+
   // ─── Delete Item ─────────────────────────────────────────────────────────────
 
   Future<void> deleteItem() async {
@@ -171,10 +194,12 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
         state.itemId,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
       state = state.copyWith(
         deleteStatus: SuppliesMutationStatus.success,
         clearDetail: true,
       );
+      _notifyWrite();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[SuppliesDetailController] deleteItem failed');
@@ -212,13 +237,12 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
         request,
         cancelToken: _cancelToken,
       );
+      _notifyWrite();
+      // The write succeeded: report success even if the reload failed, or a
+      // retry would restock twice.
       await _loadDetail(refreshing: true);
       if (!mounted) return;
-      if (state.status == SuppliesDetailStatus.failure) {
-        state = state.copyWith(restockStatus: SuppliesMutationStatus.failure);
-      } else {
-        state = state.copyWith(restockStatus: SuppliesMutationStatus.success);
-      }
+      state = state.copyWith(restockStatus: SuppliesMutationStatus.success);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -258,12 +282,11 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
         request,
         cancelToken: _cancelToken,
       );
+      _notifyWrite();
+      // The write succeeded: report success even if the reload failed, or a
+      // retry would consume twice.
       await _loadDetail(refreshing: true);
       if (!mounted) return false;
-      if (state.status == SuppliesDetailStatus.failure) {
-        state = state.copyWith(consumeStatus: SuppliesMutationStatus.failure);
-        return false;
-      }
       state = state.copyWith(consumeStatus: SuppliesMutationStatus.success);
       return true;
     } on DioException catch (e) {
@@ -379,13 +402,10 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
 
     try {
       await action();
+      _notifyWrite();
       await _loadDetail(refreshing: true);
       if (!mounted) return;
-      if (state.status == SuppliesDetailStatus.failure) {
-        state = state.copyWith(batchStatus: SuppliesMutationStatus.failure);
-      } else {
-        state = state.copyWith(batchStatus: SuppliesMutationStatus.success);
-      }
+      state = state.copyWith(batchStatus: SuppliesMutationStatus.success);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;

@@ -10,8 +10,8 @@ import 'supplies_repository.dart';
 
 /// Cache-aware `SuppliesRepository` provider used in production.
 ///
-/// Phase 162 / OFFREAD-05. Decorator only caches the read path; mutations
-/// still hit the network synchronously.
+/// Phase 162 / OFFREAD-05. Network-first read cache (served offline or when
+/// the server is unreachable); mutations hit the network.
 final cachedSuppliesRepositoryProvider = Provider<SuppliesRepository>((ref) {
   final decorator = CachedSuppliesRepository(
     inner: SuppliesRepository(ref.watch(dioProvider)),
@@ -20,6 +20,9 @@ final cachedSuppliesRepositoryProvider = Provider<SuppliesRepository>((ref) {
       final id = ref.read(activeGroupIdProvider);
       return id == null ? null : groupIdHash(id);
     },
+    // Unknown connectivity counts as online so the first read goes to the
+    // network rather than a possibly stale cache.
+    isOnline: () => ref.read(onlineStatusProvider).valueOrNull ?? true,
   );
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
     final wasOnline = prev?.valueOrNull ?? false;

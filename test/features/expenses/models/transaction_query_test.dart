@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
 
 void main() {
@@ -41,13 +42,26 @@ void main() {
       );
       final json = q.toApiJson();
       expect(json['tagIds'], ['t1']);
-      expect(json['tagFilterMode'], 'allOf');
+      expect(json['tagFilterMode'], 'all-of');
     });
 
-    test('default sort and sortDir emit only sortDir', () {
+    test('default sort is newest first and emits only sortDir', () {
       final q = TransactionQuery.empty();
       expect(q.toApiJson()['sort'], isNull);
-      expect(q.toApiJson()['sortDir'], 'asc');
+      expect(q.toApiJson()['sortDir'], 'desc');
+    });
+
+    test('tag modes and types use backend wire values', () {
+      expect(TagFilterMode.values.map((m) => m.wireValue), [
+        'any-of',
+        'all-of',
+        'exclude-any',
+        'exclude-all',
+      ]);
+      final q = TransactionQuery.empty().copyWith(
+        type: TransactionType.modifyBalance,
+      );
+      expect(q.toApiJson()['type'], 'modify_balance');
     });
 
     test('keyword is trimmed; empty keyword omitted', () {

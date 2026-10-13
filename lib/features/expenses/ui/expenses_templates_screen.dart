@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -13,9 +13,14 @@ import '../../expenses/models/expenses_models.dart';
 import '../data/expenses_templates_page_controller.dart';
 import 'widgets/expenses_template_card.dart';
 import 'widgets/expenses_template_form_sheet.dart';
+import 'widgets/expenses_template_tools_dialogs.dart';
 
 class ExpensesTemplatesScreen extends ConsumerStatefulWidget {
-  const ExpensesTemplatesScreen({super.key});
+  const ExpensesTemplatesScreen({super.key, this.embedded = false});
+
+  /// Hosted inside another screen's tabs (expenses settings): keep the
+  /// action buttons but drop the title/back so there is no second app bar.
+  final bool embedded;
 
   @override
   ConsumerState<ExpensesTemplatesScreen> createState() =>
@@ -52,9 +57,10 @@ class _ExpensesTemplatesScreenState
           prev?.mutationError != next.mutationError) {
         if (!mounted) return;
         final l10n = AppLocalizations.of(context)!;
-        final message = next.mutationError is String
-            ? next.mutationError as String
-            : l10n.templatesCreateError;
+        final message = userErrorMessage(
+          next.mutationError!,
+          l10n.commonActionFailed,
+        );
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(message)));
@@ -72,7 +78,13 @@ class _ExpensesTemplatesScreenState
     // Defer to the shared form sheet so the create flow stays in lock-step
     // with the edit action. The full parity form arrives in Task 4.
     final l10n = AppLocalizations.of(context)!;
-    final result = await TemplateFormSheet.show(context);
+    // Creating from the Scheduled tab starts a recurring template.
+    final result = await TemplateFormSheet.show(
+      context,
+      isScheduled:
+          ref.read(templatesPageControllerProvider).tab ==
+          TemplatesPageTab.scheduled,
+    );
     if (!context.mounted) return;
     if (result == true) {
       ScaffoldMessenger.of(
@@ -81,57 +93,25 @@ class _ExpensesTemplatesScreenState
     }
   }
 
+  // File-based JSON import / export (share sheet) — works on phones, where
+  // pasting a JSON blob into a text field or reading it off the clipboard
+  // is impractical.
   Future<void> _showImportDialog(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    final controller = TextEditingController();
     final messenger = ScaffoldMessenger.of(context);
-    final result = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.templatesImportAction),
-        content: TextField(
-          controller: controller,
-          maxLines: 6,
-          decoration: InputDecoration(
-            hintText: '[{"name":"...","amount":"..."}]',
-          ),
+    final summary = await TemplateImportDialog.show(context);
+    if (summary == null) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          l10n.templatesImportSuccess(summary.imported, summary.failed),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(l10n.templatesDeleteConfirmCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(controller.text),
-            child: Text(l10n.templatesImportAction),
-          ),
-        ],
       ),
     );
-    if (result == null || result.isEmpty) return;
-    final summary = await ref
-        .read(templatesPageControllerProvider.notifier)
-        .importFromJson(result);
-    if (!context.mounted) return;
-    final msg = summary.error != null
-        ? l10n.templatesImportFailed
-        : l10n.templatesImportSuccess(summary.imported, summary.failed);
-    messenger.showSnackBar(SnackBar(content: Text(msg)));
   }
 
-  Future<void> _showExportSnackbar(BuildContext context) async {
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final json = ref
-        .read(templatesPageControllerProvider.notifier)
-        .exportToJson();
-    await Clipboard.setData(ClipboardData(text: json));
-    if (!context.mounted) return;
-    final count = ref.read(templatesPageControllerProvider).templates.length;
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.templatesExportSnackbar(count))),
-    );
-  }
+  Future<void> _showExportDialog(BuildContext context) =>
+      TemplateExportDialog.show(context);
 
   @override
   Widget build(BuildContext context) {
@@ -181,18 +161,21 @@ class _ExpensesTemplatesScreenState
   ) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     return SliverAppBar(
-      pinned: true,
+      pinned: !widget.embedded,
+      automaticallyImplyLeading: !widget.embedded,
       backgroundColor: colors.surface,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
-      title: Text(
-        l10n.templatesModule,
-        style: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w800,
-          color: colors.ink,
-        ),
-      ),
+      title: widget.embedded
+          ? null
+          : Text(
+              l10n.templatesModule,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: colors.ink,
+              ),
+            ),
       actions: [
         IconButton(
           tooltip: l10n.templatesImportAction,
@@ -202,7 +185,9 @@ class _ExpensesTemplatesScreenState
         IconButton(
           tooltip: l10n.templatesExportAction,
           icon: const Icon(Icons.file_download_outlined),
-          onPressed: () => _showExportSnackbar(context),
+          onPressed: state.templates.isEmpty
+              ? null
+              : () => _showExportDialog(context),
         ),
         IconButton(
           tooltip: l10n.templatesCreateAction,
@@ -645,7 +630,7 @@ class _ExpensesTemplatesScreenState
             child: EmptyStateView(
               icon: Icons.copy_all_outlined,
               title: l10n.templatesEmptyTitle,
-              subtitle: l10n.templatesEmptyBody,
+              subtitle: l10n.expensesTemplatesEmptyBody,
               action: FilledButton.icon(
                 icon: const Icon(Icons.add),
                 onPressed: () => _showCreateSheet(context),
@@ -830,12 +815,22 @@ class _TemplatesGrid extends StatelessWidget {
       LayoutBreakpoint.medium => 2,
       LayoutBreakpoint.expanded => 3,
     };
+    if (crossAxisCount == 1) {
+      // Phones: a list lets each card take its natural height (long names,
+      // tags, large text scale) instead of overflowing a fixed-ratio tile.
+      return SliverList.separated(
+        itemCount: templates.length,
+        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
+        itemBuilder: (context, index) =>
+            TemplateCard(template: templates[index]),
+      );
+    }
     return SliverGrid(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
         crossAxisSpacing: HoomiSpacing.sm,
         mainAxisSpacing: HoomiSpacing.sm,
-        childAspectRatio: 1.15,
+        mainAxisExtent: 250,
       ),
       delegate: SliverChildBuilderDelegate(
         (context, index) => TemplateCard(template: templates[index]),

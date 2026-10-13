@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
@@ -8,6 +9,7 @@ import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/modules_controller.dart';
 import '../models/admin_models.dart';
+import 'widgets/admin_form_helpers.dart';
 import 'widgets/admin_section_body.dart';
 
 class AdminModulesScreen extends ConsumerWidget {
@@ -29,13 +31,19 @@ class AdminModulesScreen extends ConsumerWidget {
       body: AdminSectionBody(
         title: l10n.adminModulesTitle,
         subtitle: l10n.adminModulesSubtitle,
+        maxWidth: 720,
         onRefresh: notifier.load,
         errorMessage: state.sectionError == null
             ? null
-            : l10n.adminModuleActionError,
+            : adminErrorText(
+                l10n,
+                state.sectionError,
+                l10n.adminModuleActionError,
+              ),
         retryLabel: l10n.retry,
         onRetry: notifier.load,
         slivers: state.modules.when(
+          skipLoadingOnRefresh: true,
           loading: () => const [
             SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
           ],
@@ -62,25 +70,31 @@ class AdminModulesScreen extends ConsumerWidget {
                 ]
               : [
                   SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        l10n.adminScopeActiveCollection,
+                        style: HoomiOneUi.subList(context)?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
                     child: HoomiOneUiInteractionBlock(
                       padding: EdgeInsets.zero,
                       child: Column(
                         children: [
-                          for (
-                            var index = 0;
-                            index < modules.length;
-                            index++
-                          ) ...[
+                          for (var i = 0; i < modules.length; i++) ...[
                             _ModuleTile(
-                              key: ValueKey(modules[index].id),
-                              module: modules[index],
-                              isToggling: state.actionId == modules[index].id,
-                              onChanged: (enabled) => notifier.toggleModule(
-                                modules[index].id,
-                                enabled,
-                              ),
+                              key: ValueKey(modules[i].id),
+                              module: modules[i],
+                              isToggling: state.actionId == modules[i].id,
+                              locked: state.actionId != null,
+                              onChanged: (enabled) =>
+                                  notifier.toggleModule(modules[i].id, enabled),
                             ),
-                            if (index != modules.length - 1)
+                            if (i != modules.length - 1)
                               const Divider(height: 1),
                           ],
                         ],
@@ -99,34 +113,98 @@ class _ModuleTile extends StatelessWidget {
     super.key,
     required this.module,
     required this.isToggling,
+    required this.locked,
     required this.onChanged,
   });
 
   final AppModule module;
   final bool isToggling;
+  final bool locked;
   final ValueChanged<bool> onChanged;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final warningColor =
+        theme.extension<HoomiColors>()?.warning ?? colorScheme.tertiary;
+    final notes = <Widget>[
+      if (module.critical)
+        _Badge(
+          icon: Icons.lock_outline,
+          label: l10n.adminModuleRequired,
+          color: colorScheme.onSurfaceVariant,
+        ),
+      if (!module.allowed)
+        _Badge(
+          icon: Icons.info_outline,
+          label: l10n.adminModuleNotInPlan,
+          color: module.warning ? warningColor : colorScheme.onSurfaceVariant,
+        ),
+    ];
 
-    return SwitchListTile(
-      title: Text(module.name, style: HoomiOneUi.mainList(context)),
-      subtitle: Text(
-        module.description,
-        style: HoomiOneUi.subList(
-          context,
-        )?.copyWith(color: colorScheme.onSurfaceVariant),
+    return MergeSemantics(
+      child: SwitchListTile(
+        isThreeLine: notes.isNotEmpty && module.description.isNotEmpty,
+        title: Text(module.name, style: HoomiOneUi.mainList(context)),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (module.description.isNotEmpty)
+              Text(
+                module.description,
+                style: HoomiOneUi.subList(
+                  context,
+                )?.copyWith(color: colorScheme.onSurfaceVariant),
+              ),
+            if (notes.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Wrap(spacing: 12, runSpacing: 4, children: notes),
+            ],
+          ],
+        ),
+        secondary: isToggling
+            ? const SizedBox.square(
+                dimension: 24,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Icon(
+                Icons.extension_outlined,
+                color: module.enabled
+                    ? colorScheme.primary
+                    : colorScheme.onSurfaceVariant,
+              ),
+        value: module.enabled,
+        onChanged: module.critical || locked ? null : onChanged,
       ),
-      secondary: isToggling
-          ? const SizedBox.square(
-              dimension: 24,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : Icon(Icons.extension_outlined, color: colorScheme.onSurfaceVariant),
-      value: module.enabled,
-      onChanged: isToggling ? null : onChanged,
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge({required this.icon, required this.label, required this.color});
+
+  final IconData icon;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: color),
+        const SizedBox(width: 4),
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.copyWith(color: color),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -18,6 +18,8 @@ final wardrobeTripsRepositoryProvider = Provider<WardrobeTripsRepository>((
   return WardrobeTripsRepository(ref.watch(dioProvider));
 });
 
+const int wardrobeTripsPageSize = 50;
+
 class WardrobeTripsRepository {
   const WardrobeTripsRepository(this._dio);
 
@@ -37,12 +39,17 @@ class WardrobeTripsRepository {
     return WardrobeTrip.fromJson(response.data ?? const {});
   }
 
+  /// `GET /trips` pages with `limit` (1..200) / `offset`; the response's
+  /// `has_more` says whether another page follows.
   Future<WardrobeTripsListResponse> fetchTrips({
+    int limit = wardrobeTripsPageSize,
+    int offset = 0,
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         WardrobeApiPaths.trips,
+        queryParameters: {'limit': limit, 'offset': offset},
         cancelToken: cancelToken,
       ),
     );
@@ -62,9 +69,12 @@ class WardrobeTripsRepository {
     return WardrobeTripDetailResponse.fromJson(response.data ?? const {});
   }
 
+  /// `PUT /trips/{id}` is a full replace: both dates are required
+  /// (`YYYY-MM-DD`) and every other field is overwritten (an empty string
+  /// clears it), so callers always send the complete trip.
   Future<WardrobeTrip> updateTrip(
     String id,
-    WardrobeTripUpdateRequest request, {
+    WardrobeTripWriteRequest request, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(

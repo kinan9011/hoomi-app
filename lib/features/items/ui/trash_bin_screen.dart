@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../auth/ui/auth_error_banner.dart';
+import '../data/items_controller.dart';
 import '../data/trash_bin_controller.dart';
 import '../models/item_models.dart';
 import '../../../core/routing/adaptive_shell.dart';
@@ -14,86 +17,50 @@ class TrashBinScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final state = ref.watch(trashBinControllerProvider);
     final notifier = ref.read(trashBinControllerProvider.notifier);
+    final items = state.data.valueOrNull ?? const <ItemTrashOut>[];
 
     return Scaffold(
       appBar: AppBar(
         leading: shellLeading(context),
         title: Text(l10n.trashTitle),
+        actions: [
+          if (items.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.delete_sweep_outlined),
+              tooltip: l10n.itemsListTrashEmptyAction,
+              onPressed: state.isSubmitting
+                  ? null
+                  : () => _onEmptyTrash(context, ref, l10n, items.length),
+            ),
+        ],
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async => notifier.load(),
-                child: state.data.when(
-                  loading: () => const LoadingView(),
-                  error: (e, _) => Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AuthErrorBanner(message: e.toString()),
-                        TextButton(
-                          onPressed: () => notifier.load(),
-                          child: Text(l10n.trashRetry),
-                        ),
-                      ],
+        child: RefreshIndicator(
+          onRefresh: notifier.load,
+          // Every state is scrollable so pull-to-refresh works on the empty
+          // and error states too.
+          child: state.data.when(
+            skipLoadingOnRefresh: true,
+            loading: () => const LoadingView(),
+            error: (_, _) => _Scrollable(
+              child: ErrorView(
+                message: l10n.trashLoadError,
+                retryLabel: l10n.trashRetry,
+                onRetry: notifier.load,
+              ),
+            ),
+            data: (items) => items.isEmpty
+                ? _Scrollable(
+                    child: EmptyStateView(
+                      icon: Icons.delete_outline,
+                      title: l10n.trashEmpty,
+                      subtitle: l10n.trashEmptyHint,
                     ),
-                  ),
-                  data: (items) => items.isEmpty
-                      ? _buildEmptyState(context, theme, colorScheme, l10n)
-                      : _buildList(
-                          context,
-                          ref,
-                          theme,
-                          colorScheme,
-                          l10n,
-                          items,
-                          state.isSubmitting,
-                        ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(
-    BuildContext context,
-    ThemeData theme,
-    ColorScheme colorScheme,
-    AppLocalizations l10n,
-  ) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.delete_outline,
-              size: 64,
-              color: colorScheme.onSurfaceVariant,
-            ),
-            const SizedBox(height: 16),
-            Text(l10n.trashEmpty, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(
-              l10n.trashEmptyHint,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
+                  )
+                : _buildList(context, ref, l10n, items, state),
+          ),
         ),
       ),
     );
@@ -102,57 +69,85 @@ class TrashBinScreen extends ConsumerWidget {
   Widget _buildList(
     BuildContext context,
     WidgetRef ref,
-    ThemeData theme,
-    ColorScheme colorScheme,
     AppLocalizations l10n,
     List<ItemTrashOut> items,
-    bool isSubmitting,
+    TrashBinState state,
   ) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return ListView.builder(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.lg),
       itemCount: items.length,
-      itemBuilder: (_, i) {
-        final item = items[i];
+      // Mutation failures surface as snackbars; load failures as ErrorView.
+      itemBuilder: (_, index) {
+        final item = items[index];
         final daysLeft = _daysUntilExpiry(item.expiresAt);
-        return ListTile(
-          leading: const Icon(Icons.inventory_2_outlined),
-          title: Text(item.name),
-          subtitle: Text(
-            daysLeft != null
-                ? 'Expires in $daysLeft day${daysLeft == 1 ? '' : 's'}'
-                : item.location?.name ?? '',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: daysLeft != null && daysLeft <= 2
-                  ? colorScheme.error
-                  : colorScheme.onSurfaceVariant,
-            ),
+        final busy = state.busyIds.contains(item.id);
+        final subtitle = [
+          ?item.location?.name,
+          if (daysLeft != null) l10n.itemsListTrashExpiresIn(daysLeft),
+        ].join(' · ');
+        // Title and subtitle stack above the actions instead of competing
+        // with a trailing button pair for width (320dp / 2x text).
+        return Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            HoomiSpacing.md,
+            HoomiSpacing.sm,
+            HoomiSpacing.sm,
+            HoomiSpacing.sm,
           ),
-          trailing: isSubmitting
-              ? const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
+          child: Row(
+            children: [
+              const Icon(Icons.inventory_2_outlined),
+              const SizedBox(width: HoomiSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    IconButton(
-                      icon: const Icon(Icons.restore),
-                      tooltip: l10n.trashRestore,
-                      onPressed: () => _onRestore(context, ref, l10n, item.id),
+                    Text(
+                      item.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall,
                     ),
-                    IconButton(
-                      icon: Icon(
-                        Icons.delete_forever,
-                        color: colorScheme.error,
+                    if (subtitle.isNotEmpty)
+                      Text(
+                        subtitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: daysLeft != null && daysLeft <= 2
+                              ? colorScheme.error
+                              : colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                      tooltip: l10n.trashDeleteForever,
-                      onPressed: () =>
-                          _onDeleteForever(context, ref, l10n, item.id),
-                    ),
                   ],
                 ),
+              ),
+              if (busy)
+                const Padding(
+                  padding: EdgeInsets.all(HoomiSpacing.md),
+                  child: SizedBox.square(
+                    dimension: 24,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                )
+              else ...[
+                IconButton(
+                  icon: const Icon(Icons.restore),
+                  tooltip: l10n.trashRestore,
+                  onPressed: () => _onRestore(context, ref, l10n, item.id),
+                ),
+                IconButton(
+                  icon: Icon(Icons.delete_forever, color: colorScheme.error),
+                  tooltip: l10n.trashDeleteForever,
+                  onPressed: () =>
+                      _onDeleteForever(context, ref, l10n, item.id),
+                ),
+              ],
+            ],
+          ),
         );
       },
     );
@@ -164,6 +159,14 @@ class TrashBinScreen extends ConsumerWidget {
     return diff.isNegative ? 0 : diff.inDays;
   }
 
+  /// The items list is kept alive by the shell; refresh it in place so a
+  /// restored/purged item shows up (or stays gone) without a manual pull.
+  void _refreshItemsList(WidgetRef ref) {
+    if (ref.exists(itemsControllerProvider)) {
+      ref.read(itemsControllerProvider.notifier).refreshAfterItemMutation();
+    }
+  }
+
   Future<void> _onRestore(
     BuildContext context,
     WidgetRef ref,
@@ -173,6 +176,7 @@ class TrashBinScreen extends ConsumerWidget {
     final ok = await ref
         .read(trashBinControllerProvider.notifier)
         .restoreItem(id);
+    if (ok) _refreshItemsList(ref);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -181,17 +185,17 @@ class TrashBinScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _onDeleteForever(
+  Future<bool> _confirmDestructive(
     BuildContext context,
-    WidgetRef ref,
-    AppLocalizations l10n,
-    String id,
-  ) async {
+    AppLocalizations l10n, {
+    required String title,
+    required String body,
+  }) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(l10n.trashDeleteForeverConfirmTitle),
-        content: Text(l10n.trashDeleteForeverConfirmBody),
+        title: Text(title),
+        content: Text(body),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -200,6 +204,7 @@ class TrashBinScreen extends ConsumerWidget {
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l10n.trashDeleteForeverConfirm),
@@ -207,7 +212,22 @@ class TrashBinScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (confirmed != true || !context.mounted) return;
+    return confirmed == true;
+  }
+
+  Future<void> _onDeleteForever(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    String id,
+  ) async {
+    final confirmed = await _confirmDestructive(
+      context,
+      l10n,
+      title: l10n.trashDeleteForeverConfirmTitle,
+      body: l10n.trashDeleteForeverConfirmBody,
+    );
+    if (!confirmed || !context.mounted) return;
     final ok = await ref
         .read(trashBinControllerProvider.notifier)
         .permanentlyDelete(id);
@@ -216,6 +236,55 @@ class TrashBinScreen extends ConsumerWidget {
       SnackBar(
         content: Text(
           ok ? l10n.trashDeleteForeverSuccess : l10n.trashDeleteForeverError,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onEmptyTrash(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    int count,
+  ) async {
+    final confirmed = await _confirmDestructive(
+      context,
+      l10n,
+      title: l10n.itemsListTrashEmptyConfirmTitle,
+      body: l10n.itemsListTrashEmptyConfirmBody(count),
+    );
+    if (!confirmed || !context.mounted) return;
+    final failed = await ref
+        .read(trashBinControllerProvider.notifier)
+        .emptyTrash();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          failed == 0
+              ? l10n.trashEmpty
+              : l10n.itemsListTrashEmptyPartial(failed),
+        ),
+      ),
+    );
+  }
+}
+
+/// Makes a non-list state fill the viewport and stay scrollable so the
+/// surrounding RefreshIndicator can still be pulled.
+class _Scrollable extends StatelessWidget {
+  const _Scrollable({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Center(child: child),
         ),
       ),
     );

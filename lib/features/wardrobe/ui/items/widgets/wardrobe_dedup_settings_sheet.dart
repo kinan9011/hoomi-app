@@ -5,6 +5,7 @@
 // userErrorMessage rather than a silent failure.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -47,6 +48,9 @@ class WardrobeDedupSettingsSheet extends ConsumerWidget {
                     ),
                   ),
                   IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
@@ -183,9 +187,55 @@ class _DedupSettingsBodyState extends ConsumerState<_DedupSettingsBody> {
     }
   }
 
+  Widget _numberField(TextEditingController controller, String label) {
+    return TextField(
+      controller: controller,
+      keyboardType: TextInputType.number,
+      inputFormatters: [
+        FilteringTextInputFormatter.digitsOnly,
+        LengthLimitingTextInputFormatter(7),
+      ],
+      decoration: InputDecoration(labelText: label),
+      onChanged: (_) => setState(() {}),
+    );
+  }
+
+  /// Two fields side by side, stacked on narrow widths / large text so the
+  /// labels stay readable.
+  Widget _pair(Widget first, Widget second) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 420 ||
+            MediaQuery.textScalerOf(context).scale(1) > 1.4) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              first,
+              const SizedBox(height: HoomiSpacing.sm),
+              second,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: first),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(child: second),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
+    final percent = NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: 1,
+    );
     final status = widget.status;
     final canEnable = status.qualifiesToEnable || status.enabled;
     final preview = computeDedupPrecisionRecall(
@@ -213,8 +263,8 @@ class _DedupSettingsBodyState extends ConsumerState<_DedupSettingsBody> {
                 else ...[
                   Text(
                     l10n.wardrobeDedupSettingsPrecisionRecall(
-                      ((status.lastPrecision ?? 0) * 100).toStringAsFixed(1),
-                      ((status.lastRecall ?? 0) * 100).toStringAsFixed(1),
+                      percent.format((status.lastPrecision ?? 0) * 100),
+                      percent.format((status.lastRecall ?? 0) * 100),
                     ),
                   ),
                   Text(
@@ -224,9 +274,9 @@ class _DedupSettingsBodyState extends ConsumerState<_DedupSettingsBody> {
                     ),
                   ),
                   Text(
-                    DateFormat.yMMMd().add_Hm().format(
-                      status.lastMeasuredAt!.toLocal(),
-                    ),
+                    DateFormat.yMMMd(
+                      locale,
+                    ).add_Hm().format(status.lastMeasuredAt!.toLocal()),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -251,88 +301,31 @@ class _DedupSettingsBodyState extends ConsumerState<_DedupSettingsBody> {
         ),
         if (_measurementExpanded) ...[
           const SizedBox(height: HoomiSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _corpusSizeCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: l10n.wardrobeDedupSettingsCorpusSizeLabel,
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextField(
-                  controller: _thresholdCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: l10n.wardrobeDedupSettingsThresholdLabel,
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-            ],
+          _pair(
+            _numberField(
+              _corpusSizeCtrl,
+              l10n.wardrobeDedupSettingsCorpusSizeLabel,
+            ),
+            _numberField(
+              _thresholdCtrl,
+              l10n.wardrobeDedupSettingsThresholdLabel,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _tpCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: l10n.wardrobeDedupSettingsTruePositiveLabel,
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextField(
-                  controller: _fpCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: l10n.wardrobeDedupSettingsFalsePositiveLabel,
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-            ],
+          _pair(
+            _numberField(_tpCtrl, l10n.wardrobeDedupSettingsTruePositiveLabel),
+            _numberField(_fpCtrl, l10n.wardrobeDedupSettingsFalsePositiveLabel),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _tnCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: l10n.wardrobeDedupSettingsTrueNegativeLabel,
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextField(
-                  controller: _fnCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: l10n.wardrobeDedupSettingsFalseNegativeLabel,
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-            ],
+          _pair(
+            _numberField(_tnCtrl, l10n.wardrobeDedupSettingsTrueNegativeLabel),
+            _numberField(_fnCtrl, l10n.wardrobeDedupSettingsFalseNegativeLabel),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(
             l10n.wardrobeDedupSettingsPrecisionRecall(
-              (preview.precision * 100).toStringAsFixed(1),
-              (preview.recall * 100).toStringAsFixed(1),
+              percent.format(preview.precision * 100),
+              percent.format(preview.recall * 100),
             ),
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -342,10 +335,7 @@ class _DedupSettingsBodyState extends ConsumerState<_DedupSettingsBody> {
             child: _submittingMeasurement
                 ? const SizedBox.square(
                     dimension: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
+                    child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : Text(l10n.wardrobeDedupSettingsSaveMeasurementAction),
           ),

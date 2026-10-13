@@ -113,6 +113,10 @@ class WardrobeRuleFinding with _$WardrobeRuleFinding {
     String? subjectSummary,
     String? explanation,
     @Default(false) bool forced,
+    // Machine-readable reason (WR37): packing findings and wishlist advice
+    // carry a stable `code` + `params`; the English text is the fallback.
+    String? code,
+    @Default(<String, dynamic>{}) Map<String, dynamic> params,
   }) = _WardrobeRuleFinding;
 
   factory WardrobeRuleFinding.fromJson(Map<String, dynamic> json) =>
@@ -122,8 +126,9 @@ class WardrobeRuleFinding with _$WardrobeRuleFinding {
 /// Shared create/update request body (`lookBody`) for `POST /looks` and
 /// `PUT /looks/{id}`. `occasion`/`season`/`weather`/`dressCode` default
 /// server-side to `any`/`all_season`/`any`/`none` respectively when empty.
-/// On update, `items: null`/omitted leaves the existing item set untouched;
-/// providing `items` (even `[]`) replaces the whole set.
+/// On update, an omitted `items` key leaves the existing item set untouched
+/// (WR23); providing `items` (even `[]`) replaces the whole set. A null
+/// [items] is therefore left out of the JSON.
 @freezed
 class WardrobeLookWriteRequest with _$WardrobeLookWriteRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
@@ -136,7 +141,7 @@ class WardrobeLookWriteRequest with _$WardrobeLookWriteRequest {
     String? notes,
     int? rating,
     String? coverPhotoMetaId,
-    List<WardrobeLookItemInput>? items,
+    @JsonKey(includeIfNull: false) List<WardrobeLookItemInput>? items,
     bool? forceSave,
   }) = _WardrobeLookWriteRequest;
 
@@ -181,19 +186,15 @@ class WardrobeLookBlockedBody with _$WardrobeLookBlockedBody {
       _$WardrobeLookBlockedBodyFromJson(json);
 }
 
-/// `GET /looks/{id}` response (`looksvc.LookDetail`). NOTE (looks.md
-/// blocker): this DTO also has no `json:` tags — `Look`/`Items` are
-/// PascalCase, unlike [WardrobeLookSaveResult]'s lowercase keys. `look` is
-/// kept as a raw JSON value (`ent.WardrobeLook` shape not independently
-/// confirmed).
+/// `GET /looks/{id}` response (`looksvc.LookDetail`, snake_case `look`/
+/// `items` — WR34). `look` is the `looksvc.LookRow` wire shape, which sends
+/// zero values (`rating: 0`, empty `notes`) explicitly (WR33).
 @freezed
 class WardrobeLookDetail with _$WardrobeLookDetail {
   @JsonSerializable(explicitToJson: true)
   const factory WardrobeLookDetail({
-    @JsonKey(name: 'Look') Object? look,
-    @JsonKey(name: 'Items')
-    @Default(<WardrobeLookItem>[])
-    List<WardrobeLookItem> items,
+    Object? look,
+    @Default(<WardrobeLookItem>[]) List<WardrobeLookItem> items,
   }) = _WardrobeLookDetail;
 
   factory WardrobeLookDetail.fromJson(Map<String, dynamic> json) =>
@@ -227,16 +228,14 @@ class WardrobeLookDeleteResponse with _$WardrobeLookDeleteResponse {
       _$WardrobeLookDeleteResponseFromJson(json);
 }
 
-/// `POST /looks/{id}/clone` response (`looksvc.CloneResult`). Also has no
-/// `json:` tags — PascalCase `NewLookID`/`Items`.
+/// `POST /looks/{id}/clone` response (`looksvc.CloneResult`, snake_case
+/// `new_look_id`/`items` — WR34).
 @freezed
 class WardrobeLookCloneResult with _$WardrobeLookCloneResult {
-  @JsonSerializable(explicitToJson: true)
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeLookCloneResult({
-    @JsonKey(name: 'NewLookID') required String newLookId,
-    @JsonKey(name: 'Items')
-    @Default(<WardrobeLookItem>[])
-    List<WardrobeLookItem> items,
+    required String newLookId,
+    @Default(<WardrobeLookItem>[]) List<WardrobeLookItem> items,
   }) = _WardrobeLookCloneResult;
 
   factory WardrobeLookCloneResult.fromJson(Map<String, dynamic> json) =>
@@ -278,20 +277,24 @@ class WardrobeLookRemoveItemResponse with _$WardrobeLookRemoveItemResponse {
 /// `subject_kind` has `subcategory` but no `any`; `target_kind` has `any`
 /// but no `subcategory`. `colour` (not `color`) is the confirmed British
 /// spelling on the wire — do not "correct" it.
+///
+/// The row is an ent struct with `omitempty` tags, so a DISABLED rule has
+/// no `enabled` key at all (`false` is the zero value). `enabled` therefore
+/// defaults to `false`, never `true`.
 @freezed
 class WardrobeRule with _$WardrobeRule {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeRule({
     required String id,
-    required String groupId,
+    @Default('') String groupId,
     required String kind,
     required String subjectKind,
     required String subjectValue,
     required String targetKind,
     required String targetValue,
     required String severity,
-    required String reason,
-    @Default(true) bool enabled,
+    @Default('') String reason,
+    @Default(false) bool enabled,
   }) = _WardrobeRule;
 
   factory WardrobeRule.fromJson(Map<String, dynamic> json) =>
@@ -496,15 +499,15 @@ class WardrobePlanCreateRequest with _$WardrobePlanCreateRequest {
       _$WardrobePlanCreateRequestFromJson(json);
 }
 
-/// `PUT /plans/{id}` request — genuinely partial-patch for `lookId`/
-/// `plannedOn`. NOTE (calendar.md blocker): `note` can currently NEVER be
-/// updated via this route — `NoteSet` is never wired from the wire body
-/// server-side, so a sent `note` is silently ignored. The field is still
-/// modeled here (honest wire shape) but callers should not promise users
-/// that editing it has any effect until the backend fixes this.
+/// `PUT /plans/{id}` request — partial patch: a null field is left out of
+/// the JSON and keeps the stored value. `note: ""` clears the note (WR24).
 @freezed
 class WardrobePlanUpdateRequest with _$WardrobePlanUpdateRequest {
-  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  @JsonSerializable(
+    fieldRename: FieldRename.snake,
+    explicitToJson: true,
+    includeIfNull: false,
+  )
   const factory WardrobePlanUpdateRequest({
     String? lookId,
     @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: _dateOnlyToJson)
@@ -546,6 +549,11 @@ class WardrobeReportCandidate with _$WardrobeReportCandidate {
     @Default(0) int wears,
     int? costPerWearMinor,
     String? sourceRuleId,
+    // WR38: ISO currency of costPerWearMinor (the item's purchase currency).
+    String? currency,
+    // WR37: stable reason code + params; `reason` is the English fallback.
+    String? code,
+    @Default(<String, dynamic>{}) Map<String, dynamic> params,
   }) = _WardrobeReportCandidate;
 
   factory WardrobeReportCandidate.fromJson(Map<String, dynamic> json) =>

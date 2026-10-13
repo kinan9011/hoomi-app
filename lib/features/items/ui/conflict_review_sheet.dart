@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/offline/conflict_record_store.dart';
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
@@ -21,6 +24,8 @@ class ConflictReviewSheet extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final rowsAsync = ref.watch(unreviewedConflictsForGroupProvider);
 
+    final rows = rowsAsync.valueOrNull ?? const <ConflictRecordSummary>[];
+
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -31,9 +36,26 @@ class ConflictReviewSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.conflictReviewSheetTitle,
-              style: Theme.of(context).textTheme.titleLarge,
+            // Wrap: the "mark all" action drops below the title instead of
+            // squeezing it at 320dp / 2x text.
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: HoomiSpacing.sm,
+              children: [
+                Text(
+                  l10n.conflictReviewSheetTitle,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                if (rows.length > 1)
+                  TextButton(
+                    onPressed: () async {
+                      await markConflictsReviewed(ref, rows.map((r) => r.id));
+                      if (context.mounted) Navigator.of(context).maybePop();
+                    },
+                    child: Text(l10n.itemsListConflictMarkAll),
+                  ),
+              ],
             ),
             const SizedBox(height: HoomiSpacing.md),
             Flexible(
@@ -49,13 +71,16 @@ class ConflictReviewSheet extends ConsumerWidget {
                         Divider(height: 1, color: colors.hairlineSoft),
                     itemBuilder: (_, i) => _ConflictRow(
                       summary: rows[i],
-                      isLast: i == rows.length - 1,
+                      isLast: rows.length == 1,
                     ),
                   );
                 },
                 loading: () => const LoadingView(),
-                error: (e, _) =>
-                    ErrorView(message: l10n.conflictReviewSheetError),
+                error: (e, _) => ErrorView(
+                  message: l10n.conflictReviewSheetError,
+                  onRetry: () =>
+                      ref.invalidate(unreviewedConflictsForGroupProvider),
+                ),
               ),
             ),
           ],
@@ -119,29 +144,62 @@ class _ConflictRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-      title: Text(
-        _kindLabel(l10n),
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: colors.ink,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      subtitle: Text(
-        '${summary.entityType}:${summary.entityId}',
-        style: Theme.of(
-          context,
-        ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-      ),
-      trailing: TextButton(
-        onPressed: () async {
-          await markConflictReviewed(ref, summary.id);
-          if (isLast && context.mounted) {
-            Navigator.of(context).maybePop();
-          }
-        },
-        child: Text(l10n.conflictReviewMarkReviewed),
+    final textTheme = Theme.of(context).textTheme;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final resolvedAt = DateFormat.yMMMd(
+      locale,
+    ).add_jm().format(summary.resolvedAt.toLocal());
+    final isItem = summary.entityType == 'item';
+
+    // Column + Wrap instead of a ListTile with a trailing button: the
+    // trailing "Mark reviewed" took the title's width at 320dp / 2x text.
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            summary.entityName ?? l10n.itemsListConflictUnnamed,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: textTheme.titleSmall?.copyWith(color: colors.ink),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            _kindLabel(l10n),
+            style: textTheme.bodyMedium?.copyWith(
+              color: colors.ink,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            l10n.itemsListConflictResolvedAt(resolvedAt),
+            style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+          ),
+          Wrap(
+            spacing: HoomiSpacing.sm,
+            children: [
+              if (isItem)
+                TextButton(
+                  onPressed: () {
+                    final router = GoRouter.of(context);
+                    Navigator.of(context).maybePop();
+                    router.go(Routes.itemsDetail_(id: summary.entityId));
+                  },
+                  child: Text(l10n.itemsListConflictViewItem),
+                ),
+              TextButton(
+                onPressed: () async {
+                  await markConflictReviewed(ref, summary.id);
+                  if (isLast && context.mounted) {
+                    Navigator.of(context).maybePop();
+                  }
+                },
+                child: Text(l10n.conflictReviewMarkReviewed),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -189,11 +247,13 @@ class ConflictResolvedBadge extends ConsumerWidget {
                   children: [
                     Icon(Icons.merge_type, size: 16, color: colors.warning),
                     const SizedBox(width: HoomiSpacing.xs),
-                    Text(
-                      l10n.conflictResolvedBadge,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge?.copyWith(color: colors.warning),
+                    Flexible(
+                      child: Text(
+                        l10n.conflictResolvedBadge,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.labelLarge?.copyWith(color: colors.warning),
+                      ),
                     ),
                   ],
                 ),

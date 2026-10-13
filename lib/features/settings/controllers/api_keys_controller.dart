@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
+import 'active_group_notifier.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -22,14 +24,14 @@ class ApiKeysState {
   final AsyncValue<List<ApiKey>> apiKeys;
   final bool isSubmitting;
   final String? deletingId;
-  final String? sectionError;
+  final Object? sectionError;
 
   ApiKeysState copyWith({
     AsyncValue<List<ApiKey>>? apiKeys,
     bool? isSubmitting,
     String? deletingId,
     bool clearDeletingId = false,
-    String? sectionError,
+    Object? sectionError,
     bool clearSectionError = false,
   }) {
     return ApiKeysState(
@@ -45,6 +47,10 @@ class ApiKeysState {
 
 final apiKeysControllerProvider =
     StateNotifierProvider<ApiKeysController, ApiKeysState>((ref) {
+      // Keys belong to the user within a collection: rebuild on
+      // login/logout and collection switch.
+      ref.watch(activeAuthTokenProvider);
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ApiKeysController(
@@ -71,66 +77,68 @@ class ApiKeysController extends StateNotifier<ApiKeysState> {
     );
     try {
       final keys = await _repository.fetchApiKeys(cancelToken: _cancelToken);
-      state = state.copyWith(apiKeys: AsyncData(keys));
+      if (mounted) state = state.copyWith(apiKeys: AsyncData(keys));
     } catch (e, st) {
       if (e is DioException && e.type == DioExceptionType.cancel) return;
       printError(e, st, '[ApiKeysController] load failed');
-      state = state.copyWith(apiKeys: AsyncError(e, st));
+      if (mounted) state = state.copyWith(apiKeys: AsyncError(e, st));
     }
   }
 
-  /// Returns the created [ApiKey] WITH its `value` field populated (for the
-  /// "show once" UI dialog). The key stored in [state.apiKeys] has `value`
-  /// set to null — mirroring the shape returned by GET /api/v1/api-keys.
-  Future<ApiKey?> createKey(String name) async {
-    if (state.isSubmitting) return null;
+  /// Creates a key and returns it WITH its one-time secret ([ApiKey.value])
+  /// for the "copy it now" dialog, or null on error. The list copy drops
+  /// the secret, like GET /api/v1/api-keys does.
+  ///
+  /// [permissions] maps `inventory` / `notifications` to `read_only` or
+  /// `read_write` and must not be empty.
+  Future<ApiKey?> createKey(
+    String name, {
+    required Map<String, String> permissions,
+    DateTime? expiresAt,
+  }) async {
+    if (state.isSubmitting || permissions.isEmpty) return null;
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
       final newKey = await _repository.createApiKey(
         name.trim(),
+        permissions: permissions,
+        expiresAt: expiresAt,
         cancelToken: _cancelToken,
       );
-      // Add to list WITHOUT the value field (mirrors GET list response shape)
-      final current = state.apiKeys is AsyncData<List<ApiKey>>
-          ? (state.apiKeys as AsyncData<List<ApiKey>>).value
-          : <ApiKey>[];
-      final keyForList = ApiKey(
-        id: newKey.id,
-        name: newKey.name,
-        createdAt: newKey.createdAt,
-        lastUsedAt: newKey.lastUsedAt,
-        // value intentionally omitted (null) in list
-      );
+      final current = state.apiKeys.valueOrNull ?? const <ApiKey>[];
       state = state.copyWith(
-        apiKeys: AsyncData([keyForList, ...current]),
+        apiKeys: AsyncData([newKey.copyWith(value: null), ...current]),
         isSubmitting: false,
       );
-      return newKey; // Return WITH value — caller (UI) shows it once in dialog
+      return newKey;
     } catch (e) {
       if (e is DioException && e.type == DioExceptionType.cancel) return null;
       printError(e, null, '[ApiKeysController] createKey failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
+      state = state.copyWith(isSubmitting: false, sectionError: e);
       return null;
     }
   }
 
-  Future<void> deleteKey(String id) async {
-    if (state.deletingId != null) return;
-    state = state.copyWith(deletingId: id);
+  /// Revokes a key. Returns true on success; on failure the error is in
+  /// [ApiKeysState.sectionError] and the key stays listed.
+  Future<bool> deleteKey(String id) async {
+    if (state.deletingId != null) return false;
+    state = state.copyWith(deletingId: id, clearSectionError: true);
     try {
       await _repository.deleteApiKey(id, cancelToken: _cancelToken);
-      if (state.apiKeys is AsyncData<List<ApiKey>>) {
-        final current = (state.apiKeys as AsyncData<List<ApiKey>>).value;
-        state = state.copyWith(
-          apiKeys: AsyncData(current.where((k) => k.id != id).toList()),
-          clearDeletingId: true,
-        );
-      }
+      final current = state.apiKeys.valueOrNull;
+      state = state.copyWith(
+        apiKeys: current == null
+            ? null
+            : AsyncData(current.where((k) => k.id != id).toList()),
+        clearDeletingId: true,
+      );
+      return true;
     } catch (e) {
-      if (e is DioException && e.type == DioExceptionType.cancel) return;
+      if (e is DioException && e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[ApiKeysController] deleteKey failed');
-      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
-      rethrow;
+      state = state.copyWith(clearDeletingId: true, sectionError: e);
+      return false;
     }
   }
 }

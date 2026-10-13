@@ -33,6 +33,8 @@ void main() {
         ),
       ],
     );
+    // autoDispose: keep the provider alive for the whole test.
+    container.listen(collectionsControllerProvider, (_, _) {});
   });
 
   tearDown(() => container.dispose());
@@ -97,5 +99,65 @@ void main() {
         ).called(1);
       },
     );
+
+    test(
+      'deleteCollection drops the row locally and reports success',
+      () async {
+        when(
+          () =>
+              mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [tCollection]);
+        when(
+          () => mockRepo.deleteCollection(
+            'c1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async {});
+        final notifier = container.read(collectionsControllerProvider.notifier);
+        await notifier.load();
+
+        expect(await notifier.deleteCollection('c1'), isTrue);
+        final state = container.read(collectionsControllerProvider);
+        expect(state.collections.value, isEmpty);
+        expect(state.deletingId, isNull);
+      },
+    );
+
+    test('a failed delete returns false and keeps the row', () async {
+      when(
+        () => mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [tCollection]);
+      when(
+        () => mockRepo.deleteCollection(
+          'c1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('500'));
+      final notifier = container.read(collectionsControllerProvider.notifier);
+      await notifier.load();
+
+      expect(await notifier.deleteCollection('c1'), isFalse);
+      expect(container.read(collectionsControllerProvider).collections.value, [
+        tCollection,
+      ]);
+    });
+
+    test('search matches collection name or owner', () async {
+      when(
+        () => mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [tCollection]);
+      final notifier = container.read(collectionsControllerProvider.notifier);
+      await notifier.load();
+
+      notifier.setSearchQuery('A@TEST');
+      expect(container.read(collectionsControllerProvider).visibleCollections, [
+        tCollection,
+      ]);
+      notifier.setSearchQuery('office');
+      expect(
+        container.read(collectionsControllerProvider).visibleCollections,
+        isEmpty,
+      );
+    });
   });
 }

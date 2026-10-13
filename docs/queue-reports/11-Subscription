@@ -1,0 +1,92 @@
+  What was broken:
+  - Broken backend calls: seven groups of endpoints failed every time.
+    - Shares, API keys, trash and subscription screens crashed while reading the server's data.
+    - Changing a member's role and sending a test notification always failed, because the app sent the wrong request fields.
+    - Backup export saved the server's job ID as a .zip file.
+    - The collection screen crashed because the server returns the currency in lowercase.
+  - Nobody could manage the collection: the app checked three permission names the backend doesn't have (members:manage, roles:manage,
+    api-keys:write). As a result nobody could invite or remove members, change roles or create API keys. Every action now checks the real
+    permission, and screens are read-only without it.
+  - Old data after switching collection: most lists kept showing the previous collection until refreshed.
+  - Dead switches and links: the "Push Notifications" switch did nothing, and the About screen's privacy and terms links did nothing.
+
+  UI and translations:
+  - Rows that squeezed names into one letter per line now use wrapping chips or an overflow menu. Notifier rows also no longer show the URL, which
+    can contain a bot token.
+  - German was missing 165 of the strings the settings screens use, and 19 more were placeholders; all are translated now. Every new string exists
+    in English, German and Arabic, and a new test fails if one goes missing.
+
+  Verification: flutter analyze shows no errors or warnings. Tests run with flutter test -j 2 all pass:
+  - 218 passed across settings, group, shell, accessibility and the smoke test; 16 old placeholder tests are skipped.
+  - 434 passed across routing, dashboard, profile and accessibility.
+
+  The new tests render 13 screens at 320dp in German and in Arabic right-to-left with dark theme. Nothing was tested on a device or against a
+  running backend. The backend behaviour comes from reading its Go code.
+
+  Before you start: two failing tests in sync_diagnostics_screen_test.dart were failing before I began. They expected the real sync engine not to
+  retry immediately; I switched them to a counting fake engine, and they now pass.
+
+  Still open:
+  - I added 10 backend problems (SET1–SET10) to .planning/BACKEND-HANDOFF-realtime.md. The serious ones:
+    - The backend treats "owner" as "instance admin", so backups and wiping the inventory only work for admins.
+    - Creating an API key without permissions makes the key list fail for the whole collection.
+    - Anyone with notification rights can edit another user's notifier.
+    - Built-in roles can be renamed or deleted, which breaks invitations.
+  - The More menu still lists every settings entry to every user. Hiding entries by permission is a change in lib/features/shell, which I didn't
+    own.
+
+  The full report is in docs/queue-reports/10-settings.md, and the completion message has gone to the coordinator.
+
+✻ Cogitated for 39m 34s · done 5:33
+  ⎿  SessionStart:resume says: GSD update available: 1.14.0 → 1.16.0. Run /gsd-update.
+
+  - Dashboard: shows monthly spend, yearly spend, active count and renewals in the next 7 days, plus links to All, Expenses, Budgets and Import. It
+    now has:
+    - a first-run explanation with Add and Import;
+    - a loading skeleton, and a retry button on errors;
+    - a "+N more currencies" breakdown when you have several currencies.
+  - Form: opens with a short essentials section; the optional fields are collapsed. It asks before leaving with unsaved changes, and opens the new
+    subscription after create.
+  - Detail: Edit stays as the main button and the rarer actions moved into a "More actions" menu. Status buttons only offer what's valid, and
+    pull-to-refresh works.
+  - Theme colours throughout, layouts that mirror correctly in Arabic, 48dp tap targets, screen-reader labels, and dates and money formatted for the
+    user's language. 83 new text keys, translated into German and Arabic.
+
+  Change I made while combining the agents' work
+
+  - Subscription calendar links removed: you shelved the subscription calendar screen in commit 4fdcf275 (renewals now show in the main calendar),
+    but the dashboard redesign linked to it again, which would lead to a broken route. I removed those links; "View all" now opens the full list.
+  - Old calendar address redirected: /subscription-tracker/calendar now redirects to the dashboard, and I regenerated the routes.
+
+  Tests performed
+
+  - flutter analyze: no errors or warnings. The remaining info-level notes are all outside this module or in generated files.
+  - flutter test -j 2 across the module, routing, dashboard and calendar suites: 482 passed, 0 failed. Localization and smoke tests: 6 passed.
+  - Before the audit: 41 tests. New test files: subscription_tracker_data_contract_test.dart, subscription_tracker_data_controllers_test.dart,
+    subscription_tracker_list_dashboard_test.dart and subscription_tracker_form_detail_test.dart.
+  - Search-related tests also passed, but only in an earlier run by one of the agents, before my last changes.
+
+  Remaining issues and limits
+
+  - Not run against a live backend; the contract fixes were checked against the Go source.
+  - Not run on a device: opening links, picking files and real-device layout are untested.
+  - Last month's total still mixes currencies (backend), so the trend is hidden when you have several currencies.
+  - Other devices don't see changes live; the backend has no event for subscription changes.
+  - At 200% text on a 320dp phone, the pause sheet's buttons are below the fold and you have to scroll to them.
+
+  Backend handoff
+
+  I added ST1–ST10 under "Subscription tracker gaps" in .planning/BACKEND-HANDOFF-realtime.md.
+  - ST1 is a security bug, which I checked in the backend code: deleting a subscription removes its activity, price-history and document records
+    without checking which group they belong to. Someone with delete rights in their own group who knows another group's subscription id can wipe
+    that group's history.
+  - ST2–ST10:
+    - empty bodies fail on action requests;
+    - state conflicts return a 500 error instead of a 409;
+    - stats totals are missing or mix currencies;
+    - the renewal forecast has no currency;
+    - no live-update event for subscription changes;
+    - no server-side list filtering or sorting;
+    - monthly history ignores filters;
+    - import never maps a next-billing column;
+    - notes on how updates and dates must be sent.

@@ -75,9 +75,7 @@ class WardrobePlanningRepository {
     return WardrobeLookListResponse.fromJson(response.data ?? const {});
   }
 
-  /// GET /looks/{id}. NOTE (looks.md blocker): response DTO has no JSON
-  /// tags — PascalCase `Look`/`Items` keys, unlike every other snake_case
-  /// response in this API.
+  /// GET /looks/{id} — 404 for a missing or deleted look.
   Future<WardrobeLookDetail> fetchLook(
     String id, {
     CancelToken? cancelToken,
@@ -92,8 +90,8 @@ class WardrobePlanningRepository {
   }
 
   /// PUT /looks/{id}. Same [WardrobeLookBlockedException] behavior as
-  /// [createLook]. NOTE (looks.md blocker): unlike DeleteLook, a genuine
-  /// "look not found" here surfaces as a generic 422, not 404.
+  /// [createLook]. A missing or deleted look is a 404. Omit `items` to keep
+  /// the look's items.
   Future<WardrobeLookSaveResult> updateLook(
     String id,
     WardrobeLookWriteRequest request, {
@@ -138,8 +136,8 @@ class WardrobePlanningRepository {
   }
 
   /// PUT /looks/{id}/items/{itemID} — `itemId` in the path is the OLD item
-  /// being replaced; [newItem] describes the replacement. NOTE (looks.md
-  /// blocker): "item not in this look" surfaces as 422, not 404.
+  /// being replaced; [newItem] describes the replacement. A missing look or
+  /// "item not in this look" is a 404.
   Future<WardrobeLookSwapResponse> swapLookItem(
     String lookId,
     String oldItemId,
@@ -156,8 +154,7 @@ class WardrobePlanningRepository {
     return WardrobeLookSwapResponse.fromJson(response.data ?? const {});
   }
 
-  /// DELETE /looks/{id}/items/{itemID} — same 422-not-404 caveat as
-  /// [swapLookItem].
+  /// DELETE /looks/{id}/items/{itemID} — same 404 cases as [swapLookItem].
   Future<WardrobeLookRemoveItemResponse> removeLookItem(
     String lookId,
     String itemId, {
@@ -291,15 +288,25 @@ class WardrobePlanningRepository {
   // ─── Calendar / plans ─────────────────────────────────────────────────────────
 
   /// GET /calendar (query param `month=YYYY-MM`; defaults to the current
-  /// UTC month server-side when omitted).
+  /// UTC month server-side when omitted). `today=YYYY-MM-DD` is the device's
+  /// local day ([today] overrides it in tests), so past/future plan states
+  /// flip at local midnight, not UTC midnight (WR32).
   Future<WardrobeCalendarMonthResponse> fetchMonth({
     String? month,
+    DateTime? today,
     CancelToken? cancelToken,
   }) async {
+    final day = today ?? DateTime.now();
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         WardrobeApiPaths.calendar,
-        queryParameters: {'month': ?month},
+        queryParameters: {
+          'month': ?month,
+          'today':
+              '${day.year.toString().padLeft(4, '0')}-'
+              '${day.month.toString().padLeft(2, '0')}-'
+              '${day.day.toString().padLeft(2, '0')}',
+        },
         cancelToken: cancelToken,
       ),
     );
@@ -320,9 +327,7 @@ class WardrobePlanningRepository {
     return WardrobePlanEntry.fromJson(response.data ?? const {});
   }
 
-  /// PUT /plans/{id}. NOTE (calendar.md blocker): the `note` field can
-  /// currently never be updated through this route — see
-  /// [WardrobePlanUpdateRequest]'s doc comment.
+  /// PUT /plans/{id} — partial patch, see [WardrobePlanUpdateRequest].
   Future<WardrobePlanEntry> updatePlan(
     String id,
     WardrobePlanUpdateRequest request, {

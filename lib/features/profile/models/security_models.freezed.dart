@@ -405,7 +405,9 @@ mixin _$AuthLink {
   String get id => throw _privateConstructorUsedError;
   String get userId => throw _privateConstructorUsedError;
   String get providerSlug => throw _privateConstructorUsedError;
-  String get providerEmail => throw _privateConstructorUsedError;
+  String get providerEmail =>
+      throw _privateConstructorUsedError; // The provider's configured name; the server falls back to the slug.
+  String get displayName => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
   DateTime get updatedAt => throw _privateConstructorUsedError;
 
@@ -429,6 +431,7 @@ abstract class $AuthLinkCopyWith<$Res> {
     String userId,
     String providerSlug,
     String providerEmail,
+    String displayName,
     DateTime createdAt,
     DateTime updatedAt,
   });
@@ -453,6 +456,7 @@ class _$AuthLinkCopyWithImpl<$Res, $Val extends AuthLink>
     Object? userId = null,
     Object? providerSlug = null,
     Object? providerEmail = null,
+    Object? displayName = null,
     Object? createdAt = null,
     Object? updatedAt = null,
   }) {
@@ -473,6 +477,10 @@ class _$AuthLinkCopyWithImpl<$Res, $Val extends AuthLink>
             providerEmail: null == providerEmail
                 ? _value.providerEmail
                 : providerEmail // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayName: null == displayName
+                ? _value.displayName
+                : displayName // ignore: cast_nullable_to_non_nullable
                       as String,
             createdAt: null == createdAt
                 ? _value.createdAt
@@ -502,6 +510,7 @@ abstract class _$$AuthLinkImplCopyWith<$Res>
     String userId,
     String providerSlug,
     String providerEmail,
+    String displayName,
     DateTime createdAt,
     DateTime updatedAt,
   });
@@ -525,6 +534,7 @@ class __$$AuthLinkImplCopyWithImpl<$Res>
     Object? userId = null,
     Object? providerSlug = null,
     Object? providerEmail = null,
+    Object? displayName = null,
     Object? createdAt = null,
     Object? updatedAt = null,
   }) {
@@ -545,6 +555,10 @@ class __$$AuthLinkImplCopyWithImpl<$Res>
         providerEmail: null == providerEmail
             ? _value.providerEmail
             : providerEmail // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayName: null == displayName
+            ? _value.displayName
+            : displayName // ignore: cast_nullable_to_non_nullable
                   as String,
         createdAt: null == createdAt
             ? _value.createdAt
@@ -567,6 +581,7 @@ class _$AuthLinkImpl implements _AuthLink {
     required this.userId,
     required this.providerSlug,
     required this.providerEmail,
+    this.displayName = '',
     required this.createdAt,
     required this.updatedAt,
   });
@@ -582,6 +597,10 @@ class _$AuthLinkImpl implements _AuthLink {
   final String providerSlug;
   @override
   final String providerEmail;
+  // The provider's configured name; the server falls back to the slug.
+  @override
+  @JsonKey()
+  final String displayName;
   @override
   final DateTime createdAt;
   @override
@@ -589,7 +608,7 @@ class _$AuthLinkImpl implements _AuthLink {
 
   @override
   String toString() {
-    return 'AuthLink(id: $id, userId: $userId, providerSlug: $providerSlug, providerEmail: $providerEmail, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'AuthLink(id: $id, userId: $userId, providerSlug: $providerSlug, providerEmail: $providerEmail, displayName: $displayName, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -603,6 +622,8 @@ class _$AuthLinkImpl implements _AuthLink {
                 other.providerSlug == providerSlug) &&
             (identical(other.providerEmail, providerEmail) ||
                 other.providerEmail == providerEmail) &&
+            (identical(other.displayName, displayName) ||
+                other.displayName == displayName) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -617,6 +638,7 @@ class _$AuthLinkImpl implements _AuthLink {
     userId,
     providerSlug,
     providerEmail,
+    displayName,
     createdAt,
     updatedAt,
   );
@@ -641,6 +663,7 @@ abstract class _AuthLink implements AuthLink {
     required final String userId,
     required final String providerSlug,
     required final String providerEmail,
+    final String displayName,
     required final DateTime createdAt,
     required final DateTime updatedAt,
   }) = _$AuthLinkImpl;
@@ -655,7 +678,9 @@ abstract class _AuthLink implements AuthLink {
   @override
   String get providerSlug;
   @override
-  String get providerEmail;
+  String get providerEmail; // The provider's configured name; the server falls back to the slug.
+  @override
+  String get displayName;
   @override
   DateTime get createdAt;
   @override
@@ -669,372 +694,6 @@ abstract class _AuthLink implements AuthLink {
       throw _privateConstructorUsedError;
 }
 
-WebAuthnRegisterOptions _$WebAuthnRegisterOptionsFromJson(
-  Map<String, dynamic> json,
-) {
-  return _WebAuthnRegisterOptions.fromJson(json);
-}
-
-/// @nodoc
-mixin _$WebAuthnRegisterOptions {
-  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
-  /// Stored as-is for future platform channel consumption.
-  Map<String, dynamic> get options => throw _privateConstructorUsedError;
-
-  /// Serializes this WebAuthnRegisterOptions to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of WebAuthnRegisterOptions
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $WebAuthnRegisterOptionsCopyWith<WebAuthnRegisterOptions> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $WebAuthnRegisterOptionsCopyWith<$Res> {
-  factory $WebAuthnRegisterOptionsCopyWith(
-    WebAuthnRegisterOptions value,
-    $Res Function(WebAuthnRegisterOptions) then,
-  ) = _$WebAuthnRegisterOptionsCopyWithImpl<$Res, WebAuthnRegisterOptions>;
-  @useResult
-  $Res call({Map<String, dynamic> options});
-}
-
-/// @nodoc
-class _$WebAuthnRegisterOptionsCopyWithImpl<
-  $Res,
-  $Val extends WebAuthnRegisterOptions
->
-    implements $WebAuthnRegisterOptionsCopyWith<$Res> {
-  _$WebAuthnRegisterOptionsCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of WebAuthnRegisterOptions
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? options = null}) {
-    return _then(
-      _value.copyWith(
-            options: null == options
-                ? _value.options
-                : options // ignore: cast_nullable_to_non_nullable
-                      as Map<String, dynamic>,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$WebAuthnRegisterOptionsImplCopyWith<$Res>
-    implements $WebAuthnRegisterOptionsCopyWith<$Res> {
-  factory _$$WebAuthnRegisterOptionsImplCopyWith(
-    _$WebAuthnRegisterOptionsImpl value,
-    $Res Function(_$WebAuthnRegisterOptionsImpl) then,
-  ) = __$$WebAuthnRegisterOptionsImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({Map<String, dynamic> options});
-}
-
-/// @nodoc
-class __$$WebAuthnRegisterOptionsImplCopyWithImpl<$Res>
-    extends
-        _$WebAuthnRegisterOptionsCopyWithImpl<
-          $Res,
-          _$WebAuthnRegisterOptionsImpl
-        >
-    implements _$$WebAuthnRegisterOptionsImplCopyWith<$Res> {
-  __$$WebAuthnRegisterOptionsImplCopyWithImpl(
-    _$WebAuthnRegisterOptionsImpl _value,
-    $Res Function(_$WebAuthnRegisterOptionsImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of WebAuthnRegisterOptions
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? options = null}) {
-    return _then(
-      _$WebAuthnRegisterOptionsImpl(
-        options: null == options
-            ? _value._options
-            : options // ignore: cast_nullable_to_non_nullable
-                  as Map<String, dynamic>,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$WebAuthnRegisterOptionsImpl implements _WebAuthnRegisterOptions {
-  const _$WebAuthnRegisterOptionsImpl({
-    final Map<String, dynamic> options = const {},
-  }) : _options = options;
-
-  factory _$WebAuthnRegisterOptionsImpl.fromJson(Map<String, dynamic> json) =>
-      _$$WebAuthnRegisterOptionsImplFromJson(json);
-
-  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
-  /// Stored as-is for future platform channel consumption.
-  final Map<String, dynamic> _options;
-
-  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
-  /// Stored as-is for future platform channel consumption.
-  @override
-  @JsonKey()
-  Map<String, dynamic> get options {
-    if (_options is EqualUnmodifiableMapView) return _options;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_options);
-  }
-
-  @override
-  String toString() {
-    return 'WebAuthnRegisterOptions(options: $options)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$WebAuthnRegisterOptionsImpl &&
-            const DeepCollectionEquality().equals(other._options, _options));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_options));
-
-  /// Create a copy of WebAuthnRegisterOptions
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$WebAuthnRegisterOptionsImplCopyWith<_$WebAuthnRegisterOptionsImpl>
-  get copyWith =>
-      __$$WebAuthnRegisterOptionsImplCopyWithImpl<
-        _$WebAuthnRegisterOptionsImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$WebAuthnRegisterOptionsImplToJson(this);
-  }
-}
-
-abstract class _WebAuthnRegisterOptions implements WebAuthnRegisterOptions {
-  const factory _WebAuthnRegisterOptions({final Map<String, dynamic> options}) =
-      _$WebAuthnRegisterOptionsImpl;
-
-  factory _WebAuthnRegisterOptions.fromJson(Map<String, dynamic> json) =
-      _$WebAuthnRegisterOptionsImpl.fromJson;
-
-  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
-  /// Stored as-is for future platform channel consumption.
-  @override
-  Map<String, dynamic> get options;
-
-  /// Create a copy of WebAuthnRegisterOptions
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WebAuthnRegisterOptionsImplCopyWith<_$WebAuthnRegisterOptionsImpl>
-  get copyWith => throw _privateConstructorUsedError;
-}
-
-WebAuthnAttestationRequest _$WebAuthnAttestationRequestFromJson(
-  Map<String, dynamic> json,
-) {
-  return _WebAuthnAttestationRequest.fromJson(json);
-}
-
-/// @nodoc
-mixin _$WebAuthnAttestationRequest {
-  Map<String, dynamic> get credential => throw _privateConstructorUsedError;
-
-  /// Serializes this WebAuthnAttestationRequest to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of WebAuthnAttestationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $WebAuthnAttestationRequestCopyWith<WebAuthnAttestationRequest>
-  get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $WebAuthnAttestationRequestCopyWith<$Res> {
-  factory $WebAuthnAttestationRequestCopyWith(
-    WebAuthnAttestationRequest value,
-    $Res Function(WebAuthnAttestationRequest) then,
-  ) =
-      _$WebAuthnAttestationRequestCopyWithImpl<
-        $Res,
-        WebAuthnAttestationRequest
-      >;
-  @useResult
-  $Res call({Map<String, dynamic> credential});
-}
-
-/// @nodoc
-class _$WebAuthnAttestationRequestCopyWithImpl<
-  $Res,
-  $Val extends WebAuthnAttestationRequest
->
-    implements $WebAuthnAttestationRequestCopyWith<$Res> {
-  _$WebAuthnAttestationRequestCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of WebAuthnAttestationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? credential = null}) {
-    return _then(
-      _value.copyWith(
-            credential: null == credential
-                ? _value.credential
-                : credential // ignore: cast_nullable_to_non_nullable
-                      as Map<String, dynamic>,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$WebAuthnAttestationRequestImplCopyWith<$Res>
-    implements $WebAuthnAttestationRequestCopyWith<$Res> {
-  factory _$$WebAuthnAttestationRequestImplCopyWith(
-    _$WebAuthnAttestationRequestImpl value,
-    $Res Function(_$WebAuthnAttestationRequestImpl) then,
-  ) = __$$WebAuthnAttestationRequestImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({Map<String, dynamic> credential});
-}
-
-/// @nodoc
-class __$$WebAuthnAttestationRequestImplCopyWithImpl<$Res>
-    extends
-        _$WebAuthnAttestationRequestCopyWithImpl<
-          $Res,
-          _$WebAuthnAttestationRequestImpl
-        >
-    implements _$$WebAuthnAttestationRequestImplCopyWith<$Res> {
-  __$$WebAuthnAttestationRequestImplCopyWithImpl(
-    _$WebAuthnAttestationRequestImpl _value,
-    $Res Function(_$WebAuthnAttestationRequestImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of WebAuthnAttestationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? credential = null}) {
-    return _then(
-      _$WebAuthnAttestationRequestImpl(
-        credential: null == credential
-            ? _value._credential
-            : credential // ignore: cast_nullable_to_non_nullable
-                  as Map<String, dynamic>,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$WebAuthnAttestationRequestImpl implements _WebAuthnAttestationRequest {
-  const _$WebAuthnAttestationRequestImpl({
-    required final Map<String, dynamic> credential,
-  }) : _credential = credential;
-
-  factory _$WebAuthnAttestationRequestImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$WebAuthnAttestationRequestImplFromJson(json);
-
-  final Map<String, dynamic> _credential;
-  @override
-  Map<String, dynamic> get credential {
-    if (_credential is EqualUnmodifiableMapView) return _credential;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_credential);
-  }
-
-  @override
-  String toString() {
-    return 'WebAuthnAttestationRequest(credential: $credential)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$WebAuthnAttestationRequestImpl &&
-            const DeepCollectionEquality().equals(
-              other._credential,
-              _credential,
-            ));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_credential),
-  );
-
-  /// Create a copy of WebAuthnAttestationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$WebAuthnAttestationRequestImplCopyWith<_$WebAuthnAttestationRequestImpl>
-  get copyWith =>
-      __$$WebAuthnAttestationRequestImplCopyWithImpl<
-        _$WebAuthnAttestationRequestImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$WebAuthnAttestationRequestImplToJson(this);
-  }
-}
-
-abstract class _WebAuthnAttestationRequest
-    implements WebAuthnAttestationRequest {
-  const factory _WebAuthnAttestationRequest({
-    required final Map<String, dynamic> credential,
-  }) = _$WebAuthnAttestationRequestImpl;
-
-  factory _WebAuthnAttestationRequest.fromJson(Map<String, dynamic> json) =
-      _$WebAuthnAttestationRequestImpl.fromJson;
-
-  @override
-  Map<String, dynamic> get credential;
-
-  /// Create a copy of WebAuthnAttestationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WebAuthnAttestationRequestImplCopyWith<_$WebAuthnAttestationRequestImpl>
-  get copyWith => throw _privateConstructorUsedError;
-}
-
 WebAuthnCredential _$WebAuthnCredentialFromJson(Map<String, dynamic> json) {
   return _WebAuthnCredential.fromJson(json);
 }
@@ -1042,11 +701,11 @@ WebAuthnCredential _$WebAuthnCredentialFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$WebAuthnCredential {
   String get id => throw _privateConstructorUsedError;
-  String get attestationType => throw _privateConstructorUsedError;
-  int get signCount => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  DateTime? get lastUsedAt => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime? get lastUsedAt => throw _privateConstructorUsedError;
+  List<String> get transports => throw _privateConstructorUsedError;
+  bool get backupEligible => throw _privateConstructorUsedError;
 
   /// Serializes this WebAuthnCredential to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1067,11 +726,11 @@ abstract class $WebAuthnCredentialCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    String attestationType,
-    int signCount,
     String name,
-    DateTime? lastUsedAt,
     DateTime createdAt,
+    DateTime? lastUsedAt,
+    List<String> transports,
+    bool backupEligible,
   });
 }
 
@@ -1091,11 +750,11 @@ class _$WebAuthnCredentialCopyWithImpl<$Res, $Val extends WebAuthnCredential>
   @override
   $Res call({
     Object? id = null,
-    Object? attestationType = null,
-    Object? signCount = null,
     Object? name = null,
-    Object? lastUsedAt = freezed,
     Object? createdAt = null,
+    Object? lastUsedAt = freezed,
+    Object? transports = null,
+    Object? backupEligible = null,
   }) {
     return _then(
       _value.copyWith(
@@ -1103,26 +762,26 @@ class _$WebAuthnCredentialCopyWithImpl<$Res, $Val extends WebAuthnCredential>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            attestationType: null == attestationType
-                ? _value.attestationType
-                : attestationType // ignore: cast_nullable_to_non_nullable
-                      as String,
-            signCount: null == signCount
-                ? _value.signCount
-                : signCount // ignore: cast_nullable_to_non_nullable
-                      as int,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            lastUsedAt: freezed == lastUsedAt
-                ? _value.lastUsedAt
-                : lastUsedAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
             createdAt: null == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
                       as DateTime,
+            lastUsedAt: freezed == lastUsedAt
+                ? _value.lastUsedAt
+                : lastUsedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            transports: null == transports
+                ? _value.transports
+                : transports // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            backupEligible: null == backupEligible
+                ? _value.backupEligible
+                : backupEligible // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -1140,11 +799,11 @@ abstract class _$$WebAuthnCredentialImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    String attestationType,
-    int signCount,
     String name,
-    DateTime? lastUsedAt,
     DateTime createdAt,
+    DateTime? lastUsedAt,
+    List<String> transports,
+    bool backupEligible,
   });
 }
 
@@ -1163,11 +822,11 @@ class __$$WebAuthnCredentialImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? attestationType = null,
-    Object? signCount = null,
     Object? name = null,
-    Object? lastUsedAt = freezed,
     Object? createdAt = null,
+    Object? lastUsedAt = freezed,
+    Object? transports = null,
+    Object? backupEligible = null,
   }) {
     return _then(
       _$WebAuthnCredentialImpl(
@@ -1175,26 +834,26 @@ class __$$WebAuthnCredentialImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        attestationType: null == attestationType
-            ? _value.attestationType
-            : attestationType // ignore: cast_nullable_to_non_nullable
-                  as String,
-        signCount: null == signCount
-            ? _value.signCount
-            : signCount // ignore: cast_nullable_to_non_nullable
-                  as int,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        lastUsedAt: freezed == lastUsedAt
-            ? _value.lastUsedAt
-            : lastUsedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
         createdAt: null == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
                   as DateTime,
+        lastUsedAt: freezed == lastUsedAt
+            ? _value.lastUsedAt
+            : lastUsedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        transports: null == transports
+            ? _value._transports
+            : transports // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        backupEligible: null == backupEligible
+            ? _value.backupEligible
+            : backupEligible // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -1205,12 +864,12 @@ class __$$WebAuthnCredentialImplCopyWithImpl<$Res>
 class _$WebAuthnCredentialImpl implements _WebAuthnCredential {
   const _$WebAuthnCredentialImpl({
     required this.id,
-    required this.attestationType,
-    required this.signCount,
-    required this.name,
-    this.lastUsedAt,
+    this.name = '',
     required this.createdAt,
-  });
+    this.lastUsedAt,
+    final List<String> transports = const <String>[],
+    this.backupEligible = false,
+  }) : _transports = transports;
 
   factory _$WebAuthnCredentialImpl.fromJson(Map<String, dynamic> json) =>
       _$$WebAuthnCredentialImplFromJson(json);
@@ -1218,19 +877,28 @@ class _$WebAuthnCredentialImpl implements _WebAuthnCredential {
   @override
   final String id;
   @override
-  final String attestationType;
-  @override
-  final int signCount;
-  @override
+  @JsonKey()
   final String name;
   @override
-  final DateTime? lastUsedAt;
-  @override
   final DateTime createdAt;
+  @override
+  final DateTime? lastUsedAt;
+  final List<String> _transports;
+  @override
+  @JsonKey()
+  List<String> get transports {
+    if (_transports is EqualUnmodifiableListView) return _transports;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_transports);
+  }
+
+  @override
+  @JsonKey()
+  final bool backupEligible;
 
   @override
   String toString() {
-    return 'WebAuthnCredential(id: $id, attestationType: $attestationType, signCount: $signCount, name: $name, lastUsedAt: $lastUsedAt, createdAt: $createdAt)';
+    return 'WebAuthnCredential(id: $id, name: $name, createdAt: $createdAt, lastUsedAt: $lastUsedAt, transports: $transports, backupEligible: $backupEligible)';
   }
 
   @override
@@ -1239,15 +907,17 @@ class _$WebAuthnCredentialImpl implements _WebAuthnCredential {
         (other.runtimeType == runtimeType &&
             other is _$WebAuthnCredentialImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.attestationType, attestationType) ||
-                other.attestationType == attestationType) &&
-            (identical(other.signCount, signCount) ||
-                other.signCount == signCount) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
             (identical(other.lastUsedAt, lastUsedAt) ||
                 other.lastUsedAt == lastUsedAt) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt));
+            const DeepCollectionEquality().equals(
+              other._transports,
+              _transports,
+            ) &&
+            (identical(other.backupEligible, backupEligible) ||
+                other.backupEligible == backupEligible));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1255,11 +925,11 @@ class _$WebAuthnCredentialImpl implements _WebAuthnCredential {
   int get hashCode => Object.hash(
     runtimeType,
     id,
-    attestationType,
-    signCount,
     name,
-    lastUsedAt,
     createdAt,
+    lastUsedAt,
+    const DeepCollectionEquality().hash(_transports),
+    backupEligible,
   );
 
   /// Create a copy of WebAuthnCredential
@@ -1282,11 +952,11 @@ class _$WebAuthnCredentialImpl implements _WebAuthnCredential {
 abstract class _WebAuthnCredential implements WebAuthnCredential {
   const factory _WebAuthnCredential({
     required final String id,
-    required final String attestationType,
-    required final int signCount,
-    required final String name,
-    final DateTime? lastUsedAt,
+    final String name,
     required final DateTime createdAt,
+    final DateTime? lastUsedAt,
+    final List<String> transports,
+    final bool backupEligible,
   }) = _$WebAuthnCredentialImpl;
 
   factory _WebAuthnCredential.fromJson(Map<String, dynamic> json) =
@@ -1295,15 +965,15 @@ abstract class _WebAuthnCredential implements WebAuthnCredential {
   @override
   String get id;
   @override
-  String get attestationType;
-  @override
-  int get signCount;
-  @override
   String get name;
+  @override
+  DateTime get createdAt;
   @override
   DateTime? get lastUsedAt;
   @override
-  DateTime get createdAt;
+  List<String> get transports;
+  @override
+  bool get backupEligible;
 
   /// Create a copy of WebAuthnCredential
   /// with the given fields replaced by the non-null parameter values.
@@ -1311,6 +981,189 @@ abstract class _WebAuthnCredential implements WebAuthnCredential {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$WebAuthnCredentialImplCopyWith<_$WebAuthnCredentialImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+AvailableAuthProvider _$AvailableAuthProviderFromJson(
+  Map<String, dynamic> json,
+) {
+  return _AvailableAuthProvider.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AvailableAuthProvider {
+  String get slug => throw _privateConstructorUsedError;
+  String get displayName => throw _privateConstructorUsedError;
+
+  /// Serializes this AvailableAuthProvider to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AvailableAuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AvailableAuthProviderCopyWith<AvailableAuthProvider> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AvailableAuthProviderCopyWith<$Res> {
+  factory $AvailableAuthProviderCopyWith(
+    AvailableAuthProvider value,
+    $Res Function(AvailableAuthProvider) then,
+  ) = _$AvailableAuthProviderCopyWithImpl<$Res, AvailableAuthProvider>;
+  @useResult
+  $Res call({String slug, String displayName});
+}
+
+/// @nodoc
+class _$AvailableAuthProviderCopyWithImpl<
+  $Res,
+  $Val extends AvailableAuthProvider
+>
+    implements $AvailableAuthProviderCopyWith<$Res> {
+  _$AvailableAuthProviderCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AvailableAuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? slug = null, Object? displayName = null}) {
+    return _then(
+      _value.copyWith(
+            slug: null == slug
+                ? _value.slug
+                : slug // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayName: null == displayName
+                ? _value.displayName
+                : displayName // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AvailableAuthProviderImplCopyWith<$Res>
+    implements $AvailableAuthProviderCopyWith<$Res> {
+  factory _$$AvailableAuthProviderImplCopyWith(
+    _$AvailableAuthProviderImpl value,
+    $Res Function(_$AvailableAuthProviderImpl) then,
+  ) = __$$AvailableAuthProviderImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String slug, String displayName});
+}
+
+/// @nodoc
+class __$$AvailableAuthProviderImplCopyWithImpl<$Res>
+    extends
+        _$AvailableAuthProviderCopyWithImpl<$Res, _$AvailableAuthProviderImpl>
+    implements _$$AvailableAuthProviderImplCopyWith<$Res> {
+  __$$AvailableAuthProviderImplCopyWithImpl(
+    _$AvailableAuthProviderImpl _value,
+    $Res Function(_$AvailableAuthProviderImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AvailableAuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? slug = null, Object? displayName = null}) {
+    return _then(
+      _$AvailableAuthProviderImpl(
+        slug: null == slug
+            ? _value.slug
+            : slug // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayName: null == displayName
+            ? _value.displayName
+            : displayName // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AvailableAuthProviderImpl implements _AvailableAuthProvider {
+  const _$AvailableAuthProviderImpl({
+    required this.slug,
+    this.displayName = '',
+  });
+
+  factory _$AvailableAuthProviderImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AvailableAuthProviderImplFromJson(json);
+
+  @override
+  final String slug;
+  @override
+  @JsonKey()
+  final String displayName;
+
+  @override
+  String toString() {
+    return 'AvailableAuthProvider(slug: $slug, displayName: $displayName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AvailableAuthProviderImpl &&
+            (identical(other.slug, slug) || other.slug == slug) &&
+            (identical(other.displayName, displayName) ||
+                other.displayName == displayName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, slug, displayName);
+
+  /// Create a copy of AvailableAuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AvailableAuthProviderImplCopyWith<_$AvailableAuthProviderImpl>
+  get copyWith =>
+      __$$AvailableAuthProviderImplCopyWithImpl<_$AvailableAuthProviderImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AvailableAuthProviderImplToJson(this);
+  }
+}
+
+abstract class _AvailableAuthProvider implements AvailableAuthProvider {
+  const factory _AvailableAuthProvider({
+    required final String slug,
+    final String displayName,
+  }) = _$AvailableAuthProviderImpl;
+
+  factory _AvailableAuthProvider.fromJson(Map<String, dynamic> json) =
+      _$AvailableAuthProviderImpl.fromJson;
+
+  @override
+  String get slug;
+  @override
+  String get displayName;
+
+  /// Create a copy of AvailableAuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AvailableAuthProviderImplCopyWith<_$AvailableAuthProviderImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 UserSession _$UserSessionFromJson(Map<String, dynamic> json) {

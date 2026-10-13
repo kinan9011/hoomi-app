@@ -9,6 +9,7 @@ import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_status_notifier.dart';
 import '../../models/subscription_models.dart';
+import 'tier_badge.dart';
 
 class SubscriptionGuard extends ConsumerWidget {
   const SubscriptionGuard({
@@ -34,13 +35,18 @@ class SubscriptionGuard extends ConsumerWidget {
     return statusAsync.when(
       // Keep the child's footprint during loading to prevent layout shifts
       loading: () => useOverlay
-          ? _BlurOverlay(child: child, isLoading: true)
+          ? _BlurOverlay(isLoading: true, child: child)
           : const LoadingView(),
 
       // SECURITY FIX: Fail-closed. Do not return `child` on error.
       error: (error, stackTrace) => useOverlay
-          ? _BlurOverlay(child: child, isError: true)
-          : _InlineError(featureName: featureName),
+          ? _BlurOverlay(isError: true, child: child)
+          : _InlineError(
+              featureName: featureName,
+              onRetry: () => ref
+                  .read(subscriptionStatusNotifierProvider.notifier)
+                  .refresh(),
+            ),
 
       data: (status) {
         if (status.tier.hasAccess(requiredTier)) {
@@ -49,9 +55,9 @@ class SubscriptionGuard extends ConsumerWidget {
 
         return useOverlay
             ? _BlurOverlay(
-                child: child,
                 locked: true,
                 onTap: () => context.push(Routes.billingRoot_),
+                child: child,
               )
             : _UpgradePrompt(
                 requiredTier: requiredTier,
@@ -86,7 +92,7 @@ class _UpgradePrompt extends StatelessWidget {
           color: theme.colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
           border: Border.all(
-            color: theme.colorScheme.outlineVariant.withOpacity(0.5),
+            color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
           ),
         ),
         padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -95,6 +101,7 @@ class _UpgradePrompt extends StatelessWidget {
           children: [
             Semantics(
               label: l10n.payGuardLockIconSemantic,
+              excludeSemantics: true,
               child: Icon(
                 Icons.lock_outline,
                 size: 32,
@@ -111,9 +118,8 @@ class _UpgradePrompt extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
             const SizedBox(height: HoomiSpacing.xs),
-            // Added conversational text for better UX
             Text(
-              "Upgrade your plan to unlock this feature.",
+              l10n.payGuardUpgradeBody,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -123,10 +129,12 @@ class _UpgradePrompt extends StatelessWidget {
             Semantics(
               label: featureName != null
                   ? l10n.payGuardUpgradeSemantics(
-                      _tierLabel(l10n, requiredTier),
+                      tierLabel(l10n, requiredTier),
                       featureName!,
                     )
                   : l10n.payGuardUpgrade,
+              button: true,
+              excludeSemantics: true,
               child: FilledButton.icon(
                 icon: const Icon(Icons.workspace_premium, size: 18),
                 onPressed: () => context.push(Routes.billingRoot_),
@@ -143,17 +151,6 @@ class _UpgradePrompt extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _tierLabel(AppLocalizations l10n, SubscriptionTier tier) {
-    switch (tier) {
-      case SubscriptionTier.free:
-        return l10n.payTierFree;
-      case SubscriptionTier.premium:
-        return l10n.payTierPremium;
-      case SubscriptionTier.selfHost:
-        return l10n.payTierSelfHost;
-    }
   }
 }
 
@@ -176,46 +173,56 @@ class _BlurOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       child: Stack(
         fit: StackFit.passthrough,
         children: [
-          // The underlying child (allows Grid/List to size itself naturally)
-          child,
+          // The underlying child keeps its size, but must not be usable or
+          // read out while gated: a null-onTap InkWell lets taps through.
+          IgnorePointer(child: ExcludeSemantics(child: child)),
 
           // The blur effect
           Positioned.fill(
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 4.0, sigmaY: 4.0),
               child: Container(
-                color: theme.colorScheme.surface.withOpacity(0.4),
+                color: theme.colorScheme.surface.withValues(alpha: 0.4),
               ),
             ),
           ),
 
           // The overlay icon
           Positioned.fill(
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: onTap,
-                child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.all(HoomiSpacing.sm),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surface,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 8,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
+            child: Semantics(
+              button: onTap != null,
+              label: isLoading
+                  ? l10n.commonLoading
+                  : isError
+                  ? l10n.payGuardVerifyErrorGeneric
+                  : l10n.payGuardLockIconSemantic,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: onTap,
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.all(HoomiSpacing.sm),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surface,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.1),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: _buildIcon(theme),
                     ),
-                    child: _buildIcon(theme),
                   ),
                 ),
               ),
@@ -243,27 +250,47 @@ class _BlurOverlay extends StatelessWidget {
 
 /// Graceful error handling for inline replacements
 class _InlineError extends StatelessWidget {
-  const _InlineError({this.featureName});
+  const _InlineError({this.featureName, required this.onRetry});
   final String? featureName;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final onColor = theme.colorScheme.onErrorContainer;
     return Container(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       decoration: BoxDecoration(
         color: theme.colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      child: Row(
+      // Retry sits under the message: beside it, a long translation at
+      // large text overflowed the row.
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.error_outline, color: theme.colorScheme.onErrorContainer),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              "Unable to verify access for ${featureName ?? 'this feature'}.",
-              style: TextStyle(color: theme.colorScheme.onErrorContainer),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.error_outline, color: onColor),
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(
+                child: Text(
+                  featureName == null
+                      ? l10n.payGuardVerifyErrorGeneric
+                      : l10n.payGuardVerifyError(featureName!),
+                  style: TextStyle(color: onColor),
+                ),
+              ),
+            ],
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(
+              onPressed: onRetry,
+              style: TextButton.styleFrom(foregroundColor: onColor),
+              child: Text(l10n.payPaywallRetry),
             ),
           ),
         ],

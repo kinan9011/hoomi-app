@@ -6,17 +6,13 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/settings_repository.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
+import 'widgets/settings_error_text.dart';
 
 /// Three-field change-password form with obscure toggles and mismatch validation.
 /// Calls [SettingsRepository.changePassword] on submit.
 /// Disables submit button while in-flight (T-08-03-01).
 class ChangePasswordScreen extends ConsumerStatefulWidget {
-  const ChangePasswordScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const ChangePasswordScreen({super.key});
 
   @override
   ConsumerState<ChangePasswordScreen> createState() =>
@@ -69,9 +65,15 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
         // Clear the current password field — it is wrong/compromised and should
         // not remain in plaintext after a failed attempt.
         _currentPasswordController.clear();
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.changePasswordError)));
+        // A wrong current password comes back as a bare 500 (backend gap),
+        // so only 4xx validation messages are shown as sent.
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              settingsErrorText(l10n, e, fallback: l10n.changePasswordError),
+            ),
+          ),
+        );
         setState(() => _isSubmitting = false);
       }
     }
@@ -82,7 +84,6 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return ResponsiveScaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.changePasswordTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -107,6 +108,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                   ),
                 ),
                 obscureText: _obscureCurrent,
+                autofillHints: const [AutofillHints.password],
                 textInputAction: TextInputAction.next,
                 validator: (v) => (v == null || v.isEmpty)
                     ? l10n.requiredCurrentPasswordError
@@ -128,6 +130,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                   ),
                 ),
                 obscureText: _obscureNew,
+                autofillHints: const [AutofillHints.newPassword],
                 textInputAction: TextInputAction.next,
                 validator: (v) {
                   if (v == null || v.isEmpty) {

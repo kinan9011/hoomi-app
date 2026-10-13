@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/inline_error_banner.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/models/auth_models.dart';
 import '../data/profile_controller.dart';
 import 'widgets/profile_avatar.dart';
+import 'widgets/reauth_dialog.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({
@@ -26,23 +30,27 @@ class EditProfileScreen extends ConsumerStatefulWidget {
 
 class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _nameController;
-  late final TextEditingController _emailController;
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
   bool _isSubmitting = false;
-  bool _didSeedForm = false;
   bool _showSubmissionError = false;
+  String? _nameServerError;
+  String? _emailServerError;
+
+  /// The values the form was seeded with; null until the profile is known.
+  AuthUser? _original;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController();
-    _emailController = TextEditingController();
     final user = ref.read(profileControllerProvider).valueOrNull;
-    if (user != null) {
-      _nameController.text = user.name;
-      _emailController.text = user.email;
-      _didSeedForm = true;
-    }
+    if (user != null) _seed(user);
+  }
+
+  void _seed(AuthUser user) {
+    _original = user;
+    _nameController.text = user.name;
+    _emailController.text = user.email;
   }
 
   @override
@@ -52,155 +60,258 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     super.dispose();
   }
 
+  bool get _isDirty {
+    final original = _original;
+    if (original == null) return false;
+    return _nameController.text.trim() != original.name.trim() ||
+        _emailController.text.trim() != original.email.trim();
+  }
+
   Future<void> _submit() async {
     final form = _formKey.currentState;
     if (_isSubmitting || form == null || !form.validate()) return;
+
+    // Nothing changed: no request, just leave.
+    if (!_isDirty) {
+      Navigator.of(context).maybePop();
+      return;
+    }
 
     setState(() {
       _isSubmitting = true;
       _showSubmissionError = false;
     });
 
+    final l10n = AppLocalizations.of(context)!;
+    final notifier = ref.read(profileControllerProvider.notifier);
     try {
-      await ref
-          .read(profileControllerProvider.notifier)
-          .save(
-            name: _nameController.text.trim(),
-            email: _emailController.text.trim(),
-          );
+      // An email change asks for the password or a 2FA code (PR2).
+      final saved = await withReauth(context, (reauth) async {
+        await notifier.save(
+          name: _nameController.text.trim(),
+          email: _emailController.text.trim(),
+          reauth: reauth,
+        );
+        return true;
+      });
 
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.profileSavedNote)),
-      );
+      if (saved == null) {
+        setState(() => _isSubmitting = false); // cancelled at the prompt
+        return;
+      }
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.profileSavedNote)));
       Navigator.of(context).pop();
     } catch (e) {
       printLog('[EditProfileScreen] _submit failed: $e');
       if (!mounted) return;
+      final (nameError, emailError) = _fieldErrors(e, l10n);
       setState(() {
         _isSubmitting = false;
-        _showSubmissionError = true;
+        _nameServerError = nameError;
+        _emailServerError = emailError;
+        _showSubmissionError = nameError == null && emailError == null;
       });
     }
+  }
+
+  /// Server field errors (PR3): 409 `email_taken`, or 422 `fields` with
+  /// `name: required`, `email: required|invalid|taken`.
+  static (String?, String?) _fieldErrors(Object error, AppLocalizations l10n) {
+    if (error is ConflictException && error.code == 'email_taken') {
+      return (null, l10n.profileEmailTaken);
+    }
+    if (error is! ValidationException) return (null, null);
+    String? first(String field) {
+      final errors = error.fieldErrors[field];
+      return errors == null || errors.isEmpty ? null : errors.first;
+    }
+
+    final name = first('name') == null ? null : l10n.requiredDisplayNameError;
+    final email = switch (first('email')) {
+      null => null,
+      'taken' => l10n.profileEmailTaken,
+      'required' => l10n.requiredEmailError,
+      _ => l10n.invalidEmailError,
+    };
+    return (name, email);
+  }
+
+  Future<bool> _confirmDiscard() async {
+    final l10n = AppLocalizations.of(context)!;
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.editProfileDiscardTitle),
+        content: Text(l10n.editProfileDiscardBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.editProfileKeepEditing),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.editProfileDiscard),
+          ),
+        ],
+      ),
+    );
+    return discard ?? false;
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final profile = ref.watch(profileControllerProvider);
 
+    // Seed once, when the profile arrives after the screen opened.
     ref.listen<AsyncValue<AuthUser>>(profileControllerProvider, (_, next) {
-      next.whenData((user) {
-        if (!_didSeedForm) {
-          _nameController.text = user.name;
-          _emailController.text = user.email;
-          _didSeedForm = true;
-        }
-      });
+      final user = next.valueOrNull;
+      if (user != null && _original == null) setState(() => _seed(user));
     });
 
-    final user = ref.read(profileControllerProvider).valueOrNull;
+    final Widget body;
+    if (_original == null) {
+      body = profile.hasError
+          ? ErrorView(
+              message: l10n.profileError,
+              retryLabel: l10n.profileRetry,
+              onRetry: () =>
+                  ref.read(profileControllerProvider.notifier).load(),
+            )
+          : LoadingView(
+              message: l10n.profileLoading,
+              semanticsLabel: l10n.profileLoading,
+            );
+    } else {
+      body = _buildForm(l10n, colors);
+    }
 
-    return ResponsiveScaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      // When optional app bar support is enabled, keep this title and
-      // navigation action single-source.
-      appBar: AppBar(title: Text(l10n.editProfileTitle)),
-      maxContentWidth: 760,
-      bottomNavigationBar: HoomiOneUiSubmitBar(
-        isSubmitting: _isSubmitting,
-        submitLabel: l10n.saveProfileChanges,
-        cancelLabel: l10n.cancel,
-        onCancel: _isSubmitting ? null : () => Navigator.of(context).maybePop(),
-        onSubmit: _isSubmitting ? null : _submit,
+    return PopScope(
+      canPop: _isSubmitting || !_isDirty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop || _isSubmitting) return;
+        // Navigator.pop (unlike maybePop) skips this PopScope guard.
+        if (await _confirmDiscard() && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: ResponsiveScaffold(
+        // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+        // When optional app bar support is enabled, keep this title and
+        // navigation action single-source.
+        appBar: AppBar(title: Text(l10n.editProfileTitle)),
+        maxContentWidth: 760,
+        bottomNavigationBar: _original == null
+            ? null
+            : HoomiOneUiSubmitBar(
+                isSubmitting: _isSubmitting,
+                submitLabel: l10n.saveProfileChanges,
+                cancelLabel: l10n.cancel,
+                onCancel: _isSubmitting
+                    ? null
+                    : () => Navigator.of(context).maybePop(),
+                onSubmit: _isSubmitting ? null : _submit,
+              ),
+        body: body,
       ),
-      body: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // When optional app bar support is enabled, hide this page header so the
-            // title and navigation action remain single-source.
-            HoomiOneUiViewingHeader(
-              title: l10n.editProfileTitle,
-              subtitle: l10n.editProfileSectionDescription,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Form(
-              key: _formKey,
-              child: HoomiOneUiFormSection(
-                title: l10n.settingsSectionAccount,
-                description: l10n.editProfileSectionDescription,
-                focus: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (_showSubmissionError) ...[
-                      HoomiInlineErrorBanner(
-                        message: l10n.editProfileError,
-                        retryLabel: l10n.profileRetry,
-                        onRetry: _submit,
-                      ),
-                      const SizedBox(height: HoomiSpacing.lg),
-                    ],
-                    if (user != null) ...[
-                      Center(child: ProfileAvatar(user: user, size: 80)),
-                      const SizedBox(height: HoomiSpacing.xl),
-                    ],
-                    TextFormField(
-                      controller: _nameController,
-                      enabled: !_isSubmitting,
-                      decoration: InputDecoration(
-                        labelText: l10n.displayNameLabel,
-                        prefixIcon: Icon(
-                          Icons.person_outline,
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                      textInputAction: TextInputAction.next,
-                      autofillHints: const [AutofillHints.name],
-                      validator: (v) {
-                        if (v == null || v.trim().isEmpty) {
-                          return l10n.requiredDisplayNameError;
-                        }
-                        return null;
-                      },
+    );
+  }
+
+  Widget _buildForm(AppLocalizations l10n, HoomiColors colors) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
+      child: Form(
+        key: _formKey,
+        // Rebuild on edits so the avatar preview and pop guard stay current.
+        onChanged: () => setState(() {}),
+        child: HoomiOneUiFormSection(
+          title: l10n.settingsSectionAccount,
+          description: l10n.editProfileSectionDescription,
+          focus: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_showSubmissionError) ...[
+                HoomiInlineErrorBanner(
+                  message: l10n.editProfileError,
+                  retryLabel: l10n.profileRetry,
+                  onRetry: _submit,
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
+              ],
+              Center(
+                child: ExcludeSemantics(
+                  child: ProfileAvatar(
+                    user: _original!.copyWith(
+                      name: _nameController.text,
+                      email: _emailController.text,
                     ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    TextFormField(
-                      controller: _emailController,
-                      enabled: !_isSubmitting,
-                      decoration: InputDecoration(
-                        labelText: l10n.emailAddressLabel,
-                        prefixIcon: Icon(
-                          Icons.email_outlined,
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.done,
-                      autofillHints: const [AutofillHints.email],
-                      validator: (v) {
-                        final value = v?.trim() ?? '';
-                        if (value.isEmpty) {
-                          return l10n.requiredEmailError;
-                        }
-                        if (!RegExp(
-                          r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                        ).hasMatch(value)) {
-                          return l10n.invalidEmailError;
-                        }
-                        return null;
-                      },
-                      onFieldSubmitted: (_) => _submit(),
-                    ),
-                  ],
+                    size: 80,
+                  ),
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: HoomiSpacing.xl),
+              TextFormField(
+                controller: _nameController,
+                enabled: !_isSubmitting,
+                decoration: InputDecoration(
+                  labelText: l10n.displayNameLabel,
+                  prefixIcon: Icon(
+                    Icons.person_outline,
+                    color: colors.inkMuted,
+                  ),
+                ),
+                forceErrorText: _nameServerError,
+                onChanged: (_) {
+                  if (_nameServerError != null) _nameServerError = null;
+                },
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.name],
+                validator: (v) {
+                  if (v == null || v.trim().isEmpty) {
+                    return l10n.requiredDisplayNameError;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _emailController,
+                enabled: !_isSubmitting,
+                decoration: InputDecoration(
+                  labelText: l10n.emailAddressLabel,
+                  prefixIcon: Icon(
+                    Icons.email_outlined,
+                    color: colors.inkMuted,
+                  ),
+                ),
+                forceErrorText: _emailServerError,
+                onChanged: (_) {
+                  if (_emailServerError != null) _emailServerError = null;
+                },
+                keyboardType: TextInputType.emailAddress,
+                autocorrect: false,
+                textInputAction: TextInputAction.done,
+                autofillHints: const [AutofillHints.email],
+                validator: (v) {
+                  final value = v?.trim() ?? '';
+                  if (value.isEmpty) {
+                    return l10n.requiredEmailError;
+                  }
+                  if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)) {
+                    return l10n.invalidEmailError;
+                  }
+                  return null;
+                },
+                onFieldSubmitted: (_) => _submit(),
+              ),
+            ],
+          ),
         ),
       ),
     );

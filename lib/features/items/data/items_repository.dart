@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/auth_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/items_api_paths.dart';
 import '../../../core/logging/logs.dart';
@@ -12,6 +13,24 @@ import '../models/item_models.dart';
 
 final itemsRepositoryProvider = Provider<ItemsRepository>((ref) {
   return ItemsRepository(ref.watch(dioProvider));
+});
+
+/// Backend default `max_file_upload` (`internal/sys/config`).
+const int kItemAttachmentDefaultMaxBytes = 10 * 1024 * 1024;
+
+/// The server's upload limit from `GET /status` → `maxUploadSizeMb` (IT15),
+/// or the backend default when the server doesn't say.
+final itemAttachmentMaxBytesProvider = FutureProvider<int>((ref) async {
+  try {
+    final response = await ref
+        .watch(dioProvider)
+        .get<Map<String, dynamic>>(AuthApiPaths.status);
+    final mb = response.data?['maxUploadSizeMb'];
+    if (mb is num && mb > 0) return (mb * 1024 * 1024).toInt();
+  } catch (e) {
+    printLog('[itemAttachmentMaxBytesProvider] $e');
+  }
+  return kItemAttachmentDefaultMaxBytes;
 });
 
 class ItemsRepository {
@@ -130,11 +149,12 @@ class ItemsRepository {
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
+  /// `POST /templates/from-item/{id}` builds the template from the item on
+  /// the server (IT13); the template is named after the item.
   Future<void> saveAsTemplate(String itemId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>(
-        ItemsApiPaths.templates,
-        data: {'itemId': itemId},
+        ItemsApiPaths.templateFromItem(itemId),
         cancelToken: cancelToken,
       ),
     );
@@ -247,6 +267,8 @@ class ItemsRepository {
 
   // Phase 14: OCR
 
+  /// `POST /ocr/receipt` with `{itemId, attachmentId}`: the server reads the
+  /// stored attachment itself (IT13), no download + re-upload.
   Future<OcrReceiptResult> ocrReceipt(
     String itemId,
     String attachmentId, {
@@ -264,21 +286,26 @@ class ItemsRepository {
 
   // Phase 15: Import / Export / Asset-ID lookup
 
+  /// Imports a CSV (multipart field `csv`) and returns `{"count": n}`, the
+  /// rows created or updated (IT7).
   Future<int> importItems(File csvFile, {CancelToken? cancelToken}) async {
     final multipartFile = await MultipartFile.fromFile(
       csvFile.path,
-      filename: csvFile.path.split('/').last,
+      filename: csvFile.path.split(Platform.pathSeparator).last,
     );
     final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
+      () => _dio.post<dynamic>(
         ItemsApiPaths.itemsImport,
-        data: FormData.fromMap({'file': multipartFile}),
+        data: FormData.fromMap({'csv': multipartFile}),
         cancelToken: cancelToken,
       ),
     );
-    return (response.data?['count'] as int?) ?? 0;
+    final data = response.data;
+    final count = data is Map ? data['count'] : null;
+    return count is num ? count.toInt() : 0;
   }
 
+  /// CSV export of [itemIds] (comma-separated), or every item when null.
   Future<Uint8List> exportItems({
     List<String>? itemIds,
     CancelToken? cancelToken,
@@ -308,12 +335,16 @@ class ItemsRepository {
     );
   }
 
-  Future<List<String>> fetchCustomFieldValues({
+  /// Distinct values used for custom field [field] (the backend requires the
+  /// `field` query param; without it every call was a 422).
+  Future<List<String>> fetchCustomFieldValues(
+    String field, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         ItemsApiPaths.itemsFieldsValues,
+        queryParameters: {'field': field},
         cancelToken: cancelToken,
       ),
     );
@@ -329,7 +360,8 @@ class ItemsRepository {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         ItemsApiPaths.items,
-        queryParameters: {'assetId': assetId, 'pageSize': 1},
+        // Backend ignores `assetId`; it filters by asset only via `q=#<id>`.
+        queryParameters: {'q': '#$assetId', 'page': 1, 'pageSize': 1},
         cancelToken: cancelToken,
       ),
     );
@@ -531,18 +563,22 @@ class ItemsRepository {
     return Uint8List.fromList(response.data ?? const []);
   }
 
+  /// Product lookup. The backend reads the code from `productEAN` (`data`
+  /// was dropped → 422) and answers 204 with no body when nothing matched.
   Future<List<BarcodeProduct>> searchFromBarcode(
     String data, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(
+      () => _dio.get<dynamic>(
         ItemsApiPaths.barcodeSearch,
-        queryParameters: {'data': data},
+        queryParameters: {'productEAN': data},
         cancelToken: cancelToken,
       ),
     );
-    return (response.data ?? const <dynamic>[])
+    final body = response.data;
+    if (body is! List) return const <BarcodeProduct>[];
+    return body
         .whereType<Map<String, dynamic>>()
         .map(BarcodeProduct.fromJson)
         .toList(growable: false);
@@ -560,6 +596,8 @@ class ItemsRepository {
     return Uint8List.fromList(response.data ?? const []);
   }
 
+  /// `GET /trash/items` → `{items, page, pageSize, total}` (IT2). Without
+  /// `pageSize` the server returns every trashed item in one page.
   Future<TrashItemsResult> fetchTrashItems({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
@@ -568,6 +606,19 @@ class ItemsRepository {
       ),
     );
     return TrashItemsResult.fromJson(response.data ?? const {});
+  }
+
+  /// `DELETE /trash/items` permanently deletes everything in the trash and
+  /// returns how many items went (IT3).
+  Future<int> purgeTrash({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.delete<Map<String, dynamic>>(
+        ItemsApiPaths.trashItems,
+        cancelToken: cancelToken,
+      ),
+    );
+    final deleted = response.data?['deleted'];
+    return deleted is num ? deleted.toInt() : 0;
   }
 
   Future<void> permanentlyDeleteTrashItem(

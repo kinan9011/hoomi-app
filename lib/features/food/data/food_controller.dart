@@ -5,11 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
-import '../../../core/websocket/websocket_event.dart';
-import '../../../core/websocket/websocket_provider.dart';
 import '../models/food_models.dart';
 import 'food_detail_controller.dart';
 import 'food_repository.dart';
+import 'food_sync.dart';
+
+/// Page size of the food list. The server default (12) is too small for a
+/// grid on a tablet; 200 is the server maximum.
+const int kFoodPageSize = 25;
+const int _kFoodMaxPageSize = 200;
 
 // ─── Status Enum ─────────────────────────────────────────────────────────────
 
@@ -33,7 +37,7 @@ class FoodState {
   });
 
   const FoodState.initial()
-    : query = const FoodItemQuery(),
+    : query = const FoodItemQuery(limit: kFoodPageSize),
       items = const <FoodItemOut>[],
       total = 0,
       status = FoodStatus.initial,
@@ -100,16 +104,20 @@ final foodControllerProvider = StateNotifierProvider<FoodController, FoodState>(
   (ref) {
     final cancelToken = CancelToken();
     ref.onDispose(cancelToken.cancel);
-    final controller = FoodController(
+    late final FoodController controller;
+    controller = FoodController(
       repository: ref.read(foodRepositoryProvider),
       cancelToken: cancelToken,
+      onMutated: () => notifyFoodDataChanged(ref, source: controller),
     )..load();
 
-    ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
-      next.whenData((event) {
-        event.mapOrNull(foodMutated: (_) => ref.invalidateSelf());
-      });
-    });
+    // Group switch rebuilds the controller; other writes (this device or,
+    // via WebSocket, others) reload the list keeping search/filters/sort.
+    watchFoodDataChanges(
+      ref,
+      onChange: () => unawaited(controller.refresh()),
+      owner: () => controller,
+    );
 
     return controller;
   },
@@ -121,12 +129,19 @@ class FoodController extends StateNotifier<FoodState> {
   FoodController({
     required FoodRepository repository,
     required CancelToken cancelToken,
+    void Function()? onMutated,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onMutated = onMutated,
        super(const FoodState.initial());
 
   final FoodRepository _repository;
   final CancelToken _cancelToken;
+
+  /// Reports a successful write so stats, detail, batches… reload.
+  final void Function()? _onMutated;
+
+  int get _pageSize => state.query.limit ?? kFoodPageSize;
   Timer? _searchDebounce;
   int _requestId = 0;
 
@@ -152,13 +167,19 @@ class FoodController extends StateNotifier<FoodState> {
     );
 
     try {
+      // Reload every page already shown so a refresh (pull, WebSocket,
+      // another screen's write) does not collapse the list to page one.
+      final loaded = state.items.length;
       await _loadPage(
         query: state.query.copyWith(offset: 0),
         showLoadingState: state.items.isEmpty,
         refreshing: true,
+        fetchLimit: loaded > _pageSize
+            ? loaded.clamp(_pageSize, _kFoodMaxPageSize).toInt()
+            : null,
       );
     } finally {
-      state = state.copyWith(isRefreshing: false);
+      if (mounted) state = state.copyWith(isRefreshing: false);
     }
   }
 
@@ -172,17 +193,21 @@ class FoodController extends StateNotifier<FoodState> {
     final requestId = ++_requestId;
     state = state.copyWith(isLoadingMore: true, clearAppendError: true);
     try {
-      final nextOffset = state.items.length;
       final nextQuery = state.query.copyWith(
-        offset: nextOffset,
-        limit: state.query.limit ?? 25,
+        offset: state.items.length,
+        limit: _pageSize,
       );
       final page = await _repository.fetchFoodItems(
         nextQuery,
         cancelToken: _cancelToken,
       );
       if (requestId != _requestId) return;
-      final combined = [...state.items, ...page.items];
+      // A write between pages shifts offsets; never show an item twice.
+      final seen = {for (final item in state.items) item.id};
+      final combined = [
+        ...state.items,
+        ...page.items.where((item) => seen.add(item.id)),
+      ];
       state = state.copyWith(
         query: nextQuery,
         items: combined,
@@ -238,24 +263,48 @@ class FoodController extends StateNotifier<FoodState> {
     _searchDebounce = Timer(
       const Duration(milliseconds: Env.searchDebounceMsec),
       () {
+        // `q` alone: the server ANDs `name` with `q`, so sending both
+        // restricted the search to names and hid description/notes hits.
         final trimmed = term.trim();
-        if (trimmed.isEmpty) {
-          unawaited(
-            _applyQuery(state.query.copyWith(name: '', q: '', offset: 0)),
-          );
-        } else {
-          unawaited(
-            _applyQuery(
-              state.query.copyWith(name: trimmed, q: trimmed, offset: 0),
+        if (!mounted || (state.query.q ?? '') == trimmed) return;
+        unawaited(
+          _applyQuery(
+            state.query.copyWith(
+              q: trimmed.isEmpty ? null : trimmed,
+              name: null,
+              offset: 0,
             ),
-          );
-        }
+          ),
+        );
       },
     );
   }
 
+  /// Server-side sort over every page (see [FoodItemQuery] for the keys);
+  /// [order] is `asc` or `desc`, null = the key's server default.
+  Future<void> setSort(String? sort, {String? order}) {
+    return _applyQuery(
+      state.query.copyWith(sort: sort, order: order, offset: 0),
+    );
+  }
+
+  /// Items with an unconsumed batch expiring in (today, today+[days]] in the
+  /// group's time zone — the window the expiry stats count. Null clears it.
+  Future<void> setExpiresWithinDays(int? days) {
+    return _applyQuery(
+      state.query.copyWith(expiresWithinDays: days, offset: 0),
+    );
+  }
+
+  /// Resets every filter and the search; keeps the sort and page size.
   Future<void> clearFilters() {
-    return _applyQuery(const FoodItemQuery());
+    return _applyQuery(
+      FoodItemQuery(
+        limit: _pageSize,
+        sort: state.query.sort,
+        order: state.query.order,
+      ),
+    );
   }
 
   Future<void> createItem(FoodItemCreate request) async {
@@ -270,18 +319,22 @@ class FoodController extends StateNotifier<FoodState> {
         request,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
       state = state.copyWith(
         createStatus: FoodMutationStatus.success,
         lastCreatedItem: created,
       );
+      _onMutated?.call();
+      unawaited(refresh());
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[FoodController] createItem failed');
       state = state.copyWith(
         createStatus: FoodMutationStatus.failure,
         createError: e,
       );
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[FoodController] createItem failed');
       state = state.copyWith(
         createStatus: FoodMutationStatus.failure,
@@ -300,36 +353,60 @@ class FoodController extends StateNotifier<FoodState> {
 
   // ─── Mark Consumed (quick action from list card) ─────────────────────────────
 
+  /// Consumes the earliest-expiring active batch (`PUT …/mark-consumed`).
+  ///
+  /// The row is replaced with the server's copy, then the list reloads: a
+  /// fully consumed item drops out (the list hides consumed items). Throws
+  /// on failure (cancellation excepted) so the caller can tell the user; a
+  /// 409 means every batch was already consumed.
   Future<void> markConsumed(String id) async {
     try {
-      await _repository.markConsumed(id, cancelToken: _cancelToken);
-      // Optimistic: drop from local list. WS event will reconcile if it differs.
-      state = state.copyWith(
-        items: state.items.where((i) => i.id != id).toList(growable: false),
-        total: state.total > 0 ? state.total - 1 : 0,
+      final updated = await _repository.markConsumed(
+        id,
+        cancelToken: _cancelToken,
       );
+      if (!mounted) return;
+      state = state.copyWith(
+        items: [for (final item in state.items) item.id == id ? updated : item],
+      );
+      _onMutated?.call();
+      // Re-apply the active filters (a consumed item may no longer match).
+      unawaited(refresh());
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[FoodController] markConsumed failed');
+      rethrow;
     } catch (error) {
       printError(error, null, '[FoodController] markConsumed failed');
+      rethrow;
     }
   }
 
   // ─── Delete (quick action from list card) ────────────────────────────────────
 
+  /// Deletes the item. Throws on failure (cancellation excepted).
   Future<void> deleteItem(String id) async {
     try {
       await _repository.deleteFoodItem(id, cancelToken: _cancelToken);
+      if (!mounted) return;
+      final remaining = state.items
+          .where((i) => i.id != id)
+          .toList(growable: false);
       state = state.copyWith(
-        items: state.items.where((i) => i.id != id).toList(growable: false),
-        total: state.total > 0 ? state.total - 1 : 0,
+        items: remaining,
+        total: remaining.length < state.items.length && state.total > 0
+            ? state.total - 1
+            : state.total,
+        status: remaining.isEmpty ? FoodStatus.empty : state.status,
       );
+      _onMutated?.call();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[FoodController] deleteItem failed');
+      rethrow;
     } catch (error) {
       printError(error, null, '[FoodController] deleteItem failed');
+      rethrow;
     }
   }
 
@@ -342,7 +419,9 @@ class FoodController extends StateNotifier<FoodState> {
     required FoodItemQuery query,
     required bool showLoadingState,
     required bool refreshing,
+    int? fetchLimit,
   }) async {
+    if (!mounted) return;
     final requestId = ++_requestId;
     final previousItems = state.items;
 
@@ -363,10 +442,10 @@ class FoodController extends StateNotifier<FoodState> {
 
     try {
       final page = await _repository.fetchFoodItems(
-        query,
+        fetchLimit == null ? query : query.copyWith(limit: fetchLimit),
         cancelToken: _cancelToken,
       );
-      if (requestId != _requestId) {
+      if (!mounted || requestId != _requestId) {
         return;
       }
 
@@ -375,21 +454,24 @@ class FoodController extends StateNotifier<FoodState> {
         items: page.items,
         total: page.total,
         status: page.items.isEmpty ? FoodStatus.empty : FoodStatus.loaded,
+        // Supersedes an in-flight loadMore (its result is dropped).
+        isLoadingMore: false,
         clearError: true,
         clearAppendError: true,
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (requestId != _requestId) return;
+      if (!mounted || requestId != _requestId) return;
       printError(e, null, '[FoodController] _loadPage failed');
       state = state.copyWith(
         query: query,
         status: state.items.isEmpty ? FoodStatus.failure : state.status,
         error: e,
         isRefreshing: false,
+        isLoadingMore: false,
       );
     } catch (error) {
-      if (requestId != _requestId) {
+      if (!mounted || requestId != _requestId) {
         return;
       }
 
@@ -399,6 +481,7 @@ class FoodController extends StateNotifier<FoodState> {
         status: previousItems.isEmpty ? FoodStatus.failure : state.status,
         error: error,
         isRefreshing: false,
+        isLoadingMore: false,
       );
     }
   }

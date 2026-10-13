@@ -206,10 +206,12 @@ void main() {
     await tester.pumpAndSettle();
 
     // Tap delete in submit bar
-    final submitButton = find.descendant(
-      of: find.byType(HoomiOneUiSubmitBar),
-      matching: find.byType(FilledButton),
-    ).last;
+    final submitButton = find
+        .descendant(
+          of: find.byType(HoomiOneUiSubmitBar),
+          matching: find.byType(FilledButton),
+        )
+        .last;
     await tester.tap(submitButton);
     await tester.pumpAndSettle();
 

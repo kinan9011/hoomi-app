@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/api/app_exception.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../items/ui/widgets/items_pagination_footer.dart';
-import '../data/templates_controller.dart';
+import '../../items/models/item_models.dart';
+import '../data/templates_providers.dart';
 import 'widgets/template_card.dart';
 import 'widgets/template_form_sheet.dart';
-import '../../../core/routing/adaptive_shell.dart';
+
+/// Content column cap so rows stay readable on tablets and desktop.
+const double _maxContentWidth = 720;
 
 class TemplatesScreen extends ConsumerStatefulWidget {
   const TemplatesScreen({super.key});
@@ -22,46 +23,24 @@ class TemplatesScreen extends ConsumerStatefulWidget {
 }
 
 class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
-  @override
-  void initState() {
-    super.initState();
-    // Trigger initial load after first frame — controller must NOT call load()
-    // in its own constructor (per CONTEXT decision D-05).
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        ref.read(templatesControllerProvider.notifier).load();
-      }
-    });
+  final _search = TextEditingController();
+  String _query = '';
 
-    // Mutation-error listener: fires a snackbar for each unique mutationError
-    // value. Registered here in initState (not build) to prevent duplicate
-    // snackbars on widget rebuilds.
-    ref.listenManual<TemplatesState>(templatesControllerProvider, (prev, next) {
-      if (next.mutationError != null &&
-          prev?.mutationError != next.mutationError) {
-        final l10n = AppLocalizations.of(context)!;
-        final message = next.mutationError is QueuedOfflineException
-            ? l10n.savedOfflineWillSync
-            : next.mutationError is String
-            ? next.mutationError as String
-            : l10n.templatesCreateError;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(message)));
-      }
-    });
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
   }
 
-  Future<void> _showCreateSheet(BuildContext context) async {
-    final result = await TemplateFormSheet.show(context);
-    if (!context.mounted) return;
-    final queued =
-        ref.read(templatesControllerProvider).mutationError
-            is QueuedOfflineException;
-    if (result == true && !queued) {
+  Future<void> _refresh() async {
+    try {
+      ref.invalidate(templatesListProvider);
+      await ref.read(templatesListProvider.future);
+    } catch (_) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.templatesCreatedSnackbar),
+          content: Text(AppLocalizations.of(context)!.templatesLoadError),
         ),
       );
     }
@@ -70,130 +49,143 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final state = ref.watch(templatesControllerProvider);
+    final templates = ref.watch(templatesListProvider);
+    final canCreate = ref.watch(templatePermissionsProvider).create;
+    final hasTemplates = templates.valueOrNull?.isNotEmpty ?? false;
 
     return Scaffold(
-      // Loading / error / empty states have no sliver bar; keep navigation
-      // and the title visible there too.
-      appBar: state.templates.isEmpty
-          ? AppBar(
-              leading: shellLeading(context),
-              title: Text(l10n.templatesModule),
+      appBar: AppBar(
+        leading: shellLeading(context),
+        title: Text(l10n.templatesModule),
+      ),
+      floatingActionButton: canCreate && hasTemplates
+          ? FloatingActionButton.extended(
+              icon: const Icon(Icons.add),
+              label: Text(l10n.templatesCreateAction),
+              onPressed: () => TemplateFormSheet.show(context),
             )
           : null,
       body: SafeArea(
-        child: NotificationListener<ScrollNotification>(
-          onNotification: (notification) {
-            if (notification is ScrollEndNotification &&
-                notification.metrics.pixels >=
-                    notification.metrics.maxScrollExtent - 200) {
-              ref.read(templatesControllerProvider.notifier).loadMore();
-            }
-            return false;
-          },
-          child: RefreshIndicator(
-            onRefresh: () async =>
-                ref.read(templatesControllerProvider.notifier).refresh(),
-            child: _buildBody(context, state, l10n, colors),
+        child: templates.when(
+          skipError: true,
+          loading: () => const LoadingView(),
+          error: (_, _) => ErrorView(
+            message: l10n.templatesLoadError,
+            onRetry: () => ref.invalidate(templatesListProvider),
           ),
+          data: (list) => list.isEmpty
+              ? _EmptyTemplates(canCreate: canCreate, onRefresh: _refresh)
+              : _buildList(context, l10n, list),
         ),
       ),
-      floatingActionButton:
-          state.status == TemplatesLoadStatus.loaded &&
-              state.templates.isNotEmpty
-          ? FloatingActionButton.extended(
-              icon: const Icon(Icons.add_outlined),
-              label: Text(l10n.templatesCreateAction),
-              onPressed: () => _showCreateSheet(context),
-            )
-          : null,
     );
   }
 
-  Widget _buildBody(
+  Widget _buildList(
     BuildContext context,
-    TemplatesState state,
     AppLocalizations l10n,
-    HoomiColors colors,
+    List<ItemTemplateSummary> all,
   ) {
-    // Loading state — initial or loading with no templates yet.
-    if ((state.status == TemplatesLoadStatus.initial ||
-            state.status == TemplatesLoadStatus.loading) &&
-        state.templates.isEmpty) {
-      return const LoadingView();
-    }
+    final q = _query.trim().toLowerCase();
+    final shown = q.isEmpty
+        ? all
+        : all
+              .where(
+                (t) =>
+                    t.name.toLowerCase().contains(q) ||
+                    (t.description?.toLowerCase().contains(q) ?? false),
+              )
+              .toList(growable: false);
 
-    // Error state — initial load failed.
-    if (state.status == TemplatesLoadStatus.failure &&
-        state.templates.isEmpty) {
-      return ErrorView(
-        message: l10n.templatesLoadError,
-        onRetry: () => ref.read(templatesControllerProvider.notifier).refresh(),
-      );
-    }
-
-    // Empty state — loaded but no templates.
-    if (state.templates.isEmpty) {
-      return Center(
-        child: EmptyStateView(
-          icon: Icons.copy_all_outlined,
-          title: l10n.templatesEmptyTitle,
-          subtitle: l10n.templatesEmptyBody,
-          action: FilledButton(
-            onPressed: () => _showCreateSheet(context),
-            child: Text(l10n.templatesCreateAction),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final side =
+            ((constraints.maxWidth - _maxContentWidth) / 2).clamp(
+              HoomiSpacing.md,
+              double.infinity,
+            ) +
+            0.0;
+        return RefreshIndicator(
+          onRefresh: _refresh,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            // Bottom inset keeps the last row clear of the FAB.
+            padding: EdgeInsets.fromLTRB(side, HoomiSpacing.sm, side, 96),
+            children: [
+              TextField(
+                controller: _search,
+                onChanged: (v) => setState(() => _query = v),
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: l10n.templatesSearchHint,
+                  prefixIcon: const Icon(Icons.search),
+                  suffixIcon: _query.isEmpty
+                      ? null
+                      : IconButton(
+                          icon: const Icon(Icons.close),
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).deleteButtonTooltip,
+                          onPressed: () {
+                            _search.clear();
+                            setState(() => _query = '');
+                          },
+                        ),
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              if (shown.isEmpty)
+                EmptyStateView(
+                  icon: Icons.search_off,
+                  title: l10n.templatesNoMatchTitle,
+                  subtitle: l10n.templatesNoMatchBody,
+                )
+              else
+                for (final t in shown) ...[
+                  TemplateCard(key: ValueKey(t.id), template: t),
+                  const SizedBox(height: HoomiSpacing.sm),
+                ],
+            ],
           ),
-        ),
-      );
-    }
+        );
+      },
+    );
+  }
+}
 
-    // Loaded state — SliverAppBar + 2-column SliverGrid + pagination footer.
-    return CustomScrollView(
-      slivers: [
-        SliverAppBar(
-          pinned: true,
-          leading: shellLeading(context),
-          backgroundColor: colors.surface,
-          surfaceTintColor: Colors.transparent,
-          elevation: 0,
-          title: Text(
-            l10n.templatesModule,
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w800,
-              color: colors.ink,
+class _EmptyTemplates extends StatelessWidget {
+  const _EmptyTemplates({required this.canCreate, required this.onRefresh});
+
+  final bool canCreate;
+  final Future<void> Function() onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return RefreshIndicator(
+      onRefresh: onRefresh,
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: EmptyStateView(
+                icon: Icons.copy_all_outlined,
+                title: l10n.templatesEmptyTitle,
+                subtitle: l10n.templatesEmptyBody,
+                action: canCreate
+                    ? FilledButton.icon(
+                        icon: const Icon(Icons.add),
+                        onPressed: () => TemplateFormSheet.show(context),
+                        label: Text(l10n.templatesCreateAction),
+                      )
+                    : null,
+              ),
             ),
           ),
         ),
-        SliverPadding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          sliver: SliverGrid(
-            delegate: SliverChildBuilderDelegate(
-              (context, index) =>
-                  TemplateCard(template: state.templates[index]),
-              childCount: state.templates.length,
-            ),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: HoomiSpacing.sm,
-              mainAxisSpacing: HoomiSpacing.sm,
-              childAspectRatio: 0.85,
-            ),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: ItemsPaginationFooter(
-            hasMore: state.hasMore,
-            isLoadingMore: state.isLoadingMore,
-            appendError: state.appendError,
-            onLoadMore: () =>
-                ref.read(templatesControllerProvider.notifier).loadMore(),
-            onRetryLoadMore: () =>
-                ref.read(templatesControllerProvider.notifier).loadMore(),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

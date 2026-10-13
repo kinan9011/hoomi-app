@@ -23,6 +23,10 @@ UserUpdateRequest _$UserUpdateRequestFromJson(Map<String, dynamic> json) {
 mixin _$UserUpdateRequest {
   String get name => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get password => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get code => throw _privateConstructorUsedError;
 
   /// Serializes this UserUpdateRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -41,7 +45,12 @@ abstract class $UserUpdateRequestCopyWith<$Res> {
     $Res Function(UserUpdateRequest) then,
   ) = _$UserUpdateRequestCopyWithImpl<$Res, UserUpdateRequest>;
   @useResult
-  $Res call({String name, String email});
+  $Res call({
+    String name,
+    String email,
+    @JsonKey(includeIfNull: false) String? password,
+    @JsonKey(includeIfNull: false) String? code,
+  });
 }
 
 /// @nodoc
@@ -58,7 +67,12 @@ class _$UserUpdateRequestCopyWithImpl<$Res, $Val extends UserUpdateRequest>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? email = null}) {
+  $Res call({
+    Object? name = null,
+    Object? email = null,
+    Object? password = freezed,
+    Object? code = freezed,
+  }) {
     return _then(
       _value.copyWith(
             name: null == name
@@ -69,6 +83,14 @@ class _$UserUpdateRequestCopyWithImpl<$Res, $Val extends UserUpdateRequest>
                 ? _value.email
                 : email // ignore: cast_nullable_to_non_nullable
                       as String,
+            password: freezed == password
+                ? _value.password
+                : password // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            code: freezed == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -84,7 +106,12 @@ abstract class _$$UserUpdateRequestImplCopyWith<$Res>
   ) = __$$UserUpdateRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String name, String email});
+  $Res call({
+    String name,
+    String email,
+    @JsonKey(includeIfNull: false) String? password,
+    @JsonKey(includeIfNull: false) String? code,
+  });
 }
 
 /// @nodoc
@@ -100,7 +127,12 @@ class __$$UserUpdateRequestImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? email = null}) {
+  $Res call({
+    Object? name = null,
+    Object? email = null,
+    Object? password = freezed,
+    Object? code = freezed,
+  }) {
     return _then(
       _$UserUpdateRequestImpl(
         name: null == name
@@ -111,6 +143,14 @@ class __$$UserUpdateRequestImplCopyWithImpl<$Res>
             ? _value.email
             : email // ignore: cast_nullable_to_non_nullable
                   as String,
+        password: freezed == password
+            ? _value.password
+            : password // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        code: freezed == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -119,7 +159,12 @@ class __$$UserUpdateRequestImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$UserUpdateRequestImpl implements _UserUpdateRequest {
-  const _$UserUpdateRequestImpl({required this.name, required this.email});
+  const _$UserUpdateRequestImpl({
+    required this.name,
+    required this.email,
+    @JsonKey(includeIfNull: false) this.password,
+    @JsonKey(includeIfNull: false) this.code,
+  });
 
   factory _$UserUpdateRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserUpdateRequestImplFromJson(json);
@@ -128,10 +173,16 @@ class _$UserUpdateRequestImpl implements _UserUpdateRequest {
   final String name;
   @override
   final String email;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? password;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? code;
 
   @override
   String toString() {
-    return 'UserUpdateRequest(name: $name, email: $email)';
+    return 'UserUpdateRequest(name: $name, email: $email, password: $password, code: $code)';
   }
 
   @override
@@ -140,12 +191,15 @@ class _$UserUpdateRequestImpl implements _UserUpdateRequest {
         (other.runtimeType == runtimeType &&
             other is _$UserUpdateRequestImpl &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.email, email) || other.email == email));
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.password, password) ||
+                other.password == password) &&
+            (identical(other.code, code) || other.code == code));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, email);
+  int get hashCode => Object.hash(runtimeType, name, email, password, code);
 
   /// Create a copy of UserUpdateRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -168,6 +222,8 @@ abstract class _UserUpdateRequest implements UserUpdateRequest {
   const factory _UserUpdateRequest({
     required final String name,
     required final String email,
+    @JsonKey(includeIfNull: false) final String? password,
+    @JsonKey(includeIfNull: false) final String? code,
   }) = _$UserUpdateRequestImpl;
 
   factory _UserUpdateRequest.fromJson(Map<String, dynamic> json) =
@@ -177,6 +233,12 @@ abstract class _UserUpdateRequest implements UserUpdateRequest {
   String get name;
   @override
   String get email;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get password;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get code;
 
   /// Create a copy of UserUpdateRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -319,7 +381,7 @@ class _$GroupInfoImpl implements _GroupInfo {
   const _$GroupInfoImpl({
     required this.id,
     required this.name,
-    required this.currency,
+    this.currency = '',
     this.warrantyAlertDays = 0,
   });
 
@@ -331,6 +393,7 @@ class _$GroupInfoImpl implements _GroupInfo {
   @override
   final String name;
   @override
+  @JsonKey()
   final String currency;
   @override
   @JsonKey()
@@ -377,7 +440,7 @@ abstract class _GroupInfo implements GroupInfo {
   const factory _GroupInfo({
     required final String id,
     required final String name,
-    required final String currency,
+    final String currency,
     final int warrantyAlertDays,
   }) = _$GroupInfoImpl;
 
@@ -412,6 +475,7 @@ mixin _$GroupMember {
   String get email => throw _privateConstructorUsedError;
   bool get isOwner => throw _privateConstructorUsedError;
   String? get role => throw _privateConstructorUsedError;
+  String get roleId => throw _privateConstructorUsedError;
   DateTime? get joinedAt => throw _privateConstructorUsedError;
 
   /// Serializes this GroupMember to a JSON map.
@@ -437,6 +501,7 @@ abstract class $GroupMemberCopyWith<$Res> {
     String email,
     bool isOwner,
     String? role,
+    String roleId,
     DateTime? joinedAt,
   });
 }
@@ -461,6 +526,7 @@ class _$GroupMemberCopyWithImpl<$Res, $Val extends GroupMember>
     Object? email = null,
     Object? isOwner = null,
     Object? role = freezed,
+    Object? roleId = null,
     Object? joinedAt = freezed,
   }) {
     return _then(
@@ -485,6 +551,10 @@ class _$GroupMemberCopyWithImpl<$Res, $Val extends GroupMember>
                 ? _value.role
                 : role // ignore: cast_nullable_to_non_nullable
                       as String?,
+            roleId: null == roleId
+                ? _value.roleId
+                : roleId // ignore: cast_nullable_to_non_nullable
+                      as String,
             joinedAt: freezed == joinedAt
                 ? _value.joinedAt
                 : joinedAt // ignore: cast_nullable_to_non_nullable
@@ -510,6 +580,7 @@ abstract class _$$GroupMemberImplCopyWith<$Res>
     String email,
     bool isOwner,
     String? role,
+    String roleId,
     DateTime? joinedAt,
   });
 }
@@ -533,6 +604,7 @@ class __$$GroupMemberImplCopyWithImpl<$Res>
     Object? email = null,
     Object? isOwner = null,
     Object? role = freezed,
+    Object? roleId = null,
     Object? joinedAt = freezed,
   }) {
     return _then(
@@ -557,6 +629,10 @@ class __$$GroupMemberImplCopyWithImpl<$Res>
             ? _value.role
             : role // ignore: cast_nullable_to_non_nullable
                   as String?,
+        roleId: null == roleId
+            ? _value.roleId
+            : roleId // ignore: cast_nullable_to_non_nullable
+                  as String,
         joinedAt: freezed == joinedAt
             ? _value.joinedAt
             : joinedAt // ignore: cast_nullable_to_non_nullable
@@ -575,6 +651,7 @@ class _$GroupMemberImpl implements _GroupMember {
     required this.email,
     this.isOwner = false,
     this.role = null,
+    this.roleId = '',
     this.joinedAt = null,
   });
 
@@ -595,11 +672,14 @@ class _$GroupMemberImpl implements _GroupMember {
   final String? role;
   @override
   @JsonKey()
+  final String roleId;
+  @override
+  @JsonKey()
   final DateTime? joinedAt;
 
   @override
   String toString() {
-    return 'GroupMember(id: $id, name: $name, email: $email, isOwner: $isOwner, role: $role, joinedAt: $joinedAt)';
+    return 'GroupMember(id: $id, name: $name, email: $email, isOwner: $isOwner, role: $role, roleId: $roleId, joinedAt: $joinedAt)';
   }
 
   @override
@@ -612,14 +692,23 @@ class _$GroupMemberImpl implements _GroupMember {
             (identical(other.email, email) || other.email == email) &&
             (identical(other.isOwner, isOwner) || other.isOwner == isOwner) &&
             (identical(other.role, role) || other.role == role) &&
+            (identical(other.roleId, roleId) || other.roleId == roleId) &&
             (identical(other.joinedAt, joinedAt) ||
                 other.joinedAt == joinedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, name, email, isOwner, role, joinedAt);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    email,
+    isOwner,
+    role,
+    roleId,
+    joinedAt,
+  );
 
   /// Create a copy of GroupMember
   /// with the given fields replaced by the non-null parameter values.
@@ -642,6 +731,7 @@ abstract class _GroupMember implements GroupMember {
     required final String email,
     final bool isOwner,
     final String? role,
+    final String roleId,
     final DateTime? joinedAt,
   }) = _$GroupMemberImpl;
 
@@ -659,6 +749,8 @@ abstract class _GroupMember implements GroupMember {
   @override
   String? get role;
   @override
+  String get roleId;
+  @override
   DateTime? get joinedAt;
 
   /// Create a copy of GroupMember
@@ -675,7 +767,8 @@ GroupStorageInfo _$GroupStorageInfoFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$GroupStorageInfo {
-  int get usedBytes => throw _privateConstructorUsedError;
+  int get usedBytes =>
+      throw _privateConstructorUsedError; // Backend sends `null` when the collection has no quota (`*int64`).
   int get limitBytes => throw _privateConstructorUsedError;
   double get percentUsed => throw _privateConstructorUsedError;
 
@@ -792,8 +885,8 @@ class __$$GroupStorageInfoImplCopyWithImpl<$Res>
 class _$GroupStorageInfoImpl implements _GroupStorageInfo {
   const _$GroupStorageInfoImpl({
     required this.usedBytes,
-    required this.limitBytes,
-    required this.percentUsed,
+    this.limitBytes = 0,
+    this.percentUsed = 0,
   });
 
   factory _$GroupStorageInfoImpl.fromJson(Map<String, dynamic> json) =>
@@ -801,9 +894,12 @@ class _$GroupStorageInfoImpl implements _GroupStorageInfo {
 
   @override
   final int usedBytes;
+  // Backend sends `null` when the collection has no quota (`*int64`).
   @override
+  @JsonKey()
   final int limitBytes;
   @override
+  @JsonKey()
   final double percentUsed;
 
   @override
@@ -849,15 +945,15 @@ class _$GroupStorageInfoImpl implements _GroupStorageInfo {
 abstract class _GroupStorageInfo implements GroupStorageInfo {
   const factory _GroupStorageInfo({
     required final int usedBytes,
-    required final int limitBytes,
-    required final double percentUsed,
+    final int limitBytes,
+    final double percentUsed,
   }) = _$GroupStorageInfoImpl;
 
   factory _GroupStorageInfo.fromJson(Map<String, dynamic> json) =
       _$GroupStorageInfoImpl.fromJson;
 
   @override
-  int get usedBytes;
+  int get usedBytes; // Backend sends `null` when the collection has no quota (`*int64`).
   @override
   int get limitBytes;
   @override
@@ -880,8 +976,9 @@ mixin _$GroupInvitation {
   String get id => throw _privateConstructorUsedError;
   String get token => throw _privateConstructorUsedError;
   String get role => throw _privateConstructorUsedError;
-  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime? get createdAt => throw _privateConstructorUsedError;
   DateTime? get expiresAt => throw _privateConstructorUsedError;
+  int get uses => throw _privateConstructorUsedError;
 
   /// Serializes this GroupInvitation to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -904,8 +1001,9 @@ abstract class $GroupInvitationCopyWith<$Res> {
     String id,
     String token,
     String role,
-    DateTime createdAt,
+    DateTime? createdAt,
     DateTime? expiresAt,
+    int uses,
   });
 }
 
@@ -927,8 +1025,9 @@ class _$GroupInvitationCopyWithImpl<$Res, $Val extends GroupInvitation>
     Object? id = null,
     Object? token = null,
     Object? role = null,
-    Object? createdAt = null,
+    Object? createdAt = freezed,
     Object? expiresAt = freezed,
+    Object? uses = null,
   }) {
     return _then(
       _value.copyWith(
@@ -944,14 +1043,18 @@ class _$GroupInvitationCopyWithImpl<$Res, $Val extends GroupInvitation>
                 ? _value.role
                 : role // ignore: cast_nullable_to_non_nullable
                       as String,
-            createdAt: null == createdAt
+            createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
+                      as DateTime?,
             expiresAt: freezed == expiresAt
                 ? _value.expiresAt
                 : expiresAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            uses: null == uses
+                ? _value.uses
+                : uses // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -971,8 +1074,9 @@ abstract class _$$GroupInvitationImplCopyWith<$Res>
     String id,
     String token,
     String role,
-    DateTime createdAt,
+    DateTime? createdAt,
     DateTime? expiresAt,
+    int uses,
   });
 }
 
@@ -993,8 +1097,9 @@ class __$$GroupInvitationImplCopyWithImpl<$Res>
     Object? id = null,
     Object? token = null,
     Object? role = null,
-    Object? createdAt = null,
+    Object? createdAt = freezed,
     Object? expiresAt = freezed,
+    Object? uses = null,
   }) {
     return _then(
       _$GroupInvitationImpl(
@@ -1010,14 +1115,18 @@ class __$$GroupInvitationImplCopyWithImpl<$Res>
             ? _value.role
             : role // ignore: cast_nullable_to_non_nullable
                   as String,
-        createdAt: null == createdAt
+        createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
+                  as DateTime?,
         expiresAt: freezed == expiresAt
             ? _value.expiresAt
             : expiresAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        uses: null == uses
+            ? _value.uses
+            : uses // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -1028,10 +1137,11 @@ class __$$GroupInvitationImplCopyWithImpl<$Res>
 class _$GroupInvitationImpl implements _GroupInvitation {
   const _$GroupInvitationImpl({
     required this.id,
-    required this.token,
-    required this.role,
-    required this.createdAt,
+    this.token = '',
+    this.role = '',
+    this.createdAt,
     this.expiresAt,
+    this.uses = 0,
   });
 
   factory _$GroupInvitationImpl.fromJson(Map<String, dynamic> json) =>
@@ -1040,17 +1150,22 @@ class _$GroupInvitationImpl implements _GroupInvitation {
   @override
   final String id;
   @override
+  @JsonKey()
   final String token;
   @override
+  @JsonKey()
   final String role;
   @override
-  final DateTime createdAt;
+  final DateTime? createdAt;
   @override
   final DateTime? expiresAt;
+  @override
+  @JsonKey()
+  final int uses;
 
   @override
   String toString() {
-    return 'GroupInvitation(id: $id, token: $token, role: $role, createdAt: $createdAt, expiresAt: $expiresAt)';
+    return 'GroupInvitation(id: $id, token: $token, role: $role, createdAt: $createdAt, expiresAt: $expiresAt, uses: $uses)';
   }
 
   @override
@@ -1064,13 +1179,14 @@ class _$GroupInvitationImpl implements _GroupInvitation {
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.expiresAt, expiresAt) ||
-                other.expiresAt == expiresAt));
+                other.expiresAt == expiresAt) &&
+            (identical(other.uses, uses) || other.uses == uses));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, id, token, role, createdAt, expiresAt);
+      Object.hash(runtimeType, id, token, role, createdAt, expiresAt, uses);
 
   /// Create a copy of GroupInvitation
   /// with the given fields replaced by the non-null parameter values.
@@ -1092,10 +1208,11 @@ class _$GroupInvitationImpl implements _GroupInvitation {
 abstract class _GroupInvitation implements GroupInvitation {
   const factory _GroupInvitation({
     required final String id,
-    required final String token,
-    required final String role,
-    required final DateTime createdAt,
+    final String token,
+    final String role,
+    final DateTime? createdAt,
     final DateTime? expiresAt,
+    final int uses,
   }) = _$GroupInvitationImpl;
 
   factory _GroupInvitation.fromJson(Map<String, dynamic> json) =
@@ -1108,9 +1225,11 @@ abstract class _GroupInvitation implements GroupInvitation {
   @override
   String get role;
   @override
-  DateTime get createdAt;
+  DateTime? get createdAt;
   @override
   DateTime? get expiresAt;
+  @override
+  int get uses;
 
   /// Create a copy of GroupInvitation
   /// with the given fields replaced by the non-null parameter values.
@@ -1943,8 +2062,11 @@ mixin _$GroupShare {
   String get groupId => throw _privateConstructorUsedError;
   DateTime? get expiresAt => throw _privateConstructorUsedError;
   String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _idList)
   List<String> get tagIds => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _idList)
   List<String> get itemIds => throw _privateConstructorUsedError;
+  String get scope => throw _privateConstructorUsedError;
 
   /// Serializes this GroupShare to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1970,8 +2092,9 @@ abstract class $GroupShareCopyWith<$Res> {
     String groupId,
     DateTime? expiresAt,
     String? locationId,
-    List<String> tagIds,
-    List<String> itemIds,
+    @JsonKey(fromJson: _idList) List<String> tagIds,
+    @JsonKey(fromJson: _idList) List<String> itemIds,
+    String scope,
   });
 }
 
@@ -1998,6 +2121,7 @@ class _$GroupShareCopyWithImpl<$Res, $Val extends GroupShare>
     Object? locationId = freezed,
     Object? tagIds = null,
     Object? itemIds = null,
+    Object? scope = null,
   }) {
     return _then(
       _value.copyWith(
@@ -2033,6 +2157,10 @@ class _$GroupShareCopyWithImpl<$Res, $Val extends GroupShare>
                 ? _value.itemIds
                 : itemIds // ignore: cast_nullable_to_non_nullable
                       as List<String>,
+            scope: null == scope
+                ? _value.scope
+                : scope // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -2055,8 +2183,9 @@ abstract class _$$GroupShareImplCopyWith<$Res>
     String groupId,
     DateTime? expiresAt,
     String? locationId,
-    List<String> tagIds,
-    List<String> itemIds,
+    @JsonKey(fromJson: _idList) List<String> tagIds,
+    @JsonKey(fromJson: _idList) List<String> itemIds,
+    String scope,
   });
 }
 
@@ -2082,6 +2211,7 @@ class __$$GroupShareImplCopyWithImpl<$Res>
     Object? locationId = freezed,
     Object? tagIds = null,
     Object? itemIds = null,
+    Object? scope = null,
   }) {
     return _then(
       _$GroupShareImpl(
@@ -2117,6 +2247,10 @@ class __$$GroupShareImplCopyWithImpl<$Res>
             ? _value._itemIds
             : itemIds // ignore: cast_nullable_to_non_nullable
                   as List<String>,
+        scope: null == scope
+            ? _value.scope
+            : scope // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -2132,8 +2266,9 @@ class _$GroupShareImpl implements _GroupShare {
     required this.groupId,
     this.expiresAt,
     this.locationId,
-    final List<String> tagIds = const [],
-    final List<String> itemIds = const [],
+    @JsonKey(fromJson: _idList) final List<String> tagIds = const [],
+    @JsonKey(fromJson: _idList) final List<String> itemIds = const [],
+    this.scope = 'all',
   }) : _tagIds = tagIds,
        _itemIds = itemIds;
 
@@ -2154,7 +2289,7 @@ class _$GroupShareImpl implements _GroupShare {
   final String? locationId;
   final List<String> _tagIds;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _idList)
   List<String> get tagIds {
     if (_tagIds is EqualUnmodifiableListView) return _tagIds;
     // ignore: implicit_dynamic_type
@@ -2163,7 +2298,7 @@ class _$GroupShareImpl implements _GroupShare {
 
   final List<String> _itemIds;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _idList)
   List<String> get itemIds {
     if (_itemIds is EqualUnmodifiableListView) return _itemIds;
     // ignore: implicit_dynamic_type
@@ -2171,8 +2306,12 @@ class _$GroupShareImpl implements _GroupShare {
   }
 
   @override
+  @JsonKey()
+  final String scope;
+
+  @override
   String toString() {
-    return 'GroupShare(id: $id, shareToken: $shareToken, createdAt: $createdAt, groupId: $groupId, expiresAt: $expiresAt, locationId: $locationId, tagIds: $tagIds, itemIds: $itemIds)';
+    return 'GroupShare(id: $id, shareToken: $shareToken, createdAt: $createdAt, groupId: $groupId, expiresAt: $expiresAt, locationId: $locationId, tagIds: $tagIds, itemIds: $itemIds, scope: $scope)';
   }
 
   @override
@@ -2191,7 +2330,8 @@ class _$GroupShareImpl implements _GroupShare {
             (identical(other.locationId, locationId) ||
                 other.locationId == locationId) &&
             const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
-            const DeepCollectionEquality().equals(other._itemIds, _itemIds));
+            const DeepCollectionEquality().equals(other._itemIds, _itemIds) &&
+            (identical(other.scope, scope) || other.scope == scope));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2206,6 +2346,7 @@ class _$GroupShareImpl implements _GroupShare {
     locationId,
     const DeepCollectionEquality().hash(_tagIds),
     const DeepCollectionEquality().hash(_itemIds),
+    scope,
   );
 
   /// Create a copy of GroupShare
@@ -2230,8 +2371,9 @@ abstract class _GroupShare implements GroupShare {
     required final String groupId,
     final DateTime? expiresAt,
     final String? locationId,
-    final List<String> tagIds,
-    final List<String> itemIds,
+    @JsonKey(fromJson: _idList) final List<String> tagIds,
+    @JsonKey(fromJson: _idList) final List<String> itemIds,
+    final String scope,
   }) = _$GroupShareImpl;
 
   factory _GroupShare.fromJson(Map<String, dynamic> json) =
@@ -2250,9 +2392,13 @@ abstract class _GroupShare implements GroupShare {
   @override
   String? get locationId;
   @override
+  @JsonKey(fromJson: _idList)
   List<String> get tagIds;
   @override
+  @JsonKey(fromJson: _idList)
   List<String> get itemIds;
+  @override
+  String get scope;
 
   /// Create a copy of GroupShare
   /// with the given fields replaced by the non-null parameter values.
@@ -2752,11 +2898,21 @@ UserSubscriptionDetail _$UserSubscriptionDetailFromJson(
 
 /// @nodoc
 mixin _$UserSubscriptionDetail {
-  String get tier => throw _privateConstructorUsedError;
-  bool get isActive => throw _privateConstructorUsedError;
-  String? get expiresAt => throw _privateConstructorUsedError;
-  String? get renewsAt => throw _privateConstructorUsedError;
-  String? get cancelledAt => throw _privateConstructorUsedError;
+  String get tierSlug => throw _privateConstructorUsedError;
+
+  /// `active`, `trial`, `expired`, `cancelled` or `suspended`.
+  String get status => throw _privateConstructorUsedError;
+
+  /// `paid`, `past_due`, `unpaid` or null.
+  String? get paymentStatus => throw _privateConstructorUsedError;
+  DateTime? get expiresAt => throw _privateConstructorUsedError;
+  DateTime? get currentPeriodEnd => throw _privateConstructorUsedError;
+  bool get isInGracePeriod => throw _privateConstructorUsedError;
+  String get assignedBy => throw _privateConstructorUsedError;
+  int get maxCollections => throw _privateConstructorUsedError;
+  int get maxMembersPerCollection => throw _privateConstructorUsedError;
+  int get storageLimitMb => throw _privateConstructorUsedError;
+  int get aiCallsPerMonth => throw _privateConstructorUsedError;
 
   /// Serializes this UserSubscriptionDetail to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2776,11 +2932,17 @@ abstract class $UserSubscriptionDetailCopyWith<$Res> {
   ) = _$UserSubscriptionDetailCopyWithImpl<$Res, UserSubscriptionDetail>;
   @useResult
   $Res call({
-    String tier,
-    bool isActive,
-    String? expiresAt,
-    String? renewsAt,
-    String? cancelledAt,
+    String tierSlug,
+    String status,
+    String? paymentStatus,
+    DateTime? expiresAt,
+    DateTime? currentPeriodEnd,
+    bool isInGracePeriod,
+    String assignedBy,
+    int maxCollections,
+    int maxMembersPerCollection,
+    int storageLimitMb,
+    int aiCallsPerMonth,
   });
 }
 
@@ -2802,34 +2964,64 @@ class _$UserSubscriptionDetailCopyWithImpl<
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? tier = null,
-    Object? isActive = null,
+    Object? tierSlug = null,
+    Object? status = null,
+    Object? paymentStatus = freezed,
     Object? expiresAt = freezed,
-    Object? renewsAt = freezed,
-    Object? cancelledAt = freezed,
+    Object? currentPeriodEnd = freezed,
+    Object? isInGracePeriod = null,
+    Object? assignedBy = null,
+    Object? maxCollections = null,
+    Object? maxMembersPerCollection = null,
+    Object? storageLimitMb = null,
+    Object? aiCallsPerMonth = null,
   }) {
     return _then(
       _value.copyWith(
-            tier: null == tier
-                ? _value.tier
-                : tier // ignore: cast_nullable_to_non_nullable
+            tierSlug: null == tierSlug
+                ? _value.tierSlug
+                : tierSlug // ignore: cast_nullable_to_non_nullable
                       as String,
-            isActive: null == isActive
-                ? _value.isActive
-                : isActive // ignore: cast_nullable_to_non_nullable
-                      as bool,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            paymentStatus: freezed == paymentStatus
+                ? _value.paymentStatus
+                : paymentStatus // ignore: cast_nullable_to_non_nullable
+                      as String?,
             expiresAt: freezed == expiresAt
                 ? _value.expiresAt
                 : expiresAt // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            renewsAt: freezed == renewsAt
-                ? _value.renewsAt
-                : renewsAt // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            cancelledAt: freezed == cancelledAt
-                ? _value.cancelledAt
-                : cancelledAt // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as DateTime?,
+            currentPeriodEnd: freezed == currentPeriodEnd
+                ? _value.currentPeriodEnd
+                : currentPeriodEnd // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            isInGracePeriod: null == isInGracePeriod
+                ? _value.isInGracePeriod
+                : isInGracePeriod // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            assignedBy: null == assignedBy
+                ? _value.assignedBy
+                : assignedBy // ignore: cast_nullable_to_non_nullable
+                      as String,
+            maxCollections: null == maxCollections
+                ? _value.maxCollections
+                : maxCollections // ignore: cast_nullable_to_non_nullable
+                      as int,
+            maxMembersPerCollection: null == maxMembersPerCollection
+                ? _value.maxMembersPerCollection
+                : maxMembersPerCollection // ignore: cast_nullable_to_non_nullable
+                      as int,
+            storageLimitMb: null == storageLimitMb
+                ? _value.storageLimitMb
+                : storageLimitMb // ignore: cast_nullable_to_non_nullable
+                      as int,
+            aiCallsPerMonth: null == aiCallsPerMonth
+                ? _value.aiCallsPerMonth
+                : aiCallsPerMonth // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -2846,11 +3038,17 @@ abstract class _$$UserSubscriptionDetailImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String tier,
-    bool isActive,
-    String? expiresAt,
-    String? renewsAt,
-    String? cancelledAt,
+    String tierSlug,
+    String status,
+    String? paymentStatus,
+    DateTime? expiresAt,
+    DateTime? currentPeriodEnd,
+    bool isInGracePeriod,
+    String assignedBy,
+    int maxCollections,
+    int maxMembersPerCollection,
+    int storageLimitMb,
+    int aiCallsPerMonth,
   });
 }
 
@@ -2869,34 +3067,64 @@ class __$$UserSubscriptionDetailImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? tier = null,
-    Object? isActive = null,
+    Object? tierSlug = null,
+    Object? status = null,
+    Object? paymentStatus = freezed,
     Object? expiresAt = freezed,
-    Object? renewsAt = freezed,
-    Object? cancelledAt = freezed,
+    Object? currentPeriodEnd = freezed,
+    Object? isInGracePeriod = null,
+    Object? assignedBy = null,
+    Object? maxCollections = null,
+    Object? maxMembersPerCollection = null,
+    Object? storageLimitMb = null,
+    Object? aiCallsPerMonth = null,
   }) {
     return _then(
       _$UserSubscriptionDetailImpl(
-        tier: null == tier
-            ? _value.tier
-            : tier // ignore: cast_nullable_to_non_nullable
+        tierSlug: null == tierSlug
+            ? _value.tierSlug
+            : tierSlug // ignore: cast_nullable_to_non_nullable
                   as String,
-        isActive: null == isActive
-            ? _value.isActive
-            : isActive // ignore: cast_nullable_to_non_nullable
-                  as bool,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        paymentStatus: freezed == paymentStatus
+            ? _value.paymentStatus
+            : paymentStatus // ignore: cast_nullable_to_non_nullable
+                  as String?,
         expiresAt: freezed == expiresAt
             ? _value.expiresAt
             : expiresAt // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        renewsAt: freezed == renewsAt
-            ? _value.renewsAt
-            : renewsAt // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        cancelledAt: freezed == cancelledAt
-            ? _value.cancelledAt
-            : cancelledAt // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as DateTime?,
+        currentPeriodEnd: freezed == currentPeriodEnd
+            ? _value.currentPeriodEnd
+            : currentPeriodEnd // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        isInGracePeriod: null == isInGracePeriod
+            ? _value.isInGracePeriod
+            : isInGracePeriod // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        assignedBy: null == assignedBy
+            ? _value.assignedBy
+            : assignedBy // ignore: cast_nullable_to_non_nullable
+                  as String,
+        maxCollections: null == maxCollections
+            ? _value.maxCollections
+            : maxCollections // ignore: cast_nullable_to_non_nullable
+                  as int,
+        maxMembersPerCollection: null == maxMembersPerCollection
+            ? _value.maxMembersPerCollection
+            : maxMembersPerCollection // ignore: cast_nullable_to_non_nullable
+                  as int,
+        storageLimitMb: null == storageLimitMb
+            ? _value.storageLimitMb
+            : storageLimitMb // ignore: cast_nullable_to_non_nullable
+                  as int,
+        aiCallsPerMonth: null == aiCallsPerMonth
+            ? _value.aiCallsPerMonth
+            : aiCallsPerMonth // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -2904,32 +3132,62 @@ class __$$UserSubscriptionDetailImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$UserSubscriptionDetailImpl implements _UserSubscriptionDetail {
+class _$UserSubscriptionDetailImpl extends _UserSubscriptionDetail {
   const _$UserSubscriptionDetailImpl({
-    required this.tier,
-    required this.isActive,
+    this.tierSlug = 'free',
+    this.status = 'active',
+    this.paymentStatus,
     this.expiresAt,
-    this.renewsAt,
-    this.cancelledAt,
-  });
+    this.currentPeriodEnd,
+    this.isInGracePeriod = false,
+    this.assignedBy = '',
+    this.maxCollections = 0,
+    this.maxMembersPerCollection = 0,
+    this.storageLimitMb = 0,
+    this.aiCallsPerMonth = 0,
+  }) : super._();
 
   factory _$UserSubscriptionDetailImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserSubscriptionDetailImplFromJson(json);
 
   @override
-  final String tier;
+  @JsonKey()
+  final String tierSlug;
+
+  /// `active`, `trial`, `expired`, `cancelled` or `suspended`.
   @override
-  final bool isActive;
+  @JsonKey()
+  final String status;
+
+  /// `paid`, `past_due`, `unpaid` or null.
   @override
-  final String? expiresAt;
+  final String? paymentStatus;
   @override
-  final String? renewsAt;
+  final DateTime? expiresAt;
   @override
-  final String? cancelledAt;
+  final DateTime? currentPeriodEnd;
+  @override
+  @JsonKey()
+  final bool isInGracePeriod;
+  @override
+  @JsonKey()
+  final String assignedBy;
+  @override
+  @JsonKey()
+  final int maxCollections;
+  @override
+  @JsonKey()
+  final int maxMembersPerCollection;
+  @override
+  @JsonKey()
+  final int storageLimitMb;
+  @override
+  @JsonKey()
+  final int aiCallsPerMonth;
 
   @override
   String toString() {
-    return 'UserSubscriptionDetail(tier: $tier, isActive: $isActive, expiresAt: $expiresAt, renewsAt: $renewsAt, cancelledAt: $cancelledAt)';
+    return 'UserSubscriptionDetail(tierSlug: $tierSlug, status: $status, paymentStatus: $paymentStatus, expiresAt: $expiresAt, currentPeriodEnd: $currentPeriodEnd, isInGracePeriod: $isInGracePeriod, assignedBy: $assignedBy, maxCollections: $maxCollections, maxMembersPerCollection: $maxMembersPerCollection, storageLimitMb: $storageLimitMb, aiCallsPerMonth: $aiCallsPerMonth)';
   }
 
   @override
@@ -2937,26 +3195,47 @@ class _$UserSubscriptionDetailImpl implements _UserSubscriptionDetail {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UserSubscriptionDetailImpl &&
-            (identical(other.tier, tier) || other.tier == tier) &&
-            (identical(other.isActive, isActive) ||
-                other.isActive == isActive) &&
+            (identical(other.tierSlug, tierSlug) ||
+                other.tierSlug == tierSlug) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.paymentStatus, paymentStatus) ||
+                other.paymentStatus == paymentStatus) &&
             (identical(other.expiresAt, expiresAt) ||
                 other.expiresAt == expiresAt) &&
-            (identical(other.renewsAt, renewsAt) ||
-                other.renewsAt == renewsAt) &&
-            (identical(other.cancelledAt, cancelledAt) ||
-                other.cancelledAt == cancelledAt));
+            (identical(other.currentPeriodEnd, currentPeriodEnd) ||
+                other.currentPeriodEnd == currentPeriodEnd) &&
+            (identical(other.isInGracePeriod, isInGracePeriod) ||
+                other.isInGracePeriod == isInGracePeriod) &&
+            (identical(other.assignedBy, assignedBy) ||
+                other.assignedBy == assignedBy) &&
+            (identical(other.maxCollections, maxCollections) ||
+                other.maxCollections == maxCollections) &&
+            (identical(
+                  other.maxMembersPerCollection,
+                  maxMembersPerCollection,
+                ) ||
+                other.maxMembersPerCollection == maxMembersPerCollection) &&
+            (identical(other.storageLimitMb, storageLimitMb) ||
+                other.storageLimitMb == storageLimitMb) &&
+            (identical(other.aiCallsPerMonth, aiCallsPerMonth) ||
+                other.aiCallsPerMonth == aiCallsPerMonth));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    tier,
-    isActive,
+    tierSlug,
+    status,
+    paymentStatus,
     expiresAt,
-    renewsAt,
-    cancelledAt,
+    currentPeriodEnd,
+    isInGracePeriod,
+    assignedBy,
+    maxCollections,
+    maxMembersPerCollection,
+    storageLimitMb,
+    aiCallsPerMonth,
   );
 
   /// Create a copy of UserSubscriptionDetail
@@ -2977,28 +3256,51 @@ class _$UserSubscriptionDetailImpl implements _UserSubscriptionDetail {
   }
 }
 
-abstract class _UserSubscriptionDetail implements UserSubscriptionDetail {
+abstract class _UserSubscriptionDetail extends UserSubscriptionDetail {
   const factory _UserSubscriptionDetail({
-    required final String tier,
-    required final bool isActive,
-    final String? expiresAt,
-    final String? renewsAt,
-    final String? cancelledAt,
+    final String tierSlug,
+    final String status,
+    final String? paymentStatus,
+    final DateTime? expiresAt,
+    final DateTime? currentPeriodEnd,
+    final bool isInGracePeriod,
+    final String assignedBy,
+    final int maxCollections,
+    final int maxMembersPerCollection,
+    final int storageLimitMb,
+    final int aiCallsPerMonth,
   }) = _$UserSubscriptionDetailImpl;
+  const _UserSubscriptionDetail._() : super._();
 
   factory _UserSubscriptionDetail.fromJson(Map<String, dynamic> json) =
       _$UserSubscriptionDetailImpl.fromJson;
 
   @override
-  String get tier;
+  String get tierSlug;
+
+  /// `active`, `trial`, `expired`, `cancelled` or `suspended`.
   @override
-  bool get isActive;
+  String get status;
+
+  /// `paid`, `past_due`, `unpaid` or null.
   @override
-  String? get expiresAt;
+  String? get paymentStatus;
   @override
-  String? get renewsAt;
+  DateTime? get expiresAt;
   @override
-  String? get cancelledAt;
+  DateTime? get currentPeriodEnd;
+  @override
+  bool get isInGracePeriod;
+  @override
+  String get assignedBy;
+  @override
+  int get maxCollections;
+  @override
+  int get maxMembersPerCollection;
+  @override
+  int get storageLimitMb;
+  @override
+  int get aiCallsPerMonth;
 
   /// Create a copy of UserSubscriptionDetail
   /// with the given fields replaced by the non-null parameter values.
@@ -3014,12 +3316,9 @@ UserUsage _$UserUsageFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$UserUsage {
-  int get itemsUsed => throw _privateConstructorUsedError;
-  int? get itemsMax => throw _privateConstructorUsedError;
+  int get collectionCount => throw _privateConstructorUsedError;
   int get storageUsedMb => throw _privateConstructorUsedError;
-  int? get storageMaxMb => throw _privateConstructorUsedError;
-  int get membersUsed => throw _privateConstructorUsedError;
-  int? get membersMax => throw _privateConstructorUsedError;
+  int get aiCallsThisPeriod => throw _privateConstructorUsedError;
 
   /// Serializes this UserUsage to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3036,14 +3335,7 @@ abstract class $UserUsageCopyWith<$Res> {
   factory $UserUsageCopyWith(UserUsage value, $Res Function(UserUsage) then) =
       _$UserUsageCopyWithImpl<$Res, UserUsage>;
   @useResult
-  $Res call({
-    int itemsUsed,
-    int? itemsMax,
-    int storageUsedMb,
-    int? storageMaxMb,
-    int membersUsed,
-    int? membersMax,
-  });
+  $Res call({int collectionCount, int storageUsedMb, int aiCallsThisPeriod});
 }
 
 /// @nodoc
@@ -3061,39 +3353,24 @@ class _$UserUsageCopyWithImpl<$Res, $Val extends UserUsage>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? itemsUsed = null,
-    Object? itemsMax = freezed,
+    Object? collectionCount = null,
     Object? storageUsedMb = null,
-    Object? storageMaxMb = freezed,
-    Object? membersUsed = null,
-    Object? membersMax = freezed,
+    Object? aiCallsThisPeriod = null,
   }) {
     return _then(
       _value.copyWith(
-            itemsUsed: null == itemsUsed
-                ? _value.itemsUsed
-                : itemsUsed // ignore: cast_nullable_to_non_nullable
+            collectionCount: null == collectionCount
+                ? _value.collectionCount
+                : collectionCount // ignore: cast_nullable_to_non_nullable
                       as int,
-            itemsMax: freezed == itemsMax
-                ? _value.itemsMax
-                : itemsMax // ignore: cast_nullable_to_non_nullable
-                      as int?,
             storageUsedMb: null == storageUsedMb
                 ? _value.storageUsedMb
                 : storageUsedMb // ignore: cast_nullable_to_non_nullable
                       as int,
-            storageMaxMb: freezed == storageMaxMb
-                ? _value.storageMaxMb
-                : storageMaxMb // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            membersUsed: null == membersUsed
-                ? _value.membersUsed
-                : membersUsed // ignore: cast_nullable_to_non_nullable
+            aiCallsThisPeriod: null == aiCallsThisPeriod
+                ? _value.aiCallsThisPeriod
+                : aiCallsThisPeriod // ignore: cast_nullable_to_non_nullable
                       as int,
-            membersMax: freezed == membersMax
-                ? _value.membersMax
-                : membersMax // ignore: cast_nullable_to_non_nullable
-                      as int?,
           )
           as $Val,
     );
@@ -3109,14 +3386,7 @@ abstract class _$$UserUsageImplCopyWith<$Res>
   ) = __$$UserUsageImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int itemsUsed,
-    int? itemsMax,
-    int storageUsedMb,
-    int? storageMaxMb,
-    int membersUsed,
-    int? membersMax,
-  });
+  $Res call({int collectionCount, int storageUsedMb, int aiCallsThisPeriod});
 }
 
 /// @nodoc
@@ -3133,39 +3403,24 @@ class __$$UserUsageImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? itemsUsed = null,
-    Object? itemsMax = freezed,
+    Object? collectionCount = null,
     Object? storageUsedMb = null,
-    Object? storageMaxMb = freezed,
-    Object? membersUsed = null,
-    Object? membersMax = freezed,
+    Object? aiCallsThisPeriod = null,
   }) {
     return _then(
       _$UserUsageImpl(
-        itemsUsed: null == itemsUsed
-            ? _value.itemsUsed
-            : itemsUsed // ignore: cast_nullable_to_non_nullable
+        collectionCount: null == collectionCount
+            ? _value.collectionCount
+            : collectionCount // ignore: cast_nullable_to_non_nullable
                   as int,
-        itemsMax: freezed == itemsMax
-            ? _value.itemsMax
-            : itemsMax // ignore: cast_nullable_to_non_nullable
-                  as int?,
         storageUsedMb: null == storageUsedMb
             ? _value.storageUsedMb
             : storageUsedMb // ignore: cast_nullable_to_non_nullable
                   as int,
-        storageMaxMb: freezed == storageMaxMb
-            ? _value.storageMaxMb
-            : storageMaxMb // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        membersUsed: null == membersUsed
-            ? _value.membersUsed
-            : membersUsed // ignore: cast_nullable_to_non_nullable
+        aiCallsThisPeriod: null == aiCallsThisPeriod
+            ? _value.aiCallsThisPeriod
+            : aiCallsThisPeriod // ignore: cast_nullable_to_non_nullable
                   as int,
-        membersMax: freezed == membersMax
-            ? _value.membersMax
-            : membersMax // ignore: cast_nullable_to_non_nullable
-                  as int?,
       ),
     );
   }
@@ -3175,33 +3430,27 @@ class __$$UserUsageImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$UserUsageImpl implements _UserUsage {
   const _$UserUsageImpl({
-    required this.itemsUsed,
-    this.itemsMax,
-    required this.storageUsedMb,
-    this.storageMaxMb,
-    required this.membersUsed,
-    this.membersMax,
+    this.collectionCount = 0,
+    this.storageUsedMb = 0,
+    this.aiCallsThisPeriod = 0,
   });
 
   factory _$UserUsageImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserUsageImplFromJson(json);
 
   @override
-  final int itemsUsed;
+  @JsonKey()
+  final int collectionCount;
   @override
-  final int? itemsMax;
-  @override
+  @JsonKey()
   final int storageUsedMb;
   @override
-  final int? storageMaxMb;
-  @override
-  final int membersUsed;
-  @override
-  final int? membersMax;
+  @JsonKey()
+  final int aiCallsThisPeriod;
 
   @override
   String toString() {
-    return 'UserUsage(itemsUsed: $itemsUsed, itemsMax: $itemsMax, storageUsedMb: $storageUsedMb, storageMaxMb: $storageMaxMb, membersUsed: $membersUsed, membersMax: $membersMax)';
+    return 'UserUsage(collectionCount: $collectionCount, storageUsedMb: $storageUsedMb, aiCallsThisPeriod: $aiCallsThisPeriod)';
   }
 
   @override
@@ -3209,30 +3458,21 @@ class _$UserUsageImpl implements _UserUsage {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UserUsageImpl &&
-            (identical(other.itemsUsed, itemsUsed) ||
-                other.itemsUsed == itemsUsed) &&
-            (identical(other.itemsMax, itemsMax) ||
-                other.itemsMax == itemsMax) &&
+            (identical(other.collectionCount, collectionCount) ||
+                other.collectionCount == collectionCount) &&
             (identical(other.storageUsedMb, storageUsedMb) ||
                 other.storageUsedMb == storageUsedMb) &&
-            (identical(other.storageMaxMb, storageMaxMb) ||
-                other.storageMaxMb == storageMaxMb) &&
-            (identical(other.membersUsed, membersUsed) ||
-                other.membersUsed == membersUsed) &&
-            (identical(other.membersMax, membersMax) ||
-                other.membersMax == membersMax));
+            (identical(other.aiCallsThisPeriod, aiCallsThisPeriod) ||
+                other.aiCallsThisPeriod == aiCallsThisPeriod));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    itemsUsed,
-    itemsMax,
+    collectionCount,
     storageUsedMb,
-    storageMaxMb,
-    membersUsed,
-    membersMax,
+    aiCallsThisPeriod,
   );
 
   /// Create a copy of UserUsage
@@ -3251,308 +3491,26 @@ class _$UserUsageImpl implements _UserUsage {
 
 abstract class _UserUsage implements UserUsage {
   const factory _UserUsage({
-    required final int itemsUsed,
-    final int? itemsMax,
-    required final int storageUsedMb,
-    final int? storageMaxMb,
-    required final int membersUsed,
-    final int? membersMax,
+    final int collectionCount,
+    final int storageUsedMb,
+    final int aiCallsThisPeriod,
   }) = _$UserUsageImpl;
 
   factory _UserUsage.fromJson(Map<String, dynamic> json) =
       _$UserUsageImpl.fromJson;
 
   @override
-  int get itemsUsed;
-  @override
-  int? get itemsMax;
+  int get collectionCount;
   @override
   int get storageUsedMb;
   @override
-  int? get storageMaxMb;
-  @override
-  int get membersUsed;
-  @override
-  int? get membersMax;
+  int get aiCallsThisPeriod;
 
   /// Create a copy of UserUsage
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$UserUsageImplCopyWith<_$UserUsageImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-PaymentEntry _$PaymentEntryFromJson(Map<String, dynamic> json) {
-  return _PaymentEntry.fromJson(json);
-}
-
-/// @nodoc
-mixin _$PaymentEntry {
-  String get id => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
-  String get currency => throw _privateConstructorUsedError;
-  String get status => throw _privateConstructorUsedError;
-  DateTime get paidAt => throw _privateConstructorUsedError;
-
-  /// Serializes this PaymentEntry to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of PaymentEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PaymentEntryCopyWith<PaymentEntry> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $PaymentEntryCopyWith<$Res> {
-  factory $PaymentEntryCopyWith(
-    PaymentEntry value,
-    $Res Function(PaymentEntry) then,
-  ) = _$PaymentEntryCopyWithImpl<$Res, PaymentEntry>;
-  @useResult
-  $Res call({
-    String id,
-    String description,
-    double amount,
-    String currency,
-    String status,
-    DateTime paidAt,
-  });
-}
-
-/// @nodoc
-class _$PaymentEntryCopyWithImpl<$Res, $Val extends PaymentEntry>
-    implements $PaymentEntryCopyWith<$Res> {
-  _$PaymentEntryCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of PaymentEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? description = null,
-    Object? amount = null,
-    Object? currency = null,
-    Object? status = null,
-    Object? paidAt = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            description: null == description
-                ? _value.description
-                : description // ignore: cast_nullable_to_non_nullable
-                      as String,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            currency: null == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
-                      as String,
-            status: null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            paidAt: null == paidAt
-                ? _value.paidAt
-                : paidAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$PaymentEntryImplCopyWith<$Res>
-    implements $PaymentEntryCopyWith<$Res> {
-  factory _$$PaymentEntryImplCopyWith(
-    _$PaymentEntryImpl value,
-    $Res Function(_$PaymentEntryImpl) then,
-  ) = __$$PaymentEntryImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    String description,
-    double amount,
-    String currency,
-    String status,
-    DateTime paidAt,
-  });
-}
-
-/// @nodoc
-class __$$PaymentEntryImplCopyWithImpl<$Res>
-    extends _$PaymentEntryCopyWithImpl<$Res, _$PaymentEntryImpl>
-    implements _$$PaymentEntryImplCopyWith<$Res> {
-  __$$PaymentEntryImplCopyWithImpl(
-    _$PaymentEntryImpl _value,
-    $Res Function(_$PaymentEntryImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of PaymentEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? description = null,
-    Object? amount = null,
-    Object? currency = null,
-    Object? status = null,
-    Object? paidAt = null,
-  }) {
-    return _then(
-      _$PaymentEntryImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        description: null == description
-            ? _value.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        currency: null == currency
-            ? _value.currency
-            : currency // ignore: cast_nullable_to_non_nullable
-                  as String,
-        status: null == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        paidAt: null == paidAt
-            ? _value.paidAt
-            : paidAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$PaymentEntryImpl implements _PaymentEntry {
-  const _$PaymentEntryImpl({
-    required this.id,
-    required this.description,
-    required this.amount,
-    required this.currency,
-    required this.status,
-    required this.paidAt,
-  });
-
-  factory _$PaymentEntryImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PaymentEntryImplFromJson(json);
-
-  @override
-  final String id;
-  @override
-  final String description;
-  @override
-  final double amount;
-  @override
-  final String currency;
-  @override
-  final String status;
-  @override
-  final DateTime paidAt;
-
-  @override
-  String toString() {
-    return 'PaymentEntry(id: $id, description: $description, amount: $amount, currency: $currency, status: $status, paidAt: $paidAt)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PaymentEntryImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.currency, currency) ||
-                other.currency == currency) &&
-            (identical(other.status, status) || other.status == status) &&
-            (identical(other.paidAt, paidAt) || other.paidAt == paidAt));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    description,
-    amount,
-    currency,
-    status,
-    paidAt,
-  );
-
-  /// Create a copy of PaymentEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PaymentEntryImplCopyWith<_$PaymentEntryImpl> get copyWith =>
-      __$$PaymentEntryImplCopyWithImpl<_$PaymentEntryImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PaymentEntryImplToJson(this);
-  }
-}
-
-abstract class _PaymentEntry implements PaymentEntry {
-  const factory _PaymentEntry({
-    required final String id,
-    required final String description,
-    required final double amount,
-    required final String currency,
-    required final String status,
-    required final DateTime paidAt,
-  }) = _$PaymentEntryImpl;
-
-  factory _PaymentEntry.fromJson(Map<String, dynamic> json) =
-      _$PaymentEntryImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get description;
-  @override
-  double get amount;
-  @override
-  String get currency;
-  @override
-  String get status;
-  @override
-  DateTime get paidAt;
-
-  /// Create a copy of PaymentEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PaymentEntryImplCopyWith<_$PaymentEntryImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -3564,8 +3522,11 @@ TrashItem _$TrashItemFromJson(Map<String, dynamic> json) {
 mixin _$TrashItem {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'itemType')
   String get type => throw _privateConstructorUsedError;
   DateTime get deletedAt => throw _privateConstructorUsedError;
+  DateTime? get expiresAt => throw _privateConstructorUsedError;
+  @JsonKey(readValue: _locationName)
   String? get locationName => throw _privateConstructorUsedError;
 
   /// Serializes this TrashItem to a JSON map.
@@ -3586,9 +3547,10 @@ abstract class $TrashItemCopyWith<$Res> {
   $Res call({
     String id,
     String name,
-    String type,
+    @JsonKey(name: 'itemType') String type,
     DateTime deletedAt,
-    String? locationName,
+    DateTime? expiresAt,
+    @JsonKey(readValue: _locationName) String? locationName,
   });
 }
 
@@ -3611,6 +3573,7 @@ class _$TrashItemCopyWithImpl<$Res, $Val extends TrashItem>
     Object? name = null,
     Object? type = null,
     Object? deletedAt = null,
+    Object? expiresAt = freezed,
     Object? locationName = freezed,
   }) {
     return _then(
@@ -3631,6 +3594,10 @@ class _$TrashItemCopyWithImpl<$Res, $Val extends TrashItem>
                 ? _value.deletedAt
                 : deletedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime,
+            expiresAt: freezed == expiresAt
+                ? _value.expiresAt
+                : expiresAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
             locationName: freezed == locationName
                 ? _value.locationName
                 : locationName // ignore: cast_nullable_to_non_nullable
@@ -3653,9 +3620,10 @@ abstract class _$$TrashItemImplCopyWith<$Res>
   $Res call({
     String id,
     String name,
-    String type,
+    @JsonKey(name: 'itemType') String type,
     DateTime deletedAt,
-    String? locationName,
+    DateTime? expiresAt,
+    @JsonKey(readValue: _locationName) String? locationName,
   });
 }
 
@@ -3677,6 +3645,7 @@ class __$$TrashItemImplCopyWithImpl<$Res>
     Object? name = null,
     Object? type = null,
     Object? deletedAt = null,
+    Object? expiresAt = freezed,
     Object? locationName = freezed,
   }) {
     return _then(
@@ -3697,6 +3666,10 @@ class __$$TrashItemImplCopyWithImpl<$Res>
             ? _value.deletedAt
             : deletedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime,
+        expiresAt: freezed == expiresAt
+            ? _value.expiresAt
+            : expiresAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
         locationName: freezed == locationName
             ? _value.locationName
             : locationName // ignore: cast_nullable_to_non_nullable
@@ -3712,9 +3685,10 @@ class _$TrashItemImpl implements _TrashItem {
   const _$TrashItemImpl({
     required this.id,
     required this.name,
-    required this.type,
+    @JsonKey(name: 'itemType') this.type = '',
     required this.deletedAt,
-    this.locationName,
+    this.expiresAt,
+    @JsonKey(readValue: _locationName) this.locationName,
   });
 
   factory _$TrashItemImpl.fromJson(Map<String, dynamic> json) =>
@@ -3725,15 +3699,19 @@ class _$TrashItemImpl implements _TrashItem {
   @override
   final String name;
   @override
+  @JsonKey(name: 'itemType')
   final String type;
   @override
   final DateTime deletedAt;
   @override
+  final DateTime? expiresAt;
+  @override
+  @JsonKey(readValue: _locationName)
   final String? locationName;
 
   @override
   String toString() {
-    return 'TrashItem(id: $id, name: $name, type: $type, deletedAt: $deletedAt, locationName: $locationName)';
+    return 'TrashItem(id: $id, name: $name, type: $type, deletedAt: $deletedAt, expiresAt: $expiresAt, locationName: $locationName)';
   }
 
   @override
@@ -3746,14 +3724,23 @@ class _$TrashItemImpl implements _TrashItem {
             (identical(other.type, type) || other.type == type) &&
             (identical(other.deletedAt, deletedAt) ||
                 other.deletedAt == deletedAt) &&
+            (identical(other.expiresAt, expiresAt) ||
+                other.expiresAt == expiresAt) &&
             (identical(other.locationName, locationName) ||
                 other.locationName == locationName));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, name, type, deletedAt, locationName);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    type,
+    deletedAt,
+    expiresAt,
+    locationName,
+  );
 
   /// Create a copy of TrashItem
   /// with the given fields replaced by the non-null parameter values.
@@ -3773,9 +3760,10 @@ abstract class _TrashItem implements TrashItem {
   const factory _TrashItem({
     required final String id,
     required final String name,
-    required final String type,
+    @JsonKey(name: 'itemType') final String type,
     required final DateTime deletedAt,
-    final String? locationName,
+    final DateTime? expiresAt,
+    @JsonKey(readValue: _locationName) final String? locationName,
   }) = _$TrashItemImpl;
 
   factory _TrashItem.fromJson(Map<String, dynamic> json) =
@@ -3786,10 +3774,14 @@ abstract class _TrashItem implements TrashItem {
   @override
   String get name;
   @override
+  @JsonKey(name: 'itemType')
   String get type;
   @override
   DateTime get deletedAt;
   @override
+  DateTime? get expiresAt;
+  @override
+  @JsonKey(readValue: _locationName)
   String? get locationName;
 
   /// Create a copy of TrashItem
@@ -3806,12 +3798,11 @@ CreateShareRequest _$CreateShareRequestFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CreateShareRequest {
-  @JsonKey(name: 'expiresAt')
+  @JsonKey(toJson: _utcIso)
   DateTime? get expiresAt => throw _privateConstructorUsedError;
-  @JsonKey(name: 'locationId')
   String? get locationId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'tagIds')
   List<String>? get tagIds => throw _privateConstructorUsedError;
+  String? get scope => throw _privateConstructorUsedError;
 
   /// Serializes this CreateShareRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3831,9 +3822,10 @@ abstract class $CreateShareRequestCopyWith<$Res> {
   ) = _$CreateShareRequestCopyWithImpl<$Res, CreateShareRequest>;
   @useResult
   $Res call({
-    @JsonKey(name: 'expiresAt') DateTime? expiresAt,
-    @JsonKey(name: 'locationId') String? locationId,
-    @JsonKey(name: 'tagIds') List<String>? tagIds,
+    @JsonKey(toJson: _utcIso) DateTime? expiresAt,
+    String? locationId,
+    List<String>? tagIds,
+    String? scope,
   });
 }
 
@@ -3855,6 +3847,7 @@ class _$CreateShareRequestCopyWithImpl<$Res, $Val extends CreateShareRequest>
     Object? expiresAt = freezed,
     Object? locationId = freezed,
     Object? tagIds = freezed,
+    Object? scope = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3870,6 +3863,10 @@ class _$CreateShareRequestCopyWithImpl<$Res, $Val extends CreateShareRequest>
                 ? _value.tagIds
                 : tagIds // ignore: cast_nullable_to_non_nullable
                       as List<String>?,
+            scope: freezed == scope
+                ? _value.scope
+                : scope // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3886,9 +3883,10 @@ abstract class _$$CreateShareRequestImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'expiresAt') DateTime? expiresAt,
-    @JsonKey(name: 'locationId') String? locationId,
-    @JsonKey(name: 'tagIds') List<String>? tagIds,
+    @JsonKey(toJson: _utcIso) DateTime? expiresAt,
+    String? locationId,
+    List<String>? tagIds,
+    String? scope,
   });
 }
 
@@ -3909,6 +3907,7 @@ class __$$CreateShareRequestImplCopyWithImpl<$Res>
     Object? expiresAt = freezed,
     Object? locationId = freezed,
     Object? tagIds = freezed,
+    Object? scope = freezed,
   }) {
     return _then(
       _$CreateShareRequestImpl(
@@ -3924,6 +3923,10 @@ class __$$CreateShareRequestImplCopyWithImpl<$Res>
             ? _value._tagIds
             : tagIds // ignore: cast_nullable_to_non_nullable
                   as List<String>?,
+        scope: freezed == scope
+            ? _value.scope
+            : scope // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -3933,23 +3936,22 @@ class __$$CreateShareRequestImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CreateShareRequestImpl implements _CreateShareRequest {
   const _$CreateShareRequestImpl({
-    @JsonKey(name: 'expiresAt') this.expiresAt,
-    @JsonKey(name: 'locationId') this.locationId,
-    @JsonKey(name: 'tagIds') final List<String>? tagIds,
+    @JsonKey(toJson: _utcIso) this.expiresAt,
+    this.locationId,
+    final List<String>? tagIds,
+    this.scope,
   }) : _tagIds = tagIds;
 
   factory _$CreateShareRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$CreateShareRequestImplFromJson(json);
 
   @override
-  @JsonKey(name: 'expiresAt')
+  @JsonKey(toJson: _utcIso)
   final DateTime? expiresAt;
   @override
-  @JsonKey(name: 'locationId')
   final String? locationId;
   final List<String>? _tagIds;
   @override
-  @JsonKey(name: 'tagIds')
   List<String>? get tagIds {
     final value = _tagIds;
     if (value == null) return null;
@@ -3959,8 +3961,11 @@ class _$CreateShareRequestImpl implements _CreateShareRequest {
   }
 
   @override
+  final String? scope;
+
+  @override
   String toString() {
-    return 'CreateShareRequest(expiresAt: $expiresAt, locationId: $locationId, tagIds: $tagIds)';
+    return 'CreateShareRequest(expiresAt: $expiresAt, locationId: $locationId, tagIds: $tagIds, scope: $scope)';
   }
 
   @override
@@ -3972,7 +3977,8 @@ class _$CreateShareRequestImpl implements _CreateShareRequest {
                 other.expiresAt == expiresAt) &&
             (identical(other.locationId, locationId) ||
                 other.locationId == locationId) &&
-            const DeepCollectionEquality().equals(other._tagIds, _tagIds));
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
+            (identical(other.scope, scope) || other.scope == scope));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3982,6 +3988,7 @@ class _$CreateShareRequestImpl implements _CreateShareRequest {
     expiresAt,
     locationId,
     const DeepCollectionEquality().hash(_tagIds),
+    scope,
   );
 
   /// Create a copy of CreateShareRequest
@@ -4003,23 +4010,24 @@ class _$CreateShareRequestImpl implements _CreateShareRequest {
 
 abstract class _CreateShareRequest implements CreateShareRequest {
   const factory _CreateShareRequest({
-    @JsonKey(name: 'expiresAt') final DateTime? expiresAt,
-    @JsonKey(name: 'locationId') final String? locationId,
-    @JsonKey(name: 'tagIds') final List<String>? tagIds,
+    @JsonKey(toJson: _utcIso) final DateTime? expiresAt,
+    final String? locationId,
+    final List<String>? tagIds,
+    final String? scope,
   }) = _$CreateShareRequestImpl;
 
   factory _CreateShareRequest.fromJson(Map<String, dynamic> json) =
       _$CreateShareRequestImpl.fromJson;
 
   @override
-  @JsonKey(name: 'expiresAt')
+  @JsonKey(toJson: _utcIso)
   DateTime? get expiresAt;
   @override
-  @JsonKey(name: 'locationId')
   String? get locationId;
   @override
-  @JsonKey(name: 'tagIds')
   List<String>? get tagIds;
+  @override
+  String? get scope;
 
   /// Create a copy of CreateShareRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -4037,8 +4045,15 @@ ApiKey _$ApiKeyFromJson(Map<String, dynamic> json) {
 mixin _$ApiKey {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'created_at')
   DateTime get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'last_used_at')
   DateTime? get lastUsedAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'expires_at')
+  DateTime? get expiresAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'key_prefix')
+  String get keyPrefix => throw _privateConstructorUsedError;
+  @JsonKey(name: 'raw_key')
   String? get value => throw _privateConstructorUsedError;
 
   /// Serializes this ApiKey to a JSON map.
@@ -4058,9 +4073,11 @@ abstract class $ApiKeyCopyWith<$Res> {
   $Res call({
     String id,
     String name,
-    DateTime createdAt,
-    DateTime? lastUsedAt,
-    String? value,
+    @JsonKey(name: 'created_at') DateTime createdAt,
+    @JsonKey(name: 'last_used_at') DateTime? lastUsedAt,
+    @JsonKey(name: 'expires_at') DateTime? expiresAt,
+    @JsonKey(name: 'key_prefix') String keyPrefix,
+    @JsonKey(name: 'raw_key') String? value,
   });
 }
 
@@ -4083,6 +4100,8 @@ class _$ApiKeyCopyWithImpl<$Res, $Val extends ApiKey>
     Object? name = null,
     Object? createdAt = null,
     Object? lastUsedAt = freezed,
+    Object? expiresAt = freezed,
+    Object? keyPrefix = null,
     Object? value = freezed,
   }) {
     return _then(
@@ -4103,6 +4122,14 @@ class _$ApiKeyCopyWithImpl<$Res, $Val extends ApiKey>
                 ? _value.lastUsedAt
                 : lastUsedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            expiresAt: freezed == expiresAt
+                ? _value.expiresAt
+                : expiresAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            keyPrefix: null == keyPrefix
+                ? _value.keyPrefix
+                : keyPrefix // ignore: cast_nullable_to_non_nullable
+                      as String,
             value: freezed == value
                 ? _value.value
                 : value // ignore: cast_nullable_to_non_nullable
@@ -4124,9 +4151,11 @@ abstract class _$$ApiKeyImplCopyWith<$Res> implements $ApiKeyCopyWith<$Res> {
   $Res call({
     String id,
     String name,
-    DateTime createdAt,
-    DateTime? lastUsedAt,
-    String? value,
+    @JsonKey(name: 'created_at') DateTime createdAt,
+    @JsonKey(name: 'last_used_at') DateTime? lastUsedAt,
+    @JsonKey(name: 'expires_at') DateTime? expiresAt,
+    @JsonKey(name: 'key_prefix') String keyPrefix,
+    @JsonKey(name: 'raw_key') String? value,
   });
 }
 
@@ -4148,6 +4177,8 @@ class __$$ApiKeyImplCopyWithImpl<$Res>
     Object? name = null,
     Object? createdAt = null,
     Object? lastUsedAt = freezed,
+    Object? expiresAt = freezed,
+    Object? keyPrefix = null,
     Object? value = freezed,
   }) {
     return _then(
@@ -4168,6 +4199,14 @@ class __$$ApiKeyImplCopyWithImpl<$Res>
             ? _value.lastUsedAt
             : lastUsedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        expiresAt: freezed == expiresAt
+            ? _value.expiresAt
+            : expiresAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        keyPrefix: null == keyPrefix
+            ? _value.keyPrefix
+            : keyPrefix // ignore: cast_nullable_to_non_nullable
+                  as String,
         value: freezed == value
             ? _value.value
             : value // ignore: cast_nullable_to_non_nullable
@@ -4179,14 +4218,16 @@ class __$$ApiKeyImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$ApiKeyImpl implements _ApiKey {
+class _$ApiKeyImpl extends _ApiKey {
   const _$ApiKeyImpl({
     required this.id,
     required this.name,
-    required this.createdAt,
-    this.lastUsedAt,
-    this.value,
-  });
+    @JsonKey(name: 'created_at') required this.createdAt,
+    @JsonKey(name: 'last_used_at') this.lastUsedAt,
+    @JsonKey(name: 'expires_at') this.expiresAt,
+    @JsonKey(name: 'key_prefix') this.keyPrefix = '',
+    @JsonKey(name: 'raw_key') this.value,
+  }) : super._();
 
   factory _$ApiKeyImpl.fromJson(Map<String, dynamic> json) =>
       _$$ApiKeyImplFromJson(json);
@@ -4196,15 +4237,24 @@ class _$ApiKeyImpl implements _ApiKey {
   @override
   final String name;
   @override
+  @JsonKey(name: 'created_at')
   final DateTime createdAt;
   @override
+  @JsonKey(name: 'last_used_at')
   final DateTime? lastUsedAt;
   @override
+  @JsonKey(name: 'expires_at')
+  final DateTime? expiresAt;
+  @override
+  @JsonKey(name: 'key_prefix')
+  final String keyPrefix;
+  @override
+  @JsonKey(name: 'raw_key')
   final String? value;
 
   @override
   String toString() {
-    return 'ApiKey(id: $id, name: $name, createdAt: $createdAt, lastUsedAt: $lastUsedAt, value: $value)';
+    return 'ApiKey(id: $id, name: $name, createdAt: $createdAt, lastUsedAt: $lastUsedAt, expiresAt: $expiresAt, keyPrefix: $keyPrefix, value: $value)';
   }
 
   @override
@@ -4218,13 +4268,25 @@ class _$ApiKeyImpl implements _ApiKey {
                 other.createdAt == createdAt) &&
             (identical(other.lastUsedAt, lastUsedAt) ||
                 other.lastUsedAt == lastUsedAt) &&
+            (identical(other.expiresAt, expiresAt) ||
+                other.expiresAt == expiresAt) &&
+            (identical(other.keyPrefix, keyPrefix) ||
+                other.keyPrefix == keyPrefix) &&
             (identical(other.value, value) || other.value == value));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, name, createdAt, lastUsedAt, value);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    createdAt,
+    lastUsedAt,
+    expiresAt,
+    keyPrefix,
+    value,
+  );
 
   /// Create a copy of ApiKey
   /// with the given fields replaced by the non-null parameter values.
@@ -4240,14 +4302,17 @@ class _$ApiKeyImpl implements _ApiKey {
   }
 }
 
-abstract class _ApiKey implements ApiKey {
+abstract class _ApiKey extends ApiKey {
   const factory _ApiKey({
     required final String id,
     required final String name,
-    required final DateTime createdAt,
-    final DateTime? lastUsedAt,
-    final String? value,
+    @JsonKey(name: 'created_at') required final DateTime createdAt,
+    @JsonKey(name: 'last_used_at') final DateTime? lastUsedAt,
+    @JsonKey(name: 'expires_at') final DateTime? expiresAt,
+    @JsonKey(name: 'key_prefix') final String keyPrefix,
+    @JsonKey(name: 'raw_key') final String? value,
   }) = _$ApiKeyImpl;
+  const _ApiKey._() : super._();
 
   factory _ApiKey.fromJson(Map<String, dynamic> json) = _$ApiKeyImpl.fromJson;
 
@@ -4256,10 +4321,19 @@ abstract class _ApiKey implements ApiKey {
   @override
   String get name;
   @override
+  @JsonKey(name: 'created_at')
   DateTime get createdAt;
   @override
+  @JsonKey(name: 'last_used_at')
   DateTime? get lastUsedAt;
   @override
+  @JsonKey(name: 'expires_at')
+  DateTime? get expiresAt;
+  @override
+  @JsonKey(name: 'key_prefix')
+  String get keyPrefix;
+  @override
+  @JsonKey(name: 'raw_key')
   String? get value;
 
   /// Create a copy of ApiKey
@@ -4267,5 +4341,280 @@ abstract class _ApiKey implements ApiKey {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ApiKeyImplCopyWith<_$ApiKeyImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BillingEntry _$BillingEntryFromJson(Map<String, dynamic> json) {
+  return _BillingEntry.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BillingEntry {
+  String get id => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  int? get amount => throw _privateConstructorUsedError;
+  String? get currency => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  DateTime get paidAt => throw _privateConstructorUsedError;
+
+  /// Serializes this BillingEntry to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BillingEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BillingEntryCopyWith<BillingEntry> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BillingEntryCopyWith<$Res> {
+  factory $BillingEntryCopyWith(
+    BillingEntry value,
+    $Res Function(BillingEntry) then,
+  ) = _$BillingEntryCopyWithImpl<$Res, BillingEntry>;
+  @useResult
+  $Res call({
+    String id,
+    String description,
+    int? amount,
+    String? currency,
+    String status,
+    DateTime paidAt,
+  });
+}
+
+/// @nodoc
+class _$BillingEntryCopyWithImpl<$Res, $Val extends BillingEntry>
+    implements $BillingEntryCopyWith<$Res> {
+  _$BillingEntryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BillingEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? description = null,
+    Object? amount = freezed,
+    Object? currency = freezed,
+    Object? status = null,
+    Object? paidAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            amount: freezed == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            currency: freezed == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            paidAt: null == paidAt
+                ? _value.paidAt
+                : paidAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BillingEntryImplCopyWith<$Res>
+    implements $BillingEntryCopyWith<$Res> {
+  factory _$$BillingEntryImplCopyWith(
+    _$BillingEntryImpl value,
+    $Res Function(_$BillingEntryImpl) then,
+  ) = __$$BillingEntryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String description,
+    int? amount,
+    String? currency,
+    String status,
+    DateTime paidAt,
+  });
+}
+
+/// @nodoc
+class __$$BillingEntryImplCopyWithImpl<$Res>
+    extends _$BillingEntryCopyWithImpl<$Res, _$BillingEntryImpl>
+    implements _$$BillingEntryImplCopyWith<$Res> {
+  __$$BillingEntryImplCopyWithImpl(
+    _$BillingEntryImpl _value,
+    $Res Function(_$BillingEntryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BillingEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? description = null,
+    Object? amount = freezed,
+    Object? currency = freezed,
+    Object? status = null,
+    Object? paidAt = null,
+  }) {
+    return _then(
+      _$BillingEntryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        amount: freezed == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        currency: freezed == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        paidAt: null == paidAt
+            ? _value.paidAt
+            : paidAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BillingEntryImpl implements _BillingEntry {
+  const _$BillingEntryImpl({
+    required this.id,
+    this.description = '',
+    this.amount,
+    this.currency,
+    this.status = 'paid',
+    required this.paidAt,
+  });
+
+  factory _$BillingEntryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BillingEntryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey()
+  final String description;
+  @override
+  final int? amount;
+  @override
+  final String? currency;
+  @override
+  @JsonKey()
+  final String status;
+  @override
+  final DateTime paidAt;
+
+  @override
+  String toString() {
+    return 'BillingEntry(id: $id, description: $description, amount: $amount, currency: $currency, status: $status, paidAt: $paidAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BillingEntryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.paidAt, paidAt) || other.paidAt == paidAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    description,
+    amount,
+    currency,
+    status,
+    paidAt,
+  );
+
+  /// Create a copy of BillingEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BillingEntryImplCopyWith<_$BillingEntryImpl> get copyWith =>
+      __$$BillingEntryImplCopyWithImpl<_$BillingEntryImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BillingEntryImplToJson(this);
+  }
+}
+
+abstract class _BillingEntry implements BillingEntry {
+  const factory _BillingEntry({
+    required final String id,
+    final String description,
+    final int? amount,
+    final String? currency,
+    final String status,
+    required final DateTime paidAt,
+  }) = _$BillingEntryImpl;
+
+  factory _BillingEntry.fromJson(Map<String, dynamic> json) =
+      _$BillingEntryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get description;
+  @override
+  int? get amount;
+  @override
+  String? get currency;
+  @override
+  String get status;
+  @override
+  DateTime get paidAt;
+
+  /// Create a copy of BillingEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BillingEntryImplCopyWith<_$BillingEntryImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

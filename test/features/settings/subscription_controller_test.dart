@@ -14,15 +14,11 @@ void main() {
   late CancelToken cancelToken;
   late ProviderContainer container;
 
-  final fakeSubscription = const UserSubscriptionDetail(
-    tier: 'free',
-    isActive: true,
+  const fakeSubscription = UserSubscriptionDetail(
+    tierSlug: 'premium',
+    status: 'active',
   );
-  final fakeUsage = const UserUsage(
-    itemsUsed: 0,
-    storageUsedMb: 0,
-    membersUsed: 0,
-  );
+  const fakeUsage = UserUsage(collectionCount: 1, storageUsedMb: 12);
 
   setUp(() {
     cancelToken = CancelToken();
@@ -35,9 +31,6 @@ void main() {
     when(
       () => mockRepo.fetchUsage(cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => fakeUsage);
-    when(
-      () => mockRepo.fetchPayments(cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer((_) async => []);
 
     container = ProviderContainer(
       overrides: [
@@ -54,14 +47,36 @@ void main() {
   tearDown(() => container.dispose());
 
   group('SubscriptionController', () {
-    test('SUB-01: loads subscription, usage, and payments on init', () async {
+    test('SUB-01: loads subscription and usage on init', () async {
       await container.read(subscriptionControllerProvider.notifier).load();
 
       final state = container.read(subscriptionControllerProvider);
       expect(state.sectionError, isNull);
-      expect(state.subscriptionData, isA<AsyncData<UserSubscriptionDetail>>());
-      expect(state.usageData, isA<AsyncData<UserUsage>>());
-      expect(state.paymentsData, isA<AsyncData<List<PaymentEntry>>>());
+      expect(state.subscriptionData.value, fakeSubscription);
+      expect(state.usageData.value, fakeUsage);
+    });
+
+    test('SUB-03: a usage failure still shows the plan', () async {
+      when(
+        () => mockRepo.fetchUsage(cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(Exception('usage down'));
+      await container.read(subscriptionControllerProvider.notifier).load();
+
+      final state = container.read(subscriptionControllerProvider);
+      expect(state.subscriptionData.value, fakeSubscription);
+      expect(state.usageData.hasError, isTrue);
+    });
+
+    test('SUB-04: no subscription (null) loads as data', () async {
+      when(
+        () => mockRepo.fetchSubscriptionDetail(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => null);
+      await container.read(subscriptionControllerProvider.notifier).load();
+      final state = container.read(subscriptionControllerProvider);
+      expect(state.subscriptionData.hasValue, isTrue);
+      expect(state.subscriptionData.value, isNull);
     });
 
     test(

@@ -19,36 +19,44 @@ void main() {
   setUp(() {
     repo = _MockRepo();
     registerFallbackValue(TransactionQuery.empty());
-    when(() => repo.fetchTransactions(any(),
-        cancelToken: any(named: 'cancelToken'))).thenAnswer(
-      (_) async => const TransactionListOut(),
-    );
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const TransactionListOut());
   });
 
   Widget wrap(Widget child) => ProviderScope(
-        overrides: [expensesRepositoryProvider.overrideWithValue(repo)],
-        child: MaterialApp(
-          theme: ThemeData(extensions: [HoomiColors.light]),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('en'),
-          home: Scaffold(body: child),
-        ),
-      );
+    overrides: [expensesRepositoryProvider.overrideWithValue(repo)],
+    child: MaterialApp(
+      theme: ThemeData(extensions: [HoomiColors.light]),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('en'),
+      home: Scaffold(body: child),
+    ),
+  );
 
   testWidgets('search field updates keyword with debounce', (tester) async {
-    await tester.pumpWidget(wrap(Consumer(builder: (context, ref, _) {
-      ref.watch(transactionListControllerProvider(null));
-      return TransactionFilterBar(
-        state: ref.watch(transactionsQueryControllerProvider(null)),
-        accounts: const [],
-        categories: const [],
-        tags: const [],
-        tagGroups: const [],
-        referenceLoading: false,
-        controller: ref.read(transactionsQueryControllerProvider(null).notifier),
-      );
-    })));
+    await tester.pumpWidget(
+      wrap(
+        Consumer(
+          builder: (context, ref, _) {
+            ref.watch(transactionListControllerProvider(null));
+            return TransactionFilterBar(
+              state: ref.watch(transactionsQueryControllerProvider(null)),
+              accounts: const [],
+              categories: const [],
+              tags: const [],
+              tagGroups: const [],
+              referenceLoading: false,
+              controller: ref.read(
+                transactionsQueryControllerProvider(null).notifier,
+              ),
+            );
+          },
+        ),
+      ),
+    );
     await tester.pump();
     await tester.enterText(find.byType(TextField), 'lunch');
     await tester.pump(const Duration(milliseconds: 350));
@@ -58,19 +66,29 @@ void main() {
     expect(state.query.keyword, 'lunch');
   });
 
-  testWidgets('reset filters cancels pending debounced keyword', (tester) async {
-    await tester.pumpWidget(wrap(Consumer(builder: (context, ref, _) {
-      ref.watch(transactionListControllerProvider(null));
-      return TransactionFilterBar(
-        state: ref.watch(transactionsQueryControllerProvider(null)),
-        accounts: const [],
-        categories: const [],
-        tags: const [],
-        tagGroups: const [],
-        referenceLoading: false,
-        controller: ref.read(transactionsQueryControllerProvider(null).notifier),
-      );
-    })));
+  testWidgets('reset filters cancels pending debounced keyword', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        Consumer(
+          builder: (context, ref, _) {
+            ref.watch(transactionListControllerProvider(null));
+            return TransactionFilterBar(
+              state: ref.watch(transactionsQueryControllerProvider(null)),
+              accounts: const [],
+              categories: const [],
+              tags: const [],
+              tagGroups: const [],
+              referenceLoading: false,
+              controller: ref.read(
+                transactionsQueryControllerProvider(null).notifier,
+              ),
+            );
+          },
+        ),
+      ),
+    );
     await tester.pump();
 
     final controller = ProviderScope.containerOf(
@@ -90,18 +108,26 @@ void main() {
   });
 
   testWidgets('type dropdown toggles filter', (tester) async {
-    await tester.pumpWidget(wrap(Consumer(builder: (context, ref, _) {
-      ref.watch(transactionListControllerProvider(null));
-      return TransactionFilterBar(
-        state: ref.watch(transactionsQueryControllerProvider(null)),
-        accounts: const [],
-        categories: const [],
-        tags: const [],
-        tagGroups: const [],
-        referenceLoading: false,
-        controller: ref.read(transactionsQueryControllerProvider(null).notifier),
-      );
-    })));
+    await tester.pumpWidget(
+      wrap(
+        Consumer(
+          builder: (context, ref, _) {
+            ref.watch(transactionListControllerProvider(null));
+            return TransactionFilterBar(
+              state: ref.watch(transactionsQueryControllerProvider(null)),
+              accounts: const [],
+              categories: const [],
+              tags: const [],
+              tagGroups: const [],
+              referenceLoading: false,
+              controller: ref.read(
+                transactionsQueryControllerProvider(null).notifier,
+              ),
+            );
+          },
+        ),
+      ),
+    );
     await tester.pump();
     await tester.tap(find.byType(DropdownButton<TransactionType?>));
     await tester.pumpAndSettle();

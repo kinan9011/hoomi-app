@@ -8,20 +8,19 @@ void main() {
     const baseUrl = 'https://hoomi.example.com';
 
     test('webscheme returns WEB+HOOMI:S-{id} only', () {
-      expect(
-        qrPayloadsFor(mode: QRDisplayMode.webscheme, spoolId: spoolId),
-        ['WEB+HOOMI:S-$spoolId'],
-      );
+      expect(qrPayloadsFor(mode: QRDisplayMode.webscheme, spoolId: spoolId), [
+        'WEB+HOOMI:S-$spoolId',
+      ]);
     });
 
-    test('url returns {baseUrl}/printing/spools/{id} only', () {
+    test('url returns {baseUrl}/printing/{id} only', () {
       expect(
         qrPayloadsFor(
           mode: QRDisplayMode.url,
           spoolId: spoolId,
           baseUrl: baseUrl,
         ),
-        ['$baseUrl/printing/spools/$spoolId'],
+        ['$baseUrl/printing/$spoolId'],
       );
     });
 
@@ -32,7 +31,7 @@ void main() {
           spoolId: spoolId,
           baseUrl: baseUrl,
         ),
-        ['WEB+HOOMI:S-$spoolId', '$baseUrl/printing/spools/$spoolId'],
+        ['WEB+HOOMI:S-$spoolId', '$baseUrl/printing/$spoolId'],
       );
     });
 
@@ -127,16 +126,15 @@ void main() {
           spoolId: spoolId,
           baseUrl: '$baseUrl/',
         ),
-        ['$baseUrl/printing/spools/$spoolId'],
+        ['$baseUrl/printing/$spoolId'],
       );
     });
 
     test('id is interpolated verbatim (no encoding)', () {
       const weird = 'AAAA-BBBB-CCCC-DDDD-EEEE-FFFF';
-      expect(
-        qrPayloadsFor(mode: QRDisplayMode.webscheme, spoolId: weird),
-        ['WEB+HOOMI:S-$weird'],
-      );
+      expect(qrPayloadsFor(mode: QRDisplayMode.webscheme, spoolId: weird), [
+        'WEB+HOOMI:S-$weird',
+      ]);
     });
 
     test('MissingBaseUrlException toString mentions the mode', () {

@@ -20,8 +20,8 @@ class _MockCalendarRepository extends Mock implements CalendarRepository {}
 class _StubCalendarController extends CalendarController {
   _StubCalendarController({
     required CalendarState initialState,
-    required CalendarRepository repository,
-  }) : super(repository: repository, cancelToken: CancelToken()) {
+    required super.repository,
+  }) : super(cancelToken: CancelToken()) {
     state = initialState;
   }
 
@@ -29,6 +29,7 @@ class _StubCalendarController extends CalendarController {
   Future<void> loadMonth(
     DateTime month, {
     required Set<String> usableModules,
+    bool force = false,
   }) async {}
 }
 
@@ -125,17 +126,5 @@ void main() {
 
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },
-    skip:
-        // table_calendar's default day-of-month cells (TableCalendar with
-        // no custom defaultBuilder/todayBuilder/selectedBuilder) render as
-        // tap/long-press semantics nodes with no label for every visible
-        // day — a whole month's worth (~30+ nodes). The header/chevrons
-        // were fixed to pass this guideline (see
-        // calendarBuilders.headerTitleBuilder and the Tooltip-wrapped
-        // chevron icons in calendar_screen.dart); the day grid itself
-        // needs a full custom day-cell builder with per-day Semantics
-        // labels — new widget work, not a polish-pass fix. Tracked as a
-        // known gap rather than silently passed.
-        true,
   );
 }

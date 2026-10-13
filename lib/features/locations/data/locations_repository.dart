@@ -8,6 +8,9 @@ import '../../../core/api/locations_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/location_models.dart';
 
+/// What happens to the items stored directly in a deleted location.
+enum LocationItemsOnDelete { none, moveToParent, trash }
+
 final locationsRepositoryProvider = Provider<LocationsRepository>((ref) {
   return LocationsRepository(ref.watch(dioProvider));
 });
@@ -34,11 +37,12 @@ class LocationsRepository {
       ),
     );
 
+    // The server filters by itemTypes / assignedModules at every depth and
+    // keeps the ancestors of matches.
     final nodes = (response.data ?? const <dynamic>[])
         .whereType<Map<String, dynamic>>()
         .map(LocationTreeApiNode.fromJson)
         .toList(growable: false);
-
     return normalizeLocationTree(nodes);
   }
 
@@ -124,7 +128,8 @@ class LocationsRepository {
         LocationsApiPaths.location(id),
         data: {
           'name': input.name,
-          'description': input.description,
+          // Omitted = keep the stored description.
+          if (input.description != null) 'description': input.description,
           'parentId': input.parentId,
           'itemTypes': input.itemTypes,
           'assignedModules': input.assignedModules,
@@ -136,10 +141,22 @@ class LocationsRepository {
     return LocationSummary.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteLocation(String id, {CancelToken? cancelToken}) async {
+  /// Deletes a location. Sub-locations move to the top level. When it still
+  /// holds items the server answers 409 `location_has_items` unless [items]
+  /// says where they go.
+  Future<void> deleteLocation(
+    String id, {
+    LocationItemsOnDelete items = LocationItemsOnDelete.none,
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.delete<void>(
         LocationsApiPaths.location(id),
+        queryParameters: switch (items) {
+          LocationItemsOnDelete.none => null,
+          LocationItemsOnDelete.moveToParent => {'moveItemsTo': 'parent'},
+          LocationItemsOnDelete.trash => {'force': true},
+        },
         cancelToken: cancelToken,
       ),
     );
@@ -162,20 +179,41 @@ class LocationsRepository {
     }
   }
 
+  /// Image extensions the backend accepts for floor plans
+  /// (`HandleCreateFloorPlan` allowlist; HEIC is converted to JPEG there).
+  /// Anything else is a 422.
+  static const floorPlanExtensions = <String>{
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'webp',
+    'heic',
+    'heif',
+  };
+
+  /// Uploads (or replaces) the floor plan image. Replacing keeps the
+  /// existing markers.
+  ///
+  /// [filename] overrides the name derived from [filePath]; the server
+  /// validates the extension of the multipart filename, so pickers that
+  /// return extension-less paths must pass the original name.
   Future<FloorPlan> uploadFloorPlan(
     String locationId,
     String filePath, {
+    String? filename,
     CancelToken? cancelToken,
   }) async {
     final multipartFile = await MultipartFile.fromFile(
       filePath,
-      filename: filePath.split('/').last,
+      filename: filename ?? filePath.split(RegExp(r'[/\\]')).last,
     );
-    final response = await _dio.post<Map<String, dynamic>>(
-      LocationsApiPaths.floorPlan(locationId),
-      data: FormData.fromMap({'file': multipartFile}),
-      cancelToken: cancelToken,
-      options: Options(contentType: 'multipart/form-data'),
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        LocationsApiPaths.floorPlan(locationId),
+        data: FormData.fromMap({'file': multipartFile}),
+        cancelToken: cancelToken,
+      ),
     );
     return FloorPlan.fromJson(response.data ?? const {});
   }
@@ -191,7 +229,7 @@ class LocationsRepository {
     await _guard(
       () => _dio.put<void>(
         LocationsApiPaths.floorPlanMarkers(locationId),
-        data: {'markers': markers.map((m) => m.toJson()).toList()},
+        data: {'markers': markers.map((m) => m.toApiJson()).toList()},
         cancelToken: cancelToken,
       ),
     );

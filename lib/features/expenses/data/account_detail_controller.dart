@@ -5,12 +5,13 @@ import '../../../core/logging/logs.dart';
 import '../models/expenses_models.dart';
 import 'expenses_repository.dart';
 
-final accountDetailControllerProvider =
-    StateNotifierProvider.family<
-      AccountDetailController,
-      AsyncValue<AccountOut>,
-      String
-    >((ref, accountId) {
+// autoDispose so a second visit (e.g. editing the same wallet twice) refetches
+// instead of prefilling the form from the first visit's stale snapshot.
+final accountDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<AccountDetailController, AsyncValue<AccountOut>, String>((
+      ref,
+      accountId,
+    ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return AccountDetailController(

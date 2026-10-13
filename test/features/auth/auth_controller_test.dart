@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
@@ -308,5 +311,327 @@ void main() {
 
     expect(controller.state.status, AuthStatus.unauthenticated);
     verify(() => tokenStore.clearToken()).called(1);
+  });
+
+  group('audit fixes', () {
+    test(
+      'a malformed login reply fails instead of hanging in authenticating',
+      () async {
+        when(
+          () => repository.login(
+            email: any(named: 'email'),
+            password: any(named: 'password'),
+            stayLoggedIn: any(named: 'stayLoggedIn'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(TypeError());
+
+        final controller = createController();
+        await controller.login(
+          email: 'user@example.com',
+          password: 'secret',
+          keepSignedIn: false,
+        );
+
+        expect(controller.state.status, AuthStatus.failure);
+        expect(controller.state.errorMessage, 'login');
+        expect(controller.state.errorKind, AuthErrorKind.server);
+      },
+    );
+
+    test('wrong password is reported as invalid credentials', () async {
+      when(
+        () => repository.login(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const SessionExpiredException(message: ''));
+
+      final controller = createController();
+      await controller.login(
+        email: 'user@example.com',
+        password: 'wrong',
+        keepSignedIn: false,
+      );
+
+      expect(controller.state.errorKind, AuthErrorKind.invalidCredentials);
+      expect(controller.state.pendingEmail, 'user@example.com');
+    });
+
+    test('rate limiting keeps the server wait', () async {
+      when(
+        () => repository.login(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        const AuthRateLimitedException(retryAfter: Duration(seconds: 12)),
+      );
+
+      final controller = createController();
+      await controller.login(
+        email: 'user@example.com',
+        password: 'x',
+        keepSignedIn: false,
+      );
+
+      expect(controller.state.errorKind, AuthErrorKind.rateLimited);
+      expect(controller.state.retryAfter, const Duration(seconds: 12));
+    });
+
+    test('a second login while one is in flight is ignored', () async {
+      var calls = 0;
+      when(
+        () => repository.login(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {
+        calls++;
+        throw const SessionExpiredException(message: '');
+      });
+
+      final controller = createController();
+      await Future.wait([
+        controller.login(email: 'a@b.co', password: 'x', keepSignedIn: false),
+        controller.login(email: 'a@b.co', password: 'x', keepSignedIn: false),
+      ]);
+
+      expect(calls, 1);
+    });
+
+    test('cancelTwoFactor returns to sign-in and keeps the email', () async {
+      when(
+        () => repository.login(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => TokenResponse(
+          token: 'Bearer pending',
+          expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
+          twoFactorRequired: true,
+        ),
+      );
+
+      final controller = createController();
+      await controller.login(
+        email: 'user@example.com',
+        password: 'secret',
+        keepSignedIn: false,
+      );
+      expect(controller.state.status, AuthStatus.twoFactorRequired);
+
+      controller.cancelTwoFactor();
+
+      expect(controller.state.status, AuthStatus.unauthenticated);
+      expect(controller.state.pendingEmail, 'user@example.com');
+      // The partial token is gone: verifying now cannot reuse it.
+      await controller.verifyTwoFactor(method: 'totp', code: '123456');
+      verifyNever(
+        () => repository.verifyTwoFactor(
+          pendingToken: any(named: 'pendingToken'),
+          method: any(named: 'method'),
+          code: any(named: 'code'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+      expect(controller.state.status, AuthStatus.unauthenticated);
+    });
+
+    test('a wrong 2FA code stays on 2FA with invalidCode', () async {
+      when(
+        () => repository.login(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => TokenResponse(
+          token: 'Bearer pending',
+          expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
+          twoFactorRequired: true,
+        ),
+      );
+      when(
+        () => repository.verifyTwoFactor(
+          pendingToken: any(named: 'pendingToken'),
+          method: any(named: 'method'),
+          code: any(named: 'code'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const SessionExpiredException(message: ''));
+
+      final controller = createController();
+      await controller.login(
+        email: 'user@example.com',
+        password: 'secret',
+        keepSignedIn: false,
+      );
+      await controller.verifyTwoFactor(method: 'totp', code: '000000');
+
+      expect(controller.state.status, AuthStatus.twoFactorRequired);
+      expect(controller.state.errorMessage, 'twoFactor');
+      expect(controller.state.errorKind, AuthErrorKind.invalidCode);
+    });
+
+    test('register 403 is reported as registration disabled', () async {
+      when(
+        () =>
+            repository.register(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(
+        const ForbiddenException(message: 'user registration disabled'),
+      );
+
+      final controller = createController();
+      await controller.register(
+        const RegisterRequest(
+          name: 'New',
+          email: 'new@example.com',
+          password: 'password1',
+        ),
+      );
+
+      expect(controller.state.status, AuthStatus.failure);
+      expect(controller.state.errorMessage, 'register');
+      expect(controller.state.errorKind, AuthErrorKind.registrationDisabled);
+    });
+  });
+
+  group('social login (A1)', () {
+    String? challenge;
+
+    void stubStart() {
+      when(
+        () => repository.socialLoginUri(
+          any(),
+          codeChallenge: any(named: 'codeChallenge'),
+        ),
+      ).thenAnswer((inv) {
+        challenge = inv.namedArguments[#codeChallenge] as String;
+        return Uri.parse(
+          'https://hoomi.test/login/${inv.positionalArguments[0]}',
+        );
+      });
+    }
+
+    void stubExchange(TokenResponse response) {
+      when(
+        () => repository.exchangeLoginCode(
+          code: any(named: 'code'),
+          codeVerifier: any(named: 'codeVerifier'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => response);
+    }
+
+    test('callback redeems the code with the PKCE verifier', () async {
+      stubStart();
+      stubExchange(
+        TokenResponse(
+          token: 'Bearer social',
+          expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
+        ),
+      );
+      when(
+        () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => user);
+      when(() => tokenStore.clearToken()).thenAnswer((_) async {});
+
+      final controller = createController();
+      controller.beginSocialLogin('google', keepSignedIn: false);
+      await controller.completeSocialLogin(
+        Uri.parse('hoomi://auth/callback?code=one-time'),
+      );
+
+      final verifier =
+          verify(
+                () => repository.exchangeLoginCode(
+                  code: 'one-time',
+                  codeVerifier: captureAny(named: 'codeVerifier'),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as String;
+      expect(
+        base64UrlEncode(
+          sha256.convert(ascii.encode(verifier)).bytes,
+        ).replaceAll('=', ''),
+        challenge,
+      );
+      expect(controller.state.status, AuthStatus.authenticated);
+    });
+
+    test('a 2FA account continues on the 2FA step', () async {
+      stubStart();
+      stubExchange(
+        TokenResponse(
+          token: 'Bearer pending',
+          expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
+          twoFactorRequired: true,
+        ),
+      );
+
+      final controller = createController();
+      controller.beginSocialLogin('google', keepSignedIn: true);
+      await controller.completeSocialLogin(
+        Uri.parse('hoomi://auth/callback?code=one-time'),
+      );
+
+      expect(controller.state.status, AuthStatus.twoFactorRequired);
+    });
+
+    test('provider error or no started flow fails without a request', () async {
+      stubStart();
+      final controller = createController();
+
+      await controller.completeSocialLogin(
+        Uri.parse('hoomi://auth/callback?code=stray'),
+      );
+      expect(controller.state.errorKind, AuthErrorKind.socialLoginFailed);
+
+      controller.beginSocialLogin('google', keepSignedIn: false);
+      await controller.completeSocialLogin(
+        Uri.parse('hoomi://auth/callback?error=auth_failed'),
+      );
+      expect(controller.state.status, AuthStatus.failure);
+      expect(controller.state.errorKind, AuthErrorKind.socialLoginFailed);
+      verifyNever(
+        () => repository.exchangeLoginCode(
+          code: any(named: 'code'),
+          codeVerifier: any(named: 'codeVerifier'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    });
+
+    test('a rejected code (401) is a social sign-in failure', () async {
+      stubStart();
+      when(
+        () => repository.exchangeLoginCode(
+          code: any(named: 'code'),
+          codeVerifier: any(named: 'codeVerifier'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const SessionExpiredException(message: ''));
+
+      final controller = createController();
+      controller.beginSocialLogin('google', keepSignedIn: false);
+      await controller.completeSocialLogin(
+        Uri.parse('hoomi://auth/callback?code=burned'),
+      );
+
+      expect(controller.state.status, AuthStatus.failure);
+      expect(controller.state.errorKind, AuthErrorKind.socialLoginFailed);
+    });
   });
 }

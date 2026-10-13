@@ -1,5 +1,3 @@
-// ignore_for_file: unused_import
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,38 +8,51 @@ import '../models/admin_models.dart';
 class CollectionsState {
   const CollectionsState({
     required this.collections,
-    this.sectionError,
+    this.searchQuery = '',
     this.deletingId,
   });
 
   const CollectionsState.initial()
     : collections = const AsyncLoading(),
-      sectionError = null,
+      searchQuery = '',
       deletingId = null;
 
   final AsyncValue<List<AdminCollection>> collections;
-  final String? sectionError;
+  final String searchQuery;
   final String? deletingId;
+
+  /// [collections] whose name or an owner matches [searchQuery].
+  List<AdminCollection> get visibleCollections {
+    final all = collections.valueOrNull ?? const <AdminCollection>[];
+    final q = searchQuery.trim().toLowerCase();
+    if (q.isEmpty) return all;
+    return all
+        .where(
+          (c) =>
+              c.name.toLowerCase().contains(q) ||
+              c.owners.any((o) => o.toLowerCase().contains(q)),
+        )
+        .toList();
+  }
 
   CollectionsState copyWith({
     AsyncValue<List<AdminCollection>>? collections,
-    String? sectionError,
-    bool clearSectionError = false,
+    String? searchQuery,
     String? deletingId,
     bool clearDeletingId = false,
   }) {
     return CollectionsState(
       collections: collections ?? this.collections,
-      sectionError: clearSectionError
-          ? null
-          : (sectionError ?? this.sectionError),
+      searchQuery: searchQuery ?? this.searchQuery,
       deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
     );
   }
 }
 
 final collectionsControllerProvider =
-    StateNotifierProvider<CollectionsController, CollectionsState>((ref) {
+    StateNotifierProvider.autoDispose<CollectionsController, CollectionsState>((
+      ref,
+    ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return CollectionsController(
@@ -61,48 +72,61 @@ class CollectionsController extends StateNotifier<CollectionsState> {
   final AdminRepository _repository;
   final CancelToken _cancelToken;
 
+  /// Loads every collection. A refresh keeps the current list on screen so
+  /// expanded member lists stay open.
   Future<void> load() async {
-    state = state.copyWith(collections: const AsyncLoading());
+    if (!state.collections.hasValue) {
+      state = state.copyWith(collections: const AsyncLoading());
+    }
     try {
       final data = await _repository.fetchCollections(
         cancelToken: _cancelToken,
       );
-      state = state.copyWith(collections: AsyncData(data));
+      if (mounted) state = state.copyWith(collections: AsyncData(data));
     } on DioException catch (e, stack) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, stack, '[CollectionsController] load failed');
-      state = state.copyWith(collections: AsyncError(e, stack));
+      if (mounted) state = state.copyWith(collections: AsyncError(e, stack));
     } catch (error, stack) {
       printError(error, stack, '[CollectionsController] load failed');
-      state = state.copyWith(collections: AsyncError(error, stack));
+      if (mounted) {
+        state = state.copyWith(collections: AsyncError(error, stack));
+      }
     }
   }
 
-  Future<void> deleteCollection(String collectionId) async {
-    state = state.copyWith(deletingId: collectionId, clearSectionError: true);
+  void setSearchQuery(String query) {
+    state = state.copyWith(searchQuery: query);
+  }
+
+  /// Deletes a collection and all its data. Returns true on success.
+  Future<bool> deleteCollection(String collectionId) async {
+    if (state.deletingId != null) return false;
+    state = state.copyWith(deletingId: collectionId);
     try {
       await _repository.deleteCollection(
         collectionId,
         cancelToken: _cancelToken,
       );
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[CollectionsController] deleteCollection failed');
-      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
-      return;
-    } catch (error) {
-      printError(
-        error,
-        null,
-        '[CollectionsController] deleteCollection failed',
-      );
-      state = state.copyWith(
-        clearDeletingId: true,
-        sectionError: error.toString(),
-      );
-      return;
+    } on DioException catch (e, st) {
+      if (e.type != DioExceptionType.cancel) {
+        printError(e, st, '[CollectionsController] deleteCollection failed');
+      }
+      if (mounted) state = state.copyWith(clearDeletingId: true);
+      return false;
+    } catch (e, st) {
+      printError(e, st, '[CollectionsController] deleteCollection failed');
+      if (mounted) state = state.copyWith(clearDeletingId: true);
+      return false;
     }
-    state = state.copyWith(clearDeletingId: true);
+    if (!mounted) return true;
+    final current = state.collections.valueOrNull;
+    state = state.copyWith(
+      collections: current == null
+          ? null
+          : AsyncData(current.where((c) => c.id != collectionId).toList()),
+      clearDeletingId: true,
+    );
+    return true;
   }
 }

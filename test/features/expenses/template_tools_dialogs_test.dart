@@ -129,10 +129,18 @@ Widget _wrap({
   required TemplatesPageController controller,
   required Widget child,
 }) {
-  return ProviderScope(
+  final container = ProviderContainer(
     overrides: [
       templatesPageControllerProvider.overrideWith((ref) => controller),
     ],
+  );
+  // Mirrors production: the templates screen keeps the (autoDispose)
+  // controller alive while its dialogs are open — including after a dialog
+  // pops, which in these tests is the home route itself.
+  container.listen(templatesPageControllerProvider, (_, _) {});
+  addTearDown(container.dispose);
+  return UncontrolledProviderScope(
+    container: container,
     child: MaterialApp(
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -690,7 +698,8 @@ Future<void> _pickGroupOption(
   expect(
     find.byKey(Key('templateTools.presetGroupOption.$groupId')),
     findsOneWidget,
-    reason: 'Dropdown option "$label" (id=$groupId) is not in the tree — '
+    reason:
+        'Dropdown option "$label" (id=$groupId) is not in the tree — '
         'did _openGroupDropdown run first?',
   );
   // Tap the last Text matching the label — this is the popup-menu copy

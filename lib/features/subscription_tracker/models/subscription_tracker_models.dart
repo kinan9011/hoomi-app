@@ -10,13 +10,13 @@ part 'subscription_tracker_models.g.dart';
 
 // ─── Visibility ───────────────────────────────────────────────────────────────
 
+/// Backend allow-list (repo.IsValidVisibility): `home` | `hidden`. Any other
+/// value is rejected with 400 on write; unknown values read back as [home].
 enum SubscriptionVisibility {
   @JsonValue('home')
   home,
   @JsonValue('hidden')
   hidden,
-  @JsonValue('shared')
-  shared,
 }
 
 // ─── Create ──────────────────────────────────────────────────────────────────
@@ -34,18 +34,23 @@ class TrackedSubscriptionCreate with _$TrackedSubscriptionCreate {
     required String currency,
     required String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required DateTime startedAt,
     @Default(true) bool autoRenew,
     String? paymentMethod,
     @Default('') String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     @Default('') String notes,
     @Default(<String>[]) List<String> tags,
-    @Default(SubscriptionVisibility.home) SubscriptionVisibility visibility,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
+    @Default(SubscriptionVisibility.home)
+    SubscriptionVisibility visibility,
   }) = _TrackedSubscriptionCreate;
 
   factory TrackedSubscriptionCreate.fromJson(Map<String, dynamic> json) =>
@@ -54,8 +59,12 @@ class TrackedSubscriptionCreate with _$TrackedSubscriptionCreate {
 
 // ─── Update ──────────────────────────────────────────────────────────────────
 
+/// Body for `PUT /subscriptions/{id}`. Despite the verb the backend applies
+/// PATCH semantics (every field is a pointer; nil = unchanged), so only the
+/// non-null fields are sent. Use the `clear*` flags to null a field.
 @freezed
 class TrackedSubscriptionUpdate with _$TrackedSubscriptionUpdate {
+  @JsonSerializable(includeIfNull: false)
   const factory TrackedSubscriptionUpdate({
     String? name,
     String? provider,
@@ -70,17 +79,29 @@ class TrackedSubscriptionUpdate with _$TrackedSubscriptionUpdate {
     String? billingCycle,
     int? customDays,
     bool? clearCustomDays,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? nextBilling,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? startedAt,
     bool? autoRenew,
     String? paymentMethod,
     bool? clearPaymentMethod,
     String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     bool? clearCancelBy,
     String? notes,
     List<String>? tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility? visibility,
   }) = _TrackedSubscriptionUpdate;
 
@@ -104,31 +125,51 @@ class TrackedSubscriptionOut with _$TrackedSubscriptionOut {
     @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? pausedUntil,
     @Default(false) bool isPaused,
     @Default(true) bool autoRenew,
     String? paymentMethod,
     @Default('') String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     @Default('') String notes,
     @Default(<String>[]) List<String> tags,
-    @Default(SubscriptionVisibility.home) SubscriptionVisibility visibility,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
+    @Default(SubscriptionVisibility.home)
+    SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? updatedAt,
   }) = _TrackedSubscriptionOut;
 
@@ -141,7 +182,11 @@ class TrackedSubscriptionOut with _$TrackedSubscriptionOut {
 @freezed
 class TrackedSubscriptionPauseInput with _$TrackedSubscriptionPauseInput {
   const factory TrackedSubscriptionPauseInput({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+      includeIfNull: false,
+    )
     DateTime? pauseUntil,
   }) = _TrackedSubscriptionPauseInput;
 
@@ -164,6 +209,15 @@ class PaginatedSubscriptions with _$PaginatedSubscriptions {
 
 // ─── List query ──────────────────────────────────────────────────────────────
 
+/// Query for `GET /subscriptions`.
+///
+/// Everything is filtered and sorted on the server: `search` (name,
+/// provider, category, notes, tags, payment method), `category`, `tag`,
+/// `active` (true = not cancelled, paused included), `status` (`active` |
+/// `cancelled` | `paused`), `due` (next billing within N days), `risk`
+/// (auto-renewing, cancel-by within 30 days), `sortKey` (`name` | `category`
+/// | `amount` | `nextBilling` | `cancelBy` | `createdAt`) + `sortAsc`,
+/// `visibility`, `limit` (default and max 100), `offset` and `unbounded`.
 class SubscriptionListQuery {
   const SubscriptionListQuery({
     this.search,
@@ -185,10 +239,10 @@ class SubscriptionListQuery {
   final String? search;
   final String? category;
   final String? tag;
-  final String? status; // all | active | cancelled
-  final String? due; // 7d | 30d | none
+  final String? status; // all | active | cancelled | paused
+  final int? due; // days
   final bool? active;
-  final bool? pausedOnly;
+  final bool? pausedOnly; // sent as status=paused
   final bool? risk;
   final String? sortKey;
   final bool? sortAsc;
@@ -197,15 +251,47 @@ class SubscriptionListQuery {
   final int? offset;
   final bool unbounded;
 
+  /// Server-side `status`: [pausedOnly] wins; `all` (or none) is omitted.
+  String? get effectiveStatus {
+    if (pausedOnly ?? false) return 'paused';
+    return switch (status) {
+      'active' || 'paused' || 'cancelled' => status,
+      'inactive' => 'cancelled',
+      _ => null,
+    };
+  }
+
+  SubscriptionListQuery page({required int limit, required int offset}) {
+    return SubscriptionListQuery(
+      search: search,
+      category: category,
+      tag: tag,
+      status: status,
+      due: due,
+      active: active,
+      pausedOnly: pausedOnly,
+      risk: risk,
+      sortKey: sortKey,
+      sortAsc: sortAsc,
+      visibility: visibility,
+      limit: limit,
+      offset: offset,
+    );
+  }
+
   Map<String, dynamic> toQueryParameters() {
     final params = <String, dynamic>{};
-    if (search != null && search!.isNotEmpty) params['search'] = search;
-    if (category != null) params['category'] = category;
-    if (tag != null) params['tag'] = tag;
-    if (status != null) params['status'] = status;
-    if (due != null) params['due'] = due;
+    final trimmedSearch = search?.trim();
+    if (trimmedSearch != null && trimmedSearch.isNotEmpty) {
+      params['search'] = trimmedSearch;
+    }
+    if (category != null && category!.isNotEmpty) params['category'] = category;
+    if (tag != null && tag!.isNotEmpty) params['tag'] = tag;
     if (active != null) params['active'] = active;
-    if (risk != null) params['risk'] = risk;
+    final statusParam = effectiveStatus;
+    if (statusParam != null) params['status'] = statusParam;
+    if (due != null && due! > 0) params['due'] = due;
+    if (risk ?? false) params['risk'] = true;
     if (sortKey != null) params['sortKey'] = sortKey;
     if (sortAsc != null) params['sortAsc'] = sortAsc;
     if (visibility != null) params['visibility'] = visibility!.name;
@@ -218,8 +304,24 @@ class SubscriptionListQuery {
 
 // ─── Stats ───────────────────────────────────────────────────────────────────
 
+/// `GET /subscriptions/stats`.
+///
+/// The backend sends per-currency totals (`byCurrency[]`, largest monthly
+/// total first, each with `yearlyTotal` / `lastMonthTotal`) and per
+/// (category, currency) totals (`byCategory[]`), but no overall totals: its
+/// top-level `lastMonthTotal` adds currencies together. [fromJson] derives
+/// from `byCurrency.first`:
+/// - [primaryCurrency]: the currency with the largest monthly total, `null`
+///   when there is nothing active;
+/// - [monthlyTotal], [yearlyTotal], [lastMonthTotal]: that currency's totals
+///   (amounts in different currencies are never added together).
+///
+/// Totals exclude cancelled and currently paused subscriptions (backend).
+/// Use [hasMultipleCurrencies] to show the per-currency breakdown.
 @freezed
 class SubscriptionTrackerStats with _$SubscriptionTrackerStats {
+  const SubscriptionTrackerStats._();
+
   @JsonSerializable(explicitToJson: true)
   const factory SubscriptionTrackerStats({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
@@ -228,6 +330,7 @@ class SubscriptionTrackerStats with _$SubscriptionTrackerStats {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double yearlyTotal,
+    String? primaryCurrency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double lastMonthTotal,
@@ -239,13 +342,67 @@ class SubscriptionTrackerStats with _$SubscriptionTrackerStats {
   }) = _SubscriptionTrackerStats;
 
   factory SubscriptionTrackerStats.fromJson(Map<String, dynamic> json) =>
-      _$SubscriptionTrackerStatsFromJson(json);
+      _$SubscriptionTrackerStatsFromJson(_withDerivedStatsTotals(json));
+
+  bool get hasMultipleCurrencies => byCurrency.length > 1;
+}
+
+double _roundMoney(double value) => (value * 100).roundToDouble() / 100;
+
+/// See [SubscriptionTrackerStats]: the overall totals are the primary
+/// currency's.
+Map<String, dynamic> _withDerivedStatsTotals(Map<String, dynamic> json) {
+  final out = Map<String, dynamic>.of(json);
+  final byCurrency = json['byCurrency'] as List?;
+  final primary = byCurrency == null || byCurrency.isEmpty
+      ? null
+      : byCurrency.first;
+  final primaryMap = primary is Map ? primary : const {};
+  out['primaryCurrency'] ??= primary is Map
+      ? '${primary['currency'] ?? ''}'.toUpperCase()
+      : null;
+  final monthly = _doubleFromJson(primaryMap['monthlyTotal']);
+  out['monthlyTotal'] ??= monthly;
+  out['yearlyTotal'] ??=
+      _nullableDoubleFromJson(primaryMap['yearlyTotal']) ??
+      _roundMoney(monthly * 12);
+  // The top-level value sums every currency; use the primary one's.
+  out['lastMonthTotal'] = _doubleFromJson(primaryMap['lastMonthTotal']);
+  return out;
+}
+
+/// Monthly equivalent of [amount] billed every [billingCycle], identical to
+/// the backend's `normalizeToMonthly` (repo_subscription.go). Prefer the
+/// server's `monthlyAmount` on [TrackedSubscriptionOut]; use this only for
+/// values the server has not seen yet (e.g. a form preview).
+double subscriptionMonthlyAmount(
+  double amount,
+  String billingCycle, {
+  int? customDays,
+}) {
+  switch (billingCycle.toLowerCase()) {
+    case 'weekly':
+      return _roundMoney(amount * (52.1775 / 12));
+    case 'quarterly':
+      return _roundMoney(amount / 3);
+    case 'yearly':
+      return _roundMoney(amount / 12);
+    case 'custom':
+      if (customDays != null && customDays > 0) {
+        return _roundMoney(amount * (30 / customDays));
+      }
+      return amount;
+    default:
+      return amount;
+  }
 }
 
 @freezed
 class CategoryTotal with _$CategoryTotal {
+  /// One row per (category, currency).
   const factory CategoryTotal({
     required String category,
+    @Default('') String currency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double monthlyTotal,
@@ -263,6 +420,12 @@ class CurrencyTotal with _$CurrencyTotal {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double monthlyTotal,
+
+    /// Only sent by `GET /subscriptions/stats`.
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? yearlyTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? lastMonthTotal,
     @Default(0) int count,
   }) = _CurrencyTotal;
 
@@ -272,15 +435,42 @@ class CurrencyTotal with _$CurrencyTotal {
 
 @freezed
 class MonthlySpend with _$MonthlySpend {
+  const MonthlySpend._();
+
+  /// [total] adds every currency together; [byCurrency] splits it.
+  @JsonSerializable(explicitToJson: true)
   const factory MonthlySpend({
     required String month,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double total,
+    @Default(<MonthlySpendAmount>[]) List<MonthlySpendAmount> byCurrency,
   }) = _MonthlySpend;
 
   factory MonthlySpend.fromJson(Map<String, dynamic> json) =>
       _$MonthlySpendFromJson(json);
+
+  /// The month's spend in [currency] (0 when none).
+  double totalIn(String currency) {
+    final code = currency.toUpperCase();
+    for (final amount in byCurrency) {
+      if (amount.currency.toUpperCase() == code) return amount.total;
+    }
+    return 0;
+  }
+}
+
+@freezed
+class MonthlySpendAmount with _$MonthlySpendAmount {
+  const factory MonthlySpendAmount({
+    required String currency,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double total,
+  }) = _MonthlySpendAmount;
+
+  factory MonthlySpendAmount.fromJson(Map<String, dynamic> json) =>
+      _$MonthlySpendAmountFromJson(json);
 }
 
 // ─── Detail Insights ─────────────────────────────────────────────────────────
@@ -288,7 +478,10 @@ class MonthlySpend with _$MonthlySpend {
 @freezed
 class SubscriptionRenewalForecast with _$SubscriptionRenewalForecast {
   const factory SubscriptionRenewalForecast({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? nextBilling,
     @Default(0) int daysUntil,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
@@ -297,6 +490,7 @@ class SubscriptionRenewalForecast with _$SubscriptionRenewalForecast {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double annualizedAmount,
+    String? currency,
   }) = _SubscriptionRenewalForecast;
 
   factory SubscriptionRenewalForecast.fromJson(Map<String, dynamic> json) =>
@@ -313,7 +507,10 @@ class SubscriptionPriceEventOut with _$SubscriptionPriceEventOut {
     @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
   }) = _SubscriptionPriceEventOut;
 
@@ -333,7 +530,10 @@ class SubscriptionActivityEventOut with _$SubscriptionActivityEventOut {
     )
     @Default(<String, dynamic>{})
     Map<String, dynamic> metadata,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
   }) = _SubscriptionActivityEventOut;
 
@@ -346,7 +546,10 @@ class SubscriptionDetailInsights with _$SubscriptionDetailInsights {
   const factory SubscriptionDetailInsights({
     @Default(SubscriptionRenewalForecast())
     SubscriptionRenewalForecast renewalForecast,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelReminder,
     @Default('') String paymentHealth,
     @Default(SubscriptionDocumentsSummary())
@@ -370,7 +573,10 @@ class SubscriptionDocumentOut with _$SubscriptionDocumentOut {
     required String title,
     @Default('document') String documentType,
     String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? documentDate,
     @Default('') String notes,
   }) = _SubscriptionDocumentOut;
@@ -385,7 +591,10 @@ class SubscriptionDocumentCreate with _$SubscriptionDocumentCreate {
     required String title,
     @Default('document') String documentType,
     String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? documentDate,
     @Default('') String notes,
   }) = _SubscriptionDocumentCreate;
@@ -467,33 +676,56 @@ class SubscriptionContractEndingOut with _$SubscriptionContractEndingOut {
     @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? pausedUntil,
     @Default(false) bool isPaused,
     @Default(true) bool autoRenew,
     String? paymentMethod,
     @Default('') String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     @Default('') String notes,
     @Default(<String>[]) List<String> tags,
-    @Default(SubscriptionVisibility.home) SubscriptionVisibility visibility,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
+    @Default(SubscriptionVisibility.home)
+    SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? updatedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? contractEndDate,
   }) = _SubscriptionContractEndingOut;
 
@@ -629,7 +861,10 @@ class SubscriptionSavedView with _$SubscriptionSavedView {
 class SubscriptionBulkReminderRequest with _$SubscriptionBulkReminderRequest {
   const factory SubscriptionBulkReminderRequest({
     required List<String> subscriptionIds,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? reminderAt,
     @Default('') String note,
   }) = _SubscriptionBulkReminderRequest;
@@ -720,31 +955,62 @@ class SubscriptionsImportResult with _$SubscriptionsImportResult {
 // ─── Serialization helpers ──────────────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {
-  if (value == null) return null;
-  if (value is String) {
-    final trimmed = value.trim();
-    if (trimmed.isEmpty ||
-        trimmed == '0001-01-01T00:00:00Z' ||
-        trimmed == '0001-01-01T00:00:00.000Z' ||
-        trimmed == '0001-01-01T00:00:00+00:00' ||
-        trimmed == '0001-01-01T00:00:00.000+00:00' ||
-        trimmed == '0001-01-01') {
-      return null;
-    }
-    return DateTime.parse(trimmed);
-  }
-  return null;
+  if (value is! String) return null;
+  final trimmed = value.trim();
+  // Go zero time (`0001-01-01T00:00:00Z`) means "unset".
+  if (trimmed.isEmpty || trimmed.startsWith('0001-01-01')) return null;
+  return DateTime.tryParse(trimmed);
 }
 
-DateTime _dateTimeFromJson(Object? value) {
+/// Server timestamps (createdAt, cancelledAt, …) as local instants.
+DateTime? _nullableDateTimeFromJsonLocal(Object? value) =>
+    _nullableDateTimeFromJson(value)?.toLocal();
+
+// ─── Calendar dates ─────────────────────────────────────────────────────────
+//
+// nextBilling, startedAt, cancelBy, pauseUntil/pausedUntil, documentDate,
+// contractEndDate and cancelReminder are calendar days, but the backend
+// decodes them into Go `time.Time`, which only accepts RFC3339 (a bare
+// `YYYY-MM-DD` fails with 400 "body decoding error"). The web client sends
+// UTC midnight of the picked day (`2026-08-01T00:00:00Z`), so we do the same.
+//
+// On read the value becomes a *local* `DateTime(y, m, d)` so widgets can
+// format it directly and day arithmetic against `DateTime.now()` works.
+// Never call `.toLocal()` / `.toUtc()` on these before display.
+
+/// Reads a calendar day sent by the backend.
+///
+/// UTC-midnight values (web client, this app, renewal job) keep their UTC
+/// Y/M/D. Legacy values written as "local midnight → UTC" (e.g.
+/// `2026-07-31T22:00:00Z` for Aug 1 in UTC+2) use the local Y/M/D instead.
+DateTime? nullableCalendarDateFromJson(Object? value) {
   final parsed = _nullableDateTimeFromJson(value);
+  if (parsed == null) return null;
+  final utc = parsed.toUtc();
+  final isUtcMidnight =
+      utc.hour == 0 &&
+      utc.minute == 0 &&
+      utc.second == 0 &&
+      utc.millisecond == 0;
+  final day = isUtcMidnight ? utc : parsed.toLocal();
+  return DateTime(day.year, day.month, day.day);
+}
+
+DateTime calendarDateFromJson(Object? value) {
+  final parsed = nullableCalendarDateFromJson(value);
   if (parsed == null) {
-    throw FormatException(
-      'Expected non-null ISO-8601 datetime string, got: $value',
-    );
+    throw FormatException('Expected an RFC3339 date, got: $value');
   }
   return parsed;
 }
+
+/// Writes a calendar day as UTC midnight of its own Y/M/D (no timezone
+/// shift), so `DateTime(2026, 8, 1)` and `DateTime.utc(2026, 8, 1)` both
+/// become `2026-08-01T00:00:00Z`.
+String calendarDateToJson(DateTime value) => apiDateWithMidnightUTC(value);
+
+String? nullableCalendarDateToJson(DateTime? value) =>
+    value == null ? null : calendarDateToJson(value);
 
 double _doubleFromJson(Object? value) {
   if (value == null) return 0;

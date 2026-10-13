@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/section_header.dart';
@@ -23,7 +22,6 @@ class FoodRecentItemsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,13 +41,13 @@ class FoodRecentItemsSection extends StatelessWidget {
           )
         else
           Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (var i = 0; i < items.take(5).length; i++) ...[
-                if (i > 0) Divider(height: 1, color: colors.hairlineSoft),
-                FoodItemCard(
-                  item: items[i],
-                  onTap: () => onOpenItem(items[i].id),
-                ),
+              for (final (index, item) in items.take(5).indexed) ...[
+                // Cards are already outlined; spacing reads cleaner than
+                // a divider between two borders.
+                if (index > 0) const SizedBox(height: HoomiSpacing.sm),
+                FoodItemCard(item: item, onTap: () => onOpenItem(item.id)),
               ],
             ],
           ),

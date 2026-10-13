@@ -1735,6 +1735,12 @@ mixin _$ShoppingListCreate {
   String? get sourceTemplateId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
   int get budget => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get storeId => throw _privateConstructorUsedError;
+
+  /// `#rrggbb`, or null for no color.
+  @JsonKey(includeIfNull: false)
+  String? get color => throw _privateConstructorUsedError;
 
   /// Serializes this ShoppingListCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1760,6 +1766,8 @@ abstract class $ShoppingListCreateCopyWith<$Res> {
     bool isTemplate,
     String? sourceTemplateId,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int budget,
+    @JsonKey(includeIfNull: false) String? storeId,
+    @JsonKey(includeIfNull: false) String? color,
   });
 }
 
@@ -1784,6 +1792,8 @@ class _$ShoppingListCreateCopyWithImpl<$Res, $Val extends ShoppingListCreate>
     Object? isTemplate = null,
     Object? sourceTemplateId = freezed,
     Object? budget = null,
+    Object? storeId = freezed,
+    Object? color = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -1811,6 +1821,14 @@ class _$ShoppingListCreateCopyWithImpl<$Res, $Val extends ShoppingListCreate>
                 ? _value.budget
                 : budget // ignore: cast_nullable_to_non_nullable
                       as int,
+            storeId: freezed == storeId
+                ? _value.storeId
+                : storeId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            color: freezed == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -1833,6 +1851,8 @@ abstract class _$$ShoppingListCreateImplCopyWith<$Res>
     bool isTemplate,
     String? sourceTemplateId,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int budget,
+    @JsonKey(includeIfNull: false) String? storeId,
+    @JsonKey(includeIfNull: false) String? color,
   });
 }
 
@@ -1856,6 +1876,8 @@ class __$$ShoppingListCreateImplCopyWithImpl<$Res>
     Object? isTemplate = null,
     Object? sourceTemplateId = freezed,
     Object? budget = null,
+    Object? storeId = freezed,
+    Object? color = freezed,
   }) {
     return _then(
       _$ShoppingListCreateImpl(
@@ -1883,6 +1905,14 @@ class __$$ShoppingListCreateImplCopyWithImpl<$Res>
             ? _value.budget
             : budget // ignore: cast_nullable_to_non_nullable
                   as int,
+        storeId: freezed == storeId
+            ? _value.storeId
+            : storeId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        color: freezed == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -1898,6 +1928,8 @@ class _$ShoppingListCreateImpl implements _ShoppingListCreate {
     this.isTemplate = false,
     this.sourceTemplateId,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) this.budget = 0,
+    @JsonKey(includeIfNull: false) this.storeId,
+    @JsonKey(includeIfNull: false) this.color,
   });
 
   factory _$ShoppingListCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -1919,10 +1951,18 @@ class _$ShoppingListCreateImpl implements _ShoppingListCreate {
   @override
   @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
   final int budget;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? storeId;
+
+  /// `#rrggbb`, or null for no color.
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? color;
 
   @override
   String toString() {
-    return 'ShoppingListCreate(name: $name, description: $description, defaultCategory: $defaultCategory, isTemplate: $isTemplate, sourceTemplateId: $sourceTemplateId, budget: $budget)';
+    return 'ShoppingListCreate(name: $name, description: $description, defaultCategory: $defaultCategory, isTemplate: $isTemplate, sourceTemplateId: $sourceTemplateId, budget: $budget, storeId: $storeId, color: $color)';
   }
 
   @override
@@ -1939,7 +1979,9 @@ class _$ShoppingListCreateImpl implements _ShoppingListCreate {
                 other.isTemplate == isTemplate) &&
             (identical(other.sourceTemplateId, sourceTemplateId) ||
                 other.sourceTemplateId == sourceTemplateId) &&
-            (identical(other.budget, budget) || other.budget == budget));
+            (identical(other.budget, budget) || other.budget == budget) &&
+            (identical(other.storeId, storeId) || other.storeId == storeId) &&
+            (identical(other.color, color) || other.color == color));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1952,6 +1994,8 @@ class _$ShoppingListCreateImpl implements _ShoppingListCreate {
     isTemplate,
     sourceTemplateId,
     budget,
+    storeId,
+    color,
   );
 
   /// Create a copy of ShoppingListCreate
@@ -1979,6 +2023,8 @@ abstract class _ShoppingListCreate implements ShoppingListCreate {
     final bool isTemplate,
     final String? sourceTemplateId,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) final int budget,
+    @JsonKey(includeIfNull: false) final String? storeId,
+    @JsonKey(includeIfNull: false) final String? color,
   }) = _$ShoppingListCreateImpl;
 
   factory _ShoppingListCreate.fromJson(Map<String, dynamic> json) =
@@ -1997,6 +2043,14 @@ abstract class _ShoppingListCreate implements ShoppingListCreate {
   @override
   @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
   int get budget;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get storeId;
+
+  /// `#rrggbb`, or null for no color.
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get color;
 
   /// Create a copy of ShoppingListCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -2017,6 +2071,14 @@ mixin _$ShoppingListUpdate {
   String? get defaultCategory => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
   int? get budget => throw _privateConstructorUsedError;
+
+  /// Null keeps the current store, `''` clears it, an id sets it.
+  @JsonKey(includeIfNull: false)
+  String? get storeId => throw _privateConstructorUsedError;
+
+  /// Null keeps the current color, `''` clears it, `#rrggbb` sets it.
+  @JsonKey(includeIfNull: false)
+  String? get color => throw _privateConstructorUsedError;
 
   /// Serializes this ShoppingListUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2041,6 +2103,8 @@ abstract class $ShoppingListUpdateCopyWith<$Res> {
     String? defaultCategory,
     @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
     int? budget,
+    @JsonKey(includeIfNull: false) String? storeId,
+    @JsonKey(includeIfNull: false) String? color,
   });
 }
 
@@ -2063,6 +2127,8 @@ class _$ShoppingListUpdateCopyWithImpl<$Res, $Val extends ShoppingListUpdate>
     Object? description = freezed,
     Object? defaultCategory = freezed,
     Object? budget = freezed,
+    Object? storeId = freezed,
+    Object? color = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2082,6 +2148,14 @@ class _$ShoppingListUpdateCopyWithImpl<$Res, $Val extends ShoppingListUpdate>
                 ? _value.budget
                 : budget // ignore: cast_nullable_to_non_nullable
                       as int?,
+            storeId: freezed == storeId
+                ? _value.storeId
+                : storeId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            color: freezed == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2103,6 +2177,8 @@ abstract class _$$ShoppingListUpdateImplCopyWith<$Res>
     String? defaultCategory,
     @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
     int? budget,
+    @JsonKey(includeIfNull: false) String? storeId,
+    @JsonKey(includeIfNull: false) String? color,
   });
 }
 
@@ -2124,6 +2200,8 @@ class __$$ShoppingListUpdateImplCopyWithImpl<$Res>
     Object? description = freezed,
     Object? defaultCategory = freezed,
     Object? budget = freezed,
+    Object? storeId = freezed,
+    Object? color = freezed,
   }) {
     return _then(
       _$ShoppingListUpdateImpl(
@@ -2143,6 +2221,14 @@ class __$$ShoppingListUpdateImplCopyWithImpl<$Res>
             ? _value.budget
             : budget // ignore: cast_nullable_to_non_nullable
                   as int?,
+        storeId: freezed == storeId
+            ? _value.storeId
+            : storeId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        color: freezed == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2157,6 +2243,8 @@ class _$ShoppingListUpdateImpl implements _ShoppingListUpdate {
     this.defaultCategory,
     @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
     this.budget,
+    @JsonKey(includeIfNull: false) this.storeId,
+    @JsonKey(includeIfNull: false) this.color,
   });
 
   factory _$ShoppingListUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -2172,9 +2260,19 @@ class _$ShoppingListUpdateImpl implements _ShoppingListUpdate {
   @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
   final int? budget;
 
+  /// Null keeps the current store, `''` clears it, an id sets it.
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? storeId;
+
+  /// Null keeps the current color, `''` clears it, `#rrggbb` sets it.
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? color;
+
   @override
   String toString() {
-    return 'ShoppingListUpdate(name: $name, description: $description, defaultCategory: $defaultCategory, budget: $budget)';
+    return 'ShoppingListUpdate(name: $name, description: $description, defaultCategory: $defaultCategory, budget: $budget, storeId: $storeId, color: $color)';
   }
 
   @override
@@ -2187,13 +2285,22 @@ class _$ShoppingListUpdateImpl implements _ShoppingListUpdate {
                 other.description == description) &&
             (identical(other.defaultCategory, defaultCategory) ||
                 other.defaultCategory == defaultCategory) &&
-            (identical(other.budget, budget) || other.budget == budget));
+            (identical(other.budget, budget) || other.budget == budget) &&
+            (identical(other.storeId, storeId) || other.storeId == storeId) &&
+            (identical(other.color, color) || other.color == color));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, description, defaultCategory, budget);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    description,
+    defaultCategory,
+    budget,
+    storeId,
+    color,
+  );
 
   /// Create a copy of ShoppingListUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2219,6 +2326,8 @@ abstract class _ShoppingListUpdate implements ShoppingListUpdate {
     final String? defaultCategory,
     @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
     final int? budget,
+    @JsonKey(includeIfNull: false) final String? storeId,
+    @JsonKey(includeIfNull: false) final String? color,
   }) = _$ShoppingListUpdateImpl;
 
   factory _ShoppingListUpdate.fromJson(Map<String, dynamic> json) =
@@ -2233,6 +2342,16 @@ abstract class _ShoppingListUpdate implements ShoppingListUpdate {
   @override
   @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
   int? get budget;
+
+  /// Null keeps the current store, `''` clears it, an id sets it.
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get storeId;
+
+  /// Null keeps the current color, `''` clears it, `#rrggbb` sets it.
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get color;
 
   /// Create a copy of ShoppingListUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2273,6 +2392,10 @@ mixin _$ShoppingListOut {
   int get estimatedTotal => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
   int get actualTotal => throw _privateConstructorUsedError;
+  String? get storeId => throw _privateConstructorUsedError;
+
+  /// `#rrggbb`; empty when the list has no color.
+  String get color => throw _privateConstructorUsedError;
 
   /// Serializes this ShoppingListOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2314,6 +2437,8 @@ abstract class $ShoppingListOutCopyWith<$Res> {
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int budget,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int estimatedTotal,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int actualTotal,
+    String? storeId,
+    String color,
   });
 }
 
@@ -2347,6 +2472,8 @@ class _$ShoppingListOutCopyWithImpl<$Res, $Val extends ShoppingListOut>
     Object? budget = null,
     Object? estimatedTotal = null,
     Object? actualTotal = null,
+    Object? storeId = freezed,
+    Object? color = null,
   }) {
     return _then(
       _value.copyWith(
@@ -2410,6 +2537,14 @@ class _$ShoppingListOutCopyWithImpl<$Res, $Val extends ShoppingListOut>
                 ? _value.actualTotal
                 : actualTotal // ignore: cast_nullable_to_non_nullable
                       as int,
+            storeId: freezed == storeId
+                ? _value.storeId
+                : storeId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            color: null == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -2448,6 +2583,8 @@ abstract class _$$ShoppingListOutImplCopyWith<$Res>
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int budget,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int estimatedTotal,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int actualTotal,
+    String? storeId,
+    String color,
   });
 }
 
@@ -2480,6 +2617,8 @@ class __$$ShoppingListOutImplCopyWithImpl<$Res>
     Object? budget = null,
     Object? estimatedTotal = null,
     Object? actualTotal = null,
+    Object? storeId = freezed,
+    Object? color = null,
   }) {
     return _then(
       _$ShoppingListOutImpl(
@@ -2543,6 +2682,14 @@ class __$$ShoppingListOutImplCopyWithImpl<$Res>
             ? _value.actualTotal
             : actualTotal // ignore: cast_nullable_to_non_nullable
                   as int,
+        storeId: freezed == storeId
+            ? _value.storeId
+            : storeId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        color: null == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -2576,6 +2723,8 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
     this.estimatedTotal = 0,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) this.actualTotal = 0,
+    this.storeId,
+    this.color = '',
   });
 
   factory _$ShoppingListOutImpl.fromJson(Map<String, dynamic> json) =>
@@ -2626,10 +2775,17 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
   @override
   @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
   final int actualTotal;
+  @override
+  final String? storeId;
+
+  /// `#rrggbb`; empty when the list has no color.
+  @override
+  @JsonKey()
+  final String color;
 
   @override
   String toString() {
-    return 'ShoppingListOut(id: $id, name: $name, description: $description, status: $status, completedAt: $completedAt, createdAt: $createdAt, updatedAt: $updatedAt, itemCount: $itemCount, checkedCount: $checkedCount, defaultCategory: $defaultCategory, isTemplate: $isTemplate, sourceTemplateId: $sourceTemplateId, budget: $budget, estimatedTotal: $estimatedTotal, actualTotal: $actualTotal)';
+    return 'ShoppingListOut(id: $id, name: $name, description: $description, status: $status, completedAt: $completedAt, createdAt: $createdAt, updatedAt: $updatedAt, itemCount: $itemCount, checkedCount: $checkedCount, defaultCategory: $defaultCategory, isTemplate: $isTemplate, sourceTemplateId: $sourceTemplateId, budget: $budget, estimatedTotal: $estimatedTotal, actualTotal: $actualTotal, storeId: $storeId, color: $color)';
   }
 
   @override
@@ -2662,7 +2818,9 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
             (identical(other.estimatedTotal, estimatedTotal) ||
                 other.estimatedTotal == estimatedTotal) &&
             (identical(other.actualTotal, actualTotal) ||
-                other.actualTotal == actualTotal));
+                other.actualTotal == actualTotal) &&
+            (identical(other.storeId, storeId) || other.storeId == storeId) &&
+            (identical(other.color, color) || other.color == color));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2684,6 +2842,8 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
     budget,
     estimatedTotal,
     actualTotal,
+    storeId,
+    color,
   );
 
   /// Create a copy of ShoppingListOut
@@ -2728,6 +2888,8 @@ abstract class _ShoppingListOut implements ShoppingListOut {
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
     final int estimatedTotal,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) final int actualTotal,
+    final String? storeId,
+    final String color,
   }) = _$ShoppingListOutImpl;
 
   factory _ShoppingListOut.fromJson(Map<String, dynamic> json) =
@@ -2773,6 +2935,12 @@ abstract class _ShoppingListOut implements ShoppingListOut {
   @override
   @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
   int get actualTotal;
+  @override
+  String? get storeId;
+
+  /// `#rrggbb`; empty when the list has no color.
+  @override
+  String get color;
 
   /// Create a copy of ShoppingListOut
   /// with the given fields replaced by the non-null parameter values.
@@ -2795,6 +2963,7 @@ mixin _$ShoppingListQuery {
   ShoppingListStatus? get status => throw _privateConstructorUsedError;
   @JsonKey(name: 'isTemplate')
   bool? get isTemplate => throw _privateConstructorUsedError;
+  String? get storeId => throw _privateConstructorUsedError;
 
   /// Serializes this ShoppingListQuery to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2820,6 +2989,7 @@ abstract class $ShoppingListQueryCopyWith<$Res> {
     )
     ShoppingListStatus? status,
     @JsonKey(name: 'isTemplate') bool? isTemplate,
+    String? storeId,
   });
 }
 
@@ -2837,7 +3007,11 @@ class _$ShoppingListQueryCopyWithImpl<$Res, $Val extends ShoppingListQuery>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? status = freezed, Object? isTemplate = freezed}) {
+  $Res call({
+    Object? status = freezed,
+    Object? isTemplate = freezed,
+    Object? storeId = freezed,
+  }) {
     return _then(
       _value.copyWith(
             status: freezed == status
@@ -2848,6 +3022,10 @@ class _$ShoppingListQueryCopyWithImpl<$Res, $Val extends ShoppingListQuery>
                 ? _value.isTemplate
                 : isTemplate // ignore: cast_nullable_to_non_nullable
                       as bool?,
+            storeId: freezed == storeId
+                ? _value.storeId
+                : storeId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2870,6 +3048,7 @@ abstract class _$$ShoppingListQueryImplCopyWith<$Res>
     )
     ShoppingListStatus? status,
     @JsonKey(name: 'isTemplate') bool? isTemplate,
+    String? storeId,
   });
 }
 
@@ -2886,7 +3065,11 @@ class __$$ShoppingListQueryImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? status = freezed, Object? isTemplate = freezed}) {
+  $Res call({
+    Object? status = freezed,
+    Object? isTemplate = freezed,
+    Object? storeId = freezed,
+  }) {
     return _then(
       _$ShoppingListQueryImpl(
         status: freezed == status
@@ -2897,6 +3080,10 @@ class __$$ShoppingListQueryImplCopyWithImpl<$Res>
             ? _value.isTemplate
             : isTemplate // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        storeId: freezed == storeId
+            ? _value.storeId
+            : storeId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2912,6 +3099,7 @@ class _$ShoppingListQueryImpl extends _ShoppingListQuery {
     )
     this.status,
     @JsonKey(name: 'isTemplate') this.isTemplate,
+    this.storeId,
   }) : super._();
 
   factory _$ShoppingListQueryImpl.fromJson(Map<String, dynamic> json) =>
@@ -2926,10 +3114,12 @@ class _$ShoppingListQueryImpl extends _ShoppingListQuery {
   @override
   @JsonKey(name: 'isTemplate')
   final bool? isTemplate;
+  @override
+  final String? storeId;
 
   @override
   String toString() {
-    return 'ShoppingListQuery(status: $status, isTemplate: $isTemplate)';
+    return 'ShoppingListQuery(status: $status, isTemplate: $isTemplate, storeId: $storeId)';
   }
 
   @override
@@ -2939,12 +3129,13 @@ class _$ShoppingListQueryImpl extends _ShoppingListQuery {
             other is _$ShoppingListQueryImpl &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.isTemplate, isTemplate) ||
-                other.isTemplate == isTemplate));
+                other.isTemplate == isTemplate) &&
+            (identical(other.storeId, storeId) || other.storeId == storeId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, status, isTemplate);
+  int get hashCode => Object.hash(runtimeType, status, isTemplate, storeId);
 
   /// Create a copy of ShoppingListQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -2971,6 +3162,7 @@ abstract class _ShoppingListQuery extends ShoppingListQuery {
     )
     final ShoppingListStatus? status,
     @JsonKey(name: 'isTemplate') final bool? isTemplate,
+    final String? storeId,
   }) = _$ShoppingListQueryImpl;
   const _ShoppingListQuery._() : super._();
 
@@ -2986,6 +3178,8 @@ abstract class _ShoppingListQuery extends ShoppingListQuery {
   @override
   @JsonKey(name: 'isTemplate')
   bool? get isTemplate;
+  @override
+  String? get storeId;
 
   /// Create a copy of ShoppingListQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -5127,6 +5321,177 @@ abstract class _SyncItemsRequest implements SyncItemsRequest {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$SyncItemsRequestImplCopyWith<_$SyncItemsRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SyncItemsResult _$SyncItemsResultFromJson(Map<String, dynamic> json) {
+  return _SyncItemsResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SyncItemsResult {
+  int get created => throw _privateConstructorUsedError;
+  int get failed => throw _privateConstructorUsedError;
+
+  /// Serializes this SyncItemsResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SyncItemsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SyncItemsResultCopyWith<SyncItemsResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SyncItemsResultCopyWith<$Res> {
+  factory $SyncItemsResultCopyWith(
+    SyncItemsResult value,
+    $Res Function(SyncItemsResult) then,
+  ) = _$SyncItemsResultCopyWithImpl<$Res, SyncItemsResult>;
+  @useResult
+  $Res call({int created, int failed});
+}
+
+/// @nodoc
+class _$SyncItemsResultCopyWithImpl<$Res, $Val extends SyncItemsResult>
+    implements $SyncItemsResultCopyWith<$Res> {
+  _$SyncItemsResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SyncItemsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? created = null, Object? failed = null}) {
+    return _then(
+      _value.copyWith(
+            created: null == created
+                ? _value.created
+                : created // ignore: cast_nullable_to_non_nullable
+                      as int,
+            failed: null == failed
+                ? _value.failed
+                : failed // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SyncItemsResultImplCopyWith<$Res>
+    implements $SyncItemsResultCopyWith<$Res> {
+  factory _$$SyncItemsResultImplCopyWith(
+    _$SyncItemsResultImpl value,
+    $Res Function(_$SyncItemsResultImpl) then,
+  ) = __$$SyncItemsResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int created, int failed});
+}
+
+/// @nodoc
+class __$$SyncItemsResultImplCopyWithImpl<$Res>
+    extends _$SyncItemsResultCopyWithImpl<$Res, _$SyncItemsResultImpl>
+    implements _$$SyncItemsResultImplCopyWith<$Res> {
+  __$$SyncItemsResultImplCopyWithImpl(
+    _$SyncItemsResultImpl _value,
+    $Res Function(_$SyncItemsResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SyncItemsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? created = null, Object? failed = null}) {
+    return _then(
+      _$SyncItemsResultImpl(
+        created: null == created
+            ? _value.created
+            : created // ignore: cast_nullable_to_non_nullable
+                  as int,
+        failed: null == failed
+            ? _value.failed
+            : failed // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SyncItemsResultImpl implements _SyncItemsResult {
+  const _$SyncItemsResultImpl({this.created = 0, this.failed = 0});
+
+  factory _$SyncItemsResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SyncItemsResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int created;
+  @override
+  @JsonKey()
+  final int failed;
+
+  @override
+  String toString() {
+    return 'SyncItemsResult(created: $created, failed: $failed)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SyncItemsResultImpl &&
+            (identical(other.created, created) || other.created == created) &&
+            (identical(other.failed, failed) || other.failed == failed));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, created, failed);
+
+  /// Create a copy of SyncItemsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SyncItemsResultImplCopyWith<_$SyncItemsResultImpl> get copyWith =>
+      __$$SyncItemsResultImplCopyWithImpl<_$SyncItemsResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SyncItemsResultImplToJson(this);
+  }
+}
+
+abstract class _SyncItemsResult implements SyncItemsResult {
+  const factory _SyncItemsResult({final int created, final int failed}) =
+      _$SyncItemsResultImpl;
+
+  factory _SyncItemsResult.fromJson(Map<String, dynamic> json) =
+      _$SyncItemsResultImpl.fromJson;
+
+  @override
+  int get created;
+  @override
+  int get failed;
+
+  /// Create a copy of SyncItemsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SyncItemsResultImplCopyWith<_$SyncItemsResultImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

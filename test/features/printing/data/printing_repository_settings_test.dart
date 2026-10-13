@@ -48,21 +48,23 @@ void main() {
       expect(s.externalCatalogEnabled, isTrue);
     });
 
-    test('fetchSettings returns externalCatalogEnabled=false by default',
-        () async {
-      when(
-        () => dio.get<Map<String, dynamic>>(
-          any(),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (_) async => _resp<Map<String, dynamic>>(<String, dynamic>{}),
-      );
+    test(
+      'fetchSettings returns externalCatalogEnabled=false by default',
+      () async {
+        when(
+          () => dio.get<Map<String, dynamic>>(
+            any(),
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => _resp<Map<String, dynamic>>(<String, dynamic>{}),
+        );
 
-      final out = await repo.fetchSettings();
-      expect(out.externalCatalogEnabled, isFalse);
-    });
+        final out = await repo.fetchSettings();
+        expect(out.externalCatalogEnabled, isFalse);
+      },
+    );
   });
 
   group('SettingsUpdate.externalCatalogEnabled — serialization', () {
@@ -71,11 +73,13 @@ void main() {
       expect(json['externalCatalogEnabled'], isTrue);
     });
 
-    test('null omits externalCatalogEnabled from wire (includeIfNull=false)',
-        () {
-      final json = const SettingsUpdate().toJson();
-      expect(json.containsKey('externalCatalogEnabled'), isFalse);
-    });
+    test(
+      'null omits externalCatalogEnabled from wire (includeIfNull=false)',
+      () {
+        final json = const SettingsUpdate().toJson();
+        expect(json.containsKey('externalCatalogEnabled'), isFalse);
+      },
+    );
 
     test('updateSettings sends externalCatalogEnabled=true', () async {
       Map<String, dynamic>? captured;

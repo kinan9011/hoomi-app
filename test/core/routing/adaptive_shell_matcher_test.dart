@@ -35,7 +35,15 @@ void main() {
         chromeVariantFor('/expenses/wallets/abc-123'),
         ChromeVariant.backButton,
       );
-      expect(chromeVariantFor('/recipes/new'), ChromeVariant.backButton);
+      expect(
+        chromeVariantFor('/shopping/stores/new'),
+        ChromeVariant.backButton,
+      );
+    });
+
+    test('recipe create/edit draw their own AppBar (no shell bar)', () {
+      expect(chromeVariantFor('/recipes/new'), ChromeVariant.none);
+      expect(chromeVariantFor('/recipes/abc-123/edit'), ChromeVariant.none);
     });
 
     test('barcode-scan resolves its own spec, not pantry food :id', () {

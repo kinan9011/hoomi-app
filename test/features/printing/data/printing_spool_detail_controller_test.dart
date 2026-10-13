@@ -16,6 +16,8 @@ class _FakeDetailRepo implements PrintingRepository {
   SpoolOut? updateResult;
   PrintJobOut? addJobResult;
   PrintJobOut? updateJobResult;
+  SpoolUpdate? lastUpdate;
+  Object? updateError;
 
   int fetchSpoolCalls = 0;
   int fetchSpoolJobsCalls = 0;
@@ -91,6 +93,8 @@ class _FakeDetailRepo implements PrintingRepository {
     CancelToken? cancelToken,
   }) async {
     updateSpoolCalls += 1;
+    lastUpdate = request;
+    if (updateError != null) throw updateError!;
     return updateResult ?? spoolResult;
   }
 
@@ -136,11 +140,15 @@ class _FakeDetailRepo implements PrintingRepository {
   noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-PrintingSpoolDetailController _controller(_FakeDetailRepo repo) {
+PrintingSpoolDetailController _controller(
+  _FakeDetailRepo repo, {
+  void Function()? onSpoolChanged,
+}) {
   return PrintingSpoolDetailController(
     spoolId: 'spool-1',
     repository: repo,
     cancelToken: CancelToken(),
+    onSpoolChanged: onSpoolChanged,
   );
 }
 
@@ -237,22 +245,87 @@ void main() {
     expect(repo.adjustCalls, 0);
   });
 
-  test('adjustWeight rejects negative delta (restoration)', () async {
-    final repo = _FakeDetailRepo()
-      ..spoolResult = SpoolOut(
-        id: 'spool-1',
-        weightTotal: 1000,
-        weightUsed: 500,
-        weightRemaining: 500,
-        percentRemaining: 50,
-      );
+  test(
+    'adjustWeight restores (negative delta) via PATCH adjust-weight',
+    () async {
+      final repo = _FakeDetailRepo()
+        ..spoolResult = SpoolOut(
+          id: 'spool-1',
+          weightTotal: 1000,
+          weightUsed: 500,
+          weightRemaining: 500,
+          percentRemaining: 50,
+        );
+      final controller = _controller(repo);
+      await controller.load();
+      // Restore from 500 to 400: /use rejects negatives, the absolute PATCH
+      // (server ApplyDelta) accepts it.
+      await controller.adjustWeight(const WeightAdjustment(weightUsed: 400));
+
+      expect(repo.useCalls, 0);
+      expect(repo.adjustCalls, 1);
+      expect(controller.state.mutationStatus, PrintingMutationStatus.success);
+    },
+  );
+
+  test('updateSpool leaves locationId out when omitted (PRT3)', () async {
+    // Backend PUT now leaves an omitted locationId untouched.
+    final repo = _FakeDetailRepo(
+      spool: const SpoolOut(id: 'spool-1', locationId: 'loc-1'),
+    );
     final controller = _controller(repo);
     await controller.load();
-    // Try to restore from 500 to 400 → delta=-100. Rejected.
-    await controller.adjustWeight(const WeightAdjustment(weightUsed: 400));
 
-    expect(repo.useCalls, 0);
+    await controller.updateSpool(const SpoolUpdate(archived: true));
+
+    expect(
+      spoolUpdateToJson(repo.lastUpdate!).containsKey('locationId'),
+      isFalse,
+    );
+  });
+
+  test('updateSpool keeps an explicit location clear', () async {
+    final repo = _FakeDetailRepo(
+      spool: const SpoolOut(id: 'spool-1', locationId: 'loc-1'),
+    );
+    final controller = _controller(repo);
+    await controller.load();
+
+    await controller.updateSpool(const SpoolUpdate(clearLocationId: true));
+
+    final json = spoolUpdateToJson(repo.lastUpdate!);
+    expect(json.containsKey('locationId'), isTrue);
+    expect(json['locationId'], isNull);
+  });
+
+  test('updateSpool rethrows so the form does not report success', () async {
+    final repo = _FakeDetailRepo()
+      ..updateError = const ValidationException(message: 'bad');
+    final controller = _controller(repo);
+    await controller.load();
+
+    await expectLater(
+      controller.updateSpool(const SpoolUpdate(notes: 'x')),
+      throwsA(isA<ValidationException>()),
+    );
     expect(controller.state.mutationStatus, PrintingMutationStatus.failure);
+  });
+
+  test('addJob re-reads the spool and notifies the list', () async {
+    // A completed job deducts weight server-side.
+    final repo = _FakeDetailRepo();
+    var notified = 0;
+    final controller = _controller(repo, onSpoolChanged: () => notified++);
+    await controller.load();
+    repo.spoolResult = const SpoolOut(id: 'spool-1', weightUsed: 42);
+
+    await controller.addJob(
+      PrintJobCreate(name: 'Benchy', weightUsed: 42, printedAt: DateTime.now()),
+    );
+
+    expect(repo.fetchSpoolCalls, 2);
+    expect(controller.state.spool?.weightUsed, 42);
+    expect(notified, 1);
   });
 
   test('addJob prepends new job and sets mutationStatus success', () async {

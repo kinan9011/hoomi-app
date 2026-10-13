@@ -95,6 +95,25 @@ Widget _wrap(Widget child, List<Override> overrides) {
   );
 }
 
+Future<void> _fillValidForm(WidgetTester tester) async {
+  await tester.enterText(find.byKey(const Key('register.name')), 'Test User');
+  await tester.enterText(
+    find.byKey(const Key('register.email')),
+    'user@example.com',
+  );
+  await tester.enterText(
+    find.byKey(const Key('register.password')),
+    'secret-pass',
+  );
+  await tester.enterText(
+    find.byKey(const Key('register.confirmPassword')),
+    'secret-pass',
+  );
+  await tester.ensureVisible(find.byKey(const Key('register.terms')));
+  await tester.tap(find.byKey(const Key('register.terms')));
+  await tester.pump();
+}
+
 void _setLargeSurface(WidgetTester tester) {
   tester.view.physicalSize = const Size(1200, 2400);
   tester.view.devicePixelRatio = 1;
@@ -140,12 +159,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Create Account').first);
+    await tester.tap(find.byKey(const Key('register.submit')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Name'), findsAtLeastNWidgets(1));
-    expect(find.text('Email'), findsAtLeastNWidgets(1));
-    expect(find.text('Password'), findsAtLeastNWidgets(1));
+    expect(find.text('Name is required'), findsOneWidget);
+    expect(find.text('Email is required'), findsOneWidget);
+    expect(find.text('Password is required'), findsOneWidget);
+    expect(controller.submittedRequest, isNull);
   });
 
   testWidgets('group token can be empty and request keeps token nullable', (
@@ -168,16 +188,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextFormField).at(0), 'Test User');
-    await tester.enterText(
-      find.byType(TextFormField).at(1),
-      'user@example.com',
-    );
-    await tester.enterText(find.byType(TextFormField).at(2), 'secret');
-    await tester.tap(find.text('Create Account').first);
+    await _fillValidForm(tester);
+    await tester.tap(find.byKey(const Key('register.submit')));
     await tester.pumpAndSettle();
 
-    expect(controller.submittedRequest?.token, isNull);
+    expect(controller.submittedRequest, isNotNull);
+    expect(controller.submittedRequest!.token, isNull);
+    expect(controller.submittedRequest!.email, 'user@example.com');
   });
 
   testWidgets('backend failure shows registerBackendError', (tester) async {
@@ -198,13 +215,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextFormField).at(0), 'Test User');
-    await tester.enterText(
-      find.byType(TextFormField).at(1),
-      'user@example.com',
-    );
-    await tester.enterText(find.byType(TextFormField).at(2), 'secret');
-    await tester.tap(find.text('Create Account').first);
+    await _fillValidForm(tester);
+    await tester.tap(find.byKey(const Key('register.submit')));
     await tester.pumpAndSettle();
 
     expect(
@@ -213,6 +225,40 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('password shorter than 8 runes is rejected locally', (
+    tester,
+  ) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _RegisterTestController(
+      read: container.read,
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      _wrap(const RegisterScreen(onSignIn: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+      ]),
+    );
+    await tester.pumpAndSettle();
+    await _fillValidForm(tester);
+    // Four emoji: 8 UTF-16 units but only 4 characters for the backend.
+    const emoji = '\u{1F600}\u{1F600}\u{1F600}\u{1F600}';
+    await tester.enterText(find.byKey(const Key('register.password')), emoji);
+    await tester.enterText(
+      find.byKey(const Key('register.confirmPassword')),
+      emoji,
+    );
+    await tester.tap(find.byKey(const Key('register.submit')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Password must be at least 8 characters'), findsOneWidget);
+    expect(controller.submittedRequest, isNull);
   });
 }
 

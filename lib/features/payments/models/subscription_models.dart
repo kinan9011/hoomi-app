@@ -24,9 +24,11 @@ extension SubscriptionTierAccess on SubscriptionTier {
   }
 }
 
+/// GET /api/v1/subscription/status → `{tier, isActive, expiresAt}`.
 @freezed
 class SubscriptionStatus with _$SubscriptionStatus {
   const factory SubscriptionStatus({
+    @JsonKey(unknownEnumValue: SubscriptionTier.free)
     required SubscriptionTier tier,
     required bool isActive,
     String? expiresAt,

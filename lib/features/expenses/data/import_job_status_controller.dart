@@ -95,11 +95,13 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
     Duration? backoffMin,
     Duration? backoffMax,
     int stallThreshold = 30,
+    int maxConsecutiveErrors = 8,
     Random? random,
   }) : _repository = repository,
        _backoffMin = backoffMin ?? const Duration(seconds: 1),
        _backoffMax = backoffMax ?? const Duration(seconds: 10),
        _stallThreshold = stallThreshold,
+       _maxConsecutiveErrors = maxConsecutiveErrors,
        _rng = random ?? Random(),
        super(const ImportJobPollState.initial());
 
@@ -107,11 +109,13 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
   final Duration _backoffMin;
   final Duration _backoffMax;
   final int _stallThreshold;
+  final int _maxConsecutiveErrors;
   final Random _rng;
 
   CancelToken? _cancelToken;
   Timer? _timer;
   int _consecutiveNoProgress = 0;
+  int _consecutiveErrors = 0;
   int _lastUpdatedAtMs = 0;
 
   /// Bounded exponential backoff with jitter: `min(maxDelay, base * 2^n)`
@@ -136,14 +140,17 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
     cancel(reason: null);
     _cancelToken = CancelToken();
     _consecutiveNoProgress = 0;
+    _consecutiveErrors = 0;
     _lastUpdatedAtMs = 0;
-    state = state.copyWith(
+    // Build a fresh state (copyWith cannot null out `job`) so a restart for
+    // a different job never shows the previous job's counters.
+    state = ImportJobPollState(
       status: ImportJobPollStatus.polling,
       jobId: jobId,
       iterations: 0,
       noProgressCount: 0,
-      clearError: true,
-      job: null,
+      lastError: null,
+      job: state.jobId == jobId ? state.job : null,
     );
     _schedulePoll(iteration: 0);
   }
@@ -172,6 +179,15 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
       printError(e, st, '[ImportJobStatusController] retry failed');
       state = state.copyWith(lastError: e);
     }
+  }
+
+  /// Resume polling the current job after a stall or a manual stop. Unlike
+  /// [retry] this does not ask the server to re-run anything — the backend
+  /// rejects retry (409) for jobs that are still pending/processing.
+  void resume() {
+    final jobId = state.jobId;
+    if (jobId == null || jobId.isEmpty) return;
+    start(jobId);
   }
 
   /// Stop polling and mark the state as cancelled. Safe to call from any
@@ -206,6 +222,7 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
         cancelToken: _cancelToken,
       );
       if (!mounted) return;
+      _consecutiveErrors = 0;
       // Detect "no progress" by comparing updatedAtMs.
       final updatedAt = job.updatedAtMs;
       if (updatedAt == _lastUpdatedAtMs && _lastUpdatedAtMs != 0) {
@@ -218,11 +235,13 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
         job: job,
         iterations: iteration + 1,
         noProgressCount: _consecutiveNoProgress,
+        clearError: true,
       );
       // Terminal?
       final terminal = switch (job.status) {
         'completed' => ImportJobPollStatus.completed,
         'failed' => ImportJobPollStatus.failed,
+        'cancelled' => ImportJobPollStatus.cancelled,
         _ => null,
       };
       if (terminal != null) {
@@ -241,16 +260,28 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[ImportJobStatusController] poll failed');
-      state = state.copyWith(lastError: e);
-      // Continue polling on transient failures; the stall guard will catch
-      // truly dead jobs.
-      _schedulePoll(iteration: iteration + 1);
+      _onPollError(e, iteration);
     } catch (e, st) {
       if (!mounted) return;
       printError(e, st, '[ImportJobStatusController] poll failed');
-      state = state.copyWith(lastError: e);
-      _schedulePoll(iteration: iteration + 1);
+      _onPollError(e, iteration);
     }
+  }
+
+  /// Transient failures keep polling (with backoff). A run of
+  /// [_maxConsecutiveErrors] failures (e.g. 404 job-not-found, auth loss, or
+  /// a long outage) stops the loop as `stalled` so the UI can offer a resume
+  /// instead of spinning forever — the success-path stall guard never fires
+  /// when every request fails.
+  void _onPollError(Object e, int iteration) {
+    _consecutiveErrors += 1;
+    if (_consecutiveErrors >= _maxConsecutiveErrors) {
+      _timer?.cancel();
+      state = state.copyWith(status: ImportJobPollStatus.stalled, lastError: e);
+      return;
+    }
+    state = state.copyWith(lastError: e);
+    _schedulePoll(iteration: iteration + 1);
   }
 
   @override
@@ -271,10 +302,11 @@ final importJobStatusControllerProvider = StateNotifierProvider.autoDispose
       ref,
       jobId,
     ) {
-      final controller = ImportJobStatusController(
+      // StateNotifierProvider disposes the notifier itself (which cancels
+      // the timer + in-flight request); registering `controller.dispose` in
+      // `ref.onDispose` as well double-disposes and trips StateNotifier's
+      // debug assertion.
+      return ImportJobStatusController(
         repository: ref.read(expensesRepositoryProvider),
-      );
-      controller.start(jobId);
-      ref.onDispose(controller.dispose);
-      return controller;
+      )..start(jobId);
     });

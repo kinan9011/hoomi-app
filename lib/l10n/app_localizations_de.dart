@@ -9,6 +9,62 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get expensesFormHideAmount => 'Betrag verbergen';
+
+  @override
+  String get expensesFormHideAmountHint =>
+      'Zeigt •••• in Listen, bis du darauf tippst';
+
+  @override
+  String get amountHiddenLabel => 'Betrag ausgeblendet';
+
+  @override
+  String get amountRevealHint => 'Betrag anzeigen';
+
+  @override
+  String get syncBannerOffline =>
+      'Offline – gespeicherte Daten werden angezeigt';
+
+  @override
+  String syncBannerOfflinePending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Offline – $count Änderungen warten',
+      one: 'Offline – 1 Änderung wartet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncBannerSyncing(int completed, int total) {
+    return 'Synchronisiere $completed von $total';
+  }
+
+  @override
+  String get syncBannerError => 'Synchronisierung pausiert – zum Prüfen tippen';
+
+  @override
+  String get syncBannerReview => 'Prüfen';
+
+  @override
+  String get syncBannerRetry => 'Synchronisierung wiederholen';
+
+  @override
+  String get forceUpdateTitle => 'Update erforderlich';
+
+  @override
+  String forceUpdateBody(String version) {
+    return 'Version $version oder neuer ist erforderlich. Bitte aktualisiere Hoomi, um fortzufahren.';
+  }
+
+  @override
+  String get forceUpdateAppStore => 'Im App Store aktualisieren';
+
+  @override
+  String get forceUpdatePlayStore => 'Bei Google Play aktualisieren';
+
+  @override
   String get aboutTitle => 'Über';
 
   @override
@@ -24,39 +80,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get activeShoppingListTitle => 'Shopping List';
 
   @override
-  String get activityAllLoaded => 'All activity loaded.';
+  String get activityAllLoaded => 'Alle Aktivitäten geladen.';
 
   @override
   String get activityEmptyBody =>
-      'Actions on this item will appear here over time.';
+      'Aktionen an diesem Gegenstand erscheinen hier mit der Zeit.';
 
   @override
-  String get activityEmptyTitle => 'No activity yet';
+  String get activityEmptyTitle => 'Noch keine Aktivität';
 
   @override
-  String get activityFilterAll => 'All';
+  String get activityFilterAll => 'Alle';
 
   @override
-  String get activityFilterConditionChanges => 'Condition Changes';
+  String get activityFilterConditionChanges => 'Zustandsänderungen';
 
   @override
-  String get activityFilterFieldChanges => 'Field Changes';
+  String get activityFilterFieldChanges => 'Feldänderungen';
 
   @override
-  String get activityFilterMoves => 'Moves';
+  String get activityFilterMoves => 'Umzüge';
 
   @override
   String get activityLoadError =>
-      'Hoomi could not load activity. Check the connection and try again.';
+      'Hoomi konnte die Aktivität nicht laden. Prüfe die Verbindung und versuch es erneut.';
 
   @override
   String get activityLoadingMore => 'Loading more activity...';
 
   @override
-  String get activityLoadMoreAction => 'Load More Activity';
+  String get activityLoadMoreAction => 'Mehr Aktivität laden';
 
   @override
-  String get activityReloadAction => 'Reload Activity';
+  String get activityReloadAction => 'Aktivität neu laden';
 
   @override
   String get addCategory => 'Kategorie hinzufügen';
@@ -65,10 +121,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get addFoodItemTooltip => 'Lebensmittel hinzufügen';
 
   @override
-  String get addItemAttachmentTooltip => 'Add attachment';
+  String get addItemAttachmentTooltip => 'Anhang hinzufügen';
 
   @override
-  String get addItemPhoto => 'Add Item Photo';
+  String get addItemPhoto => 'Foto hinzufügen';
 
   @override
   String get addItemPhotoTooltip => 'Add photo';
@@ -218,7 +274,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get adminBrandingTitle => 'Branding';
 
   @override
-  String get adminBulkAssign => 'Bulk assign';
+  String get adminBulkAssign => 'Sammelzuweisung';
 
   @override
   String get adminCollectionsEmptyBody =>
@@ -266,7 +322,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get adminDiscard => 'Verwerfen';
 
   @override
-  String get adminDrawerLabel => 'Admin';
+  String get adminDrawerLabel => 'Verwaltung';
 
   @override
   String get adminEditTier => 'Stufe bearbeiten';
@@ -405,231 +461,234 @@ class AppLocalizationsDe extends AppLocalizations {
   String get alreadyHaveAccount => 'Already have an account?';
 
   @override
-  String get alreadyHaveAccountPrompt => 'Already have an account?';
+  String get alreadyHaveAccountPrompt => 'Du hast bereits ein Konto?';
 
   @override
-  String get analytics => 'Analytics';
+  String get analytics => 'Analysen';
 
   @override
-  String get analyticsCategoryEmpty => 'No data available';
+  String get analyticsCategoryEmpty => 'Keine Daten verfügbar';
 
   @override
-  String get analyticsCategoryValueTitle => 'Value by Category';
+  String get analyticsCategoryValueTitle => 'Wert nach Kategorie';
 
   @override
-  String get analyticsLentItemsTitle => 'Lent Items';
+  String get analyticsLentItemsTitle => 'Verliehene Artikel';
 
   @override
-  String get analyticsLocationEmpty => 'No data available';
+  String get analyticsLocationEmpty => 'Keine Daten verfügbar';
 
   @override
-  String get analyticsLocationValueTitle => 'Value by Location';
+  String get analyticsLocationValueTitle => 'Wert nach Ort';
 
   @override
-  String get analyticsMaintenanceCostsEmpty => 'No maintenance costs recorded';
+  String get analyticsMaintenanceCostsEmpty => 'Keine Wartungskosten erfasst';
 
   @override
-  String get analyticsMaintenanceCostsTitle => 'Maintenance Costs';
+  String get analyticsMaintenanceCostsTitle => 'Wartungskosten';
 
   @override
-  String get analyticsPeriod1M => '1M';
+  String get analyticsPeriod1M => '1 M';
 
   @override
-  String get analyticsPeriod1Y => '1Y';
+  String get analyticsPeriod1Y => '1 J';
 
   @override
-  String get analyticsPeriod3M => '3M';
+  String get analyticsPeriod3M => '3 M';
 
   @override
-  String get analyticsPeriod6M => '6M';
+  String get analyticsPeriod6M => '6 M';
 
   @override
-  String get analyticsPeriodAll => 'All';
+  String get analyticsPeriodAll => 'Alle';
 
   @override
   String get analyticsPlaceholderBody =>
-      'Charts and inventory insights will appear here after the analytics work is ready.';
+      'Diagramme und Inventar-Einblicke erscheinen hier, sobald die Analysen bereit sind.';
 
   @override
-  String get analyticsPlaceholderTitle => 'Analytics Coming Next';
+  String get analyticsPlaceholderTitle => 'Analysen folgen in Kürze';
 
   @override
-  String get analyticsRefreshing => 'Refreshing analytics';
+  String get analyticsRefreshing => 'Analysen werden aktualisiert';
 
   @override
-  String get analyticsSectionError => 'Couldn\'t load this section';
+  String get analyticsSectionError =>
+      'Dieser Bereich konnte nicht geladen werden';
 
   @override
-  String get analyticsSectionRetry => 'Try again';
+  String get analyticsSectionRetry => 'Erneut versuchen';
 
   @override
-  String get analyticsTitle => 'Analytics';
+  String get analyticsTitle => 'Analysen';
 
   @override
-  String get analyticsTopItemsEmpty => 'No items found';
+  String get analyticsTopItemsEmpty => 'Keine Artikel gefunden';
 
   @override
-  String get analyticsTopItemsTitle => 'Most Expensive Items';
+  String get analyticsTopItemsTitle => 'Teuerste Artikel';
 
   @override
-  String get analyticsTotalLabel => 'Total';
+  String get analyticsTotalLabel => 'Gesamt';
 
   @override
-  String get analyticsTotalValueOverTimeTitle => 'Total Value Over Time';
+  String get analyticsTotalValueOverTimeTitle => 'Gesamtwert im Zeitverlauf';
 
   @override
-  String get analyticsValueOverTimeEmpty => 'No data for this period';
+  String get analyticsValueOverTimeEmpty => 'Keine Daten für diesen Zeitraum';
 
   @override
-  String get analyticsViewAllLent => 'View all';
+  String get analyticsViewAllLent => 'Alle anzeigen';
 
   @override
-  String get analyticsWarrantyExpiringEmpty => 'No warranties expiring soon';
+  String get analyticsWarrantyExpiringEmpty => 'Keine Garantien laufen bald ab';
 
   @override
-  String get analyticsWarrantyExpiringSubtitle => 'Expiring within 30 days';
+  String get analyticsWarrantyExpiringSubtitle =>
+      'Läuft innerhalb von 30 Tagen ab';
 
   @override
-  String get analyticsWarrantyExpiringTitle => 'Upcoming Warranties';
+  String get analyticsWarrantyExpiringTitle => 'Ablaufende Garantien';
 
   @override
   String get apiKeyCopiedHint =>
-      'Keep this key secret — treat it like a password.';
+      'Halte diesen Schlüssel geheim – behandle ihn wie ein Passwort.';
 
   @override
-  String get apiKeyCopyAndClose => 'Copy and Close';
+  String get apiKeyCopyAndClose => 'Kopieren und schließen';
 
   @override
-  String get apiKeyCreate => 'Create API Key';
+  String get apiKeyCreate => 'API-Schlüssel erstellen';
 
   @override
   String get apiKeyCreatedBody =>
-      'Copy this key now — it will not be shown again.';
+      'Kopiere diesen Schlüssel jetzt – er wird nicht noch einmal angezeigt.';
 
   @override
-  String get apiKeyCreatedTitle => 'API Key Created';
+  String get apiKeyCreatedTitle => 'API-Schlüssel erstellt';
 
   @override
   String get apiKeyCreateError => 'Could not create API key. Try again.';
 
   @override
-  String get apiKeyCreateTitle => 'New API Key';
+  String get apiKeyCreateTitle => 'Neuer API-Schlüssel';
 
   @override
   String get apiKeyDeleteBody =>
-      'This key will stop working immediately. This cannot be undone.';
+      'Dieser Schlüssel funktioniert sofort nicht mehr. Das kann nicht rückgängig gemacht werden.';
 
   @override
-  String get apiKeyDeleteConfirm => 'Delete';
+  String get apiKeyDeleteConfirm => 'Löschen';
 
   @override
   String get apiKeyDeleteError => 'Could not delete this key. Try again.';
 
   @override
-  String get apiKeyDeleteTitle => 'Delete API Key?';
+  String get apiKeyDeleteTitle => 'API-Schlüssel löschen?';
 
   @override
   String get apiKeyEmptyBody =>
-      'Create an API key to integrate with external services.';
+      'Erstelle einen API-Schlüssel, um externe Dienste anzubinden.';
 
   @override
-  String get apiKeyEmptyTitle => 'No API keys yet';
+  String get apiKeyEmptyTitle => 'Noch keine API-Schlüssel';
 
   @override
   String apiKeyLastUsed(String date) {
-    return 'Last used $date';
+    return 'Zuletzt verwendet am $date';
   }
 
   @override
-  String get apiKeyLastUsedNever => 'Never used';
+  String get apiKeyLastUsedNever => 'Nie verwendet';
 
   @override
-  String get apiKeyLoadError => 'Could not load API keys. Try again.';
+  String get apiKeyLoadError =>
+      'API-Schlüssel konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get apiKeyNameHint => 'e.g. My App Integration';
+  String get apiKeyNameHint => 'z. B. Meine App-Integration';
 
   @override
-  String get apiKeyNameLabel => 'Key Name';
+  String get apiKeyNameLabel => 'Name des Schlüssels';
 
   @override
-  String get apiKeyNameRequired => 'Key name is required';
+  String get apiKeyNameRequired => 'Gib einen Namen für den Schlüssel ein';
 
   @override
-  String get apiKeyScreenTitle => 'API Keys';
+  String get apiKeyScreenTitle => 'API-Schlüssel';
 
   @override
-  String get apiKeySettingsTile => 'API Keys';
+  String get apiKeySettingsTile => 'API-Schlüssel';
 
   @override
   String get apiKeySettingsTileSubtitle =>
-      'Manage API keys for external integrations';
+      'API-Schlüssel für externe Integrationen verwalten';
 
   @override
-  String get appearance => 'Appearance';
+  String get appearance => 'Darstellung';
 
   @override
-  String get appearanceAccentPalette => 'Accent Color';
+  String get appearanceAccentPalette => 'Akzentfarbe';
 
   @override
-  String get appearanceCardElevated => 'Elevated';
+  String get appearanceCardElevated => 'Erhöht';
 
   @override
-  String get appearanceCardFlat => 'Flat';
+  String get appearanceCardFlat => 'Flach';
 
   @override
-  String get appearanceCardOutlined => 'Outlined';
+  String get appearanceCardOutlined => 'Umrandet';
 
   @override
-  String get appearanceCardStyle => 'Card Style';
+  String get appearanceCardStyle => 'Kartenstil';
 
   @override
-  String get appearanceBottomBarStyle => 'Bottom Bar Style';
+  String get appearanceBottomBarStyle => 'Stil der unteren Leiste';
 
   @override
-  String get appearanceBottomBarNotched => 'Notched';
+  String get appearanceBottomBarNotched => 'Mit Aussparung';
 
   @override
-  String get appearanceBottomBarFlat => 'Flat';
+  String get appearanceBottomBarFlat => 'Flach';
 
   @override
-  String get appearanceBottomBarLiquidGlass => 'Liquid Glass';
+  String get appearanceBottomBarLiquidGlass => 'Flüssiges Glas';
 
   @override
-  String get appearanceCustomAccentDefault => '[de] Default palette';
+  String get appearanceCustomAccentDefault => 'Standardpalette';
 
   @override
-  String get appearanceCustomAccentReset => '[de] Reset';
+  String get appearanceCustomAccentReset => 'Zurücksetzen';
 
   @override
-  String get appearanceCustomAccentTitle => '[de] Custom accent color';
+  String get appearanceCustomAccentTitle => 'Eigene Akzentfarbe';
 
   @override
-  String get appearanceDensity => 'Density';
+  String get appearanceDensity => 'Dichte';
 
   @override
-  String get appearanceDensityComfortable => 'Comfortable';
+  String get appearanceDensityComfortable => 'Bequem';
 
   @override
-  String get appearanceDensityCompact => 'Compact';
+  String get appearanceDensityCompact => 'Kompakt';
 
   @override
-  String get appearanceDensityCozy => 'Cozy';
+  String get appearanceDensityCozy => 'Großzügig';
 
   @override
-  String get appearancePaletteForest => 'Forest';
+  String get appearancePaletteForest => 'Wald';
 
   @override
-  String get appearancePaletteGraphite => 'Graphite';
+  String get appearancePaletteGraphite => 'Graphit';
 
   @override
   String get appearancePaletteIndigo => 'Indigo';
 
   @override
-  String get appearancePaletteTan => 'Tan';
+  String get appearancePaletteTan => 'Sand';
 
   @override
-  String get appearancePaletteTerracotta => 'Terracotta';
+  String get appearancePaletteTerracotta => 'Terrakotta';
 
   @override
   String get apply => 'Anwenden';
@@ -641,89 +700,91 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appVersionLabel => 'Version';
 
   @override
-  String get attachmentCategoryAttachment => 'Attachment';
+  String get attachmentCategoryAttachment => 'Anhang';
 
   @override
-  String get attachmentCategoryManual => 'Manual';
+  String get attachmentCategoryManual => 'Handbuch';
 
   @override
-  String get attachmentCategoryPhoto => 'Photo';
+  String get attachmentCategoryPhoto => 'Foto';
 
   @override
-  String get attachmentCategoryReceipt => 'Receipt';
+  String get attachmentCategoryReceipt => 'Beleg';
 
   @override
-  String get attachmentCategorySheetTitle => 'Choose category';
+  String get attachmentCategorySheetTitle => 'Kategorie wählen';
 
   @override
-  String get attachmentCategoryWarranty => 'Warranty';
+  String get attachmentCategoryWarranty => 'Garantie';
 
   @override
-  String get attachmentDeleteError => 'Couldn\'t delete attachment. Try again.';
+  String get attachmentDeleteError =>
+      'Anhang konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get attachmentDeleteTooltip => 'Delete attachment';
+  String get attachmentDeleteTooltip => 'Anhang löschen';
 
   @override
-  String get attachmentPendingBadge => 'Pending';
+  String get attachmentPendingBadge => 'Ausstehend';
 
   @override
-  String get attachmentRemovedSnackbar => 'Attachment removed.';
+  String get attachmentRemovedSnackbar => 'Anhang entfernt.';
 
   @override
   String get attachmentRemovedUndo => 'Undo';
 
   @override
-  String get attachmentRenameError => 'Couldn\'t rename attachment. Try again.';
+  String get attachmentRenameError =>
+      'Anhang konnte nicht umbenannt werden. Versuche es erneut.';
 
   @override
-  String get attachmentRenameHint => 'File name';
+  String get attachmentRenameHint => 'Dateiname';
 
   @override
-  String get attachmentReorderTooltip => 'Reorder';
+  String get attachmentReorderTooltip => 'Neu anordnen';
 
   @override
-  String get attachmentSectionManuals => 'Manuals';
+  String get attachmentSectionManuals => 'Anleitungen';
 
   @override
-  String get attachmentSectionOther => 'Other';
+  String get attachmentSectionOther => 'Sonstiges';
 
   @override
   String get attachmentSectionPhotos => 'Photos';
 
   @override
-  String get attachmentSectionReceipts => 'Receipts';
+  String get attachmentSectionReceipts => 'Belege';
 
   @override
-  String get attachmentSectionWarranty => 'Warranty';
+  String get attachmentSectionWarranty => 'Garantie';
 
   @override
   String get attachmentsEmptyBody =>
-      'Add Attachment from the item form or detail media actions.';
+      'Füge Anhänge über das Gegenstandsformular oder die Medienaktionen der Detailansicht hinzu.';
 
   @override
   String get attachmentsEmptySection =>
       'No attachments yet. Tap \"Add attachment\" to upload photos, receipts, or documents.';
 
   @override
-  String get attachmentSourceCamera => 'Take a photo';
+  String get attachmentSourceCamera => 'Foto aufnehmen';
 
   @override
-  String get attachmentSourceFile => 'Pick a file';
+  String get attachmentSourceFile => 'Datei auswählen';
 
   @override
-  String get attachmentSourceGallery => 'Choose from gallery';
+  String get attachmentSourceGallery => 'Aus Galerie wählen';
 
   @override
   String attachmentSourceSheetTitle(String categoryName) {
-    return 'Add $categoryName';
+    return '$categoryName hinzufügen';
   }
 
   @override
-  String get attachmentsSection => 'Attachments';
+  String get attachmentsSection => 'Anhänge';
 
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Anhänge';
 
   @override
   String attachmentUploadError(String filename) {
@@ -731,7 +792,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get attachmentUploadFailedHint => 'Upload failed — tap to retry';
+  String get attachmentUploadFailedHint =>
+      'Hochladen fehlgeschlagen – zum Wiederholen tippen';
 
   @override
   String get auditLog => 'Änderungsprotokoll';
@@ -744,45 +806,111 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authenticatedHeading => 'You\'re signed in';
 
   @override
+  String authRetryInSeconds(int seconds) {
+    return 'Erneut versuchen in $seconds s';
+  }
+
+  @override
+  String get authErrorInvalidCredentials => 'E-Mail oder Passwort ist falsch.';
+
+  @override
+  String get authErrorInvalidCode =>
+      'Dieser Code hat nicht funktioniert. Prüfe ihn und versuche es erneut.';
+
+  @override
+  String get authErrorLocalLoginDisabled =>
+      'Die Anmeldung mit Passwort ist auf diesem Server deaktiviert.';
+
+  @override
+  String get authErrorRegistrationDisabled =>
+      'Dieser Server nimmt keine neuen Registrierungen an. Bitte einen Administrator um ein Einladungs-Token.';
+
+  @override
+  String get authErrorAccessDenied =>
+      'Dieses Konto kann sich gerade nicht anmelden. Wende dich an deinen Administrator.';
+
+  @override
+  String get authErrorRateLimited =>
+      'Zu viele Versuche. Warte kurz und versuche es dann erneut.';
+
+  @override
+  String get authErrorNetwork =>
+      'Der Server ist nicht erreichbar. Prüfe die Server-URL und deine Verbindung.';
+
+  @override
+  String get authBackToSignIn => 'Zurück zur Anmeldung';
+
+  @override
+  String get authTwoFactorUseRecovery =>
+      'Stattdessen Wiederherstellungscode verwenden';
+
+  @override
+  String get authTwoFactorUseAuthenticator =>
+      'Stattdessen Authenticator-App verwenden';
+
+  @override
+  String get authTwoFactorRecoverySubtitle =>
+      'Gib einen der Wiederherstellungscodes ein, die du beim Aktivieren der Zwei-Faktor-Authentifizierung gespeichert hast.';
+
+  @override
+  String get authBlockedCheckStatus => 'Status prüfen';
+
+  @override
+  String get authBlockedDeniedNoReason =>
+      'Deine Anfrage wurde abgelehnt. Du kannst unten eine neue Anfrage senden.';
+
+  @override
+  String get authBlockedApprovedTitle => 'Anfrage genehmigt';
+
+  @override
+  String get authBlockedApprovedBody =>
+      'Ein Administrator hat deine Anfrage genehmigt. Tippe auf „Status prüfen“, um fortzufahren.';
+
+  @override
+  String get authGroupTokenHelper =>
+      'Optional. Füge ein Einladungs-Token ein, um einer bestehenden Sammlung beizutreten.';
+
+  @override
   String get backupsModule => 'Backups';
 
   @override
   String get blockedBody =>
-      'Your account has been blocked. Submit a request to the administrator to restore access.';
+      'Dein Konto wurde gesperrt. Sende eine Anfrage an den Administrator, um den Zugang wiederherzustellen.';
 
   @override
   String blockedDeniedBody(String reason) {
-    return 'Your request was denied: $reason\n\nYou may submit a new request below.';
+    return 'Deine Anfrage wurde abgelehnt: $reason\n\nDu kannst unten eine neue Anfrage senden.';
   }
 
   @override
-  String get blockedDeniedTitle => 'Request denied';
+  String get blockedDeniedTitle => 'Anfrage abgelehnt';
 
   @override
   String get blockedError =>
-      'Hoomi could not submit your request. Check your connection and try again.';
+      'Hoomi konnte deine Anfrage nicht senden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
-  String get blockedHeading => 'Account Blocked';
+  String get blockedHeading => 'Konto gesperrt';
 
   @override
   String get blockedPendingBody =>
-      'Your unblock request is under review. We\'ll notify you once a decision has been made.';
+      'Deine Entsperrungsanfrage wird geprüft. Wir benachrichtigen dich, sobald eine Entscheidung gefallen ist.';
 
   @override
-  String get blockedPendingTitle => 'Request submitted';
+  String get blockedPendingTitle => 'Anfrage gesendet';
 
   @override
-  String get blockedReasonLabel => 'Reason for unblock request';
+  String get blockedReasonLabel => 'Begründung für die Entsperrung';
 
   @override
-  String get blockedReasonRequired => 'Enter a reason before submitting.';
+  String get blockedReasonRequired =>
+      'Gib vor dem Absenden eine Begründung ein.';
 
   @override
-  String get blockedSubmit => 'Submit Request';
+  String get blockedSubmit => 'Anfrage senden';
 
   @override
-  String get blockedSubmitting => 'Submitting…';
+  String get blockedSubmitting => 'Wird gesendet …';
 
   @override
   String get blockedSuccessBody =>
@@ -797,51 +925,109 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get calendarEmptyBody => 'No events are scheduled for this month';
+  String get calendarEmptyBody => 'Für diesen Monat ist nichts geplant';
 
   @override
-  String get calendarEmptyTitle => 'Nothing scheduled';
+  String get calendarEmptyTitle => 'Nichts geplant';
 
   @override
-  String get calendarEventCompleted => 'Completed';
+  String get calendarEventCompleted => 'Erledigt';
 
   @override
-  String get calendarEventScheduled => 'Scheduled';
+  String get calendarEventScheduled => 'Anstehend';
 
   @override
   String calendarEventsForDay(String date) {
-    return 'Events for $date';
+    return 'Termine am $date';
   }
 
   @override
-  String get calendarLoadError => 'Couldn\'t load calendar events';
+  String get calendarLoadError =>
+      'Kalendertermine konnten nicht geladen werden';
 
   @override
-  String get calendarLoading => 'Loading events';
+  String get calendarLoading => 'Termine werden geladen';
 
   @override
-  String get calendarModule => 'Calendar';
+  String get calendarModule => 'Kalender';
+
+  @override
+  String get calendarSwitchToListView => 'Zur Listenansicht wechseln';
+
+  @override
+  String get calendarGoToToday => 'Zu heute springen';
+
+  @override
+  String get calendarPreviousMonth => 'Vorheriger Monat';
+
+  @override
+  String get calendarNextMonth => 'Nächster Monat';
+
+  @override
+  String get calendarFilterAll => 'Alle';
+
+  @override
+  String get calendarFilterMaintenance => 'Wartung';
+
+  @override
+  String get calendarFilterSubscriptions => 'Abonnements';
+
+  @override
+  String get calendarFilterWardrobe => 'Kleiderschrank';
+
+  @override
+  String get calendarEventOverdue => 'Überfällig';
+
+  @override
+  String get calendarEventPlanned => 'Geplant';
+
+  @override
+  String get calendarWardrobePlanUntitled => 'Geplantes Outfit';
+
+  @override
+  String calendarRepeatsEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wiederholt sich alle $count Tage',
+      one: 'Wiederholt sich täglich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarMonthLoadError(String month) {
+    return 'Termine für $month konnten nicht geladen werden';
+  }
+
+  @override
+  String calendarEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Termine',
+      one: '1 Termin',
+    );
+    return '$_temp0';
+  }
 
   @override
   String calendarNoDayEvents(String date) {
-    return 'No maintenance on $date';
+    return 'Keine Termine am $date';
   }
 
   @override
-  String get calendarRetry => 'Try again';
+  String get calendarRetry => 'Erneut versuchen';
 
   @override
-  String get calendarSwitchToMonthView => 'Switch to month view';
-
-  @override
-  String get calendarSwitchToWeekView => 'Switch to week view';
+  String get calendarSwitchToMonthView => 'Zur Monatsansicht wechseln';
 
   @override
   String get cameraPermissionBody =>
       'Hoomi benötigt Kamerazugriff, um Codes zu scannen. Erteile die Berechtigung in den Einstellungen.';
 
   @override
-  String get cameraPermissionCta => 'Open Settings';
+  String get cameraPermissionCta => 'Einstellungen öffnen';
 
   @override
   String get cameraPermissionTitle => 'Kamerazugriff erforderlich';
@@ -863,28 +1049,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get changePasswordError =>
-      'Hoomi could not change your password. Check your current password and try again.';
+      'Hoomi konnte dein Passwort nicht ändern. Prüfe dein aktuelles Passwort und versuche es erneut.';
 
   @override
-  String get changePasswordTileLabel => 'Change Password';
+  String get changePasswordTileLabel => 'Passwort ändern';
 
   @override
-  String get changePasswordTitle => 'Change Password';
+  String get changePasswordTitle => 'Passwort ändern';
 
   @override
-  String get checkServerConnection => 'Check Server Connection';
+  String get checkServerConnection => 'Serververbindung prüfen';
 
   @override
   String get choresModule => 'Chores';
 
   @override
-  String get closeAttachments => 'Close Attachments';
+  String get closeAttachments => 'Anhänge schließen';
 
   @override
   String get closeScannerSemantic => 'Scanner schließen';
 
   @override
-  String get collectionCurrencyLabel => 'Currency';
+  String get collectionCurrencyLabel => 'Währung';
 
   @override
   String get collectionCurrencyRequired => 'Wähle eine Währung aus.';
@@ -894,25 +1080,25 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Sammlungseinstellungen konnten nicht geladen werden. Ziehe zum Aktualisieren nach unten.';
 
   @override
-  String get collectionNameLabel => 'Collection Name';
+  String get collectionNameLabel => 'Name der Sammlung';
 
   @override
   String get collectionNameRequired => 'Gib einen Sammlungsnamen ein.';
 
   @override
-  String get collectionSaveButton => 'Save Collection';
+  String get collectionSaveButton => 'Speichern';
 
   @override
-  String get collectionSaveSuccess => 'Collection settings saved.';
+  String get collectionSaveSuccess => 'Sammlungseinstellungen gespeichert.';
 
   @override
-  String get collectionSettingsTile => 'Collection';
+  String get collectionSettingsTile => 'Sammlung';
 
   @override
-  String get collectionSettingsTitle => 'Collection Settings';
+  String get collectionSettingsTitle => 'Sammlungseinstellungen';
 
   @override
-  String get collectionWarrantyDaysRange => 'Gib einen Wert von 1 bis 365 ein.';
+  String get collectionWarrantyDaysRange => 'Gib eine Zahl von 0 bis 365 ein.';
 
   @override
   String get collectionsModule => 'Sammlungen';
@@ -969,7 +1155,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commonLoading => 'Wird geladen...';
 
   @override
-  String get commonMore => 'More';
+  String get commonMore => 'Mehr';
 
   @override
   String get commonOptional => 'optional';
@@ -985,36 +1171,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commonSave => 'Speichern';
 
   @override
-  String get conditionFair => 'Fair';
+  String get conditionFair => 'Akzeptabel';
 
   @override
-  String get conditionGood => 'Good';
+  String get conditionGood => 'Gut';
 
   @override
   String get conditionHistoryEmptyBody =>
-      'Condition changes for this item will appear here when recorded.';
+      'Zustandsänderungen dieses Gegenstands erscheinen hier, sobald sie erfasst werden.';
 
   @override
-  String get conditionHistoryEmptyTitle => 'No condition history yet';
+  String get conditionHistoryEmptyTitle => 'Noch kein Zustandsverlauf';
 
   @override
   String get conditionHistoryLoadError =>
-      'Hoomi could not load condition history. Check the connection and try again.';
+      'Hoomi konnte den Zustandsverlauf nicht laden. Prüfe die Verbindung und versuch es erneut.';
 
   @override
-  String get conditionHistoryReloadAction => 'Reload Condition History';
+  String get conditionHistoryReloadAction => 'Zustandsverlauf neu laden';
 
   @override
-  String get conditionNew => 'New';
+  String get conditionNew => 'Neu';
 
   @override
-  String get conditionPoor => 'Poor';
+  String get conditionPoor => 'Schlecht';
 
   @override
-  String get confirmNewPasswordLabel => 'Confirm New Password';
+  String get confirmNewPasswordLabel => 'Neues Passwort bestätigen';
 
   @override
-  String get confirmPasswordLabel => 'Confirm Password';
+  String get confirmPasswordLabel => 'Passwort bestätigen';
 
   @override
   String get conflictKindAdditiveMerge => 'Additive merge';
@@ -1078,13 +1264,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get conflictReviewWinnerLabel => 'Winner';
 
   @override
-  String get connected => 'Connected';
+  String get connected => 'Verbunden';
 
   @override
-  String get connectionChecking => 'Checking server connection...';
+  String get connectionChecking => 'Serververbindung wird geprüft …';
 
   @override
-  String get copyItemLinkTooltip => 'Copy item link';
+  String get copyItemLinkTooltip => 'Link zum Gegenstand kopieren';
 
   @override
   String get couldNotLoadCalendarEvents =>
@@ -1095,23 +1281,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Could not load location. Pull to refresh.';
 
   @override
-  String get couldNotLoadTags => 'Could not load tags. Pull to refresh.';
+  String get couldNotLoadTags =>
+      'Tags konnten nicht geladen werden. Zum Aktualisieren nach unten ziehen.';
 
   @override
-  String get couldNotLoadTemplate =>
-      'Could not load template. Pull to refresh.';
+  String get createAccount => 'Konto erstellen';
 
   @override
-  String get createAccount => 'Create Account';
+  String get createAccountCta => 'Konto erstellen';
 
   @override
-  String get createAccountCta => 'Create Account';
+  String get createdAt => 'Erstellt';
 
   @override
-  String get createdAt => 'Created';
-
-  @override
-  String get createSubItemMenuLabel => 'Create Sub-Item';
+  String get createSubItemMenuLabel => 'Untergeordneten Gegenstand erstellen';
 
   @override
   String get currenciesBootstrapErrorBody =>
@@ -1125,10 +1308,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get currenciesBootstrapLoading => 'Währungen werden geladen...';
 
   @override
-  String get currentPasswordLabel => 'Current Password';
+  String get currentPasswordLabel => 'Aktuelles Passwort';
 
   @override
-  String get customFieldsSection => 'Custom Fields';
+  String get customFieldsSection => 'Benutzerdefinierte Felder';
 
   @override
   String get dashboard => 'Dashboard';
@@ -1137,62 +1320,70 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dashboard3dPrinting => '3D-Druck';
 
   @override
-  String get dashboardComingSoon => 'Coming Soon';
+  String get dashboardComingSoon => 'Demnächst verfügbar';
 
   @override
   String get dashboardError =>
-      'Hoomi could not load your dashboard. Check the connection and try again.';
+      'Hoomi konnte dein Dashboard nicht laden. Prüfe die Verbindung und versuche es erneut.';
 
   @override
-  String get dashboardGreetingWithoutUser => 'Good morning';
+  String get dashboardGreetingWithoutUser => 'Guten Morgen';
 
   @override
   String dashboardGreetingWithUser(String firstName) {
-    return 'Good morning, $firstName';
+    return 'Guten Morgen, $firstName';
   }
 
   @override
-  String get dashboardHomeInventory => 'Home inventory';
+  String get dashboardHomeInventory => 'Inventar deines Zuhauses';
 
   @override
-  String get dashboardHomePulse => 'Home Pulse';
+  String get dashboardHomePulse => 'Zuhause im Überblick';
 
   @override
-  String get dashboardInsuredValue => 'insured value';
+  String get dashboardHeroTotalValue => 'Gesamtwert';
 
   @override
-  String get dashboardInventorySnapshot => 'Inventory Snapshot';
+  String dashboardHeroValueCaption(String currency) {
+    return 'Summe der Kaufpreise · $currency';
+  }
 
   @override
-  String get dashboardLoading => 'Loading your dashboard...';
+  String get dashboardTagsStat => 'Tags';
 
   @override
-  String get dashboardLocations => 'Locations';
+  String get dashboardInventorySnapshot => 'Inventar-Überblick';
+
+  @override
+  String get dashboardLoading => 'Dein Dashboard wird geladen …';
+
+  @override
+  String get dashboardLocations => 'Orte';
 
   @override
   String dashboardMaintenanceAlertSemantics(String itemName, String status) {
-    return 'Maintenance alert for $itemName. Status: $status.';
+    return 'Wartungshinweis für $itemName. Status: $status.';
   }
 
   @override
-  String get dashboardMaintenanceCostsLabel => 'Maintenance Costs';
+  String get dashboardMaintenanceCostsLabel => 'Wartungskosten';
 
   @override
-  String get dashboardMaintenanceDue => 'Maintenance Due';
+  String get dashboardMaintenanceDue => 'Fällige Wartungen';
 
   @override
   String get dashboardMaintenanceEmptyBody =>
-      'Items with upcoming maintenance will appear here when they need attention.';
+      'Artikel mit anstehender Wartung erscheinen hier, sobald sie Aufmerksamkeit brauchen.';
 
   @override
-  String get dashboardMaintenanceEmptyTitle => 'No maintenance due';
+  String get dashboardMaintenanceEmptyTitle => 'Keine Wartung fällig';
 
   @override
   String get dashboardMaintenanceError =>
-      'Maintenance alerts could not load. Try refreshing this section.';
+      'Wartungshinweise konnten nicht geladen werden. Aktualisiere diesen Bereich.';
 
   @override
-  String get dashboardMaintenanceRetry => 'Reload Maintenance Alerts';
+  String get dashboardMaintenanceRetry => 'Wartungshinweise neu laden';
 
   @override
   String get dashboardMaintenanceStatusOverdue => 'Überfällig';
@@ -1210,65 +1401,165 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dashboardNoActiveShoppingList => 'Keine aktive Einkaufsliste';
 
   @override
-  String get dashboardPantryExpiryTitle => 'Pantry Expiry';
+  String get dashboardPantryExpiryEmpty =>
+      'In den nächsten 7 Tagen läuft nichts ab';
+
+  @override
+  String dashboardShoppingProgress(int checked, int total) {
+    return '$checked von $total Artikeln abgehakt';
+  }
+
+  @override
+  String get dashboardShoppingQuickAddHint => 'Artikel hinzufügen…';
+
+  @override
+  String dashboardUtilitiesLastReading(String date) {
+    return 'Letzte Ablesung: $date';
+  }
+
+  @override
+  String get dashboardPantryExpiryTitle => 'Ablauf im Vorrat';
 
   @override
   String get dashboardPantrySnapshot => 'Vorrat-Schnappschuss';
 
   @override
   String get dashboardPlaceholderBody =>
-      'Your home inventory overview will appear here after the dashboard phase.';
+      'Hier erscheint bald der Überblick über dein Inventar.';
 
   @override
-  String get dashboardPlaceholderTitle => 'Dashboard Coming Next';
+  String get dashboardPlaceholderTitle => 'Dashboard folgt';
 
   @override
   String get dashboardRecentEmptyBody =>
-      'New inventory items will appear here after they are added.';
+      'Neue Artikel erscheinen hier, sobald sie hinzugefügt wurden.';
 
   @override
-  String get dashboardRecentEmptyTitle => 'No recent inventory yet';
+  String get dashboardRecentEmptyTitle => 'Noch keine Artikel';
 
   @override
   String get dashboardRecentError =>
-      'Recent items could not load. Try refreshing this section.';
+      'Neueste Artikel konnten nicht geladen werden. Aktualisiere diesen Bereich.';
 
   @override
-  String get dashboardRecentItems => 'Recent Items';
+  String get dashboardRecentItems => 'Neueste Artikel';
 
   @override
-  String get dashboardRecentRetry => 'Reload Recent Items';
+  String get dashboardRecentRetry => 'Neueste Artikel neu laden';
 
   @override
-  String get dashboardRefresh => 'Refresh Dashboard';
+  String get dashboardRefresh => 'Dashboard aktualisieren';
 
   @override
-  String get dashboardRefreshing => 'Refreshing dashboard data';
+  String get dashboardRefreshing => 'Dashboard-Daten werden aktualisiert';
 
   @override
   String get dashboardSeeAll => 'Alle anzeigen';
 
   @override
-  String get dashboardRetry => 'Reload Dashboard';
+  String get dashboardExpensesLoadError =>
+      'Deine Ausgaben konnten nicht geladen werden.';
+
+  @override
+  String dashboardBudgetUsedSemantics(String name, String percent) {
+    return '$name: $percent des Budgets verbraucht';
+  }
+
+  @override
+  String get dashboardBudgetOverLimit => 'Budget überschritten';
+
+  @override
+  String get dashboardBudgetNoProgress => 'Fortschritt nicht verfügbar';
+
+  @override
+  String dashboardTransactionSemantics(
+    String payee,
+    String amount,
+    String date,
+  ) {
+    return '$payee, $amount, $date';
+  }
+
+  @override
+  String dashboardDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vor $count Tagen',
+      one: 'vor 1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashboardLowBalanceSemantics(String account, String amount) {
+    return '$account: Kontostand $amount';
+  }
+
+  @override
+  String dashboardWarrantyDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Noch $count Tage',
+      one: 'Noch 1 Tag',
+      zero: 'Läuft heute ab',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardWarrantyExpired => 'Abgelaufen';
+
+  @override
+  String get dashboardChartOther => 'Sonstige';
+
+  @override
+  String dashboardChartMoreValues(int count) {
+    return 'und $count weitere';
+  }
+
+  @override
+  String dashboardLentCountSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände verliehen',
+      one: '1 Gegenstand verliehen',
+      zero: 'Keine Gegenstände verliehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashboardLentDueBack(String date) {
+    return 'Rückgabe bis $date';
+  }
+
+  @override
+  String get dashboardMaintenanceNoDate => 'Kein Datum';
+
+  @override
+  String get dashboardRetry => 'Dashboard neu laden';
 
   @override
   String dashboardShoppingListItemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count Artikel',
+      one: '1 Artikel',
+      zero: 'Keine Artikel',
     );
     return '$_temp0';
   }
 
   @override
   String get dashboardStatsError =>
-      'Inventory stats could not load. Try refreshing the dashboard.';
+      'Inventarstatistiken konnten nicht geladen werden. Aktualisiere das Dashboard.';
 
   @override
-  String get dashboardStatsRetry => 'Reload Dashboard Stats';
+  String get dashboardStatsRetry => 'Statistiken neu laden';
 
   @override
   String get dashboardTitle => 'Dashboard';
@@ -1277,22 +1568,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dashboardTopValueAssets => 'Wertvollste Artikel';
 
   @override
-  String get dashboardTotalItems => 'Total Items';
+  String get dashboardTotalItems => 'Artikel gesamt';
 
   @override
-  String get dashboardTotalValue => 'Total Value';
+  String get dashboardTotalValue => 'Gesamtwert';
 
   @override
-  String get dashboardUpcomingMaintenanceLabel => 'Upcoming Maintenance';
+  String get dashboardUpcomingMaintenanceLabel => 'Anstehende Wartungen';
 
   @override
   String get dashboardWarrantyPulse => 'Garantie-Übersicht';
 
   @override
-  String get dashboardWelcomeBack => 'Welcome back';
+  String get dashboardWelcomeBack => 'Willkommen zurück';
 
   @override
-  String get days => 'days';
+  String get days => 'Tage';
 
   @override
   String get decreaseQuantityTooltip => 'Menge verringern';
@@ -1301,7 +1592,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get delete => 'Löschen';
 
   @override
-  String get deleteAttachment => 'Delete Attachment';
+  String get deleteAttachment => 'Anhang löschen';
 
   @override
   String get deleteItemAction => 'Delete Item';
@@ -1311,21 +1602,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Delete this item from your inventory? This action cannot be undone.';
 
   @override
-  String get deleteItemError => 'Could not delete item';
+  String get deleteItemError => 'Gegenstand konnte nicht gelöscht werden';
 
   @override
   String get deleteItemSuccess => 'Item deleted';
 
   @override
   String deleteItemTitle(String itemName) {
-    return 'Delete $itemName';
+    return '$itemName löschen';
   }
 
   @override
   String get description => 'Beschreibung';
 
   @override
-  String get desktopLookupButton => 'Look Up';
+  String get desktopLookupButton => 'Nachschlagen';
 
   @override
   String get desktopLookupEmptyValidation =>
@@ -1343,13 +1634,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kamerascannen ist auf Mobilgeräten verfügbar';
 
   @override
-  String get dismiss => 'Dismiss';
+  String get dismiss => 'Schließen';
 
   @override
   String get displayNameLabel => 'Anzeigename';
 
   @override
-  String get downloadAttachment => 'Download Attachment';
+  String get downloadAttachment => 'Anhang herunterladen';
 
   @override
   String get drawerSubAccounts => 'Konten';
@@ -1406,31 +1697,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get drawerSubTransactions => 'Transaktionen';
 
   @override
-  String get duplicateItemConfirm => 'Duplicate';
+  String get duplicateItemConfirm => 'Duplizieren';
 
   @override
-  String get duplicateItemCopyAttachments => 'Copy attachments';
+  String get duplicateItemCopyAttachments => 'Anhänge kopieren';
 
   @override
   String get duplicateItemCopyChildren => 'Copy sub-items';
 
   @override
-  String get duplicateItemCopyCustomFields => 'Copy custom fields';
+  String get duplicateItemCopyCustomFields =>
+      'Benutzerdefinierte Felder kopieren';
 
   @override
-  String get duplicateItemCopyMaintenance => 'Copy maintenance records';
+  String get duplicateItemCopyMaintenance => 'Wartungseinträge kopieren';
 
   @override
-  String get duplicateItemDialogBody => 'Choose what to copy to the new item.';
+  String get duplicateItemDialogBody =>
+      'Wähle, was in den neuen Gegenstand kopiert werden soll.';
 
   @override
-  String get duplicateItemDialogTitle => 'Duplicate Item';
+  String get duplicateItemDialogTitle => 'Gegenstand duplizieren';
 
   @override
   String get duplicateItemKeepOriginal => 'Keep original';
 
   @override
-  String get duplicateItemMenuLabel => 'Duplicate Item';
+  String get duplicateItemMenuLabel => 'Gegenstand duplizieren';
 
   @override
   String get duplicateItemNameSuffix => 'Name suffix';
@@ -1458,13 +1751,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get editProfileTitle => 'Profil bearbeiten';
 
   @override
-  String get email => 'Email';
+  String get email => 'E-Mail';
 
   @override
   String get emailAddressLabel => 'E-Mail-Adresse';
 
   @override
-  String get emailInvalidFormat => 'Enter a valid email address';
+  String get emailInvalidFormat => 'Gib eine gültige E-Mail-Adresse ein';
 
   @override
   String get emptyInventoryScreensBody =>
@@ -1501,36 +1794,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesAddTemplateCta => 'Add Template';
 
   @override
-  String get expensesAddWalletCta => 'Add Wallet';
+  String get expensesAddWalletCta => 'Geldbörse hinzufügen';
 
   @override
-  String get expensesAddWalletTitle => 'Add Wallet';
+  String get expensesAddWalletTitle => 'Geldbörse hinzufügen';
 
   @override
-  String get expensesAddWalletTooltip => 'Add wallet';
+  String get expensesAddWalletTooltip => 'Geldbörse hinzufügen';
 
   @override
   String get expensesArchivedBadge => 'Archived';
 
   @override
   String get expensesArchiveWalletBody =>
-      'Archived wallets are hidden from active views. You can unarchive at any time.';
+      'Archivierte Geldbörsen werden in aktiven Ansichten ausgeblendet. Du kannst sie jederzeit wiederherstellen.';
 
   @override
-  String get expensesArchiveWalletCancel => 'Keep Wallet';
+  String get expensesArchiveWalletCancel => 'Geldbörse behalten';
 
   @override
-  String get expensesArchiveWalletConfirm => 'Archive Wallet';
+  String get expensesArchiveWalletConfirm => 'Geldbörse archivieren';
 
   @override
   String get expensesArchiveWalletError =>
-      'Could not archive wallet. Try again.';
+      'Geldbörse konnte nicht archiviert werden. Versuche es erneut.';
 
   @override
-  String get expensesArchiveWalletTitle => 'Archive wallet?';
+  String get expensesArchiveWalletTitle => 'Geldbörse archivieren?';
 
   @override
-  String get expensesArchiveWalletTooltip => 'Archive wallet';
+  String get expensesArchiveWalletTooltip => 'Geldbörse archivieren';
 
   @override
   String get expensesBudgetAddTitle => 'New Budget';
@@ -1669,7 +1962,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesBudgetUpdatedSuccess => 'Budget updated';
 
   @override
-  String get expensesCalculatorConfirm => 'Use Result';
+  String get expensesCalculatorConfirm => 'Ergebnis übernehmen';
 
   @override
   String get expensesCalculatorTitle => 'Calculator';
@@ -1932,19 +2225,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesDeleteWalletBody =>
-      'This cannot be undone. All wallet data will be removed.';
+      'Das kann nicht rückgängig gemacht werden. Alle Daten der Geldbörse werden entfernt.';
 
   @override
-  String get expensesDeleteWalletCancel => 'Keep Wallet';
+  String get expensesDeleteWalletCancel => 'Geldbörse behalten';
 
   @override
-  String get expensesDeleteWalletConfirm => 'Delete Wallet';
+  String get expensesDeleteWalletConfirm => 'Geldbörse löschen';
 
   @override
-  String get expensesDeleteWalletTitle => 'Delete wallet?';
+  String get expensesDeleteWalletTitle => 'Geldbörse löschen?';
 
   @override
-  String get expensesDeleteWalletTooltip => 'Delete wallet';
+  String get expensesDeleteWalletTooltip => 'Geldbörse löschen';
 
   @override
   String get expensesEditCategoryTitle => 'Edit Category';
@@ -1953,10 +2246,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesEditTemplateCta => 'Edit Template';
 
   @override
-  String get expensesEditWalletTitle => 'Edit Wallet';
+  String get expensesEditWalletTitle => 'Geldbörse bearbeiten';
 
   @override
-  String get expensesEditWalletTooltip => 'Edit wallet';
+  String get expensesEditWalletTooltip => 'Geldbörse bearbeiten';
 
   @override
   String get expensesEventAddTitle => 'New Event';
@@ -2050,38 +2343,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesEventUpdatedSuccess => 'Event updated';
 
   @override
-  String get expensesExchangeRateHistoryCta => 'History';
+  String get expensesExchangeRateHistoryCta => 'Verlauf';
 
   @override
-  String get expensesExchangeRateHistoryEmpty => 'No history yet';
+  String get expensesExchangeRateHistoryEmpty => 'Noch kein Verlauf';
 
   @override
-  String get expensesExchangeRateHistoryTitle => 'Rate history';
+  String get expensesExchangeRateHistoryTitle => 'Kursverlauf';
 
   @override
-  String get expensesExchangeRateLoadError => 'Could not load exchange rates.';
+  String get expensesExchangeRateLoadError =>
+      'Wechselkurse konnten nicht geladen werden.';
 
   @override
-  String get expensesExchangeRateRangeChip1Y => '1Y';
+  String get expensesExchangeRateRangeChip1Y => '1J';
 
   @override
-  String get expensesExchangeRateRangeChip24H => '24H';
+  String get expensesExchangeRateRangeChip24H => '24 Std.';
 
   @override
-  String get expensesExchangeRateRangeChip30D => '30D';
+  String get expensesExchangeRateRangeChip30D => '30T';
 
   @override
-  String get expensesExchangeRateRangeChip7D => '7D';
+  String get expensesExchangeRateRangeChip7D => '7T';
 
   @override
-  String get expensesExchangeRateRangeChip90D => '90D';
+  String get expensesExchangeRateRangeChip90D => '90T';
 
   @override
-  String get expensesExchangeRateRefreshCta => 'Refresh';
+  String get expensesExchangeRateRefreshCta => 'Aktualisieren';
 
   @override
   String get expensesExchangeRateRefreshError =>
-      'Could not refresh from the central-bank feed. Try again later.';
+      'Aktualisierung über den Zentralbank-Feed fehlgeschlagen. Versuche es später erneut.';
 
   @override
   String expensesExchangeRateRefreshSuccess(int count, String s) {
@@ -2089,52 +2383,52 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get expensesExchangeRatesEmpty => 'No exchange rates yet';
+  String get expensesExchangeRatesEmpty => 'Noch keine Wechselkurse';
 
   @override
   String get expensesExchangeRatesEmptyBody =>
       'Pull to refresh once you\'ve added accounts in multiple currencies.';
 
   @override
-  String get expensesExchangeRateSetCancel => 'Cancel';
+  String get expensesExchangeRateSetCancel => 'Abbrechen';
 
   @override
-  String get expensesExchangeRateSetCta => 'Set custom';
+  String get expensesExchangeRateSetCta => 'Eigener Kurs';
 
   @override
-  String get expensesExchangeRateSetDialogTitle => 'Set custom rate';
+  String get expensesExchangeRateSetDialogTitle => 'Eigenen Kurs festlegen';
 
   @override
-  String get expensesExchangeRateSetFromLabel => 'From';
+  String get expensesExchangeRateSetFromLabel => 'Von';
 
   @override
-  String get expensesExchangeRateSetRateHint => 'e.g. 1.10';
+  String get expensesExchangeRateSetRateHint => 'z. B. 1,10';
 
   @override
-  String get expensesExchangeRateSetRateLabel => 'Rate';
+  String get expensesExchangeRateSetRateLabel => 'Kurs';
 
   @override
   String get expensesExchangeRateSetRequired =>
       'From, to, and rate are required.';
 
   @override
-  String get expensesExchangeRateSetSave => 'Save';
+  String get expensesExchangeRateSetSave => 'Speichern';
 
   @override
-  String get expensesExchangeRateSetSaved => 'Custom rate saved';
+  String get expensesExchangeRateSetSaved => 'Eigener Kurs gespeichert';
 
   @override
   String get expensesExchangeRateSetSaveError =>
-      'Could not save the custom rate.';
+      'Der eigene Kurs konnte nicht gespeichert werden.';
 
   @override
-  String get expensesExchangeRateSetToLabel => 'To';
+  String get expensesExchangeRateSetToLabel => 'Nach';
 
   @override
-  String get expensesExchangeRateSourceCustom => 'Custom';
+  String get expensesExchangeRateSourceCustom => 'Eigener';
 
   @override
-  String get expensesExchangeRatesTitle => 'Exchange Rates';
+  String get expensesExchangeRatesTitle => 'Wechselkurse';
 
   @override
   String get expensesExplorerCancel => 'Cancel';
@@ -2242,7 +2536,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesExplorerStartTimeLabel => 'Start date';
 
   @override
-  String get expensesExplorersTitle => 'Explorers';
+  String get expensesExplorersTitle => 'Explorer';
 
   @override
   String get expensesExplorerTypeLabel => 'Transaction type';
@@ -2936,16 +3230,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Could not upload picture. Try again.';
 
   @override
-  String get expensesReceiptScan => 'Scan Receipt';
+  String get expensesReceiptScan => 'Beleg scannen';
 
   @override
-  String get expensesReceiptScanError => 'Could not read receipt. Try again.';
+  String get expensesReceiptScanError =>
+      'Beleg konnte nicht gelesen werden. Bitte erneut versuchen.';
 
   @override
-  String get expensesReceiptScanned => 'Receipt fields prefilled';
+  String get expensesReceiptScanned => 'Belegdaten übernommen';
 
   @override
-  String get expensesReceiptScanning => 'Reading receipt…';
+  String get expensesReceiptScanning => 'Beleg wird gelesen…';
 
   @override
   String get expensesRecentEmpty => 'No transactions yet.';
@@ -3207,7 +3502,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTagsLoadError => 'Could not load tags. Try again.';
 
   @override
-  String get expensesTagsTitle => 'Tags';
+  String get expensesTagsTitle => 'Schlagwörter';
 
   @override
   String get expensesTemplateAmountLabel => 'Amount';
@@ -3271,35 +3566,35 @@ class AppLocalizationsDe extends AppLocalizations {
       'Templates autofill transactions for recurring payees like rent or salary.';
 
   @override
-  String get expensesTemplatesTitle => 'Templates';
+  String get expensesTemplatesTitle => 'Vorlagen';
 
   @override
-  String get expensesTransactionAddTitle => 'Add Transaction';
+  String get expensesTransactionAddTitle => 'Transaktion hinzufügen';
 
   @override
   String get expensesTransactionAmountInvalid =>
-      'Enter a valid positive amount';
+      'Gib einen gültigen positiven Betrag ein';
 
   @override
-  String get expensesTransactionAmountLabel => 'Amount';
+  String get expensesTransactionAmountLabel => 'Betrag';
 
   @override
-  String get expensesTransactionAmountRequired => 'Amount is required';
+  String get expensesTransactionAmountRequired => 'Betrag ist erforderlich';
 
   @override
   String get expensesTransactionAttachmentDeleteConfirm => 'Remove Attachment';
 
   @override
-  String get expensesTransactionAttachmentLabel => 'Attachment';
+  String get expensesTransactionAttachmentLabel => 'Anhang';
 
   @override
-  String get expensesTransactionAttachmentPickCamera => 'Take Photo';
+  String get expensesTransactionAttachmentPickCamera => 'Foto aufnehmen';
 
   @override
   String get expensesTransactionAttachmentPickFile => 'Pick Document';
 
   @override
-  String get expensesTransactionAttachmentPickImage => 'Pick from Gallery';
+  String get expensesTransactionAttachmentPickImage => 'Aus Galerie wählen';
 
   @override
   String get expensesTransactionAttachmentUploadError =>
@@ -3309,46 +3604,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionAttachmentUploading => 'Uploading receipt…';
 
   @override
-  String get expensesTransactionCategoryLabel => 'Category';
+  String get expensesTransactionCategoryLabel => 'Kategorie';
 
   @override
-  String get expensesTransactionCategoryOptional => 'Category (optional)';
+  String get expensesTransactionCategoryOptional => 'Kategorie (optional)';
 
   @override
-  String get expensesTransactionDateLabel => 'Date';
+  String get expensesTransactionDateLabel => 'Datum';
 
   @override
   String get expensesTransactionDeleteBody =>
-      'This will permanently remove the transaction.';
+      'Die Transaktion wird dauerhaft entfernt.';
 
   @override
-  String get expensesTransactionDeleteCancel => 'Keep';
+  String get expensesTransactionDeleteCancel => 'Behalten';
 
   @override
-  String get expensesTransactionDeleteConfirm => 'Delete';
+  String get expensesTransactionDeleteConfirm => 'Löschen';
 
   @override
-  String get expensesTransactionDeletedSuccess => 'Transaction deleted';
+  String get expensesTransactionDeletedSuccess => 'Transaktion gelöscht';
 
   @override
   String get expensesTransactionDeleteError =>
-      'Could not delete transaction. Try again.';
+      'Transaktion konnte nicht gelöscht werden. Bitte erneut versuchen.';
 
   @override
-  String get expensesTransactionDeleteTitle => 'Delete Transaction';
+  String get expensesTransactionDeleteTitle => 'Transaktion löschen';
 
   @override
   String get expensesTransactionDestWalletLabel => 'Destination Wallet';
 
   @override
-  String get expensesTransactionDestWalletRequired =>
-      'Select a destination wallet';
+  String get expensesTransactionDestWalletRequired => 'Wähle ein Zielkonto';
 
   @override
-  String get expensesTransactionDetailTitle => 'Transaction Detail';
+  String get expensesTransactionDetailTitle => 'Transaktionsdetails';
 
   @override
-  String get expensesTransactionEditTitle => 'Edit Transaction';
+  String get expensesTransactionEditTitle => 'Transaktion bearbeiten';
 
   @override
   String get expensesTransactionFxAddTitle => 'Cross-Currency Transfer';
@@ -3391,44 +3685,44 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionFxSourceAmount => 'Source Amount';
 
   @override
-  String get expensesTransactionListEmpty => 'No transactions yet';
+  String get expensesTransactionListEmpty => 'Noch keine Transaktionen';
 
   @override
   String get expensesTransactionListEmptyBody =>
-      'Record your first transaction to get started.';
+      'Erfasse deine erste Transaktion, um loszulegen.';
 
   @override
   String get expensesTransactionListLoadError =>
-      'Could not load transactions. Try again.';
+      'Transaktionen konnten nicht geladen werden. Bitte erneut versuchen.';
 
   @override
   String get expensesTransactionLoadError =>
-      'Could not load transaction. Try again.';
+      'Transaktion konnte nicht geladen werden. Bitte erneut versuchen.';
 
   @override
-  String get expensesTransactionNotesHint => 'Optional notes';
+  String get expensesTransactionNotesHint => 'Optionale Notizen';
 
   @override
-  String get expensesTransactionNotesLabel => 'Notes';
+  String get expensesTransactionNotesLabel => 'Notizen';
 
   @override
   String get expensesTransactionPayeeHint => 'Who paid or received?';
 
   @override
-  String get expensesTransactionPayeeLabel => 'Payee';
+  String get expensesTransactionPayeeLabel => 'Zahlungsempfänger';
 
   @override
-  String get expensesTransactionSave => 'Save Transaction';
+  String get expensesTransactionSave => 'Transaktion speichern';
 
   @override
-  String get expensesTransactionSaveChanges => 'Save Changes';
+  String get expensesTransactionSaveChanges => 'Änderungen speichern';
 
   @override
-  String get expensesTransactionSavedSuccess => 'Transaction saved';
+  String get expensesTransactionSavedSuccess => 'Transaktion gespeichert';
 
   @override
   String get expensesTransactionSaveError =>
-      'Could not save transaction. Try again.';
+      'Transaktion konnte nicht gespeichert werden. Bitte erneut versuchen.';
 
   @override
   String get expensesTransactionsTitle => 'Alle Transaktionen';
@@ -3437,10 +3731,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionTitle => 'Transactions';
 
   @override
-  String get expensesTransactionToday => 'Today';
+  String get expensesTransactionToday => 'Heute';
 
   @override
-  String get expensesTransactionTypeExpense => 'Expense';
+  String get expensesTransactionTypeExpense => 'Ausgabe';
 
   @override
   String get expensesTransactionTypeFxTransfer => 'FX Transfer';
@@ -3461,25 +3755,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionTypeTransfer => 'Überweisung';
 
   @override
-  String get expensesTransactionUpdatedSuccess => 'Changes saved';
+  String get expensesTransactionUpdatedSuccess => 'Änderungen gespeichert';
 
   @override
-  String get expensesTransactionViewTransactions => 'View Transactions';
+  String get expensesTransactionViewTransactions => 'Transaktionen anzeigen';
 
   @override
-  String get expensesTransactionWalletLabel => 'Wallet';
+  String get expensesTransactionWalletLabel => 'Konto';
 
   @override
-  String get expensesTransactionWalletRequired => 'Select a wallet';
+  String get expensesTransactionWalletRequired => 'Wähle ein Konto';
 
   @override
-  String get expensesTransactionYesterday => 'Yesterday';
+  String get expensesTransactionYesterday => 'Gestern';
 
   @override
-  String get expensesUnarchiveWalletTooltip => 'Unarchive wallet';
+  String get expensesUnarchiveWalletTooltip => 'Geldbörse wiederherstellen';
 
   @override
-  String get expensesWalletArchivedSuccess => 'Wallet archived';
+  String get expensesWalletArchivedSuccess => 'Geldbörse archiviert';
 
   @override
   String get expensesWalletAccountTypeSingle => 'Single account';
@@ -3488,106 +3782,110 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesWalletAccountTypeMulti => 'Account with sub-accounts';
 
   @override
-  String get expensesWalletBalanceLabel => 'Balance';
+  String get expensesWalletBalanceLabel => 'Kontostand';
 
   @override
-  String get expensesWalletCurrencyHint => 'USD, EUR, SYP …';
+  String get expensesWalletCurrencyHint => 'USD, EUR, CHF …';
 
   @override
   String get expensesWalletCurrencyInvalid =>
-      'Enter a valid 3-letter currency code';
+      'Gib einen gültigen dreistelligen Währungscode ein';
 
   @override
-  String get expensesWalletCurrencyLabel => 'Currency';
+  String get expensesWalletCurrencyLabel => 'Währung';
 
   @override
-  String get expensesWalletColorLabel => 'Color';
+  String get expensesWalletColorLabel => 'Farbe';
 
   @override
-  String get expensesWalletDeletedSuccess => 'Wallet deleted';
+  String get expensesWalletDeletedSuccess => 'Geldbörse gelöscht';
 
   @override
-  String get expensesWalletDeleteError => 'Could not delete wallet. Try again.';
+  String get expensesWalletDeleteError =>
+      'Geldbörse konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get expensesWalletLoadError => 'Could not load wallet. Try again.';
+  String get expensesWalletLoadError =>
+      'Geldbörse konnte nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get expensesWalletNameHint => 'e.g. Main Account';
+  String get expensesWalletNameHint => 'z. B. Hauptkonto';
 
   @override
   String get expensesWalletNameLabel => 'Name';
 
   @override
-  String get expensesWalletInitialBalanceLabel => 'Initial balance';
+  String get expensesWalletInitialBalanceLabel => 'Anfangsbestand';
 
   @override
-  String get expensesWalletInitialBalanceHint => 'e.g. 0.00';
+  String get expensesWalletInitialBalanceHint => 'z. B. 0,00';
 
   @override
-  String get expensesWalletParentLabel => 'Parent wallet';
+  String get expensesWalletParentLabel => 'Übergeordnete Geldbörse';
 
   @override
-  String get expensesWalletParentNone => 'No parent';
+  String get expensesWalletParentNone => 'Keine übergeordnete';
 
   @override
-  String get expensesWalletNameRequired => 'Name is required';
+  String get expensesWalletNameRequired => 'Name ist erforderlich';
 
   @override
-  String get expensesWalletNotesHint => 'Optional notes';
+  String get expensesWalletNotesHint => 'Optionale Notizen';
 
   @override
-  String get expensesWalletNotesLabel => 'Notes';
+  String get expensesWalletNotesLabel => 'Notizen';
 
   @override
-  String get expensesWalletsArchivedEmpty => 'No archived wallets';
+  String get expensesWalletsArchivedEmpty => 'Keine archivierten Geldbörsen';
 
   @override
   String get expensesWalletsArchivedEmptyBody =>
-      'Archived wallets will appear here.';
+      'Archivierte Geldbörsen erscheinen hier.';
 
   @override
-  String get expensesWalletSave => 'Save Wallet';
+  String get expensesWalletSave => 'Geldbörse speichern';
 
   @override
-  String get expensesWalletSaveChanges => 'Save Changes';
+  String get expensesWalletSaveChanges => 'Änderungen speichern';
 
   @override
-  String get expensesWalletSavedSuccess => 'Wallet saved';
+  String get expensesWalletSavedSuccess => 'Geldbörse gespeichert';
 
   @override
-  String get expensesWalletSaveError => 'Could not save wallet. Try again.';
+  String get expensesWalletSaveError =>
+      'Geldbörse konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get expensesWalletsEmpty => 'No wallets yet';
+  String get expensesWalletsEmpty => 'Noch keine Geldbörsen';
 
   @override
   String get expensesWalletsEmptyBody =>
-      'Add a wallet to start tracking your money.';
+      'Füge eine Geldbörse hinzu, um dein Geld im Blick zu behalten.';
 
   @override
-  String get expensesWalletsLoadError => 'Could not load wallets. Try again.';
+  String get expensesWalletsLoadError =>
+      'Geldbörsen konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get expensesWalletsTabActive => 'Active';
+  String get expensesWalletsTabActive => 'Aktiv';
 
   @override
-  String get expensesWalletsTabArchived => 'Archived';
+  String get expensesWalletsTabArchived => 'Archiviert';
 
   @override
   String get expensesWalletStatusLabel => 'Status';
 
   @override
-  String get expensesWalletStatusActive => 'Active';
+  String get expensesWalletStatusActive => 'Aktiv';
 
   @override
-  String get expensesWalletStatusArchived => 'Archived';
+  String get expensesWalletStatusArchived => 'Archiviert';
 
   @override
-  String get expensesWalletStatusClosed => 'Closed';
+  String get expensesWalletStatusClosed => 'Geschlossen';
 
   @override
-  String get expensesWalletTypeLabel => 'Type';
+  String get expensesWalletTypeLabel => 'Art';
 
   @override
   String get expensesWalletsTitle => 'Geldbörsen';
@@ -3626,10 +3924,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine Geldbörsen entsprechen der Suche';
 
   @override
-  String get expensesWalletUnarchivedSuccess => 'Wallet unarchived';
+  String get expensesWalletUnarchivedSuccess => 'Geldbörse wiederhergestellt';
 
   @override
-  String get expensesWalletUpdatedSuccess => 'Changes saved';
+  String get expensesWalletUpdatedSuccess => 'Änderungen gespeichert';
 
   @override
   String get expiry => 'Ablaufdatum';
@@ -3639,7 +3937,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fileTooLargeAttachment =>
-      'Attachment is too large. Try a smaller file.';
+      'Der Anhang ist zu groß. Versuche eine kleinere Datei.';
 
   @override
   String get fileTooLargeCsv =>
@@ -3650,11 +3948,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String foodActiveFiltersCount(int count) {
-    return '$count aktive Filter';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktive Filter',
+      one: '1 aktiver Filter',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get foodAddBatch => 'Add Batch';
+  String get foodAddBatch => 'Charge hinzufügen';
 
   @override
   String get foodAddItem => 'Lebensmittel hinzufügen';
@@ -3681,7 +3985,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodAuditActionUpdated => 'Aktualisiert';
 
   @override
-  String get foodAuditByLocation => 'By location';
+  String get foodAuditByLocation => 'Nach Ort';
 
   @override
   String get foodAuditClearFilters => 'Suche und Filter zurücksetzen';
@@ -3723,7 +4027,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodAuditFilterPeriod => 'Zeitraum';
 
   @override
-  String get foodAuditGlobal => 'Audit log';
+  String get foodAuditGlobal => 'Protokoll';
 
   @override
   String get foodAuditHideFilters => 'Filter ausblenden';
@@ -3856,13 +4160,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodBarcodeScannerSwitchCamera => 'Kamera wechseln';
 
   @override
-  String get foodBarcodeScanning => 'Point camera at barcode';
+  String get foodBarcodeScanning => 'Kamera auf den Barcode richten';
 
   @override
   String get foodBatchConsumed => 'Verbraucht';
 
   @override
-  String get foodBatchesTitle => 'Batches';
+  String get foodBatchesTitle => 'Chargen';
 
   @override
   String get foodBatchExpired => 'Abgelaufen';
@@ -4090,7 +4394,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodCategoriesSortAscending => 'Von A bis Z sortieren';
 
   @override
-  String get foodCategoriesSortByName => 'Sort by name';
+  String get foodCategoriesSortByName => 'Nach Name sortieren';
 
   @override
   String get foodCategoriesSortDescending => 'Von Z bis A sortieren';
@@ -4164,30 +4468,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodColumnsTitle => 'Tabellenspalten';
 
   @override
-  String get foodConsumeAction => 'Consume';
+  String get foodConsumeAction => 'Verbrauchen';
 
   @override
-  String get foodConsumeCancel => 'Keep batch';
+  String get foodConsumeCancel => 'Charge behalten';
 
   @override
-  String get foodConsumeCta => 'Confirm Consumption';
+  String get foodConsumeCta => 'Verbrauch bestätigen';
 
   @override
   String get foodConsumeError =>
       'Verbrauch konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get foodConsumeQuantityLabel => 'Quantity to consume';
+  String get foodConsumeQuantityLabel => 'Zu verbrauchende Menge';
 
   @override
   String get foodConsumeSuccess => 'Bestand verbraucht';
 
   @override
-  String get foodConsumeTitle => 'Consume Batch';
+  String get foodConsumeTitle => 'Charge verbrauchen';
 
   @override
   String foodConsumeValidationError(num available) {
-    return 'Enter a quantity between 1 and $available.';
+    return 'Gib eine Menge zwischen 1 und $available ein.';
   }
 
   @override
@@ -4275,7 +4579,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Lebensmittel und alle Chargen löschen? Dies kann nicht rückgängig gemacht werden.';
 
   @override
-  String get foodDeleteItemMenu => 'Delete item';
+  String get foodDeleteItemMenu => 'Artikel löschen';
 
   @override
   String get foodDeleteItemTitle => 'Lebensmittel löschen';
@@ -4409,16 +4713,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodEditTitle => 'Lebensmittel bearbeiten';
 
   @override
-  String get foodExpiredWarning => 'Expired';
+  String get foodExpiredWarning => 'Abgelaufen';
 
   @override
   String get foodExpiringSoon => 'Läuft bald ab';
 
   @override
-  String get foodExpiringWarning => 'Expiring soon';
+  String get foodExpiringWarning => 'Läuft bald ab';
 
   @override
-  String get foodExpiryLabel => 'Expiry date';
+  String get foodExpiryLabel => 'Ablaufdatum';
 
   @override
   String foodExpiryStatsExpired(int count) {
@@ -4564,21 +4868,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodLowStockThresholdLabel => 'Grenzwert für niedrigen Bestand';
 
   @override
-  String get foodLowStockWarning => 'Low stock';
+  String get foodLowStockWarning => 'Geringer Bestand';
 
   @override
   String get foodMarkConsumedError =>
       'Der Artikel konnte nicht als verbraucht markiert werden. Versuche es erneut.';
 
   @override
+  String get foodMarkConsumedNothingLeft =>
+      'Nichts mehr zu verbrauchen: Alle Chargen sind bereits aufgebraucht.';
+
+  @override
+  String get pantryBatchNumberTaken =>
+      'Dieser Artikel hat bereits eine Charge mit dieser Nummer.';
+
+  @override
   String get foodMarkConsumedSuccess => 'Artikel als verbraucht markiert.';
 
   @override
-  String get foodModule => 'Food';
+  String get foodModule => 'Lebensmittel';
 
   @override
   String get foodModuleDescription =>
-      'Track your food inventory, expiry dates, and consumption';
+      'Lebensmittelvorrat, Ablaufdaten und Verbrauch verfolgen';
 
   @override
   String get foodNameLabel => 'Name';
@@ -4609,7 +4921,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodQuickAll => 'Alle Artikel';
 
   @override
-  String get foodRecentItems => 'Recent Items';
+  String get foodRecentItems => 'Zuletzt hinzugefügt';
 
   @override
   String get foodRefreshError =>
@@ -4619,10 +4931,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodRefreshTooltip => 'Lebensmittel aktualisieren';
 
   @override
-  String get foodRefreshWarnings => 'Re-check warnings';
+  String get foodRefreshWarnings => 'Warnungen erneut prüfen';
 
   @override
-  String get foodRefreshWarningsFailed => 'Could not refresh warnings.';
+  String get foodRefreshWarningsFailed =>
+      'Warnungen konnten nicht aktualisiert werden.';
 
   @override
   String get foodSaveChanges => 'Änderungen speichern';
@@ -4712,7 +5025,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodViewGrid => 'Raster';
 
   @override
-  String get foodViewHistory => 'View history';
+  String get foodViewHistory => 'Verlauf anzeigen';
 
   @override
   String get foodViewList => 'Liste';
@@ -4732,7 +5045,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String foodWarningViewAll(int count) {
-    return 'View all ($count)';
+    return 'Alle anzeigen ($count)';
   }
 
   @override
@@ -4743,7 +5056,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entwickler-Override: Verhalten, als ob offline, auch wenn eine Verbindung besteht. Zum Testen von Offline-Flows.';
 
   @override
-  String get forgotPassword => 'Forgot Password?';
+  String get forgotPassword => 'Passwort vergessen?';
 
   @override
   String get forgotPasswordBody =>
@@ -4760,7 +5073,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Hoomi could not send the reset link. Check your connection and try again.';
 
   @override
-  String get forgotPasswordHeading => 'Forgot your password?';
+  String get forgotPasswordHeading => 'Passwort vergessen?';
+
+  @override
+  String get forgotPasswordUnavailable =>
+      'Das Zurücksetzen des Passworts ist noch nicht verfügbar. Wende dich an einen Administrator.';
 
   @override
   String get forgotPasswordSendAgain => 'Send again';
@@ -4779,59 +5096,79 @@ class AppLocalizationsDe extends AppLocalizations {
   String get forgotPasswordSuccessTitle => 'Check your email';
 
   @override
-  String get generateQrLabel => 'Generate QR Label';
+  String get generateQrLabel => 'QR-Etikett erstellen';
 
   @override
-  String get globalSearchClearRecent => 'Clear recent';
+  String get globalSearchClearRecent => 'Verlauf löschen';
 
   @override
-  String get globalSearchError => 'Could not load results. Try again.';
+  String get globalSearchError =>
+      'Ergebnisse konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get globalSearchHint => 'Search your inventory';
+  String get globalSearchHint => 'Alles durchsuchen';
 
   @override
   String get globalSearchHintBody =>
-      'Find items by name, description, or asset ID';
+      'Finde Gegenstände, Vorräte, Einkäufe, Ausgaben, Bildschirme und mehr';
 
   @override
-  String get globalSearchNoResults => 'No items found';
+  String get globalSearchNoResults => 'Keine Ergebnisse';
 
   @override
-  String get globalSearchNoResultsBody => 'Try a different search term';
+  String get globalSearchNoResultsBody => 'Versuche einen anderen Suchbegriff';
 
   @override
-  String get globalSearchPlaceholder => 'Search items...';
+  String get globalSearchPlaceholder => 'Suchen…';
 
   @override
-  String get globalSearchRecent => 'Recent';
+  String get globalSearchRecent => 'Zuletzt gesucht';
 
   @override
-  String get globalSearchScreensSection => 'Screens';
+  String get globalSearchScreensSection => 'Bildschirme';
 
   @override
-  String get globalSearchTooltip => 'Search';
+  String get globalSearchTooltip => 'Suchen';
 
   @override
-  String get groupLoadError => 'Could not load collections. Try again.';
-
-  @override
-  String get groupNoOthers => 'No other collections';
-
-  @override
-  String groupSwitchedSuccess(String name) {
-    return 'Switched to $name';
+  String searchMinCharsHint(int count) {
+    return 'Gib mindestens $count Zeichen ein, um zu suchen';
   }
 
   @override
-  String get groupSwitcherTitle => 'Switch Collection';
+  String searchShortcutTip(String shortcut) {
+    return 'Tipp: Drücke $shortcut an beliebiger Stelle, um die Suche zu öffnen';
+  }
+
+  @override
+  String get searchOfflineError =>
+      'Du bist offline. Verbinde dich mit dem Internet, um zu suchen.';
+
+  @override
+  String get searchPartialError =>
+      'Einige Ergebnisse konnten nicht geladen werden.';
+
+  @override
+  String get groupLoadError =>
+      'Sammlungen konnten nicht geladen werden. Versuche es erneut.';
+
+  @override
+  String get groupNoOthers => 'Keine weiteren Sammlungen';
+
+  @override
+  String groupSwitchedSuccess(String name) {
+    return 'Zu $name gewechselt';
+  }
+
+  @override
+  String get groupSwitcherTitle => 'Sammlung wechseln';
 
   @override
   String get groupTokenHelper =>
       'Optional invitation token from your household.';
 
   @override
-  String get groupTokenLabel => 'Group Token';
+  String get groupTokenLabel => 'Gruppen-Token';
 
   @override
   String get hideEmptyFieldsTooltip => 'Hide empty fields';
@@ -4840,7 +5177,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hidePassword => 'Passwort ausblenden';
 
   @override
-  String get home => 'Home';
+  String get home => 'Start';
 
   @override
   String get homeSettings => 'Home Settings';
@@ -4879,96 +5216,97 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get importsExportAction => 'Export CSV';
+  String get importsExportAction => 'CSV exportieren';
 
   @override
   String get importsExportDescription =>
-      'Download your items as a CSV spreadsheet.';
+      'Lade deine Gegenstände als CSV-Tabelle herunter.';
 
   @override
-  String get importsExportError => 'Export failed. Try again.';
+  String get importsExportError => 'Export fehlgeschlagen. Versuche es erneut.';
 
   @override
-  String get importsExportSuccess => 'Items exported.';
+  String get importsExportSuccess => 'Gegenstände exportiert.';
 
   @override
-  String get importsExportTitle => 'Export items';
+  String get importsExportTitle => 'Gegenstände exportieren';
 
   @override
-  String get importsHint => 'Imports use the same CSV format as exports.';
+  String get importsHint =>
+      'Importe verwenden dasselbe CSV-Format wie Exporte.';
 
   @override
-  String get importsImportAction => 'Choose CSV file';
+  String get importsImportAction => 'CSV-Datei wählen';
 
   @override
   String get importsImportDescription =>
-      'Upload a CSV file to add or merge items.';
+      'Lade eine CSV-Datei hoch, um Gegenstände hinzuzufügen oder zusammenzuführen.';
 
   @override
   String get importsImportError =>
-      'Import failed. Check the file and try again.';
+      'Import fehlgeschlagen. Prüfe die Datei und versuche es erneut.';
 
   @override
   String importsImportSuccess(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count items.',
-      one: 'Imported 1 item.',
-      zero: 'No items imported.',
+      other: '$count Gegenstände importiert.',
+      one: '1 Gegenstand importiert.',
+      zero: 'Keine Gegenstände importiert.',
     );
     return '$_temp0';
   }
 
   @override
-  String get importsImportTitle => 'Import items';
+  String get importsImportTitle => 'Gegenstände importieren';
 
   @override
-  String get importsTile => 'Imports / Exports';
+  String get importsTile => 'Import / Export';
 
   @override
-  String get importsTitle => 'Imports / Exports';
+  String get importsTitle => 'Import / Export';
 
   @override
   String get increaseQuantityTooltip => 'Menge erhöhen';
 
   @override
   String get insecureHttpWarning =>
-      'This server uses HTTP. Use it only for local or trusted development servers.';
+      'Dieser Server verwendet HTTP. Nutze ihn nur für lokale oder vertrauenswürdige Entwicklungsserver.';
 
   @override
-  String get insuranceCoverageEndLabel => 'Coverage End';
+  String get insuranceCoverageEndLabel => 'Versicherungsende';
 
   @override
-  String get insuranceCoverageStartLabel => 'Coverage Start';
+  String get insuranceCoverageStartLabel => 'Versicherungsbeginn';
 
   @override
-  String get insuranceNotesLabel => 'Insurance notes';
+  String get insuranceNotesLabel => 'Versicherungsnotizen';
 
   @override
-  String get insurancePolicyNumberLabel => 'Policy number';
+  String get insurancePolicyNumberLabel => 'Policennummer';
 
   @override
-  String get insuranceSection => 'Insurance';
+  String get insuranceSection => 'Versicherung';
 
   @override
   String get invalidServerUrlError =>
-      'Enter a valid server URL starting with http:// or https://.';
+      'Gib eine gültige Server-URL ein, die mit http:// oder https:// beginnt.';
 
   @override
-  String get inventoryModule => 'Inventory';
+  String get inventoryModule => 'Inventar';
 
   @override
-  String get inviteCreate => 'Create Invitation';
+  String get inviteCreate => 'Einladung erstellen';
 
   @override
   String get inviteCreateDiscard => 'Discard';
 
   @override
-  String get inviteCreateTitle => 'New Invitation';
+  String get inviteCreateTitle => 'Neue Einladung';
 
   @override
-  String get inviteExpired => 'Expired';
+  String get inviteExpired => 'Abgelaufen';
 
   @override
   String inviteExpiresIn(int days) {
@@ -4976,19 +5314,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get inviteLinkCopied => 'Invitation link copied.';
+  String get inviteLinkCopied => 'Einladungslink kopiert.';
 
   @override
   String get inviteRole => 'Role (optional)';
 
   @override
-  String get invitesEmpty => 'No active invitations.';
+  String get invitesEmpty => 'Keine aktiven Einladungen.';
 
   @override
-  String get invitesTile => 'Invitations';
+  String get invitesTile => 'Einladungen';
 
   @override
-  String get invitesTitle => 'Invitations';
+  String get invitesTitle => 'Einladungen';
 
   @override
   String itemAssetId(String assetId) {
@@ -4996,19 +5334,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get itemBackToInventory => 'Back to Inventory';
+  String get itemBackToInventory => 'Zurück zum Inventar';
 
   @override
-  String get itemConditionFair => 'Fair';
+  String get itemConditionFair => 'Akzeptabel';
 
   @override
-  String get itemConditionGood => 'Good';
+  String get itemConditionGood => 'Gut';
 
   @override
-  String get itemConditionNew => 'New';
+  String get itemConditionNew => 'Neu';
 
   @override
-  String get itemConditionPoor => 'Poor';
+  String get itemConditionPoor => 'Schlecht';
 
   @override
   String itemCreatedAt(String dateTime) {
@@ -5016,32 +5354,34 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get itemDeleteTooltip => 'Delete Item';
+  String get itemDeleteTooltip => 'Gegenstand löschen';
 
   @override
-  String get itemDetailLoadError => 'Hoomi could not load this item.';
+  String get itemDetailLoadError =>
+      'Hoomi konnte diesen Gegenstand nicht laden.';
 
   @override
-  String get itemDetailLoading => 'Loading item details...';
+  String get itemDetailLoading => 'Gegenstandsdetails werden geladen…';
 
   @override
-  String get itemDetailNotFoundBody => 'This item is no longer available.';
+  String get itemDetailNotFoundBody =>
+      'Dieser Gegenstand ist nicht mehr verfügbar.';
 
   @override
-  String get itemDetailNotFoundTitle => 'Item not found';
+  String get itemDetailNotFoundTitle => 'Gegenstand nicht gefunden';
 
   @override
-  String get itemDetailRetry => 'Reload Item Details';
+  String get itemDetailRetry => 'Details neu laden';
 
   @override
-  String get itemDetailsNoLocation => 'No location';
+  String get itemDetailsNoLocation => 'Kein Standort';
 
   @override
   String get itemDetailsNoValue => 'No value';
 
   @override
   String get itemDetailStaleWarning =>
-      'Item details may be out of date. Pull to refresh again.';
+      'Die Details sind möglicherweise veraltet. Zum Aktualisieren erneut nach unten ziehen.';
 
   @override
   String get itemEditTooltip => 'Edit Item';
@@ -5054,22 +5394,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemForm409ViewItem => 'View Item';
 
   @override
-  String get itemFormAddAttachment => 'Add attachment';
+  String get itemFormAddAttachment => 'Anhang hinzufügen';
 
   @override
-  String get itemFormAddField => 'Add field';
+  String get itemFormAddField => 'Feld hinzufügen';
 
   @override
-  String get itemFormArchivedLabel => 'Archived';
+  String get itemFormArchivedLabel => 'Archiviert';
 
   @override
-  String get itemFormArchivedSubtitle => 'Hide this item from active inventory';
+  String get itemFormArchivedSubtitle =>
+      'Diesen Gegenstand im aktiven Bestand ausblenden';
 
   @override
   String get itemFormAssetIdHint => 'e.g. SN-00123';
 
   @override
-  String get itemFormAssetIdLabel => 'Asset ID';
+  String get itemFormAssetIdLabel => 'Inventarnummer';
 
   @override
   String get itemFormAttachmentsHelp =>
@@ -5079,56 +5420,57 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemFormBarcodeLabel => 'Barcode';
 
   @override
-  String get itemFormConditionLabel => 'Condition';
+  String get itemFormConditionLabel => 'Zustand';
 
   @override
-  String get itemFormCoverageEndHint => 'Pick a date';
+  String get itemFormCoverageEndHint => 'Datum wählen';
 
   @override
-  String get itemFormCoverageEndLabel => 'Coverage End';
+  String get itemFormCoverageEndLabel => 'Versicherungsende';
 
   @override
-  String get itemFormCoverageStartHint => 'Pick a date';
+  String get itemFormCoverageStartHint => 'Datum wählen';
 
   @override
-  String get itemFormCoverageStartLabel => 'Coverage Start';
+  String get itemFormCoverageStartLabel => 'Versicherungsbeginn';
 
   @override
   String get itemFormCustomFieldEditingSoon =>
       'Custom field editing will appear here.';
 
   @override
-  String get itemFormCustomFieldRemoved => 'Custom field removed.';
+  String get itemFormCustomFieldRemoved => 'Benutzerdefiniertes Feld entfernt.';
 
   @override
-  String get itemFormCustomFieldsEmpty => 'No custom fields yet.';
+  String get itemFormCustomFieldsEmpty =>
+      'Noch keine benutzerdefinierten Felder.';
 
   @override
   String get itemFormCustomFieldsSection => 'Custom Fields';
 
   @override
-  String get itemFormCustomFieldUndo => 'Undo';
+  String get itemFormCustomFieldUndo => 'Rückgängig';
 
   @override
-  String get itemFormDateClearTooltip => 'Clear date';
+  String get itemFormDateClearTooltip => 'Datum löschen';
 
   @override
-  String get itemFormDescriptionLabel => 'Description';
+  String get itemFormDescriptionLabel => 'Beschreibung';
 
   @override
-  String get itemFormFieldDone => 'Done';
+  String get itemFormFieldDone => 'Fertig';
 
   @override
-  String get itemFormFieldNameHint => 'e.g. Serial Number';
+  String get itemFormFieldNameHint => 'z. B. Seriennummer';
 
   @override
-  String get itemFormFieldNameLabel => 'Field name';
+  String get itemFormFieldNameLabel => 'Feldname';
 
   @override
-  String get itemFormFieldTypeLabel => 'Type';
+  String get itemFormFieldTypeLabel => 'Typ';
 
   @override
-  String get itemFormFieldTypeNumber => 'Number';
+  String get itemFormFieldTypeNumber => 'Zahl';
 
   @override
   String get itemFormFieldTypeText => 'Text';
@@ -5137,160 +5479,165 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemFormFieldValueHintNumber => '0';
 
   @override
-  String get itemFormFieldValueHintText => 'Enter value';
+  String get itemFormFieldValueHintText => 'Wert eingeben';
 
   @override
-  String get itemFormFieldValueLabel => 'Value';
+  String get itemFormFieldValueLabel => 'Wert';
 
   @override
-  String get itemFormInsuranceNotesLabel => 'Insurance Notes';
+  String get itemFormInsuranceNotesLabel => 'Versicherungsnotizen';
 
   @override
-  String get itemFormInsuranceProviderLabel => 'Insurance Provider';
+  String get itemFormInsuranceProviderLabel => 'Versicherer';
 
   @override
-  String get itemFormInsuranceValueLabel => 'Insurance Value';
+  String get itemFormInsuranceValueLabel => 'Versicherungswert';
 
   @override
-  String get itemFormInsuredLabel => 'Insured';
+  String get itemFormInsuredLabel => 'Versichert';
 
   @override
-  String get itemFormLifetimeWarrantyLabel => 'Lifetime Warranty';
+  String get itemFormLifetimeWarrantyLabel => 'Lebenslange Garantie';
 
   @override
-  String get itemFormLoadError => 'Hoomi could not load this item form.';
+  String get itemFormLoadError =>
+      'Hoomi konnte dieses Gegenstandsformular nicht laden.';
 
   @override
-  String get itemFormLoading => 'Loading item form...';
+  String get itemFormLoading => 'Gegenstandsformular wird geladen…';
 
   @override
-  String get itemFormLocationLabel => 'Location';
+  String get itemFormLocationLabel => 'Ort';
 
   @override
   String itemFormLockedParentBanner(String parentItemName) {
-    return 'Sub-item of: $parentItemName';
+    return 'Untergegenstand von: $parentItemName';
   }
 
   @override
-  String get itemFormLowStockThresholdLabel => 'Low-Stock Threshold';
+  String get itemFormLowStockThresholdLabel => 'Mindestbestand';
 
   @override
-  String get itemFormManufacturerLabel => 'Manufacturer';
+  String get itemFormManufacturerLabel => 'Hersteller';
 
   @override
-  String get itemFormModelNumberLabel => 'Model Number';
+  String get itemFormModelNumberLabel => 'Modellnummer';
 
   @override
-  String get itemFormNoLocationSelected => 'No location selected';
+  String get itemFormNoLocationSelected => 'Kein Ort ausgewählt';
 
   @override
-  String get itemFormNoTagsSelected => 'No tags selected';
+  String get itemFormNoTagsSelected => 'Keine Tags ausgewählt';
 
   @override
-  String get itemFormNotesLabel => 'Notes';
+  String get itemFormNotesLabel => 'Notizen';
 
   @override
-  String get itemFormParentItemClearTooltip => 'Remove parent';
+  String get itemFormParentItemClearTooltip =>
+      'Übergeordneten Gegenstand entfernen';
 
   @override
-  String get itemFormParentItemHint => 'No parent item';
+  String get itemFormParentItemHint => 'Kein übergeordneter Gegenstand';
 
   @override
-  String get itemFormParentItemLabel => 'Parent Item';
+  String get itemFormParentItemLabel => 'Übergeordneter Gegenstand';
 
   @override
-  String get itemFormParentItemTapHint => 'tap to choose';
+  String get itemFormParentItemTapHint => 'zum Auswählen tippen';
 
   @override
-  String get itemFormParentSearchEmpty => 'No items found.';
+  String get itemFormParentSearchEmpty => 'Keine Gegenstände gefunden.';
 
   @override
-  String get itemFormParentSearchEmptyBody => 'Try a different search term.';
+  String get itemFormParentSearchEmptyBody =>
+      'Versuche einen anderen Suchbegriff.';
 
   @override
-  String get itemFormParentSearchHint => 'Search items…';
+  String get itemFormParentSearchHint => 'Gegenstände suchen…';
 
   @override
-  String get itemFormPolicyNumberLabel => 'Policy Number';
+  String get itemFormPolicyNumberLabel => 'Policennummer';
 
   @override
-  String get itemFormPurchaseDateHint => 'Pick a date';
+  String get itemFormPurchaseDateHint => 'Datum wählen';
 
   @override
-  String get itemFormPurchaseDateLabel => 'Purchase Date';
+  String get itemFormPurchaseDateLabel => 'Kaufdatum';
 
   @override
-  String get itemFormPurchaseFromLabel => 'Purchase From';
+  String get itemFormPurchaseFromLabel => 'Gekauft bei';
 
   @override
-  String get itemFormQuantityLabel => 'Quantity';
+  String get itemFormQuantityLabel => 'Menge';
 
   @override
-  String get itemFormSaveError => 'Hoomi could not save this item. Try again.';
+  String get itemFormSaveError =>
+      'Hoomi konnte diesen Gegenstand nicht speichern. Versuche es erneut.';
 
   @override
-  String get itemFormSaveRetry => 'Retry';
+  String get itemFormSaveRetry => 'Erneut versuchen';
 
   @override
-  String get itemFormSelectParentTitle => 'Select Parent Item';
+  String get itemFormSelectParentTitle => 'Übergeordneten Gegenstand wählen';
 
   @override
-  String get itemFormSerialNumberLabel => 'Serial Number';
+  String get itemFormSerialNumberLabel => 'Seriennummer';
 
   @override
-  String get itemFormSoldDateHint => 'Pick a date';
+  String get itemFormSoldDateHint => 'Datum wählen';
 
   @override
-  String get itemFormSoldDateLabel => 'Sold Date';
+  String get itemFormSoldDateLabel => 'Verkaufsdatum';
 
   @override
-  String get itemFormSoldDetailsSection => 'Sold Details';
+  String get itemFormSoldDetailsSection => 'Verkaufsdetails';
 
   @override
-  String get itemFormSoldNotesHint => 'Any notes about the sale';
+  String get itemFormSoldNotesHint => 'Notizen zum Verkauf';
 
   @override
-  String get itemFormSoldNotesLabel => 'Sold Notes';
+  String get itemFormSoldNotesLabel => 'Verkaufsnotizen';
 
   @override
-  String get itemFormSoldPriceHint => '0.00';
+  String get itemFormSoldPriceHint => '0,00';
 
   @override
-  String get itemFormSoldPriceLabel => 'Sold Price';
+  String get itemFormSoldPriceLabel => 'Verkaufspreis';
 
   @override
-  String get itemFormSoldToHint => 'Buyer name or entity';
+  String get itemFormSoldToHint => 'Name des Käufers oder der Organisation';
 
   @override
-  String get itemFormSoldToLabel => 'Sold To';
+  String get itemFormSoldToLabel => 'Verkauft an';
 
   @override
   String get itemFormStatusSection => 'Status';
 
   @override
-  String get itemFormSyncChildLocationsLabel => 'Sync child item locations';
+  String get itemFormSyncChildLocationsLabel =>
+      'Orte der Untergegenstände synchronisieren';
 
   @override
   String get itemFormSyncChildLocationsSubtitle =>
-      'Update child items when this item\'s location changes';
+      'Untergegenstände aktualisieren, wenn sich der Ort dieses Gegenstands ändert';
 
   @override
   String get itemFormTagsLabel => 'Tags';
 
   @override
-  String get itemFormTitleCreate => 'Create Item';
+  String get itemFormTitleCreate => 'Gegenstand erstellen';
 
   @override
-  String get itemFormTitleEdit => 'Edit Item';
+  String get itemFormTitleEdit => 'Gegenstand bearbeiten';
 
   @override
-  String get itemFormTypeConsumable => 'Consumable';
+  String get itemFormTypeConsumable => 'Verbrauchsgut';
 
   @override
-  String get itemFormTypeDurable => 'Durable';
+  String get itemFormTypeDurable => 'Gebrauchsgut';
 
   @override
-  String get itemFormTypeLabel => 'Item Type';
+  String get itemFormTypeLabel => 'Gegenstandstyp';
 
   @override
   String get itemFormTypeNone => 'None';
@@ -5299,29 +5646,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemFormValueLabel => 'Value';
 
   @override
-  String get itemFormWarrantyDetailsLabel => 'Warranty Details';
+  String get itemFormWarrantyDetailsLabel => 'Garantiedetails';
 
   @override
-  String get itemFormWarrantyExpiresHint => 'Select expiry date';
+  String get itemFormWarrantyExpiresHint => 'Ablaufdatum wählen';
 
   @override
-  String get itemFormWarrantyExpiresLabel => 'Warranty Expires';
+  String get itemFormWarrantyExpiresLabel => 'Garantie läuft ab';
 
   @override
-  String get itemInformationSection => 'Item Information';
+  String get itemInformationSection => 'Informationen';
 
   @override
   String itemInsuranceCoverageLabel(String value) {
-    return 'Coverage: $value';
+    return 'Deckung: $value';
   }
 
   @override
   String itemInsuranceProviderLabel(String value) {
-    return 'Provider: $value';
+    return 'Versicherer: $value';
   }
 
   @override
-  String get itemLocationSection => 'Item Location';
+  String get itemLocationSection => 'Standort';
 
   @override
   String itemManufacturerLabel(String value) {
@@ -5330,7 +5677,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemMediaMutationFailure =>
-      'Media changes failed. The saved item details are still visible.';
+      'Medienänderungen sind fehlgeschlagen. Die gespeicherten Details bleiben sichtbar.';
 
   @override
   String itemModelLabel(String value) {
@@ -5338,11 +5685,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get itemNameLabel => 'Item Name';
+  String get itemNameLabel => 'Name des Gegenstands';
 
   @override
   String get itemPartialMediaFailure =>
-      'The item was saved, but some media still needs attention.';
+      'Der Gegenstand wurde gespeichert, aber einige Medien erfordern noch Aufmerksamkeit.';
 
   @override
   String itemPhotosQueued(int count) {
@@ -5360,7 +5707,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String itemPurchaseFromLabel(String value) {
-    return 'From: $value';
+    return 'Gekauft bei: $value';
   }
 
   @override
@@ -5372,7 +5719,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get items => 'Items';
+  String get items => 'Artikel';
 
   @override
   String get itemsAddCustomFieldFilter => 'Add field filter';
@@ -5704,7 +6051,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemsWithoutPhotos => 'Without Photos';
 
   @override
-  String get itemTagsSection => 'Item Tags';
+  String get itemTagsSection => 'Schlagwörter';
 
   @override
   String itemUpdatedAt(String dateTime) {
@@ -5713,14 +6060,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemValidationLocationRequired =>
-      'Choose a location before saving this item.';
+      'Wähle vor dem Speichern einen Ort.';
 
   @override
-  String get itemValidationNameRequired => 'Enter an item name before saving.';
+  String get itemValidationNameRequired =>
+      'Gib vor dem Speichern einen Namen ein.';
 
   @override
   String get itemValidationQuantityRequired =>
-      'Enter a quantity before saving this item.';
+      'Gib vor dem Speichern eine Menge ein.';
 
   @override
   String get itemValidationValueRequired =>
@@ -5728,36 +6076,37 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String itemValueLabel(String value) {
-    return 'Value: $value';
+    return 'Wert: $value';
   }
 
   @override
-  String get keepMeSignedIn => 'Keep me signed in';
+  String get keepMeSignedIn => 'Angemeldet bleiben';
 
   @override
   String get labelMakerDialogDescription =>
       'Preview the label, then download or print.';
 
   @override
-  String get labelMakerDialogTitle => 'Print label';
+  String get labelMakerDialogTitle => 'Etikett drucken';
 
   @override
-  String get labelMakerDownloadAction => 'Download PNG';
+  String get labelMakerDownloadAction => 'PNG herunterladen';
 
   @override
-  String get labelMakerDownloadError => 'Could not save label.';
+  String get labelMakerDownloadError =>
+      'Etikett konnte nicht gespeichert werden.';
 
   @override
-  String get labelMakerDownloadSuccess => 'Label saved.';
+  String get labelMakerDownloadSuccess => 'Etikett gespeichert.';
 
   @override
-  String get labelMakerLoadError => 'Could not load label.';
+  String get labelMakerLoadError => 'Etikett konnte nicht geladen werden.';
 
   @override
   String get labelMakerLoading => 'Loading label…';
 
   @override
-  String get labelMakerPrintAction => 'Print';
+  String get labelMakerPrintAction => 'Drucken';
 
   @override
   String get labelMakerServerPrintAction => 'Send to printer';
@@ -5769,111 +6118,111 @@ class AppLocalizationsDe extends AppLocalizations {
   String get labelMakerServerPrintSuccess => 'Sent to printer.';
 
   @override
-  String get labelTabLabel => 'Label';
+  String get labelTabLabel => 'Etikett';
 
   @override
-  String get languageArabic => 'Arabic';
+  String get languageArabic => 'Arabisch';
 
   @override
-  String get languageEnglish => 'English';
+  String get languageEnglish => 'Englisch';
 
   @override
-  String get languageLabel => 'Language';
+  String get languageLabel => 'Sprache';
 
   @override
-  String get lendingBorrowerNameLabel => 'Borrower Name';
+  String get lendingBorrowerNameLabel => 'Name der ausleihenden Person';
 
   @override
   String get lendingBorrowerNameRequired =>
-      'Enter a borrower name before saving.';
+      'Gib vor dem Speichern einen Namen ein.';
 
   @override
-  String get lendingDeleteAction => 'Delete Lending Record';
+  String get lendingDeleteAction => 'Verleiheintrag löschen';
 
   @override
-  String get lendingDeleteConfirmAction => 'Delete Lending Record';
+  String get lendingDeleteConfirmAction => 'Verleiheintrag löschen';
 
   @override
   String lendingDeleteDialogBody(String borrowerName) {
-    return 'Delete the lending record for $borrowerName? This cannot be undone.';
+    return 'Den Verleiheintrag für $borrowerName löschen? Das kann nicht rückgängig gemacht werden.';
   }
 
   @override
-  String get lendingDeleteDialogTitle => 'Delete Lending Record';
+  String get lendingDeleteDialogTitle => 'Verleiheintrag löschen';
 
   @override
   String get lendingDeleteError =>
-      'Hoomi could not delete this lending record. Try again.';
+      'Hoomi konnte diesen Verleiheintrag nicht löschen. Versuch es erneut.';
 
   @override
   String get lendingEmptyBody =>
-      'Track who has borrowed this item. Tap Lend Item to record a loan.';
+      'Behalte im Blick, wer diesen Gegenstand ausgeliehen hat. Tippe auf „Gegenstand verleihen“, um eine Ausleihe zu erfassen.';
 
   @override
-  String get lendingEmptyTitle => 'No lending records yet';
+  String get lendingEmptyTitle => 'Noch keine Verleiheinträge';
 
   @override
-  String get lendingExpectedReturnLabel => 'Expected Return Date';
+  String get lendingExpectedReturnLabel => 'Geplante Rückgabe';
 
   @override
-  String get lendingLendAction => 'Lend Item';
+  String get lendingLendAction => 'Gegenstand verleihen';
 
   @override
-  String get lendingLentDateLabel => 'Lend Date';
+  String get lendingLentDateLabel => 'Verleihdatum';
 
   @override
   String get lendingLentDateRequired => 'Enter a lend date before saving.';
 
   @override
   String get lendingLoadError =>
-      'Hoomi could not load lending records. Check the connection and try again.';
+      'Hoomi konnte die Verleiheinträge nicht laden. Prüfe die Verbindung und versuch es erneut.';
 
   @override
-  String get lendingMarkReturnedAction => 'Mark as Returned';
+  String get lendingMarkReturnedAction => 'Als zurückgegeben markieren';
 
   @override
-  String get lendingNoActiveLoans => 'No active loans';
+  String get lendingNoActiveLoans => 'Keine aktiven Ausleihen';
 
   @override
-  String get lendingNoHistory => 'No lending history';
+  String get lendingNoHistory => 'Kein Verleihverlauf';
 
   @override
-  String get lendingNotesLabel => 'Notes';
+  String get lendingNotesLabel => 'Notizen';
 
   @override
-  String get lendingReloadAction => 'Reload Lending';
+  String get lendingReloadAction => 'Verleih neu laden';
 
   @override
   String get lendingReturnError =>
-      'Hoomi could not mark this item as returned. Try again.';
+      'Hoomi konnte die Rückgabe nicht speichern. Versuch es erneut.';
 
   @override
-  String get lendingReturnSuccess => 'Marked as returned.';
+  String get lendingReturnSuccess => 'Als zurückgegeben markiert.';
 
   @override
-  String get lendingSaveAction => 'Save Lending';
+  String get lendingSaveAction => 'Ausleihe speichern';
 
   @override
   String get lendingSaveError =>
-      'Hoomi could not save this lending record. Review the fields and try again.';
+      'Hoomi konnte diesen Verleiheintrag nicht speichern. Prüfe die Felder und versuch es erneut.';
 
   @override
-  String get lendingSectionActive => 'Active';
+  String get lendingSectionActive => 'Aktiv';
 
   @override
-  String get lendingSectionHistory => 'History';
+  String get lendingSectionHistory => 'Verlauf';
 
   @override
-  String get lendingSheetTitle => 'Lend This Item';
+  String get lendingSheetTitle => 'Diesen Gegenstand verleihen';
 
   @override
-  String get lendingStatusActive => 'Active';
+  String get lendingStatusActive => 'Verliehen';
 
   @override
-  String get lendingStatusReturned => 'Returned';
+  String get lendingStatusReturned => 'Zurückgegeben';
 
   @override
-  String get lifetimeWarrantyLabel => 'Lifetime Warranty ✓';
+  String get lifetimeWarrantyLabel => 'Lebenslange Garantie ✓';
 
   @override
   String get location => 'Ort';
@@ -6100,7 +6449,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tap anywhere on the floor plan to place a marker.';
 
   @override
-  String get locationsModule => 'Locations';
+  String get locationsModule => 'Standorte';
 
   @override
   String get locationsMoreOptions => 'More options';
@@ -6143,163 +6492,173 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get loginBackendError =>
-      'Hoomi could not sign you in. Check your details and try again.';
+      'Hoomi konnte dich nicht anmelden. Prüfe deine Angaben und versuche es erneut.';
 
   @override
   String get loginBody =>
-      'Sign in to your Hoomi server. Your data stays where you host it.';
+      'Melde dich bei deinem Hoomi-Server an. Deine Daten bleiben dort, wo du sie hostest.';
 
   @override
   String get loginEmailInvalid => 'Enter a valid email address';
 
   @override
-  String get loginEmailRequired => 'Email is required';
+  String get loginEmailRequired => 'E-Mail ist erforderlich';
 
   @override
-  String get loginHeading => 'Welcome back';
+  String get loginHeading => 'Willkommen zurück';
 
   @override
-  String get loginPasswordRequired => 'Password is required';
+  String get loginPasswordRequired => 'Passwort ist erforderlich';
 
   @override
-  String get maintenanceAddAction => 'Add Maintenance';
+  String get maintenanceAddAction => 'Wartung hinzufügen';
 
   @override
-  String get maintenanceCompletedToggleLabel => 'Mark as Completed';
+  String get maintenanceCompletedToggleLabel => 'Als erledigt markieren';
 
   @override
-  String get maintenanceCostLabel => 'Cost';
+  String get maintenanceCostLabel => 'Kosten';
 
   @override
-  String get maintenanceDeleteAction => 'Delete Maintenance';
+  String get maintenanceDeleteAction => 'Wartung löschen';
 
   @override
-  String get maintenanceDeleteConfirmAction => 'Delete Maintenance';
+  String get maintenanceDeleteConfirmAction => 'Wartung löschen';
 
   @override
   String maintenanceDeleteConfirmBody(String name) {
-    return '$name will be permanently removed.';
+    return '$name wird dauerhaft entfernt.';
   }
 
   @override
-  String get maintenanceDeleteConfirmCancel => 'Keep Entry';
+  String get maintenanceDeleteConfirmCancel => 'Eintrag behalten';
 
   @override
-  String get maintenanceDeleteConfirmTitle => 'Delete maintenance entry?';
+  String get maintenanceDeleteConfirmTitle => 'Wartungseintrag löschen?';
 
   @override
   String maintenanceDeleteDialogBody(String maintenanceName) {
-    return 'Delete $maintenanceName? This record will be permanently removed.';
+    return '$maintenanceName löschen? Der Eintrag wird endgültig entfernt.';
   }
 
   @override
-  String get maintenanceDeleteDialogTitle => 'Delete Maintenance';
+  String get maintenanceDeleteDialogTitle => 'Wartung löschen';
 
   @override
-  String get maintenanceDeletedSnackbar => 'Entry deleted';
+  String get maintenanceDeletedSnackbar => 'Eintrag gelöscht';
 
   @override
   String get maintenanceDeleteError =>
-      'Hoomi could not delete this maintenance record. Try again.';
+      'Hoomi konnte diesen Wartungseintrag nicht löschen. Versuch es erneut.';
 
   @override
   String get maintenanceDeleteErrorSnackbar =>
-      'Could not delete entry. Try again.';
+      'Eintrag konnte nicht gelöscht werden. Bitte erneut versuchen.';
 
   @override
-  String get maintenanceEditAction => 'Edit Maintenance';
+  String get maintenanceEditAction => 'Wartung bearbeiten';
 
   @override
   String get maintenanceEmptyBody =>
-      'Schedule and track maintenance for this item. Tap Add Maintenance to get started.';
+      'Plane und verfolge die Wartung dieses Gegenstands. Tippe auf „Wartung hinzufügen“, um zu beginnen.';
 
   @override
   String get maintenanceEmptyCompletedBody =>
-      'Entries marked complete will appear here.';
+      'Als erledigt markierte Einträge erscheinen hier.';
 
   @override
-  String get maintenanceEmptyCompletedTitle => 'No completed maintenance';
+  String get maintenanceEmptyCompletedTitle => 'Keine erledigte Wartung';
 
   @override
   String get maintenanceEmptyScheduledBody =>
-      'Add maintenance tasks from an item\'s detail screen.';
+      'Tippe auf +, um eine Wartung für einen deiner Gegenstände zu planen.';
 
   @override
-  String get maintenanceEmptyScheduledTitle => 'No scheduled maintenance';
+  String get maintenanceEmptyScheduledTitle => 'Keine geplante Wartung';
 
   @override
-  String get maintenanceEmptyTitle => 'No maintenance records yet';
+  String get maintenanceEmptyTitle => 'Noch keine Wartungseinträge';
 
   @override
-  String get maintenanceHistoryTitle => 'Maintenance History';
+  String get maintenanceHistoryTitle => 'Wartungsverlauf';
 
   @override
   String get maintenanceLoadError =>
-      'Hoomi could not load maintenance records. Check the connection and try again.';
+      'Hoomi konnte die Wartungseinträge nicht laden. Prüfe die Verbindung und versuch es erneut.';
 
   @override
-  String get maintenanceMarkCompleteAction => 'Mark as Completed';
+  String get maintenanceMarkCompleteAction => 'Als erledigt markieren';
 
   @override
   String get maintenanceMarkCompleteError =>
-      'Hoomi could not update this record. Try again.';
+      'Hoomi konnte diesen Eintrag nicht aktualisieren. Versuch es erneut.';
 
   @override
   String get maintenanceMarkCompleteErrorSnackbar =>
-      'Could not mark complete. Try again.';
+      'Konnte nicht als erledigt markiert werden. Bitte erneut versuchen.';
 
   @override
-  String get maintenanceMarkCompleteSuccess => 'Marked as completed.';
+  String get maintenanceMarkCompleteSuccess => 'Als erledigt markiert.';
 
   @override
-  String get maintenanceMarkedCompleteSnackbar => 'Marked as complete';
+  String get maintenanceMarkedCompleteSnackbar => 'Als erledigt markiert';
 
   @override
-  String get maintenanceModule => 'Maintenance';
+  String get maintenanceUndoCompleteAction => 'Rückgängig';
 
   @override
-  String get maintenanceNameLabel => 'Maintenance Name';
+  String get maintenanceCompletionUndoneSnackbar => 'Wieder als offen markiert';
+
+  @override
+  String get maintenanceUndoCompleteErrorSnackbar =>
+      'Konnte nicht rückgängig gemacht werden. Bitte erneut versuchen.';
+
+  @override
+  String get maintenanceModule => 'Wartung';
+
+  @override
+  String get maintenanceNameLabel => 'Bezeichnung';
 
   @override
   String get maintenanceNameRequired =>
-      'Enter a maintenance name before saving.';
+      'Gib vor dem Speichern eine Bezeichnung ein.';
 
   @override
-  String get maintenanceNotesLabel => 'Notes';
+  String get maintenanceNotesLabel => 'Notizen';
 
   @override
-  String get maintenanceReloadAction => 'Reload Maintenance';
+  String get maintenanceReloadAction => 'Wartung neu laden';
 
   @override
-  String get maintenanceSaveAction => 'Save Maintenance';
+  String get maintenanceSaveAction => 'Wartung speichern';
 
   @override
   String get maintenanceSaveError =>
-      'Hoomi could not save this maintenance record. Review the fields and try again.';
+      'Hoomi konnte diesen Wartungseintrag nicht speichern. Prüfe die Felder und versuch es erneut.';
 
   @override
-  String get maintenanceScheduledDateLabel => 'Scheduled Date';
+  String get maintenanceScheduledDateLabel => 'Geplantes Datum';
 
   @override
-  String get maintenanceSheetTitleCreate => 'Add Maintenance Record';
+  String get maintenanceSheetTitleCreate => 'Wartungseintrag hinzufügen';
 
   @override
-  String get maintenanceSheetTitleEdit => 'Edit Maintenance Record';
+  String get maintenanceSheetTitleEdit => 'Wartungseintrag bearbeiten';
 
   @override
-  String get maintenanceStatusCompleted => 'Completed';
+  String get maintenanceStatusCompleted => 'Erledigt';
 
   @override
-  String get maintenanceStatusPending => 'Pending';
+  String get maintenanceStatusPending => 'Ausstehend';
 
   @override
-  String get maintenanceStatusScheduled => 'Scheduled';
+  String get maintenanceStatusScheduled => 'Geplant';
 
   @override
-  String get maintenanceTabCompleted => 'Completed';
+  String get maintenanceTabCompleted => 'Erledigt';
 
   @override
-  String get maintenanceTabScheduled => 'Scheduled';
+  String get maintenanceTabScheduled => 'Geplant';
 
   @override
   String get markConsumed => 'Als verbraucht markieren';
@@ -6544,41 +6903,139 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mealSlotSnack => 'Snack';
 
   @override
+  String get mealPlanPreviousWeek => 'Vorherige Woche';
+
+  @override
+  String get mealPlanNextWeek => 'Nächste Woche';
+
+  @override
+  String get mealPlanShowWeek => 'Woche anzeigen';
+
+  @override
+  String get mealPlanShowMonth => 'Monat anzeigen';
+
+  @override
+  String get mealPlanAddMeal => 'Mahlzeit planen';
+
+  @override
+  String get mealPlanNoMealsThisWeek =>
+      'Für diese Woche sind keine Mahlzeiten geplant';
+
+  @override
+  String get mealPlanLoadErrorPeriod =>
+      'Der Essensplan konnte nicht geladen werden';
+
+  @override
+  String mealPlanDayMealCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mahlzeiten geplant',
+      one: '1 Mahlzeit geplant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealPlanOpenRecipe => 'Rezept öffnen';
+
+  @override
+  String mealPlanEntryActions(String recipeName) {
+    return 'Weitere Aktionen für $recipeName';
+  }
+
+  @override
+  String get mealPlanEditEntry => 'Mahlzeit bearbeiten';
+
+  @override
+  String get mealPlanDateLabel => 'Datum';
+
+  @override
+  String get mealPlanEditSuccess => 'Mahlzeit aktualisiert.';
+
+  @override
+  String get mealPlanEditFailure =>
+      'Die Mahlzeit konnte nicht aktualisiert werden. Bitte erneut versuchen.';
+
+  @override
+  String mealPlanRemovedUndo(String recipeName) {
+    return '$recipeName entfernt.';
+  }
+
+  @override
+  String get mealPlanUndo => 'Rückgängig';
+
+  @override
+  String get mealPlanUndoFailure =>
+      'Die Mahlzeit konnte nicht wiederhergestellt werden.';
+
+  @override
+  String get mealPlanDuplicateEntry =>
+      'Dieses Rezept ist für diese Mahlzeit bereits geplant.';
+
+  @override
+  String mealPlanBulkSummary(int count, int created, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Rezepte hinzugefügt: $created Artikel hinzugefügt, $skipped übersprungen.',
+      one:
+          '1 Rezept hinzugefügt: $created Artikel hinzugefügt, $skipped übersprungen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealPlanBulkBodyScaled =>
+      'Wähle einen Zeitraum. Die Zutaten werden danach skaliert, wie oft ein Rezept geplant ist.';
+
+  @override
+  String get mealPlanRangeLabel => 'Zeitraum';
+
+  @override
+  String get mealPlanPickRange => 'Zeitraum auswählen';
+
+  @override
+  String get mealPlanBulkAllFailed =>
+      'Die Rezepte konnten nicht hinzugefügt werden. Bitte erneut versuchen.';
+
+  @override
   String get memberRemove => 'Remove Member';
 
   @override
   String get memberRemoveBody =>
-      'This member will lose access to the collection.';
+      'Dieses Mitglied verliert den Zugriff auf die Sammlung.';
 
   @override
   String get memberRemoveCancel => 'Discard';
 
   @override
-  String get memberRemoveConfirm => 'Remove Member';
+  String get memberRemoveConfirm => 'Mitglied entfernen';
 
   @override
   String memberRemoveTitle(String name) {
-    return 'Remove $name?';
+    return '$name entfernen?';
   }
 
   @override
-  String get membersEmpty => 'No members yet.';
+  String get membersEmpty => 'Noch keine Mitglieder.';
 
   @override
-  String get membersEmptyHint => 'Invite someone using the Invitations screen.';
+  String get membersEmptyHint => 'Lade jemanden über „Einladungen“ ein.';
 
   @override
   String get membersLoadError =>
       'Die Mitglieder konnten nicht geladen werden. Ziehe zum Aktualisieren nach unten.';
 
   @override
-  String get membersSearchHint => 'Search members...';
+  String get membersSearchHint => 'Mitglieder suchen…';
 
   @override
-  String get membersTile => 'Members';
+  String get membersTile => 'Mitglieder';
 
   @override
-  String get membersTitle => 'Members';
+  String get membersTitle => 'Mitglieder';
 
   @override
   String get modulePlaceholderBody =>
@@ -6588,7 +7045,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get modulePlaceholderTitle => 'Module Coming Next';
 
   @override
-  String get more => 'More';
+  String get more => 'Mehr';
 
   @override
   String get name => 'Name';
@@ -6600,25 +7057,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get navTags => 'Tags';
 
   @override
-  String get newPasswordLabel => 'New Password';
+  String get newPasswordLabel => 'Neues Passwort';
 
   @override
-  String get newToHoomi => 'New to Hoomi?';
+  String get newToHoomi => 'Neu bei Hoomi?';
 
   @override
   String get noAccount => 'Don\'t have an account?';
 
   @override
-  String get noAttachments => 'No attachments';
+  String get noAttachments => 'Keine Anhänge';
 
   @override
-  String get noCustomFields => 'No custom fields';
+  String get noCustomFields => 'Keine benutzerdefinierten Felder';
 
   @override
   String get noDate => 'No date';
 
   @override
-  String get noItemPhotosYet => 'No item photos yet';
+  String get noItemPhotosYet => 'Noch keine Fotos';
 
   @override
   String get noMaintenanceHistoryBody =>
@@ -6637,154 +7094,166 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notesAttachmentsSection => 'Notes & Attachments';
 
   @override
-  String get notifBell => 'Notifications';
+  String get notifBell => 'Benachrichtigungen';
 
   @override
-  String get notifDeleteError => 'Could not delete notification. Try again.';
+  String get notifDeleteError =>
+      'Benachrichtigung konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get notifEmptyBody => 'No notifications yet. Check back later.';
+  String get notifEmptyBody =>
+      'Noch keine Benachrichtigungen. Schau später wieder vorbei.';
 
   @override
-  String get notifEmptyTitle => 'All caught up';
+  String get notifEmptyTitle => 'Alles erledigt';
 
   @override
-  String get notificationChannelsEmailDigest => 'Email Digest';
+  String get notificationChannelsEmailDigest => 'E-Mail-Zusammenfassung';
 
   @override
   String get notificationChannelsLoadError =>
-      'Could not load channel settings.';
+      'Kanaleinstellungen konnten nicht geladen werden.';
 
   @override
-  String get notificationChannelsPushEnabled => 'Push Notifications';
+  String get notificationChannelsPushEnabled => 'Push-Benachrichtigungen';
 
   @override
-  String get notificationChannelsQuietHours => 'Quiet Hours';
+  String get notificationChannelsQuietHours => 'Ruhezeiten';
 
   @override
-  String get notificationChannelsQuietHoursEnd => 'End';
+  String get notificationChannelsQuietHoursEnd => 'Ende';
 
   @override
-  String get notificationChannelsQuietHoursOff => 'Off';
+  String get notificationChannelsQuietHoursOff => 'Aus';
 
   @override
-  String get notificationChannelsQuietHoursStart => 'Start';
+  String get notificationChannelsQuietHoursStart => 'Beginn';
 
   @override
-  String get notificationChannelsSaved => 'Channel settings saved';
+  String get notificationChannelsSaved => 'Kanaleinstellungen gespeichert';
 
   @override
-  String get notificationChannelsTitle => 'Notification Channels';
+  String get notificationChannelsTitle => 'Benachrichtigungskanäle';
 
   @override
-  String get notificationLogExportCsv => 'Export CSV';
+  String get notificationLogExportCsv => 'CSV exportieren';
 
   @override
   String notificationLogRetried(int count) {
-    return 'Retried $count notifications';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Benachrichtigungen erneut gesendet.',
+      one: '1 Benachrichtigung erneut gesendet.',
+      zero: 'Keine fehlgeschlagenen Benachrichtigungen.',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get notificationLogRetryFailed => 'Retry Failed';
+  String get notificationLogRetryFailed => 'Fehlgeschlagene erneut senden';
 
   @override
   String get notificationsModule => 'Notifications';
 
   @override
   String get notificationsToggleDescription =>
-      'Receive alerts for maintenance, updates, and activity.';
+      'Zeigt ein Banner, wenn eine Benachrichtigung eintrifft, während Hoomi geöffnet ist.';
 
   @override
-  String get notificationsToggleLabel => 'Push Notifications';
+  String get notificationsToggleLabel => 'In-App-Hinweise';
 
   @override
-  String get notifierCreate => 'Add';
+  String get notifierCreate => 'Hinzufügen';
 
   @override
-  String get notifierCreateTitle => 'New Notifier';
+  String get notifierCreateTitle => 'Neuer Notifier';
 
   @override
-  String get notifierDelete => 'Delete';
+  String get notifierDelete => 'Löschen';
 
   @override
-  String get notifierEditTitle => 'Edit Notifier';
+  String get notifierEditTitle => 'Notifier bearbeiten';
 
   @override
-  String get notifierIsActive => 'Active';
+  String get notifierIsActive => 'Aktiv';
 
   @override
   String get notifierName => 'Name';
 
   @override
-  String get notifierSave => 'Save';
+  String get notifierSave => 'Speichern';
 
   @override
-  String get notifiersEmpty => 'No webhook notifiers yet.';
+  String get notifiersEmpty => 'Noch keine Webhook-Notifier.';
 
   @override
-  String get notifiersEmptyHint => 'Tap + to add a notifier.';
+  String get notifiersEmptyHint =>
+      'Füge einen hinzu, um Hinweise an Discord, Slack, Telegram und mehr zu senden.';
 
   @override
   String get notifiersLoadError =>
       'Die Webhook-Benachrichtigungen konnten nicht geladen werden. Ziehe zum Aktualisieren nach unten.';
 
   @override
-  String get notifiersTile => 'Webhook Notifiers';
+  String get notifiersTile => 'Webhook-Benachrichtigungen';
 
   @override
-  String get notifiersTitle => 'Webhook Notifiers';
+  String get notifiersTitle => 'Webhook-Notifier';
 
   @override
-  String get notifierTestFailed => 'Test failed.';
+  String get notifierTestFailed => 'Test fehlgeschlagen.';
 
   @override
-  String get notifierTestSuccess => 'Test notification sent.';
+  String get notifierTestSuccess => 'Testbenachrichtigung gesendet.';
 
   @override
-  String get notifierUrl => 'Shoutrrr URL';
+  String get notifierUrl => 'Shoutrrr-URL';
 
   @override
   String get notifierUrlHint => 'e.g. ntfy://topic';
 
   @override
-  String get notifLoadError => 'Could not load notifications. Pull to refresh.';
+  String get notifLoadError =>
+      'Benachrichtigungen konnten nicht geladen werden. Zum Aktualisieren nach unten ziehen.';
 
   @override
-  String get notifMarkAllRead => 'Mark all read';
+  String get notifMarkAllRead => 'Alle als gelesen markieren';
 
   @override
-  String get notifMarkAllReadError => 'Could not mark all as read. Try again.';
+  String get notifMarkAllReadError =>
+      'Nicht alle konnten als gelesen markiert werden. Versuche es erneut.';
 
   @override
   String get notifPrefEmailLabel => 'Email notifications';
 
   @override
-  String get notifPreferencesTitle => 'Notification Preferences';
+  String get notifPreferencesTitle => 'Benachrichtigungseinstellungen';
 
   @override
-  String get notifPrefInAppLabel => 'In-app notifications';
+  String get notifPrefInAppLabel => 'In-App-Benachrichtigungen';
 
   @override
   String get notifPrefPushLabel => 'Push notifications';
 
   @override
-  String get notifScreenTitle => 'Notifications';
+  String get notifScreenTitle => 'Benachrichtigungen';
 
   @override
   String get nullFieldPlaceholder => '—';
 
   @override
   String get ocrFailureSnackbar =>
-      'Couldn\'t read receipt — fill fields manually.';
+      'Beleg konnte nicht gelesen werden – bitte Felder manuell ausfüllen.';
 
   @override
-  String get ocrSuccessBannerDismiss => 'Dismiss';
+  String get ocrSuccessBannerDismiss => 'Schließen';
 
   @override
-  String get ocrSuccessBannerText => 'Receipt scanned — fields pre-filled.';
+  String get ocrSuccessBannerText => 'Beleg gescannt – Felder vorausgefüllt.';
 
   @override
-  String get ocrSuccessBannerUndo => 'Undo';
+  String get ocrSuccessBannerUndo => 'Rückgängig';
 
   @override
   String get onboardingCommonBack => 'Zurück';
@@ -6859,7 +7328,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get openModuleDrawer => 'Open Module Drawer';
 
   @override
-  String get openSourceLicensesLabel => 'Open Source Licenses';
+  String get openSourceLicensesLabel => 'Open-Source-Lizenzen';
 
   @override
   String get orContinueWith => 'Or continue with';
@@ -7275,8 +7744,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bestand wird nach dem Anlegen über die Detailansicht hinzugefügt.';
 
   @override
-  String get pantrySuppliesCreateStockSectionTitle =>
-      'Bestand wird separat verwaltet';
+  String get pantrySuppliesCreateStockSectionTitle => 'Anfangsbestand';
 
   @override
   String get pantrySuppliesCreateStorageSectionBody =>
@@ -7313,7 +7781,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySuppliesDescriptionLabel => 'Beschreibung';
 
   @override
-  String get pantrySuppliesDetailAddBatch => 'Auffüllung hinzufügen';
+  String get pantrySuppliesDetailAddBatch => 'Charge hinzufügen';
 
   @override
   String get pantrySuppliesDetailBatchesSection => 'Bestandschargen';
@@ -7578,6 +8046,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySuppliesTitle => 'Vorräte';
 
   @override
+  String get pantrySuppliesBatchAdded => 'Charge hinzugefügt';
+
+  @override
+  String get pantrySuppliesBatchDeleteError =>
+      'Charge konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get pantrySuppliesNameTaken =>
+      'Es gibt bereits einen Vorrat mit diesem Namen.';
+
+  @override
+  String get pantrySuppliesCategoryNameTaken =>
+      'Es gibt bereits eine Kategorie mit diesem Namen.';
+
+  @override
+  String get pantrySuppliesInitialQuantityLabel => 'Anfangsmenge (optional)';
+
+  @override
+  String get pantrySuppliesInitialQuantityHelper =>
+      'Legt eine erste Charge an. Preise, Ablaufdaten und weitere Chargen fügst du auf der Artikelseite hinzu.';
+
+  @override
+  String get pantrySuppliesEditStockHint =>
+      'Den Bestand änderst du auf der Artikelseite: auffüllen, verbrauchen oder eine Charge bearbeiten.';
+
+  @override
   String get pantrySuppliesTotalCategoryNone => 'Keine';
 
   @override
@@ -7601,191 +8095,193 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get password => 'Password';
+  String get password => 'Passwort';
 
   @override
   String get passwordMismatchError =>
-      'New password and confirmation do not match.';
+      'Neues Passwort und Bestätigung stimmen nicht überein.';
 
   @override
-  String get passwordTooShort => 'Password must be at least 8 characters';
+  String get passwordTooShort =>
+      'Das Passwort muss mindestens 8 Zeichen lang sein';
 
   @override
-  String get passwordUpdatedNote => 'Password changed successfully.';
+  String get passwordUpdatedNote => 'Passwort erfolgreich geändert.';
 
   @override
-  String get payActivating => 'Activating your subscription…';
+  String get payActivating => 'Dein Abo wird aktiviert…';
 
   @override
-  String get payChoosePlan => 'Choose Your Plan';
+  String get payChoosePlan => 'Wähle deinen Tarif';
 
   @override
   String payDeepLinkSuccessToast(String tier) {
-    return 'Purchase successful. Welcome to $tier!';
+    return 'Kauf erfolgreich. Willkommen bei $tier!';
   }
 
   @override
-  String get payFeatureCustomServer => 'Custom server connection';
+  String get payFeatureCustomServer => 'Verbindung zu eigenem Server';
 
   @override
-  String get payFeatureDashboard => 'Dashboard insights';
+  String get payFeatureDashboard => 'Dashboard-Einblicke';
 
   @override
-  String get payFeatureIncludedSemantic => 'Included feature';
+  String get payFeatureIncludedSemantic => 'Enthaltene Funktion';
 
   @override
-  String get payFeatureInventory => 'Inventory management';
+  String get payFeatureInventory => 'Inventarverwaltung';
 
   @override
-  String get payFeatureModules => 'Modules';
+  String get payFeatureModules => 'Module';
 
   @override
-  String get payFeatureNotIncludedSemantic => 'Not included';
+  String get payFeatureNotIncludedSemantic => 'Nicht enthalten';
 
   @override
-  String get payFeaturePremiumModules => 'Premium modules';
+  String get payFeaturePremiumModules => 'Premium-Module';
 
   @override
-  String get payFeatureRestorePurchases => 'Purchase restoration';
+  String get payFeatureRestorePurchases => 'Käufe wiederherstellen';
 
   @override
-  String get payFeatureServerUrl => 'Custom Server';
+  String get payFeatureServerUrl => 'Eigener Server';
 
   @override
-  String get payGuardLockIconSemantic => 'Feature locked';
+  String get payGuardLockIconSemantic => 'Funktion gesperrt';
 
   @override
   String get payGuardUpgrade => 'Upgrade';
 
   @override
   String payGuardUpgradeSemantics(String tier, String featureName) {
-    return 'Upgrade to $tier to access $featureName';
+    return 'Upgrade auf $tier, um $featureName zu nutzen';
   }
 
   @override
-  String get payPaywallError => 'Hoomi could not load subscription plans.';
+  String get payPaywallError => 'Hoomi konnte die Tarife nicht laden.';
 
   @override
-  String get payPaywallLoading => 'Loading plans...';
+  String get payPaywallLoading => 'Tarife werden geladen …';
 
   @override
-  String get payPaywallRetry => 'Retry';
+  String get payPaywallRetry => 'Erneut versuchen';
 
   @override
   String get payPaywallSubheading =>
-      'Pick the subscription that matches how you manage your home inventory.';
+      'Wähle das Abo, das zu deiner Art passt, dein Zuhause zu verwalten.';
 
   @override
   String get payPurchaseError =>
-      'The purchase could not be started. Try again in a moment.';
+      'Der Kauf konnte nicht gestartet werden. Versuche es gleich noch einmal.';
 
   @override
-  String get payRestoreAction => 'Restore Purchases';
+  String get payRestoreAction => 'Käufe wiederherstellen';
 
   @override
-  String get payRestoreError => 'Hoomi could not restore purchases right now.';
+  String get payRestoreError =>
+      'Hoomi konnte die Käufe gerade nicht wiederherstellen.';
 
   @override
-  String get payRestoreLoading => 'Restoring...';
+  String get payRestoreLoading => 'Wird wiederhergestellt …';
 
   @override
-  String get payRestoreSuccess => 'Purchases restored.';
+  String get payRestoreSuccess => 'Käufe wiederhergestellt.';
 
   @override
-  String get payTierCtaCurrentPlan => 'Current Plan';
+  String get payTierCtaCurrentPlan => 'Aktueller Tarif';
 
   @override
-  String get payTierCtaFreeGetStarted => 'Get Started';
+  String get payTierCtaFreeGetStarted => 'Loslegen';
 
   @override
-  String get payTierCtaPremiumGet => 'Get Premium';
+  String get payTierCtaPremiumGet => 'Premium holen';
 
   @override
-  String get payTierCtaSelfHostGet => 'Get Self-Host';
+  String get payTierCtaSelfHostGet => 'Self-Host holen';
 
   @override
-  String get payTierFree => 'Free';
+  String get payTierFree => 'Kostenlos';
 
   @override
   String get payTierPremium => 'Premium';
 
   @override
-  String get payTierPriceFree => 'Free forever';
+  String get payTierPriceFree => 'Für immer kostenlos';
 
   @override
-  String get payTierPricePremium => '\$4.99 / month';
+  String get payTierPricePremium => '4,99 \$ / Monat';
 
   @override
-  String get payTierPriceSelfHostOnetime => '\$149 one-time';
+  String get payTierPriceSelfHostOnetime => '149 \$ einmalig';
 
   @override
-  String get payTierRecommended => 'Recommended';
+  String get payTierRecommended => 'Empfohlen';
 
   @override
   String get payTierSelfHost => 'Self-Host';
 
   @override
-  String get payWizardFinishSuccessNote =>
-      'Self-host server saved successfully.';
+  String get payWizardFinishSuccessNote => 'Self-Host-Server gespeichert.';
 
   @override
-  String get payWizardStep1CtaDesktop => 'Open Checkout';
+  String get payWizardStep1CtaDesktop => 'Zur Kasse';
 
   @override
-  String get payWizardStep1CtaMobile => 'Purchase Self-Host License';
+  String get payWizardStep1CtaMobile => 'Self-Host-Lizenz kaufen';
 
   @override
   String get payWizardStep1Error =>
-      'The self-host purchase could not be started.';
+      'Der Self-Host-Kauf konnte nicht gestartet werden.';
 
   @override
-  String get payWizardStep1Label => 'Purchase your Self-Host license';
+  String get payWizardStep1Label => 'Self-Host-Lizenz kaufen';
 
   @override
-  String get payWizardStep2Cta => 'Continue';
+  String get payWizardStep2Cta => 'Weiter';
 
   @override
   String get payWizardStep2ErrorEmpty =>
-      'Enter a server URL before continuing.';
+      'Gib eine Server-URL ein, um fortzufahren.';
 
   @override
   String get payWizardStep2ErrorFormat =>
-      'URL must start with http:// or https://';
+      'Gib eine vollständige Adresse ein, z. B. https://hoomi.example.com';
 
   @override
   String get payWizardStep2FieldHelper =>
-      'Use the full address, including http:// or https://';
+      'Vollständige Adresse inklusive http:// oder https://';
 
   @override
-  String get payWizardStep2FieldLabel => 'Server URL';
+  String get payWizardStep2FieldLabel => 'Server-URL';
 
   @override
-  String get payWizardStep2Label => 'Enter your server URL';
+  String get payWizardStep2Label => 'Server-URL eingeben';
 
   @override
-  String get payWizardStep3Back => 'Go Back';
+  String get payWizardStep3Back => 'Zurück';
 
   @override
-  String get payWizardStep3Checking => 'Checking server health...';
+  String get payWizardStep3Checking => 'Server wird geprüft …';
 
   @override
-  String get payWizardStep3FailureMsg => 'Hoomi could not reach that server.';
+  String get payWizardStep3FailureMsg =>
+      'Hoomi konnte diesen Server nicht erreichen.';
 
   @override
-  String get payWizardStep3Finish => 'Finish';
+  String get payWizardStep3Finish => 'Fertig';
 
   @override
-  String get payWizardStep3Label => 'Verify your server';
+  String get payWizardStep3Label => 'Server prüfen';
 
   @override
-  String get payWizardStep3Retry => 'Retry';
+  String get payWizardStep3Retry => 'Erneut versuchen';
 
   @override
   String get payWizardStep3SuccessMsg =>
-      'Your server is reachable. You can finish setup now.';
+      'Dein Server ist erreichbar. Du kannst die Einrichtung abschließen.';
 
   @override
-  String get payWizardTitle => 'Self-Host Setup';
+  String get payWizardTitle => 'Self-Host einrichten';
 
   @override
   String get peopleAndRoles => 'People & Roles';
@@ -7794,7 +8290,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pinnedModules => 'Pinned Modules';
 
   @override
-  String get previewAttachment => 'Preview Attachment';
+  String get previewAttachment => 'Anhang ansehen';
 
   @override
   String get price => 'Preis';
@@ -7806,37 +8302,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get primaryPhotoAlreadySet => 'Already primary photo';
 
   @override
-  String get primaryPhotoTooltip => 'Primary photo';
+  String get primaryPhotoTooltip => 'Hauptfoto';
 
   @override
-  String get printingActiveSpoolsSection => 'Active Spools';
+  String get printingActiveSpoolsSection => 'Aktive Spulen';
 
   @override
-  String get printingAddJob => 'Add Print Job';
+  String get printingAddJob => 'Druckauftrag hinzufügen';
 
   @override
-  String get printingAddJobTooltip => 'Add job';
+  String get printingAddJobTooltip => 'Auftrag hinzufügen';
 
   @override
-  String get printingAddMaterialFabTooltip => 'Add material';
+  String get printingAddMaterialFabTooltip => 'Material hinzufügen';
 
   @override
-  String get printingAddMaterialTooltip => 'Add material';
+  String get printingAddMaterialTooltip => 'Material hinzufügen';
 
   @override
-  String get printingAddSpoolTooltip => 'Add spool';
+  String get printingAddSpoolTooltip => 'Spule hinzufügen';
 
   @override
-  String get printingAdjustWeight => 'Adjust Weight';
+  String get printingAdjustWeight => 'Gewicht anpassen';
 
   @override
-  String get printingAdjustWeightTooltip => 'Adjust weight';
+  String get printingAdjustWeightTooltip => 'Gewicht anpassen';
 
   @override
-  String get printingAnalytics => 'Analytics';
+  String get printingAnalytics => 'Auswertungen';
 
   @override
-  String get printingAnalyticsMaterialsLabel => 'materials';
+  String get printingAnalyticsMaterialsLabel => 'Materialien';
 
   @override
   String get printingAutoArchiveEmpty => 'Leere Spulen automatisch archivieren';
@@ -7846,87 +8342,89 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn eine Spule leer ist, wird sie automatisch archiviert. Du kannst sie weiterhin manuell zurückholen.';
 
   @override
-  String get printingBackupExportButton => 'Export backup';
+  String get printingBackupExportButton => 'Sicherung exportieren';
 
   @override
-  String get printingBackupExportFailed => 'Backup export failed. Try again.';
+  String get printingBackupExportFailed =>
+      'Export der Sicherung fehlgeschlagen. Versuche es erneut.';
 
   @override
-  String get printingBackupExporting => 'Exporting backup…';
+  String get printingBackupExporting => 'Sicherung wird exportiert…';
 
   @override
   String get printingBackupExportSection => 'Export';
 
   @override
-  String get printingBackupExportSuccess => 'Backup exported';
+  String get printingBackupExportSuccess => 'Sicherung exportiert';
 
   @override
-  String get printingBackupFileTooLarge => 'File too large (max 25 MB)';
+  String get printingBackupFileTooLarge => 'Datei zu groß (max. 25 MB)';
 
   @override
-  String get printingBackupImportButton => 'Import backup';
+  String get printingBackupImportButton => 'Sicherung importieren';
 
   @override
   String printingBackupImportConfirmBody(int count) {
-    return 'Existing items with the same UUID will be skipped silently. $count items will be merged.';
+    return 'Vorhandene Einträge mit derselben UUID werden stillschweigend übersprungen. $count Einträge werden zusammengeführt.';
   }
 
   @override
-  String get printingBackupImportConfirmTitle => 'Import this backup?';
+  String get printingBackupImportConfirmTitle => 'Diese Sicherung importieren?';
 
   @override
-  String get printingBackupImportCta => 'Import';
+  String get printingBackupImportCta => 'Importieren';
 
   @override
   String printingBackupImportErrors(int count) {
-    return '$count errors';
+    return '$count Fehler';
   }
 
   @override
-  String get printingBackupImportFailed => 'Backup import failed. Try again.';
+  String get printingBackupImportFailed =>
+      'Import der Sicherung fehlgeschlagen. Versuche es erneut.';
 
   @override
-  String get printingBackupImporting => 'Importing backup…';
+  String get printingBackupImporting => 'Sicherung wird importiert…';
 
   @override
   String get printingBackupImportSection => 'Import';
 
   @override
   String printingBackupImportSkipped(int skipped) {
-    return '$skipped skipped';
+    return '$skipped übersprungen';
   }
 
   @override
   String printingBackupImportSuccess(int imported) {
-    return 'Approximately $imported items merged';
+    return 'Etwa $imported Einträge zusammengeführt';
   }
 
   @override
   String printingBackupPreviewExtraFieldDefs(int count) {
-    return 'Extra fields: $count';
+    return 'Zusatzfelder: $count';
   }
 
   @override
   String printingBackupPreviewFilaments(int count) {
-    return 'Filaments: $count';
+    return 'Filamente: $count';
   }
 
   @override
   String printingBackupPreviewManufacturers(int count) {
-    return 'Manufacturers: $count';
+    return 'Hersteller: $count';
   }
 
   @override
   String printingBackupPreviewPrintJobs(int count) {
-    return 'Print jobs: $count';
+    return 'Druckaufträge: $count';
   }
 
   @override
-  String get printingBackupPreviewSettings => 'Settings included';
+  String get printingBackupPreviewSettings => 'Einstellungen enthalten';
 
   @override
   String printingBackupPreviewSpools(int count) {
-    return 'Spools: $count';
+    return 'Spulen: $count';
   }
 
   @override
@@ -7934,50 +8432,51 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sicherung & Wiederherstellung';
 
   @override
-  String get printingBackupTitle => 'Backup';
+  String get printingBackupTitle => 'Sicherung';
 
   @override
-  String get printingBatchCreateAddRow => 'Add row';
+  String get printingBatchCreateAddRow => 'Zeile hinzufügen';
 
   @override
-  String get printingBatchCreateCapReached => 'Maximum 50 rows reached.';
+  String get printingBatchCreateCapReached => 'Maximal 50 Zeilen erreicht.';
 
   @override
-  String get printingBatchCreateError => 'Could not create spools. Try again.';
+  String get printingBatchCreateError =>
+      'Spulen konnten nicht erstellt werden. Versuche es erneut.';
 
   @override
-  String get printingBatchCreateRemoveRow => 'Remove row';
+  String get printingBatchCreateRemoveRow => 'Zeile entfernen';
 
   @override
   String printingBatchCreateSubmitCta(int count) {
-    return 'Create $count spools';
+    return '$count Spulen erstellen';
   }
 
   @override
   String printingBatchCreateSuccess(int count) {
-    return 'Created $count spools';
+    return '$count Spulen erstellt';
   }
 
   @override
-  String get printingBatchCreateTitle => 'Batch create spools';
+  String get printingBatchCreateTitle => 'Mehrere Spulen erstellen';
 
   @override
-  String get printingBatchCreateTooltip => 'Batch create';
+  String get printingBatchCreateTooltip => 'Mehrfach erstellen';
 
   @override
-  String get printingBatchSpoolFilamentRequired => 'Select a filament';
+  String get printingBatchSpoolFilamentRequired => 'Wähle ein Filament aus';
 
   @override
-  String get printingBatchSpoolWeightRequired => 'Enter initial weight';
+  String get printingBatchSpoolWeightRequired => 'Anfangsgewicht eingeben';
 
   @override
-  String get printingBedTempMax => 'Max Bed Temp (C)';
+  String get printingBedTempMax => 'Max. Betttemperatur (°C)';
 
   @override
-  String get printingBedTempMin => 'Min Bed Temp (C)';
+  String get printingBedTempMin => 'Min. Betttemperatur (°C)';
 
   @override
-  String get printingBottomExposureTime => 'Bottom Exposure (s)';
+  String get printingBottomExposureTime => 'Bodenbelichtung (s)';
 
   @override
   String get printingBulkActionArchive => 'Archivieren';
@@ -8014,15 +8513,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String printingBulkDeleteAction(int count) {
-    return 'Delete ($count)';
+    return 'Löschen ($count)';
   }
 
   @override
-  String get printingBulkDeleteCancel => 'Cancel';
+  String get printingBulkDeleteCancel => 'Abbrechen';
 
   @override
   String printingBulkDeleteConfirm(int count) {
-    return 'Delete $count spools? This cannot be undone.';
+    return '$count Spulen löschen? Dies kann nicht rückgängig gemacht werden.';
   }
 
   @override
@@ -8031,24 +8530,25 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Permanently delete these $count spools? This action cannot be undone.',
-      one: 'Permanently delete this spool? This action cannot be undone.',
+          'Diese $count Spulen endgültig löschen? Dies kann nicht rückgängig gemacht werden.',
+      one:
+          'Diese Spule endgültig löschen? Dies kann nicht rückgängig gemacht werden.',
     );
     return '$_temp0';
   }
 
   @override
   String printingBulkDeleteSnackbarAll(int count) {
-    return 'Removed $count spools';
+    return '$count Spulen entfernt';
   }
 
   @override
   String printingBulkDeleteSnackbarPartial(int affected, int total) {
-    return 'Removed $affected of $total';
+    return '$affected von $total entfernt';
   }
 
   @override
-  String get printingByMaterialSection => 'By Material';
+  String get printingByMaterialSection => 'Nach Material';
 
   @override
   String get printingCatalogBrowseSemantic => 'Katalog durchsuchen';
@@ -8058,7 +8558,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String printingCatalogBulkImportFailed(String error) {
-    return 'Bulk import failed: $error';
+    return 'Sammelimport fehlgeschlagen: $error';
   }
 
   @override
@@ -8229,17 +8729,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingCatalogViewTable => 'Tabellenansicht';
 
   @override
-  String get printingCompletedJobs => 'Completed';
+  String get printingCompletedJobs => 'Abgeschlossen';
 
   @override
-  String get printingConsumption => 'Consumption';
+  String get printingConsumption => 'Verbrauch';
 
   @override
   String get printingConsumptionChartSemantics =>
-      'Monthly filament consumption bar chart';
+      'Balkendiagramm des monatlichen Filamentverbrauchs';
 
   @override
-  String get printingConsumptionChartTitle => 'Monthly Consumption (g)';
+  String get printingConsumptionChartTitle => 'Monatlicher Verbrauch (g)';
 
   @override
   String get printingConsumptionFirstUsed => '[de] First used';
@@ -8251,109 +8751,110 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingConsumptionNotYetUsed => '[de] Not yet used';
 
   @override
-  String get printingConsumptionSection => 'Consumption';
+  String get printingConsumptionSection => 'Verbrauch';
 
   @override
-  String get printingCreateSpool => 'Add Spool';
+  String get printingCreateSpool => 'Spule hinzufügen';
 
   @override
-  String get printingDashboard => 'Printing Dashboard';
+  String get printingDashboard => 'Druck-Dashboard';
 
   @override
   String get printingDashboardConfigError =>
-      'Could not load layout. Try again.';
+      'Layout konnte nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get printingDashboardConfigLoading => 'Loading layout…';
+  String get printingDashboardConfigLoading => 'Layout wird geladen…';
 
   @override
   String get printingDashboardConfigSaveError =>
-      'Could not save layout. Try again.';
+      'Layout konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get printingDashboardConfigTitle => 'Dashboard widgets';
+  String get printingDashboardConfigTitle => 'Dashboard-Widgets';
 
   @override
   String get printingDashboardOverviewDescription =>
-      'Manage spool inventory, monitor material usage, and access printing tools from one place.';
+      'Verwalte deinen Spulenbestand, behalte den Materialverbrauch im Blick und greife zentral auf alle Druckwerkzeuge zu.';
 
   @override
-  String get printingDashboardTitle => '3D Printing';
+  String get printingDashboardTitle => '3D-Druck';
 
   @override
   String printingDeleteFilamentConfirm(String name) {
-    return 'Delete \"$name\"? This cannot be undone.';
+    return '„$name“ löschen? Dies kann nicht rückgängig gemacht werden.';
   }
 
   @override
   String get printingDeleteSpoolConfirm =>
-      'Delete this spool? This cannot be undone.';
+      'Diese Spule löschen? Dies kann nicht rückgängig gemacht werden.';
 
   @override
-  String get printingDeleteSpoolMenu => 'Delete spool';
+  String get printingDeleteSpoolMenu => 'Spule löschen';
 
   @override
-  String get printingDetailInitial => 'Initial';
+  String get printingDetailInitial => 'Anfangswert';
 
   @override
-  String get printingDetailLocation => 'Location';
+  String get printingDetailLocation => 'Lagerort';
 
   @override
-  String get printingDetailOpened => 'Opened';
+  String get printingDetailOpened => 'Geöffnet';
 
   @override
-  String get printingDetailPrice => 'Price';
+  String get printingDetailPrice => 'Preis';
 
   @override
-  String get printingDetailPurchased => 'Purchased';
+  String get printingDetailPurchased => 'Gekauft';
 
   @override
-  String get printingDetailRemaining => 'Remaining';
+  String get printingDetailRemaining => 'Verbleibend';
 
   @override
-  String get printingEditLocation => 'Edit Location';
+  String get printingEditLocation => 'Lagerort bearbeiten';
 
   @override
-  String get printingEditSpoolTitle => 'Edit Spool';
+  String get printingEditSpoolTitle => 'Spule bearbeiten';
 
   @override
-  String get printingEditSpoolTooltip => 'Edit spool';
+  String get printingEditSpoolTooltip => 'Spule bearbeiten';
 
   @override
   String get printingEmptyBody =>
-      'Add your first spool to start tracking filament usage.';
+      'Füge deine erste Spule hinzu, um den Filamentverbrauch zu erfassen.';
 
   @override
-  String get printingEmptyCta => 'Add spool';
+  String get printingEmptyCta => 'Spule hinzufügen';
 
   @override
-  String get printingEmptyHeading => 'No spools yet';
+  String get printingEmptyHeading => 'Noch keine Spulen';
 
   @override
-  String get printingEmptyJobs => 'No jobs yet. Tap + to add.';
+  String get printingEmptyJobs =>
+      'Noch keine Aufträge. Tippe auf +, um einen hinzuzufügen.';
 
   @override
   String get printingErrorState =>
-      'Could not load printing data. Pull to refresh.';
+      'Druckdaten konnten nicht geladen werden. Zum Aktualisieren nach unten ziehen.';
 
   @override
   String printingEventSpoolEmptyBody(String name) {
-    return '$name is empty';
+    return '$name ist leer';
   }
 
   @override
-  String get printingEventSpoolEmptyTitle => 'Spool empty';
+  String get printingEventSpoolEmptyTitle => 'Spule leer';
 
   @override
   String printingEventSpoolLowBody(String name, String percent) {
-    return '$name: $percent% remaining';
+    return '$name: $percent % übrig';
   }
 
   @override
-  String get printingEventSpoolLowTitle => 'Spool low';
+  String get printingEventSpoolLowTitle => 'Spule fast leer';
 
   @override
-  String get printingExposureTime => 'Exposure Time (s)';
+  String get printingExposureTime => 'Belichtungszeit (s)';
 
   @override
   String get printingExternalId => 'Externe ID';
@@ -8430,98 +8931,99 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine benutzerdefinierten Felder';
 
   @override
-  String get printingFabTooltip => 'Add spool';
+  String get printingFabTooltip => 'Spule hinzufügen';
 
   @override
-  String get printingFailedJobs => 'Failed';
+  String get printingFailedJobs => 'Fehlgeschlagen';
 
   @override
-  String get printingFilamentColor => 'Color';
+  String get printingFilamentColor => 'Farbe';
 
   @override
-  String get printingFilamentColorHex => 'Color Hex';
+  String get printingFilamentColorHex => 'Farbe (Hex)';
 
   @override
-  String get printingFilamentDeletedSnackbar => 'Material deleted';
+  String get printingFilamentDeletedSnackbar => 'Material gelöscht';
 
   @override
-  String get printingFilamentDensity => 'Density (g/cm3)';
+  String get printingFilamentDensity => 'Dichte (g/cm³)';
 
   @override
-  String get printingFilamentDiameter => 'Diameter (mm)';
+  String get printingFilamentDiameter => 'Durchmesser (mm)';
 
   @override
-  String get printingFilamentFormCancel => 'Dismiss';
+  String get printingFilamentFormCancel => 'Schließen';
 
   @override
-  String get printingFilamentFormColorLabel => 'Color (optional)';
+  String get printingFilamentFormColorLabel => 'Farbe (optional)';
 
   @override
-  String get printingFilamentFormCtaCreate => 'Create Material';
+  String get printingFilamentFormCtaCreate => 'Material erstellen';
 
   @override
-  String get printingFilamentFormCtaEdit => 'Save Material';
+  String get printingFilamentFormCtaEdit => 'Material speichern';
 
   @override
-  String get printingFilamentFormError => 'Could not save material. Try again.';
+  String get printingFilamentFormError =>
+      'Material konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get printingFilamentFormManufacturerLabel => 'Manufacturer (optional)';
+  String get printingFilamentFormManufacturerLabel => 'Hersteller (optional)';
 
   @override
   String get printingFilamentFormMaterialLabel =>
-      'Material type (e.g. PLA, ABS)';
+      'Materialtyp (z. B. PLA, ABS)';
 
   @override
   String get printingFilamentFormNameLabel => 'Name';
 
   @override
-  String get printingFilamentFormNotesLabel => 'Notes (optional)';
+  String get printingFilamentFormNotesLabel => 'Notizen (optional)';
 
   @override
-  String get printingFilamentFormSuccessCreate => 'Material added';
+  String get printingFilamentFormSuccessCreate => 'Material hinzugefügt';
 
   @override
-  String get printingFilamentFormSuccessEdit => 'Material updated';
+  String get printingFilamentFormSuccessEdit => 'Material aktualisiert';
 
   @override
-  String get printingFilamentFormTitleCreate => 'New Material';
+  String get printingFilamentFormTitleCreate => 'Neues Material';
 
   @override
-  String get printingFilamentFormTitleEdit => 'Edit Material';
+  String get printingFilamentFormTitleEdit => 'Material bearbeiten';
 
   @override
   String get printingFilamentFormTypeFilament => 'Filament';
 
   @override
-  String get printingFilamentFormTypeResin => 'Resin';
+  String get printingFilamentFormTypeResin => 'Harz';
 
   @override
-  String get printingFilamentManufacturer => 'Manufacturer';
+  String get printingFilamentManufacturer => 'Hersteller';
 
   @override
-  String get printingFilamentMaterial => 'Material Type';
+  String get printingFilamentMaterial => 'Materialtyp';
 
   @override
-  String get printingFilamentName => 'Material Name';
+  String get printingFilamentName => 'Materialname';
 
   @override
   String get printingFilamentPickerEmpty => 'Keine Materialien gefunden';
 
   @override
-  String get printingFilamentPickerSearchHint => 'Search filaments…';
+  String get printingFilamentPickerSearchHint => 'Filamente suchen…';
 
   @override
-  String get printingFilamentPickerTitle => 'Select Filament';
+  String get printingFilamentPickerTitle => 'Filament auswählen';
 
   @override
-  String get printingFilamentType => 'Type';
+  String get printingFilamentType => 'Typ';
 
   @override
   String get printingFilamentTypeFilament => 'Filament';
 
   @override
-  String get printingFilamentTypeResin => 'Resin';
+  String get printingFilamentTypeResin => 'Harz';
 
   @override
   String get printingFinish => 'Oberfläche';
@@ -8612,7 +9114,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get printingInitialWeightLabel => 'Initial weight (g)';
+  String get printingInitialWeightLabel => 'Anfangsgewicht (g)';
 
   @override
   String get printingInventoryArchivedEmpty => 'Keine archivierten Spulen.';
@@ -8704,105 +9206,106 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get printingItemTypeBottle => 'Resin Bottle';
+  String get printingItemTypeBottle => 'Harzflasche';
 
   @override
-  String get printingItemTypeFilament => 'Filament Spool';
+  String get printingItemTypeFilament => 'Filamentspule';
 
   @override
   String get printingJobDeleteConfirm =>
-      'Delete this job? This cannot be undone.';
+      'Diesen Auftrag löschen? Dies kann nicht rückgängig gemacht werden.';
 
   @override
-  String get printingJobDeletedSnackbar => 'Job deleted';
+  String get printingJobDeletedSnackbar => 'Auftrag gelöscht';
 
   @override
-  String get printingJobDeleteMenu => 'Delete job';
+  String get printingJobDeleteMenu => 'Auftrag löschen';
 
   @override
-  String get printingJobDuration => 'Duration (min)';
+  String get printingJobDuration => 'Dauer (min)';
 
   @override
-  String get printingJobEditMenu => 'Edit job';
+  String get printingJobEditMenu => 'Auftrag bearbeiten';
 
   @override
-  String get printingJobFormCtaCreate => 'Add job';
+  String get printingJobFormCtaCreate => 'Auftrag hinzufügen';
 
   @override
-  String get printingJobFormCtaEdit => 'Save job';
+  String get printingJobFormCtaEdit => 'Auftrag speichern';
 
   @override
-  String get printingJobFormDismiss => 'Dismiss';
+  String get printingJobFormDismiss => 'Schließen';
 
   @override
-  String get printingJobFormDurationLabel => 'Duration (minutes)';
+  String get printingJobFormDurationLabel => 'Dauer (Minuten)';
 
   @override
-  String get printingJobFormError => 'Could not save job. Try again.';
+  String get printingJobFormError =>
+      'Auftrag konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get printingJobFormNameLabel => 'Job name';
+  String get printingJobFormNameLabel => 'Auftragsname';
 
   @override
-  String get printingJobFormNotesLabel => 'Notes (optional)';
+  String get printingJobFormNotesLabel => 'Notizen (optional)';
 
   @override
   String get printingJobFormStatusChangeBody =>
-      'Changing status to or from completed adjusts the parent spool\'s weightUsed. The spool\'s remaining weight will update to match.';
+      'Wenn der Status auf „Abgeschlossen“ oder von „Abgeschlossen“ weg geändert wird, wird das verbrauchte Gewicht der zugehörigen Spule angepasst. Das Restgewicht der Spule wird entsprechend aktualisiert.';
 
   @override
-  String get printingJobFormStatusChangeTitle => 'Change job status?';
+  String get printingJobFormStatusChangeTitle => 'Auftragsstatus ändern?';
 
   @override
-  String get printingJobFormSuccessCreate => 'Job added';
+  String get printingJobFormSuccessCreate => 'Auftrag hinzugefügt';
 
   @override
-  String get printingJobFormSuccessEdit => 'Job updated';
+  String get printingJobFormSuccessEdit => 'Auftrag aktualisiert';
 
   @override
-  String get printingJobFormTitleCreate => 'New Print Job';
+  String get printingJobFormTitleCreate => 'Neuer Druckauftrag';
 
   @override
-  String get printingJobFormTitleEdit => 'Edit Job';
+  String get printingJobFormTitleEdit => 'Auftrag bearbeiten';
 
   @override
-  String get printingJobFormWeightLabel => 'Weight used (g)';
+  String get printingJobFormWeightLabel => 'Verbrauchtes Gewicht (g)';
 
   @override
-  String get printingJobName => 'Job Name';
+  String get printingJobName => 'Auftragsname';
 
   @override
-  String get printingJobPrintedAt => 'Printed At';
+  String get printingJobPrintedAt => 'Gedruckt am';
 
   @override
-  String get printingJobPrinterName => 'Printer Name';
+  String get printingJobPrinterName => 'Druckername';
 
   @override
-  String get printingJobs => 'Print Jobs';
+  String get printingJobs => 'Druckaufträge';
 
   @override
   String get printingJobStatus => 'Status';
 
   @override
-  String get printingJobStatusCancelled => 'Cancelled';
+  String get printingJobStatusCancelled => 'Abgebrochen';
 
   @override
-  String get printingJobStatusCompleted => 'Completed';
+  String get printingJobStatusCompleted => 'Abgeschlossen';
 
   @override
-  String get printingJobStatusFailed => 'Failed';
+  String get printingJobStatusFailed => 'Fehlgeschlagen';
 
   @override
-  String get printingJobStatusInProgress => 'In Progress';
+  String get printingJobStatusInProgress => 'In Bearbeitung';
 
   @override
-  String get printingJobWeight => 'Weight Used (g)';
+  String get printingJobWeight => 'Verbrauchtes Gewicht (g)';
 
   @override
   String get printingKanbanFilter => 'Filter';
 
   @override
-  String get printingKanbanSearchHint => 'Search locations and items...';
+  String get printingKanbanSearchHint => 'Lagerorte und Artikel suchen…';
 
   @override
   String get printingLabelPresetColumns => 'Spalten';
@@ -8925,16 +9428,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingLabelPresetWidthMm => 'Breite (mm)';
 
   @override
-  String get printingLoadingMaterials => 'Loading materials...';
+  String get printingLoadingMaterials => 'Materialien werden geladen…';
 
   @override
-  String get printingLoadingSpool => 'Loading spool...';
+  String get printingLoadingSpool => 'Spule wird geladen…';
 
   @override
-  String get printingLoadingSpools => 'Loading spools...';
+  String get printingLoadingSpools => 'Spulen werden geladen…';
 
   @override
-  String get printingLocationColor => 'Location Color';
+  String get printingLocationColor => 'Lagerortfarbe';
 
   @override
   String printingLocationColorOption(int index) {
@@ -8951,10 +9454,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'An diesem Standort gibt es keine Materialien. Verschiebe ein Element hierher oder aktualisiere die Seite.';
 
   @override
-  String get printingLocationFieldLabel => 'Location (optional)';
+  String get printingLocationFieldLabel => 'Lagerort (optional)';
 
   @override
-  String get printingLocationIcon => 'Location Icon';
+  String get printingLocationIcon => 'Lagerortsymbol';
 
   @override
   String printingLocationIconOption(int index) {
@@ -9062,7 +9565,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get printingLowStockSection => 'Low Stock Alerts';
+  String get printingLowStockSection => 'Warnungen bei niedrigem Bestand';
 
   @override
   String get printingManufacturersAddBtn => 'Hersteller hinzufügen';
@@ -9188,30 +9691,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingManufacturersViewTable => 'Tabellenansicht';
 
   @override
-  String get printingMaterialBreakdown => 'Material Breakdown';
+  String get printingMaterialBreakdown => 'Aufschlüsselung nach Material';
 
   @override
   String get printingMaterialDonutGramsTotal => 'g gesamt';
 
   @override
   String get printingMaterialDonutSemantics =>
-      'Usage by material type donut chart';
+      'Ringdiagramm des Verbrauchs nach Materialtyp';
 
   @override
   String get printingMaterialFieldLabel => 'Material / Filament';
 
   @override
-  String get printingMaterials => 'Materials';
+  String get printingMaterials => 'Materialien';
 
   @override
   String get printingMaterialsEmptyBody =>
-      'Add filaments and resins to use when creating spools.';
+      'Füge Filamente und Harze hinzu, um sie beim Anlegen von Spulen zu verwenden.';
 
   @override
-  String get printingMaterialsEmptyCta => 'Add material';
+  String get printingMaterialsEmptyCta => 'Material hinzufügen';
 
   @override
-  String get printingMaterialsEmptyHeading => 'No materials yet';
+  String get printingMaterialsEmptyHeading => 'Noch keine Materialien';
 
   @override
   String printingMaterialsEmptySearchSubtitle(String query) {
@@ -9223,7 +9726,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingMaterialsErrorState =>
-      'Could not load materials. Try again.';
+      'Materialien konnten nicht geladen werden. Versuche es erneut.';
 
   @override
   String get printingMaterialsFilterClear => 'Filter löschen';
@@ -9247,10 +9750,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingMaterialsSearchHint => 'Materialien durchsuchen...';
 
   @override
-  String get printingMaterialsTitle => 'Materials';
+  String get printingMaterialsTitle => 'Materialien';
 
   @override
-  String get printingMaterialsTooltip => 'Materials';
+  String get printingMaterialsTooltip => 'Materialien';
 
   @override
   String get printingMaterialsViewGrid => 'Rasteransicht';
@@ -9274,17 +9777,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingMultiColorDirectionTooltip => 'Benötigt ≥ 2 Farben';
 
   @override
-  String get printingNewSpoolTitle => 'New Spool';
+  String get printingNewSpoolTitle => 'Neue Spule';
 
   @override
-  String get printingNotesFieldLabel => 'Notes (optional)';
+  String get printingNotesFieldLabel => 'Notizen (optional)';
 
   @override
-  String get printingOpenedFieldLabel => 'Opened';
+  String get printingOpenedFieldLabel => 'Geöffnet';
 
   @override
   String get printingPartialErrorMessage =>
-      'Some printing data could not be updated. Previously loaded information is still shown.';
+      'Einige Druckdaten konnten nicht aktualisiert werden. Zuvor geladene Informationen werden weiterhin angezeigt.';
 
   @override
   String get printingPattern => 'Muster';
@@ -9296,228 +9799,230 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingPatternSparkle => 'Glitzer';
 
   @override
-  String get printingPriceFieldLabel => 'Price (optional)';
+  String get printingPriceFieldLabel => 'Preis (optional)';
 
   @override
-  String get printingPrinterApiKeyClear => 'Clear';
+  String get printingPrinterApiKeyClear => 'Entfernen';
 
   @override
-  String get printingPrinterApiKeyClearConfirm => 'Clear the existing API key?';
+  String get printingPrinterApiKeyClearConfirm =>
+      'Vorhandenen API-Schlüssel entfernen?';
 
   @override
-  String get printingPrinterApiKeyKeep => 'Keep existing';
+  String get printingPrinterApiKeyKeep => 'Vorhandenen behalten';
 
   @override
-  String get printingPrinterApiKeyNotSet => 'Not set';
+  String get printingPrinterApiKeyNotSet => 'Nicht festgelegt';
 
   @override
-  String get printingPrinterApiKeySet => 'Set new key';
+  String get printingPrinterApiKeySet => 'Neuen Schlüssel festlegen';
 
   @override
   String get printingPrinterApiKeySetHint =>
-      'Set a new API key (X-Api-Key header)';
+      'Neuen API-Schlüssel festlegen (X-Api-Key-Header)';
 
   @override
-  String get printingPrinterApiKeyStored => 'Stored';
+  String get printingPrinterApiKeyStored => 'Gespeichert';
 
   @override
-  String get printingPrinterCreatedSnackbar => 'Printer added';
+  String get printingPrinterCreatedSnackbar => 'Drucker hinzugefügt';
 
   @override
   String printingPrinterDeleteConfirm(String name) {
-    return 'Delete \"$name\"? This stops the monitoring goroutine.';
+    return '„$name“ löschen? Die Überwachung dieses Druckers wird beendet.';
   }
 
   @override
-  String get printingPrinterDeletedSnackbar => 'Printer deleted';
+  String get printingPrinterDeletedSnackbar => 'Drucker gelöscht';
 
   @override
-  String get printingPrinterDeleteTooltip => 'Delete';
+  String get printingPrinterDeleteTooltip => 'Löschen';
 
   @override
-  String get printingPrinterDetailFallbackTitle => 'Printer Detail';
+  String get printingPrinterDetailFallbackTitle => 'Druckerdetails';
 
   @override
-  String get printingPrinterEditTooltip => 'Edit';
+  String get printingPrinterEditTooltip => 'Bearbeiten';
 
   @override
-  String get printingPrinterErrorState => 'Could not load printers. Try again.';
+  String get printingPrinterErrorState =>
+      'Drucker konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get printingPrinterFieldActiveSpool => 'Active spool';
+  String get printingPrinterFieldActiveSpool => 'Aktive Spule';
 
   @override
-  String get printingPrinterFieldApiKey => 'API key';
+  String get printingPrinterFieldApiKey => 'API-Schlüssel';
 
   @override
   String get printingPrinterFieldName => 'Name';
 
   @override
-  String get printingPrinterFieldUrl => 'Moonraker URL';
+  String get printingPrinterFieldUrl => 'Moonraker-URL';
 
   @override
-  String get printingPrinterFormCreateTitle => 'Add printer';
+  String get printingPrinterFormCreateTitle => 'Drucker hinzufügen';
 
   @override
-  String get printingPrinterFormEditTitle => 'Edit printer';
+  String get printingPrinterFormEditTitle => 'Drucker bearbeiten';
 
   @override
-  String get printingPrinterLoading => 'Loading printer...';
+  String get printingPrinterLoading => 'Drucker wird geladen…';
 
   @override
-  String get printingPrinterNameRequired => 'Name is required';
+  String get printingPrinterNameRequired => 'Name ist erforderlich';
 
   @override
-  String get printingPrinterNoActiveSpool => 'No active spool';
+  String get printingPrinterNoActiveSpool => 'Keine aktive Spule';
 
   @override
-  String get printingPrinterNoSpoolsAvailable => 'No spools available';
+  String get printingPrinterNoSpoolsAvailable => 'Keine Spulen verfügbar';
 
   @override
-  String get printingPrinterNotFound => 'Printer not found.';
+  String get printingPrinterNotFound => 'Drucker nicht gefunden.';
 
   @override
-  String get printingPrinterNotFoundAction => 'Go back';
+  String get printingPrinterNotFoundAction => 'Zurück';
 
   @override
-  String get printingPrinterPickSpool => 'Choose spool';
+  String get printingPrinterPickSpool => 'Spule auswählen';
 
   @override
   String get printingPrinterRestartBanner =>
-      'Editing will restart the WebSocket connection.';
+      'Beim Bearbeiten wird die WebSocket-Verbindung neu gestartet.';
 
   @override
-  String get printingPrintersAddTooltip => 'Add printer';
+  String get printingPrintersAddTooltip => 'Drucker hinzufügen';
 
   @override
   String get printingPrinterSaveErrorSnackbar =>
-      'Could not save printer. Try again.';
+      'Drucker konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get printingPrinterSectionActions => 'Actions';
+  String get printingPrinterSectionActions => 'Aktionen';
 
   @override
-  String get printingPrinterSectionActiveSpool => 'Active spool';
+  String get printingPrinterSectionActiveSpool => 'Aktive Spule';
 
   @override
-  String get printingPrinterSectionConnection => 'Connection';
+  String get printingPrinterSectionConnection => 'Verbindung';
 
   @override
-  String get printingPrinterSectionMonitoring => 'Monitoring';
+  String get printingPrinterSectionMonitoring => 'Überwachung';
 
   @override
   String get printingPrintersEmptyBody =>
-      'Add a Klipper/Moonraker printer to start tracking jobs.';
+      'Füge einen Klipper/Moonraker-Drucker hinzu, um Aufträge zu erfassen.';
 
   @override
-  String get printingPrintersEmptyCta => 'Add printer';
+  String get printingPrintersEmptyCta => 'Drucker hinzufügen';
 
   @override
-  String get printingPrintersEmptyHeading => 'No printers yet';
+  String get printingPrintersEmptyHeading => 'Noch keine Drucker';
 
   @override
-  String get printingPrintersLoading => 'Loading printers...';
+  String get printingPrintersLoading => 'Drucker werden geladen…';
 
   @override
-  String get printingPrinterStatusConnecting => 'Connecting';
+  String get printingPrinterStatusConnecting => 'Verbindung wird hergestellt';
 
   @override
-  String get printingPrinterStatusDisconnected => 'Disconnected';
+  String get printingPrinterStatusDisconnected => 'Getrennt';
 
   @override
-  String get printingPrinterStatusError => 'Error';
+  String get printingPrinterStatusError => 'Fehler';
 
   @override
-  String get printingPrinterStatusPaused => 'Paused';
+  String get printingPrinterStatusPaused => 'Pausiert';
 
   @override
-  String get printingPrinterStatusPrinting => 'Printing';
+  String get printingPrinterStatusPrinting => 'Druckt';
 
   @override
-  String get printingPrinterStatusReady => 'Ready';
+  String get printingPrinterStatusReady => 'Bereit';
 
   @override
-  String get printingPrintersTitle => 'Printers';
+  String get printingPrintersTitle => 'Drucker';
 
   @override
-  String get printingPrintersTooltip => 'Printers';
+  String get printingPrintersTooltip => 'Drucker';
 
   @override
-  String get printingPrinterTestConnectionButton => 'Test connection';
+  String get printingPrinterTestConnectionButton => 'Verbindung testen';
 
   @override
-  String get printingPrinterTestFailure => 'Test failed';
+  String get printingPrinterTestFailure => 'Test fehlgeschlagen';
 
   @override
   String printingPrinterTestSuccess(String version) {
-    return 'Connected successfully ($version)';
+    return 'Erfolgreich verbunden ($version)';
   }
 
   @override
-  String get printingPrinterTestSuccessNoVersion => 'Connected successfully';
+  String get printingPrinterTestSuccessNoVersion => 'Erfolgreich verbunden';
 
   @override
-  String get printingPrinterTestTooltip => 'Test connection';
+  String get printingPrinterTestTooltip => 'Verbindung testen';
 
   @override
   String get printingPrinterToggleFailedSnackbar =>
-      'Could not toggle monitoring. Try again.';
+      'Überwachung konnte nicht umgeschaltet werden. Versuche es erneut.';
 
   @override
-  String get printingPrinterToggleMonitoring => 'Enable monitoring';
+  String get printingPrinterToggleMonitoring => 'Überwachung aktivieren';
 
   @override
-  String get printingPrinterUnassignSpool => 'Unassign spool';
+  String get printingPrinterUnassignSpool => 'Spulenzuordnung aufheben';
 
   @override
   String get printingPrinterUnassignSpoolConfirm =>
-      'Unassign the active spool?';
+      'Zuordnung der aktiven Spule aufheben?';
 
   @override
-  String get printingPrinterUpdatedSnackbar => 'Printer updated';
+  String get printingPrinterUpdatedSnackbar => 'Drucker aktualisiert';
 
   @override
-  String get printingPrinterUrlRequired => 'URL is required';
+  String get printingPrinterUrlRequired => 'URL ist erforderlich';
 
   @override
-  String get printingPrintJobsSection => 'Print Jobs';
+  String get printingPrintJobsSection => 'Druckaufträge';
 
   @override
-  String get printingPrintLabel => 'Print Label';
+  String get printingPrintLabel => 'Etikett drucken';
 
   @override
-  String get printingPrintTempMax => 'Max Print Temp (C)';
+  String get printingPrintTempMax => 'Max. Drucktemperatur (°C)';
 
   @override
-  String get printingPrintTempMin => 'Min Print Temp (C)';
+  String get printingPrintTempMin => 'Min. Drucktemperatur (°C)';
 
   @override
-  String get printingPurchasedFieldLabel => 'Purchased';
+  String get printingPurchasedFieldLabel => 'Gekauft';
 
   @override
   String get printingQrMissingBaseUrl =>
       'Konfiguriere die Server-URL in den Einstellungen, um diesen QR-Code zu erzeugen.';
 
   @override
-  String get printingQuickActionsSection => 'Quick actions';
+  String get printingQuickActionsSection => 'Schnellaktionen';
 
   @override
-  String get printingRefreshTooltip => 'Refresh printing dashboard';
+  String get printingRefreshTooltip => 'Druck-Dashboard aktualisieren';
 
   @override
   String printingRemaining(Object percent) {
-    return '$percent% Remaining';
+    return '$percent % übrig';
   }
 
   @override
   String get printingRemainingWeightHint =>
-      'Used to verify entry — not stored separately';
+      'Leer lassen bei einer neuen, vollen Spule';
 
   @override
-  String get printingRemainingWeightLabel => 'Remaining weight (g)';
+  String get printingRemainingWeightLabel => 'Restgewicht (g)';
 
   @override
-  String get printingSaveSpoolAction => 'Save Spool';
+  String get printingSaveSpoolAction => 'Spule speichern';
 
   @override
   String get printingScanSpoolCloseSemantic => 'Scanner schließen';
@@ -9557,15 +10062,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingScanSpoolTitle => 'Spulen-QR scannen';
 
   @override
-  String get printingSeeAll => 'See all';
+  String get printingSeeAll => 'Alle anzeigen';
 
   @override
   String printingSelectionModeSemantics(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Selection mode. $count spools selected.',
-      one: 'Selection mode. 1 spool selected.',
+      other: 'Auswahlmodus. $count Spulen ausgewählt.',
+      one: 'Auswahlmodus. 1 Spule ausgewählt.',
     );
     return '$_temp0';
   }
@@ -9587,20 +10092,23 @@ class AppLocalizationsDe extends AppLocalizations {
       'Elemente ziehen zum Sortieren. Sichtbarkeit per Schalter ändern.';
 
   @override
-  String get printingSettingsError => 'Could not load settings. Try again.';
+  String get printingSettingsError =>
+      'Einstellungen konnten nicht geladen werden. Versuche es erneut.';
 
   @override
   String get printingSettingsExtraFieldsLabel => 'Benutzerdefinierte Felder';
 
   @override
   String get printingSettingsFieldAnalyticsWindow =>
-      'Analytics window (months)';
+      'Auswertungszeitraum (Monate)';
 
   @override
-  String get printingSettingsFieldLowStock => 'Low-stock threshold';
+  String get printingSettingsFieldLowStock =>
+      'Schwellenwert für niedrigen Bestand';
 
   @override
-  String get printingSettingsFieldRetention => 'History retention (months)';
+  String get printingSettingsFieldRetention =>
+      'Aufbewahrung des Verlaufs (Monate)';
 
   @override
   String get printingSettingsGeneralSectionAnalytics => 'Analysen & Verlauf';
@@ -9612,44 +10120,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingSettingsGeneralSectionStock => 'Lagerverwaltung';
 
   @override
-  String get printingSettingsLoading => 'Loading settings…';
+  String get printingSettingsLoading => 'Einstellungen werden geladen…';
 
   @override
   String get printingSettingsLowStockHelper =>
-      'Spools below this remaining percentage are flagged low (drives the printing.spool.low notification).';
+      'Spulen unter diesem Restprozentsatz werden als fast leer markiert (löst die Benachrichtigung printing.spool.low aus).';
 
   @override
-  String get printingSettingsMonthsRange => 'Enter a value between 1 and 120';
+  String get printingSettingsMonthsRange =>
+      'Gib einen Wert zwischen 1 und 120 ein';
 
   @override
-  String get printingSettingsMonthsRequired => 'Enter a number of months';
+  String get printingSettingsMonthsRequired =>
+      'Gib eine Anzahl von Monaten ein';
 
   @override
   String get printingSettingsQuickLinks => 'Schnellzugriff';
 
   @override
-  String get printingSettingsSave => 'Save';
+  String get printingSettingsSave => 'Speichern';
 
   @override
-  String get printingSettingsSavedSnackbar => 'Settings saved';
+  String get printingSettingsSavedSnackbar => 'Einstellungen gespeichert';
 
   @override
-  String get printingSettingsSaveError => 'Could not save settings. Try again.';
+  String get printingSettingsSaveError =>
+      'Einstellungen konnten nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get printingSettingsSheetDashboardEntry => 'Dashboard widgets';
+  String get printingSettingsSheetDashboardEntry => 'Dashboard-Widgets';
 
   @override
-  String get printingSettingsSheetSettingsEntry => 'Module settings';
+  String get printingSettingsSheetSettingsEntry => 'Moduleinstellungen';
 
   @override
-  String get printingSettingsSheetTitle => 'Printing settings';
+  String get printingSettingsSheetTitle => 'Druckeinstellungen';
 
   @override
-  String get printingSettingsTitle => 'Printing settings';
+  String get printingSettingsTitle => 'Druckeinstellungen';
 
   @override
-  String get printingSettingsTooltip => 'Settings';
+  String get printingSettingsTooltip => 'Einstellungen';
 
   @override
   String get printingSettingsUnsavedBanner =>
@@ -9659,22 +10170,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingSettingsUnsavedDiscard => 'Verwerfen';
 
   @override
-  String get printingSpendByQuarter => 'Spend by Quarter';
+  String get printingSpendByQuarter => 'Ausgaben pro Quartal';
 
   @override
-  String get printingSpendChartSemantics => 'Quarterly spend line chart';
+  String get printingSpendChartSemantics =>
+      'Liniendiagramm der Quartalsausgaben';
 
   @override
-  String get printingSpendChartTitle => 'Quarterly Spend';
+  String get printingSpendChartTitle => 'Quartalsausgaben';
 
   @override
-  String get printingSpendSection => 'Spend';
+  String get printingSpendSection => 'Ausgaben';
 
   @override
-  String get printingSpoolAddedSnackbar => 'Spool added';
+  String get printingSpoolAddedSnackbar => 'Spule hinzugefügt';
 
   @override
-  String get printingSpoolArchived => 'Archived';
+  String get printingSpoolArchived => 'Archiviert';
 
   @override
   String printingSpoolAutoArchivedSnackbar(String name) {
@@ -9701,83 +10213,112 @@ class AppLocalizationsDe extends AppLocalizations {
       'Spule wurde manuell archiviert';
 
   @override
-  String get printingSpoolDeletedSnackbar => 'Spool deleted';
+  String get printingSpoolDeletedSnackbar => 'Spule gelöscht';
 
   @override
-  String get printingSpoolDetail => 'Spool Details';
+  String get printingSpoolDetail => 'Spulendetails';
 
   @override
-  String get printingSpoolDetailFallbackTitle => 'Spool Detail';
+  String get printingSpoolDetailFallbackTitle => 'Spulendetails';
 
   @override
-  String get printingSpoolEditMenu => 'Edit Spool';
+  String get printingSpoolEditMenu => 'Spule bearbeiten';
 
   @override
-  String get printingSpoolEditTooltip => 'Edit this spool';
+  String get printingSpoolEditTooltip => 'Diese Spule bearbeiten';
 
   @override
-  String get printingSpoolLabelLoadError => 'Could not load label';
+  String get printingSpoolLabelLoadError =>
+      'Etikett konnte nicht geladen werden';
 
   @override
-  String get printingSpoolLabelLoading => 'Loading label…';
+  String get printingSpoolLabelLoading => 'Etikett wird geladen…';
 
   @override
-  String get printingSpoolLabelMenu => 'Spool label';
+  String get printingSpoolLabelMenu => 'Spulenetikett';
 
   @override
-  String get printingSpoolLabelPrint => 'Print';
+  String get printingSpoolLabelPrint => 'Drucken';
 
   @override
-  String get printingSpoolLabelPrintError => 'Could not send to printer';
+  String get printingSpoolLabelPrintError =>
+      'Konnte nicht an den Drucker gesendet werden';
 
   @override
-  String get printingSpoolLabelPrintSent => 'Sent to default printer';
+  String get printingSpoolLabelPrintSent => 'An Standarddrucker gesendet';
 
   @override
-  String get printingSpoolLabelSave => 'Save';
+  String get printingSpoolLabelSave => 'Speichern';
 
   @override
-  String get printingSpoolLabelSaveError => 'Could not save label';
+  String get printingSpoolLabelSaveError =>
+      'Etikett konnte nicht gespeichert werden';
 
   @override
-  String get printingSpoolLabelTitle => 'Spool label';
+  String get printingSpoolLabelTitle => 'Spulenetikett';
 
   @override
-  String get printingSpoolLocation => 'Location';
+  String get printingSpoolLocation => 'Lagerort';
 
   @override
-  String get printingSpoolLotNumber => 'Lot Number';
+  String get printingSpoolLotNumber => 'Chargennummer';
 
   @override
-  String get printingSpoolLowStock => 'Low Stock';
+  String get printingSpoolLowStock => 'Niedriger Bestand';
 
   @override
-  String get printingSpoolNotes => 'Notes';
+  String get printingNotifSpoolLowTitle => 'Spule fast leer';
 
   @override
-  String get printingSpoolNotFound => 'Spool not found.';
+  String printingNotifSpoolLowBody(String name, String percent) {
+    return '$name: noch $percent %';
+  }
 
   @override
-  String get printingSpoolNotFoundAction => 'Go back';
+  String get printingNotifSpoolEmptyTitle => 'Spule leer';
 
   @override
-  String get printingSpoolOpenedAt => 'Opened Date';
+  String printingNotifSpoolEmptyBody(String name) {
+    return '$name ist leer';
+  }
 
   @override
-  String get printingSpoolPercentRemaining => 'Remaining';
+  String get printingCatalogImportErrorValidation =>
+      'Katalogdaten sind unvollständig oder ungültig';
 
   @override
-  String get printingSpoolPrice => 'Price';
+  String get printingCatalogImportErrorInvalid => 'Filamentdaten sind ungültig';
 
   @override
-  String get printingSpoolPurchaseDate => 'Purchase Date';
+  String get printingCatalogImportErrorFailed => 'Import fehlgeschlagen';
 
   @override
-  String get printingSpools => 'Spools';
+  String get printingSpoolNotes => 'Notizen';
+
+  @override
+  String get printingSpoolNotFound => 'Spule nicht gefunden.';
+
+  @override
+  String get printingSpoolNotFoundAction => 'Zurück';
+
+  @override
+  String get printingSpoolOpenedAt => 'Geöffnet am';
+
+  @override
+  String get printingSpoolPercentRemaining => 'Verbleibend';
+
+  @override
+  String get printingSpoolPrice => 'Preis';
+
+  @override
+  String get printingSpoolPurchaseDate => 'Kaufdatum';
+
+  @override
+  String get printingSpools => 'Spulen';
 
   @override
   String get printingSpoolSaveErrorSnackbar =>
-      'Could not save spool. Try again.';
+      'Spule konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
   String get printingSpoolsWidgetEmpty => 'Keine aktiven Spulen.';
@@ -9796,43 +10337,43 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingSpoolUnknownFilament => 'Unbekanntes Filament';
 
   @override
-  String get printingSpoolUpdatedSnackbar => 'Spool updated';
+  String get printingSpoolUpdatedSnackbar => 'Spule aktualisiert';
 
   @override
-  String get printingSpoolVolume => 'Volume (ml)';
+  String get printingSpoolVolume => 'Volumen (ml)';
 
   @override
-  String get printingSpoolWeight => 'Total Weight (g)';
+  String get printingSpoolWeight => 'Gesamtgewicht (g)';
 
   @override
-  String get printingSpoolWeightRemaining => 'Weight Remaining (g)';
+  String get printingSpoolWeightRemaining => 'Restgewicht (g)';
 
   @override
-  String get printingSpoolWeightUsed => 'Weight Used (g)';
+  String get printingSpoolWeightUsed => 'Verbrauchtes Gewicht (g)';
 
   @override
-  String get printingStatsActive => 'Active';
+  String get printingStatsActive => 'Aktiv';
 
   @override
-  String get printingStatsSuccessRate => 'Success Rate';
+  String get printingStatsSuccessRate => 'Erfolgsquote';
 
   @override
-  String get printingStatsTotalSpend => 'Total Spend';
+  String get printingStatsTotalSpend => 'Gesamtausgaben';
 
   @override
-  String get printingStatsTotalSpools => 'Total Spools';
+  String get printingStatsTotalSpools => 'Spulen gesamt';
 
   @override
-  String get printingStatsWeightUsed => 'Weight Used';
+  String get printingStatsWeightUsed => 'Verbrauchtes Gewicht';
 
   @override
-  String get printingSuccessRate => 'Success Rate';
+  String get printingSuccessRate => 'Erfolgsquote';
 
   @override
-  String get printingTotalJobs => 'Total Jobs';
+  String get printingTotalJobs => 'Aufträge gesamt';
 
   @override
-  String get printingTotalSpend => 'Total Spend';
+  String get printingTotalSpend => 'Gesamtausgaben';
 
   @override
   String get printingTranslucent => 'Transluzent';
@@ -9841,29 +10382,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingTriStateNotSet => 'Nicht angegeben';
 
   @override
-  String get printingUnknownMaterial => 'Unknown Material';
+  String get printingUnknownMaterial => 'Unbekanntes Material';
 
   @override
-  String get printingValidationNoMaterial => 'Select a filament';
+  String get printingValidationNoMaterial => 'Wähle ein Filament aus';
 
   @override
-  String get printingValidationNoWeight => 'Enter initial weight';
+  String get printingValidationNoWeight => 'Anfangsgewicht eingeben';
 
   @override
   String get printingValidationWeightExceeds =>
-      'Must not exceed initial weight';
+      'Darf das Anfangsgewicht nicht überschreiten';
 
   @override
-  String get printingViewKanban => 'Kanban View';
+  String get printingViewKanban => 'Kanban-Ansicht';
 
   @override
-  String get printingViewList => 'List View';
+  String get printingViewList => 'Listenansicht';
 
   @override
-  String get printingViscosity => 'Viscosity';
+  String get printingViscosity => 'Viskosität';
 
   @override
-  String get printingWavelength => 'Wavelength (nm)';
+  String get printingWavelength => 'Wellenlänge (nm)';
 
   @override
   String printingWeightAdjustCapacityHint(
@@ -9871,14 +10412,15 @@ class AppLocalizationsDe extends AppLocalizations {
     String total,
     String used,
   ) {
-    return 'Remaining capacity: $max g (of $total g total, $used g used)';
+    return 'Verbleibende Kapazität: $max g (von insgesamt $total g, $used g verbraucht)';
   }
 
   @override
-  String get printingWeightAdjustDismiss => 'Dismiss';
+  String get printingWeightAdjustDismiss => 'Schließen';
 
   @override
-  String get printingWeightAdjustError => 'Could not update weight. Try again.';
+  String get printingWeightAdjustError =>
+      'Gewicht konnte nicht aktualisiert werden. Versuche es erneut.';
 
   @override
   String get printingWeightAdjustErrorBelowTare =>
@@ -9908,7 +10450,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingWeightAdjustFieldGrossWeight => '[de] Gross weight (g)';
 
   @override
-  String get printingWeightAdjustFieldLabel => 'New weight (g)';
+  String get printingWeightAdjustFieldLabel => 'Neues Gewicht (g)';
 
   @override
   String get printingWeightAdjustFieldLengthUsed => '[de] Length used (mm)';
@@ -9936,18 +10478,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingWeightAdjustModeFromScale => '[de] From scale';
 
   @override
-  String get printingWeightAdjustNotesLabel => 'Notes (optional)';
+  String get printingWeightAdjustNotesLabel => 'Notizen (optional)';
 
   @override
   String printingWeightAdjustOverCapSnackbar(String max) {
-    return 'Maximum remaining weight is $max g';
+    return 'Das maximale Restgewicht beträgt $max g';
   }
 
   @override
   String get printingWeightAdjustRetry => '[de] Retry';
 
   @override
-  String get printingWeightAdjustSave => 'Save weight';
+  String get printingWeightAdjustSave => 'Gewicht speichern';
 
   @override
   String get printingWeightAdjustSubmitRecord => '[de] Record measurement';
@@ -9958,10 +10500,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get printingWeightAdjustSuccess => 'Weight updated';
+  String get printingWeightAdjustSuccess => 'Gewicht aktualisiert';
 
   @override
-  String get printingWeightAdjustTitle => 'Adjust Weight';
+  String get printingWeightAdjustTitle => 'Gewicht anpassen';
 
   @override
   String printingWeightAdjustValidationCap(
@@ -9969,33 +10511,34 @@ class AppLocalizationsDe extends AppLocalizations {
     String used,
     String total,
   ) {
-    return 'Max $max g (used $used of $total)';
+    return 'Max. $max g ($used von $total verbraucht)';
   }
 
   @override
   String get printingWeightAdjustValidationPositive =>
-      'Enter a positive number';
+      'Gib eine positive Zahl ein';
 
   @override
-  String get printingWeightAdjustValidationRequired => 'Enter a weight';
+  String get printingWeightAdjustValidationRequired => 'Gib ein Gewicht ein';
 
   @override
   String printingWeightGaugeSemantics(String remaining, String initial) {
-    return 'Weight gauge: ${remaining}g of ${initial}g remaining';
+    return 'Gewichtsanzeige: $remaining g von $initial g übrig';
   }
 
   @override
   String get printingWeightHistoryEmpty =>
-      'No weight changes yet for this spool.';
+      'Noch keine Gewichtsänderungen für diese Spule.';
 
   @override
-  String get printingWeightHistoryError => 'Could not load history. Try again.';
+  String get printingWeightHistoryError =>
+      'Verlauf konnte nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get printingWeightHistoryLoading => 'Loading history…';
+  String get printingWeightHistoryLoading => 'Verlauf wird geladen…';
 
   @override
-  String get printingWeightHistoryLoadMore => 'Load more';
+  String get printingWeightHistoryLoadMore => 'Mehr laden';
 
   @override
   String printingWeightHistoryResultingWeight(String g) {
@@ -10003,60 +10546,61 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get printingWeightHistorySourceAutoTrack => 'Auto-tracked';
+  String get printingWeightHistorySourceAutoTrack => 'Automatisch erfasst';
 
   @override
-  String get printingWeightHistorySourceManual => 'Manual';
+  String get printingWeightHistorySourceManual => 'Manuell';
 
   @override
-  String get printingWeightHistorySourcePrintJob => 'Print job';
+  String get printingWeightHistorySourcePrintJob => 'Druckauftrag';
 
   @override
-  String get printingWeightHistoryTitle => 'Weight history';
+  String get printingWeightHistoryTitle => 'Gewichtsverlauf';
 
   @override
-  String get printingWeightHistoryTooltip => 'Weight history';
+  String get printingWeightHistoryTooltip => 'Gewichtsverlauf';
 
   @override
-  String get printingWeightRemaining => 'Weight remaining';
+  String get printingWeightRemaining => 'Restgewicht';
 
   @override
-  String get printingWidgetConsumptionTitle => 'Monthly consumption';
+  String get printingWidgetConsumptionTitle => 'Monatlicher Verbrauch';
 
   @override
-  String get printingWidgetCostByMaterialTitle => 'Cost per gram by material';
+  String get printingWidgetCostByMaterialTitle =>
+      'Kosten pro Gramm nach Material';
 
   @override
-  String get printingWidgetSpendTitle => 'Quarterly spend';
+  String get printingWidgetSpendTitle => 'Quartalsausgaben';
 
   @override
-  String get printingWidgetStatCardsTitle => 'Summary stats';
+  String get printingWidgetStatCardsTitle => 'Kennzahlen im Überblick';
 
   @override
-  String get printingWidgetTimeByMaterialTitle => 'Print time by material';
+  String get printingWidgetTimeByMaterialTitle => 'Druckzeit nach Material';
 
   @override
   String get printingWidgetTimeByPrinterNoCompleted =>
-      'No completed prints yet';
+      'Noch keine abgeschlossenen Drucke';
 
   @override
   String get printingWidgetTimeByPrinterNoPrinters =>
-      'No printers registered yet';
+      'Noch keine Drucker registriert';
 
   @override
-  String get printingWidgetTimeByPrinterTitle => 'Print time by printer';
+  String get printingWidgetTimeByPrinterTitle => 'Druckzeit nach Drucker';
 
   @override
-  String get printingWidgetUsageByTypeTitle => 'Spools by material';
+  String get printingWidgetUsageByTypeTitle => 'Spulen nach Material';
 
   @override
-  String get printLabelTooltip => 'Print label';
+  String get printLabelTooltip => 'Etikett drucken';
 
   @override
   String get printQrTooltip => 'Print QR label';
 
   @override
-  String get privacyPolicyLabel => 'Privacy Policy';
+  String get privacyPolicyLabel => 'Datenschutzerklärung';
 
   @override
   String get profile => 'Profile';
@@ -10085,37 +10629,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileTitle => 'Profil';
 
   @override
-  String get purchaseDateLabel => 'Purchase Date';
+  String get purchaseDateLabel => 'Kaufdatum';
 
   @override
-  String get purchaseSection => 'Purchase';
+  String get purchaseSection => 'Kauf';
 
   @override
   String qrCodeSemantic(String itemName) {
-    return 'QR code for $itemName';
+    return 'QR-Code für $itemName';
   }
 
   @override
   String get qrLabelSaveError =>
-      'Could not save label. Check storage permissions.';
+      'Etikett konnte nicht gespeichert werden. Prüfe die Speicherberechtigungen.';
 
   @override
-  String get qrLabelSaveSuccess => 'QR label saved to gallery';
+  String get qrLabelSaveSuccess => 'QR-Etikett in der Galerie gespeichert';
 
   @override
-  String get qrLabelSaveToGallery => 'Save to Gallery';
+  String get qrLabelSaveToGallery => 'In Galerie speichern';
 
   @override
-  String get qrLabelShare => 'Share';
+  String get qrLabelShare => 'Teilen';
 
   @override
-  String get qrLabelShareError => 'Could not share label.';
+  String get qrLabelShareError => 'Etikett konnte nicht geteilt werden.';
 
   @override
-  String get qrLabelTitle => 'QR Label';
+  String get qrLabelTitle => 'QR-Etikett';
 
   @override
-  String get qrPrintError => 'Could not open print dialog. Try again.';
+  String get qrPrintError =>
+      'Der Druckdialog konnte nicht geöffnet werden. Versuch es erneut.';
 
   @override
   String get quantity => 'Menge';
@@ -10137,7 +10682,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickCreateMeterReading => 'Neuer Zählerstand';
 
   @override
-  String get quickCreatePantryFood => 'Neues Vorratslebensmittel';
+  String get quickCreatePantryFood => 'Neues Lebensmittel';
 
   @override
   String get quickCreatePantrySupplies => 'Neue Vorräte';
@@ -10158,7 +10703,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickCreateTag => 'Neuer Tag';
 
   @override
-  String get quickCreateTitle => 'Create New';
+  String get quickCreateTitle => 'Neu erstellen';
 
   @override
   String get quickCreateTransaction => 'Neue Transaktion';
@@ -10238,7 +10783,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String recipeCoverageLabel(int percent) {
-    return '$percent% in pantry';
+    return '$percent % im Vorrat';
   }
 
   @override
@@ -10570,6 +11115,87 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeCreateValidationWholeNumber => 'Gib eine ganze Zahl ein.';
 
   @override
+  String get recipeFormDiscardTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get recipeFormDiscardBody =>
+      'Du hast ungespeicherte Änderungen. Wenn du jetzt gehst, gehen sie verloren.';
+
+  @override
+  String get recipeFormKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get recipeFormDiscard => 'Verwerfen';
+
+  @override
+  String get recipeFormSaveChanges => 'Änderungen speichern';
+
+  @override
+  String recipeFormTooLong(int max) {
+    return 'Verwende höchstens $max Zeichen.';
+  }
+
+  @override
+  String get recipeFormNameHint => 'z. B. Omas Lasagne';
+
+  @override
+  String get recipeFormInstructionsHelp =>
+      'Optional. Schritt-für-Schritt-Anleitungen kannst du auch nach dem Speichern hinzufügen.';
+
+  @override
+  String get recipeFormQuantityHint => 'z. B. 1,5 oder 1/2';
+
+  @override
+  String get recipeFormIngredientNameHint => 'z. B. Mehl';
+
+  @override
+  String get recipeFormManageInstantSave =>
+      'Änderungen an Zutaten, Schritten und Fotos werden sofort gespeichert.';
+
+  @override
+  String get recipeFormReorderFailed =>
+      'Die Schritte konnten nicht neu sortiert werden. Versuche es erneut.';
+
+  @override
+  String get recipeFormDeleteFailed =>
+      'Löschen fehlgeschlagen. Versuche es erneut.';
+
+  @override
+  String get recipeFormFixErrors => 'Bitte prüfe die markierten Felder.';
+
+  @override
+  String get recipeScrapeNameLabel => 'Rezeptname';
+
+  @override
+  String recipeScrapeServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Portionen',
+      one: '1 Portion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recipeScrapePrepTime(int minutes) {
+    return 'Vorbereitung $minutes Min.';
+  }
+
+  @override
+  String recipeScrapeCookTime(int minutes) {
+    return 'Kochen $minutes Min.';
+  }
+
+  @override
+  String recipeScrapeRemoveTag(String tag) {
+    return 'Tag $tag entfernen';
+  }
+
+  @override
+  String get recipeScrapePaste => 'Einfügen';
+
+  @override
   String get recipeDetailActions => 'Rezeptaktionen';
 
   @override
@@ -10703,10 +11329,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeDetailIngredientAvailable => 'Verfügbar';
 
   @override
-  String get recipeDetailIngredientLinkFood => 'Linked to food';
+  String get recipeDetailIngredientLinkFood => 'Mit Lebensmitteln verknüpft';
 
   @override
-  String get recipeDetailIngredientLinkSupplies => 'Linked to supplies';
+  String get recipeDetailIngredientLinkSupplies => 'Mit Vorräten verknüpft';
 
   @override
   String get recipeDetailIngredientMissing => 'Fehlt';
@@ -10841,6 +11467,125 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeDetailTags => 'Tags';
 
   @override
+  String get recipeDetailIngredientUnitMismatch => 'Einheit passt nicht';
+
+  @override
+  String get recipeDetailIngredientUnlinked => 'Nicht mit Vorrat verknüpft';
+
+  @override
+  String recipeDetailIngredientsInStock(int available, int total) {
+    return '$available von $total vorrätig';
+  }
+
+  @override
+  String recipeDetailItemActions(String name) {
+    return 'Aktionen für $name';
+  }
+
+  @override
+  String get recipeDetailServingsDecrease => 'Weniger Portionen';
+
+  @override
+  String get recipeDetailServingsIncrease => 'Mehr Portionen';
+
+  @override
+  String recipeDetailServingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Portionen',
+      one: '1 Portion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recipeDetailServingsReset(int count) {
+    return 'Auf $count zurücksetzen';
+  }
+
+  @override
+  String get recipeDetailCookStart => 'Kochen starten';
+
+  @override
+  String get recipeDetailCookStop => 'Kochen beenden';
+
+  @override
+  String get recipeDetailCookModeBanner =>
+      'Kochmodus: Der Bildschirm bleibt an. Tippe auf Zutaten und Schritte, um sie abzuhaken.';
+
+  @override
+  String get recipeDetailCookToggleStepHint =>
+      'Markiert den Schritt als erledigt oder offen';
+
+  @override
+  String recipeDetailStepsProgress(int done, int total) {
+    return '$done von $total Schritten erledigt';
+  }
+
+  @override
+  String recipeDetailTimerStart(int minutes) {
+    return 'Timer für $minutes Min. starten';
+  }
+
+  @override
+  String get recipeDetailTimerCancel => 'Timer abbrechen';
+
+  @override
+  String recipeDetailTimerDone(int number) {
+    return 'Timer für Schritt $number ist abgelaufen';
+  }
+
+  @override
+  String get recipeDetailShare => 'Rezept teilen';
+
+  @override
+  String recipeDetailOpenSource(String source) {
+    return 'Quelle öffnen: $source';
+  }
+
+  @override
+  String get recipeDetailNotFoundTitle => 'Rezept nicht gefunden';
+
+  @override
+  String get recipeDetailNotFoundBody =>
+      'Es wurde möglicherweise gelöscht oder gehört zu einer anderen Sammlung.';
+
+  @override
+  String get recipeDetailBackToRecipes => 'Zurück zu den Rezepten';
+
+  @override
+  String get recipeDetailAddToListOpenList => 'Liste öffnen';
+
+  @override
+  String get recipeDetailAddToListLoadingLists =>
+      'Einkaufslisten werden geladen…';
+
+  @override
+  String get recipeDetailAddToListListsError =>
+      'Einkaufslisten konnten nicht geladen werden.';
+
+  @override
+  String recipeDetailAddToListSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zutaten ausgewählt',
+      one: '1 Zutat ausgewählt',
+      zero: 'Keine Zutaten ausgewählt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeDetailAddToListRoundingHint =>
+      'Mengen werden auf der Einkaufsliste auf ganze Einheiten aufgerundet.';
+
+  @override
+  String get recipeDetailAddToListUnsupportedUnit =>
+      'Diese Einheit ist auf Einkaufslisten nicht möglich';
+
+  @override
   String get recipeEditSubtitle =>
       'Aktualisiere die Rezeptangaben und verwalte Zutaten, Schritte und Galerie.';
 
@@ -10848,7 +11593,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeEditTitle => 'Rezept bearbeiten';
 
   @override
-  String get recipeFavoriteAction => 'Favourite';
+  String get recipeFavoriteAction => 'Favorit';
 
   @override
   String get recipeGalleryAdd => 'Foto hinzufügen';
@@ -11111,7 +11856,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String recipeIngredientsShort(int n) {
-    return '$n items';
+    return '$n Zutaten';
   }
 
   @override
@@ -11158,139 +11903,141 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeLinksUnlink => 'Link entfernen';
 
   @override
-  String get recipeListClearSearch => 'Clear search';
+  String get recipeListClearSearch => 'Suche löschen';
 
   @override
-  String get recipeListEmpty => 'No recipes yet';
+  String get recipeListEmpty => 'Noch keine Rezepte';
 
   @override
-  String get recipeListEmptyBody => 'Add your first recipe to get started.';
+  String get recipeListEmptyBody =>
+      'Füge dein erstes Rezept hinzu, um loszulegen.';
 
   @override
-  String get recipeListEmptyCta => 'Add recipe';
+  String get recipeListEmptyCta => 'Rezept hinzufügen';
 
   @override
-  String get recipeListFilterApply => 'Apply';
+  String get recipeListFilterApply => 'Anwenden';
 
   @override
   String get recipeListFilterApplyFailed =>
-      'Could not apply the filters. Try again.';
+      'Die Filter konnten nicht angewendet werden. Versuche es erneut.';
 
   @override
-  String get recipeListFilterApplying => 'Applying…';
+  String get recipeListFilterApplying => 'Wird angewendet…';
 
   @override
-  String get recipeListFilterCategoriesFailed => 'Could not load categories.';
+  String get recipeListFilterCategoriesFailed =>
+      'Kategorien konnten nicht geladen werden.';
 
   @override
-  String get recipeListFilterCategoriesLoading => 'Loading categories…';
+  String get recipeListFilterCategoriesLoading => 'Kategorien werden geladen…';
 
   @override
-  String get recipeListFilterCategory => 'Category';
+  String get recipeListFilterCategory => 'Kategorie';
 
   @override
-  String get recipeListFilterCategoryAll => 'All categories';
+  String get recipeListFilterCategoryAll => 'Alle Kategorien';
 
   @override
-  String get recipeListFilterClose => 'Close filters';
+  String get recipeListFilterClose => 'Filter schließen';
 
   @override
-  String get recipeListFilteredEmpty => 'No matches';
+  String get recipeListFilteredEmpty => 'Keine Treffer';
 
   @override
   String get recipeListFilteredEmptyBody =>
-      'Try changing your search or filters.';
+      'Ändere deine Suche oder die Filter.';
 
   @override
-  String get recipeListFilteredEmptyCta => 'Clear search and filters';
+  String get recipeListFilteredEmptyCta => 'Suche und Filter zurücksetzen';
 
   @override
-  String get recipeListFilterFavorites => 'Favorites only';
+  String get recipeListFilterFavorites => 'Nur Favoriten';
 
   @override
-  String get recipeListFilterReadiness => 'Readiness';
+  String get recipeListFilterReadiness => 'Verfügbarkeit';
 
   @override
-  String get recipeListFilterReadinessAll => 'All readiness';
+  String get recipeListFilterReadinessAll => 'Alle Verfügbarkeiten';
 
   @override
-  String get recipeListFilterReset => 'Reset';
+  String get recipeListFilterReset => 'Zurücksetzen';
 
   @override
-  String get recipeListFilterSort => 'Sort';
+  String get recipeListFilterSort => 'Sortieren';
 
   @override
-  String get recipeListFilterSortRecent => 'Most Recent';
+  String get recipeListFilterSortRecent => 'Neueste zuerst';
 
   @override
-  String get recipeListFilterSortStocked => 'Best Stocked';
+  String get recipeListFilterSortStocked => 'Am besten vorrätig';
 
   @override
-  String get recipeListFilterTagsEmpty => 'No tags available.';
+  String get recipeListFilterTagsEmpty => 'Keine Tags vorhanden.';
 
   @override
-  String get recipeListFilterTagsFailed => 'Could not load tags.';
+  String get recipeListFilterTagsFailed => 'Tags konnten nicht geladen werden.';
 
   @override
-  String get recipeListFilterTagsLoading => 'Loading tags…';
+  String get recipeListFilterTagsLoading => 'Tags werden geladen…';
 
   @override
-  String get recipeListFilterTitle => 'Filter recipes';
+  String get recipeListFilterTitle => 'Rezepte filtern';
 
   @override
   String get recipeListFilterTooltip => 'Filter';
 
   @override
   String get recipeListLoadFailed =>
-      'Could not load recipes. Check your connection and try again.';
+      'Rezepte konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
-  String get recipeListLoading => 'Loading recipes…';
+  String get recipeListLoading => 'Rezepte werden geladen…';
 
   @override
-  String get recipeListMealPlanTooltip => 'Open meal plan';
+  String get recipeListMealPlanTooltip => 'Essensplan öffnen';
 
   @override
   String get recipeListQueryFailed =>
-      'The search or filters could not be updated.';
+      'Suche oder Filter konnten nicht aktualisiert werden.';
 
   @override
   String get recipeListRefreshFailed =>
-      'Recipes could not be refreshed. The previous results are still shown.';
+      'Rezepte konnten nicht aktualisiert werden. Es werden die vorherigen Ergebnisse angezeigt.';
 
   @override
-  String get recipeListRefreshing => 'Refreshing recipes…';
+  String get recipeListRefreshing => 'Rezepte werden aktualisiert…';
 
   @override
   String recipeListResultsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count recipes',
-      one: '1 recipe',
-      zero: 'No recipes',
+      other: '$count Rezepte',
+      one: '1 Rezept',
+      zero: 'Keine Rezepte',
     );
     return '$_temp0';
   }
 
   @override
-  String get recipeListSearchHint => 'Search recipes…';
+  String get recipeListSearchHint => 'Rezepte suchen…';
 
   @override
   String get recipeListSubtitle =>
-      'Find a recipe, plan ahead, and start cooking.';
+      'Finde ein Rezept, plane voraus und fang an zu kochen.';
 
   @override
-  String get recipeListTagsTooltip => 'Manage recipe tags';
+  String get recipeListTagsTooltip => 'Rezept-Tags verwalten';
 
   @override
-  String get recipeListTitle => 'Recipes';
+  String get recipeListTitle => 'Rezepte';
 
   @override
-  String get recipeListViewGrid => 'Grid view';
+  String get recipeListViewGrid => 'Rasteransicht';
 
   @override
-  String get recipeListViewList => 'List view';
+  String get recipeListViewList => 'Listenansicht';
 
   @override
   String recipeMinutesShort(int n) {
@@ -11302,15 +12049,15 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count missing',
-      one: '1 missing',
-      zero: 'None missing',
+      other: '$count fehlen',
+      one: '1 fehlt',
+      zero: 'Nichts fehlt',
     );
     return '$_temp0';
   }
 
   @override
-  String get recipePhotosTitle => 'Photos';
+  String get recipePhotosTitle => 'Fotos';
 
   @override
   String recipeReadinessBadgeText(int availableCount, int requiredCount) {
@@ -11330,33 +12077,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeReadinessReady => 'Bereit';
 
   @override
-  String get recipesCategoriesTitle => 'Recipe Categories';
+  String get recipesCategoriesTitle => 'Rezeptkategorien';
 
   @override
-  String get recipeScrapePartialWarning => 'Partial scrape — review carefully';
+  String get recipeScrapePartialWarning =>
+      'Unvollständiger Import – bitte sorgfältig prüfen';
 
   @override
   String get recipeScrapeSaveButton => 'Rezept speichern';
 
   @override
   String recipeServingsShort(int n) {
-    return '$n serv';
+    return '$n Port.';
   }
 
   @override
-  String get recipesModule => 'Recipes';
+  String get recipesModule => 'Rezepte';
 
   @override
-  String get recipesNew => 'New Recipe';
+  String get recipesNew => 'Neues Rezept';
 
   @override
-  String get recipeSourceImport => 'Imported';
+  String get recipeSourceImport => 'Importiert';
 
   @override
-  String get recipeSourceManual => 'Manual';
+  String get recipeSourceManual => 'Manuell';
 
   @override
-  String get recipeSourceUrl => 'From URL';
+  String get recipeSourceUrl => 'Aus URL';
 
   @override
   String get recipesTagsTitle => 'Rezept-Tags';
@@ -11464,7 +12212,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String recipeStepsShort(int n) {
-    return '$n steps';
+    return '$n Schritte';
   }
 
   @override
@@ -11488,7 +12236,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeStepUploadPhoto => 'Foto hochladen';
 
   @override
-  String get recipesTitle => 'Recipes';
+  String get recipesTitle => 'Rezepte';
 
   @override
   String get recipeTagsAdd => 'Tag hinzufügen';
@@ -11637,51 +12385,52 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get recoveryCodeLabel => 'Recovery Code';
+  String get recoveryCodeLabel => 'Wiederherstellungscode';
 
   @override
   String get registerBackendError =>
-      'Hoomi could not create the account. Review the highlighted fields and try again.';
+      'Hoomi konnte das Konto nicht erstellen. Prüfe die markierten Felder und versuche es erneut.';
 
   @override
-  String get registerBody => 'Set up access to your home inventory server.';
+  String get registerBody => 'Richte den Zugang zu deinem Inventar-Server ein.';
 
   @override
-  String get registerConfirmPasswordRequired => 'Please confirm your password';
+  String get registerConfirmPasswordRequired => 'Bitte bestätige dein Passwort';
 
   @override
   String get registerEmailInvalid => 'Enter a valid email address';
 
   @override
-  String get registerEmailRequired => 'Email is required';
+  String get registerEmailRequired => 'E-Mail ist erforderlich';
 
   @override
-  String get registerHeading => 'Create your Hoomi account';
+  String get registerHeading => 'Erstelle dein Hoomi-Konto';
 
   @override
   String get registerLoading => 'Creating account...';
 
   @override
-  String get registerNameRequired => 'Name is required';
+  String get registerNameRequired => 'Name ist erforderlich';
 
   @override
-  String get registerPasswordMismatch => 'Passwords do not match';
+  String get registerPasswordMismatch => 'Die Passwörter stimmen nicht überein';
 
   @override
-  String get registerPasswordRequired => 'Password is required';
+  String get registerPasswordRequired => 'Passwort ist erforderlich';
 
   @override
-  String get registerSuccess => 'Account created. Sign in to continue.';
+  String get registerSuccess =>
+      'Konto erstellt. Melde dich an, um fortzufahren.';
 
   @override
-  String get registerTermsLabel => 'I agree to the Terms of Service';
+  String get registerTermsLabel => 'Ich stimme den Nutzungsbedingungen zu';
 
   @override
   String get registerTermsPrefix => 'I agree to the ';
 
   @override
   String get registerTermsRequired =>
-      'You must accept the Terms of Service to continue';
+      'Du musst die Nutzungsbedingungen akzeptieren, um fortzufahren';
 
   @override
   String get replaceLabelBrandingHint =>
@@ -11693,98 +12442,89 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportsBomDescription =>
-      'Download a complete CSV export of all inventory items, including quantities, values, and locations.';
+      'Lade eine CSV-Datei mit allen Gegenständen inklusive Asset-ID, Ort, Menge, Preis, Serien- und Modellnummer herunter.';
 
   @override
-  String get reportsBomDownload => 'Download CSV';
+  String get reportsBomDownload => 'CSV herunterladen';
 
   @override
-  String get reportsBomDownloading => 'Downloading…';
+  String get reportsBomDownloading => 'Wird heruntergeladen…';
 
   @override
-  String get reportsBomError =>
-      'Couldn\'t download the file. Check your connection and try again.';
+  String get reportsBomTitle => 'Stückliste';
 
   @override
-  String get reportsBomTitle => 'Bill of Materials';
-
-  @override
-  String get reportsInsuranceAddFilter => '+ Add';
+  String get reportsInsuranceAddFilter => 'Hinzufügen';
 
   @override
   String get reportsInsuranceDescription =>
-      'Generate a PDF report of insured items, filtered by location and tags.';
+      'Erstelle ein PDF deiner Gegenstände und ihres Versicherungswerts für deine Versicherung. Ein Ort schließt seine Unterorte ein. Ohne Filter wird alles aufgenommen.';
 
   @override
-  String get reportsInsuranceError =>
-      'Couldn\'t generate report. Check your connection and try again.';
+  String get reportsInsuranceGenerate => 'Bericht erstellen';
 
   @override
-  String get reportsInsuranceGenerate => 'Generate Report';
+  String get reportsInsuranceGenerating => 'Wird erstellt…';
 
   @override
-  String get reportsInsuranceGenerating => 'Generating…';
+  String get reportsInsuranceInsuredOnlyLabel => 'Nur versicherte Gegenstände';
 
   @override
-  String get reportsInsuranceInsuredOnlyLabel => 'Insured items only';
+  String get reportsInsuranceLocationsLabel => 'Standorte';
 
   @override
-  String get reportsInsuranceLocationsLabel => 'Locations';
-
-  @override
-  String get reportsInsuranceRetry => 'Try again';
+  String get reportsInsuranceRetry => 'Erneut versuchen';
 
   @override
   String get reportsInsuranceTagsLabel => 'Tags';
 
   @override
-  String get reportsInsuranceTitle => 'Insurance Report';
+  String get reportsInsuranceTitle => 'Versicherungsbericht';
 
   @override
-  String get reportsLabelColumnsLabel => 'Columns';
+  String get reportsLabelColumnsLabel => 'Spalten';
 
   @override
   String get reportsLabelDescription =>
-      'Generate a PNG sheet of QR code labels for a range of asset IDs.';
+      'Erstelle ein druckfertiges PDF mit QR-Code-Etiketten für einen Bereich von Asset-IDs.';
 
   @override
-  String get reportsLabelError => 'Couldn\'t generate label sheet. Try again.';
+  String get reportsLabelFromId => 'Von ID';
 
   @override
-  String get reportsLabelFromId => 'From ID';
+  String get reportsLabelGenerate => 'Etiketten erstellen';
 
   @override
-  String get reportsLabelGenerate => 'Generate Labels';
+  String get reportsLabelGenerating => 'Wird erstellt…';
 
   @override
-  String get reportsLabelGenerating => 'Generating…';
+  String get reportsLabelTitle => 'Etikettenbogen';
 
   @override
-  String get reportsLabelTitle => 'Label Sheet';
+  String get reportsLabelToId => 'Bis ID';
 
   @override
-  String get reportsLabelToId => 'To ID';
+  String reportsLabelValidationMaxRange(int max) {
+    return 'Höchstens $max Etiketten auf einmal';
+  }
 
   @override
-  String get reportsLabelValidationMaxRange => 'Max 100 labels per sheet';
+  String get reportsLabelValidationRange => 'Muss ≥ Von-ID sein';
 
   @override
-  String get reportsLabelValidationRange => 'Must be ≥ From ID';
+  String get reportsLabelValidationRequired => 'Pflichtfeld';
 
   @override
-  String get reportsLabelValidationRequired => 'Required';
+  String get reportsModule => 'Berichte';
 
   @override
-  String get reportsModule => 'Reports';
+  String get reportsTitle => 'Berichte';
 
   @override
-  String get reportsTitle => 'Reports';
+  String get requiredConfirmPasswordError => 'Bestätige dein neues Passwort.';
 
   @override
-  String get requiredConfirmPasswordError => 'Confirm your new password.';
-
-  @override
-  String get requiredCurrentPasswordError => 'Enter your current password.';
+  String get requiredCurrentPasswordError => 'Gib dein aktuelles Passwort ein.';
 
   @override
   String get requiredDisplayNameError =>
@@ -11794,7 +12534,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get requiredEmailError => 'Gib eine E-Mail-Adresse ein.';
 
   @override
-  String get requiredNewPasswordError => 'Enter a new password.';
+  String get requiredNewPasswordError => 'Gib ein neues Passwort ein.';
 
   @override
   String get requiresConnectionBody =>
@@ -11816,34 +12556,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get returnToDashboard => 'Return to Dashboard';
 
   @override
-  String get roleCreate => 'Create';
+  String get roleCreate => 'Erstellen';
 
   @override
-  String get roleCreateTitle => 'Create Role';
+  String get roleCreateTitle => 'Rolle erstellen';
 
   @override
-  String get roleDescription => 'Description';
+  String get roleDescription => 'Beschreibung';
 
   @override
-  String get roleEditTitle => 'Edit Role';
+  String get roleEditTitle => 'Rolle bearbeiten';
 
   @override
-  String get roleName => 'Role name';
+  String get roleName => 'Rollenname';
 
   @override
-  String get rolePermissions => 'Permissions';
+  String get rolePermissions => 'Berechtigungen';
 
   @override
-  String get roleSave => 'Save';
+  String get roleSave => 'Speichern';
 
   @override
   String get roleNameRequired => 'Gib einen Rollennamen ein.';
 
   @override
-  String get rolesEmpty => 'No custom roles yet.';
+  String get rolesEmpty => 'Noch keine eigenen Rollen.';
 
   @override
-  String get rolesEmptyHint => 'Tap + to create a custom role.';
+  String get rolesEmptyHint =>
+      'Erstelle eine eigene Rolle, um genau festzulegen, was Mitglieder dürfen.';
 
   @override
   String get rolesLoadError =>
@@ -11855,13 +12596,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rolesReadOnlyHint =>
-      'Systemrollen sind schreibgeschützt. Tippe auf +, um eine benutzerdefinierte Rolle zu erstellen.';
+      'Systemrollen sind schreibgeschützt. Erstelle eine eigene Rolle, um genau festzulegen, was Mitglieder dürfen.';
 
   @override
-  String get rolesTile => 'Roles';
+  String get rolesTile => 'Rollen';
 
   @override
-  String get rolesTitle => 'Roles';
+  String get rolesTitle => 'Rollen';
 
   @override
   String get routeOpenError => 'Hoomi could not open that route right now.';
@@ -11877,19 +12618,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get saveAsTemplateError =>
-      'Hoomi could not save this template. Try again.';
+      'Hoomi konnte diese Vorlage nicht speichern. Versuch es erneut.';
 
   @override
-  String get saveAsTemplateMenuLabel => 'Save as Template';
+  String get saveAsTemplateMenuLabel => 'Als Vorlage speichern';
 
   @override
-  String get saveAsTemplateRetry => 'Retry';
+  String get saveAsTemplateRetry => 'Erneut versuchen';
 
   @override
-  String get saveAsTemplateSuccess => 'Template saved.';
+  String get saveAsTemplateSuccess => 'Vorlage gespeichert.';
 
   @override
-  String get saveItemChanges => 'Save Item Changes';
+  String get saveItemChanges => 'Änderungen speichern';
 
   @override
   String get saveItemToUploadMedia => 'Save the item to upload queued media.';
@@ -11901,7 +12642,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scan => 'Scannen';
 
   @override
-  String get scanAddItemButton => 'Add Item';
+  String get scanAddItemButton => 'Artikel hinzufügen';
 
   @override
   String get scanBarcode => 'Barcode scannen';
@@ -11925,19 +12666,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanNotFoundBody =>
-      'Hoomi could not match this code to an existing item.';
+      'Hoomi konnte diesen Code keinem vorhandenen Artikel zuordnen.';
 
   @override
-  String get scanNotFoundScannedCodeLabel => 'Scanned code';
+  String get scanNotFoundScannedCodeLabel => 'Gescannter Code';
 
   @override
-  String get scanNotFoundTitle => 'Item Not Found';
+  String get scanNotFoundTitle => 'Artikel nicht gefunden';
 
   @override
   String get scanTitle => 'Scannen';
 
   @override
-  String get scanUnknownCode => 'Unknown code - not a Hoomi item';
+  String get scanUnknownCode => 'Unbekannter Code – kein Hoomi-Artikel';
 
   @override
   String get search => 'Search';
@@ -12103,7 +12844,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gib den sechsstelligen Code aus deiner Authentifizierungs-App ein, um die Einrichtung zu bestätigen.';
 
   @override
-  String securityTotpRecoveryCodesRemaining(num count) {
+  String securityTotpRecoveryCodesRemaining(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -12125,7 +12866,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Scanne diesen QR-Code mit deiner Authentifizierungs-App oder gib den geheimen Schlüssel manuell ein.';
 
   @override
-  String get securityTotpSection => 'Two-Factor Authentication';
+  String get securityTotpSection => 'Zwei-Faktor-Authentifizierung';
 
   @override
   String get securityTotpSetup => '2FA aktivieren';
@@ -12160,13 +12901,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get semanticsOpenActiveShoppingList => 'Open active shopping list';
 
   @override
-  String get semanticsOpenCalendarEvent => 'Open calendar event';
+  String get semanticsOpenCalendarEvent => 'Kalendertermin öffnen';
 
   @override
-  String get semanticsOpenMaintenanceEntry => 'Open maintenance entry';
+  String get semanticsOpenMaintenanceEntry => 'Wartungseintrag öffnen';
 
   @override
-  String get semanticsOpenRecentItem => 'Open recent item';
+  String get semanticsOpenRecentItem => 'Artikel öffnen';
 
   @override
   String get semanticsOpenShoppingItem => 'Open shopping item';
@@ -12175,13 +12916,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get semanticsOpenShoppingTemplate => 'Open shopping template';
 
   @override
-  String get semanticsOpenStatCard => 'Open stat card';
+  String get semanticsOpenStatCard => 'Statistikkarte öffnen';
 
   @override
   String get semanticsOpenSubscription => 'Open subscription';
-
-  @override
-  String get semanticsOpenTemplate => 'Open template';
 
   @override
   String get semanticsPauseSubscription => 'Abonnement pausieren';
@@ -12190,13 +12928,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get semanticsSelectTag => 'Kategorie auswählen';
 
   @override
-  String get semanticsSwitchCollection => 'Switch collection';
+  String get semanticsSwitchCollection => 'Sammlung wechseln';
 
   @override
-  String get serverNotReachable => 'Server Not Reachable';
+  String get serverNotReachable => 'Server nicht erreichbar';
 
   @override
-  String get serverUrl => 'Server URL';
+  String get serverUrl => 'Server-URL';
 
   @override
   String get serverUrlHelper =>
@@ -12204,20 +12942,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get serverUrlInvalidFormat =>
-      'URL must start with http:// or https://';
+      'Die URL muss mit http:// oder https:// beginnen';
 
   @override
-  String get serverUrlSaved => 'Server URL saved.';
+  String get serverUrlSaved => 'Server-URL gespeichert.';
 
   @override
   String get serverUrlStubCaption =>
-      'Requires self-hosted plan. Upgrade to configure a custom server.';
+      'Erfordert den Self-Hosting-Tarif. Führe ein Upgrade durch, um einen eigenen Server einzurichten.';
 
   @override
   String get sessionLoading => 'Checking your Hoomi session...';
 
   @override
-  String get setPrimaryPhotoTooltip => 'Set as primary photo';
+  String get setPrimaryPhotoTooltip => 'Als Hauptfoto festlegen';
 
   @override
   String get settings => 'Settings';
@@ -12233,7 +12971,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsMenuNotificationChannels => '[de] Notification Channels';
 
   @override
-  String get settingsMenuNotificationLog => '[de] Notification Log';
+  String get settingsMenuNotificationLog => 'Benachrichtigungsprotokoll';
 
   @override
   String get settingsModulesRetry => 'Wiederholen';
@@ -12260,29 +12998,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsPlaceholderTitle => 'Settings Coming Next';
 
   @override
-  String get settingsSectionAccessControl => 'Access Control';
+  String get settingsSectionAccessControl => 'Zugriffskontrolle';
 
   @override
   String get settingsSectionAccount => 'Konto';
 
   @override
-  String get settingsSectionAppearance => 'Appearance';
+  String get settingsSectionAppearance => 'Darstellung';
 
   @override
-  String get settingsSectionCollection => 'Collection';
+  String get settingsSectionCollection => 'Sammlung';
 
   @override
-  String get settingsSectionData => 'Data';
+  String get settingsSectionData => 'Daten';
 
   @override
-  String get settingsSectionNotifications => 'Notifications';
+  String get settingsSectionNotifications => 'Benachrichtigungen';
 
   @override
   String get settingsSectionServer => 'Server';
 
   @override
+  String settingsStorageUsed(String used) {
+    return 'Belegter Speicher: $used MB';
+  }
+
+  @override
   String settingsStorageUsage(String used, String limit) {
-    return 'Storage: $used MB / $limit MB';
+    return 'Speicher: $used MB / $limit MB';
   }
 
   @override
@@ -12313,10 +13056,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStatusAction => 'Check Setup Status';
 
   @override
-  String get shareCreate => 'Create';
+  String get shareCreate => 'Link erstellen';
 
   @override
-  String get shareExpired => 'Expired';
+  String get shareExpired => 'Abgelaufen';
 
   @override
   String shareExpiresIn(int days) {
@@ -12324,22 +13067,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get shareLinkCopied => 'Link copied to clipboard.';
+  String get shareLinkCopied => 'Link in die Zwischenablage kopiert.';
 
   @override
   String get shareRevoke => 'Revoke';
 
   @override
-  String get sharesEmpty => 'No share links yet.';
+  String get sharesEmpty => 'Noch keine Freigabelinks.';
 
   @override
-  String get sharesEmptyHint => 'Tap + to create a share link.';
+  String get sharesEmptyHint =>
+      'Erstelle einen Link, damit jeder diese Sammlung ansehen kann.';
 
   @override
-  String get sharesTile => 'Shared Links';
+  String get sharesTile => 'Geteilte Links';
 
   @override
-  String get sharesTitle => 'Shared Links';
+  String get sharesTitle => 'Freigabelinks';
 
   @override
   String get shoppingActionCancel => 'Abbrechen';
@@ -12348,7 +13092,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingActionDelete => 'Löschen';
 
   @override
-  String get shoppingActionRetry => 'Retry';
+  String get shoppingActionRetry => 'Erneut versuchen';
 
   @override
   String shoppingActiveListsSummary(int count) {
@@ -12392,20 +13136,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingAddStore => 'Geschäft hinzufügen';
 
   @override
-  String get shoppingAisleCategoryMapEdit => 'Edit';
+  String get shoppingAisleCategoryMapEdit => 'Bearbeiten';
 
   @override
   String get shoppingAisleCategoryMapEmpty =>
       'Keine Kategorien zum Zuordnen. Füge zuerst Kategorien hinzu.';
 
   @override
-  String get shoppingAisleCategoryMapNone => '(none)';
+  String get shoppingAisleCategoryMapNone => '(keine)';
 
   @override
-  String get shoppingAisleCategoryMapSave => 'Save mapping';
+  String get shoppingAisleCategoryMapSave => 'Zuordnung speichern';
 
   @override
-  String get shoppingAisleCategoryMapTitle => 'Category ↔ Aisle mapping';
+  String get shoppingAisleCategoryMapTitle => 'Kategorie ↔ Gang-Zuordnung';
 
   @override
   String get shoppingAisleDeleted => 'Gang gelöscht.';
@@ -12440,6 +13184,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Reihenfolge der Gänge konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
+  String shoppingAisleReorderHandle(String aisleName) {
+    return '$aisleName verschieben';
+  }
+
+  @override
   String shoppingAislesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -12462,6 +13211,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shoppingAnalyticsDonutChartLabel =>
       'Diagramm zu Ausgaben nach Geschäft';
+
+  @override
+  String shoppingAnalyticsEveryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Etwa alle $days Tage',
+      one: 'Etwa täglich',
+      zero: 'Am selben Tag gekauft',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get shoppingAnalyticsFrequencyAverageDaysColumn => 'Ø Tage';
@@ -12498,6 +13259,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shoppingAnalyticsNoSeasonal =>
       'Für diesen Monat sind keine saisonalen Vorschläge verfügbar.';
+
+  @override
+  String get shoppingAnalyticsNoStoreName => 'Kein Geschäft';
 
   @override
   String get shoppingAnalyticsNoStores =>
@@ -12564,6 +13328,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String shoppingAnalyticsRangeLastMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Letzte $months Monate',
+      one: 'Letzter Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String shoppingAnalyticsRankedItemSemantics(
     String rank,
     String label,
@@ -12588,6 +13363,11 @@ class AppLocalizationsDe extends AppLocalizations {
     String yearsBought,
   ) {
     return '$lastBought · $yearsBought';
+  }
+
+  @override
+  String shoppingAnalyticsSeasonalSubtitle(String month) {
+    return 'Artikel, die du sonst im $month kaufst, dieses Jahr aber noch nicht gekauft hast.';
   }
 
   @override
@@ -12626,7 +13406,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingAnalyticsTopItemsTitle => 'Top-Artikel';
 
   @override
+  String get shoppingAnalyticsTotalSpent => 'Gesamtausgaben';
+
+  @override
   String get shoppingAnalyticsTotalsTitle => 'Ausgabenverlauf';
+
+  @override
+  String shoppingAnalyticsWeekLabel(String week) {
+    return 'KW $week';
+  }
 
   @override
   String shoppingAnalyticsYearsBought(int years) {
@@ -12814,6 +13602,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Liste konnte nicht aktualisiert werden. Die zuletzt geladenen Daten werden angezeigt.';
 
   @override
+  String get shoppingDiscard => 'Verwerfen';
+
+  @override
+  String get shoppingDiscardChangesBody => 'Deine Änderungen gehen verloren.';
+
+  @override
+  String get shoppingDiscardChangesTitle => 'Änderungen verwerfen?';
+
+  @override
   String get shoppingDismiss => 'Schließen';
 
   @override
@@ -12859,7 +13656,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingFilterSortQty => 'Menge';
 
   @override
-  String get shoppingFilterStore => 'Store';
+  String get shoppingFilterStore => 'Geschäft';
 
   @override
   String get shoppingGoBack => 'Zurück';
@@ -12935,6 +13732,71 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingItemPhotoTitle => 'Artikelfoto';
 
   @override
+  String get shoppingCheckAllFailure =>
+      'Nicht alle Artikel konnten abgehakt werden. Versuche es erneut.';
+
+  @override
+  String get shoppingEditListAction => 'Liste bearbeiten';
+
+  @override
+  String get shoppingItemDuplicateWarning =>
+      'Dieser Artikel steht bereits auf der Liste.';
+
+  @override
+  String get shoppingItemHasPhotoSemantics => 'Hat ein Foto';
+
+  @override
+  String get shoppingItemLinkedSemantics =>
+      'Mit einem Vorratsartikel verknüpft';
+
+  @override
+  String get shoppingItemMenuRecordPrice => 'Bezahlten Preis erfassen';
+
+  @override
+  String shoppingItemPriceEstimate(String price) {
+    return 'ca. $price';
+  }
+
+  @override
+  String shoppingItemPricePaid(String price) {
+    return 'bezahlt $price';
+  }
+
+  @override
+  String shoppingItemQuantityBumped(String name, int quantity) {
+    return '$name steht bereits auf der Liste. Die Menge ist jetzt $quantity.';
+  }
+
+  @override
+  String get shoppingItemRestoreFailure =>
+      'Der Artikel konnte nicht wiederhergestellt werden. Versuche es erneut.';
+
+  @override
+  String get shoppingItemRestoredWithoutPhoto =>
+      'Artikel wiederhergestellt, aber das Foto konnte nicht wiederhergestellt werden.';
+
+  @override
+  String get shoppingListUpdated => 'Liste aktualisiert';
+
+  @override
+  String get shoppingListUpdateFailure =>
+      'Die Liste konnte nicht aktualisiert werden. Versuche es erneut.';
+
+  @override
+  String get shoppingMoveToNewListFailure =>
+      'Die Artikel konnten nicht in eine neue Liste verschoben werden. Versuche es erneut.';
+
+  @override
+  String get shoppingPhotoLoadFailure =>
+      'Das Foto konnte nicht geladen werden.';
+
+  @override
+  String get shoppingQuantityDecrease => 'Menge verringern';
+
+  @override
+  String get shoppingQuantityIncrease => 'Menge erhöhen';
+
+  @override
   String get shoppingItemToggleFailure =>
       'Der Artikelstatus konnte nicht aktualisiert werden. Versuche es erneut.';
 
@@ -12976,7 +13838,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get shoppingListComplete => 'Complete Shopping';
+  String get shoppingListComplete => 'Einkauf abschließen';
 
   @override
   String get shoppingListCompleteFailure =>
@@ -13032,6 +13894,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingListNameHint => 'z. B. Wocheneinkauf';
+
+  @override
+  String get shoppingListNameFromTemplateHelper =>
+      'Leer lassen, um den Namen der Vorlage zu verwenden.';
 
   @override
   String get shoppingListNameLabel => 'Listenname';
@@ -13094,7 +13960,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingLoadingList => 'Liste wird geladen…';
 
   @override
-  String get shoppingLoadingRecipes => 'Loading recipes…';
+  String get shoppingLoadingRecipes => 'Rezepte werden geladen…';
 
   @override
   String get shoppingLoadingStore => 'Geschäft wird geladen…';
@@ -13128,7 +13994,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zuordnung konnte nicht gespeichert werden.';
 
   @override
-  String get shoppingModule => 'Shopping';
+  String get shoppingModule => 'Einkaufen';
 
   @override
   String get shoppingMoneyInputHelper =>
@@ -13138,10 +14004,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingMoreActions => 'Weitere Aktionen';
 
   @override
-  String get shoppingMoveCurrentList => 'Current';
+  String get shoppingMoveCurrentList => 'Aktuell';
 
   @override
-  String get shoppingMoveDown => 'Move down';
+  String get shoppingMoveDown => 'Nach unten';
 
   @override
   String shoppingMovedToList(String listName) {
@@ -13160,7 +14026,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingMoveToList => 'In Liste verschieben';
 
   @override
-  String get shoppingMoveUp => 'Move up';
+  String get shoppingMoveUp => 'Nach oben';
 
   @override
   String get shoppingNewItemsBody =>
@@ -13171,9 +14037,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count new items since template',
-      one: '1 new item since template',
-      zero: 'No new items',
+      other: '$count neue Artikel seit der Vorlage',
+      one: '1 neuer Artikel seit der Vorlage',
+      zero: 'Keine neuen Artikel',
     );
     return '$_temp0';
   }
@@ -13282,7 +14148,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingPhotoRequirements =>
-      'Wähle ein JPG-, PNG-, WebP-, HEIC- oder HEIF-Bild bis 10 MB.';
+      'Wähle ein JPG-, PNG-, WebP- oder GIF-Bild bis 10 MB.';
 
   @override
   String get shoppingPhotoTooLarge =>
@@ -13410,7 +14276,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String shoppingShareReady(String format, int chars) {
-    return '$format ready ($chars chars)';
+    return '$format bereit ($chars Zeichen)';
   }
 
   @override
@@ -13621,6 +14487,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorlagen konnten nicht geladen werden. Versuche es erneut.';
 
   @override
+  String get shoppingTemplatesGoToLists => 'Zu den Einkaufslisten';
+
+  @override
   String get shoppingTemplatesLoading => 'Vorlagen werden geladen…';
 
   @override
@@ -13670,6 +14539,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingTripDone => 'Fertig';
 
   @override
+  String get shoppingTripFinish => 'Einkauf abschließen';
+
+  @override
   String get shoppingTripEmptySubtitle =>
       'Füge dieser Liste Artikel hinzu, bevor du den Einkauf startest.';
 
@@ -13698,6 +14570,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine Geschäfte gespeichert. Füge vor dem Einkauf ein Geschäft hinzu.';
 
   @override
+  String get shoppingTripNotAtStore => 'Nicht in diesem Geschäft';
+
+  @override
+  String get shoppingTripOtherItems => 'Weitere Artikel';
+
+  @override
   String get shoppingTripRefreshFailure =>
       'Der Einkauf konnte nicht aktualisiert werden. Prüfe deine Verbindung und versuche es erneut.';
 
@@ -13717,6 +14595,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingTripTitle => 'Einkauf';
+
+  @override
+  String get shoppingUndo => 'Rückgängig';
+
+  @override
+  String get shoppingRestoreListAction => 'Wiederherstellen';
+
+  @override
+  String get shoppingListRestored => 'Liste wiederhergestellt';
+
+  @override
+  String get shoppingListRestoreFailure =>
+      'Die Liste konnte nicht wiederhergestellt werden. Versuche es erneut.';
+
+  @override
+  String shoppingNewItemsSyncPartial(int created, int failed) {
+    return '$created in die Vorlage übernommen, $failed nicht übernommen';
+  }
+
+  @override
+  String get shoppingListStoreLabel => 'Geschäft (optional)';
+
+  @override
+  String get shoppingListNoStore => 'Kein Geschäft';
+
+  @override
+  String get shoppingListNoColor => 'Keine Farbe';
+
+  @override
+  String get shoppingStoreListsTitle => 'Listen für dieses Geschäft';
+
+  @override
+  String get shoppingStoreListsEmpty =>
+      'Keine offenen Listen für dieses Geschäft.';
 
   @override
   String get shoppingTripToggleFailure =>
@@ -13786,76 +14698,76 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingUploadPhoto => 'Foto hochladen';
 
   @override
-  String get shortcutsClose => 'Close';
+  String get shortcutsClose => 'Schließen';
 
   @override
-  String get shortcutsEscape => 'Close overlay or dialog';
+  String get shortcutsEscape => 'Overlay oder Dialog schließen';
 
   @override
-  String get shortcutsHelp => 'Show keyboard shortcuts';
+  String get shortcutsHelp => 'Tastenkürzel anzeigen';
 
   @override
-  String get shortcutsNew => 'Create new item, location, or tag';
+  String get shortcutsNew => 'Neuen Artikel, Standort oder Tag erstellen';
 
   @override
-  String get shortcutsSave => 'Save current form';
+  String get shortcutsSave => 'Aktuelles Formular speichern';
 
   @override
-  String get shortcutsSearch => 'Open search';
+  String get shortcutsSearch => 'Suche öffnen';
 
   @override
-  String get shortcutsTitle => 'Keyboard Shortcuts';
+  String get shortcutsTitle => 'Tastenkürzel';
 
   @override
-  String get showAllFieldsTooltip => 'Show all fields';
+  String get showAllFieldsTooltip => 'Alle Felder anzeigen';
 
   @override
   String get showPassword => 'Passwort anzeigen';
 
   @override
-  String get signIn => 'Sign In';
+  String get signIn => 'Anmelden';
 
   @override
-  String get signingIn => 'Signing in...';
+  String get signingIn => 'Anmeldung läuft …';
 
   @override
-  String get signInInstead => 'Sign In Instead';
+  String get signInInstead => 'Stattdessen anmelden';
 
   @override
-  String get signInToHoomi => 'Sign In to Hoomi';
+  String get signInToHoomi => 'Bei Hoomi anmelden';
 
   @override
-  String get signOut => 'Sign Out';
+  String get signOut => 'Abmelden';
 
   @override
-  String get signOutOfHoomi => 'Sign Out of Hoomi';
+  String get signOutOfHoomi => 'Von Hoomi abmelden';
 
   @override
   String get signUp => 'Sign Up';
 
   @override
-  String get soldDateLabel => 'Sold Date';
+  String get soldDateLabel => 'Verkaufsdatum';
 
   @override
-  String get soldDetailsSection => 'Sold Details';
+  String get soldDetailsSection => 'Verkaufsdetails';
 
   @override
-  String get soldNotesLabel => 'Sold Notes';
+  String get soldNotesLabel => 'Verkaufsnotizen';
 
   @override
-  String get soldPriceLabel => 'Sold Price';
+  String get soldPriceLabel => 'Verkaufspreis';
 
   @override
-  String get soldToLabel => 'Sold To';
+  String get soldToLabel => 'Verkauft an';
 
   @override
   String get sort => 'Sortieren';
 
   @override
-  String get subItemsSectionLabel => 'Sub-items';
+  String get subItemsSectionLabel => 'Untergeordnete Gegenstände';
 
   @override
-  String get subscriptionActive => 'Active';
+  String get subscriptionActive => 'Aktiv';
 
   @override
   String get subscriptionBillingEmpty => 'No billing history.';
@@ -13868,35 +14780,36 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subscriptionCancelBody =>
-      'Are you sure you want to cancel? You will retain access until the end of the billing period.';
+      'Möchtest du wirklich kündigen? Du behältst den Zugriff bis zum Ende des Abrechnungszeitraums.';
 
   @override
-  String get subscriptionCancelConfirm => 'Cancel Subscription';
+  String get subscriptionCancelConfirm => 'Abo kündigen';
 
   @override
   String get subscriptionCancelError =>
-      'Could not cancel subscription. Try again.';
+      'Das Abo konnte nicht gekündigt werden. Versuche es erneut.';
 
   @override
   String get subscriptionCancelledLabel => 'Cancelled';
 
   @override
-  String get subscriptionCancelSuccess => 'Subscription cancelled.';
+  String get subscriptionCancelSuccess => 'Abo gekündigt.';
 
   @override
-  String get subscriptionCancelTitle => 'Cancel Subscription';
+  String get subscriptionCancelTitle => 'Abo kündigen';
 
   @override
-  String get subscriptionCurrentPlan => 'Current Plan';
+  String get subscriptionCurrentPlan => 'Aktueller Tarif';
 
   @override
-  String get subscriptionExpiresLabel => 'Expires';
+  String get subscriptionExpiresLabel => 'Läuft ab';
 
   @override
-  String get subscriptionInactive => 'Inactive';
+  String get subscriptionInactive => 'Inaktiv';
 
   @override
-  String get subscriptionLoadError => 'Could not load subscription details.';
+  String get subscriptionLoadError =>
+      'Abodetails konnten nicht geladen werden.';
 
   @override
   String subscriptionNextBilling(String date) {
@@ -13904,16 +14817,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get subscriptionPlanFree => 'Free';
+  String get subscriptionPlanFree => 'Kostenlos';
 
   @override
   String get subscriptionPlanPremium => 'Premium';
 
   @override
-  String get subscriptionPlanSelfHost => 'Self-Host';
+  String get subscriptionPlanSelfHost => 'Self-Hosting';
 
   @override
-  String get subscriptionRenewsLabel => 'Renews';
+  String get subscriptionRenewsLabel => 'Verlängert sich';
 
   @override
   String get subscriptionRetry => 'Retry';
@@ -13983,7 +14896,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subscriptionStatusActive => 'aktiv';
 
   @override
-  String get subscriptionStatusCancelled => 'storniert';
+  String get subscriptionStatusCancelled => 'Gekündigt';
 
   @override
   String get subscriptionStatusPaused => 'pausiert';
@@ -14002,13 +14915,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subscriptionsViewAll => 'Alle anzeigen';
 
   @override
-  String get subscriptionTile => 'Subscription';
+  String get subscriptionTile => 'Abonnement';
 
   @override
-  String get subscriptionTitle => 'Subscription';
+  String get subscriptionTitle => 'Abo';
 
   @override
-  String get subscriptionUpgradeCta => 'Upgrade Plan';
+  String get subscriptionUpgradeCta => 'Tarif upgraden';
 
   @override
   String get subscriptionUsageItems => 'Items';
@@ -14017,13 +14930,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subscriptionUsageMembers => 'Members';
 
   @override
-  String get subscriptionUsageSection => 'Usage';
+  String get subscriptionUsageSection => 'Nutzung';
 
   @override
   String get subscriptionUsageStorage => 'Storage';
 
   @override
-  String get subscriptionUsageUnlimited => 'Unlimited';
+  String get subscriptionUsageUnlimited => 'Unbegrenzt';
 
   @override
   String subscriptionUsageValue(Object used, Object max) {
@@ -14747,7 +15660,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suppliesItemsTitle => 'Supplies Items';
 
   @override
-  String get suppliesModule => 'Supplies';
+  String get suppliesModule => 'Vorräte';
 
   @override
   String get suppliesModuleDescription =>
@@ -14757,33 +15670,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suppliesRestockAction => 'Auffüllen';
 
   @override
-  String get tabActivity => 'Activity';
+  String get tabActivity => 'Aktivität';
 
   @override
-  String get tabConditionHistory => 'Condition History';
+  String get tabConditionHistory => 'Zustandsverlauf';
 
   @override
   String get tabDetails => 'Details';
 
   @override
-  String get tabLending => 'Lending';
+  String get tabLending => 'Verleih';
 
   @override
-  String get tabMaintenance => 'Maintenance';
+  String get tabMaintenance => 'Wartung';
 
   @override
-  String get tagsMenuDelete => 'Delete tag';
+  String get tagsMenuDelete => 'Tag löschen';
 
   @override
-  String get tagsMenuEdit => 'Edit tag';
+  String get tagsMenuEdit => 'Tag bearbeiten';
 
   @override
   String tagsMoreActions(String name) {
-    return 'More actions for $name';
+    return 'Weitere Aktionen für $name';
   }
 
   @override
-  String get tagsNewTag => 'New tag';
+  String get tagsNewTag => 'Neuer Tag';
 
   @override
   String get templatesBadgeAuto => 'Auto';
@@ -14840,23 +15753,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templatesClearFilters => 'Filter zurücksetzen';
 
   @override
-  String get templatesCreateAction => 'Create template';
+  String get templatesCreateAction => 'Vorlage erstellen';
 
   @override
-  String get templatesCreatedSnackbar => 'Template created';
+  String get templatesCreatedSnackbar => 'Vorlage erstellt';
 
   @override
-  String get templatesCreateError => 'Could not create template. Try again.';
+  String get templatesCreateError =>
+      'Vorlage konnte nicht erstellt werden. Versuche es erneut.';
 
   @override
-  String get templatesCreateItemAction => 'Create item';
+  String get templatesCreateItemAction => 'Gegenstand erstellen';
 
   @override
   String get templatesCreateItemError =>
-      'Could not create item from template. Try again.';
+      'Gegenstand konnte nicht aus der Vorlage erstellt werden. Versuche es erneut.';
 
   @override
-  String get templatesCreateTitle => 'Create template';
+  String get templatesCreateTitle => 'Vorlage erstellen';
 
   @override
   String get templatesDeleteAction => 'Vorlage löschen';
@@ -14866,7 +15780,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String templatesDeleteConfirmBody(String name) {
-    return '\"$name\" will be permanently removed.';
+    return '„$name“ wird dauerhaft entfernt.';
   }
 
   @override
@@ -14883,24 +15797,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorlage konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get templatesDuplicateAction => 'Duplicate template';
+  String get templatesDuplicateAction => 'Vorlage duplizieren';
 
   @override
-  String get templatesDuplicatedSnackbar => 'Template duplicated';
+  String get templatesDuplicatedSnackbar => 'Vorlage dupliziert';
 
   @override
   String get templatesDuplicateError =>
-      'Could not duplicate template. Try again.';
+      'Vorlage konnte nicht dupliziert werden. Versuche es erneut.';
 
   @override
-  String get templatesEditAction => 'Edit template';
+  String get templatesEditAction => 'Vorlage bearbeiten';
 
   @override
-  String get templatesEditTitle => 'Edit template';
+  String get templatesEditTitle => 'Vorlage bearbeiten';
 
   @override
   String get templatesEmptyBody =>
-      'Templates appear here. Create one to reuse item configurations.';
+      'Hier erscheinen deine Vorlagen. Erstelle eine, um Einstellungen für Gegenstände wiederzuverwenden.';
 
   @override
   String get templatesEmptyTitle => 'Keine Vorlagen';
@@ -14914,13 +15828,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get templatesFieldDescription => 'Description';
+  String get templatesFieldDescription => 'Beschreibung';
 
   @override
-  String get templatesFieldName => 'Template name';
+  String get templatesFieldName => 'Name der Vorlage';
 
   @override
-  String get templatesFieldNameRequired => 'Template name is required.';
+  String get templatesFieldNameRequired => 'Name der Vorlage ist erforderlich.';
 
   @override
   String get templatesFilterAll => 'Alle';
@@ -14970,24 +15884,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get templatesItemCreatedSnackbar => 'Item created from template';
+  String get templatesItemCreatedSnackbar => 'Gegenstand aus Vorlage erstellt';
 
   @override
   String get templatesLoadError =>
       'Vorlagen konnten nicht geladen werden. Ziehe zum erneuten Versuchen nach unten.';
 
   @override
-  String get templatesLocationPickerBody =>
-      'Location is optional. Skip to create the item without a location.';
-
-  @override
-  String get templatesLocationPickerSkip => 'Skip, no location';
-
-  @override
-  String get templatesLocationPickerTitle => 'Choose a location';
-
-  @override
-  String get templatesModule => 'Templates';
+  String get templatesModule => 'Vorlagen';
 
   @override
   String get templatesNoMatchBody =>
@@ -14997,7 +15901,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templatesNoMatchTitle => 'Keine passenden Vorlagen';
 
   @override
-  String get templatesSaveAction => 'Save template';
+  String get templatesSaveAction => 'Vorlage speichern';
 
   @override
   String get templatesSearchHint => 'Vorlagen suchen';
@@ -15045,10 +15949,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templatesTabScheduled => 'Geplant';
 
   @override
-  String get templatesUpdatedSnackbar => 'Template updated';
+  String get templatesUpdatedSnackbar => 'Vorlage aktualisiert';
 
   @override
-  String get templatesUpdateError => 'Could not update template. Try again.';
+  String get templatesUpdateError =>
+      'Vorlage konnte nicht aktualisiert werden. Versuche es erneut.';
 
   @override
   String get templatesFieldComment => 'Kommentar';
@@ -15207,19 +16112,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get termsOfServiceLabel => 'Terms of Service';
 
   @override
-  String get themeDark => 'Dark';
+  String get themeDark => 'Dunkel';
 
   @override
-  String get themeLabel => 'Theme';
+  String get themeLabel => 'Design';
 
   @override
-  String get themeLight => 'Light';
+  String get themeLight => 'Hell';
 
   @override
   String get themeSystem => 'System';
 
   @override
-  String get threeDPrintingModule => '3D Printing';
+  String get threeDPrintingModule => '3D-Druck';
 
   @override
   String get toastModuleDisabled =>
@@ -15232,7 +16137,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolsBackupExportError => 'Backup export failed. Try again.';
 
   @override
-  String get toolsBackupExportFailed => '[de] Backup export failed.';
+  String get toolsBackupExportFailed => 'Backup-Export fehlgeschlagen.';
 
   @override
   String get toolsBackupExporting => 'Exporting backup…';
@@ -15256,7 +16161,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolsBackupImportStrategy => 'Import strategy';
 
   @override
-  String get toolsBackupImportSuccess => '[de] Backup imported successfully.';
+  String get toolsBackupImportSuccess => 'Backup importiert.';
 
   @override
   String get toolsBackupSelectAll => 'Select All';
@@ -15274,37 +16179,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolsBackupStrategySkip => 'Skip duplicates';
 
   @override
-  String get toolsContinue => '[de] Continue';
+  String get toolsContinue => 'Weiter';
 
   @override
   String get toolsCsvImportSuccess => 'Die CSV-Datei wurde importiert.';
 
   @override
-  String get toolsDeselectAll => '[de] Deselect All';
+  String get toolsDeselectAll => 'Auswahl aufheben';
 
   @override
-  String get toolsExport => '[de] Export';
+  String get toolsExport => 'Exportieren';
 
   @override
   String get toolsImportFailed => 'Der Import ist fehlgeschlagen.';
 
   @override
-  String get toolsImportStrategy => '[de] Import Strategy';
+  String get toolsImportStrategy => 'Importstrategie';
 
   @override
-  String get toolsImportStrategyMerge => '[de] Merge — add new, keep existing';
+  String get toolsImportStrategyMerge => 'Zusammenführen';
 
   @override
-  String get toolsImportStrategyReplace => '[de] Replace — overwrite all data';
+  String get toolsImportStrategyReplace => 'Ersetzen';
 
   @override
-  String get toolsImportStrategySkip => '[de] Skip duplicates — only add new';
+  String get toolsImportStrategySkip => 'Überspringen';
 
   @override
-  String get toolsOperationDone => '[de] Done.';
+  String get toolsOperationDone => 'Erledigt.';
 
   @override
-  String get toolsOperationFailed => '[de] Operation failed.';
+  String get toolsOperationFailed => 'Vorgang fehlgeschlagen.';
 
   @override
   String get toolsSectionBackup => 'Backup';
@@ -15313,28 +16218,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolsSectionCsv => 'CSV Import / Export';
 
   @override
-  String get toolsSectionDangerZone => 'Danger Zone';
+  String get toolsSectionDangerZone => 'Gefahrenbereich';
 
   @override
-  String get toolsSectionUtilities => 'Utilities';
+  String get toolsSectionUtilities => 'Hilfsprogramme';
 
   @override
-  String get toolsSelectAll => '[de] Select All';
+  String get toolsSelectAll => 'Alle auswählen';
 
   @override
-  String get toolsSelectModules => '[de] Select Modules';
+  String get toolsSelectModules => 'Module auswählen';
 
   @override
-  String get toolsTile => 'Tools';
+  String get toolsTile => 'Werkzeuge';
 
   @override
   String get toolsTitle => 'Tools';
 
   @override
-  String get toolsUtilityCreateThumbnails => 'Create Thumbnails';
+  String get toolsUtilityCreateThumbnails => 'Vorschaubilder erstellen';
 
   @override
-  String get toolsUtilityEnsureAssetIds => 'Ensure Asset IDs';
+  String get toolsUtilityEnsureAssetIds => 'Inventarnummern vergeben';
 
   @override
   String get toolsUtilityError => 'Utility failed. Try again.';
@@ -15343,38 +16248,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolsUtilityRunning => 'Running…';
 
   @override
-  String get toolsUtilitySetPrimaryPhotos => 'Set Primary Photos';
+  String get toolsUtilitySetPrimaryPhotos => 'Hauptfotos festlegen';
 
   @override
   String get toolsUtilitySuccess => 'Utility completed.';
 
   @override
-  String get toolsUtilityZeroDatetimes => 'Zero Datetimes';
+  String get toolsUtilityZeroDatetimes => 'Uhrzeiten zurücksetzen';
 
   @override
   String get toolsWipeBody =>
-      'This will permanently delete all items, locations, and related data. This cannot be undone.';
+      'Löscht alle Gegenstände dieser Sammlung endgültig.';
 
   @override
-  String get toolsWipeConfirm => 'Wipe Everything';
+  String get toolsWipeConfirm => 'Alle Gegenstände löschen';
 
   @override
-  String get toolsWipeConfirmLabel => 'Type DELETE to confirm';
+  String get toolsWipeConfirmLabel => 'Zur Bestätigung DELETE eingeben';
 
   @override
   String get toolsWipeError => 'Wipe failed. Try again.';
 
   @override
-  String get toolsWipeFailed => '[de] Wipe failed.';
+  String get toolsWipeFailed => 'Leeren fehlgeschlagen.';
 
   @override
-  String get toolsWipeInventory => '[de] Inventory wiped.';
+  String get toolsWipeInventory => 'Inventar geleert.';
 
   @override
   String get toolsWipeSuccess => 'Inventory wiped.';
 
   @override
-  String get toolsWipeTitle => 'Wipe Inventory';
+  String get toolsWipeTitle => 'Inventar leeren';
 
   @override
   String get torchToggleSemanticOff => 'Taschenlampe ausschalten';
@@ -15400,7 +16305,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get trashDeleteForever => 'Delete Forever';
+  String get trashDeleteForever => 'Endgültig löschen';
 
   @override
   String get trashDeleteForeverConfirm => 'Delete Forever';
@@ -15419,70 +16324,73 @@ class AppLocalizationsDe extends AppLocalizations {
   String get trashDeleteForeverSuccess => 'Item permanently deleted.';
 
   @override
-  String get trashEmpty => 'Trash is empty.';
+  String get trashEmpty => 'Der Papierkorb ist leer.';
 
   @override
-  String get trashEmptyHint => 'Deleted items appear here and can be restored.';
+  String get trashEmptyHint =>
+      'Gelöschte Gegenstände erscheinen hier und können wiederhergestellt werden.';
 
   @override
-  String get trashLoadError => 'Could not load trash.';
+  String get trashLoadError => 'Der Papierkorb konnte nicht geladen werden.';
 
   @override
-  String get trashRestore => 'Restore';
+  String get trashRestore => 'Wiederherstellen';
 
   @override
-  String get trashRestoreAll => 'Restore All';
+  String get trashRestoreAll => 'Alle wiederherstellen';
 
   @override
-  String get trashRestoreAllConfirm => 'Restore All';
+  String get trashRestoreAllConfirm => 'Alle wiederherstellen';
 
   @override
   String get trashRestoreAllConfirmBody =>
-      'All items in trash will be restored to inventory.';
+      'Alle Gegenstände im Papierkorb werden ins Inventar zurückgeholt.';
 
   @override
-  String get trashRestoreAllConfirmTitle => 'Restore All Items?';
+  String get trashRestoreAllConfirmTitle =>
+      'Alle Gegenstände wiederherstellen?';
 
   @override
-  String get trashRestoreError => 'Could not restore item. Try again.';
+  String get trashRestoreError =>
+      'Gegenstand konnte nicht wiederhergestellt werden. Versuch es erneut.';
 
   @override
-  String get trashRestoreSuccess => 'Item restored.';
+  String get trashRestoreSuccess => 'Gegenstand wiederhergestellt.';
 
   @override
-  String get trashRetry => 'Retry';
+  String get trashRetry => 'Erneut versuchen';
 
   @override
-  String get trashTile => 'Trash';
+  String get trashTile => 'Papierkorb';
 
   @override
-  String get trashTitle => 'Trash';
+  String get trashTitle => 'Papierkorb';
 
   @override
   String get trashViewBin => 'View Trash';
 
   @override
-  String get tryLoadingAgain => 'Try Loading Again';
+  String get tryLoadingAgain => 'Erneut laden';
 
   @override
   String get twoFactorBackendError =>
-      'Hoomi could not verify that code. Check it and try again.';
+      'Hoomi konnte diesen Code nicht bestätigen. Prüfe ihn und versuche es erneut.';
 
   @override
-  String get twoFactorCodeLabel => 'Authentication Code';
+  String get twoFactorCodeLabel => 'Bestätigungscode';
 
   @override
-  String get twoFactorCodeRequired => 'Please enter your verification code';
+  String get twoFactorCodeRequired => 'Bitte gib deinen Bestätigungscode ein';
 
   @override
-  String get twoFactorLoading => 'Verifying code...';
+  String get twoFactorLoading => 'Code wird geprüft …';
 
   @override
   String get twoFactorSubtitle =>
-      'Enter the 6-digit code from your authenticator app.';
+      'Gib den 6-stelligen Code aus deiner Authenticator-App ein.';
 
   @override
-  String get twoFactorTitle => 'Two-Factor Verification';
+  String get twoFactorTitle => 'Zwei-Faktor-Bestätigung';
 
   @override
   String unreviewedConflictsBanner(int count) {
@@ -15496,10 +16404,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get updatedAt => 'Updated';
+  String get updatedAt => 'Aktualisiert';
 
   @override
-  String get updatePassword => 'Update Password';
+  String get updatePassword => 'Passwort aktualisieren';
 
   @override
   String get upgradeToUnlock => 'Upgrade zum Freischalten';
@@ -16865,7 +17773,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesTableCost => 'Cost';
 
   @override
-  String get utilitiesTitle => 'Utilities';
+  String get utilitiesTitle => 'Nebenkosten';
 
   @override
   String get utilitiesTypeElectricity => 'Electricity';
@@ -16930,7 +17838,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get verifyCode => 'Verify Code';
 
   @override
-  String get verifyLoginCode => 'Verify Login Code';
+  String get verifyLoginCode => 'Anmeldecode bestätigen';
 
   @override
   String get viewAllFoodItems => 'View all food items';
@@ -17818,6 +18726,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeLendingContactLabel => 'Kontakt';
 
   @override
+  String wardrobeLendingLentToValue(String contact) {
+    return 'Verliehen an $contact';
+  }
+
+  @override
   String get wardrobeLendingDueBackRequired => 'Rückgabedatum auswählen';
 
   @override
@@ -18020,9 +18933,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeLookItemSlotLabel => 'Bereich';
 
   @override
-  String get wardrobeLookItemPositionLabel => 'Position';
-
-  @override
   String get wardrobeRulesLoadError => 'Regeln konnten nicht geladen werden';
 
   @override
@@ -18151,18 +19061,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Plan konnte nicht gespeichert werden';
 
   @override
-  String get wardrobeCalendarNoteNotPersistedWarning =>
-      'Plan gespeichert, aber die Notiz konnte nicht aktualisiert werden (bekannte Server-Einschränkung)';
-
-  @override
   String get wardrobeCalendarPlanLookLabel => 'Look';
 
   @override
   String get wardrobeCalendarPlanNoteLabel => 'Notiz';
-
-  @override
-  String get wardrobeCalendarNotePersistWarning =>
-      'Notizänderungen werden möglicherweise nicht gespeichert (bekannte Server-Einschränkung)';
 
   @override
   String get wardrobeCalendarPlanStateMatched => 'Übereinstimmend';
@@ -18328,17 +19230,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeImportSpreadsheetSkipColumn => 'Diese Spalte überspringen';
 
   @override
-  String wardrobeImportSpreadsheetUploadAction(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Spalten importieren',
-      one: '1 Spalte importieren',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get wardrobeImportSpreadsheetDoneAction => 'Fertig';
 
   @override
@@ -18437,11 +19328,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wardrobeSharedViewerTitle => 'Geteilte Garderobe';
-
-  @override
-  String wardrobeSharedViewerSubtitle(String label) {
-    return 'Geteilt von $label';
-  }
 
   @override
   String get wardrobeSharedViewerEmpty =>
@@ -18667,9 +19553,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wardrobeAiAuditPerceptionHeader => 'Foto-Vorschlagsstapel';
-
-  @override
-  String get wardrobeAiAuditAccepted => 'angenommen';
 
   @override
   String get wardrobeStatsRebuildAction => 'Statistiken neu berechnen';
@@ -19220,13 +20103,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Aktion konnte nicht abgeschlossen werden';
 
   @override
-  String get warrantyAlertDaysLabel => 'Warranty Alert Days';
+  String get warrantyAlertDaysLabel => 'Garantie-Erinnerung (Tage)';
 
   @override
-  String get warrantyExpiresLabel => 'Expires';
+  String get warrantyExpiresLabel => 'Läuft ab';
 
   @override
-  String get warrantySection => 'Warranty';
+  String get warrantySection => 'Garantie';
 
   @override
   String get wsConnected => 'Connected';
@@ -20427,6 +21310,399 @@ class AppLocalizationsDe extends AppLocalizations {
       'Verwalte Hilfe- und Supportziele für diese Instanz.';
 
   @override
+  String get adminAuthAllowedDomains => 'Erlaubte E-Mail-Domains';
+
+  @override
+  String get adminAuthAllowedDomainsHelper =>
+      'Mit Kommas trennen. Leer lassen, um jede Domain zu erlauben.';
+
+  @override
+  String get adminAuthAuthUrl => 'Autorisierungs-URL';
+
+  @override
+  String get adminAuthAutoRedirect => 'Direkt zu diesem Anbieter weiterleiten';
+
+  @override
+  String get adminAuthAutoRedirectHelper =>
+      'Die Anmeldeseite überspringen und direkt zum Anbieter wechseln.';
+
+  @override
+  String get adminAuthAutoRegister => 'Konten automatisch anlegen';
+
+  @override
+  String get adminAuthAutoRegisterHelper =>
+      'Neue Nutzer erhalten bei der ersten Anmeldung ein Konto.';
+
+  @override
+  String get adminAuthButtonText => 'Text der Anmeldeschaltfläche';
+
+  @override
+  String get adminAuthClientSecretKeep =>
+      'Leer lassen, um das aktuelle Secret zu behalten.';
+
+  @override
+  String get adminAuthCreated => 'Anbieter hinzugefügt.';
+
+  @override
+  String adminAuthDeleteNamedTitle(String name) {
+    return '$name löschen?';
+  }
+
+  @override
+  String get adminAuthDeleted => 'Anbieter gelöscht.';
+
+  @override
+  String get adminAuthDisableInstead => 'Stattdessen deaktivieren';
+
+  @override
+  String get adminAuthDisabledInstead =>
+      'Anbieter deaktiviert. Verknüpfte Konten bleiben erhalten.';
+
+  @override
+  String get adminAuthIssuerUrl => 'Aussteller-URL';
+
+  @override
+  String get adminAuthLinkedUsersBody =>
+      'Einige Nutzer melden sich über diesen Anbieter an, daher kann er nicht gelöscht werden. Stattdessen deaktivieren? Ihre Konten bleiben erhalten.';
+
+  @override
+  String get adminAuthLinkedUsersTitle => 'Anbieter wird verwendet';
+
+  @override
+  String get adminAuthPresetCustom => 'Benutzerdefiniertes OAuth 2.0';
+
+  @override
+  String get adminAuthPresetGithub => 'GitHub';
+
+  @override
+  String get adminAuthPresetGoogle => 'Google';
+
+  @override
+  String get adminAuthPresetOidc => 'OpenID Connect';
+
+  @override
+  String get adminAuthProviderType => 'Anbietertyp';
+
+  @override
+  String get adminAuthRedirectUrl => 'Weiterleitungs-URL';
+
+  @override
+  String get adminAuthRedirectUrlHelper =>
+      'Diese URL beim Anbieter registrieren.';
+
+  @override
+  String get adminAuthScopes => 'Scopes';
+
+  @override
+  String get adminAuthScopesHelper =>
+      'Mit Leerzeichen trennen. Leer lassen für die Standardwerte des Anbieters.';
+
+  @override
+  String get adminAuthSlug => 'Kennung';
+
+  @override
+  String get adminAuthSlugHelper =>
+      'Kleinbuchstaben, Ziffern und Bindestriche. Teil der Anmelde-URL; kann später nicht geändert werden.';
+
+  @override
+  String get adminAuthSlugInvalid =>
+      'Kleinbuchstaben, Ziffern und Bindestriche verwenden.';
+
+  @override
+  String adminAuthToggleSemantics(String name) {
+    return '$name aktivieren';
+  }
+
+  @override
+  String get adminAuthTokenUrl => 'Token-URL';
+
+  @override
+  String get adminAuthUpdated => 'Anbieter aktualisiert.';
+
+  @override
+  String get adminAuthUserinfoUrl => 'Benutzerinfo-URL';
+
+  @override
+  String get adminBackupActionsHint =>
+      'Sicherungen umfassen die Sammlung, die du gerade verwendest.';
+
+  @override
+  String get adminBackupCancelJob => 'Abbrechen';
+
+  @override
+  String get adminBackupDayOfMonth => 'Tag im Monat';
+
+  @override
+  String get adminBackupDayOfMonthHelper =>
+      'Die Tage 29 bis 31 sind nicht verfügbar, damit jeder Monat läuft.';
+
+  @override
+  String adminBackupDayOfMonthValue(int day) {
+    return 'Tag $day';
+  }
+
+  @override
+  String get adminBackupDayOfWeek => 'Wochentag';
+
+  @override
+  String get adminBackupDeleted => 'Sicherung gelöscht.';
+
+  @override
+  String adminBackupDestinationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zusätzliche Ziele',
+      one: '1 zusätzliches Ziel',
+      zero: 'Auf dem Server gespeichert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminBackupDestinationsNote =>
+      'Externe Ziele (S3, WebDAV, Google Drive) werden in der Web-Verwaltung gepflegt und bleiben erhalten, wenn du hier einen Zeitplan bearbeitest.';
+
+  @override
+  String get adminBackupExportDone => 'Sicherung erstellt.';
+
+  @override
+  String get adminBackupFrequency => 'Häufigkeit';
+
+  @override
+  String get adminBackupFrequencyDaily => 'Täglich';
+
+  @override
+  String get adminBackupFrequencyMonthly => 'Monatlich';
+
+  @override
+  String get adminBackupFrequencyWeekly => 'Wöchentlich';
+
+  @override
+  String get adminBackupImportDone => 'Wiederherstellung abgeschlossen.';
+
+  @override
+  String get adminBackupImporting => 'Wird wiederhergestellt…';
+
+  @override
+  String get adminBackupIncludeAttachments => 'Anhänge einschließen';
+
+  @override
+  String get adminBackupInvalidArchive =>
+      'Diese Datei ist keine gültige Hoomi-Sicherung.';
+
+  @override
+  String get adminBackupJobFailed =>
+      'Der Sicherungsauftrag ist fehlgeschlagen.';
+
+  @override
+  String get adminBackupJobRunning =>
+      'Es läuft bereits eine Sicherung oder Wiederherstellung. Versuche es erneut, wenn sie abgeschlossen ist.';
+
+  @override
+  String get adminBackupJobUnknown =>
+      'Der Auftrag konnte nicht weiter verfolgt werden. Zum Aktualisieren ziehen, um das Ergebnis zu prüfen.';
+
+  @override
+  String get adminBackupJobWarnings => 'Mit Warnungen abgeschlossen.';
+
+  @override
+  String adminBackupLastRun(String date) {
+    return 'Zuletzt ausgeführt $date';
+  }
+
+  @override
+  String get adminBackupNeverRun => 'Noch nicht ausgeführt';
+
+  @override
+  String get adminBackupOwnerOnly =>
+      'Nur der Eigentümer der Sammlung kann Sicherungen verwalten.';
+
+  @override
+  String get adminBackupRestoreConfirmAction => 'Daten ersetzen';
+
+  @override
+  String adminBackupRestoreConfirmBody(String file) {
+    return 'Alle aktuellen Daten dieser Sammlung werden gelöscht und durch den Inhalt von $file ersetzt. Dies kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get adminBackupRestoreConfirmTitle => 'Alle Daten ersetzen?';
+
+  @override
+  String get adminBackupRetention => 'Aufzubewahrende Sicherungen';
+
+  @override
+  String get adminBackupRetentionHelper =>
+      'Zwischen 1 und 100. Ältere Sicherungen werden entfernt.';
+
+  @override
+  String get adminBackupScheduleDeleted => 'Zeitplan gelöscht.';
+
+  @override
+  String get adminBackupScheduleEnabled => 'Zeitplan aktiv';
+
+  @override
+  String get adminBackupScheduleSaved => 'Zeitplan gespeichert.';
+
+  @override
+  String get adminBackupScheduledBadge => 'Geplant';
+
+  @override
+  String get adminBackupStrategyMergeHelp =>
+      'Fügt Einträge aus der Sicherung hinzu und behält vorhandene Daten.';
+
+  @override
+  String get adminBackupStrategyReplaceHelp =>
+      'Löscht die aktuellen Daten und stellt dann die Sicherung wieder her. Kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get adminBackupTimeOfDay => 'Uhrzeit (UTC)';
+
+  @override
+  String adminBackupTimeUtc(String time) {
+    return '$time UTC';
+  }
+
+  @override
+  String get adminBrandingLogoFormats => 'PNG-, JPEG- oder WebP-Bild.';
+
+  @override
+  String get adminBrandingLogoRemoved => 'Logo entfernt.';
+
+  @override
+  String get adminBrandingSaved => 'Branding gespeichert.';
+
+  @override
+  String get adminErrorForbidden => 'Dafür fehlt dir die Berechtigung.';
+
+  @override
+  String get adminErrorOffline =>
+      'Du bist offline. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get adminInstanceMaintenanceDescription =>
+      'Plane ein wöchentliches einstündiges Zeitfenster für Updates.';
+
+  @override
+  String get adminInstanceMaintenanceSection => 'Wartungsfenster';
+
+  @override
+  String get adminInstanceSecurityDescription =>
+      'Lege fest, wie lange Sicherheitsereignisse aufbewahrt werden.';
+
+  @override
+  String get adminInstanceSecuritySection => 'Sicherheitsereignisse';
+
+  @override
+  String get adminKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get adminLandingPageModeCode => 'Eigenes HTML';
+
+  @override
+  String get adminLandingPageModeDescription =>
+      'Lege fest, was Besucher vor der Anmeldung sehen.';
+
+  @override
+  String get adminLandingPageModeLabel => 'Seitentyp';
+
+  @override
+  String get adminLandingPageModeVisual => 'Standardlayout';
+
+  @override
+  String get adminLandingPageSanitizedNote =>
+      'Skripte, Event-Handler und eingebettete Frames werden beim Speichern entfernt.';
+
+  @override
+  String get adminLandingPageSaved => 'Startseite gespeichert.';
+
+  @override
+  String get adminLandingPageVisualHelper =>
+      'Hero-Bereich, Funktionen und Handlungsaufforderung. Die Texte werden in der Web-Verwaltung bearbeitet.';
+
+  @override
+  String get adminMaintenanceBanner => 'Vor der Wartung ein Banner anzeigen';
+
+  @override
+  String get adminMaintenanceDay => 'Tag';
+
+  @override
+  String get adminMaintenanceEnabled => 'Wartungsfenster aktivieren';
+
+  @override
+  String get adminMaintenanceTime => 'Startzeit (UTC)';
+
+  @override
+  String get adminMaintenanceTimeInvalid =>
+      '24-Stunden-Format HH:MM verwenden, zum Beispiel 02:00.';
+
+  @override
+  String get adminMcpAccessFull => 'Vollzugriff';
+
+  @override
+  String get adminMcpAccessFullHelp => 'Daten lesen, ändern und löschen.';
+
+  @override
+  String get adminMcpAccessReadOnly => 'Nur lesen';
+
+  @override
+  String get adminMcpAccessReadOnlyHelp =>
+      'KI-Assistenten können Daten abrufen, aber nicht ändern.';
+
+  @override
+  String get adminMcpAccessReadWrite => 'Lesen und schreiben';
+
+  @override
+  String get adminMcpAccessReadWriteHelp =>
+      'Daten lesen sowie Einträge anlegen oder ändern.';
+
+  @override
+  String get adminMcpApiKeysBody =>
+      'KI-Assistenten verbinden sich mit persönlichen API-Schlüsseln. Jeder Schlüssel kann weiter eingeschränkt werden.';
+
+  @override
+  String get adminMcpApiKeysTitle => 'API-Schlüssel';
+
+  @override
+  String get adminMcpManageApiKeys => 'API-Schlüssel verwalten';
+
+  @override
+  String get adminMcpScopeNote =>
+      'Gilt für die Sammlung, die du gerade verwendest.';
+
+  @override
+  String get adminModuleNotInPlan => 'Nicht im aktuellen Tarif enthalten';
+
+  @override
+  String get adminModuleRequired => 'Erforderlich';
+
+  @override
+  String get adminPositiveIntegerError => 'Gib eine ganze Zahl ab 1 ein.';
+
+  @override
+  String get adminReplaceLogo => 'Logo ersetzen';
+
+  @override
+  String get adminScopeActiveCollection =>
+      'Änderungen gelten für die Sammlung, die du gerade verwendest.';
+
+  @override
+  String get adminSecurityExportBeforePurge =>
+      'Ereignisse vor dem Löschen exportieren';
+
+  @override
+  String get adminSecurityRetentionDays => 'Ereignisse aufbewahren (Tage)';
+
+  @override
+  String get adminStorageLimitHelper => 'In MB. 0 bedeutet unbegrenzt.';
+
+  @override
+  String adminSupportLinkNumber(int number) {
+    return 'Link $number';
+  }
+
+  @override
   String get adminTierActionError =>
       'Die Änderung an der Abonnementstufe konnte nicht abgeschlossen werden.';
 
@@ -20459,6 +21735,448 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get adminUsersSubtitle =>
       'Suche Benutzer und verwalte ihren Zugriff und ihre Instanzrolle.';
+
+  @override
+  String get adminFilterAll => 'Alle';
+
+  @override
+  String get adminUsersFilterBlocked => 'Gesperrt';
+
+  @override
+  String get adminNoMatchesHeading => 'Keine Treffer';
+
+  @override
+  String get adminNoExpirationUnsupported =>
+      'Ein bestehendes Ablaufdatum kann verschoben, aber nicht entfernt werden.';
+
+  @override
+  String get adminUsersFilterSuperusers => 'Admins';
+
+  @override
+  String get adminUsersSort => 'Benutzer sortieren';
+
+  @override
+  String get adminUsersSortName => 'Name';
+
+  @override
+  String get adminUsersSortEmail => 'E-Mail';
+
+  @override
+  String get adminUsersSortNewest => 'Neueste zuerst';
+
+  @override
+  String adminUsersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Benutzer',
+      one: '1 Benutzer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminUserBadgeSuperuser => 'Admin';
+
+  @override
+  String get adminUserBadge2fa => '2FA aktiv';
+
+  @override
+  String get adminUserBadgeYou => 'Du';
+
+  @override
+  String adminUserMembership(String collection, String role) {
+    return '$collection ($role)';
+  }
+
+  @override
+  String get adminUserNoCollections => 'In keiner Sammlung';
+
+  @override
+  String adminBlockUserNamedTitle(String name) {
+    return '$name sperren?';
+  }
+
+  @override
+  String get adminBlockUserNamedBody =>
+      'Die Person wird überall abgemeldet und kann Hoomi erst wieder nutzen, wenn du sie entsperrst.';
+
+  @override
+  String adminUnblockUserNamedTitle(String name) {
+    return '$name entsperren?';
+  }
+
+  @override
+  String get adminUnblockUserNamedBody =>
+      'Die Person kann sich sofort wieder anmelden.';
+
+  @override
+  String adminDeleteUserNamedTitle(String name) {
+    return '$name löschen?';
+  }
+
+  @override
+  String get adminDeleteUserNamedBody =>
+      'Konto und persönliche Daten werden endgültig entfernt. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get adminUserBlocked => 'Benutzer gesperrt';
+
+  @override
+  String get adminUserUnblocked => 'Benutzer entsperrt';
+
+  @override
+  String get adminUserDeleted => 'Benutzer gelöscht';
+
+  @override
+  String get adminUnblockFilterPending => 'Offen';
+
+  @override
+  String get adminUnblockFilterApproved => 'Genehmigt';
+
+  @override
+  String get adminUnblockFilterDenied => 'Abgelehnt';
+
+  @override
+  String adminUnblockRequestedOn(String date) {
+    return 'Angefragt am $date';
+  }
+
+  @override
+  String adminUnblockAdminReason(String reason) {
+    return 'Angegebener Grund: $reason';
+  }
+
+  @override
+  String get adminUnblockApprovedToast =>
+      'Anfrage genehmigt. Die Person kann sich wieder anmelden.';
+
+  @override
+  String get adminUnblockDeniedToast => 'Anfrage abgelehnt';
+
+  @override
+  String get adminUnblockNoneHeading => 'Keine Anfragen';
+
+  @override
+  String get adminUnblockNoneBody =>
+      'Keine Entsperranfragen passen zu diesem Filter.';
+
+  @override
+  String get adminUnblockDenyHelper => 'Die Person sieht diesen Grund.';
+
+  @override
+  String get adminCollectionsSearch => 'Sammlungen durchsuchen';
+
+  @override
+  String adminCollectionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sammlungen',
+      one: '1 Sammlung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminCollectionCreatedOn(String date) {
+    return 'Erstellt am $date';
+  }
+
+  @override
+  String get adminCollectionRequires2fa => '2FA erforderlich';
+
+  @override
+  String adminDeleteCollectionNamedTitle(String name) {
+    return '$name löschen?';
+  }
+
+  @override
+  String get adminCollectionDeleted => 'Sammlung gelöscht';
+
+  @override
+  String get adminMemberChangeRole => 'Rolle ändern';
+
+  @override
+  String adminMemberChangeRoleTitle(String name) {
+    return 'Rolle für $name';
+  }
+
+  @override
+  String get adminRolesLoadError => 'Rollen konnten nicht geladen werden.';
+
+  @override
+  String get adminMemberRoleUpdated => 'Rolle aktualisiert';
+
+  @override
+  String get adminMemberRoleUpdateError =>
+      'Die Rolle konnte nicht geändert werden.';
+
+  @override
+  String get adminMemberRemoved => 'Mitglied entfernt';
+
+  @override
+  String get adminTierFree => 'Kostenlos';
+
+  @override
+  String adminTierPriceInterval(String price, String interval) {
+    return '$price · $interval';
+  }
+
+  @override
+  String get adminBillingNone => 'Kein Abrechnungszeitraum';
+
+  @override
+  String get adminBillingMonthly => 'Monatlich';
+
+  @override
+  String get adminBillingQuarterly => 'Vierteljährlich';
+
+  @override
+  String get adminBillingAnnual => 'Jährlich';
+
+  @override
+  String get adminBillingLifetime => 'Lebenslang';
+
+  @override
+  String get adminTierBadgeDefault => 'Standard';
+
+  @override
+  String get adminTierBadgeTrial => 'Testphase';
+
+  @override
+  String get adminTierBadgeInactive => 'Inaktiv';
+
+  @override
+  String get adminTierUnlimited => 'Unbegrenzt';
+
+  @override
+  String adminTierLimitValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get adminTierLimitCollections => 'Sammlungen';
+
+  @override
+  String get adminTierLimitMembers => 'Mitglieder pro Sammlung';
+
+  @override
+  String get adminTierLimitGuests => 'Gäste pro Sammlung';
+
+  @override
+  String get adminTierLimitStorageMb => 'Speicher (MB)';
+
+  @override
+  String get adminTierLimitAiCalls => 'KI-Aufrufe pro Monat';
+
+  @override
+  String get adminTierLimitApiPerMinute => 'API-Anfragen pro Minute';
+
+  @override
+  String get adminTierLimitApiPerHour => 'API-Anfragen pro Stunde';
+
+  @override
+  String get adminTierTrialDays => 'Testphase (Tage)';
+
+  @override
+  String get adminTierSectionDetails => 'Details';
+
+  @override
+  String get adminTierSectionPricing => 'Preis';
+
+  @override
+  String get adminTierSectionLimits => 'Limits';
+
+  @override
+  String get adminTierSectionOptions => 'Optionen';
+
+  @override
+  String get adminTierSlug => 'Kurzname';
+
+  @override
+  String get adminTierSlugHelper =>
+      'Kleinbuchstaben, Zahlen und Bindestriche, z. B. pro-plan.';
+
+  @override
+  String get adminTierSlugError =>
+      'Nur Kleinbuchstaben, Zahlen und Bindestriche verwenden.';
+
+  @override
+  String get adminTierDescription => 'Beschreibung';
+
+  @override
+  String get adminTierCurrency => 'Währung';
+
+  @override
+  String get adminTierCurrencyError =>
+      'Gib einen dreistelligen Währungscode ein, z. B. EUR.';
+
+  @override
+  String get adminTierBillingInterval => 'Abrechnungszeitraum';
+
+  @override
+  String get adminTierLimitsHelper => '0 bedeutet unbegrenzt.';
+
+  @override
+  String get adminTierActive => 'Aktiv';
+
+  @override
+  String get adminTierActiveHelper =>
+      'Nur aktive Stufen können Benutzern zugewiesen werden.';
+
+  @override
+  String get adminTierDefault => 'Standardstufe';
+
+  @override
+  String get adminTierDefaultHelper => 'Neue Benutzer erhalten diese Stufe.';
+
+  @override
+  String get adminTierTrial => 'Teststufe';
+
+  @override
+  String get adminTierTrialHelper => 'Endet nach der Testphase.';
+
+  @override
+  String get adminTierSortOrder => 'Reihenfolge';
+
+  @override
+  String get adminWholeNumberError => 'Gib eine ganze Zahl ab 0 ein.';
+
+  @override
+  String get adminTierCreated => 'Stufe erstellt';
+
+  @override
+  String get adminTierSaved => 'Stufe gespeichert';
+
+  @override
+  String get adminTierDeactivated =>
+      'Stufe gelöscht. Bestehende Benutzer behalten sie.';
+
+  @override
+  String adminDeleteTierNamedTitle(String name) {
+    return '$name löschen?';
+  }
+
+  @override
+  String get adminDeleteTierSoftBody =>
+      'Diese Stufe kann niemandem mehr neu zugewiesen werden. Benutzer, die sie haben, behalten sie, bis du ihr Abo änderst.';
+
+  @override
+  String get adminManageSubscription => 'Abo verwalten';
+
+  @override
+  String get adminNoSubscription => 'Kein Abo';
+
+  @override
+  String adminSubscriptionExpires(String date) {
+    return 'Läuft ab am $date';
+  }
+
+  @override
+  String get adminSubscriptionNeverExpires => 'Läuft nie ab';
+
+  @override
+  String get adminSubscriptionStripe => 'Abrechnung über Stripe';
+
+  @override
+  String get adminSubStatusActive => 'Aktiv';
+
+  @override
+  String get adminSubStatusTrial => 'Testphase';
+
+  @override
+  String get adminSubStatusExpired => 'Abgelaufen';
+
+  @override
+  String get adminSubStatusCancelled => 'Gekündigt';
+
+  @override
+  String get adminSubStatusSuspended => 'Pausiert';
+
+  @override
+  String get adminNoExpiration => 'Kein Ablaufdatum';
+
+  @override
+  String get adminExpiryDate => 'Ablaufdatum';
+
+  @override
+  String get adminChooseExpiryDate => 'Datum wählen';
+
+  @override
+  String get adminQuickAdd30Days => '+30 Tage';
+
+  @override
+  String get adminQuickAdd3Months => '+3 Monate';
+
+  @override
+  String get adminQuickAdd1Year => '+1 Jahr';
+
+  @override
+  String get adminSubscriptionNotes => 'Notizen';
+
+  @override
+  String get adminStripeManagedTitle => 'Abrechnung über Stripe';
+
+  @override
+  String get adminStripeManagedBody =>
+      'Eine Änderung hier ändert nicht, was Stripe abrechnet.';
+
+  @override
+  String get adminChangeAnyway => 'Trotzdem ändern';
+
+  @override
+  String get adminSubscriptionUpdated => 'Abo aktualisiert';
+
+  @override
+  String get adminSelectAllVisible => 'Alle auswählen';
+
+  @override
+  String adminSelectUser(String name) {
+    return '$name auswählen';
+  }
+
+  @override
+  String get adminClearSelection => 'Auswahl aufheben';
+
+  @override
+  String adminBulkAssignTitle(String tier) {
+    return '$tier den ausgewählten Benutzern zuweisen?';
+  }
+
+  @override
+  String adminBulkAssignBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Benutzer erhalten diese Stufe.',
+      one: '1 Benutzer erhält diese Stufe.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminBulkAssignDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Stufe $count Benutzern zugewiesen',
+      one: 'Stufe 1 Benutzer zugewiesen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminBulkAssignPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Benutzer konnten nicht aktualisiert werden und bleiben ausgewählt.',
+      one: '1 Benutzer konnte nicht aktualisiert werden und bleibt ausgewählt.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get clearSearch => 'Suche löschen';
@@ -20511,6 +22229,155 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get securityPasskeyUnavailable =>
       'Die Passkey-Verwaltung ist in dieser App noch nicht verfügbar.';
+
+  @override
+  String get authSocialDivider => 'oder weiter mit';
+
+  @override
+  String authSocialContinueWith(String provider) {
+    return 'Weiter mit $provider';
+  }
+
+  @override
+  String get authSocialSso => 'Mit Single Sign-On anmelden';
+
+  @override
+  String get authSocialLoginFailed =>
+      'Die Anmeldung über diesen Anbieter wurde nicht abgeschlossen. Bitte versuche es erneut.';
+
+  @override
+  String get authSocialOpenFailed =>
+      'Der Browser konnte nicht geöffnet werden.';
+
+  @override
+  String get profileReauthTitle => 'Bestätige, dass du es bist';
+
+  @override
+  String get profileReauthBody =>
+      'Gib dein Passwort oder einen Zwei-Faktor-Code ein, um fortzufahren.';
+
+  @override
+  String get profileReauthPassword => 'Passwort';
+
+  @override
+  String get profileReauthCode => '2FA- oder Wiederherstellungscode';
+
+  @override
+  String get profileReauthUseCode =>
+      'Stattdessen 2FA- oder Wiederherstellungscode verwenden';
+
+  @override
+  String get profileReauthUsePassword => 'Stattdessen Passwort verwenden';
+
+  @override
+  String get profileReauthWrong => 'Das hat nicht gepasst. Versuche es erneut.';
+
+  @override
+  String get profileReauthConfirm => 'Bestätigen';
+
+  @override
+  String get profileEmailTaken =>
+      'Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet.';
+
+  @override
+  String get profileSessionsSignOutOthers => 'Alle anderen Geräte abmelden';
+
+  @override
+  String get profileSessionsSignOutOthersBody =>
+      'Alle anderen Geräte, die bei deinem Konto angemeldet sind, werden abgemeldet. Dieses Gerät bleibt angemeldet.';
+
+  @override
+  String profileSessionsSignedOutOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Geräte abgemeldet.',
+      one: '1 Gerät abgemeldet.',
+      zero: 'Keine anderen Geräte waren angemeldet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileEventsShowMore => 'Ältere Ereignisse anzeigen';
+
+  @override
+  String get profileEventEmailChanged => 'E-Mail-Adresse geändert';
+
+  @override
+  String get profileEventSessionRevoked => 'Sitzung abgemeldet';
+
+  @override
+  String get profileEventLoginFailed => 'Fehlgeschlagener Anmeldeversuch';
+
+  @override
+  String get profileEventPasskeyAdded => 'Passkey hinzugefügt';
+
+  @override
+  String get profileEventPasskeyRemoved => 'Passkey entfernt';
+
+  @override
+  String get profilePasskeyAddOnWeb =>
+      'Um einen Passkey hinzuzufügen, öffne Hoomi im Webbrowser.';
+
+  @override
+  String get profilePasskeyUnnamed => 'Passkey';
+
+  @override
+  String profilePasskeyLastUsed(String date) {
+    return 'Zuletzt verwendet am $date';
+  }
+
+  @override
+  String profilePasskeyAddedOn(String date) {
+    return 'Hinzugefügt am $date';
+  }
+
+  @override
+  String get profilePasskeyRename => 'Umbenennen';
+
+  @override
+  String get profilePasskeyRenameTitle => 'Passkey umbenennen';
+
+  @override
+  String get profilePasskeyNameLabel => 'Name';
+
+  @override
+  String get profilePasskeyRemove => 'Entfernen';
+
+  @override
+  String get profilePasskeyRemoveTitle => 'Diesen Passkey entfernen?';
+
+  @override
+  String get profilePasskeyRemoveBody =>
+      'Du kannst dich damit nicht mehr anmelden.';
+
+  @override
+  String get profilePasskeyRemoved => 'Passkey entfernt.';
+
+  @override
+  String get profilePasskeyRenamed => 'Passkey umbenannt.';
+
+  @override
+  String get profileLinkAccount => 'Weiteres Konto verknüpfen';
+
+  @override
+  String get profileLinkAccountPick => 'Wähle einen Anbieter zum Verknüpfen';
+
+  @override
+  String get profileLinkOpenFailed =>
+      'Die Verknüpfung konnte nicht gestartet werden. Prüfe die Verbindung und versuche es erneut.';
+
+  @override
+  String get profileLinkSuccess => 'Konto verknüpft.';
+
+  @override
+  String get profileLinkAlreadyLinked =>
+      'Dieses Konto ist bereits mit einem Hoomi-Benutzer verknüpft.';
+
+  @override
+  String get profileLinkFailed =>
+      'Die Verknüpfung wurde nicht abgeschlossen. Bitte versuche es erneut.';
 
   @override
   String get securityDeleteAccountEmailLabel => 'E-Mail-Adresse des Kontos';
@@ -20778,7 +22645,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionsAllReset => 'Filter zurücksetzen';
 
   @override
-  String get expensesTransactionsAllSearch => 'Transaktionen suchen';
+  String get expensesTransactionsAllSearch => 'Notiz, Händler oder Ort suchen';
 
   @override
   String expensesTransactionsAllSelected(int count) {
@@ -20991,21 +22858,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get maintenanceNoItemsFound => 'Keine Gegenstände gefunden';
 
   @override
-  String get reportsLabelReplaceMode => 'Hoomi-Ersetzungsmodus';
-
-  @override
-  String get reportsLabelReplaceNone => 'Keine Ersetzung';
-
-  @override
-  String get reportsLabelReplaceAll => 'Gesamten Text ersetzen';
-
-  @override
-  String get reportsLabelReplaceCustom => 'Benutzerdefinierte Textersetzung';
-
-  @override
-  String get reportsLabelReplaceRegex => 'Ersetzung per Regex';
-
-  @override
   String moduleOffNotice(String module) {
     return '$module ist ausgeschaltet';
   }
@@ -21060,6 +22912,36 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shoppingModuleDescription =>
       'Einkaufslisten erstellen und Ladenbesuche verfolgen.';
+
+  @override
+  String get shoppingStoreAddAisleFailed =>
+      'Gang konnte nicht hinzugefügt werden. Bitte erneut versuchen.';
+
+  @override
+  String get shoppingStoreAddAisleTitle => 'Gang hinzufügen';
+
+  @override
+  String get shoppingStoreAddressOptional => 'Adresse (optional)';
+
+  @override
+  String get shoppingStoresClearSearch => 'Suche löschen';
+
+  @override
+  String shoppingStoresNoMatches(String query) {
+    return 'Keine Geschäfte passen zu „$query“';
+  }
+
+  @override
+  String get shoppingStoresSearchHint => 'Geschäfte suchen…';
+
+  @override
+  String get shoppingStoresSortName => 'Name (A–Z)';
+
+  @override
+  String get shoppingStoresSortRecent => 'Zuletzt aktualisiert';
+
+  @override
+  String get shoppingStoresSortTooltip => 'Geschäfte sortieren';
 
   @override
   String get subscriptionTrackerModuleDescription =>
@@ -21120,4 +23002,5668 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dashboardDiscoverBrowse => 'Module durchsuchen';
+
+  @override
+  String dashboardDiscoverMoreCount(int count) {
+    return '+$count weitere';
+  }
+
+  @override
+  String dashboardGreetingAfternoonWithUser(String firstName) {
+    return 'Guten Tag, $firstName';
+  }
+
+  @override
+  String get dashboardGreetingAfternoon => 'Guten Tag';
+
+  @override
+  String dashboardGreetingEveningWithUser(String firstName) {
+    return 'Guten Abend, $firstName';
+  }
+
+  @override
+  String get dashboardGreetingEvening => 'Guten Abend';
+
+  @override
+  String get dashboardStatLoading => 'Wird geladen';
+
+  @override
+  String get dashboardNoHomeTitle => 'Kein Zuhause gefunden';
+
+  @override
+  String get dashboardNoHomeBody =>
+      'Du bist noch kein Mitglied eines Zuhauses. Erstelle dein eigenes oder tritt mit einer Einladung von jemandem aus deinem Haushalt einem bei.';
+
+  @override
+  String get dashboardNoHomeCreateAction => 'Zuhause erstellen';
+
+  @override
+  String get dashboardNoHomeJoinAction => 'Mit Einladungscode beitreten';
+
+  @override
+  String get dashboardNoHomeNameLabel => 'Name des Zuhauses';
+
+  @override
+  String get dashboardNoHomeNameHint => 'z. B. Unsere Wohnung';
+
+  @override
+  String get dashboardNoHomeNameRequired =>
+      'Gib einen Namen für dein Zuhause ein';
+
+  @override
+  String get dashboardNoHomeCreateSubmit => 'Zuhause erstellen';
+
+  @override
+  String get dashboardNoHomeCreateError =>
+      'Das Zuhause konnte nicht erstellt werden. Versuche es erneut.';
+
+  @override
+  String get dashboardNoHomeCreateLimit =>
+      'Dein Tarif erlaubt keine weiteren Zuhause.';
+
+  @override
+  String get dashboardNoHomeJoinTitle => 'Einem Zuhause beitreten';
+
+  @override
+  String get dashboardNoHomeJoinBody =>
+      'Gib den Einladungscode ein oder füge den Einladungslink ein, den du erhalten hast.';
+
+  @override
+  String get dashboardNoHomeCodeLabel => 'Einladungscode oder -link';
+
+  @override
+  String get dashboardNoHomeCodeRequired =>
+      'Gib einen Einladungscode oder -link ein';
+
+  @override
+  String get dashboardNoHomeCodeInvalid =>
+      'Das ist kein gültiger Einladungscode oder -link';
+
+  @override
+  String get dashboardNoHomeJoinSubmit => 'Beitreten';
+
+  @override
+  String get dashboardNoHomeJoinNotFound =>
+      'Zu diesem Code gibt es keine Einladung. Prüfe ihn und versuche es erneut.';
+
+  @override
+  String get dashboardNoHomeJoinUnusable =>
+      'Diese Einladung kann nicht verwendet werden. Sie ist möglicherweise abgelaufen oder aufgebraucht, oder du bist bereits Mitglied.';
+
+  @override
+  String get dashboardNoHomeJoinFull =>
+      'Dieses Zuhause hat die maximale Mitgliederzahl erreicht.';
+
+  @override
+  String get dashboardNoHomeJoinExpired =>
+      'Diese Einladung ist abgelaufen. Bitte um eine neue.';
+
+  @override
+  String get dashboardNoHomeJoinUsedUp =>
+      'Diese Einladung wurde bereits verwendet. Bitte um eine neue.';
+
+  @override
+  String get dashboardNoHomeJoinAlreadyMember =>
+      'Du bist bereits Mitglied dieses Zuhauses.';
+
+  @override
+  String get dashboardNoHomeOffline =>
+      'Du bist offline. Stelle eine Internetverbindung her und versuche es erneut.';
+
+  @override
+  String dashboardNoHomeWelcome(String name) {
+    return 'Willkommen in $name';
+  }
+
+  @override
+  String get dashboardHomeLoadErrorTitle =>
+      'Dein Zuhause konnte nicht geladen werden';
+
+  @override
+  String get dashboardHomeLoadErrorBody =>
+      'Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get dashboardSignOut => 'Abmelden';
+
+  @override
+  String get dashboardCustomizeHint =>
+      'Zum Sortieren ziehen. Schalte Bereiche aus, die du nicht brauchst.';
+
+  @override
+  String dashboardCustomizeDragHandle(String section) {
+    return '$section zum Sortieren ziehen';
+  }
+
+  @override
+  String get dashboardAllHiddenTitle => 'Dein Dashboard ist leer';
+
+  @override
+  String get dashboardAllHiddenBody =>
+      'Alle Bereiche sind ausgeblendet. Wähle aus, was hier angezeigt werden soll.';
+
+  @override
+  String get dashboardUpcomingToday => 'Heute';
+
+  @override
+  String get dashboardUpcomingTomorrow => 'Morgen';
+
+  @override
+  String expensesStatisticsHeatmapCellTooltip(
+    String date,
+    int count,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen',
+      one: '1 Buchung',
+    );
+    return '$date: $_temp0 · $amount';
+  }
+
+  @override
+  String get expensesExplorerNameRequired => 'Gib einen Namen ein';
+
+  @override
+  String get expensesExplorerDetailsSection => 'Details';
+
+  @override
+  String get expensesExplorerSettingsSection => 'Einstellungen';
+
+  @override
+  String get expensesExplorerEndBeforeStart =>
+      'Das Enddatum muss am oder nach dem Startdatum liegen.';
+
+  @override
+  String get expensesExplorerNotFound =>
+      'Dieser Explorer existiert nicht mehr.';
+
+  @override
+  String get expensesExplorerDeleteError =>
+      'Der Explorer konnte nicht gelöscht werden.';
+
+  @override
+  String get expensesExplorerResultsTimeBased =>
+      'Explorer für Monatsverlauf und Heatmap haben keine gruppierten Ergebnisse. Öffne die Statistik, um den Verlauf zu sehen.';
+
+  @override
+  String get expensesExplorerOpenStatistics => 'Statistik öffnen';
+
+  @override
+  String get expensesClusterUnnamed => 'Unbenannte Gruppe';
+
+  @override
+  String get expensesClusterAcceptedSuccess => 'Gruppe übernommen';
+
+  @override
+  String get expensesClusterRejectedSuccess => 'Gruppe abgelehnt';
+
+  @override
+  String get expensesClusterRejectConfirmTitle => 'Diese Gruppe ablehnen?';
+
+  @override
+  String get expensesClusterRejectConfirmBody =>
+      'Diese Händlernamen bleiben getrennt. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get expensesClusterAcceptCategoryLabel => 'Kategorie (optional)';
+
+  @override
+  String get expensesClustersLoadError =>
+      'Händlergruppen konnten nicht geladen werden.';
+
+  @override
+  String get expensesNormalizationRulesLoadError =>
+      'Normalisierungsregeln konnten nicht geladen werden.';
+
+  @override
+  String expensesClusterSampleMore(int count) {
+    return '+$count weitere';
+  }
+
+  @override
+  String get expensesEnvelopeFormKindLabel => 'Umschlagtyp';
+
+  @override
+  String get expensesEnvelopeFormCadenceLabel => 'Einzahlungsrhythmus';
+
+  @override
+  String get expensesEnvelopeFormTargetAmountLabel => 'Zielbetrag';
+
+  @override
+  String get expensesEnvelopeFormAmountPerOccurrenceLabel =>
+      'Betrag pro Einzahlung';
+
+  @override
+  String get expensesEnvelopeFormStartDateLabel => 'Startdatum (optional)';
+
+  @override
+  String get expensesEnvelopeFormFundingAccountPickerLabel =>
+      'Finanzierungskonto';
+
+  @override
+  String get expensesEnvelopeFormNoAccounts =>
+      'Lege zuerst ein Konto an, um diesen Umschlag zu füllen.';
+
+  @override
+  String get expensesEnvelopeFormAmountInvalid =>
+      'Gib einen Betrag größer als 0 ein';
+
+  @override
+  String get expensesEnvelopeFormDueDateRequired =>
+      'Wähle ein Fälligkeitsdatum';
+
+  @override
+  String get expensesEnvelopeFormEditTitle => 'Umschlag bearbeiten';
+
+  @override
+  String get expensesEnvelopesLoadError =>
+      'Umschläge konnten nicht geladen werden.';
+
+  @override
+  String get expensesEnvelopeLoadError =>
+      'Dieser Umschlag konnte nicht geladen werden.';
+
+  @override
+  String get expensesEnvelopeSaveError =>
+      'Der Umschlag konnte nicht gespeichert werden.';
+
+  @override
+  String get expensesEnvelopeArchiveError =>
+      'Der Umschlag konnte nicht archiviert werden.';
+
+  @override
+  String get expensesEnvelopeArchiveCta => 'Archivieren';
+
+  @override
+  String get expensesEnvelopeFundingEventsEmpty => 'Noch keine Einzahlungen.';
+
+  @override
+  String expensesEnvelopeDueOn(String date) {
+    return 'Fällig am $date';
+  }
+
+  @override
+  String get expensesEnvelopeStatusCompleted => 'Abgeschlossen';
+
+  @override
+  String expensesEnvelopeProgress(int percent) {
+    return '$percent % des Ziels';
+  }
+
+  @override
+  String get expensesCategoryIconGroupFood => 'Essen & Trinken';
+
+  @override
+  String get expensesCategoryIconGroupTransport => 'Verkehr & Reisen';
+
+  @override
+  String get expensesCategoryIconGroupHome => 'Wohnen & Haushalt';
+
+  @override
+  String get expensesCategoryIconGroupHealth => 'Gesundheit & Wohlbefinden';
+
+  @override
+  String get expensesCategoryIconGroupShopping => 'Einkaufen';
+
+  @override
+  String get expensesCategoryIconGroupEntertainment => 'Unterhaltung';
+
+  @override
+  String get expensesCategoryIconGroupFinance => 'Finanzen';
+
+  @override
+  String get expensesCategoryIconGroupGeneral => 'Allgemein';
+
+  @override
+  String get expensesCategoryNameDuplicate =>
+      'Hier gibt es bereits eine Kategorie mit diesem Namen';
+
+  @override
+  String get expensesCategoryParentLockedHasChildren =>
+      'Diese Kategorie hat Unterkategorien und muss daher auf oberster Ebene bleiben.';
+
+  @override
+  String get expensesCategoriesSearchHint => 'Kategorien suchen…';
+
+  @override
+  String get expensesClearSearch => 'Suche löschen';
+
+  @override
+  String get expensesCategoryFilterAll => 'Alle';
+
+  @override
+  String expensesDeleteCategoryBodyInUse(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Buchungen verwenden diese Kategorie. Die Kategorie wird ausgeblendet, die Buchungen behalten sie aber.',
+      one:
+          '1 Buchung verwendet diese Kategorie. Die Kategorie wird ausgeblendet, die Buchung behält sie aber.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesDeleteCategoryBodyChildren(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Die $count Unterkategorien werden ebenfalls gelöscht.',
+      one: 'Die Unterkategorie wird ebenfalls gelöscht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesCategoryResetDefaultsWarning =>
+      'Dadurch werden alle deine Kategorien gelöscht und die Standardkategorien wiederhergestellt. Buchungen und Budgets, die sie verwenden, verlieren ihre Kategorie. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get expensesCategorySubcategoryLabel => 'Unterkategorie';
+
+  @override
+  String get expensesBudgetPeriodQuarterly => 'Vierteljährlich';
+
+  @override
+  String get expensesBudgetPeriodYearly => 'Jährlich';
+
+  @override
+  String expensesBudgetOverBy(String amount) {
+    return '$amount über dem Budget';
+  }
+
+  @override
+  String expensesBudgetRemaining(String amount) {
+    return '$amount übrig';
+  }
+
+  @override
+  String get expensesBudgetProgressLoadError =>
+      'Budgetfortschritt konnte nicht geladen werden.';
+
+  @override
+  String get expensesBudgetNotFound => 'Dieses Budget existiert nicht mehr.';
+
+  @override
+  String get expensesDeleteTagSuccess => 'Tag gelöscht';
+
+  @override
+  String get expensesEditTagTitle => 'Tag bearbeiten';
+
+  @override
+  String get expensesTagNameDuplicate =>
+      'Es gibt bereits einen Tag mit diesem Namen';
+
+  @override
+  String get expensesRenameTagGroup => 'Gruppe umbenennen';
+
+  @override
+  String get expensesTagGroupNameDuplicate =>
+      'Es gibt bereits eine Gruppe mit diesem Namen';
+
+  @override
+  String get expensesDeleteTagGroupSuccess => 'Tag-Gruppe gelöscht';
+
+  @override
+  String get expensesCalendarPreviousMonth => 'Vorheriger Monat';
+
+  @override
+  String get expensesCalendarNextMonth => 'Nächster Monat';
+
+  @override
+  String expensesTransactionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Transaktionen',
+      one: '1 Transaktion',
+      zero: 'Keine Transaktionen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesExportError =>
+      'Transaktionen konnten nicht exportiert werden. Bitte erneut versuchen.';
+
+  @override
+  String get expensesTransactionTagsSaveError =>
+      'Transaktion gespeichert, aber die Schlagwörter konnten nicht aktualisiert werden.';
+
+  @override
+  String get expensesTransactionsAllEmptyFilteredBody =>
+      'Ändere oder entferne deine Filter.';
+
+  @override
+  String get expensesFormCalculatorTooltip => 'Rechner';
+
+  @override
+  String get expensesFormModifyBalanceHint =>
+      'Gib den neuen Kontostand ein. Null und negative Werte sind erlaubt.';
+
+  @override
+  String get expensesWalletCategoryCash => 'Bargeld';
+
+  @override
+  String get expensesWalletCategoryChecking => 'Girokonto';
+
+  @override
+  String get expensesWalletCategoryCreditCard => 'Kreditkarte';
+
+  @override
+  String get expensesWalletCategoryVirtual => 'Virtuell';
+
+  @override
+  String get expensesWalletCategoryDebt => 'Schulden';
+
+  @override
+  String get expensesWalletCategoryReceivables => 'Forderungen';
+
+  @override
+  String get expensesWalletCategoryInvestment => 'Geldanlage';
+
+  @override
+  String get expensesWalletCategorySavings => 'Sparkonto';
+
+  @override
+  String get expensesWalletCategoryDeposit => 'Festgeld';
+
+  @override
+  String get expensesWalletsActiveEmpty => 'Keine aktiven Geldbörsen';
+
+  @override
+  String get expensesWalletsFirstRunBody =>
+      'Eine Geldbörse ist der Ort, an dem dein Geld liegt – Bargeld, ein Bankkonto oder eine Karte. Lege die erste an und erfasse dann Ausgaben und Einnahmen darauf.';
+
+  @override
+  String get expensesWalletInitialBalanceInvalid =>
+      'Gib einen gültigen Betrag ein';
+
+  @override
+  String get expensesWalletSetOnceHint =>
+      'Kann nach dem Anlegen der Geldbörse nicht mehr geändert werden.';
+
+  @override
+  String expensesExchangeRateRefreshedSources(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aus $count Quellen aktualisiert',
+      one: 'Aus 1 Quelle aktualisiert',
+      zero: 'Keine Kursquelle aktualisiert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesExchangeRatesEmptyHint =>
+      'Kurse werden täglich automatisch abgerufen. Tippe auf „Aktualisieren“, um sie jetzt zu laden, oder lege einen eigenen Kurs fest.';
+
+  @override
+  String get expensesExchangeRateSamePair =>
+      'Wähle zwei verschiedene Währungen';
+
+  @override
+  String get expensesExchangeRateInvalid => 'Gib einen Kurs größer als 0 ein';
+
+  @override
+  String get expensesFormatDateTokensHelper => 'z. B. YYYY-MM-DD, DD/MM/YYYY';
+
+  @override
+  String get expensesFormatValueRequired => 'Dieses Feld ist erforderlich';
+
+  @override
+  String get expensesMcpProbeError =>
+      'Der MCP-Endpunkt ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get expensesImportAccountHelper =>
+      'Importierte Buchungen werden diesem Konto hinzugefügt.';
+
+  @override
+  String get expensesImportAccountLabel => 'In Konto importieren';
+
+  @override
+  String get expensesImportAccountsLoadError =>
+      'Deine Konten konnten nicht geladen werden.';
+
+  @override
+  String get expensesImportAnother => 'Weitere Datei importieren';
+
+  @override
+  String get expensesImportBatchesEmptyBody =>
+      'Jede importierte Datei erscheint hier, damit du den Import später rückgängig machen kannst.';
+
+  @override
+  String get expensesImportChangeFile => 'Andere Datei wählen';
+
+  @override
+  String get expensesImportClustersLoadError =>
+      'Händlergruppen konnten nicht geladen werden.';
+
+  @override
+  String expensesImportClustersTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen',
+      one: '1 Buchung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesImportFileEmpty => 'Diese Datei ist leer.';
+
+  @override
+  String get expensesImportFileReadError =>
+      'Die ausgewählte Datei konnte nicht gelesen werden. Versuche es erneut.';
+
+  @override
+  String expensesImportFileTooLarge(int mb) {
+    return 'Diese Datei ist zu groß. Das Limit liegt bei $mb MB.';
+  }
+
+  @override
+  String get expensesImportFormatCsvDefault => 'CSV (Hoomi-Vorlage)';
+
+  @override
+  String get expensesImportFormatHelper =>
+      'Anhand des Dateinamens erkannt. Ändere es, falls die Vorschau falsch aussieht.';
+
+  @override
+  String get expensesImportJobPollError =>
+      'Importstatus konnte nicht abgerufen werden. Neuer Versuch …';
+
+  @override
+  String get expensesImportJobResume => 'Erneut prüfen';
+
+  @override
+  String get expensesImportJobStalledTitle =>
+      'Der Import dauert länger als erwartet';
+
+  @override
+  String get expensesImportJobStoppedTracking =>
+      'Verfolgung beendet – der Import läuft im Hintergrund weiter.';
+
+  @override
+  String get expensesImportJobStopTracking => 'Nicht mehr verfolgen';
+
+  @override
+  String get expensesImportNoAccounts =>
+      'Lege zuerst ein Konto an und importiere dann hinein.';
+
+  @override
+  String get expensesImportNormalizationRulesLoadError =>
+      'Normalisierungsregeln konnten nicht geladen werden.';
+
+  @override
+  String get expensesImportPreviewNoRows =>
+      'Es wurden keine Buchungen gefunden. Prüfe, ob das Format zu deiner Datei passt.';
+
+  @override
+  String get expensesImportReviewHint =>
+      'Tippe auf „Vorschau“, um die ersten Zeilen vor dem Import zu prüfen.';
+
+  @override
+  String expensesImportRollbackBody(int count, String filename) {
+    return 'Alle $count aus „$filename“ importierten Buchungen werden gelöscht. Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get expensesImportRuleFormDescription =>
+      'Enthält die Beschreibung einer Buchung das Muster, erhält sie diese Kategorie.';
+
+  @override
+  String get expensesImportRulePatternHintContains =>
+      'z. B. amazon (Groß-/Kleinschreibung egal)';
+
+  @override
+  String get expensesImportRulePriorityHelper =>
+      'Höhere Zahlen werden zuerst geprüft.';
+
+  @override
+  String get expensesImportRulesEmptyBody =>
+      'Regeln weisen automatisch eine Kategorie zu, wenn eine importierte Beschreibung passt.';
+
+  @override
+  String expensesImportRunConfirmCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen importieren',
+      one: '1 Buchung importieren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesImportStepFile => 'Datei wählen';
+
+  @override
+  String get expensesImportStepImport => 'Importieren';
+
+  @override
+  String get expensesImportStepImportHint =>
+      'Bereits importierte Buchungen werden automatisch übersprungen.';
+
+  @override
+  String get expensesImportStepReview => 'Prüfen';
+
+  @override
+  String get expensesImportStepSettings => 'Konto und Format';
+
+  @override
+  String get expensesImportTabNew => 'Neuer Import';
+
+  @override
+  String get expensesImportUnsupportedFile =>
+      'Dieser Dateityp wird nicht unterstützt. Wähle eine CSV-, OFX-, QFX-, QIF-, Excel- oder Kontoauszugsdatei.';
+
+  @override
+  String get expensesImportViewBatches => 'Importverlauf ansehen';
+
+  @override
+  String get expensesTemplateActions => 'Vorlagenaktionen';
+
+  @override
+  String get expensesTemplateClearDate => 'Datum entfernen';
+
+  @override
+  String expensesTemplateCopyName(String name) {
+    return '$name (Kopie)';
+  }
+
+  @override
+  String get expensesTemplateDayOfMonthHelper =>
+      'In kürzeren Monaten wird der letzte Tag verwendet.';
+
+  @override
+  String expensesTemplateDeleteConfirmBody(String name) {
+    return '„$name“ wird gelöscht. Bereits erstellte Buchungen bleiben erhalten.';
+  }
+
+  @override
+  String get expensesTemplateEndDate => 'Enddatum';
+
+  @override
+  String get expensesTemplateEnds => 'Endet';
+
+  @override
+  String get expensesTemplateEndsAfter => 'Nach';
+
+  @override
+  String get expensesTemplateEndsNever => 'Nie';
+
+  @override
+  String get expensesTemplateEndsOnDate => 'Am Datum';
+
+  @override
+  String get expensesTemplateErrorAccountRequired =>
+      'Wähle ein Konto – geplante Vorlagen buchen darauf.';
+
+  @override
+  String get expensesTemplateErrorDayOfMonth =>
+      'Der Tag muss zwischen 1 und 31 liegen.';
+
+  @override
+  String get expensesTemplateErrorEndBeforeStart =>
+      'Das Enddatum muss nach dem Startdatum liegen.';
+
+  @override
+  String get expensesTemplateErrorOccurrences => 'Gib 1 oder mehr ein.';
+
+  @override
+  String expensesTemplateEveryNMonths(int n) {
+    return 'Alle $n Monate';
+  }
+
+  @override
+  String expensesTemplateEveryNWeeks(int n) {
+    return 'Alle $n Wochen';
+  }
+
+  @override
+  String expensesTemplateEveryNYears(int n) {
+    return 'Alle $n Jahre';
+  }
+
+  @override
+  String get expensesTemplateMonth => 'Monat';
+
+  @override
+  String get expensesTemplateMonthlyOnDay => 'Am Tag';
+
+  @override
+  String get expensesTemplateMonthlyOnWeekday => 'Am';
+
+  @override
+  String get expensesTemplateNextRun => 'Nächste Ausführung';
+
+  @override
+  String get expensesTemplateOccurrences => 'Anzahl der Wiederholungen';
+
+  @override
+  String get expensesTemplateOrdinal1 => '1.';
+
+  @override
+  String get expensesTemplateOrdinal2 => '2.';
+
+  @override
+  String get expensesTemplateOrdinal3 => '3.';
+
+  @override
+  String get expensesTemplateOrdinal4 => '4.';
+
+  @override
+  String get expensesTemplateOrdinal5 => '5.';
+
+  @override
+  String get expensesTemplatePause => 'Pausieren';
+
+  @override
+  String get expensesTemplatePausedSnackbar => 'Vorlage pausiert';
+
+  @override
+  String expensesTemplatePreviewEndsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Endet nach $count Mal',
+      one: 'Endet nach 1 Mal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesTemplatePreviewEndsOn(String date) {
+    return 'Endet am $date';
+  }
+
+  @override
+  String get expensesTemplateRepeatEvery => 'Wiederholen alle';
+
+  @override
+  String get expensesTemplateResume => 'Fortsetzen';
+
+  @override
+  String get expensesTemplateResumedSnackbar => 'Vorlage fortgesetzt';
+
+  @override
+  String get expensesTemplateScheduledHint =>
+      'Erstellt die Buchung automatisch nach Zeitplan.';
+
+  @override
+  String get expensesTemplateScheduleEveryNDays => 'Alle N Tage';
+
+  @override
+  String get expensesTemplateStartDate => 'Beginnt am (optional)';
+
+  @override
+  String get expensesTemplateTimezoneHint => 'z. B. Europe/Berlin';
+
+  @override
+  String get expensesTemplateTypeLocked =>
+      'Kann nach dem Erstellen der Vorlage nicht geändert werden.';
+
+  @override
+  String get expensesTemplateUnitDays => 'Tage';
+
+  @override
+  String get expensesTemplateUnitMonths => 'Monate';
+
+  @override
+  String get expensesTemplateUnitWeeks => 'Wochen';
+
+  @override
+  String get expensesTemplateUnitYears => 'Jahre';
+
+  @override
+  String get commonKeep => 'Behalten';
+
+  @override
+  String get imageViewerRotateLeft => 'Nach links drehen';
+
+  @override
+  String get imageViewerRotateRight => 'Nach rechts drehen';
+
+  @override
+  String get imageViewerSetPrimaryFailed =>
+      'Hauptfoto konnte nicht aktualisiert werden';
+
+  @override
+  String get imageViewerLoadFailed => 'Bild konnte nicht geladen werden';
+
+  @override
+  String get safeAsyncSectionLoadFailed =>
+      'Dieser Bereich konnte nicht geladen werden.';
+
+  @override
+  String get biometricAuthRequired => 'Authentifizierung erforderlich';
+
+  @override
+  String get biometricAdminReason =>
+      'Authentifiziere dich, um auf die Admin-Einstellungen zuzugreifen';
+
+  @override
+  String templatesCopyName(String name) {
+    return '$name (Kopie)';
+  }
+
+  @override
+  String get recipesListLoadMore => 'Weitere Rezepte laden';
+
+  @override
+  String recipesMealPlanRangeTooLong(int count) {
+    return 'Ein Zeitraum umfasst höchstens $count Tage, daher wurde das Enddatum angepasst.';
+  }
+
+  @override
+  String recipesAddToListNotAdded(String names) {
+    return 'Nicht hinzugefügt: $names';
+  }
+
+  @override
+  String get recipesDuplicateAction => 'Duplizieren';
+
+  @override
+  String recipesDuplicateName(String name) {
+    return '$name (Kopie)';
+  }
+
+  @override
+  String get recipesDuplicateSuccess => 'Rezept dupliziert';
+
+  @override
+  String get recipesDuplicateFailure =>
+      'Das Rezept konnte nicht dupliziert werden. Bitte erneut versuchen.';
+
+  @override
+  String get recipesSortName => 'Name (A–Z)';
+
+  @override
+  String get recipesClearAllFilters => 'Alle entfernen';
+
+  @override
+  String recipesRemoveFilter(String label) {
+    return 'Filter entfernen: $label';
+  }
+
+  @override
+  String get recipeTagsNameDuplicate =>
+      'Ein Tag mit diesem Namen existiert bereits.';
+
+  @override
+  String get recipeTagsViewRecipes => 'Rezepte anzeigen';
+
+  @override
+  String get sharedViewerTitle => 'Geteiltes Inventar';
+
+  @override
+  String get sharedViewerOpenApp => 'Hoomi öffnen';
+
+  @override
+  String sharedViewerItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharedViewerEmpty => 'Diese Freigabe enthält keine Artikel';
+
+  @override
+  String get sharedViewerExpiredTitle => 'Dieser Link ist abgelaufen';
+
+  @override
+  String get sharedViewerExpiredBody =>
+      'Bitte den Besitzer um einen neuen Link.';
+
+  @override
+  String get sharedViewerNotFoundTitle => 'Link nicht gefunden';
+
+  @override
+  String get sharedViewerNotFoundBody =>
+      'Er wurde eventuell entfernt oder ist unvollständig.';
+
+  @override
+  String get sharedViewerLoadError =>
+      'Die geteilten Artikel konnten nicht geladen werden.';
+
+  @override
+  String get sharedViewerSearchHint => 'Geteilte Artikel durchsuchen';
+
+  @override
+  String sharedViewerNoMatches(String query) {
+    return 'Keine Artikel für „$query“';
+  }
+
+  @override
+  String sharedViewerQuantity(int count) {
+    return 'Menge $count';
+  }
+
+  @override
+  String sharedViewerSharedBy(String name) {
+    return 'Geteilt von $name';
+  }
+
+  @override
+  String sharedViewerAvailableUntil(String date) {
+    return 'Verfügbar bis $date';
+  }
+
+  @override
+  String get notificationsUnreadSemantics => 'Ungelesen';
+
+  @override
+  String get notificationsJustNow => 'Gerade eben';
+
+  @override
+  String notificationsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vor $count Minuten',
+      one: 'vor 1 Minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vor $count Stunden',
+      one: 'vor 1 Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vor $count Tagen',
+      one: 'vor 1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsDeleted => 'Benachrichtigung gelöscht';
+
+  @override
+  String get notificationsUndo => 'Rückgängig';
+
+  @override
+  String get notificationsUnreadEmptyTitle =>
+      'Keine ungelesenen Benachrichtigungen';
+
+  @override
+  String get notificationsUnreadEmptyBody =>
+      'Du hast alles gelesen. Wechsle zu „Alle“, um frühere Benachrichtigungen zu sehen.';
+
+  @override
+  String get notificationsShowAll => 'Alle anzeigen';
+
+  @override
+  String get notificationsSectionToday => 'Heute';
+
+  @override
+  String get notificationsSectionYesterday => 'Gestern';
+
+  @override
+  String get notificationsSectionEarlier => 'Früher';
+
+  @override
+  String get notificationsLoadMoreError =>
+      'Weitere Benachrichtigungen konnten nicht geladen werden.';
+
+  @override
+  String get notificationsFilterAll => 'Alle';
+
+  @override
+  String get notificationsFilterUnread => 'Ungelesen';
+
+  @override
+  String notificationsFilterUnreadCount(int count) {
+    return 'Ungelesen ($count)';
+  }
+
+  @override
+  String get notificationsPrefSaveError =>
+      'Die Änderung konnte nicht gespeichert werden und wurde zurückgesetzt.';
+
+  @override
+  String get notificationsPrefChannelsHint =>
+      'Push, E-Mail-Zusammenfassung und Ruhezeiten';
+
+  @override
+  String get notificationsPrefTriggersTitle => 'Webhook-Auslöser';
+
+  @override
+  String get notificationsPrefTriggersHint =>
+      'Lege fest, welche Hinweise jeder Webhook-Benachrichtiger sendet. Ist für einen Hinweis keiner ausgewählt, senden ihn alle aktiven Benachrichtiger.';
+
+  @override
+  String get notificationsPrefExternalLabel => 'Webhook-Benachrichtiger';
+
+  @override
+  String get notificationsPrefExternalHint =>
+      'Diesen Hinweis auch an deine Webhook-Benachrichtiger senden';
+
+  @override
+  String get notificationsTopicLowStock => 'Niedriger Bestand';
+
+  @override
+  String get notificationsTopicWarrantyExpiration => 'Garantie läuft ab';
+
+  @override
+  String get notificationsTopicMaintenanceDue => 'Wartung fällig';
+
+  @override
+  String get notificationsQuietHoursHint =>
+      'Lege Beginn und Ende in der Zeitzone dieses Geräts fest. Während der Ruhezeiten werden Push-Benachrichtigungen und Webhook-Hinweise pausiert.';
+
+  @override
+  String notificationsQuietHoursClear(String label) {
+    return '$label löschen';
+  }
+
+  @override
+  String get scannerLookingUp => 'Code wird gesucht…';
+
+  @override
+  String get scannerCameraErrorTitle => 'Kamera nicht verfügbar';
+
+  @override
+  String get scannerCameraErrorBody =>
+      'Hoomi konnte die Kamera nicht starten. Du kannst den Code unten trotzdem eingeben.';
+
+  @override
+  String get scannerRetryCamera => 'Erneut versuchen';
+
+  @override
+  String get scannerSwitchCamera => 'Kamera wechseln';
+
+  @override
+  String get scannerUnavailableTitle => 'Artikel nicht verfügbar';
+
+  @override
+  String get scannerUnavailableBody =>
+      'Dieses Etikett gehört zu einem gelöschten Artikel oder zu einer anderen Sammlung. Wechsle die Sammlung und scanne erneut.';
+
+  @override
+  String get scannerLookupFailed =>
+      'Dieser Code konnte nicht nachgeschlagen werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get scannerScanAgain => 'Erneut scannen';
+
+  @override
+  String scannerQrLabelShareSubject(String itemName) {
+    return 'Hoomi-QR-Etikett: $itemName';
+  }
+
+  @override
+  String get scannerQrLabelPrint => 'Drucken';
+
+  @override
+  String get scannerQrLabelPrintError =>
+      'Etikett konnte nicht gedruckt werden.';
+
+  @override
+  String get foodQuantityWholeNumber => 'Gib eine ganze Zahl größer als 0 ein.';
+
+  @override
+  String get foodDiscardChangesTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get foodDiscardChangesBody =>
+      'Deine nicht gespeicherten Änderungen an diesem Artikel gehen verloren.';
+
+  @override
+  String get foodDiscardAction => 'Verwerfen';
+
+  @override
+  String get foodKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get foodBarcodeNotFound =>
+      'Kein Produkt zu diesem Barcode gefunden. Gib die Details manuell ein.';
+
+  @override
+  String get foodBarcodeInvalidForLookup =>
+      'Für die Produktsuche wird ein EAN-Barcode mit 8–14 Ziffern benötigt.';
+
+  @override
+  String get foodDetailManageBatches => 'Chargen verwalten';
+
+  @override
+  String foodCategoryDeleteInUse(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Artikel nutzen diese Kategorie und sind danach keiner Kategorie mehr zugeordnet.',
+      one:
+          '1 Artikel nutzt diese Kategorie und ist danach keiner Kategorie mehr zugeordnet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodRemoveFilterTooltip => 'Filter entfernen';
+
+  @override
+  String get foodBarcodeLookupUnavailable =>
+      'Die Produktsuche ist gerade nicht verfügbar. Versuche es später erneut oder gib die Details manuell ein.';
+
+  @override
+  String get foodNameDuplicate =>
+      'Ein Lebensmittel mit diesem Namen gibt es bereits.';
+
+  @override
+  String get foodCategoryNameDuplicate =>
+      'Eine Kategorie mit diesem Namen gibt es bereits.';
+
+  @override
+  String get itemsListAddFirstItem => 'Ersten Gegenstand hinzufügen';
+
+  @override
+  String get itemsListSelectAll => 'Alle auswählen';
+
+  @override
+  String get itemsListSelectItem => 'Auswählen';
+
+  @override
+  String get itemsListBulkDelete => 'Löschen';
+
+  @override
+  String itemsListBulkDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände löschen?',
+      one: '1 Gegenstand löschen?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListBulkDeleteConfirmBody =>
+      'Gelöschte Gegenstände landen im Papierkorb und können dort wiederhergestellt werden.';
+
+  @override
+  String itemsListBulkDeleteSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände in den Papierkorb verschoben',
+      one: '1 Gegenstand in den Papierkorb verschoben',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemsListBulkDeletePartial(int deleted, int failed) {
+    return '$deleted gelöscht, $failed konnten nicht gelöscht werden';
+  }
+
+  @override
+  String itemsListBulkEditErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände konnten nicht aktualisiert werden',
+      one: '1 Gegenstand konnte nicht aktualisiert werden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListArchivedChip => 'Inkl. archivierte';
+
+  @override
+  String itemsListExcludedTagChip(String name) {
+    return 'Nicht: $name';
+  }
+
+  @override
+  String get itemsListAssetLookupError =>
+      'Die Inventarnummer konnte nicht gesucht werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String itemsListQuantitySemantics(int count) {
+    return 'Menge $count';
+  }
+
+  @override
+  String itemsListLocationSemantics(String name) {
+    return 'Ort $name';
+  }
+
+  @override
+  String get itemsListQuantityHelper =>
+      'Setzt bei allen ausgewählten Gegenständen dieselbe Menge.';
+
+  @override
+  String get itemsListQuantityInvalid => 'Gib eine ganze Zahl ab 0 ein.';
+
+  @override
+  String get itemsListFilterReset => 'Zurücksetzen';
+
+  @override
+  String get itemsListRemoveFieldFilter => 'Feldfilter entfernen';
+
+  @override
+  String itemsListTrashExpiresIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wird in $count Tagen endgültig gelöscht',
+      one: 'Wird in 1 Tag endgültig gelöscht',
+      zero: 'Wird heute endgültig gelöscht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListTrashEmptyAction => 'Papierkorb leeren';
+
+  @override
+  String get itemsListTrashEmptyConfirmTitle => 'Papierkorb leeren?';
+
+  @override
+  String itemsListTrashEmptyConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Gegenstände werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.',
+      one:
+          '1 Gegenstand wird endgültig gelöscht. Das kann nicht rückgängig gemacht werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemsListTrashEmptyPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände konnten nicht gelöscht werden',
+      one: '1 Gegenstand konnte nicht gelöscht werden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListConflictViewItem => 'Gegenstand ansehen';
+
+  @override
+  String get itemsListConflictMarkAll => 'Alle als geprüft markieren';
+
+  @override
+  String itemsListConflictResolvedAt(String date) {
+    return 'Gelöst am $date';
+  }
+
+  @override
+  String get itemsListConflictUnnamed => 'Unbenannter Gegenstand';
+
+  @override
+  String get itemFormPurchasePriceLabel => 'Kaufpreis';
+
+  @override
+  String get itemFormInvalidNumber => 'Gib eine gültige Zahl ab 0 ein.';
+
+  @override
+  String get itemFormInvalidAssetId => 'Nur Ziffern verwenden, z. B. 000-123.';
+
+  @override
+  String get itemFormAssetIdNumericHint => 'z. B. 000-123';
+
+  @override
+  String get itemFormDateBeforePurchase =>
+      'Darf nicht vor dem Kaufdatum liegen.';
+
+  @override
+  String get itemFormDateBeforeStart =>
+      'Darf nicht vor dem Versicherungsbeginn liegen.';
+
+  @override
+  String get itemFormDiscardTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get itemFormDiscardBody =>
+      'Deine nicht gespeicherten Änderungen an diesem Gegenstand gehen verloren.';
+
+  @override
+  String get itemFormDiscardAction => 'Verwerfen';
+
+  @override
+  String get itemFormKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get itemFormSectionBasics => 'Grunddaten';
+
+  @override
+  String get itemFormSectionPlacement => 'Ort & Tags';
+
+  @override
+  String get itemFormSectionIdentification => 'Identifikation';
+
+  @override
+  String get itemFormDuplicateTitle => 'Mögliches Duplikat';
+
+  @override
+  String get itemFormDuplicateBody => 'Ähnliche Gegenstände gibt es bereits:';
+
+  @override
+  String get itemFormDuplicateSaveAnyway => 'Trotzdem speichern';
+
+  @override
+  String get itemFormMediaFailed =>
+      'Gegenstand gespeichert, aber einige Anhänge wurden nicht hochgeladen.';
+
+  @override
+  String get itemFormSavedOfflinePartial =>
+      'Offline gespeichert. Fotos und weitere Details nach der Synchronisierung hinzufügen.';
+
+  @override
+  String get itemFormSaving => 'Wird gespeichert…';
+
+  @override
+  String get itemFormSaveErrorNetwork =>
+      'Du bist offline. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get itemFormSaveErrorInvalid =>
+      'Einige Angaben sind ungültig. Prüfe das Formular und versuche es erneut.';
+
+  @override
+  String get itemFormFixErrors => 'Prüfe die markierten Felder.';
+
+  @override
+  String get itemFormDeleteAttachmentTitle => 'Anhang löschen?';
+
+  @override
+  String itemFormDeleteAttachmentBody(String name) {
+    return '„$name“ wird endgültig gelöscht.';
+  }
+
+  @override
+  String itemFormRenameAttachmentLabel(String name) {
+    return '$name umbenennen';
+  }
+
+  @override
+  String itemFormReorderAttachmentLabel(String name) {
+    return '$name verschieben';
+  }
+
+  @override
+  String itemFormUploadingAttachmentLabel(String name) {
+    return '$name wird hochgeladen';
+  }
+
+  @override
+  String get itemFormCoverPhotoHint =>
+      'Das erste Foto ist das Titelbild. Zum Sortieren ziehen.';
+
+  @override
+  String get itemFormRemoveField => 'Feld entfernen';
+
+  @override
+  String get itemFormEditField => 'Feld bearbeiten';
+
+  @override
+  String get itemFormFieldNameRequired => 'Gib einen Feldnamen ein.';
+
+  @override
+  String get itemFormFieldTypeBoolean => 'Ja/Nein';
+
+  @override
+  String get itemFormAttachmentsNone => 'Noch keine Anhänge.';
+
+  @override
+  String get itemFormParentIsDescendant =>
+      'Dieser Gegenstand liegt in diesem hier und kann daher nicht sein übergeordneter Gegenstand sein.';
+
+  @override
+  String get itemFormParentLoadError =>
+      'Gegenstände konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get itemDetailOverdue => 'Überfällig';
+
+  @override
+  String itemDetailLendingLentOn(String date) {
+    return 'Verliehen am $date';
+  }
+
+  @override
+  String itemDetailLendingDueOn(String date) {
+    return 'Fällig am $date';
+  }
+
+  @override
+  String itemDetailLendingReturnedOn(String date) {
+    return 'Zurückgegeben am $date';
+  }
+
+  @override
+  String get itemDetailMoreActions => 'Weitere Aktionen';
+
+  @override
+  String itemDetailLendingReturnConfirmBody(String borrower) {
+    return 'Den an $borrower verliehenen Gegenstand als heute zurückgegeben markieren?';
+  }
+
+  @override
+  String get itemDetailLendingReturnBeforeLent =>
+      'Das Rückgabedatum darf nicht vor dem Verleihdatum liegen.';
+
+  @override
+  String itemDetailLendingCreated(String borrower) {
+    return 'An $borrower verliehen.';
+  }
+
+  @override
+  String itemDetailMaintenanceEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $count Tage',
+      one: 'Täglich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemDetailMaintenanceCompletedOn => 'Erledigt am';
+
+  @override
+  String get itemDetailMaintenanceCostInvalid =>
+      'Gib einen gültigen Betrag ein, z. B. 12,50.';
+
+  @override
+  String get itemDetailMaintenanceDateRequired =>
+      'Wähle ein geplantes Datum oder markiere den Eintrag als erledigt.';
+
+  @override
+  String get itemDetailActivityUnknownField => 'Ein Feld';
+
+  @override
+  String get itemDetailActivityEmptyValue => '(leer)';
+
+  @override
+  String get itemDetailActivityCreated => 'Erstellt';
+
+  @override
+  String get itemDetailActivityDeleted => 'Gelöscht';
+
+  @override
+  String get itemDetailActivityEdited => 'Bearbeitet';
+
+  @override
+  String get itemDetailActivityMoved => 'Verschoben';
+
+  @override
+  String get itemDetailActivityCondition => 'Zustand';
+
+  @override
+  String get itemDetailActivityLent => 'Verliehen';
+
+  @override
+  String get itemDetailActivityCreatedBody => 'Gegenstand erstellt';
+
+  @override
+  String get itemDetailActivityDeletedBody =>
+      'Gegenstand in den Papierkorb verschoben';
+
+  @override
+  String itemDetailActivityFieldChangedBody(
+    String field,
+    String oldValue,
+    String newValue,
+  ) {
+    return '$field: $oldValue → $newValue';
+  }
+
+  @override
+  String itemDetailActivityMovedBody(String from, String to) {
+    return 'Von $from nach $to verschoben';
+  }
+
+  @override
+  String itemDetailActivityConditionBody(String from, String to) {
+    return 'Zustand von $from zu $to geändert';
+  }
+
+  @override
+  String get itemDetailActivityLentBody => 'Gegenstand verliehen';
+
+  @override
+  String get itemDetailActivityReturnedBody => 'Gegenstand zurückgegeben';
+
+  @override
+  String get itemDetailActivityFilterEmptyTitle =>
+      'Nichts passt zu diesem Filter';
+
+  @override
+  String get itemDetailActivityFilterEmptyBody =>
+      'Wähle „Alle“, um alle Ereignisse dieses Gegenstands zu sehen.';
+
+  @override
+  String get itemDetailDeleteBody =>
+      'Er wird in den Papierkorb verschoben und kann dort wiederhergestellt werden.';
+
+  @override
+  String get itemDetailDeleteConfirm => 'In den Papierkorb';
+
+  @override
+  String get itemDetailDeleteKeep => 'Behalten';
+
+  @override
+  String get itemDetailMovedToTrash =>
+      'Gegenstand in den Papierkorb verschoben.';
+
+  @override
+  String get itemDetailUndo => 'Rückgängig';
+
+  @override
+  String itemDetailDuplicateSuccess(String name) {
+    return '$name erstellt.';
+  }
+
+  @override
+  String get itemDetailDuplicateError =>
+      'Der Gegenstand konnte nicht dupliziert werden. Versuch es erneut.';
+
+  @override
+  String itemDetailPhotoCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get itemDetailSubItemsError =>
+      'Untergeordnete Gegenstände konnten nicht geladen werden.';
+
+  @override
+  String get itemDetailFieldYes => 'Ja';
+
+  @override
+  String get itemDetailFieldNo => 'Nein';
+
+  @override
+  String get itemDetailDuplicateCopyPrefix => 'Kopie von ';
+
+  @override
+  String get itemsListImportDone =>
+      'Import abgeschlossen. Deine Artikelliste ist aktuell.';
+
+  @override
+  String get locationBulkDuplicatePrefixLabel => 'Namenspräfix (optional)';
+
+  @override
+  String get locationBulkDuplicateDefaultPrefix => 'Kopie von ';
+
+  @override
+  String get taxonomyPickerSelect => 'Auswählen';
+
+  @override
+  String get taxonomyPickerNone => 'Keine Auswahl';
+
+  @override
+  String get locationsUiExpand => 'Aufklappen';
+
+  @override
+  String get locationsUiCollapse => 'Zuklappen';
+
+  @override
+  String locationsUiRowActions(String name) {
+    return 'Aktionen für $name';
+  }
+
+  @override
+  String get locationsUiEdit => 'Ort bearbeiten';
+
+  @override
+  String get locationsUiDelete => 'Ort löschen';
+
+  @override
+  String get locationsUiAddChild => 'Unterort hinzufügen';
+
+  @override
+  String get locationsUiOpenItem => 'Artikel öffnen';
+
+  @override
+  String get locationsUiEmptyTitle => 'Noch keine Orte';
+
+  @override
+  String get locationsUiEmptyBody =>
+      'Beginne mit einem Raum und lege darin Regale, Schubladen oder Kisten an, damit du immer weißt, wo etwas liegt.';
+
+  @override
+  String get locationsUiEmptyAction => 'Ersten Ort anlegen';
+
+  @override
+  String get locationsUiFilterEmptyTitle => 'Keine Orte passen zum Filter';
+
+  @override
+  String get locationsUiFilterEmptyBody =>
+      'Passe den Filter an oder setze ihn zurück, um mehr Orte zu sehen.';
+
+  @override
+  String get locationsUiSearchHint => 'Orte durchsuchen';
+
+  @override
+  String locationsUiSearchEmpty(String query) {
+    return 'Keine Orte passen zu „$query“';
+  }
+
+  @override
+  String get locationsUiClearSearch => 'Suche löschen';
+
+  @override
+  String get locationsUiRefreshPartial =>
+      'Gespeichert, aber die Liste konnte nicht aktualisiert werden.';
+
+  @override
+  String get locationsUiFormCreateTitle => 'Neuer Ort';
+
+  @override
+  String get locationsUiFormName => 'Name';
+
+  @override
+  String get locationsUiFormNameHint => 'z. B. Garage, Küchenschublade';
+
+  @override
+  String get locationsUiFormDescription => 'Beschreibung';
+
+  @override
+  String get locationsUiFormNameRequired =>
+      'Gib einen Namen für diesen Ort ein.';
+
+  @override
+  String get locationsUiFormNameDuplicate =>
+      'Hier gibt es bereits einen Ort mit diesem Namen.';
+
+  @override
+  String get locationsUiFormCreateError =>
+      'Hoomi konnte diesen Ort nicht anlegen. Prüfe die Verbindung und versuche es erneut.';
+
+  @override
+  String get locationsUiFormUpdateError =>
+      'Hoomi konnte diesen Ort nicht speichern. Prüfe die Verbindung und versuche es erneut.';
+
+  @override
+  String get locationsUiFormDetailsLoadError =>
+      'Die aktuelle Beschreibung konnte nicht geladen werden. Beim Speichern wird sie durch den angezeigten Text ersetzt.';
+
+  @override
+  String get locationsUiFormCreateAction => 'Ort anlegen';
+
+  @override
+  String get locationsUiFormSaveAction => 'Änderungen speichern';
+
+  @override
+  String get locationsUiCreated => 'Ort angelegt';
+
+  @override
+  String get locationsUiUpdated => 'Ort aktualisiert';
+
+  @override
+  String get locationsUiDeleted => 'Ort gelöscht';
+
+  @override
+  String get locationsUiDeleteError =>
+      'Hoomi konnte diesen Ort nicht löschen. Versuche es erneut.';
+
+  @override
+  String get locationsUiParentLabel => 'Übergeordneter Ort';
+
+  @override
+  String get locationsUiNoParent => 'Keiner (oberste Ebene)';
+
+  @override
+  String get locationsUiParentPickerTitle => 'Übergeordneten Ort wählen';
+
+  @override
+  String get locationsUiParentBlocked =>
+      'Ein Ort kann nicht in sich selbst verschoben werden';
+
+  @override
+  String get locationsUiParentNoMatches => 'Keine passenden Orte';
+
+  @override
+  String locationsUiDeleteTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String locationsUiDeleteItemsWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die $count Artikel, die direkt an diesem Ort liegen, werden endgültig gelöscht.',
+      one:
+          'Der 1 Artikel, der direkt an diesem Ort liegt, wird endgültig gelöscht.',
+      zero:
+          'Alle Artikel, die direkt an diesem Ort liegen, werden endgültig gelöscht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationsUiDeleteChildrenNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die $count Unterorte werden auf die oberste Ebene verschoben und behalten ihre Artikel.',
+      one:
+          'Der Unterort wird auf die oberste Ebene verschoben und behält seine Artikel.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationsUiDeleteKeep => 'Ort behalten';
+
+  @override
+  String get locationsUiBackToLocations => 'Zurück zu den Orten';
+
+  @override
+  String get locationsUiAddItemHere => 'Artikel hier hinzufügen';
+
+  @override
+  String get locationsUiSubLocations => 'Unterorte';
+
+  @override
+  String locationsUiInParent(String parent) {
+    return 'In $parent';
+  }
+
+  @override
+  String get locationsUiBulkMove => 'An Ort verschieben';
+
+  @override
+  String get locationsUiBulkSetQuantity => 'Menge festlegen';
+
+  @override
+  String get locationsUiBulkMaintenance => 'Wartungseintrag hinzufügen';
+
+  @override
+  String get locationsUiBulkDuplicate => 'Duplizieren';
+
+  @override
+  String get locationsUiBulkQuantityInvalid => 'Gib eine ganze Zahl ab 0 ein.';
+
+  @override
+  String get locationsUiBulkContinue => 'Weiter';
+
+  @override
+  String get locationsUiCostInvalid => 'Gib einen gültigen Betrag ein.';
+
+  @override
+  String get floorPlanReplace => 'Bild ersetzen';
+
+  @override
+  String get floorPlanReplaceTitle => 'Grundriss ersetzen?';
+
+  @override
+  String floorPlanReplaceBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Das aktuelle Bild wird ersetzt. Die $count Markierungen bleiben an ihrer Stelle – verschiebe sie, falls das neue Bild anders aufgebaut ist.',
+      one:
+          'Das aktuelle Bild wird ersetzt. Die Markierung bleibt an ihrer Stelle – verschiebe sie, falls das neue Bild anders aufgebaut ist.',
+      zero: 'Das aktuelle Bild wird ersetzt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get floorPlanReplaceConfirm => 'Ersetzen';
+
+  @override
+  String locationsDeleteItemsQuestion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel liegen direkt an diesem Ort. Wohin sollen sie?',
+      one: '1 Artikel liegt direkt an diesem Ort. Wohin soll er?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationsDeleteEmptyNote =>
+      'Direkt an diesem Ort liegen keine Artikel.';
+
+  @override
+  String locationsDeleteMoveToParent(String name) {
+    return 'Nach „$name“ verschieben';
+  }
+
+  @override
+  String get locationsDeleteMoveToTrash =>
+      'In den Papierkorb verschieben (später wiederherstellbar)';
+
+  @override
+  String get locationsDeleteHasItemsError =>
+      'An diesem Ort liegen noch Artikel. Lade neu und versuche es erneut.';
+
+  @override
+  String get locationsInvalidParentError =>
+      'Dieser übergeordnete Ort ist nicht möglich. Wähle einen anderen Ort.';
+
+  @override
+  String get locationsFormDescriptionKeepHint =>
+      'Leer lassen, um die aktuelle Beschreibung zu behalten.';
+
+  @override
+  String get floorPlanSourceGallery => 'Aus Galerie wählen';
+
+  @override
+  String get floorPlanSourceCamera => 'Foto aufnehmen';
+
+  @override
+  String get floorPlanUploadUnsupported =>
+      'Verwende ein JPG-, PNG-, GIF-, WebP- oder HEIC-Bild.';
+
+  @override
+  String get floorPlanUploadTooLarge =>
+      'Dieses Bild ist größer als 10 MB. Wähle ein kleineres.';
+
+  @override
+  String get floorPlanUploaded => 'Grundriss gespeichert';
+
+  @override
+  String get floorPlanDeleted => 'Grundriss gelöscht';
+
+  @override
+  String get floorPlanDeleteError =>
+      'Hoomi konnte den Grundriss nicht löschen. Versuche es erneut.';
+
+  @override
+  String get floorPlanImageError =>
+      'Hoomi konnte das Grundrissbild nicht laden.';
+
+  @override
+  String floorPlanMarkerSemantics(String itemName) {
+    return 'Markierung: $itemName';
+  }
+
+  @override
+  String get floorPlanMarkerOpenItem => 'Gegenstand öffnen';
+
+  @override
+  String get floorPlanMarkerRemove => 'Markierung entfernen';
+
+  @override
+  String get floorPlanMoveHint =>
+      'Tippe auf eine Markierung für Optionen. Lange drücken und ziehen, um sie zu verschieben.';
+
+  @override
+  String get floorPlanCancelPlacement => 'Platzieren abbrechen';
+
+  @override
+  String get floorPlanSaving => 'Änderungen werden gespeichert…';
+
+  @override
+  String get floorPlanUnnamedItem => 'Unbenannter Gegenstand';
+
+  @override
+  String get floorPlanNoPermissionBody =>
+      'Bitte eine Person mit Adminrechten der Sammlung, einen Grundriss hinzuzufügen.';
+
+  @override
+  String get catalogTypeFilament => 'Filament';
+
+  @override
+  String get catalogTypeResin => 'Harz';
+
+  @override
+  String get catalogTypeSpool => 'Spule';
+
+  @override
+  String get catalogTypeSpare => 'Ersatzteile';
+
+  @override
+  String get catalogTypeReceipt => 'Beleg';
+
+  @override
+  String get catalogTypeIngredient => 'Zutat';
+
+  @override
+  String get catalogTypeCleaning => 'Reinigung';
+
+  @override
+  String get catalogTypeHardware => 'Werkzeug & Material';
+
+  @override
+  String get catalogTypeOffice => 'Büro';
+
+  @override
+  String get catalogTypeClothing => 'Kleidung';
+
+  @override
+  String get catalogTypeShoes => 'Schuhe';
+
+  @override
+  String get catalogTypeAccessory => 'Accessoire';
+
+  @override
+  String get catalogTypeWatch => 'Uhr';
+
+  @override
+  String get catalogTypeBag => 'Tasche';
+
+  @override
+  String get catalogTypeJewelry => 'Schmuck';
+
+  @override
+  String get catalogTypePerfume => 'Parfüm';
+
+  @override
+  String get catalogTypeMeter => 'Zähler';
+
+  @override
+  String get taxonomyPickerSelectLocations => 'Orte auswählen';
+
+  @override
+  String get taxonomyPickerSelectLocation => 'Ort auswählen';
+
+  @override
+  String get taxonomyPickerSelectTags => 'Tags auswählen';
+
+  @override
+  String get taxonomyPickerApply => 'Übernehmen';
+
+  @override
+  String get taxonomyPickerSearchLabel => 'Suchen';
+
+  @override
+  String get taxonomyPickerRefresh => 'Aktualisieren';
+
+  @override
+  String get taxonomyPickerClear => 'Auswahl aufheben';
+
+  @override
+  String taxonomyPickerSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ausgewählt',
+      one: '1 ausgewählt',
+      zero: 'Nichts ausgewählt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxonomyPickerLoadError =>
+      'Die Optionen konnten nicht geladen werden. Prüfe die Verbindung und versuche es erneut.';
+
+  @override
+  String get taxonomyPickerNoLocations => 'Noch keine Orte';
+
+  @override
+  String get taxonomyPickerNoTags => 'Noch keine Tags';
+
+  @override
+  String get taxonomyPickerNoMatches => 'Keine Treffer';
+
+  @override
+  String get taxonomyPickerNoMatchesBody =>
+      'Versuche einen anderen Suchbegriff.';
+
+  @override
+  String taxonomyPickerItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände',
+      one: '1 Gegenstand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taxonomyPickerRemove(String label) {
+    return '$label entfernen';
+  }
+
+  @override
+  String get itemSearchSheetError =>
+      'Gegenstände konnten nicht geladen werden. Prüfe die Verbindung und versuche es erneut.';
+
+  @override
+  String get itemSearchSheetNoItems =>
+      'An diesem Ort gibt es noch keine Gegenstände.';
+
+  @override
+  String get profilePageDescription =>
+      'Deine Kontodaten und Anmeldesicherheit.';
+
+  @override
+  String get profileChangePasswordDescription =>
+      'Wähle ein neues Passwort für die Anmeldung.';
+
+  @override
+  String get editProfileDiscardTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get editProfileDiscardBody =>
+      'Deine Profiländerungen sind noch nicht gespeichert. Wenn du jetzt gehst, gehen sie verloren.';
+
+  @override
+  String get editProfileKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get editProfileDiscard => 'Verwerfen';
+
+  @override
+  String get securityEventPasswordChanged => 'Passwort geändert';
+
+  @override
+  String get securityEventTwoFactorEnabled =>
+      'Zwei-Faktor-Authentifizierung aktiviert';
+
+  @override
+  String get securityEventTwoFactorDisabled =>
+      'Zwei-Faktor-Authentifizierung deaktiviert';
+
+  @override
+  String get securityEventRecoveryCodesRegenerated =>
+      'Neue Wiederherstellungscodes erstellt';
+
+  @override
+  String get securityEventLinkedAccountAdded => 'Verknüpftes Konto hinzugefügt';
+
+  @override
+  String get securityEventLinkedAccountRemoved => 'Verknüpftes Konto entfernt';
+
+  @override
+  String get securityTotpCodeInvalid =>
+      'Dieser Code hat nicht funktioniert. Prüfe deine Authenticator-App und versuche es erneut.';
+
+  @override
+  String get securityTotpSecretLabel => 'Geheimer Schlüssel';
+
+  @override
+  String get securityTotpCopySecret => 'Geheimen Schlüssel kopieren';
+
+  @override
+  String get securityTotpRecoveryCodesBody =>
+      'Bewahre diese Codes sicher auf. Jeder Code funktioniert einmal, falls du keinen Zugriff mehr auf deine Authenticator-App hast. Sie werden nicht erneut angezeigt.';
+
+  @override
+  String get securityTotpRecoveryCodesDone => 'Ich habe sie gespeichert';
+
+  @override
+  String get securityRegenerateCodesTitle =>
+      'Neue Wiederherstellungscodes erstellen?';
+
+  @override
+  String get securityRegenerateCodesBody =>
+      'Deine aktuellen Wiederherstellungscodes funktionieren dann sofort nicht mehr.';
+
+  @override
+  String get securityRegenerateCodesConfirm => 'Neue Codes erstellen';
+
+  @override
+  String get securityLinkedAccountUnlinked => 'Konto getrennt.';
+
+  @override
+  String get securityTotpTurnedOn =>
+      'Zwei-Faktor-Authentifizierung ist aktiviert.';
+
+  @override
+  String get securityTotpTurnedOff => 'Authenticator-App entfernt.';
+
+  @override
+  String get securityTotpOpenApp => 'In Authenticator-App öffnen';
+
+  @override
+  String get securityTotpOpenAppFailed =>
+      'Keine Authenticator-App gefunden. Kopiere den geheimen Schlüssel und füge ihn manuell hinzu.';
+
+  @override
+  String get stFormEssentials => 'Das Wichtigste';
+
+  @override
+  String get stFormEssentialsDescription =>
+      'Was es ist, was es kostet und wann es sich verlängert.';
+
+  @override
+  String get stFormMoreDetails => 'Weitere Angaben';
+
+  @override
+  String get stFormMoreDetailsDescription =>
+      'Optional: Anbieter, Website, Startdatum, Zahlung, Vertrag und Notizen.';
+
+  @override
+  String get stFormCustomDays => 'Wiederholt sich alle (Tage)';
+
+  @override
+  String get stFormCustomDaysInvalid =>
+      'Gib eine ganze Zahl von 1 bis 3650 Tagen ein';
+
+  @override
+  String get stFormAmountInvalid =>
+      'Gib einen Betrag größer als 0 ein, z. B. 9,99';
+
+  @override
+  String get stFormNameTooLong => 'Verwende höchstens 255 Zeichen';
+
+  @override
+  String get stFormStartDate => 'Startdatum';
+
+  @override
+  String get stFormNextBeforeStart =>
+      'Die nächste Abrechnung kann nicht vor dem Startdatum liegen';
+
+  @override
+  String get stFormNotSet => 'Nicht festgelegt';
+
+  @override
+  String get stFormClearDate => 'Datum entfernen';
+
+  @override
+  String stFormSelectDate(String label) {
+    return '$label auswählen';
+  }
+
+  @override
+  String get stFormPaymentMethodHint => 'z. B. Visa mit Endung 4242, PayPal';
+
+  @override
+  String get stFormUrlHint => 'z. B. netflix.com';
+
+  @override
+  String get stFormAutoRenewSubtitle =>
+      'Verlängert sich am Ende jedes Zeitraums automatisch';
+
+  @override
+  String get stFormContractNone => 'Kein fester Vertrag';
+
+  @override
+  String get stFormDiscardTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get stFormDiscardBody =>
+      'Du hast ungespeicherte Änderungen. Wenn du jetzt gehst, gehen sie verloren.';
+
+  @override
+  String get stFormKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get stFormDiscard => 'Verwerfen';
+
+  @override
+  String get stFormNoPermission =>
+      'Nur der Haushaltsbesitzer kann Abos ändern.';
+
+  @override
+  String get stFormOpenWebsite => 'Website öffnen';
+
+  @override
+  String get stFormOpenLinkError => 'Der Link konnte nicht geöffnet werden.';
+
+  @override
+  String get stFormMoreActions => 'Weitere Aktionen';
+
+  @override
+  String stFormPausedUntil(String date) {
+    return 'Pausiert bis $date';
+  }
+
+  @override
+  String stFormEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $count Tage',
+      one: 'Jeden Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stFormNotFoundTitle => 'Abo nicht gefunden';
+
+  @override
+  String get stFormNotFoundBody =>
+      'Es wurde möglicherweise auf einem anderen Gerät gelöscht.';
+
+  @override
+  String get stFormBackToList => 'Zurück zu den Abos';
+
+  @override
+  String get stFormDocumentOpen => 'Dokument öffnen';
+
+  @override
+  String stFormDocumentDeleteTitle(String title) {
+    return '„$title“ löschen?';
+  }
+
+  @override
+  String get stFormDocumentDeleteBody =>
+      'Das Dokument wird von diesem Abo entfernt.';
+
+  @override
+  String get stFormDocumentDelete => 'Dokument löschen';
+
+  @override
+  String get stFormDocumentDeleted => 'Dokument gelöscht';
+
+  @override
+  String get stFormDocumentAdded => 'Dokument hinzugefügt';
+
+  @override
+  String get stFormDocumentType => 'Art';
+
+  @override
+  String get stFormDocTypeDocument => 'Dokument';
+
+  @override
+  String get stFormDocTypeInvoice => 'Rechnung';
+
+  @override
+  String get stFormDocTypeContract => 'Vertrag';
+
+  @override
+  String get stFormDocTypeReceipt => 'Beleg';
+
+  @override
+  String get stFormDocumentUrlHint =>
+      'Link zur Datei, z. B. in deinem Cloud-Speicher';
+
+  @override
+  String get stFormBudgetDelete => 'Budget entfernen';
+
+  @override
+  String get stFormBudgetClearAll => 'Alle Budgets löschen';
+
+  @override
+  String get stFormBudgetClearBody =>
+      'Alle monatlichen Limits werden entfernt. Abos bleiben unverändert.';
+
+  @override
+  String stFormBudgetRemoveTitle(String currency) {
+    return 'Budget für $currency entfernen?';
+  }
+
+  @override
+  String get stFormBudgetSaved => 'Budget gespeichert';
+
+  @override
+  String get stFormBudgetRemoved => 'Budget entfernt';
+
+  @override
+  String stFormBudgetPercentUsed(String percent) {
+    return '$percent genutzt';
+  }
+
+  @override
+  String stFormBudgetExcluded(String currencies) {
+    return 'Nicht berücksichtigt (kein Budget): $currencies';
+  }
+
+  @override
+  String stFormBudgetEdit(String currency) {
+    return 'Budget für $currency bearbeiten';
+  }
+
+  @override
+  String get stFormExportError =>
+      'Der Export konnte nicht erstellt werden. Versuche es erneut.';
+
+  @override
+  String get stFormMixedCurrencies => 'Summen je Währung';
+
+  @override
+  String get stFormImportMapsTo => 'Zuordnen zu';
+
+  @override
+  String stFormImportReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen bereit zum Import',
+      one: '1 Zeile bereit zum Import',
+      zero: 'Keine Zeilen bereit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stFormImportSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen werden übersprungen',
+      one: '1 Zeile wird übersprungen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stFormImportMissingColumns(String fields) {
+    return 'Wähle eine Spalte für: $fields';
+  }
+
+  @override
+  String get stFormImportErrName => 'Name fehlt';
+
+  @override
+  String get stFormImportErrAmount => 'Betrag ist keine positive Zahl';
+
+  @override
+  String get stFormImportErrCurrency =>
+      'Währung muss ein dreistelliger Code wie EUR sein';
+
+  @override
+  String get stFormImportErrCycle =>
+      'Abrechnungszeitraum ist nicht wöchentlich, monatlich, vierteljährlich oder jährlich';
+
+  @override
+  String get stFormImportErrDate => 'Datum ist ungültig (JJJJ-MM-TT verwenden)';
+
+  @override
+  String stFormImportCommitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Abos importieren',
+      one: '1 Abo importieren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stFormImportTruncated(int shown, int total) {
+    return 'Nur die ersten $shown von $total Zeilen können auf einmal importiert werden.';
+  }
+
+  @override
+  String get stFormImportFailedRows => 'Fehlgeschlagene Zeilen';
+
+  @override
+  String get stFormImportViewList => 'Abos anzeigen';
+
+  @override
+  String get stFormImportChooseAnother => 'Andere Datei wählen';
+
+  @override
+  String get stFormImportDefaultsNote =>
+      'Fehlende Kategorie wird zu Sonstiges. Fehlendes Startdatum wird heute; ein fehlendes nächstes Abrechnungsdatum wird aus Startdatum und Zeitraum berechnet.';
+
+  @override
+  String stFormRequiredMark(String label) {
+    return '$label *';
+  }
+
+  @override
+  String stListMoreCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count weitere Währungen',
+      one: '+1 weitere Währung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stListRenewingSoon => 'Bald fällig';
+
+  @override
+  String stListResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Abonnements',
+      one: '1 Abonnement',
+      zero: 'Keine Abonnements',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stListDashboardEmptyBody =>
+      'Füge Dienste hinzu, für die du regelmäßig zahlst, etwa Streaming, Software oder Versicherungen, um deine monatlichen Ausgaben und anstehenden Verlängerungen an einem Ort zu sehen. Du hast schon eine Liste? Importiere sie aus einer CSV-Datei.';
+
+  @override
+  String stListRenewalInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Verlängert sich in $count Tagen',
+      one: 'Verlängert sich morgen',
+      zero: 'Verlängert sich heute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stListHealthOk => 'In Ordnung';
+
+  @override
+  String get stListHealthMissingPayment => 'Keine Zahlungsmethode';
+
+  @override
+  String get stListActivityCreated => 'Hinzugefügt';
+
+  @override
+  String get stListActivityUpdated => 'Aktualisiert';
+
+  @override
+  String get stListActivityPaused => 'Pausiert';
+
+  @override
+  String get stListActivityResumed => 'Fortgesetzt';
+
+  @override
+  String get stListActivityCancelled => 'Gekündigt';
+
+  @override
+  String get stListActivityReactivated => 'Reaktiviert';
+
+  @override
+  String get stListActivityReminded => 'Erinnerung gesendet';
+
+  @override
+  String get maintenanceStatusOverdue => 'Überfällig';
+
+  @override
+  String get maintenanceFilterAll => 'Alle';
+
+  @override
+  String get maintenanceFilterOverdue => 'Überfällig';
+
+  @override
+  String get maintenanceFilterThisWeek => 'Diese Woche';
+
+  @override
+  String get maintenanceFilterThisMonth => 'Diesen Monat';
+
+  @override
+  String get maintenanceFilterEmptyTitle => 'Keine Einträge für diesen Filter';
+
+  @override
+  String get maintenanceFilterEmptyBody =>
+      'Wähle einen anderen Filter, um weitere Einträge zu sehen.';
+
+  @override
+  String get maintenanceShowAll => 'Alle anzeigen';
+
+  @override
+  String get maintenanceSearchHint => 'Wartung durchsuchen';
+
+  @override
+  String get maintenanceEntryGoneSnackbar =>
+      'Dieser Eintrag existiert nicht mehr.';
+
+  @override
+  String get subTrackerConflictAlreadyCancelled =>
+      'Dieses Abonnement ist bereits gekündigt.';
+
+  @override
+  String get subTrackerConflictNotCancelled =>
+      'Dieses Abonnement ist nicht gekündigt.';
+
+  @override
+  String get subTrackerConflictPauseCancelled =>
+      'Ein gekündigtes Abonnement kann nicht pausiert werden.';
+
+  @override
+  String get subTrackerConflictAlreadyPaused =>
+      'Dieses Abonnement ist bereits pausiert.';
+
+  @override
+  String get subTrackerConflictNotPaused =>
+      'Dieses Abonnement ist nicht pausiert.';
+
+  @override
+  String get subTrackerConflictChanged =>
+      'Dieses Abonnement wurde auf einem anderen Gerät geändert. Prüfe es und versuche es erneut.';
+
+  @override
+  String subTrackerHistoryCurrencyNote(String currency) {
+    return 'Beträge in $currency. Andere Währungen sind nicht enthalten.';
+  }
+
+  @override
+  String get maintenanceSnoozeAction => 'Verschieben';
+
+  @override
+  String get maintenanceSnoozeTitle => 'Verschieben bis';
+
+  @override
+  String get maintenanceSnoozeOneWeek => '1 Woche';
+
+  @override
+  String get maintenanceSnoozeTwoWeeks => '2 Wochen';
+
+  @override
+  String get maintenanceSnoozeOneMonth => '1 Monat';
+
+  @override
+  String get maintenanceSnoozePickDate => 'Datum wählen';
+
+  @override
+  String maintenanceSnoozedSnackbar(String date) {
+    return 'Verschoben auf $date';
+  }
+
+  @override
+  String get maintenanceSnoozeErrorSnackbar =>
+      'Verschieben fehlgeschlagen. Bitte erneut versuchen.';
+
+  @override
+  String get maintenanceLoadMoreAction => 'Mehr laden';
+
+  @override
+  String get maintenanceLoadMoreError =>
+      'Weitere Einträge konnten nicht geladen werden.';
+
+  @override
+  String get maintenanceSelectItemTitle => 'Gegenstand wählen';
+
+  @override
+  String get maintenanceSelectItemHint => 'Gegenstände suchen';
+
+  @override
+  String get maintenanceItemsLoadError =>
+      'Deine Gegenstände konnten nicht geladen werden.';
+
+  @override
+  String maintenanceDueOn(String date) {
+    return 'Fällig am $date';
+  }
+
+  @override
+  String maintenanceCompletedOnDate(String date) {
+    return 'Erledigt am $date';
+  }
+
+  @override
+  String get maintenanceNoDate => 'Kein Datum';
+
+  @override
+  String maintenanceOpenItem(String name) {
+    return 'Gegenstand $name öffnen';
+  }
+
+  @override
+  String payWizardStepOf(int current, int total) {
+    return 'Schritt $current von $total';
+  }
+
+  @override
+  String get payWizardStep1Body =>
+      'Mit einer einmaligen Lizenz betreibst du Hoomi auf deinem eigenen Server. Nach dem Kauf verbindest du die App damit.';
+
+  @override
+  String get payGuardUpgradeBody =>
+      'Wechsle in einen höheren Tarif, um diese Funktion freizuschalten.';
+
+  @override
+  String payGuardVerifyError(String featureName) {
+    return 'Dein Zugriff auf $featureName konnte nicht geprüft werden.';
+  }
+
+  @override
+  String get payGuardVerifyErrorGeneric =>
+      'Dein Zugriff auf diese Funktion konnte nicht geprüft werden.';
+
+  @override
+  String get payCheckoutOpened =>
+      'Die Kasse wurde im Browser geöffnet. Dein Tarif wird aktualisiert, sobald du zu Hoomi zurückkehrst.';
+
+  @override
+  String get printingExtraFieldCreateTitle => 'Zusatzfeld erstellen';
+
+  @override
+  String get printingExtraFieldEditTitle => 'Zusatzfeld bearbeiten';
+
+  @override
+  String get printingExtraFieldCreateAction => 'Erstellen';
+
+  @override
+  String get printingExtraFieldNameLabel => 'Name';
+
+  @override
+  String get printingExtraFieldNameRequired => 'Name ist erforderlich';
+
+  @override
+  String get printingExtraFieldTypeLabel => 'Feldtyp';
+
+  @override
+  String get printingExtraFieldTypeText => 'Text';
+
+  @override
+  String get printingExtraFieldTypeNumber => 'Zahl';
+
+  @override
+  String get printingExtraFieldTypeSelect => 'Einfachauswahl';
+
+  @override
+  String get printingExtraFieldTypeMultiselect => 'Mehrfachauswahl';
+
+  @override
+  String get printingExtraFieldTypeDate => 'Datum';
+
+  @override
+  String get printingExtraFieldTypeBoolean => 'Ja / Nein';
+
+  @override
+  String get printingExtraFieldUnitLabel => 'Einheit (optional)';
+
+  @override
+  String get printingExtraFieldUnitHint => 'mm, g, °C, …';
+
+  @override
+  String get printingExtraFieldDefaultLabel => 'Standardwert (optional)';
+
+  @override
+  String get printingExtraFieldDefaultHintNumber => 'z. B. 1,75';
+
+  @override
+  String get printingExtraFieldDefaultHintDate => 'JJJJ-MM-TT';
+
+  @override
+  String get printingExtraFieldDefaultHintBoolean => 'true oder false';
+
+  @override
+  String get printingExtraFieldDefaultInvalid =>
+      'Dieser Wert passt nicht zum Feldtyp';
+
+  @override
+  String get printingExtraFieldChoiceLabel => 'Option';
+
+  @override
+  String get printingExtraFieldAddChoice => 'Option hinzufügen';
+
+  @override
+  String get printingExtraFieldChoicesRequired =>
+      'Mindestens eine Option hinzufügen';
+
+  @override
+  String get printingExtraFieldSortOrderLabel => 'Sortierreihenfolge';
+
+  @override
+  String get printingExtraFieldWholeNumber => 'Bitte eine ganze Zahl eingeben';
+
+  @override
+  String printingExtraFieldAppliesTo(String entity) {
+    return 'Gilt für: $entity';
+  }
+
+  @override
+  String printingExtraFieldSaved(String name) {
+    return 'Zusatzfeld „$name“ gespeichert';
+  }
+
+  @override
+  String get printingExtraFieldSaveFailed =>
+      'Das Zusatzfeld konnte nicht gespeichert werden. Bitte erneut versuchen.';
+
+  @override
+  String get printingWidgetStatCardsSubtitle =>
+      'Übersichtskarten zu Bestand, Kosten und Aufträgen';
+
+  @override
+  String get printingWidgetConsumptionSubtitle =>
+      'Filamentverbrauch im Zeitverlauf';
+
+  @override
+  String get printingWidgetSpendSubtitle => 'Entwicklung der Ausgaben';
+
+  @override
+  String get printingWidgetUsageByTypeSubtitle =>
+      'Aufschlüsselung nach Filamenttyp';
+
+  @override
+  String get printingWidgetCostByMaterialSubtitle =>
+      'Kosten nach Material gruppiert';
+
+  @override
+  String get printingWidgetTimeByMaterialSubtitle =>
+      'Druckstunden nach Material';
+
+  @override
+  String get printingWidgetTimeByPrinterSubtitle => 'Druckstunden pro Drucker';
+
+  @override
+  String get printingSettingsMonthsSuffix => 'Mon.';
+
+  @override
+  String get printingSettingsDiscardTitle =>
+      'Nicht gespeicherte Änderungen verwerfen?';
+
+  @override
+  String get printingSettingsKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get printingBackupInvalidFile =>
+      'Diese Datei ist keine gültige 3D-Druck-Sicherung.';
+
+  @override
+  String get printingPrinterAutoJobsTitle => 'Automatisch erfasste Aufträge';
+
+  @override
+  String get printingPrinterAutoJobsEmpty =>
+      'Für diesen Drucker wurden noch keine Aufträge automatisch erfasst.';
+
+  @override
+  String get printingPrinterAutoJobsError =>
+      'Aufträge konnten nicht geladen werden.';
+
+  @override
+  String get printingJobUntitled => 'Unbenannter Auftrag';
+
+  @override
+  String get printingPrinterTestLoopbackRejected =>
+      'Ein Drucker unter einer Loopback- oder Link-Local-Adresse kann nicht getestet werden';
+
+  @override
+  String get printingPrinterUrlInvalid =>
+      'Gültige URL eingeben, die mit http://, https://, ws:// oder wss:// beginnt';
+
+  @override
+  String get printingLabelPresetWholeNumberMin1 =>
+      'Bitte eine ganze Zahl ab 1 eingeben.';
+
+  @override
+  String get printingFilamentFormResinTypeLabel => 'Harztyp (optional)';
+
+  @override
+  String get printingFilamentFormMaterialHint => 'z. B. PLA, PETG';
+
+  @override
+  String get printingFilamentFormResinTypeHint => 'z. B. Standard, ABS-ähnlich';
+
+  @override
+  String get printingFilamentFormSectionBasics => 'Grunddaten';
+
+  @override
+  String get printingFilamentFormSectionFilament => 'Filament-Einstellungen';
+
+  @override
+  String get printingFilamentFormSectionResin => 'Harz-Einstellungen';
+
+  @override
+  String get printingFilamentFormSectionCosts => 'Kosten & Details';
+
+  @override
+  String get printingFilamentFormManufacturerNone => 'Keiner';
+
+  @override
+  String get printingFilamentFormDensityInvalid =>
+      'Dichte größer als 0 eingeben';
+
+  @override
+  String get printingFilamentFormNumberInvalid => 'Gültige Zahl eingeben';
+
+  @override
+  String get printingFilamentFormTempRangeInvalid =>
+      'Max darf nicht unter Min liegen';
+
+  @override
+  String get printingFilamentFormColorNameLabel => 'Farbname (optional)';
+
+  @override
+  String printingFilamentFormColorsLabel(int count) {
+    return 'Farben ($count/5)';
+  }
+
+  @override
+  String get printingFilamentFormMaxColors => 'Maximal 5 Farben';
+
+  @override
+  String printingFilamentFormRemoveColor(String color) {
+    return 'Farbe $color entfernen';
+  }
+
+  @override
+  String get printingTriStateYes => 'Ja';
+
+  @override
+  String get printingTriStateNo => 'Nein';
+
+  @override
+  String get printingFilamentFormNetWeight => 'Nettogewicht (g)';
+
+  @override
+  String get printingFilamentFormSpoolWeight => 'Leerspulengewicht (g)';
+
+  @override
+  String get printingFilamentFormArticleNumber => 'Artikelnummer (optional)';
+
+  @override
+  String get printingFilamentDeleteHasSpools =>
+      'Dieses Material wird noch von Spulen verwendet. Lösche sie oder weise ihnen zuerst ein anderes Material zu.';
+
+  @override
+  String get printingFilamentDeleteFailed =>
+      'Material konnte nicht gelöscht werden. Bitte erneut versuchen.';
+
+  @override
+  String get printingCatalogEmptyFiltersBody =>
+      'Keine Katalogeinträge entsprechen den aktiven Filtern.';
+
+  @override
+  String get printingCatalogFilterCustomMaterial => 'Eigenes…';
+
+  @override
+  String get printingCatalogFilterCustomMaterialHint => 'z. B. PLA-CF';
+
+  @override
+  String printingCatalogSelectionCapHint(int max) {
+    return 'Wähle bis zu $max Einträge zum Importieren';
+  }
+
+  @override
+  String get printingCatalogBulkResultConflicts => 'Namenskonflikte';
+
+  @override
+  String get printingImportSheetErrorGeneric =>
+      'Filament konnte nicht importiert werden. Bitte erneut versuchen.';
+
+  @override
+  String get printingSpoolArchiveConfirmTitle => 'Spule archivieren?';
+
+  @override
+  String get printingSpoolUnarchiveConfirmTitle => 'Spule wiederherstellen?';
+
+  @override
+  String get printingSpoolArchiveConfirmBody =>
+      'Sie wird in aktiven Listen ausgeblendet. Du kannst sie jederzeit wiederherstellen.';
+
+  @override
+  String get printingSpoolUnarchiveConfirmBody =>
+      'Sie erscheint wieder in den aktiven Listen.';
+
+  @override
+  String get printingSpoolArchivedSnackbar => 'Spule archiviert';
+
+  @override
+  String get printingSpoolUnarchivedSnackbar => 'Spule wiederhergestellt';
+
+  @override
+  String printingSpoolOpenLocationSemantics(String name) {
+    return 'Ort $name öffnen';
+  }
+
+  @override
+  String get printingSpoolLoadError =>
+      'Diese Spule konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get printingSpoolDeleteError =>
+      'Spule konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get printingJobDeleteError =>
+      'Auftrag konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get printingJobFormContinue => 'Fortfahren';
+
+  @override
+  String get printingJobFormPrinterNone => 'Kein Drucker';
+
+  @override
+  String get printingJobFormPrinterLabel => 'Drucker (optional)';
+
+  @override
+  String get printingJobFormNameRequired => 'Gib einen Auftragsnamen ein';
+
+  @override
+  String get printingJobFormInvalidNumber => 'Gib eine Zahl ab 0 ein';
+
+  @override
+  String printingJobFormSpoolRemaining(String grams) {
+    return 'Restmenge auf der Spule: $grams g';
+  }
+
+  @override
+  String printingJobFormExceedsRemaining(String grams) {
+    return 'Der Verbrauch übersteigt die Restmenge der Spule ($grams g)';
+  }
+
+  @override
+  String get printingJobFormLockedHelper =>
+      'Kann nach dem Anlegen des Auftrags nicht geändert werden';
+
+  @override
+  String get printingPriceInvalid => 'Gib einen gültigen Preis ein';
+
+  @override
+  String printingSelectedCount(int count) {
+    return '$count ausgewählt';
+  }
+
+  @override
+  String printingWeightHistoryJobRef(String id) {
+    return 'Auftrag $id';
+  }
+
+  @override
+  String get printingSpendFilterOneYear => '1J';
+
+  @override
+  String get printingSpendFilterTwoYears => '2J';
+
+  @override
+  String get printingSpendFilterAll => 'Alle';
+
+  @override
+  String get printingChartNoData => 'Noch keine Daten';
+
+  @override
+  String get printingSpoolMoveFailed =>
+      'Spule konnte nicht verschoben werden. Versuche es erneut.';
+
+  @override
+  String get reportsExportsHeader => 'Exportieren';
+
+  @override
+  String get reportsInsightsHeader => 'Auswertungen';
+
+  @override
+  String get reportsInsuranceAllLocations => 'Alle Standorte';
+
+  @override
+  String get reportsInsuranceAllTags => 'Alle Tags';
+
+  @override
+  String get reportsInsuranceNoLocations => 'Noch keine Standorte';
+
+  @override
+  String get reportsInsuranceNoTags => 'Noch keine Tags';
+
+  @override
+  String get reportsInsuranceFiltersError =>
+      'Die Filteroptionen konnten nicht geladen werden.';
+
+  @override
+  String get reportsLabelRows => 'Zeilen';
+
+  @override
+  String get reportsLabelPageSetup => 'Seite einrichten';
+
+  @override
+  String get reportsLabelSheetWidth => 'Bogenbreite (mm)';
+
+  @override
+  String get reportsLabelSheetHeight => 'Bogenhöhe (mm)';
+
+  @override
+  String get reportsLabelTopMargin => 'Rand oben/unten (mm)';
+
+  @override
+  String get reportsLabelSideMargin => 'Rand seitlich (mm)';
+
+  @override
+  String get reportsLabelStartPosition => 'Beginnen bei Etikett';
+
+  @override
+  String get reportsLabelStartPositionHint =>
+      'Bereits benutzte Etiketten auf dem ersten Bogen überspringen.';
+
+  @override
+  String reportsLabelLayoutInvalid(int min) {
+    return 'Die Etiketten passen nicht: Jedes braucht mindestens $min mm. Prüfe Zeilen, Spalten, Ränder und Startposition.';
+  }
+
+  @override
+  String reportsLabelCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Etiketten',
+      one: '1 Etikett',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsLabelPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Seiten',
+      one: '1 Seite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsErrorForbidden =>
+      'Du hast keine Berechtigung, Berichte zu exportieren.';
+
+  @override
+  String get reportsErrorGeneric =>
+      'Die Datei konnte nicht erstellt werden. Versuche es erneut.';
+
+  @override
+  String reportsCachedCopyShared(String date) {
+    return 'Server nicht erreichbar – die am $date gespeicherte Kopie wurde geteilt.';
+  }
+
+  @override
+  String get tagsSearchHint => 'Tags durchsuchen';
+
+  @override
+  String tagsItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände',
+      one: '1 Gegenstand',
+      zero: 'Keine Gegenstände',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tagsEmptyTitle => 'Noch keine Tags';
+
+  @override
+  String get tagsEmptySubtitle =>
+      'Tags gruppieren Gegenstände über Orte hinweg, z. B. „Zerbrechlich“ oder „Mit Garantie“.';
+
+  @override
+  String get tagsCreateFirst => 'Ersten Tag erstellen';
+
+  @override
+  String tagsNoMatches(String query) {
+    return 'Keine Tags passend zu „$query“';
+  }
+
+  @override
+  String get tagsFieldName => 'Name';
+
+  @override
+  String get tagsFieldNameRequired => 'Gib einen Tag-Namen ein';
+
+  @override
+  String get tagsFieldDescription => 'Beschreibung (optional)';
+
+  @override
+  String get tagsFieldColor => 'Farbe';
+
+  @override
+  String get tagsColorCustom => 'Eigene Farbe';
+
+  @override
+  String tagsColorOption(String color) {
+    return 'Farbe $color';
+  }
+
+  @override
+  String get tagsCreateAction => 'Tag erstellen';
+
+  @override
+  String get tagsSaveFailed =>
+      'Der Tag konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get tagsDeleteFailed =>
+      'Der Tag konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get tagsActionForbidden =>
+      'Du hast keine Berechtigung, Tags zu ändern.';
+
+  @override
+  String get tagsActionOffline =>
+      'Du bist offline. Stelle eine Internetverbindung her und versuche es erneut.';
+
+  @override
+  String tagsDeleteTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String tagsDeleteDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Er wird von $count Gegenständen entfernt.',
+      one: 'Er wird von 1 Gegenstand entfernt.',
+      zero: 'Kein Gegenstand verwendet diesen Tag.',
+    );
+    return '$_temp0 Die Gegenstände selbst bleiben erhalten.';
+  }
+
+  @override
+  String get tagsDeleteKeep => 'Tag behalten';
+
+  @override
+  String tagsDeleted(String name) {
+    return 'Tag „$name“ gelöscht';
+  }
+
+  @override
+  String get tagDetailItemsHeader => 'Getaggte Gegenstände';
+
+  @override
+  String get tagDetailEmptyTitle => 'Keine Gegenstände mit diesem Tag';
+
+  @override
+  String get tagDetailEmptySubtitle =>
+      'Füge diesen Tag einem Gegenstand hinzu, um ihn hier zu sehen.';
+
+  @override
+  String get tagDetailLoadFailed =>
+      'Dieser Tag konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get tagDetailNotFound => 'Dieser Tag existiert nicht mehr.';
+
+  @override
+  String get tagDetailLoadMore => 'Weitere Gegenstände laden';
+
+  @override
+  String get itemTemplatesDefaultsSection => 'Standardwerte für Gegenstände';
+
+  @override
+  String get itemTemplatesDefaultsHint =>
+      'Neue Gegenstände aus dieser Vorlage beginnen mit diesen Werten.';
+
+  @override
+  String get itemTemplatesItemName => 'Name des Gegenstands';
+
+  @override
+  String get itemTemplatesItemNameHelper =>
+      'Leer lassen, um den Vorlagennamen zu verwenden.';
+
+  @override
+  String get itemTemplatesItemNameRequired =>
+      'Name des Gegenstands ist erforderlich.';
+
+  @override
+  String get itemTemplatesItemDescription => 'Beschreibung des Gegenstands';
+
+  @override
+  String get itemTemplatesQuantity => 'Menge';
+
+  @override
+  String get itemTemplatesQuantityInvalid => 'Gib eine ganze Zahl ab 1 ein.';
+
+  @override
+  String get itemTemplatesLocation => 'Ort';
+
+  @override
+  String get itemTemplatesNoLocation => 'Kein Ort';
+
+  @override
+  String get itemTemplatesLocationRequired =>
+      'Wähle, wo der Gegenstand hinkommt.';
+
+  @override
+  String get itemTemplatesClearLocation => 'Ort entfernen';
+
+  @override
+  String get itemTemplatesTags => 'Tags';
+
+  @override
+  String get itemTemplatesNoTags => 'Keine Tags';
+
+  @override
+  String get itemTemplatesManufacturer => 'Hersteller';
+
+  @override
+  String get itemTemplatesModelNumber => 'Modellnummer';
+
+  @override
+  String get itemTemplatesInsured => 'Versichert';
+
+  @override
+  String get itemTemplatesLifetimeWarranty => 'Lebenslange Garantie';
+
+  @override
+  String get itemTemplatesWarrantyDetails => 'Garantiedetails';
+
+  @override
+  String get itemTemplatesNotes => 'Notizen';
+
+  @override
+  String get itemTemplatesCustomFields => 'Eigene Felder';
+
+  @override
+  String get itemTemplatesYes => 'Ja';
+
+  @override
+  String get itemTemplatesNo => 'Nein';
+
+  @override
+  String itemTemplatesCreatedOn(String date) {
+    return 'Erstellt am $date';
+  }
+
+  @override
+  String itemTemplatesUpdatedOn(String date) {
+    return 'Aktualisiert am $date';
+  }
+
+  @override
+  String get itemTemplatesNotFoundTitle => 'Vorlage nicht gefunden';
+
+  @override
+  String get itemTemplatesNotFoundBody =>
+      'Sie wurde vielleicht auf einem anderen Gerät gelöscht.';
+
+  @override
+  String get itemTemplatesBackToList => 'Zurück zu den Vorlagen';
+
+  @override
+  String get itemTemplatesDetailLoadError =>
+      'Diese Vorlage konnte nicht geladen werden.';
+
+  @override
+  String get itemTemplatesCreateItemTitle => 'Gegenstand aus Vorlage erstellen';
+
+  @override
+  String itemTemplatesCreateItemBody(String name) {
+    return 'Die Werte stammen aus „$name“. Ändere sie bei Bedarf vor dem Erstellen.';
+  }
+
+  @override
+  String itemTemplatesMoreActions(String name) {
+    return 'Weitere Aktionen für $name';
+  }
+
+  @override
+  String get wardrobeAiStatusPending => 'Ausstehend';
+
+  @override
+  String get wardrobeAiStatusAccepted => 'Angenommen';
+
+  @override
+  String get wardrobeAiStatusRejected => 'Abgelehnt';
+
+  @override
+  String get wardrobeAiStatusSuppressed => 'Ausgeblendet';
+
+  @override
+  String get wardrobeAiStatusFailed => 'Fehlgeschlagen';
+
+  @override
+  String get wardrobeAiStatusRunning => 'Läuft';
+
+  @override
+  String get wardrobeAiStatusSucceeded => 'Abgeschlossen';
+
+  @override
+  String get wardrobeAiStatusUnavailable => 'Anbieter nicht verfügbar';
+
+  @override
+  String get wardrobeAiBatchKindPhoto => 'Fotoanalyse';
+
+  @override
+  String get wardrobeAiBatchKindLabel => 'Pflegeetikett';
+
+  @override
+  String get wardrobeAiBatchKindReceipt => 'Kassenbon';
+
+  @override
+  String get wardrobeAiSourceOcr => 'Texterkennung';
+
+  @override
+  String get wardrobeAiSourceClassify => 'Klassifizierung';
+
+  @override
+  String get wardrobeAiSourceColour => 'Farberkennung';
+
+  @override
+  String get wardrobeAiSourceMaterial => 'Materialerkennung';
+
+  @override
+  String get wardrobeAiSourceGenerated => 'KI-generiert';
+
+  @override
+  String get wardrobeAiErrorPolicyDenied =>
+      'der Anbieter hat die Anfrage abgelehnt';
+
+  @override
+  String get wardrobeAiErrorInvalidApiKey =>
+      'der API-Schlüssel wurde abgelehnt';
+
+  @override
+  String get wardrobeAiErrorModelUnavailable =>
+      'das gewählte Modell ist nicht verfügbar';
+
+  @override
+  String get wardrobeAiErrorProviderUnavailable =>
+      'der Anbieter ist nicht erreichbar';
+
+  @override
+  String get wardrobeAiErrorUnknown => 'unbekannter Fehler';
+
+  @override
+  String get wardrobeAiSuggestionWaiting => 'Wartet auf den KI-Anbieter';
+
+  @override
+  String wardrobeAiProposalConfidence(String percent) {
+    return '$percent Konfidenz';
+  }
+
+  @override
+  String get wardrobeAiActionFailed =>
+      'Deine Entscheidung konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get wardrobeAiActionConflict =>
+      'Darüber wurde bereits an anderer Stelle entschieden. Die Liste wurde aktualisiert.';
+
+  @override
+  String get wardrobeAiSuggestionAcceptedToast => 'Vorschlag angenommen';
+
+  @override
+  String get wardrobeAiSuggestionRejectedToast => 'Vorschlag verworfen';
+
+  @override
+  String get wardrobeAiProposalAcceptedToast => 'Auf den Artikel angewendet';
+
+  @override
+  String get wardrobeAiProposalRejectedToast => 'Vorschlag abgelehnt';
+
+  @override
+  String get wardrobeAiProposalRestoredToast => 'Vorschlag wiederhergestellt';
+
+  @override
+  String get wardrobeAiConsentProviderFallback =>
+      'deinen konfigurierten KI-Anbieter';
+
+  @override
+  String get wardrobeAiSuggestionDetailsEmpty => 'Noch keine Details.';
+
+  @override
+  String wardrobeAiAuditDurationMs(String duration) {
+    return '$duration ms';
+  }
+
+  @override
+  String wardrobeAiAuditBatchSummary(String accepted, String total) {
+    return '$accepted von $total angenommen';
+  }
+
+  @override
+  String get wardrobeAiSettingsOwnerOnly =>
+      'Nur der Besitzer der Sammlung kann die KI-Einstellungen ändern.';
+
+  @override
+  String get wardrobeAiSettingsModelRequired =>
+      'Gib ein Modell an, um den Anbieter zu aktivieren';
+
+  @override
+  String get wardrobeAiSettingsBaseUrlInvalid =>
+      'Gib eine gültige http(s)-Adresse ohne Abfrage oder Zugangsdaten ein';
+
+  @override
+  String get wardrobeAiSettingsClearKeyConfirmTitle =>
+      'API-Schlüssel entfernen?';
+
+  @override
+  String get wardrobeAiSettingsClearKeyConfirmBody =>
+      'Der KI-Anbieter und die Vorschläge werden deaktiviert, bis du einen neuen Schlüssel speicherst.';
+
+  @override
+  String get wardrobeAiSettingsClearKeyAction => 'Entfernen';
+
+  @override
+  String get wardrobeAiSettingsKeyCleared => 'API-Schlüssel entfernt';
+
+  @override
+  String get wardrobeAiSettingsFlagError =>
+      'Diese Einstellung konnte nicht geändert werden. Versuche es erneut.';
+
+  @override
+  String get wardrobeAiSettingsInvalidInput =>
+      'Einige Einstellungen wurden abgelehnt. Prüfe Adresse, Modell und Zeitlimit.';
+
+  @override
+  String get wardrobeAiTestRequestError =>
+      'Der Verbindungstest konnte nicht ausgeführt werden. Versuche es erneut.';
+
+  @override
+  String get wardrobeAiTestUseModelHint =>
+      'Tippe auf ein Modell, um es zu verwenden';
+
+  @override
+  String get wardrobeAiTestSelectedModelMissing =>
+      'Das eingegebene Modell wird von diesem Anbieter nicht angeboten.';
+
+  @override
+  String get wardrobeAiTestSaveHint =>
+      'Speichere deine Einstellungen, um dieses Ergebnis zu behalten.';
+
+  @override
+  String get wardrobeImportSourcePasteDesc =>
+      'Füge eine Produktbeschreibung oder einen Angebotstext ein';
+
+  @override
+  String get wardrobeImportSourceBarcodeDesc =>
+      'Scanne den Barcode auf dem Etikett oder tippe ihn ein';
+
+  @override
+  String get wardrobeImportSourceUrlDesc =>
+      'Details von einer Produktseite übernehmen';
+
+  @override
+  String get wardrobeImportSourceSpreadsheetDesc =>
+      'Viele Artikel auf einmal aus einer CSV-Datei importieren';
+
+  @override
+  String get wardrobeImportUrlInvalid =>
+      'Gib eine vollständige Webadresse ein, die mit http:// oder https:// beginnt';
+
+  @override
+  String get wardrobeImportSourceUnavailable =>
+      'Diese Importquelle ist auf diesem Server nicht verfügbar.';
+
+  @override
+  String get wardrobeImportNetworkError =>
+      'Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut.';
+
+  @override
+  String get wardrobeImportSelectAtLeastOne =>
+      'Wähle mindestens ein Feld zum Importieren aus';
+
+  @override
+  String get wardrobeImportPreviewHint =>
+      'Entferne die Häkchen bei allem, was du nicht möchtest. Du kannst den Artikel vor dem Speichern prüfen.';
+
+  @override
+  String get wardrobeImportFieldBrand => 'Marke';
+
+  @override
+  String get wardrobeImportFieldSubcategory => 'Unterkategorie';
+
+  @override
+  String get wardrobeImportFieldMaterial => 'Material';
+
+  @override
+  String get wardrobeImportFieldEan => 'EAN / Barcode';
+
+  @override
+  String get wardrobeImportFieldSku => 'SKU / Artikelnummer';
+
+  @override
+  String wardrobeImportSpreadsheetColumnLetter(String letter) {
+    return 'Spalte $letter';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetColumnSample(String value) {
+    return 'z. B. $value';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen zum Importieren',
+      one: '1 Zeile zum Importieren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSpreadsheetMappingHint =>
+      'Ordne jede Spalte einem Garderobenfeld zu. Spalten mit „Überspringen“ werden ignoriert. Der Import wird sofort gespeichert.';
+
+  @override
+  String get wardrobeImportSpreadsheetNameRequired =>
+      'Ordne einer Spalte „Name“ zu. Jeder Artikel braucht einen Namen.';
+
+  @override
+  String get wardrobeImportSpreadsheetImportAction => 'Artikel importieren';
+
+  @override
+  String wardrobeImportSpreadsheetSkippedRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen wurden übersprungen',
+      one: '1 Zeile wurde übersprungen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSpreadsheetReadError =>
+      'Diese Datei konnte nicht gelesen werden. Wähle eine CSV- oder TSV-Datei mit Datenzeilen.';
+
+  @override
+  String get wardrobeImportSpreadsheetTooManyRows =>
+      'Diese Datei hat mehr als 5.000 Zeilen. Teile sie in kleinere Dateien auf.';
+
+  @override
+  String get wardrobeImportImportMore => 'Weitere importieren';
+
+  @override
+  String get wardrobeExportCsvPreparing => 'Export wird vorbereitet …';
+
+  @override
+  String wardrobeExportCsvSaved(String path) {
+    return 'Export gespeichert unter $path';
+  }
+
+  @override
+  String get wardrobeExportCsvSaveDialogTitle => 'Garderobe-Export speichern';
+
+  @override
+  String wardrobeShareExpiresOn(String date) {
+    return 'Läuft ab am $date';
+  }
+
+  @override
+  String wardrobeShareExpiredOn(String date) {
+    return 'Abgelaufen am $date';
+  }
+
+  @override
+  String wardrobeShareRevokedOn(String date) {
+    return 'Widerrufen am $date';
+  }
+
+  @override
+  String wardrobeShareCreatedOn(String date) {
+    return 'Erstellt am $date';
+  }
+
+  @override
+  String get wardrobeShareNeverExpires => 'Läuft nie ab';
+
+  @override
+  String get wardrobeShareRevokedToast => 'Link widerrufen';
+
+  @override
+  String get wardrobeShareRevokeError =>
+      'Dieser Link konnte nicht widerrufen werden. Versuche es erneut.';
+
+  @override
+  String get wardrobeShareShareLinkAction => 'Link teilen';
+
+  @override
+  String get wardrobeSharesEmptyHint =>
+      'Wähle zum Teilen Artikel in deiner Garderobe aus und tippe auf „Teilen“.';
+
+  @override
+  String get wardrobeShareExpiryLabel => 'Link läuft ab';
+
+  @override
+  String wardrobeShareExpiresEndOfDay(String date) {
+    return 'Am Ende von $date';
+  }
+
+  @override
+  String get wardrobeShareClearExpiry => 'Ablaufdatum entfernen';
+
+  @override
+  String get wardrobeShareWhatIsShared =>
+      'Alle mit dem Link sehen Name, Kategorie, Farben, Größe und nicht private Fotos jedes Artikels. Kauf-, Verkaufs- und Verleihdetails bleiben verborgen.';
+
+  @override
+  String get wardrobeShareShowDescription => 'Beschreibung anzeigen';
+
+  @override
+  String wardrobeShareItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeOwnerOnlyTitle =>
+      'Nur der Besitzer der Sammlung kann dies öffnen.';
+
+  @override
+  String get wardrobeShareLinkReadyTitle => 'Link bereit';
+
+  @override
+  String wardrobeShareLinkReadyBody(String label) {
+    return 'Sende diesen Link an $label. Du kannst ihn jederzeit unter „Geteilte Links“ widerrufen.';
+  }
+
+  @override
+  String wardrobeShareMoreActions(String label) {
+    return 'Weitere Aktionen für $label';
+  }
+
+  @override
+  String get wardrobeShareRecipientHint => 'Für wen ist das? z. B. Mama';
+
+  @override
+  String wardrobeSharedViewerAvailableUntil(String date) {
+    return 'Verfügbar bis $date';
+  }
+
+  @override
+  String get wardrobeSharedViewerSeasons => 'Jahreszeiten';
+
+  @override
+  String get wardrobeSharedViewerOccasions => 'Anlässe';
+
+  @override
+  String get wardrobeSharedViewerStyle => 'Stil';
+
+  @override
+  String get wardrobeSharedViewerMaterials => 'Materialien';
+
+  @override
+  String get wardrobeSharedViewerColors => 'Farben';
+
+  @override
+  String wardrobeSharedViewerPhotoLabel(String name) {
+    return 'Foto von $name';
+  }
+
+  @override
+  String get wardrobeHomeLoadingItems => 'Kleiderschrank wird geladen…';
+
+  @override
+  String get wardrobeHomeSearchHint => 'Nach Name, Marke oder Notizen suchen';
+
+  @override
+  String get wardrobeHomeSortTooltip => 'Artikel sortieren';
+
+  @override
+  String get wardrobeHomeSortNameAsc => 'Name (A–Z)';
+
+  @override
+  String get wardrobeHomeSortNameDesc => 'Name (Z–A)';
+
+  @override
+  String get wardrobeHomeSortType => 'Typ';
+
+  @override
+  String get wardrobeHomeSortNewest => 'Zuletzt hinzugefügt';
+
+  @override
+  String wardrobeHomeAppliedView(String name) {
+    return 'Gespeicherte Ansicht: $name';
+  }
+
+  @override
+  String wardrobeHomeItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+      zero: 'Noch keine Artikel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeHomeUnknownCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel brauchen einen Ort',
+      one: '1 Artikel braucht einen Ort',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeHomeUnknownChecking =>
+      'Orte deiner Artikel werden geprüft…';
+
+  @override
+  String get wardrobeHomeUnknownAllPlacedTitle => 'Jeder Artikel hat einen Ort';
+
+  @override
+  String get wardrobeHomeUnknownAllPlacedBody =>
+      'Gerade wartet nichts auf einen Ort.';
+
+  @override
+  String get wardrobeHomeLoadMoreError =>
+      'Weitere Ergebnisse konnten nicht geladen werden';
+
+  @override
+  String get wardrobeSavedViewUpdateError =>
+      'Gespeicherte Ansicht konnte nicht aktualisiert werden';
+
+  @override
+  String get wardrobeSavedViewPinError =>
+      'Anheften konnte nicht geändert werden';
+
+  @override
+  String get wardrobeSavedViewPinLimitError =>
+      'Du kannst bis zu 4 Ansichten anheften. Löse zuerst eine.';
+
+  @override
+  String get wardrobeSavedViewInvalidFilterError =>
+      'Diese gespeicherte Ansicht nutzt einen Filter, der nicht mehr unterstützt wird. Lösche sie und speichere sie neu.';
+
+  @override
+  String get wardrobeSavedViewNotFoundError =>
+      'Diese gespeicherte Ansicht gibt es nicht mehr.';
+
+  @override
+  String get wardrobeCareSearchClearAction => 'Filter zurücksetzen';
+
+  @override
+  String get wardrobeCareSearchIdleHint =>
+      'Wähle eine oder mehrere Pflegeangaben und tippe dann auf Suchen.';
+
+  @override
+  String get wardrobeTodayCameraError => 'Kamera konnte nicht geöffnet werden';
+
+  @override
+  String get wardrobeDashboardWidgetOpenTooltip => 'Kleiderschrank öffnen';
+
+  @override
+  String get wardrobeDashboardWidgetUnknownItem => 'Unbenannter Artikel';
+
+  @override
+  String get wardrobeLookOccasionAny => 'Jeder Anlass';
+
+  @override
+  String get wardrobeLookOccasionCasual => 'Freizeit';
+
+  @override
+  String get wardrobeLookOccasionWork => 'Arbeit';
+
+  @override
+  String get wardrobeLookOccasionFormal => 'Formell';
+
+  @override
+  String get wardrobeLookOccasionAthletic => 'Sport';
+
+  @override
+  String get wardrobeLookOccasionLoungewear => 'Gemütlich zu Hause';
+
+  @override
+  String get wardrobeLookOccasionOutdoor => 'Draußen';
+
+  @override
+  String get wardrobeLookOccasionWedding => 'Hochzeit';
+
+  @override
+  String get wardrobeLookOccasionFuneral => 'Beerdigung';
+
+  @override
+  String get wardrobeLookOccasionDate => 'Verabredung';
+
+  @override
+  String get wardrobeLookOccasionParty => 'Party';
+
+  @override
+  String get wardrobeLookOccasionTravel => 'Reise';
+
+  @override
+  String get wardrobeLookSeasonAllSeason => 'Ganzjährig';
+
+  @override
+  String get wardrobeLookSeasonSpring => 'Frühling';
+
+  @override
+  String get wardrobeLookSeasonSummer => 'Sommer';
+
+  @override
+  String get wardrobeLookSeasonAutumn => 'Herbst';
+
+  @override
+  String get wardrobeLookSeasonWinter => 'Winter';
+
+  @override
+  String get wardrobeLookWeatherAny => 'Jedes Wetter';
+
+  @override
+  String get wardrobeLookWeatherHot => 'Heiß';
+
+  @override
+  String get wardrobeLookWeatherWarm => 'Warm';
+
+  @override
+  String get wardrobeLookWeatherMild => 'Mild';
+
+  @override
+  String get wardrobeLookWeatherCool => 'Kühl';
+
+  @override
+  String get wardrobeLookWeatherCold => 'Kalt';
+
+  @override
+  String get wardrobeLookWeatherRainy => 'Regnerisch';
+
+  @override
+  String get wardrobeLookWeatherSnowy => 'Verschneit';
+
+  @override
+  String get wardrobeLookDressCodeNone => 'Kein Dresscode';
+
+  @override
+  String get wardrobeLookDressCodeBusiness => 'Business';
+
+  @override
+  String get wardrobeLookDressCodeBusinessCasual => 'Business Casual';
+
+  @override
+  String get wardrobeLookDressCodeSmartCasual => 'Smart Casual';
+
+  @override
+  String get wardrobeLookDressCodeCasual => 'Leger';
+
+  @override
+  String get wardrobeLookDressCodeBlackTie => 'Black Tie';
+
+  @override
+  String get wardrobeLookDressCodeCocktail => 'Cocktail';
+
+  @override
+  String get wardrobeLookDressCodeCostume => 'Kostüm';
+
+  @override
+  String get wardrobeLookDressCodeActivewear => 'Sportbekleidung';
+
+  @override
+  String get wardrobeLookRoleTop => 'Oberteil';
+
+  @override
+  String get wardrobeLookRoleBottom => 'Unterteil';
+
+  @override
+  String get wardrobeLookRoleOuterwear => 'Oberbekleidung';
+
+  @override
+  String get wardrobeLookRoleFootwear => 'Schuhe';
+
+  @override
+  String get wardrobeLookRoleAccessory => 'Accessoire';
+
+  @override
+  String get wardrobeLookRoleOnesie => 'Einteiler';
+
+  @override
+  String get wardrobeLookRoleOther => 'Sonstiges';
+
+  @override
+  String get wardrobeRuleKindExcludes => 'Nie zusammen tragen';
+
+  @override
+  String get wardrobeRuleKindRequires => 'Immer kombinieren mit';
+
+  @override
+  String get wardrobeRuleKindClashesWith => 'Farben beißen sich';
+
+  @override
+  String get wardrobeRuleKindRestrictedTo => 'Beschränkt auf';
+
+  @override
+  String get wardrobeRuleKindHelpExcludes =>
+      'Markiert einen Look, der beide Artikel enthält.';
+
+  @override
+  String get wardrobeRuleKindHelpRequires =>
+      'Markiert einen Look mit dem ersten Artikel, aber ohne den zweiten.';
+
+  @override
+  String get wardrobeRuleKindHelpClashesWith =>
+      'Markiert einen Look, der diese beiden Farben kombiniert.';
+
+  @override
+  String get wardrobeRuleKindHelpRestrictedTo =>
+      'Markiert einen Look, der dieses Teil oder diese Kategorie für einen anderen Anlass verwendet.';
+
+  @override
+  String get wardrobeRuleOccasionsLabel => 'Erlaubte Anlässe';
+
+  @override
+  String get wardrobeRuleDimensionItem => 'Artikel';
+
+  @override
+  String get wardrobeRuleDimensionCategory => 'Kategorie';
+
+  @override
+  String get wardrobeRuleDimensionSubcategory => 'Unterkategorie';
+
+  @override
+  String get wardrobeRuleDimensionColour => 'Farbe';
+
+  @override
+  String get wardrobeRuleDimensionSeason => 'Saison';
+
+  @override
+  String get wardrobeRuleDimensionFormality => 'Formalität';
+
+  @override
+  String get wardrobeRuleDimensionCareClass => 'Pflegeklasse';
+
+  @override
+  String get wardrobeRuleDimensionAny => 'Beliebig';
+
+  @override
+  String get wardrobeRuleSeverityWarning => 'Warnen';
+
+  @override
+  String get wardrobeRuleSeverityBlock => 'Speichern verhindern';
+
+  @override
+  String get wardrobeRuleColourHint => 'Farbname, z. B. rot';
+
+  @override
+  String get wardrobeRuleCategoryHint => 'Kategoriename, z. B. Jacken';
+
+  @override
+  String get wardrobeRuleChooseItemAction => 'Artikel wählen';
+
+  @override
+  String wardrobeRuleEnableToggle(String reason) {
+    return 'Regel aktiv: $reason';
+  }
+
+  @override
+  String get wardrobeLendingConditionNotRecorded => 'Nicht erfasst';
+
+  @override
+  String get wardrobeLendingDueToday => 'Heute fällig';
+
+  @override
+  String get wardrobeLendingReturnTitle => 'Als zurückgegeben markieren?';
+
+  @override
+  String get wardrobeLendingReturnBody =>
+      'Der Artikel wird wieder als in deinem Besitz geführt.';
+
+  @override
+  String get wardrobeBorrowingReturnBody =>
+      'Er wird aus deiner Liste der geliehenen Artikel entfernt.';
+
+  @override
+  String get wardrobeLendingReturnNotesLabel => 'Notizen zur Rückgabe';
+
+  @override
+  String get wardrobeLendingEmptyHint =>
+      'Um etwas zu verleihen, öffne den Artikel und wähle „Verleihen“.';
+
+  @override
+  String wardrobeLendingDepositValue(String amount) {
+    return 'Kaution: $amount';
+  }
+
+  @override
+  String get wardrobePlanningUnknownItem => 'Unbekannter Artikel';
+
+  @override
+  String wardrobePlanningActionsFor(String name) {
+    return 'Aktionen für $name';
+  }
+
+  @override
+  String get wardrobePlanningUndoAction => 'Rückgängig';
+
+  @override
+  String get wardrobePlanningOpenAction => 'Öffnen';
+
+  @override
+  String get wardrobeLookNotFoundTitle => 'Diesen Look gibt es nicht mehr';
+
+  @override
+  String get wardrobeLookBackToLooksAction => 'Zurück zu den Looks';
+
+  @override
+  String get wardrobeLookSaveAnywayAction => 'Trotzdem speichern';
+
+  @override
+  String get wardrobeLookBlockedBody =>
+      'Das verstößt gegen eine Regel, die das Speichern verhindert. Du kannst trotzdem speichern.';
+
+  @override
+  String get wardrobeLookWarningsTitle => 'Mit Regelwarnungen gespeichert';
+
+  @override
+  String get wardrobeLookItemRequiredLabel => 'Pflichtteil';
+
+  @override
+  String get wardrobeLookItemRequiredHint =>
+      'Für optionale Extras wie einen Schal ausschalten.';
+
+  @override
+  String get wardrobeLookItemOptionalBadge => 'Optional';
+
+  @override
+  String get wardrobeLookItemSearchHint => 'Deine Artikel durchsuchen';
+
+  @override
+  String get wardrobeLookItemPickerNoMatch => 'Keine Artikel passen zur Suche';
+
+  @override
+  String get wardrobeLookItemSlotHint => 'Optional, z. B. unterste Schicht';
+
+  @override
+  String wardrobeLookRatingStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sterne',
+      one: '1 Stern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeLookRulesHint =>
+      'Regeln warnen dich, wenn ein Look Teile kombiniert, die nicht zusammenpassen.';
+
+  @override
+  String get wardrobeCalendarTodayAction => 'Heute';
+
+  @override
+  String get wardrobeCalendarHint =>
+      'Tippe auf einen Tag, um einen Look zu planen oder zu sehen, was getragen wurde.';
+
+  @override
+  String get wardrobeCalendarNoLooksTitle => 'Erstelle zuerst einen Look';
+
+  @override
+  String get wardrobeCalendarNoLooksBody =>
+      'Pläne verwenden deine gespeicherten Looks. Stelle einen zusammen und plane ihn dann hier ein.';
+
+  @override
+  String get wardrobeCalendarGoToLooksAction => 'Zu den Looks';
+
+  @override
+  String get wardrobeCalendarPlanStatePlanned => 'Geplant';
+
+  @override
+  String get wardrobeDetailEnumOther => 'Sonstiges';
+
+  @override
+  String get wardrobeDetailCategoryTops => 'Oberteile';
+
+  @override
+  String get wardrobeDetailCategoryBottoms => 'Hosen & Röcke';
+
+  @override
+  String get wardrobeDetailCategoryOuterwear => 'Oberbekleidung';
+
+  @override
+  String get wardrobeDetailCategoryDress => 'Kleid';
+
+  @override
+  String get wardrobeDetailCategorySuit => 'Anzug';
+
+  @override
+  String get wardrobeDetailCategoryUnderwear => 'Unterwäsche';
+
+  @override
+  String get wardrobeDetailCategoryActivewear => 'Sportbekleidung';
+
+  @override
+  String get wardrobeDetailCategorySwimwear => 'Bademode';
+
+  @override
+  String get wardrobeDetailCategoryFootwear => 'Schuhe';
+
+  @override
+  String get wardrobeDetailCategoryAccessory => 'Accessoire';
+
+  @override
+  String get wardrobeDetailCategoryWatch => 'Uhr';
+
+  @override
+  String get wardrobeDetailCategoryBag => 'Tasche';
+
+  @override
+  String get wardrobeDetailCategoryJewelry => 'Schmuck';
+
+  @override
+  String get wardrobeDetailCategoryPerfume => 'Parfum';
+
+  @override
+  String get wardrobeDetailPatternSolid => 'Einfarbig';
+
+  @override
+  String get wardrobeDetailPatternStriped => 'Gestreift';
+
+  @override
+  String get wardrobeDetailPatternChecked => 'Kariert';
+
+  @override
+  String get wardrobeDetailPatternFloral => 'Geblümt';
+
+  @override
+  String get wardrobeDetailPatternGraphic => 'Grafisch';
+
+  @override
+  String get wardrobeDetailPatternAnimal => 'Tiermuster';
+
+  @override
+  String get wardrobeDetailPatternGeometric => 'Geometrisch';
+
+  @override
+  String get wardrobeDetailPatternTextured => 'Strukturiert';
+
+  @override
+  String get wardrobeDetailSizeSystemEu => 'EU';
+
+  @override
+  String get wardrobeDetailSizeSystemUs => 'US';
+
+  @override
+  String get wardrobeDetailSizeSystemUk => 'UK';
+
+  @override
+  String get wardrobeDetailSizeSystemJp => 'Japan';
+
+  @override
+  String get wardrobeDetailSizeSystemInternational => 'International (S/M/L)';
+
+  @override
+  String get wardrobeDetailFitSlim => 'Schmal';
+
+  @override
+  String get wardrobeDetailFitRegular => 'Normal';
+
+  @override
+  String get wardrobeDetailFitRelaxed => 'Locker';
+
+  @override
+  String get wardrobeDetailFitOversized => 'Oversized';
+
+  @override
+  String get wardrobeDetailFitTailored => 'Tailliert';
+
+  @override
+  String get wardrobeDetailUsageDaily => 'Täglich';
+
+  @override
+  String get wardrobeDetailUsageWeekly => 'Wöchentlich';
+
+  @override
+  String get wardrobeDetailUsageMonthly => 'Monatlich';
+
+  @override
+  String get wardrobeDetailUsageOccasionally => 'Gelegentlich';
+
+  @override
+  String get wardrobeDetailUsageRarely => 'Selten';
+
+  @override
+  String get wardrobeDetailStatusWishlist => 'Auf der Wunschliste';
+
+  @override
+  String get wardrobeDetailStatusOrdered => 'Bestellt';
+
+  @override
+  String get wardrobeDetailStatusOwned => 'Im Besitz';
+
+  @override
+  String get wardrobeDetailStatusInUse => 'In Benutzung';
+
+  @override
+  String get wardrobeDetailStatusInLaundry => 'In der Wäsche';
+
+  @override
+  String get wardrobeDetailStatusAtTailor => 'Beim Schneider';
+
+  @override
+  String get wardrobeDetailStatusAtDryCleaner => 'In der Reinigung';
+
+  @override
+  String get wardrobeDetailStatusInRepair => 'In Reparatur';
+
+  @override
+  String get wardrobeDetailStatusLent => 'Verliehen';
+
+  @override
+  String get wardrobeDetailStatusForSale => 'Zu verkaufen';
+
+  @override
+  String get wardrobeDetailStatusReserved => 'Reserviert';
+
+  @override
+  String get wardrobeDetailStatusSold => 'Verkauft';
+
+  @override
+  String get wardrobeDetailStatusDonated => 'Gespendet';
+
+  @override
+  String get wardrobeDetailStatusLost => 'Verloren';
+
+  @override
+  String get wardrobeDetailStatusDisposed => 'Entsorgt';
+
+  @override
+  String get wardrobeDetailStatusArchived => 'Archiviert';
+
+  @override
+  String get wardrobeDetailStatusReasonLabel => 'Grund (optional)';
+
+  @override
+  String get wardrobeDetailStatusNewLabel => 'Neuer Status';
+
+  @override
+  String get wardrobeDetailPhotoTypeFront => 'Vorderseite';
+
+  @override
+  String get wardrobeDetailPhotoTypeBack => 'Rückseite';
+
+  @override
+  String get wardrobeDetailPhotoTypeSide => 'Seite';
+
+  @override
+  String get wardrobeDetailPhotoTypeDetail => 'Detail';
+
+  @override
+  String get wardrobeDetailPhotoTypeLabelTag => 'Etikett';
+
+  @override
+  String get wardrobeDetailPhotoTypeCare => 'Pflegeetikett';
+
+  @override
+  String get wardrobeDetailPhotoTypeReceipt => 'Beleg';
+
+  @override
+  String get wardrobeDetailPhotoTypeDamage => 'Schaden';
+
+  @override
+  String get wardrobeDetailPhotoTypeWorn => 'Getragen';
+
+  @override
+  String get wardrobeDetailPhotoSettingsTitle => 'Fotoeinstellungen';
+
+  @override
+  String get wardrobeDetailPhotoCutoutBadge => 'Freisteller';
+
+  @override
+  String get wardrobeDetailPhotoCutoutDiscardSuccess => 'Freisteller verworfen';
+
+  @override
+  String get wardrobeDetailPhotoCutoutSaveSuccess => 'Freisteller gespeichert';
+
+  @override
+  String get wardrobeDetailPhotoOpenActions => 'Fotooptionen';
+
+  @override
+  String get wardrobeDetailReturnStatusNone => 'Keine Rücksendung';
+
+  @override
+  String get wardrobeDetailReturnStatusRequested => 'Rücksendung angefragt';
+
+  @override
+  String get wardrobeDetailReturnStatusReturned => 'Zurückgeschickt';
+
+  @override
+  String get wardrobeDetailReturnStatusPartiallyRefunded =>
+      'Teilweise erstattet';
+
+  @override
+  String get wardrobeDetailReturnStatusRefunded => 'Erstattet';
+
+  @override
+  String get wardrobeDetailPaymentMethodLabel => 'Zahlungsart';
+
+  @override
+  String get wardrobeDetailDiscountLabel => 'Rabatt';
+
+  @override
+  String get wardrobeDetailTaxLabel => 'Steuer';
+
+  @override
+  String get wardrobeDetailShippingLabel => 'Versand';
+
+  @override
+  String get wardrobeDetailReturnStatusLabel => 'Rücksendestatus';
+
+  @override
+  String get wardrobeDetailRefundLabel => 'Erstattung';
+
+  @override
+  String get wardrobeDetailLongTailFragrance => 'Duftkonzentration';
+
+  @override
+  String get wardrobeDetailLongTailWatchMovement => 'Uhrwerk';
+
+  @override
+  String get wardrobeDetailLongTailBagCapacity => 'Volumen (Liter)';
+
+  @override
+  String get wardrobeDetailUnknownLocation => 'Unbekannter Ort';
+
+  @override
+  String get wardrobeDetailMoveSpecialPlaceOption => 'Anderer Ort';
+
+  @override
+  String get wardrobeDetailMoveSpecialPlaceLabel => 'Wo ist es?';
+
+  @override
+  String get wardrobeDetailMoveSelectLocation => 'Wähle einen Ort';
+
+  @override
+  String get wardrobeDetailMoveLocationsLoadError =>
+      'Orte konnten nicht geladen werden';
+
+  @override
+  String get wardrobeDetailMoveNoLocations =>
+      'Noch keine Orte. Wähle stattdessen „Anderer Ort“.';
+
+  @override
+  String wardrobeDetailWearRateSemantics(int count) {
+    return '$count von 5 bewerten';
+  }
+
+  @override
+  String get wardrobeDetailConditionNew => 'Neu';
+
+  @override
+  String get wardrobeDetailConditionNewWithTags => 'Neu mit Etikett';
+
+  @override
+  String get wardrobeDetailConditionLikeNew => 'Wie neu';
+
+  @override
+  String get wardrobeDetailConditionExcellent => 'Ausgezeichnet';
+
+  @override
+  String get wardrobeDetailConditionGood => 'Gut';
+
+  @override
+  String get wardrobeDetailConditionFair => 'Akzeptabel';
+
+  @override
+  String get wardrobeDetailConditionPoor => 'Schlecht';
+
+  @override
+  String get wardrobeDetailConditionUnknown => 'Unbekannt';
+
+  @override
+  String get wardrobeCareValueWashCold => 'Kaltwäsche';
+
+  @override
+  String get wardrobeCareValueWash30 => '30 °C';
+
+  @override
+  String get wardrobeCareValueWash40 => '40 °C';
+
+  @override
+  String get wardrobeCareValueWash60 => '60 °C';
+
+  @override
+  String get wardrobeCareValueWash95 => '95 °C';
+
+  @override
+  String get wardrobeCareValueWashGentle => 'Schonwaschgang';
+
+  @override
+  String get wardrobeCareValueWashNormal => 'Normalwaschgang';
+
+  @override
+  String get wardrobeCareValueWashHand => 'Handwäsche';
+
+  @override
+  String get wardrobeCareValueBleachNone => 'Nicht bleichen';
+
+  @override
+  String get wardrobeCareValueBleachAny => 'Bleichen erlaubt';
+
+  @override
+  String get wardrobeCareValueBleachOnly => 'Nur chlorfreies Bleichmittel';
+
+  @override
+  String get wardrobeCareValueDryTumble => 'Trockner';
+
+  @override
+  String get wardrobeCareValueDryNatural => 'Lufttrocknen';
+
+  @override
+  String get wardrobeCareValueDryBoth => 'Trockner oder Lufttrocknen';
+
+  @override
+  String get wardrobeCareValueIronNone => 'Nicht bügeln';
+
+  @override
+  String get wardrobeCareValueIronLow => 'Bügeln bei niedriger Temperatur';
+
+  @override
+  String get wardrobeCareValueIronMedium => 'Bügeln bei mittlerer Temperatur';
+
+  @override
+  String get wardrobeCareValueIronHigh => 'Bügeln bei hoher Temperatur';
+
+  @override
+  String get wardrobeCareValueProfClean => 'Professionelle Reinigung';
+
+  @override
+  String get wardrobeCareValueProfNone => 'Keine professionelle Reinigung';
+
+  @override
+  String get wardrobeDetailRuleKindExcludes => 'Schließt aus';
+
+  @override
+  String get wardrobeDetailRuleKindRequires => 'Erfordert';
+
+  @override
+  String get wardrobeDetailRuleKindClashesWith => 'Passt nicht zu';
+
+  @override
+  String get wardrobeDetailRuleKindRestrictedTo => 'Beschränkt auf';
+
+  @override
+  String get wardrobeFormNotSetOption => 'Nicht festgelegt';
+
+  @override
+  String get wardrobeFormOtherSpecifyLabel => 'Bitte angeben';
+
+  @override
+  String get wardrobeFormOtherSpecifyRequired => 'Beschreibe diese Option';
+
+  @override
+  String get wardrobeFormCurrencyHint => 'z. B. EUR';
+
+  @override
+  String get wardrobeFormCurrencyInvalid =>
+      'Verwende einen 3-Buchstaben-Code wie EUR';
+
+  @override
+  String get wardrobeFormPriceInvalid => 'Gib einen gültigen Betrag ein';
+
+  @override
+  String get wardrobeFormFixErrors => 'Bitte die markierten Felder prüfen';
+
+  @override
+  String get wardrobeFormRemovePurchase => 'Kauf entfernen';
+
+  @override
+  String get wardrobeFormPurchaseRemovedNote =>
+      'Die Kaufdetails werden beim Speichern entfernt.';
+
+  @override
+  String get wardrobeResaleRelistAction => 'Als inseriert markieren';
+
+  @override
+  String get wardrobeResaleRelistSuccess => 'Anzeige ist aktiv';
+
+  @override
+  String get wardrobeResaleAlreadyListed =>
+      'Für diesen Artikel gibt es bereits eine Verkaufsanzeige.';
+
+  @override
+  String get wardrobeFormListHint => 'Werte mit Kommas trennen';
+
+  @override
+  String get wardrobeDedupIntro =>
+      'Finde Artikel, die du schon besitzt, mit demselben Barcode, derselben Artikelnummer oder demselben Produktlink. Lass die Felder leer, um die bei diesem Artikel gespeicherten Werte zu verwenden.';
+
+  @override
+  String get wardrobeDedupBarcodeLabel => 'Barcode (EAN/UPC)';
+
+  @override
+  String get wardrobeDedupProductCodeLabel => 'Artikelnummer (SKU)';
+
+  @override
+  String get wardrobeDedupUrlLabel => 'Produktlink';
+
+  @override
+  String get wardrobeDedupExactBadge => 'Exakte Übereinstimmung';
+
+  @override
+  String wardrobeDedupMatchedOn(String keys) {
+    return 'Übereinstimmung bei: $keys';
+  }
+
+  @override
+  String get wardrobeDedupDismissError =>
+      'Treffer konnte nicht verworfen werden';
+
+  @override
+  String get wardrobeDedupOpenItem => 'Artikel öffnen';
+
+  @override
+  String get wardrobeResaleNotListed => 'Noch nicht zum Verkauf eingestellt.';
+
+  @override
+  String get wardrobeResaleStatusOfferPending => 'Angebot ausstehend';
+
+  @override
+  String get wardrobeResaleStatusExpired => 'Abgelaufen';
+
+  @override
+  String get wardrobeResaleNoPlatform => 'Noch keine Plattform (Entwurf)';
+
+  @override
+  String get wardrobeResaleTitleRequired => 'Gib einen Titel ein';
+
+  @override
+  String get wardrobeResalePricePositive =>
+      'Gib einen Preis größer als null ein';
+
+  @override
+  String get wardrobeResaleFloorAboveAsking =>
+      'Das Minimum darf nicht über dem Angebotspreis liegen';
+
+  @override
+  String wardrobeResaleReduceTooHigh(String price) {
+    return 'Gib einen Preis unter $price ein';
+  }
+
+  @override
+  String get wardrobeResaleReduceReasonDefault => 'Preissenkung';
+
+  @override
+  String get wardrobeResaleConditionLabel => 'Zustand';
+
+  @override
+  String get wardrobeResaleConditionNotStated => 'Nicht angegeben';
+
+  @override
+  String wardrobeResaleSuggestedPrice(String price) {
+    return 'Preisvorschlag: $price';
+  }
+
+  @override
+  String get wardrobeResaleNetProceedsLabel => 'Nettoerlös';
+
+  @override
+  String get wardrobeResaleProfitLossLabel => 'Gewinn / Verlust';
+
+  @override
+  String get wardrobeResaleSoldOnLabel => 'Verkauft am';
+
+  @override
+  String get wardrobeResaleMarketplaceLabel => 'Marktplatz-Format';
+
+  @override
+  String get wardrobeResaleLoadError =>
+      'Verkaufsanzeige konnte nicht geladen werden';
+
+  @override
+  String get wardrobeResaleActionError =>
+      'Anzeige konnte nicht aktualisiert werden';
+
+  @override
+  String get wardrobeResaleCreateSuccess => 'Anzeige erstellt';
+
+  @override
+  String get wardrobeResaleReduceSuccess => 'Preis gesenkt';
+
+  @override
+  String get wardrobeResaleSoldSuccess => 'Als verkauft markiert';
+
+  @override
+  String get wardrobeResaleUnmarkSuccess => 'Verkauf rückgängig gemacht';
+
+  @override
+  String get wardrobeResaleDelistSuccess => 'Anzeige zurückgezogen';
+
+  @override
+  String get wardrobeResaleDelistConfirmTitle => 'Anzeige zurückziehen?';
+
+  @override
+  String get wardrobeResaleDelistConfirmBody =>
+      'Die Anzeige bleibt im Verlauf, wird aber nicht mehr zum Verkauf angeboten.';
+
+  @override
+  String get wardrobeResaleUnmarkConfirmTitle => 'Verkauf rückgängig machen?';
+
+  @override
+  String get wardrobeResaleUnmarkConfirmBody =>
+      'Der Artikel wird wieder „zu verkaufen“ und die Verkaufsdaten werden gelöscht.';
+
+  @override
+  String wardrobeResaleBelowFloorDetail(String net, String floor) {
+    return 'Netto $net liegt unter deinem Minimum von $floor.';
+  }
+
+  @override
+  String get wardrobeAiSuggestionApplyUnavailable =>
+      'Dieser Vorschlag kann nicht angewendet werden. Ein verwendeter Artikel wurde eventuell entfernt.';
+
+  @override
+  String get wardrobeImportBarcodeInvalid => 'Gib 8 bis 14 Ziffern ein';
+
+  @override
+  String get wardrobeAiSuggestionDetailsTitle => 'Details';
+
+  @override
+  String wardrobeAiCreatedOn(String date) {
+    return 'Angefordert am $date';
+  }
+
+  @override
+  String wardrobePickerAddSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Teile hinzufügen',
+      one: '1 Teil hinzufügen',
+      zero: 'Hinzufügen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobePickerItemsEmpty =>
+      'Noch keine Kleidungsstücke. Füge zuerst Teile zu deiner Garderobe hinzu.';
+
+  @override
+  String get wardrobePickerItemsLoadError =>
+      'Kleidungsstücke konnten nicht geladen werden';
+
+  @override
+  String get wardrobePickerLooksLoadError =>
+      'Looks konnten nicht geladen werden';
+
+  @override
+  String get wardrobePickerUnnamedLook => 'Unbenannter Look';
+
+  @override
+  String get wardrobeReportKeepDescription =>
+      'Teile, die du oft trägst. Sie verdienen ihren Platz.';
+
+  @override
+  String get wardrobeReportRepairDescription =>
+      'Beschädigte oder von deinen Outfit-Regeln markierte Teile, die eine Reparatur wert sind.';
+
+  @override
+  String get wardrobeReportSellDescription =>
+      'Teile, die du seit Monaten nicht getragen hast und die noch Wiederverkaufswert haben.';
+
+  @override
+  String get wardrobeReportDonateDescription =>
+      'Teile, die du seit Monaten nicht getragen hast und die wenig Wiederverkaufswert haben.';
+
+  @override
+  String get wardrobeReportReplaceDescription =>
+      'Lieblingsteile, die du oft trägst und die Abnutzung zeigen.';
+
+  @override
+  String get wardrobeReportBuyDescription =>
+      'Lücken, die deine Outfit-Regeln und Looks gefunden haben.';
+
+  @override
+  String get wardrobeReportsCoverageStale =>
+      'In letzter Zeit wurde wenig Tragen erfasst, daher kann dieser Bericht unvollständig sein.';
+
+  @override
+  String wardrobeReportsDaysOwned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Seit $count Tagen im Besitz',
+      one: 'Seit 1 Tag im Besitz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeReportsWearCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-mal getragen',
+      one: '1-mal getragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeReportsGapLabel => 'Noch nicht in deiner Garderobe';
+
+  @override
+  String get wardrobeStyleProfileRecomputeError =>
+      'Stilprofil konnte nicht aktualisiert werden';
+
+  @override
+  String get wardrobeTripActivitiesLabel => 'Aktivitäten';
+
+  @override
+  String get wardrobeTripActivitiesHelp =>
+      'Wird von „Packen prüfen“ genutzt, z. B. als Erinnerung an formelle Kleidung.';
+
+  @override
+  String get wardrobeTripActivityFormal => 'Formeller Anlass';
+
+  @override
+  String get wardrobeTripActivityBusiness => 'Geschäftlich';
+
+  @override
+  String get wardrobeTripActivityBeach => 'Strand';
+
+  @override
+  String get wardrobeTripActivityHiking => 'Wandern';
+
+  @override
+  String get wardrobeTripActivitySport => 'Sport';
+
+  @override
+  String get wardrobeTripBackToTrips => 'Zurück zu den Reisen';
+
+  @override
+  String get wardrobeTripDateOrderError =>
+      'Das Enddatum muss am oder nach dem Startdatum liegen.';
+
+  @override
+  String get wardrobeTripDestinationHint => 'z. B. Paris';
+
+  @override
+  String get wardrobeTripDismissFindingError =>
+      'Hinweis konnte nicht ausgeblendet werden';
+
+  @override
+  String wardrobeTripDurationLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripEvaluateWarningsError =>
+      'Packliste konnte nicht geprüft werden';
+
+  @override
+  String get wardrobeTripFindingNoShoesTitle => 'Keine Schuhe eingepackt';
+
+  @override
+  String get wardrobeTripFindingNoShoesBody =>
+      'Deine Reise hat einen formellen Anlass, aber auf der Packliste stehen keine Schuhe.';
+
+  @override
+  String get wardrobeTripFindingNoFormalTitle => 'Kein formelles Outfit';
+
+  @override
+  String get wardrobeTripFindingNoFormalBody =>
+      'Ein formeller Anlass ist geplant, aber nichts Formelles steht auf der Packliste.';
+
+  @override
+  String get wardrobeTripFindingSimilarTitle => 'Sehr ähnliche Teile';
+
+  @override
+  String get wardrobeTripFindingSimilarBody =>
+      'Zwei Teile auf der Packliste haben dieselbe Kategorie und Farbe. Eines reicht vielleicht.';
+
+  @override
+  String wardrobeTripFindingRuleTitle(String rule) {
+    return 'Outfit-Regel: $rule';
+  }
+
+  @override
+  String wardrobeTripFindingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Packhinweise gefunden',
+      one: '1 Packhinweis gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripLoadError => 'Reise konnte nicht geladen werden';
+
+  @override
+  String wardrobeTripMarkPackedAction(String name) {
+    return '$name als eingepackt markieren';
+  }
+
+  @override
+  String wardrobeTripMissingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Teile als fehlend markiert',
+      one: '1 Teil als fehlend markiert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripMoreActions => 'Weitere Reiseaktionen';
+
+  @override
+  String get wardrobeTripMoveToPacked => 'Als eingepackt markieren';
+
+  @override
+  String get wardrobeTripMoveToMissing => 'Als fehlend markieren';
+
+  @override
+  String get wardrobeTripMoveToReturned => 'Als zurückgebracht markieren';
+
+  @override
+  String get wardrobeTripNotFoundTitle => 'Reise nicht gefunden';
+
+  @override
+  String get wardrobeTripNotFoundBody =>
+      'Diese Reise wurde gelöscht oder gehört zu einer anderen Sammlung.';
+
+  @override
+  String get wardrobeTripPackFromLookNothingAdded =>
+      'Dieser Look hat keine Teile zum Einpacken.';
+
+  @override
+  String wardrobeTripPackItemActions(String name) {
+    return 'Aktionen für $name';
+  }
+
+  @override
+  String get wardrobeTripPackItemAddError =>
+      'Konnte nicht zur Packliste hinzugefügt werden';
+
+  @override
+  String get wardrobeTripPackItemEmptyBody =>
+      'Füge Teile einzeln hinzu oder alles aus einem Look.';
+
+  @override
+  String get wardrobeTripPackItemPickerTitle => 'Zur Packliste hinzufügen';
+
+  @override
+  String get wardrobeTripPackItemRemoveAction => 'Von der Liste entfernen';
+
+  @override
+  String get wardrobeTripPackItemRemoveTitle => 'Von der Packliste entfernen?';
+
+  @override
+  String get wardrobeTripPackItemRemoveBody =>
+      'Das Teil bleibt in deiner Garderobe.';
+
+  @override
+  String get wardrobeTripPackItemRemoveError =>
+      'Teil konnte nicht entfernt werden';
+
+  @override
+  String get wardrobeTripPackItemRemoved => 'Von der Packliste entfernt';
+
+  @override
+  String get wardrobeTripPackItemUnknown => 'Kleidungsstück';
+
+  @override
+  String wardrobeTripPackItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Teile hinzugefügt',
+      one: '1 Teil hinzugefügt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripPackSourceFromLook => 'Aus einem Look';
+
+  @override
+  String get wardrobeTripPackStateError =>
+      'Teil konnte nicht aktualisiert werden';
+
+  @override
+  String wardrobeTripPackedProgress(int done, int total) {
+    return '$done von $total eingepackt';
+  }
+
+  @override
+  String wardrobeTripTimingUpcoming(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days Tagen',
+      one: 'Beginnt morgen',
+      zero: 'Beginnt heute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripTimingOngoing => 'Gerade unterwegs';
+
+  @override
+  String get wardrobeTripTimingPast => 'Vergangene Reise';
+
+  @override
+  String get wardrobeWishlistAdviceOwnSimilarTitle =>
+      'Du besitzt bereits ähnliche Teile';
+
+  @override
+  String wardrobeWishlistAdviceOwnSimilarBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Teile in deinem Besitz passen zu diesem Eintrag.',
+      one: '1 Teil in deinem Besitz passt zu diesem Eintrag.',
+    );
+    return '$_temp0 Brauchst du wirklich noch eins?';
+  }
+
+  @override
+  String get wardrobeWishlistAdviceColourFewTitle =>
+      'Wenig Teile in dieser Farbe';
+
+  @override
+  String wardrobeWishlistAdviceColourCountBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Diese Farbe passt nur zu $count Teilen deiner Garderobe und ist daher schwer zu kombinieren.',
+      one:
+          'Diese Farbe passt nur zu einem Teil deiner Garderobe und ist daher schwer zu kombinieren.',
+      zero:
+          'Noch nichts in deiner Garderobe hat diese Farbe, daher ist sie schwer zu kombinieren.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeWishlistFulfillNotFound =>
+      'Dieser Wunschlisten-Eintrag existiert nicht mehr.';
+
+  @override
+  String get wardrobeWishlistFulfillAlreadyDone =>
+      'Dieser Eintrag ist bereits als gekauft markiert.';
+
+  @override
+  String get wardrobeWishlistFulfillInvalidItem =>
+      'Wähle ein Teil aus dieser Sammlung.';
+
+  @override
+  String wardrobeReportSlotGapName(String role, String look) {
+    return '$role für $look';
+  }
+
+  @override
+  String wardrobeReportReasonKeep(int wears, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wears,
+      locale: localeName,
+      other: '$wears-mal getragen',
+      one: '1-mal getragen',
+    );
+    return '$_temp0 in den letzten $days Tagen. Ein echtes Lieblingsteil.';
+  }
+
+  @override
+  String wardrobeReportReasonReplace(int wears, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wears,
+      locale: localeName,
+      other: '$wears-mal getragen',
+      one: '1-mal getragen',
+    );
+    return '$_temp0 in den letzten $days Tagen trotz Schaden. Ersatz lohnt sich.';
+  }
+
+  @override
+  String wardrobeReportReasonDonate(int days) {
+    return 'In den letzten $days Tagen nicht getragen. Noch brauchbar, aber mit geringem Wiederverkaufswert.';
+  }
+
+  @override
+  String wardrobeReportReasonSell(int days) {
+    return 'In den letzten $days Tagen nicht getragen und hat noch einen Wiederverkaufswert.';
+  }
+
+  @override
+  String wardrobeReportReasonSellPrice(int days, String price) {
+    return 'In den letzten $days Tagen nicht getragen. Du könntest etwa $price zurückbekommen.';
+  }
+
+  @override
+  String get wardrobeReportReasonInRepair => 'Gerade in Reparatur.';
+
+  @override
+  String get wardrobeReportReasonDamageNote => 'Hat eine Schadensnotiz.';
+
+  @override
+  String get wardrobeReportReasonRuleWarning =>
+      'Eine deiner Outfit-Regeln markiert dieses Teil.';
+
+  @override
+  String wardrobeReportReasonCategoryGap(String category) {
+    return 'Eine Outfit-Regel braucht etwas aus $category, und du hast dort nichts.';
+  }
+
+  @override
+  String wardrobeReportReasonSlotGap(String role, String look) {
+    return 'Im Look „$look“ fehlt: $role.';
+  }
+
+  @override
+  String get wardrobeWishlistAdviceNoShoesTitle => 'Keine passenden Schuhe';
+
+  @override
+  String get wardrobeWishlistAdviceNoShoesBody =>
+      'Du hast weniger als 2 Paar Schuhe in dieser Farbfamilie. Dieser Kauf bleibt vielleicht ungetragen.';
+
+  @override
+  String get wardrobeWishlistAdviceGapTitle => 'Schließt eine echte Lücke';
+
+  @override
+  String wardrobeWishlistAdviceGapBody(String color) {
+    return 'Du besitzt noch nichts in $color.';
+  }
+
+  @override
+  String get wardrobeWishlistAtTargetPrice =>
+      'Der aktuelle Preis liegt bei oder unter deinem Zielpreis.';
+
+  @override
+  String get wardrobeWishlistBackToList => 'Zurück zur Wunschliste';
+
+  @override
+  String get wardrobeWishlistColourHint => 'z. B. Marineblau';
+
+  @override
+  String get wardrobeWishlistCountInvalid => 'Gib eine ganze Zahl ab 0 ein.';
+
+  @override
+  String wardrobeWishlistDeadlineChip(String date) {
+    return 'Kaufen bis $date';
+  }
+
+  @override
+  String get wardrobeWishlistDeadlineClear => 'Frist entfernen';
+
+  @override
+  String get wardrobeWishlistDeadlineNone => 'Keine Frist';
+
+  @override
+  String get wardrobeWishlistExpectedOutfitsHelp =>
+      'Wie viele Outfits du damit zusammenstellen könntest.';
+
+  @override
+  String get wardrobeWishlistFabricHint => 'z. B. 100 % Wolle';
+
+  @override
+  String get wardrobeWishlistFulfillError =>
+      'Konnte nicht als gekauft markiert werden';
+
+  @override
+  String get wardrobeWishlistFulfillPickerTitle =>
+      'Welches Teil hast du gekauft?';
+
+  @override
+  String get wardrobeWishlistFulfillSuccess => 'Als gekauft markiert';
+
+  @override
+  String wardrobeWishlistFulfilledOn(String date) {
+    return 'Gekauft am $date';
+  }
+
+  @override
+  String get wardrobeWishlistItemLoadError =>
+      'Wunschlisteneintrag konnte nicht geladen werden';
+
+  @override
+  String get wardrobeWishlistMoreActions => 'Weitere Wunschlisten-Aktionen';
+
+  @override
+  String get wardrobeWishlistNotFoundTitle =>
+      'Wunschlisteneintrag nicht gefunden';
+
+  @override
+  String get wardrobeWishlistNotFoundBody =>
+      'Er wurde entfernt oder gehört zu einer anderen Sammlung.';
+
+  @override
+  String get wardrobeWishlistOpenLink => 'Produktseite öffnen';
+
+  @override
+  String get wardrobeWishlistOpenLinkError =>
+      'Link konnte nicht geöffnet werden';
+
+  @override
+  String wardrobeWishlistPriceChartSemantics(int count, String price) {
+    return 'Preisdiagramm mit $count Beobachtungen, zuletzt $price';
+  }
+
+  @override
+  String get wardrobeWishlistPriceEventAdded => 'Preis erfasst';
+
+  @override
+  String get wardrobeWishlistPriceEventError =>
+      'Preis konnte nicht erfasst werden';
+
+  @override
+  String get wardrobeWishlistPriceEventSourceHint =>
+      'z. B. Geschäft oder Website (optional)';
+
+  @override
+  String get wardrobeWishlistPriceHistoryEmpty => 'Noch keine Preise erfasst.';
+
+  @override
+  String get wardrobeWishlistPriceInvalid =>
+      'Gib einen gültigen Preis ein, z. B. 49,90';
+
+  @override
+  String get wardrobeWishlistPriceSourceManual => 'Manuell erfasst';
+
+  @override
+  String wardrobeWishlistPriorityChip(String priority) {
+    return 'Priorität: $priority';
+  }
+
+  @override
+  String get wardrobeWishlistProductHint => 'z. B. Klassischer Trenchcoat';
+
+  @override
+  String get wardrobeWishlistSizeHint => 'z. B. M oder 40';
+
+  @override
+  String wardrobeWishlistTargetPriceChip(String price) {
+    return 'Ziel $price';
+  }
+
+  @override
+  String get wardrobeWishlistUrlInvalid =>
+      'Gib einen Link ein, der mit http:// oder https:// beginnt';
+
+  @override
+  String get wardrobeWishlistViewBoughtItem => 'Teil ansehen';
+
+  @override
+  String wardrobeSharedViewerSharedWith(String label) {
+    return 'Geteilt mit $label';
+  }
+
+  @override
+  String get aboutLinkError => 'Der Link konnte nicht geöffnet werden.';
+
+  @override
+  String get settingsNoPermission =>
+      'Dafür fehlt dir in dieser Sammlung die Berechtigung.';
+
+  @override
+  String get settingsOwnerRequired =>
+      'Das kann nur der Eigentümer der Sammlung.';
+
+  @override
+  String get settingsSystemRoleLocked =>
+      'Integrierte Rollen können nicht umbenannt oder gelöscht werden.';
+
+  @override
+  String get settingsSystemRoleNameHint =>
+      'Der Name einer integrierten Rolle ist fest.';
+
+  @override
+  String get settingsRolesSystemHint =>
+      'Integrierte Rollen behalten ihren Namen, aber du kannst ändern, was sie erlauben (außer Eigentümer). Für alles andere erstelle eine eigene Rolle.';
+
+  @override
+  String settingsLogRetryResult(int succeeded, int retried) {
+    return '$succeeded von $retried Benachrichtigungen zugestellt.';
+  }
+
+  @override
+  String get settingsLogLoadMore => 'Ältere Einträge laden';
+
+  @override
+  String get settingsTrashEmptyAction => 'Papierkorb leeren';
+
+  @override
+  String get settingsTrashEmptyTitle => 'Papierkorb leeren?';
+
+  @override
+  String get settingsTrashEmptyBody =>
+      'Alle Gegenstände im Papierkorb werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String settingsTrashEmptied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände endgültig gelöscht.',
+      one: '1 Gegenstand endgültig gelöscht.',
+      zero: 'Der Papierkorb war bereits leer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsBillingHistoryTitle => 'Zahlungsverlauf';
+
+  @override
+  String get settingsBillingPayment => 'Zahlung';
+
+  @override
+  String settingsBillingFailed(String date) {
+    return '$date · Zahlung fehlgeschlagen';
+  }
+
+  @override
+  String get payStoreReceiptInUse =>
+      'Dieser Kauf ist bereits mit einem anderen Hoomi-Konto verknüpft.';
+
+  @override
+  String get payStorePending =>
+      'Dein Kauf ist noch ausstehend. Dein Tarif wird aktualisiert, sobald der Store ihn bestätigt.';
+
+  @override
+  String get payStoreVerifyLater =>
+      'Dein Kauf ist abgeschlossen, aber der Server konnte ihn noch nicht bestätigen. Hoomi versucht es beim nächsten Öffnen der App erneut.';
+
+  @override
+  String get payStoreReceiptInvalid =>
+      'Der Store konnte diesen Kauf nicht bestätigen. Falls dir etwas berechnet wurde, wende dich an den Support.';
+
+  @override
+  String get settingsOfflineError =>
+      'Du bist offline. Stelle eine Verbindung her und versuche es erneut.';
+
+  @override
+  String memberYou(String name) {
+    return '$name (du)';
+  }
+
+  @override
+  String settingsActionsFor(String name) {
+    return 'Aktionen für $name';
+  }
+
+  @override
+  String get memberChangeRole => 'Rolle ändern';
+
+  @override
+  String memberChangeRoleTitle(String name) {
+    return 'Rolle für $name';
+  }
+
+  @override
+  String get memberRoleUnknown => 'Keine Rolle';
+
+  @override
+  String get roleSystemOwner => 'Besitzer';
+
+  @override
+  String get roleSystemAdmin => 'Admin';
+
+  @override
+  String get roleSystemMember => 'Mitglied';
+
+  @override
+  String get roleSystemGuest => 'Gast';
+
+  @override
+  String get membersNoMatches => 'Keine Mitglieder passen zu deiner Suche.';
+
+  @override
+  String get settingsShareLink => 'Teilen';
+
+  @override
+  String get inviteCreatedTitle => 'Einladungslink ist bereit';
+
+  @override
+  String get inviteCreatedBody =>
+      'Sende diesen Link an die Personen, die du einladen möchtest. Er wird nur einmal angezeigt – kopiere oder teile ihn jetzt.';
+
+  @override
+  String get invitesListHint =>
+      'Ein Link wird nur beim Erstellen angezeigt. Verloren? Lösche ihn und erstelle eine neue Einladung.';
+
+  @override
+  String get inviteCreateHint =>
+      'Neue Mitglieder erhalten die Rolle „Mitglied“. Du kannst sie später unter „Mitglieder“ ändern.';
+
+  @override
+  String get inviteUsesLabel => 'Wie viele Personen ihn nutzen können';
+
+  @override
+  String get inviteValidForLabel => 'Gültig für';
+
+  @override
+  String inviteValidDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteUsesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Noch $count Nutzungen',
+      one: 'Noch 1 Nutzung',
+      zero: 'Keine Nutzung mehr übrig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareCreatedTitle => 'Freigabelink ist bereit';
+
+  @override
+  String get shareCreateScopeHint =>
+      'Jeder mit dem Link kann alle Gegenstände dieser Sammlung ansehen – ohne Preise und private Details.';
+
+  @override
+  String get shareClearExpiry => 'Ablaufdatum entfernen';
+
+  @override
+  String get shareScopeAll => 'Ganze Sammlung';
+
+  @override
+  String get shareScopeFiltered => 'Ausgewählte Gegenstände';
+
+  @override
+  String get permCategoryItems => 'Gegenstände';
+
+  @override
+  String get permCategoryLocations => 'Orte';
+
+  @override
+  String get permCategoryTags => 'Tags';
+
+  @override
+  String get permCategoryLabels => 'Etiketten';
+
+  @override
+  String get permCategoryFinancial => 'Preise & Finanzen';
+
+  @override
+  String get permCategoryAttachments => 'Anhänge';
+
+  @override
+  String get permCategoryMaintenance => 'Wartung';
+
+  @override
+  String get permCategoryLending => 'Verleih';
+
+  @override
+  String get permCategoryShares => 'Freigabelinks';
+
+  @override
+  String get permCategoryBackups => 'Backups';
+
+  @override
+  String get permCategoryUsers => 'Mitglieder';
+
+  @override
+  String get permCategoryRoles => 'Rollen';
+
+  @override
+  String get permCategorySettings => 'Sammlungseinstellungen';
+
+  @override
+  String get permCategoryApiKeys => 'API-Schlüssel';
+
+  @override
+  String get permCategoryReports => 'Berichte';
+
+  @override
+  String get permCategoryNotifications => 'Benachrichtigungen';
+
+  @override
+  String get permActionView => 'Ansehen';
+
+  @override
+  String get permActionCreate => 'Erstellen';
+
+  @override
+  String get permActionEdit => 'Bearbeiten';
+
+  @override
+  String get permActionDelete => 'Löschen';
+
+  @override
+  String get permActionInvite => 'Einladen';
+
+  @override
+  String get permActionRemove => 'Entfernen';
+
+  @override
+  String get permActionRestore => 'Wiederherstellen';
+
+  @override
+  String get permActionManage => 'Verwalten';
+
+  @override
+  String rolePermissionsSelected(int selected, int total) {
+    return '$selected von $total';
+  }
+
+  @override
+  String roleDeleteInUse(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Mitglieder haben diese Rolle noch. Weise zuerst eine andere Rolle zu.',
+      one:
+          '1 Mitglied hat diese Rolle noch. Weise zuerst eine andere Rolle zu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apiKeyAccessInventory => 'Zugriff aufs Inventar';
+
+  @override
+  String get apiKeyAccessNotifications => 'Zugriff auf Benachrichtigungen';
+
+  @override
+  String get apiKeyAccessNone => 'Keiner';
+
+  @override
+  String get apiKeyAccessRead => 'Nur lesen';
+
+  @override
+  String get apiKeyAccessReadWrite => 'Lesen & schreiben';
+
+  @override
+  String get apiKeyExpiryLabel => 'Läuft ab nach';
+
+  @override
+  String get apiKeyExpiryNever => 'Nie';
+
+  @override
+  String get apiKeyExpired => 'Abgelaufen';
+
+  @override
+  String notifierDeleteTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String get notifierDeleteBody =>
+      'An dieses Ziel werden keine Benachrichtigungen mehr gesendet.';
+
+  @override
+  String get trashRetentionHint =>
+      'Gelöschte Gegenstände bleiben eine Weile hier, danach entfernt der Server sie endgültig.';
+
+  @override
+  String trashDeletedOn(String date) {
+    return 'Gelöscht am $date';
+  }
+
+  @override
+  String trashPurgesOn(String date) {
+    return 'Wird am $date endgültig entfernt';
+  }
+
+  @override
+  String trashDeleteForeverTitle(String name) {
+    return '„$name“ endgültig löschen?';
+  }
+
+  @override
+  String get trashDeleteForeverBody =>
+      'Der Gegenstand wird mit seinen Fotos und Dokumenten endgültig entfernt. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get toolsSectionData => 'Import, Export & Backup';
+
+  @override
+  String get toolsRun => 'Ausführen';
+
+  @override
+  String toolsActionResult(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fertig. $count Gegenstände aktualisiert.',
+      one: 'Fertig. 1 Gegenstand aktualisiert.',
+      zero: 'Fertig. Es musste nichts geändert werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String toolsWipeResult(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Inventar geleert. $count Gegenstände gelöscht.',
+      one: 'Inventar geleert. 1 Gegenstand gelöscht.',
+      zero: 'Inventar geleert. Es gab keine Gegenstände.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toolsUtilityEnsureAssetIdsDescription =>
+      'Gibt jedem Gegenstand ohne Inventarnummer die nächste freie Nummer.';
+
+  @override
+  String get toolsUtilitySetPrimaryPhotosDescription =>
+      'Macht bei Gegenständen ohne Hauptfoto das erste Foto zum Hauptfoto.';
+
+  @override
+  String get toolsUtilityCreateThumbnailsDescription =>
+      'Erstellt fehlende Vorschaubilder, damit Listen schneller laden.';
+
+  @override
+  String get toolsUtilityZeroDatetimesDescription =>
+      'Setzt die Uhrzeit von Kauf-, Verkaufs- und Garantiedaten auf Mitternacht. Behebt Daten, die um einen Tag verschoben sind.';
+
+  @override
+  String get toolsWipeDialogBody =>
+      'Alle Gegenstände dieser Sammlung werden mit ihren Fotos und Dokumenten endgültig gelöscht. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get toolsWipeAlsoTags => 'Auch alle Tags löschen';
+
+  @override
+  String get toolsWipeAlsoLocations => 'Auch alle Orte löschen';
+
+  @override
+  String get toolsWipeAlsoMaintenance => 'Auch alle Wartungseinträge löschen';
+
+  @override
+  String get collectionReadOnlyHint =>
+      'Nur Mitglieder mit Berechtigung für die Sammlungseinstellungen können das ändern.';
+
+  @override
+  String get collectionWarrantyDaysHelp =>
+      'Wie viele Tage vor Garantieende du erinnert wirst. 0 = am Tag selbst.';
+
+  @override
+  String get subscriptionUsageLoadError =>
+      'Die Nutzung konnte nicht geladen werden. Zum Aktualisieren nach unten ziehen.';
+
+  @override
+  String get subscriptionStatusTrial => 'Testphase';
+
+  @override
+  String get subscriptionStatusExpired => 'Abgelaufen';
+
+  @override
+  String get subscriptionStatusSuspended => 'Gesperrt';
+
+  @override
+  String get subscriptionPaymentOverdue =>
+      'Deine letzte Zahlung ist fehlgeschlagen. Aktualisiere deine Zahlungsdaten, um deinen Tarif zu behalten.';
+
+  @override
+  String get subscriptionUsageCollections => 'Sammlungen';
+
+  @override
+  String get subscriptionUsageStorageMb => 'Speicher (MB)';
+
+  @override
+  String get subscriptionUsageAiCalls => 'KI-Anfragen diesen Monat';
+
+  @override
+  String get notificationLogTopicLabel => 'Ereignis';
+
+  @override
+  String get notificationLogStatusLabel => 'Status';
+
+  @override
+  String get notificationLogUnknownNotifier => 'Gelöschter Notifier';
+
+  @override
+  String get notificationLogNotifier => 'Notifier';
+
+  @override
+  String itemsImportCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import abgeschlossen. $count Gegenstände importiert.',
+      one: 'Import abgeschlossen. 1 Gegenstand importiert.',
+      zero: 'Import abgeschlossen. Es wurden keine Zeilen importiert.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsBulkSetArchived => 'Archivieren oder wiederherstellen';
+
+  @override
+  String get itemsBulkArchivedSwitch => 'Archiviert';
+
+  @override
+  String get itemsDuplicateResetQuantity => 'Menge der Kopie auf 1 setzen';
+
+  @override
+  String get itemsLendingAlreadyLent =>
+      'Dieser Gegenstand ist bereits verliehen. Markiere ihn zuerst als zurückgegeben.';
+
+  @override
+  String get itemsTabNoPermission =>
+      'Du hast keine Berechtigung, dies in dieser Sammlung zu sehen.';
+
+  @override
+  String get tagsNameTaken =>
+      'Es gibt bereits einen Tag mit diesem Namen. Wähle einen anderen Namen.';
+
+  @override
+  String get tagsNoLongerExists =>
+      'Diesen Tag gibt es nicht mehr. Er wurde vielleicht auf einem anderen Gerät gelöscht.';
+
+  @override
+  String get templatesStaleReference =>
+      'Der gewählte Ort oder ein Tag existiert nicht mehr. Wähle einen anderen und versuche es erneut.';
 }

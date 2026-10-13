@@ -11,8 +11,8 @@ _$WardrobeTripImpl _$$WardrobeTripImplFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       groupId: json['group_id'] as String,
       destination: json['destination'] as String,
-      startDate: _dateTimeFromJson(json['start_date']),
-      endDate: _dateTimeFromJson(json['end_date']),
+      startDate: _tripDayFromJson(_readStartDay(json, 'start_date')),
+      endDate: _tripDayFromJson(_readEndDay(json, 'end_date')),
       weatherSnapshot: json['weather_snapshot'] as String?,
       activitiesJson: json['activities_json'] as String?,
       luggageCapacity:
@@ -25,6 +25,7 @@ _$WardrobeTripImpl _$$WardrobeTripImplFromJson(Map<String, dynamic> json) =>
       returnedCount: (json['returned_count'] as num?)?.toInt() ?? 0,
       createdAt: _dateTimeFromJson(json['created_at']),
       updatedAt: _dateTimeFromJson(json['updated_at']),
+      lastEvaluatedAt: _nullableDateTimeFromJson(json['last_evaluated_at']),
     );
 
 Map<String, dynamic> _$$WardrobeTripImplToJson(_$WardrobeTripImpl instance) =>
@@ -32,8 +33,8 @@ Map<String, dynamic> _$$WardrobeTripImplToJson(_$WardrobeTripImpl instance) =>
       'id': instance.id,
       'group_id': instance.groupId,
       'destination': instance.destination,
-      'start_date': _dateTimeToJson(instance.startDate),
-      'end_date': _dateTimeToJson(instance.endDate),
+      'start_date': _tripDayToJson(instance.startDate),
+      'end_date': _tripDayToJson(instance.endDate),
       'weather_snapshot': instance.weatherSnapshot,
       'activities_json': instance.activitiesJson,
       'luggage_capacity': instance.luggageCapacity,
@@ -44,14 +45,15 @@ Map<String, dynamic> _$$WardrobeTripImplToJson(_$WardrobeTripImpl instance) =>
       'returned_count': instance.returnedCount,
       'created_at': _dateTimeToJson(instance.createdAt),
       'updated_at': _dateTimeToJson(instance.updatedAt),
+      'last_evaluated_at': _nullableDateTimeToJson(instance.lastEvaluatedAt),
     };
 
 _$WardrobeTripWriteRequestImpl _$$WardrobeTripWriteRequestImplFromJson(
   Map<String, dynamic> json,
 ) => _$WardrobeTripWriteRequestImpl(
   destination: json['destination'] as String,
-  startDate: _dateTimeFromJson(json['start_date']),
-  endDate: _dateTimeFromJson(json['end_date']),
+  startDate: _tripDayFromJson(json['start_date']),
+  endDate: _tripDayFromJson(json['end_date']),
   weatherSnapshot: json['weather_snapshot'] as String?,
   activitiesJson: json['activities_json'] as String?,
   luggageCapacity:
@@ -64,34 +66,8 @@ Map<String, dynamic> _$$WardrobeTripWriteRequestImplToJson(
   _$WardrobeTripWriteRequestImpl instance,
 ) => <String, dynamic>{
   'destination': instance.destination,
-  'start_date': _dateTimeToJson(instance.startDate),
-  'end_date': _dateTimeToJson(instance.endDate),
-  'weather_snapshot': instance.weatherSnapshot,
-  'activities_json': instance.activitiesJson,
-  'luggage_capacity': instance.luggageCapacity,
-  'laundry_available': instance.laundryAvailable,
-  'notes': instance.notes,
-};
-
-_$WardrobeTripUpdateRequestImpl _$$WardrobeTripUpdateRequestImplFromJson(
-  Map<String, dynamic> json,
-) => _$WardrobeTripUpdateRequestImpl(
-  destination: json['destination'] as String?,
-  startDate: _nullableDateTimeFromJson(json['start_date']),
-  endDate: _nullableDateTimeFromJson(json['end_date']),
-  weatherSnapshot: json['weather_snapshot'] as String?,
-  activitiesJson: json['activities_json'] as String?,
-  luggageCapacity: json['luggage_capacity'] as String?,
-  laundryAvailable: json['laundry_available'] as bool?,
-  notes: json['notes'] as String?,
-);
-
-Map<String, dynamic> _$$WardrobeTripUpdateRequestImplToJson(
-  _$WardrobeTripUpdateRequestImpl instance,
-) => <String, dynamic>{
-  'destination': instance.destination,
-  'start_date': _nullableDateTimeToJson(instance.startDate),
-  'end_date': _nullableDateTimeToJson(instance.endDate),
+  'start_date': _tripDayToJson(instance.startDate),
+  'end_date': _tripDayToJson(instance.endDate),
   'weather_snapshot': instance.weatherSnapshot,
   'activities_json': instance.activitiesJson,
   'luggage_capacity': instance.luggageCapacity,
@@ -178,6 +154,10 @@ _$WardrobePackingFindingImpl _$$WardrobePackingFindingImplFromJson(
   dismissed: json['dismissed'] as bool? ?? false,
   dismissedAt: _nullableDateTimeFromJson(json['dismissed_at']),
   evaluatedAt: _dateTimeFromJson(json['evaluated_at']),
+  key: json['key'] as String?,
+  code: json['code'] as String?,
+  params: json['params'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  current: json['current'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$$WardrobePackingFindingImplToJson(
@@ -193,6 +173,10 @@ Map<String, dynamic> _$$WardrobePackingFindingImplToJson(
   'dismissed': instance.dismissed,
   'dismissed_at': _nullableDateTimeToJson(instance.dismissedAt),
   'evaluated_at': _dateTimeToJson(instance.evaluatedAt),
+  'key': instance.key,
+  'code': instance.code,
+  'params': instance.params,
+  'current': instance.current,
 };
 
 _$WardrobeTripDetailResponseImpl _$$WardrobeTripDetailResponseImplFromJson(
@@ -211,6 +195,13 @@ _$WardrobeTripDetailResponseImpl _$$WardrobeTripDetailResponseImplFromJson(
           )
           .toList() ??
       const <WardrobePackingFinding>[],
+  currentFindings:
+      (json['current_findings'] as List<dynamic>?)
+          ?.map(
+            (e) => WardrobePackingFinding.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const <WardrobePackingFinding>[],
 );
 
 Map<String, dynamic> _$$WardrobeTripDetailResponseImplToJson(
@@ -219,6 +210,7 @@ Map<String, dynamic> _$$WardrobeTripDetailResponseImplToJson(
   'trip': instance.trip.toJson(),
   'items': instance.items.map((e) => e.toJson()).toList(),
   'findings': instance.findings.map((e) => e.toJson()).toList(),
+  'current_findings': instance.currentFindings.map((e) => e.toJson()).toList(),
 };
 
 _$WardrobeTripsListResponseImpl _$$WardrobeTripsListResponseImplFromJson(
@@ -229,11 +221,15 @@ _$WardrobeTripsListResponseImpl _$$WardrobeTripsListResponseImplFromJson(
           ?.map((e) => WardrobeTrip.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <WardrobeTrip>[],
+  hasMore: json['has_more'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$$WardrobeTripsListResponseImplToJson(
   _$WardrobeTripsListResponseImpl instance,
-) => <String, dynamic>{'trips': instance.trips.map((e) => e.toJson()).toList()};
+) => <String, dynamic>{
+  'trips': instance.trips.map((e) => e.toJson()).toList(),
+  'has_more': instance.hasMore,
+};
 
 _$WardrobeTripDeleteResponseImpl _$$WardrobeTripDeleteResponseImplFromJson(
   Map<String, dynamic> json,
@@ -375,40 +371,6 @@ Map<String, dynamic> _$$WardrobeWishlistWriteRequestImplToJson(
   'purchase_deadline': _nullableDateTimeToJson(instance.purchaseDeadline),
 };
 
-_$WardrobeWishlistUpdateRequestImpl
-_$$WardrobeWishlistUpdateRequestImplFromJson(Map<String, dynamic> json) =>
-    _$WardrobeWishlistUpdateRequestImpl(
-      product: json['product'] as String?,
-      url: json['url'] as String?,
-      desiredSize: json['desired_size'] as String?,
-      desiredColour: json['desired_colour'] as String?,
-      fabricNote: json['fabric_note'] as String?,
-      targetPriceMinor: (json['target_price_minor'] as num?)?.toInt(),
-      currency: json['currency'] as String?,
-      priority: json['priority'] as String?,
-      reason: json['reason'] as String?,
-      expectedOutfitCount: (json['expected_outfit_count'] as num?)?.toInt(),
-      availability: json['availability'] as String?,
-      purchaseDeadline: _nullableDateTimeFromJson(json['purchase_deadline']),
-    );
-
-Map<String, dynamic> _$$WardrobeWishlistUpdateRequestImplToJson(
-  _$WardrobeWishlistUpdateRequestImpl instance,
-) => <String, dynamic>{
-  'product': instance.product,
-  'url': instance.url,
-  'desired_size': instance.desiredSize,
-  'desired_colour': instance.desiredColour,
-  'fabric_note': instance.fabricNote,
-  'target_price_minor': instance.targetPriceMinor,
-  'currency': instance.currency,
-  'priority': instance.priority,
-  'reason': instance.reason,
-  'expected_outfit_count': instance.expectedOutfitCount,
-  'availability': instance.availability,
-  'purchase_deadline': _nullableDateTimeToJson(instance.purchaseDeadline),
-};
-
 _$WardrobePriceEventImpl _$$WardrobePriceEventImplFromJson(
   Map<String, dynamic> json,
 ) => _$WardrobePriceEventImpl(
@@ -482,11 +444,15 @@ _$WardrobeWishlistListResponseImpl _$$WardrobeWishlistListResponseImplFromJson(
           ?.map((e) => WardrobeWishlistItem.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <WardrobeWishlistItem>[],
+  hasMore: json['has_more'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$$WardrobeWishlistListResponseImplToJson(
   _$WardrobeWishlistListResponseImpl instance,
-) => <String, dynamic>{'items': instance.items.map((e) => e.toJson()).toList()};
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'has_more': instance.hasMore,
+};
 
 _$WardrobeWishlistDeleteResponseImpl
 _$$WardrobeWishlistDeleteResponseImplFromJson(Map<String, dynamic> json) =>
@@ -578,6 +544,10 @@ _$WardrobeResaleListingImpl _$$WardrobeResaleListingImplFromJson(
   soldAt: _nullableDateTimeFromJson(json['sold_at']),
   forced: json['forced'] as bool? ?? false,
   delistedAt: _nullableDateTimeFromJson(json['delisted_at']),
+  condition: json['condition'] as String?,
+  suggestedCondition: json['suggested_condition'] as String?,
+  suggestedPriceMinor: (json['suggested_price_minor'] as num?)?.toInt(),
+  suggestedCurrency: json['suggested_currency'] as String?,
   createdAt: _dateTimeFromJson(json['created_at']),
   updatedAt: _dateTimeFromJson(json['updated_at']),
 );
@@ -612,6 +582,10 @@ Map<String, dynamic> _$$WardrobeResaleListingImplToJson(
   'sold_at': _nullableDateTimeToJson(instance.soldAt),
   'forced': instance.forced,
   'delisted_at': _nullableDateTimeToJson(instance.delistedAt),
+  'condition': instance.condition,
+  'suggested_condition': instance.suggestedCondition,
+  'suggested_price_minor': instance.suggestedPriceMinor,
+  'suggested_currency': instance.suggestedCurrency,
   'created_at': _dateTimeToJson(instance.createdAt),
   'updated_at': _dateTimeToJson(instance.updatedAt),
 };
@@ -671,6 +645,7 @@ _$$WardrobeResaleCreateListingRequestImplFromJson(Map<String, dynamic> json) =>
       initialAskingPriceMinor: (json['initial_asking_price_minor'] as num)
           .toInt(),
       minPriceMinor: (json['min_price_minor'] as num?)?.toInt(),
+      condition: json['condition'] as String?,
     );
 
 Map<String, dynamic> _$$WardrobeResaleCreateListingRequestImplToJson(
@@ -684,6 +659,7 @@ Map<String, dynamic> _$$WardrobeResaleCreateListingRequestImplToJson(
   'listing_url': instance.listingUrl,
   'initial_asking_price_minor': instance.initialAskingPriceMinor,
   'min_price_minor': instance.minPriceMinor,
+  'condition': instance.condition,
 };
 
 _$WardrobeResaleUpdateListingRequestImpl
@@ -696,6 +672,8 @@ _$$WardrobeResaleUpdateListingRequestImplFromJson(Map<String, dynamic> json) =>
       listingUrl: json['listing_url'] as String?,
       listingDate: _nullableDateTimeFromJson(json['listing_date']),
       minPriceMinor: (json['min_price_minor'] as num?)?.toInt(),
+      condition: json['condition'] as String?,
+      status: json['status'] as String?,
     );
 
 Map<String, dynamic> _$$WardrobeResaleUpdateListingRequestImplToJson(
@@ -708,6 +686,8 @@ Map<String, dynamic> _$$WardrobeResaleUpdateListingRequestImplToJson(
   'listing_url': instance.listingUrl,
   'listing_date': _nullableDateTimeToJson(instance.listingDate),
   'min_price_minor': instance.minPriceMinor,
+  'condition': instance.condition,
+  if (instance.status case final value?) 'status': value,
 };
 
 _$WardrobeResaleReducePriceRequestImpl

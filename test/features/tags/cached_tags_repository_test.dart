@@ -1,5 +1,6 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/features/tags/data/cached_tags_repository.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
@@ -63,29 +64,70 @@ void main() {
       expect(rows.single.entityId, 'tag-1');
     });
 
-    test('cache hit returns cached value without network round-trip', () async {
-      await db
-          .into(db.cachedEntities)
-          .insert(
-            CachedEntitiesCompanion.insert(
-              id: '1:tag_detail:tag-1',
-              groupId: 1,
-              entityType: 'tag_detail',
-              entityId: 'tag-1',
-              payloadJson:
-                  '{"id":"tag-1","name":"Cached","description":"","color":"#000","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
-              updatedAt: 1700000000000,
-            ),
-          );
+    Future<void> seedDetail(String name) => db
+        .into(db.cachedEntities)
+        .insert(
+          CachedEntitiesCompanion.insert(
+            id: '1:tag_detail:tag-1',
+            groupId: 1,
+            entityType: 'tag_detail',
+            entityId: 'tag-1',
+            payloadJson:
+                '{"id":"tag-1","name":"$name","description":"","color":"#000000","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
+            updatedAt: 1700000000000,
+          ),
+        );
+
+    test('network wins over a cached row and refreshes it', () async {
+      await seedDetail('Cached');
       when(
         () => inner.getTag(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => sampleTag());
 
       final result = await cache.getTag('tag-1');
-      expect(result.name, 'Cached');
+      expect(result.name, 'Lighting');
+      final row = await db.select(db.cachedEntities).getSingle();
+      expect(row.payloadJson, contains('Lighting'));
+    });
 
-      // Background refresh fires; wait for microtask to settle.
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+    test('serves the cached row when the network is down', () async {
+      await seedDetail('Cached');
+      when(
+        () => inner.getTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const NetworkException(message: 'offline'));
+
+      final result = await cache.getTag('tag-1');
+      expect(result.name, 'Cached');
+    });
+
+    test('rethrows a network error when nothing is cached', () async {
+      when(
+        () => inner.getTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const NetworkException(message: 'offline'));
+
+      expect(() => cache.getTag('tag-1'), throwsA(isA<NetworkException>()));
+    });
+
+    test('404 drops the cached row instead of serving it', () async {
+      await seedDetail('Cached');
+      when(
+        () => inner.getTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const NotFoundException(message: 'gone'));
+
+      await expectLater(
+        cache.getTag('tag-1'),
+        throwsA(isA<NotFoundException>()),
+      );
+      expect(await db.select(db.cachedEntities).get(), isEmpty);
+    });
+
+    test('403 is not masked by the cache', () async {
+      await seedDetail('Cached');
+      when(
+        () => inner.getTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const ForbiddenException(message: 'no'));
+
+      expect(() => cache.getTag('tag-1'), throwsA(isA<ForbiddenException>()));
     });
 
     test(
@@ -132,6 +174,37 @@ void main() {
       final rows = await db.select(db.cachedEntities).get();
       expect(rows.where((r) => r.entityType == 'tag_list'), isNotEmpty);
     });
+
+    test('refetches after a create instead of replaying the cache', () async {
+      when(
+        () => inner.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleTag()]);
+      await cache.fetchTags();
+
+      when(
+        () => inner.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleTag(), sampleTag(id: 'tag-2')]);
+      final second = await cache.fetchTags();
+
+      expect(second.map((t) => t.id), ['tag-1', 'tag-2']);
+      final listRows = (await db.select(db.cachedEntities).get()).where(
+        (r) => r.entityType == 'tag_list',
+      );
+      expect(listRows, hasLength(1), reason: 'one stable list row');
+    });
+
+    test('serves the last list when offline', () async {
+      when(
+        () => inner.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleTag()]);
+      await cache.fetchTags();
+
+      when(
+        () => inner.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const ServerException(message: '503'));
+      final offline = await cache.fetchTags();
+      expect(offline.single.id, 'tag-1');
+    });
   });
 
   group('mutations bypass cache', () {
@@ -145,6 +218,19 @@ void main() {
       verify(
         () => inner.createTag(any(), cancelToken: any(named: 'cancelToken')),
       ).called(1);
+    });
+
+    test('deleteTag drops the cached detail row', () async {
+      when(
+        () => inner.getTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleTag());
+      when(
+        () => inner.deleteTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async {});
+      await cache.getTag('tag-1');
+
+      await cache.deleteTag('tag-1');
+      expect(await db.select(db.cachedEntities).get(), isEmpty);
     });
   });
 }

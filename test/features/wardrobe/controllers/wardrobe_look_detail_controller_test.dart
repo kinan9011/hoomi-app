@@ -32,7 +32,7 @@ void main() {
       ),
     ).thenAnswer(
       (_) async => const WardrobeLookDetail(
-        look: {'Name': 'Casual Friday', 'Occasion': 'casual'},
+        look: {'name': 'Casual Friday', 'occasion': 'casual'},
         items: [_item1, _item2],
       ),
     );
@@ -45,42 +45,96 @@ void main() {
 
   tearDown(() => controller.dispose());
 
-  test('load parses the PascalCase Look/Items shape defensively', () async {
+  test('load maps a 404 to notFound, not a generic failure', () async {
+    when(
+      () => repository.fetchLook(
+        'look-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenThrow(const NotFoundException(message: 'look not found'));
+    await controller.load();
+    expect(controller.state.status, WardrobeLookDetailStatus.notFound);
+  });
+
+  test('load parses the snake_case look/items shape (WR34)', () async {
     await controller.load();
     expect(controller.state.status, WardrobeLookDetailStatus.loaded);
     expect(controller.state.meta!.name, 'Casual Friday');
     expect(controller.state.items, [_item1, _item2]);
   });
 
-  test(
-    'updateMeta never sends an items field (preserves membership)',
-    () async {
-      await controller.load();
-      when(
-        () => repository.updateLook(
-          'look-1',
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((invocation) async {
-        final request =
-            invocation.positionalArguments[1] as WardrobeLookWriteRequest;
-        expect(request.items, isNull);
-        return const WardrobeLookSaveResult(
-          look: {'Name': 'Weekend'},
-          items: [_item1, _item2],
-        );
-      });
-
-      final ok = await controller.updateMeta(
-        const WardrobeLookWriteRequest(name: 'Weekend'),
+  test('updateMeta leaves items out of the PUT: the backend keeps the '
+      "look's items (WR23)", () async {
+    await controller.load();
+    when(
+      () => repository.updateLook(
+        'look-1',
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((invocation) async {
+      final request =
+          invocation.positionalArguments[1] as WardrobeLookWriteRequest;
+      expect(request.items, isNull);
+      expect(request.toJson().containsKey('items'), isFalse);
+      return const WardrobeLookSaveResult(
+        look: {'name': 'Weekend'},
+        items: [_item1, _item2],
+        warnings: [
+          WardrobeRuleFinding(severity: 'warning', explanation: 'Too warm'),
+        ],
       );
+    });
 
-      expect(ok, isTrue);
-      expect(controller.state.meta!.name, 'Weekend');
-      expect(controller.state.items, [_item1, _item2]);
-    },
-  );
+    final ok = await controller.updateMeta(
+      const WardrobeLookWriteRequest(name: 'Weekend', notes: 'Light'),
+    );
+
+    expect(ok, isTrue);
+    expect(controller.state.meta!.name, 'Weekend');
+    // ent omits empty/zero fields: what was sent fills the gaps.
+    expect(controller.state.meta!.notes, 'Light');
+    expect(controller.state.items, [_item1, _item2]);
+    expect(controller.state.lastWarnings.single.explanation, 'Too warm');
+  });
+
+  test('a blocked updateMeta can be retried with forceSave', () async {
+    await controller.load();
+    final sent = <WardrobeLookWriteRequest>[];
+    when(
+      () => repository.updateLook(
+        'look-1',
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((invocation) async {
+      final request =
+          invocation.positionalArguments[1] as WardrobeLookWriteRequest;
+      sent.add(request);
+      if (request.forceSave != true) {
+        throw const WardrobeLookBlockedException(
+          blocks: [WardrobeRuleFinding(severity: 'block')],
+          message: 'blocked',
+        );
+      }
+      return const WardrobeLookSaveResult(items: [_item1, _item2]);
+    });
+
+    expect(
+      await controller.updateMeta(const WardrobeLookWriteRequest(name: 'A')),
+      isFalse,
+    );
+    expect(
+      await controller.updateMeta(
+        const WardrobeLookWriteRequest(name: 'A'),
+        forceSave: true,
+      ),
+      isTrue,
+    );
+    expect(sent.last.forceSave, isTrue);
+    expect(sent.last.items, isNull);
+    expect(controller.state.saveBlocks, isNull);
+  });
 
   test(
     'a would_be_blocked save exposes the rule findings, never a silent success',
@@ -122,6 +176,10 @@ void main() {
           invocation.positionalArguments[1] as WardrobeLookWriteRequest;
       expect(request.items, hasLength(3));
       expect(request.items!.last.itemId, 'item-3');
+      // Placed after the last item, keeping the meta fields.
+      expect(request.items!.last.position, 2);
+      expect(request.name, 'Casual Friday');
+      expect(request.occasion, 'casual');
       return const WardrobeLookSaveResult(
         items: [
           _item1,

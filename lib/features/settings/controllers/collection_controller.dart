@@ -22,12 +22,12 @@ class CollectionState {
 
   final AsyncValue<GroupInfo> groupInfo;
   final bool isSaving;
-  final String? sectionError;
+  final Object? sectionError;
 
   CollectionState copyWith({
     AsyncValue<GroupInfo>? groupInfo,
     bool? isSaving,
-    String? sectionError,
+    Object? sectionError,
     bool clearSectionError = false,
   }) {
     return CollectionState(
@@ -51,6 +51,9 @@ final collectionControllerProvider =
       final controller = CollectionController(
         repository: ref.read(settingsRepositoryProvider),
         cancelToken: cancelToken,
+        // Keep the app bar title, currency formatting etc. in step.
+        onSaved: (group) =>
+            ref.read(activeGroupNotifierProvider.notifier).setGroup(group),
       )..load();
       // First launch offline has no cached group: retry on reconnect so the
       // home screen recovers without a manual Retry tap.
@@ -66,21 +69,28 @@ class CollectionController extends StateNotifier<CollectionState> {
   CollectionController({
     required SettingsRepository repository,
     required CancelToken cancelToken,
+    void Function(GroupInfo saved)? onSaved,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onSaved = onSaved,
        super(const CollectionState.initial());
 
   final SettingsRepository _repository;
   final CancelToken _cancelToken;
+  final void Function(GroupInfo saved)? _onSaved;
 
   Future<void> load() async {
-    state = state.copyWith(groupInfo: const AsyncLoading());
+    state = state.copyWith(
+      groupInfo: const AsyncLoading(),
+      clearSectionError: true,
+    );
     try {
       final data = await _repository.fetchGroup(cancelToken: _cancelToken);
       state = state.copyWith(groupInfo: AsyncData(data));
     } catch (error, stack) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, stack, '[CollectionController] load failed');
       state = state.copyWith(groupInfo: AsyncError(error, stack));
     }
@@ -103,13 +113,16 @@ class CollectionController extends StateNotifier<CollectionState> {
         warrantyAlertDays: warrantyAlertDays,
         cancelToken: _cancelToken,
       );
-      await load();
-      state = state.copyWith(isSaving: false);
+      // Re-read without flashing the form back to a spinner.
+      final saved = await _repository.fetchGroup(cancelToken: _cancelToken);
+      state = state.copyWith(groupInfo: AsyncData(saved), isSaving: false);
+      _onSaved?.call(saved);
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[CollectionController] save failed');
-      state = state.copyWith(isSaving: false, sectionError: error.toString());
+      state = state.copyWith(isSaving: false, sectionError: error);
     }
   }
 }

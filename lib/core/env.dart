@@ -12,8 +12,11 @@ abstract final class Env {
     defaultValue: 'https://hoomi-backend.kinan.me',
   );
 
-  /// Pinned SHA-256 certificate fingerprint for production API.
-  /// Set at build time: --dart-define=PINNED_CERT_SHA256=<hex-fingerprint>
+  /// Pinned SHA-256 fingerprint (hex, colons optional) of the production API's
+  /// LEAF certificate, enforced in release builds for [defaultBaseUrl]'s host
+  /// only. It must be updated on every certificate renewal, or the app stops
+  /// reaching the default backend.
+  /// Set at build time: `--dart-define=PINNED_CERT_SHA256=<hex-fingerprint>`
   /// Empty or placeholder value means pinning is skipped even in release mode.
   static const String pinnedCertSha256 = String.fromEnvironment(
     'PINNED_CERT_SHA256',
@@ -33,7 +36,7 @@ abstract final class Env {
 
   /// Runtime environment tag sent to Sentry. Values: dev, staging, prod.
   static const String appEnv = String.fromEnvironment(
-    'app_env',
+    'APP_ENV',
     defaultValue: 'dev',
   );
 
@@ -89,6 +92,9 @@ abstract final class Env {
   // ponytail: app is free for now — false unlocks every tier, skips the
   // subscription-status fetch (no offline "unable to verify access") and
   // hides paywall entry points. Flip to true to bring the paywall back.
+  // The app side of PAY1–PAY3 is wired; before flipping, the store products
+  // must exist in App Store Connect / Play Console, the server needs its
+  // HBOX_STORE_* config, and one Sandbox purchase must verify end to end.
   static const bool paymentsEnabled = false;
 
   // ponytail: dev-only bypass for premium gates (stats lock, route guards,
@@ -96,7 +102,7 @@ abstract final class Env {
   // Activate: flutter run --dart-define=DEV_UNLOCK_ALL=true
   static const bool devUnlockAll =
       kDebugMode &&
-      String.fromEnvironment('dev_unlock_all', defaultValue: 'false') == 'true';
+      String.fromEnvironment('DEV_UNLOCK_ALL', defaultValue: 'false') == 'true';
   // ── Auth settings ─────────────────────────────────────────────────────────
   static const int authTokenExpiryDays = 30;
   static const bool authAllowGuestMode = false;

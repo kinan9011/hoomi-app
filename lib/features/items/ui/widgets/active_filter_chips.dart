@@ -16,6 +16,12 @@ class ActiveFilterChips extends ConsumerWidget {
     required this.onClearAll,
     this.onRemoveCustomFieldFilter,
     this.onToggleNegateTags,
+    this.onClearArchived,
+    this.onClearPhotoFilter,
+    this.onResetPageSize,
+    this.onResetSort,
+    this.onRemoveItemType,
+    this.onRemoveModule,
   });
 
   final ItemsQuery query;
@@ -25,54 +31,73 @@ class ActiveFilterChips extends ConsumerWidget {
   final ValueChanged<String>? onRemoveCustomFieldFilter;
   final VoidCallback? onToggleNegateTags;
 
+  // Per-facet removal. When a host leaves one null, that chip's delete falls
+  // back to [onClearAll] (the previous behaviour).
+  final VoidCallback? onClearArchived;
+  final VoidCallback? onClearPhotoFilter;
+  final VoidCallback? onResetPageSize;
+  final VoidCallback? onResetSort;
+  final ValueChanged<String>? onRemoveItemType;
+  final ValueChanged<String>? onRemoveModule;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final taxonomyState = ref.watch(taxonomyControllerProvider);
     final locationNames = _locationNames(taxonomyState.locationTree);
     final tagNames = {for (final tag in taxonomyState.tags) tag.id: tag.name};
+
+    Widget chip(String label, VoidCallback? onDeleted) => InputChip(
+      label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      deleteButtonTooltipMessage: MaterialLocalizations.of(
+        context,
+      ).deleteButtonTooltip,
+      onDeleted: onDeleted,
+    );
+
     final chips = <Widget>[
       for (final locationId in query.locationIds)
-        InputChip(
-          label: Text(
-            '${l10n.itemsLocationChipPrefix}: ${locationNames[locationId] ?? locationId}',
-          ),
-          tooltip: locationNames.containsKey(locationId) ? locationId : null,
-          onDeleted: () => onRemoveLocation(locationId),
+        chip(
+          '${l10n.itemsLocationChipPrefix}: ${locationNames[locationId] ?? locationId}',
+          () => onRemoveLocation(locationId),
         ),
       for (final tagId in query.tagIds)
-        InputChip(
-          label: Text(
-            query.negateTags
-                ? 'NOT: ${tagNames[tagId] ?? tagId}'
-                : '${l10n.itemsTagChipPrefix}: ${tagNames[tagId] ?? tagId}',
-          ),
-          tooltip: tagNames.containsKey(tagId) ? tagId : null,
-          onDeleted: () => onRemoveTag(tagId),
+        chip(
+          query.negateTags
+              ? l10n.itemsListExcludedTagChip(tagNames[tagId] ?? tagId)
+              : '${l10n.itemsTagChipPrefix}: ${tagNames[tagId] ?? tagId}',
+          () => onRemoveTag(tagId),
+        ),
+      for (final type in query.itemTypes)
+        chip(
+          '${l10n.itemsFilterItemTypesLabel}: $type',
+          onRemoveItemType == null ? onClearAll : () => onRemoveItemType!(type),
+        ),
+      for (final module in query.assignedModules)
+        chip(
+          '${l10n.itemsFilterAssignedModulesLabel}: $module',
+          onRemoveModule == null ? onClearAll : () => onRemoveModule!(module),
         ),
       for (final filter in query.customFieldFilters)
-        InputChip(
-          label: Text(filter),
-          onDeleted: onRemoveCustomFieldFilter != null
+        chip(
+          filter,
+          onRemoveCustomFieldFilter != null
               ? () => onRemoveCustomFieldFilter!(filter)
               : null,
         ),
       if (query.includeArchived)
-        const InputChip(label: Text('Archived'), onDeleted: null),
+        chip(l10n.itemsListArchivedChip, onClearArchived ?? onClearAll),
       if (query.photoFilter == PhotoFilter.withPhoto)
-        InputChip(label: Text(l10n.itemsHasPhotos), onDeleted: onClearAll),
+        chip(l10n.itemsHasPhotos, onClearPhotoFilter ?? onClearAll),
       if (query.photoFilter == PhotoFilter.withoutPhoto)
-        InputChip(label: Text(l10n.itemsWithoutPhotos), onDeleted: onClearAll),
+        chip(l10n.itemsWithoutPhotos, onClearPhotoFilter ?? onClearAll),
       if (query.pageSize != 25)
-        InputChip(
-          label: Text(l10n.itemsPerPageValue(query.pageSize)),
-          onDeleted: onClearAll,
+        chip(
+          l10n.itemsPerPageValue(query.pageSize),
+          onResetPageSize ?? onClearAll,
         ),
       if (query.sort != ItemsSort.newest)
-        InputChip(
-          label: Text(_sortLabel(l10n, query.sort)),
-          onDeleted: onClearAll,
-        ),
+        chip(_sortLabel(l10n, query.sort), onResetSort ?? onClearAll),
     ];
 
     if (chips.isEmpty) {

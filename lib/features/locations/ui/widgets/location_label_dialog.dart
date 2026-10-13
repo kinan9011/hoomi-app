@@ -43,29 +43,55 @@ class LocationLabelDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    // Dialog inset (2x40) + content padding (2x24); AlertDialog sizes by
+    // intrinsic width, so a LayoutBuilder can't be used here.
+    final qrSide = (MediaQuery.sizeOf(context).width - 128).clamp(120.0, 240.0);
     return AlertDialog(
+      // Scrollable + width-capped so large text / narrow phones never
+      // overflow; the QR shrinks with the available width.
+      scrollable: true,
       title: Text(l10n.locationLabelDialogTitle),
-      content: SizedBox(
-        width: 360,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(location.name, style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              location.name,
+              style: theme.textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 4),
-            Text(breadcrumb, style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              breadcrumb,
+              style: theme.textTheme.bodySmall,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 16),
-            SizedBox(
-              width: 240,
-              height: 240,
-              child: QrImageView(
-                data: 'hoomi://location/${location.id}',
-                backgroundColor: Colors.white,
-                version: QrVersions.auto,
-                errorCorrectionLevel: QrErrorCorrectLevel.M,
+            Center(
+              child: Semantics(
+                image: true,
+                label: l10n.locationLabelDialogTitle,
+                child: SizedBox.square(
+                  dimension: qrSide,
+                  child: QrImageView(
+                    data: _qrData,
+                    // Quiet zone stays white in dark mode so scanners can
+                    // read it.
+                    backgroundColor: Colors.white,
+                    version: QrVersions.auto,
+                    errorCorrectionLevel: QrErrorCorrectLevel.M,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 8),
-            Text(l10n.locationItemCountLabel(itemCount)),
+            Text(
+              l10n.locationItemCountLabel(itemCount),
+              textAlign: TextAlign.center,
+            ),
           ],
         ),
       ),
@@ -82,9 +108,11 @@ class LocationLabelDialog extends StatelessWidget {
     );
   }
 
+  String get _qrData => 'hoomi://location/${location.id}';
+
   Future<Uint8List?> _qrBytes() async {
     final painter = QrPainter(
-      data: 'hoomi://location/${location.id}',
+      data: _qrData,
       version: QrVersions.auto,
       errorCorrectionLevel: QrErrorCorrectLevel.M,
     );

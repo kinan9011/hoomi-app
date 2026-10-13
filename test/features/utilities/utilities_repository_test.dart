@@ -364,8 +364,8 @@ void main() {
           () => mockDio.get<List<int>>(
             UtilitiesApiPaths.readingsCsv('meter-1'),
             queryParameters: {
-              'from': '2025-01-01T00:00:00.000Z',
-              'to': '2026-01-01T00:00:00.000Z',
+              'from': _localDayStart(DateTime.parse('2025-01-01T00:00:00Z')),
+              'to': _localDayEnd(DateTime.parse('2026-01-01T00:00:00Z')),
             },
             options: any(named: 'options'),
             cancelToken: any(named: 'cancelToken'),
@@ -519,11 +519,149 @@ void main() {
         verify(
           () => mockDio.get<Map<String, dynamic>>(
             UtilitiesApiPaths.meterStats('meter-1'),
-            queryParameters: {'granularity': 'month', 'compare': 'previous'},
+            queryParameters: {'granularity': 'monthly', 'compare': 'previous'},
             cancelToken: any(named: 'cancelToken'),
           ),
         ).called(1);
       },
     );
+
+    test(
+      'D9: fetchMeterStats parses currency; range covers whole days',
+      () async {
+        when(
+          () => mockDio.get<Map<String, dynamic>>(
+            UtilitiesApiPaths.meterStats('meter-1'),
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            data: {
+              'meterId': 'meter-1',
+              'currency': 'GBP',
+              'periodStart': '2026-01-01T00:00:00Z',
+              'periodEnd': '2026-02-01T00:00:00Z',
+            },
+            statusCode: 200,
+            requestOptions: RequestOptions(path: ''),
+          ),
+        );
+        final from = DateTime(2026, 3, 1, 15);
+        final to = DateTime(2026, 3, 31, 9);
+
+        final stats = await repository.fetchMeterStats(
+          'meter-1',
+          query: StatsQuery(
+            granularity: StatsGranularity.week,
+            from: from,
+            to: to,
+          ),
+        );
+
+        expect(stats.currency, 'GBP');
+        verify(
+          () => mockDio.get<Map<String, dynamic>>(
+            UtilitiesApiPaths.meterStats('meter-1'),
+            queryParameters: {
+              'granularity': 'weekly',
+              'from': _localDayStart(from),
+              'to': _localDayEnd(to),
+            },
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
+      },
+    );
+
+    test('exportReadingsCsv clamps from to the 2-year server limit', () async {
+      Map<String, dynamic>? params;
+      when(
+        () => mockDio.get<List<int>>(
+          UtilitiesApiPaths.readingsCsv('meter-1'),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async {
+        params = inv.namedArguments[#queryParameters] as Map<String, dynamic>;
+        return Response(
+          data: <int>[],
+          statusCode: 200,
+          requestOptions: RequestOptions(path: ''),
+        );
+      });
+      final to = DateTime(2026, 6, 15);
+      try {
+        await repository.exportReadingsCsv(
+          'meter-1',
+          from: DateTime(2020, 1, 1),
+          to: to,
+        );
+      } catch (_) {
+        // path_provider / share_plus have no platform side under test.
+      }
+      final span = DateTime.parse(
+        params!['to'] as String,
+      ).difference(DateTime.parse(params!['from'] as String));
+      expect(span, lessThan(const Duration(days: 730)));
+      expect(span, greaterThan(const Duration(days: 700)));
+    });
+
+    test(
+      'fetchLatestReading reads the last page of an oldest-first server',
+      () async {
+        Map<String, dynamic> reading(String id, String at, double v) => {
+          'id': id,
+          'groupId': 'g1',
+          'meterId': 'meter-1',
+          'value': v,
+          'readingType': 'cumulative',
+          'readingAt': at,
+          'source': 'manual',
+        };
+        when(
+          () => mockDio.get<Map<String, dynamic>>(
+            UtilitiesApiPaths.readings('meter-1'),
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((inv) async {
+          final page =
+              (inv.namedArguments[#queryParameters]
+                  as Map<String, dynamic>)['page'];
+          return Response(
+            data: {
+              'page': page,
+              'pageSize': 2,
+              'total': 3,
+              'items': page == 1
+                  ? [
+                      reading('r1', '2026-01-01T00:00:00Z', 1),
+                      reading('r2', '2026-02-01T00:00:00Z', 2),
+                    ]
+                  : [reading('r3', '2026-03-01T00:00:00Z', 3)],
+            },
+            statusCode: 200,
+            requestOptions: RequestOptions(path: ''),
+          );
+        });
+
+        final latest = await repository.fetchLatestReading('meter-1');
+
+        expect(latest?.id, 'r3');
+        expect(latest?.value, 3);
+      },
+    );
   });
+}
+
+String _localDayStart(DateTime d) {
+  final l = d.toLocal();
+  return DateTime(l.year, l.month, l.day).toUtc().toIso8601String();
+}
+
+String _localDayEnd(DateTime d) {
+  final l = d.toLocal();
+  return DateTime(l.year, l.month, l.day, 23, 59, 59).toUtc().toIso8601String();
 }

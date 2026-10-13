@@ -4,18 +4,16 @@
 // `test/features/wardrobe/fixtures/contracts/` for the frozen wire contract
 // this repository is built against.
 
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
-import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/wardrobe_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/wardrobe_core_models.dart';
 import '../models/wardrobe_offline_models.dart';
+import 'wardrobe_time_zone.dart';
 
 final wardrobeItemsRepositoryProvider = Provider<WardrobeItemsRepository>((
   ref,
@@ -30,7 +28,8 @@ class WardrobeItemsRepository {
 
   // ─── Items ──────────────────────────────────────────────────────────────────
 
-  /// GET /items — bare array, no envelope, no pagination.
+  /// GET /items — bare array ordered by name (then id), no envelope, no
+  /// pagination.
   Future<List<WardrobeItem>> fetchItems({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
@@ -45,8 +44,8 @@ class WardrobeItemsRepository {
         .toList(growable: false);
   }
 
-  /// GET /items/{id}. NOTE (items.md blocker): a soft-deleted item currently
-  /// 500s here instead of 404ing — do not special-case a 500 as "deleted".
+  /// GET /items/{id}. A missing or soft-deleted item is a 404
+  /// (`NotFoundException`).
   Future<WardrobeItem> fetchItem(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
@@ -57,14 +56,13 @@ class WardrobeItemsRepository {
     return WardrobeItem.fromJson(response.data ?? const {});
   }
 
-  /// POST /items. NOTE (items.md blocker): validation errors may arrive as
-  /// an escaped JSON-array string inside `error` rather than a clean
-  /// `{error, fields}` shape — see [_mapItemWriteError].
+  /// POST /items. Validation errors are 422 `{error, fields}` (WR17), so the
+  /// shared mapper's ValidationException carries `fieldErrors`.
   Future<WardrobeItem> createItem(
     WardrobeItemWriteRequest request, {
     CancelToken? cancelToken,
   }) async {
-    final response = await _guardItemWrite(
+    final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         WardrobeApiPaths.items,
         data: request.toJson(),
@@ -81,7 +79,7 @@ class WardrobeItemsRepository {
     WardrobeItemWriteRequest request, {
     CancelToken? cancelToken,
   }) async {
-    final response = await _guardItemWrite(
+    final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         WardrobeApiPaths.item(id),
         data: request.toJson(),
@@ -169,8 +167,7 @@ class WardrobeItemsRepository {
     return WardrobeLocationCurrent.fromJson(response.data ?? const {});
   }
 
-  /// GET /locations/unknown — bare `wardrobe_profile_id` list, no item-card
-  /// hydration (see model doc comment: potential N+1 risk for the UI).
+  /// GET /locations/unknown — card-ready rows (`items`), ordered by name.
   Future<WardrobeUnknownLocationsResponse> fetchUnknownLocations({
     CancelToken? cancelToken,
   }) async {
@@ -284,10 +281,8 @@ class WardrobeItemsRepository {
 
   // ─── Search + saved views ─────────────────────────────────────────────────────
   //
-  // NOTE (search.md headline blocker): almost every non-2xx status this
-  // capability intends to return currently surfaces as a generic 500. Do not
-  // build UI that distinguishes "bad request" vs "conflict" vs "not found"
-  // for the saved-view write routes today.
+  // Errors: a bad filter/sort key or a stale cursor → 400; a 5th pinned
+  // view → 409; an unknown view → 404.
 
   Future<WardrobeSearchResponse> search(
     WardrobeSearchRequest request, {
@@ -474,14 +469,33 @@ class WardrobeItemsRepository {
     return WardrobeTodayCountResponse.fromJson(response.data ?? const {});
   }
 
-  Future<WardrobeTodayResponse> fetchToday({CancelToken? cancelToken}) async {
+  /// GET /wear/today?tz= — every active item with `worn_today_count` for
+  /// the device's calendar day. When the offset has no IANA name (see
+  /// [wardrobeTzParam]) the server would count the UTC day, so the counts
+  /// are derived from `last_worn` on the local day instead.
+  Future<WardrobeTodayResponse> fetchToday({
+    DateTime? now,
+    CancelToken? cancelToken,
+  }) async {
+    final at = now ?? DateTime.now();
+    final tz = wardrobeTzParam(at);
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         WardrobeApiPaths.wearToday,
+        queryParameters: {'tz': ?tz},
         cancelToken: cancelToken,
       ),
     );
-    return WardrobeTodayResponse.fromJson(response.data ?? const {});
+    final today = WardrobeTodayResponse.fromJson(response.data ?? const {});
+    if (tz != null) return today;
+    final items = [
+      for (final item in today.items)
+        item.copyWith(wornTodayCount: item.wornOnDayOf(at) ? 1 : 0),
+    ];
+    return today.copyWith(
+      items: items,
+      wornToday: items.where((i) => i.isWornToday).length,
+    );
   }
 
   /// POST /wear/rebuild — owner/maintenance operation; keep out of normal
@@ -580,73 +594,5 @@ class WardrobeItemsRepository {
       );
       throw ApiErrorMapper.map(error);
     }
-  }
-
-  /// Same as [_guard], but for item create/update: applies the
-  /// [_mapItemWriteError] fallback field-error parse before rethrowing (see
-  /// items.md blockers — Create/Update validation errors arrive as an
-  /// escaped JSON-array string inside `error`, not the clean
-  /// `{error, fields}` shape the shared mapper expects).
-  Future<Response<T>> _guardItemWrite<T>(
-    Future<Response<T>> Function() request,
-  ) async {
-    try {
-      return await request();
-    } on DioException catch (error) {
-      if (error.type == DioExceptionType.cancel) rethrow;
-      printError(
-        error,
-        error.stackTrace,
-        '[WardrobeItemsRepository] item write failed',
-      );
-      throw _mapItemWriteError(error);
-    }
-  }
-}
-
-/// Maps a Dio item-write failure through the shared [ApiErrorMapper], then
-/// attempts a fallback parse: item create/update validation errors arrive
-/// as `{"error": "[{\"field\":\"name\",\"error\":\"...\"}]"}` — a JSON array
-/// encoded as a string value, not the structured `{error, fields}` shape
-/// (see items.md's "Structured field errors are effectively unreachable"
-/// note). When the fallback parse succeeds, the returned exception carries
-/// a populated `fieldErrors` map; otherwise the original mapped exception is
-/// returned unchanged.
-AppException _mapItemWriteError(Object error) {
-  final mapped = ApiErrorMapper.map(error);
-  if (mapped is! ValidationException || mapped.fieldErrors.isNotEmpty) {
-    return mapped;
-  }
-  final parsed = _tryParseItemFieldErrors(mapped.message);
-  if (parsed == null || parsed.isEmpty) {
-    return mapped;
-  }
-  return ValidationException(
-    message: mapped.message,
-    code: mapped.code,
-    details: mapped.details,
-    fieldErrors: parsed,
-  );
-}
-
-Map<String, List<String>>? _tryParseItemFieldErrors(String message) {
-  final trimmed = message.trim();
-  if (!trimmed.startsWith('[')) return null;
-  try {
-    final decoded = jsonDecode(trimmed);
-    if (decoded is! List) return null;
-    final result = <String, List<String>>{};
-    for (final entry in decoded) {
-      if (entry is Map) {
-        final field = entry['field'];
-        final err = entry['error'];
-        if (field is String && err is String && err.isNotEmpty) {
-          result.putIfAbsent(field, () => <String>[]).add(err);
-        }
-      }
-    }
-    return result;
-  } catch (_) {
-    return null;
   }
 }

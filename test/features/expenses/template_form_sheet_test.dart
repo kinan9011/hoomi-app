@@ -295,10 +295,7 @@ void main() {
         isFalse,
       );
       expect(find.byKey(const Key('templateForm.frequency')), findsNothing);
-      expect(
-        find.byKey(const Key('templateForm.scheduleType')),
-        findsNothing,
-      );
+      expect(find.byKey(const Key('templateForm.scheduleType')), findsNothing);
     },
   );
 
@@ -312,10 +309,7 @@ void main() {
       final controller = _makeController();
       await _pumpForm(tester, controller: controller, isScheduled: true);
       // Frequency picker is visible.
-      expect(
-        find.byKey(const Key('templateForm.frequency')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const Key('templateForm.frequency')), findsOneWidget);
       // Interval field is initialised to 1 (the empty-default was 0).
       expect(
         find.descendant(
@@ -419,7 +413,9 @@ void main() {
 
     expect(captured, isNotNull);
     expect(captured!.name, 'Coffee');
-    expect(captured!.amount, '10');
+    // 10 (major units) goes out as 1000 minor units — the backend stores
+    // template amounts in cents like transactions.
+    expect(captured!.amount, '1000');
   });
 
   testWidgets('failed save keeps the sheet open', (tester) async {
@@ -471,7 +467,7 @@ void main() {
       id: '123',
       name: 'Salary',
       type: TransactionType.income,
-      amount: '1000',
+      amount: '100050', // cents on the wire
     );
     await _pumpForm(tester, controller: controller, template: existing);
     expect(
@@ -484,9 +480,82 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const Key('templateForm.amount')),
-        matching: find.text('1000'),
+        matching: find.text('1000.50'),
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('validation errors stay hidden until the first save attempt', (
+    tester,
+  ) async {
+    final controller = _makeController();
+    await _pumpForm(tester, controller: controller);
+    expect(find.text('Template name is required.'), findsNothing);
+    await tester.tap(find.byKey(const Key('templateForm.saveButton')));
+    await tester.pump();
+    expect(find.text('Template name is required.'), findsOneWidget);
+  });
+
+  testWidgets('scheduled switch is locked in edit mode', (tester) async {
+    final controller = _makeController();
+    final existing = _tpl(
+      id: 's1',
+      name: 'Rent',
+      templateType: 'scheduled',
+      scheduleNextTime: '1700000000000',
+    );
+    await _pumpForm(tester, controller: controller, template: existing);
+    final tile = tester.widget<SwitchListTile>(
+      find.byKey(const Key('templateForm.isScheduled')),
+    );
+    // Backend TemplateUpdate has no templateType; flipping it used to send
+    // interval 0 for a still-scheduled row (backend scheduler hang).
+    expect(tile.onChanged, isNull);
+  });
+
+  testWidgets('scheduled template without an account fails validation', (
+    tester,
+  ) async {
+    final repo = _MockRepo();
+    final controller = _makeController(repo: repo);
+    await _pumpForm(tester, controller: controller, isScheduled: true);
+    await tester.enterText(find.byKey(const Key('templateForm.name')), 'Rent');
+    await tester.enterText(find.byKey(const Key('templateForm.amount')), '5');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('templateForm.saveButton')));
+    await tester.pump();
+    expect(
+      find.text('Choose an account — scheduled templates post into it.'),
+      findsOneWidget,
+    );
+    verifyNever(
+      () => repo.createTemplate(any(), cancelToken: any(named: 'cancelToken')),
+    );
+  });
+
+  testWidgets('unknown account id on an existing template does not crash', (
+    tester,
+  ) async {
+    final controller = _makeController(accounts: [_acct('a1', name: 'Cash')]);
+    final existing = _tpl(id: 'x', name: 'Old', accountId: 'deleted-account');
+    await _pumpForm(tester, controller: controller, template: existing);
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('templateForm.account')), findsOneWidget);
+  });
+
+  testWidgets('failed save shows the error inline', (tester) async {
+    final repo = _MockRepo();
+    when(
+      () => repo.createTemplate(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenThrow(Exception('boom'));
+    final controller = _makeController(repo: repo);
+    await _pumpForm(tester, controller: controller);
+    await tester.enterText(find.byKey(const Key('templateForm.name')), 'A');
+    await tester.enterText(find.byKey(const Key('templateForm.amount')), '1');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('templateForm.saveButton')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('templateForm.saveError')), findsOneWidget);
   });
 }

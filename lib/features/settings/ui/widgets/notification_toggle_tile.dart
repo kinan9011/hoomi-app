@@ -6,9 +6,10 @@ import '../../../../core/logging/logs.dart';
 import '../../../../features/settings/data/theme_mode_notifier.dart';
 import '../../../../l10n/app_localizations.dart';
 
-/// A settings tile that provides a master toggle for push notifications.
-/// Persists the enabled state to SharedPreferences via [appPreferencesStoreProvider].
-/// No backend call in Phase 8 — local preference only.
+/// Settings switch for in-app notification banners. Persists to
+/// SharedPreferences ([Env.keyNotificationsEnabled]); `NotificationService`
+/// skips the foreground banner while it is off. Local only: the OS still
+/// shows pushes that arrive while the app is in the background.
 class NotificationToggleTile extends ConsumerStatefulWidget {
   const NotificationToggleTile({super.key});
 
@@ -69,6 +70,7 @@ class _NotificationToggleTileState
     }
 
     return SwitchListTile(
+      secondary: const Icon(Icons.notifications_active_outlined),
       title: Text(l10n.notificationsToggleLabel),
       subtitle: Text(l10n.notificationsToggleDescription),
       value: _enabled,

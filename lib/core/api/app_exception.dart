@@ -81,10 +81,23 @@ class ConflictException extends AppException {
   const ConflictException({required super.message, super.code, super.details});
 }
 
+/// English placeholders [ApiErrorMapper] uses when the server sent no message.
+const String defaultNetworkErrorMessage =
+    'Unable to connect. Please try again.';
+const String defaultRequestErrorMessage = 'Request could not be completed.';
+const String defaultServerErrorMessage =
+    'Something went wrong. Please try again.';
+
 /// User-facing text for [error]: the server's message when it sent one,
 /// otherwise [fallback]. Never exposes exception type names or stack text.
+/// The mapper's untranslated placeholders also yield [fallback], so the
+/// caller's localized text wins over hardcoded English.
 String userErrorMessage(Object error, String fallback) =>
-    error is AppException && error.message.isNotEmpty
+    error is AppException &&
+        error.message.isNotEmpty &&
+        error.message != defaultNetworkErrorMessage &&
+        error.message != defaultRequestErrorMessage &&
+        error.message != defaultServerErrorMessage
     ? error.message
     : fallback;
 

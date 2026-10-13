@@ -105,19 +105,18 @@ SpoolOut _spool({
   double weightTotal = 1000.0,
   double weightUsed = 250.0,
   double? emptySpoolWeight,
-}) =>
-    SpoolOut(
-      id: 'spool-1',
-      weightTotal: weightTotal,
-      weightUsed: weightUsed,
-      weightRemaining: weightTotal - weightUsed,
-      percentRemaining: (weightTotal - weightUsed) / weightTotal,
-      price: 0,
-      notes: '',
-      visibility: 'home',
-      archived: false,
-      emptySpoolWeight: emptySpoolWeight,
-    );
+}) => SpoolOut(
+  id: 'spool-1',
+  weightTotal: weightTotal,
+  weightUsed: weightUsed,
+  weightRemaining: weightTotal - weightUsed,
+  percentRemaining: (weightTotal - weightUsed) / weightTotal,
+  price: 0,
+  notes: '',
+  visibility: 'home',
+  archived: false,
+  emptySpoolWeight: emptySpoolWeight,
+);
 
 void main() {
   group('weight-adjust sheet — 3 tabs', () {
@@ -162,6 +161,27 @@ void main() {
       expect(controller.useSpoolCalls, 1);
       expect(controller.lastUseRequest?.useWeightG, 15.5);
       expect(controller.lastUseRequest?.useLengthMm, null);
+    });
+
+    testWidgets('by-weight tab accepts a decimal comma (de keyboards)', (
+      tester,
+    ) async {
+      final controller = _StubController(
+        spoolId: 'spool-1',
+        repository: PrintingRepository(_MockDio()),
+        cancelToken: CancelToken(),
+        spool: _spool(),
+      );
+
+      await tester.pumpWidget(_wrap(controller: controller));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).first, '12,5');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle();
+
+      expect(controller.lastUseRequest?.useWeightG, 12.5);
     });
 
     testWidgets('by-length tab: enter value calls useSpool with useLengthMm', (
@@ -240,8 +260,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(controller.measureSpoolCalls, 0);
-      expect(find.text('Gross weight must exceed empty spool weight'),
-          findsOneWidget);
+      expect(
+        find.text('Gross weight must exceed empty spool weight'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('409 conflict shows retry chip with Retry button', (

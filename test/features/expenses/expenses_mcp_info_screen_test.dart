@@ -65,7 +65,15 @@ void main() {
       ]),
     );
     await tester.pumpAndSettle();
-    expect(find.text('boom'), findsOneWidget);
+    // Raw exception text is never shown; the user gets a localized message.
+    expect(find.text('boom'), findsNothing);
+    expect(
+      find.text(
+        "Couldn't reach the MCP endpoint. Check your connection and try again.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Retry'), findsOneWidget);
   });
 }
 

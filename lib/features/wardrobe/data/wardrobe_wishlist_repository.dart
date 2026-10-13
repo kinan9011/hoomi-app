@@ -18,6 +18,8 @@ final wardrobeWishlistRepositoryProvider = Provider<WardrobeWishlistRepository>(
   },
 );
 
+const int wardrobeWishlistPageSize = 50;
+
 class WardrobeWishlistRepository {
   const WardrobeWishlistRepository(this._dio);
 
@@ -37,14 +39,22 @@ class WardrobeWishlistRepository {
     return WardrobeWishlistItem.fromJson(response.data ?? const {});
   }
 
+  /// `GET /wishlist` pages with `limit` (1..200) / `offset`; the response's
+  /// `has_more` says whether another page follows.
   Future<WardrobeWishlistListResponse> fetchWishlist({
     bool includeFulfilled = false,
+    int limit = wardrobeWishlistPageSize,
+    int offset = 0,
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         WardrobeApiPaths.wishlist,
-        queryParameters: {if (includeFulfilled) 'include_fulfilled': 'true'},
+        queryParameters: {
+          if (includeFulfilled) 'include_fulfilled': 'true',
+          'limit': limit,
+          'offset': offset,
+        },
         cancelToken: cancelToken,
       ),
     );
@@ -64,9 +74,13 @@ class WardrobeWishlistRepository {
     return WardrobeWishlistDetailResponse.fromJson(response.data ?? const {});
   }
 
+  /// `PUT /wishlist/{id}` is a full replace: every field is overwritten
+  /// (an empty string clears it, a missing price becomes 0, a missing
+  /// priority is rejected), so callers always send the complete item. A
+  /// fulfilled item answers 409.
   Future<WardrobeWishlistItem> updateWishlistItem(
     String id,
-    WardrobeWishlistUpdateRequest request, {
+    WardrobeWishlistWriteRequest request, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(

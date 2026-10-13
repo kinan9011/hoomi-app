@@ -35,7 +35,7 @@ class ItemsInlineError extends StatelessWidget {
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(onPressed: onRetry, child: Text(retryLabel)),
           ),
         ],

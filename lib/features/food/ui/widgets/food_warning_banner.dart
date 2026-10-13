@@ -4,6 +4,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
+import 'food_item_visuals.dart';
 
 Color _semanticTone(BuildContext context, Color tone) {
   final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -36,61 +37,61 @@ class FoodWarningBanner extends StatelessWidget {
           border: Border.all(color: colors.danger.withValues(alpha: 0.3)),
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
-        child: Row(
+        // Header row (icon, title, refresh) above full-width warning lines:
+        // nesting the lines beside the icon and refresh button left them and
+        // "Sicherheitswarnung" too narrow at 320dp / 2x text.
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.warning_amber_rounded, color: colors.danger),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
+            Row(
+              children: [
+                Icon(Icons.warning_amber_rounded, color: colors.danger),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(
+                  child: FoodHeading(
                     l10n.foodWarningSafetyTitle,
                     style: textTheme.labelLarge?.copyWith(
                       color: foreground,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  const SizedBox(height: HoomiSpacing.xs),
-                  for (var index = 0; index < warnings.length; index++) ...[
-                    if (index > 0) const SizedBox(height: HoomiSpacing.xs),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 7),
-                          child: Container(
-                            width: 5,
-                            height: 5,
-                            decoration: BoxDecoration(
-                              color: foreground,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            warnings[index].title,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: colors.ink,
-                            ),
-                          ),
-                        ),
-                      ],
+                ),
+                if (onRefresh != null)
+                  IconButton(
+                    icon: const Icon(Icons.refresh_outlined),
+                    color: foreground,
+                    tooltip: l10n.foodWarningRecheck,
+                    onPressed: onRefresh,
+                  ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.xs),
+            for (var index = 0; index < warnings.length; index++) ...[
+              if (index > 0) const SizedBox(height: HoomiSpacing.xs),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 7),
+                    child: Container(
+                      width: 5,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: foreground,
+                        shape: BoxShape.circle,
+                      ),
                     ),
-                  ],
+                  ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      warnings[index].title,
+                      style: textTheme.bodySmall?.copyWith(color: colors.ink),
+                    ),
+                  ),
                 ],
               ),
-            ),
-            if (onRefresh != null)
-              IconButton(
-                icon: const Icon(Icons.refresh_outlined),
-                color: foreground,
-                tooltip: l10n.foodWarningRecheck,
-                onPressed: onRefresh,
-              ),
+            ],
           ],
         ),
       ),

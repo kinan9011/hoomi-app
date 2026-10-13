@@ -23,8 +23,12 @@ class _MockItemsRepository extends Mock implements ItemsRepository {
   }
 }
 
-class _MockMaintenanceRepository extends Mock
-    implements MaintenanceRepository {}
+class _MockMaintenanceRepository extends Mock implements MaintenanceRepository {
+  _MockMaintenanceRepository() {
+    registerFallbackValue(const MaintenanceEntryUpdate(name: ''));
+    registerFallbackValue(<String, Object?>{});
+  }
+}
 
 class _MockRecipesRepository extends Mock implements RecipesRepository {}
 
@@ -92,23 +96,38 @@ void main() {
   });
 
   group('Tier 2 dispatch', () {
-    test('maintenance_entry markComplete dispatches to inner repo', () async {
-      when(
-        () => maintenanceRepo.markComplete(
-          any(),
-          name: any(named: 'name'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (_) async => MaintenanceEntrySummary(
-          id: 'm1',
-          name: 'Test',
-          itemId: 'item-1',
-          itemName: 'Test',
-          itemID: 'item-1',
-        ),
+    void stubPatch() => when(
+      () => maintenanceRepo.patchEntry(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
+
+    test('maintenance_entry patch row replays only the sent fields', () async {
+      stubPatch();
+      await outbox.enqueue(
+        entityType: 'maintenance_entry',
+        entityId: 'm1',
+        operation: OutboxOperation.update,
+        payload: {
+          'id': 'm1',
+          'kind': 'patch',
+          'request': {'completedDate': '2026-08-03'},
+        },
       );
 
+      await engine.flushOutbox();
+      verify(
+        () => maintenanceRepo.patchEntry('m1', {'completedDate': '2026-08-03'}),
+      ).called(1);
+      verifyNever(() => maintenanceRepo.updateEntry(any(), any()));
+      final rows = await db.select(db.outboxEntries).get();
+      expect(rows.first.status, 'synced');
+    });
+
+    test('legacy markComplete row PATCHes the queue-day completion', () async {
+      stubPatch();
       await outbox.enqueue(
         entityType: 'maintenance_entry',
         entityId: 'm1',
@@ -117,30 +136,23 @@ void main() {
       );
 
       await engine.flushOutbox();
-      verify(() => maintenanceRepo.markComplete('m1', name: 'Test')).called(1);
+      final body =
+          verify(
+                () => maintenanceRepo.patchEntry('m1', captureAny()),
+              ).captured.single
+              as Map<String, Object?>;
+      // Legacy row (name only): completion date = when it was queued; a PUT
+      // would have wiped the cost, notes and interval.
+      expect(body.keys, ['completedDate']);
+      expect(body['completedDate'], matches(RegExp(r'^\d{4}-\d{2}-\d{2}$')));
+      verifyNever(() => maintenanceRepo.updateEntry(any(), any()));
 
       final rows = await db.select(db.outboxEntries).get();
       expect(rows.first.status, 'synced');
     });
 
-    test('maintenance_entry snooze dispatches with newScheduledDate', () async {
-      when(
-        () => maintenanceRepo.snoozeEntry(
-          any(),
-          name: any(named: 'name'),
-          newScheduledDate: any(named: 'newScheduledDate'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (_) async => MaintenanceEntrySummary(
-          id: 'm1',
-          name: 'Test',
-          itemId: 'item-1',
-          itemName: 'Test',
-          itemID: 'item-1',
-        ),
-      );
-
+    test('legacy snooze row PATCHes newScheduledDate', () async {
+      stubPatch();
       await outbox.enqueue(
         entityType: 'maintenance_entry',
         entityId: 'm1',
@@ -155,11 +167,7 @@ void main() {
 
       await engine.flushOutbox();
       verify(
-        () => maintenanceRepo.snoozeEntry(
-          'm1',
-          name: 'Test',
-          newScheduledDate: DateTime.parse('2026-08-15T00:00:00.000Z'),
-        ),
+        () => maintenanceRepo.patchEntry('m1', {'scheduledDate': '2026-08-15'}),
       ).called(1);
     });
 
@@ -180,6 +188,42 @@ void main() {
 
       await engine.flushOutbox();
       verify(() => maintenanceRepo.deleteEntry('m1')).called(1);
+    });
+
+    test('maintenance_entry put replays the full request body', () async {
+      when(
+        () => maintenanceRepo.updateEntry(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async =>
+            MaintenanceEntrySummary(id: 'm1', name: 'Test', itemId: 'item-1'),
+      );
+      final request = MaintenanceEntryUpdate(
+        name: 'Test',
+        scheduledDate: DateTime(2026, 8, 1),
+        completedDate: DateTime(2026, 8, 3),
+        cost: 12.5,
+        description: 'notes',
+        recurringIntervalDays: 30,
+      );
+
+      await outbox.enqueue(
+        entityType: 'maintenance_entry',
+        entityId: 'm1',
+        operation: OutboxOperation.update,
+        payload: {
+          'id': 'm1',
+          'kind': 'put',
+          'name': 'Test',
+          'request': request.toJson(),
+        },
+      );
+
+      await engine.flushOutbox();
+      verify(() => maintenanceRepo.updateEntry('m1', request)).called(1);
     });
 
     test('recipe create dispatches to inner repo', () async {
@@ -266,20 +310,12 @@ void main() {
 
     test('mixed outbox drains in FIFO order across types', () async {
       when(
-        () => maintenanceRepo.markComplete(
+        () => maintenanceRepo.patchEntry(
           any(),
-          name: any(named: 'name'),
+          any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer(
-        (_) async => MaintenanceEntrySummary(
-          id: 'm1',
-          name: 'Test',
-          itemId: 'item-1',
-          itemName: 'Test',
-          itemID: 'item-1',
-        ),
-      );
+      ).thenAnswer((_) async {});
       when(
         () => recipesRepo.createRecipe(
           any(),
@@ -358,7 +394,7 @@ void main() {
 
       await engine.flushOutbox();
       verifyInOrder([
-        () => maintenanceRepo.markComplete('m1', name: 'Test'),
+        () => maintenanceRepo.patchEntry('m1', any()),
         () => recipesRepo.createRecipe(any()),
         () => templatesRepo.updateTemplate('t1', any()),
       ]);

@@ -17,10 +17,8 @@ import 'package:mocktail/mocktail.dart';
 class _MockRepo extends Mock implements ExpensesRepository {}
 
 class _TestMapController extends TransactionsMapController {
-  _TestMapController({
-    required super.repository,
-    required super.cancelToken,
-  }) : super(query: const <String, dynamic>{});
+  _TestMapController({required super.repository, required super.cancelToken})
+    : super(query: const <String, dynamic>{});
 
   void markLoaded() {
     state = const TransactionsMapState(
@@ -67,20 +65,26 @@ void main() {
 
   setUp(() {
     repo = _MockRepo();
-    when(() => repo.fetchTransactionsMap(
-          query: any(named: 'query'),
-          cancelToken: any(named: 'cancelToken'),
-        )).thenAnswer((_) async => <TransactionMapPoint>[]);
-    when(() => repo.fetchMapTile(
-          any(),
-          any(),
-          any(),
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        )).thenAnswer((_) async => <int>[]);
+    when(
+      () => repo.fetchTransactionsMap(
+        query: any(named: 'query'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => <TransactionMapPoint>[]);
+    when(
+      () => repo.fetchMapTile(
+        any(),
+        any(),
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => <int>[]);
   });
 
-  testWidgets('tap map enables Confirm and pops with picked coords', (tester) async {
+  testWidgets('tap map enables Confirm and pops with picked coords', (
+    tester,
+  ) async {
     final pickerResult = Completer<Object?>();
 
     final router = GoRouter(
@@ -93,9 +97,9 @@ void main() {
               child: Builder(
                 builder: (innerContext) => ElevatedButton(
                   onPressed: () {
-                    GoRouter.of(innerContext)
-                        .push<Object?>('/picker')
-                        .then((result) {
+                    GoRouter.of(innerContext).push<Object?>('/picker').then((
+                      result,
+                    ) {
                       if (!pickerResult.isCompleted) {
                         pickerResult.complete(result);
                       }
@@ -121,9 +125,7 @@ void main() {
       ProviderScope(
         overrides: [
           expensesRepositoryProvider.overrideWithValue(repo),
-          transactionsMapControllerProvider(
-            '',
-          ).overrideWith((ref) {
+          transactionsMapControllerProvider('').overrideWith((ref) {
             final controller = _TestMapController(
               repository: repo,
               cancelToken: CancelToken(),

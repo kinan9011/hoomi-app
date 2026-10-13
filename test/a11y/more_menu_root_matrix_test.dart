@@ -195,4 +195,21 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },
   );
+
+  testWidgets('lists Trash once (it was also under Appearance)', (
+    tester,
+  ) async {
+    final overrides = await buildMoreMenuOverrides();
+    await pumpScreenAt(
+      tester,
+      screenBuilder: () => const MoreMenuScreen(),
+      overrides: overrides,
+      width: 390,
+      height: 4000,
+      locale: kMatrixLocaleEn,
+    );
+
+    expect(find.text('Trash'), findsOneWidget);
+    expect(find.text('Storage: 512 MB / 2,048 MB'), findsOneWidget);
+  });
 }

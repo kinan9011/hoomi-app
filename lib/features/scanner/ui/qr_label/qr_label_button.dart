@@ -31,6 +31,8 @@ class QrLabelButton extends StatelessWidget {
         showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
+          showDragHandle: true,
+          useSafeArea: true,
           builder: (context) => child,
         );
       },

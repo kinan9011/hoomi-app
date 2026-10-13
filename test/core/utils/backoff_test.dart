@@ -63,5 +63,17 @@ void main() {
       final delay = computeBackoff(1, random: Random(7));
       expect(delay, inInclusiveRange(2, 3));
     });
+
+    // Regression: int pow(2, 63) wraps negative and pow(2, 64) is 0, so a
+    // long outage (WS reconnect / sync attempts) became a zero-delay loop.
+    test('stays at the cap for very large attempt counts', () {
+      for (final attempt in [62, 63, 64, 100, 1 << 20]) {
+        expect(
+          computeBackoff(attempt, random: Random(1)),
+          30,
+          reason: 'attempt $attempt',
+        );
+      }
+    });
   });
 }

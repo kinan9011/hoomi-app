@@ -6,6 +6,8 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../l10n/app_localizations.dart';
+import '../controllers/unblock_requests_controller.dart';
+import 'widgets/admin_form_helpers.dart';
 
 class AdminShell extends ConsumerWidget {
   const AdminShell({
@@ -23,7 +25,18 @@ class AdminShell extends ConsumerWidget {
     final currentRoute = GoRouterState.of(context).uri.path;
     final selectedIndex = _selectedIndex(currentRoute);
 
-    void navigate(int index) => context.go(_routeForIndex(index));
+    Future<void> navigate(int index) async {
+      if (!await confirmAdminLeave(context) || !context.mounted) return;
+      context.go(_routeForIndex(index));
+    }
+
+    Future<void> leaveAdmin() async {
+      if (!await confirmAdminLeave(context) || !context.mounted) return;
+      context.go(Routes.dashboard_);
+    }
+    // Pending unblock requests; the badge hides while loading or on error.
+    final pendingUnblocks =
+        ref.watch(adminPendingUnblockCountProvider).valueOrNull ?? 0;
 
     final destinations = <NavigationDrawerDestination>[
       NavigationDrawerDestination(
@@ -32,8 +45,11 @@ class AdminShell extends ConsumerWidget {
         label: Text(l10n.adminUsersTitle),
       ),
       NavigationDrawerDestination(
-        icon: const Icon(Icons.lock_open_outlined),
-        selectedIcon: const Icon(Icons.lock_open),
+        icon: _countBadge(
+          pendingUnblocks,
+          const Icon(Icons.lock_open_outlined),
+        ),
+        selectedIcon: _countBadge(pendingUnblocks, const Icon(Icons.lock_open)),
         label: Text(l10n.adminUnblockTitle),
       ),
       NavigationDrawerDestination(
@@ -100,7 +116,9 @@ class AdminShell extends ConsumerWidget {
       );
     }
 
-    final compact = context.breakpoint == LayoutBreakpoint.compact;
+    // A 304dp side panel leaves too little room below 900dp, so tablets in
+    // portrait use the drawer like phones.
+    final compact = context.breakpoint != LayoutBreakpoint.expanded;
     return Scaffold(
       // appBar: showAppBar ? _buildAppBar(context) : null,
       // When optional app bar support is enabled, keep this shell header as
@@ -108,18 +126,24 @@ class AdminShell extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.adminPanelTitle),
         leading: compact
-            ? null
+            ? Builder(
+                builder: (ctx) => IconButton(
+                  icon: _countBadge(pendingUnblocks, const Icon(Icons.menu)),
+                  tooltip: MaterialLocalizations.of(ctx).openAppDrawerTooltip,
+                  onPressed: () => Scaffold.of(ctx).openDrawer(),
+                ),
+              )
             : IconButton(
                 icon: const BackButtonIcon(),
                 tooltip: l10n.adminBackToDashboard,
-                onPressed: () => context.go(Routes.dashboard_),
+                onPressed: leaveAdmin,
               ),
         actions: compact
             ? [
                 IconButton(
                   icon: const Icon(Icons.home_outlined),
                   tooltip: l10n.adminBackToDashboard,
-                  onPressed: () => context.go(Routes.dashboard_),
+                  onPressed: leaveAdmin,
                 ),
               ]
             : null,
@@ -150,6 +174,12 @@ class AdminShell extends ConsumerWidget {
       ),
     );
   }
+
+  static Widget _countBadge(int count, Widget icon) => Badge(
+    isLabelVisible: count > 0,
+    label: Text(count > 99 ? '99+' : '$count'),
+    child: icon,
+  );
 
   static int _selectedIndex(String route) {
     if (route.startsWith(Routes.adminUnblockRequests_)) return 1;

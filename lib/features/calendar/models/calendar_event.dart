@@ -8,7 +8,13 @@ sealed class CalendarEvent {
 
 class CalendarEventMaintenance extends CalendarEvent {
   final MaintenanceEntrySummary entry;
-  const CalendarEventMaintenance(this.entry);
+
+  /// The day this occurrence falls on. A recurring entry shows up on several
+  /// days, so this can differ from the entry's own scheduled date. Null means
+  /// the entry's own date.
+  final DateTime? date;
+
+  const CalendarEventMaintenance(this.entry, [this.date]);
 }
 
 class CalendarEventSubscription extends CalendarEvent {

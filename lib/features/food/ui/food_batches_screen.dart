@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/utils/calendar_days.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_card.dart';
@@ -58,7 +59,11 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.pantryBatchesTitle),
+        title: Text(
+          l10n.pantryBatchesTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         scrolledUnderElevation: 1,
         actions: [
           if (!isWide)
@@ -191,7 +196,10 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isWide = constraints.maxWidth >= 760;
+        final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+        // One row only when search keeps a usable width next to the
+        // labelled sort/view/add controls.
+        final isWide = constraints.maxWidth >= 1000 * scale;
         final search = SearchBar(
           controller: _searchController,
           hintText: l10n.pantryBatchesSearchHint,
@@ -222,9 +230,11 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
             ),
             _ViewModeSelector(
               selected: _viewMode,
+              // Labelled segments squeezed to a letter per line on phones.
+              iconsOnly: constraints.maxWidth < 560 * scale,
               onSelected: (mode) => setState(() => _viewMode = mode),
             ),
-            if (isWide)
+            if (MediaQuery.sizeOf(context).width >= 760)
               FilledButton.icon(
                 onPressed: () => _openAddSheet(context, controller),
                 icon: const Icon(Icons.add_rounded),
@@ -248,10 +258,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
             else ...[
               search,
               const SizedBox(height: HoomiSpacing.sm),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: utilityControls,
-              ),
+              utilityControls,
             ],
             const SizedBox(height: HoomiSpacing.md),
             _StatusFilterBar(
@@ -292,7 +299,12 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
     List<FoodItemBatchOut> batches,
     FoodBatchesController controller,
   ) {
-    switch (_viewMode) {
+    // Grid cards have a fixed height; at large text they would overflow.
+    final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final viewMode = largeText && _viewMode == _BatchViewMode.grid
+        ? _BatchViewMode.list
+        : _viewMode;
+    switch (viewMode) {
       case _BatchViewMode.list:
         return [
           SliverPadding(
@@ -464,28 +476,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
   }
 
   void _openAddSheet(BuildContext context, FoodBatchesController controller) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (sheetContext) => PantryBatchFormSheet(
-        mode: PantryBatchFormMode.addBatch,
-        kind: PantryBatchKind.food,
-        onBatchSubmit: (food, supplies) async {
-          if (food == null) return;
-          await controller.addBatch(food);
-          if (!sheetContext.mounted) return;
-          Navigator.of(sheetContext).pop();
-        },
-        onRestockSubmit: null,
-      ),
-    );
+    _openBatchSheet(context, controller);
   }
 
   void _openEditSheet(
@@ -493,41 +484,87 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
     FoodBatchesController controller,
     FoodItemBatchOut batch,
   ) {
+    _openBatchSheet(context, controller, batch: batch);
+  }
+
+  void _openBatchSheet(
+    BuildContext context,
+    FoodBatchesController controller, {
+    FoodItemBatchOut? batch,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
+      constraints: const BoxConstraints(maxWidth: 600),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
       builder: (sheetContext) => PantryBatchFormSheet(
-        mode: PantryBatchFormMode.editBatch,
+        mode: batch == null
+            ? PantryBatchFormMode.addBatch
+            : PantryBatchFormMode.editBatch,
         kind: PantryBatchKind.food,
         initialBatch: batch,
         onBatchSubmit: (food, supplies) async {
           if (food == null) return;
-          await controller.updateBatch(
-            batch.id,
-            FoodItemBatchUpdate(
-              quantity: food.quantity,
-              expiryDate: food.expiryDate,
-              price: food.price,
-              batchNumber: food.batchNumber,
-              lotNumber: food.lotNumber,
-              manufacturer: food.manufacturer,
-              purchaseDate: food.purchaseDate,
-              notes: food.notes,
-            ),
-          );
+          if (batch == null) {
+            await controller.addBatch(food);
+          } else {
+            await controller.updateBatch(
+              batch.id,
+              FoodItemBatchUpdate(
+                quantity: food.quantity,
+                expiryDate: food.expiryDate,
+                price: food.price,
+                batchNumber: food.batchNumber,
+                lotNumber: food.lotNumber,
+                manufacturer: food.manufacturer,
+                purchaseDate: food.purchaseDate,
+                notes: food.notes,
+              ),
+            );
+          }
+          // The sheet used to close even when the save failed, losing the
+          // input with no feedback. Throwing keeps it open with an error
+          // (the API error itself, so a duplicate batch number says so).
+          final error = ref
+              .read(foodBatchesControllerProvider(widget.itemId))
+              .mutationError;
+          if (!_takeMutationSuccess(controller)) {
+            throw error ?? StateError(l10n.foodDetailBatchSaveError);
+          }
           if (!sheetContext.mounted) return;
           Navigator.of(sheetContext).pop();
+          messenger
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(
+                  batch == null
+                      ? l10n.foodDetailAddBatchSuccess
+                      : l10n.foodDetailUpdateBatchSuccess,
+                ),
+              ),
+            );
         },
-        onRestockSubmit: null,
       ),
     );
+  }
+
+  /// Reads and clears the controller's mutation result. (The controller
+  /// itself resyncs the item detail and list through foodDataRevision.)
+  bool _takeMutationSuccess(FoodBatchesController controller) {
+    if (!mounted) return false;
+    final state = ref.read(foodBatchesControllerProvider(widget.itemId));
+    final success = state.mutationStatus == FoodBatchesMutationStatus.success;
+    controller.clearMutationFeedback();
+    return success;
   }
 
   Future<void> _confirmDelete(
@@ -548,15 +585,31 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
             child: Text(l10n.cancel),
           ),
           FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(l10n.delete),
           ),
         ],
       ),
     );
-    if (confirmed == true) {
-      await controller.deleteBatch(batch.id);
-    }
+    if (confirmed != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    await controller.deleteBatch(batch.id);
+    final success = _takeMutationSuccess(controller);
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            success
+                ? l10n.foodDetailDeleteBatchSuccess
+                : l10n.foodDetailBatchDeleteError,
+          ),
+        ),
+      );
   }
 }
 
@@ -703,32 +756,46 @@ class _SummaryCard extends StatelessWidget {
 }
 
 class _ViewModeSelector extends StatelessWidget {
-  const _ViewModeSelector({required this.selected, required this.onSelected});
+  const _ViewModeSelector({
+    required this.selected,
+    required this.onSelected,
+    this.iconsOnly = false,
+  });
 
   final _BatchViewMode selected;
   final ValueChanged<_BatchViewMode> onSelected;
+  final bool iconsOnly;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final entries = [
+      (
+        _BatchViewMode.list,
+        Icons.view_agenda_outlined,
+        l10n.pantryBatchesViewList,
+      ),
+      (
+        _BatchViewMode.grid,
+        Icons.grid_view_outlined,
+        l10n.pantryBatchesViewGrid,
+      ),
+      (
+        _BatchViewMode.table,
+        Icons.table_rows_outlined,
+        l10n.pantryBatchesViewTable,
+      ),
+    ];
 
     return SegmentedButton<_BatchViewMode>(
       segments: [
-        ButtonSegment(
-          value: _BatchViewMode.list,
-          icon: const Icon(Icons.view_agenda_outlined),
-          label: Text(l10n.pantryBatchesViewList),
-        ),
-        ButtonSegment(
-          value: _BatchViewMode.grid,
-          icon: const Icon(Icons.grid_view_outlined),
-          label: Text(l10n.pantryBatchesViewGrid),
-        ),
-        ButtonSegment(
-          value: _BatchViewMode.table,
-          icon: const Icon(Icons.table_rows_outlined),
-          label: Text(l10n.pantryBatchesViewTable),
-        ),
+        for (final (mode, icon, label) in entries)
+          ButtonSegment(
+            value: mode,
+            icon: Icon(icon),
+            label: iconsOnly ? null : Text(label),
+            tooltip: iconsOnly ? label : null,
+          ),
       ],
       selected: {selected},
       showSelectedIcon: false,
@@ -1234,16 +1301,23 @@ class _BatchSortSheetState extends State<_BatchSortSheet> {
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          for (final key in _BatchSortKey.values)
-            RadioListTile<_BatchSortKey>(
-              value: key,
-              groupValue: _selectedKey,
-              title: Text(labels[key]!),
-              contentPadding: EdgeInsets.zero,
-              onChanged: (value) {
-                if (value != null) setState(() => _selectedKey = value);
-              },
+          RadioGroup<_BatchSortKey>(
+            groupValue: _selectedKey,
+            onChanged: (value) {
+              if (value != null) setState(() => _selectedKey = value);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final key in _BatchSortKey.values)
+                  RadioListTile<_BatchSortKey>(
+                    value: key,
+                    title: Text(labels[key]!),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+              ],
             ),
+          ),
           const Divider(),
           SegmentedButton<bool>(
             segments: [
@@ -1350,8 +1424,7 @@ class _NoResultsState extends StatelessWidget {
 
 int? _daysUntilExpiry(DateTime? value) {
   if (value == null) return null;
-  final today = DateUtils.dateOnly(DateTime.now());
-  return DateUtils.dateOnly(value).difference(today).inDays;
+  return daysUntilExpiry(value, DateTime.now());
 }
 
 String _normalizedBatchName(FoodItemBatchOut batch) {

@@ -107,7 +107,7 @@ void main() {
       final response = await repo.fetchTrips();
       expect(adapter.lastRequest?.method, 'GET');
       expect(adapter.lastRequest?.path, '/api/v1/wardrobe/trips');
-      expect(adapter.lastRequest?.headers['X-Group-Id'], 'group-123');
+      expect(adapter.lastRequest?.headers['X-Tenant'], 'group-123');
       expect(response.trips.length, 1);
       expect(response.trips.first.destination, 'Rome');
     });
@@ -396,6 +396,48 @@ void main() {
       expect(adapter.lastRequest?.path, '/api/v1/wardrobe/dedup/compare');
       expect(matches.length, 1);
       expect(matches.first.signalKind, 'exact');
+    });
+
+    test('compare parses the live backend shape: a bare array of '
+        'snake_case dedupsvc.Match rows (WR10)', () async {
+      adapter.responseData = [
+        {
+          'signal_kind': 'exact',
+          'candidate_id': 'item-2',
+          'candidate_name': 'Identical Jacket',
+          'evidence': [
+            {
+              'key': 'barcode',
+              'canonical': '4006381333931',
+              'on_source': '4006381333931',
+              'on_match': '4006381333931',
+            },
+          ],
+          'is_dismissed': true,
+          'dismissed_at': '2026-05-02T00:00:00Z',
+          'detected_at': '2026-05-03T00:00:00Z',
+        },
+      ];
+
+      final matches = await repo.compare(
+        const WardrobeDedupCompareRequest(
+          itemId: 'item-1',
+          barcode: '4006381333931',
+        ),
+      );
+
+      expect(adapter.lastRequest?.body, {
+        'item_id': 'item-1',
+        'url': '',
+        'product_code': '',
+        'barcode': '4006381333931',
+      });
+      expect(matches.single.candidateId, 'item-2');
+      expect(matches.single.candidateName, 'Identical Jacket');
+      expect(matches.single.isDismissed, isTrue);
+      expect(matches.single.dismissedAt, DateTime.utc(2026, 5, 2));
+      expect(matches.single.evidence.single.key, 'barcode');
+      expect(matches.single.evidence.single.onMatch, '4006381333931');
     });
 
     test('fetchFlagStatus hits GET /dedup/flag', () async {

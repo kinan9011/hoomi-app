@@ -9,6 +9,7 @@ import '../../../../core/widgets/settings_tile.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/profile_controller.dart';
 import '../../data/security_controller.dart';
+import 'reauth_dialog.dart';
 
 class SecurityDangerZone extends ConsumerWidget {
   const SecurityDangerZone({super.key});
@@ -87,13 +88,16 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
 
   Future<void> _deleteAccount() async {
     setState(() => _showError = false);
-    await ref.read(securityControllerProvider.notifier).deleteAccount();
-    if (!mounted) return;
-    final failed = ref.read(securityControllerProvider).sectionError != null;
-    if (failed) {
-      setState(() => _showError = true);
-    } else {
+    final notifier = ref.read(securityControllerProvider.notifier);
+    final ok = await withReauth(
+      context,
+      (reauth) => notifier.deleteAccount(reauth: reauth),
+    );
+    if (!mounted || ok == null) return; // cancelled at the password prompt
+    if (ok) {
       Navigator.of(context).pop();
+    } else {
+      setState(() => _showError = true);
     }
   }
 
@@ -105,9 +109,11 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
     final isDeleting = ref.watch(
       securityControllerProvider.select((state) => state.isDeleting),
     );
-    final emailMatches = _emailController.text.trim() == widget.userEmail;
+    final emailMatches =
+        _emailController.text.trim().toLowerCase() ==
+        widget.userEmail.trim().toLowerCase();
 
-    return Padding(
+    return SingleChildScrollView(
       padding: EdgeInsets.only(
         left: HoomiOneUi.minimumSideMargin,
         right: HoomiOneUi.minimumSideMargin,
@@ -204,39 +210,27 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
           ],
           const SizedBox(height: HoomiSpacing.lg),
 
-          // Bottom Sheet Actions
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: isDeleting
-                      ? null
-                      : () => Navigator.of(context).pop(),
-                  child: Text(l10n.cancel),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.danger,
-                    foregroundColor: colors.accentInk,
-                  ),
-                  onPressed: emailMatches && !isDeleting
-                      ? _deleteAccount
-                      : null,
-                  child: isDeleting
-                      ? SizedBox.square(
-                          dimension: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: colors.accentInk,
-                          ),
-                        )
-                      : Text(l10n.securityDeleteAccountConfirm),
-                ),
-              ),
-            ],
+          // Stacked full-width actions: long translations stay readable.
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: colors.danger,
+              foregroundColor: colors.accentInk,
+            ),
+            onPressed: emailMatches && !isDeleting ? _deleteAccount : null,
+            child: isDeleting
+                ? SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: colors.accentInk,
+                    ),
+                  )
+                : Text(l10n.securityDeleteAccountConfirm),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          OutlinedButton(
+            onPressed: isDeleting ? null : () => Navigator.of(context).pop(),
+            child: Text(l10n.cancel),
           ),
         ],
       ),

@@ -1,0 +1,118 @@
+Recipes module audit: final report
+
+  I audited lib/features/recipes; your prompt said "shopping" but gave the recipes path. Nothing is committed: 36 files changed and 24 new files sit
+  in the working tree alongside the earlier audits' work.
+
+  Results: analyze on the recipes module went from 6 infos to 0. Recipes tests went from 31 pass / 6 fail to 179+ pass / 0 fail. The full suite runs
+  3,489 pass, 50 skipped, 38 fail, and none of the failures are in recipes or routing (details under Tests). The UI was checked by widget tests
+  only. I did not run the app on a device or against the live backend.
+
+  Bugs found and fixed
+
+  Data layer
+  - Stale cache in production: the cache layer the app actually uses returned old data and ignored search and filters. Edits looked like they did
+    nothing. It now goes to the network first and uses the cache only when the server is unreachable or returns a 5xx.
+  - Broken images: every recipe image was broken because the backend returns photo links without /api/v1. They are now rewritten to full links
+    (covers, gallery, steps, meal-plan covers).
+  - Tag filter: multi-tag filtering returned nothing; tags are now sent the way the backend reads them, by name. Before that, the filter sheet sent
+    tag ids, which never matched.
+  - Lost filters: a live update wiped the user's search and filters.
+  - Servings: saving with empty servings set them to 0, which then broke add-to-shopping-list.
+  - Ingredients and units:
+    - Unlinking an ingredient from the pantry silently did nothing.
+    - Units the backend doesn't accept failed the write. On a URL import, one bad unit rolled back the whole recipe.
+    - The app called an ingredients endpoint that doesn't exist.
+  - Concurrency: fixed race conditions where a slow, older response overwrote a newer one, and code that set state after the screen had closed.
+  - Favourite: now flips immediately and rolls back if the request fails.
+
+  False success messages. About ten places reported success when the action had failed: tag create, rename and delete; meal-plan add and remove;
+  photo upload, delete and reorder; notes save; link picker; add to meal plan; ingredient edit. They checked a status field the controllers never
+  set on failure.
+
+  Screens
+  - The list's refresh-failed banner and progress bar could never appear. The "Most recent" sort did nothing; I replaced it with A–Z because the
+    backend gives no updated date.
+  - Add to shopping list:
+    - Servings defaulted to 1 and had no effect on quantities.
+    - The checkboxes were ignored.
+    - In German, "1.5" was read as 15.
+  - Create and edit:
+    - German decimals were mangled, and fractions like "½" were rejected.
+    - There was no warning before discarding unsaved changes, and values were lost when switching tabs.
+    - Editing a step reset every sub-step duration to 0.
+    - An unchanged edit still sent a full save.
+  - Meal plan:
+    - The week always started on Monday.
+    - Arrows were flipped twice in Arabic (RTL).
+    - Adding a date range to a shopping list added only part of the ingredients (a 4-serving recipe added a quarter).
+    - The range picker only saw the visible month.
+    - The recipe picker inherited the main screen's filters.
+  - Detail:
+    - A deleted recipe showed a generic error; it now has a "not found" page.
+    - Back after delete crashed when the page was opened from a link.
+    - Fixed 3 places where the screen was used after it may have closed.
+  - Tests: fixed the 6 failing tests (gallery move arrows, URL-import preview overflow).
+
+  Outside the module
+  - Back button, all modules: the back button the app shell draws did nothing on every route that uses it (26 routes across modules). It now pops
+    the module's own page stack, with a fallback to the module's start page. A new test fails on the old code and passes on the new.
+  - Double app bar: the new-recipe and edit-recipe routes showed two app bars; I changed their settings in manifest.yaml.
+
+  UI/UX improvements
+
+  - List: loading skeletons, active-filter chips, a labelled "Add recipe" button, and a "clear filters" action when a filtered list is empty.
+  - Tags: sorted, duplicate names blocked, and "show recipes" from a tag. Tapping a tag on a recipe opens the filtered list.
+  - Detail:
+    - Split from 2,000 lines into smaller widgets.
+    - Servings stepper that scales ingredients.
+    - Cook mode: screen stays awake, steps can be ticked off, step timers.
+    - Share, and pull to refresh.
+    - Two columns on tablet and desktop.
+  - Create/edit: grouped sections, a sticky save button, bottom sheets on phones and dialogs on wider screens, a paste button for import URLs, and
+    length limits matching the backend.
+  - Meal plan: week view, an agenda below the calendar, a "plan a meal" button, undo on remove, edit and move entries, and today shown as a ring.
+  - Everywhere: an app bar in every state (loading, error, empty), theme colours only, 48dp tap targets, screen-reader labels, and checks at 2× text
+    size in Arabic and German.
+  - Translations: about 140 new strings in English, German and Arabic, plus 57 German strings that had been missing (the list was entirely in
+    English).
+
+  Tests
+
+  - About 150 new tests across 17 new test files, plus a new routing test, shell_back_test.dart.
+  - The 38 full-suite failures are all in printing (19), auth (9), locations (3), settings, templates, tags, items, utilities, dashboard and audit
+    tooling. Last session logged 46 failures in printing, recipes and auth; the recipes ones are now gone.
+  - I checked whether any of the 38 come from files I changed. Only one failing test file loads the full app: auth_app_flow_test, which hits a
+    10-minute timeout already logged last session. The dashboard failure is in an unmodified file.
+  - Project-wide analyze shows 0 errors or warnings and 295 infos, none in recipes or routing.
+
+  Remaining issues and limitations
+
+  - No live updates for recipes or meal plans: the backend sends no events for them (task P4 in the handoff). Other household members see changes on
+    refresh.
+  - No ingredient reordering, no "duplicate recipe" and no pagination, because the backend has none of these.
+  - Default servings: the app uses 4, the web app uses 2. You should pick one.
+  - When you delete the cover photo, the app now makes the next photo the cover. That was the data agent's own choice; check it's what you want.
+  - At 2× text size the create screen's tabs scroll sideways.
+  - My mistake: while regenerating the route file I ran a filtered code-generation build, and it deleted 70 generated files. A full rebuild restored
+    them, and the only generated-file differences from the last commit are the 4 expenses files whose models the expenses audit changed. Saved to
+    memory: never use a filtered build here.
+  - The German translation file was rewritten, so duplicate keys collapsed (the values used at runtime are unchanged) and some lines were
+    reformatted.
+
+  Backend handoff
+
+  Added tasks R1–R13 to .planning/BACKEND-HANDOFF-realtime.md. R1 and R2 are security leaks, which I confirmed in the backend source:
+  - R1: creating a meal-plan entry accepts another household's recipe id and returns that recipe's name and cover.
+  - R2: updating a tag with another household's tag id returns that tag's name and recipe count.
+
+  The others:
+  - R3–R4 (photos): links missing /api/v1; deleting the cover photo leaves no cover.
+  - R5 (servings): the backend accepts 0.
+  - R6 (tags): duplicate names return a 500 instead of a 409, and tag matching is case-sensitive.
+  - R7 (recipe list): no pagination or sort.
+  - R8 (meal-plan validation): dates and meal slots aren't validated; deleting a missing entry returns success.
+  - R9 (meal-plan features): no update endpoint and no per-entry servings.
+  - R10: the web app has the same meal-plan servings bug.
+  - R11: the missing ingredients endpoint.
+  - R12 (add to shopping list): checkboxes ignored in two modes; one bad ingredient fails the whole request.
+  - R13: a duplicate-recipe endpoint, if you want the feature.

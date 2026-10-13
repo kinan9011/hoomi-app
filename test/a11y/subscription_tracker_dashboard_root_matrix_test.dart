@@ -6,22 +6,18 @@ import 'package:hoomi_app/features/subscription_tracker/ui/subscription_tracker_
 
 import '../helpers/screen_matrix.dart';
 
-// NOTE: `byCategory` and `upcoming` are intentionally left empty here.
-// SpendBreakdownChart and SubscriptionCard (rendered when either is
-// non-empty) both call `Theme.of(context).extension<HoomiTypography>()!`,
-// but the shared `pumpScreenAt`/`pumpScreenMatrix` helper in
-// test/helpers/screen_matrix.dart only registers the `HoomiColors` theme
-// extension (`ThemeData.light().copyWith(extensions: [HoomiColors.light])`),
-// not `HoomiTypography` (which `AppTheme.buildTheme` normally also
-// registers — see lib/core/theme/app_theme.dart:93). Exercising those
-// widgets here null-check-crashes purely due to that missing extension in
-// the shared test harness, not a bug in the screen itself. See the test
-// file's trailing comment / task report for follow-up.
+// Exercises the stats tiles, category chart and upcoming cards across the
+// shared width / RTL / text-scale matrix.
 SubscriptionTrackerStats _stats() {
   return const SubscriptionTrackerStats(
     monthlyTotal: 42.5,
     yearlyTotal: 510,
     lastMonthTotal: 40,
+    primaryCurrency: 'USD',
+    byCategory: [
+      CategoryTotal(category: 'streaming', monthlyTotal: 32.5, count: 2),
+      CategoryTotal(category: 'software', monthlyTotal: 10, count: 1),
+    ],
     byCurrency: [
       CurrencyTotal(currency: 'USD', monthlyTotal: 32.5, count: 2),
       CurrencyTotal(currency: 'EUR', monthlyTotal: 10, count: 1),
@@ -31,7 +27,17 @@ SubscriptionTrackerStats _stats() {
   );
 }
 
-List<TrackedSubscriptionOut> _upcoming() => const [];
+List<TrackedSubscriptionOut> _upcoming() => [
+  TrackedSubscriptionOut(
+    id: 'sub-1',
+    name: 'Video streaming family plan',
+    category: 'streaming',
+    amount: 17.99,
+    currency: 'USD',
+    nextBilling: DateTime(2026, 10, 14),
+    startedAt: DateTime(2025, 1, 1),
+  ),
+];
 
 List<Override> _loadedOverrides() {
   return [

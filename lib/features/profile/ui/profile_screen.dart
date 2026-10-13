@@ -47,7 +47,10 @@ class ProfileScreen extends ConsumerWidget {
           retryLabel: l10n.profileRetry,
           onRetry: () => ref.read(profileControllerProvider.notifier).load(),
         ),
-        data: (user) => _ProfileBody(user: user),
+        data: (user) => RefreshIndicator(
+          onRefresh: ref.read(profileControllerProvider.notifier).load,
+          child: _ProfileBody(user: user),
+        ),
       ),
     );
   }
@@ -76,6 +79,12 @@ class _ProfileBody extends StatelessWidget {
               onTap: () => context.push(Routes.settingsEditProfile_),
             ),
             SettingsTile(
+              icon: Icons.password_outlined,
+              title: l10n.changePasswordTileLabel,
+              subtitle: l10n.profileChangePasswordDescription,
+              onTap: () => context.push(Routes.settingsChangePassword_),
+            ),
+            SettingsTile(
               icon: Icons.lock_outline,
               title: l10n.securityTitle,
               subtitle: l10n.profileSecurityDescription,
@@ -94,7 +103,7 @@ class _ProfileBody extends StatelessWidget {
               // title and navigation action remain single-source.
               HoomiOneUiViewingHeader(
                 title: l10n.profileTitle,
-                subtitle: user.email,
+                subtitle: l10n.profilePageDescription,
               ),
               const SizedBox(height: HoomiSpacing.md),
               expanded

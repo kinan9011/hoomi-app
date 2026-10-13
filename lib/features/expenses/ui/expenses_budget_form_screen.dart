@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/api/api_date.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/currencies/currencies_controller.dart';
@@ -12,16 +15,22 @@ import '../../_shared/currencies/currency_picker_field.dart';
 import '../data/account_list_controller.dart';
 import '../data/budget_form_controller.dart';
 import '../data/budget_list_controller.dart';
+import '../data/budget_progress_controller.dart';
 import '../data/category_list_controller.dart';
+import '../data/expenses_repository.dart';
 import '../models/expenses_models.dart';
+import 'expenses_budget_list_screen.dart' show budgetCycleLabel;
+import '../models/expenses_money.dart';
 
 /// Budget create / edit form screen.
 ///
-/// Mirrors the Vue `BudgetFormDialog.vue` reference: period inputs use a date
-/// picker (so the wire-format `yyyy-MM-dd` is always populated), defaults are
-/// today + last day of next month, currency is selected from the app's
-/// currencies list, and category / wallet dropdowns source from the existing
-/// list controllers (with a `—` None option that serializes to `null`).
+/// Wire contract (repo_expenses.go `BudgetCreate` / `GetBudgetProgress`):
+/// `amount` is major units, `periodStart` / `periodEnd` are RFC 3339 instants
+/// and the end is **exclusive** (`transaction_time < periodEnd`). The form
+/// shows an inclusive "last day" and sends `lastDay + 1 day` at UTC midnight.
+/// Repeating budgets are evaluated by the backend over the current
+/// week / month / quarter / year (UTC), so the date pickers only apply to a
+/// custom (`none`) period; for repeating cycles the current cycle is sent.
 class ExpensesBudgetFormScreen extends ConsumerStatefulWidget {
   const ExpensesBudgetFormScreen({
     super.key,
@@ -37,11 +46,39 @@ class ExpensesBudgetFormScreen extends ConsumerStatefulWidget {
       _ExpensesBudgetFormScreenState();
 }
 
+/// Current cycle bounds in UTC, mirroring backend `computeCurrentPeriod`.
+/// Returns (start, exclusiveEnd).
+@visibleForTesting
+(DateTime, DateTime) currentBudgetCycle(RepeatCycle cycle, DateTime nowUtc) {
+  final now = nowUtc.toUtc();
+  switch (cycle) {
+    case RepeatCycle.weekly:
+      final monday = DateTime.utc(
+        now.year,
+        now.month,
+        now.day - (now.weekday - 1),
+      );
+      return (monday, DateTime.utc(monday.year, monday.month, monday.day + 7));
+    case RepeatCycle.quarterly:
+      final q = ((now.month - 1) ~/ 3) * 3 + 1;
+      return (DateTime.utc(now.year, q), DateTime.utc(now.year, q + 3));
+    case RepeatCycle.yearly:
+      return (DateTime.utc(now.year), DateTime.utc(now.year + 1));
+    case RepeatCycle.monthly:
+    case RepeatCycle.none:
+      return (
+        DateTime.utc(now.year, now.month),
+        DateTime.utc(now.year, now.month + 1),
+      );
+  }
+}
+
 class _ExpensesBudgetFormScreenState
     extends ConsumerState<ExpensesBudgetFormScreen> {
   final _nameController = TextEditingController();
   final _amountController = TextEditingController();
 
+  // Calendar dates (no time); the end date is inclusive in the UI.
   late DateTime _periodStart;
   late DateTime _periodEnd;
   String _currency = '';
@@ -49,8 +86,14 @@ class _ExpensesBudgetFormScreenState
   bool _rollover = false;
   String? _categoryId;
   String? _walletId;
+  // Backend update treats a null categoryId / walletId as "unchanged", so a
+  // link cannot be removed once set; the "—" option is disabled then.
+  String? _originalCategoryId;
+  String? _originalWalletId;
 
   bool _submitting = false;
+  bool _loadingExisting = false;
+  int _prefillVersion = 0;
   String? _nameError;
   String? _amountError;
 
@@ -60,11 +103,11 @@ class _ExpensesBudgetFormScreenState
   void initState() {
     super.initState();
     final now = DateTime.now();
-    _periodStart = DateTime(now.year, now.month, now.day);
-    final nextMonthFirst = DateTime(now.year, now.month + 1, 1);
-    _periodEnd = DateTime(nextMonthFirst.year, nextMonthFirst.month + 1, 0);
+    _periodStart = DateTime(now.year, now.month, 1);
+    _periodEnd = DateTime(now.year, now.month + 1, 0);
     _currency = _initialCurrency();
     if (_isEdit) {
+      _loadingExisting = true;
       WidgetsBinding.instance.addPostFrameCallback((_) => _prefill());
     }
   }
@@ -75,15 +118,40 @@ class _ExpensesBudgetFormScreenState
     return 'EUR';
   }
 
-  void _prefill() {
-    final budgets = ref.read(budgetListControllerProvider).budgets;
-    final budget = budgets.where((b) => b.id == widget.budgetId).firstOrNull;
-    if (budget == null || !mounted) return;
+  Future<void> _prefill() async {
+    var budget = ref
+        .read(budgetListControllerProvider)
+        .budgets
+        .where((b) => b.id == widget.budgetId)
+        .firstOrNull;
+    if (budget == null) {
+      // Deep link / list not loaded yet: fetch the single budget.
+      try {
+        budget = await ref
+            .read(expensesRepositoryProvider)
+            .fetchBudget(widget.budgetId!);
+      } catch (_) {
+        budget = null;
+      }
+    }
+    if (!mounted) return;
+    if (budget == null) {
+      setState(() => _loadingExisting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.expensesBudgetNotFound),
+        ),
+      );
+      return;
+    }
+    final b = budget;
     setState(() {
-      _nameController.text = budget.name;
-      _amountController.text = budget.amount.toString();
-      _currency = budget.currency;
-      final parsedStart = DateTime.tryParse(budget.periodStart);
+      _loadingExisting = false;
+      _prefillVersion++;
+      _nameController.text = b.name;
+      _amountController.text = _formatAmountForInput(b.amount);
+      _currency = b.currency;
+      final parsedStart = DateTime.tryParse(b.periodStart)?.toUtc();
       if (parsedStart != null) {
         _periodStart = DateTime(
           parsedStart.year,
@@ -91,15 +159,29 @@ class _ExpensesBudgetFormScreenState
           parsedStart.day,
         );
       }
-      final parsedEnd = DateTime.tryParse(budget.periodEnd);
+      final parsedEnd = DateTime.tryParse(b.periodEnd)?.toUtc();
       if (parsedEnd != null) {
-        _periodEnd = DateTime(parsedEnd.year, parsedEnd.month, parsedEnd.day);
+        // Stored end is exclusive → show the last included day.
+        final last = DateTime(
+          parsedEnd.year,
+          parsedEnd.month,
+          parsedEnd.day - 1,
+        );
+        _periodEnd = last.isBefore(_periodStart) ? _periodStart : last;
       }
-      _repeatCycle = budget.repeatCycle;
-      _rollover = budget.rollover;
-      _categoryId = budget.categoryId;
-      _walletId = budget.walletId;
+      _repeatCycle = b.repeatCycle;
+      _rollover = b.rollover;
+      _categoryId = b.categoryId;
+      _walletId = b.walletId;
+      _originalCategoryId = b.categoryId;
+      _originalWalletId = b.walletId;
     });
+  }
+
+  static String _formatAmountForInput(double amount) {
+    return amount == amount.roundToDouble()
+        ? amount.toStringAsFixed(0)
+        : amount.toStringAsFixed(2);
   }
 
   @override
@@ -118,7 +200,10 @@ class _ExpensesBudgetFormScreenState
       nameErr = l10n.expensesBudgetNameRequired;
     }
 
-    final amt = double.tryParse(_amountController.text.trim());
+    final amt = parseExpensesAmount(
+      _amountController.text,
+      decimalSeparator: expensesDecimalSeparator(context),
+    );
     if (amt == null || amt <= 0) {
       amountErr = l10n.expensesBudgetAmountInvalid;
     }
@@ -160,14 +245,36 @@ class _ExpensesBudgetFormScreenState
     });
   }
 
+  /// (periodStart, periodEnd) wire strings for the current selection.
+  (String, String) _wirePeriod() {
+    if (_repeatCycle == RepeatCycle.none) {
+      final endExclusive = DateTime(
+        _periodEnd.year,
+        _periodEnd.month,
+        _periodEnd.day + 1,
+      );
+      return (
+        apiDateWithMidnightUTC(_periodStart),
+        apiDateWithMidnightUTC(endExclusive),
+      );
+    }
+    final (start, end) = currentBudgetCycle(_repeatCycle, DateTime.now());
+    return (apiDateWithMidnightUTC(start), apiDateWithMidnightUTC(end));
+  }
+
   Future<void> _submit() async {
-    if (!_validate()) return;
+    if (_submitting || _loadingExisting || !_validate()) return;
     setState(() => _submitting = true);
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
 
     try {
-      final amount = double.parse(_amountController.text.trim());
-      final periodStart = apiDateWithMidnightUTC(_periodStart);
-      final periodEnd = apiDateWithMidnightUTC(_periodEnd);
+      final amount = parseExpensesAmount(
+        _amountController.text,
+        decimalSeparator: expensesDecimalSeparator(context),
+      )!;
+      final (periodStart, periodEnd) = _wirePeriod();
+      final currency = _currency.toUpperCase();
       final controller = ref.read(
         budgetFormControllerProvider(widget.budgetId).notifier,
       );
@@ -178,7 +285,7 @@ class _ExpensesBudgetFormScreenState
           BudgetUpdate(
             name: _nameController.text.trim(),
             amount: amount,
-            currency: _currency,
+            currency: currency,
             periodStart: periodStart,
             periodEnd: periodEnd,
             repeatCycle: _repeatCycle,
@@ -187,12 +294,13 @@ class _ExpensesBudgetFormScreenState
             walletId: _walletId,
           ),
         );
+        ref.invalidate(budgetProgressControllerProvider(widget.budgetId!));
       } else {
         await controller.saveCreate(
           BudgetCreate(
             name: _nameController.text.trim(),
             amount: amount,
-            currency: _currency,
+            currency: currency,
             periodStart: periodStart,
             periodEnd: periodEnd,
             repeatCycle: _repeatCycle,
@@ -203,18 +311,25 @@ class _ExpensesBudgetFormScreenState
         );
       }
 
-      ref.read(budgetListControllerProvider.notifier).load();
+      unawaited(ref.read(budgetListControllerProvider.notifier).load());
 
       if (!mounted) return;
       setState(() => _submitting = false);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            _isEdit
+                ? l10n.expensesBudgetUpdatedSuccess
+                : l10n.expensesBudgetSavedSuccess,
+          ),
+        ),
+      );
       context.pop(true);
     } catch (_) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.expensesBudgetSaveError),
-        ),
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesBudgetSaveError)),
       );
     }
   }
@@ -222,8 +337,21 @@ class _ExpensesBudgetFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final categories = ref.watch(categoryListControllerProvider).categories;
+    // Budgets sum expense transactions only (GetBudgetProgress), so only
+    // expense categories are meaningful — keep the current one selectable.
+    final categories = ref
+        .watch(categoryListControllerProvider)
+        .categories
+        .where((c) => c.categoryType == 'expense' || c.id == _categoryId)
+        .toList(growable: false);
     final accounts = ref.watch(accountListControllerProvider).activeAccounts;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final categoryValue = categories.any((c) => c.id == _categoryId)
+        ? _categoryId
+        : null;
+    final walletValue = accounts.any((a) => a.id == _walletId)
+        ? _walletId
+        : null;
 
     return Scaffold(
       appBar: widget.showAppBar
@@ -238,168 +366,197 @@ class _ExpensesBudgetFormScreenState
       bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: _submitting,
         submitLabel: l10n.expensesBudgetSave,
-        cancelLabel: l10n.expensesBudgetDeleteCancel,
+        cancelLabel: l10n.commonCancel,
         onCancel: () => context.pop(),
-        onSubmit: _submit,
+        onSubmit: _submitting || _loadingExisting ? null : _submit,
       ),
       body: SafeArea(
-        child: HoomiOneUiResponsiveContent(
-          maxWidth: HoomiOneUi.formMaxContentWidth,
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.lg,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesBudgetTitle,
-                    description: '',
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          controller: _nameController,
-                          decoration: InputDecoration(
-                            labelText: l10n.expensesBudgetNameLabel,
-                            errorText: _nameError,
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        TextFormField(
-                          controller: _amountController,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          decoration: InputDecoration(
-                            labelText: l10n.expensesBudgetAmountLabel,
-                            errorText: _amountError,
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        CurrencyPickerField(
-                          value: _currency.isEmpty ? null : _currency,
-                          onChanged: (v) => setState(() => _currency = v ?? ''),
-                          decoration: InputDecoration(
-                            labelText: l10n.expensesBudgetCurrencyLabel,
-                          ),
-                        ),
-                      ],
-                    ),
+        child: _loadingExisting
+            ? const LoadingView()
+            : HoomiOneUiResponsiveContent(
+                maxWidth: HoomiOneUi.formMaxContentWidth,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiOneUi.minimumSideMargin,
+                    vertical: HoomiSpacing.lg,
                   ),
-                  const SizedBox(height: HoomiSpacing.xl),
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesBudgetCategoryLabel,
-                    description: '',
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: DropdownButtonFormField<String?>(
-                            initialValue: _categoryId,
-                            decoration: InputDecoration(
-                              labelText: l10n.expensesBudgetCategoryLabel,
-                            ),
-                            items: [
-                              const DropdownMenuItem<String?>(
-                                value: null,
-                                child: Text('—'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      HoomiOneUiFormSection(
+                        title: l10n.expensesBudgetTitle,
+                        description: '',
+                        child: Column(
+                          children: [
+                            TextFormField(
+                              controller: _nameController,
+                              maxLength: 64,
+                              textCapitalization: TextCapitalization.sentences,
+                              textInputAction: TextInputAction.next,
+                              decoration: InputDecoration(
+                                labelText: l10n.expensesBudgetNameLabel,
+                                errorText: _nameError,
+                                counterText: '',
                               ),
-                              ...categories.map(
-                                (c) => DropdownMenuItem<String?>(
-                                  value: c.id,
-                                  child: Text(
-                                    c.name,
-                                    overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: HoomiSpacing.md),
+                            TextFormField(
+                              controller: _amountController,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              textInputAction: TextInputAction.done,
+                              decoration: InputDecoration(
+                                labelText: l10n.expensesBudgetAmountLabel,
+                                errorText: _amountError,
+                                suffixText: _currency.toUpperCase(),
+                              ),
+                            ),
+                            const SizedBox(height: HoomiSpacing.md),
+                            CurrencyPickerField(
+                              value: _currency.isEmpty ? null : _currency,
+                              onChanged: (v) =>
+                                  setState(() => _currency = v ?? ''),
+                              decoration: InputDecoration(
+                                labelText: l10n.expensesBudgetCurrencyLabel,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.xl),
+                      HoomiOneUiFormSection(
+                        title: l10n.expensesBudgetCategoryLabel,
+                        description: '',
+                        child: Column(
+                          children: [
+                            DropdownButtonFormField<String?>(
+                              key: ValueKey('category-$_prefillVersion'),
+                              initialValue: categoryValue,
+                              isExpanded: true,
+                              decoration: InputDecoration(
+                                labelText: l10n.expensesBudgetCategoryLabel,
+                              ),
+                              items: [
+                                DropdownMenuItem<String?>(
+                                  value: null,
+                                  enabled: _originalCategoryId == null,
+                                  child: const Text('—'),
+                                ),
+                                ...categories.map(
+                                  (c) => DropdownMenuItem<String?>(
+                                    value: c.id,
+                                    child: Text(
+                                      c.parentId == null
+                                          ? c.name
+                                          : '  ${c.name}',
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
-                            onChanged: (v) => setState(() => _categoryId = v),
-                          ),
-                        ),
-                        const SizedBox(width: HoomiSpacing.md),
-                        Expanded(
-                          child: DropdownButtonFormField<String?>(
-                            initialValue: _walletId,
-                            decoration: InputDecoration(
-                              labelText: l10n.expensesTransactionWalletLabel,
+                              ],
+                              onChanged: (v) => setState(() => _categoryId = v),
                             ),
-                            items: [
-                              const DropdownMenuItem<String?>(
-                                value: null,
-                                child: Text('—'),
+                            const SizedBox(height: HoomiSpacing.md),
+                            DropdownButtonFormField<String?>(
+                              key: ValueKey('wallet-$_prefillVersion'),
+                              initialValue: walletValue,
+                              isExpanded: true,
+                              decoration: InputDecoration(
+                                labelText: l10n.expensesTransactionWalletLabel,
                               ),
-                              ...accounts.map(
-                                (a) => DropdownMenuItem<String?>(
-                                  value: a.id,
-                                  child: Text(
-                                    a.name,
-                                    overflow: TextOverflow.ellipsis,
+                              items: [
+                                DropdownMenuItem<String?>(
+                                  value: null,
+                                  enabled: _originalWalletId == null,
+                                  child: const Text('—'),
+                                ),
+                                ...accounts.map(
+                                  (a) => DropdownMenuItem<String?>(
+                                    value: a.id,
+                                    child: Text(
+                                      a.name,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                 ),
+                              ],
+                              onChanged: (v) => setState(() {
+                                _walletId = v;
+                                // Progress only counts transactions in the
+                                // budget currency, so follow the wallet's.
+                                final wallet = accounts
+                                    .where((a) => a.id == v)
+                                    .firstOrNull;
+                                if (wallet != null &&
+                                    wallet.currency.isNotEmpty) {
+                                  _currency = wallet.currency.toUpperCase();
+                                }
+                              }),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.xl),
+                      HoomiOneUiFormSection(
+                        title: l10n.expensesBudgetPeriodLabel,
+                        description: '',
+                        child: Column(
+                          children: [
+                            DropdownButtonFormField<RepeatCycle>(
+                              key: ValueKey('cycle-$_prefillVersion'),
+                              initialValue: _repeatCycle,
+                              isExpanded: true,
+                              decoration: InputDecoration(
+                                labelText: l10n.expensesBudgetRepeatCycleLabel,
+                              ),
+                              items: RepeatCycle.values
+                                  .map(
+                                    (c) => DropdownMenuItem<RepeatCycle>(
+                                      value: c,
+                                      child: Text(budgetCycleLabel(l10n, c)),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (v) => setState(
+                                () => _repeatCycle = v ?? RepeatCycle.monthly,
+                              ),
+                            ),
+                            if (_repeatCycle == RepeatCycle.none) ...[
+                              const SizedBox(height: HoomiSpacing.md),
+                              _DatePickerTile(
+                                label: l10n.expensesBudgetStartDateLabel,
+                                value: _periodStart,
+                                locale: locale,
+                                onTap: _pickPeriodStart,
+                              ),
+                              const SizedBox(height: HoomiSpacing.md),
+                              _DatePickerTile(
+                                label: l10n.expensesBudgetEndDateLabel,
+                                value: _periodEnd,
+                                locale: locale,
+                                onTap: _pickPeriodEnd,
                               ),
                             ],
-                            onChanged: (v) => setState(() => _walletId = v),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.xl),
+                      HoomiOneUiFormSection(
+                        title: l10n.expensesBudgetRolloverLabel,
+                        description: '',
+                        child: SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(l10n.expensesBudgetRolloverLabel),
+                          value: _rollover,
+                          onChanged: (v) => setState(() => _rollover = v),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: HoomiSpacing.xl),
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesBudgetPeriodStartLabel,
-                    description: '',
-                    child: Column(
-                      children: [
-                        _DatePickerTile(
-                          label: l10n.expensesBudgetPeriodStartLabel,
-                          value: _periodStart,
-                          onTap: _pickPeriodStart,
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        _DatePickerTile(
-                          label: l10n.expensesBudgetPeriodEndLabel,
-                          value: _periodEnd,
-                          onTap: _pickPeriodEnd,
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        DropdownButtonFormField<RepeatCycle>(
-                          initialValue: _repeatCycle,
-                          decoration: InputDecoration(
-                            labelText: l10n.expensesBudgetRepeatCycleLabel,
-                          ),
-                          items: RepeatCycle.values
-                              .map(
-                                (c) => DropdownMenuItem<RepeatCycle>(
-                                  value: c,
-                                  child: Text(c.wireValue),
-                                ),
-                              )
-                              .toList(),
-                          onChanged: (v) => setState(
-                            () => _repeatCycle = v ?? RepeatCycle.monthly,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.xl),
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesBudgetRolloverLabel,
-                    description: '',
-                    child: SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l10n.expensesBudgetRolloverLabel),
-                      value: _rollover,
-                      onChanged: (v) => setState(() => _rollover = v),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -409,11 +566,13 @@ class _DatePickerTile extends StatelessWidget {
   const _DatePickerTile({
     required this.label,
     required this.value,
+    required this.locale,
     required this.onTap,
   });
 
   final String label;
   final DateTime value;
+  final String locale;
   final VoidCallback onTap;
 
   @override
@@ -421,8 +580,11 @@ class _DatePickerTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: InputDecorator(
-        decoration: InputDecoration(labelText: label),
-        child: Text(DateFormat('yyyy-MM-dd').format(value)),
+        decoration: InputDecoration(
+          labelText: label,
+          suffixIcon: const Icon(Icons.calendar_today_outlined),
+        ),
+        child: Text(DateFormat.yMMMd(locale).format(value)),
       ),
     );
   }

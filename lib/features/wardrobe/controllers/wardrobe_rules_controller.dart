@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_planning_repository.dart';
 import '../models/wardrobe_planning_models.dart';
 import 'wardrobe_mutation_status.dart';
@@ -71,6 +72,8 @@ class WardrobeRulesState {
 
 final wardrobeRulesControllerProvider =
     StateNotifierProvider<WardrobeRulesController, WardrobeRulesState>((ref) {
+      // Keep-alive: refetch when the active collection changes.
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return WardrobeRulesController(
@@ -192,6 +195,52 @@ class WardrobeRulesController extends StateNotifier<WardrobeRulesState> {
         writeStatus: WardrobeMutationStatus.failure,
         writeError: error,
       );
+      return false;
+    }
+  }
+
+  /// Turns a rule on/off. `PUT /rules/{id}` is a full replacement with
+  /// every field required, so the whole rule is resent. Optimistic: the
+  /// switch flips immediately and rolls back if the request fails.
+  Future<bool> setEnabled(WardrobeRule rule, bool enabled) async {
+    if (rule.enabled == enabled) return true;
+    void apply(bool value) {
+      state = state.copyWith(
+        rules: [
+          for (final r in state.rules)
+            if (r.id == rule.id) r.copyWith(enabled: value) else r,
+        ],
+      );
+    }
+
+    apply(enabled);
+    try {
+      final updated = await _repository.updateRule(
+        rule.id,
+        WardrobeRuleWriteRequest(
+          kind: rule.kind,
+          subjectKind: rule.subjectKind,
+          subjectValue: rule.subjectValue,
+          targetKind: rule.targetKind,
+          targetValue: rule.targetValue,
+          severity: rule.severity,
+          reason: rule.reason,
+          enabled: enabled,
+        ),
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return true;
+      state = state.copyWith(
+        rules: [
+          for (final r in state.rules)
+            if (r.id == rule.id) updated else r,
+        ],
+      );
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(error, null, '[WardrobeRulesController] setEnabled failed');
+      apply(rule.enabled);
       return false;
     }
   }

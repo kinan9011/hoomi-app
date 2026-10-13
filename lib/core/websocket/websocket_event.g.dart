@@ -112,6 +112,102 @@ Map<String, dynamic> _$$WsEventRecipeMutatedImplToJson(
   _$WsEventRecipeMutatedImpl instance,
 ) => <String, dynamic>{'runtimeType': instance.$type};
 
+_$WsEventTemplateMutatedImpl _$$WsEventTemplateMutatedImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventTemplateMutatedImpl($type: json['runtimeType'] as String?);
+
+Map<String, dynamic> _$$WsEventTemplateMutatedImplToJson(
+  _$WsEventTemplateMutatedImpl instance,
+) => <String, dynamic>{'runtimeType': instance.$type};
+
+_$WsEventSubscriptionsMutationImpl _$$WsEventSubscriptionsMutationImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventSubscriptionsMutationImpl(
+  id: json['id'] as String?,
+  action: json['action'] as String?,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventSubscriptionsMutationImplToJson(
+  _$WsEventSubscriptionsMutationImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'action': instance.action,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventWardrobeMutationImpl _$$WsEventWardrobeMutationImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventWardrobeMutationImpl(
+  entity: json['entity'] as String?,
+  action: json['action'] as String?,
+  id: json['id'] as String?,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventWardrobeMutationImplToJson(
+  _$WsEventWardrobeMutationImpl instance,
+) => <String, dynamic>{
+  'entity': instance.entity,
+  'action': instance.action,
+  'id': instance.id,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventWardrobePlanMutationImpl _$$WsEventWardrobePlanMutationImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventWardrobePlanMutationImpl(
+  entity: json['entity'] as String?,
+  action: json['action'] as String?,
+  id: json['id'] as String?,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventWardrobePlanMutationImplToJson(
+  _$WsEventWardrobePlanMutationImpl instance,
+) => <String, dynamic>{
+  'entity': instance.entity,
+  'action': instance.action,
+  'id': instance.id,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventWardrobeTripMutationImpl _$$WsEventWardrobeTripMutationImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventWardrobeTripMutationImpl(
+  entity: json['entity'] as String?,
+  action: json['action'] as String?,
+  id: json['id'] as String?,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventWardrobeTripMutationImplToJson(
+  _$WsEventWardrobeTripMutationImpl instance,
+) => <String, dynamic>{
+  'entity': instance.entity,
+  'action': instance.action,
+  'id': instance.id,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventWardrobeWishlistMutationImpl
+_$$WsEventWardrobeWishlistMutationImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventWardrobeWishlistMutationImpl(
+      entity: json['entity'] as String?,
+      action: json['action'] as String?,
+      id: json['id'] as String?,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventWardrobeWishlistMutationImplToJson(
+  _$WsEventWardrobeWishlistMutationImpl instance,
+) => <String, dynamic>{
+  'entity': instance.entity,
+  'action': instance.action,
+  'id': instance.id,
+  'runtimeType': instance.$type,
+};
+
 _$WsEventPrintingSpoolLowImpl _$$WsEventPrintingSpoolLowImplFromJson(
   Map<String, dynamic> json,
 ) => _$WsEventPrintingSpoolLowImpl(

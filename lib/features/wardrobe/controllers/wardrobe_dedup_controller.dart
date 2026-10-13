@@ -152,8 +152,9 @@ class WardrobeDedupController extends StateNotifier<WardrobeDedupState> {
         dismissStatus: WardrobeMutationStatus.success,
         matches: state.matches
             .map(
-              (m) => m.candidateId == candidateItemId
-                  ? m.copyWith(isDismissed: true)
+              (m) =>
+                  m.candidateId == candidateItemId && m.signalKind == signalKind
+                  ? m.copyWith(isDismissed: true, dismissedAt: DateTime.now())
                   : m,
             )
             .toList(growable: false),

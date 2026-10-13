@@ -41,7 +41,7 @@ class _PrintingFilterSheetState extends State<PrintingFilterSheet> {
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -53,7 +53,7 @@ class _PrintingFilterSheetState extends State<PrintingFilterSheet> {
                 children: [
                   Expanded(
                     child: Text(
-                      l10n.foodFilterItemsTooltip, // "Filters"
+                      l10n.filter,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
@@ -61,6 +61,9 @@ class _PrintingFilterSheetState extends State<PrintingFilterSheet> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.close),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -129,7 +132,7 @@ class _PrintingFilterSheetState extends State<PrintingFilterSheet> {
                   widget.onApply(_type, _stock);
                   Navigator.pop(context);
                 },
-                child: Text(l10n.foodFilterApply),
+                child: Text(l10n.apply),
               ),
             ),
           ],

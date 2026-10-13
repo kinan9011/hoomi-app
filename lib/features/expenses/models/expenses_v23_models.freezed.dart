@@ -2208,12 +2208,18 @@ mixin _$EnvelopeCreate {
   String get currency => throw _privateConstructorUsedError;
   @JsonKey(name: 'fundingAccountId')
   String get fundingAccountId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get dueDate => throw _privateConstructorUsedError;
   String get cadence => throw _privateConstructorUsedError;
   @JsonKey(name: 'amountPerOccurrence')
   String get amountPerOccurrence => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get startDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'rolloverSurplus')
   bool get rolloverSurplus => throw _privateConstructorUsedError;
@@ -2242,11 +2248,17 @@ abstract class $EnvelopeCreateCopyWith<$Res> {
     @JsonKey(name: 'targetAmount') String targetAmount,
     String currency,
     @JsonKey(name: 'fundingAccountId') String fundingAccountId,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? dueDate,
     String cadence,
     @JsonKey(name: 'amountPerOccurrence') String amountPerOccurrence,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? startDate,
     @JsonKey(name: 'rolloverSurplus') bool rolloverSurplus,
     String? notes,
@@ -2347,11 +2359,17 @@ abstract class _$$EnvelopeCreateImplCopyWith<$Res>
     @JsonKey(name: 'targetAmount') String targetAmount,
     String currency,
     @JsonKey(name: 'fundingAccountId') String fundingAccountId,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? dueDate,
     String cadence,
     @JsonKey(name: 'amountPerOccurrence') String amountPerOccurrence,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? startDate,
     @JsonKey(name: 'rolloverSurplus') bool rolloverSurplus,
     String? notes,
@@ -2444,11 +2462,17 @@ class _$EnvelopeCreateImpl implements _EnvelopeCreate {
     @JsonKey(name: 'targetAmount') required this.targetAmount,
     required this.currency,
     @JsonKey(name: 'fundingAccountId') required this.fundingAccountId,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     required this.dueDate,
     required this.cadence,
     @JsonKey(name: 'amountPerOccurrence') required this.amountPerOccurrence,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.startDate,
     @JsonKey(name: 'rolloverSurplus') this.rolloverSurplus = false,
     this.notes,
@@ -2470,7 +2494,10 @@ class _$EnvelopeCreateImpl implements _EnvelopeCreate {
   @JsonKey(name: 'fundingAccountId')
   final String fundingAccountId;
   @override
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? dueDate;
   @override
   final String cadence;
@@ -2478,7 +2505,10 @@ class _$EnvelopeCreateImpl implements _EnvelopeCreate {
   @JsonKey(name: 'amountPerOccurrence')
   final String amountPerOccurrence;
   @override
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? startDate;
   @override
   @JsonKey(name: 'rolloverSurplus')
@@ -2556,12 +2586,18 @@ abstract class _EnvelopeCreate implements EnvelopeCreate {
     @JsonKey(name: 'targetAmount') required final String targetAmount,
     required final String currency,
     @JsonKey(name: 'fundingAccountId') required final String fundingAccountId,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     required final DateTime? dueDate,
     required final String cadence,
     @JsonKey(name: 'amountPerOccurrence')
     required final String amountPerOccurrence,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? startDate,
     @JsonKey(name: 'rolloverSurplus') final bool rolloverSurplus,
     final String? notes,
@@ -2583,7 +2619,10 @@ abstract class _EnvelopeCreate implements EnvelopeCreate {
   @JsonKey(name: 'fundingAccountId')
   String get fundingAccountId;
   @override
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get dueDate;
   @override
   String get cadence;
@@ -2591,7 +2630,10 @@ abstract class _EnvelopeCreate implements EnvelopeCreate {
   @JsonKey(name: 'amountPerOccurrence')
   String get amountPerOccurrence;
   @override
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get startDate;
   @override
   @JsonKey(name: 'rolloverSurplus')
@@ -2619,12 +2661,18 @@ mixin _$EnvelopeUpdate {
   String? get currency => throw _privateConstructorUsedError;
   @JsonKey(name: 'fundingAccountId')
   String? get fundingAccountId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get dueDate => throw _privateConstructorUsedError;
   String? get cadence => throw _privateConstructorUsedError;
   @JsonKey(name: 'amountPerOccurrence')
   String? get amountPerOccurrence => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get startDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'rolloverSurplus')
   bool? get rolloverSurplus => throw _privateConstructorUsedError;
@@ -2652,11 +2700,17 @@ abstract class $EnvelopeUpdateCopyWith<$Res> {
     @JsonKey(name: 'targetAmount') String? targetAmount,
     String? currency,
     @JsonKey(name: 'fundingAccountId') String? fundingAccountId,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? dueDate,
     String? cadence,
     @JsonKey(name: 'amountPerOccurrence') String? amountPerOccurrence,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? startDate,
     @JsonKey(name: 'rolloverSurplus') bool? rolloverSurplus,
     String? notes,
@@ -2751,11 +2805,17 @@ abstract class _$$EnvelopeUpdateImplCopyWith<$Res>
     @JsonKey(name: 'targetAmount') String? targetAmount,
     String? currency,
     @JsonKey(name: 'fundingAccountId') String? fundingAccountId,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? dueDate,
     String? cadence,
     @JsonKey(name: 'amountPerOccurrence') String? amountPerOccurrence,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? startDate,
     @JsonKey(name: 'rolloverSurplus') bool? rolloverSurplus,
     String? notes,
@@ -2842,11 +2902,17 @@ class _$EnvelopeUpdateImpl implements _EnvelopeUpdate {
     @JsonKey(name: 'targetAmount') this.targetAmount,
     this.currency,
     @JsonKey(name: 'fundingAccountId') this.fundingAccountId,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.dueDate,
     this.cadence,
     @JsonKey(name: 'amountPerOccurrence') this.amountPerOccurrence,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.startDate,
     @JsonKey(name: 'rolloverSurplus') this.rolloverSurplus,
     this.notes,
@@ -2866,7 +2932,10 @@ class _$EnvelopeUpdateImpl implements _EnvelopeUpdate {
   @JsonKey(name: 'fundingAccountId')
   final String? fundingAccountId;
   @override
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? dueDate;
   @override
   final String? cadence;
@@ -2874,7 +2943,10 @@ class _$EnvelopeUpdateImpl implements _EnvelopeUpdate {
   @JsonKey(name: 'amountPerOccurrence')
   final String? amountPerOccurrence;
   @override
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? startDate;
   @override
   @JsonKey(name: 'rolloverSurplus')
@@ -2949,11 +3021,17 @@ abstract class _EnvelopeUpdate implements EnvelopeUpdate {
     @JsonKey(name: 'targetAmount') final String? targetAmount,
     final String? currency,
     @JsonKey(name: 'fundingAccountId') final String? fundingAccountId,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? dueDate,
     final String? cadence,
     @JsonKey(name: 'amountPerOccurrence') final String? amountPerOccurrence,
-    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateOnlyFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? startDate,
     @JsonKey(name: 'rolloverSurplus') final bool? rolloverSurplus,
     final String? notes,
@@ -2973,7 +3051,10 @@ abstract class _EnvelopeUpdate implements EnvelopeUpdate {
   @JsonKey(name: 'fundingAccountId')
   String? get fundingAccountId;
   @override
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get dueDate;
   @override
   String? get cadence;
@@ -2981,7 +3062,10 @@ abstract class _EnvelopeUpdate implements EnvelopeUpdate {
   @JsonKey(name: 'amountPerOccurrence')
   String? get amountPerOccurrence;
   @override
-  @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateOnlyFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get startDate;
   @override
   @JsonKey(name: 'rolloverSurplus')

@@ -5,6 +5,8 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/subscription_models.dart';
 import 'feature_row.dart';
+import 'purchase_loading_button.dart';
+import 'tier_badge.dart';
 
 typedef TierFeature = ({String label, bool included});
 
@@ -36,11 +38,7 @@ class TierCard extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
 
-    final label = switch (tier) {
-      SubscriptionTier.free => l10n.payTierFree,
-      SubscriptionTier.premium => l10n.payTierPremium,
-      SubscriptionTier.selfHost => l10n.payTierSelfHost,
-    };
+    final label = tierLabel(l10n, tier);
 
     final decoration = switch (tier) {
       SubscriptionTier.free => BoxDecoration(
@@ -58,13 +56,8 @@ class TierCard extends StatelessWidget {
       ),
     };
 
-    final priceStyle = switch (MediaQuery.sizeOf(context).width) {
-      < 600 => theme.textTheme.headlineMedium,
-      < 900 => theme.textTheme.headlineLarge,
-      _ => theme.textTheme.displaySmall,
-    };
-
     return Semantics(
+      container: true,
       label: '$label, $price',
       child: DecoratedBox(
         decoration: decoration,
@@ -73,25 +66,31 @@ class TierCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              // Wrap, not Row: a long tier name and the badge share a
+              // narrow card without squeezing either to a letter per line.
+              Wrap(
+                spacing: HoomiSpacing.sm,
+                runSpacing: HoomiSpacing.xs,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(label, style: theme.textTheme.headlineSmall),
-                  ),
+                  Text(label, style: theme.textTheme.headlineSmall),
                   if (recommendedLabel != null)
                     Chip(
                       label: Text(recommendedLabel!),
                       backgroundColor: colors.accent,
+                      side: BorderSide.none,
                       labelStyle: theme.textTheme.labelMedium?.copyWith(
                         color: colors.accentInk,
                       ),
+                      visualDensity: VisualDensity.compact,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                 ],
               ),
               const SizedBox(height: HoomiSpacing.sm),
-              Text(price, style: priceStyle),
+              // Sized by the card, not the screen: three cards side by side on a
+              // wide screen are each still narrow.
+              Text(price, style: theme.textTheme.headlineMedium),
               const SizedBox(height: HoomiSpacing.md),
               ...features.map(
                 (feature) => Padding(
@@ -102,32 +101,17 @@ class TierCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: HoomiSpacing.md),
-              SizedBox(
-                height: 44,
-                width: double.infinity,
-                child: isLoading
-                    ? FilledButton(
-                        onPressed: null,
-                        child: SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: colors.accentInk,
-                          ),
-                        ),
-                      )
-                    : (recommendedLabel != null
-                          ? FilledButton(
-                              onPressed: isCurrent ? null : onTap,
-                              child: Text(ctaLabel),
-                            )
-                          : OutlinedButton(
-                              onPressed: isCurrent ? null : onTap,
-                              child: Text(ctaLabel),
-                            )),
-              ),
+              // A plan you can't switch to from here (Free while paying) has
+              // no action, so no dead button.
+              if (isCurrent || onTap != null) ...[
+                const SizedBox(height: HoomiSpacing.md),
+                PurchaseLoadingButton(
+                  label: ctaLabel,
+                  isLoading: isLoading,
+                  onPressed: isCurrent ? null : onTap,
+                  outlined: recommendedLabel == null,
+                ),
+              ],
             ],
           ),
         ),

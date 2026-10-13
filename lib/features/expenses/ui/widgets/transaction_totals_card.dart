@@ -4,8 +4,10 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../models/expenses_models.dart';
 import '../../models/transaction_list_out.dart';
 import '../../models/transaction_query.dart';
+import '../../models/expenses_money.dart';
 
 /// One UI compliant summary card for transaction totals and view controls.
 class TransactionTotalsCard extends StatelessWidget {
@@ -15,6 +17,7 @@ class TransactionTotalsCard extends StatelessWidget {
     required this.selectedCount,
     required this.view,
     required this.onViewChanged,
+    this.currency,
   });
 
   final TransactionListOut data;
@@ -22,11 +25,28 @@ class TransactionTotalsCard extends StatelessWidget {
   final TransactionView view;
   final ValueChanged<TransactionView> onViewChanged;
 
+  /// Currency of the scoped wallet, when the list is limited to one wallet.
+  /// Totals over mixed wallets are shown as plain numbers.
+  final String? currency;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    // One block per currency (D5). Older servers only send the legacy
+    // single totals; show those in the scoped wallet's currency.
+    final rows = data.totals.isNotEmpty
+        ? data.totals
+        : [
+            TransactionCurrencyTotal(
+              currency: currency ?? '',
+              income: data.totalIncome,
+              expense: data.totalExpense,
+              net: data.totalNet,
+            ),
+          ];
+    final showCodes = rows.length > 1;
 
     return HoomiOneUiFocusBlock(
       padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -88,65 +108,102 @@ class TransactionTotalsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: HoomiSpacing.md),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final isCompact = constraints.maxWidth < 480;
-              final tiles = [
-                _StatTile(
-                  icon: Icons.arrow_downward_rounded,
-                  iconBg: colors.success.withValues(alpha: 0.12),
-                  iconColor: colors.success,
-                  label: l10n.expensesTotalsIncome,
-                  value: data.totalIncome,
-                  valueColor: colors.success,
+          for (final (i, row) in rows.indexed) ...[
+            if (i > 0) const SizedBox(height: HoomiSpacing.sm),
+            if (showCodes)
+              Padding(
+                padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
+                child: Text(
+                  row.currency,
+                  style: HoomiOneUi.subList(context)?.copyWith(
+                    color: colors.inkMuted,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-                _StatTile(
-                  icon: Icons.arrow_upward_rounded,
-                  iconBg: colors.danger.withValues(alpha: 0.12),
-                  iconColor: colors.danger,
-                  label: l10n.expensesTotalsExpense,
-                  value: data.totalExpense,
-                  valueColor: colors.danger,
-                ),
-                _StatTile(
-                  icon: Icons.account_balance_wallet_outlined,
-                  iconBg: colors.surfaceAlt,
-                  iconColor: colors.ink,
-                  label: l10n.expensesTotalsNet,
-                  value: data.totalNet,
-                  valueColor: colors.ink,
-                ),
-              ];
+              ),
+            _TotalsRow(row: row, colors: colors, l10n: l10n),
+          ],
+        ],
+      ),
+    );
+  }
+}
 
-              if (isCompact) {
-                return Column(
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(child: tiles[0]),
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Expanded(child: tiles[1]),
-                      ],
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    tiles[2],
-                  ],
-                );
-              }
+class _TotalsRow extends StatelessWidget {
+  const _TotalsRow({
+    required this.row,
+    required this.colors,
+    required this.l10n,
+  });
 
-              return Row(
+  final TransactionCurrencyTotal row;
+  final HoomiColors colors;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final code = row.currency.trim();
+    String money(String minor) => formatExpensesMoney(
+      context,
+      expensesMinorToMajor(minor),
+      currency: code.isEmpty ? null : code,
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isCompact = constraints.maxWidth < 480;
+        final tiles = [
+          _StatTile(
+            icon: Icons.arrow_downward_rounded,
+            iconBg: colors.success.withValues(alpha: 0.12),
+            iconColor: colors.success,
+            label: l10n.expensesTotalsIncome,
+            value: money(row.income),
+            valueColor: colors.success,
+          ),
+          _StatTile(
+            icon: Icons.arrow_upward_rounded,
+            iconBg: colors.danger.withValues(alpha: 0.12),
+            iconColor: colors.danger,
+            label: l10n.expensesTotalsExpense,
+            value: money(row.expense),
+            valueColor: colors.danger,
+          ),
+          _StatTile(
+            icon: Icons.account_balance_wallet_outlined,
+            iconBg: colors.surfaceAlt,
+            iconColor: colors.ink,
+            label: l10n.expensesTotalsNet,
+            value: money(row.net),
+            valueColor: colors.ink,
+          ),
+        ];
+
+        if (isCompact) {
+          return Column(
+            children: [
+              Row(
                 children: [
                   Expanded(child: tiles[0]),
                   const SizedBox(width: HoomiSpacing.sm),
                   Expanded(child: tiles[1]),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Expanded(child: tiles[2]),
                 ],
-              );
-            },
-          ),
-        ],
-      ),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              tiles[2],
+            ],
+          );
+        }
+
+        return Row(
+          children: [
+            Expanded(child: tiles[0]),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(child: tiles[1]),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(child: tiles[2]),
+          ],
+        );
+      },
     );
   }
 }

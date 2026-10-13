@@ -101,11 +101,8 @@ void main() {
       expect(caps.paste, isTrue);
       expect(caps.barcode, isTrue);
       expect(caps.url, isTrue);
-      expect(
-        caps.email,
-        isFalse,
-        reason: 'backend lies about email; always force false',
-      );
+      // WR57: the host reports email from its crypto availability.
+      expect(caps.email, isTrue);
       expect(caps.screenshot, isFalse);
     });
   });
@@ -246,7 +243,7 @@ void main() {
     });
 
     test(
-      'a malformed export request surfaces as ServerException (500, not 400)',
+      'a rejected export request surfaces as ValidationException (422, WR56)',
       () async {
         final tmp = File(
           '${Directory.systemTemp.path}/wardrobe_export_err_${DateTime.now().microsecondsSinceEpoch}.csv',
@@ -255,13 +252,14 @@ void main() {
           if (tmp.existsSync()) tmp.deleteSync();
         });
 
-        adapter.statusCode = 500;
-        adapter.rawBody = jsonEncode({'error': 'Unknown Error'});
+        adapter.statusCode = 422;
+        adapter.rawBody = jsonEncode({'error': 'unsupported field "x"'});
 
         await expectLater(
           repo.exportCsvToFile(tmp.path),
-          throwsA(isA<ServerException>()),
+          throwsA(isA<ValidationException>()),
         );
+        expect(tmp.existsSync(), isFalse);
       },
     );
   });

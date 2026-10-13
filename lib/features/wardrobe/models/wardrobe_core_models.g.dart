@@ -28,7 +28,7 @@ _$WardrobeItemAttributesImpl _$$WardrobeItemAttributesImplFromJson(
   fit: json['fit'] as String?,
   fitOther: json['fit_other'] as String?,
   usageFrequency: json['usage_frequency'] as String?,
-  usageFrequencyOther: json['usage_frequency_other'] as String?,
+  usageFrequencyOther: json['usage_other'] as String?,
   seasons:
       (json['seasons'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const <String>[],
@@ -58,7 +58,7 @@ Map<String, dynamic> _$$WardrobeItemAttributesImplToJson(
   'fit': instance.fit,
   'fit_other': instance.fitOther,
   'usage_frequency': instance.usageFrequency,
-  'usage_frequency_other': instance.usageFrequencyOther,
+  'usage_other': instance.usageFrequencyOther,
   'seasons': instance.seasons,
   'occasions': instance.occasions,
   'style_tags': instance.styleTags,
@@ -83,7 +83,7 @@ _$WardrobeItemAttributesInputImpl _$$WardrobeItemAttributesInputImplFromJson(
   fit: json['fit'] as String?,
   fitOther: json['fit_other'] as String?,
   usageFrequency: json['usage_frequency'] as String?,
-  usageFrequencyOther: json['usage_frequency_other'] as String?,
+  usageFrequencyOther: json['usage_other'] as String?,
   seasons: (json['seasons'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
@@ -110,7 +110,7 @@ Map<String, dynamic> _$$WardrobeItemAttributesInputImplToJson(
   'fit': instance.fit,
   'fit_other': instance.fitOther,
   'usage_frequency': instance.usageFrequency,
-  'usage_frequency_other': instance.usageFrequencyOther,
+  'usage_other': instance.usageFrequencyOther,
   'seasons': instance.seasons,
   'occasions': instance.occasions,
   'style_tags': instance.styleTags,
@@ -203,6 +203,8 @@ _$WardrobeItemImpl _$$WardrobeItemImplFromJson(
   purchase: json['purchase'] == null
       ? null
       : WardrobeItemPurchase.fromJson(json['purchase'] as Map<String, dynamic>),
+  createdAt: _nullableDateTimeFromJson(json['created_at']),
+  updatedAt: _nullableDateTimeFromJson(json['updated_at']),
 );
 
 Map<String, dynamic> _$$WardrobeItemImplToJson(_$WardrobeItemImpl instance) =>
@@ -214,6 +216,8 @@ Map<String, dynamic> _$$WardrobeItemImplToJson(_$WardrobeItemImpl instance) =>
       'attributes': instance.attributes.toJson(),
       'long_tail': instance.longTail,
       'purchase': instance.purchase?.toJson(),
+      'created_at': _nullableDateTimeToJson(instance.createdAt),
+      'updated_at': _nullableDateTimeToJson(instance.updatedAt),
     };
 
 _$WardrobeItemWriteRequestImpl _$$WardrobeItemWriteRequestImplFromJson(
@@ -233,6 +237,7 @@ _$WardrobeItemWriteRequestImpl _$$WardrobeItemWriteRequestImplFromJson(
       : WardrobeItemPurchaseInput.fromJson(
           json['purchase'] as Map<String, dynamic>,
         ),
+  clearPurchase: json['clear_purchase'] as bool?,
 );
 
 Map<String, dynamic> _$$WardrobeItemWriteRequestImplToJson(
@@ -244,6 +249,7 @@ Map<String, dynamic> _$$WardrobeItemWriteRequestImplToJson(
   'attributes': instance.attributes?.toJson(),
   'long_tail': instance.longTail,
   'purchase': instance.purchase?.toJson(),
+  if (instance.clearPurchase case final value?) 'clear_purchase': value,
 };
 
 _$WardrobePhotoImpl _$$WardrobePhotoImplFromJson(Map<String, dynamic> json) =>
@@ -348,19 +354,53 @@ Map<String, dynamic> _$$WardrobeMoveRequestImplToJson(
   'note': instance.note,
 };
 
+_$WardrobeUnknownLocationItemImpl _$$WardrobeUnknownLocationItemImplFromJson(
+  Map<String, dynamic> json,
+) => _$WardrobeUnknownLocationItemImpl(
+  itemId: json['item_id'] as String,
+  profileId: json['profile_id'] as String?,
+  name: json['name'] as String,
+  wardrobeType: json['wardrobe_type'] as String?,
+);
+
+Map<String, dynamic> _$$WardrobeUnknownLocationItemImplToJson(
+  _$WardrobeUnknownLocationItemImpl instance,
+) => <String, dynamic>{
+  'item_id': instance.itemId,
+  'profile_id': instance.profileId,
+  'name': instance.name,
+  'wardrobe_type': instance.wardrobeType,
+};
+
 _$WardrobeUnknownLocationsResponseImpl
-_$$WardrobeUnknownLocationsResponseImplFromJson(Map<String, dynamic> json) =>
-    _$WardrobeUnknownLocationsResponseImpl(
-      profileIds:
-          (json['profile_ids'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const <String>[],
-    );
+_$$WardrobeUnknownLocationsResponseImplFromJson(
+  Map<String, dynamic> json,
+) => _$WardrobeUnknownLocationsResponseImpl(
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                WardrobeUnknownLocationItem.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const <WardrobeUnknownLocationItem>[],
+  itemIds:
+      (json['item_ids'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  profileIds:
+      (json['profile_ids'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+);
 
 Map<String, dynamic> _$$WardrobeUnknownLocationsResponseImplToJson(
   _$WardrobeUnknownLocationsResponseImpl instance,
-) => <String, dynamic>{'profile_ids': instance.profileIds};
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'item_ids': instance.itemIds,
+  'profile_ids': instance.profileIds,
+};
 
 _$WardrobeBulkRequestImpl _$$WardrobeBulkRequestImplFromJson(
   Map<String, dynamic> json,
@@ -779,6 +819,7 @@ _$WardrobeTodayItemImpl _$$WardrobeTodayItemImplFromJson(
   name: json['name'] as String,
   timesWorn: (json['times_worn'] as num?)?.toInt() ?? 0,
   lastWorn: _nullableDateTimeFromJson(json['last_worn']),
+  wornTodayCount: (json['worn_today_count'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$$WardrobeTodayItemImplToJson(
@@ -789,6 +830,7 @@ Map<String, dynamic> _$$WardrobeTodayItemImplToJson(
   'name': instance.name,
   'times_worn': instance.timesWorn,
   'last_worn': _nullableDateTimeToJson(instance.lastWorn),
+  'worn_today_count': instance.wornTodayCount,
 };
 
 _$WardrobeTodayResponseImpl _$$WardrobeTodayResponseImplFromJson(
@@ -799,11 +841,17 @@ _$WardrobeTodayResponseImpl _$$WardrobeTodayResponseImplFromJson(
           ?.map((e) => WardrobeTodayItem.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <WardrobeTodayItem>[],
+  itemsTotal: (json['items_total'] as num?)?.toInt(),
+  wornToday: (json['worn_today'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$WardrobeTodayResponseImplToJson(
   _$WardrobeTodayResponseImpl instance,
-) => <String, dynamic>{'items': instance.items.map((e) => e.toJson()).toList()};
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'items_total': instance.itemsTotal,
+  'worn_today': instance.wornToday,
+};
 
 _$WardrobeProfileStatsImpl _$$WardrobeProfileStatsImplFromJson(
   Map<String, dynamic> json,

@@ -81,6 +81,9 @@ class _ScreenItemsController extends WardrobeItemsController {
 
   @override
   Future<void> loadSavedViews() async {}
+
+  @override
+  void scheduleQuietReload({Duration delay = Duration.zero}) {}
 }
 
 class _ScreenDashboardController extends WardrobeDashboardController {

@@ -75,6 +75,8 @@ class NotificationChannelSettings with _$NotificationChannelSettings {
     @Default(false) bool emailDigestEnabled,
     String? quietHoursStart, // HH:MM format, nullable
     String? quietHoursEnd, // HH:MM format, nullable
+    /// IANA zone quiet hours are evaluated in (SN16); null means UTC.
+    String? timeZone,
   }) = _NotificationChannelSettings;
 
   factory NotificationChannelSettings.fromJson(Map<String, dynamic> json) =>

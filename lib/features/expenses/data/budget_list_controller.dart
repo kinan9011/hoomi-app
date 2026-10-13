@@ -67,7 +67,13 @@ class BudgetListController extends StateNotifier<BudgetListState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(status: BudgetListStatus.loading, clearError: true);
+    // Refreshes keep the current list on screen instead of flashing a spinner.
+    state = state.copyWith(
+      status: state.budgets.isEmpty
+          ? BudgetListStatus.loading
+          : BudgetListStatus.loaded,
+      clearError: true,
+    );
     try {
       final budgets = await _repository.fetchBudgets(cancelToken: _cancelToken);
       if (!mounted) return;
@@ -88,6 +94,8 @@ class BudgetListController extends StateNotifier<BudgetListState> {
     }
   }
 
+  /// Deletes a budget and drops it from the list. Rethrows on failure (after
+  /// re-syncing the list) so the UI can tell the user it did not work.
   Future<void> delete(String id) async {
     try {
       await _repository.deleteBudget(id, cancelToken: _cancelToken);
@@ -98,13 +106,15 @@ class BudgetListController extends StateNotifier<BudgetListState> {
       state = state.copyWith(budgets: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (!mounted) rethrow;
       printError(error, null, '[BudgetListController] delete failed');
       await load();
+      rethrow;
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted) rethrow;
       printError(error, null, '[BudgetListController] delete failed');
       await load();
+      rethrow;
     }
   }
 }

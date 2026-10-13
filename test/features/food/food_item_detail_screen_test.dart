@@ -7,6 +7,7 @@ import 'package:hoomi_app/core/pantry/widgets/pantry_batch_form_sheet.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/food/data/food_detail_controller.dart';
+import 'package:hoomi_app/features/food/data/food_price_history_provider.dart';
 import 'package:hoomi_app/features/food/data/food_repository.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/food/ui/food_item_detail_screen.dart';
@@ -143,6 +144,7 @@ void main() {
           // falling through to a real network call for subscription status,
           // which would leave a pending Timer at teardown.
           usableModulesProvider.overrideWithValue(usableModules),
+          foodPriceHistoryProvider.overrideWith((ref, id) async => const []),
         ],
         child: MaterialApp(
           locale: locale,
@@ -210,27 +212,24 @@ void main() {
     expect(tester.widget<TextField>(quantityField).controller?.text, '2');
   });
 
-  testWidgets('consume stepper supports stock below one unit', (tester) async {
-    final controller = await pumpScreen(
-      tester,
-      size: const Size(390, 844),
-      item: _item.copyWith(quantity: 0.5),
-    );
+  // The food API stores quantities as integers and rejects `0.4` with a
+  // 400, so the stepper works in whole units and rejects fractions.
+  testWidgets('consume stepper accepts fractional quantities (F3)', (
+    tester,
+  ) async {
+    final controller = await pumpScreen(tester, size: const Size(390, 844));
 
-    final fields = find.byType(TextField, skipOffstage: false);
-    final decrement = find.byIcon(Icons.remove, skipOffstage: false).last;
-    await tester.ensureVisible(decrement);
+    final field = find.byType(TextField, skipOffstage: false).last;
+    await tester.ensureVisible(field);
     await tester.pumpAndSettle();
-    expect(tester.widget<TextField>(fields.last).controller?.text, '0.5');
+    expect(tester.widget<TextField>(field).controller?.text, '1');
 
-    await tester.tap(decrement);
-    await tester.pump();
-    expect(tester.widget<TextField>(fields.last).controller?.text, '0.4');
-
+    await tester.enterText(field, '1.5');
     await tester.tap(find.text('Consume'));
     await tester.pump();
 
-    expect(controller.consumed?.quantity, 0.4);
+    expect(tester.widget<TextField>(field).decoration?.errorText, isNull);
+    expect(controller.consumed?.quantity, 1.5);
   });
 
   testWidgets('consume stepper updates maximum after manual input', (
@@ -252,7 +251,9 @@ void main() {
     expect(tester.widget<IconButton>(increaseButtons.last).onPressed, isNull);
   });
 
-  testWidgets('food batch form parses German decimal quantity', (tester) async {
+  testWidgets('food batch form accepts a German decimal quantity (F3)', (
+    tester,
+  ) async {
     final controller = await pumpScreen(
       tester,
       size: const Size(390, 844),
@@ -407,15 +408,72 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  Future<void> pumpPriceHistory(
+    WidgetTester tester, {
+    List<FoodPriceHistoryOut> history = const [],
+    List<FoodItemBatchOut> batches = const [],
+  }) => tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        foodPriceHistoryProvider.overrideWith((ref, id) async => history),
+      ],
+      child: MaterialApp(
+        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: FoodPriceHistorySection(itemId: 'item-1', batches: batches),
+        ),
+      ),
+    ),
+  );
+
+  testWidgets('price history prefers the server price history (F6)', (
+    tester,
+  ) async {
+    await pumpPriceHistory(
+      tester,
+      history: [
+        FoodPriceHistoryOut.fromJson({
+          'id': 'h1',
+          'createdAt': '2026-03-05T10:00:00Z',
+          'price': 349,
+          'previousPrice': 299,
+        }),
+      ],
+      batches: [
+        FoodItemBatchOut(
+          id: 'b',
+          quantity: 1,
+          price: 9,
+          batchNumber: '',
+          lotNumber: '',
+          manufacturer: '',
+          notes: '',
+          createdAt: DateTime(2026, 1, 1),
+        ),
+      ],
+    );
+    await tester.pump();
+
+    expect(find.text('Mar 5, 2026'), findsOneWidget);
+    expect(find.textContaining('3.49'), findsOneWidget);
+    expect(find.text('Jan 1, 2026'), findsNothing);
+  });
+
   testWidgets('price history shows newest dated batch first', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
+        overrides: [
+          foodPriceHistoryProvider.overrideWith((ref, id) async => const []),
+        ],
         child: MaterialApp(
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: FoodPriceHistorySection(
+              itemId: 'item-1',
               batches: [
                 FoodItemBatchOut(
                   id: 'old',

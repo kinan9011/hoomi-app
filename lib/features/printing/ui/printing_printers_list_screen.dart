@@ -27,7 +27,10 @@ import 'widgets/printing_printer_form_sheet.dart';
 ///   dedicated /toggle endpoint (divergence #7+#19).
 /// - Tapping the row opens the detail screen.
 class PrintingPrintersListScreen extends ConsumerStatefulWidget {
-  const PrintingPrintersListScreen({super.key});
+  const PrintingPrintersListScreen({super.key, this.openCreate = false});
+
+  /// Opens the create sheet on first frame (`/3d-printing/printers/create`).
+  final bool openCreate;
 
   @override
   ConsumerState<PrintingPrintersListScreen> createState() =>
@@ -53,6 +56,11 @@ class _PrintingPrintersListScreenState
       // Trigger a non-blocking refresh; controller ignores in-flight loads.
       ref.read(printingPrintersControllerProvider.notifier).load();
     });
+    if (widget.openCreate) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openCreateSheet(context);
+      });
+    }
   }
 
   @override
@@ -226,7 +234,7 @@ class _PrinterRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final statusColor = _statusColor(printer.status, colors);
+    final statusColor = printerStatusColor(printer.status, colors);
     final statusLabel = localizedPrinterStatus(printer.status, l10n);
 
     return HoomiCard(
@@ -269,6 +277,8 @@ class _PrinterRow extends StatelessWidget {
                   ),
                   child: Text(
                     statusLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: statusColor,
                       fontWeight: FontWeight.w600,
@@ -279,28 +289,12 @@ class _PrinterRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: HoomiSpacing.sm),
-          Switch(value: printer.enabled, onChanged: onToggle),
+          Semantics(
+            label: l10n.printingPrinterToggleMonitoring,
+            child: Switch(value: printer.enabled, onChanged: onToggle),
+          ),
         ],
       ),
     );
-  }
-}
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-Color _statusColor(String status, HoomiColors colors) {
-  switch (status) {
-    case 'ready':
-      return colors.success;
-    case 'connecting':
-    case 'paused':
-      return colors.warning;
-    case 'printing':
-      return colors.accent;
-    case 'error':
-      return colors.danger;
-    case 'disconnected':
-    default:
-      return colors.inkMuted;
   }
 }

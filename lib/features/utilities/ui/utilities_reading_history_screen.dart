@@ -1,10 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -83,36 +79,15 @@ class _UtilitiesReadingHistoryScreenState
     final messenger = ScaffoldMessenger.of(context);
     final errorMsg = AppLocalizations.of(context)!.utilitiesCsvExportError;
     try {
-      final allReadings = await ref
+      // Server-side CSV covers the full history (last 2 years); the list
+      // endpoint only returns one 50-row page.
+      await ref
           .read(utilitiesRepositoryProvider)
-          .fetchAllReadings(widget.meterId);
-      final csv = _buildCsv(allReadings);
-      final dir = await getTemporaryDirectory();
-      final file = File(
-        '${dir.path}/readings_${DateTime.now().millisecondsSinceEpoch}.csv',
-      );
-      await file.writeAsString(csv);
-      if (Platform.isLinux) {
-        await Process.run('xdg-open', [file.path]);
-      } else {
-        await Share.shareXFiles([XFile(file.path)], subject: 'Meter Readings');
-      }
+          .exportReadingsCsv(widget.meterId);
     } catch (_) {
       if (!mounted) return;
       messenger.showSnackBar(SnackBar(content: Text(errorMsg)));
     }
-  }
-
-  String _buildCsv(List<MeterReadingOut> readings) {
-    final buf = StringBuffer();
-    buf.writeln('id,meter_id,value,readingType,readingAt,source');
-    for (final r in readings) {
-      buf.writeln(
-        '${r.id},${r.meterId},${r.value},${r.readingType.name},'
-        '"${r.readingAt.toIso8601String()}","${r.source.name}"',
-      );
-    }
-    return buf.toString();
   }
 
   @override

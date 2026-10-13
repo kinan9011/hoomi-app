@@ -37,8 +37,6 @@ enum HoomiModule {
     HoomiModule.scanner,
   }.contains(this);
 
-  String get labelKey => 'module.${name}';
-
   /// Whether this module's root route requires a paid tier.
   ///
   /// Derived from the generated manifest instead of hardcoded so it can

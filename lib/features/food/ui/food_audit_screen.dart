@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -58,23 +60,27 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(foodAuditControllerProvider);
-    final controller = ref.read(foodAuditControllerProvider.notifier);
+    final provider = foodAuditControllerProvider(widget.itemId);
+    final state = ref.watch(provider);
+    final controller = ref.read(provider.notifier);
     final entries = state.entries
         .map(
           (entry) => _AuditEntryViewData(
-            action: entry.action.toString(),
-            itemName: entry.itemName.toString(),
-            quantity: num.tryParse(entry.quantity.toString()) ?? 0,
-            unitName: entry.unit.name.toString(),
-            categoryName: entry.categoryName.toString(),
-            locationName: entry.locationName.toString(),
+            action: entry.action,
+            actionLabel: _actionLabel(l10n, entry.action),
+            itemName: entry.itemName,
+            quantity: entry.quantity,
+            unitName: l10n.foodUnitName(entry.unit.name),
+            categoryName: entry.categoryName,
+            locationName: entry.locationName,
             createdAt: entry.createdAt,
           ),
         )
         .toList(growable: false);
     final visibleEntries = _filterAndSort(entries);
-    final actions = entries.map((entry) => entry.action).toSet().toList()
+    // The server's action values; filtered server-side, so the choices
+    // can't come from the (already filtered) loaded entries.
+    final actions = [..._serverActions]
       ..sort((a, b) => _actionLabel(l10n, a).compareTo(_actionLabel(l10n, b)));
 
     return Scaffold(
@@ -132,11 +138,13 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
                               period: _period,
                               onPeriodChanged: (value) {
                                 setState(() => _period = value);
+                                _sendServerFilters();
                               },
                               actions: actions,
                               selectedAction: _selectedAction,
                               onActionChanged: (value) {
                                 setState(() => _selectedAction = value);
+                                _sendServerFilters();
                               },
                               filtersExpanded: _filtersExpanded,
                               onFiltersExpandedChanged: (value) {
@@ -146,7 +154,18 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
                               hasFilters: _hasFilters,
                               onClearFilters: _clearFilters,
                               visibleCount: visibleEntries.length,
-                              isCompact: constraints.maxWidth < 720,
+                              isCompact:
+                                  constraints.maxWidth <
+                                  720 *
+                                      MediaQuery.textScalerOf(
+                                        context,
+                                      ).scale(1).clamp(1.0, 2.0),
+                              singleRow:
+                                  constraints.maxWidth >=
+                                  1000 *
+                                      MediaQuery.textScalerOf(
+                                        context,
+                                      ).scale(1).clamp(1.0, 2.0),
                             );
                           },
                         ),
@@ -188,7 +207,7 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
                       )
                     else
                       ..._buildEntrySlivers(context, visibleEntries),
-                    if (entries.isNotEmpty && state.hasMore)
+                    if (state.entries.isNotEmpty && state.hasMore)
                       SliverPadding(
                         padding: const EdgeInsets.all(HoomiSpacing.lg),
                         sliver: SliverToBoxAdapter(
@@ -231,6 +250,8 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
       leading: const BackButton(),
       title: Text(
         widget.itemId == null ? l10n.foodAuditTitle : l10n.foodAuditItemTitle,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
     );
   }
@@ -317,8 +338,9 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
             final createdAt = entry.createdAt;
             if (createdAt == null) return false;
             if (_period == _AuditPeriod.today) {
-              if (!DateUtils.isSameDay(createdAt.toLocal(), today))
+              if (!DateUtils.isSameDay(createdAt.toLocal(), today)) {
                 return false;
+              }
             } else if (createdAt.toLocal().isBefore(cutoff)) {
               return false;
             }
@@ -339,7 +361,9 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
         case _AuditSort.item:
           return a.itemName.toLowerCase().compareTo(b.itemName.toLowerCase());
         case _AuditSort.action:
-          return a.action.toLowerCase().compareTo(b.action.toLowerCase());
+          return a.actionLabel.toLowerCase().compareTo(
+            b.actionLabel.toLowerCase(),
+          );
       }
     });
     return sorted;
@@ -370,6 +394,24 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
       _period = _AuditPeriod.all;
       _filtersExpanded = false;
     });
+    _sendServerFilters();
+  }
+
+  /// Action and period also go to the server (`action`, `from`) so older
+  /// pages are filtered too; the search text stays local.
+  void _sendServerFilters() {
+    final now = DateTime.now();
+    final from = switch (_period) {
+      _AuditPeriod.all => null,
+      _AuditPeriod.today => DateUtils.dateOnly(now),
+      _AuditPeriod.lastSevenDays => now.subtract(const Duration(days: 7)),
+      _AuditPeriod.lastThirtyDays => now.subtract(const Duration(days: 30)),
+    };
+    unawaited(
+      ref
+          .read(foodAuditControllerProvider(widget.itemId).notifier)
+          .setFilters(action: _selectedAction, from: from),
+    );
   }
 }
 
@@ -396,6 +438,7 @@ class _AuditToolbar extends StatelessWidget {
     required this.onClearFilters,
     required this.visibleCount,
     required this.isCompact,
+    required this.singleRow,
   });
 
   final TextEditingController searchController;
@@ -419,6 +462,9 @@ class _AuditToolbar extends StatelessWidget {
   final VoidCallback onClearFilters;
   final int visibleCount;
   final bool isCompact;
+
+  /// Search, sort and view fit on one line; otherwise search gets its own.
+  final bool singleRow;
 
   @override
   Widget build(BuildContext context) {
@@ -608,7 +654,7 @@ class _AuditToolbar extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: viewSelector,
           ),
-        ] else ...[
+        ] else if (singleRow) ...[
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -618,6 +664,17 @@ class _AuditToolbar extends StatelessWidget {
               const SizedBox(width: HoomiSpacing.sm),
               viewSelector,
             ],
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          filters,
+        ] else ...[
+          searchField,
+          const SizedBox(height: HoomiSpacing.sm),
+          Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [sortButton, viewSelector],
           ),
           const SizedBox(height: HoomiSpacing.md),
           filters,
@@ -716,10 +773,13 @@ class _AuditFilters extends StatelessWidget {
               runSpacing: HoomiSpacing.sm,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                SizedBox(
-                  width: 260,
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 320),
                   child: DropdownButtonFormField<_AuditPeriod>(
-                    value: period,
+                    // Keyed so "clear filters" resets the shown value.
+                    key: ValueKey(period),
+                    initialValue: period,
+                    isExpanded: true,
                     decoration: InputDecoration(
                       labelText: l10n.foodAuditFilterPeriod,
                       prefixIcon: const Icon(Icons.date_range_outlined),
@@ -730,7 +790,11 @@ class _AuditFilters extends StatelessWidget {
                       for (final value in _AuditPeriod.values)
                         DropdownMenuItem(
                           value: value,
-                          child: Text(_periodLabel(l10n, value)),
+                          child: Text(
+                            _periodLabel(l10n, value),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                     ],
                     onChanged: (value) {
@@ -780,7 +844,7 @@ class _AuditListCard extends StatelessWidget {
       container: true,
       label: l10n.foodAuditEntrySemantics(
         entry.itemName,
-        _actionLabel(l10n, entry.action),
+        entry.actionLabel,
         quantity,
         date,
       ),
@@ -803,36 +867,37 @@ class _AuditListCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    // The date used to sit beside the name with no width
+                    // limit; at 2x text it squeezed the name to a letter
+                    // per line. It now wraps under the action instead.
+                    Text(
+                      entry.itemName,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Wrap(
+                      spacing: HoomiSpacing.md,
+                      runSpacing: 2,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Expanded(
-                          child: Text(
-                            entry.itemName,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
+                        Text(
+                          entry.actionLabel,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: tone,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const SizedBox(width: HoomiSpacing.md),
                         Text(
                           date,
-                          textAlign: TextAlign.end,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: colors.inkMuted,
                           ),
                         ),
                       ],
-                    ),
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Text(
-                      _actionLabel(l10n, entry.action),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: tone,
-                        fontWeight: FontWeight.w700,
-                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.sm),
                     Wrap(
@@ -884,7 +949,7 @@ class _AuditGridCard extends StatelessWidget {
       container: true,
       label: l10n.foodAuditEntrySemantics(
         entry.itemName,
-        _actionLabel(l10n, entry.action),
+        entry.actionLabel,
         quantity,
         date,
       ),
@@ -929,7 +994,7 @@ class _AuditGridCard extends StatelessWidget {
               ),
               const SizedBox(height: HoomiSpacing.xs),
               Text(
-                _actionLabel(l10n, entry.action),
+                entry.actionLabel,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.labelLarge?.copyWith(
@@ -1010,7 +1075,7 @@ class _AuditTable extends StatelessWidget {
                           color: _actionColor(context, entry.action),
                         ),
                         const SizedBox(width: HoomiSpacing.sm),
-                        Text(_actionLabel(l10n, entry.action)),
+                        Text(entry.actionLabel),
                       ],
                     ),
                   ),
@@ -1152,6 +1217,7 @@ class _FilteredEmptyState extends StatelessWidget {
 class _AuditEntryViewData {
   const _AuditEntryViewData({
     required this.action,
+    required this.actionLabel,
     required this.itemName,
     required this.quantity,
     required this.unitName,
@@ -1161,6 +1227,7 @@ class _AuditEntryViewData {
   });
 
   final String action;
+  final String actionLabel;
   final String itemName;
   final num quantity;
   final String unitName;
@@ -1170,6 +1237,7 @@ class _AuditEntryViewData {
 
   String get searchText => [
     action,
+    actionLabel,
     itemName,
     quantity.toString(),
     unitName,
@@ -1190,6 +1258,13 @@ String _formatAuditDate(BuildContext context, DateTime? value) {
   final locale = Localizations.localeOf(context).toString();
   return DateFormat.yMMMd(locale).add_Hm().format(value.toLocal());
 }
+
+const List<String> _serverActions = [
+  'added',
+  'consumed',
+  'restocked',
+  'deleted',
+];
 
 String _actionLabel(AppLocalizations l10n, String rawAction) {
   final normalized = rawAction.trim().toLowerCase();

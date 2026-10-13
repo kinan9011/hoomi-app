@@ -54,9 +54,17 @@ class SupplyCategoryOut with _$SupplyCategoryOut {
 class SupplyItemBatchCreate with _$SupplyItemBatchCreate {
   @JsonSerializable(explicitToJson: true)
   const factory SupplyItemBatchCreate({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required num quantity,
+
+    /// Major currency units (e.g. 2.49). The wire value is integer cents.
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateOnlyOrNull,
+      includeIfNull: false,
+    )
+    DateTime? expiryDate,
     required String batchNumber,
     required String lotNumber,
     required String manufacturer,
@@ -75,19 +83,23 @@ class SupplyItemBatchCreate with _$SupplyItemBatchCreate {
 
 @freezed
 class SupplyItemBatchUpdate with _$SupplyItemBatchUpdate {
+  /// Full-form batch PUT. The server treats an omitted field as unchanged and
+  /// `""` as "clear" (SUP4), so every field is sent: a null date goes out as
+  /// `""` and clears the stored date.
   @JsonSerializable(explicitToJson: true)
   const factory SupplyItemBatchUpdate({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required num quantity,
+
+    /// Major currency units (e.g. 2.49). The wire value is integer cents;
+    /// null goes out as 0 (no price), since an omitted price is "unchanged".
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson) num? price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
+    DateTime? expiryDate,
     required String batchNumber,
     required String lotNumber,
     required String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? purchaseDate,
     required String notes,
   }) = _SupplyItemBatchUpdate;
@@ -100,15 +112,21 @@ class SupplyItemBatchUpdate with _$SupplyItemBatchUpdate {
 class SupplyItemBatchOut with _$SupplyItemBatchOut {
   const factory SupplyItemBatchOut({
     required String id,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required num quantity,
+
+    /// Major currency units (e.g. 2.49). The wire value is integer cents.
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    DateTime? expiryDate,
     required String batchNumber,
     required String lotNumber,
     required String manufacturer,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     required String notes,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -132,8 +150,13 @@ class SupplyItemCreate with _$SupplyItemCreate {
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required PantryUnit unit,
     required int lowStockThreshold,
+    @Default('') String barcode,
     required String notes,
     required String icon,
+
+    /// Opening stock, created atomically with the item. Omitted (no batch)
+    /// when null.
+    @JsonKey(includeIfNull: false) SupplyItemBatchCreate? firstBatch,
   }) = _SupplyItemCreate;
 
   factory SupplyItemCreate.fromJson(Map<String, dynamic> json) =>
@@ -151,6 +174,10 @@ class SupplyItemUpdate with _$SupplyItemUpdate {
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required PantryUnit unit,
     required int lowStockThreshold,
+
+    /// The PUT replaces every field: send the stored barcode back or it is
+    /// wiped.
+    @Default('') String barcode,
     required String notes,
     required String icon,
   }) = _SupplyItemUpdate;
@@ -165,15 +192,16 @@ class SupplyItemOut with _$SupplyItemOut {
     required String id,
     required String name,
     required String description,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
     @Default(0)
     num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required PantryUnit unit,
     @JsonKey(fromJson: _nullableExpiryFromJson) String? expiryDate,
     required int lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+
+    /// Major currency units (e.g. 2.49). The wire value is integer cents.
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     required String barcode,
     required String notes,
     required String icon,
@@ -224,6 +252,11 @@ class SupplyItemQuery with _$SupplyItemQuery {
     bool? lowStock,
     int? page,
     int? pageSize,
+
+    /// Server-side sort: name (default), quantity, expiry, price, category
+    /// or location; [order] is `asc` or `desc`.
+    String? sort,
+    String? order,
   }) = _SupplyItemQuery;
 
   factory SupplyItemQuery.fromJson(Map<String, dynamic> json) =>
@@ -233,8 +266,13 @@ class SupplyItemQuery with _$SupplyItemQuery {
     final params = <String, dynamic>{};
     if (categoryId != null) params['categoryId'] = categoryId!;
     if (locationId != null) params['locationId'] = locationId!;
-    if (search != null && search!.isNotEmpty) params['search'] = search!;
-    if (lowStock != null) params['lowStock'] = lowStock!;
+    final term = search?.trim() ?? '';
+    // `search` matches name, description and category name. Do not also
+    // send `name`: the backend ANDs the two, hiding description matches.
+    if (term.isNotEmpty) params['search'] = term;
+    if (lowStock == true) params['lowStock'] = true;
+    if (sort != null && sort!.isNotEmpty) params['sort'] = sort!;
+    if (order != null && order!.isNotEmpty) params['order'] = order!;
     final p = page ?? 1;
     final ps = pageSize ?? 25;
     params['limit'] = ps;
@@ -254,32 +292,28 @@ class SupplyItemPaginatedResult with _$SupplyItemPaginatedResult {
       _$SupplyItemPaginatedResultFromJson(json);
 }
 
-// ─── Restock Request ──────────────────────────────────────────────────────────
+// ─── Restock / Consume Requests ───────────────────────────────────────────────
+//
+// Both endpoints decode `{"quantity": int}` strictly: any other key (notes,
+// purchaseDate) is rejected with a 400. Restock inherits the latest batch's
+// price; use a batch create for a priced/dated batch.
 
 @freezed
 class SupplyRestockRequest with _$SupplyRestockRequest {
   const factory SupplyRestockRequest({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    required String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
-    DateTime? purchaseDate,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required num quantity,
   }) = _SupplyRestockRequest;
 
   factory SupplyRestockRequest.fromJson(Map<String, dynamic> json) =>
       _$SupplyRestockRequestFromJson(json);
 }
 
-// ─── Consume Request ──────────────────────────────────────────────────────────
-
 @freezed
 class SupplyConsumeRequest with _$SupplyConsumeRequest {
   const factory SupplyConsumeRequest({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(includeIfNull: false) String? notes,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required num quantity,
   }) = _SupplyConsumeRequest;
 
   factory SupplyConsumeRequest.fromJson(Map<String, dynamic> json) =>
@@ -349,10 +383,31 @@ num? _nullableNumFromJson(Object? value) {
   return null;
 }
 
-Object? _nullableNumToJson(num? value) => value;
-
 num _numFromJson(Object? value) => _nullableNumFromJson(value) ?? 0;
 
-Object _numToJson(num value) => value;
+/// The backend decodes quantities into Go `int` and rejects `2.0` (what
+/// jsonEncode emits for a whole double), so whole values go out as ints.
+/// The UI only accepts whole numbers; a fraction would be rejected (400).
+Object _quantityToJson(num value) =>
+    value.isFinite && value == value.truncate() ? value.toInt() : value;
+
+/// Integer cents on the wire → major currency units in the app. The backend
+/// has no "unset" price (it stores 0), so 0 reads as "no price".
+num? _centsFromJson(Object? value) {
+  final cents = _nullableNumFromJson(value);
+  if (cents == null || cents == 0) return null;
+  return cents / 100;
+}
+
+/// Major currency units → integer cents (int64 on the backend, fractions
+/// rejected).
+int? _centsToJson(num? value) {
+  if (value == null || !value.isFinite) return null;
+  return (value * 100).round();
+}
+
+int _centsOrClearToJson(num? value) => _centsToJson(value) ?? 0;
+
+String _dateOrClearToJson(DateTime? value) => apiDateOnlyOrNull(value) ?? '';
 
 String _pantryUnitToJson(PantryUnit u) => u.toJson();

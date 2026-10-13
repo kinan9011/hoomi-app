@@ -1,15 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/recipe_detail_controller.dart';
 import '../../models/recipe_models.dart';
+import 'recipe_form_kit.dart';
 
+/// Opens the step form as a bottom sheet on phones or a dialog on wider
+/// screens. Resolves to `true` when a step was saved.
 Future<bool> showRecipeStepEditDialog({
   required BuildContext context,
   required String recipeId,
@@ -17,7 +20,7 @@ Future<bool> showRecipeStepEditDialog({
   Future<bool> Function(RecipeStepCreate payload)? onCreate,
   Future<bool> Function(RecipeStepUpdate payload)? onUpdate,
 }) async {
-  final result = await showDialog<bool>(
+  final result = await showRecipeFormModal<bool>(
     context: context,
     builder: (_) => RecipeStepEditDialog(
       recipeId: recipeId,
@@ -48,6 +51,16 @@ class RecipeStepEditDialog extends ConsumerStatefulWidget {
       _RecipeStepEditDialogState();
 }
 
+/// One editable sub-step. Keeps the original duration so editing a step
+/// does not wipe sub-step timings set elsewhere (e.g. on the web).
+class _SubStepDraft {
+  _SubStepDraft({String text = '', this.durationMinutes = 0})
+    : controller = TextEditingController(text: text);
+
+  final TextEditingController controller;
+  final int durationMinutes;
+}
+
 class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final FocusNode _titleFocus = FocusNode();
@@ -55,12 +68,15 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
   late final TextEditingController _titleController;
   late final TextEditingController _bodyController;
   late final TextEditingController _durationController;
-  late final List<TextEditingController> _subStepControllers;
+  late final List<_SubStepDraft> _subSteps;
 
   bool _uploading = false;
   bool _submitting = false;
   bool _instructionsMissing = false;
   bool _mutationFailed = false;
+  bool _dirty = false;
+
+  late String _initialSignature;
 
   bool get _isEdit => widget.initial != null;
   bool get _canAddMore => !_isEdit && widget.onCreate != null;
@@ -68,17 +84,32 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
   @override
   void initState() {
     super.initState();
-    _titleController = TextEditingController(text: widget.initial?.title ?? '');
-    _bodyController = TextEditingController(text: widget.initial?.body ?? '');
+    final initial = widget.initial;
+    _titleController = TextEditingController(text: initial?.title ?? '');
+    _bodyController = TextEditingController(text: initial?.body ?? '');
     _durationController = TextEditingController(
-      text: widget.initial != null && widget.initial!.durationMinutes > 0
-          ? widget.initial!.durationMinutes.toString()
+      text: initial != null && initial.durationMinutes > 0
+          ? initial.durationMinutes.toString()
           : '',
     );
-    _subStepControllers = [
-      for (final subStep in widget.initial?.subSteps ?? const <SubStepData>[])
-        TextEditingController(text: subStep.text),
+    final subSteps = [...?initial?.subSteps]
+      ..sort((a, b) => a.position.compareTo(b.position));
+    _subSteps = [
+      for (final subStep in subSteps)
+        _SubStepDraft(
+          text: subStep.text,
+          durationMinutes: subStep.durationMinutes,
+        ),
     ];
+    for (final controller in [
+      _titleController,
+      _bodyController,
+      _durationController,
+      for (final draft in _subSteps) draft.controller,
+    ]) {
+      controller.addListener(_onFieldChanged);
+    }
+    _initialSignature = _signature();
   }
 
   @override
@@ -86,47 +117,65 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
     _titleController.dispose();
     _bodyController.dispose();
     _durationController.dispose();
-    for (final controller in _subStepControllers) {
-      controller.dispose();
+    for (final draft in _subSteps) {
+      draft.controller.dispose();
     }
     _titleFocus.dispose();
     super.dispose();
   }
 
+  String _signature() => [
+    _titleController.text.trim(),
+    _bodyController.text.trim(),
+    _durationController.text.trim(),
+    for (final draft in _subSteps) draft.controller.text.trim(),
+  ].join('\u0000');
+
+  void _onFieldChanged() {
+    final dirty = _signature() != _initialSignature;
+    if (dirty != _dirty && mounted) setState(() => _dirty = dirty);
+  }
+
   void _addSubStep() {
+    final draft = _SubStepDraft();
+    draft.controller.addListener(_onFieldChanged);
     setState(() {
-      _subStepControllers.add(TextEditingController());
+      _subSteps.add(draft);
       _instructionsMissing = false;
     });
+    _onFieldChanged();
   }
 
   void _removeSubStep(int index) {
     setState(() {
-      _subStepControllers.removeAt(index).dispose();
-      _instructionsMissing = !_hasInstructionContent();
+      _subSteps.removeAt(index).controller.dispose();
+      if (_instructionsMissing) {
+        _instructionsMissing = !_hasInstructionContent();
+      }
     });
+    _onFieldChanged();
   }
 
   void _resetForNext() {
     _titleController.clear();
     _bodyController.clear();
     _durationController.clear();
-    for (final controller in _subStepControllers) {
-      controller.dispose();
+    for (final draft in _subSteps) {
+      draft.controller.dispose();
     }
-    _subStepControllers.clear();
+    _subSteps.clear();
     setState(() {
       _instructionsMissing = false;
       _mutationFailed = false;
+      _initialSignature = _signature();
+      _dirty = false;
     });
     _titleFocus.requestFocus();
   }
 
   bool _hasInstructionContent() {
     return _bodyController.text.trim().isNotEmpty ||
-        _subStepControllers.any(
-          (controller) => controller.text.trim().isNotEmpty,
-        );
+        _subSteps.any((draft) => draft.controller.text.trim().isNotEmpty);
   }
 
   bool _validateInstructions() {
@@ -144,39 +193,32 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
   }
 
   List<SubStepData>? _buildSubSteps() {
-    final values = _subStepControllers
-        .map((controller) => controller.text.trim())
-        .where((value) => value.isNotEmpty)
+    final drafts = _subSteps
+        .where((draft) => draft.controller.text.trim().isNotEmpty)
         .toList(growable: false);
-    if (values.isEmpty) return null;
+    if (drafts.isEmpty) return null;
     return [
-      for (var index = 0; index < values.length; index++)
-        SubStepData(text: values[index], durationMinutes: 0, position: index),
+      for (var index = 0; index < drafts.length; index++)
+        SubStepData(
+          text: drafts[index].controller.text.trim(),
+          durationMinutes: drafts[index].durationMinutes,
+          position: index,
+        ),
     ];
   }
 
-  int? _parseDuration() {
-    final raw = _durationController.text.trim();
-    if (raw.isEmpty) return null;
-    try {
-      final parsed = NumberFormat.decimalPattern(
-        Localizations.localeOf(context).toLanguageTag(),
-      ).parse(raw);
-      if (parsed != parsed.roundToDouble()) return null;
-      return parsed.toInt();
-    } on FormatException {
-      return int.tryParse(raw);
-    }
-  }
+  int? _parseDuration() => parseRecipeInteger(
+    _durationController.text,
+    Localizations.localeOf(context),
+  );
 
   RecipeStepCreate _buildCreate() {
     final title = _titleController.text.trim();
     final body = _bodyController.text.trim();
-    final duration = _durationController.text.trim();
     return RecipeStepCreate(
       title: title.isEmpty ? null : title,
       body: body.isEmpty ? null : body,
-      durationMinutes: duration.isEmpty ? null : _parseDuration(),
+      durationMinutes: _parseDuration(),
       subSteps: _buildSubSteps(),
     );
   }
@@ -184,11 +226,10 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
   RecipeStepUpdate _buildUpdate() {
     final title = _titleController.text.trim();
     final body = _bodyController.text.trim();
-    final duration = _durationController.text.trim();
     return RecipeStepUpdate(
       title: title.isEmpty ? null : title,
       body: body.isEmpty ? null : body,
-      durationMinutes: duration.isEmpty ? null : _parseDuration(),
+      durationMinutes: _parseDuration(),
       subSteps: _buildSubSteps(),
     );
   }
@@ -212,14 +253,26 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
       final formData = FormData.fromMap({
         'file': MultipartFile.fromBytes(bytes, filename: file.name),
       });
-      await ref
-          .read(recipeDetailControllerProvider(widget.recipeId).notifier)
-          .uploadStepPhoto(initial.id, formData);
+      final notifier = ref.read(
+        recipeDetailControllerProvider(widget.recipeId).notifier,
+      );
+      await notifier.uploadStepPhoto(initial.id, formData);
       if (!mounted) return;
+      final ok =
+          ref
+              .read(recipeDetailControllerProvider(widget.recipeId))
+              .stepStatus !=
+          RecipeMutationStatus.failure;
       messenger
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(content: Text(l10n.recipeStepPhotoUploadSuccess)),
+          SnackBar(
+            content: Text(
+              ok
+                  ? l10n.recipeStepPhotoUploadSuccess
+                  : l10n.recipeStepPhotoUploadFailed,
+            ),
+          ),
         );
     } catch (_) {
       if (!mounted) return;
@@ -233,295 +286,253 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
     }
   }
 
-  Future<void> _save() async {
+  Future<void> _save({bool addAnother = false}) async {
     if (_submitting || !_validate()) return;
+    if (addAnother && widget.onCreate == null) return;
     setState(() {
       _submitting = true;
       _mutationFailed = false;
     });
 
+    var succeeded = false;
     try {
-      final succeeded = await _performSave();
-      if (!mounted) return;
-      setState(() {
-        _submitting = false;
-        _mutationFailed = !succeeded;
-      });
-      if (succeeded) Navigator.pop(context, true);
+      succeeded = await _performSave();
     } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _submitting = false;
-        _mutationFailed = true;
-      });
+      succeeded = false;
+    }
+    if (!mounted) return;
+    setState(() {
+      _submitting = false;
+      _mutationFailed = !succeeded;
+    });
+    if (!succeeded) return;
+    if (addAnother) {
+      _resetForNext();
+    } else {
+      Navigator.pop(context, true);
     }
   }
 
   Future<bool> _performSave() async {
+    final notifier = ref.read(
+      recipeDetailControllerProvider(widget.recipeId).notifier,
+    );
+    bool succeededPerController() =>
+        ref.read(recipeDetailControllerProvider(widget.recipeId)).stepStatus !=
+        RecipeMutationStatus.failure;
+
     if (!_isEdit) {
       final payload = _buildCreate();
       final onCreate = widget.onCreate;
       if (onCreate != null) return onCreate(payload);
-      await ref
-          .read(recipeDetailControllerProvider(widget.recipeId).notifier)
-          .createStep(payload);
-      return true;
+      await notifier.createStep(payload);
+      return succeededPerController();
     }
 
     final payload = _buildUpdate();
     final onUpdate = widget.onUpdate;
     if (onUpdate != null) return onUpdate(payload);
-    await ref
-        .read(recipeDetailControllerProvider(widget.recipeId).notifier)
-        .updateStep(widget.initial!.id, payload);
-    return true;
+    await notifier.updateStep(widget.initial!.id, payload);
+    return succeededPerController();
   }
 
-  Future<void> _saveAndAddMore() async {
-    final onCreate = widget.onCreate;
-    if (onCreate == null || _submitting || !_validate()) return;
-
-    setState(() {
-      _submitting = true;
-      _mutationFailed = false;
-    });
-    try {
-      final succeeded = await onCreate(_buildCreate());
-      if (!mounted) return;
-      setState(() {
-        _submitting = false;
-        _mutationFailed = !succeeded;
-      });
-      if (succeeded) _resetForNext();
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _submitting = false;
-        _mutationFailed = true;
-      });
-    }
+  Future<void> _onPopInvoked(bool didPop, Object? result) async {
+    if (didPop || _submitting) return;
+    final navigator = Navigator.of(context);
+    if (await confirmRecipeDiscard(context) && mounted) navigator.pop(false);
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final maxHeight = MediaQuery.sizeOf(context).height * 0.9;
 
-    return AlertDialog(
-      title: Text(
-        _isEdit ? l10n.recipeStepEditTitle : l10n.recipeStepAddTitle,
-        style: Theme.of(
-          context,
-        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-      ),
-      contentPadding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.sm,
-      ),
-      content: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: 680, maxHeight: maxHeight),
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: HoomiSpacing.xs),
+        TextFormField(
+          controller: _titleController,
+          focusNode: _titleFocus,
+          autofocus: !_isEdit,
+          enabled: !_submitting,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
+          inputFormatters: [
+            LengthLimitingTextInputFormatter(recipeNameMaxLength),
+          ],
+          decoration: InputDecoration(labelText: l10n.recipeStepTitleLabel),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        TextFormField(
+          controller: _bodyController,
+          enabled: !_submitting,
+          minLines: 3,
+          maxLines: 8,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
+          decoration: InputDecoration(
+            labelText: l10n.recipeStepInstructionsLabel,
+            helperText: l10n.recipeStepInstructionsHelp,
+            helperMaxLines: 2,
+            alignLabelWithHint: true,
+          ),
+          onChanged: (_) {
+            if (_instructionsMissing) _validateInstructions();
+          },
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        TextFormField(
+          controller: _durationController,
+          enabled: !_submitting,
+          keyboardType: TextInputType.number,
+          inputFormatters: recipeIntegerFormatters(maxDigits: 4),
+          textInputAction: TextInputAction.done,
+          decoration: InputDecoration(
+            labelText: l10n.recipeStepDurationLabel,
+            prefixIcon: const Icon(Icons.timer_outlined),
+          ),
+          validator: (value) {
+            final trimmed = value?.trim() ?? '';
+            if (trimmed.isEmpty) return null;
+            final duration = _parseDuration();
+            if (duration == null || duration < 0) {
+              return l10n.recipeStepDurationInvalid;
+            }
+            return null;
+          },
+        ),
+        const SizedBox(height: HoomiSpacing.lg),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.recipeStepSubStepsTitle,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            TextButton.icon(
+              onPressed: _submitting ? null : _addSubStep,
+              icon: const Icon(Icons.add_rounded),
+              label: Text(l10n.recipeStepAddSubStep),
+            ),
+          ],
+        ),
+        for (var index = 0; index < _subSteps.length; index++)
+          Padding(
+            key: ObjectKey(_subSteps[index]),
+            padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextFormField(
-                  controller: _titleController,
-                  focusNode: _titleFocus,
-                  autofocus: !_isEdit,
-                  enabled: !_submitting,
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                    labelText: l10n.recipeStepTitleLabel,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _bodyController,
-                  enabled: !_submitting,
-                  minLines: 3,
-                  maxLines: 8,
-                  textInputAction: TextInputAction.newline,
-                  decoration: InputDecoration(
-                    labelText: l10n.recipeStepInstructionsLabel,
-                    helperText: l10n.recipeStepInstructionsHelp,
-                  ),
-                  onChanged: (_) {
-                    if (_instructionsMissing) _validateInstructions();
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _durationController,
-                  enabled: !_submitting,
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.done,
-                  decoration: InputDecoration(
-                    labelText: l10n.recipeStepDurationLabel,
-                  ),
-                  validator: (value) {
-                    final trimmed = value?.trim() ?? '';
-                    if (trimmed.isEmpty) return null;
-                    final duration = _parseDuration();
-                    if (duration == null || duration < 0) {
-                      return l10n.recipeStepDurationInvalid;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.recipeStepSubStepsTitle,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: Theme.of(context).colorScheme.onPrimary,
-                        ),
-                      ),
+                Expanded(
+                  child: TextFormField(
+                    controller: _subSteps[index].controller,
+                    enabled: !_submitting,
+                    autofocus:
+                        index == _subSteps.length - 1 &&
+                        _subSteps[index].controller.text.isEmpty,
+                    textCapitalization: TextCapitalization.sentences,
+                    textInputAction: index == _subSteps.length - 1
+                        ? TextInputAction.done
+                        : TextInputAction.next,
+                    decoration: InputDecoration(
+                      labelText: l10n.recipeStepSubStepNumber(index + 1),
                     ),
-                    TextButton.icon(
-                      onPressed: _submitting ? null : _addSubStep,
-                      icon: const Icon(Icons.add_rounded),
-                      label: Text(l10n.recipeStepAddSubStep),
-                    ),
-                  ],
-                ),
-                for (var index = 0; index < _subStepControllers.length; index++)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: TextFormField(
-                            controller: _subStepControllers[index],
-                            enabled: !_submitting,
-                            textInputAction:
-                                index == _subStepControllers.length - 1
-                                ? TextInputAction.done
-                                : TextInputAction.next,
-                            decoration: InputDecoration(
-                              labelText: l10n.recipeStepSubStepNumber(
-                                index + 1,
-                              ),
-                            ),
-                            onChanged: (_) {
-                              if (_instructionsMissing) _validateInstructions();
-                            },
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: l10n.recipeStepRemoveSubStep(index + 1),
-                          onPressed: _submitting
-                              ? null
-                              : () => _removeSubStep(index),
-                          icon: Icon(
-                            Icons.remove_circle_outline_rounded,
-                            color: colors.danger,
-                          ),
-                        ),
-                      ],
-                    ),
+                    onChanged: (_) {
+                      if (_instructionsMissing) _validateInstructions();
+                    },
                   ),
-                if (_instructionsMissing)
-                  _StepMessage(
-                    message: l10n.recipeStepEditProvideInstructions,
+                ),
+                IconButton(
+                  tooltip: l10n.recipeStepRemoveSubStep(index + 1),
+                  onPressed: _submitting ? null : () => _removeSubStep(index),
+                  icon: Icon(
+                    Icons.remove_circle_outline_rounded,
                     color: colors.danger,
                   ),
-                if (_isEdit) ...[
-                  const SizedBox(height: HoomiSpacing.md),
-                  if (widget.initial!.imagePath.isNotEmpty)
-                    _StepMessage(
-                      message: l10n.recipeStepPhotoAttached,
-                      color: colors.info,
-                      icon: Icons.image_outlined,
-                    ),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      onPressed: _uploading || _submitting
-                          ? null
-                          : _uploadPhoto,
-                      icon: _uploading
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.upload_outlined),
-                      label: Text(l10n.recipeStepUploadPhoto),
-                    ),
-                  ),
-                ],
-                if (_mutationFailed) ...[
-                  const SizedBox(height: HoomiSpacing.md),
-                  _StepMessage(
-                    message: l10n.recipeStepSaveFailed,
-                    color: colors.danger,
-                  ),
-                ],
+                ),
               ],
             ),
           ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _submitting ? null : () => Navigator.pop(context, false),
-          child: Text(l10n.recipeStepEditCancel),
-        ),
-        if (_canAddMore)
-          TextButton(
-            onPressed: _submitting ? null : _saveAndAddMore,
-            child: Text(l10n.recipeStepEditSaveAndAddAnother),
+        if (_instructionsMissing)
+          RecipeFormMessage(
+            icon: Icons.error_outline_rounded,
+            message: l10n.recipeStepEditProvideInstructions,
+            color: colors.danger,
           ),
-        FilledButton(
-          onPressed: _submitting ? null : _save,
-          child: _submitting
-              ? const SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(_isEdit ? l10n.recipeStepSave : l10n.recipeStepAdd),
-        ),
+        if (_isEdit) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          if (widget.initial!.imagePath.isNotEmpty) ...[
+            RecipeFormMessage(
+              icon: Icons.image_outlined,
+              message: l10n.recipeStepPhotoAttached,
+              color: colors.info,
+            ),
+            const SizedBox(height: HoomiSpacing.xs),
+          ],
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: _uploading || _submitting ? null : _uploadPhoto,
+              icon: _uploading
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.add_photo_alternate_outlined),
+              label: Text(l10n.recipeStepUploadPhoto),
+            ),
+          ),
+        ],
+        if (_mutationFailed) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          RecipeFormMessage(
+            icon: Icons.error_outline_rounded,
+            message: l10n.recipeStepSaveFailed,
+            color: colors.danger,
+          ),
+        ],
+        const SizedBox(height: HoomiSpacing.sm),
       ],
     );
-  }
-}
 
-class _StepMessage extends StatelessWidget {
-  const _StepMessage({
-    required this.message,
-    required this.color,
-    this.icon = Icons.error_outline_rounded,
-  });
-
-  final String message;
-  final Color color;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.sm),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: color),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(child: Text(message)),
+    return PopScope(
+      canPop: !_submitting && !_dirty,
+      onPopInvokedWithResult: _onPopInvoked,
+      child: Form(
+        key: _formKey,
+        child: RecipeFormModalFrame(
+          title: _isEdit ? l10n.recipeStepEditTitle : l10n.recipeStepAddTitle,
+          maxWidth: 680,
+          content: content,
+          actions: [
+            TextButton(
+              onPressed: _submitting ? null : () => Navigator.maybePop(context),
+              child: Text(l10n.recipeStepEditCancel),
+            ),
+            if (_canAddMore)
+              TextButton(
+                onPressed: _submitting ? null : () => _save(addAnother: true),
+                child: Text(l10n.recipeStepEditSaveAndAddAnother),
+              ),
+            FilledButton(
+              onPressed: _submitting ? null : _save,
+              child: _submitting
+                  ? SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        semanticsLabel: l10n.recipeCreateSaving,
+                      ),
+                    )
+                  : Text(_isEdit ? l10n.recipeStepSave : l10n.recipeStepAdd),
+            ),
           ],
         ),
       ),

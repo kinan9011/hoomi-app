@@ -31,8 +31,9 @@ class ExpensesMonthlyBarChart extends StatelessWidget {
     var maxY = 0.0;
     for (var i = 0; i < rows.length; i++) {
       final r = rows[i];
-      final inc = r.displayIncome.abs();
-      final exp = r.displayExpense.abs();
+      // Wire amounts are int64 cents — chart in major units.
+      final inc = r.displayIncome.abs() / 100;
+      final exp = r.displayExpense.abs() / 100;
       if (inc > maxY) maxY = inc;
       if (exp > maxY) maxY = exp;
       groups.add(
@@ -57,6 +58,9 @@ class ExpensesMonthlyBarChart extends StatelessWidget {
     }
     final pad = (maxY * 0.1).clamp(1.0, double.infinity);
     final fmt = NumberFormat.compact(locale: locale);
+    // A year of months fits; beyond that thin the labels so they don't
+    // collide on phone widths.
+    final labelStep = (rows.length / 12).ceil().clamp(1, rows.length);
 
     return SizedBox(
       height: 220,
@@ -93,13 +97,13 @@ class ExpensesMonthlyBarChart extends StatelessWidget {
                         reservedSize: 28,
                         getTitlesWidget: (value, meta) {
                           final i = value.toInt();
-                          if (i < 0 || i >= rows.length) {
+                          if (i < 0 || i >= rows.length || i % labelStep != 0) {
                             return const SizedBox.shrink();
                           }
                           return SideTitleWidget(
                             meta: meta,
                             child: Text(
-                              _abbreviateMonth(rows[i].month, l10n),
+                              _bucketLabel(rows, i, locale),
                               style: theme.textTheme.bodySmall,
                             ),
                           );
@@ -146,25 +150,28 @@ class ExpensesMonthlyBarChart extends StatelessWidget {
   }
 }
 
-String _abbreviateMonth(String month, AppLocalizations l10n) {
-  final parts = month.split('-');
-  if (parts.length != 2) return month;
-  final mm = int.tryParse(parts[1]);
-  const labels = <int, String>{
-    1: 'Jan',
-    2: 'Feb',
-    3: 'Mar',
-    4: 'Apr',
-    5: 'May',
-    6: 'Jun',
-    7: 'Jul',
-    8: 'Aug',
-    9: 'Sep',
-    10: 'Oct',
-    11: 'Nov',
-    12: 'Dec',
-  };
-  return labels[mm] ?? month;
+/// Localized X-axis label for a `/statistics/monthly` bucket. Months
+/// (`YYYY-MM`) render as the locale's short month name (with the year when
+/// the range spans several years); yearly (`YYYY`) or other buckets render
+/// verbatim.
+String _bucketLabel(List<MonthlyTrendRow> rows, int i, String locale) {
+  final month = _parseMonth(rows[i].month);
+  if (month == null) return rows[i].month;
+  final first = _parseMonth(rows.first.month);
+  final last = _parseMonth(rows.last.month);
+  final multiYear = first != null && last != null && first.year != last.year;
+  return multiYear && (i == 0 || month.month == 1)
+      ? DateFormat.yMMM(locale).format(month)
+      : DateFormat.MMM(locale).format(month);
+}
+
+DateTime? _parseMonth(String value) {
+  final parts = value.split('-');
+  if (parts.length != 2) return null;
+  final y = int.tryParse(parts[0]);
+  final m = int.tryParse(parts[1]);
+  if (y == null || m == null || m < 1 || m > 12) return null;
+  return DateTime(y, m);
 }
 
 class _LegendDot extends StatelessWidget {

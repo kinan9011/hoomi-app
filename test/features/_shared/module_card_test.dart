@@ -76,4 +76,65 @@ void main() {
       );
     }
   });
+
+  // Settings used a fixed 3-column, 1.1 aspect grid: on a 320dp phone every
+  // core tile (label + description + "Always on" chip) overflowed.
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('module grid fits on a 320dp phone in German at $scale', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          locale: const Locale('de'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(scale)),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => GridView.builder(
+                padding: const EdgeInsets.all(16),
+                gridDelegate: moduleGridDelegate(context),
+                itemCount: HoomiModule.values.length,
+                itemBuilder: (_, i) => ModuleCard(
+                  module: HoomiModule.values[i],
+                  enabled: HoomiModule.values[i].isCore,
+                  locked: HoomiModule.values[i].isCore,
+                  onToggle: () {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('exposes on/off state to screen readers', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_wrap(HoomiModule.recipes));
+    await tester.pump();
+    expect(
+      tester.getSemantics(find.byType(ModuleCard)),
+      isSemantics(
+        isButton: true,
+        hasToggledState: true,
+        isToggled: false,
+        hasEnabledState: true,
+        isEnabled: true,
+      ),
+    );
+    handle.dispose();
+  });
 }

@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../models/recipe_models.dart';
 import 'recipes_repository.dart';
 
@@ -62,10 +67,17 @@ final recipeTagsControllerProvider =
     StateNotifierProvider<RecipeTagsController, RecipeTagsState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return RecipeTagsController(
+      final controller = RecipeTagsController(
         repository: ref.read(recipesRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      // Tag writes by other members publish `recipe.mutation`.
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(recipeMutated: (_) => controller.refresh());
+        });
+      });
+      return controller;
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
@@ -108,13 +120,64 @@ class RecipeTagsController extends StateNotifier<RecipeTagsState> {
 
   Future<void> retry() => load();
 
+  /// Reloads in place (keeps the current list while fetching).
+  Future<void> refresh() => _reload();
+
+  /// Tag names are unique per household, case-insensitively; the server
+  /// answers a clash with 409. Names are trimmed and checked against the
+  /// loaded tags first, so the common case needs no request.
+  ValidationException? _validateName(String name, {String? exceptId}) {
+    if (name.isEmpty) {
+      return const ValidationException(
+        message: 'Tag name is required',
+        fieldErrors: {
+          'name': ['required'],
+        },
+      );
+    }
+    final lower = name.toLowerCase();
+    final clash = state.tags.any(
+      (t) => t.id != exceptId && t.name.trim().toLowerCase() == lower,
+    );
+    return clash ? duplicateNameError : null;
+  }
+
+  static const duplicateNameError = ValidationException(
+    message: 'A tag with this name already exists',
+    fieldErrors: {
+      'name': ['duplicate'],
+    },
+  );
+
+  /// True when [error] is a duplicate tag name: the local check above, or
+  /// the server's 409 for a case-insensitive clash with a tag the local
+  /// list did not have yet (e.g. just created by another member).
+  static bool isDuplicateName(Object? error) =>
+      error is ConflictException ||
+      (error is ValidationException &&
+          (error.fieldErrors['name']?.contains('duplicate') ?? false));
+
+  bool _rejectInvalid(ValidationException? invalid) {
+    if (invalid == null) return false;
+    state = state.copyWith(
+      mutationStatus: RecipeTagMutationStatus.failure,
+      mutationError: invalid,
+    );
+    return true;
+  }
+
   Future<void> createTag(TagCreate request) async {
+    final name = request.name.trim();
+    if (_rejectInvalid(_validateName(name))) return;
     state = state.copyWith(
       mutationStatus: RecipeTagMutationStatus.submitting,
       clearMutationError: true,
     );
     try {
-      await _repository.createTag(request, cancelToken: _cancelToken);
+      await _repository.createTag(
+        request.copyWith(name: name),
+        cancelToken: _cancelToken,
+      );
       await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: RecipeTagMutationStatus.success);
@@ -134,16 +197,24 @@ class RecipeTagsController extends StateNotifier<RecipeTagsState> {
         mutationStatus: RecipeTagMutationStatus.failure,
         mutationError: error,
       );
+      // Pull in the clashing tag so the local duplicate check knows it.
+      if (error is ConflictException) unawaited(_reload());
     }
   }
 
   Future<void> updateTag(String id, TagUpdate request) async {
+    final name = request.name.trim();
+    if (_rejectInvalid(_validateName(name, exceptId: id))) return;
     state = state.copyWith(
       mutationStatus: RecipeTagMutationStatus.submitting,
       clearMutationError: true,
     );
     try {
-      await _repository.updateTag(id, request, cancelToken: _cancelToken);
+      await _repository.updateTag(
+        id,
+        request.copyWith(name: name),
+        cancelToken: _cancelToken,
+      );
       await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: RecipeTagMutationStatus.success);
@@ -163,6 +234,8 @@ class RecipeTagsController extends StateNotifier<RecipeTagsState> {
         mutationStatus: RecipeTagMutationStatus.failure,
         mutationError: error,
       );
+      // Pull in the clashing tag so the local duplicate check knows it.
+      if (error is ConflictException) unawaited(_reload());
     }
   }
 

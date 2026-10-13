@@ -61,7 +61,7 @@ _$FoodItemBatchCreateImpl _$$FoodItemBatchCreateImplFromJson(
 ) => _$FoodItemBatchCreateImpl(
   quantity: _numFromJson(json['quantity']),
   expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
-  price: _nullableNumFromJson(json['price']),
+  price: _centsFromJson(json['price']),
   batchNumber: json['batchNumber'] as String,
   lotNumber: json['lotNumber'] as String,
   manufacturer: json['manufacturer'] as String,
@@ -72,10 +72,10 @@ _$FoodItemBatchCreateImpl _$$FoodItemBatchCreateImplFromJson(
 Map<String, dynamic> _$$FoodItemBatchCreateImplToJson(
   _$FoodItemBatchCreateImpl instance,
 ) => <String, dynamic>{
-  'quantity': _numToJson(instance.quantity),
+  'quantity': _wireQuantityToJson(instance.quantity),
   if (apiDateOnlyOrNull(instance.expiryDate) case final value?)
     'expiryDate': value,
-  'price': _nullableNumToJson(instance.price),
+  'price': _centsToJson(instance.price),
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
@@ -89,7 +89,7 @@ _$FoodItemBatchUpdateImpl _$$FoodItemBatchUpdateImplFromJson(
 ) => _$FoodItemBatchUpdateImpl(
   quantity: _numFromJson(json['quantity']),
   expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
-  price: _nullableNumFromJson(json['price']),
+  price: _centsFromJson(json['price']),
   batchNumber: json['batchNumber'] as String,
   lotNumber: json['lotNumber'] as String,
   manufacturer: json['manufacturer'] as String,
@@ -100,15 +100,13 @@ _$FoodItemBatchUpdateImpl _$$FoodItemBatchUpdateImplFromJson(
 Map<String, dynamic> _$$FoodItemBatchUpdateImplToJson(
   _$FoodItemBatchUpdateImpl instance,
 ) => <String, dynamic>{
-  'quantity': _numToJson(instance.quantity),
-  if (apiDateOnlyOrNull(instance.expiryDate) case final value?)
-    'expiryDate': value,
-  'price': _nullableNumToJson(instance.price),
+  'quantity': _wireQuantityToJson(instance.quantity),
+  'expiryDate': _dateOrClearToJson(instance.expiryDate),
+  'price': _centsOrClearToJson(instance.price),
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
-  if (apiDateOnlyOrNull(instance.purchaseDate) case final value?)
-    'purchaseDate': value,
+  'purchaseDate': _dateOrClearToJson(instance.purchaseDate),
   'notes': instance.notes,
 };
 
@@ -118,7 +116,7 @@ _$FoodItemBatchOutImpl _$$FoodItemBatchOutImplFromJson(
   id: json['id'] as String,
   quantity: _numFromJson(json['quantity']),
   expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
-  price: _nullableNumFromJson(json['price']),
+  price: _centsFromJson(json['price']),
   batchNumber: json['batchNumber'] as String,
   lotNumber: json['lotNumber'] as String,
   manufacturer: json['manufacturer'] as String,
@@ -135,7 +133,7 @@ Map<String, dynamic> _$$FoodItemBatchOutImplToJson(
   'id': instance.id,
   'quantity': _numToJson(instance.quantity),
   'expiryDate': apiDateOnlyOrNull(instance.expiryDate),
-  'price': _nullableNumToJson(instance.price),
+  'price': _centsToJson(instance.price),
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
@@ -217,7 +215,7 @@ _$FoodItemOutImpl _$$FoodItemOutImplFromJson(Map<String, dynamic> json) =>
       unit: PantryUnit.fromJson(json['unit'] as String),
       expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
       lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
-      price: _nullableNumFromJson(json['price']),
+      price: _centsFromJson(json['price']),
       barcode: json['barcode'] as String,
       notes: json['notes'] as String,
       icon: json['icon'] as String,
@@ -259,7 +257,7 @@ Map<String, dynamic> _$$FoodItemOutImplToJson(_$FoodItemOutImpl instance) =>
       'unit': _pantryUnitToJson(instance.unit),
       'expiryDate': apiDateOnlyOrNull(instance.expiryDate),
       'lowStockThreshold': instance.lowStockThreshold,
-      'price': _nullableNumToJson(instance.price),
+      'price': _centsToJson(instance.price),
       'barcode': instance.barcode,
       'notes': instance.notes,
       'icon': instance.icon,
@@ -285,6 +283,10 @@ _$FoodItemQueryImpl _$$FoodItemQueryImplFromJson(Map<String, dynamic> json) =>
       locationId: json['locationId'] as String?,
       limit: (json['limit'] as num?)?.toInt(),
       offset: (json['offset'] as num?)?.toInt(),
+      sort: json['sort'] as String?,
+      order: json['order'] as String?,
+      expiresWithinDays: (json['expiresWithinDays'] as num?)?.toInt(),
+      includeConsumed: json['includeConsumed'] as bool?,
     );
 
 Map<String, dynamic> _$$FoodItemQueryImplToJson(_$FoodItemQueryImpl instance) =>
@@ -298,6 +300,10 @@ Map<String, dynamic> _$$FoodItemQueryImplToJson(_$FoodItemQueryImpl instance) =>
       'locationId': instance.locationId,
       'limit': instance.limit,
       'offset': instance.offset,
+      'sort': instance.sort,
+      'order': instance.order,
+      'expiresWithinDays': instance.expiresWithinDays,
+      'includeConsumed': instance.includeConsumed,
     };
 
 _$FoodItemPaginatedResultImpl _$$FoodItemPaginatedResultImplFromJson(
@@ -318,7 +324,7 @@ _$ConsumeRequestImpl _$$ConsumeRequestImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$ConsumeRequestImplToJson(
   _$ConsumeRequestImpl instance,
-) => <String, dynamic>{'quantity': _numToJson(instance.quantity)};
+) => <String, dynamic>{'quantity': _wireQuantityToJson(instance.quantity)};
 
 _$FoodWarningOutImpl _$$FoodWarningOutImplFromJson(Map<String, dynamic> json) =>
     _$FoodWarningOutImpl(
@@ -345,7 +351,7 @@ _$FoodStatsImpl _$$FoodStatsImplFromJson(Map<String, dynamic> json) =>
       expiringSoon: (json['expiringSoon'] as num).toInt(),
       stockValue: json['stockValue'] == null
           ? 0
-          : _numFromJson(json['stockValue']),
+          : _centsOrZeroFromJson(json['stockValue']),
       healthScore: json['healthScore'] == null
           ? 0
           : _numFromJson(json['healthScore']),
@@ -355,7 +361,7 @@ Map<String, dynamic> _$$FoodStatsImplToJson(_$FoodStatsImpl instance) =>
     <String, dynamic>{
       'totalItems': instance.totalItems,
       'expiringSoon': instance.expiringSoon,
-      'stockValue': _numToJson(instance.stockValue),
+      'stockValue': _centsOrZeroToJson(instance.stockValue),
       'healthScore': _numToJson(instance.healthScore),
     };
 
@@ -407,6 +413,24 @@ Map<String, dynamic> _$$FoodLocationSummaryImplToJson(
   'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
+_$FoodPriceHistoryOutImpl _$$FoodPriceHistoryOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$FoodPriceHistoryOutImpl(
+  id: json['id'] as String,
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  price: _centsFromJson(json['price']),
+  previousPrice: _centsFromJson(json['previousPrice']),
+);
+
+Map<String, dynamic> _$$FoodPriceHistoryOutImplToJson(
+  _$FoodPriceHistoryOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'price': _centsToJson(instance.price),
+  'previousPrice': _centsToJson(instance.previousPrice),
+};
+
 _$FoodAuditLogOutImpl _$$FoodAuditLogOutImplFromJson(
   Map<String, dynamic> json,
 ) => _$FoodAuditLogOutImpl(
@@ -451,13 +475,22 @@ Map<String, dynamic> _$$FoodAuditLogPaginatedResultImplToJson(
 _$FoodAuditLogQueryImpl _$$FoodAuditLogQueryImplFromJson(
   Map<String, dynamic> json,
 ) => _$FoodAuditLogQueryImpl(
+  foodItemId: json['foodItemId'] as String?,
+  action: json['action'] as String?,
+  from: json['from'] as String?,
   limit: (json['limit'] as num?)?.toInt(),
   offset: (json['offset'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$FoodAuditLogQueryImplToJson(
   _$FoodAuditLogQueryImpl instance,
-) => <String, dynamic>{'limit': instance.limit, 'offset': instance.offset};
+) => <String, dynamic>{
+  'foodItemId': instance.foodItemId,
+  'action': instance.action,
+  'from': instance.from,
+  'limit': instance.limit,
+  'offset': instance.offset,
+};
 
 _$FoodBarcodeResultImpl _$$FoodBarcodeResultImplFromJson(
   Map<String, dynamic> json,

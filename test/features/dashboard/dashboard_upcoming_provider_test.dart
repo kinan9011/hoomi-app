@@ -45,6 +45,27 @@ class _FakeDashboardRepository extends DashboardRepository {
   }) async => _alerts;
 }
 
+/// Mimics the server + repository: full list, overdue first, limit applied
+/// on the way out.
+class _LimitHonouringDashboardRepository extends DashboardRepository {
+  _LimitHonouringDashboardRepository(this._alerts) : super(Dio());
+
+  final List<MaintenanceAlert> _alerts;
+  final requestedLimits = <int>[];
+
+  @override
+  Future<List<MaintenanceAlert>> fetchMaintenanceAlerts({
+    int limit = 10,
+    CancelToken? cancelToken,
+  }) async {
+    requestedLimits.add(limit);
+    // Like the server: soonest first, then the limit.
+    final sorted = [..._alerts]
+      ..sort((a, b) => a.scheduledDate!.compareTo(b.scheduledDate!));
+    return sorted.take(limit).toList();
+  }
+}
+
 MaintenanceAlert _alert(String id, DateTime date) => MaintenanceAlert(
   id: id,
   itemId: 'item-$id',
@@ -117,5 +138,30 @@ void main() {
     for (var i = 1; i < events.length; i++) {
       expect(events[i - 1].date.isAfter(events[i].date), isFalse);
     }
+  });
+
+  test('overdue maintenance does not crowd out this week\'s', () async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final alerts = [
+      // 25 overdue entries sort ahead of the upcoming one server-side.
+      for (var i = 0; i < 25; i++)
+        _alert('old-$i', DateTime(today.year, today.month, today.day - 30 + i)),
+      _alert('soon', DateTime(today.year, today.month, today.day + 2)),
+    ];
+    final repo = _LimitHonouringDashboardRepository(alerts);
+
+    final container = ProviderContainer(
+      overrides: [
+        ...commonOverrides,
+        enabledModulesProvider.overrideWithValue(const {'maintenance'}),
+        cachedDashboardRepositoryProvider.overrideWithValue(repo),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final events = await container.read(dashboardUpcomingProvider.future);
+    expect(events.map((e) => e.title), ['Task soon']);
+    expect(repo.requestedLimits, [DashboardRepository.maxMaintenanceAlerts]);
   });
 }

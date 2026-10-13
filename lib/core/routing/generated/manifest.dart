@@ -1310,7 +1310,7 @@ final routeManifest = <RouteSpec>[
     screenFactory: (c, s) => screenFactories['recipesNew']!(c, s),
     showInDrawer: false,
     showDrawer: false,
-    showBackButton: true,
+    showBackButton: false,
     primary: false,
     premium: false,
     parent: 'recipesRoot',
@@ -1380,7 +1380,7 @@ final routeManifest = <RouteSpec>[
     screenFactory: (c, s) => screenFactories['recipesDetailEdit']!(c, s),
     showInDrawer: false,
     showDrawer: false,
-    showBackButton: true,
+    showBackButton: false,
     primary: false,
     premium: false,
     parent: 'recipesDetail',
@@ -1814,16 +1814,18 @@ final routeManifest = <RouteSpec>[
     id: 'subscriptionTrackerCalendar',
     path: '/subscription-tracker/calendar',
     module: 'subscriptionTracker',
-    screenFactory: (c, s) =>
-        screenFactories['subscriptionTrackerCalendar']!(c, s),
+    screenFactory: // ignore: dead_code
+    (c, s) {
+      throw UnimplementedError('Route subscriptionTrackerCalendar');
+    },
     showInDrawer: false,
     showDrawer: false,
     showBackButton: true,
     primary: false,
     premium: false,
-    parent: 'subscriptionTrackerRoot',
+    parent: null,
     params: [],
-    redirectTo: null,
+    redirectTo: '/subscription-tracker',
   ),
   RouteSpec(
     id: 'subscriptionTrackerBudgets',

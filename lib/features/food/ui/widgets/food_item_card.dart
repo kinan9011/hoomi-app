@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
-
-enum _FoodItemAction { consume, delete }
+import 'food_item_visuals.dart';
 
 class FoodItemCard extends StatelessWidget {
   const FoodItemCard({
@@ -29,15 +26,19 @@ class FoodItemCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    final unit = l10n.foodUnitName(item.unit.name);
-    final quantity = NumberFormat.decimalPattern(
-      Localizations.localeOf(context).toString(),
-    ).format(item.quantity);
     final hasActions = onMarkConsumed != null || onDelete != null;
+    final quantity = FoodMetaLine(
+      icon: Icons.inventory_2_outlined,
+      label: foodQuantityLabel(context, item),
+    );
+    final location = FoodMetaLine(
+      icon: Icons.place_outlined,
+      label: item.location?.name ?? l10n.foodDetailNoLocation,
+    );
 
     return Semantics(
       button: true,
-      label: '${item.name}, $quantity $unit',
+      label: foodItemSemanticsLabel(context, item),
       child: AnimatedOpacity(
         opacity: isBusy ? 0.62 : 1,
         duration: const Duration(milliseconds: 180),
@@ -53,15 +54,92 @@ class FoodItemCard extends StatelessWidget {
           child: InkWell(
             onTap: isBusy ? null : onTap,
             child: Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
+              padding: EdgeInsetsDirectional.fromSTEB(
+                HoomiSpacing.md,
+                HoomiSpacing.md,
+                hasActions || isBusy ? HoomiSpacing.xs : HoomiSpacing.md,
+                HoomiSpacing.md,
+              ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
+                  // Narrow cards (phones, 2x text) stack the meta lines and
+                  // shrink the avatar so the text column keeps its width.
                   final compact = constraints.maxWidth < 430;
+                  final avatarSize = compact ? 44.0 : 52.0;
+                  final menu = hasActions || isBusy
+                      ? FoodItemActionsMenu(
+                          isBusy: isBusy,
+                          onMarkConsumed: onMarkConsumed,
+                          onDelete: onDelete,
+                        )
+                      : null;
+                  final stacked = foodCardShouldStack(
+                    context,
+                    constraints.maxWidth -
+                        avatarSize -
+                        HoomiSpacing.md -
+                        (menu == null ? 0 : 56),
+                  );
+                  final name = Text(
+                    item.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                    ),
+                  );
+                  final details = <Widget>[
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Text(
+                      item.category?.name ?? l10n.foodNoCategory,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    if (compact) ...<Widget>[
+                      quantity,
+                      const SizedBox(height: HoomiSpacing.xs),
+                      location,
+                    ] else
+                      Row(
+                        children: <Widget>[
+                          Expanded(child: quantity),
+                          const SizedBox(width: HoomiSpacing.md),
+                          Expanded(child: location),
+                        ],
+                      ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    FoodExpiryBadge(expiryDate: item.expiryDate),
+                  ];
+
+                  if (stacked) {
+                    // Phone width + large text: avatar and menu on top, the
+                    // name gets the full card width.
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            FoodItemAvatar(item: item, size: 40),
+                            const Spacer(),
+                            ?menu,
+                          ],
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        name,
+                        ...details,
+                      ],
+                    );
+                  }
 
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      _FoodAvatar(item: item),
+                      FoodItemAvatar(item: item, size: avatarSize),
                       const SizedBox(width: HoomiSpacing.md),
                       Expanded(
                         child: Column(
@@ -71,81 +149,17 @@ class FoodItemCard extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 Expanded(
-                                  child: Text(
-                                    item.name,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.titleMedium
-                                        ?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          height: 1.2,
-                                        ),
+                                  child: Padding(
+                                    padding: const EdgeInsetsDirectional.only(
+                                      end: HoomiSpacing.sm,
+                                    ),
+                                    child: name,
                                   ),
                                 ),
-                                if (isBusy) ...<Widget>[
-                                  const SizedBox(width: HoomiSpacing.sm),
-                                  const SizedBox.square(
-                                    dimension: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  ),
-                                ] else if (hasActions)
-                                  _FoodItemMenu(
-                                    onMarkConsumed: onMarkConsumed,
-                                    onDelete: onDelete,
-                                  ),
+                                ?menu,
                               ],
                             ),
-                            const SizedBox(height: HoomiSpacing.xs),
-                            Text(
-                              item.category?.name ?? l10n.foodNoCategory,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                            const SizedBox(height: HoomiSpacing.sm),
-                            if (compact)
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  _MetaLine(
-                                    icon: Icons.inventory_2_outlined,
-                                    label: '$quantity $unit',
-                                  ),
-                                  const SizedBox(height: HoomiSpacing.xs),
-                                  _MetaLine(
-                                    icon: Icons.place_outlined,
-                                    label:
-                                        item.location?.name ??
-                                        l10n.foodDetailNoLocation,
-                                  ),
-                                ],
-                              )
-                            else
-                              Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: _MetaLine(
-                                      icon: Icons.inventory_2_outlined,
-                                      label: '$quantity $unit',
-                                    ),
-                                  ),
-                                  const SizedBox(width: HoomiSpacing.md),
-                                  Expanded(
-                                    child: _MetaLine(
-                                      icon: Icons.place_outlined,
-                                      label:
-                                          item.location?.name ??
-                                          l10n.foodDetailNoLocation,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            const SizedBox(height: HoomiSpacing.sm),
-                            _ExpiryBadge(expiryDate: item.expiryDate),
+                            ...details,
                           ],
                         ),
                       ),
@@ -157,188 +171,6 @@ class FoodItemCard extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _FoodAvatar extends StatelessWidget {
-  const _FoodAvatar({required this.item});
-
-  final FoodItemOut item;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final hasIcon = item.icon.trim().isNotEmpty;
-
-    return Container(
-      width: 52,
-      height: 52,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: hasIcon
-          ? Text(item.icon, style: const TextStyle(fontSize: 27))
-          : Text(
-              item.name.trim().isEmpty
-                  ? '?'
-                  : item.name.trim()[0].toUpperCase(),
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: colorScheme.onPrimaryContainer,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-    );
-  }
-}
-
-class _MetaLine extends StatelessWidget {
-  const _MetaLine({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = theme.colorScheme.onSurfaceVariant;
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Icon(icon, size: 17, color: color),
-        const SizedBox(width: HoomiSpacing.xs),
-        Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(color: color),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ExpiryBadge extends StatelessWidget {
-  const _ExpiryBadge({required this.expiryDate});
-
-  final DateTime? expiryDate;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).toString();
-
-    if (expiryDate == null) {
-      return HoomiStatusPill(
-        icon: Icons.event_outlined,
-        label: l10n.foodNoExpiry,
-        foreground: colorScheme.onSurfaceVariant,
-        background: colorScheme.surfaceContainerHighest,
-      );
-    }
-
-    final today = DateUtils.dateOnly(DateTime.now());
-    final expiry = DateUtils.dateOnly(expiryDate!);
-    final days = expiry.difference(today).inDays;
-    final String label;
-    final IconData icon;
-    final Color foreground;
-    final Color background;
-
-    if (days < 0) {
-      label = l10n.foodBatchExpired;
-      icon = Icons.event_busy_outlined;
-      foreground = colorScheme.onErrorContainer;
-      background = colorScheme.errorContainer;
-    } else if (days == 0) {
-      label = l10n.foodBatchExpiresToday;
-      icon = Icons.warning_amber_rounded;
-      foreground = colorScheme.onTertiaryContainer;
-      background = colorScheme.tertiaryContainer;
-    } else if (days == 1) {
-      label = l10n.foodBatchExpiresTomorrow;
-      icon = Icons.schedule_outlined;
-      foreground = colorScheme.onTertiaryContainer;
-      background = colorScheme.tertiaryContainer;
-    } else if (days <= 7) {
-      label = l10n.foodBatchExpiresInDays(days);
-      icon = Icons.schedule_outlined;
-      foreground = colorScheme.onTertiaryContainer;
-      background = colorScheme.tertiaryContainer;
-    } else {
-      label = l10n.foodBatchExpiresOn(
-        DateFormat.yMMMd(locale).format(expiryDate!),
-      );
-      icon = Icons.event_available_outlined;
-      foreground = colorScheme.onSecondaryContainer;
-      background = colorScheme.secondaryContainer;
-    }
-
-    return HoomiStatusPill(
-      icon: icon,
-      label: label,
-      foreground: foreground,
-      background: background,
-    );
-  }
-}
-
-class _FoodItemMenu extends StatelessWidget {
-  const _FoodItemMenu({this.onMarkConsumed, this.onDelete});
-
-  final VoidCallback? onMarkConsumed;
-  final VoidCallback? onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return PopupMenuButton<_FoodItemAction>(
-      tooltip: l10n.foodItemOptions,
-      icon: const Icon(Icons.more_vert),
-      onSelected: (action) {
-        switch (action) {
-          case _FoodItemAction.consume:
-            onMarkConsumed?.call();
-            return;
-          case _FoodItemAction.delete:
-            onDelete?.call();
-            return;
-        }
-      },
-      itemBuilder: (context) => <PopupMenuEntry<_FoodItemAction>>[
-        if (onMarkConsumed != null)
-          PopupMenuItem<_FoodItemAction>(
-            value: _FoodItemAction.consume,
-            child: ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.check_circle_outline),
-              title: Text(l10n.markConsumed),
-              dense: true,
-            ),
-          ),
-        if (onDelete != null)
-          PopupMenuItem<_FoodItemAction>(
-            value: _FoodItemAction.delete,
-            child: ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.delete_outline, color: colorScheme.error),
-              title: Text(
-                l10n.delete,
-                style: TextStyle(color: colorScheme.error),
-              ),
-              dense: true,
-            ),
-          ),
-      ],
     );
   }
 }

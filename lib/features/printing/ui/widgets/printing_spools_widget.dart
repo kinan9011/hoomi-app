@@ -147,18 +147,20 @@ class PrintingSpoolsWidget extends ConsumerWidget {
       children: [
         Icon(Icons.print_outlined, color: colors.accent, size: 20),
         const SizedBox(width: HoomiSpacing.xs),
-        Text(
-          l10n.printingSpoolsWidgetHeader,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
-        const Spacer(),
-        Tooltip(
-          message: l10n.printingSpoolsWidgetViewAll,
-          child: IconButton(
-            icon: const Icon(Icons.arrow_forward_ios, size: 16),
-            onPressed: () => context.go(Routes.printingRoot_),
-            visualDensity: VisualDensity.compact,
+        Expanded(
+          child: Text(
+            l10n.printingSpoolsWidgetHeader,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
+        ),
+        IconButton(
+          tooltip: l10n.printingSpoolsWidgetViewAll,
+          icon: const Icon(Icons.arrow_forward_ios, size: 16),
+          onPressed: () => context.go(Routes.printingRoot_),
         ),
       ],
     );
@@ -302,7 +304,7 @@ class _SpoolMiniGauge extends StatelessWidget {
           ),
           clipBehavior: Clip.antiAlias,
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FractionallySizedBox(
               widthFactor: ratio,
               child: Container(color: gaugeColor),

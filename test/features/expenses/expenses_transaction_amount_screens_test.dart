@@ -14,7 +14,8 @@ const _transaction = TransactionOut(
   id: 'tx1',
   type: TransactionType.expense,
   accountId: 'account1',
-  amount: '1000',
+  categoryId: 'cat1',
+  amount: '100000', // Int64String cents
 );
 
 Widget _wrap(Widget child, List<Override> overrides) {
@@ -30,29 +31,68 @@ Widget _wrap(Widget child, List<Override> overrides) {
   );
 }
 
+List<Override> _overrides(TransactionOut tx) => [
+  expensesRepositoryProvider.overrideWithValue(_StubRepo()),
+  transactionDetailControllerProvider(
+    tx.id,
+  ).overrideWith((ref) => _StubTransactionDetailController(tx)),
+  transactionPicturesControllerProvider(
+    tx.id,
+  ).overrideWith((ref) => _StubTransactionPicturesController()),
+];
+
 void main() {
-  testWidgets('transaction detail formats a string amount', (tester) async {
+  testWidgets('transaction detail shows the cents amount in major units', (
+    tester,
+  ) async {
     await tester.pumpWidget(
-      _wrap(const ExpensesTransactionDetailScreen(transactionId: 'tx1'), [
-        transactionDetailControllerProvider(
-          'tx1',
-        ).overrideWith((ref) => _StubTransactionDetailController(_transaction)),
-        transactionPicturesControllerProvider(
-          'tx1',
-        ).overrideWith((ref) => _StubTransactionPicturesController()),
-      ]),
+      _wrap(
+        const ExpensesTransactionDetailScreen(transactionId: 'tx1'),
+        _overrides(_transaction),
+      ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('1,000.00'), findsOneWidget);
+    expect(find.text('€1,000.00'), findsOneWidget);
+  });
+
+  testWidgets('transaction detail resolves wallet and category names', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        const ExpensesTransactionDetailScreen(transactionId: 'tx1'),
+        _overrides(_transaction),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Main wallet'), findsOneWidget);
+    expect(find.text('Groceries'), findsOneWidget);
+    expect(find.text('account1'), findsNothing);
+    expect(find.text('cat1'), findsNothing);
+    // The primary action reads "Edit", not a screen title.
+    expect(find.widgetWithText(FilledButton, 'Edit'), findsOneWidget);
+  });
+
+  testWidgets('modify-balance is not labelled as a transfer', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        const ExpensesTransactionDetailScreen(transactionId: 'tx1'),
+        _overrides(_transaction.copyWith(type: TransactionType.modifyBalance)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Modify balance'), findsOneWidget);
+    expect(find.text('Transfer'), findsNothing);
   });
 }
 
 class _StubTransactionDetailController extends TransactionDetailController {
   _StubTransactionDetailController(TransactionOut transaction)
     : super(
-        repository: _UnusedRepo(),
+        repository: _StubRepo(),
         txId: transaction.id,
         cancelToken: CancelToken(),
       ) {
@@ -63,7 +103,7 @@ class _StubTransactionDetailController extends TransactionDetailController {
 class _StubTransactionPicturesController extends TransactionPicturesController {
   _StubTransactionPicturesController()
     : super(
-        repository: _UnusedRepo(),
+        repository: _StubRepo(),
         txId: _transaction.id,
         cancelToken: CancelToken(),
       ) {
@@ -75,6 +115,21 @@ class _StubTransactionPicturesController extends TransactionPicturesController {
   }
 }
 
-class _UnusedRepo extends ExpensesRepository {
-  _UnusedRepo() : super(Dio());
+class _StubRepo extends ExpensesRepository {
+  _StubRepo() : super(Dio());
+
+  @override
+  Future<List<AccountOut>> fetchAccounts({CancelToken? cancelToken}) async => [
+    const AccountOut(
+      id: 'account1',
+      name: 'Main wallet',
+      currency: 'eur',
+      accountType: 'cash',
+      balance: '0',
+    ),
+  ];
+
+  @override
+  Future<List<CategoryOut>> fetchCategories({CancelToken? cancelToken}) async =>
+      const [CategoryOut(id: 'cat1', name: 'Groceries')];
 }

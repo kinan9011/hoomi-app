@@ -2,6 +2,8 @@
 // capability, staging into a preview, apply navigation with a prefill
 // extra, and discard.
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,7 +34,11 @@ void main() {
     capturedExtra = null;
   });
 
-  Future<void> pumpScreen(WidgetTester tester) async {
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    Locale locale = const Locale('en'),
+    double textScale = 1,
+  }) async {
     final router = GoRouter(
       initialLocation: '/wardrobe/import',
       routes: [
@@ -57,6 +63,13 @@ void main() {
           wardrobeTransferRepositoryProvider.overrideWithValue(repository),
         ],
         child: MaterialApp.router(
+          locale: locale,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -122,7 +135,9 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    expect(find.text('name'), findsOneWidget);
+    // Field keys are shown as localized labels, never raw keys.
+    expect(find.text('Name'), findsOneWidget);
+    expect(find.text('name'), findsNothing);
     expect(find.text('Wool coat'), findsOneWidget);
     final checkbox = tester.widget<CheckboxListTile>(
       find.byType(CheckboxListTile),
@@ -229,10 +244,19 @@ void main() {
     expect(find.text('Paste text'), findsOneWidget);
   });
 
-  testWidgets('spreadsheet mapping upload shows the result summary '
-      '(driven via the controller — file_picker has no test harness here)', (
-    tester,
-  ) async {
+  Future<void> pickCsv(WidgetTester tester, String csv) async {
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(WardrobeImportScreen)),
+    );
+    container
+        .read(wardrobeImportControllerProvider.notifier)
+        .pickSpreadsheet(bytes: utf8.encode(csv), filename: 'closet.csv');
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('spreadsheet mapping upload shows the result summary with '
+      'per-row errors (driven via the controller — file_picker has no test '
+      'harness here)', (tester) async {
     when(
       () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => const WardrobeImportCapabilities());
@@ -240,7 +264,7 @@ void main() {
       () => repository.importSpreadsheet(
         any(),
         'closet.csv',
-        mapping: {'Name': 'name'},
+        mapping: {'Name': 'name', 'Price': 'price'},
         hasHeader: true,
         cancelToken: any(named: 'cancelToken'),
       ),
@@ -254,29 +278,128 @@ void main() {
             name: 'Jacket',
           ),
         ],
+        errors: [
+          WardrobeSpreadsheetRowError(
+            row: 3,
+            column: 'price',
+            reason: 'not an integer',
+          ),
+        ],
+        skippedRows: [3],
       ),
     );
 
     await pumpScreen(tester);
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(WardrobeImportScreen)),
-    );
-    container
-        .read(wardrobeImportControllerProvider.notifier)
-        .pickSpreadsheet(
-          bytes: const [1, 2, 3],
-          filename: 'closet.csv',
-          columns: const ['Name'],
-          hasHeader: true,
-        );
-    await tester.pumpAndSettle();
+    await pickCsv(tester, 'Name,Price\nJacket,100\nCoat,abc\n');
 
-    expect(find.text('Name'), findsOneWidget);
+    // Column title + its auto-mapped field ("Name" -> Name).
+    expect(find.text('Name'), findsNWidgets(2));
+    expect(find.text('2 rows to import'), findsOneWidget);
+    expect(find.text('e.g. Jacket'), findsOneWidget);
 
-    await tester.tap(find.text('Import 1 column'));
+    await tester.tap(find.text('Import items'));
     await tester.pumpAndSettle();
 
     expect(find.text('1 item imported'), findsOneWidget);
     expect(find.text('Jacket'), findsOneWidget);
+    expect(find.text('1 row was skipped'), findsOneWidget);
+    expect(find.text('1 row had a problem'), findsOneWidget);
+    expect(find.text('Row 3, column Price'), findsOneWidget);
+    expect(find.text('not an integer'), findsOneWidget);
+  });
+
+  testWidgets('spreadsheet import is blocked until a column maps to Name', (
+    tester,
+  ) async {
+    when(
+      () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const WardrobeImportCapabilities());
+
+    await pumpScreen(tester);
+    await pickCsv(tester, 'Title,Colour\nJacket,Red\n');
+
+    expect(
+      find.text('Map one column to Name. Every item needs a name.'),
+      findsOneWidget,
+    );
+    final button = tester.widget<ButtonStyleButton>(
+      find.ancestor(
+        of: find.text('Import items'),
+        matching: find.bySubtype<ButtonStyleButton>(),
+      ),
+    );
+    expect(button.onPressed, isNull);
+  });
+
+  testWidgets('an invalid product link is caught inline before staging', (
+    tester,
+  ) async {
+    when(
+      () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => const WardrobeImportCapabilities(url: true, barcode: true),
+    );
+
+    await pumpScreen(tester);
+    await tester.tap(find.text('Product link'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'not a link');
+    await tester.pump();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Enter a full web address starting with http:// or https://'),
+      findsOneWidget,
+    );
+    verifyNever(
+      () => repository.stageUrl(any(), cancelToken: any(named: 'cancelToken')),
+    );
+  });
+
+  testWidgets('a too-short barcode is caught inline before staging', (
+    tester,
+  ) async {
+    when(
+      () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const WardrobeImportCapabilities(barcode: true));
+
+    await pumpScreen(tester);
+    await tester.tap(find.text('Barcode'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '123');
+    await tester.pump();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enter 8 to 14 digits'), findsOneWidget);
+    verifyNever(
+      () => repository.stageBarcode(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    );
+  });
+
+  testWidgets('Arabic RTL at 2x text on a 320 px phone: source picker and '
+      'column mapping lay out without overflow', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    when(
+      () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => const WardrobeImportCapabilities(
+        paste: true,
+        url: true,
+        barcode: true,
+      ),
+    );
+
+    await pumpScreen(tester, locale: const Locale('ar'), textScale: 2);
+    expect(tester.takeException(), isNull);
+
+    await pickCsv(tester, 'Purchase date,Brand\n2026-01-01,Zara\n');
+    expect(tester.takeException(), isNull);
   });
 }

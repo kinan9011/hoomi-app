@@ -18,12 +18,14 @@ class LandingPageState {
       isSubmitting = false;
 
   final AsyncValue<LandingPageContent> content;
-  final String? sectionError;
+
+  /// The last failed save's error; shown as localized text only.
+  final Object? sectionError;
   final bool isSubmitting;
 
   LandingPageState copyWith({
     AsyncValue<LandingPageContent>? content,
-    String? sectionError,
+    Object? sectionError,
     bool clearSectionError = false,
     bool? isSubmitting,
   }) {
@@ -59,40 +61,59 @@ class LandingPageController extends StateNotifier<LandingPageState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(content: const AsyncLoading());
+    state = state.copyWith(
+      content: const AsyncLoading(),
+      clearSectionError: true,
+    );
     try {
       final data = await _repository.fetchLandingPage(
         cancelToken: _cancelToken,
       );
-      state = state.copyWith(content: AsyncData(data));
+      if (mounted) state = state.copyWith(content: AsyncData(data));
     } on DioException catch (e, stack) {
       if (e.type == DioExceptionType.cancel) return;
-      printError(e, stack, '[LandingPageController] load failed');
-      state = state.copyWith(content: AsyncError(e, stack));
+      _onLoadError(e, stack);
     } catch (error, stack) {
-      printError(error, stack, '[LandingPageController] load failed');
-      state = state.copyWith(content: AsyncError(error, stack));
+      _onLoadError(error, stack);
     }
   }
 
-  Future<void> save(String content) async {
+  void _onLoadError(Object error, StackTrace stack) {
+    printError(error, stack, '[LandingPageController] load failed');
+    if (mounted) state = state.copyWith(content: AsyncError(error, stack));
+  }
+
+  /// Saves [mode] (`visual` or `code`) and [customHtml], keeping the
+  /// visual-mode blocks from the last load. Returns the stored content
+  /// (the backend sanitizes HTML) or null on failure.
+  Future<LandingPageContent?> save({
+    required String mode,
+    required String customHtml,
+  }) async {
+    final current = state.content.value;
+    if (current == null || state.isSubmitting) return null;
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.saveLandingPage(content, cancelToken: _cancelToken);
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[LandingPageController] save failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
-      return;
-    } catch (error) {
-      printError(error, null, '[LandingPageController] save failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
+      final saved = await _repository.saveLandingPage(
+        current.copyWith(mode: mode, customHtml: customHtml),
+        cancelToken: _cancelToken,
       );
-      return;
+      if (!mounted) return null;
+      state = state.copyWith(content: AsyncData(saved), isSubmitting: false);
+      return saved;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return null;
+      return _onSaveError(e);
+    } catch (error) {
+      return _onSaveError(error);
     }
-    state = state.copyWith(isSubmitting: false);
+  }
+
+  LandingPageContent? _onSaveError(Object error) {
+    printError(error, null, '[LandingPageController] save failed');
+    if (mounted) {
+      state = state.copyWith(isSubmitting: false, sectionError: error);
+    }
+    return null;
   }
 }

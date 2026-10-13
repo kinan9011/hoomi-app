@@ -10,12 +10,20 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_lifecycle_repository.dart';
 import '../models/wardrobe_lifecycle_models.dart';
 import 'wardrobe_mutation_status.dart';
 
 enum WardrobeLendingListStatus { initial, loading, loaded, failure }
+
+/// A return that the server rejects because the lending/borrowing is
+/// already closed (409) or gone (404) has the outcome the user wanted, so
+/// callers treat it as done and drop the row.
+bool wardrobeReturnAlreadyDone(Object error) =>
+    error is ConflictException || error is NotFoundException;
 
 class WardrobeLendingState {
   const WardrobeLendingState({
@@ -97,6 +105,8 @@ final wardrobeLendingControllerProvider =
     StateNotifierProvider<WardrobeLendingController, WardrobeLendingState>((
       ref,
     ) {
+      // Keep-alive: refetch when the active collection changes.
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return WardrobeLendingController(
@@ -188,16 +198,20 @@ class WardrobeLendingController extends StateNotifier<WardrobeLendingState> {
       clearReturnError: true,
     );
     try {
-      await _repository.returnLent(
-        lending.itemId,
-        WardrobeLendReturnRequest(
-          lendingDetailId: lending.id,
-          hostRecordId: lending.hostLendingRecordId,
-          conditionAfter: conditionAfter,
-          notes: notes,
-        ),
-        cancelToken: _cancelToken,
-      );
+      try {
+        await _repository.returnLent(
+          lending.itemId,
+          WardrobeLendReturnRequest(
+            lendingDetailId: lending.id,
+            hostRecordId: lending.hostLendingRecordId,
+            conditionAfter: conditionAfter,
+            notes: notes,
+          ),
+          cancelToken: _cancelToken,
+        );
+      } catch (error) {
+        if (!wardrobeReturnAlreadyDone(error)) rethrow;
+      }
       if (!mounted) return true;
       state = state.copyWith(
         lendings: state.lendings
@@ -233,11 +247,15 @@ class WardrobeLendingController extends StateNotifier<WardrobeLendingState> {
       clearReturnError: true,
     );
     try {
-      await _repository.returnBorrowing(
-        id,
-        const WardrobeBorrowReturnRequest(),
-        cancelToken: _cancelToken,
-      );
+      try {
+        await _repository.returnBorrowing(
+          id,
+          const WardrobeBorrowReturnRequest(),
+          cancelToken: _cancelToken,
+        );
+      } catch (error) {
+        if (!wardrobeReturnAlreadyDone(error)) rethrow;
+      }
       if (!mounted) return true;
       state = state.copyWith(
         borrowed: state.borrowed
@@ -285,8 +303,12 @@ class WardrobeLendingController extends StateNotifier<WardrobeLendingState> {
         cancelToken: _cancelToken,
       );
       if (!mounted) return true;
+      // Same order as `GET /borrowing/active`: soonest due first.
+      final borrowed = [...state.borrowed, created]
+        ..sort((a, b) => a.dueBackAt.compareTo(b.dueBackAt));
       state = state.copyWith(
-        borrowed: [...state.borrowed, created],
+        status: WardrobeLendingListStatus.loaded,
+        borrowed: borrowed,
         createBorrowStatus: WardrobeMutationStatus.success,
       );
       return true;

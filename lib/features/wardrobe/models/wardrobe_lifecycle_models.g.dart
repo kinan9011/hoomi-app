@@ -210,6 +210,9 @@ _$WardrobeLendingDetailImpl _$$WardrobeLendingDetailImplFromJson(
   conditionNotes: json['condition_notes'] as String?,
   reminderDays: (json['reminder_days'] as num?)?.toInt(),
   nextReminderAt: _nullableDateTimeFromJson(json['next_reminder_at']),
+  storedDueBack: _nullableDateTimeFromJson(json['due_back']),
+  contact: json['contact'] as String?,
+  returnNotes: json['return_notes'] as String?,
 );
 
 Map<String, dynamic> _$$WardrobeLendingDetailImplToJson(
@@ -228,6 +231,9 @@ Map<String, dynamic> _$$WardrobeLendingDetailImplToJson(
   'condition_notes': instance.conditionNotes,
   'reminder_days': instance.reminderDays,
   'next_reminder_at': _nullableDateTimeToJson(instance.nextReminderAt),
+  'due_back': _nullableDateTimeToJson(instance.storedDueBack),
+  'contact': instance.contact,
+  'return_notes': instance.returnNotes,
 };
 
 _$WardrobeLendOutRequestImpl _$$WardrobeLendOutRequestImplFromJson(

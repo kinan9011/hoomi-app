@@ -58,9 +58,10 @@ class _ShoppingToggleCaptureDialogState
   Future<void> _save() async {
     if (_submitting || !(_formKey.currentState?.validate() ?? false)) return;
 
+    final l10n = AppLocalizations.of(context)!;
     final qtyRaw = _qtyController.text.trim();
     final priceRaw = _priceController.text.trim();
-    final quantity = qtyRaw.isEmpty ? null : int.parse(qtyRaw);
+    final quantity = qtyRaw.isEmpty ? null : parseShoppingQuantity(qtyRaw);
     final price = priceRaw.isEmpty
         ? null
         : parseShoppingMajorAmountToMinorUnits(
@@ -69,28 +70,25 @@ class _ShoppingToggleCaptureDialogState
           );
 
     setState(() => _submitting = true);
-    try {
-      await ref
-          .read(shoppingDetailControllerProvider(widget.listId).notifier)
-          .toggleItemCheckedWithActuals(
-            widget.item.id,
-            ShoppingItemStatus.checked,
-            actualQuantity: quantity,
-            actualPrice: price,
-          );
-      if (!mounted) return;
+    // Checks the item and stores the actuals; for an item that is already
+    // checked the controller saves the actuals without toggling it back.
+    final ok = await ref
+        .read(shoppingDetailControllerProvider(widget.listId).notifier)
+        .toggleItemChecked(
+          widget.item.id,
+          ShoppingItemStatus.checked,
+          actualQuantity: quantity,
+          actualPrice: price,
+        );
+    if (!mounted) return;
+    if (ok) {
       Navigator.of(context).pop(true);
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.shoppingCaptureActualsFailure,
-          ),
-        ),
-      );
-      setState(() => _submitting = false);
+      return;
     }
+    setState(() => _submitting = false);
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.shoppingCaptureActualsFailure)));
   }
 
   @override
@@ -103,61 +101,67 @@ class _ShoppingToggleCaptureDialogState
         key: _formKey,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                widget.item.name,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              TextFormField(
-                controller: _qtyController,
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.next,
-                onFieldSubmitted: (_) => _priceFocus.requestFocus(),
-                decoration: InputDecoration(
-                  labelText: l10n.shoppingActualQuantity,
-                  helperText: l10n.shoppingActualUnitLabel(widget.item.unit),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  widget.item.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-                validator: (value) {
-                  final raw = value?.trim() ?? '';
-                  if (raw.isEmpty) return null;
-                  final parsed = int.tryParse(raw);
-                  if (parsed == null) return l10n.shoppingQuantityInvalid;
-                  if (parsed < 0) return l10n.shoppingQuantityNonNegative;
-                  return null;
-                },
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              TextFormField(
-                controller: _priceController,
-                focusNode: _priceFocus,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
+                const SizedBox(height: HoomiSpacing.md),
+                TextFormField(
+                  controller: _qtyController,
+                  keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.next,
+                  onFieldSubmitted: (_) => _priceFocus.requestFocus(),
+                  decoration: InputDecoration(
+                    labelText: l10n.shoppingActualQuantity,
+                    helperText: l10n.shoppingActualUnitLabel(
+                      shoppingUnitLabel(l10n, widget.item.unit),
+                    ),
+                  ),
+                  validator: (value) {
+                    final raw = value?.trim() ?? '';
+                    if (raw.isEmpty) return null;
+                    final parsed = parseShoppingQuantity(raw);
+                    if (parsed == null) return l10n.shoppingQuantityInvalid;
+                    if (parsed < 0) return l10n.shoppingQuantityNonNegative;
+                    return null;
+                  },
                 ),
-                textInputAction: TextInputAction.done,
-                onFieldSubmitted: (_) => _save(),
-                decoration: InputDecoration(
-                  labelText: l10n.shoppingActualPrice,
-                  helperText: l10n.shoppingMoneyInputHelper,
+                const SizedBox(height: HoomiSpacing.md),
+                TextFormField(
+                  controller: _priceController,
+                  focusNode: _priceFocus,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  textInputAction: TextInputAction.done,
+                  onFieldSubmitted: (_) => _save(),
+                  decoration: InputDecoration(
+                    labelText: l10n.shoppingActualPrice,
+                    helperText: l10n.shoppingMoneyInputHelper,
+                  ),
+                  validator: (value) {
+                    final raw = value?.trim() ?? '';
+                    if (raw.isEmpty) return null;
+                    final parsed = parseShoppingMajorAmountToMinorUnits(
+                      raw,
+                      Localizations.localeOf(context),
+                    );
+                    if (parsed == null) return l10n.shoppingPriceInvalid;
+                    if (parsed < 0) return l10n.shoppingPriceNonNegative;
+                    return null;
+                  },
                 ),
-                validator: (value) {
-                  final raw = value?.trim() ?? '';
-                  if (raw.isEmpty) return null;
-                  final parsed = parseShoppingMajorAmountToMinorUnits(
-                    raw,
-                    Localizations.localeOf(context),
-                  );
-                  if (parsed == null) return l10n.shoppingPriceInvalid;
-                  if (parsed < 0) return l10n.shoppingPriceNonNegative;
-                  return null;
-                },
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

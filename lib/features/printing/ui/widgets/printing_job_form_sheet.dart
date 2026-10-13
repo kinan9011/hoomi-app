@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
@@ -7,6 +8,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_printers_controller.dart';
 import '../../data/printing_spool_detail_controller.dart';
 import '../../models/printing_models.dart';
+import 'printing_number_input.dart';
 
 const _statusOptions = ['completed', 'failed', 'cancelled'];
 
@@ -31,6 +33,7 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameCtrl;
   late final TextEditingController _weightCtrl;
+  late final String _initialWeightText;
   late final TextEditingController _durationCtrl;
   late final TextEditingController _notesCtrl;
   late String _status;
@@ -60,17 +63,20 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     return (s.weightTotal - s.weightUsed).clamp(0.0, double.infinity);
   }
 
-  /// True when status is 'completed' and weightUsed > remaining — backend
-  /// rolls back in this case (divergence #15).
+  /// True when saving would newly deduct more than the spool has left —
+  /// backend rolls back in this case (divergence #15). Editing a job that
+  /// was already completed only deducts the weight difference (PRT2).
   bool get _violatesFitCheck {
     if (_status != 'completed') return false;
     final remaining = _spoolRemainingG;
     if (remaining == null) return false;
-    final text = _weightCtrl.text.trim();
-    if (text.isEmpty) return false;
-    final w = double.tryParse(text);
+    final w = parsePrintingDecimal(_weightCtrl.text);
     if (w == null) return false;
-    return w > remaining;
+    final existing = widget.existingJob;
+    final alreadyDeducted = existing?.status == 'completed'
+        ? existing!.weightUsed
+        : 0.0;
+    return w - alreadyDeducted > remaining + 0.001;
   }
 
   bool get _canSubmit =>
@@ -81,11 +87,10 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     super.initState();
     final job = widget.existingJob;
     _nameCtrl = TextEditingController(text: job?.name ?? '');
-    _weightCtrl = TextEditingController(
-      text: job != null && job.weightUsed > 0
-          ? job.weightUsed.toStringAsFixed(0)
-          : '',
-    );
+    _initialWeightText = job != null && job.weightUsed > 0
+        ? job.weightUsed.toStringAsFixed(0)
+        : '';
+    _weightCtrl = TextEditingController(text: _initialWeightText);
     _durationCtrl = TextEditingController(
       text: job != null && job.durationMins > 0
           ? job.durationMins.toString()
@@ -124,14 +129,14 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     final notes = _notesCtrl.text.trim();
 
     final weightUsed = weightText.isNotEmpty
-        ? (double.tryParse(weightText) ?? 0.0)
+        ? (parsePrintingDecimal(weightText) ?? 0.0)
         : 0.0;
     final durationMins = durationText.isNotEmpty
         ? (int.tryParse(durationText) ?? 0)
         : 0;
 
+    final l10n = AppLocalizations.of(context)!;
     if (_isEditing && _crossesCompletedBoundary) {
-      final l10n = AppLocalizations.of(context)!;
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
@@ -140,16 +145,16 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancel'),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Continue'),
+              child: Text(l10n.printingJobFormContinue),
             ),
           ],
         ),
       );
-      if (confirmed != true) return;
+      if (confirmed != true || !mounted) return;
     }
 
     setState(() => _submitting = true);
@@ -159,10 +164,15 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     );
 
     if (_isEditing) {
+      final existing = widget.existingJob!;
       await notifier.updateJob(
-        widget.existingJob!.id,
+        existing.id,
         PrintJobUpdate(
           name: name,
+          // Only send corrections, so an untouched job isn't re-deducted
+          // (the field shows the weight rounded, so compare the text).
+          weightUsed: weightText != _initialWeightText ? weightUsed : null,
+          printerId: _printerId != existing.printerId ? _printerId : null,
           durationMins: durationMins,
           status: _status,
           notes: notes.isEmpty ? null : notes,
@@ -190,20 +200,21 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     );
     setState(() => _submitting = false);
 
+    final messenger = ScaffoldMessenger.of(context);
     if (state.mutationStatus == PrintingMutationStatus.failure) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _isEditing
-                ? 'Failed to update job. Try again.'
-                : 'Failed to create job. Try again.',
-          ),
-        ),
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.printingJobFormError)),
       );
     } else {
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_isEditing ? 'Job updated.' : 'Job created.')),
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            _isEditing
+                ? l10n.printingJobFormSuccessEdit
+                : l10n.printingJobFormSuccessCreate,
+          ),
+        ),
       );
     }
   }
@@ -212,13 +223,32 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
     final remaining = _spoolRemainingG;
     final printers = ref.watch(printingPrintersControllerProvider).printers;
+    final existingPrinterId = widget.existingJob?.printerId;
     final printerItems = <DropdownMenuItem<String?>>[
-      const DropdownMenuItem<String?>(value: null, child: Text('None')),
+      // The backend can't unset a job's printer, so "none" is only offered
+      // while the job has none.
+      if (existingPrinterId == null)
+        DropdownMenuItem<String?>(
+          value: null,
+          child: Text(l10n.printingJobFormPrinterNone),
+        ),
       ...printers.map(
         (p) => DropdownMenuItem<String?>(value: p.id, child: Text(p.name)),
       ),
+      // Deleted or not-yet-loaded printer: keep the current value selectable.
+      if (existingPrinterId != null &&
+          !printers.any((p) => p.id == existingPrinterId))
+        DropdownMenuItem<String?>(
+          value: existingPrinterId,
+          child: Text(
+            widget.existingJob!.printerName.isNotEmpty
+                ? widget.existingJob!.printerName
+                : existingPrinterId,
+          ),
+        ),
     ];
 
     return SafeArea(
@@ -250,7 +280,9 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 Text(
-                  _isEditing ? 'Edit Job' : 'New Job',
+                  _isEditing
+                      ? l10n.printingJobFormTitleEdit
+                      : l10n.printingJobFormTitleCreate,
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -259,10 +291,13 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                 TextFormField(
                   controller: _nameCtrl,
                   autofocus: true,
-                  decoration: const InputDecoration(labelText: 'Job name'),
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(
+                    labelText: l10n.printingJobFormNameLabel,
+                  ),
                   validator: (v) {
                     if (v == null || v.trim().isEmpty) {
-                      return 'Job name is required';
+                      return l10n.printingJobFormNameRequired;
                     }
                     return null;
                   },
@@ -273,49 +308,54 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(
-                    labelText: 'Weight used (g, optional)',
+                  inputFormatters: [printingDecimalFormatter],
+                  decoration: InputDecoration(
+                    labelText: l10n.printingJobFormWeightLabel,
                   ),
                   validator: (v) {
                     if (v != null && v.trim().isNotEmpty) {
-                      final parsed = double.tryParse(v.trim());
+                      final parsed = parsePrintingDecimal(v);
                       if (parsed == null || parsed < 0) {
-                        return 'Enter a valid positive number';
+                        return l10n.printingJobFormInvalidNumber;
                       }
                     }
                     return null;
                   },
                 ),
-                if (_status == 'completed' &&
+                if (_violatesFitCheck) ...[
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Text(
+                    l10n.printingJobFormExceedsRemaining(
+                      remaining!.toStringAsFixed(0),
+                    ),
+                    style: textTheme.bodySmall?.copyWith(color: colors.danger),
+                  ),
+                ] else if (_status == 'completed' &&
                     _weightCtrl.text.trim().isNotEmpty &&
                     remaining != null) ...[
                   const SizedBox(height: HoomiSpacing.xs),
                   Text(
-                    'Spool remaining: ${remaining.toStringAsFixed(0)} g',
+                    l10n.printingJobFormSpoolRemaining(
+                      remaining.toStringAsFixed(0),
+                    ),
                     style: textTheme.bodySmall?.copyWith(
                       color: colors.inkMuted,
                     ),
-                  ),
-                ],
-                if (_violatesFitCheck) ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    'Weight used exceeds spool remaining (${remaining?.toStringAsFixed(0)} g)',
-                    style: textTheme.bodySmall?.copyWith(color: colors.danger),
                   ),
                 ],
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   controller: _durationCtrl,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Duration (min, optional)',
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: l10n.printingJobFormDurationLabel,
                   ),
                   validator: (v) {
                     if (v != null && v.trim().isNotEmpty) {
                       final parsed = int.tryParse(v.trim());
                       if (parsed == null || parsed < 0) {
-                        return 'Enter a valid positive number';
+                        return l10n.printingJobFormInvalidNumber;
                       }
                     }
                     return null;
@@ -324,9 +364,14 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                 const SizedBox(height: HoomiSpacing.md),
                 DropdownButtonFormField<String>(
                   initialValue: _status,
-                  decoration: const InputDecoration(labelText: 'Status'),
+                  decoration: InputDecoration(
+                    labelText: l10n.printingJobStatus,
+                  ),
                   items: _statusOptions.map((s) {
-                    return DropdownMenuItem<String>(value: s, child: Text(s));
+                    return DropdownMenuItem<String>(
+                      value: s,
+                      child: Text(_statusLabel(l10n, s)),
+                    );
                   }).toList(),
                   onChanged: (v) {
                     if (v != null) setState(() => _status = v);
@@ -336,8 +381,9 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                 DropdownButtonFormField<String?>(
                   key: const ValueKey('printerPicker'),
                   initialValue: _printerId,
-                  decoration: const InputDecoration(
-                    labelText: 'Printer (optional)',
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: l10n.printingJobFormPrinterLabel,
                   ),
                   items: printerItems,
                   onChanged: (v) => setState(() => _printerId = v),
@@ -346,16 +392,24 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                 TextFormField(
                   controller: _notesCtrl,
                   maxLines: 2,
-                  decoration: const InputDecoration(
-                    labelText: 'Notes (optional)',
+                  decoration: InputDecoration(
+                    labelText: l10n.printingJobFormNotesLabel,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
                 Row(
                   children: [
-                    OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Dismiss'),
+                    Flexible(
+                      child: OutlinedButton(
+                        onPressed: _submitting
+                            ? null
+                            : () => Navigator.of(context).pop(),
+                        child: Text(
+                          l10n.printingJobFormDismiss,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                     const SizedBox(width: HoomiSpacing.sm),
                     Expanded(
@@ -369,7 +423,13 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                                   strokeWidth: 2,
                                 ),
                               )
-                            : Text(_isEditing ? 'Save job' : 'Create job'),
+                            : Text(
+                                _isEditing
+                                    ? l10n.printingJobFormCtaEdit
+                                    : l10n.printingJobFormCtaCreate,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                       ),
                     ),
                   ],
@@ -381,4 +441,11 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
       ),
     );
   }
+
+  String _statusLabel(AppLocalizations l10n, String status) => switch (status) {
+    'completed' => l10n.printingJobStatusCompleted,
+    'failed' => l10n.printingJobStatusFailed,
+    'cancelled' => l10n.printingJobStatusCancelled,
+    _ => status,
+  };
 }

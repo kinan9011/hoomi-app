@@ -71,10 +71,9 @@ class RequiresConnectionScreen extends StatelessWidget {
                     backgroundColor: colors.accent,
                     foregroundColor: colors.accentInk,
                   ),
-                  child: Text(
-                    l10n.requiresConnectionRetry,
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
+                  // No explicit style: a themed labelLarge carries its own
+                  // color and would override `accentInk` (bad contrast).
+                  child: Text(l10n.requiresConnectionRetry),
                 ),
               ],
             ),

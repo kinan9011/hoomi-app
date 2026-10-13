@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/features/expenses/data/cached_expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
@@ -75,7 +76,9 @@ void main() {
     });
 
     test('cache hit returns cached value without network round-trip', () async {
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:expenses_account:acc-1',
               groupId: 1,
@@ -152,44 +155,106 @@ void main() {
       );
     });
 
-    test('same logical query reuses cache across page changes', () async {
+    test('each page is fetched from the network, never page 1 from cache',
+        () async {
       when(
         () => inner.fetchTransactions(
           any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer(
-        (_) async => TransactionListOut(transactions: [sampleTransaction()]),
-      );
+      ).thenAnswer((inv) async {
+        final q = inv.positionalArguments.first as TransactionQuery;
+        return TransactionListOut(
+          transactions: [sampleTransaction(id: 'tx-p${q.page}')],
+          page: q.page,
+        );
+      });
       await cache.fetchTransactions(TransactionQuery.empty().copyWith(page: 1));
-      await cache.fetchTransactions(TransactionQuery.empty().copyWith(page: 2));
+      final p2 = await cache.fetchTransactions(
+        TransactionQuery.empty().copyWith(page: 2),
+      );
+      expect(p2.transactions.single.id, 'tx-p2');
       verify(
         () => inner.fetchTransactions(
           any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).called(1);
+      ).called(2);
     });
 
-    test('cache key does not include cancel token hash', () async {
+    test('offline falls back to the cached copy of the same page', () async {
+      var offline = false;
       when(
         () => inner.fetchTransactions(
           any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer(
-        (_) async => TransactionListOut(transactions: [sampleTransaction()]),
-      );
+      ).thenAnswer((_) async {
+        if (offline) throw const NetworkException(message: 'offline');
+        return TransactionListOut(transactions: [sampleTransaction()]);
+      });
       final a = CancelToken();
       final b = CancelToken();
       await cache.fetchTransactions(TransactionQuery.empty(), cancelToken: a);
-      await cache.fetchTransactions(TransactionQuery.empty(), cancelToken: b);
-      verify(
+      offline = true;
+      final cached = await cache.fetchTransactions(
+        TransactionQuery.empty(),
+        cancelToken: b,
+      );
+      expect(cached.transactions, hasLength(1));
+      await expectLater(
+        cache.fetchTransactions(TransactionQuery.empty().copyWith(page: 3)),
+        throwsA(isA<NetworkException>()),
+      );
+    });
+
+    test('transaction mutations clear the cached lists', () async {
+      registerFallbackValue(
+        const TransactionCreate(
+          type: TransactionType.expense,
+          accountId: 'a',
+          amount: '1',
+        ),
+      );
+      when(
         () => inner.fetchTransactions(
           any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).called(1);
+      ).thenAnswer(
+        (_) async => TransactionListOut(transactions: [sampleTransaction()]),
+      );
+      when(
+        () => inner.createTransaction(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleTransaction(id: 'tx-new'));
+      when(
+        () => inner.deleteTransaction(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+      Future<int> cachedLists() async => (await db.select(db.cachedEntities)
+              .get())
+          .where((r) => r.entityType == 'expenses_transactions')
+          .length;
+
+      await cache.fetchTransactions(TransactionQuery.empty());
+      expect(await cachedLists(), 1);
+      await cache.createTransaction(
+        const TransactionCreate(
+          type: TransactionType.expense,
+          accountId: 'a',
+          amount: '1',
+        ),
+      );
+      expect(await cachedLists(), 0);
+
+      await cache.fetchTransactions(TransactionQuery.empty());
+      await cache.deleteTransaction('tx-1');
+      expect(await cachedLists(), 0);
     });
   });
 

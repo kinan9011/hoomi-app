@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/features/reports/data/cached_reports_repository.dart';
 import 'package:hoomi_app/features/reports/data/reports_repository.dart';
@@ -13,7 +14,8 @@ void main() {
   late _MockReportsRepository inner;
   late AppDatabase db;
   late CachedReportsRepository cache;
-  late int activeGroupId;
+  late int? activeGroupId;
+  final now = DateTime(2026, 7, 25, 12);
 
   setUp(() {
     inner = _MockReportsRepository();
@@ -23,7 +25,7 @@ void main() {
       inner: inner,
       db: db,
       activeGroupId: () => activeGroupId,
-      clock: () => DateTime(2026, 7, 25, 12, 0, 0),
+      clock: () => now,
     );
   });
 
@@ -31,88 +33,135 @@ void main() {
     await db.close();
   });
 
-  group('getBomCsv', () {
-    test('cache miss falls through to network and writes cache', () async {
-      final fresh = Uint8List.fromList([1, 2, 3]);
-      when(
-        () => inner.getBomCsv(cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => fresh);
+  void stubBom(Future<Uint8List> Function() answer) {
+    when(
+      () => inner.getBomCsv(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) => answer());
+  }
 
-      final result = await cache.getBomCsv();
-      expect(result, fresh);
-      verify(
-        () => inner.getBomCsv(cancelToken: any(named: 'cancelToken')),
-      ).called(1);
+  void stubInsurance(Future<Uint8List> Function() answer) {
+    when(
+      () => inner.getInsurancePdf(
+        locationIds: any(named: 'locationIds'),
+        tagIds: any(named: 'tagIds'),
+        insuredOnly: any(named: 'insuredOnly'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) => answer());
+  }
+
+  group('getBomCsv', () {
+    test('always fetches fresh bytes and stores them', () async {
+      stubBom(() async => Uint8List.fromList([1, 2, 3]));
+      expect(await cache.getBomCsv(), [1, 2, 3]);
+
+      stubBom(() async => Uint8List.fromList([4]));
+      // A stored copy must never be returned instead of a fresh report.
+      expect(await cache.getBomCsv(), [4]);
 
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'report_bom'), hasLength(1));
+      expect(rows, hasLength(1));
+      expect(rows.single.entityType, 'report_bom');
     });
 
-    test('cache hit returns cached bytes without network round-trip', () async {
-      final cachedBytes = Uint8List.fromList([9, 9, 9]);
-      await db
-          .into(db.cachedEntities)
-          .insert(
-            CachedEntitiesCompanion.insert(
-              id: '1:report_bom:csv',
-              groupId: 1,
-              entityType: 'report_bom',
-              entityId: 'csv',
-              payloadJson: 'CQk=',
-              updatedAt: 1700000000000,
-            ),
-          );
-      when(
-        () => inner.getBomCsv(cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => cachedBytes);
+    test(
+      'network failure with a stored copy throws CachedReportFallback',
+      () async {
+        stubBom(() async => Uint8List.fromList([9, 9]));
+        await cache.getBomCsv();
 
-      final result = await cache.getBomCsv();
-      expect(result, isNotEmpty);
+        stubBom(() => Future.error(const NetworkException(message: 'offline')));
+        await expectLater(
+          cache.getBomCsv(),
+          throwsA(
+            isA<CachedReportFallback>()
+                .having((f) => f.bytes, 'bytes', [9, 9])
+                .having((f) => f.savedAt, 'savedAt', now),
+          ),
+        );
+      },
+    );
 
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+    test('network failure without a stored copy rethrows', () async {
+      stubBom(() => Future.error(const NetworkException(message: 'offline')));
+      await expectLater(cache.getBomCsv(), throwsA(isA<NetworkException>()));
+    });
+
+    test('server errors are not masked by the stored copy', () async {
+      stubBom(() async => Uint8List.fromList([1]));
+      await cache.getBomCsv();
+
+      stubBom(() => Future.error(const ForbiddenException(message: 'no')));
+      await expectLater(cache.getBomCsv(), throwsA(isA<ForbiddenException>()));
+    });
+
+    test('stored copies are per group', () async {
+      stubBom(() async => Uint8List.fromList([1]));
+      await cache.getBomCsv();
+
+      activeGroupId = 2;
+      stubBom(() => Future.error(const NetworkException(message: 'offline')));
+      await expectLater(cache.getBomCsv(), throwsA(isA<NetworkException>()));
+    });
+
+    test('no active group: fetches without storing', () async {
+      activeGroupId = null;
+      stubBom(() async => Uint8List.fromList([1]));
+      expect(await cache.getBomCsv(), [1]);
+      expect(await db.select(db.cachedEntities).get(), isEmpty);
     });
   });
 
   group('getInsurancePdf', () {
-    test('cache miss falls through to network and writes cache', () async {
-      final fresh = Uint8List.fromList([4, 5, 6]);
-      when(
-        () => inner.getInsurancePdf(
-          locationIds: any(named: 'locationIds'),
-          tagIds: any(named: 'tagIds'),
-          insuredOnly: any(named: 'insuredOnly'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => fresh);
+    test('stores one copy per filter set, independent of order', () async {
+      stubInsurance(() async => Uint8List.fromList([4, 5, 6]));
+      await cache.getInsurancePdf(locationIds: ['b', 'a']);
+      await cache.getInsurancePdf(locationIds: ['a', 'b']);
+      await cache.getInsurancePdf(locationIds: ['a'], insuredOnly: true);
 
-      final result = await cache.getInsurancePdf();
-      expect(result, fresh);
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'report_insurance'), isNotEmpty);
+      expect(
+        rows.where((r) => r.entityType == 'report_insurance'),
+        hasLength(2),
+      );
+    });
+
+    test('fallback only uses the copy for the same filters', () async {
+      stubInsurance(() async => Uint8List.fromList([1]));
+      await cache.getInsurancePdf(tagIds: ['t1']);
+
+      stubInsurance(
+        () => Future.error(const NetworkException(message: 'offline')),
+      );
+      await expectLater(
+        cache.getInsurancePdf(tagIds: ['t2']),
+        throwsA(isA<NetworkException>()),
+      );
+      await expectLater(
+        cache.getInsurancePdf(tagIds: ['t1']),
+        throwsA(isA<CachedReportFallback>()),
+      );
     });
   });
 
-  group('lastFetchedAtFor', () {
-    test('returns null when no cache exists', () async {
-      final ts = await cache.lastFetchedAtFor('report_bom');
-      expect(ts, isNull);
-    });
-
-    test('returns the timestamp of the most recent cached report', () async {
-      await db
-          .into(db.cachedEntities)
-          .insert(
-            CachedEntitiesCompanion.insert(
-              id: '1:report_bom:csv',
-              groupId: 1,
-              entityType: 'report_bom',
-              entityId: 'csv',
-              payloadJson: 'CQk=',
-              updatedAt: 1700000000000,
-            ),
-          );
-      final ts = await cache.lastFetchedAtFor('report_bom');
-      expect(ts, isNotNull);
-    });
+  test('insuranceCacheId is stable and order-independent', () {
+    expect(
+      CachedReportsRepository.insuranceCacheId(
+        locationIds: ['b', 'a'],
+        tagIds: const [],
+        insuredOnly: false,
+      ),
+      'pdf:l=a,b;t=;i=false',
+    );
+    // A German PDF must not be served from the English copy.
+    expect(
+      CachedReportsRepository.insuranceCacheId(
+        locationIds: const [],
+        tagIds: const [],
+        insuredOnly: false,
+        lang: 'de',
+      ),
+      'pdf:l=;t=;i=false;lang=de',
+    );
   });
 }

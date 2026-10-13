@@ -1,85 +1,114 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:local_auth/error_codes.dart' as auth_error;
 import 'package:local_auth/local_auth.dart';
+
+import '../../l10n/app_localizations.dart';
 
 /// BiometricGate wraps sensitive content behind a biometric / device-PIN
 /// authentication check (SEC-17).
 ///
 /// Behaviour:
-/// - initState calls _authenticate() immediately.
-/// - If the device supports no authentication at all, content is shown
-///   without blocking (graceful degradation: _unavailable = true).
-/// - On PlatformException or any other error, content is shown gracefully.
-/// - On failure (user cancelled / wrong finger), a locked UI with a
-///   "Try Again" button is displayed.
+/// - Authenticates on first build and again when the app returns from the
+///   background.
+/// - Content is shown without a prompt only when the device has no
+///   authentication mechanism at all (graceful degradation).
+/// - Every other outcome — cancel, failure, biometric lockout, an unexpected
+///   plugin error — keeps the content locked behind a "Retry" button.
 class BiometricGate extends StatefulWidget {
-  const BiometricGate({super.key, required this.child});
+  const BiometricGate({super.key, required this.child, this.localAuth});
 
   final Widget child;
+
+  /// Injectable for tests; defaults to a real [LocalAuthentication].
+  final LocalAuthentication? localAuth;
 
   @override
   State<BiometricGate> createState() => _BiometricGateState();
 }
 
-class _BiometricGateState extends State<BiometricGate> {
-  final LocalAuthentication _auth = LocalAuthentication();
+class _BiometricGateState extends State<BiometricGate>
+    with WidgetsBindingObserver {
+  /// Platform errors that mean "this device cannot authenticate at all".
+  /// Lockout codes are deliberately absent: they must not unlock the gate.
+  static const Set<String> _unavailableCodes = {
+    auth_error.notAvailable,
+    auth_error.notEnrolled,
+    auth_error.passcodeNotSet,
+    auth_error.otherOperatingSystem,
+  };
+
+  late final LocalAuthentication _auth =
+      widget.localAuth ?? LocalAuthentication();
 
   bool _authenticated = false;
   bool _unavailable = false;
   bool _checking = true;
+  bool _lockOnResume = false;
+  bool _inFlight = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _authenticate();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // The system auth UI itself backgrounds the app on some devices; ignore
+    // lifecycle changes while a prompt is up.
+    if (_checking || _unavailable) return;
+    if (state == AppLifecycleState.paused && _authenticated) {
+      _lockOnResume = true;
+    } else if (state == AppLifecycleState.resumed && _lockOnResume) {
+      _lockOnResume = false;
+      setState(() => _authenticated = false);
+      _authenticate();
+    }
+  }
+
   Future<void> _authenticate() async {
+    // A second prompt while one is up fails with `auth_in_progress`.
+    if (!mounted || _inFlight) return;
+    _inFlight = true;
     setState(() => _checking = true);
 
+    var authenticated = false;
+    var unavailable = false;
     try {
       final canCheck = await _auth.canCheckBiometrics;
       final isSupported = await _auth.isDeviceSupported();
 
       if (!canCheck && !isSupported) {
-        // Device has no authentication mechanism — show content (graceful degradation).
-        if (mounted) {
-          setState(() {
-            _unavailable = true;
-            _checking = false;
-          });
-        }
-        return;
+        unavailable = true;
+      } else if (mounted) {
+        // Read after the first await: _authenticate also runs from initState.
+        authenticated = await _auth.authenticate(
+          localizedReason: AppLocalizations.of(context)!.biometricAdminReason,
+          options: const AuthenticationOptions(biometricOnly: false),
+        );
       }
-
-      final result = await _auth.authenticate(
-        localizedReason: 'Authenticate to access admin settings',
-        options: const AuthenticationOptions(biometricOnly: false),
-      );
-
-      if (mounted) {
-        setState(() {
-          _authenticated = result;
-          _checking = false;
-        });
-      }
-    } on PlatformException {
-      // Hardware error or plugin misconfiguration — degrade gracefully.
-      if (mounted) {
-        setState(() {
-          _unavailable = true;
-          _checking = false;
-        });
-      }
+    } on PlatformException catch (e) {
+      unavailable = _unavailableCodes.contains(e.code);
     } catch (_) {
-      // Any other exception — degrade gracefully.
-      if (mounted) {
-        setState(() {
-          _unavailable = true;
-          _checking = false;
-        });
-      }
+      // Unknown failure: stay locked; the user can retry.
+    } finally {
+      _inFlight = false;
     }
+
+    if (!mounted) return;
+    setState(() {
+      _authenticated = authenticated;
+      _unavailable = unavailable;
+      _checking = false;
+    });
   }
 
   @override
@@ -92,18 +121,18 @@ class _BiometricGateState extends State<BiometricGate> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    // Locked state — authentication failed or was cancelled.
+    // Locked state — authentication failed, was cancelled or is locked out.
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const Icon(Icons.lock_outline, size: 64),
           const SizedBox(height: 16),
-          const Text('Authentication required'),
+          Text(AppLocalizations.of(context)!.biometricAuthRequired),
           const SizedBox(height: 24),
           ElevatedButton(
             onPressed: _authenticate,
-            child: const Text('Try Again'),
+            child: Text(AppLocalizations.of(context)!.retry),
           ),
         ],
       ),

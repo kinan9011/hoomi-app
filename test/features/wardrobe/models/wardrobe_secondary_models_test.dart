@@ -51,8 +51,8 @@ void main() {
       expect(json['destination'], 'Tokyo');
       expect(json['luggage_capacity'], 'large');
       expect(json['laundry_available'], isFalse);
-      expect(json['start_date'], '2026-09-01T00:00:00.000Z');
-      expect(json['end_date'], '2026-09-15T00:00:00.000Z');
+      expect(json['start_date'], '2026-09-01');
+      expect(json['end_date'], '2026-09-15');
     });
 
     test('WardrobePackListItem state updates', () {

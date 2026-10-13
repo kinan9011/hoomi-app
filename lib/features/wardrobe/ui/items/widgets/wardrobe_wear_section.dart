@@ -58,21 +58,27 @@ class WardrobeWearSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        // Wrap (not Row + Expanded) so the count text never gets squeezed
+        // into a sliver next to the button on narrow screens / large text.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.sm,
           children: [
-            Expanded(
-              child: Text(
-                l10n.wardrobeDetailWearTodayCount(todayWornCount ?? 0),
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+            Text(
+              l10n.wardrobeDetailWearTodayCount(todayWornCount ?? 0),
+              style: theme.textTheme.bodyLarge?.copyWith(
+                fontWeight: FontWeight.w700,
               ),
             ),
-            FilledButton.icon(
-              onPressed: () => _openLogWearDialog(context),
-              icon: const Icon(Icons.checkroom_outlined),
-              label: Text(l10n.wardrobeDetailLogWearAction),
-            ),
+            // Logging a wear is owner-only server-side (wear.md).
+            if (canManage)
+              FilledButton.icon(
+                onPressed: () => _openLogWearDialog(context),
+                icon: const Icon(Icons.checkroom_outlined),
+                label: Text(l10n.wardrobeDetailLogWearAction),
+              ),
           ],
         ),
         const SizedBox(height: HoomiSpacing.md),
@@ -127,6 +133,7 @@ class _LogWearDialogState extends State<_LogWearDialog> {
     final l10n = widget.l10n;
     return AlertDialog(
       title: Text(l10n.wardrobeDetailLogWearAction),
+      scrollable: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -147,15 +154,16 @@ class _LogWearDialogState extends State<_LogWearDialog> {
             ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          Row(
+          Text(l10n.wardrobeDetailWearRatingLabel),
+          Wrap(
             children: [
-              Expanded(child: Text(l10n.wardrobeDetailWearRatingLabel)),
               for (var star = 1; star <= 5; star++)
                 IconButton(
+                  tooltip: l10n.wardrobeDetailWearRateSemantics(star),
+                  isSelected: star <= _rating,
                   onPressed: () =>
                       setState(() => _rating = _rating == star ? 0 : star),
                   icon: Icon(star <= _rating ? Icons.star : Icons.star_border),
-                  visualDensity: VisualDensity.compact,
                 ),
             ],
           ),

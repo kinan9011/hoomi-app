@@ -44,7 +44,9 @@ void main() {
     test('successful fetch populates locations + status loaded', () async {
       when(
         () => repo.fetchLocations(cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => [_loc('kitchen', 'Kitchen'), _loc('garage', 'Garage')]);
+      ).thenAnswer(
+        (_) async => [_loc('kitchen', 'Kitchen'), _loc('garage', 'Garage')],
+      );
 
       final controller = makeController();
       await Future<void>.delayed(Duration.zero);
@@ -69,18 +71,20 @@ void main() {
       expect(controller.state.error, isNull);
     });
 
-    test('network error surfaces as failure + the underlying exception',
-        () async {
-      when(
-        () => repo.fetchLocations(cancelToken: any(named: 'cancelToken')),
-      ).thenThrow(DioException(requestOptions: RequestOptions(path: '/x')));
+    test(
+      'network error surfaces as failure + the underlying exception',
+      () async {
+        when(
+          () => repo.fetchLocations(cancelToken: any(named: 'cancelToken')),
+        ).thenThrow(DioException(requestOptions: RequestOptions(path: '/x')));
 
-      final controller = makeController();
-      await Future<void>.delayed(const Duration(milliseconds: 5));
+        final controller = makeController();
+        await Future<void>.delayed(const Duration(milliseconds: 5));
 
-      expect(controller.state.status, PrintingLocationsStatus.failure);
-      expect(controller.state.error, isA<DioException>());
-    });
+        expect(controller.state.status, PrintingLocationsStatus.failure);
+        expect(controller.state.error, isA<DioException>());
+      },
+    );
 
     test('refresh() re-fetches and replaces the list', () async {
       var first = true;
@@ -106,7 +110,9 @@ void main() {
     test('findById returns the matching location or null', () async {
       when(
         () => repo.fetchLocations(cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => [_loc('kitchen', 'Kitchen'), _loc('garage', 'Garage')]);
+      ).thenAnswer(
+        (_) async => [_loc('kitchen', 'Kitchen'), _loc('garage', 'Garage')],
+      );
 
       final controller = makeController();
       await Future<void>.delayed(const Duration(milliseconds: 5));

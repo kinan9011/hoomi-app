@@ -3,16 +3,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pinput/pinput.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
-import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
 import '../../models/security_models.dart';
+import 'reauth_dialog.dart';
+import 'security_method_card.dart';
 
 class SecurityTotpSection extends ConsumerStatefulWidget {
   const SecurityTotpSection({super.key});
@@ -23,14 +26,16 @@ class SecurityTotpSection extends ConsumerStatefulWidget {
 }
 
 class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
-  final _totpCodeController = TextEditingController();
-  bool _showPinInput = false;
-  bool _codesShown = false;
+  final _codeController = TextEditingController();
   bool _isWorking = false;
+  bool _codeRejected = false;
+
+  SecurityController get _notifier =>
+      ref.read(securityControllerProvider.notifier);
 
   @override
   void dispose() {
-    _totpCodeController.dispose();
+    _codeController.dispose();
     super.dispose();
   }
 
@@ -38,418 +43,267 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(securityControllerProvider);
+    final pendingSetup = state.pendingSetup;
 
-    // Show recovery codes dialog when codes appear after verifyTotp/regenerate
-    if (state.recoveryCodes != null && !_codesShown) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && !_codesShown) {
-          _codesShown = true;
-          _showRecoveryCodesDialog(context, l10n, state.recoveryCodes!);
-        }
-      });
+    if (state.totpStep == TotpStep.setup && pendingSetup != null) {
+      return _buildSetup(context, l10n, pendingSetup);
     }
-    // Reset dialog gate when codes are cleared
-    if (state.recoveryCodes == null && _codesShown) {
-      _codesShown = false;
-    }
-
-    return _buildContent(context, l10n, state);
-  }
-
-  Widget _buildContent(
-    BuildContext context,
-    AppLocalizations l10n,
-    SecurityState state,
-  ) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    switch (state.totpStep) {
-      case TotpStep.idle:
-        return state.status.when(
-          loading: () => const LoadingView(),
-          error: (e, _) => ErrorView(
-            message: l10n.securityLoadError,
-            onRetry: () => ref.read(securityControllerProvider.notifier).load(),
-            retryLabel: l10n.securityLoadRetry,
-          ),
-          data: (status) => status.totpEnabled
-              ? _buildEnabledCard(context, l10n, colors, status)
-              : _buildDisabledCard(context, l10n, colors),
-        );
-
-      case TotpStep.setup:
-        if (_showPinInput) {
-          return _buildPinInputView(context, l10n);
-        }
-        return _buildQrView(context, l10n, state);
-
-      case TotpStep.verify:
-        return const LoadingView();
-
-      case TotpStep.enabled:
-        return state.status.when(
-          loading: () => const LoadingView(),
-          error: (e, _) => ErrorView(
-            message: l10n.securityLoadError,
-            onRetry: () => ref.read(securityControllerProvider.notifier).load(),
-            retryLabel: l10n.securityLoadRetry,
-          ),
-          data: (status) => _buildEnabledCard(context, l10n, colors, status),
-        );
-    }
-  }
-
-  Widget _buildDisabledCard(
-    BuildContext context,
-    AppLocalizations l10n,
-    HoomiColors colors,
-  ) {
-    return HoomiOneUiInteractionBlock(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: colors.accentSoft,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                ),
-                child: Icon(
-                  Icons.phone_iphone_outlined,
-                  color: colors.accent,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Text(
-                l10n.securityAuthenticatorApp,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: colors.ink,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.securityTotpDisabledBody,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              color: colors.inkMuted,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: _isWorking
-                  ? null
-                  : () => _run(
-                      ref.read(securityControllerProvider.notifier).setupTotp,
-                    ),
-              style: FilledButton.styleFrom(backgroundColor: colors.accent),
-              child: Text(
-                l10n.securityTotpSetup,
-                style: TextStyle(color: colors.accentInk),
-              ),
-            ),
-          ),
-        ],
+    return state.status.when(
+      loading: () => const Padding(
+        padding: EdgeInsets.all(HoomiSpacing.lg),
+        child: LoadingView(),
       ),
+      error: (_, _) => HoomiInlineErrorBanner(
+        message: l10n.securityLoadError,
+        retryLabel: l10n.securityLoadRetry,
+        onRetry: _notifier.load,
+      ),
+      data: (status) => status.totpEnabled
+          ? _buildEnabled(context, l10n, status)
+          : _buildDisabled(l10n),
     );
   }
 
-  Widget _buildEnabledCard(
+  Widget _buildDisabled(AppLocalizations l10n) {
+    return SecurityMethodCard(
+      icon: Icons.phone_iphone_outlined,
+      title: l10n.securityAuthenticatorApp,
+      children: [
+        SecurityMethodBody(l10n.securityTotpDisabledBody),
+        const SizedBox(height: HoomiSpacing.md),
+        FilledButton.icon(
+          onPressed: _isWorking ? null : _startSetup,
+          icon: _isWorking ? const _ButtonProgress() : const Icon(Icons.add),
+          label: Text(l10n.securityTotpSetup),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildEnabled(
     BuildContext context,
     AppLocalizations l10n,
-    HoomiColors colors,
     TwoFactorStatus status,
   ) {
-    return HoomiOneUiInteractionBlock(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: colors.accentSoft,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                ),
-                child: Icon(
-                  Icons.phone_iphone_outlined,
-                  color: colors.accent,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Text(
-                l10n.securityAuthenticatorApp,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final lowOnCodes = status.recoveryCodesRemaining <= 2;
+    return SecurityMethodCard(
+      icon: Icons.phone_iphone_outlined,
+      title: l10n.securityAuthenticatorApp,
+      children: [
+        _StatusLine(
+          icon: Icons.check_circle,
+          color: colors.accent,
+          text: l10n.securityTotpEnabled,
+        ),
+        const SizedBox(height: HoomiSpacing.xs),
+        _StatusLine(
+          icon: lowOnCodes ? Icons.warning_amber_rounded : Icons.key_outlined,
+          color: lowOnCodes ? colors.danger : colors.inkMuted,
+          text: l10n.securityTotpRecoveryCodesRemaining(
+            status.recoveryCodesRemaining,
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        OutlinedButton.icon(
+          onPressed: _isWorking ? null : () => _confirmRegenerate(l10n),
+          icon: _isWorking
+              ? const _ButtonProgress()
+              : const Icon(Icons.refresh),
+          label: Text(l10n.securityTotpRegenerate),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        TextButton.icon(
+          style: TextButton.styleFrom(foregroundColor: colors.danger),
+          onPressed: _isWorking ? null : () => _confirmDisable(l10n),
+          icon: const Icon(Icons.phonelink_erase_outlined),
+          label: Text(l10n.securityRemoveAuthenticator),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSetup(
+    BuildContext context,
+    AppLocalizations l10n,
+    TotpSetupResponse setup,
+  ) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    return SecurityMethodCard(
+      icon: Icons.qr_code_2,
+      title: l10n.securityTotpSection,
+      children: [
+        SecurityMethodBody(l10n.securityTotpScan),
+        const SizedBox(height: HoomiSpacing.md),
+        Center(
+          // Always dark-on-white so the code stays scannable in dark mode.
+          child: Container(
+            padding: const EdgeInsets.all(HoomiSpacing.sm),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            ),
+            child: QrImageView(
+              data: setup.qrCodeURI,
+              version: QrVersions.auto,
+              size: 184,
+              backgroundColor: Colors.white,
+              semanticsLabel: l10n.securityTotpScan,
+            ),
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        // Same-device setup: hand the otpauth:// URI to an installed app.
+        TextButton.icon(
+          onPressed: () => _openInAuthenticator(setup.qrCodeURI, l10n),
+          icon: const Icon(Icons.open_in_new),
+          label: Text(l10n.securityTotpOpenApp),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Text(
+          l10n.securityTotpSecretLabel,
+          style: theme.textTheme.labelMedium?.copyWith(color: colors.inkMuted),
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: SelectableText(
+                setup.secret,
+                textDirection: TextDirection.ltr,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontFamily: 'monospace',
                   color: colors.ink,
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Row(
-            children: [
-              Icon(Icons.check_circle, color: colors.accent, size: 18),
-              const SizedBox(width: HoomiSpacing.xs),
-              Text(
-                l10n.securityTotpEnabled,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: colors.inkMuted,
-                ),
+            ),
+            IconButton(
+              icon: const Icon(Icons.copy),
+              tooltip: l10n.securityTotpCopySecret,
+              onPressed: () => _copy(setup.secret, l10n),
+            ),
+          ],
+        ),
+        const Divider(height: HoomiSpacing.xl),
+        SecurityMethodBody(l10n.securityTotpEnterCode),
+        const SizedBox(height: HoomiSpacing.md),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final pinWidth = ((constraints.maxWidth - 40) / 6).clamp(
+              36.0,
+              56.0,
+            );
+            PinTheme pinTheme(Color border) => PinTheme(
+              width: pinWidth,
+              height: 56,
+              textStyle: theme.textTheme.titleLarge,
+              decoration: BoxDecoration(
+                border: Border.all(color: border),
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
               ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          Text(
-            l10n.securityTotpRecoveryCodesRemaining(
-              status.recoveryCodesRemaining,
-            ),
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              color: colors.inkMuted,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              onPressed: _isWorking
-                  ? null
-                  : () => _run(
-                      ref
-                          .read(securityControllerProvider.notifier)
-                          .regenerateRecoveryCodes,
-                    ),
-              child: Text(l10n.securityTotpRegenerate),
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: _isWorking
-                  ? null
-                  : () => _confirmDisableTotp(context, l10n),
-              style: FilledButton.styleFrom(backgroundColor: colors.danger),
-              child: Text(
-                l10n.securityRemoveAuthenticator,
-                style: TextStyle(color: colors.accentInk),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQrView(
-    BuildContext context,
-    AppLocalizations l10n,
-    SecurityState state,
-  ) {
-    final theme = Theme.of(context);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final pendingSetup = state.pendingSetup;
-    if (pendingSetup == null) {
-      return const LoadingView();
-    }
-    return HoomiOneUiInteractionBlock(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.securityTotpScan, style: theme.textTheme.bodyMedium),
-          const SizedBox(height: HoomiSpacing.md),
-          Center(
-            child: QrImageView(
-              data: pendingSetup.qrCodeURI,
-              version: QrVersions.auto,
-              size: 200.0,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          SelectableText(
-            pendingSetup.secret,
-            style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          FilledButton(
-            onPressed: () => setState(() => _showPinInput = true),
-            style: FilledButton.styleFrom(backgroundColor: colors.accent),
-            child: Text(
-              l10n.securityTotpEnable,
-              style: TextStyle(color: colors.accentInk),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPinInputView(BuildContext context, AppLocalizations l10n) {
-    final theme = Theme.of(context);
-    return HoomiOneUiInteractionBlock(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.securityTotpEnterCode, style: theme.textTheme.bodyMedium),
-          const SizedBox(height: HoomiSpacing.md),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final pinWidth = ((constraints.maxWidth - 40) / 6).clamp(
-                36.0,
-                56.0,
-              );
-              return Pinput(
-                controller: _totpCodeController,
+            );
+            // Digits read left-to-right in every locale.
+            return Directionality(
+              textDirection: TextDirection.ltr,
+              child: Pinput(
+                controller: _codeController,
                 length: 6,
-                defaultPinTheme: PinTheme(
-                  width: pinWidth,
-                  height: 56,
-                  textStyle: theme.textTheme.titleLarge,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: theme.colorScheme.outline),
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  ),
-                ),
-                onCompleted: (code) {
-                  setState(() => _showPinInput = false);
-                  _run(
-                    () => ref
-                        .read(securityControllerProvider.notifier)
-                        .verifyTotp(code),
-                  );
+                enabled: !_isWorking,
+                forceErrorState: _codeRejected,
+                defaultPinTheme: pinTheme(theme.colorScheme.outline),
+                focusedPinTheme: pinTheme(colors.accent),
+                errorPinTheme: pinTheme(colors.danger),
+                onChanged: (_) {
+                  if (_codeRejected) setState(() => _codeRejected = false);
                 },
-              );
-            },
+                onCompleted: (code) => _verify(code, l10n),
+              ),
+            );
+          },
+        ),
+        if (_codeRejected) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              l10n.securityTotpCodeInvalid,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.danger),
+            ),
           ),
         ],
-      ),
+        if (_isWorking) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          const Center(child: _ButtonProgress()),
+        ],
+        const SizedBox(height: HoomiSpacing.sm),
+        TextButton(
+          onPressed: _isWorking ? null : _cancelSetup,
+          child: Text(l10n.cancel),
+        ),
+      ],
     );
   }
 
-  void _showRecoveryCodesDialog(
-    BuildContext context,
-    AppLocalizations l10n,
-    List<String> codes,
-  ) {
-    showModalBottomSheet<void>(
+  // ---- Actions -------------------------------------------------------------
+
+  Future<void> _startSetup() async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await _busy(_notifier.setupTotp);
+    if (!ok && mounted) _snack(l10n.securityActionError);
+  }
+
+  void _cancelSetup() {
+    _codeController.clear();
+    setState(() => _codeRejected = false);
+    _notifier.cancelTotpSetup();
+  }
+
+  Future<void> _verify(String code, AppLocalizations l10n) async {
+    final codes = await _busy(() => _notifier.verifyTotp(code));
+    if (!mounted) return;
+    if (codes == null) {
+      _codeController.clear();
+      setState(() => _codeRejected = true);
+      return;
+    }
+    _codeController.clear();
+    _snack(l10n.securityTotpTurnedOn);
+    await _showRecoveryCodes(codes, l10n);
+  }
+
+  Future<void> _confirmRegenerate(AppLocalizations l10n) {
+    return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiOneUi.focusBlockRadius),
-        ),
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.refresh,
+        title: l10n.securityRegenerateCodesTitle,
+        description: l10n.securityRegenerateCodesBody,
+        destructiveLabel: l10n.securityRegenerateCodesConfirm,
+        keepLabel: l10n.cancel,
+        onConfirm: () async {
+          List<String>? codes;
+          final ran = await _busy(
+            () => withReauth(context, (reauth) async {
+              codes = await _notifier.regenerateRecoveryCodes(reauth: reauth);
+              return true;
+            }),
+          );
+          if (!mounted || ran == null) return; // cancelled at the password
+          if (codes == null) {
+            _snack(l10n.securityActionError);
+          } else {
+            await _showRecoveryCodes(codes!, l10n);
+          }
+        },
       ),
-      builder: (sheetContext) {
-        final colors = Theme.of(sheetContext).extension<HoomiColors>()!;
-        final theme = Theme.of(sheetContext);
-        return Padding(
-          padding: EdgeInsets.only(
-            left: HoomiOneUi.minimumSideMargin,
-            right: HoomiOneUi.minimumSideMargin,
-            top: HoomiOneUi.sectionSpacing,
-            bottom:
-                HoomiOneUi.sectionSpacing +
-                MediaQuery.viewInsetsOf(sheetContext).bottom,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 32,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                  decoration: BoxDecoration(
-                    color: colors.outlineVariant,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              Text(
-                l10n.securityTotpRecoveryCodesTitle,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  color: colors.ink,
-                  fontWeight: FontWeight.w600,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              ...codes.map(
-                (code) => Container(
-                  margin: const EdgeInsets.only(bottom: HoomiSpacing.xs),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                    vertical: HoomiSpacing.xs,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.surfaceAlt,
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          code,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontFamily: 'monospace',
-                            color: colors.ink,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.copy, size: 18),
-                        tooltip: l10n.securityTotpCopyCode,
-                        onPressed: () => _copyText(context, code, l10n),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              FilledButton.icon(
-                icon: const Icon(Icons.copy_all),
-                label: Text(l10n.securityTotpCopyAll),
-                onPressed: () => _copyText(context, codes.join('\n'), l10n),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextButton(
-                onPressed: () => Navigator.of(sheetContext).pop(),
-                child: Text(l10n.cancel),
-              ),
-            ],
-          ),
-        );
-      },
     );
   }
 
-  Future<void> _confirmDisableTotp(
-    BuildContext context,
-    AppLocalizations l10n,
-  ) async {
-    await showModalBottomSheet<void>(
+  Future<void> _confirmDisable(AppLocalizations l10n) {
+    return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
@@ -459,28 +313,184 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
         description: l10n.securityDisableTotpBody,
         destructiveLabel: l10n.securityDisableTotpConfirm,
         keepLabel: l10n.cancel,
-        onConfirm: () =>
-            _run(ref.read(securityControllerProvider.notifier).disableTotp),
+        onConfirm: () async {
+          final ok = await _busy(
+            () => withReauth(
+              context,
+              (reauth) => _notifier.disableTotp(reauth: reauth),
+            ),
+          );
+          if (mounted && ok != null) {
+            _snack(ok ? l10n.securityTotpTurnedOff : l10n.securityActionError);
+          }
+        },
       ),
     );
   }
 
-  Future<void> _copyText(
-    BuildContext context,
-    String text,
-    AppLocalizations l10n,
-  ) async {
-    await Clipboard.setData(ClipboardData(text: text));
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.securityCopied)));
+  /// One-time display: the user must tap "I've saved them" to close.
+  Future<void> _showRecoveryCodes(List<String> codes, AppLocalizations l10n) {
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: false,
+      enableDrag: false,
+      useSafeArea: true,
+      builder: (sheetContext) =>
+          _RecoveryCodesSheet(codes: codes, onCopy: (t) => _copy(t, l10n)),
+    );
   }
 
-  Future<void> _run(Future<void> Function() action) async {
-    if (_isWorking) return;
+  Future<void> _openInAuthenticator(String uri, AppLocalizations l10n) async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(uri),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+    if (!opened && mounted) _snack(l10n.securityTotpOpenAppFailed);
+  }
+
+  Future<void> _copy(String text, AppLocalizations l10n) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    if (mounted) _snack(l10n.securityCopied);
+  }
+
+  void _snack(String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<T> _busy<T>(Future<T> Function() action) async {
     setState(() => _isWorking = true);
-    await action();
-    if (mounted) setState(() => _isWorking = false);
+    try {
+      return await action();
+    } finally {
+      if (mounted) setState(() => _isWorking = false);
+    }
+  }
+}
+
+class _StatusLine extends StatelessWidget {
+  const _StatusLine({
+    required this.icon,
+    required this.color,
+    required this.text,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: color, size: 18),
+        const SizedBox(width: HoomiSpacing.xs),
+        Expanded(
+          child: Text(
+            text,
+            style: HoomiOneUi.body(context)?.copyWith(color: colors.inkMuted),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _RecoveryCodesSheet extends StatelessWidget {
+  const _RecoveryCodesSheet({required this.codes, required this.onCopy});
+
+  final List<String> codes;
+  final ValueChanged<String> onCopy;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(HoomiOneUi.sectionSpacing),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Icon(Icons.key_outlined, size: 32, color: colors.accent),
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(
+            l10n.securityTotpRecoveryCodesTitle,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: colors.ink,
+              fontWeight: FontWeight.w600,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(
+            l10n.securityTotpRecoveryCodesBody,
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: HoomiSpacing.lg),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              for (final code in codes)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceAlt,
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  ),
+                  child: SelectableText(
+                    code,
+                    textDirection: TextDirection.ltr,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      fontFamily: 'monospace',
+                      color: colors.ink,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.lg),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.copy_all),
+            label: Text(l10n.securityTotpCopyAll),
+            onPressed: () => onCopy(codes.join('\n')),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.securityTotpRecoveryCodesDone),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ButtonProgress extends StatelessWidget {
+  const _ButtonProgress();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox.square(
+      dimension: 18,
+      child: CircularProgressIndicator(strokeWidth: 2),
+    );
   }
 }

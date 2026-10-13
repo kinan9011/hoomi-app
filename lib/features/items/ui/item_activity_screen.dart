@@ -46,24 +46,21 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 960),
-            child: CustomScrollView(
-              slivers: [
-                SliverAppBar(
-                  pinned: true,
-                  backgroundColor: colors.surface,
-                  surfaceTintColor: Colors.transparent,
-                  elevation: 0,
-                  title: Text(
-                    l10n.tabActivity,
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      color: colors.ink,
-                    ),
+            child: RefreshIndicator(
+              onRefresh: controller.load,
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverAppBar(
+                    pinned: true,
+                    backgroundColor: colors.surface,
+                    surfaceTintColor: Colors.transparent,
+                    elevation: 0,
+                    title: Text(l10n.tabActivity),
                   ),
-                ),
-                ..._buildBody(context, colors, state, controller, l10n),
-              ],
+                  ..._buildBody(context, colors, state, controller, l10n),
+                ],
+              ),
             ),
           ),
         ),
@@ -78,12 +75,27 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
     ActivityTabController controller,
     AppLocalizations l10n,
   ) {
-    if (state.status == ActivityTabStatus.loading && state.entries.isEmpty) {
-      return [const SliverFillRemaining(child: LoadingView())];
+    final filterRow = SliverToBoxAdapter(
+      child: ActivityFilterChipRow(
+        selectedFilter: state.selectedFilter,
+        onFilterChanged: controller.setFilter,
+      ),
+    );
+    final filtered = state.selectedFilter != null;
+
+    if ((state.status == ActivityTabStatus.loading ||
+            state.status == ActivityTabStatus.initial) &&
+        state.entries.isEmpty) {
+      return [
+        // Keep the chips while a filter reloads so the user can switch back.
+        if (filtered) filterRow,
+        const SliverFillRemaining(child: LoadingView()),
+      ];
     }
 
     if (state.status == ActivityTabStatus.failure && state.entries.isEmpty) {
       return [
+        if (filtered) filterRow,
         SliverFillRemaining(
           child: Center(
             child: ErrorView(
@@ -97,13 +109,19 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
     }
 
     if (state.entries.isEmpty && state.status == ActivityTabStatus.loaded) {
+      // A filter with no matches keeps the chips so the user isn't stuck.
       return [
+        if (filtered) filterRow,
         SliverFillRemaining(
           child: Center(
             child: EmptyStateView(
               icon: Icons.history_outlined,
-              title: l10n.activityEmptyTitle,
-              subtitle: l10n.activityEmptyBody,
+              title: filtered
+                  ? l10n.itemDetailActivityFilterEmptyTitle
+                  : l10n.activityEmptyTitle,
+              subtitle: filtered
+                  ? l10n.itemDetailActivityFilterEmptyBody
+                  : l10n.activityEmptyBody,
             ),
           ),
         ),
@@ -111,12 +129,7 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
     }
 
     return [
-      SliverToBoxAdapter(
-        child: ActivityFilterChipRow(
-          selectedFilter: state.selectedFilter,
-          onFilterChanged: controller.setFilter,
-        ),
-      ),
+      filterRow,
       SliverList(
         delegate: SliverChildBuilderDelegate((context, index) {
           if (index < state.entries.length) {
@@ -143,6 +156,15 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
     if (state.hasMore) {
       return Column(
         children: [
+          if (state.isLoadingMoreError && !state.isLoadingMore)
+            Padding(
+              padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+              child: Text(
+                l10n.activityLoadError,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
           if (state.isLoadingMore)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),

@@ -8,6 +8,7 @@ import '../offline/outbox_controller.dart';
 import '../offline/outbox_controller_provider.dart';
 import '../offline/sync_engine.dart';
 import '../offline/sync_engine_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
 import 'connectivity_service.dart';
@@ -243,7 +244,8 @@ final bannerSnapshotProvider = ChangeNotifierProvider<BannerSnapshotController>(
       final online = next.valueOrNull;
       if (online != null) controller.setOnline(online);
     });
-    ref.onDispose(controller.dispose);
+    // ChangeNotifierProvider already disposes the notifier; an extra
+    // ref.onDispose(controller.dispose) double-disposes and throws in debug.
     return controller;
   },
 );
@@ -292,7 +294,11 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
   @override
   void initState() {
     super.initState();
-    _checkInitial();
+    // Post-frame: the force-offline branch notifies bannerSnapshotProvider
+    // synchronously, which Riverpod rejects while the tree is building.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _checkInitial();
+    });
   }
 
   Future<void> _checkInitial() async {
@@ -334,7 +340,15 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
           onRetry: _retry,
           onOpenDiagnostics: widget.onOpenDiagnostics,
         ),
-        Expanded(child: widget.child),
+        // A visible banner already sits under the status bar; don't let the
+        // page pad for it a second time.
+        Expanded(
+          child: MediaQuery.removePadding(
+            context: context,
+            removeTop: snapshot.state != null,
+            child: widget.child,
+          ),
+        ),
       ],
     );
   }
@@ -392,28 +406,29 @@ class _BannerContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final l10n = AppLocalizations.of(context)!;
     final (icon, label, tone, actionable) = switch (state) {
       OfflineViewingCacheState() => (
         Icons.cloud_off_outlined,
-        'Offline — showing saved data',
+        l10n.syncBannerOffline,
         colors.inkSoft,
         false,
       ),
       OfflinePendingChangesState(:final count) => (
         Icons.cloud_upload_outlined,
-        'Offline — $count changes waiting',
+        l10n.syncBannerOfflinePending(count),
         colors.warning,
         true,
       ),
       SyncingState(:final completed, :final total) => (
         Icons.sync,
-        'Syncing $completed of $total',
+        l10n.syncBannerSyncing(completed, total),
         colors.accent,
         false,
       ),
       SyncErrorState() => (
         Icons.sync_problem_outlined,
-        'Sync paused — tap to review',
+        l10n.syncBannerError,
         colors.danger,
         true,
       ),
@@ -431,47 +446,56 @@ class _BannerContent extends StatelessWidget {
       onTap: actionable ? onOpenDiagnostics : null,
       child: Material(
         color: tone.withValues(alpha: 0.12),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 28),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-            child: Row(
-              children: [
-                Icon(icon, size: 16, color: tone),
-                const SizedBox(width: HoomiSpacing.xs),
-                Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: tone,
-                      fontWeight: FontWeight.w500,
+        child: SafeArea(
+          bottom: false,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 28),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+              child: Row(
+                children: [
+                  Icon(icon, size: 16, color: tone),
+                  const SizedBox(width: HoomiSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: tone,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
-                ),
-                if (actionable && onOpenDiagnostics != null)
-                  TextButton(
-                    onPressed: onOpenDiagnostics,
-                    child: const Text('Review'),
-                  ),
-                if (state is SyncErrorState)
-                  SizedBox.square(
-                    dimension: 48,
-                    child: retryRunning
-                        ? const Center(
-                            child: SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                  if (actionable && onOpenDiagnostics != null)
+                    TextButton(
+                      onPressed: onOpenDiagnostics,
+                      child: Text(l10n.syncBannerReview),
+                    ),
+                  if (state is SyncErrorState)
+                    SizedBox.square(
+                      dimension: 48,
+                      child: retryRunning
+                          ? const Center(
+                              child: SizedBox.square(
+                                dimension: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              ),
+                            )
+                          // No tooltip: the banner sits above the Navigator's
+                          // Overlay, which tooltips need.
+                          : IconButton(
+                              onPressed: onRetry,
+                              icon: Icon(
+                                Icons.refresh,
+                                semanticLabel: l10n.syncBannerRetry,
+                              ),
                             ),
-                          )
-                        : IconButton(
-                            onPressed: onRetry,
-                            tooltip: 'Retry sync',
-                            icon: const Icon(Icons.refresh),
-                          ),
-                  ),
-              ],
+                    ),
+                ],
+              ),
             ),
           ),
         ),

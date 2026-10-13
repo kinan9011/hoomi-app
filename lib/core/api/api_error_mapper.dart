@@ -14,7 +14,7 @@ class ApiErrorMapper {
       return _mapDioException(error);
     }
 
-    return const ServerException(message: _defaultServerMessage);
+    return const ServerException(message: defaultServerErrorMessage);
   }
 
   static AppException _mapDioException(DioException error) {
@@ -25,7 +25,7 @@ class ApiErrorMapper {
       case DioExceptionType.transformTimeout:
       case DioExceptionType.connectionError:
         return NetworkException(
-          message: _defaultNetworkMessage,
+          message: defaultNetworkErrorMessage,
           details: error,
         );
       case DioExceptionType.badResponse:
@@ -35,7 +35,7 @@ class ApiErrorMapper {
       case DioExceptionType.unknown:
         if (error.response == null) {
           return NetworkException(
-            message: _defaultNetworkMessage,
+            message: defaultNetworkErrorMessage,
             details: error,
           );
         }
@@ -44,14 +44,17 @@ class ApiErrorMapper {
 
     final response = error.response;
     if (response == null) {
-      return NetworkException(message: _defaultNetworkMessage, details: error);
+      return NetworkException(
+        message: defaultNetworkErrorMessage,
+        details: error,
+      );
     }
 
     final data = response.data is Map<String, dynamic>
         ? response.data as Map<String, dynamic>
         : null;
     final statusCode = response.statusCode ?? 0;
-    final message = _extractMessage(data) ?? _defaultServerMessage;
+    final message = _extractMessage(data) ?? defaultServerErrorMessage;
     final code = _extractCode(data);
     final details = data ?? response.data;
 
@@ -66,7 +69,7 @@ class ApiErrorMapper {
 
     if (statusCode == 401) {
       return SessionExpiredException(
-        message: _defaultRequestMessage,
+        message: defaultRequestErrorMessage,
         code: code,
         details: details,
       );
@@ -82,10 +85,6 @@ class ApiErrorMapper {
 
     if (statusCode == 409) {
       return ConflictException(message: message, code: code, details: details);
-    }
-
-    if (statusCode >= 500) {
-      return ServerException(message: message, code: code, details: details);
     }
 
     return ServerException(message: message, code: code, details: details);
@@ -110,7 +109,9 @@ class ApiErrorMapper {
   static Map<String, List<String>> _extractFieldErrors(
     Map<String, dynamic>? data,
   ) {
-    final rawErrors = data?['errors'] ?? data?['fieldErrors'];
+    // Hoomi backend: `{"error": "Validation Error", "fields": {name: msg}}`.
+    final rawErrors =
+        data?['fields'] ?? data?['errors'] ?? data?['fieldErrors'];
     if (rawErrors is! Map) {
       return const {};
     }
@@ -139,7 +140,3 @@ class ApiErrorMapper {
     return result;
   }
 }
-
-const String _defaultNetworkMessage = 'Unable to connect. Please try again.';
-const String _defaultRequestMessage = 'Request could not be completed.';
-const String _defaultServerMessage = 'Something went wrong. Please try again.';

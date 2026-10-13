@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import '../../helpers/test_database.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/app.dart';
@@ -250,6 +251,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...await hoomiAppTestOverrides(),
           authControllerProvider.overrideWith((ref) => controller),
           dashboardControllerProvider.overrideWith(
             (ref) => dashboardController,

@@ -113,9 +113,7 @@ class ConnectivityService {
 
 /// Riverpod provider for ConnectivityService.
 ///
-/// Watches [forceOfflineProvider] so the composed online stream reacts to
-/// the developer toggle. Tests can override [connectivityServiceProvider]
-/// with a stub.
+/// Tests can override [connectivityServiceProvider] with a stub.
 final connectivityServiceProvider = Provider<ConnectivityService>((ref) {
   return ConnectivityService();
 });
@@ -125,24 +123,33 @@ final connectivityServiceProvider = Provider<ConnectivityService>((ref) {
 /// that needs to react to connectivity.
 final onlineStatusProvider = StreamProvider<bool>((ref) {
   final service = ref.watch(connectivityServiceProvider);
-  final forceOffline = ref.watch(forceOfflineProvider);
 
-  // When the override flips, push a synthetic event into the composed stream
-  // by re-subscribing to a controller backed by the override flag.
+  // Not `ref.watch`: a rebuild per toggle would re-subscribe connectivity
+  // and drop the override value (see below). Changes are mirrored instead.
   final overrideCtrl = StreamController<bool>.broadcast();
-  // Emit the current state immediately so late subscribers don't wait.
-  overrideCtrl.add(forceOffline);
-
-  // Keep the controller alive while the provider is alive: when the override
-  // changes, mirror the new value into the broadcast stream.
+  // The override is a dev-only nicety: when prefs are unavailable (tests,
+  // early boot) treat it as off instead of failing connectivity.
   ref.listen<bool>(forceOfflineProvider, (prev, next) {
     if (prev != next) overrideCtrl.add(next);
-  });
-
+  }, onError: (_, _) {});
   ref.onDispose(overrideCtrl.close);
+
+  // The current value must be delivered when the composed stream subscribes
+  // — adding it to the broadcast controller up front (before any listener)
+  // silently dropped it, so a persisted force-offline never applied.
+  Stream<bool> overrides() async* {
+    bool current;
+    try {
+      current = ref.read(forceOfflineProvider);
+    } catch (_) {
+      current = false;
+    }
+    yield current;
+    yield* overrideCtrl.stream;
+  }
 
   return ConnectivityService.composeWithOverride(
     real: service.isOnline,
-    overrideStream: overrideCtrl.stream,
+    overrideStream: overrides(),
   );
 });

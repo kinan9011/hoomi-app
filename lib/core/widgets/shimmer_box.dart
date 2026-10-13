@@ -32,7 +32,7 @@ class ShimmerBox extends StatefulWidget {
 class _ShimmerBoxState extends State<ShimmerBox>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  late final Animation<Color?> _colorAnimation;
+  late final Animation<double> _t;
 
   @override
   void initState() {
@@ -40,12 +40,22 @@ class _ShimmerBoxState extends State<ShimmerBox>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1000),
-    )..repeat(reverse: true);
+    );
+    _t = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+  }
 
-    _colorAnimation = ColorTween(
-      begin: widget.baseColor,
-      end: widget.highlightColor,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Respect the OS "remove animations" setting: hold the base color.
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    if (reduceMotion) {
+      _controller.stop();
+      _controller.value = 0;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
   }
 
   @override
@@ -56,12 +66,15 @@ class _ShimmerBoxState extends State<ShimmerBox>
 
   @override
   Widget build(BuildContext context) {
+    // Colors are read from the widget on every frame (not baked into a
+    // tween in initState) so a light/dark switch recolors live shimmers.
     return AnimatedBuilder(
-      animation: _colorAnimation,
+      animation: _t,
       builder: (context, child) {
         return ColorFiltered(
           colorFilter: ColorFilter.mode(
-            _colorAnimation.value ?? widget.baseColor,
+            Color.lerp(widget.baseColor, widget.highlightColor, _t.value) ??
+                widget.baseColor,
             BlendMode.srcATop,
           ),
           child: child,

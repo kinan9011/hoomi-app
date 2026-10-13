@@ -18,6 +18,9 @@ String hexToHoomiColor(String? raw) {
   var hex = raw.trim();
   if (hex.startsWith('#')) hex = hex.substring(1);
   if (hex.length == 3) {
+    // Validate before expanding: '#ZZZ' used to come back as '#ZZZZZZ' and
+    // crash hexStringToColor's int.parse during build.
+    if (int.tryParse(hex, radix: 16) == null) return '#000000';
     final expanded = hex.split('').map((c) => '$c$c').join();
     return '#${expanded.toUpperCase()}';
   }
@@ -52,7 +55,9 @@ class HoomiColorPickerField extends StatelessWidget {
     final picked = await showColorPickerDialog(
       context,
       initial,
-      enableOpacity: true,
+      // The wire format is opaque #RRGGBB, so an opacity slider would be a
+      // control whose value is silently discarded.
+      enableOpacity: false,
       pickersEnabled: const <ColorPickerType, bool>{
         ColorPickerType.both: false,
         ColorPickerType.primary: true,
@@ -62,6 +67,9 @@ class HoomiColorPickerField extends StatelessWidget {
         ColorPickerType.wheel: true,
       },
     );
+    // Note: flex_color_picker returns the initial color for both Cancel and
+    // OK-without-change, so the two can't be told apart here; callers (e.g.
+    // the filament "add color" flow) rely on OK re-emitting the value.
     onChanged(hoomiColorToHex(picked));
   }
 
@@ -69,8 +77,8 @@ class HoomiColorPickerField extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () => _openPicker(context),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
         child: Row(
           children: [
             ColorIndicator(

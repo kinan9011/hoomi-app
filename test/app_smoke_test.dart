@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hoomi_app/app.dart';
+import 'package:hoomi_app/features/dashboard/ui/dashboard_screen.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
@@ -34,6 +35,8 @@ import 'package:hoomi_app/features/preferences/data/preferences_controller.dart'
 import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
 import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:mocktail/mocktail.dart';
+
+import 'helpers/test_database.dart';
 
 class _StubCurrenciesController extends CurrenciesController {
   _StubCurrenciesController({required SharedPreferences prefs})
@@ -272,6 +275,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...await hoomiAppTestOverrides(),
           authControllerProvider.overrideWith((ref) => controller),
           dashboardControllerProvider.overrideWith(
             (ref) => dashboardController,
@@ -333,7 +337,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Home Pulse'), findsWidgets);
+    expect(find.byType(DashboardScreen), findsOneWidget);
   });
 
   testWidgets('authenticated app navigates to Items from primary navigation', (
@@ -353,6 +357,9 @@ void main() {
     await tester.tap(find.text('Items'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Inventory', skipOffstage: false), findsWidgets);
+    final router = ProviderScope.containerOf(
+      tester.element(find.byType(HoomiApp)),
+    ).read(goRouterProvider);
+    expect(router.routeInformationProvider.value.uri.path, Routes.items_);
   });
 }

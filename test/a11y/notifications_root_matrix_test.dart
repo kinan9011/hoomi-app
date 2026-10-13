@@ -18,8 +18,8 @@ class _MockNotificationsRepository extends Mock
 class _SeededNotificationsController extends NotificationsController {
   _SeededNotificationsController({
     required NotificationsState initialState,
-    required NotificationsRepository repository,
-  }) : super(repository: repository, cancelToken: CancelToken()) {
+    required super.repository,
+  }) : super(cancelToken: CancelToken()) {
     state = initialState;
   }
 }
@@ -54,6 +54,7 @@ List<Override> _loadedOverrides() {
     () => mockRepo.fetchNotifications(
       page: any(named: 'page'),
       pageSize: any(named: 'pageSize'),
+      read: any(named: 'read'),
       cancelToken: any(named: 'cancelToken'),
     ),
   ).thenAnswer(

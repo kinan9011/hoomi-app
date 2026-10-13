@@ -118,7 +118,7 @@ void main() {
 
         expect(adapter.lastRequest?.method, 'POST');
         expect(adapter.lastRequest?.path, '/api/v1/wardrobe/looks');
-        expect(adapter.lastRequest?.headers['X-Group-Id'], 'group-123');
+        expect(adapter.lastRequest?.headers['X-Tenant'], 'group-123');
         expect(result.items.single.isRequired, isTrue);
         expect(result.items.single.role, 'top');
       },
@@ -150,7 +150,7 @@ void main() {
     );
 
     test('createLook blocked-by-rule 422 throws WardrobeLookBlockedException '
-        'with PascalCase Finding fields parsed (looks.md blocker)', () async {
+        'with its snake_case findings parsed', () async {
       adapter.throwError = _errorResponse('/api/v1/wardrobe/looks', 422, {
         'error': 'would_be_blocked',
         'message': 'save blocked by rule; pass force_save=true to override',
@@ -207,29 +207,26 @@ void main() {
       },
     );
 
-    test(
-      'fetchLook decodes PascalCase Look/Items keys (looks.md blocker)',
-      () async {
-        adapter.responseData = {
-          'Look': {'id': 'look-1', 'name': 'Casual Friday'},
-          'Items': [
-            {
-              'item_id': 'item-1',
-              'role': 'top',
-              'position': 0,
-              'required': false,
-            },
-          ],
-        };
+    test('fetchLook decodes snake_case look/items keys (WR34)', () async {
+      adapter.responseData = {
+        'look': {'id': 'look-1', 'name': 'Casual Friday'},
+        'items': [
+          {
+            'item_id': 'item-1',
+            'role': 'top',
+            'position': 0,
+            'required': false,
+          },
+        ],
+      };
 
-        final detail = await repository.fetchLook('look-1');
+      final detail = await repository.fetchLook('look-1');
 
-        expect(adapter.lastRequest?.path, '/api/v1/wardrobe/looks/look-1');
-        expect(detail.look, isA<Map>());
-        expect((detail.look as Map)['id'], 'look-1');
-        expect(detail.items.single.itemId, 'item-1');
-      },
-    );
+      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/looks/look-1');
+      expect(detail.look, isA<Map>());
+      expect((detail.look as Map)['id'], 'look-1');
+      expect(detail.items.single.itemId, 'item-1');
+    });
 
     test(
       'deleteLook decodes a 200 body, not a 204 (unlike Items/Media)',
@@ -241,31 +238,25 @@ void main() {
       },
     );
 
-    test(
-      'cloneLook decodes PascalCase NewLookID/Items keys (looks.md blocker)',
-      () async {
-        adapter.statusCode = 201;
-        adapter.responseData = {
-          'NewLookID': 'look-2',
-          'Items': [
-            {
-              'item_id': 'item-1',
-              'role': 'top',
-              'position': 0,
-              'required': false,
-            },
-          ],
-        };
+    test('cloneLook decodes new_look_id/items keys (WR34)', () async {
+      adapter.statusCode = 201;
+      adapter.responseData = {
+        'new_look_id': 'look-2',
+        'items': [
+          {
+            'item_id': 'item-1',
+            'role': 'top',
+            'position': 0,
+            'required': false,
+          },
+        ],
+      };
 
-        final result = await repository.cloneLook('look-1');
+      final result = await repository.cloneLook('look-1');
 
-        expect(
-          adapter.lastRequest?.path,
-          '/api/v1/wardrobe/looks/look-1/clone',
-        );
-        expect(result.newLookId, 'look-2');
-      },
-    );
+      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/looks/look-1/clone');
+      expect(result.newLookId, 'look-2');
+    });
 
     test('swapLookItem puts to /looks/{id}/items/{itemID}', () async {
       adapter.responseData = {
@@ -483,18 +474,25 @@ void main() {
   });
 
   group('Calendar / plans', () {
-    test('fetchMonth sends the month query param only when provided', () async {
+    test('fetchMonth sends the device day as today, and month only when '
+        'provided (WR32)', () async {
       adapter.responseData = {
         'month': '2026-08',
         'coverage': {'logged_fraction': 0.83},
         'days': [],
       };
 
-      await repository.fetchMonth();
-      expect(adapter.lastRequest?.queryParameters, isEmpty);
+      await repository.fetchMonth(today: DateTime(2026, 8, 3, 23, 30));
+      expect(adapter.lastRequest?.queryParameters, {'today': '2026-08-03'});
 
-      await repository.fetchMonth(month: '2026-08');
-      expect(adapter.lastRequest?.queryParameters, {'month': '2026-08'});
+      await repository.fetchMonth(
+        month: '2026-08',
+        today: DateTime(2026, 8, 3),
+      );
+      expect(adapter.lastRequest?.queryParameters, {
+        'month': '2026-08',
+        'today': '2026-08-03',
+      });
       expect(adapter.lastRequest?.path, '/api/v1/wardrobe/calendar');
     });
 

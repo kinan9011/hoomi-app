@@ -7,7 +7,14 @@ import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/landing_page_controller.dart';
 import '../models/admin_models.dart';
+import 'widgets/admin_form_helpers.dart';
 import 'widgets/admin_section_body.dart';
+
+const _modeVisual = 'visual';
+const _modeCode = 'code';
+
+/// Mirrors the backend's 512 KB limit on the stored document.
+const _maxHtmlLength = 500000;
 
 class AdminLandingPageScreen extends ConsumerStatefulWidget {
   const AdminLandingPageScreen({
@@ -26,7 +33,21 @@ class _AdminLandingPageScreenState
     extends ConsumerState<AdminLandingPageScreen> {
   final _formKey = GlobalKey<FormState>();
   final _htmlController = TextEditingController();
-  bool _didInitialize = false;
+  String _mode = _modeVisual;
+  LandingPageContent? _saved;
+  bool _ready = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _htmlController.addListener(_onEdited);
+    ref.listenManual(
+      landingPageControllerProvider.select((s) => s.content.value),
+      (_, next) => _apply(next),
+      fireImmediately: true,
+    );
+    _ready = true;
+  }
 
   @override
   void dispose() {
@@ -34,60 +55,60 @@ class _AdminLandingPageScreenState
     super.dispose();
   }
 
+  void _onEdited() {
+    if (_ready && mounted) setState(() {});
+  }
+
+  /// Applies server content (initial load, refresh or the sanitized result
+  /// of a save) to the form.
+  void _apply(LandingPageContent? content) {
+    if (content == null) return;
+    _saved = content;
+    _mode = content.mode == _modeCode ? _modeCode : _modeVisual;
+    _htmlController.text = content.customHtml;
+    if (_ready && mounted) setState(() {});
+  }
+
+  bool get _dirty {
+    final saved = _saved;
+    if (saved == null) return false;
+    final savedMode = saved.mode == _modeCode ? _modeCode : _modeVisual;
+    return _mode != savedMode || _htmlController.text != saved.customHtml;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(landingPageControllerProvider);
     final notifier = ref.read(landingPageControllerProvider.notifier);
+    final dirty = _dirty;
 
-    ref.listen(landingPageControllerProvider.select((value) => value.content), (
-      previous,
-      next,
-    ) {
-      next.whenData(_initializeController);
-    });
-    state.content.whenData(_initializeController);
-
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop || !mounted) return;
-        final original = state.content.value?.customHtml ?? '';
-        if (_htmlController.text == original) {
-          Navigator.of(context).pop();
-          return;
-        }
-        final discard = await _confirmDiscard(context);
-        if (discard == true && context.mounted) {
-          Navigator.of(context).pop();
-        }
-      },
+    return AdminUnsavedGuard(
+      dirty: dirty,
       child: Scaffold(
         // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-        // When optional app bar support is enabled, do not duplicate the save
-        // action provided by this input-related bottom action bar.
         bottomNavigationBar: state.content.hasValue
-            ? HoomiOneUiBottomActionBar(
-                child: FilledButton(
-                  onPressed: state.isSubmitting ? null : _save,
-                  child: state.isSubmitting
-                      ? const SizedBox.square(
-                          dimension: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(l10n.adminSaveChanges),
-                ),
+            ? AdminSaveBar(
+                dirty: dirty,
+                saving: state.isSubmitting,
+                onSave: _save,
+                onDiscard: () => _apply(_saved),
               )
             : null,
         body: AdminSectionBody(
           title: l10n.adminLandingPageTitle,
           subtitle: l10n.adminLandingPageSubtitle,
-          maxWidth: HoomiOneUi.formMaxContentWidth,
+          maxWidth: 720,
           errorMessage: state.sectionError == null
               ? null
-              : l10n.adminLandingPageSaveError,
+              : adminErrorText(
+                  l10n,
+                  state.sectionError,
+                  l10n.adminLandingPageSaveError,
+                ),
           retryLabel: l10n.retry,
-          onRetry: notifier.load,
+          onRetry: _save,
+          onRefresh: () => _refresh(notifier),
           slivers: state.content.when(
             loading: () => const [
               SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
@@ -111,73 +132,103 @@ class _AdminLandingPageScreenState
     );
   }
 
-  void _initializeController(LandingPageContent content) {
-    if (_didInitialize) return;
-    _htmlController.text = content.customHtml;
-    _didInitialize = true;
-  }
-
   Widget _buildForm(BuildContext context, LandingPageState state) {
     final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+    final isCode = _mode == _modeCode;
 
     return Form(
       key: _formKey,
-      child: HoomiOneUiFormSection(
-        title: l10n.adminLandingPageHtmlLabel,
-        description: l10n.adminLandingPageHtmlHelper,
-        focus: true,
-        child: TextFormField(
-          controller: _htmlController,
-          enabled: !state.isSubmitting,
-          decoration: InputDecoration(
-            labelText: l10n.adminLandingPageHtmlLabel,
-            alignLabelWithHint: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          HoomiOneUiFormSection(
+            title: l10n.adminLandingPageModeLabel,
+            description: l10n.adminLandingPageModeDescription,
+            focus: true,
+            child: RadioGroup<String>(
+              groupValue: _mode,
+              onChanged: (value) {
+                if (value == null || state.isSubmitting) return;
+                setState(() => _mode = value);
+              },
+              child: Column(
+                children: [
+                  RadioListTile<String>(
+                    value: _modeVisual,
+                    contentPadding: EdgeInsets.zero,
+                    enabled: !state.isSubmitting,
+                    title: Text(l10n.adminLandingPageModeVisual),
+                    subtitle: Text(l10n.adminLandingPageVisualHelper),
+                  ),
+                  RadioListTile<String>(
+                    value: _modeCode,
+                    contentPadding: EdgeInsets.zero,
+                    enabled: !state.isSubmitting,
+                    title: Text(l10n.adminLandingPageModeCode),
+                    subtitle: Text(l10n.adminLandingPageHtmlHelper),
+                  ),
+                ],
+              ),
+            ),
           ),
-          style: const TextStyle(
-            fontFamily: 'monospace',
-            fontSize: 14,
-            height: 1.5,
-          ),
-          minLines: 12,
-          maxLines: null,
-          keyboardType: TextInputType.multiline,
-          textInputAction: TextInputAction.newline,
-          validator: (value) => value == null || value.trim().isEmpty
-              ? l10n.requiredFieldError
-              : null,
-        ),
-      ),
-    );
-  }
-
-  Future<bool?> _confirmDiscard(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-    return showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: Icon(Icons.warning_amber_rounded, color: colorScheme.error),
-        title: Text(l10n.adminUnsavedTitle),
-        content: Text(l10n.adminUnsavedBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(l10n.adminDiscard),
-          ),
+          if (isCode) ...[
+            const SizedBox(height: HoomiOneUi.sectionSpacing),
+            HoomiOneUiFormSection(
+              title: l10n.adminLandingPageHtmlLabel,
+              description: l10n.adminLandingPageSanitizedNote,
+              child: TextFormField(
+                controller: _htmlController,
+                enabled: !state.isSubmitting,
+                decoration: InputDecoration(
+                  labelText: l10n.adminLandingPageHtmlLabel,
+                  alignLabelWithHint: true,
+                  hintText: '<section>…</section>',
+                ),
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  fontFamilyFallback: const ['Courier New', 'Menlo'],
+                  fontSize: 14,
+                  height: 1.5,
+                  color: colorScheme.onSurface,
+                ),
+                minLines: 12,
+                maxLines: 24,
+                maxLength: _maxHtmlLength,
+                keyboardType: TextInputType.multiline,
+                textInputAction: TextInputAction.newline,
+                autocorrect: false,
+                enableSuggestions: false,
+                textDirection: TextDirection.ltr,
+                validator: (value) => value == null || value.trim().isEmpty
+                    ? l10n.requiredFieldError
+                    : null,
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
 
   Future<void> _save() async {
+    if (!_dirty) return;
     final formState = _formKey.currentState;
-    if (formState == null || !formState.validate()) return;
-    await ref
+    if (_mode == _modeCode && (formState == null || !formState.validate())) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context)!;
+    FocusScope.of(context).unfocus();
+    final saved = await ref
         .read(landingPageControllerProvider.notifier)
-        .save(_htmlController.text);
+        .save(mode: _mode, customHtml: _htmlController.text);
+    if (saved != null && mounted) {
+      showAdminSnack(context, l10n.adminLandingPageSaved);
+    }
+  }
+
+  Future<void> _refresh(LandingPageController notifier) async {
+    if (_dirty && !await confirmAdminDiscard(context)) return;
+    await notifier.load();
   }
 }

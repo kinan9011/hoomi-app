@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
+import 'food_item_visuals.dart';
 import 'food_list_enums.dart';
 
 class FoodTableView extends StatelessWidget {
@@ -87,108 +88,108 @@ class _MobileTableCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    return AnimatedOpacity(
-      opacity: isBusy ? 0.62 : 1,
-      duration: const Duration(milliseconds: 180),
-      child: Card(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        color: colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          side: BorderSide(color: colorScheme.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: isBusy ? null : onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    if (item.icon.trim().isNotEmpty) ...<Widget>[
-                      Text(item.icon, style: const TextStyle(fontSize: 25)),
-                      const SizedBox(width: HoomiSpacing.sm),
-                    ],
-                    Expanded(
-                      child: Text(
+    return Semantics(
+      button: true,
+      label: foodItemSemanticsLabel(context, item),
+      child: AnimatedOpacity(
+        opacity: isBusy ? 0.62 : 1,
+        duration: const Duration(milliseconds: 180),
+        child: Card(
+          elevation: 0,
+          margin: EdgeInsets.zero,
+          color: colorScheme.surfaceContainerLow,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+            side: BorderSide(color: colorScheme.outlineVariant),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: isBusy ? null : onTap,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                HoomiSpacing.md,
+                HoomiSpacing.sm,
+                HoomiSpacing.xs,
+                HoomiSpacing.md,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final hasIcon = item.icon.trim().isNotEmpty;
+                      final icon = ExcludeSemantics(
+                        child: MediaQuery.withNoTextScaling(
+                          child: Text(
+                            item.icon,
+                            style: const TextStyle(fontSize: 24),
+                          ),
+                        ),
+                      );
+                      final name = Text(
                         item.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
-                      ),
+                      );
+                      final menu = FoodItemActionsMenu(
+                        isBusy: isBusy,
+                        onMarkConsumed: onMarkConsumed,
+                        onDelete: onDelete,
+                      );
+                      if (foodCardShouldStack(
+                        context,
+                        constraints.maxWidth - 48 - (hasIcon ? 40 : 0),
+                      )) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Row(
+                              children: <Widget>[
+                                if (hasIcon) icon,
+                                const Spacer(),
+                                menu,
+                              ],
+                            ),
+                            name,
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: <Widget>[
+                          if (hasIcon) ...<Widget>[
+                            icon,
+                            const SizedBox(width: HoomiSpacing.sm),
+                          ],
+                          Expanded(child: name),
+                          menu,
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: HoomiSpacing.sm,
                     ),
-                    if (isBusy)
-                      const SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    else
-                      PopupMenuButton<_TableAction>(
-                        tooltip: l10n.foodItemOptions,
-                        onSelected: (action) {
-                          switch (action) {
-                            case _TableAction.consume:
-                              onMarkConsumed();
-                              return;
-                            case _TableAction.delete:
-                              onDelete();
-                              return;
-                          }
-                        },
-                        itemBuilder: (context) =>
-                            <PopupMenuEntry<_TableAction>>[
-                              PopupMenuItem<_TableAction>(
-                                value: _TableAction.consume,
-                                child: ListTile(
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(
-                                    Icons.check_circle_outline,
-                                  ),
-                                  title: Text(l10n.markConsumed),
-                                  dense: true,
-                                ),
-                              ),
-                              PopupMenuItem<_TableAction>(
-                                value: _TableAction.delete,
-                                child: ListTile(
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: Icon(
-                                    Icons.delete_outline,
-                                    color: colorScheme.error,
-                                  ),
-                                  title: Text(
-                                    l10n.delete,
-                                    style: TextStyle(color: colorScheme.error),
-                                  ),
-                                  dense: true,
-                                ),
-                              ),
-                            ],
-                      ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Wrap(
-                  spacing: HoomiSpacing.md,
-                  runSpacing: HoomiSpacing.sm,
-                  children: <Widget>[
-                    for (final column in visibleColumns)
-                      if (column != FoodTableColumn.name)
-                        _MobileField(
-                          label: _columnLabel(l10n, column),
-                          value: _cellText(context, item, column),
-                          isError:
-                              column == FoodTableColumn.expiry &&
-                              _isExpired(item.expiryDate),
-                        ),
-                  ],
-                ),
-              ],
+                    child: Wrap(
+                      spacing: HoomiSpacing.md,
+                      runSpacing: HoomiSpacing.sm,
+                      children: <Widget>[
+                        for (final column in visibleColumns)
+                          if (column != FoodTableColumn.name)
+                            _MobileField(
+                              label: column.label(l10n),
+                              value: _cellText(context, item, column),
+                              color: _cellColor(context, item, column),
+                            ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -198,23 +199,16 @@ class _MobileTableCard extends StatelessWidget {
 }
 
 class _MobileField extends StatelessWidget {
-  const _MobileField({
-    required this.label,
-    required this.value,
-    required this.isError,
-  });
+  const _MobileField({required this.label, required this.value, this.color});
 
   final String label;
   final String value;
-  final bool isError;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final valueColor = isError
-        ? colorScheme.error
-        : colorScheme.onSurfaceVariant;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 120, maxWidth: 220),
@@ -224,6 +218,8 @@ class _MobileField extends StatelessWidget {
         children: <Widget>[
           Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelSmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -234,8 +230,8 @@ class _MobileField extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: valueColor,
-              fontWeight: isError ? FontWeight.w700 : FontWeight.w500,
+              color: color ?? colorScheme.onSurface,
+              fontWeight: color == null ? FontWeight.w500 : FontWeight.w700,
             ),
           ),
         ],
@@ -296,7 +292,7 @@ class _DesktopTable extends StatelessWidget {
             columnSpacing: HoomiSpacing.lg,
             columns: <DataColumn>[
               for (final column in visibleColumns)
-                DataColumn(label: Text(_columnLabel(l10n, column))),
+                DataColumn(label: Text(column.label(l10n))),
               DataColumn(label: Text(l10n.actions)),
             ],
             rows: <DataRow>[
@@ -349,20 +345,14 @@ class _DesktopCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final isExpiryError =
-        column == FoodTableColumn.expiry && _isExpired(item.expiryDate);
-
     if (column == FoodTableColumn.name) {
       return ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 260),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            if (item.icon.trim().isNotEmpty) ...<Widget>[
-              Text(item.icon, style: const TextStyle(fontSize: 20)),
-              const SizedBox(width: HoomiSpacing.sm),
-            ],
+            FoodItemAvatar(item: item, size: 32),
+            const SizedBox(width: HoomiSpacing.sm),
             Flexible(
               child: Text(
                 item.name,
@@ -376,6 +366,7 @@ class _DesktopCell extends StatelessWidget {
       );
     }
 
+    final color = _cellColor(context, item, column);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 220),
       child: Text(
@@ -383,27 +374,12 @@ class _DesktopCell extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          color: isExpiryError
-              ? colorScheme.error
-              : colorScheme.onSurfaceVariant,
-          fontWeight: isExpiryError ? FontWeight.w700 : null,
+          color: color ?? Theme.of(context).colorScheme.onSurfaceVariant,
+          fontWeight: color == null ? null : FontWeight.w700,
         ),
       ),
     );
   }
-}
-
-enum _TableAction { consume, delete }
-
-String _columnLabel(AppLocalizations l10n, FoodTableColumn column) {
-  return switch (column) {
-    FoodTableColumn.name => l10n.name,
-    FoodTableColumn.category => l10n.category,
-    FoodTableColumn.quantity => l10n.quantity,
-    FoodTableColumn.price => l10n.price,
-    FoodTableColumn.expiry => l10n.expiry,
-    FoodTableColumn.location => l10n.location,
-  };
 }
 
 String _cellText(
@@ -417,9 +393,7 @@ String _cellText(
   return switch (column) {
     FoodTableColumn.name => item.name,
     FoodTableColumn.category => item.category?.name ?? l10n.foodNoCategory,
-    FoodTableColumn.quantity =>
-      '${NumberFormat.decimalPattern(locale).format(item.quantity)} '
-          '${l10n.foodUnitName(item.unit.name)}',
+    FoodTableColumn.quantity => foodQuantityLabel(context, item),
     FoodTableColumn.price =>
       item.price == null
           ? l10n.foodNoPrice
@@ -433,11 +407,19 @@ String _cellText(
   };
 }
 
-bool _isExpired(DateTime? expiryDate) {
-  if (expiryDate == null) {
-    return false;
-  }
-  return DateUtils.dateOnly(
-    expiryDate,
-  ).isBefore(DateUtils.dateOnly(DateTime.now()));
+/// Highlight colour for expired / soon-expiring dates; null = default.
+Color? _cellColor(
+  BuildContext context,
+  FoodItemOut item,
+  FoodTableColumn column,
+) {
+  if (column != FoodTableColumn.expiry) return null;
+  final info = FoodExpiryInfo.of(context, item.expiryDate);
+  return switch (info.level) {
+    FoodExpiryLevel.expired ||
+    FoodExpiryLevel.today ||
+    FoodExpiryLevel.tomorrow ||
+    FoodExpiryLevel.soon => info.tone(context),
+    _ => null,
+  };
 }

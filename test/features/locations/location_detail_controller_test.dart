@@ -1,10 +1,17 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
+import 'package:hoomi_app/core/websocket/websocket_event.dart';
+import 'package:hoomi_app/core/websocket/websocket_provider.dart';
 import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/locations/data/location_detail_controller.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
+import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,6 +24,13 @@ void main() {
     registerFallbackValue(const ItemsQuery());
     registerFallbackValue(const ItemDuplicateRequest());
     registerFallbackValue(const MaintenanceEntryCreate(name: 'x'));
+    registerFallbackValue(
+      const BulkEditRequest(
+        itemIds: [],
+        action: BulkEditAction.addTags,
+        value: '',
+      ),
+    );
     SharedPreferences.setMockInitialValues({});
   });
 
@@ -193,8 +207,9 @@ void main() {
       () => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async {
       calls++;
-      if (calls == 1)
+      if (calls == 1) {
         throw DioException(requestOptions: RequestOptions(path: '/'));
+      }
     });
     await controller.bulkDelete();
     expect(calls, 2);
@@ -223,7 +238,7 @@ void main() {
           updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
         ),
       );
-      await controller.bulkDuplicate(nameSuffix: ' (Copy)');
+      await controller.bulkDuplicate(copyPrefix: 'Copy of ');
       final captured = verify(
         () => itemsRepo.duplicateItem(
           captureAny(),
@@ -235,7 +250,7 @@ void main() {
       final ids = captured.whereType<String>().toList();
       final reqs = captured.whereType<ItemDuplicateRequest>().toList();
       expect(ids, containsAll(['item-1', 'item-2']));
-      expect(reqs.every((r) => r.nameSuffix == ' (Copy)'), isTrue);
+      expect(reqs.every((r) => r.copyPrefix == 'Copy of '), isTrue);
       expect(controller.state.selectedItemIds, isEmpty);
     },
   );
@@ -298,4 +313,291 @@ void main() {
     ).captured.length;
     expect(calls, lessThan(3));
   });
+
+  group('load lifecycle', () {
+    LocationSummary loc() => LocationSummary(
+      id: 'loc-1',
+      name: 'Garage',
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    );
+
+    LocationDetailController make(_ScriptedLocations repo) =>
+        LocationDetailController(
+          locationId: 'loc-1',
+          repository: repo,
+          itemsRepository: itemsRepo,
+          cancelToken: CancelToken(),
+        );
+
+    test('notFound is not overwritten by the item list load', () async {
+      final repo = _ScriptedLocations(
+        getError: const NotFoundException(message: 'gone'),
+      );
+      final c = make(repo);
+      await c.reload();
+      expect(c.state.status, LocationDetailStatus.notFound);
+      verifyNever(
+        () =>
+            itemsRepo.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+      );
+    });
+
+    test('status becomes loaded when the location has items', () async {
+      final c = make(_ScriptedLocations(location: loc()));
+      await c.reload();
+      expect(c.state.status, LocationDetailStatus.loaded);
+      expect(c.state.items, hasLength(2));
+      expect(c.state.location?.name, 'Garage');
+      expect(c.state.isRefreshing, isFalse);
+    });
+
+    test('reload keeps the active search and sort', () async {
+      final c = make(_ScriptedLocations(location: loc()));
+      await c.applySort(ItemsSort.name);
+      c.updateSearch('lamp');
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      await c.reload();
+      expect(c.state.query.sort, ItemsSort.name);
+      expect(c.state.query.search, 'lamp');
+    });
+
+    test('item load failure with no items is a failure state', () async {
+      when(
+        () =>
+            itemsRepo.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const NetworkException(message: 'offline'));
+      final c = make(_ScriptedLocations(location: loc()));
+      await c.reload();
+      expect(c.state.status, LocationDetailStatus.failure);
+      expect(c.state.error, isA<NetworkException>());
+      expect(c.state.location, isNotNull);
+    });
+
+    test('a page that lands after a new search is dropped', () async {
+      controller.setItemsForTest(items);
+      controller.setTotalForTest(10);
+      final slow = Completer<ItemsPage>();
+      when(
+        () => itemsRepo.fetchItems(
+          any(that: predicate<ItemsQuery>((q) => q.page == 2)),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) => slow.future);
+      final more = controller.loadMore();
+      await controller.applySort(ItemsSort.updated); // bumps the request id
+      slow.complete(
+        ItemsPage(
+          page: 2,
+          total: 10,
+          items: [items.first.copyWith(id: 'stale')],
+        ),
+      );
+      await more;
+      expect(controller.state.items.map((i) => i.id), isNot(contains('stale')));
+      expect(controller.state.isLoadingMore, isFalse);
+    });
+
+    test('loadMore skips duplicates that shifted between pages', () async {
+      controller.setItemsForTest(items);
+      controller.setTotalForTest(3);
+      when(
+        () => itemsRepo.fetchItems(
+          any(that: predicate<ItemsQuery>((q) => q.page == 2)),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => ItemsPage(page: 2, total: 3, items: [items.last]),
+      );
+      await controller.loadMore();
+      expect(controller.state.items, hasLength(2));
+    });
+
+    test('dispose while loading does not throw', () async {
+      final gate = Completer<LocationSummary>();
+      final c = make(_ScriptedLocations(gate: gate));
+      final pending = c.reload();
+      c.dispose();
+      gate.complete(loc());
+      await pending; // would throw "used after dispose" before the fix
+    });
+  });
+
+  test('location.mutation refreshes the header (counts, children)', () async {
+    final repo = _ScriptedLocations(
+      location: LocationSummary(
+        id: 'loc-1',
+        name: 'G',
+        createdAt: DateTime.utc(2026),
+        updatedAt: DateTime.utc(2026),
+      ),
+    );
+    final events = StreamController<WsEvent>();
+    addTearDown(events.close);
+    final container = ProviderContainer(
+      overrides: [
+        locationsRepositoryProvider.overrideWithValue(repo),
+        itemsRepositoryProvider.overrideWithValue(itemsRepo),
+        wsEventStreamProvider.overrideWith((ref) => events.stream),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(locationDetailControllerProvider('loc-1'), (_, _) {});
+    await pumpEventQueue();
+    final before = repo.getCalls;
+
+    events.add(const WsEvent.locationMutated());
+    await pumpEventQueue();
+
+    expect(repo.getCalls, before + 1);
+  });
+
+  group('mutations', () {
+    test('deleteLocation reports failure instead of popping', () async {
+      final c = LocationDetailController(
+        locationId: 'loc-1',
+        repository: _ScriptedLocations(
+          deleteError: const ForbiddenException(message: 'no'),
+        ),
+        itemsRepository: itemsRepo,
+        cancelToken: CancelToken(),
+      );
+      expect(await c.deleteLocation(), isFalse);
+      expect(c.state.error, isA<ForbiddenException>());
+    });
+
+    test('deleteLocation refreshes the location tree on success', () async {
+      var refreshed = 0;
+      final repo = _ScriptedLocations();
+      final c = LocationDetailController(
+        locationId: 'loc-1',
+        repository: repo,
+        itemsRepository: itemsRepo,
+        cancelToken: CancelToken(),
+        onLocationsChanged: () async => refreshed++,
+      );
+      expect(
+        await c.deleteLocation(items: LocationItemsOnDelete.moveToParent),
+        isTrue,
+      );
+      expect(refreshed, 1);
+      expect(repo.lastDeleteItems, LocationItemsOnDelete.moveToParent);
+    });
+
+    test('deleteLocation keeps a 409 location_has_items error', () async {
+      final c = LocationDetailController(
+        locationId: 'loc-1',
+        repository: _ScriptedLocations(
+          deleteError: const ConflictException(
+            message: 'has items',
+            code: 'location_has_items',
+          ),
+        ),
+        itemsRepository: itemsRepo,
+        cancelToken: CancelToken(),
+      );
+      expect(await c.deleteLocation(), isFalse);
+      expect((c.state.error! as AppException).code, 'location_has_items');
+    });
+
+    test('bulk outcome counts failures', () async {
+      final c = LocationDetailController(
+        locationId: 'loc-1',
+        repository: _ScriptedLocations(
+          location: LocationSummary(
+            id: 'loc-1',
+            name: 'G',
+            createdAt: DateTime.utc(2026),
+            updatedAt: DateTime.utc(2026),
+          ),
+        ),
+        itemsRepository: itemsRepo,
+        cancelToken: CancelToken(),
+      );
+      c.setItemsForTest(items);
+      c.toggleSelection('item-1');
+      c.toggleSelection('item-2');
+      when(
+        () =>
+            itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((inv) async {
+        if (inv.positionalArguments.first == 'item-2') {
+          throw const ServerException(message: 'boom');
+        }
+      });
+      final outcome = await c.bulkDelete();
+      expect(outcome.succeeded, 1);
+      expect(outcome.failed, 1);
+      expect(c.lastBulkOutcome?.failed, 1);
+      expect(c.state.selectedItemIds, isEmpty);
+    });
+
+    test('bulk edit reports server-side errors from a 200 response', () async {
+      controller.setItemsForTest(items);
+      controller.toggleSelection('item-1');
+      controller.toggleSelection('item-2');
+      when(
+        () => itemsRepo.bulkEdit(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => const BulkEditResult(updated: 1, errors: ['one failed']),
+      );
+      final outcome = await controller.bulkAddTags(const ['tag-1']);
+      expect(outcome.succeeded, 1);
+      expect(outcome.failed, 1);
+    });
+
+    test('bulk edit network failure does not throw to the sheet', () async {
+      controller.setItemsForTest(items);
+      controller.toggleSelection('item-1');
+      when(
+        () => itemsRepo.bulkEdit(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const NetworkException(message: 'offline'));
+      final outcome = await controller.bulkSetLocation('loc-2');
+      expect(outcome.failed, 1);
+      expect(outcome.succeeded, 0);
+    });
+  });
+}
+
+class _ScriptedLocations extends Fake implements LocationsRepository {
+  _ScriptedLocations({
+    this.location,
+    this.getError,
+    this.deleteError,
+    this.gate,
+  });
+
+  final LocationSummary? location;
+  final Object? getError;
+  final Object? deleteError;
+  final Completer<LocationSummary>? gate;
+  LocationItemsOnDelete? lastDeleteItems;
+  int getCalls = 0;
+
+  @override
+  Future<LocationSummary> getLocation(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    getCalls++;
+    if (gate != null) return gate!.future;
+    if (getError != null) throw getError!;
+    return location!;
+  }
+
+  @override
+  Future<FloorPlan?> fetchFloorPlan(
+    String locationId, {
+    CancelToken? cancelToken,
+  }) async => null;
+
+  @override
+  Future<void> deleteLocation(
+    String id, {
+    LocationItemsOnDelete items = LocationItemsOnDelete.none,
+    CancelToken? cancelToken,
+  }) async {
+    lastDeleteItems = items;
+    if (deleteError != null) throw deleteError!;
+  }
 }

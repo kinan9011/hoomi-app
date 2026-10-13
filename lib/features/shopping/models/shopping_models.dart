@@ -117,6 +117,10 @@ class ShoppingListCreate with _$ShoppingListCreate {
     @Default(false) bool isTemplate,
     String? sourceTemplateId,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) @Default(0) int budget,
+    @JsonKey(includeIfNull: false) String? storeId,
+
+    /// `#rrggbb`, or null for no color.
+    @JsonKey(includeIfNull: false) String? color,
   }) = _ShoppingListCreate;
 
   factory ShoppingListCreate.fromJson(Map<String, dynamic> json) =>
@@ -131,10 +135,37 @@ class ShoppingListUpdate with _$ShoppingListUpdate {
     String? defaultCategory,
     @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
     int? budget,
+
+    /// Null keeps the current store, `''` clears it, an id sets it.
+    @JsonKey(includeIfNull: false) String? storeId,
+
+    /// Null keeps the current color, `''` clears it, `#rrggbb` sets it.
+    @JsonKey(includeIfNull: false) String? color,
   }) = _ShoppingListUpdate;
 
   factory ShoppingListUpdate.fromJson(Map<String, dynamic> json) =>
       _$ShoppingListUpdateFromJson(json);
+}
+
+/// `PUT /shopping/lists/{id}` replaces every field (an omitted `budget`
+/// becomes 0, an omitted `description` becomes '') except `storeId` and
+/// `color`, which the server keeps when omitted. A null field means
+/// "unchanged", so the repository fills the gaps from the current list.
+extension ShoppingListUpdateMerge on ShoppingListUpdate {
+  bool get isComplete =>
+      name != null &&
+      description != null &&
+      defaultCategory != null &&
+      budget != null;
+
+  ShoppingListUpdate filledFrom(ShoppingListOut current) => ShoppingListUpdate(
+    name: name ?? current.name,
+    description: description ?? current.description,
+    defaultCategory: defaultCategory ?? current.defaultCategory,
+    budget: budget ?? current.budget,
+    storeId: storeId,
+    color: color,
+  );
 }
 
 @freezed
@@ -167,6 +198,10 @@ class ShoppingListOut with _$ShoppingListOut {
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
     @Default(0)
     int actualTotal,
+    String? storeId,
+
+    /// `#rrggbb`; empty when the list has no color.
+    @Default('') String color,
   }) = _ShoppingListOut;
 
   factory ShoppingListOut.fromJson(Map<String, dynamic> json) =>
@@ -184,6 +219,7 @@ class ShoppingListQuery with _$ShoppingListQuery {
     )
     ShoppingListStatus? status,
     @JsonKey(name: 'isTemplate') bool? isTemplate,
+    String? storeId,
   }) = _ShoppingListQuery;
 
   factory ShoppingListQuery.fromJson(Map<String, dynamic> json) =>
@@ -193,6 +229,7 @@ class ShoppingListQuery with _$ShoppingListQuery {
     final params = <String, dynamic>{};
     if (status != null) params['status'] = status!.toJson();
     if (isTemplate != null) params['isTemplate'] = '$isTemplate';
+    if (storeId != null) params['storeId'] = storeId;
     return params;
   }
 }
@@ -241,6 +278,57 @@ class ShoppingItemUpdate with _$ShoppingItemUpdate {
   factory ShoppingItemUpdate.fromJson(Map<String, dynamic> json) =>
       _$ShoppingItemUpdateFromJson(json);
 }
+
+/// `PUT /shopping/lists/{list_id}/items/{id}` replaces every field: an omitted
+/// `actualPrice` becomes 0, an omitted `actualQuantity` / `foodItemId` is
+/// cleared and an omitted `unit` fails the backend enum. A null field on
+/// [ShoppingItemUpdate] means "unchanged", so the repository fills the gaps
+/// from the current item before sending. To clear a value send its empty
+/// form: `estimatedPrice: 0`, `storeIds: []`, `notes: ''`. A food/supplies
+/// link cannot be cleared through a partial update.
+extension ShoppingItemUpdateMerge on ShoppingItemUpdate {
+  ShoppingItemUpdate filledFrom(ShoppingItemOut current) => ShoppingItemUpdate(
+    name: name ?? current.name,
+    quantity: quantity ?? current.quantity,
+    unit: unit ?? current.unit,
+    notes: notes ?? current.notes,
+    category: category ?? current.category,
+    foodItemId: foodItemId ?? current.foodItem?.id,
+    suppliesItemId: suppliesItemId ?? current.suppliesItem?.id,
+    storeIds:
+        storeIds ??
+        current.stores.map((store) => store.id).toList(growable: false),
+    estimatedPrice: estimatedPrice ?? current.estimatedPrice,
+    actualPrice: actualPrice ?? current.actualPrice,
+    actualQuantity: actualQuantity ?? current.actualQuantity,
+  );
+}
+
+/// Units accepted by the backend `shopping_items.unit` enum. Any other string
+/// is rejected when an item is created or updated.
+const List<String> kShoppingItemUnits = <String>[
+  'pieces',
+  'grams',
+  'kg',
+  'ml',
+  'liters',
+  'oz',
+  'lbs',
+  'cup',
+  'tbsp',
+  'tsp',
+  'fl_oz',
+  'mg',
+  'pinch',
+  'dash',
+  'bunch',
+  'slice',
+  'clove',
+  'can',
+  'package',
+  'stick',
+  'handful',
+];
 
 @freezed
 class ShoppingItemOut with _$ShoppingItemOut {
@@ -321,6 +409,19 @@ class SyncItemsRequest with _$SyncItemsRequest {
 
   factory SyncItemsRequest.fromJson(Map<String, dynamic> json) =>
       _$SyncItemsRequestFromJson(json);
+}
+
+/// `PATCH /shopping/lists/{id}/sync-items` result. The server answers 422
+/// when every item failed.
+@freezed
+class SyncItemsResult with _$SyncItemsResult {
+  const factory SyncItemsResult({
+    @Default(0) int created,
+    @Default(0) int failed,
+  }) = _SyncItemsResult;
+
+  factory SyncItemsResult.fromJson(Map<String, dynamic> json) =>
+      _$SyncItemsResultFromJson(json);
 }
 
 // ─── Price History ────────────────────────────────────────────────────────────

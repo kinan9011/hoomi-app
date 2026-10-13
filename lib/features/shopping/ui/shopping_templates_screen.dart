@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -44,45 +46,31 @@ class _ShoppingTemplatesScreenState
     });
   }
 
+  // The controller never throws; a failed refresh surfaces as the stale-data
+  // banner driven by `state.error`.
   Future<void> _refresh() async {
     if (_hasActiveMutation) return;
-    try {
-      await ref.read(shoppingListsControllerProvider.notifier).refresh();
-    } catch (_) {
-      if (!mounted) return;
-      _showSnackBar(
-        AppLocalizations.of(context)!.shoppingTemplatesRefreshFailed,
-      );
-    }
+    await ref.read(shoppingListsControllerProvider.notifier).refresh();
   }
 
   Future<void> _useTemplate(ShoppingListOut template) async {
     if (_hasActiveMutation) return;
 
+    final l10n = AppLocalizations.of(context)!;
     setState(() => _creatingTemplateIds.add(template.id));
-    try {
-      await ref
-          .read(shoppingListsControllerProvider.notifier)
-          .createFromTemplate(template.id);
-      if (!mounted) return;
+    final created = await ref
+        .read(shoppingListsControllerProvider.notifier)
+        .createFromTemplate(template.id);
+    if (!mounted) return;
+    setState(() => _creatingTemplateIds.remove(template.id));
 
-      final l10n = AppLocalizations.of(context)!;
-      final state = ref.read(shoppingListsControllerProvider);
-      if (state.createStatus == ShoppingMutationStatus.success) {
-        _showSnackBar(l10n.shoppingTemplatesCreatedSnackbar(template.name));
-      } else {
-        _showSnackBar(l10n.shoppingTemplatesCreateFailure);
-      }
-    } catch (_) {
-      if (!mounted) return;
-      _showSnackBar(
-        AppLocalizations.of(context)!.shoppingTemplatesCreateFailure,
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _creatingTemplateIds.remove(template.id));
-      }
+    if (created == null) {
+      _showSnackBar(l10n.shoppingTemplatesCreateFailure);
+      return;
     }
+    _showSnackBar(l10n.shoppingTemplatesCreatedSnackbar(template.name));
+    // Open the fresh copy so the user can adjust it before shopping.
+    context.push(Routes.shoppingListDetail_(id: created.id));
   }
 
   Future<void> _requestDelete(ShoppingListOut template) async {
@@ -117,27 +105,27 @@ class _ShoppingTemplatesScreenState
   }
 
   Future<void> _deleteTemplate(ShoppingListOut template) async {
+    final l10n = AppLocalizations.of(context)!;
     setState(() => _deletingTemplateIds.add(template.id));
-    try {
-      await ref
-          .read(shoppingListsControllerProvider.notifier)
-          .deleteList(template.id);
-      if (!mounted) return;
+    await ref
+        .read(shoppingListsControllerProvider.notifier)
+        .deleteList(template.id);
+    if (!mounted) return;
+    setState(() => _deletingTemplateIds.remove(template.id));
 
-      final l10n = AppLocalizations.of(context)!;
-      final state = ref.read(shoppingListsControllerProvider);
-      if (state.deleteStatus == ShoppingMutationStatus.success) {
-        _showSnackBar(l10n.templatesDeletedSnackbar);
-      } else {
-        _showSnackBar(l10n.templatesDeleteError);
-      }
-    } catch (_) {
-      if (!mounted) return;
-      _showSnackBar(AppLocalizations.of(context)!.templatesDeleteError);
-    } finally {
-      if (mounted) {
-        setState(() => _deletingTemplateIds.remove(template.id));
-      }
+    final state = ref.read(shoppingListsControllerProvider);
+    _showSnackBar(
+      state.deleteStatus == ShoppingMutationStatus.success
+          ? l10n.templatesDeletedSnackbar
+          : l10n.templatesDeleteError,
+    );
+  }
+
+  void _goToLists() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(Routes.shoppingRoot_);
     }
   }
 
@@ -189,6 +177,7 @@ class _ShoppingTemplatesScreenState
                       .retry,
                   onUseTemplate: _useTemplate,
                   onDeleteTemplate: _requestDelete,
+                  onGoToLists: _goToLists,
                 ),
               );
             },
@@ -215,6 +204,7 @@ class _TemplatesContent extends StatelessWidget {
     required this.onRetry,
     required this.onUseTemplate,
     required this.onDeleteTemplate,
+    required this.onGoToLists,
   });
 
   final ShoppingListsState state;
@@ -227,6 +217,7 @@ class _TemplatesContent extends StatelessWidget {
   final VoidCallback onRetry;
   final ValueChanged<ShoppingListOut> onUseTemplate;
   final ValueChanged<ShoppingListOut> onDeleteTemplate;
+  final VoidCallback onGoToLists;
 
   @override
   Widget build(BuildContext context) {
@@ -238,8 +229,8 @@ class _TemplatesContent extends StatelessWidget {
         !hasCachedItems;
     final isBlockingFailure =
         state.status == ShoppingListsStatus.failure && !hasCachedItems;
-    final isPartialFailure =
-        state.status == ShoppingListsStatus.failure && hasCachedItems;
+    // A failed reload keeps the previous status, so key off the error.
+    final isPartialFailure = state.error != null && hasCachedItems;
 
     return RefreshIndicator(
       onRefresh: onRefresh,
@@ -304,6 +295,11 @@ class _TemplatesContent extends StatelessWidget {
                     icon: Icons.dashboard_customize_outlined,
                     title: l10n.templatesEmptyTitle,
                     subtitle: l10n.shoppingTemplatesEmptyBody,
+                    action: FilledButton.tonalIcon(
+                      onPressed: onGoToLists,
+                      icon: const Icon(Icons.list_alt_outlined),
+                      label: Text(l10n.shoppingTemplatesGoToLists),
+                    ),
                   ),
                 ),
               ),
@@ -386,6 +382,9 @@ class _TemplatesHeader extends StatelessWidget {
           avatar: const Icon(Icons.dashboard_customize_outlined, size: 18),
           label: Text(l10n.shoppingTemplatesCount(templateCount)),
         );
+
+        // The empty state already says there are none.
+        if (templateCount == 0) return titleBlock;
 
         if (!useWideHeader) {
           return Column(
@@ -477,6 +476,8 @@ class _TemplateCard extends StatelessWidget {
                     children: [
                       Text(
                         template.name,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),

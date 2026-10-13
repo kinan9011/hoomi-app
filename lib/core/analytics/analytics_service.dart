@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../env.dart';
+import '../logging/logs.dart';
 
 /// Analytics abstraction — wraps FirebaseAnalytics behind an [Env.enableAnalytics]
 /// guard. All methods are no-ops when analytics is disabled (default in dev/test).
@@ -28,15 +29,26 @@ class AnalyticsService {
   /// Log a named event with optional parameters.
   /// No-op when analytics is disabled or [init] has not been called.
   Future<void> logEvent(String name, {Map<String, Object>? parameters}) async {
-    if (_analytics == null) return;
-    await _analytics!.logEvent(name: name, parameters: parameters);
+    final analytics = _analytics;
+    if (analytics == null) return;
+    // Callers fire-and-forget; analytics must never surface an error.
+    try {
+      await analytics.logEvent(name: name, parameters: parameters);
+    } catch (e, st) {
+      printError(e, st, '[Analytics] logEvent($name) failed');
+    }
   }
 
   /// Log a screen view event.
   /// No-op when analytics is disabled or [init] has not been called.
   Future<void> logScreenView({required String screenName}) async {
-    if (_analytics == null) return;
-    await _analytics!.logScreenView(screenName: screenName);
+    final analytics = _analytics;
+    if (analytics == null) return;
+    try {
+      await analytics.logScreenView(screenName: screenName);
+    } catch (e, st) {
+      printError(e, st, '[Analytics] logScreenView($screenName) failed');
+    }
   }
 }
 

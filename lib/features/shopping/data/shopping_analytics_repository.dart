@@ -12,97 +12,72 @@ final shoppingAnalyticsRepositoryProvider =
       return ShoppingAnalyticsRepository(ref.watch(dioProvider));
     });
 
+/// Read-only client for `GET /api/v1/shopping/analytics/*`
+/// (pantry backend `v1_ctrl_shopping_analytics.go`).
+///
+/// Failures surface as `AppException`s so each analytics section can show its
+/// own error + retry instead of pretending there is no data.
 class ShoppingAnalyticsRepository {
   const ShoppingAnalyticsRepository(this._dio);
 
   final Dio _dio;
 
+  /// [period] is `week`, `month` or `year` (backend default `month`);
+  /// [months] is the history window (backend default 3).
   Future<SpendingOverview> fetchSpending({
     String? period,
     int? months,
     CancelToken? cancelToken,
   }) async {
-    return _emptyOnFail<SpendingOverview>(
-      () async {
-        final response = await _guard(
-          () => _dio.get<Map<String, dynamic>>(
-            PantryApiPaths.shoppingAnalyticsSpending(period, months),
-            cancelToken: cancelToken,
-          ),
-        );
-        return SpendingOverview.fromJson(response.data ?? const {});
-      },
-      const SpendingOverview(),
+    final data = await _get(
+      PantryApiPaths.shoppingAnalyticsSpending(period, months),
       cancelToken,
     );
+    return SpendingOverview.fromJson(data);
   }
 
+  /// Items bought at least twice in the last year, most frequent first
+  /// (backend default [limit] 20).
   Future<FrequencyResult> fetchFrequency({
     int? limit,
     CancelToken? cancelToken,
   }) async {
-    return _emptyOnFail<FrequencyResult>(
-      () async {
-        final response = await _guard(
-          () => _dio.get<Map<String, dynamic>>(
-            PantryApiPaths.shoppingAnalyticsFrequency(limit),
-            cancelToken: cancelToken,
-          ),
-        );
-        return FrequencyResult.fromJson(response.data ?? const {});
-      },
-      const FrequencyResult(),
+    final data = await _get(
+      PantryApiPaths.shoppingAnalyticsFrequency(limit),
       cancelToken,
     );
+    return FrequencyResult.fromJson(data);
   }
 
+  /// Items bought in [month] (1-12, backend default: current month) in earlier
+  /// years but not yet this year.
   Future<SeasonalResult> fetchSeasonal({
     int? month,
     CancelToken? cancelToken,
   }) async {
-    return _emptyOnFail<SeasonalResult>(
-      () async {
-        final response = await _guard(
-          () => _dio.get<Map<String, dynamic>>(
-            PantryApiPaths.shoppingAnalyticsSeasonal(month),
-            cancelToken: cancelToken,
-          ),
-        );
-        return SeasonalResult.fromJson(response.data ?? const {});
-      },
-      const SeasonalResult(),
+    final data = await _get(
+      PantryApiPaths.shoppingAnalyticsSeasonal(month),
       cancelToken,
     );
+    return SeasonalResult.fromJson(data);
   }
 
-  // ponytail: backend analytics endpoints 500 on empty input (e.g. user with no
-  // purchases). Treat as "no data yet" — the UI already renders empty arrays
-  // gracefully. Remove when backend returns 200/empty for empty input.
-  Future<T> _emptyOnFail<T>(
-    Future<T> Function() request,
-    T fallback,
+  Future<Map<String, dynamic>> _get(
+    String path,
     CancelToken? cancelToken,
   ) async {
     try {
-      return await request();
-    } on DioException catch (error) {
-      if (cancelToken?.isCancelled == true ||
-          error.type == DioExceptionType.cancel) {
-        rethrow;
-      }
-      return fallback;
-    }
-  }
-
-  Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
-    try {
-      return await request();
+      final response = await _dio.get<Map<String, dynamic>>(
+        path,
+        cancelToken: cancelToken,
+      );
+      return response.data ?? const <String, dynamic>{};
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       printError(
         error,
         error.stackTrace,
-        '[ShoppingAnalyticsRepository] request failed',
+        '[ShoppingAnalyticsRepository] GET $path failed',
       );
       throw ApiErrorMapper.map(error);
     }

@@ -6,15 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../food/data/food_repository.dart';
-import '../../../food/models/food_models.dart';
-import '../../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
-import '../../data/shopping_stores_controller.dart';
-import '../../models/shopping_models.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/fold_aware_pane.dart';
 import '../../../../core/widgets/loading_view.dart';
+import '../../../food/data/food_repository.dart';
+import '../../../food/models/food_models.dart';
+import '../../data/shopping_stores_controller.dart';
+import '../../models/shopping_models.dart';
 
 class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
   const StoreAisleCategoryMapSheet({super.key, required this.store});
@@ -28,6 +27,9 @@ class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
 
 class _StoreAisleCategoryMapSheetState
     extends ConsumerState<StoreAisleCategoryMapSheet> {
+  /// Aisles with guaranteed unique ids: legacy aisles without one could not
+  /// be mapped at all before (their chips were disabled).
+  late List<StoreAisle> _aisles;
   late Map<String, Set<String>> _selected;
   List<FoodCategoryOut> _categories = const <FoodCategoryOut>[];
   bool _submitting = false;
@@ -37,12 +39,15 @@ class _StoreAisleCategoryMapSheetState
   @override
   void initState() {
     super.initState();
+    final normalized = normalizeStoreAisles(
+      widget.store.aisles,
+      widget.store.aisleCategoryMap,
+    );
+    _aisles = normalized.aisles;
     _selected = <String, Set<String>>{
-      for (final aisle in widget.store.aisles)
-        if (aisle.id != null)
-          aisle.id!:
-              (widget.store.aisleCategoryMap[aisle.id!] ?? const <String>[])
-                  .toSet(),
+      for (final aisle in _aisles)
+        aisle.id!: (normalized.categoryMap[aisle.id!] ?? const <String>[])
+            .toSet(),
     };
     _loadCategories();
   }
@@ -100,28 +105,19 @@ class _StoreAisleCategoryMapSheetState
     };
 
     setState(() => _submitting = true);
-    var succeeded = false;
-    try {
-      await ref
-          .read(shoppingStoresControllerProvider.notifier)
-          .updateStore(
-            widget.store.id,
-            StoreUpdate(
-              name: widget.store.name,
-              description: widget.store.description,
-              address: widget.store.address,
-              color: widget.store.color,
-              aisles: widget.store.aisles,
-              aisleCategoryMap: mapping,
-            ),
-          );
-      if (!mounted) return;
-      succeeded =
-          ref.read(shoppingStoresControllerProvider).mutationStatus ==
-          ShoppingMutationStatus.success;
-    } catch (_) {
-      succeeded = false;
-    }
+    final succeeded = await ref
+        .read(shoppingStoresControllerProvider.notifier)
+        .updateStore(
+          widget.store.id,
+          StoreUpdate(
+            name: widget.store.name,
+            description: widget.store.description,
+            address: widget.store.address,
+            color: widget.store.color,
+            aisles: _aisles,
+            aisleCategoryMap: mapping,
+          ),
+        );
 
     if (!mounted) return;
     if (succeeded) {
@@ -248,7 +244,7 @@ class _StoreAisleCategoryMapSheetState
                                 _submitting ||
                                     _loading ||
                                     _loadFailed ||
-                                    widget.store.aisles.isEmpty
+                                    _aisles.isEmpty
                                 ? null
                                 : _save,
                             child: _submitting
@@ -309,7 +305,7 @@ class _StoreAisleCategoryMapSheetState
       );
     }
 
-    if (widget.store.aisles.isEmpty) {
+    if (_aisles.isEmpty) {
       return EmptyStateView(
         icon: Icons.location_on_outlined,
         title: l10n.shoppingNoAislesToMap,
@@ -325,11 +321,11 @@ class _StoreAisleCategoryMapSheetState
 
     return ListView.separated(
       padding: const EdgeInsets.all(HoomiSpacing.md),
-      itemCount: widget.store.aisles.length,
+      itemCount: _aisles.length,
       separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.md),
       itemBuilder: (context, index) {
-        final aisle = widget.store.aisles[index];
-        final aisleId = aisle.id;
+        final aisle = _aisles[index];
+        final aisleId = aisle.id!;
         return DecoratedBox(
           decoration: BoxDecoration(
             color: colors.surface,
@@ -355,12 +351,9 @@ class _StoreAisleCategoryMapSheetState
                     for (final category in _categories)
                       FilterChip(
                         label: Text(category.name),
-                        selected:
-                            aisleId != null &&
-                            (_selected[aisleId] ?? const <String>{}).contains(
-                              category.id,
-                            ),
-                        onSelected: aisleId == null || _submitting
+                        selected: (_selected[aisleId] ?? const <String>{})
+                            .contains(category.id),
+                        onSelected: _submitting
                             ? null
                             : (_) => _toggle(aisleId, category.id),
                       ),

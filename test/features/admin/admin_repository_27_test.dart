@@ -27,17 +27,29 @@ void main() {
           ),
         ).thenAnswer(
           (_) async => Response(
-            data: {
-              'items': [
-                {
-                  'id': 't1',
-                  'name': 'Pro',
-                  'limits': {'itemLimit': 100},
-                  'price': 9.99,
-                  'stripeLink': null,
-                },
-              ],
-            },
+            // Backend repo.SubscriptionTierOut, as a plain list.
+            data: [
+              {
+                'id': 't1',
+                'name': 'Pro',
+                'slug': 'pro',
+                'description': '',
+                'sortOrder': 1,
+                'isDefault': false,
+                'isTrial': false,
+                'isActive': true,
+                'maxCollections': 3,
+                'storageLimitMb': 0,
+                'allowedModules': null,
+                'priceDisplay': '',
+                'stripeLink': '',
+                'stripePriceIds': null,
+                'priceCents': 999,
+                'currency': 'usd',
+                'createdAt': '2026-01-01T00:00:00Z',
+                'updatedAt': '2026-01-01T00:00:00Z',
+              },
+            ],
             statusCode: 200,
             requestOptions: RequestOptions(path: ''),
           ),
@@ -46,6 +58,9 @@ void main() {
         final result = await repository.fetchTiers();
         expect(result, isA<List<AdminSubscriptionTier>>());
         expect(result.first.id, 't1');
+        expect(result.first.priceCents, 999);
+        expect(result.first.maxCollections, 3);
+        expect(result.first.billingInterval, isNull);
       },
     );
 
@@ -60,9 +75,12 @@ void main() {
               {
                 'id': 'c1',
                 'name': 'My Home',
-                'ownerEmail': 'a@test.com',
-                'itemCount': 42,
-                'createdAt': '2026-01-01T00:00:00.000Z',
+                // Go encodes a collection without owners as null.
+                'owners': null,
+                'memberCount': 42,
+                'require2fa': true,
+                'currency': 'usd',
+                'createdAt': '2026-01-01T00:00:00Z',
               },
             ],
             statusCode: 200,
@@ -73,6 +91,8 @@ void main() {
         final result = await repository.fetchCollections();
         expect(result, isA<List<AdminCollection>>());
         expect(result.first.id, 'c1');
+        expect(result.first.owners, isEmpty);
+        expect(result.first.require2fa, isTrue);
       },
     );
 

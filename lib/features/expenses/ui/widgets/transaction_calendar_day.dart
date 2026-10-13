@@ -30,6 +30,9 @@ class TransactionCalendarDay extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final compact = NumberFormat.compact(
+      locale: Localizations.localeOf(context).toString(),
+    );
 
     return Material(
       color: isSelected
@@ -97,7 +100,7 @@ class TransactionCalendarDay extends StatelessWidget {
                 children: [
                   if (income > 0)
                     Text(
-                      '+${NumberFormat.compact().format(income)}',
+                      '+${compact.format(income)}',
                       style: TextStyle(
                         fontSize: 9,
                         fontWeight: FontWeight.w600,
@@ -108,7 +111,7 @@ class TransactionCalendarDay extends StatelessWidget {
                     ),
                   if (expense > 0)
                     Text(
-                      '-${NumberFormat.compact().format(expense)}',
+                      '-${compact.format(expense)}',
                       style: TextStyle(
                         fontSize: 9,
                         fontWeight: FontWeight.w600,

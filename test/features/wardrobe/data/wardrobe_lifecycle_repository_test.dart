@@ -109,7 +109,7 @@ void main() {
 
       expect(adapter.lastRequest?.method, 'GET');
       expect(adapter.lastRequest?.path, '/api/v1/wardrobe/items/item-1/care');
-      expect(adapter.lastRequest?.headers['X-Group-Id'], 'group-123');
+      expect(adapter.lastRequest?.headers['X-Tenant'], 'group-123');
       expect(care.washTemp, 'wash_30');
       expect(care.timesWashed, 3);
     });

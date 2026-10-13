@@ -6,9 +6,9 @@ import '../../../core/logging/logs.dart';
 import '../../locations/data/locations_repository.dart';
 import '../../locations/models/location_models.dart';
 import '../../items/data/items_repository.dart';
-import '../../items/models/item_models.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 enum PrintingKanbanStatus { initial, loading, loaded, empty, failure }
 
@@ -78,11 +78,12 @@ class PrintingKanbanState {
 class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
   PrintingKanbanController({
     required LocationsRepository locationsRepository,
+    // Unused since moves go through the spool PUT; kept so callers and
+    // tests constructing the controller stay source-compatible.
     required ItemsRepository itemsRepository,
     required PrintingRepository printingRepository,
     required SharedPreferences prefs,
   }) : _locationsRepository = locationsRepository,
-       _itemsRepository = itemsRepository,
        _printingRepository = printingRepository,
        _prefs = prefs,
        super(
@@ -97,7 +98,6 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
   }
 
   final LocationsRepository _locationsRepository;
-  final ItemsRepository _itemsRepository;
   final PrintingRepository _printingRepository;
   final SharedPreferences _prefs;
   CancelToken? _cancelToken;
@@ -202,12 +202,15 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
     );
   }
 
-  Future<void> moveItem(
+  /// Moves spool [itemId] to [targetLocationId] optimistically. Returns
+  /// false (columns reverted, [PrintingKanbanState.error] set) when the
+  /// server rejects it, so the screen can show failure feedback.
+  Future<bool> moveItem(
     String itemId,
     String sourceLocationId,
     String targetLocationId,
   ) async {
-    if (sourceLocationId == targetLocationId) return;
+    if (sourceLocationId == targetLocationId) return true;
 
     // Optimistic update
     final oldColumns = state.columns;
@@ -232,21 +235,23 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
       return col;
     }).toList();
 
-    state = state.copyWith(columns: newColumns);
+    state = state.copyWith(columns: newColumns, clearError: true);
 
     try {
-      await _itemsRepository.bulkEdit(
-        BulkEditRequest(
-          itemIds: [itemId],
-          action: BulkEditAction.setLocation,
-          value: targetLocationId,
-        ),
+      // Columns hold spools, not items: the items bulk-edit endpoint never
+      // matched these ids, so the move reverted on the next refresh.
+      // Spool PUT only touches the keys sent (plus locationId).
+      await _printingRepository.updateSpool(
+        itemId,
+        SpoolUpdate(locationId: targetLocationId),
       );
+      return true;
     } catch (e) {
       // Revert on error
-      if (!mounted) return;
+      if (!mounted) return false;
       printError(e, null, '[PrintingKanbanController] moveItem failed');
-      state = state.copyWith(columns: oldColumns);
+      state = state.copyWith(columns: oldColumns, error: e);
+      return false;
     }
   }
 
@@ -290,6 +295,7 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
 
 final printingKanbanControllerProvider =
     StateNotifierProvider<PrintingKanbanController, PrintingKanbanState>((ref) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       return PrintingKanbanController(
         locationsRepository: ref.watch(locationsRepositoryProvider),
         itemsRepository: ref.watch(itemsRepositoryProvider),

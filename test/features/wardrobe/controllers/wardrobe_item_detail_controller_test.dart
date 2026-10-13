@@ -88,20 +88,21 @@ void main() {
       expect(controller.state.status, WardrobeItemDetailStatus.forbidden);
     });
 
-    test('a soft-deleted item\'s 500 (items.md blocker) is a plain failure, '
-        'never special-cased as deleted/not-found', () async {
-      when(
-        () => repository.fetchItem(
-          'item-1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenThrow(const ServerException(message: 'Unknown Error'));
+    test(
+      'a soft-deleted item is a 404 and shows as not found (WR16)',
+      () async {
+        when(
+          () => repository.fetchItem(
+            'item-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(const NotFoundException(message: 'item deleted'));
 
-      await controller.load();
+        await controller.load();
 
-      expect(controller.state.status, WardrobeItemDetailStatus.failure);
-      expect(controller.state.status, isNot(WardrobeItemDetailStatus.notFound));
-    });
+        expect(controller.state.status, WardrobeItemDetailStatus.notFound);
+      },
+    );
   });
 
   group('update', () {
@@ -169,7 +170,8 @@ void main() {
   });
 
   group('delete', () {
-    test('deleteItem clears the loaded item on success', () async {
+    test('deleteItem succeeds and keeps the last item so the screen can '
+        'keep rendering through the pop transition', () async {
       when(
         () => repository.fetchItem(
           'item-1',
@@ -188,7 +190,7 @@ void main() {
       final ok = await controller.deleteItem();
 
       expect(ok, isTrue);
-      expect(controller.state.item, isNull);
+      expect(controller.state.item, isNotNull);
       expect(controller.state.deleteStatus, WardrobeMutationStatus.success);
     });
   });

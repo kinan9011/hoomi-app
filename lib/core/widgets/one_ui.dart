@@ -343,30 +343,58 @@ class HoomiOneUiViewingHeader extends StatelessWidget {
             top: HoomiOneUi.sectionSpacing,
             bottom: HoomiOneUi.sectionSpacing,
           ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Column(
+          child: Builder(
+            builder: (context) {
+              final heading = Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      title,
+                      style: HoomiOneUi.expandedTitle(context),
+                      // 40px is already large text. Scaling it 2x gives 80px
+                      // glyphs that break single words letter by letter on
+                      // phones, so cap it like platform large titles do.
+                      textScaler: MediaQuery.textScalerOf(
+                        context,
+                      ).clamp(maxScaleFactor: 1.3),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    subtitle,
+                    style: HoomiOneUi.body(
+                      context,
+                    )?.copyWith(color: colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              );
+              if (action == null) return heading;
+              // At large text sizes or phone widths there is no room beside
+              // the title (it wraps a letter or two per line), so the action
+              // moves below it instead.
+              if (largeText || size.width < 480) {
+                return Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: HoomiOneUi.expandedTitle(context)),
-                    const SizedBox(height: 8),
-                    Text(
-                      subtitle,
-                      style: HoomiOneUi.body(
-                        context,
-                      )?.copyWith(color: colorScheme.onSurfaceVariant),
-                    ),
+                    heading,
+                    const SizedBox(height: HoomiOneUi.internalPadding),
+                    action!,
                   ],
-                ),
-              ),
-              if (action != null && !largeText) ...[
-                const SizedBox(width: HoomiOneUi.sectionSpacing),
-                action!,
-              ],
-            ],
+                );
+              }
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(child: heading),
+                  const SizedBox(width: HoomiOneUi.sectionSpacing),
+                  action!,
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -468,6 +496,9 @@ class HoomiOneUiSubmitBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    // Never accept a second submit while one is in flight, even if the caller
+    // forgot to null out [onSubmit].
+    final effectiveOnSubmit = isSubmitting ? null : onSubmit;
 
     return HoomiOneUiBottomActionBar(
       maxWidth: HoomiOneUi.formMaxContentWidth,
@@ -476,25 +507,40 @@ class HoomiOneUiSubmitBar extends StatelessWidget {
           final isWide = constraints.maxWidth >= 720;
           final cancelButton = FilledButton.tonal(
             onPressed: onCancel,
-            child: Text(cancelLabel),
+            child: Text(
+              cancelLabel,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           );
           final submitButton = FilledButton(
-            onPressed: onSubmit,
+            onPressed: effectiveOnSubmit,
             child: AnimatedSwitcher(
               duration: HoomiOneUi.motionDuration(
                 context,
                 const Duration(milliseconds: 180),
               ),
               child: isSubmitting
-                  ? SizedBox.square(
+                  ? Semantics(
                       key: const ValueKey('progress'),
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: colorScheme.onPrimary,
+                      label: submitLabel,
+                      child: SizedBox.square(
+                        dimension: 20,
+                        // The button is disabled while submitting, so draw
+                        // in the disabled foreground — onPrimary would be
+                        // white-on-light-grey and invisible.
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: colorScheme.onSurface.withValues(alpha: 0.38),
+                        ),
                       ),
                     )
-                  : Text(submitLabel, key: const ValueKey('label')),
+                  : Text(
+                      submitLabel,
+                      key: const ValueKey('label'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
             ),
           );
 
@@ -506,6 +552,20 @@ class HoomiOneUiSubmitBar extends StatelessWidget {
                 const SizedBox(width: HoomiOneUi.sectionSpacing),
                 SizedBox(width: 240, child: submitButton),
               ],
+            );
+          }
+
+          // The cancel slot is a third of the row. Below ~100dp per text
+          // scale step "Cancel"/"Abbrechen" wrapped one letter per line
+          // (320dp phones, or large text), so stack the buttons instead.
+          final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+          final cancelSlot =
+              (constraints.maxWidth - HoomiOneUi.sectionSpacing) / 3;
+          if (cancelSlot < 100 * textScale) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [submitButton, const SizedBox(height: 8), cancelButton],
             );
           }
 

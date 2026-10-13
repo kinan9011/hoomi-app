@@ -1,12 +1,12 @@
-// `/wardrobe/ai` (Wave 7) — suggestions + photo-proposal inbox. Any member
-// can read (ai.md); accept/reject/undo/create are owner-only, gated by
-// `canManageAI`. The whole surface is hidden behind
-// `wardrobeAiAvailabilityProvider.providerReady` at the call site that
-// links here (tools menu) — this screen itself still renders an honest
-// "not configured" state if reached directly (e.g. a stale bookmark),
-// rather than crashing or showing an empty list with no explanation.
-
-import 'dart:convert';
+// `/wardrobe/ai` (Wave 7) — suggestions + photo-proposal inbox. Owner-only
+// (`canManageAI`): members get 403 on the settings, suggestion list and
+// audit (WR52), so they see an owner-only state. The screen renders an
+// honest "not configured" state when
+// the provider is not ready (no AI call is ever made before an owner has
+// configured it), and every create goes through the consent sheet first.
+//
+// Backend enums (kind, status, source, field key) are always shown through
+// localized labels (`wardrobe_ai_labels.dart`), never as raw tokens.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,15 +23,11 @@ import '../../controllers/wardrobe_ai_inbox_controller.dart';
 import '../../data/wardrobe_ai_availability_provider.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_ai_models.dart';
+import '../items/wardrobe_item_format.dart';
+import '../transfer/wardrobe_field_labels.dart';
 import 'wardrobe_ai_consent_sheet.dart';
-
-const _suggestionKinds = [
-  'outfit_idea',
-  'gap_analysis',
-  'resale_copy',
-  'packing_list',
-  'capsule_wardrobe',
-];
+import 'wardrobe_ai_labels.dart';
+import 'wardrobe_ai_status_chip.dart';
 
 class WardrobeAiScreen extends ConsumerWidget {
   const WardrobeAiScreen({super.key});
@@ -39,9 +35,23 @@ class WardrobeAiScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final availability = ref.watch(wardrobeAiAvailabilityProvider);
     final capabilities = ref.watch(wardrobeCapabilitiesProvider);
+    // WR52: AI settings, suggestions and the audit 403 for members.
+    if (!capabilities.canManageAI) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.wardrobeAiTitle)),
+        body: EmptyStateView(
+          icon: Icons.lock_outline,
+          title: l10n.wardrobeOwnerOnlyTitle,
+        ),
+      );
+    }
+    final availability = ref.watch(wardrobeAiAvailabilityProvider);
     final ready = availability.valueOrNull?.providerReady ?? false;
+    final canCreate =
+        capabilities.canManageAI &&
+        ready &&
+        (availability.valueOrNull?.generativeEnabled ?? false);
 
     return DefaultTabController(
       length: 2,
@@ -59,6 +69,12 @@ class WardrobeAiScreen extends ConsumerWidget {
                 )
               : null,
           actions: [
+            if (capabilities.canManageAI)
+              IconButton(
+                tooltip: l10n.wardrobeAiSettingsTitle,
+                icon: const Icon(Icons.tune),
+                onPressed: () => context.push(Routes.wardrobeAiSettings_),
+              ),
             IconButton(
               tooltip: l10n.wardrobeAiAuditAction,
               icon: const Icon(Icons.history),
@@ -90,18 +106,17 @@ class WardrobeAiScreen extends ConsumerWidget {
             return const _WardrobeAiInboxBody();
           },
         ),
-        floatingActionButton: availability.maybeWhen(
-          data: (data) =>
-              capabilities.canManageAI &&
-                  data.providerReady &&
-                  data.generativeEnabled
-              ? FloatingActionButton(
-                  onPressed: () => _openCreateSuggestion(context, ref, data),
-                  child: const Icon(Icons.auto_awesome),
-                )
-              : null,
-          orElse: () => null,
-        ),
+        floatingActionButton: canCreate
+            ? FloatingActionButton(
+                tooltip: l10n.wardrobeAiNewSuggestionTitle,
+                onPressed: () => _openCreateSuggestion(
+                  context,
+                  ref,
+                  availability.requireValue,
+                ),
+                child: const Icon(Icons.auto_awesome),
+              )
+            : null,
       ),
     );
   }
@@ -115,13 +130,17 @@ class WardrobeAiScreen extends ConsumerWidget {
     final picked = await showModalBottomSheet<(String, String)>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _NewSuggestionSheet(l10n: l10n),
+      showDragHandle: true,
+      builder: (_) => const _NewSuggestionSheet(),
     );
     if (picked == null || !context.mounted) return;
 
+    final model = availability.settings?.model.trim() ?? '';
     final consented = await showWardrobeAiConsentSheet(
       context,
-      providerLabel: availability.settings?.model ?? '',
+      providerLabel: model.isEmpty
+          ? l10n.wardrobeAiConsentProviderFallback
+          : model,
       dataPoints: [
         l10n.wardrobeAiConsentSuggestionItems,
         l10n.wardrobeAiConsentSuggestionMeasurementsWithheld,
@@ -129,51 +148,60 @@ class WardrobeAiScreen extends ConsumerWidget {
     );
     if (!consented || !context.mounted) return;
 
-    final ok = await ref
+    final failure = await ref
         .read(wardrobeAiInboxControllerProvider.notifier)
         .createSuggestion(
           kind: picked.$1,
           hint: picked.$2.isEmpty ? null : picked.$2,
         );
     if (!context.mounted) return;
-    final error = ref.read(wardrobeAiInboxControllerProvider).createError;
-    ref.read(wardrobeAiInboxControllerProvider.notifier).clearCreateFeedback();
-    final message = ok
-        ? l10n.wardrobeAiSuggestionRequested
-        : _createErrorMessage(error, l10n);
+    final message = switch (failure) {
+      null => l10n.wardrobeAiSuggestionRequested,
+      WardrobeAiCreateFailure.disabledByHost =>
+        l10n.wardrobeAiSuggestionDisabledByHost,
+      WardrobeAiCreateFailure.alreadyRequested =>
+        l10n.wardrobeAiSuggestionAlreadyRequested,
+      WardrobeAiCreateFailure.other => l10n.wardrobeAiSuggestionCreateError,
+    };
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(message)));
   }
-
-  String _createErrorMessage(Object? error, AppLocalizations l10n) {
-    final code = _statusCode(error);
-    if (code == 409) return l10n.wardrobeAiSuggestionDisabledByHost;
-    if (code == 422) return l10n.wardrobeAiSuggestionAlreadyRequested;
-    return l10n.wardrobeAiSuggestionCreateError;
-  }
 }
 
-int? _statusCode(Object? error) {
-  // Repository maps status codes to AppException subtypes; distinguish by
-  // the exception's runtime type name to avoid importing every subtype
-  // just for a switch that would otherwise duplicate ApiErrorMapper.
-  final typeName = error?.runtimeType.toString();
-  if (typeName == 'ConflictException') return 409;
-  if (typeName == 'ValidationException') return 422;
-  return null;
+/// Runs an accept/reject/undo and reports the outcome in a snackbar.
+Future<void> _runAction(
+  BuildContext context,
+  Future<WardrobeAiActionResult> Function() action, {
+  required String successMessage,
+}) async {
+  final l10n = AppLocalizations.of(context)!;
+  final messenger = ScaffoldMessenger.of(context);
+  final result = await action();
+  final message = switch (result) {
+    WardrobeAiActionResult.success => successMessage,
+    WardrobeAiActionResult.conflict => l10n.wardrobeAiActionConflict,
+    WardrobeAiActionResult.cannotApply =>
+      l10n.wardrobeAiSuggestionApplyUnavailable,
+    WardrobeAiActionResult.failed => l10n.wardrobeAiActionFailed,
+  };
+  messenger.showSnackBar(SnackBar(content: Text(message)));
+}
+
+String _formatDateTime(BuildContext context, DateTime value) {
+  final locale = Localizations.localeOf(context).toString();
+  return DateFormat.yMMMd(locale).add_jm().format(value.toLocal());
 }
 
 class _NewSuggestionSheet extends StatefulWidget {
-  const _NewSuggestionSheet({required this.l10n});
-  final AppLocalizations l10n;
+  const _NewSuggestionSheet();
 
   @override
   State<_NewSuggestionSheet> createState() => _NewSuggestionSheetState();
 }
 
 class _NewSuggestionSheetState extends State<_NewSuggestionSheet> {
-  String _kind = _suggestionKinds.first;
+  String _kind = kWardrobeSuggestionKinds.first;
   final _hintCtrl = TextEditingController();
 
   @override
@@ -182,21 +210,17 @@ class _NewSuggestionSheetState extends State<_NewSuggestionSheet> {
     super.dispose();
   }
 
-  String _kindLabel(String kind) => switch (kind) {
-    'outfit_idea' => widget.l10n.wardrobeAiKindOutfitIdea,
-    'gap_analysis' => widget.l10n.wardrobeAiKindGapAnalysis,
-    'resale_copy' => widget.l10n.wardrobeAiKindResaleCopy,
-    'packing_list' => widget.l10n.wardrobeAiKindPackingList,
-    'capsule_wardrobe' => widget.l10n.wardrobeAiKindCapsuleWardrobe,
-    _ => kind,
-  };
-
   @override
   Widget build(BuildContext context) {
-    final l10n = widget.l10n;
+    final l10n = AppLocalizations.of(context)!;
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: SingleChildScrollView(
+        padding: EdgeInsetsDirectional.fromSTEB(
+          HoomiSpacing.md,
+          0,
+          HoomiSpacing.md,
+          MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -208,21 +232,30 @@ class _NewSuggestionSheetState extends State<_NewSuggestionSheet> {
             const SizedBox(height: HoomiSpacing.md),
             DropdownButtonFormField<String>(
               initialValue: _kind,
+              isExpanded: true,
               items: [
-                for (final kind in _suggestionKinds)
-                  DropdownMenuItem(value: kind, child: Text(_kindLabel(kind))),
+                for (final kind in kWardrobeSuggestionKinds)
+                  DropdownMenuItem(
+                    value: kind,
+                    child: Text(
+                      wardrobeAiSuggestionKindLabel(l10n, kind),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
               ],
               onChanged: (v) => setState(() => _kind = v ?? _kind),
-              decoration: InputDecoration(
-                label: Text(l10n.wardrobeAiKindLabel),
-              ),
+              decoration: InputDecoration(labelText: l10n.wardrobeAiKindLabel),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             TextField(
               controller: _hintCtrl,
+              minLines: 1,
+              maxLines: 3,
+              maxLength: 500,
+              textInputAction: TextInputAction.done,
               decoration: InputDecoration(labelText: l10n.wardrobeAiHintLabel),
             ),
-            const SizedBox(height: HoomiSpacing.md),
+            const SizedBox(height: HoomiSpacing.sm),
             FilledButton(
               onPressed: () =>
                   Navigator.of(context).pop((_kind, _hintCtrl.text.trim())),
@@ -235,20 +268,15 @@ class _NewSuggestionSheetState extends State<_NewSuggestionSheet> {
   }
 }
 
-class _WardrobeAiInboxBody extends ConsumerStatefulWidget {
+class _WardrobeAiInboxBody extends ConsumerWidget {
   const _WardrobeAiInboxBody();
 
   @override
-  ConsumerState<_WardrobeAiInboxBody> createState() =>
-      _WardrobeAiInboxBodyState();
-}
-
-class _WardrobeAiInboxBodyState extends ConsumerState<_WardrobeAiInboxBody> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(wardrobeAiInboxControllerProvider);
     final canManage = ref.watch(wardrobeCapabilitiesProvider).canManageAI;
+    final notifier = ref.read(wardrobeAiInboxControllerProvider.notifier);
 
     if (state.loading && state.suggestions.isEmpty && state.proposals.isEmpty) {
       return const LoadingView();
@@ -258,58 +286,139 @@ class _WardrobeAiInboxBodyState extends ConsumerState<_WardrobeAiInboxBody> {
         state.proposals.isEmpty) {
       return ErrorView(
         message: l10n.wardrobeAiInboxLoadError,
-        onRetry: () =>
-            ref.read(wardrobeAiInboxControllerProvider.notifier).load(),
+        onRetry: notifier.load,
+      );
+    }
+
+    Widget list({
+      required int count,
+      required IconData emptyIcon,
+      required String emptyTitle,
+      required Widget Function(BuildContext, int) builder,
+    }) {
+      return RefreshIndicator(
+        onRefresh: notifier.load,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            if (count == 0) {
+              // Scrollable so pull-to-refresh still works when empty.
+              return ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  SizedBox(
+                    height: constraints.maxHeight,
+                    child: EmptyStateView(icon: emptyIcon, title: emptyTitle),
+                  ),
+                ],
+              );
+            }
+            return ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: wardrobeAiListPadding(constraints.maxWidth),
+              itemCount: count,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: HoomiSpacing.sm),
+              itemBuilder: builder,
+            );
+          },
+        ),
       );
     }
 
     return TabBarView(
       children: [
-        RefreshIndicator(
-          onRefresh: () =>
-              ref.read(wardrobeAiInboxControllerProvider.notifier).load(),
-          child: state.suggestions.isEmpty
-              ? EmptyStateView(
-                  icon: Icons.auto_awesome_outlined,
-                  title: l10n.wardrobeAiSuggestionsEmpty,
-                )
-              : ListView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: state.suggestions.length,
-                  itemBuilder: (context, index) => _SuggestionTile(
-                    suggestion: state.suggestions[index],
-                    canManage: canManage,
-                    busy: state.mutatingIds.contains(
-                      state.suggestions[index].id,
-                    ),
-                  ),
-                ),
+        list(
+          count: state.suggestions.length,
+          emptyIcon: Icons.auto_awesome_outlined,
+          emptyTitle: l10n.wardrobeAiSuggestionsEmpty,
+          builder: (context, index) {
+            final suggestion = state.suggestions[index];
+            return _SuggestionCard(
+              suggestion: suggestion,
+              canManage: canManage,
+              busy: state.mutatingIds.contains(suggestion.id),
+            );
+          },
         ),
-        RefreshIndicator(
-          onRefresh: () =>
-              ref.read(wardrobeAiInboxControllerProvider.notifier).load(),
-          child: state.proposals.isEmpty
-              ? EmptyStateView(
-                  icon: Icons.photo_camera_back_outlined,
-                  title: l10n.wardrobeAiProposalsEmpty,
-                )
-              : ListView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: state.proposals.length,
-                  itemBuilder: (context, index) => _ProposalTile(
-                    proposal: state.proposals[index],
-                    canManage: canManage,
-                    busy: state.mutatingIds.contains(state.proposals[index].id),
-                  ),
-                ),
+        list(
+          count: state.proposals.length,
+          emptyIcon: Icons.photo_camera_back_outlined,
+          emptyTitle: l10n.wardrobeAiProposalsEmpty,
+          builder: (context, index) {
+            final proposal = state.proposals[index];
+            return _ProposalCard(
+              proposal: proposal,
+              canManage: canManage,
+              busy: state.mutatingIds.contains(proposal.id),
+            );
+          },
         ),
       ],
     );
   }
 }
 
-class _SuggestionTile extends ConsumerWidget {
-  const _SuggestionTile({
+/// Reject/accept (or undo) buttons under a card. [OverflowBar] wraps the
+/// buttons onto their own lines on narrow screens / large text instead of
+/// squeezing their labels.
+class _DecisionBar extends StatelessWidget {
+  const _DecisionBar({
+    required this.busy,
+    this.onReject,
+    this.onAccept,
+    this.onUndo,
+  });
+
+  final bool busy;
+  final VoidCallback? onReject;
+  final VoidCallback? onAccept;
+  final VoidCallback? onUndo;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    if (busy) {
+      return const Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: Padding(
+          padding: EdgeInsets.all(HoomiSpacing.sm),
+          child: SizedBox.square(
+            dimension: 24,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      );
+    }
+    return OverflowBar(
+      alignment: MainAxisAlignment.end,
+      spacing: HoomiSpacing.sm,
+      overflowAlignment: OverflowBarAlignment.end,
+      children: [
+        if (onUndo != null)
+          TextButton.icon(
+            onPressed: onUndo,
+            icon: const Icon(Icons.undo),
+            label: Text(l10n.wardrobeAiUndo),
+          ),
+        if (onReject != null)
+          OutlinedButton.icon(
+            onPressed: onReject,
+            icon: const Icon(Icons.close),
+            label: Text(l10n.wardrobeAiReject),
+          ),
+        if (onAccept != null)
+          FilledButton.icon(
+            onPressed: onAccept,
+            icon: const Icon(Icons.check),
+            label: Text(l10n.wardrobeAiAccept),
+          ),
+      ],
+    );
+  }
+}
+
+class _SuggestionCard extends ConsumerWidget {
+  const _SuggestionCard({
     required this.suggestion,
     required this.canManage,
     required this.busy,
@@ -322,77 +431,170 @@ class _SuggestionTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final pending = suggestion.status == 'pending';
-    return ListTile(
-      title: Text(suggestion.kind),
-      subtitle: Text(
-        suggestion.reasoning.isEmpty ? suggestion.status : suggestion.reasoning,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      ),
-      trailing: pending && canManage
-          ? busy
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        tooltip: l10n.wardrobeAiReject,
-                        icon: const Icon(Icons.close),
-                        onPressed: () => ref
-                            .read(wardrobeAiInboxControllerProvider.notifier)
-                            .rejectSuggestion(suggestion.id),
-                      ),
-                      IconButton(
-                        tooltip: l10n.wardrobeAiAccept,
-                        icon: const Icon(Icons.check),
-                        onPressed: () => ref
-                            .read(wardrobeAiInboxControllerProvider.notifier)
-                            .acceptSuggestion(suggestion.id),
-                      ),
-                    ],
-                  )
-          : Chip(label: Text(suggestion.status)),
-      onTap: () => _openDetail(context),
-    );
-  }
+    final waiting =
+        suggestion.reasoning.isEmpty ||
+        suggestion.reasoning == kWardrobeAiPendingRunnerReasoning;
+    final notifier = ref.read(wardrobeAiInboxControllerProvider.notifier);
 
-  void _openDetail(BuildContext context) {
-    const encoder = JsonEncoder.withIndent('  ');
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => SafeArea(
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _openDetail(context, ref),
         child: Padding(
           padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  suggestion.kind,
-                  style: Theme.of(context).textTheme.titleMedium,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      wardrobeAiSuggestionKindLabel(l10n, suggestion.kind),
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Flexible(
+                    child: WardrobeAiStatusChip(status: suggestion.status),
+                  ),
+                ],
+              ),
+              const SizedBox(height: HoomiSpacing.xs),
+              Text(
+                waiting
+                    ? l10n.wardrobeAiSuggestionWaiting
+                    : suggestion.reasoning,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: waiting ? theme.colorScheme.onSurfaceVariant : null,
+                  fontStyle: waiting ? FontStyle.italic : null,
                 ),
+              ),
+              const SizedBox(height: HoomiSpacing.xs),
+              Text(
+                l10n.wardrobeAiCreatedOn(
+                  _formatDateTime(context, suggestion.createdAt),
+                ),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              if (pending && canManage) ...[
                 const SizedBox(height: HoomiSpacing.sm),
-                Text(suggestion.reasoning),
-                const SizedBox(height: HoomiSpacing.sm),
-                SelectableText(encoder.convert(suggestion.payload)),
+                _DecisionBar(
+                  busy: busy,
+                  onReject: () => _runAction(
+                    context,
+                    () => notifier.rejectSuggestion(suggestion.id),
+                    successMessage: l10n.wardrobeAiSuggestionRejectedToast,
+                  ),
+                  onAccept: () => _runAction(
+                    context,
+                    () => notifier.acceptSuggestion(suggestion.id),
+                    successMessage: l10n.wardrobeAiSuggestionAcceptedToast,
+                  ),
+                ),
               ],
-            ),
+            ],
           ),
         ),
       ),
     );
   }
+
+  void _openDetail(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
+    final waiting =
+        suggestion.reasoning.isEmpty ||
+        suggestion.reasoning == kWardrobeAiPendingRunnerReasoning;
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        final theme = Theme.of(sheetContext);
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              HoomiSpacing.md,
+              0,
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        wardrobeAiSuggestionKindLabel(l10n, suggestion.kind),
+                        style: theme.textTheme.titleLarge,
+                      ),
+                    ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    Flexible(
+                      child: WardrobeAiStatusChip(status: suggestion.status),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  waiting
+                      ? l10n.wardrobeAiSuggestionWaiting
+                      : suggestion.reasoning,
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                Text(
+                  l10n.wardrobeAiSuggestionDetailsTitle,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: HoomiSpacing.xs),
+                if (suggestion.payload.isEmpty)
+                  Text(
+                    l10n.wardrobeAiSuggestionDetailsEmpty,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  )
+                else
+                  for (final entry in suggestion.payload.entries)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                      child: MergeSemantics(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              formatWardrobeEnumValue(entry.key),
+                              style: theme.textTheme.labelLarge,
+                            ),
+                            SelectableText(
+                              formatWardrobeAiValue(entry.value, '', locale),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
-class _ProposalTile extends ConsumerWidget {
-  const _ProposalTile({
+class _ProposalCard extends ConsumerWidget {
+  const _ProposalCard({
     required this.proposal,
     required this.canManage,
     required this.busy,
@@ -405,49 +607,85 @@ class _ProposalTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
     final confidence = NumberFormat.percentPattern(
       locale,
     ).format(proposal.confidence);
-    return ListTile(
-      title: Text('${proposal.fieldKey}: ${proposal.value}'),
-      subtitle: Text('$confidence · ${proposal.status}'),
-      trailing: busy
-          ? const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : !canManage
-          ? null
-          : proposal.status == 'pending'
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
+    final notifier = ref.read(wardrobeAiInboxControllerProvider.notifier);
+    final rationale = proposal.rationale?.trim() ?? '';
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                IconButton(
-                  tooltip: l10n.wardrobeAiReject,
-                  icon: const Icon(Icons.close),
-                  onPressed: () => ref
-                      .read(wardrobeAiInboxControllerProvider.notifier)
-                      .rejectProposal(proposal.id),
+                Expanded(
+                  child: Text(
+                    wardrobeFieldKeyLabel(l10n, proposal.fieldKey),
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
-                IconButton(
-                  tooltip: l10n.wardrobeAiAccept,
-                  icon: const Icon(Icons.check),
-                  onPressed: () => ref
-                      .read(wardrobeAiInboxControllerProvider.notifier)
-                      .acceptProposal(proposal.id),
-                ),
+                const SizedBox(width: HoomiSpacing.sm),
+                Flexible(child: WardrobeAiStatusChip(status: proposal.status)),
               ],
-            )
-          : proposal.status == 'rejected'
-          ? TextButton(
-              onPressed: () => ref
-                  .read(wardrobeAiInboxControllerProvider.notifier)
-                  .undoProposal(proposal.id),
-              child: Text(l10n.wardrobeAiUndo),
-            )
-          : null,
+            ),
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              formatWardrobeAiValue(proposal.value, proposal.fieldKey, locale),
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              '${wardrobeAiProposalSourceLabel(l10n, proposal.source)} · '
+              '${l10n.wardrobeAiProposalConfidence(confidence)}',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            if (rationale.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.xs),
+              Text(rationale, style: theme.textTheme.bodyMedium),
+            ],
+            if (canManage &&
+                (proposal.status == 'pending' ||
+                    proposal.status == 'rejected')) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              _DecisionBar(
+                busy: busy,
+                onReject: proposal.status == 'pending'
+                    ? () => _runAction(
+                        context,
+                        () => notifier.rejectProposal(proposal.id),
+                        successMessage: l10n.wardrobeAiProposalRejectedToast,
+                      )
+                    : null,
+                onAccept: proposal.status == 'pending'
+                    ? () => _runAction(
+                        context,
+                        () => notifier.acceptProposal(proposal.id),
+                        successMessage: l10n.wardrobeAiProposalAcceptedToast,
+                      )
+                    : null,
+                onUndo: proposal.status == 'rejected'
+                    ? () => _runAction(
+                        context,
+                        () => notifier.undoProposal(proposal.id),
+                        successMessage: l10n.wardrobeAiProposalRestoredToast,
+                      )
+                    : null,
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

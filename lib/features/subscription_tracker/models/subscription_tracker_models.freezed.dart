@@ -33,17 +33,21 @@ mixin _$TrackedSubscriptionCreate {
   String get currency => throw _privateConstructorUsedError;
   String get billingCycle => throw _privateConstructorUsedError;
   int? get customDays => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get nextBilling => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get startedAt => throw _privateConstructorUsedError;
   bool get autoRenew => throw _privateConstructorUsedError;
   String? get paymentMethod => throw _privateConstructorUsedError;
   String get contractDuration => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelBy => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   List<String> get tags => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   SubscriptionVisibility get visibility => throw _privateConstructorUsedError;
 
   /// Serializes this TrackedSubscriptionCreate to a JSON map.
@@ -73,17 +77,21 @@ abstract class $TrackedSubscriptionCreateCopyWith<$Res> {
     String currency,
     String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime startedAt,
     bool autoRenew,
     String? paymentMethod,
     String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     String notes,
     List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility visibility,
   });
 }
@@ -224,17 +232,21 @@ abstract class _$$TrackedSubscriptionCreateImplCopyWith<$Res>
     String currency,
     String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime startedAt,
     bool autoRenew,
     String? paymentMethod,
     String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     String notes,
     List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility visibility,
   });
 }
@@ -369,17 +381,21 @@ class _$TrackedSubscriptionCreateImpl implements _TrackedSubscriptionCreate {
     required this.currency,
     required this.billingCycle,
     this.customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required this.nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required this.startedAt,
     this.autoRenew = true,
     this.paymentMethod,
     this.contractDuration = '',
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.cancelBy,
     this.notes = '',
     final List<String> tags = const <String>[],
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     this.visibility = SubscriptionVisibility.home,
   }) : _tags = tags;
 
@@ -407,10 +423,10 @@ class _$TrackedSubscriptionCreateImpl implements _TrackedSubscriptionCreate {
   @override
   final int? customDays;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   final DateTime nextBilling;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   final DateTime startedAt;
   @override
   @JsonKey()
@@ -421,7 +437,10 @@ class _$TrackedSubscriptionCreateImpl implements _TrackedSubscriptionCreate {
   @JsonKey()
   final String contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? cancelBy;
   @override
   @JsonKey()
@@ -436,7 +455,7 @@ class _$TrackedSubscriptionCreateImpl implements _TrackedSubscriptionCreate {
   }
 
   @override
-  @JsonKey()
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   final SubscriptionVisibility visibility;
 
   @override
@@ -534,17 +553,21 @@ abstract class _TrackedSubscriptionCreate implements TrackedSubscriptionCreate {
     required final String currency,
     required final String billingCycle,
     final int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required final DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required final DateTime startedAt,
     final bool autoRenew,
     final String? paymentMethod,
     final String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? cancelBy,
     final String notes,
     final List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     final SubscriptionVisibility visibility,
   }) = _$TrackedSubscriptionCreateImpl;
 
@@ -571,10 +594,10 @@ abstract class _TrackedSubscriptionCreate implements TrackedSubscriptionCreate {
   @override
   int? get customDays;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get nextBilling;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get startedAt;
   @override
   bool get autoRenew;
@@ -583,13 +606,17 @@ abstract class _TrackedSubscriptionCreate implements TrackedSubscriptionCreate {
   @override
   String get contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelBy;
   @override
   String get notes;
   @override
   List<String> get tags;
   @override
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   SubscriptionVisibility get visibility;
 
   /// Create a copy of TrackedSubscriptionCreate
@@ -621,17 +648,29 @@ mixin _$TrackedSubscriptionUpdate {
   String? get billingCycle => throw _privateConstructorUsedError;
   int? get customDays => throw _privateConstructorUsedError;
   bool? get clearCustomDays => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get nextBilling => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get startedAt => throw _privateConstructorUsedError;
   bool? get autoRenew => throw _privateConstructorUsedError;
   String? get paymentMethod => throw _privateConstructorUsedError;
   bool? get clearPaymentMethod => throw _privateConstructorUsedError;
   String? get contractDuration => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelBy => throw _privateConstructorUsedError;
   bool? get clearCancelBy => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
   List<String>? get tags => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   SubscriptionVisibility? get visibility => throw _privateConstructorUsedError;
 
   /// Serializes this TrackedSubscriptionUpdate to a JSON map.
@@ -665,17 +704,29 @@ abstract class $TrackedSubscriptionUpdateCopyWith<$Res> {
     String? billingCycle,
     int? customDays,
     bool? clearCustomDays,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? nextBilling,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? startedAt,
     bool? autoRenew,
     String? paymentMethod,
     bool? clearPaymentMethod,
     String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     bool? clearCancelBy,
     String? notes,
     List<String>? tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility? visibility,
   });
 }
@@ -845,17 +896,29 @@ abstract class _$$TrackedSubscriptionUpdateImplCopyWith<$Res>
     String? billingCycle,
     int? customDays,
     bool? clearCustomDays,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? nextBilling,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? startedAt,
     bool? autoRenew,
     String? paymentMethod,
     bool? clearPaymentMethod,
     String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     bool? clearCancelBy,
     String? notes,
     List<String>? tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility? visibility,
   });
 }
@@ -1002,7 +1065,8 @@ class __$$TrackedSubscriptionUpdateImplCopyWithImpl<$Res>
 }
 
 /// @nodoc
-@JsonSerializable()
+
+@JsonSerializable(includeIfNull: false)
 class _$TrackedSubscriptionUpdateImpl implements _TrackedSubscriptionUpdate {
   const _$TrackedSubscriptionUpdateImpl({
     this.name,
@@ -1018,18 +1082,29 @@ class _$TrackedSubscriptionUpdateImpl implements _TrackedSubscriptionUpdate {
     this.billingCycle,
     this.customDays,
     this.clearCustomDays,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.nextBilling,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.startedAt,
     this.autoRenew,
     this.paymentMethod,
     this.clearPaymentMethod,
     this.contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.cancelBy,
     this.clearCancelBy,
     this.notes,
     final List<String>? tags,
-    this.visibility,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home) this.visibility,
   }) : _tags = tags;
 
   factory _$TrackedSubscriptionUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -1061,8 +1136,16 @@ class _$TrackedSubscriptionUpdateImpl implements _TrackedSubscriptionUpdate {
   @override
   final bool? clearCustomDays;
   @override
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? nextBilling;
   @override
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? startedAt;
   @override
   final bool? autoRenew;
@@ -1073,7 +1156,10 @@ class _$TrackedSubscriptionUpdateImpl implements _TrackedSubscriptionUpdate {
   @override
   final String? contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? cancelBy;
   @override
   final bool? clearCancelBy;
@@ -1090,6 +1176,7 @@ class _$TrackedSubscriptionUpdateImpl implements _TrackedSubscriptionUpdate {
   }
 
   @override
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   final SubscriptionVisibility? visibility;
 
   @override
@@ -1205,17 +1292,29 @@ abstract class _TrackedSubscriptionUpdate implements TrackedSubscriptionUpdate {
     final String? billingCycle,
     final int? customDays,
     final bool? clearCustomDays,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? nextBilling,
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? startedAt,
     final bool? autoRenew,
     final String? paymentMethod,
     final bool? clearPaymentMethod,
     final String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? cancelBy,
     final bool? clearCancelBy,
     final String? notes,
     final List<String>? tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     final SubscriptionVisibility? visibility,
   }) = _$TrackedSubscriptionUpdateImpl;
 
@@ -1248,8 +1347,16 @@ abstract class _TrackedSubscriptionUpdate implements TrackedSubscriptionUpdate {
   @override
   bool? get clearCustomDays;
   @override
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get nextBilling;
   @override
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get startedAt;
   @override
   bool? get autoRenew;
@@ -1260,7 +1367,10 @@ abstract class _TrackedSubscriptionUpdate implements TrackedSubscriptionUpdate {
   @override
   String? get contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelBy;
   @override
   bool? get clearCancelBy;
@@ -1269,6 +1379,7 @@ abstract class _TrackedSubscriptionUpdate implements TrackedSubscriptionUpdate {
   @override
   List<String>? get tags;
   @override
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   SubscriptionVisibility? get visibility;
 
   /// Create a copy of TrackedSubscriptionUpdate
@@ -1298,30 +1409,37 @@ mixin _$TrackedSubscriptionOut {
   String get currency => throw _privateConstructorUsedError;
   String get billingCycle => throw _privateConstructorUsedError;
   int? get customDays => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get nextBilling => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get startedAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get cancelledAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get pausedAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get pausedUntil => throw _privateConstructorUsedError;
   bool get isPaused => throw _privateConstructorUsedError;
   bool get autoRenew => throw _privateConstructorUsedError;
   String? get paymentMethod => throw _privateConstructorUsedError;
   String get contractDuration => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelBy => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   List<String> get tags => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   SubscriptionVisibility get visibility => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyAmount => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this TrackedSubscriptionOut to a JSON map.
@@ -1352,30 +1470,49 @@ abstract class $TrackedSubscriptionOutCopyWith<$Res> {
     String currency,
     String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? pausedUntil,
     bool isPaused,
     bool autoRenew,
     String? paymentMethod,
     String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     String notes,
     List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? updatedAt,
   });
 }
@@ -1557,30 +1694,49 @@ abstract class _$$TrackedSubscriptionOutImplCopyWith<$Res>
     String currency,
     String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? pausedUntil,
     bool isPaused,
     bool autoRenew,
     String? paymentMethod,
     String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     String notes,
     List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? updatedAt,
   });
 }
@@ -1753,30 +1909,49 @@ class _$TrackedSubscriptionOutImpl implements _TrackedSubscriptionOut {
     this.currency = 'USD',
     this.billingCycle = 'monthly',
     this.customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required this.nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required this.startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.pausedUntil,
     this.isPaused = false,
     this.autoRenew = true,
     this.paymentMethod,
     this.contractDuration = '',
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.cancelBy,
     this.notes = '',
     final List<String> tags = const <String>[],
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     this.visibility = SubscriptionVisibility.home,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.monthlyAmount = 0,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.updatedAt,
   }) : _tags = tags;
 
@@ -1808,19 +1983,22 @@ class _$TrackedSubscriptionOutImpl implements _TrackedSubscriptionOut {
   @override
   final int? customDays;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   final DateTime nextBilling;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   final DateTime startedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? cancelledAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? pausedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? pausedUntil;
   @override
   @JsonKey()
@@ -1834,7 +2012,10 @@ class _$TrackedSubscriptionOutImpl implements _TrackedSubscriptionOut {
   @JsonKey()
   final String contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? cancelBy;
   @override
   @JsonKey()
@@ -1849,16 +2030,16 @@ class _$TrackedSubscriptionOutImpl implements _TrackedSubscriptionOut {
   }
 
   @override
-  @JsonKey()
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   final SubscriptionVisibility visibility;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double monthlyAmount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -1981,30 +2162,49 @@ abstract class _TrackedSubscriptionOut implements TrackedSubscriptionOut {
     final String currency,
     final String billingCycle,
     final int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required final DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required final DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? pausedUntil,
     final bool isPaused,
     final bool autoRenew,
     final String? paymentMethod,
     final String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? cancelBy,
     final String notes,
     final List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     final SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? updatedAt,
   }) = _$TrackedSubscriptionOutImpl;
 
@@ -2033,19 +2233,22 @@ abstract class _TrackedSubscriptionOut implements TrackedSubscriptionOut {
   @override
   int? get customDays;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get nextBilling;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get startedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get cancelledAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get pausedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get pausedUntil;
   @override
   bool get isPaused;
@@ -2056,22 +2259,26 @@ abstract class _TrackedSubscriptionOut implements TrackedSubscriptionOut {
   @override
   String get contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelBy;
   @override
   String get notes;
   @override
   List<String> get tags;
   @override
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   SubscriptionVisibility get visibility;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyAmount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of TrackedSubscriptionOut
@@ -2090,7 +2297,11 @@ TrackedSubscriptionPauseInput _$TrackedSubscriptionPauseInputFromJson(
 
 /// @nodoc
 mixin _$TrackedSubscriptionPauseInput {
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+    includeIfNull: false,
+  )
   DateTime? get pauseUntil => throw _privateConstructorUsedError;
 
   /// Serializes this TrackedSubscriptionPauseInput to a JSON map.
@@ -2115,7 +2326,11 @@ abstract class $TrackedSubscriptionPauseInputCopyWith<$Res> {
       >;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+      includeIfNull: false,
+    )
     DateTime? pauseUntil,
   });
 }
@@ -2160,7 +2375,11 @@ abstract class _$$TrackedSubscriptionPauseInputImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+      includeIfNull: false,
+    )
     DateTime? pauseUntil,
   });
 }
@@ -2199,7 +2418,11 @@ class __$$TrackedSubscriptionPauseInputImplCopyWithImpl<$Res>
 class _$TrackedSubscriptionPauseInputImpl
     implements _TrackedSubscriptionPauseInput {
   const _$TrackedSubscriptionPauseInputImpl({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+      includeIfNull: false,
+    )
     this.pauseUntil,
   });
 
@@ -2208,7 +2431,11 @@ class _$TrackedSubscriptionPauseInputImpl
   ) => _$$TrackedSubscriptionPauseInputImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+    includeIfNull: false,
+  )
   final DateTime? pauseUntil;
 
   @override
@@ -2251,7 +2478,11 @@ class _$TrackedSubscriptionPauseInputImpl
 abstract class _TrackedSubscriptionPauseInput
     implements TrackedSubscriptionPauseInput {
   const factory _TrackedSubscriptionPauseInput({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+      includeIfNull: false,
+    )
     final DateTime? pauseUntil,
   }) = _$TrackedSubscriptionPauseInputImpl;
 
@@ -2259,7 +2490,11 @@ abstract class _TrackedSubscriptionPauseInput
       _$TrackedSubscriptionPauseInputImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+    includeIfNull: false,
+  )
   DateTime? get pauseUntil;
 
   /// Create a copy of TrackedSubscriptionPauseInput
@@ -2477,6 +2712,7 @@ mixin _$SubscriptionTrackerStats {
   double get monthlyTotal => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get yearlyTotal => throw _privateConstructorUsedError;
+  String? get primaryCurrency => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get lastMonthTotal => throw _privateConstructorUsedError;
   TrackedSubscriptionOut? get nextPayment => throw _privateConstructorUsedError;
@@ -2507,6 +2743,7 @@ abstract class $SubscriptionTrackerStatsCopyWith<$Res> {
     double monthlyTotal,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double yearlyTotal,
+    String? primaryCurrency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double lastMonthTotal,
     TrackedSubscriptionOut? nextPayment,
@@ -2539,6 +2776,7 @@ class _$SubscriptionTrackerStatsCopyWithImpl<
   $Res call({
     Object? monthlyTotal = null,
     Object? yearlyTotal = null,
+    Object? primaryCurrency = freezed,
     Object? lastMonthTotal = null,
     Object? nextPayment = freezed,
     Object? byCategory = null,
@@ -2556,6 +2794,10 @@ class _$SubscriptionTrackerStatsCopyWithImpl<
                 ? _value.yearlyTotal
                 : yearlyTotal // ignore: cast_nullable_to_non_nullable
                       as double,
+            primaryCurrency: freezed == primaryCurrency
+                ? _value.primaryCurrency
+                : primaryCurrency // ignore: cast_nullable_to_non_nullable
+                      as String?,
             lastMonthTotal: null == lastMonthTotal
                 ? _value.lastMonthTotal
                 : lastMonthTotal // ignore: cast_nullable_to_non_nullable
@@ -2614,6 +2856,7 @@ abstract class _$$SubscriptionTrackerStatsImplCopyWith<$Res>
     double monthlyTotal,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double yearlyTotal,
+    String? primaryCurrency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double lastMonthTotal,
     TrackedSubscriptionOut? nextPayment,
@@ -2647,6 +2890,7 @@ class __$$SubscriptionTrackerStatsImplCopyWithImpl<$Res>
   $Res call({
     Object? monthlyTotal = null,
     Object? yearlyTotal = null,
+    Object? primaryCurrency = freezed,
     Object? lastMonthTotal = null,
     Object? nextPayment = freezed,
     Object? byCategory = null,
@@ -2664,6 +2908,10 @@ class __$$SubscriptionTrackerStatsImplCopyWithImpl<$Res>
             ? _value.yearlyTotal
             : yearlyTotal // ignore: cast_nullable_to_non_nullable
                   as double,
+        primaryCurrency: freezed == primaryCurrency
+            ? _value.primaryCurrency
+            : primaryCurrency // ignore: cast_nullable_to_non_nullable
+                  as String?,
         lastMonthTotal: null == lastMonthTotal
             ? _value.lastMonthTotal
             : lastMonthTotal // ignore: cast_nullable_to_non_nullable
@@ -2696,12 +2944,13 @@ class __$$SubscriptionTrackerStatsImplCopyWithImpl<$Res>
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
+class _$SubscriptionTrackerStatsImpl extends _SubscriptionTrackerStats {
   const _$SubscriptionTrackerStatsImpl({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.monthlyTotal = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.yearlyTotal = 0,
+    this.primaryCurrency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.lastMonthTotal = 0,
     this.nextPayment,
@@ -2710,7 +2959,8 @@ class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
     this.activeCount = 0,
     this.cancelledCount = 0,
   }) : _byCategory = byCategory,
-       _byCurrency = byCurrency;
+       _byCurrency = byCurrency,
+       super._();
 
   factory _$SubscriptionTrackerStatsImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubscriptionTrackerStatsImplFromJson(json);
@@ -2721,6 +2971,8 @@ class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double yearlyTotal;
+  @override
+  final String? primaryCurrency;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double lastMonthTotal;
@@ -2753,7 +3005,7 @@ class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
 
   @override
   String toString() {
-    return 'SubscriptionTrackerStats(monthlyTotal: $monthlyTotal, yearlyTotal: $yearlyTotal, lastMonthTotal: $lastMonthTotal, nextPayment: $nextPayment, byCategory: $byCategory, byCurrency: $byCurrency, activeCount: $activeCount, cancelledCount: $cancelledCount)';
+    return 'SubscriptionTrackerStats(monthlyTotal: $monthlyTotal, yearlyTotal: $yearlyTotal, primaryCurrency: $primaryCurrency, lastMonthTotal: $lastMonthTotal, nextPayment: $nextPayment, byCategory: $byCategory, byCurrency: $byCurrency, activeCount: $activeCount, cancelledCount: $cancelledCount)';
   }
 
   @override
@@ -2765,6 +3017,8 @@ class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
                 other.monthlyTotal == monthlyTotal) &&
             (identical(other.yearlyTotal, yearlyTotal) ||
                 other.yearlyTotal == yearlyTotal) &&
+            (identical(other.primaryCurrency, primaryCurrency) ||
+                other.primaryCurrency == primaryCurrency) &&
             (identical(other.lastMonthTotal, lastMonthTotal) ||
                 other.lastMonthTotal == lastMonthTotal) &&
             (identical(other.nextPayment, nextPayment) ||
@@ -2789,6 +3043,7 @@ class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
     runtimeType,
     monthlyTotal,
     yearlyTotal,
+    primaryCurrency,
     lastMonthTotal,
     nextPayment,
     const DeepCollectionEquality().hash(_byCategory),
@@ -2814,12 +3069,13 @@ class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
   }
 }
 
-abstract class _SubscriptionTrackerStats implements SubscriptionTrackerStats {
+abstract class _SubscriptionTrackerStats extends SubscriptionTrackerStats {
   const factory _SubscriptionTrackerStats({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double monthlyTotal,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double yearlyTotal,
+    final String? primaryCurrency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double lastMonthTotal,
     final TrackedSubscriptionOut? nextPayment,
@@ -2828,6 +3084,7 @@ abstract class _SubscriptionTrackerStats implements SubscriptionTrackerStats {
     final int activeCount,
     final int cancelledCount,
   }) = _$SubscriptionTrackerStatsImpl;
+  const _SubscriptionTrackerStats._() : super._();
 
   factory _SubscriptionTrackerStats.fromJson(Map<String, dynamic> json) =
       _$SubscriptionTrackerStatsImpl.fromJson;
@@ -2838,6 +3095,8 @@ abstract class _SubscriptionTrackerStats implements SubscriptionTrackerStats {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get yearlyTotal;
+  @override
+  String? get primaryCurrency;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get lastMonthTotal;
@@ -2867,6 +3126,7 @@ CategoryTotal _$CategoryTotalFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$CategoryTotal {
   String get category => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyTotal => throw _privateConstructorUsedError;
   int get count => throw _privateConstructorUsedError;
@@ -2890,6 +3150,7 @@ abstract class $CategoryTotalCopyWith<$Res> {
   @useResult
   $Res call({
     String category,
+    String currency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyTotal,
     int count,
@@ -2912,6 +3173,7 @@ class _$CategoryTotalCopyWithImpl<$Res, $Val extends CategoryTotal>
   @override
   $Res call({
     Object? category = null,
+    Object? currency = null,
     Object? monthlyTotal = null,
     Object? count = null,
   }) {
@@ -2920,6 +3182,10 @@ class _$CategoryTotalCopyWithImpl<$Res, $Val extends CategoryTotal>
             category: null == category
                 ? _value.category
                 : category // ignore: cast_nullable_to_non_nullable
+                      as String,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
                       as String,
             monthlyTotal: null == monthlyTotal
                 ? _value.monthlyTotal
@@ -2946,6 +3212,7 @@ abstract class _$$CategoryTotalImplCopyWith<$Res>
   @useResult
   $Res call({
     String category,
+    String currency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyTotal,
     int count,
@@ -2967,6 +3234,7 @@ class __$$CategoryTotalImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? category = null,
+    Object? currency = null,
     Object? monthlyTotal = null,
     Object? count = null,
   }) {
@@ -2975,6 +3243,10 @@ class __$$CategoryTotalImplCopyWithImpl<$Res>
         category: null == category
             ? _value.category
             : category // ignore: cast_nullable_to_non_nullable
+                  as String,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
                   as String,
         monthlyTotal: null == monthlyTotal
             ? _value.monthlyTotal
@@ -2994,6 +3266,7 @@ class __$$CategoryTotalImplCopyWithImpl<$Res>
 class _$CategoryTotalImpl implements _CategoryTotal {
   const _$CategoryTotalImpl({
     required this.category,
+    this.currency = '',
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.monthlyTotal = 0,
     this.count = 0,
@@ -3005,6 +3278,9 @@ class _$CategoryTotalImpl implements _CategoryTotal {
   @override
   final String category;
   @override
+  @JsonKey()
+  final String currency;
+  @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double monthlyTotal;
   @override
@@ -3013,7 +3289,7 @@ class _$CategoryTotalImpl implements _CategoryTotal {
 
   @override
   String toString() {
-    return 'CategoryTotal(category: $category, monthlyTotal: $monthlyTotal, count: $count)';
+    return 'CategoryTotal(category: $category, currency: $currency, monthlyTotal: $monthlyTotal, count: $count)';
   }
 
   @override
@@ -3023,6 +3299,8 @@ class _$CategoryTotalImpl implements _CategoryTotal {
             other is _$CategoryTotalImpl &&
             (identical(other.category, category) ||
                 other.category == category) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
             (identical(other.monthlyTotal, monthlyTotal) ||
                 other.monthlyTotal == monthlyTotal) &&
             (identical(other.count, count) || other.count == count));
@@ -3030,7 +3308,8 @@ class _$CategoryTotalImpl implements _CategoryTotal {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, category, monthlyTotal, count);
+  int get hashCode =>
+      Object.hash(runtimeType, category, currency, monthlyTotal, count);
 
   /// Create a copy of CategoryTotal
   /// with the given fields replaced by the non-null parameter values.
@@ -3049,6 +3328,7 @@ class _$CategoryTotalImpl implements _CategoryTotal {
 abstract class _CategoryTotal implements CategoryTotal {
   const factory _CategoryTotal({
     required final String category,
+    final String currency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double monthlyTotal,
     final int count,
@@ -3059,6 +3339,8 @@ abstract class _CategoryTotal implements CategoryTotal {
 
   @override
   String get category;
+  @override
+  String get currency;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyTotal;
@@ -3082,6 +3364,12 @@ mixin _$CurrencyTotal {
   String get currency => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyTotal => throw _privateConstructorUsedError;
+
+  /// Only sent by `GET /subscriptions/stats`.
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get yearlyTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get lastMonthTotal => throw _privateConstructorUsedError;
   int get count => throw _privateConstructorUsedError;
 
   /// Serializes this CurrencyTotal to a JSON map.
@@ -3105,6 +3393,10 @@ abstract class $CurrencyTotalCopyWith<$Res> {
     String currency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? yearlyTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? lastMonthTotal,
     int count,
   });
 }
@@ -3126,6 +3418,8 @@ class _$CurrencyTotalCopyWithImpl<$Res, $Val extends CurrencyTotal>
   $Res call({
     Object? currency = null,
     Object? monthlyTotal = null,
+    Object? yearlyTotal = freezed,
+    Object? lastMonthTotal = freezed,
     Object? count = null,
   }) {
     return _then(
@@ -3138,6 +3432,14 @@ class _$CurrencyTotalCopyWithImpl<$Res, $Val extends CurrencyTotal>
                 ? _value.monthlyTotal
                 : monthlyTotal // ignore: cast_nullable_to_non_nullable
                       as double,
+            yearlyTotal: freezed == yearlyTotal
+                ? _value.yearlyTotal
+                : yearlyTotal // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            lastMonthTotal: freezed == lastMonthTotal
+                ? _value.lastMonthTotal
+                : lastMonthTotal // ignore: cast_nullable_to_non_nullable
+                      as double?,
             count: null == count
                 ? _value.count
                 : count // ignore: cast_nullable_to_non_nullable
@@ -3161,6 +3463,10 @@ abstract class _$$CurrencyTotalImplCopyWith<$Res>
     String currency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? yearlyTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? lastMonthTotal,
     int count,
   });
 }
@@ -3181,6 +3487,8 @@ class __$$CurrencyTotalImplCopyWithImpl<$Res>
   $Res call({
     Object? currency = null,
     Object? monthlyTotal = null,
+    Object? yearlyTotal = freezed,
+    Object? lastMonthTotal = freezed,
     Object? count = null,
   }) {
     return _then(
@@ -3193,6 +3501,14 @@ class __$$CurrencyTotalImplCopyWithImpl<$Res>
             ? _value.monthlyTotal
             : monthlyTotal // ignore: cast_nullable_to_non_nullable
                   as double,
+        yearlyTotal: freezed == yearlyTotal
+            ? _value.yearlyTotal
+            : yearlyTotal // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        lastMonthTotal: freezed == lastMonthTotal
+            ? _value.lastMonthTotal
+            : lastMonthTotal // ignore: cast_nullable_to_non_nullable
+                  as double?,
         count: null == count
             ? _value.count
             : count // ignore: cast_nullable_to_non_nullable
@@ -3209,6 +3525,10 @@ class _$CurrencyTotalImpl implements _CurrencyTotal {
     required this.currency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.monthlyTotal = 0,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.yearlyTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.lastMonthTotal,
     this.count = 0,
   });
 
@@ -3220,13 +3540,21 @@ class _$CurrencyTotalImpl implements _CurrencyTotal {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double monthlyTotal;
+
+  /// Only sent by `GET /subscriptions/stats`.
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? yearlyTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? lastMonthTotal;
   @override
   @JsonKey()
   final int count;
 
   @override
   String toString() {
-    return 'CurrencyTotal(currency: $currency, monthlyTotal: $monthlyTotal, count: $count)';
+    return 'CurrencyTotal(currency: $currency, monthlyTotal: $monthlyTotal, yearlyTotal: $yearlyTotal, lastMonthTotal: $lastMonthTotal, count: $count)';
   }
 
   @override
@@ -3238,12 +3566,23 @@ class _$CurrencyTotalImpl implements _CurrencyTotal {
                 other.currency == currency) &&
             (identical(other.monthlyTotal, monthlyTotal) ||
                 other.monthlyTotal == monthlyTotal) &&
+            (identical(other.yearlyTotal, yearlyTotal) ||
+                other.yearlyTotal == yearlyTotal) &&
+            (identical(other.lastMonthTotal, lastMonthTotal) ||
+                other.lastMonthTotal == lastMonthTotal) &&
             (identical(other.count, count) || other.count == count));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, currency, monthlyTotal, count);
+  int get hashCode => Object.hash(
+    runtimeType,
+    currency,
+    monthlyTotal,
+    yearlyTotal,
+    lastMonthTotal,
+    count,
+  );
 
   /// Create a copy of CurrencyTotal
   /// with the given fields replaced by the non-null parameter values.
@@ -3264,6 +3603,10 @@ abstract class _CurrencyTotal implements CurrencyTotal {
     required final String currency,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double monthlyTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? yearlyTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? lastMonthTotal,
     final int count,
   }) = _$CurrencyTotalImpl;
 
@@ -3275,6 +3618,14 @@ abstract class _CurrencyTotal implements CurrencyTotal {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyTotal;
+
+  /// Only sent by `GET /subscriptions/stats`.
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get yearlyTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get lastMonthTotal;
   @override
   int get count;
 
@@ -3295,6 +3646,7 @@ mixin _$MonthlySpend {
   String get month => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get total => throw _privateConstructorUsedError;
+  List<MonthlySpendAmount> get byCurrency => throw _privateConstructorUsedError;
 
   /// Serializes this MonthlySpend to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3316,6 +3668,7 @@ abstract class $MonthlySpendCopyWith<$Res> {
   $Res call({
     String month,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double total,
+    List<MonthlySpendAmount> byCurrency,
   });
 }
 
@@ -3333,7 +3686,11 @@ class _$MonthlySpendCopyWithImpl<$Res, $Val extends MonthlySpend>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? month = null, Object? total = null}) {
+  $Res call({
+    Object? month = null,
+    Object? total = null,
+    Object? byCurrency = null,
+  }) {
     return _then(
       _value.copyWith(
             month: null == month
@@ -3344,6 +3701,10 @@ class _$MonthlySpendCopyWithImpl<$Res, $Val extends MonthlySpend>
                 ? _value.total
                 : total // ignore: cast_nullable_to_non_nullable
                       as double,
+            byCurrency: null == byCurrency
+                ? _value.byCurrency
+                : byCurrency // ignore: cast_nullable_to_non_nullable
+                      as List<MonthlySpendAmount>,
           )
           as $Val,
     );
@@ -3362,6 +3723,7 @@ abstract class _$$MonthlySpendImplCopyWith<$Res>
   $Res call({
     String month,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double total,
+    List<MonthlySpendAmount> byCurrency,
   });
 }
 
@@ -3378,7 +3740,11 @@ class __$$MonthlySpendImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? month = null, Object? total = null}) {
+  $Res call({
+    Object? month = null,
+    Object? total = null,
+    Object? byCurrency = null,
+  }) {
     return _then(
       _$MonthlySpendImpl(
         month: null == month
@@ -3389,18 +3755,25 @@ class __$$MonthlySpendImplCopyWithImpl<$Res>
             ? _value.total
             : total // ignore: cast_nullable_to_non_nullable
                   as double,
+        byCurrency: null == byCurrency
+            ? _value._byCurrency
+            : byCurrency // ignore: cast_nullable_to_non_nullable
+                  as List<MonthlySpendAmount>,
       ),
     );
   }
 }
 
 /// @nodoc
-@JsonSerializable()
-class _$MonthlySpendImpl implements _MonthlySpend {
+
+@JsonSerializable(explicitToJson: true)
+class _$MonthlySpendImpl extends _MonthlySpend {
   const _$MonthlySpendImpl({
     required this.month,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.total = 0,
-  });
+    final List<MonthlySpendAmount> byCurrency = const <MonthlySpendAmount>[],
+  }) : _byCurrency = byCurrency,
+       super._();
 
   factory _$MonthlySpendImpl.fromJson(Map<String, dynamic> json) =>
       _$$MonthlySpendImplFromJson(json);
@@ -3410,10 +3783,18 @@ class _$MonthlySpendImpl implements _MonthlySpend {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double total;
+  final List<MonthlySpendAmount> _byCurrency;
+  @override
+  @JsonKey()
+  List<MonthlySpendAmount> get byCurrency {
+    if (_byCurrency is EqualUnmodifiableListView) return _byCurrency;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_byCurrency);
+  }
 
   @override
   String toString() {
-    return 'MonthlySpend(month: $month, total: $total)';
+    return 'MonthlySpend(month: $month, total: $total, byCurrency: $byCurrency)';
   }
 
   @override
@@ -3422,12 +3803,21 @@ class _$MonthlySpendImpl implements _MonthlySpend {
         (other.runtimeType == runtimeType &&
             other is _$MonthlySpendImpl &&
             (identical(other.month, month) || other.month == month) &&
-            (identical(other.total, total) || other.total == total));
+            (identical(other.total, total) || other.total == total) &&
+            const DeepCollectionEquality().equals(
+              other._byCurrency,
+              _byCurrency,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, month, total);
+  int get hashCode => Object.hash(
+    runtimeType,
+    month,
+    total,
+    const DeepCollectionEquality().hash(_byCurrency),
+  );
 
   /// Create a copy of MonthlySpend
   /// with the given fields replaced by the non-null parameter values.
@@ -3443,12 +3833,14 @@ class _$MonthlySpendImpl implements _MonthlySpend {
   }
 }
 
-abstract class _MonthlySpend implements MonthlySpend {
+abstract class _MonthlySpend extends MonthlySpend {
   const factory _MonthlySpend({
     required final String month,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double total,
+    final List<MonthlySpendAmount> byCurrency,
   }) = _$MonthlySpendImpl;
+  const _MonthlySpend._() : super._();
 
   factory _MonthlySpend.fromJson(Map<String, dynamic> json) =
       _$MonthlySpendImpl.fromJson;
@@ -3458,12 +3850,199 @@ abstract class _MonthlySpend implements MonthlySpend {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get total;
+  @override
+  List<MonthlySpendAmount> get byCurrency;
 
   /// Create a copy of MonthlySpend
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$MonthlySpendImplCopyWith<_$MonthlySpendImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MonthlySpendAmount _$MonthlySpendAmountFromJson(Map<String, dynamic> json) {
+  return _MonthlySpendAmount.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MonthlySpendAmount {
+  String get currency => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get total => throw _privateConstructorUsedError;
+
+  /// Serializes this MonthlySpendAmount to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MonthlySpendAmount
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MonthlySpendAmountCopyWith<MonthlySpendAmount> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MonthlySpendAmountCopyWith<$Res> {
+  factory $MonthlySpendAmountCopyWith(
+    MonthlySpendAmount value,
+    $Res Function(MonthlySpendAmount) then,
+  ) = _$MonthlySpendAmountCopyWithImpl<$Res, MonthlySpendAmount>;
+  @useResult
+  $Res call({
+    String currency,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double total,
+  });
+}
+
+/// @nodoc
+class _$MonthlySpendAmountCopyWithImpl<$Res, $Val extends MonthlySpendAmount>
+    implements $MonthlySpendAmountCopyWith<$Res> {
+  _$MonthlySpendAmountCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MonthlySpendAmount
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? currency = null, Object? total = null}) {
+    return _then(
+      _value.copyWith(
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MonthlySpendAmountImplCopyWith<$Res>
+    implements $MonthlySpendAmountCopyWith<$Res> {
+  factory _$$MonthlySpendAmountImplCopyWith(
+    _$MonthlySpendAmountImpl value,
+    $Res Function(_$MonthlySpendAmountImpl) then,
+  ) = __$$MonthlySpendAmountImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String currency,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double total,
+  });
+}
+
+/// @nodoc
+class __$$MonthlySpendAmountImplCopyWithImpl<$Res>
+    extends _$MonthlySpendAmountCopyWithImpl<$Res, _$MonthlySpendAmountImpl>
+    implements _$$MonthlySpendAmountImplCopyWith<$Res> {
+  __$$MonthlySpendAmountImplCopyWithImpl(
+    _$MonthlySpendAmountImpl _value,
+    $Res Function(_$MonthlySpendAmountImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MonthlySpendAmount
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? currency = null, Object? total = null}) {
+    return _then(
+      _$MonthlySpendAmountImpl(
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MonthlySpendAmountImpl implements _MonthlySpendAmount {
+  const _$MonthlySpendAmountImpl({
+    required this.currency,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.total = 0,
+  });
+
+  factory _$MonthlySpendAmountImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MonthlySpendAmountImplFromJson(json);
+
+  @override
+  final String currency;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double total;
+
+  @override
+  String toString() {
+    return 'MonthlySpendAmount(currency: $currency, total: $total)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MonthlySpendAmountImpl &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.total, total) || other.total == total));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, currency, total);
+
+  /// Create a copy of MonthlySpendAmount
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MonthlySpendAmountImplCopyWith<_$MonthlySpendAmountImpl> get copyWith =>
+      __$$MonthlySpendAmountImplCopyWithImpl<_$MonthlySpendAmountImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MonthlySpendAmountImplToJson(this);
+  }
+}
+
+abstract class _MonthlySpendAmount implements MonthlySpendAmount {
+  const factory _MonthlySpendAmount({
+    required final String currency,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double total,
+  }) = _$MonthlySpendAmountImpl;
+
+  factory _MonthlySpendAmount.fromJson(Map<String, dynamic> json) =
+      _$MonthlySpendAmountImpl.fromJson;
+
+  @override
+  String get currency;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get total;
+
+  /// Create a copy of MonthlySpendAmount
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MonthlySpendAmountImplCopyWith<_$MonthlySpendAmountImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -3475,13 +4054,17 @@ SubscriptionRenewalForecast _$SubscriptionRenewalForecastFromJson(
 
 /// @nodoc
 mixin _$SubscriptionRenewalForecast {
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get nextBilling => throw _privateConstructorUsedError;
   int get daysUntil => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyAmount => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get annualizedAmount => throw _privateConstructorUsedError;
+  String? get currency => throw _privateConstructorUsedError;
 
   /// Serializes this SubscriptionRenewalForecast to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3505,13 +4088,17 @@ abstract class $SubscriptionRenewalForecastCopyWith<$Res> {
       >;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? nextBilling,
     int daysUntil,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyAmount,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double annualizedAmount,
+    String? currency,
   });
 }
 
@@ -3537,6 +4124,7 @@ class _$SubscriptionRenewalForecastCopyWithImpl<
     Object? daysUntil = null,
     Object? monthlyAmount = null,
     Object? annualizedAmount = null,
+    Object? currency = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3556,6 +4144,10 @@ class _$SubscriptionRenewalForecastCopyWithImpl<
                 ? _value.annualizedAmount
                 : annualizedAmount // ignore: cast_nullable_to_non_nullable
                       as double,
+            currency: freezed == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3572,13 +4164,17 @@ abstract class _$$SubscriptionRenewalForecastImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? nextBilling,
     int daysUntil,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyAmount,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double annualizedAmount,
+    String? currency,
   });
 }
 
@@ -3604,6 +4200,7 @@ class __$$SubscriptionRenewalForecastImplCopyWithImpl<$Res>
     Object? daysUntil = null,
     Object? monthlyAmount = null,
     Object? annualizedAmount = null,
+    Object? currency = freezed,
   }) {
     return _then(
       _$SubscriptionRenewalForecastImpl(
@@ -3623,6 +4220,10 @@ class __$$SubscriptionRenewalForecastImplCopyWithImpl<$Res>
             ? _value.annualizedAmount
             : annualizedAmount // ignore: cast_nullable_to_non_nullable
                   as double,
+        currency: freezed == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -3633,13 +4234,17 @@ class __$$SubscriptionRenewalForecastImplCopyWithImpl<$Res>
 class _$SubscriptionRenewalForecastImpl
     implements _SubscriptionRenewalForecast {
   const _$SubscriptionRenewalForecastImpl({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.nextBilling,
     this.daysUntil = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.monthlyAmount = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.annualizedAmount = 0,
+    this.currency,
   });
 
   factory _$SubscriptionRenewalForecastImpl.fromJson(
@@ -3647,7 +4252,10 @@ class _$SubscriptionRenewalForecastImpl
   ) => _$$SubscriptionRenewalForecastImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? nextBilling;
   @override
   @JsonKey()
@@ -3658,10 +4266,12 @@ class _$SubscriptionRenewalForecastImpl
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double annualizedAmount;
+  @override
+  final String? currency;
 
   @override
   String toString() {
-    return 'SubscriptionRenewalForecast(nextBilling: $nextBilling, daysUntil: $daysUntil, monthlyAmount: $monthlyAmount, annualizedAmount: $annualizedAmount)';
+    return 'SubscriptionRenewalForecast(nextBilling: $nextBilling, daysUntil: $daysUntil, monthlyAmount: $monthlyAmount, annualizedAmount: $annualizedAmount, currency: $currency)';
   }
 
   @override
@@ -3676,7 +4286,9 @@ class _$SubscriptionRenewalForecastImpl
             (identical(other.monthlyAmount, monthlyAmount) ||
                 other.monthlyAmount == monthlyAmount) &&
             (identical(other.annualizedAmount, annualizedAmount) ||
-                other.annualizedAmount == annualizedAmount));
+                other.annualizedAmount == annualizedAmount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3687,6 +4299,7 @@ class _$SubscriptionRenewalForecastImpl
     daysUntil,
     monthlyAmount,
     annualizedAmount,
+    currency,
   );
 
   /// Create a copy of SubscriptionRenewalForecast
@@ -3709,20 +4322,27 @@ class _$SubscriptionRenewalForecastImpl
 abstract class _SubscriptionRenewalForecast
     implements SubscriptionRenewalForecast {
   const factory _SubscriptionRenewalForecast({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? nextBilling,
     final int daysUntil,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double monthlyAmount,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double annualizedAmount,
+    final String? currency,
   }) = _$SubscriptionRenewalForecastImpl;
 
   factory _SubscriptionRenewalForecast.fromJson(Map<String, dynamic> json) =
       _$SubscriptionRenewalForecastImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get nextBilling;
   @override
   int get daysUntil;
@@ -3732,6 +4352,8 @@ abstract class _SubscriptionRenewalForecast
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get annualizedAmount;
+  @override
+  String? get currency;
 
   /// Create a copy of SubscriptionRenewalForecast
   /// with the given fields replaced by the non-null parameter values.
@@ -3755,7 +4377,7 @@ mixin _$SubscriptionPriceEventOut {
   String get currency => throw _privateConstructorUsedError;
   String get billingCycle => throw _privateConstructorUsedError;
   int? get customDays => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this SubscriptionPriceEventOut to a JSON map.
@@ -3781,7 +4403,10 @@ abstract class $SubscriptionPriceEventOutCopyWith<$Res> {
     String currency,
     String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
   });
 }
@@ -3858,7 +4483,10 @@ abstract class _$$SubscriptionPriceEventOutImplCopyWith<$Res>
     String currency,
     String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
   });
 }
@@ -3928,7 +4556,10 @@ class _$SubscriptionPriceEventOutImpl implements _SubscriptionPriceEventOut {
     this.currency = 'USD',
     this.billingCycle = 'monthly',
     this.customDays,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.createdAt,
   });
 
@@ -3949,7 +4580,7 @@ class _$SubscriptionPriceEventOutImpl implements _SubscriptionPriceEventOut {
   @override
   final int? customDays;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
 
   @override
@@ -4011,7 +4642,10 @@ abstract class _SubscriptionPriceEventOut implements SubscriptionPriceEventOut {
     final String currency,
     final String billingCycle,
     final int? customDays,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? createdAt,
   }) = _$SubscriptionPriceEventOutImpl;
 
@@ -4030,7 +4664,7 @@ abstract class _SubscriptionPriceEventOut implements SubscriptionPriceEventOut {
   @override
   int? get customDays;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
 
   /// Create a copy of SubscriptionPriceEventOut
@@ -4054,7 +4688,7 @@ mixin _$SubscriptionActivityEventOut {
   String get message => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _activityMetadataFromJson, toJson: _activityMetadataToJson)
   Map<String, dynamic> get metadata => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this SubscriptionActivityEventOut to a JSON map.
@@ -4087,7 +4721,10 @@ abstract class $SubscriptionActivityEventOutCopyWith<$Res> {
       toJson: _activityMetadataToJson,
     )
     Map<String, dynamic> metadata,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
   });
 }
@@ -4162,7 +4799,10 @@ abstract class _$$SubscriptionActivityEventOutImplCopyWith<$Res>
       toJson: _activityMetadataToJson,
     )
     Map<String, dynamic> metadata,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
   });
 }
@@ -4231,7 +4871,10 @@ class _$SubscriptionActivityEventOutImpl
       toJson: _activityMetadataToJson,
     )
     final Map<String, dynamic> metadata = const <String, dynamic>{},
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.createdAt,
   }) : _metadata = metadata;
 
@@ -4256,7 +4899,7 @@ class _$SubscriptionActivityEventOutImpl
   }
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
 
   @override
@@ -4319,7 +4962,10 @@ abstract class _SubscriptionActivityEventOut
       toJson: _activityMetadataToJson,
     )
     final Map<String, dynamic> metadata,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? createdAt,
   }) = _$SubscriptionActivityEventOutImpl;
 
@@ -4336,7 +4982,7 @@ abstract class _SubscriptionActivityEventOut
   @JsonKey(fromJson: _activityMetadataFromJson, toJson: _activityMetadataToJson)
   Map<String, dynamic> get metadata;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
 
   /// Create a copy of SubscriptionActivityEventOut
@@ -4359,7 +5005,10 @@ SubscriptionDetailInsights _$SubscriptionDetailInsightsFromJson(
 mixin _$SubscriptionDetailInsights {
   SubscriptionRenewalForecast get renewalForecast =>
       throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelReminder => throw _privateConstructorUsedError;
   String get paymentHealth => throw _privateConstructorUsedError;
   SubscriptionDocumentsSummary get documents =>
@@ -4392,7 +5041,10 @@ abstract class $SubscriptionDetailInsightsCopyWith<$Res> {
   @useResult
   $Res call({
     SubscriptionRenewalForecast renewalForecast,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelReminder,
     String paymentHealth,
     SubscriptionDocumentsSummary documents,
@@ -4496,7 +5148,10 @@ abstract class _$$SubscriptionDetailInsightsImplCopyWith<$Res>
   @useResult
   $Res call({
     SubscriptionRenewalForecast renewalForecast,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelReminder,
     String paymentHealth,
     SubscriptionDocumentsSummary documents,
@@ -4571,7 +5226,10 @@ class __$$SubscriptionDetailInsightsImplCopyWithImpl<$Res>
 class _$SubscriptionDetailInsightsImpl implements _SubscriptionDetailInsights {
   const _$SubscriptionDetailInsightsImpl({
     this.renewalForecast = const SubscriptionRenewalForecast(),
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.cancelReminder,
     this.paymentHealth = '',
     this.documents = const SubscriptionDocumentsSummary(),
@@ -4590,7 +5248,10 @@ class _$SubscriptionDetailInsightsImpl implements _SubscriptionDetailInsights {
   @JsonKey()
   final SubscriptionRenewalForecast renewalForecast;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? cancelReminder;
   @override
   @JsonKey()
@@ -4674,7 +5335,10 @@ abstract class _SubscriptionDetailInsights
     implements SubscriptionDetailInsights {
   const factory _SubscriptionDetailInsights({
     final SubscriptionRenewalForecast renewalForecast,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? cancelReminder,
     final String paymentHealth,
     final SubscriptionDocumentsSummary documents,
@@ -4688,7 +5352,10 @@ abstract class _SubscriptionDetailInsights
   @override
   SubscriptionRenewalForecast get renewalForecast;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelReminder;
   @override
   String get paymentHealth;
@@ -4719,7 +5386,10 @@ mixin _$SubscriptionDocumentOut {
   String get title => throw _privateConstructorUsedError;
   String get documentType => throw _privateConstructorUsedError;
   String? get url => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get documentDate => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
 
@@ -4745,7 +5415,10 @@ abstract class $SubscriptionDocumentOutCopyWith<$Res> {
     String title,
     String documentType,
     String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? documentDate,
     String notes,
   });
@@ -4822,7 +5495,10 @@ abstract class _$$SubscriptionDocumentOutImplCopyWith<$Res>
     String title,
     String documentType,
     String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? documentDate,
     String notes,
   });
@@ -4892,7 +5568,10 @@ class _$SubscriptionDocumentOutImpl implements _SubscriptionDocumentOut {
     required this.title,
     this.documentType = 'document',
     this.url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.documentDate,
     this.notes = '',
   });
@@ -4910,7 +5589,10 @@ class _$SubscriptionDocumentOutImpl implements _SubscriptionDocumentOut {
   @override
   final String? url;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? documentDate;
   @override
   @JsonKey()
@@ -4971,7 +5653,10 @@ abstract class _SubscriptionDocumentOut implements SubscriptionDocumentOut {
     required final String title,
     final String documentType,
     final String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? documentDate,
     final String notes,
   }) = _$SubscriptionDocumentOutImpl;
@@ -4988,7 +5673,10 @@ abstract class _SubscriptionDocumentOut implements SubscriptionDocumentOut {
   @override
   String? get url;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get documentDate;
   @override
   String get notes;
@@ -5012,7 +5700,10 @@ mixin _$SubscriptionDocumentCreate {
   String get title => throw _privateConstructorUsedError;
   String get documentType => throw _privateConstructorUsedError;
   String? get url => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get documentDate => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
 
@@ -5041,7 +5732,10 @@ abstract class $SubscriptionDocumentCreateCopyWith<$Res> {
     String title,
     String documentType,
     String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? documentDate,
     String notes,
   });
@@ -5112,7 +5806,10 @@ abstract class _$$SubscriptionDocumentCreateImplCopyWith<$Res>
     String title,
     String documentType,
     String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? documentDate,
     String notes,
   });
@@ -5176,7 +5873,10 @@ class _$SubscriptionDocumentCreateImpl implements _SubscriptionDocumentCreate {
     required this.title,
     this.documentType = 'document',
     this.url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.documentDate,
     this.notes = '',
   });
@@ -5193,7 +5893,10 @@ class _$SubscriptionDocumentCreateImpl implements _SubscriptionDocumentCreate {
   @override
   final String? url;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? documentDate;
   @override
   @JsonKey()
@@ -5246,7 +5949,10 @@ abstract class _SubscriptionDocumentCreate
     required final String title,
     final String documentType,
     final String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? documentDate,
     final String notes,
   }) = _$SubscriptionDocumentCreateImpl;
@@ -5261,7 +5967,10 @@ abstract class _SubscriptionDocumentCreate
   @override
   String? get url;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get documentDate;
   @override
   String get notes;
@@ -6293,32 +7002,42 @@ mixin _$SubscriptionContractEndingOut {
   String get currency => throw _privateConstructorUsedError;
   String get billingCycle => throw _privateConstructorUsedError;
   int? get customDays => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get nextBilling => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get startedAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get cancelledAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get pausedAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get pausedUntil => throw _privateConstructorUsedError;
   bool get isPaused => throw _privateConstructorUsedError;
   bool get autoRenew => throw _privateConstructorUsedError;
   String? get paymentMethod => throw _privateConstructorUsedError;
   String get contractDuration => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelBy => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   List<String> get tags => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   SubscriptionVisibility get visibility => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyAmount => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get contractEndDate => throw _privateConstructorUsedError;
 
   /// Serializes this SubscriptionContractEndingOut to a JSON map.
@@ -6353,32 +7072,54 @@ abstract class $SubscriptionContractEndingOutCopyWith<$Res> {
     String currency,
     String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? pausedUntil,
     bool isPaused,
     bool autoRenew,
     String? paymentMethod,
     String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     String notes,
     List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? updatedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? contractEndDate,
   });
 }
@@ -6565,32 +7306,54 @@ abstract class _$$SubscriptionContractEndingOutImplCopyWith<$Res>
     String currency,
     String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? pausedUntil,
     bool isPaused,
     bool autoRenew,
     String? paymentMethod,
     String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? cancelBy,
     String notes,
     List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? updatedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     DateTime? contractEndDate,
   });
 }
@@ -6772,32 +7535,54 @@ class _$SubscriptionContractEndingOutImpl
     this.currency = 'USD',
     this.billingCycle = 'monthly',
     this.customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required this.nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required this.startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.pausedUntil,
     this.isPaused = false,
     this.autoRenew = true,
     this.paymentMethod,
     this.contractDuration = '',
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.cancelBy,
     this.notes = '',
     final List<String> tags = const <String>[],
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     this.visibility = SubscriptionVisibility.home,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.monthlyAmount = 0,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.updatedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     this.contractEndDate,
   }) : _tags = tags;
 
@@ -6830,19 +7615,22 @@ class _$SubscriptionContractEndingOutImpl
   @override
   final int? customDays;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   final DateTime nextBilling;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   final DateTime startedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? cancelledAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? pausedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? pausedUntil;
   @override
   @JsonKey()
@@ -6856,7 +7644,10 @@ class _$SubscriptionContractEndingOutImpl
   @JsonKey()
   final String contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? cancelBy;
   @override
   @JsonKey()
@@ -6871,19 +7662,22 @@ class _$SubscriptionContractEndingOutImpl
   }
 
   @override
-  @JsonKey()
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   final SubscriptionVisibility visibility;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double monthlyAmount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   final DateTime? contractEndDate;
 
   @override
@@ -7011,32 +7805,54 @@ abstract class _SubscriptionContractEndingOut
     final String currency,
     final String billingCycle,
     final int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required final DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+    @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
     required final DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? pausedUntil,
     final bool isPaused,
     final bool autoRenew,
     final String? paymentMethod,
     final String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? cancelBy,
     final String notes,
     final List<String> tags,
+    @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
     final SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? updatedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: nullableCalendarDateFromJson,
+      toJson: nullableCalendarDateToJson,
+    )
     final DateTime? contractEndDate,
   }) = _$SubscriptionContractEndingOutImpl;
 
@@ -7065,19 +7881,22 @@ abstract class _SubscriptionContractEndingOut
   @override
   int? get customDays;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get nextBilling;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
+  @JsonKey(fromJson: calendarDateFromJson, toJson: calendarDateToJson)
   DateTime get startedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get cancelledAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get pausedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get pausedUntil;
   @override
   bool get isPaused;
@@ -7088,25 +7907,32 @@ abstract class _SubscriptionContractEndingOut
   @override
   String get contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get cancelBy;
   @override
   String get notes;
   @override
   List<String> get tags;
   @override
+  @JsonKey(unknownEnumValue: SubscriptionVisibility.home)
   SubscriptionVisibility get visibility;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyAmount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: nullableCalendarDateFromJson,
+    toJson: nullableCalendarDateToJson,
+  )
   DateTime? get contractEndDate;
 
   /// Create a copy of SubscriptionContractEndingOut
@@ -9072,7 +9898,7 @@ SubscriptionBulkReminderRequest _$SubscriptionBulkReminderRequestFromJson(
 /// @nodoc
 mixin _$SubscriptionBulkReminderRequest {
   List<String> get subscriptionIds => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get reminderAt => throw _privateConstructorUsedError;
   String get note => throw _privateConstructorUsedError;
 
@@ -9099,7 +9925,10 @@ abstract class $SubscriptionBulkReminderRequestCopyWith<$Res> {
   @useResult
   $Res call({
     List<String> subscriptionIds,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? reminderAt,
     String note,
   });
@@ -9158,7 +9987,10 @@ abstract class _$$SubscriptionBulkReminderRequestImplCopyWith<$Res>
   @useResult
   $Res call({
     List<String> subscriptionIds,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     DateTime? reminderAt,
     String note,
   });
@@ -9211,7 +10043,10 @@ class _$SubscriptionBulkReminderRequestImpl
     implements _SubscriptionBulkReminderRequest {
   const _$SubscriptionBulkReminderRequestImpl({
     required final List<String> subscriptionIds,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     this.reminderAt,
     this.note = '',
   }) : _subscriptionIds = subscriptionIds;
@@ -9229,7 +10064,7 @@ class _$SubscriptionBulkReminderRequestImpl
   }
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   final DateTime? reminderAt;
   @override
   @JsonKey()
@@ -9286,7 +10121,10 @@ abstract class _SubscriptionBulkReminderRequest
     implements SubscriptionBulkReminderRequest {
   const factory _SubscriptionBulkReminderRequest({
     required final List<String> subscriptionIds,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJsonLocal,
+      toJson: apiDateTimeOrNull,
+    )
     final DateTime? reminderAt,
     final String note,
   }) = _$SubscriptionBulkReminderRequestImpl;
@@ -9297,7 +10135,7 @@ abstract class _SubscriptionBulkReminderRequest
   @override
   List<String> get subscriptionIds;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJsonLocal, toJson: apiDateTimeOrNull)
   DateTime? get reminderAt;
   @override
   String get note;

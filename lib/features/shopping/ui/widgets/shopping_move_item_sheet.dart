@@ -165,7 +165,7 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
     return ListView.separated(
       shrinkWrap: true,
       itemCount: filtered.length,
-      separatorBuilder: (_, __) => const Divider(height: 1),
+      separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final list = filtered[index];
         final moving = _movingToListId == list.id;
@@ -174,7 +174,7 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
             horizontal: HoomiSpacing.sm,
           ),
           leading: const Icon(Icons.list_alt_outlined),
-          title: Text(list.name),
+          title: Text(list.name, maxLines: 2, overflow: TextOverflow.ellipsis),
           subtitle: Text(l10n.shoppingListItemsCount(list.itemCount)),
           trailing: moving
               ? const SizedBox.square(
@@ -193,21 +193,23 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
     if (_movingToListId != null) return;
     final l10n = AppLocalizations.of(context)!;
     setState(() => _movingToListId = target.id);
-    try {
-      await ref
-          .read(shoppingDetailControllerProvider(widget.currentListId).notifier)
-          .moveItemTo(widget.itemId, target.id);
-      if (!mounted) return;
-      Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.shoppingMovedToList(target.name))),
-      );
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.shoppingMoveItemFailure)));
+    final ok = await ref
+        .read(shoppingDetailControllerProvider(widget.currentListId).notifier)
+        .moveItemTo(widget.itemId, target.id);
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    if (!ok) {
       setState(() => _movingToListId = null);
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.shoppingMoveItemFailure)),
+      );
+      return;
     }
+    // Both lists' item counts changed.
+    ref.invalidate(shoppingListsControllerProvider);
+    Navigator.of(context).pop();
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.shoppingMovedToList(target.name))),
+    );
   }
 }

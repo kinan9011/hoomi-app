@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_repository.dart';
 import '../../models/printing_models.dart';
 
@@ -62,6 +63,10 @@ class _PrintingPrinterAutoJobsSectionState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final muted = Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+    );
     return FutureBuilder<List<PrintJobOut>>(
       future: _future,
       builder: (context, snapshot) {
@@ -71,14 +76,22 @@ class _PrintingPrinterAutoJobsSectionState
             child: LinearProgressIndicator(),
           );
         }
+        if (snapshot.hasError) {
+          return Row(
+            children: [
+              Expanded(
+                child: Text(l10n.printingPrinterAutoJobsError, style: muted),
+              ),
+              TextButton(
+                onPressed: () => setState(() => _future = _loadJobs()),
+                child: Text(l10n.retry),
+              ),
+            ],
+          );
+        }
         final jobs = snapshot.data ?? const <PrintJobOut>[];
         if (jobs.isEmpty) {
-          return Text(
-            'No auto-tracked jobs yet for this printer.',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
-            ),
-          );
+          return Text(l10n.printingPrinterAutoJobsEmpty, style: muted);
         }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -97,11 +110,23 @@ class _JobTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
     final printedAt = job.printedAt != null
-        ? DateFormat('MMM d, HH:mm').format(job.printedAt!)
+        ? DateFormat.MMMd(locale).add_Hm().format(job.printedAt!.toLocal())
         : '—';
+    final weight = NumberFormat.decimalPattern(
+      locale,
+    ).format(job.weightUsed.round());
+    final status = switch (job.status) {
+      'completed' => l10n.printingJobStatusCompleted,
+      'failed' => l10n.printingJobStatusFailed,
+      'cancelled' => l10n.printingJobStatusCancelled,
+      'in_progress' => l10n.printingJobStatusInProgress,
+      _ => job.status,
+    };
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
       child: Row(
         children: [
           Icon(
@@ -115,13 +140,13 @@ class _JobTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  job.name.isEmpty ? 'Untitled job' : job.name,
+                  job.name.isEmpty ? l10n.printingJobUntitled : job.name,
                   style: Theme.of(context).textTheme.bodyMedium,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  '$printedAt · ${job.weightUsed.toStringAsFixed(0)}g · ${job.status}',
+                  '$printedAt · $weight g · $status',
                   style: Theme.of(
                     context,
                   ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),

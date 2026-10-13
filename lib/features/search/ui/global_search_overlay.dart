@@ -1,9 +1,13 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/routing/adaptive_shell.dart';
@@ -15,49 +19,37 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
-import '../../expenses/data/expenses_repository.dart';
-import '../../expenses/models/expenses_models.dart';
-import '../../expenses/models/transaction_query.dart';
-import '../../food/data/food_repository.dart';
-import '../../food/models/food_models.dart';
-import '../../items/data/items_repository.dart';
-import '../../items/models/item_models.dart';
-import '../../locations/data/locations_repository.dart';
-import '../../locations/models/location_models.dart';
-import '../../maintenance/data/maintenance_repository.dart';
-import '../../printing/data/printing_repository.dart';
-import '../../printing/models/printing_models.dart';
-import '../../recipes/data/recipes_repository.dart';
-import '../../recipes/models/recipe_models.dart';
-import '../../shopping/data/shopping_repository.dart';
-import '../../shopping/models/shopping_models.dart';
-import '../../subscription_tracker/data/subscription_tracker_repository.dart';
-import '../../subscription_tracker/models/subscription_tracker_models.dart';
-import '../../supplies/data/supplies_repository.dart';
-import '../../supplies/models/supplies_models.dart';
-import '../../tags/data/tags_repository.dart';
-import '../../tags/models/tag_models.dart';
-import '../../wardrobe/data/wardrobe_items_repository.dart';
-import '../../wardrobe/models/wardrobe_core_models.dart';
 import '../data/recent_searches_store.dart';
+import '../data/search_repository.dart';
 import 'search_result_tile.dart';
 
-/// Full-screen search overlay with debounced server search, result tiles, and
-/// recent search suggestions.
+/// Results are centred and capped at this width on tablets/desktops so rows
+/// don't stretch across a 1600px window.
+const double _maxContentWidth = 720;
+
+/// Max rows shown per client-filtered section.
+const int _perSection = 5;
+
+/// Full-screen search overlay with debounced fan-out search across every
+/// usable module, a "Screens" section for name-based navigation, and recent
+/// search suggestions.
 ///
 /// Open via [GlobalSearchOverlay.show].
 class GlobalSearchOverlay extends ConsumerStatefulWidget {
   const GlobalSearchOverlay({super.key});
 
   /// Opens the search overlay as a full-screen dialog with a slide-from-top
-  /// transition.
+  /// transition (skipped when the platform asks for reduced motion).
   static void show(BuildContext context) {
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-      barrierColor: Colors.black54,
-      transitionDuration: const Duration(milliseconds: 300),
+      barrierColor: Theme.of(context).colorScheme.scrim.withValues(alpha: 0.54),
+      transitionDuration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 300),
       transitionBuilder: (context, animation, secondaryAnimation, child) {
         final curved = CurvedAnimation(
           parent: animation,
@@ -82,26 +74,200 @@ class GlobalSearchOverlay extends ConsumerStatefulWidget {
       _GlobalSearchOverlayState();
 }
 
+/// Why the last search produced nothing to show.
+enum _SearchFailure { offline, failed }
+
+/// How the overlay shows one server search kind (SN7): the module that
+/// gates it, its section, icon and detail route. Kinds missing here (newer
+/// server modules) are not shown.
+class _KindSpec {
+  const _KindSpec({
+    required this.section,
+    required this.label,
+    required this.icon,
+    required this.route,
+    this.module,
+    this.showSubtitle = true,
+  });
+
+  /// Kinds with the same [section] share one header.
+  final String section;
+  final String Function(AppLocalizations l10n) label;
+  final IconData icon;
+
+  /// Null for maintenance: the hit is an entry, resolved to its item on tap.
+  final String Function(String id)? route;
+
+  /// Null for core kinds, which are never gated.
+  final HoomiModule? module;
+
+  /// False where the server's subtitle is a raw enum (list status, meter
+  /// type, printer status).
+  final bool showSubtitle;
+}
+
+final Map<String, _KindSpec> _kinds = {
+  'item': _KindSpec(
+    section: 'item',
+    label: (l) => l.inventoryModule,
+    icon: Icons.inventory_2_outlined,
+    route: (id) => Routes.itemsDetail_(id: id),
+  ),
+  'location': _KindSpec(
+    section: 'location',
+    label: (l) => l.locationsModule,
+    icon: Icons.location_on_outlined,
+    route: (id) => Routes.locationDetail_(id: id),
+  ),
+  'tag': _KindSpec(
+    section: 'tag',
+    label: (l) => l.navTags,
+    icon: Icons.label_outlined,
+    route: (id) => Routes.tagDetail_(id: id),
+  ),
+  'maintenance': _KindSpec(
+    section: 'maintenance',
+    label: (l) => l.maintenanceModule,
+    icon: Icons.build_outlined,
+    route: null,
+    module: HoomiModule.maintenance,
+  ),
+  'pantry.food': _KindSpec(
+    section: 'food',
+    label: (l) => l.foodModule,
+    icon: Icons.set_meal_outlined,
+    route: (id) => Routes.pantryFoodDetail_(id: id),
+    module: HoomiModule.food,
+  ),
+  'pantry.supplies': _KindSpec(
+    section: 'supplies',
+    label: (l) => l.suppliesModule,
+    icon: Icons.cleaning_services_outlined,
+    route: (id) => Routes.pantrySuppliesDetail_(id: id),
+    module: HoomiModule.supplies,
+  ),
+  'pantry.recipe': _KindSpec(
+    section: 'recipe',
+    label: (l) => l.recipesModule,
+    icon: Icons.menu_book_outlined,
+    route: (id) => Routes.recipesDetail_(id: id),
+    module: HoomiModule.recipes,
+  ),
+  'pantry.shopping_list': _KindSpec(
+    section: 'shopping',
+    label: (l) => l.shoppingListsTitle,
+    icon: Icons.shopping_cart_outlined,
+    route: (id) => Routes.shoppingListDetail_(id: id),
+    module: HoomiModule.shopping,
+    showSubtitle: false,
+  ),
+  'pantry.store': _KindSpec(
+    section: 'store',
+    label: (l) => l.shoppingStoresTitle,
+    icon: Icons.storefront_outlined,
+    route: (id) => Routes.shoppingStoreDetail_(id: id),
+    module: HoomiModule.shopping,
+  ),
+  'wardrobe.item': _KindSpec(
+    section: 'wardrobe',
+    label: (l) => l.wardrobeModule,
+    icon: Icons.checkroom_outlined,
+    route: (id) => Routes.wardrobeItemDetail_(id: id),
+    module: HoomiModule.wardrobe,
+  ),
+  'expenses.transaction': _KindSpec(
+    section: 'transaction',
+    label: (l) => l.expensesModule,
+    icon: Icons.receipt_long_outlined,
+    route: (id) => Routes.expensesTransactionDetail_(txId: id),
+    module: HoomiModule.expenses,
+  ),
+  'expenses.account': _KindSpec(
+    section: 'account',
+    label: (l) => l.drawerSubAccounts,
+    icon: Icons.account_balance_wallet_outlined,
+    route: (id) => Routes.expensesWalletDetail_(id: id),
+    module: HoomiModule.expenses,
+  ),
+  'subscriptions.subscription': _KindSpec(
+    section: 'subscription',
+    label: (l) => l.subTrackerModule,
+    icon: Icons.subscriptions_outlined,
+    route: (id) => Routes.subscriptionTrackerDetail_(id: id),
+    module: HoomiModule.subscriptionTracker,
+  ),
+  'printing.spool': _KindSpec(
+    section: 'spool',
+    label: (l) => l.threeDPrintingModule,
+    icon: Icons.print_outlined,
+    route: (id) => Routes.printingSpoolDetail_(id: id),
+    module: HoomiModule.printing,
+  ),
+  'printing.printer': _KindSpec(
+    section: 'printer',
+    label: (l) => l.drawerSubPrinters,
+    icon: Icons.precision_manufacturing_outlined,
+    route: (id) => Routes.printingPrinterDetail_(id: id),
+    module: HoomiModule.printing,
+    showSubtitle: false,
+  ),
+  'utilities.meter': _KindSpec(
+    section: 'utilities',
+    label: (l) => l.utilities,
+    icon: Icons.speed_outlined,
+    route: (id) => Routes.meterDetail_(id: id),
+    module: HoomiModule.utilities,
+    showSubtitle: false,
+  ),
+  // A contract hit carries no meter id, so it opens the utilities home.
+  'utilities.contract': _KindSpec(
+    section: 'utilities',
+    label: (l) => l.utilities,
+    icon: Icons.description_outlined,
+    route: (_) => Routes.utilitiesRoot_,
+    module: HoomiModule.utilities,
+  ),
+};
+
+/// One section of results: hits of one or more kinds under one header.
+class _Section {
+  _Section(this.spec);
+
+  final _KindSpec spec;
+  final List<(SearchHit, _KindSpec)> hits = [];
+}
+
+/// Groups [hits] into sections in server order, drops kinds the app can't
+/// show or the user can't use, and caps each section at [_perSection].
+List<_Section> _group(Iterable<SearchHit> hits, Set<String> usable) {
+  final sections = <String, _Section>{};
+  for (final hit in hits) {
+    final spec = _kinds[hit.kind];
+    if (spec == null) continue;
+    if (spec.module != null && !usable.contains(spec.module!.id)) continue;
+    final section = sections.putIfAbsent(spec.section, () => _Section(spec));
+    if (section.hits.length < _perSection) section.hits.add((hit, spec));
+  }
+  return sections.values.toList(growable: false);
+}
+
 class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   final TextEditingController _controller = TextEditingController();
   Timer? _debounce;
-  List<ItemSummary> _results = [];
-  List<FoodItemOut> _foodResults = [];
-  List<SupplyItemOut> _supplyResults = [];
-  List<InventoryTag> _tagResults = [];
-  List<LocationSummary> _locationResults = [];
-  List<RecipeOutSummary> _recipeResults = [];
-  List<ShoppingListOut> _shoppingResults = [];
-  List<WardrobeSearchHit> _wardrobeResults = [];
-  List<TransactionOut> _transactionResults = [];
-  List<TrackedSubscriptionOut> _subscriptionResults = [];
-  List<MaintenanceEntrySummary> _maintenanceResults = [];
-  List<SpoolOut> _spoolResults = [];
-  List<RouteSpec> _screenResults = [];
+  CancelToken? _cancelToken;
+  List<SearchHit> _hits = const [];
   List<String> _recentSearches = [];
+
+  /// True from the first keystroke of a query until its results land, so the
+  /// debounce window shows progress instead of a premature "No results".
   bool _isLoading = false;
-  bool _showShopping = true;
-  String? _error;
+
+  /// Why the last search failed, if it did.
+  _SearchFailure? _failure;
+
+  /// Bumped on every new query; a search whose number no longer matches has
+  /// been superseded and must not overwrite newer results.
+  int _searchSeq = 0;
 
   @override
   void initState() {
@@ -110,7 +276,11 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   }
 
   Future<void> _loadRecent() async {
-    final recent = await ref.read(recentSearchesStoreProvider).load();
+    final recent = await _safe(
+      'recent',
+      const <String>[],
+      () => ref.read(recentSearchesStoreProvider).load(),
+    );
     if (mounted) {
       setState(() => _recentSearches = recent);
     }
@@ -119,45 +289,45 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   @override
   void dispose() {
     _debounce?.cancel();
+    _cancelToken?.cancel();
     _controller.dispose();
     super.dispose();
-  }
-
-  void _clearResults() {
-    _results = [];
-    _foodResults = [];
-    _supplyResults = [];
-    _tagResults = [];
-    _locationResults = [];
-    _recipeResults = [];
-    _shoppingResults = [];
-    _wardrobeResults = [];
-    _transactionResults = [];
-    _subscriptionResults = [];
-    _maintenanceResults = [];
-    _spoolResults = [];
-    _screenResults = [];
   }
 
   void _onSearchChanged(String value) {
     _debounce?.cancel();
     final trimmed = value.trim();
     if (trimmed.length < Env.searchMinChars) {
+      _searchSeq++;
+      _cancelToken?.cancel();
       setState(() {
-        _clearResults();
-        _error = null;
+        _hits = const [];
+        _isLoading = false;
+        _failure = null;
       });
       return;
     }
+    setState(() {
+      _isLoading = true;
+      _failure = null;
+    });
     _debounce = Timer(
       const Duration(milliseconds: Env.globalSearchDebounceMsec),
       () => _executeSearch(trimmed),
     );
   }
 
-  /// Runs [body] and returns [fallback] on any failure, so one source dying
-  /// (a flaky endpoint, a disabled/402 module slipping through) never blanks
-  /// the whole results screen — matches the dashboard upcoming-strip pattern.
+  /// Searches right away (Enter, a recent chip, Retry) and remembers the
+  /// query — the user committed to it, unlike a mid-typing debounce prefix.
+  void _searchNow(String value) {
+    final trimmed = value.trim();
+    if (trimmed.length < Env.searchMinChars) return;
+    _debounce?.cancel();
+    _rememberQuery();
+    _executeSearch(trimmed);
+  }
+
+  /// Runs [body] and returns [fallback] on any failure.
   Future<T> _safe<T>(
     String source,
     T fallback,
@@ -171,743 +341,465 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     }
   }
 
+  /// Saves the current query to recent searches. Fire-and-forget: it also
+  /// runs while the overlay closes after a result tap, and a prefs failure
+  /// must never surface as a search error.
+  void _rememberQuery() {
+    final query = _controller.text.trim();
+    if (query.length < Env.searchMinChars) return;
+    final store = ref.read(recentSearchesStoreProvider);
+    unawaited(
+      _safe('recent', null, () => store.add(query)).then((_) {
+        if (mounted) _loadRecent();
+      }),
+    );
+  }
+
+  /// One `GET /search` call (SN7) replaces the old per-module fan-out; the
+  /// server searches every module the user may use in this collection.
   Future<void> _executeSearch(String query) async {
+    final seq = ++_searchSeq;
+    _cancelToken?.cancel();
+    final cancelToken = _cancelToken = CancelToken();
     setState(() {
       _isLoading = true;
-      _error = null;
+      _failure = null;
     });
 
-    final usable = ref.read(usableModulesProvider);
-    bool isUsable(HoomiModule module) => usable.contains(module.id);
-
+    List<SearchHit> hits = const [];
+    _SearchFailure? failure;
     try {
-      final itemsFuture = _safe(
-        'items',
-        const ItemsPage(page: 1, pageSize: 10, total: 0, items: []),
-        () => ref
-            .read(itemsRepositoryProvider)
-            .fetchItems(ItemsQuery(search: query, pageSize: 10)),
-      );
-      final foodFuture = isUsable(HoomiModule.food)
-          ? _safe(
-              'food',
-              const FoodItemPaginatedResult(items: [], total: 0),
-              () => ref
-                  .read(foodRepositoryProvider)
-                  .fetchFoodItems(FoodItemQuery(q: query, limit: 5)),
-            )
-          : Future.value(const FoodItemPaginatedResult(items: [], total: 0));
-      final suppliesFuture = isUsable(HoomiModule.supplies)
-          ? _safe(
-              'supplies',
-              const SupplyItemPaginatedResult(items: [], total: 0),
-              () => ref
-                  .read(suppliesRepositoryProvider)
-                  .fetchSupplyItems(
-                    SupplyItemQuery(search: query, pageSize: 5),
-                  ),
-            )
-          : Future.value(const SupplyItemPaginatedResult(items: [], total: 0));
-      final tagsFuture = _safe(
-        'tags',
-        const <InventoryTag>[],
-        () => ref.read(tagsRepositoryProvider).fetchTags(),
-      );
-      final locationsFuture = _safe(
-        'locations',
-        const <LocationSummary>[],
-        () => ref.read(locationsRepositoryProvider).fetchLocations(),
-      );
-      final recipesFuture = isUsable(HoomiModule.recipes)
-          ? _safe(
-              'recipes',
-              const <RecipeOutSummary>[],
-              () => ref
-                  .read(recipesRepositoryProvider)
-                  .fetchRecipes(RecipeQuery(q: query)),
-            )
-          : Future.value(const <RecipeOutSummary>[]);
-      final shoppingFuture = isUsable(HoomiModule.shopping)
-          ? _safe(
-              'shopping',
-              const <ShoppingListOut>[],
-              () => ref
-                  .read(shoppingRepositoryProvider)
-                  .fetchLists(const ShoppingListQuery()),
-            )
-          : Future.value(const <ShoppingListOut>[]);
-      final wardrobeFuture = isUsable(HoomiModule.wardrobe)
-          ? _safe(
-              'wardrobe',
-              const <WardrobeSearchHit>[],
-              () async =>
-                  (await ref
-                          .read(wardrobeItemsRepositoryProvider)
-                          .search(
-                            WardrobeSearchRequest(query: query, limit: 5),
-                          ))
-                      .hits,
-            )
-          : Future.value(const <WardrobeSearchHit>[]);
-      final transactionsFuture = isUsable(HoomiModule.expenses)
-          ? _safe(
-              'transactions',
-              const <TransactionOut>[],
-              () async =>
-                  (await ref
-                          .read(expensesRepositoryProvider)
-                          .fetchTransactions(
-                            TransactionQuery(
-                              page: 1,
-                              pageSize: 5,
-                              keyword: query,
-                            ),
-                          ))
-                      .transactions,
-            )
-          : Future.value(const <TransactionOut>[]);
-      final subscriptionsFuture = isUsable(HoomiModule.subscriptionTracker)
-          ? _safe(
-              'subscriptions',
-              const <TrackedSubscriptionOut>[],
-              () async =>
-                  (await ref
-                          .read(subscriptionTrackerRepositoryProvider)
-                          .fetchSubscriptions(
-                            query: SubscriptionListQuery(
-                              search: query,
-                              limit: 5,
-                            ),
-                          ))
-                      .data,
-            )
-          : Future.value(const <TrackedSubscriptionOut>[]);
-      final maintenanceFuture = isUsable(HoomiModule.maintenance)
-          ? _safe(
-              'maintenance',
-              const <MaintenanceEntrySummary>[],
-              () async =>
-                  (await ref
-                          .read(maintenanceRepositoryProvider)
-                          .fetchMaintenance(
-                            status: 'scheduled',
-                            page: 1,
-                            pageSize: 50,
-                          ))
-                      .items,
-            )
-          : Future.value(const <MaintenanceEntrySummary>[]);
-      final spoolsFuture = isUsable(HoomiModule.printing)
-          ? _safe(
-              'printing',
-              const <SpoolOut>[],
-              () => ref.read(printingRepositoryProvider).fetchSpools(),
-            )
-          : Future.value(const <SpoolOut>[]);
-
-      final results = await Future.wait([
-        itemsFuture,
-        foodFuture,
-        suppliesFuture,
-        tagsFuture,
-        locationsFuture,
-        recipesFuture,
-        shoppingFuture,
-        wardrobeFuture,
-        transactionsFuture,
-        subscriptionsFuture,
-        maintenanceFuture,
-        spoolsFuture,
-      ]);
-
-      if (!mounted) return;
-
-      final itemsPage = results[0] as ItemsPage;
-      final foodPage = results[1] as FoodItemPaginatedResult;
-      final suppliesPage = results[2] as SupplyItemPaginatedResult;
-      final tagsList = results[3] as List<InventoryTag>;
-      final locationsList = results[4] as List<LocationSummary>;
-      final recipeList = results[5] as List<RecipeOutSummary>;
-      final shoppingList = results[6] as List<ShoppingListOut>;
-      final wardrobeList = results[7] as List<WardrobeSearchHit>;
-      final transactionList = results[8] as List<TransactionOut>;
-      final subscriptionList = results[9] as List<TrackedSubscriptionOut>;
-      final maintenanceList = results[10] as List<MaintenanceEntrySummary>;
-      final spoolList = results[11] as List<SpoolOut>;
-
-      final lower = query.toLowerCase();
-      final filteredTags = tagsList
-          .where((t) => t.name.toLowerCase().contains(lower))
-          .take(5)
-          .toList(growable: false);
-      final filteredLocations = locationsList
-          .where((l) => l.name.toLowerCase().contains(lower))
-          .take(5)
-          .toList(growable: false);
-      final filteredShopping = shoppingList
-          .where((l) => l.name.toLowerCase().contains(lower))
-          .take(5)
-          .toList(growable: false);
-      final filteredMaintenance = maintenanceList
-          .where((m) => m.name.toLowerCase().contains(lower))
-          .take(5)
-          .toList(growable: false);
-      final filteredSpools = spoolList
-          .where(
-            (s) => (s.filament?.name ?? s.lotNumber ?? '')
-                .toLowerCase()
-                .contains(lower),
-          )
-          .take(5)
-          .toList(growable: false);
-      final screenResults = drawerEntries(
-        enabled: usable,
-      ).where((r) => !r.params.contains('id')).toList(growable: false);
-
-      setState(() {
-        _results = itemsPage.items;
-        _foodResults = foodPage.items;
-        _supplyResults = suppliesPage.items;
-        _tagResults = filteredTags;
-        _locationResults = filteredLocations;
-        _recipeResults = recipeList;
-        _shoppingResults = filteredShopping;
-        _wardrobeResults = wardrobeList;
-        _transactionResults = transactionList;
-        _subscriptionResults = subscriptionList;
-        _maintenanceResults = filteredMaintenance;
-        _spoolResults = filteredSpools;
-        _screenResults = screenResults;
-        _isLoading = false;
-      });
-
-      // Persist the successful query to recent searches.
-      await ref.read(recentSearchesStoreProvider).add(query);
-      await _loadRecent();
+      hits = await ref
+          .read(searchRepositoryProvider)
+          .search(query, cancelToken: cancelToken);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      failure = _SearchFailure.failed;
+    } on NetworkException catch (e) {
+      printLog('[GlobalSearchOverlay] search failed: $e');
+      failure = _SearchFailure.offline;
     } catch (e) {
-      printLog('[GlobalSearchOverlay] _executeSearch failed: $e');
-      if (!mounted) return;
-      final l10n = AppLocalizations.of(context)!;
-      setState(() {
-        _error = l10n.globalSearchError;
-        _clearResults();
-        _isLoading = false;
-      });
+      printLog('[GlobalSearchOverlay] search failed: $e');
+      failure = _SearchFailure.failed;
     }
+
+    if (!mounted || seq != _searchSeq) return;
+    setState(() {
+      _hits = hits;
+      _isLoading = false;
+      _failure = failure;
+    });
   }
 
-  void _onResultTap(ItemSummary item) {
-    Navigator.of(context).pop();
-    context.go(Routes.itemsDetail_(id: item.id));
+  /// A maintenance hit is an entry: open the item it belongs to, or the
+  /// maintenance list when that lookup fails.
+  Future<void> _openMaintenance(String entryId) async {
+    final router = GoRouter.of(context);
+    final repo = ref.read(searchRepositoryProvider);
+    _closeThen((_) {});
+    String? itemId;
+    try {
+      itemId = await repo.maintenanceItemId(entryId);
+    } catch (e) {
+      printLog('[GlobalSearchOverlay] maintenance lookup failed: $e');
+    }
+    router.go(
+      itemId == null ? Routes.maintenance_ : Routes.itemsDetail_(id: itemId),
+    );
   }
+
+  /// Closes the overlay, then runs [navigate] against the router captured
+  /// beforehand — the overlay's own context is on its way out.
+  void _closeThen(void Function(GoRouter router) navigate) {
+    _rememberQuery();
+    final router = GoRouter.of(context);
+    Navigator.of(context).pop();
+    navigate(router);
+  }
+
+  void _go(String route) => _closeThen((router) => router.go(route));
 
   void _onRecentTap(String query) {
     _controller.text = query;
     _controller.selection = TextSelection.collapsed(offset: query.length);
-    _onSearchChanged(query);
+    _searchNow(query);
+  }
+
+  Future<void> _clearRecent() async {
+    await _safe(
+      'recent',
+      null,
+      () => ref.read(recentSearchesStoreProvider).clear(),
+    );
+    await _loadRecent();
+  }
+
+  /// Drawer screens (no path params) whose label contains [query]. Computed
+  /// locally, so they show instantly and offline.
+  List<RouteSpec> _matchingScreens(String query, AppLocalizations l10n) {
+    final usable = ref.watch(usableModulesProvider);
+    final lower = query.toLowerCase();
+    return drawerEntries(enabled: usable)
+        .where(
+          (r) =>
+              !r.params.contains('id') &&
+              drawerLabel(r.id, l10n).toLowerCase().contains(lower),
+        )
+        .take(8)
+        .toList(growable: false);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final hasText = _controller.text.isNotEmpty;
 
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: TextField(
-          controller: _controller,
-          autofocus: true,
-          onChanged: _onSearchChanged,
-          decoration: InputDecoration(
-            hintText: l10n.globalSearchPlaceholder,
-            border: InputBorder.none,
-            prefixIcon: const Icon(Icons.search),
-            suffixIcon: IconButton(
-              icon: const Icon(Icons.close),
-              onPressed: () {
-                if (_controller.text.isNotEmpty) {
-                  _controller.clear();
-                  _onSearchChanged('');
-                } else {
-                  Navigator.of(context).pop();
-                }
-              },
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.escape): () =>
+            Navigator.of(context).maybePop(),
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          titleSpacing: HoomiSpacing.sm,
+          title: _constrained(
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              autocorrect: false,
+              textInputAction: TextInputAction.search,
+              onChanged: _onSearchChanged,
+              onSubmitted: _searchNow,
+              decoration: InputDecoration(
+                hintText: l10n.globalSearchPlaceholder,
+                border: InputBorder.none,
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: hasText
+                      ? l10n.clearSearch
+                      : MaterialLocalizations.of(context).closeButtonTooltip,
+                  onPressed: () {
+                    if (_controller.text.isNotEmpty) {
+                      _controller.clear();
+                      _onSearchChanged('');
+                    } else {
+                      Navigator.of(context).pop();
+                    }
+                  },
+                ),
+              ),
             ),
           ),
         ),
+        body: SafeArea(child: _constrained(_buildBody(l10n, theme))),
       ),
-      body: SafeArea(child: _buildBody(l10n, theme)),
     );
   }
 
-  Widget _buildBody(AppLocalizations l10n, ThemeData theme) {
-    // Error state.
-    if (_error != null) {
-      return EmptyStateView(icon: Icons.error_outline, title: _error!);
-    }
+  Widget _constrained(Widget child) => Align(
+    alignment: AlignmentDirectional.topCenter,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+      child: child,
+    ),
+  );
 
+  Widget _buildBody(AppLocalizations l10n, ThemeData theme) {
     final queryText = _controller.text.trim();
 
-    // Empty query — show recent searches or hint.
     if (queryText.isEmpty) {
       if (_recentSearches.isNotEmpty) {
         return _buildRecentSearches(l10n, theme);
       }
-      return EmptyStateView(
-        icon: Icons.search,
-        title: l10n.globalSearchHint,
+      return _stateView(
+        Icons.search,
+        l10n.globalSearchHint,
         subtitle: l10n.globalSearchHintBody,
+        action: _shortcutTip(l10n, theme),
       );
     }
 
-    // Loading indicator above results area.
-    if (_isLoading) {
-      return Column(
-        children: [const LinearProgressIndicator(minHeight: 2), const Spacer()],
+    if (queryText.length < Env.searchMinChars) {
+      return _stateView(
+        Icons.search,
+        l10n.globalSearchHint,
+        subtitle: l10n.searchMinCharsHint(Env.searchMinChars),
       );
     }
 
-    final matchingScreens = _screenResults
-        .where(
-          (r) => drawerLabel(
-            r.id,
-            l10n,
-          ).toLowerCase().contains(queryText.toLowerCase()),
-        )
-        .take(8)
-        .toList(growable: false);
-
-    final hasAnyResults =
-        _results.isNotEmpty ||
-        _foodResults.isNotEmpty ||
-        _supplyResults.isNotEmpty ||
-        _tagResults.isNotEmpty ||
-        _locationResults.isNotEmpty ||
-        _recipeResults.isNotEmpty ||
-        _wardrobeResults.isNotEmpty ||
-        _transactionResults.isNotEmpty ||
-        _subscriptionResults.isNotEmpty ||
-        _maintenanceResults.isNotEmpty ||
-        _spoolResults.isNotEmpty ||
-        matchingScreens.isNotEmpty ||
-        (_showShopping && _shoppingResults.isNotEmpty);
-
-    // No results.
-    if (!hasAnyResults && queryText.length >= Env.searchMinChars) {
-      return EmptyStateView(
-        icon: Icons.search_off,
-        title: l10n.globalSearchNoResults,
+    final screens = _matchingScreens(queryText, l10n);
+    final sections = _group(_hits, ref.watch(usableModulesProvider));
+    if (sections.isEmpty && screens.isEmpty) {
+      if (_isLoading) {
+        return const Align(
+          alignment: AlignmentDirectional.topCenter,
+          child: LinearProgressIndicator(minHeight: 2),
+        );
+      }
+      if (_failure != null) {
+        return _stateView(
+          _failure == _SearchFailure.offline
+              ? Icons.cloud_off_outlined
+              : Icons.error_outline,
+          _failureText(l10n),
+          action: FilledButton.tonalIcon(
+            onPressed: () => _searchNow(_controller.text),
+            icon: const Icon(Icons.refresh),
+            label: Text(l10n.commonRetry),
+          ),
+        );
+      }
+      return _stateView(
+        Icons.search_off,
+        l10n.globalSearchNoResults,
         subtitle: l10n.globalSearchNoResultsBody,
       );
     }
 
-    // Results list.
-    if (hasAnyResults) {
-      final hasOtherResults =
-          _foodResults.isNotEmpty ||
-          _supplyResults.isNotEmpty ||
-          _tagResults.isNotEmpty ||
-          _locationResults.isNotEmpty ||
-          _recipeResults.isNotEmpty ||
-          _wardrobeResults.isNotEmpty ||
-          _transactionResults.isNotEmpty ||
-          _subscriptionResults.isNotEmpty ||
-          _maintenanceResults.isNotEmpty ||
-          _spoolResults.isNotEmpty ||
-          matchingScreens.isNotEmpty;
+    return ListView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: const EdgeInsetsDirectional.only(bottom: HoomiSpacing.lg),
+      children: [
+        if (_isLoading) const LinearProgressIndicator(minHeight: 2),
+        if (!_isLoading && _failure != null)
+          _InlineNotice(
+            text: _failureText(l10n),
+            retryLabel: l10n.commonRetry,
+            onRetry: () => _searchNow(_controller.text),
+          ),
+        ..._buildSections(l10n, queryText, sections, screens),
+      ],
+    );
+  }
 
-      return ListView(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            child: Wrap(
-              spacing: HoomiSpacing.sm,
-              children: [
-                FilterChip(
-                  label: Text(l10n.shoppingModule),
-                  selected: _showShopping,
-                  onSelected: (v) => setState(() => _showShopping = v),
-                ),
-              ],
+  String _failureText(AppLocalizations l10n) =>
+      _failure == _SearchFailure.offline
+      ? l10n.searchOfflineError
+      : l10n.globalSearchError;
+
+  List<Widget> _buildSections(
+    AppLocalizations l10n,
+    String query,
+    List<_Section> sections,
+    List<RouteSpec> screens,
+  ) {
+    return [
+      for (final section in sections) ...[
+        _SectionHeader(section.spec.label(l10n)),
+        for (final (hit, spec) in section.hits)
+          SearchResultTile(
+            icon: spec.icon,
+            title: hit.title.isNotEmpty ? hit.title : hit.subtitle,
+            subtitle:
+                spec.showSubtitle &&
+                    hit.title.isNotEmpty &&
+                    hit.subtitle.isNotEmpty
+                ? hit.subtitle
+                : null,
+            query: query,
+            onTap: switch (spec.route) {
+              final route? => () => _go(route(hit.id)),
+              null => () => _openMaintenance(hit.id),
+            },
+          ),
+      ],
+      if (screens.isNotEmpty) ...[
+        _SectionHeader(l10n.globalSearchScreensSection),
+        for (final screen in screens)
+          SearchResultTile(
+            icon: drawerIcon(screen.id),
+            title: drawerLabel(screen.id, l10n),
+            query: query,
+            onTap: () => _closeThen(
+              (router) => isShellRoute(screen.path)
+                  ? router.go(screen.path)
+                  : router.push(screen.path),
             ),
           ),
-          if (_results.isNotEmpty)
-            ...List.generate(_results.length * 2 - 1, (index) {
-              if (index.isOdd) return const Divider(height: 1);
-              final item = _results[index ~/ 2];
-              return SearchResultTile(
-                item: item,
-                query: queryText,
-                onTap: () => _onResultTap(item),
-              );
-            }),
-          if (hasOtherResults || (_showShopping && _shoppingResults.isNotEmpty))
-            _OtherSearchSection(
-              foodResults: _foodResults,
-              supplyResults: _supplyResults,
-              tagResults: _tagResults,
-              locationResults: _locationResults,
-              recipeResults: _recipeResults,
-              shoppingResults: _showShopping
-                  ? _shoppingResults
-                  : const <ShoppingListOut>[],
-              wardrobeResults: _wardrobeResults,
-              transactionResults: _transactionResults,
-              subscriptionResults: _subscriptionResults,
-              maintenanceResults: _maintenanceResults,
-              spoolResults: _spoolResults,
-              screenResults: matchingScreens,
-              onClose: () => Navigator.of(context).pop(),
-              onNavigate: (route) => context.go(route),
-              onOpenScreen: (route) => openModuleRoute(context, route),
-            ),
-        ],
-      );
-    }
+      ],
+    ];
+  }
 
-    // Typing but below min chars — show hint.
-    return EmptyStateView(
-      icon: Icons.search,
-      title: l10n.globalSearchHint,
-      subtitle: l10n.globalSearchHintBody,
+  /// "Press Ctrl+K anywhere" — only where a hardware keyboard is the norm.
+  Widget? _shortcutTip(AppLocalizations l10n, ThemeData theme) {
+    final platform = defaultTargetPlatform;
+    final isDesktop =
+        platform == TargetPlatform.macOS ||
+        platform == TargetPlatform.windows ||
+        platform == TargetPlatform.linux;
+    if (!isDesktop) return null;
+    return Text(
+      l10n.searchShortcutTip(
+        platform == TargetPlatform.macOS ? '⌘K' : 'Ctrl+K',
+      ),
+      textAlign: TextAlign.center,
+      style: theme.textTheme.bodySmall?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+    );
+  }
+
+  /// A centred state view that scrolls instead of overflowing on short
+  /// screens or at large text scales.
+  Widget _stateView(
+    IconData icon,
+    String title, {
+    String? subtitle,
+    Widget? action,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: EmptyStateView(
+            icon: icon,
+            title: title,
+            subtitle: subtitle,
+            action: action,
+          ),
+        ),
+      ),
     );
   }
 
   Widget _buildRecentSearches(AppLocalizations l10n, ThemeData theme) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Padding(
+    final colors = theme.extension<HoomiColors>()!;
+    return ListView(
       padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(l10n.globalSearchRecent, style: theme.textTheme.titleMedium),
-              TextButton(
-                onPressed: () async {
-                  await ref.read(recentSearchesStoreProvider).clear();
-                  await _loadRecent();
-                },
-                child: Text(l10n.globalSearchClearRecent),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  l10n.globalSearchRecent,
+                  style: theme.textTheme.titleMedium,
+                ),
               ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Wrap(
-            spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.sm,
-            children: _recentSearches.map((query) {
-              return ActionChip(
-                label: Text(query),
+            ),
+            const SizedBox(width: HoomiSpacing.sm),
+            Flexible(
+              child: TextButton(
+                onPressed: _clearRecent,
+                child: Text(
+                  l10n.globalSearchClearRecent,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.sm,
+          children: [
+            for (final query in _recentSearches)
+              ActionChip(
+                avatar: Icon(Icons.history, size: 18, color: colors.inkSoft),
+                label: Text(
+                  query,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 backgroundColor: colors.surfaceAlt,
                 onPressed: () => _onRecentTap(query),
-              );
-            }).toList(),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// A result-group label ("Inventory", "Recipes", …), announced as a header.
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      header: true,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          HoomiSpacing.md,
+          HoomiSpacing.md,
+          HoomiSpacing.md,
+          HoomiSpacing.xs,
+        ),
+        child: Text(
+          label,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Displays every non-item domain's results (pantry, wardrobe, expenses,
-/// subscriptions, maintenance, printing, shopping) plus a "Screens" section
-/// for name-based navigation, each in its own labelled group below the main
-/// items results.
-class _OtherSearchSection extends StatelessWidget {
-  const _OtherSearchSection({
-    required this.foodResults,
-    required this.supplyResults,
-    required this.tagResults,
-    required this.locationResults,
-    required this.recipeResults,
-    required this.shoppingResults,
-    required this.wardrobeResults,
-    required this.transactionResults,
-    required this.subscriptionResults,
-    required this.maintenanceResults,
-    required this.spoolResults,
-    required this.screenResults,
-    required this.onClose,
-    required this.onNavigate,
-    required this.onOpenScreen,
+/// A slim "couldn't load" row with a retry, shown above results that did
+/// load (screens, or the sections that made it before the network dropped).
+class _InlineNotice extends StatelessWidget {
+  const _InlineNotice({
+    required this.text,
+    required this.retryLabel,
+    required this.onRetry,
   });
 
-  final List<FoodItemOut> foodResults;
-  final List<SupplyItemOut> supplyResults;
-  final List<InventoryTag> tagResults;
-  final List<LocationSummary> locationResults;
-  final List<RecipeOutSummary> recipeResults;
-  final List<ShoppingListOut> shoppingResults;
-  final List<WardrobeSearchHit> wardrobeResults;
-  final List<TransactionOut> transactionResults;
-  final List<TrackedSubscriptionOut> subscriptionResults;
-  final List<MaintenanceEntrySummary> maintenanceResults;
-  final List<SpoolOut> spoolResults;
-  final List<RouteSpec> screenResults;
-  final VoidCallback onClose;
-  final void Function(String route) onNavigate;
-  final void Function(String route) onOpenScreen;
+  final String text;
+  final String retryLabel;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
-    final rows = <Widget>[];
-    bool addedAny = false;
-
-    void addSectionHeader(String label) {
-      if (!addedAny) {
-        rows.add(
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            child: Text('Pantry', style: theme.textTheme.titleSmall),
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        HoomiSpacing.md,
+        HoomiSpacing.sm,
+        HoomiSpacing.md,
+        0,
+      ),
+      child: Material(
+        color: scheme.errorContainer,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            HoomiSpacing.md,
+            HoomiSpacing.xs,
+            HoomiSpacing.xs,
+            HoomiSpacing.xs,
           ),
-        );
-      }
-      rows.add(
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.xs,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                child: Text(
+                  text,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onErrorContainer,
+                  ),
+                ),
+              ),
+              TextButton(onPressed: onRetry, child: Text(retryLabel)),
+            ],
           ),
-          child: Text(label, style: theme.textTheme.labelLarge),
         ),
-      );
-    }
-
-    void addDivider() {
-      if (addedAny) rows.add(const Divider(height: 1));
-    }
-
-    if (foodResults.isNotEmpty) {
-      addSectionHeader(l10n.foodModule);
-      for (final food in foodResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.set_meal_outlined),
-            title: Text(food.name),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.pantryFoodDetail_(id: food.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (supplyResults.isNotEmpty) {
-      addSectionHeader(l10n.suppliesModule);
-      for (final supply in supplyResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.inventory_2_outlined),
-            title: Text(supply.name),
-            subtitle: supply.category != null
-                ? Text(supply.category!.name)
-                : null,
-            onTap: () {
-              onClose();
-              onNavigate(Routes.pantrySuppliesDetail_(id: supply.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (tagResults.isNotEmpty) {
-      addSectionHeader(l10n.navTags);
-      for (final tag in tagResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.label_outlined),
-            title: Text(tag.name),
-            subtitle: tag.description.isNotEmpty ? Text(tag.description) : null,
-            onTap: () {
-              onClose();
-              onNavigate(Routes.tagDetail_(id: tag.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (locationResults.isNotEmpty) {
-      addSectionHeader(l10n.locationsModule);
-      for (final location in locationResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.location_on_outlined),
-            title: Text(location.name),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.locationDetail_(id: location.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (recipeResults.isNotEmpty) {
-      addSectionHeader(l10n.recipesModule);
-      for (final recipe in recipeResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.menu_book_outlined),
-            title: Text(recipe.name),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.recipesDetail_(id: recipe.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (shoppingResults.isNotEmpty) {
-      addSectionHeader(l10n.shoppingListsTitle);
-      for (final list in shoppingResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.shopping_cart_outlined),
-            title: Text(list.name),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.shoppingListDetail_(id: list.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (wardrobeResults.isNotEmpty) {
-      addSectionHeader(l10n.wardrobeModule);
-      for (final hit in wardrobeResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.checkroom_outlined),
-            title: Text(hit.name),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.wardrobeItemDetail_(id: hit.itemId));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (transactionResults.isNotEmpty) {
-      addSectionHeader(l10n.expensesModule);
-      for (final tx in transactionResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.receipt_long_outlined),
-            title: Text(tx.comment.isNotEmpty ? tx.comment : tx.merchant),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.expensesTransactionDetail_(txId: tx.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (subscriptionResults.isNotEmpty) {
-      addSectionHeader(l10n.subTrackerModule);
-      for (final sub in subscriptionResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.subscriptions_outlined),
-            title: Text(sub.name),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.subscriptionTrackerDetail_(id: sub.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (maintenanceResults.isNotEmpty) {
-      addSectionHeader(l10n.maintenanceModule);
-      for (final entry in maintenanceResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.build_outlined),
-            title: Text(entry.name),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.itemsDetail_(id: entry.itemId));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (spoolResults.isNotEmpty) {
-      addSectionHeader(l10n.threeDPrintingModule);
-      for (final spool in spoolResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: const Icon(Icons.print_outlined),
-            title: Text(spool.filament?.name ?? spool.lotNumber ?? spool.id),
-            onTap: () {
-              onClose();
-              onNavigate(Routes.printingSpoolDetail_(id: spool.id));
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    if (screenResults.isNotEmpty) {
-      addSectionHeader(l10n.globalSearchScreensSection);
-      for (final screen in screenResults) {
-        addDivider();
-        rows.add(
-          ListTile(
-            leading: Icon(drawerIcon(screen.id)),
-            title: Text(drawerLabel(screen.id, l10n)),
-            onTap: () {
-              onClose();
-              onOpenScreen(screen.path);
-            },
-          ),
-        );
-        addedAny = true;
-      }
-    }
-
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);
+      ),
+    );
   }
 }

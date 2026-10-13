@@ -532,6 +532,22 @@ Map<String, dynamic> _$$AddToListRequestImplToJson(
       .toList(),
 };
 
+_$AddToListSkippedImpl _$$AddToListSkippedImplFromJson(
+  Map<String, dynamic> json,
+) => _$AddToListSkippedImpl(
+  id: json['id'] as String? ?? '',
+  name: json['name'] as String? ?? '',
+  reason: json['reason'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$AddToListSkippedImplToJson(
+  _$AddToListSkippedImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'reason': instance.reason,
+};
+
 _$AddToListResponseImpl _$$AddToListResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$AddToListResponseImpl(
@@ -542,9 +558,9 @@ _$AddToListResponseImpl _$$AddToListResponseImplFromJson(
       const <ShoppingItemOut>[],
   skipped:
       (json['skipped'] as List<dynamic>?)
-          ?.map((e) => RecipeIngredientOut.fromJson(e as Map<String, dynamic>))
+          ?.map((e) => AddToListSkipped.fromJson(e as Map<String, dynamic>))
           .toList() ??
-      const <RecipeIngredientOut>[],
+      const <AddToListSkipped>[],
 );
 
 Map<String, dynamic> _$$AddToListResponseImplToJson(
@@ -666,6 +682,7 @@ _$MealPlanCreateImpl _$$MealPlanCreateImplFromJson(Map<String, dynamic> json) =>
       plannedDate: json['plannedDate'] as String,
       mealSlot: MealSlot.fromJson(json['mealSlot'] as String),
       notes: json['notes'] as String?,
+      servings: (json['servings'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$MealPlanCreateImplToJson(
@@ -675,6 +692,24 @@ Map<String, dynamic> _$$MealPlanCreateImplToJson(
   'plannedDate': instance.plannedDate,
   'mealSlot': _mealSlotToJson(instance.mealSlot),
   'notes': instance.notes,
+  'servings': instance.servings,
+};
+
+_$MealPlanUpdateImpl _$$MealPlanUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$MealPlanUpdateImpl(
+      plannedDate: json['plannedDate'] as String,
+      mealSlot: MealSlot.fromJson(json['mealSlot'] as String),
+      notes: json['notes'] as String?,
+      servings: (json['servings'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$MealPlanUpdateImplToJson(
+  _$MealPlanUpdateImpl instance,
+) => <String, dynamic>{
+  'plannedDate': instance.plannedDate,
+  'mealSlot': _mealSlotToJson(instance.mealSlot),
+  'notes': instance.notes,
+  'servings': instance.servings,
 };
 
 _$MealPlanOutImpl _$$MealPlanOutImplFromJson(Map<String, dynamic> json) =>
@@ -686,6 +721,8 @@ _$MealPlanOutImpl _$$MealPlanOutImplFromJson(Map<String, dynamic> json) =>
       plannedDate: json['plannedDate'] as String,
       mealSlot: MealSlot.fromJson(json['mealSlot'] as String),
       notes: json['notes'] as String?,
+      servings: (json['servings'] as num?)?.toInt(),
+      recipeServings: (json['recipeServings'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$$MealPlanOutImplToJson(_$MealPlanOutImpl instance) =>
@@ -697,4 +734,6 @@ Map<String, dynamic> _$$MealPlanOutImplToJson(_$MealPlanOutImpl instance) =>
       'plannedDate': instance.plannedDate,
       'mealSlot': _mealSlotToJson(instance.mealSlot),
       'notes': instance.notes,
+      'servings': instance.servings,
+      'recipeServings': instance.recipeServings,
     };

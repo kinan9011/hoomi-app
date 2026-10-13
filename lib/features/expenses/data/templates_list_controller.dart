@@ -43,8 +43,15 @@ class TemplatesListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
+// autoDispose: the transaction form's template picker refetches each time it
+// opens, so templates created/edited on the templates screen (which uses
+// templatesPageControllerProvider) show up, and group-scoped data never
+// survives a collection switch.
 final templatesListControllerProvider =
-    StateNotifierProvider<TemplatesListController, TemplatesListState>((ref) {
+    StateNotifierProvider.autoDispose<
+      TemplatesListController,
+      TemplatesListState
+    >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return TemplatesListController(

@@ -141,4 +141,48 @@ void main() {
     expect(pane.width, 490);
     expect(pane.right, lessThanOrEqualTo(hinge.bounds.left));
   });
+
+  testWidgets('submit bar stacks its buttons when the cancel slot is narrow', (
+    tester,
+  ) async {
+    Future<void> pumpAt(double width, double scale) async {
+      tester.view.physicalSize = Size(width, 800);
+      tester.view.devicePixelRatio = 1;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(
+              size: Size(width, 800),
+              textScaler: TextScaler.linear(scale),
+            ),
+            child: Scaffold(
+              bottomNavigationBar: HoomiOneUiSubmitBar(
+                isSubmitting: false,
+                submitLabel: 'Save',
+                cancelLabel: 'Abbrechen',
+                onCancel: () {},
+                onSubmit: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    addTearDown(tester.view.reset);
+    Rect rectOf(String label) => tester.getRect(find.text(label));
+
+    await pumpAt(400, 1);
+    expect(rectOf('Abbrechen').top, rectOf('Save').top, reason: 'one row');
+
+    for (final (width, scale) in [(320.0, 1.0), (400.0, 2.0)]) {
+      await pumpAt(width, scale);
+      expect(tester.takeException(), isNull);
+      expect(
+        rectOf('Abbrechen').top,
+        greaterThan(rectOf('Save').bottom),
+        reason: 'stacked at ${width}dp x$scale',
+      );
+    }
+  });
 }

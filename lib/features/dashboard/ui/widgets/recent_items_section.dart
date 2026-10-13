@@ -18,6 +18,7 @@ class RecentItemsSection extends StatelessWidget {
     required this.onRetry,
     this.onOpenItem,
     this.onSeeAll,
+    this.onAddItem,
   });
 
   final DashboardSection<List<RecentDashboardItem>> section;
@@ -25,11 +26,13 @@ class RecentItemsSection extends StatelessWidget {
   final ValueChanged<String>? onOpenItem;
   final VoidCallback? onSeeAll;
 
+  /// First-run shortcut shown in the empty state.
+  final VoidCallback? onAddItem;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    // Safety check: Ensure we show empty state if the backend returns an empty array
     final isTrulyEmpty =
         section.status == DashboardSectionStatus.empty ||
         (section.data != null && section.data!.isEmpty);
@@ -50,6 +53,13 @@ class RecentItemsSection extends StatelessWidget {
               icon: Icons.inventory_2_outlined,
               title: l10n.dashboardRecentEmptyTitle,
               subtitle: l10n.dashboardRecentEmptyBody,
+              action: onAddItem == null
+                  ? null
+                  : FilledButton.icon(
+                      onPressed: onAddItem,
+                      icon: const Icon(Icons.add),
+                      label: Text(l10n.quickCreateItem),
+                    ),
             )
           else if (section.isFailure && !section.hasData)
             HoomiInlineErrorBanner(
@@ -59,12 +69,11 @@ class RecentItemsSection extends StatelessWidget {
             )
           else if (section.hasData && section.data != null)
             _RecentItemsList(
-              // Cap at 5 items max for dashboard UI safety
+              // The dashboard shows a glimpse; "See all" opens the list.
               items: section.data!.take(5).toList(),
               onOpenItem: onOpenItem,
             )
           else
-            // Improved Loading State
             const Padding(
               padding: EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
               child: LoadingView(),
@@ -101,18 +110,13 @@ class _RecentItemsList extends StatelessWidget {
     return Column(
       children: [
         for (var index = 0; index < items.length; index++) ...[
-          if (index > 0)
-            const Divider(
-              height: 1,
-              thickness: 1,
-            ), // Thinner divider, space moved to InkWell padding
+          if (index > 0) const Divider(height: 1, thickness: 1),
 
           MergeSemantics(
             child: Semantics(
               hint: l10n.semanticsOpenRecentItem,
               child: Material(
-                color: Colors
-                    .transparent, // Ensures InkWell shows ripple over card background
+                type: MaterialType.transparency,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(
                     HoomiOneUi.compactThumbnailRadius,
@@ -120,7 +124,6 @@ class _RecentItemsList extends StatelessWidget {
                   onTap: onOpenItem == null
                       ? null
                       : () => onOpenItem!(items[index].id),
-                  // Moved padding inside InkWell to vastly improve touch target size
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       vertical: HoomiSpacing.md,
@@ -171,7 +174,11 @@ class _RecentItemsList extends StatelessWidget {
                                   ),
                                 ),
                               Text(
-                                dateFormat.format(items[index].createdAt),
+                                dateFormat.format(
+                                  items[index].createdAt.toLocal(),
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),

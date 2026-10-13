@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -42,8 +45,11 @@ class _ExpensesExplorerFormScreenState
   DateTime? _startTime;
   DateTime? _endTime;
 
-  ExplorerOut? _existing; // ignore: unused_field
   bool _loadingExisting = false;
+  // Edit mode only: the explorer couldn't be loaded / no longer exists.
+  bool _loadFailed = false;
+  bool _notFound = false;
+  String? _dateError;
   bool _saving = false;
   bool _deleting = false;
 
@@ -67,6 +73,13 @@ class _ExpensesExplorerFormScreenState
   }
 
   Future<void> _loadExisting() async {
+    if (_loadFailed || _notFound) {
+      setState(() {
+        _loadFailed = false;
+        _notFound = false;
+        _loadingExisting = true;
+      });
+    }
     try {
       final list = ref.read(explorersListControllerProvider).explorers;
       ExplorerOut? found;
@@ -86,13 +99,19 @@ class _ExpensesExplorerFormScreenState
       }
       if (!mounted) return;
       if (found == null) {
-        setState(() => _loadingExisting = false);
+        final failed =
+            ref.read(explorersListControllerProvider).status ==
+            ExplorersListStatus.error;
+        setState(() {
+          _loadingExisting = false;
+          _loadFailed = failed;
+          _notFound = !failed;
+        });
         return;
       }
       final settings = found.decodedSettings;
       final explorer = found;
       setState(() {
-        _existing = explorer;
         _nameController.text = explorer.name;
         _descriptionController.text = settings.description ?? '';
         _displayOrderController.text = explorer.displayOrder.toString();
@@ -111,21 +130,42 @@ class _ExpensesExplorerFormScreenState
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ExplorerForm] loadExisting failed');
-      setState(() => _loadingExisting = false);
+      setState(() {
+        _loadingExisting = false;
+        _loadFailed = true;
+      });
     }
   }
 
   Future<void> _save() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-    setState(() => _saving = true);
+    if (_saving) return;
     final l10n = AppLocalizations.of(context)!;
+    final formValid = _formKey.currentState?.validate() ?? false;
+    final datesValid =
+        _startTime == null ||
+        _endTime == null ||
+        !_endTime!.isBefore(_startTime!);
+    setState(
+      () =>
+          _dateError = datesValid ? null : l10n.expensesExplorerEndBeforeStart,
+    );
+    if (!formValid || !datesValid) return;
+    setState(() => _saving = true);
     final settings = ExplorerSettings(
       chartType: _chartType,
       description: _descriptionController.text.trim().isEmpty
           ? null
           : _descriptionController.text.trim(),
       startTime: _startTime?.millisecondsSinceEpoch,
-      endTime: _endTime?.millisecondsSinceEpoch,
+      // Inclusive end date: store the last millisecond of the picked day.
+      endTime: _endTime == null
+          ? null
+          : DateTime(
+                  _endTime!.year,
+                  _endTime!.month,
+                  _endTime!.day + 1,
+                ).millisecondsSinceEpoch -
+                1,
       type: _type,
       isFavorite: _isFavorite,
       isPinned: _isPinned,
@@ -219,6 +259,13 @@ class _ExpensesExplorerFormScreenState
       if (!mounted) return;
       printError(error, null, '[ExplorerForm] delete failed');
       setState(() => _deleting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.expensesExplorerDeleteError,
+          ),
+        ),
+      );
     }
   }
 
@@ -226,21 +273,61 @@ class _ExpensesExplorerFormScreenState
     final initial = start
         ? (_startTime ?? DateTime.now())
         : (_endTime ?? DateTime.now());
+    final firstDate = DateTime(2000);
+    final lastDate = DateTime(2100);
     final picked = await showDatePicker(
       context: context,
-      initialDate: initial,
-      firstDate: DateTime(2010),
-      lastDate: DateTime(2100),
+      initialDate: initial.isBefore(firstDate) ? firstDate : initial,
+      firstDate: firstDate,
+      lastDate: lastDate,
     );
-    if (picked != null) {
-      setState(() {
-        if (start) {
-          _startTime = picked;
-        } else {
-          _endTime = picked;
-        }
-      });
-    }
+    if (picked == null || !mounted) return;
+    setState(() {
+      _dateError = null;
+      if (start) {
+        _startTime = picked;
+      } else {
+        _endTime = picked;
+      }
+    });
+  }
+
+  Widget _dateButton({
+    required String label,
+    required DateTime? value,
+    required bool start,
+    required DateFormat format,
+    required AppLocalizations l10n,
+  }) {
+    return Row(
+      children: [
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: () => _pickDate(start: start),
+            icon: const Icon(Icons.event_outlined, size: 18),
+            label: Text(
+              value == null ? label : '$label: ${format.format(value)}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+        if (value != null)
+          IconButton(
+            tooltip: l10n.expensesTransactionsAllClear,
+            icon: const Icon(Icons.clear),
+            onPressed: () => setState(() {
+              _dateError = null;
+              if (start) {
+                _startTime = null;
+              } else {
+                _endTime = null;
+              }
+            }),
+          ),
+      ],
+    );
   }
 
   @override
@@ -248,12 +335,25 @@ class _ExpensesExplorerFormScreenState
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    if (_loadingExisting) {
+    if (_loadingExisting || _loadFailed || _notFound) {
+      // Keep the AppBar in every state so Back always works.
       return Scaffold(
         appBar: AppBar(title: Text(l10n.expensesExplorerFormEditTitle)),
-        body: const SafeArea(child: LoadingView()),
+        body: SafeArea(
+          child: _loadingExisting
+              ? const LoadingView()
+              : ErrorView(
+                  message: _notFound
+                      ? l10n.expensesExplorerNotFound
+                      : l10n.expensesExplorersLoadError,
+                  onRetry: _notFound ? null : _loadExisting,
+                ),
+        ),
       );
     }
+    final dateFmt = DateFormat.yMMMd(
+      Localizations.localeOf(context).toString(),
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -275,7 +375,7 @@ class _ExpensesExplorerFormScreenState
         isSubmitting: _saving,
         submitLabel: l10n.expensesExplorerSave,
         cancelLabel: l10n.expensesExplorerCancel,
-        onCancel: () => context.pop(),
+        onCancel: _saving ? null : () => context.pop(),
         onSubmit: _saving ? null : _save,
       ),
       body: SafeArea(
@@ -289,7 +389,7 @@ class _ExpensesExplorerFormScreenState
               ),
               children: [
                 HoomiOneUiFormSection(
-                  title: l10n.expensesExplorerFormCreateTitle,
+                  title: l10n.expensesExplorerDetailsSection,
                   description: '', // Optional description
                   child: HoomiOneUiInteractionBlock(
                     child: Column(
@@ -300,8 +400,12 @@ class _ExpensesExplorerFormScreenState
                             labelText: l10n.expensesExplorerNameLabel,
                             border: const OutlineInputBorder(),
                           ),
-                          validator: (v) =>
-                              (v == null || v.trim().isEmpty) ? '!' : null,
+                          // Backend: name required, max 64 chars.
+                          maxLength: 64,
+                          textInputAction: TextInputAction.next,
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? l10n.expensesExplorerNameRequired
+                              : null,
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         TextFormField(
@@ -311,6 +415,8 @@ class _ExpensesExplorerFormScreenState
                             border: const OutlineInputBorder(),
                           ),
                           maxLines: 2,
+                          // settingsJson is capped at 4096 chars server-side.
+                          maxLength: 500,
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         DropdownButtonFormField<ExplorerChartType>(
@@ -376,41 +482,44 @@ class _ExpensesExplorerFormScreenState
                           onChanged: (v) => setState(() => _type = v),
                         ),
                         const SizedBox(height: HoomiSpacing.md),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: OutlinedButton(
-                                onPressed: () => _pickDate(start: true),
-                                child: Text(
-                                  _startTime == null
-                                      ? l10n.expensesExplorerStartTimeLabel
-                                      : '${l10n.expensesExplorerStartTimeLabel}: '
-                                            '${_startTime!.year}-${_startTime!.month.toString().padLeft(2, '0')}-${_startTime!.day.toString().padLeft(2, '0')}',
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: HoomiSpacing.md),
-                            Expanded(
-                              child: OutlinedButton(
-                                onPressed: () => _pickDate(start: false),
-                                child: Text(
-                                  _endTime == null
-                                      ? l10n.expensesExplorerEndTimeLabel
-                                      : '${l10n.expensesExplorerEndTimeLabel}: '
-                                            '${_endTime!.year}-${_endTime!.month.toString().padLeft(2, '0')}-${_endTime!.day.toString().padLeft(2, '0')}',
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ),
-                          ],
+                        _dateButton(
+                          label: l10n.expensesExplorerStartTimeLabel,
+                          value: _startTime,
+                          start: true,
+                          format: dateFmt,
+                          l10n: l10n,
                         ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        _dateButton(
+                          label: l10n.expensesExplorerEndTimeLabel,
+                          value: _endTime,
+                          start: false,
+                          format: dateFmt,
+                          l10n: l10n,
+                        ),
+                        if (_dateError != null)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              top: HoomiSpacing.xs,
+                              start: HoomiSpacing.sm,
+                            ),
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                _dateError!,
+                                style: TextStyle(
+                                  color: colors.danger,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
                 ),
                 HoomiOneUiFormSection(
-                  title: 'Settings',
+                  title: l10n.expensesExplorerSettingsSection,
                   description: '', // Optional description
                   child: HoomiOneUiInteractionBlock(
                     child: Column(
@@ -422,6 +531,10 @@ class _ExpensesExplorerFormScreenState
                             border: const OutlineInputBorder(),
                           ),
                           keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(6),
+                          ],
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         SwitchListTile(

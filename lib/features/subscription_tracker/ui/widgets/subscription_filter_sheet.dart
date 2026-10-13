@@ -5,6 +5,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'category_badge.dart';
 
 class SubscriptionFilterSheet extends StatefulWidget {
   const SubscriptionFilterSheet({
@@ -15,6 +16,7 @@ class SubscriptionFilterSheet extends StatefulWidget {
     this.initialFrom,
     this.initialTo,
     this.showDateRange = false,
+    this.extraCategories = const <String>[],
     required this.onApply,
   });
 
@@ -24,6 +26,9 @@ class SubscriptionFilterSheet extends StatefulWidget {
   final DateTime? initialFrom;
   final DateTime? initialTo;
   final bool showDateRange;
+
+  /// Categories in use beyond the built-in ones (custom categories).
+  final List<String> extraCategories;
   final void Function({
     String? category,
     bool? active,
@@ -47,15 +52,6 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
   DateTime? _from;
   DateTime? _to;
   String? _dateRangeError;
-
-  static const _categoryValues = [
-    'streaming',
-    'software',
-    'utilities',
-    'insurance',
-    'fitness',
-    'other',
-  ];
 
   @override
   void initState() {
@@ -107,23 +103,15 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
     }
   }
 
-  String _categoryLabel(String category, AppLocalizations l10n) {
-    switch (category) {
-      case 'streaming':
-        return l10n.subTrackerCategoryStreaming;
-      case 'software':
-        return l10n.subTrackerCategorySoftware;
-      case 'utilities':
-        return l10n.subTrackerCategoryUtilities;
-      case 'insurance':
-        return l10n.subTrackerCategoryInsurance;
-      case 'fitness':
-        return l10n.subTrackerCategoryFitness;
-      case 'other':
-        return l10n.subTrackerCategoryOther;
-      default:
-        return category;
+  List<String> get _categoryValues {
+    final values = [...kSubscriptionDefaultCategories];
+    final known = values.toSet();
+    for (final category in [...widget.extraCategories, ?_category]) {
+      if (category.isNotEmpty && known.add(category.toLowerCase())) {
+        values.insert(values.length - 1, category);
+      }
     }
+    return values;
   }
 
   @override
@@ -271,7 +259,7 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
             const SizedBox(height: HoomiSpacing.md),
             Text(
               l10n.subTrackerFilterByStatus,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+              style: HoomiOneUi.subheader(context),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             Wrap(
@@ -302,7 +290,7 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
             const SizedBox(height: HoomiSpacing.lg),
             Text(
               l10n.subTrackerFilterByCategory,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+              style: HoomiOneUi.subheader(context),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             Wrap(
@@ -313,7 +301,7 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                 return FilterChip(
                   selected: isSelected,
                   showCheckmark: false,
-                  label: Text(_categoryLabel(cat, l10n)),
+                  label: Text(subscriptionCategoryLabel(l10n, cat)),
                   onSelected: (_) =>
                       setState(() => _category = isSelected ? null : cat),
                   selectedColor: colors.accent,

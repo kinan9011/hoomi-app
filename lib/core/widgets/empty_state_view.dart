@@ -138,7 +138,7 @@ class _EmptyStateIcon extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(HoomiSpacing.sm),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.10),
+        color: color.withValues(alpha: 0.10),
         shape: BoxShape.circle,
       ),
       child: iconWidget,

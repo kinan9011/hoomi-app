@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
@@ -6,7 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_ui_helpers.dart';
 
-class ShoppingCompletionSummary extends StatelessWidget {
+class ShoppingCompletionSummary extends ConsumerWidget {
   const ShoppingCompletionSummary({
     super.key,
     required this.list,
@@ -20,7 +21,8 @@ class ShoppingCompletionSummary extends StatelessWidget {
   final VoidCallback? onLogExpense;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currency = ref.watch(shoppingCurrencyProvider);
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
@@ -62,20 +64,33 @@ class ShoppingCompletionSummary extends StatelessWidget {
                   value: formatShoppingMinorAmount(
                     context,
                     list.estimatedTotal,
+                    currency: currency,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 _SummaryRow(
                   label: l10n.shoppingActualTotal,
-                  value: formatShoppingMinorAmount(context, list.actualTotal),
+                  value: formatShoppingMinorAmount(
+                    context,
+                    list.actualTotal,
+                    currency: currency,
+                  ),
                   emphasized: true,
                 ),
                 if (hasBudget) ...[
                   const SizedBox(height: HoomiSpacing.lg),
                   Semantics(
                     label: l10n.shoppingBudgetProgressSemantics(
-                      formatShoppingMinorAmount(context, list.actualTotal),
-                      formatShoppingMinorAmount(context, list.budget),
+                      formatShoppingMinorAmount(
+                        context,
+                        list.actualTotal,
+                        currency: currency,
+                      ),
+                      formatShoppingMinorAmount(
+                        context,
+                        list.budget,
+                        currency: currency,
+                      ),
                     ),
                     value: '${(budgetProgress * 100).round()}%',
                     child: ClipRRect(
@@ -96,7 +111,11 @@ class ShoppingCompletionSummary extends StatelessWidget {
                   const SizedBox(height: HoomiSpacing.sm),
                   _SummaryRow(
                     label: l10n.shoppingBudgetLabel,
-                    value: formatShoppingMinorAmount(context, list.budget),
+                    value: formatShoppingMinorAmount(
+                      context,
+                      list.budget,
+                      currency: currency,
+                    ),
                   ),
                 ],
                 if (onLogExpense != null && list.actualTotal > 0) ...[

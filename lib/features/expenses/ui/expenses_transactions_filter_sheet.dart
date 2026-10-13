@@ -28,97 +28,101 @@ Future<void> showTransactionsFilterSheet(
         top: Radius.circular(HoomiOneUi.focusBlockRadius),
       ),
     ),
-    builder: (ctx) {
-      final l10n = AppLocalizations.of(ctx)!;
-      final state = ref.watch(
-        transactionsQueryControllerProvider(initialAccountId),
-      );
-      final controller = ref.read(
-        transactionsQueryControllerProvider(initialAccountId).notifier,
-      );
+    // A Consumer so the sheet itself rebuilds on every filter change; the
+    // caller's `ref.watch` would only rebuild the screen underneath.
+    builder: (ctx) => Consumer(
+      builder: (ctx, ref, _) {
+        final l10n = AppLocalizations.of(ctx)!;
+        final state = ref.watch(
+          transactionsQueryControllerProvider(initialAccountId),
+        );
+        final controller = ref.read(
+          transactionsQueryControllerProvider(initialAccountId).notifier,
+        );
 
-      return DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.85,
-        minChildSize: 0.5,
-        maxChildSize: 0.95,
-        builder: (context, scrollController) {
-          return Column(
-            children: [
-              // Bottom sheet handle & title header
-              Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Column(
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Text(
-                      l10n.expensesTransactionsAllFiltersTitle,
-                      style: HoomiOneUi.title(context),
-                    ),
-                  ],
-                ),
-              ),
-              const Divider(height: 1),
-
-              // Filter controls body
-              Expanded(
-                child: SingleChildScrollView(
-                  controller: scrollController,
-                  padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
-                  child: TransactionFilterBar(
-                    state: state,
-                    accounts: accounts,
-                    categories: categories,
-                    tags: tags,
-                    tagGroups: tagGroups,
-                    referenceLoading: referenceLoading,
-                    controller: controller,
-                    compactMode: true,
-                  ),
-                ),
-              ),
-
-              // Bottom actions
-              HoomiOneUiBottomActionBar(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.sm,
-                  ),
-                  child: Row(
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.85,
+          minChildSize: 0.5,
+          maxChildSize: 0.95,
+          builder: (context, scrollController) {
+            return Column(
+              children: [
+                // Bottom sheet handle & title header
+                Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: Column(
                     children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: state.hasActiveFilters
-                              ? () {
-                                  controller.resetFilters();
-                                }
-                              : null,
-                          child: Text(l10n.expensesTransactionsAllReset),
+                      Container(
+                        width: 36,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                          borderRadius: BorderRadius.circular(2),
                         ),
                       ),
-                      const SizedBox(width: HoomiSpacing.md),
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: () => Navigator.of(ctx).pop(),
-                          child: Text(l10n.expensesTransactionsAllApply),
-                        ),
+                      const SizedBox(height: HoomiSpacing.sm),
+                      Text(
+                        l10n.expensesTransactionsAllFiltersTitle,
+                        style: HoomiOneUi.title(context),
                       ),
                     ],
                   ),
                 ),
-              ),
-            ],
-          );
-        },
-      );
-    },
+                const Divider(height: 1),
+
+                // Filter controls body
+                Expanded(
+                  child: SingleChildScrollView(
+                    controller: scrollController,
+                    padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
+                    child: TransactionFilterBar(
+                      state: state,
+                      accounts: accounts,
+                      categories: categories,
+                      tags: tags,
+                      tagGroups: tagGroups,
+                      referenceLoading: referenceLoading,
+                      controller: controller,
+                      compactMode: true,
+                    ),
+                  ),
+                ),
+
+                // Bottom actions
+                HoomiOneUiBottomActionBar(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.sm,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: state.hasActiveFilters
+                                ? () {
+                                    controller.resetFilters();
+                                  }
+                                : null,
+                            child: Text(l10n.expensesTransactionsAllReset),
+                          ),
+                        ),
+                        const SizedBox(width: HoomiSpacing.md),
+                        Expanded(
+                          child: FilledButton(
+                            onPressed: () => Navigator.of(ctx).pop(),
+                            child: Text(l10n.expensesTransactionsAllApply),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    ),
   );
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import '../../api/app_exception.dart';
+import '../../logging/logs.dart';
 import '../../theme/hoomi_colors.dart';
 import '../../theme/hoomi_spacing.dart';
 import '../../../features/food/models/food_models.dart';
@@ -14,21 +16,52 @@ enum PantryBatchFormMode { restock, addBatch, editBatch }
 /// and whether the food-only expiry-date field is shown.
 enum PantryBatchKind { food, supplies }
 
-num? _parseLocalizedNumber(BuildContext context, String raw) {
-  final value = raw.trim();
+/// Parses a user-typed quantity/price in any of the app locales.
+///
+/// `NumberFormat.parse` alone is wrong for this field: in `de` it reads
+/// `1.5` (the `.` many numeric keyboards offer, and what `num.toString()`
+/// pre-fills on edit) as the grouping separator, silently saving 15.
+/// Rules: Arabic-Indic digits and `٫`/`٬` are normalised; the locale's
+/// decimal separator is always decimal; a single `.` is also decimal when
+/// the locale uses `,`; any other separator is grouping. Shared by every
+/// pantry quantity/price field (batch sheet, food create form, stepper).
+num? parsePantryNumber(String raw, String locale) {
+  var value = raw.trim().replaceAll(RegExp(r'[\s\u00A0\u202F]'), '');
   if (value.isEmpty) return null;
+  value = value
+      .replaceAllMapped(RegExp('[\u0660-\u0669\u06F0-\u06F9]'), (m) {
+        final c = m[0]!.codeUnitAt(0);
+        return String.fromCharCode(0x30 + c - (c >= 0x06F0 ? 0x06F0 : 0x0660));
+      })
+      .replaceAll('\u066B', '.')
+      .replaceAll('\u066C', ',');
+
+  String decimalSep;
   try {
-    final parsed = NumberFormat.decimalPattern(
-      Localizations.localeOf(context).toString(),
-    ).parse(value);
-    return parsed == parsed.truncateToDouble() ? parsed.toInt() : parsed;
-  } on FormatException {
-    final parsed = num.tryParse(value);
-    return parsed == null || parsed != parsed.truncateToDouble()
-        ? parsed
-        : parsed.toInt();
+    decimalSep = NumberFormat.decimalPattern(locale).symbols.DECIMAL_SEP;
+  } catch (_) {
+    decimalSep = '.';
   }
+  if (decimalSep == ',') {
+    if (value.contains(',')) {
+      value = value.replaceAll('.', '').replaceAll(',', '.');
+    } else if ('.'.allMatches(value).length > 1) {
+      value = value.replaceAll('.', '');
+    }
+  } else {
+    value = value.replaceAll(',', '');
+  }
+
+  final parsed = num.tryParse(value);
+  if (parsed == null || !parsed.isFinite) return null;
+  return parsed == parsed.truncateToDouble() ? parsed.toInt() : parsed;
 }
+
+num? _parseLocalizedNumber(BuildContext context, String raw) =>
+    parsePantryNumber(raw, Localizations.localeOf(context).toString());
+
+DateTime _clampDate(DateTime d, DateTime first, DateTime last) =>
+    d.isBefore(first) ? first : (d.isAfter(last) ? last : d);
 
 /// Shared bottom sheet for add/edit batch and restock operations.
 /// Mode-driven: restock calls [onRestockSubmit]; addBatch/editBatch calls [onBatchSubmit].
@@ -44,6 +77,7 @@ class PantryBatchFormSheet extends ConsumerStatefulWidget {
     this.initialQuantity,
     required this.onBatchSubmit,
     this.onRestockSubmit,
+    this.wholeQuantity = false,
   }) : assert(
          mode != PantryBatchFormMode.editBatch || initialBatch != null,
          'initialBatch must be provided when mode is editBatch',
@@ -71,6 +105,10 @@ class PantryBatchFormSheet extends ConsumerStatefulWidget {
   /// Called for [PantryBatchFormMode.restock].
   final Future<void> Function(SupplyRestockRequest)? onRestockSubmit;
 
+  /// Rejects fractional quantities. Supplies quantities are integers on the
+  /// backend (food quantities are fractional), so supplies callers set this.
+  final bool wholeQuantity;
+
   @override
   ConsumerState<PantryBatchFormSheet> createState() =>
       _PantryBatchFormSheetState();
@@ -88,6 +126,7 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
   bool _isSubmitting = false;
   String? _quantityError;
   String? _priceError;
+  String? _submitError;
 
   bool get _showBatchFields => widget.mode != PantryBatchFormMode.restock;
 
@@ -120,6 +159,7 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
       manufacturer = initial.manufacturer;
       price = initial.price;
       _purchaseDate = initial.purchaseDate;
+      _expiryDate = initial.expiryDate;
     }
 
     _qtyCtrl = TextEditingController(
@@ -143,22 +183,29 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
     super.dispose();
   }
 
+  // initialDate is clamped: showDatePicker asserts first <= initial <= last,
+  // and a stored date (future purchase via timezone shift, pre-2000 import)
+  // would otherwise crash the picker.
   Future<void> _pickPurchaseDate() async {
+    final first = DateTime(2000);
+    final last = DateTime.now();
     final d = await showDatePicker(
       context: context,
-      initialDate: _purchaseDate ?? DateTime.now(),
-      firstDate: DateTime(2000),
-      lastDate: DateTime.now(),
+      initialDate: _clampDate(_purchaseDate ?? last, first, last),
+      firstDate: first,
+      lastDate: last,
     );
     if (d != null && mounted) setState(() => _purchaseDate = d);
   }
 
   Future<void> _pickExpiryDate() async {
+    final first = DateTime(2000);
+    final last = DateTime(2100);
     final d = await showDatePicker(
       context: context,
-      initialDate: _expiryDate ?? DateTime.now(),
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
+      initialDate: _clampDate(_expiryDate ?? DateTime.now(), first, last),
+      firstDate: first,
+      lastDate: last,
     );
     if (d != null && mounted) setState(() => _expiryDate = d);
   }
@@ -172,6 +219,8 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
         ? l10n.pantryBatchQtyRequired
         : qty <= 0
         ? l10n.pantryBatchQtyMustBePositive
+        : widget.wholeQuantity && qty != qty.truncate()
+        ? l10n.foodQuantityWholeNumber
         : null;
     final notes = _notesCtrl.text.trim();
     final batchNumber = _batchNumberCtrl.text.trim();
@@ -197,20 +246,52 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
       _isSubmitting = true;
       _quantityError = null;
       _priceError = null;
+      _submitError = null;
     });
 
-    if (widget.mode == PantryBatchFormMode.restock) {
-      await widget.onRestockSubmit?.call(
-        SupplyRestockRequest(
-          quantity: qty!,
-          notes: notes,
-          purchaseDate: _purchaseDate,
-        ),
+    // A throwing callback used to leave _isSubmitting stuck true, disabling
+    // both Save and Cancel with no feedback. Callers rethrow the API error;
+    // a 409 here is the per-item unique batch number.
+    try {
+      await _invokeSubmit(
+        qty: qty!,
+        notes: notes,
+        batchNumber: batchNumber,
+        lotNumber: lotNumber,
+        manufacturer: manufacturer,
+        price: price,
       );
+    } catch (e, st) {
+      printError(e, st, '[PantryBatchFormSheet] submit failed');
+      if (mounted) {
+        setState(
+          () => _submitError = e is ConflictException
+              ? l10n.pantryBatchNumberTaken
+              : l10n.commonActionFailed,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+    // Caller is responsible for dismissing the sheet on success.
+  }
+
+  Future<void> _invokeSubmit({
+    required num qty,
+    required String notes,
+    required String batchNumber,
+    required String lotNumber,
+    required String manufacturer,
+    required num? price,
+  }) async {
+    if (widget.mode == PantryBatchFormMode.restock) {
+      // The restock endpoint takes a quantity only (it inherits the latest
+      // batch's price), so restock mode shows just that field.
+      await widget.onRestockSubmit?.call(SupplyRestockRequest(quantity: qty));
     } else if (_isFood) {
       await widget.onBatchSubmit(
         FoodItemBatchCreate(
-          quantity: qty!,
+          quantity: qty,
           expiryDate: _expiryDate,
           price: price,
           batchNumber: batchNumber,
@@ -225,8 +306,9 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
       await widget.onBatchSubmit(
         null,
         SupplyItemBatchCreate(
-          quantity: qty!,
+          quantity: qty,
           price: price,
+          expiryDate: _expiryDate,
           batchNumber: batchNumber,
           lotNumber: lotNumber,
           manufacturer: manufacturer,
@@ -235,10 +317,6 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
         ),
       );
     }
-
-    if (!mounted) return;
-    setState(() => _isSubmitting = false);
-    // Caller is responsible for dismissing the sheet on success.
   }
 
   @override
@@ -251,9 +329,12 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
         ? widget.mode == PantryBatchFormMode.editBatch
               ? l10n.foodBatchFormEditTitle
               : l10n.foodBatchFormAddTitle
-        : widget.mode == PantryBatchFormMode.editBatch
-        ? l10n.pantryBatchFormEditTitle
-        : l10n.pantryBatchFormAddTitle;
+        : switch (widget.mode) {
+            PantryBatchFormMode.editBatch => l10n.pantryBatchFormEditTitle,
+            PantryBatchFormMode.addBatch => l10n.pantrySuppliesDetailAddBatch,
+            PantryBatchFormMode.restock =>
+              l10n.pantrySuppliesRestockDialogTitle,
+          };
     final locale = Localizations.localeOf(context).toString();
 
     return SafeArea(
@@ -273,9 +354,10 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
               SizedBox(height: HoomiSpacing.md),
               TextField(
                 controller: _qtyCtrl,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
+                keyboardType: TextInputType.numberWithOptions(
+                  decimal: !widget.wholeQuantity,
                 ),
+                textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
                   labelText: l10n.pantryBatchQtyLabel,
                   errorText: _quantityError,
@@ -286,15 +368,15 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
                   }
                 },
               ),
-              SizedBox(height: HoomiSpacing.md),
-              TextField(
-                controller: _notesCtrl,
-                maxLines: 2,
-                decoration: InputDecoration(
-                  labelText: l10n.pantryBatchNotesLabel,
-                ),
-              ),
               if (_showBatchFields) ...[
+                SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _notesCtrl,
+                  maxLines: 2,
+                  decoration: InputDecoration(
+                    labelText: l10n.pantryBatchNotesLabel,
+                  ),
+                ),
                 SizedBox(height: HoomiSpacing.md),
                 TextField(
                   controller: _batchNumberCtrl,
@@ -333,18 +415,25 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
                   },
                 ),
               ],
-              SizedBox(height: HoomiSpacing.md),
-              ListTile(
-                title: Text(l10n.pantryBatchPurchaseDateLabel),
-                subtitle: Text(
-                  _purchaseDate == null
-                      ? l10n.pantryBatchPurchaseDateNotSet
-                      : DateFormat.yMMMd(locale).format(_purchaseDate!),
+              if (_showBatchFields) ...[
+                SizedBox(height: HoomiSpacing.md),
+                ListTile(
+                  title: Text(l10n.pantryBatchPurchaseDateLabel),
+                  subtitle: Text(
+                    _purchaseDate == null
+                        ? l10n.pantryBatchPurchaseDateNotSet
+                        : DateFormat.yMMMd(locale).format(_purchaseDate!),
+                  ),
+                  trailing: _DateTrailing(
+                    icon: Icons.calendar_month_outlined,
+                    onClear: _purchaseDate == null
+                        ? null
+                        : () => setState(() => _purchaseDate = null),
+                  ),
+                  onTap: _pickPurchaseDate,
                 ),
-                trailing: const Icon(Icons.calendar_month_outlined),
-                onTap: _pickPurchaseDate,
-              ),
-              if (_showBatchFields && _isFood) ...[
+              ],
+              if (_showBatchFields) ...[
                 SizedBox(height: HoomiSpacing.md),
                 ListTile(
                   title: Text(l10n.pantryBatchExpiryDateLabel),
@@ -353,8 +442,22 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
                         ? l10n.pantryBatchExpiryDateNotSet
                         : DateFormat.yMMMd(locale).format(_expiryDate!),
                   ),
-                  trailing: const Icon(Icons.event_busy_outlined),
+                  trailing: _DateTrailing(
+                    icon: Icons.event_busy_outlined,
+                    onClear: _expiryDate == null
+                        ? null
+                        : () => setState(() => _expiryDate = null),
+                  ),
                   onTap: _pickExpiryDate,
+                ),
+              ],
+              if (_submitError != null) ...[
+                SizedBox(height: HoomiSpacing.md),
+                Text(
+                  _submitError!,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.error,
+                  ),
                 ),
               ],
               SizedBox(height: HoomiSpacing.lg),
@@ -390,6 +493,25 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Calendar icon, or a clear button once a date is set — without it a
+/// mistakenly picked date could never be removed again.
+class _DateTrailing extends StatelessWidget {
+  const _DateTrailing({required this.icon, required this.onClear});
+
+  final IconData icon;
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    if (onClear == null) return Icon(icon);
+    return IconButton(
+      tooltip: AppLocalizations.of(context)!.foodClearDate,
+      icon: const Icon(Icons.close),
+      onPressed: onClear,
     );
   }
 }

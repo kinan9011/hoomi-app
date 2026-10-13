@@ -1,133 +1,82 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/api/dio_provider.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/shares_controller.dart';
 import '../../models/settings_models.dart';
+import 'link_sheet.dart';
 
+/// One public share link. Tapping the row copies the link.
 class ShareListTile extends ConsumerWidget {
-  const ShareListTile({super.key, required this.share});
+  const ShareListTile({super.key, required this.share, this.canDelete = false});
 
   final GroupShare share;
+  final bool canDelete;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final state = ref.watch(sharesControllerProvider);
-    final notifier = ref.read(sharesControllerProvider.notifier);
-    final isDeleting = state.deletingId == share.id;
-
-    final tokenPreview = '${share.shareToken.substring(0, 8)}...';
+    final l10n = AppLocalizations.of(context)!;
+    final isDeleting =
+        ref.watch(sharesControllerProvider).deletingId == share.id;
+    final dateFormat = DateFormat.yMMMd(l10n.localeName);
+    final expiresAt = share.expiresAt?.toLocal();
+    final expired = expiresAt != null && expiresAt.isBefore(DateTime.now());
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: colorScheme.onSurfaceVariant,
+    );
+    final link = serverLink(ref, 'shared/${share.shareToken}');
 
     return ListTile(
-      leading: Icon(Icons.link_outlined, color: colorScheme.secondary),
-      title: Text(tokenPreview, style: theme.textTheme.bodyMedium),
+      leading: Icon(
+        expired ? Icons.link_off : Icons.link_outlined,
+        color: expired ? colorScheme.error : colorScheme.secondary,
+      ),
+      title: Text(
+        share.scope == 'all' ? l10n.shareScopeAll : l10n.shareScopeFiltered,
+      ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            AppLocalizations.of(context)!.createdOn(
-              DateFormat.yMMMd(
-                AppLocalizations.of(context)!.localeName,
-              ).format(share.createdAt),
-            ),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
+            l10n.createdOn(dateFormat.format(share.createdAt.toLocal())),
+            style: muted,
           ),
-          if (share.expiresAt != null)
-            _buildExpiryText(context, theme, colorScheme, share.expiresAt!),
+          Text(
+            expiresAt == null
+                ? l10n.shareNoExpiry
+                : expired
+                ? l10n.shareExpired
+                : l10n.shareExpiresOn(dateFormat.format(expiresAt)),
+            style: expired
+                ? theme.textTheme.bodySmall?.copyWith(color: colorScheme.error)
+                : muted,
+          ),
         ],
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildCopyButton(context, ref, colorScheme),
-          const SizedBox(width: HoomiSpacing.xs),
-          _buildRevokeButton(context, notifier, colorScheme, isDeleting),
-        ],
-      ),
+      onTap: expired
+          ? null
+          : () => copyLink(context, link, l10n.shareLinkCopied),
+      trailing: !canDelete
+          ? null
+          : isDeleting
+          ? const SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : IconButton(
+              icon: Icon(Icons.delete_outline, color: colorScheme.error),
+              onPressed: () => _confirmRevoke(context, ref),
+              tooltip: l10n.shareRevokeTooltip,
+            ),
     );
   }
 
-  Widget _buildExpiryText(
-    BuildContext context,
-    ThemeData theme,
-    ColorScheme colorScheme,
-    DateTime expiresAt,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    final now = DateTime.now();
-    if (expiresAt.isAfter(now)) {
-      final diff = expiresAt.difference(now);
-      final days = diff.inDays + (diff.inSeconds % 86400 > 0 ? 1 : 0);
-      return Text(
-        l10n.shareExpiresIn(days),
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-        ),
-      );
-    }
-    return Text(
-      l10n.shareExpired,
-      style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.error),
-    );
-  }
-
-  Widget _buildCopyButton(
-    BuildContext context,
-    WidgetRef ref,
-    ColorScheme colorScheme,
-  ) {
-    return IconButton(
-      icon: Icon(Icons.copy_outlined, color: colorScheme.secondary),
-      onPressed: () => _copyLink(context, ref),
-      tooltip: AppLocalizations.of(context)!.copyLinkTooltip,
-    );
-  }
-
-  Future<void> _copyLink(BuildContext context, WidgetRef ref) async {
-    final baseUrl = ref.read(dioProvider).options.baseUrl;
-    final link = '$baseUrl/share/${share.shareToken}';
-    await Clipboard.setData(ClipboardData(text: link));
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.shareLinkCopied)),
-      );
-    }
-  }
-
-  Widget _buildRevokeButton(
-    BuildContext context,
-    SharesController notifier,
-    ColorScheme colorScheme,
-    bool isDeleting,
-  ) {
-    if (isDeleting) {
-      return const SizedBox(
-        width: 16,
-        height: 16,
-        child: CircularProgressIndicator(strokeWidth: 2),
-      );
-    }
-    return IconButton(
-      icon: Icon(Icons.delete_outline, color: colorScheme.error),
-      onPressed: () => _confirmRevoke(context, notifier),
-      tooltip: AppLocalizations.of(context)!.shareRevokeTooltip,
-    );
-  }
-
-  Future<void> _confirmRevoke(
-    BuildContext context,
-    SharesController notifier,
-  ) async {
+  Future<void> _confirmRevoke(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
     await showModalBottomSheet<void>(
       context: context,
@@ -139,7 +88,8 @@ class ShareListTile extends ConsumerWidget {
         description: l10n.shareRevokeBody,
         destructiveLabel: l10n.shareRevokeAction,
         keepLabel: l10n.cancel,
-        onConfirm: () => notifier.revokeShare(share.id),
+        onConfirm: () =>
+            ref.read(sharesControllerProvider.notifier).revokeShare(share.id),
       ),
     );
   }

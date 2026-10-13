@@ -213,14 +213,14 @@ void main() {
 
       for (final label in const [
         'Cash',
-        'Checking Account',
-        'Credit Card',
+        'Checking account',
+        'Credit card',
         'Virtual',
         'Debt',
         'Receivables',
         'Investment',
-        'Savings Account',
-        'Certificate Of Deposit',
+        'Savings account',
+        'Certificate of deposit',
       ]) {
         expect(find.text(label).hitTestable(), findsOneWidget);
       }
@@ -260,7 +260,8 @@ void main() {
     expect(captured!.accountType, 'single_account');
     expect(captured!.category, 'cash');
     expect(captured!.currency, 'EUR');
-    expect(captured!.initialBalance, '12.50');
+    // Backend `initialBalance` is int64 cents as a string.
+    expect(captured!.initialBalance, '1250');
     expect(captured!.color, '#9E9E9E');
     expect(captured!.status, AccountStatus.active);
   });
@@ -275,6 +276,10 @@ void main() {
       final spy = _SpyAccountFormController(
         onSaveCreate: (req) => captured = req,
       );
+      tester.view.physicalSize = const Size(800, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
       await tester.pumpWidget(
         _harness(
@@ -297,7 +302,8 @@ void main() {
 
       expect(captured, isNotNull);
       expect(captured!.parentAccountId, 'parent-1');
-      expect(captured!.accountType, 'multi_sub_accounts');
+      // Sub-wallets are single accounts; the server promotes the parent.
+      expect(captured!.accountType, 'single_account');
     },
   );
 
@@ -361,6 +367,7 @@ void main() {
     expect(captured, isNotNull);
     expect(captured!.status, AccountStatus.archived);
     expect(captured!.name, 'Wallet');
-    expect(captured!.currency, 'EUR');
+    // Currency is set-once server-side, so edit never sends it.
+    expect(captured!.currency, isNull);
   });
 }

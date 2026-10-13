@@ -12,7 +12,7 @@ const _activeGroupIdKey = 'active_group_id';
 /// Simple [StateProvider] that holds the active group ID as a string.
 ///
 /// [GroupHeaderInterceptor] reads this via `ref.read` (not watch) to inject
-/// the `X-Group-Id` header on every Dio request.
+/// the `X-Tenant` header on every Dio request.
 final activeGroupIdProvider = StateProvider<String?>((ref) => null);
 
 /// Manages the currently active group ([GroupInfo]) with persistence.
@@ -71,11 +71,27 @@ class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
   }
 
   /// Switches the active group: updates state, syncs the string provider
-  /// for the Dio interceptor, and persists to [SharedPreferences].
+  /// for the Dio interceptor, persists to [SharedPreferences] and, without
+  /// waiting, saves it as the user's server-side default (SS2).
   Future<void> setGroup(GroupInfo group) async {
+    final changed = state?.id != group.id;
     state = group;
     _ref?.read(activeGroupIdProvider.notifier).state = group.id;
+    if (changed) _saveDefault(group.id);
     await _persist(group.id);
+  }
+
+  void _saveDefault(String groupId) {
+    try {
+      _ref
+          ?.read(settingsRepositoryProvider)
+          .setDefaultGroup(groupId)
+          .catchError(
+            (Object e) => printLog('[ActiveGroupNotifier] setDefault: $e'),
+          );
+    } catch (e) {
+      printLog('[ActiveGroupNotifier] setDefault: $e');
+    }
   }
 
   Future<void> _persist(String groupId) async {

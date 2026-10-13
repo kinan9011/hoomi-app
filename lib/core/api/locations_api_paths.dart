@@ -16,4 +16,6 @@ abstract final class LocationsApiPaths {
   static String floorPlan(String id) => '/api/v1/locations/$id/floor-plan';
   static String floorPlanMarkers(String id) =>
       '/api/v1/locations/$id/floor-plan/markers';
+  static String floorPlanImage(String id) =>
+      '/api/v1/locations/$id/floor-plan/image';
 }

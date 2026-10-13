@@ -23,18 +23,16 @@ class PrintingTimeByPrinterChart extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     if (!data.hasPrinters) {
-      return _EmptyChartBody(
+      return PrintingChartEmptyBody(
         icon: Icons.precision_manufacturing_outlined,
         title: l10n.printingWidgetTimeByPrinterNoPrinters,
-        color: colors.inkMuted,
       );
     }
 
     if (data.byPrinter.isEmpty) {
-      return _EmptyChartBody(
+      return PrintingChartEmptyBody(
         icon: Icons.timer_off_outlined,
         title: l10n.printingWidgetTimeByPrinterNoCompleted,
-        color: colors.inkMuted,
       );
     }
 
@@ -49,7 +47,7 @@ class PrintingTimeByPrinterChart extends StatelessWidget {
     return Semantics(
       label:
           '${l10n.printingWidgetTimeByPrinterTitle}, '
-          '${items.length} ${l10n.printingAnalyticsMaterialsLabel}',
+          '${items.length} ${l10n.printingPrintersTitle}',
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
@@ -139,19 +137,23 @@ class PrintingTimeByPrinterChart extends StatelessWidget {
   }
 }
 
-class _EmptyChartBody extends StatelessWidget {
-  const _EmptyChartBody({
-    required this.icon,
-    required this.title,
-    required this.color,
+/// Placeholder for a dashboard chart with nothing to plot, so its section
+/// header never sits above an empty gap. [title] defaults to "No data yet".
+class PrintingChartEmptyBody extends StatelessWidget {
+  const PrintingChartEmptyBody({
+    super.key,
+    this.icon = Icons.insights_outlined,
+    this.title,
   });
 
   final IconData icon;
-  final String title;
-  final Color color;
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).extension<HoomiColors>()!.inkMuted;
+    final title =
+        this.title ?? AppLocalizations.of(context)!.printingChartNoData;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
       child: Center(

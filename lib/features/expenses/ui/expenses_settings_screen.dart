@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -39,35 +40,17 @@ enum SettingsTab {
 
 /// Settings hub screen hosting expense configuration sub-screens in tabs.
 class ExpensesSettingsScreen extends StatelessWidget {
-  // Optional app bar integration placeholder:
-  // final bool showAppBar;
-
   /// Whether to show the top [AppBar]. Defaults to `true`.
   final bool showAppBar;
 
   /// 0-based index matching [SettingsTab.values].
   final int initialTabIndex;
 
-  // Optional app bar constructor placeholder:
-  // const ExpensesSettingsScreen({super.key, this.showAppBar = true, this.initialTabIndex = 0});
-
   const ExpensesSettingsScreen({
     super.key,
     this.showAppBar = true,
     this.initialTabIndex = 0,
   });
-
-  /*
-  PreferredSizeWidget _buildAppBar(BuildContext context, AppLocalizations l10n, List<SettingsTab> tabs) {
-    return AppBar(
-      title: Text(l10n.expensesSettingsTitle),
-      bottom: TabBar(
-        isScrollable: true,
-        tabs: [for (final tab in tabs) Tab(text: _label(l10n, tab))],
-      ),
-    );
-  }
-  */
 
   String _label(AppLocalizations l10n, SettingsTab tab) {
     switch (tab) {
@@ -95,10 +78,10 @@ class ExpensesSettingsScreen extends StatelessWidget {
       length: tabs.length,
       initialIndex: initialTabIndex.clamp(0, tabs.length - 1),
       child: Scaffold(
-        // Optional app bar integration scaffold placeholder:
-        // appBar: showAppBar ? _buildAppBar(context, l10n, tabs) : null,
         appBar: showAppBar
             ? AppBar(
+                // Opened from the drawer (no Back) → expose the drawer.
+                leading: shellLeading(context),
                 title: Text(l10n.expensesSettingsTitle),
                 bottom: TabBar(
                   isScrollable: true,
@@ -110,8 +93,6 @@ class ExpensesSettingsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // When optional app bar support is enabled, hide this page header so the
-              // title and navigation action remain single-source.
               if (!showAppBar)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
@@ -142,7 +123,7 @@ class ExpensesSettingsScreen extends StatelessWidget {
                 child: TabBarView(
                   children: [
                     const ExpensesTagsScreen(showAppBar: false),
-                    const ExpensesTemplatesScreen(),
+                    const ExpensesTemplatesScreen(embedded: true),
                     const ExpensesExchangeRatesScreen(),
                     const ExpensesExplorersScreen(),
                     const ExpensesImportScreen(showAppBar: false),

@@ -18,12 +18,12 @@ _$TrackedSubscriptionCreateImpl _$$TrackedSubscriptionCreateImplFromJson(
   currency: json['currency'] as String,
   billingCycle: json['billingCycle'] as String,
   customDays: (json['customDays'] as num?)?.toInt(),
-  nextBilling: _dateTimeFromJson(json['nextBilling']),
-  startedAt: _dateTimeFromJson(json['startedAt']),
+  nextBilling: calendarDateFromJson(json['nextBilling']),
+  startedAt: calendarDateFromJson(json['startedAt']),
   autoRenew: json['autoRenew'] as bool? ?? true,
   paymentMethod: json['paymentMethod'] as String?,
   contractDuration: json['contractDuration'] as String? ?? '',
-  cancelBy: _nullableDateTimeFromJson(json['cancelBy']),
+  cancelBy: nullableCalendarDateFromJson(json['cancelBy']),
   notes: json['notes'] as String? ?? '',
   tags:
       (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -32,6 +32,7 @@ _$TrackedSubscriptionCreateImpl _$$TrackedSubscriptionCreateImplFromJson(
       $enumDecodeNullable(
         _$SubscriptionVisibilityEnumMap,
         json['visibility'],
+        unknownValue: SubscriptionVisibility.home,
       ) ??
       SubscriptionVisibility.home,
 );
@@ -48,12 +49,12 @@ Map<String, dynamic> _$$TrackedSubscriptionCreateImplToJson(
   'currency': instance.currency,
   'billingCycle': instance.billingCycle,
   'customDays': instance.customDays,
-  'nextBilling': apiDateTime(instance.nextBilling),
-  'startedAt': apiDateTime(instance.startedAt),
+  'nextBilling': calendarDateToJson(instance.nextBilling),
+  'startedAt': calendarDateToJson(instance.startedAt),
   'autoRenew': instance.autoRenew,
   'paymentMethod': instance.paymentMethod,
   'contractDuration': instance.contractDuration,
-  'cancelBy': apiDateOnlyOrNull(instance.cancelBy),
+  'cancelBy': nullableCalendarDateToJson(instance.cancelBy),
   'notes': instance.notes,
   'tags': instance.tags,
   'visibility': _$SubscriptionVisibilityEnumMap[instance.visibility]!,
@@ -62,7 +63,6 @@ Map<String, dynamic> _$$TrackedSubscriptionCreateImplToJson(
 const _$SubscriptionVisibilityEnumMap = {
   SubscriptionVisibility.home: 'home',
   SubscriptionVisibility.hidden: 'hidden',
-  SubscriptionVisibility.shared: 'shared',
 };
 
 _$TrackedSubscriptionUpdateImpl _$$TrackedSubscriptionUpdateImplFromJson(
@@ -80,52 +80,54 @@ _$TrackedSubscriptionUpdateImpl _$$TrackedSubscriptionUpdateImplFromJson(
   billingCycle: json['billingCycle'] as String?,
   customDays: (json['customDays'] as num?)?.toInt(),
   clearCustomDays: json['clearCustomDays'] as bool?,
-  nextBilling: json['nextBilling'] == null
-      ? null
-      : DateTime.parse(json['nextBilling'] as String),
-  startedAt: json['startedAt'] == null
-      ? null
-      : DateTime.parse(json['startedAt'] as String),
+  nextBilling: nullableCalendarDateFromJson(json['nextBilling']),
+  startedAt: nullableCalendarDateFromJson(json['startedAt']),
   autoRenew: json['autoRenew'] as bool?,
   paymentMethod: json['paymentMethod'] as String?,
   clearPaymentMethod: json['clearPaymentMethod'] as bool?,
   contractDuration: json['contractDuration'] as String?,
-  cancelBy: _nullableDateTimeFromJson(json['cancelBy']),
+  cancelBy: nullableCalendarDateFromJson(json['cancelBy']),
   clearCancelBy: json['clearCancelBy'] as bool?,
   notes: json['notes'] as String?,
   tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList(),
   visibility: $enumDecodeNullable(
     _$SubscriptionVisibilityEnumMap,
     json['visibility'],
+    unknownValue: SubscriptionVisibility.home,
   ),
 );
 
 Map<String, dynamic> _$$TrackedSubscriptionUpdateImplToJson(
   _$TrackedSubscriptionUpdateImpl instance,
 ) => <String, dynamic>{
-  'name': instance.name,
-  'provider': instance.provider,
-  'url': instance.url,
-  'clearUrl': instance.clearUrl,
-  'icon': instance.icon,
-  'clearIcon': instance.clearIcon,
-  'category': instance.category,
-  'amount': _nullableDoubleToJson(instance.amount),
-  'currency': instance.currency,
-  'billingCycle': instance.billingCycle,
-  'customDays': instance.customDays,
-  'clearCustomDays': instance.clearCustomDays,
-  'nextBilling': instance.nextBilling?.toIso8601String(),
-  'startedAt': instance.startedAt?.toIso8601String(),
-  'autoRenew': instance.autoRenew,
-  'paymentMethod': instance.paymentMethod,
-  'clearPaymentMethod': instance.clearPaymentMethod,
-  'contractDuration': instance.contractDuration,
-  'cancelBy': apiDateTimeOrNull(instance.cancelBy),
-  'clearCancelBy': instance.clearCancelBy,
-  'notes': instance.notes,
-  'tags': instance.tags,
-  'visibility': _$SubscriptionVisibilityEnumMap[instance.visibility],
+  if (instance.name case final value?) 'name': value,
+  if (instance.provider case final value?) 'provider': value,
+  if (instance.url case final value?) 'url': value,
+  if (instance.clearUrl case final value?) 'clearUrl': value,
+  if (instance.icon case final value?) 'icon': value,
+  if (instance.clearIcon case final value?) 'clearIcon': value,
+  if (instance.category case final value?) 'category': value,
+  if (_nullableDoubleToJson(instance.amount) case final value?) 'amount': value,
+  if (instance.currency case final value?) 'currency': value,
+  if (instance.billingCycle case final value?) 'billingCycle': value,
+  if (instance.customDays case final value?) 'customDays': value,
+  if (instance.clearCustomDays case final value?) 'clearCustomDays': value,
+  if (nullableCalendarDateToJson(instance.nextBilling) case final value?)
+    'nextBilling': value,
+  if (nullableCalendarDateToJson(instance.startedAt) case final value?)
+    'startedAt': value,
+  if (instance.autoRenew case final value?) 'autoRenew': value,
+  if (instance.paymentMethod case final value?) 'paymentMethod': value,
+  if (instance.clearPaymentMethod case final value?)
+    'clearPaymentMethod': value,
+  if (instance.contractDuration case final value?) 'contractDuration': value,
+  if (nullableCalendarDateToJson(instance.cancelBy) case final value?)
+    'cancelBy': value,
+  if (instance.clearCancelBy case final value?) 'clearCancelBy': value,
+  if (instance.notes case final value?) 'notes': value,
+  if (instance.tags case final value?) 'tags': value,
+  if (_$SubscriptionVisibilityEnumMap[instance.visibility] case final value?)
+    'visibility': value,
 };
 
 _$TrackedSubscriptionOutImpl _$$TrackedSubscriptionOutImplFromJson(
@@ -141,16 +143,16 @@ _$TrackedSubscriptionOutImpl _$$TrackedSubscriptionOutImplFromJson(
   currency: json['currency'] as String? ?? 'USD',
   billingCycle: json['billingCycle'] as String? ?? 'monthly',
   customDays: (json['customDays'] as num?)?.toInt(),
-  nextBilling: _dateTimeFromJson(json['nextBilling']),
-  startedAt: _dateTimeFromJson(json['startedAt']),
-  cancelledAt: _nullableDateTimeFromJson(json['cancelledAt']),
-  pausedAt: _nullableDateTimeFromJson(json['pausedAt']),
-  pausedUntil: _nullableDateTimeFromJson(json['pausedUntil']),
+  nextBilling: calendarDateFromJson(json['nextBilling']),
+  startedAt: calendarDateFromJson(json['startedAt']),
+  cancelledAt: _nullableDateTimeFromJsonLocal(json['cancelledAt']),
+  pausedAt: _nullableDateTimeFromJsonLocal(json['pausedAt']),
+  pausedUntil: nullableCalendarDateFromJson(json['pausedUntil']),
   isPaused: json['isPaused'] as bool? ?? false,
   autoRenew: json['autoRenew'] as bool? ?? true,
   paymentMethod: json['paymentMethod'] as String?,
   contractDuration: json['contractDuration'] as String? ?? '',
-  cancelBy: _nullableDateTimeFromJson(json['cancelBy']),
+  cancelBy: nullableCalendarDateFromJson(json['cancelBy']),
   notes: json['notes'] as String? ?? '',
   tags:
       (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -159,13 +161,14 @@ _$TrackedSubscriptionOutImpl _$$TrackedSubscriptionOutImplFromJson(
       $enumDecodeNullable(
         _$SubscriptionVisibilityEnumMap,
         json['visibility'],
+        unknownValue: SubscriptionVisibility.home,
       ) ??
       SubscriptionVisibility.home,
   monthlyAmount: json['monthlyAmount'] == null
       ? 0
       : _doubleFromJson(json['monthlyAmount']),
-  createdAt: _nullableDateTimeFromJson(json['createdAt']),
-  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+  createdAt: _nullableDateTimeFromJsonLocal(json['createdAt']),
+  updatedAt: _nullableDateTimeFromJsonLocal(json['updatedAt']),
 );
 
 Map<String, dynamic> _$$TrackedSubscriptionOutImplToJson(
@@ -181,16 +184,16 @@ Map<String, dynamic> _$$TrackedSubscriptionOutImplToJson(
   'currency': instance.currency,
   'billingCycle': instance.billingCycle,
   'customDays': instance.customDays,
-  'nextBilling': apiDateTime(instance.nextBilling),
-  'startedAt': apiDateTime(instance.startedAt),
+  'nextBilling': calendarDateToJson(instance.nextBilling),
+  'startedAt': calendarDateToJson(instance.startedAt),
   'cancelledAt': apiDateTimeOrNull(instance.cancelledAt),
   'pausedAt': apiDateTimeOrNull(instance.pausedAt),
-  'pausedUntil': apiDateOnlyOrNull(instance.pausedUntil),
+  'pausedUntil': nullableCalendarDateToJson(instance.pausedUntil),
   'isPaused': instance.isPaused,
   'autoRenew': instance.autoRenew,
   'paymentMethod': instance.paymentMethod,
   'contractDuration': instance.contractDuration,
-  'cancelBy': apiDateOnlyOrNull(instance.cancelBy),
+  'cancelBy': nullableCalendarDateToJson(instance.cancelBy),
   'notes': instance.notes,
   'tags': instance.tags,
   'visibility': _$SubscriptionVisibilityEnumMap[instance.visibility]!,
@@ -202,12 +205,15 @@ Map<String, dynamic> _$$TrackedSubscriptionOutImplToJson(
 _$TrackedSubscriptionPauseInputImpl
 _$$TrackedSubscriptionPauseInputImplFromJson(Map<String, dynamic> json) =>
     _$TrackedSubscriptionPauseInputImpl(
-      pauseUntil: _nullableDateTimeFromJson(json['pauseUntil']),
+      pauseUntil: nullableCalendarDateFromJson(json['pauseUntil']),
     );
 
 Map<String, dynamic> _$$TrackedSubscriptionPauseInputImplToJson(
   _$TrackedSubscriptionPauseInputImpl instance,
-) => <String, dynamic>{'pauseUntil': apiDateOnlyOrNull(instance.pauseUntil)};
+) => <String, dynamic>{
+  if (nullableCalendarDateToJson(instance.pauseUntil) case final value?)
+    'pauseUntil': value,
+};
 
 _$PaginatedSubscriptionsImpl _$$PaginatedSubscriptionsImplFromJson(
   Map<String, dynamic> json,
@@ -235,6 +241,7 @@ _$SubscriptionTrackerStatsImpl _$$SubscriptionTrackerStatsImplFromJson(
   yearlyTotal: json['yearlyTotal'] == null
       ? 0
       : _doubleFromJson(json['yearlyTotal']),
+  primaryCurrency: json['primaryCurrency'] as String?,
   lastMonthTotal: json['lastMonthTotal'] == null
       ? 0
       : _doubleFromJson(json['lastMonthTotal']),
@@ -262,6 +269,7 @@ Map<String, dynamic> _$$SubscriptionTrackerStatsImplToJson(
 ) => <String, dynamic>{
   'monthlyTotal': _doubleToJson(instance.monthlyTotal),
   'yearlyTotal': _doubleToJson(instance.yearlyTotal),
+  'primaryCurrency': instance.primaryCurrency,
   'lastMonthTotal': _doubleToJson(instance.lastMonthTotal),
   'nextPayment': instance.nextPayment?.toJson(),
   'byCategory': instance.byCategory.map((e) => e.toJson()).toList(),
@@ -273,6 +281,7 @@ Map<String, dynamic> _$$SubscriptionTrackerStatsImplToJson(
 _$CategoryTotalImpl _$$CategoryTotalImplFromJson(Map<String, dynamic> json) =>
     _$CategoryTotalImpl(
       category: json['category'] as String,
+      currency: json['currency'] as String? ?? '',
       monthlyTotal: json['monthlyTotal'] == null
           ? 0
           : _doubleFromJson(json['monthlyTotal']),
@@ -282,6 +291,7 @@ _$CategoryTotalImpl _$$CategoryTotalImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$CategoryTotalImplToJson(_$CategoryTotalImpl instance) =>
     <String, dynamic>{
       'category': instance.category,
+      'currency': instance.currency,
       'monthlyTotal': _doubleToJson(instance.monthlyTotal),
       'count': instance.count,
     };
@@ -292,6 +302,8 @@ _$CurrencyTotalImpl _$$CurrencyTotalImplFromJson(Map<String, dynamic> json) =>
       monthlyTotal: json['monthlyTotal'] == null
           ? 0
           : _doubleFromJson(json['monthlyTotal']),
+      yearlyTotal: _nullableDoubleFromJson(json['yearlyTotal']),
+      lastMonthTotal: _nullableDoubleFromJson(json['lastMonthTotal']),
       count: (json['count'] as num?)?.toInt() ?? 0,
     );
 
@@ -299,6 +311,8 @@ Map<String, dynamic> _$$CurrencyTotalImplToJson(_$CurrencyTotalImpl instance) =>
     <String, dynamic>{
       'currency': instance.currency,
       'monthlyTotal': _doubleToJson(instance.monthlyTotal),
+      'yearlyTotal': _nullableDoubleToJson(instance.yearlyTotal),
+      'lastMonthTotal': _nullableDoubleToJson(instance.lastMonthTotal),
       'count': instance.count,
     };
 
@@ -306,18 +320,40 @@ _$MonthlySpendImpl _$$MonthlySpendImplFromJson(Map<String, dynamic> json) =>
     _$MonthlySpendImpl(
       month: json['month'] as String,
       total: json['total'] == null ? 0 : _doubleFromJson(json['total']),
+      byCurrency:
+          (json['byCurrency'] as List<dynamic>?)
+              ?.map(
+                (e) => MonthlySpendAmount.fromJson(e as Map<String, dynamic>),
+              )
+              .toList() ??
+          const <MonthlySpendAmount>[],
     );
 
 Map<String, dynamic> _$$MonthlySpendImplToJson(_$MonthlySpendImpl instance) =>
     <String, dynamic>{
       'month': instance.month,
       'total': _doubleToJson(instance.total),
+      'byCurrency': instance.byCurrency.map((e) => e.toJson()).toList(),
     };
+
+_$MonthlySpendAmountImpl _$$MonthlySpendAmountImplFromJson(
+  Map<String, dynamic> json,
+) => _$MonthlySpendAmountImpl(
+  currency: json['currency'] as String,
+  total: json['total'] == null ? 0 : _doubleFromJson(json['total']),
+);
+
+Map<String, dynamic> _$$MonthlySpendAmountImplToJson(
+  _$MonthlySpendAmountImpl instance,
+) => <String, dynamic>{
+  'currency': instance.currency,
+  'total': _doubleToJson(instance.total),
+};
 
 _$SubscriptionRenewalForecastImpl _$$SubscriptionRenewalForecastImplFromJson(
   Map<String, dynamic> json,
 ) => _$SubscriptionRenewalForecastImpl(
-  nextBilling: _nullableDateTimeFromJson(json['nextBilling']),
+  nextBilling: nullableCalendarDateFromJson(json['nextBilling']),
   daysUntil: (json['daysUntil'] as num?)?.toInt() ?? 0,
   monthlyAmount: json['monthlyAmount'] == null
       ? 0
@@ -325,15 +361,17 @@ _$SubscriptionRenewalForecastImpl _$$SubscriptionRenewalForecastImplFromJson(
   annualizedAmount: json['annualizedAmount'] == null
       ? 0
       : _doubleFromJson(json['annualizedAmount']),
+  currency: json['currency'] as String?,
 );
 
 Map<String, dynamic> _$$SubscriptionRenewalForecastImplToJson(
   _$SubscriptionRenewalForecastImpl instance,
 ) => <String, dynamic>{
-  'nextBilling': apiDateTimeOrNull(instance.nextBilling),
+  'nextBilling': nullableCalendarDateToJson(instance.nextBilling),
   'daysUntil': instance.daysUntil,
   'monthlyAmount': _doubleToJson(instance.monthlyAmount),
   'annualizedAmount': _doubleToJson(instance.annualizedAmount),
+  'currency': instance.currency,
 };
 
 _$SubscriptionPriceEventOutImpl _$$SubscriptionPriceEventOutImplFromJson(
@@ -344,7 +382,7 @@ _$SubscriptionPriceEventOutImpl _$$SubscriptionPriceEventOutImplFromJson(
   currency: json['currency'] as String? ?? 'USD',
   billingCycle: json['billingCycle'] as String? ?? 'monthly',
   customDays: (json['customDays'] as num?)?.toInt(),
-  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  createdAt: _nullableDateTimeFromJsonLocal(json['createdAt']),
 );
 
 Map<String, dynamic> _$$SubscriptionPriceEventOutImplToJson(
@@ -367,7 +405,7 @@ _$SubscriptionActivityEventOutImpl _$$SubscriptionActivityEventOutImplFromJson(
   metadata: json['metadata'] == null
       ? const <String, dynamic>{}
       : _activityMetadataFromJson(json['metadata']),
-  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  createdAt: _nullableDateTimeFromJsonLocal(json['createdAt']),
 );
 
 Map<String, dynamic> _$$SubscriptionActivityEventOutImplToJson(
@@ -388,7 +426,7 @@ _$SubscriptionDetailInsightsImpl _$$SubscriptionDetailInsightsImplFromJson(
       : SubscriptionRenewalForecast.fromJson(
           json['renewalForecast'] as Map<String, dynamic>,
         ),
-  cancelReminder: _nullableDateTimeFromJson(json['cancelReminder']),
+  cancelReminder: nullableCalendarDateFromJson(json['cancelReminder']),
   paymentHealth: json['paymentHealth'] as String? ?? '',
   documents: json['documents'] == null
       ? const SubscriptionDocumentsSummary()
@@ -418,7 +456,7 @@ Map<String, dynamic> _$$SubscriptionDetailInsightsImplToJson(
   _$SubscriptionDetailInsightsImpl instance,
 ) => <String, dynamic>{
   'renewalForecast': instance.renewalForecast,
-  'cancelReminder': apiDateOnlyOrNull(instance.cancelReminder),
+  'cancelReminder': nullableCalendarDateToJson(instance.cancelReminder),
   'paymentHealth': instance.paymentHealth,
   'documents': instance.documents,
   'priceHistory': instance.priceHistory,
@@ -432,7 +470,7 @@ _$SubscriptionDocumentOutImpl _$$SubscriptionDocumentOutImplFromJson(
   title: json['title'] as String,
   documentType: json['documentType'] as String? ?? 'document',
   url: json['url'] as String?,
-  documentDate: _nullableDateTimeFromJson(json['documentDate']),
+  documentDate: nullableCalendarDateFromJson(json['documentDate']),
   notes: json['notes'] as String? ?? '',
 );
 
@@ -443,7 +481,7 @@ Map<String, dynamic> _$$SubscriptionDocumentOutImplToJson(
   'title': instance.title,
   'documentType': instance.documentType,
   'url': instance.url,
-  'documentDate': apiDateOnlyOrNull(instance.documentDate),
+  'documentDate': nullableCalendarDateToJson(instance.documentDate),
   'notes': instance.notes,
 };
 
@@ -453,7 +491,7 @@ _$SubscriptionDocumentCreateImpl _$$SubscriptionDocumentCreateImplFromJson(
   title: json['title'] as String,
   documentType: json['documentType'] as String? ?? 'document',
   url: json['url'] as String?,
-  documentDate: _nullableDateTimeFromJson(json['documentDate']),
+  documentDate: nullableCalendarDateFromJson(json['documentDate']),
   notes: json['notes'] as String? ?? '',
 );
 
@@ -463,7 +501,7 @@ Map<String, dynamic> _$$SubscriptionDocumentCreateImplToJson(
   'title': instance.title,
   'documentType': instance.documentType,
   'url': instance.url,
-  'documentDate': apiDateOnlyOrNull(instance.documentDate),
+  'documentDate': nullableCalendarDateToJson(instance.documentDate),
   'notes': instance.notes,
 };
 
@@ -566,16 +604,16 @@ _$$SubscriptionContractEndingOutImplFromJson(Map<String, dynamic> json) =>
       currency: json['currency'] as String? ?? 'USD',
       billingCycle: json['billingCycle'] as String? ?? 'monthly',
       customDays: (json['customDays'] as num?)?.toInt(),
-      nextBilling: _dateTimeFromJson(json['nextBilling']),
-      startedAt: _dateTimeFromJson(json['startedAt']),
-      cancelledAt: _nullableDateTimeFromJson(json['cancelledAt']),
-      pausedAt: _nullableDateTimeFromJson(json['pausedAt']),
-      pausedUntil: _nullableDateTimeFromJson(json['pausedUntil']),
+      nextBilling: calendarDateFromJson(json['nextBilling']),
+      startedAt: calendarDateFromJson(json['startedAt']),
+      cancelledAt: _nullableDateTimeFromJsonLocal(json['cancelledAt']),
+      pausedAt: _nullableDateTimeFromJsonLocal(json['pausedAt']),
+      pausedUntil: nullableCalendarDateFromJson(json['pausedUntil']),
       isPaused: json['isPaused'] as bool? ?? false,
       autoRenew: json['autoRenew'] as bool? ?? true,
       paymentMethod: json['paymentMethod'] as String?,
       contractDuration: json['contractDuration'] as String? ?? '',
-      cancelBy: _nullableDateTimeFromJson(json['cancelBy']),
+      cancelBy: nullableCalendarDateFromJson(json['cancelBy']),
       notes: json['notes'] as String? ?? '',
       tags:
           (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -584,14 +622,15 @@ _$$SubscriptionContractEndingOutImplFromJson(Map<String, dynamic> json) =>
           $enumDecodeNullable(
             _$SubscriptionVisibilityEnumMap,
             json['visibility'],
+            unknownValue: SubscriptionVisibility.home,
           ) ??
           SubscriptionVisibility.home,
       monthlyAmount: json['monthlyAmount'] == null
           ? 0
           : _doubleFromJson(json['monthlyAmount']),
-      createdAt: _nullableDateTimeFromJson(json['createdAt']),
-      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
-      contractEndDate: _nullableDateTimeFromJson(json['contractEndDate']),
+      createdAt: _nullableDateTimeFromJsonLocal(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJsonLocal(json['updatedAt']),
+      contractEndDate: nullableCalendarDateFromJson(json['contractEndDate']),
     );
 
 Map<String, dynamic> _$$SubscriptionContractEndingOutImplToJson(
@@ -607,23 +646,23 @@ Map<String, dynamic> _$$SubscriptionContractEndingOutImplToJson(
   'currency': instance.currency,
   'billingCycle': instance.billingCycle,
   'customDays': instance.customDays,
-  'nextBilling': apiDateTime(instance.nextBilling),
-  'startedAt': apiDateTime(instance.startedAt),
+  'nextBilling': calendarDateToJson(instance.nextBilling),
+  'startedAt': calendarDateToJson(instance.startedAt),
   'cancelledAt': apiDateTimeOrNull(instance.cancelledAt),
   'pausedAt': apiDateTimeOrNull(instance.pausedAt),
-  'pausedUntil': apiDateOnlyOrNull(instance.pausedUntil),
+  'pausedUntil': nullableCalendarDateToJson(instance.pausedUntil),
   'isPaused': instance.isPaused,
   'autoRenew': instance.autoRenew,
   'paymentMethod': instance.paymentMethod,
   'contractDuration': instance.contractDuration,
-  'cancelBy': apiDateOnlyOrNull(instance.cancelBy),
+  'cancelBy': nullableCalendarDateToJson(instance.cancelBy),
   'notes': instance.notes,
   'tags': instance.tags,
   'visibility': _$SubscriptionVisibilityEnumMap[instance.visibility]!,
   'monthlyAmount': _doubleToJson(instance.monthlyAmount),
   'createdAt': apiDateTimeOrNull(instance.createdAt),
   'updatedAt': apiDateTimeOrNull(instance.updatedAt),
-  'contractEndDate': apiDateOnlyOrNull(instance.contractEndDate),
+  'contractEndDate': nullableCalendarDateToJson(instance.contractEndDate),
 };
 
 _$SubscriptionDashboardInsightsImpl
@@ -838,7 +877,7 @@ _$$SubscriptionBulkReminderRequestImplFromJson(Map<String, dynamic> json) =>
       subscriptionIds: (json['subscriptionIds'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
-      reminderAt: _nullableDateTimeFromJson(json['reminderAt']),
+      reminderAt: _nullableDateTimeFromJsonLocal(json['reminderAt']),
       note: json['note'] as String? ?? '',
     );
 

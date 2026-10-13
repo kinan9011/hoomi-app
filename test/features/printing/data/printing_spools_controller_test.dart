@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/data/printing_spools_controller.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
+import 'package:hoomi_app/features/settings/controllers/active_group_notifier.dart';
 
 SpoolOut _spool({
   String id = 'spool-1',
@@ -37,11 +40,16 @@ class _FakeSpoolsRepo implements PrintingRepository {
   int deleteSpoolCalls = 0;
   final List<String> deleteSpoolIds = [];
 
+  /// Per-`archived` responses held back until the test completes them.
+  final Map<bool?, Completer<List<SpoolOut>>> pending = {};
+
   @override
   Future<List<SpoolOut>> fetchSpools({
     bool? archived,
     CancelToken? cancelToken,
   }) async {
+    final hold = pending[archived];
+    if (hold != null) return hold.future;
     return spoolsResult;
   }
 
@@ -92,6 +100,33 @@ void main() {
     expect(state.allSpools, isEmpty);
   });
 
+  test('a slower older load cannot overwrite the newer filter', () async {
+    final repo = _FakeSpoolsRepo();
+    final container = _container(repo);
+    final notifier = container.read(printingSpoolsControllerProvider.notifier);
+    await Future<void>.delayed(Duration.zero);
+    repo.pending[true] = Completer<List<SpoolOut>>();
+
+    final slow = notifier.setArchivedFilter(true);
+    repo.spoolsResult = [_spool(id: 'active')];
+    await notifier.setArchivedFilter(false);
+    repo.pending[true]!.complete([_spool(id: 'archived', archived: true)]);
+    await slow;
+
+    final state = container.read(printingSpoolsControllerProvider);
+    expect(state.archivedFilter, false);
+    expect(state.allSpools.map((s) => s.id), ['active']);
+  });
+
+  test('a collection switch rebuilds the controller', () async {
+    final repo = _FakeSpoolsRepo();
+    final container = _container(repo);
+    final before = container.read(printingSpoolsControllerProvider.notifier);
+    container.read(activeGroupIdProvider.notifier).state = 'group-2';
+    final after = container.read(printingSpoolsControllerProvider.notifier);
+    expect(identical(before, after), isFalse);
+  });
+
   test('setArchivedFilter updates filter state and reloads', () async {
     final repo = _FakeSpoolsRepo()..spoolsResult = [_spool()];
     final container = _container(repo);
@@ -138,26 +173,28 @@ void main() {
     expect(repo.deleteSpoolIds, ['spool-1']);
   });
 
-  test('setTypeFilter narrows filteredSpools to the matching filament type',
-      () async {
-    final repo = _FakeSpoolsRepo()
-      ..spoolsResult = [
-        _spool(id: 'a', filamentType: 'filament'),
-        _spool(id: 'b', filamentType: 'bottle'),
-        _spool(id: 'c', filamentType: 'filament'),
-      ];
-    final container = _container(repo);
-    await container.read(printingSpoolsControllerProvider.notifier).load();
+  test(
+    'setTypeFilter narrows filteredSpools to the matching filament type',
+    () async {
+      final repo = _FakeSpoolsRepo()
+        ..spoolsResult = [
+          _spool(id: 'a', filamentType: 'filament'),
+          _spool(id: 'b', filamentType: 'bottle'),
+          _spool(id: 'c', filamentType: 'filament'),
+        ];
+      final container = _container(repo);
+      await container.read(printingSpoolsControllerProvider.notifier).load();
 
-    container
-        .read(printingSpoolsControllerProvider.notifier)
-        .setTypeFilter('bottle');
+      container
+          .read(printingSpoolsControllerProvider.notifier)
+          .setTypeFilter('bottle');
 
-    final state = container.read(printingSpoolsControllerProvider);
-    expect(state.typeFilter, 'bottle');
-    expect(state.filteredSpools.map((s) => s.id), ['b']);
-    expect(state.allSpools.length, 3, reason: 'underlying cache intact');
-  });
+      final state = container.read(printingSpoolsControllerProvider);
+      expect(state.typeFilter, 'bottle');
+      expect(state.filteredSpools.map((s) => s.id), ['b']);
+      expect(state.allSpools.length, 3, reason: 'underlying cache intact');
+    },
+  );
 
   test(
     'setTypeFilter(null) clears the filter and restores filteredSpools',
@@ -169,8 +206,9 @@ void main() {
         ];
       final container = _container(repo);
       await container.read(printingSpoolsControllerProvider.notifier).load();
-      final notifier =
-          container.read(printingSpoolsControllerProvider.notifier);
+      final notifier = container.read(
+        printingSpoolsControllerProvider.notifier,
+      );
 
       notifier.setTypeFilter('bottle');
       expect(
@@ -194,17 +232,15 @@ void main() {
       ];
     final container = _container(repo);
     await container.read(printingSpoolsControllerProvider.notifier).load();
-    final notifier =
-        container.read(printingSpoolsControllerProvider.notifier);
+    final notifier = container.read(printingSpoolsControllerProvider.notifier);
 
     notifier.setSearchQuery('poly');
-    await Future<void>.delayed(
-      const Duration(milliseconds: 500),
-    );
+    await Future<void>.delayed(const Duration(milliseconds: 500));
     notifier.setTypeFilter('filament');
 
-    final filtered =
-        container.read(printingSpoolsControllerProvider).filteredSpools;
+    final filtered = container
+        .read(printingSpoolsControllerProvider)
+        .filteredSpools;
     expect(filtered.map((s) => s.id), ['a']);
   });
 }

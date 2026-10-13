@@ -7,53 +7,10 @@ import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/category_reorder_controller.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
+import 'widgets/category_tile.dart';
 import 'widgets/category_type_badge.dart';
-
-// Optional app bar integration placeholders per design system contract:
-// final bool showAppBar;
-// this.showAppBar = true,
-// appBar: widget.showAppBar ? _buildAppBar(context, l10n, controller, state) : null,
-
-Color _hexToColor(String hex) {
-  final cleaned = hex.replaceFirst('#', '').padLeft(6, '0').substring(0, 6);
-  return Color(int.tryParse('FF$cleaned', radix: 16) ?? 0xFF9E9E9E);
-}
-
-IconData _materialIconFromName(String name) {
-  const map = <String, IconData>{
-    'restaurant_outlined': Icons.restaurant_outlined,
-    'local_cafe_outlined': Icons.local_cafe_outlined,
-    'local_grocery_store_outlined': Icons.local_grocery_store_outlined,
-    'fastfood_outlined': Icons.fastfood_outlined,
-    'liquor_outlined': Icons.liquor_outlined,
-    'directions_car_outlined': Icons.directions_car_outlined,
-    'directions_bus_outlined': Icons.directions_bus_outlined,
-    'local_taxi_outlined': Icons.local_taxi_outlined,
-    'flight_outlined': Icons.flight_outlined,
-    'train_outlined': Icons.train_outlined,
-    'home_outlined': Icons.home_outlined,
-    'electrical_services_outlined': Icons.electrical_services_outlined,
-    'water_drop_outlined': Icons.water_drop_outlined,
-    'wifi_outlined': Icons.wifi_outlined,
-    'weekend_outlined': Icons.weekend_outlined,
-    'medical_services_outlined': Icons.medical_services_outlined,
-    'fitness_center_outlined': Icons.fitness_center_outlined,
-    'local_pharmacy_outlined': Icons.local_pharmacy_outlined,
-    'shopping_bag_outlined': Icons.shopping_bag_outlined,
-    'checkroom_outlined': Icons.checkroom_outlined,
-    'devices_outlined': Icons.devices_outlined,
-    'movie_outlined': Icons.movie_outlined,
-    'music_note_outlined': Icons.music_note_outlined,
-    'sports_esports_outlined': Icons.sports_esports_outlined,
-    'book_outlined': Icons.book_outlined,
-    'account_balance_outlined': Icons.account_balance_outlined,
-    'credit_card_outlined': Icons.credit_card_outlined,
-    'savings_outlined': Icons.savings_outlined,
-    'category_outlined': Icons.category_outlined,
-    'more_horiz_outlined': Icons.more_horiz_outlined,
-  };
-  return map[name] ?? Icons.category_outlined;
-}
 
 /// S6 — Drag-reorderable category list with One UI styling and reset-to-defaults dialog.
 class ExpensesCategoryReorderScreen extends ConsumerWidget {
@@ -84,12 +41,7 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
               onCancel: () => _confirmReset(context, controller),
               onSubmit: state.status == CategoryReorderStatus.saving
                   ? null
-                  : () async {
-                      await controller.save();
-                      if (context.mounted) {
-                        Navigator.of(context).pop();
-                      }
-                    },
+                  : () => _save(context, controller),
             )
           : null,
       body: SafeArea(
@@ -105,7 +57,19 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
                 ),
               Expanded(
                 child: state.categories.isEmpty
-                    ? _EmptyState(colors: colors, l10n: l10n)
+                    ? switch (state.status) {
+                        CategoryReorderStatus.loading ||
+                        CategoryReorderStatus.saving => const LoadingView(),
+                        CategoryReorderStatus.error => ErrorView(
+                          message: l10n.expensesCategoriesLoadError,
+                          retryLabel: l10n.commonRetry,
+                          onRetry: controller.load,
+                        ),
+                        CategoryReorderStatus.loaded => _EmptyState(
+                          colors: colors,
+                          l10n: l10n,
+                        ),
+                      }
                     : ReorderableListView.builder(
                         padding:
                             const EdgeInsets.symmetric(
@@ -119,13 +83,20 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
                             controller.reorder(oldIndex, newIndex),
                         itemBuilder: (context, index) {
                           final cat = state.categories[index];
-                          final catColor = _hexToColor(cat.color);
-                          final iconData = _materialIconFromName(cat.icon);
+                          final catColor = categoryColorFromHex(
+                            cat.color,
+                            colors.inkMuted,
+                          );
+                          final iconData = categoryIconFromName(cat.icon);
 
                           return Container(
                             key: ValueKey(cat.id),
-                            margin: const EdgeInsets.symmetric(
-                              vertical: HoomiSpacing.xs,
+                            // Indent subcategories so the hierarchy stays
+                            // readable in the flat drag list.
+                            margin: EdgeInsetsDirectional.only(
+                              top: HoomiSpacing.xs,
+                              bottom: HoomiSpacing.xs,
+                              start: cat.parentId == null ? 0 : HoomiSpacing.xl,
                             ),
                             child: HoomiCard(
                               padding: const EdgeInsets.all(HoomiSpacing.sm),
@@ -133,9 +104,9 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
                                 leading: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.drag_handle,
-                                      color: Colors.grey,
+                                      color: colors.inkMuted,
                                     ),
                                     const SizedBox(width: HoomiSpacing.sm),
                                     Container(
@@ -157,6 +128,8 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
                                 ),
                                 title: Text(
                                   cat.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
@@ -206,15 +179,30 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
           tooltip: l10n.expensesCategorySaveChanges,
           onPressed: state.status == CategoryReorderStatus.saving
               ? null
-              : () async {
-                  await controller.save();
-                  if (context.mounted) {
-                    Navigator.of(context).pop();
-                  }
-                },
+              : () => _save(context, controller),
         ),
       ],
     );
+  }
+
+  Future<void> _save(
+    BuildContext context,
+    CategoryReorderController controller,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await controller.save();
+    if (!context.mounted) return;
+    if (ok) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesCategoryUpdatedSuccess)),
+      );
+      Navigator.of(context).pop(true);
+    } else {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesCategorySaveError)),
+      );
+    }
   }
 
   Future<void> _confirmReset(
@@ -231,7 +219,7 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
         ),
         title: Text(l10n.expensesCategoryResetDefaults),
-        content: Text(l10n.expensesCategoryResetDefaultsConfirm),
+        content: Text(l10n.expensesCategoryResetDefaultsWarning),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -245,8 +233,13 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (ok == true) {
-      await controller.resetDefaults();
+    if (ok != true) return;
+    final reset = await controller.resetDefaults();
+    if (!context.mounted) return;
+    if (!reset) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesCategorySaveError)));
     }
   }
 }

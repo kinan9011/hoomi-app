@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
@@ -11,22 +10,20 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/inline_error_banner.dart';
-import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
-import '../../../core/widgets/quick_action_card.dart';
 import '../data/subscription_tracker_list_controller.dart';
 import '../data/subscription_tracker_stats_provider.dart';
 import 'widgets/spend_breakdown_chart.dart';
 import 'widgets/subscription_card.dart';
+import 'widgets/subscription_list_enums.dart';
 import 'widgets/subscription_tracker_stats_grid.dart';
 
+/// Subscription tracker branch root.
+///
+/// The shell draws the AppBar with the menu button (manifest `show_drawer:
+/// true`), so this screen deliberately has no AppBar of its own.
 class SubscriptionTrackerDashboardScreen extends ConsumerStatefulWidget {
-  const SubscriptionTrackerDashboardScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const SubscriptionTrackerDashboardScreen({super.key});
 
   @override
   ConsumerState<SubscriptionTrackerDashboardScreen> createState() =>
@@ -36,6 +33,9 @@ class SubscriptionTrackerDashboardScreen extends ConsumerStatefulWidget {
 class _SubscriptionTrackerDashboardScreenState
     extends ConsumerState<SubscriptionTrackerDashboardScreen> {
   Future<void>? _refreshInFlight;
+
+  /// Upcoming renewals shown inline before "View all".
+  static const int _upcomingPreviewCount = 5;
 
   Future<void> _handleRefresh() {
     return _refreshInFlight ??= _performRefresh().whenComplete(() {
@@ -49,19 +49,23 @@ class _SubscriptionTrackerDashboardScreenState
     ref.invalidate(subscriptionTrackerListControllerProvider);
 
     await Future.wait<void>([
-      _waitForProvider(ref.read(subscriptionTrackerStatsProvider.future)),
-      _waitForProvider(ref.read(subscriptionTrackerUpcomingProvider.future)),
+      _settle(ref.read(subscriptionTrackerStatsProvider.future)),
+      _settle(ref.read(subscriptionTrackerUpcomingProvider.future)),
     ]);
   }
 
-  Future<void> _waitForProvider<T>(Future<T> future) async {
+  /// Errors stay in the provider state and render as a localized message.
+  Future<void> _settle<T>(Future<T> future) async {
     try {
       await future;
-    } catch (_) {
-      // The provider keeps the error state. The UI renders a safe, localized
-      // error instead of allowing a refresh gesture to surface raw exceptions.
-    }
+    } catch (_) {}
   }
+
+  void _openCreate() => context.push(Routes.subscriptionTrackerCreate_);
+  void _openAll() => context.push(Routes.subscriptionTrackerAll_);
+  void _openExpenses() => context.push(Routes.subscriptionTrackerExpenses_);
+  void _openBudgets() => context.push(Routes.subscriptionTrackerBudgets_);
+  void _openImport() => context.push(Routes.subscriptionTrackerImport_);
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +73,7 @@ class _SubscriptionTrackerDashboardScreenState
     final upcomingAsync = ref.watch(subscriptionTrackerUpcomingProvider);
     final density = ref.watch(appearanceNotifierProvider).density;
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final colorScheme = Theme.of(context).colorScheme;
 
     final stats = statsAsync.asData?.value;
     final upcoming = upcomingAsync.asData?.value;
@@ -86,19 +89,19 @@ class _SubscriptionTrackerDashboardScreenState
     final hasPartialFailure =
         (statsAsync.hasError && stats == null) ||
         (upcomingAsync.hasError && upcoming == null);
-    final isCompletelyEmpty =
+    final isFirstRun =
         stats != null &&
         upcoming != null &&
         stats.activeCount == 0 &&
         stats.cancelledCount == 0 &&
         upcoming.isEmpty;
 
+    final width = MediaQuery.sizeOf(context).width;
+    final largeText = HoomiOneUi.isLargeText(context);
+
     Widget buildUpcomingSection() {
       if (upcoming == null) {
-        if (upcomingAsync.isLoading) {
-          return _LoadingSection(message: l10n.subscriptionsLoading);
-        }
-
+        if (upcomingAsync.isLoading) return const _SkeletonBlock(height: 160);
         return _DashboardSectionCard(
           semanticsLabel: l10n.subscriptionsUpcomingSemantics,
           title: l10n.subscriptionsUpcomingRenewals,
@@ -109,15 +112,15 @@ class _SubscriptionTrackerDashboardScreenState
         );
       }
 
-      final visibleCount = upcoming.length > 5 ? 5 : upcoming.length;
-
+      final preview = upcoming.take(_upcomingPreviewCount).toList();
       return _DashboardSectionCard(
         semanticsLabel: l10n.subscriptionsUpcomingSemantics,
         title: l10n.subscriptionsUpcomingRenewals,
+        subtitle: l10n.subTrackerDue7d,
         trailing: upcoming.isNotEmpty
             ? TextButton.icon(
-                onPressed: _openAllSubscriptions,
-                icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                onPressed: _openAll,
+                icon: const Icon(Icons.view_list_rounded, size: 18),
                 label: Text(l10n.subscriptionsViewAll),
               )
             : null,
@@ -127,468 +130,365 @@ class _SubscriptionTrackerDashboardScreenState
                 title: l10n.subscriptionsNoUpcomingTitle,
                 subtitle: l10n.subscriptionsNoUpcomingSubtitle,
               )
-            : ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: visibleCount,
-                separatorBuilder: (context, index) =>
-                    SizedBox(height: density.gap),
-                itemBuilder: (context, index) {
-                  final subscription = upcoming[index];
-                  return SubscriptionCard(
-                    key: ValueKey(subscription.id),
-                    subscription: subscription,
-                    density: density,
-                    onTap: () => context.push(
-                      Routes.subscriptionTrackerDetail_(id: subscription.id),
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final subscription in preview) ...[
+                    if (subscription != preview.first)
+                      SizedBox(height: density.gap),
+                    SubscriptionCard(
+                      key: ValueKey(subscription.id),
+                      subscription: subscription,
+                      density: density,
+                      onTap: () => context.push(
+                        Routes.subscriptionTrackerDetail_(id: subscription.id),
+                      ),
                     ),
-                  );
-                },
+                  ],
+                ],
               ),
       );
     }
 
-    Widget buildResponsiveContentArea(_DashboardWindowSize windowSize) {
-      final categorySection = stats != null && stats.byCategory.isNotEmpty
-          ? _DashboardSectionCard(
-              semanticsLabel: l10n.subscriptionsSpendChartSemantics,
-              title: l10n.subscriptionsSpendByCategory,
-              child: SpendBreakdownChart(breakdown: stats.byCategory),
-            )
-          : statsAsync.isLoading
-          ? _LoadingSection(message: l10n.subscriptionsLoading)
-          : null;
+    Widget buildContentArea(bool wide) {
+      final Widget? categorySection;
+      if (stats != null && stats.byCategory.isNotEmpty) {
+        categorySection = _DashboardSectionCard(
+          semanticsLabel: l10n.subscriptionsSpendChartSemantics,
+          title: l10n.subscriptionsSpendByCategory,
+          subtitle: l10n.subTrackerPerMonthFull,
+          child: SpendBreakdownChart(breakdown: stats.byCategory),
+        );
+      } else if (statsAsync.isLoading) {
+        categorySection = const _SkeletonBlock(height: 160);
+      } else {
+        categorySection = null;
+      }
       final upcomingSection = buildUpcomingSection();
 
-      if (!windowSize.isWide) {
+      if (!wide || categorySection == null) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (categorySection != null) ...[
-              categorySection,
-              SizedBox(height: density.gap * 1.5),
-            ],
             upcomingSection,
+            if (categorySection != null) ...[
+              SizedBox(height: density.gap * 1.5),
+              categorySection,
+            ],
           ],
         );
       }
-
-      if (categorySection == null) {
-        return upcomingSection;
-      }
-
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(flex: 5, child: categorySection),
-          SizedBox(width: density.gap * 1.5),
           Expanded(flex: 6, child: upcomingSection),
+          SizedBox(width: density.gap * 1.5),
+          Expanded(flex: 5, child: categorySection),
         ],
       );
     }
 
-    return LayoutBuilder(
-      builder: (context, viewportConstraints) {
-        final viewportWidth = viewportConstraints.maxWidth;
-        final windowSize = _DashboardWindowSize.fromWidth(viewportWidth);
-        final horizontalPadding = windowSize.horizontalPadding;
-        final contentMaxWidth = windowSize.contentMaxWidth;
+    final navItems = [
+      _NavItem(Icons.view_list_rounded, l10n.subscriptionsAll, _openAll),
+      _NavItem(
+        Icons.query_stats_rounded,
+        l10n.subscriptionsExpenses,
+        _openExpenses,
+      ),
+      _NavItem(
+        Icons.savings_rounded,
+        l10n.subTrackerBudgetsTitle,
+        _openBudgets,
+      ),
+      _NavItem(
+        Icons.file_upload_outlined,
+        l10n.subTrackerImportTitle,
+        _openImport,
+      ),
+    ];
 
-        // final actions = _buildAppBarActions(
-        //   l10n: l10n,
-        //   windowSize: windowSize,
-        // );
+    final Widget body;
+    if (isInitialLoading) {
+      body = Semantics(
+        label: l10n.subscriptionsLoading,
+        liveRegion: true,
+        child: const _DashboardSkeleton(),
+      );
+    } else if (hasCompleteFailure) {
+      body = Padding(
+        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
+        child: ErrorView(
+          message: l10n.subscriptionsErrorRefresh,
+          retryLabel: l10n.subscriptionsRefresh,
+          onRetry: _handleRefresh,
+        ),
+      );
+    } else if (isFirstRun) {
+      body = EmptyStateView(
+        icon: Icons.receipt_long_rounded,
+        title: l10n.subscriptionsEmptyTitle,
+        subtitle: l10n.stListDashboardEmptyBody,
+        action: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.sm,
+          children: [
+            FilledButton.icon(
+              onPressed: _openCreate,
+              icon: const Icon(Icons.add_rounded),
+              label: Text(l10n.subscriptionsAdd),
+            ),
+            OutlinedButton.icon(
+              onPressed: _openImport,
+              icon: const Icon(Icons.file_upload_outlined),
+              label: Text(l10n.subTrackerImportTitle),
+            ),
+          ],
+        ),
+      );
+    } else {
+      body = LayoutBuilder(
+        builder: (context, constraints) {
+          final wide = constraints.maxWidth >= 900 && !largeText;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (hasPartialFailure) ...[
+                HoomiInlineErrorBanner(
+                  message: l10n.subscriptionsErrorRefresh,
+                  retryLabel: l10n.subscriptionsRefresh,
+                  onRetry: _handleRefresh,
+                ),
+                SizedBox(height: density.gap),
+              ],
+              if (stats != null)
+                Semantics(
+                  container: true,
+                  label: l10n.subscriptionsOverviewSemantics,
+                  child: SubscriptionTrackerStatsGrid(
+                    stats: stats,
+                    density: density,
+                    upcomingCount: upcoming?.length,
+                  ),
+                )
+              else if (statsAsync.isLoading)
+                const _SkeletonBlock(height: 120),
+              if (stats != null && stats.hasMultipleCurrencies) ...[
+                SizedBox(height: density.gap),
+                _CurrencySummaryWrap(
+                  title: l10n.subscriptionsMonthlyTotalsByCurrency,
+                  labels: [
+                    for (final total in stats.byCurrency)
+                      formatSubscriptionMoney(
+                        context,
+                        total.monthlyTotal,
+                        total.currency,
+                      ),
+                  ],
+                ),
+              ],
+              SizedBox(height: density.gap * 1.5),
+              _SectionHeading(title: l10n.subscriptionsQuickActions),
+              SizedBox(height: density.gap * 0.75),
+              _NavGrid(items: navItems, gap: HoomiSpacing.sm),
+              SizedBox(height: density.gap * 1.5),
+              buildContentArea(wide),
+            ],
+          );
+        },
+      );
+    }
 
-        return Scaffold(
-          // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-          backgroundColor: colorScheme.surface,
-          floatingActionButton: FloatingActionButton.extended(
-            heroTag: null,
-            tooltip: l10n.subscriptionsAdd,
-            onPressed: _openCreateSubscription,
-            icon: const Icon(Icons.add_rounded),
-            label: Text(l10n.subscriptionsAdd),
+    final showExtendedFab = width >= 600 && !largeText;
+
+    return Scaffold(
+      backgroundColor: colorScheme.surface,
+      floatingActionButton: isFirstRun
+          ? null
+          : showExtendedFab
+          ? FloatingActionButton.extended(
+              heroTag: null,
+              tooltip: l10n.subscriptionsAdd,
+              onPressed: _openCreate,
+              icon: const Icon(Icons.add_rounded),
+              label: Text(l10n.subscriptionsAdd),
+            )
+          : FloatingActionButton(
+              heroTag: null,
+              tooltip: l10n.subscriptionsAdd,
+              onPressed: _openCreate,
+              child: const Icon(Icons.add_rounded),
+            ),
+      body: HoomiFoldAwarePane(
+        child: RefreshIndicator.adaptive(
+          onRefresh: _handleRefresh,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: HoomiOneUiResponsiveContent(
+                  // At large text the One UI viewing header alone fills a
+                  // phone screen; the shell AppBar already shows the title,
+                  // so keep just a short intro line there.
+                  child: largeText
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: HoomiSpacing.md,
+                          ),
+                          child: Text(
+                            l10n.subscriptionsDashboardSubtitle,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(color: colorScheme.onSurfaceVariant),
+                          ),
+                        )
+                      : HoomiOneUiViewingHeader(
+                          title: l10n.subscriptionsTitle,
+                          subtitle: l10n.subscriptionsDashboardSubtitle,
+                        ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: HoomiOneUiResponsiveContent(
+                  // Bottom room so the FAB never covers the last section.
+                  padding: const EdgeInsets.only(bottom: HoomiSpacing.xl2 * 2),
+                  child: body,
+                ),
+              ),
+            ],
           ),
-          body: HoomiFoldAwarePane(
-            child: RefreshIndicator.adaptive(
-              onRefresh: _handleRefresh,
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                slivers: [
-                  SliverToBoxAdapter(
-                    // When optional app bar support is enabled, hide this page
-                    // header so the title remains single-source.
-                    child: HoomiOneUiResponsiveContent(
-                      maxWidth: HoomiOneUi.defaultMaxContentWidth,
-                      child: HoomiOneUiViewingHeader(
-                        title: l10n.subscriptionsTitle,
-                        subtitle: l10n.subscriptionsDashboardSubtitle,
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem {
+  const _NavItem(this.icon, this.label, this.onTap);
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+}
+
+/// Equal-height navigation tiles. The column count follows the width and the
+/// text scale so labels get at least ~150dp (more at large text) and never
+/// break letter by letter.
+class _NavGrid extends StatelessWidget {
+  const _NavGrid({required this.items, required this.gap});
+
+  final List<_NavItem> items;
+  final double gap;
+
+  @override
+  Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(10) / 10;
+    final minTile = 150 * (1 + (textScale - 1).clamp(0.0, 2.0) * 0.8);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = ((constraints.maxWidth + gap) / (minTile + gap))
+            .floor()
+            .clamp(1, items.length);
+        final rows = <Widget>[];
+        for (var i = 0; i < items.length; i += columns) {
+          final rowItems = items.skip(i).take(columns).toList();
+          if (rows.isNotEmpty) rows.add(SizedBox(height: gap));
+          rows.add(
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var j = 0; j < columns; j++) ...[
+                    if (j > 0) SizedBox(width: gap),
+                    Expanded(
+                      child: j < rowItems.length
+                          ? _NavTile(item: rowItems[j])
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        }
+        return Column(children: rows);
+      },
+    );
+  }
+}
+
+class _NavTile extends StatelessWidget {
+  const _NavTile({required this.item});
+
+  final _NavItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return Semantics(
+      button: true,
+      label: item.label,
+      excludeSemantics: true,
+      child: Material(
+        color: colorScheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
+          side: BorderSide(color: colorScheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: item.onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: HoomiOneUi.minimumTouchTarget + HoomiSpacing.sm,
+            ),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.sm,
+              ),
+              child: Row(
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colorScheme.secondaryContainer,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(HoomiSpacing.sm),
+                      child: Icon(
+                        item.icon,
+                        size: 20,
+                        color: colorScheme.onSecondaryContainer,
                       ),
                     ),
                   ),
-                  // _OneUiDashboardAppBar(
-                  //   title: l10n.subscriptionsTitle,
-                  //   subtitle: l10n.subscriptionsDashboardSubtitle,
-                  //   expandedHeight: windowSize.appBarExpandedHeight,
-                  //   onBack: _navigateBack,
-                  //   actions: actions,
-                  // ),
-                  if (isInitialLoading)
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: LoadingView(message: l10n.subscriptionsLoading),
-                    )
-                  else if (hasCompleteFailure)
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: _StateViewport(
-                        horizontalPadding: horizontalPadding,
-                        maxWidth: contentMaxWidth,
-                        child: ErrorView(
-                          message: l10n.subscriptionsErrorRefresh,
-                          onRetry: _handleRefresh,
-                        ),
-                      ),
-                    )
-                  else if (isCompletelyEmpty)
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: _StateViewport(
-                        horizontalPadding: horizontalPadding,
-                        maxWidth: contentMaxWidth,
-                        child: EmptyStateView(
-                          icon: Icons.receipt_long_rounded,
-                          title: l10n.subscriptionsEmptyTitle,
-                          subtitle: l10n.subscriptionsEmptySubtitle,
-                          action: FilledButton.icon(
-                            onPressed: _openCreateSubscription,
-                            icon: const Icon(Icons.add_rounded),
-                            label: Text(l10n.subscriptionsAdd),
-                          ),
-                        ),
-                      ),
-                    )
-                  else
-                    SliverToBoxAdapter(
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            maxWidth: contentMaxWidth,
-                          ),
-                          child: Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
-                              horizontalPadding,
-                              windowSize.topContentPadding,
-                              horizontalPadding,
-                              HoomiSpacing.xl2 * 3,
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                if (hasPartialFailure) ...[
-                                  HoomiInlineErrorBanner(
-                                    message: l10n.subscriptionsErrorRefresh,
-                                    retryLabel: l10n.subscriptionsRefresh,
-                                    onRetry: _handleRefresh,
-                                  ),
-                                  SizedBox(height: density.gap),
-                                ],
-                                if (stats != null) ...[
-                                  Semantics(
-                                    container: true,
-                                    label: l10n.subscriptionsOverviewSemantics,
-                                    child: SubscriptionTrackerStatsGrid(
-                                      stats: stats,
-                                      density: density,
-                                    ),
-                                  ),
-                                  SizedBox(height: density.gap * 1.25),
-                                ] else if (statsAsync.isLoading) ...[
-                                  _LoadingSection(
-                                    message: l10n.subscriptionsLoading,
-                                  ),
-                                  SizedBox(height: density.gap * 1.25),
-                                ],
-                                _SectionHeading(
-                                  title: l10n.subscriptionsQuickActions,
-                                ),
-                                SizedBox(height: density.gap * 0.75),
-                                _QuickActionsGrid(
-                                  windowSize: windowSize,
-                                  children: [
-                                    QuickActionCard(
-                                      icon: Icons.view_list_rounded,
-                                      label: l10n.subscriptionsAll,
-                                      color: colorScheme.primary,
-                                      onTap: _openAllSubscriptions,
-                                    ),
-                                    QuickActionCard(
-                                      icon: Icons.query_stats_rounded,
-                                      label: l10n.subscriptionsExpenses,
-                                      color: colorScheme.tertiary,
-                                      onTap: _openExpenses,
-                                    ),
-                                    QuickActionCard(
-                                      icon: Icons.savings_rounded,
-                                      label: l10n.expensesBudgetTitle,
-                                      color: colorScheme.secondary,
-                                      onTap: _openBudgets,
-                                    ),
-                                    QuickActionCard(
-                                      icon: Icons.file_upload_outlined,
-                                      label: l10n.expensesImportTitle,
-                                      color: colorScheme.primary,
-                                      onTap: _openImport,
-                                    ),
-                                  ],
-                                ),
-                                if (stats != null &&
-                                    stats.byCurrency.length > 1) ...[
-                                  SizedBox(height: density.gap * 1.5),
-                                  _SectionHeading(
-                                    title: l10n
-                                        .subscriptionsMonthlyTotalsByCurrency,
-                                  ),
-                                  SizedBox(height: density.gap * 0.75),
-                                  _CurrencySummaryWrap(
-                                    labels: stats.byCurrency
-                                        .map(
-                                          (currencyTotal) =>
-                                              _formatCurrencyTotal(
-                                                context,
-                                                currencyCode:
-                                                    currencyTotal.currency,
-                                                amount:
-                                                    currencyTotal.monthlyTotal,
-                                              ),
-                                        )
-                                        .toList(growable: false),
-                                  ),
-                                ],
-                                SizedBox(height: density.gap * 1.5),
-                                buildResponsiveContentArea(windowSize),
-                              ],
-                            ),
-                          ),
-                        ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      item.label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: colorScheme.onSurface,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
+                  ),
+                  Icon(
+                    Icons.chevron_right,
+                    size: 20,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ],
               ),
             ),
           ),
-        );
-      },
-    );
-  }
-
-  // List<Widget> _buildAppBarActions({
-  //   required AppLocalizations l10n,
-  //   required _DashboardWindowSize windowSize,
-  // }) {
-  //   if (windowSize.isCompact) {
-  //     return [
-  //       IconButton(
-  //         tooltip: l10n.subscriptionsAll,
-  //         onPressed: _openAllSubscriptions,
-  //         icon: const Icon(Icons.view_list_rounded),
-  //       ),
-  //       IconButton(
-  //         tooltip: l10n.subscriptionsExpenses,
-  //         onPressed: _openExpenses,
-  //         icon: const Icon(Icons.query_stats_rounded),
-  //       ),
-  //       const SizedBox(width: HoomiSpacing.xs),
-  //     ];
-  //   }
-  //
-  //   return [
-  //     IconButton(
-  //       tooltip: l10n.subscriptionsRefresh,
-  //       onPressed: _handleRefresh,
-  //       icon: const Icon(Icons.refresh_rounded),
-  //     ),
-  //     IconButton(
-  //       tooltip: l10n.subscriptionsAll,
-  //       onPressed: _openAllSubscriptions,
-  //       icon: const Icon(Icons.view_list_rounded),
-  //     ),
-  //     IconButton(
-  //       tooltip: l10n.subscriptionsExpenses,
-  //       onPressed: _openExpenses,
-  //       icon: const Icon(Icons.query_stats_rounded),
-  //     ),
-  //     Padding(
-  //       padding: const EdgeInsetsDirectional.only(
-  //         start: HoomiSpacing.sm,
-  //         end: HoomiSpacing.md,
-  //       ),
-  //       child: FilledButton.icon(
-  //         onPressed: _openCreateSubscription,
-  //         icon: const Icon(Icons.add_rounded),
-  //         label: Text(l10n.subscriptionsAdd),
-  //       ),
-  //     ),
-  //   ];
-  // }
-
-  String _formatCurrencyTotal(
-    BuildContext context, {
-    required String currencyCode,
-    required num amount,
-  }) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
-
-    try {
-      return NumberFormat.currency(
-        locale: locale,
-        name: currencyCode,
-        symbol: currencyCode,
-      ).format(amount);
-    } catch (_) {
-      final formattedAmount = NumberFormat.decimalPattern(
-        locale,
-      ).format(amount);
-      return '$currencyCode $formattedAmount';
-    }
-  }
-
-  // void _navigateBack() {
-  //   context.go(Routes.dashboard_);
-  // }
-
-  void _openCreateSubscription() {
-    context.push(Routes.subscriptionTrackerCreate_);
-  }
-
-  void _openAllSubscriptions() {
-    context.push(Routes.subscriptionTrackerAll_);
-  }
-
-  void _openExpenses() {
-    context.push(Routes.subscriptionTrackerExpenses_);
-  }
-
-  void _openBudgets() {
-    context.push(Routes.subscriptionTrackerBudgets_);
-  }
-
-  void _openImport() {
-    context.push(Routes.subscriptionTrackerImport_);
-  }
-}
-
-// class _OneUiDashboardAppBar extends StatelessWidget {
-//   const _OneUiDashboardAppBar({
-//     required this.title,
-//     required this.subtitle,
-//     required this.expandedHeight,
-//     required this.onBack,
-//     required this.actions,
-//   });
-//
-//   final String title;
-//   final String subtitle;
-//   final double expandedHeight;
-//   final VoidCallback onBack;
-//   final List<Widget> actions;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final theme = Theme.of(context);
-//     final colorScheme = theme.colorScheme;
-//
-//     return SliverAppBar(
-//       pinned: true,
-//       stretch: true,
-//       expandedHeight: expandedHeight,
-//       toolbarHeight: 64,
-//       backgroundColor: colorScheme.surface,
-//       foregroundColor: colorScheme.onSurface,
-//       surfaceTintColor: colorScheme.surfaceTint,
-//       scrolledUnderElevation: 2,
-//       leading: IconButton(
-//         tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-//         onPressed: onBack,
-//         icon: const BackButtonIcon(),
-//       ),
-//       actions: actions,
-//       flexibleSpace: FlexibleSpaceBar(
-//         stretchModes: const [StretchMode.fadeTitle],
-//         titlePadding: const EdgeInsetsDirectional.fromSTEB(
-//           24,
-//           0,
-//           24,
-//           18,
-//         ),
-//         expandedTitleScale: 1.35,
-//         title: Semantics(
-//           header: true,
-//           child: Text(
-//             title,
-//             maxLines: 1,
-//             overflow: TextOverflow.ellipsis,
-//             style: theme.textTheme.headlineSmall?.copyWith(
-//               color: colorScheme.onSurface,
-//               fontWeight: FontWeight.w700,
-//               letterSpacing: -0.3,
-//             ),
-//           ),
-//         ),
-//         background: DecoratedBox(
-//           decoration: BoxDecoration(color: colorScheme.surface),
-//           child: SafeArea(
-//             bottom: false,
-//             child: Padding(
-//               padding: const EdgeInsetsDirectional.fromSTEB(
-//                 24,
-//                 72,
-//                 24,
-//                 48,
-//               ),
-//               child: Align(
-//                 alignment: AlignmentDirectional.bottomStart,
-//                 child: Text(
-//                   subtitle,
-//                   maxLines: 2,
-//                   overflow: TextOverflow.ellipsis,
-//                   style: theme.textTheme.bodyMedium?.copyWith(
-//                     color: colorScheme.onSurfaceVariant,
-//                     height: 1.35,
-//                   ),
-//                 ),
-//               ),
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
-class _QuickActionsGrid extends StatelessWidget {
-  const _QuickActionsGrid({required this.windowSize, required this.children});
-
-  final _DashboardWindowSize windowSize;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final largeText = HoomiOneUi.isLargeText(context);
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: children.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: windowSize.quickActionColumns,
-        mainAxisSpacing: HoomiSpacing.md,
-        crossAxisSpacing: HoomiSpacing.md,
-        mainAxisExtent: largeText ? 156 : windowSize.quickActionHeight,
+        ),
       ),
-      itemBuilder: (context, index) => children[index],
     );
   }
 }
@@ -597,11 +497,13 @@ class _DashboardSectionCard extends StatelessWidget {
   const _DashboardSectionCard({
     required this.title,
     required this.child,
+    this.subtitle,
     this.semanticsLabel,
     this.trailing,
   });
 
   final String title;
+  final String? subtitle;
   final String? semanticsLabel;
   final Widget? trailing;
   final Widget child;
@@ -612,11 +514,15 @@ class _DashboardSectionCard extends StatelessWidget {
       container: true,
       label: semanticsLabel,
       child: HoomiOneUiFocusBlock(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        padding: const EdgeInsets.all(HoomiSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _SectionHeading(title: title, trailing: trailing),
+            _SectionHeading(
+              title: title,
+              subtitle: subtitle,
+              trailing: trailing,
+            ),
             const SizedBox(height: HoomiSpacing.md),
             child,
           ],
@@ -626,10 +532,14 @@ class _DashboardSectionCard extends StatelessWidget {
   }
 }
 
+/// Title (+ optional subtitle) with an optional trailing action. The action
+/// drops below the title on narrow widths / large text instead of squeezing
+/// the title into a letter-per-line column.
 class _SectionHeading extends StatelessWidget {
-  const _SectionHeading({required this.title, this.trailing});
+  const _SectionHeading({required this.title, this.subtitle, this.trailing});
 
   final String title;
+  final String? subtitle;
   final Widget? trailing;
 
   @override
@@ -637,36 +547,55 @@ class _SectionHeading extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+    final heading = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: colorScheme.onSurface,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.2,
-              ),
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: colorScheme.onSurface,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
-        if (trailing != null) ...[
-          const SizedBox(width: HoomiSpacing.sm),
-          trailing!,
-        ],
+        if (subtitle != null)
+          Text(
+            subtitle!,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
       ],
+    );
+    if (trailing == null) return heading;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 400 || HoomiOneUi.isLargeText(context)) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [heading, trailing!],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: heading),
+            const SizedBox(width: HoomiSpacing.sm),
+            trailing!,
+          ],
+        );
+      },
     );
   }
 }
 
 class _CurrencySummaryWrap extends StatelessWidget {
-  const _CurrencySummaryWrap({required this.labels});
+  const _CurrencySummaryWrap({required this.title, required this.labels});
 
+  final String title;
   final List<String> labels;
 
   @override
@@ -674,36 +603,43 @@ class _CurrencySummaryWrap extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Wrap(
-      spacing: HoomiSpacing.sm,
-      runSpacing: HoomiSpacing.sm,
-      children: [
-        for (final label in labels)
-          Semantics(
-            label: label,
-            child: Chip(
-              avatar: Icon(
-                Icons.payments_outlined,
-                size: 18,
-                color: colorScheme.primary,
-              ),
-              label: Text(label),
-              labelStyle: theme.textTheme.labelLarge?.copyWith(
-                color: colorScheme.onSurface,
-                fontWeight: FontWeight.w600,
-              ),
-              backgroundColor: colorScheme.surfaceContainerHigh,
-              side: BorderSide(color: colorScheme.outlineVariant),
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.sm,
-                vertical: HoomiSpacing.xs,
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
+    return Semantics(
+      container: true,
+      label: '$title: ${labels.join(', ')}',
+      excludeSemantics: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: colorScheme.onSurfaceVariant,
             ),
           ),
-      ],
+          const SizedBox(height: HoomiSpacing.xs),
+          Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              for (final label in labels)
+                Chip(
+                  avatar: Icon(
+                    Icons.payments_outlined,
+                    size: 18,
+                    color: colorScheme.primary,
+                  ),
+                  label: Text(label),
+                  labelStyle: theme.textTheme.labelLarge?.copyWith(
+                    color: colorScheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  backgroundColor: colorScheme.surfaceContainerHigh,
+                  side: BorderSide(color: colorScheme.outlineVariant),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -726,8 +662,8 @@ class _CompactEmptyState extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xl,
+        horizontal: HoomiSpacing.sm,
+        vertical: HoomiSpacing.lg,
       ),
       child: Column(
         children: [
@@ -760,7 +696,6 @@ class _CompactEmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
-              height: 1.4,
             ),
           ),
         ],
@@ -769,128 +704,53 @@ class _CompactEmptyState extends StatelessWidget {
   }
 }
 
-class _LoadingSection extends StatelessWidget {
-  const _LoadingSection({required this.message});
+class _SkeletonBlock extends StatelessWidget {
+  const _SkeletonBlock({required this.height});
 
-  final String message;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Semantics(
-      container: true,
-      liveRegion: true,
-      label: message,
-      child: Material(
-        color: colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28),
-          side: BorderSide(color: colorScheme.outlineVariant),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const CircularProgressIndicator.adaptive(),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
+    return ExcludeSemantics(
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
         ),
       ),
     );
   }
 }
 
-class _StateViewport extends StatelessWidget {
-  const _StateViewport({
-    required this.horizontalPadding,
-    required this.maxWidth,
-    required this.child,
-  });
-
-  final double horizontalPadding;
-  final double maxWidth;
-  final Widget child;
+class _DashboardSkeleton extends StatelessWidget {
+  const _DashboardSkeleton();
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: horizontalPadding,
-            vertical: HoomiSpacing.xl,
-          ),
-          child: Center(child: child),
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: _SkeletonBlock(height: 96)),
+            SizedBox(width: HoomiSpacing.sm),
+            Expanded(child: _SkeletonBlock(height: 96)),
+          ],
         ),
-      ),
+        SizedBox(height: HoomiSpacing.sm),
+        Row(
+          children: [
+            Expanded(child: _SkeletonBlock(height: 96)),
+            SizedBox(width: HoomiSpacing.sm),
+            Expanded(child: _SkeletonBlock(height: 96)),
+          ],
+        ),
+        SizedBox(height: HoomiSpacing.lg),
+        _SkeletonBlock(height: 120),
+        SizedBox(height: HoomiSpacing.lg),
+        _SkeletonBlock(height: 200),
+      ],
     );
   }
-}
-
-enum _DashboardWindowSize {
-  compact,
-  medium,
-  wide;
-
-  static _DashboardWindowSize fromWidth(double width) {
-    if (width >= 1024) {
-      return _DashboardWindowSize.wide;
-    }
-    if (width >= 600) {
-      return _DashboardWindowSize.medium;
-    }
-    return _DashboardWindowSize.compact;
-  }
-
-  bool get isCompact => this == _DashboardWindowSize.compact;
-
-  bool get isWide => this == _DashboardWindowSize.wide;
-
-  double get horizontalPadding => switch (this) {
-    _DashboardWindowSize.compact => HoomiOneUi.minimumSideMargin,
-    _DashboardWindowSize.medium => HoomiSpacing.lg,
-    _DashboardWindowSize.wide => HoomiSpacing.xl,
-  };
-
-  double get contentMaxWidth => switch (this) {
-    _DashboardWindowSize.compact => 720,
-    _DashboardWindowSize.medium => 960,
-    _DashboardWindowSize.wide => 1240,
-  };
-
-  double get appBarExpandedHeight => switch (this) {
-    _DashboardWindowSize.compact => 176,
-    _DashboardWindowSize.medium => 164,
-    _DashboardWindowSize.wide => 152,
-  };
-
-  double get topContentPadding => switch (this) {
-    _DashboardWindowSize.compact => HoomiSpacing.lg,
-    _DashboardWindowSize.medium => HoomiSpacing.xl,
-    _DashboardWindowSize.wide => HoomiSpacing.xl,
-  };
-
-  int get quickActionColumns => switch (this) {
-    _DashboardWindowSize.compact => 2,
-    _DashboardWindowSize.medium => 4,
-    _DashboardWindowSize.wide => 4,
-  };
-
-  double get quickActionHeight => switch (this) {
-    _DashboardWindowSize.compact => 124,
-    _DashboardWindowSize.medium => 112,
-    _DashboardWindowSize.wide => 104,
-  };
 }

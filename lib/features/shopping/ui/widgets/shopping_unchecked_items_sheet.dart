@@ -50,32 +50,30 @@ class _ShoppingUncheckedItemsSheetState
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                RadioListTile<UncheckedChoice>(
-                  value: UncheckedChoice.checkAll,
+                RadioGroup<UncheckedChoice>(
                   groupValue: _choice,
                   onChanged: (value) {
                     if (value != null) setState(() => _choice = value);
                   },
-                  title: Text(l10n.shoppingUncheckedCheckAll),
-                  subtitle: Text(l10n.shoppingUncheckedCheckAllSubtitle),
-                ),
-                RadioListTile<UncheckedChoice>(
-                  value: UncheckedChoice.ignore,
-                  groupValue: _choice,
-                  onChanged: (value) {
-                    if (value != null) setState(() => _choice = value);
-                  },
-                  title: Text(l10n.shoppingUncheckedIgnore),
-                  subtitle: Text(l10n.shoppingUncheckedIgnoreSubtitle),
-                ),
-                RadioListTile<UncheckedChoice>(
-                  value: UncheckedChoice.moveToNew,
-                  groupValue: _choice,
-                  onChanged: (value) {
-                    if (value != null) setState(() => _choice = value);
-                  },
-                  title: Text(l10n.shoppingUncheckedMoveToNew),
-                  subtitle: Text(l10n.shoppingUncheckedMoveToNewSubtitle),
+                  child: Column(
+                    children: [
+                      RadioListTile<UncheckedChoice>(
+                        value: UncheckedChoice.checkAll,
+                        title: Text(l10n.shoppingUncheckedCheckAll),
+                        subtitle: Text(l10n.shoppingUncheckedCheckAllSubtitle),
+                      ),
+                      RadioListTile<UncheckedChoice>(
+                        value: UncheckedChoice.ignore,
+                        title: Text(l10n.shoppingUncheckedIgnore),
+                        subtitle: Text(l10n.shoppingUncheckedIgnoreSubtitle),
+                      ),
+                      RadioListTile<UncheckedChoice>(
+                        value: UncheckedChoice.moveToNew,
+                        title: Text(l10n.shoppingUncheckedMoveToNew),
+                        subtitle: Text(l10n.shoppingUncheckedMoveToNewSubtitle),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
                 FilledButton(

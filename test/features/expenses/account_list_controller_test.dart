@@ -32,6 +32,21 @@ class _RepoStub implements ExpensesRepository {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _FailingUpdateRepo extends _RepoStub {
+  _FailingUpdateRepo() : super(accounts: const []);
+
+  @override
+  Future<AccountOut> updateAccount(
+    String id,
+    AccountUpdate request, {
+    CancelToken? cancelToken,
+  }) async => throw StateError('405');
+
+  @override
+  Future<void> deleteAccount(String id, {CancelToken? cancelToken}) async =>
+      throw StateError('500');
+}
+
 void main() {
   group('AccountListState computed getters', () {
     AccountOut makeAccount({
@@ -123,10 +138,8 @@ void main() {
         expect(controller.state.liveBalances['a1']!.balance, '5000');
         expect(controller.state.liveBalances['a2']!.balance, '0');
         // balanceOf surfaces live when present, falls back to account otherwise.
-        final a1 = controller.state.accounts
-            .firstWhere((a) => a.id == 'a1');
-        final a2 = controller.state.accounts
-            .firstWhere((a) => a.id == 'a2');
+        final a1 = controller.state.accounts.firstWhere((a) => a.id == 'a1');
+        final a2 = controller.state.accounts.firstWhere((a) => a.id == 'a2');
         expect(controller.state.balanceOf(a1), 50.0);
         expect(controller.state.balanceOf(a2), 0.0);
         expect(repo.balanceCalls['a1'], 1);
@@ -147,25 +160,29 @@ void main() {
       expect(repo.balanceCalls, isEmpty);
     });
 
-    test('balanceOf falls back to AccountOut.displayBalance when no live balance',
-        () {
-      const account = AccountOut(
-        id: 'x',
-        name: 'X',
-        balance: '12345', // cents → displayBalance = 123.45
-      );
-      const state = AccountListState(
-        status: AccountListStatus.loaded,
-        accounts: [account],
-      );
-      expect(state.balanceOf(account), 123.45);
-    });
+    test(
+      'balanceOf falls back to AccountOut.displayBalance when no live balance',
+      () {
+        const account = AccountOut(
+          id: 'x',
+          name: 'X',
+          balance: '12345', // cents → displayBalance = 123.45
+        );
+        const state = AccountListState(
+          status: AccountListStatus.loaded,
+          accounts: [account],
+        );
+        expect(state.balanceOf(account), 123.45);
+      },
+    );
 
-    test('AccountBalanceOut.displayBalance divides by 100 (Int64String cents)',
-        () {
-      const out = AccountBalanceOut(accountId: 'a1', balance: '9000');
-      expect(out.displayBalance, 90.0);
-    });
+    test(
+      'AccountBalanceOut.displayBalance divides by 100 (Int64String cents)',
+      () {
+        const out = AccountBalanceOut(accountId: 'a1', balance: '9000');
+        expect(out.displayBalance, 90.0);
+      },
+    );
 
     test(
       'AccountBalanceOut parses a response without accountId (live endpoint shape)',
@@ -195,5 +212,41 @@ void main() {
         expect(controller.state.liveBalances['a1']!.accountId, 'a1');
       },
     );
+  });
+
+  group('AccountListController mutations', () {
+    test(
+      'archive/unarchive/delete rethrow so the UI can report failure',
+      () async {
+        final controller = AccountListController(
+          repository: _FailingUpdateRepo(),
+          cancelToken: CancelToken(),
+        );
+        await expectLater(controller.archive('a1'), throwsStateError);
+        await expectLater(controller.unarchive('a1'), throwsStateError);
+        await expectLater(controller.delete('a1'), throwsStateError);
+      },
+    );
+  });
+
+  group('AccountListState.activeTotalsByCurrency', () {
+    test('sums per currency and skips archived wallets', () {
+      const state = AccountListState(
+        status: AccountListStatus.loaded,
+        accounts: [
+          AccountOut(id: 'a', name: 'A', currency: 'eur', balance: '1000'),
+          AccountOut(id: 'b', name: 'B', currency: 'EUR', balance: '250'),
+          AccountOut(id: 'c', name: 'C', currency: 'USD', balance: '500'),
+          AccountOut(
+            id: 'd',
+            name: 'D',
+            currency: 'USD',
+            balance: '99999',
+            status: AccountStatus.archived,
+          ),
+        ],
+      );
+      expect(state.activeTotalsByCurrency, {'EUR': 12.5, 'USD': 5.0});
+    });
   });
 }

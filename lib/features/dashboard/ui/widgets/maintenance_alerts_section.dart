@@ -19,21 +19,31 @@ class MaintenanceAlertsSection extends StatelessWidget {
     super.key,
     required this.section,
     required this.onRetry,
+    this.onSeeAll,
   });
 
   final DashboardSection<List<MaintenanceAlert>> section;
   final VoidCallback onRetry;
 
+  /// Opens the full maintenance list. Defaults to the maintenance module root.
+  final VoidCallback? onSeeAll;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final hasAlerts = section.data?.isNotEmpty ?? false;
 
     return HoomiOneUiFocusBlock(
       padding: const EdgeInsets.all(HoomiOneUi.internalPadding),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SectionHeader(label: l10n.dashboardMaintenanceTitle),
+          SectionHeader(
+            label: l10n.dashboardMaintenanceTitle,
+            actionLabel: hasAlerts ? l10n.dashboardSeeAll : null,
+            onAction:
+                onSeeAll ?? () => GoRouter.of(context).go(Routes.maintenance_),
+          ),
           if (section.status == DashboardSectionStatus.empty)
             EmptyStateView(
               icon: Icons.event_available_outlined,
@@ -72,106 +82,150 @@ class _MaintenanceAlertsList extends StatelessWidget {
 
   final List<MaintenanceAlert> alerts;
 
-  // Helper method to strip time for accurate date-only comparison
-  bool _checkIsOverdue(DateTime? date) {
+  /// Date-only comparison so an alert due today is not "overdue".
+  static bool _isOverdue(DateTime? date) {
     if (date == null) return false;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final scheduledDate = DateTime(date.year, date.month, date.day);
-    return scheduledDate.isBefore(today);
+    return DateTime(date.year, date.month, date.day).isBefore(today);
   }
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final locale = Localizations.localeOf(context).toString();
     final dateFormat = DateFormat.yMMMd(locale);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var index = 0; index < alerts.length; index++) ...[
+          if (index > 0) const Divider(height: HoomiSpacing.md),
+          _MaintenanceAlertTile(
+            alert: alerts[index],
+            isOverdue: _isOverdue(alerts[index].scheduledDate),
+            dateFormat: dateFormat,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _MaintenanceAlertTile extends StatelessWidget {
+  const _MaintenanceAlertTile({
+    required this.alert,
+    required this.isOverdue,
+    required this.dateFormat,
+  });
+
+  final MaintenanceAlert alert;
+  final bool isOverdue;
+  final DateFormat dateFormat;
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>() ?? HoomiColors.light;
     final l10n = AppLocalizations.of(context)!;
 
-    return Column(
+    final dateText = alert.scheduledDate == null
+        ? l10n.dashboardMaintenanceNoDate
+        : dateFormat.format(alert.scheduledDate!);
+    final statusStr = isOverdue
+        ? l10n.dashboardMaintenanceStatusOverdue
+        : l10n.dashboardMaintenanceStatusUpcoming;
+
+    final chip = _DueChip(
+      dateText: dateText,
+      isOverdue: isOverdue,
+      iconColor: isOverdue ? colors.danger : theme.colorScheme.onSurfaceVariant,
+      backgroundColor: isOverdue
+          ? colors.danger.withValues(alpha: 0.15)
+          : theme.colorScheme.surfaceContainerHighest,
+    );
+
+    final titles = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        for (var index = 0; index < alerts.length; index++) ...[
-          if (index > 0) const Divider(height: HoomiSpacing.lg),
+        Text(
+          alert.name,
+          style: theme.textTheme.titleMedium,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: HoomiSpacing.xs),
+        Text(
+          alert.itemName,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    );
 
-          Builder(
-            builder: (context) {
-              final alert = alerts[index];
-              final isOverdue = _checkIsOverdue(alert.scheduledDate);
-
-              // Dynamic colors based on status
-              final chipForeground = isOverdue
-                  ? colors.warning
-                  : theme.colorScheme.onSurfaceVariant;
-              final chipBackground = isOverdue
-                  ? colors.warningContainer
-                  : theme.colorScheme.surfaceContainerHighest;
-
-              final statusStr = isOverdue
-                  ? l10n.dashboardMaintenanceStatusOverdue
-                  : l10n.dashboardMaintenanceStatusUpcoming;
-
-              return Semantics(
-                label: l10n.dashboardMaintenanceAlertSemantics(
-                  alert.itemName,
-                  statusStr,
-                ),
-                button: true,
-                child: InkWell(
-                  onTap: () =>
-                      context.push(Routes.itemsDetail_(id: alert.itemId)),
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+    return Semantics(
+      label:
+          '${alert.name}. '
+          '${l10n.dashboardMaintenanceAlertSemantics(alert.itemName, statusStr)} '
+          '$dateText',
+      button: true,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: () => context.push(Routes.itemsDetail_(id: alert.itemId)),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // The date chip sits beside the titles only when there is
+                // room for both; otherwise it drops below so neither the
+                // name nor the date gets squeezed into a sliver.
+                final inline =
+                    constraints.maxWidth >=
+                    MediaQuery.textScalerOf(context).scale(340);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (inline)
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  alert.name,
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                                const SizedBox(height: HoomiSpacing.xs),
-                                Text(
-                                  alert.itemName,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ],
+                          Expanded(child: titles),
+                          const SizedBox(width: HoomiSpacing.sm),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: constraints.maxWidth * 0.45,
                             ),
-                          ),
-                          Flexible(
-                            child: _DueChip(
-                              dateText: alert.scheduledDate == null
-                                  ? '--'
-                                  : dateFormat.format(alert.scheduledDate!),
-                              isOverdue: isOverdue,
-                              foregroundColor: chipForeground,
-                              backgroundColor: chipBackground,
-                            ),
+                            child: chip,
                           ),
                         ],
-                      ),
-                      if ((alert.description ?? '').isNotEmpty) ...[
-                        const SizedBox(height: HoomiSpacing.sm),
-                        Text(
-                          alert.description!,
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ],
+                      )
+                    else ...[
+                      titles,
+                      const SizedBox(height: HoomiSpacing.sm),
+                      chip,
                     ],
-                  ),
-                ),
-              );
-            },
+                    if ((alert.description ?? '').isNotEmpty) ...[
+                      const SizedBox(height: HoomiSpacing.sm),
+                      Text(
+                        alert.description!,
+                        style: theme.textTheme.bodyMedium,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
           ),
-        ],
-      ],
+        ),
+      ),
     );
   }
 }
@@ -180,19 +234,20 @@ class _DueChip extends StatelessWidget {
   const _DueChip({
     required this.dateText,
     required this.isOverdue,
-    required this.foregroundColor,
+    required this.iconColor,
     required this.backgroundColor,
   });
 
   final String dateText;
   final bool isOverdue;
-  final Color foregroundColor;
+  final Color iconColor;
   final Color backgroundColor;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(
+      padding: const EdgeInsetsDirectional.symmetric(
         horizontal: HoomiSpacing.sm,
         vertical: HoomiSpacing.xs,
       ),
@@ -206,7 +261,7 @@ class _DueChip extends StatelessWidget {
           Icon(
             isOverdue ? Icons.warning_amber_rounded : Icons.event_outlined,
             size: 16,
-            color: foregroundColor,
+            color: iconColor,
           ),
           const SizedBox(width: HoomiSpacing.xs),
           Flexible(
@@ -214,8 +269,10 @@ class _DueChip extends StatelessWidget {
               dateText,
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: foregroundColor,
+              // Ink text on the tint: warning/danger text on a 15% tint of
+              // itself does not reach 4.5:1 in light mode.
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurface,
                 fontWeight: isOverdue ? FontWeight.w600 : FontWeight.normal,
               ),
             ),

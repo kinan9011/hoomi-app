@@ -420,6 +420,64 @@ void main() {
       );
     });
 
+    // PRT5: the name clash is 409 `{code: filament_name_conflict, existing,
+    // candidate}` (no externalId in the body).
+    test('importCatalogEntry 409 filament_name_conflict throws '
+        'FilamentNameConflictException', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        _dioError(409, {
+          'error': 'printing: filament name already exists in group',
+          'code': 'filament_name_conflict',
+          'candidate': {
+            'externalId': 'ext-9',
+            'manufacturerExternalId': 'mfr-1',
+            'manufacturerName': 'ACME',
+            'name': 'Black',
+            'material': 'PLA',
+            'density': 1.24,
+            'diameter': 1.75,
+            'colorName': 'Black',
+            'colors': ['#000000'],
+          },
+          'existing': {'id': 'fil-1', 'name': 'Black', 'material': 'PLA'},
+        }),
+      );
+      await expectLater(
+        () => repo.importCatalogEntry(
+          'ext-9',
+          const ExternalFilamentImportRequest(),
+        ),
+        throwsA(
+          isA<FilamentNameConflictException>()
+              .having((e) => e.externalId, 'externalId', 'ext-9')
+              .having((e) => e.existing.id, 'existing.id', 'fil-1'),
+        ),
+      );
+    });
+
+    test('importCatalogEntry plain 422 stays a ValidationException', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_dioError(422, {'error': 'already imported'}));
+      await expectLater(
+        () => repo.importCatalogEntry(
+          'ext-1',
+          const ExternalFilamentImportRequest(),
+        ),
+        throwsA(isA<ValidationException>()),
+      );
+    });
+
     test('syncExternalCatalog returns synced count + fetchedAt', () async {
       when(
         () => dio.post<Map<String, dynamic>>(

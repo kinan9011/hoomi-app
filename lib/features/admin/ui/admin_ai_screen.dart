@@ -1,354 +1,159 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../core/logging/logs.dart';
+import '../../../core/routing/generated/manifest.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../settings/data/settings_repository.dart';
-import '../../settings/models/mcp_models.dart' as settings_mcp;
 import '../controllers/ai_config_controller.dart';
-import '../models/admin_models.dart' as admin_mcp;
+import '../models/admin_models.dart';
+import 'widgets/admin_form_helpers.dart';
 import 'widgets/admin_section_body.dart';
 
-class AdminAiScreen extends ConsumerStatefulWidget {
+/// AI / MCP access for the active collection (GET/PUT /api/v1/mcp/config).
+/// API keys themselves are personal and live on the API keys screen.
+class AdminAiScreen extends ConsumerWidget {
   const AdminAiScreen({
     super.key,
-    this.initialTab = 0,
     // this.showAppBar = true,
   });
 
-  final int initialTab;
   // final bool showAppBar;
 
   @override
-  ConsumerState<AdminAiScreen> createState() => _AdminAiScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(aiConfigControllerProvider);
+    final notifier = ref.read(aiConfigControllerProvider.notifier);
+
+    Future<void> save() async {
+      final ok = await notifier.save();
+      if (ok && context.mounted) showAdminSnack(context, l10n.mcpConfigSaved);
+    }
+
+    Future<void> refresh() async {
+      if (state.isDirty && !await confirmAdminDiscard(context)) return;
+      await notifier.load();
+    }
+
+    return AdminUnsavedGuard(
+      dirty: state.isDirty,
+      child: Scaffold(
+        // appBar: showAppBar ? _buildAppBar(context) : null,
+        bottomNavigationBar: state.config.hasValue
+            ? AdminSaveBar(
+                dirty: state.isDirty,
+                saving: state.isSubmitting,
+                onSave: save,
+                onDiscard: notifier.discard,
+              )
+            : null,
+        body: AdminSectionBody(
+          title: l10n.adminAiTitle,
+          subtitle: l10n.adminAiSubtitle,
+          maxWidth: 720,
+          errorMessage: state.sectionError == null
+              ? null
+              : adminErrorText(
+                  l10n,
+                  state.sectionError,
+                  l10n.mcpConfigSaveError,
+                ),
+          retryLabel: l10n.retry,
+          onRetry: state.isDirty ? save : notifier.load,
+          onRefresh: refresh,
+          slivers: state.config.when(
+            skipLoadingOnRefresh: true,
+            loading: () => const [
+              SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
+            ],
+            error: (_, _) => [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: ErrorView(
+                  message: l10n.mcpConfigLoadError,
+                  retryLabel: l10n.retry,
+                  onRetry: notifier.load,
+                ),
+              ),
+            ],
+            data: (_) => [
+              SliverToBoxAdapter(
+                child: _McpForm(
+                  config: state.effective!,
+                  enabled: !state.isSubmitting,
+                  onChanged: notifier.update,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _AdminAiScreenState extends ConsumerState<AdminAiScreen>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+class _McpForm extends StatelessWidget {
+  const _McpForm({
+    required this.config,
+    required this.enabled,
+    required this.onChanged,
+  });
 
-  // Tab 1: AI Config Form State
-  final _aiFormKey = GlobalKey<FormState>();
-  final Map<String, TextEditingController> _aiFieldControllers = {};
-
-  // Tab 2: MCP Config State
-  settings_mcp.McpConfig? _mcpConfig;
-  bool _mcpLoading = true;
-  bool _mcpSaving = false;
-  bool _mcpLoadFailed = false;
-  bool _mcpSaveFailed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController =
-        TabController(length: 2, vsync: this, initialIndex: widget.initialTab)
-          ..addListener(() {
-            if (mounted && !_tabController.indexIsChanging) {
-              setState(() {});
-            }
-          });
-    _loadMcpConfig();
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    for (final controller in _aiFieldControllers.values) {
-      controller.dispose();
-    }
-    super.dispose();
-  }
-
-  Future<void> _loadMcpConfig() async {
-    if (mounted) {
-      setState(() {
-        _mcpLoading = true;
-        _mcpLoadFailed = false;
-      });
-    }
-    try {
-      final loaded = await ref.read(settingsRepositoryProvider).getMcpConfig();
-      if (!mounted) return;
-      setState(() {
-        _mcpConfig = loaded;
-        _mcpLoading = false;
-        _mcpLoadFailed = false;
-        _mcpSaveFailed = false;
-      });
-    } catch (error, stackTrace) {
-      printError(error, stackTrace, '[AdminAiScreen] mcp load failed');
-      if (!mounted) return;
-      setState(() {
-        _mcpLoading = false;
-        _mcpLoadFailed = true;
-      });
-    }
-  }
-
-  Future<void> _saveMcpConfig() async {
-    final config = _mcpConfig;
-    if (config == null || _mcpSaving) return;
-    setState(() {
-      _mcpSaving = true;
-      _mcpSaveFailed = false;
-    });
-    try {
-      final updated = await ref
-          .read(settingsRepositoryProvider)
-          .updateMcpConfig(config);
-      if (!mounted) return;
-      final l10n = AppLocalizations.of(context)!;
-      setState(() {
-        _mcpConfig = updated;
-        _mcpSaving = false;
-      });
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.mcpConfigSaved)));
-    } catch (error, stackTrace) {
-      printError(error, stackTrace, '[AdminAiScreen] mcp save failed');
-      if (!mounted) return;
-      setState(() {
-        _mcpSaving = false;
-        _mcpSaveFailed = true;
-      });
-    }
-  }
-
-  void _syncAiControllers(admin_mcp.McpConfig config) {
-    for (final entry in config.settings.entries) {
-      _aiFieldControllers.putIfAbsent(
-        entry.key,
-        () => TextEditingController(text: entry.value?.toString() ?? ''),
-      );
-    }
-    final removedKeys = _aiFieldControllers.keys
-        .where((key) => !config.settings.containsKey(key))
-        .toList();
-    for (final key in removedKeys) {
-      _aiFieldControllers.remove(key)?.dispose();
-    }
-  }
+  final McpConfig config;
+  final bool enabled;
+  final void Function(McpConfig Function(McpConfig)) onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final aiState = ref.watch(aiConfigControllerProvider);
-    final aiNotifier = ref.read(aiConfigControllerProvider.notifier);
-
-    ref.listen(aiConfigControllerProvider.select((value) => value.config), (
-      previous,
-      next,
-    ) {
-      next.whenData(_syncAiControllers);
-    });
-    aiState.config.whenData(_syncAiControllers);
-
-    final isAiTab = _tabController.index == 0;
-
-    return Scaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      bottomNavigationBar: isAiTab
-          ? (aiState.config.hasValue
-                ? HoomiOneUiBottomActionBar(
-                    child: FilledButton(
-                      onPressed: aiState.isSubmitting ? null : _saveAiConfig,
-                      child: aiState.isSubmitting
-                          ? const SizedBox.square(
-                              dimension: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Text(l10n.adminSaveChanges),
-                    ),
-                  )
-                : null)
-          : (_mcpConfig != null && !_mcpLoading
-                ? HoomiOneUiBottomActionBar(
-                    child: FilledButton(
-                      onPressed: _mcpSaving ? null : _saveMcpConfig,
-                      child: _mcpSaving
-                          ? const SizedBox.square(
-                              dimension: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Text(l10n.save),
-                    ),
-                  )
-                : null),
-      body: AdminSectionBody(
-        title: l10n.adminAiTitle,
-        subtitle: l10n.adminAiSubtitle,
-        maxWidth: HoomiOneUi.formMaxContentWidth,
-        errorMessage: isAiTab
-            ? (aiState.sectionError == null ? null : l10n.adminAiSaveError)
-            : (_mcpSaveFailed ? l10n.mcpConfigSaveError : null),
-        retryLabel: l10n.retry,
-        onRetry: isAiTab ? aiNotifier.load : _loadMcpConfig,
-        onRefresh: isAiTab ? aiNotifier.load : _loadMcpConfig,
-        slivers: [
-          SliverToBoxAdapter(
-            child: TabBar(
-              controller: _tabController,
-              tabs: [
-                Tab(text: l10n.adminAiTitle),
-                Tab(text: l10n.adminMcpConfigurationTitle),
-              ],
-            ),
-          ),
-          const SliverToBoxAdapter(
-            child: SizedBox(height: HoomiOneUi.sectionSpacing),
-          ),
-          if (isAiTab)
-            ...aiState.config.when(
-              loading: () => const [
-                SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
-              ],
-              error: (_, __) => [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: ErrorView(
-                    message: l10n.adminAiLoadError,
-                    retryLabel: l10n.retry,
-                    onRetry: aiNotifier.load,
-                  ),
-                ),
-              ],
-              data: (config) => [
-                SliverToBoxAdapter(
-                  child: _buildAiForm(context, config, aiState),
-                ),
-              ],
-            )
-          else
-            ..._mcpLoading
-                ? const [
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: LoadingView(),
-                    ),
-                  ]
-                : _mcpLoadFailed || _mcpConfig == null
-                ? [
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: ErrorView(
-                        message: l10n.mcpConfigLoadError,
-                        retryLabel: l10n.retry,
-                        onRetry: _loadMcpConfig,
-                      ),
-                    ),
-                  ]
-                : [
-                    SliverToBoxAdapter(
-                      child: _buildMcpForm(context, _mcpConfig!),
-                    ),
-                  ],
-        ],
-      ),
-    );
-  }
-
-  // --- Tab 1: AI Config Form ---
-  Widget _buildAiForm(
-    BuildContext context,
-    admin_mcp.McpConfig config,
-    AiConfigState state,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Form(
-      key: _aiFormKey,
-      child: HoomiOneUiFormSection(
-        title: l10n.adminMcpAccessSettings,
-        description: l10n.adminMcpAccessSettingsDescription,
-        focus: true,
-        child: config.settings.isEmpty
-            ? Text(l10n.adminNoConfigurableSettings)
-            : Column(
-                children: [
-                  for (final key in config.settings.keys) ...[
-                    TextFormField(
-                      controller: _aiFieldControllers[key],
-                      enabled: !state.isSubmitting,
-                      decoration: InputDecoration(labelText: key),
-                      textInputAction: TextInputAction.next,
-                    ),
-                    if (key != config.settings.keys.last)
-                      const SizedBox(height: HoomiOneUi.internalPadding),
-                  ],
-                ],
-              ),
-      ),
-    );
-  }
-
-  Future<void> _saveAiConfig() async {
-    final formState = _aiFormKey.currentState;
-    if (formState == null || !formState.validate()) return;
-    final settings = {
-      for (final entry in _aiFieldControllers.entries)
-        entry.key: entry.value.text.trim(),
-    };
-    await ref
-        .read(aiConfigControllerProvider.notifier)
-        .save(admin_mcp.McpConfig(settings: settings));
-  }
-
-  // --- Tab 2: MCP Config Form ---
-  Widget _buildMcpForm(BuildContext context, settings_mcp.McpConfig config) {
-    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+    final level = mcpAccessLevels.contains(config.accessLevel)
+        ? config.accessLevel
+        : mcpAccessLevels.first;
+    final active = enabled && config.enabled;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         HoomiOneUiFormSection(
           title: l10n.adminMcpRuntimeSection,
-          description: l10n.adminMcpRuntimeDescription,
+          description: l10n.adminMcpScopeNote,
           focus: true,
           child: SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.mcpConfigEnabled),
+            subtitle: Text(l10n.adminMcpRuntimeDescription),
             value: config.enabled,
-            onChanged: _mcpSaving
-                ? null
-                : (value) => setState(
-                    () => _mcpConfig = config.copyWith(enabled: value),
-                  ),
+            onChanged: enabled
+                ? (value) => onChanged((c) => c.copyWith(enabled: value))
+                : null,
           ),
         ),
         const SizedBox(height: HoomiOneUi.sectionSpacing),
         HoomiOneUiFormSection(
           title: l10n.mcpConfigAccessLevel,
           description: l10n.adminMcpAccessLevelDescription,
-          child: DropdownButtonFormField<String>(
-            initialValue: config.accessLevel,
-            decoration: InputDecoration(labelText: l10n.mcpConfigAccessLevel),
-            items: [
-              DropdownMenuItem(
-                value: 'read',
-                child: Text(l10n.mcpConfigAccessRead),
-              ),
-              DropdownMenuItem(
-                value: 'write',
-                child: Text(l10n.mcpConfigAccessWrite),
-              ),
-              DropdownMenuItem(
-                value: 'admin',
-                child: Text(l10n.mcpConfigAccessAdmin),
-              ),
-            ],
-            onChanged: _mcpSaving
-                ? null
-                : (value) {
-                    if (value != null) {
-                      setState(
-                        () => _mcpConfig = config.copyWith(accessLevel: value),
-                      );
-                    }
-                  },
+          child: RadioGroup<String>(
+            groupValue: level,
+            onChanged: (value) {
+              if (value == null || !active) return;
+              onChanged((c) => c.copyWith(accessLevel: value));
+            },
+            child: Column(
+              children: [
+                for (final option in mcpAccessLevels)
+                  RadioListTile<String>(
+                    value: option,
+                    enabled: active,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(_levelTitle(l10n, option)),
+                    subtitle: Text(_levelHelp(l10n, option)),
+                  ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: HoomiOneUi.sectionSpacing),
@@ -359,14 +164,60 @@ class _AdminAiScreenState extends ConsumerState<AdminAiScreen>
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.mcpConfigAdminOperations),
             value: config.adminOperations,
-            onChanged: _mcpSaving
-                ? null
-                : (value) => setState(
-                    () => _mcpConfig = config.copyWith(adminOperations: value),
+            onChanged: active
+                ? (value) =>
+                      onChanged((c) => c.copyWith(adminOperations: value))
+                : null,
+          ),
+        ),
+        const SizedBox(height: HoomiOneUi.sectionSpacing),
+        HoomiOneUiInteractionBlock(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.vpn_key_outlined, color: colorScheme.primary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      l10n.adminMcpApiKeysTitle,
+                      style: HoomiOneUi.mainList(context),
+                    ),
                   ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.adminMcpApiKeysBody,
+                style: HoomiOneUi.subList(
+                  context,
+                )?.copyWith(color: colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.open_in_new),
+                label: Text(l10n.adminMcpManageApiKeys),
+                onPressed: () => context.push(Routes.apiKeys_),
+              ),
+            ],
           ),
         ),
       ],
     );
   }
+
+  static String _levelTitle(AppLocalizations l10n, String level) =>
+      switch (level) {
+        'read_write' => l10n.adminMcpAccessReadWrite,
+        'full' => l10n.adminMcpAccessFull,
+        _ => l10n.adminMcpAccessReadOnly,
+      };
+
+  static String _levelHelp(AppLocalizations l10n, String level) =>
+      switch (level) {
+        'read_write' => l10n.adminMcpAccessReadWriteHelp,
+        'full' => l10n.adminMcpAccessFullHelp,
+        _ => l10n.adminMcpAccessReadOnlyHelp,
+      };
 }

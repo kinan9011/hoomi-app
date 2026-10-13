@@ -3,101 +3,161 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../food/data/food_controller.dart';
-import '../../../food/ui/widgets/food_expiry_alert_row.dart';
+import '../../../../core/utils/calendar_days.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../food/models/food_models.dart';
+import '../../data/dashboard_food_providers.dart';
+import 'dashboard_module_card.dart';
 
+/// Food that is expired or expires within the next 7 days, soonest first.
 class PantryExpiryWidget extends ConsumerWidget {
   const PantryExpiryWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // OPTIMIZATION: Using `.select` ensures this widget ONLY rebuilds
-    // when the specific list of expiring items changes.
-    final expiringItems = ref.watch(
-      foodControllerProvider.select((state) {
-        final now = DateTime.now();
+    final l10n = AppLocalizations.of(context)!;
+    final async = ref.watch(dashboardExpiringFoodProvider);
+    // Tells an empty pantry ("add an item") apart from "nothing expiring".
+    final pantryEmpty =
+        ref.watch(dashboardRecentFoodProvider).valueOrNull?.total == 0;
 
-        final filtered = state.items.where((i) {
-          final expiry = i.expiryDate;
-          // IMPROVEMENT: inHours (168 = 7 days) prevents truncation edge cases
-          return expiry != null && expiry.difference(now).inHours <= 168;
-        }).toList();
-
-        // BUG FIX: Safe to use '!' since nulls were removed in the where clause above.
-        // Removes the need for dummy DateTime(0) objects.
-        filtered.sort((a, b) => a.expiryDate!.compareTo(b.expiryDate!));
-
-        return filtered.take(3).toList();
-      }),
-    );
-
-    if (expiringItems.isEmpty) {
-      return const _EmptyState();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize
-          .min, // IMPROVEMENT: Prevents potential layout expansion issues
-      children: [
-        // IMPROVEMENT: cleaner mapping syntax using the spread operator
-        ...expiringItems.map(
-          (item) => Padding(
-            padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-            child: FoodExpiryAlertRow(
-              item: item,
-              onTap: () => context.push(Routes.pantryFood_),
-            ),
-          ),
+    return DashboardModuleCard(
+      icon: Icons.event_busy_outlined,
+      title: l10n.dashboardPantryExpiryTitle,
+      actionLabel: l10n.dashboardSeeAll,
+      onAction: () => context.go(Routes.pantryFood_),
+      child: async.when(
+        skipLoadingOnRefresh: true,
+        skipLoadingOnReload: true,
+        loading: () => const DashboardCardLoading(),
+        error: (_, _) => HoomiInlineErrorBanner(
+          message: l10n.analyticsSectionError,
+          retryLabel: l10n.commonRetry,
+          onRetry: () => ref.invalidate(dashboardExpiringFoodProvider),
         ),
-        Align(
-          alignment: Alignment.centerRight,
-          child: TextButton.icon(
-            onPressed: () => context.push(Routes.pantryFood_),
-            // UX IMPROVEMENT: Added an arrow to imply navigation
-            icon: const Icon(Icons.arrow_forward, size: 16),
-            label: const Text('See all'),
-          ),
-        ),
-      ],
+        data: (expiring) {
+          if (expiring.isEmpty && pantryEmpty) {
+            return DashboardCardMessage(
+              icon: Icons.kitchen_outlined,
+              message: l10n.foodItemsEmpty,
+              actionLabel: l10n.foodAddItem,
+              onAction: () => context.push(Routes.pantryFoodNew_),
+            );
+          }
+          if (expiring.isEmpty) {
+            return DashboardCardMessage(
+              icon: Icons.check_circle_outline,
+              iconColor: Theme.of(context).extension<HoomiColors>()!.success,
+              message: l10n.dashboardPantryExpiryEmpty,
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < expiring.length; i++) ...[
+                if (i > 0) const SizedBox(height: HoomiSpacing.xs),
+                _ExpiryRow(
+                  item: expiring[i],
+                  onTap: () => context.push(
+                    Routes.pantryFoodDetail_(id: expiring[i].id),
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      ),
     );
   }
 }
 
-/// UX IMPROVEMENT: Extracted into a private widget for a cleaner empty state UI.
-/// Gives the user a visual "All clear" indication rather than plain floating text.
-class _EmptyState extends StatelessWidget {
-  const _EmptyState();
+class _ExpiryRow extends StatelessWidget {
+  const _ExpiryRow({required this.item, required this.onTap});
+
+  final FoodItemOut item;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      decoration: BoxDecoration(
-        // Uses standard Material 3 color roles for a soft background
-        color: Theme.of(
-          context,
-        ).colorScheme.surfaceContainerHighest.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.check_circle_outline,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Flexible(
-            child: Text(
-              'No items expiring soon',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final days = daysUntilExpiry(item.expiryDate!, DateTime.now());
+    final tone = days < 0 ? colors.danger : colors.warning;
+    // Darken the semantic tone in light mode so the label keeps AA contrast.
+    final foreground = theme.brightness == Brightness.light
+        ? Color.lerp(tone, colors.ink, 0.55)!
+        : tone;
+    final label = switch (days) {
+      < 0 => l10n.foodBatchExpired,
+      0 => l10n.foodBatchExpiresToday,
+      1 => l10n.foodBatchExpiresTomorrow,
+      _ => l10n.foodBatchExpiresInDays(days),
+    };
+
+    return Semantics(
+      button: true,
+      label: '${item.name}, $label',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+              vertical: HoomiSpacing.xs,
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: tone.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  ),
+                  child: Icon(
+                    days < 0 ? Icons.event_busy_outlined : Icons.event_outlined,
+                    size: 20,
+                    color: foreground,
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: foreground,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.xs),
+                Icon(Icons.chevron_right, color: colors.inkMuted),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

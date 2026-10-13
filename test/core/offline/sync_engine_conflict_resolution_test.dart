@@ -341,7 +341,12 @@ void main() {
             'still-here',
             cancelToken: any(named: 'cancelToken'),
           ),
-        ).thenAnswer((_) async => detail('still-here'));
+          // Server edited after the baseline (explicit UTC so the verdict
+          // doesn't depend on the machine's time zone).
+        ).thenAnswer(
+          (_) async =>
+              detail('still-here', updatedAt: DateTime.utc(2026, 7, 5)),
+        );
         when(
           () => itemsRepository.deleteItem(
             any(),

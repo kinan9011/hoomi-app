@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../models/expenses_models.dart';
@@ -98,10 +99,6 @@ class CachedExpensesRepository implements ExpensesRepository {
           final id = key.substring('$_accountType:item:$g:'.length);
           final fresh = await _inner.fetchAccount(id);
           await _write(g, _accountType, id, fresh.toJson());
-        } else if (key.startsWith('$_categoryType:item:$g:')) {
-          final id = key.substring('$_categoryType:item:$g:'.length);
-          final fresh = await _inner.fetchCategory(id);
-          await _write(g, _categoryType, id, fresh.toJson());
         } else if (key.startsWith('$_transactionType:item:$g:')) {
           final id = key.substring('$_transactionType:item:$g:'.length);
           final fresh = await _inner.fetchTransaction(id);
@@ -146,27 +143,30 @@ class CachedExpensesRepository implements ExpensesRepository {
 
   // ─── Cached reads ─────────────────────────────────────────────────────────
 
+  /// Network-first: the wallet list is the module home and its pull-to-
+  /// refresh must show wallets other household members added. The cached
+  /// copy is served only when the server is unreachable.
   @override
   Future<List<AccountOut>> fetchAccounts({CancelToken? cancelToken}) async {
     final g = _gid();
     if (g == null) return _inner.fetchAccounts(cancelToken: cancelToken);
     const id = 'all';
-    final hit = await _read(g, _accountsType, id);
-    if (hit != null) {
-      final items = hit['items'];
-      if (items is List) {
-        return items
-            .whereType<Map<String, dynamic>>()
-            .map(AccountOut.fromJson)
-            .toList(growable: false);
-      }
-      return const <AccountOut>[];
+    try {
+      final fresh = await _inner.fetchAccounts(cancelToken: cancelToken);
+      await _write(g, _accountsType, id, {
+        'items': fresh.map((a) => a.toJson()).toList(growable: false),
+      });
+      return fresh;
+    } on AppException catch (e) {
+      if (e is! NetworkException && e is! ServerException) rethrow;
+      final hit = await _read(g, _accountsType, id);
+      final items = hit?['items'];
+      if (items is! List) rethrow;
+      return items
+          .whereType<Map<String, dynamic>>()
+          .map(AccountOut.fromJson)
+          .toList(growable: false);
     }
-    final fresh = await _inner.fetchAccounts(cancelToken: cancelToken);
-    await _write(g, _accountsType, id, {
-      'items': fresh.map((a) => a.toJson()).toList(growable: false),
-    });
-    return fresh;
   }
 
   @override
@@ -224,23 +224,9 @@ class CachedExpensesRepository implements ExpensesRepository {
     return fresh;
   }
 
-  @override
-  Future<CategoryOut> fetchCategory(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
-    final g = _gid();
-    if (g == null) return _inner.fetchCategory(id, cancelToken: cancelToken);
-    _trackedKeys.add('$_categoryType:item:$g:$id');
-    final hit = await _read(g, _categoryType, id);
-    if (hit != null) {
-      return CategoryOut.fromJson(hit);
-    }
-    final fresh = await _inner.fetchCategory(id, cancelToken: cancelToken);
-    await _write(g, _categoryType, id, fresh.toJson());
-    return fresh;
-  }
-
+  /// Network-first (like [fetchAccounts]): pull-to-refresh and paging must
+  /// show the server's rows, including entries other household members
+  /// added. The cached copy of the same page is served only when offline.
   @override
   Future<TransactionListOut> fetchTransactions(
     TransactionQuery query, {
@@ -251,20 +237,25 @@ class CachedExpensesRepository implements ExpensesRepository {
       return _inner.fetchTransactions(query, cancelToken: cancelToken);
     }
     final cacheKey = _transactionsCacheKey(query);
-    final hit = await _read(g, _transactionsType, cacheKey);
-    if (hit != null) {
+    try {
+      final fresh = await _inner.fetchTransactions(
+        query,
+        cancelToken: cancelToken,
+      );
+      await _write(g, _transactionsType, cacheKey, fresh.toJson());
+      return fresh;
+    } on AppException catch (e) {
+      if (e is! NetworkException && e is! ServerException) rethrow;
+      final hit = await _read(g, _transactionsType, cacheKey);
+      if (hit == null) rethrow;
       return TransactionListOut.fromJson(hit);
     }
-    final fresh = await _inner.fetchTransactions(
-      query,
-      cancelToken: cancelToken,
-    );
-    await _write(g, _transactionsType, cacheKey, fresh.toJson());
-    return fresh;
   }
 
+  /// Includes the page: each page holds different rows, so page 2 must never
+  /// be answered with page 1's cached payload.
   String _transactionsCacheKey(TransactionQuery query) {
-    final j = query.toApiJson()..remove('page');
+    final j = query.toApiJson();
     final sorted = j.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
     return sorted.map((e) => '${e.key}=${e.value}').join('&');
   }
@@ -307,10 +298,9 @@ class CachedExpensesRepository implements ExpensesRepository {
     if (g == null) {
       return _inner.fetchTags(tagGroupId: tagGroupId, cancelToken: cancelToken);
     }
-    final h = _hashParams({
-      'tagGroupId': tagGroupId,
-      'cancel': cancelToken?.hashCode,
-    });
+    // ponytail: key on the query only — hashing the CancelToken made every
+    // controller instance miss the cache and grow a new row per visit.
+    final h = _hashParams({'tagGroupId': tagGroupId});
     final id = 'list:$h';
     final hit = await _read(g, _tagsType, id);
     if (hit != null) {
@@ -365,7 +355,9 @@ class CachedExpensesRepository implements ExpensesRepository {
     String id,
     MoveTransactionsRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.moveAccountTransactions(id, request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.moveAccountTransactions(id, request, cancelToken: cancelToken),
+  );
 
   @override
   Future<ReconciliationStatement> fetchAccountReconciliation(
@@ -377,47 +369,57 @@ class CachedExpensesRepository implements ExpensesRepository {
   Future<CategoryOut> createCategory(
     CategoryCreate request, {
     CancelToken? cancelToken,
-  }) => _inner.createCategory(request, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.createCategory(request, cancelToken: cancelToken));
 
   @override
   Future<CategoryOut> updateCategory(
     String id,
     CategoryUpdate request, {
     CancelToken? cancelToken,
-  }) => _inner.updateCategory(id, request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.updateCategory(id, request, cancelToken: cancelToken),
+  );
 
   @override
   Future<void> deleteCategory(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteCategory(id, cancelToken: cancelToken);
+      _mutate(() => _inner.deleteCategory(id, cancelToken: cancelToken));
 
   @override
   Future<TransactionOut> createTransaction(
     TransactionCreate request, {
     CancelToken? cancelToken,
-  }) => _inner.createTransaction(request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.createTransaction(request, cancelToken: cancelToken),
+  );
 
   @override
   Future<TransactionOut> createTransactionWithSplits(
     TransactionCreateWithSplits request, {
     CancelToken? cancelToken,
-  }) => _inner.createTransactionWithSplits(request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.createTransactionWithSplits(request, cancelToken: cancelToken),
+  );
 
   @override
   Future<TransactionOut> updateTransaction(
     String id,
     TransactionUpdate request, {
     CancelToken? cancelToken,
-  }) => _inner.updateTransaction(id, request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.updateTransaction(id, request, cancelToken: cancelToken),
+  );
 
   @override
   Future<void> deleteTransaction(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteTransaction(id, cancelToken: cancelToken);
+      _mutate(() => _inner.deleteTransaction(id, cancelToken: cancelToken));
 
   @override
   Future<void> batchDeleteTransactions(
     BatchDeleteRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.batchDeleteTransactions(request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.batchDeleteTransactions(request, cancelToken: cancelToken),
+  );
 
   @override
   Future<CalendarOut> fetchTransactionCalendar({
@@ -454,14 +456,18 @@ class CachedExpensesRepository implements ExpensesRepository {
     String id,
     SetLocationRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.setTransactionLocation(id, request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.setTransactionLocation(id, request, cancelToken: cancelToken),
+  );
 
   @override
   Future<void> assignTransactionTags(
     String id,
     AssignTagsRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.assignTransactionTags(id, request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.assignTransactionTags(id, request, cancelToken: cancelToken),
+  );
 
   @override
   Future<List<TagOut>> getTransactionTags(
@@ -514,45 +520,48 @@ class CachedExpensesRepository implements ExpensesRepository {
   Future<TagGroupOut> createTagGroup(
     TagGroupCreate request, {
     CancelToken? cancelToken,
-  }) => _inner.createTagGroup(request, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.createTagGroup(request, cancelToken: cancelToken));
 
   @override
   Future<TagGroupOut> updateTagGroup(
     String id,
     TagGroupUpdate request, {
     CancelToken? cancelToken,
-  }) => _inner.updateTagGroup(id, request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.updateTagGroup(id, request, cancelToken: cancelToken),
+  );
 
   @override
   Future<void> deleteTagGroup(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteTagGroup(id, cancelToken: cancelToken);
+      _mutate(() => _inner.deleteTagGroup(id, cancelToken: cancelToken));
 
   @override
   Future<void> reorderTagGroups(
     ReorderRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.reorderTagGroups(request, cancelToken: cancelToken);
+  }) =>
+      _mutate(() => _inner.reorderTagGroups(request, cancelToken: cancelToken));
 
   @override
   Future<TagOut> createTag(TagCreate request, {CancelToken? cancelToken}) =>
-      _inner.createTag(request, cancelToken: cancelToken);
+      _mutate(() => _inner.createTag(request, cancelToken: cancelToken));
 
   @override
   Future<TagOut> updateTag(
     String id,
     TagUpdate request, {
     CancelToken? cancelToken,
-  }) => _inner.updateTag(id, request, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.updateTag(id, request, cancelToken: cancelToken));
 
   @override
   Future<void> deleteTag(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteTag(id, cancelToken: cancelToken);
+      _mutate(() => _inner.deleteTag(id, cancelToken: cancelToken));
 
   @override
   Future<void> reorderTags(
     ReorderRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.reorderTags(request, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.reorderTags(request, cancelToken: cancelToken));
 
   @override
   Future<List<TemplateOut>> fetchTemplates({
@@ -631,13 +640,15 @@ class CachedExpensesRepository implements ExpensesRepository {
 
   @override
   Future<List<CategoryOut>> resetCategoryDefaults({CancelToken? cancelToken}) =>
-      _inner.resetCategoryDefaults(cancelToken: cancelToken);
+      _mutate(() => _inner.resetCategoryDefaults(cancelToken: cancelToken));
 
   @override
   Future<void> reorderCategories(
     ReorderRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.reorderCategories(request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.reorderCategories(request, cancelToken: cancelToken),
+  );
 
   @override
   Future<List<ExchangeRateOut>> fetchExchangeRates({
@@ -785,7 +796,7 @@ class CachedExpensesRepository implements ExpensesRepository {
       _inner.deleteExplorer(id, cancelToken: cancelToken);
 
   @override
-  Future<TransactionListOut> fetchExplorerResults(
+  Future<List<AmountsQueryRow>> fetchExplorerResults(
     String id, {
     CancelToken? cancelToken,
   }) => _inner.fetchExplorerResults(id, cancelToken: cancelToken);

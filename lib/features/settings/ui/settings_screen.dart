@@ -8,12 +8,7 @@ import '../../shell/ui/more_menu_screen.dart';
 /// structures. This screen simply returns [MoreMenuScreen] to remain compatible
 /// with the deep links and GoRouter routes.
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

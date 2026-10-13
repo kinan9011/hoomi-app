@@ -9,6 +9,61 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get expensesFormHideAmount => 'Hide amount';
+
+  @override
+  String get expensesFormHideAmountHint =>
+      'Shows •••• in lists until you tap it';
+
+  @override
+  String get amountHiddenLabel => 'Amount hidden';
+
+  @override
+  String get amountRevealHint => 'show amount';
+
+  @override
+  String get syncBannerOffline => 'Offline — showing saved data';
+
+  @override
+  String syncBannerOfflinePending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Offline — $count changes waiting',
+      one: 'Offline — 1 change waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncBannerSyncing(int completed, int total) {
+    return 'Syncing $completed of $total';
+  }
+
+  @override
+  String get syncBannerError => 'Sync paused — tap to review';
+
+  @override
+  String get syncBannerReview => 'Review';
+
+  @override
+  String get syncBannerRetry => 'Retry sync';
+
+  @override
+  String get forceUpdateTitle => 'Update required';
+
+  @override
+  String forceUpdateBody(String version) {
+    return 'Version $version or later is required. Please update Hoomi to continue.';
+  }
+
+  @override
+  String get forceUpdateAppStore => 'Update on the App Store';
+
+  @override
+  String get forceUpdatePlayStore => 'Update on Google Play';
+
+  @override
   String get aboutTitle => 'About';
 
   @override
@@ -732,6 +787,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authenticatedHeading => 'You\'re signed in';
 
   @override
+  String authRetryInSeconds(int seconds) {
+    return 'Try again in ${seconds}s';
+  }
+
+  @override
+  String get authErrorInvalidCredentials => 'Incorrect email or password.';
+
+  @override
+  String get authErrorInvalidCode =>
+      'That code didn\'t work. Check it and try again.';
+
+  @override
+  String get authErrorLocalLoginDisabled =>
+      'Password sign-in is turned off on this server.';
+
+  @override
+  String get authErrorRegistrationDisabled =>
+      'This server isn\'t accepting new sign-ups. Ask an administrator for an invite token.';
+
+  @override
+  String get authErrorAccessDenied =>
+      'This account can\'t sign in right now. Contact your administrator.';
+
+  @override
+  String get authErrorRateLimited =>
+      'Too many attempts. Wait a moment and try again.';
+
+  @override
+  String get authErrorNetwork =>
+      'Can\'t reach the server. Check the server URL and your connection.';
+
+  @override
+  String get authBackToSignIn => 'Back to sign in';
+
+  @override
+  String get authTwoFactorUseRecovery => 'Use a recovery code instead';
+
+  @override
+  String get authTwoFactorUseAuthenticator =>
+      'Use your authenticator app instead';
+
+  @override
+  String get authTwoFactorRecoverySubtitle =>
+      'Enter one of the recovery codes you saved when you turned on two-factor authentication.';
+
+  @override
+  String get authBlockedCheckStatus => 'Check status';
+
+  @override
+  String get authBlockedDeniedNoReason =>
+      'Your request was denied. You may submit a new request below.';
+
+  @override
+  String get authBlockedApprovedTitle => 'Request approved';
+
+  @override
+  String get authBlockedApprovedBody =>
+      'An administrator approved your request. Tap Check status to continue.';
+
+  @override
+  String get authGroupTokenHelper =>
+      'Optional. Paste an invite token to join an existing collection.';
+
+  @override
   String get backupsModule => 'Backups';
 
   @override
@@ -811,8 +930,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarModule => 'Calendar';
 
   @override
+  String get calendarSwitchToListView => 'Switch to list view';
+
+  @override
+  String get calendarGoToToday => 'Go to today';
+
+  @override
+  String get calendarPreviousMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarFilterAll => 'All';
+
+  @override
+  String get calendarFilterMaintenance => 'Maintenance';
+
+  @override
+  String get calendarFilterSubscriptions => 'Subscriptions';
+
+  @override
+  String get calendarFilterWardrobe => 'Wardrobe';
+
+  @override
+  String get calendarEventOverdue => 'Overdue';
+
+  @override
+  String get calendarEventPlanned => 'Planned';
+
+  @override
+  String get calendarWardrobePlanUntitled => 'Planned outfit';
+
+  @override
+  String calendarRepeatsEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Repeats every $count days',
+      one: 'Repeats daily',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarMonthLoadError(String month) {
+    return 'Couldn\'t load events for $month';
+  }
+
+  @override
+  String calendarEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String calendarNoDayEvents(String date) {
-    return 'No maintenance on $date';
+    return 'No events on $date';
   }
 
   @override
@@ -820,9 +999,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarSwitchToMonthView => 'Switch to month view';
-
-  @override
-  String get calendarSwitchToWeekView => 'Switch to week view';
 
   @override
   String get cameraPermissionBody =>
@@ -888,7 +1064,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectionNameRequired => 'Enter a collection name.';
 
   @override
-  String get collectionSaveButton => 'Save Collection';
+  String get collectionSaveButton => 'Save';
 
   @override
   String get collectionSaveSuccess => 'Collection settings saved.';
@@ -900,7 +1076,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectionSettingsTitle => 'Collection Settings';
 
   @override
-  String get collectionWarrantyDaysRange => 'Enter a value from 1 to 365.';
+  String get collectionWarrantyDaysRange => 'Enter a number from 0 to 365.';
 
   @override
   String get collectionsModule => 'Collections';
@@ -1085,10 +1261,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotLoadTags => 'Could not load tags. Pull to refresh.';
 
   @override
-  String get couldNotLoadTemplate =>
-      'Could not load template. Pull to refresh.';
-
-  @override
   String get createAccount => 'Create Account';
 
   @override
@@ -1144,7 +1316,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardHomePulse => 'Home Pulse';
 
   @override
-  String get dashboardInsuredValue => 'insured value';
+  String get dashboardHeroTotalValue => 'Total value';
+
+  @override
+  String dashboardHeroValueCaption(String currency) {
+    return 'Sum of purchase prices · $currency';
+  }
+
+  @override
+  String get dashboardTagsStat => 'Tags';
 
   @override
   String get dashboardInventorySnapshot => 'Inventory Snapshot';
@@ -1196,6 +1376,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardNoActiveShoppingList => 'No active shopping list';
 
   @override
+  String get dashboardPantryExpiryEmpty => 'Nothing expires in the next 7 days';
+
+  @override
+  String dashboardShoppingProgress(int checked, int total) {
+    return '$checked of $total items checked';
+  }
+
+  @override
+  String get dashboardShoppingQuickAddHint => 'Add an item…';
+
+  @override
+  String dashboardUtilitiesLastReading(String date) {
+    return 'Last reading: $date';
+  }
+
+  @override
   String get dashboardPantryExpiryTitle => 'Pantry Expiry';
 
   @override
@@ -1233,6 +1429,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardSeeAll => 'See all';
+
+  @override
+  String get dashboardExpensesLoadError => 'Couldn\'t load your expenses.';
+
+  @override
+  String dashboardBudgetUsedSemantics(String name, String percent) {
+    return '$name: $percent of budget used';
+  }
+
+  @override
+  String get dashboardBudgetOverLimit => 'Over budget';
+
+  @override
+  String get dashboardBudgetNoProgress => 'Progress unavailable';
+
+  @override
+  String dashboardTransactionSemantics(
+    String payee,
+    String amount,
+    String date,
+  ) {
+    return '$payee, $amount, $date';
+  }
+
+  @override
+  String dashboardDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashboardLowBalanceSemantics(String account, String amount) {
+    return '$account: balance $amount';
+  }
+
+  @override
+  String dashboardWarrantyDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Expires today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardWarrantyExpired => 'Expired';
+
+  @override
+  String get dashboardChartOther => 'Other';
+
+  @override
+  String dashboardChartMoreValues(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String dashboardLentCountSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items lent out',
+      one: '1 item lent out',
+      zero: 'No items lent out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashboardLentDueBack(String date) {
+    return 'Due back $date';
+  }
+
+  @override
+  String get dashboardMaintenanceNoDate => 'No date';
 
   @override
   String get dashboardRetry => 'Reload Dashboard';
@@ -3629,7 +3907,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String foodActiveFiltersCount(int count) {
-    return '$count active filters';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active filters',
+      one: '1 active filter',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -4538,6 +4822,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The item could not be marked as consumed. Try again.';
 
   @override
+  String get foodMarkConsumedNothingLeft =>
+      'Nothing left to consume: every batch is already used up.';
+
+  @override
+  String get pantryBatchNumberTaken =>
+      'This item already has a batch with this number.';
+
+  @override
   String get foodMarkConsumedSuccess => 'Item marked as consumed.';
 
   @override
@@ -4727,6 +5019,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPasswordHeading => 'Forgot your password?';
 
   @override
+  String get forgotPasswordUnavailable =>
+      'Password reset is not available yet. Contact an administrator to reset your password.';
+
+  @override
   String get forgotPasswordSendAgain => 'Send again';
 
   @override
@@ -4752,20 +5048,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get globalSearchError => 'Could not load results. Try again.';
 
   @override
-  String get globalSearchHint => 'Search your inventory';
+  String get globalSearchHint => 'Search everything';
 
   @override
   String get globalSearchHintBody =>
-      'Find items by name, description, or asset ID';
+      'Find items, pantry, shopping, expenses, screens and more';
 
   @override
-  String get globalSearchNoResults => 'No items found';
+  String get globalSearchNoResults => 'No results';
 
   @override
   String get globalSearchNoResultsBody => 'Try a different search term';
 
   @override
-  String get globalSearchPlaceholder => 'Search items...';
+  String get globalSearchPlaceholder => 'Search…';
 
   @override
   String get globalSearchRecent => 'Recent';
@@ -4775,6 +5071,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get globalSearchTooltip => 'Search';
+
+  @override
+  String searchMinCharsHint(int count) {
+    return 'Type at least $count characters to search';
+  }
+
+  @override
+  String searchShortcutTip(String shortcut) {
+    return 'Tip: press $shortcut anywhere to open search';
+  }
+
+  @override
+  String get searchOfflineError =>
+      'You\'re offline. Connect to the internet to search.';
+
+  @override
+  String get searchPartialError => 'Some results couldn\'t be loaded.';
 
   @override
   String get groupLoadError => 'Could not load collections. Try again.';
@@ -6185,7 +6498,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenanceEmptyScheduledBody =>
-      'Add maintenance tasks from an item\'s detail screen.';
+      'Tap + to schedule maintenance for one of your items.';
 
   @override
   String get maintenanceEmptyScheduledTitle => 'No scheduled maintenance';
@@ -6216,6 +6529,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenanceMarkedCompleteSnackbar => 'Marked as complete';
+
+  @override
+  String get maintenanceUndoCompleteAction => 'Undo';
+
+  @override
+  String get maintenanceCompletionUndoneSnackbar => 'Marked as not done';
+
+  @override
+  String get maintenanceUndoCompleteErrorSnackbar =>
+      'Could not undo. Try again.';
 
   @override
   String get maintenanceModule => 'Maintenance';
@@ -6494,6 +6817,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealSlotSnack => 'Snack';
 
   @override
+  String get mealPlanPreviousWeek => 'Previous week';
+
+  @override
+  String get mealPlanNextWeek => 'Next week';
+
+  @override
+  String get mealPlanShowWeek => 'Show week';
+
+  @override
+  String get mealPlanShowMonth => 'Show month';
+
+  @override
+  String get mealPlanAddMeal => 'Plan a meal';
+
+  @override
+  String get mealPlanNoMealsThisWeek => 'No meals planned this week';
+
+  @override
+  String get mealPlanLoadErrorPeriod => 'Couldn\'t load your meal plan';
+
+  @override
+  String mealPlanDayMealCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals planned',
+      one: '1 meal planned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealPlanOpenRecipe => 'Open recipe';
+
+  @override
+  String mealPlanEntryActions(String recipeName) {
+    return 'More actions for $recipeName';
+  }
+
+  @override
+  String get mealPlanEditEntry => 'Edit meal';
+
+  @override
+  String get mealPlanDateLabel => 'Date';
+
+  @override
+  String get mealPlanEditSuccess => 'Meal updated.';
+
+  @override
+  String get mealPlanEditFailure => 'Couldn\'t update the meal. Try again.';
+
+  @override
+  String mealPlanRemovedUndo(String recipeName) {
+    return '$recipeName removed.';
+  }
+
+  @override
+  String get mealPlanUndo => 'Undo';
+
+  @override
+  String get mealPlanUndoFailure => 'Couldn\'t restore the meal.';
+
+  @override
+  String get mealPlanDuplicateEntry =>
+      'This recipe is already planned for this meal.';
+
+  @override
+  String mealPlanBulkSummary(int count, int created, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recipes added: $created items added, $skipped skipped.',
+      one: '1 recipe added: $created items added, $skipped skipped.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealPlanBulkBodyScaled =>
+      'Pick a date range. Ingredients are scaled to how often each recipe is planned.';
+
+  @override
+  String get mealPlanRangeLabel => 'Date range';
+
+  @override
+  String get mealPlanPickRange => 'Choose date range';
+
+  @override
+  String get mealPlanBulkAllFailed => 'Couldn\'t add the recipes. Try again.';
+
+  @override
   String get memberRemove => 'Remove Member';
 
   @override
@@ -6522,7 +6936,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Members could not be loaded. Pull down to retry.';
 
   @override
-  String get membersSearchHint => 'Search members...';
+  String get membersSearchHint => 'Search members…';
 
   @override
   String get membersTile => 'Members';
@@ -6631,7 +7045,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notificationLogRetried(int count) {
-    return 'Retried $count notifications';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Retried $count notifications.',
+      one: 'Retried 1 notification.',
+      zero: 'No failed notifications to retry.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -6642,10 +7063,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsToggleDescription =>
-      'Receive alerts for maintenance, updates, and activity.';
+      'Show a banner when a notification arrives while Hoomi is open.';
 
   @override
-  String get notificationsToggleLabel => 'Push Notifications';
+  String get notificationsToggleLabel => 'In-app alerts';
 
   @override
   String get notifierCreate => 'Add';
@@ -6672,7 +7093,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifiersEmpty => 'No webhook notifiers yet.';
 
   @override
-  String get notifiersEmptyHint => 'Tap + to add a notifier.';
+  String get notifiersEmptyHint =>
+      'Add one to send alerts to Discord, Slack, Telegram and more.';
 
   @override
   String get notifiersLoadError =>
@@ -7223,8 +7645,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Stock is added from the item detail screen after you create it.';
 
   @override
-  String get pantrySuppliesCreateStockSectionTitle =>
-      'Stock is managed separately';
+  String get pantrySuppliesCreateStockSectionTitle => 'Opening stock';
 
   @override
   String get pantrySuppliesCreateStorageSectionBody =>
@@ -7260,7 +7681,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantrySuppliesDescriptionLabel => 'Description';
 
   @override
-  String get pantrySuppliesDetailAddBatch => 'Add restock';
+  String get pantrySuppliesDetailAddBatch => 'Add batch';
 
   @override
   String get pantrySuppliesDetailBatchesSection => 'Stock batches';
@@ -7508,6 +7929,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantrySuppliesTitle => 'Supplies';
 
   @override
+  String get pantrySuppliesBatchAdded => 'Batch added';
+
+  @override
+  String get pantrySuppliesBatchDeleteError =>
+      'Could not delete the batch. Try again.';
+
+  @override
+  String get pantrySuppliesNameTaken =>
+      'A supply with this name already exists.';
+
+  @override
+  String get pantrySuppliesCategoryNameTaken =>
+      'A category with this name already exists.';
+
+  @override
+  String get pantrySuppliesInitialQuantityLabel =>
+      'Starting quantity (optional)';
+
+  @override
+  String get pantrySuppliesInitialQuantityHelper =>
+      'Creates a first batch. Add prices, expiry dates and more batches on the item page.';
+
+  @override
+  String get pantrySuppliesEditStockHint =>
+      'Stock changes on the item page: restock, consume, or edit a batch.';
+
+  @override
   String get pantrySuppliesTotalCategoryNone => 'None';
 
   @override
@@ -7680,7 +8128,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payWizardStep2ErrorFormat =>
-      'URL must start with http:// or https://';
+      'Enter a full address, like https://hoomi.example.com';
 
   @override
   String get payWizardStep2FieldHelper =>
@@ -9430,8 +9878,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get printingRemainingWeightHint =>
-      'Used to verify entry — not stored separately';
+  String get printingRemainingWeightHint => 'Leave empty for a new, full spool';
 
   @override
   String get printingRemainingWeightLabel => 'Remaining weight (g)';
@@ -9669,6 +10116,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingSpoolLowStock => 'Low Stock';
+
+  @override
+  String get printingNotifSpoolLowTitle => 'Spool low';
+
+  @override
+  String printingNotifSpoolLowBody(String name, String percent) {
+    return '$name: $percent% remaining';
+  }
+
+  @override
+  String get printingNotifSpoolEmptyTitle => 'Spool empty';
+
+  @override
+  String printingNotifSpoolEmptyBody(String name) {
+    return '$name is empty';
+  }
+
+  @override
+  String get printingCatalogImportErrorValidation =>
+      'Catalog data is incomplete or invalid';
+
+  @override
+  String get printingCatalogImportErrorInvalid => 'Filament data is invalid';
+
+  @override
+  String get printingCatalogImportErrorFailed => 'Import failed';
 
   @override
   String get printingSpoolNotes => 'Notes';
@@ -10482,6 +10955,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipeCreateValidationWholeNumber => 'Enter a whole number.';
 
   @override
+  String get recipeFormDiscardTitle => 'Discard changes?';
+
+  @override
+  String get recipeFormDiscardBody =>
+      'You have unsaved changes. If you leave now, they will be lost.';
+
+  @override
+  String get recipeFormKeepEditing => 'Keep editing';
+
+  @override
+  String get recipeFormDiscard => 'Discard';
+
+  @override
+  String get recipeFormSaveChanges => 'Save changes';
+
+  @override
+  String recipeFormTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get recipeFormNameHint => 'e.g. Grandma\'s lasagna';
+
+  @override
+  String get recipeFormInstructionsHelp =>
+      'Optional. You can also add step-by-step instructions after saving.';
+
+  @override
+  String get recipeFormQuantityHint => 'e.g. 1.5 or 1/2';
+
+  @override
+  String get recipeFormIngredientNameHint => 'e.g. Flour';
+
+  @override
+  String get recipeFormManageInstantSave =>
+      'Changes to ingredients, steps and photos are saved right away.';
+
+  @override
+  String get recipeFormReorderFailed =>
+      'Could not reorder the steps. Try again.';
+
+  @override
+  String get recipeFormDeleteFailed => 'Could not delete. Try again.';
+
+  @override
+  String get recipeFormFixErrors => 'Check the highlighted fields.';
+
+  @override
+  String get recipeScrapeNameLabel => 'Recipe name';
+
+  @override
+  String recipeScrapeServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servings',
+      one: '1 serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recipeScrapePrepTime(int minutes) {
+    return 'Prep $minutes min';
+  }
+
+  @override
+  String recipeScrapeCookTime(int minutes) {
+    return 'Cook $minutes min';
+  }
+
+  @override
+  String recipeScrapeRemoveTag(String tag) {
+    return 'Remove tag $tag';
+  }
+
+  @override
+  String get recipeScrapePaste => 'Paste';
+
+  @override
   String get recipeDetailActions => 'Recipe actions';
 
   @override
@@ -10749,6 +11302,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recipeDetailTags => 'Tags';
+
+  @override
+  String get recipeDetailIngredientUnitMismatch => 'Unit mismatch';
+
+  @override
+  String get recipeDetailIngredientUnlinked => 'Not linked to pantry';
+
+  @override
+  String recipeDetailIngredientsInStock(int available, int total) {
+    return '$available of $total in stock';
+  }
+
+  @override
+  String recipeDetailItemActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get recipeDetailServingsDecrease => 'Fewer servings';
+
+  @override
+  String get recipeDetailServingsIncrease => 'More servings';
+
+  @override
+  String recipeDetailServingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servings',
+      one: '1 serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recipeDetailServingsReset(int count) {
+    return 'Reset to $count';
+  }
+
+  @override
+  String get recipeDetailCookStart => 'Start cooking';
+
+  @override
+  String get recipeDetailCookStop => 'Finish cooking';
+
+  @override
+  String get recipeDetailCookModeBanner =>
+      'Cooking mode: the screen stays on. Tap ingredients and steps to tick them off.';
+
+  @override
+  String get recipeDetailCookToggleStepHint =>
+      'Marks the step as done or not done';
+
+  @override
+  String recipeDetailStepsProgress(int done, int total) {
+    return '$done of $total steps done';
+  }
+
+  @override
+  String recipeDetailTimerStart(int minutes) {
+    return 'Start $minutes-minute timer';
+  }
+
+  @override
+  String get recipeDetailTimerCancel => 'Cancel timer';
+
+  @override
+  String recipeDetailTimerDone(int number) {
+    return 'Timer for step $number is done';
+  }
+
+  @override
+  String get recipeDetailShare => 'Share recipe';
+
+  @override
+  String recipeDetailOpenSource(String source) {
+    return 'Open source: $source';
+  }
+
+  @override
+  String get recipeDetailNotFoundTitle => 'Recipe not found';
+
+  @override
+  String get recipeDetailNotFoundBody =>
+      'It may have been deleted or belongs to another collection.';
+
+  @override
+  String get recipeDetailBackToRecipes => 'Back to recipes';
+
+  @override
+  String get recipeDetailAddToListOpenList => 'Open list';
+
+  @override
+  String get recipeDetailAddToListLoadingLists => 'Loading shopping lists…';
+
+  @override
+  String get recipeDetailAddToListListsError =>
+      'Couldn\'t load your shopping lists.';
+
+  @override
+  String recipeDetailAddToListSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingredients selected',
+      one: '1 ingredient selected',
+      zero: 'No ingredients selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeDetailAddToListRoundingHint =>
+      'Quantities are rounded up to whole units on the shopping list.';
+
+  @override
+  String get recipeDetailAddToListUnsupportedUnit =>
+      'This unit can\'t be used on shopping lists';
 
   @override
   String get recipeEditSubtitle =>
@@ -11592,7 +12263,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsBomDescription =>
-      'Download a complete CSV export of all inventory items, including quantities, values, and locations.';
+      'Download a CSV of all your items with asset IDs, locations, quantities, prices, serial and model numbers.';
 
   @override
   String get reportsBomDownload => 'Download CSV';
@@ -11601,22 +12272,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsBomDownloading => 'Downloading…';
 
   @override
-  String get reportsBomError =>
-      'Couldn\'t download the file. Check your connection and try again.';
-
-  @override
   String get reportsBomTitle => 'Bill of Materials';
 
   @override
-  String get reportsInsuranceAddFilter => '+ Add';
+  String get reportsInsuranceAddFilter => 'Add';
 
   @override
   String get reportsInsuranceDescription =>
-      'Generate a PDF report of insured items, filtered by location and tags.';
-
-  @override
-  String get reportsInsuranceError =>
-      'Couldn\'t generate report. Check your connection and try again.';
+      'Create a PDF of your items and their insured value for your insurer. A location also includes its sub-locations. Leave the filters empty to include everything.';
 
   @override
   String get reportsInsuranceGenerate => 'Generate Report';
@@ -11644,10 +12307,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsLabelDescription =>
-      'Generate a PNG sheet of QR code labels for a range of asset IDs.';
-
-  @override
-  String get reportsLabelError => 'Couldn\'t generate label sheet. Try again.';
+      'Create a print-ready PDF of QR code labels for a range of asset IDs.';
 
   @override
   String get reportsLabelFromId => 'From ID';
@@ -11665,7 +12325,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsLabelToId => 'To ID';
 
   @override
-  String get reportsLabelValidationMaxRange => 'Max 100 labels per sheet';
+  String reportsLabelValidationMaxRange(int max) {
+    return 'Up to $max labels at a time';
+  }
 
   @override
   String get reportsLabelValidationRange => 'Must be ≥ From ID';
@@ -11741,7 +12403,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rolesEmpty => 'No custom roles yet.';
 
   @override
-  String get rolesEmptyHint => 'Tap + to create a custom role.';
+  String get rolesEmptyHint =>
+      'Create a custom role to choose exactly what members can do.';
 
   @override
   String get rolesLoadError => 'Roles could not be loaded. Pull down to retry.';
@@ -11752,7 +12415,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rolesReadOnlyHint =>
-      'System roles are read-only. Tap + to create a custom role.';
+      'System roles are read-only. Create a custom role to choose exactly what members can do.';
 
   @override
   String get rolesTile => 'Roles';
@@ -11934,10 +12597,11 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 's',
-      one: '',
+      other: '$count passkeys registered.',
+      one: '1 passkey registered.',
+      zero: 'No passkeys registered.',
     );
-    return 'You have $count passkey$_temp0 registered.';
+    return '$_temp0';
   }
 
   @override
@@ -11994,8 +12658,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter the 6-digit code from your authenticator app to verify setup.';
 
   @override
-  String securityTotpRecoveryCodesRemaining(num count) {
-    return '$count recovery codes remaining';
+  String securityTotpRecoveryCodesRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recovery codes left',
+      one: '1 recovery code left',
+      zero: 'No recovery codes left',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -12063,9 +12734,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get semanticsOpenSubscription => 'Open subscription';
-
-  @override
-  String get semanticsOpenTemplate => 'Open template';
 
   @override
   String get semanticsPauseSubscription => 'Pause subscription';
@@ -12164,6 +12832,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSectionServer => 'Server';
 
   @override
+  String settingsStorageUsed(String used) {
+    return 'Storage used: $used MB';
+  }
+
+  @override
   String settingsStorageUsage(String used, String limit) {
     return 'Storage: $used MB / $limit MB';
   }
@@ -12216,7 +12889,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sharesEmpty => 'No share links yet.';
 
   @override
-  String get sharesEmptyHint => 'Tap + to create a share link.';
+  String get sharesEmptyHint =>
+      'Create a link so anyone can browse this collection.';
 
   @override
   String get sharesTile => 'Shared Links';
@@ -12322,6 +12996,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save the aisle order. Try again.';
 
   @override
+  String shoppingAisleReorderHandle(String aisleName) {
+    return 'Reorder $aisleName';
+  }
+
+  @override
   String shoppingAislesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -12343,6 +13022,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingAnalyticsDonutChartLabel => 'Spending by store chart';
+
+  @override
+  String shoppingAnalyticsEveryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'About every $days days',
+      one: 'About every day',
+      zero: 'Bought the same day',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get shoppingAnalyticsFrequencyAverageDaysColumn => 'Average days';
@@ -12379,6 +13070,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shoppingAnalyticsNoSeasonal =>
       'No seasonal suggestions are available for this month.';
+
+  @override
+  String get shoppingAnalyticsNoStoreName => 'No store';
 
   @override
   String get shoppingAnalyticsNoStores =>
@@ -12445,6 +13139,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String shoppingAnalyticsRangeLastMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Last $months months',
+      one: 'Last month',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String shoppingAnalyticsRankedItemSemantics(
     String rank,
     String label,
@@ -12468,6 +13173,11 @@ class AppLocalizationsEn extends AppLocalizations {
     String yearsBought,
   ) {
     return '$lastBought · $yearsBought';
+  }
+
+  @override
+  String shoppingAnalyticsSeasonalSubtitle(String month) {
+    return 'Items you usually buy in $month but haven\'t bought yet this year.';
   }
 
   @override
@@ -12506,7 +13216,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingAnalyticsTopItemsTitle => 'Top items';
 
   @override
+  String get shoppingAnalyticsTotalSpent => 'Total spent';
+
+  @override
   String get shoppingAnalyticsTotalsTitle => 'Spending trend';
+
+  @override
+  String shoppingAnalyticsWeekLabel(String week) {
+    return 'W$week';
+  }
 
   @override
   String shoppingAnalyticsYearsBought(int years) {
@@ -12691,6 +13409,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not refresh this list. Showing the last loaded data.';
 
   @override
+  String get shoppingDiscard => 'Discard';
+
+  @override
+  String get shoppingDiscardChangesBody => 'Your changes will be lost.';
+
+  @override
+  String get shoppingDiscardChangesTitle => 'Discard changes?';
+
+  @override
   String get shoppingDismiss => 'Dismiss';
 
   @override
@@ -12810,6 +13537,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingItemPhotoTitle => 'Item photo';
 
   @override
+  String get shoppingCheckAllFailure => 'Could not check all items. Try again.';
+
+  @override
+  String get shoppingEditListAction => 'Edit list';
+
+  @override
+  String get shoppingItemDuplicateWarning =>
+      'This item is already on the list.';
+
+  @override
+  String get shoppingItemHasPhotoSemantics => 'Has a photo';
+
+  @override
+  String get shoppingItemLinkedSemantics => 'Linked to a pantry item';
+
+  @override
+  String get shoppingItemMenuRecordPrice => 'Record price paid';
+
+  @override
+  String shoppingItemPriceEstimate(String price) {
+    return 'est. $price';
+  }
+
+  @override
+  String shoppingItemPricePaid(String price) {
+    return 'paid $price';
+  }
+
+  @override
+  String shoppingItemQuantityBumped(String name, int quantity) {
+    return '$name is already on the list. Quantity is now $quantity.';
+  }
+
+  @override
+  String get shoppingItemRestoreFailure =>
+      'Could not restore the item. Try again.';
+
+  @override
+  String get shoppingItemRestoredWithoutPhoto =>
+      'Item restored, but its photo couldn\'t be restored.';
+
+  @override
+  String get shoppingListUpdated => 'List updated';
+
+  @override
+  String get shoppingListUpdateFailure =>
+      'Could not update the list. Try again.';
+
+  @override
+  String get shoppingMoveToNewListFailure =>
+      'Could not move the items to a new list. Try again.';
+
+  @override
+  String get shoppingPhotoLoadFailure => 'Could not load the photo.';
+
+  @override
+  String get shoppingQuantityDecrease => 'Decrease quantity';
+
+  @override
+  String get shoppingQuantityIncrease => 'Increase quantity';
+
+  @override
   String get shoppingItemToggleFailure =>
       'Could not update item status. Try again.';
 
@@ -12901,6 +13690,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingListNameHint => 'e.g. Weekly groceries';
+
+  @override
+  String get shoppingListNameFromTemplateHelper =>
+      'Leave blank to use the template\'s name.';
 
   @override
   String get shoppingListNameLabel => 'List name';
@@ -13141,7 +13934,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingPhotoRequirements =>
-      'Choose a JPG, PNG, WebP, HEIC, or HEIF image up to 10 MB.';
+      'Choose a JPG, PNG, WebP, or GIF image up to 10 MB.';
 
   @override
   String get shoppingPhotoTooLarge =>
@@ -13470,6 +14263,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not load templates. Try again.';
 
   @override
+  String get shoppingTemplatesGoToLists => 'Go to shopping lists';
+
+  @override
   String get shoppingTemplatesLoading => 'Loading templates…';
 
   @override
@@ -13519,6 +14315,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingTripDone => 'Done';
 
   @override
+  String get shoppingTripFinish => 'Finish trip';
+
+  @override
   String get shoppingTripEmptySubtitle =>
       'Add items to this list before starting a shopping trip.';
 
@@ -13547,6 +14346,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'No stores saved. Add a store before starting a trip.';
 
   @override
+  String get shoppingTripNotAtStore => 'Not at this store';
+
+  @override
+  String get shoppingTripOtherItems => 'Other items';
+
+  @override
   String get shoppingTripRefreshFailure =>
       'Could not refresh the shopping trip. Check your connection and try again.';
 
@@ -13566,6 +14371,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingTripTitle => 'Shopping Trip';
+
+  @override
+  String get shoppingUndo => 'Undo';
+
+  @override
+  String get shoppingRestoreListAction => 'Restore';
+
+  @override
+  String get shoppingListRestored => 'List restored';
+
+  @override
+  String get shoppingListRestoreFailure =>
+      'Could not restore the list. Try again.';
+
+  @override
+  String shoppingNewItemsSyncPartial(int created, int failed) {
+    return '$created synced to the template, $failed could not be synced';
+  }
+
+  @override
+  String get shoppingListStoreLabel => 'Store (optional)';
+
+  @override
+  String get shoppingListNoStore => 'No store';
+
+  @override
+  String get shoppingListNoColor => 'No color';
+
+  @override
+  String get shoppingStoreListsTitle => 'Lists for this store';
+
+  @override
+  String get shoppingStoreListsEmpty => 'No open lists for this store.';
 
   @override
   String get shoppingTripToggleFailure =>
@@ -13830,7 +14668,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionStatusActive => 'active';
 
   @override
-  String get subscriptionStatusCancelled => 'cancelled';
+  String get subscriptionStatusCancelled => 'Cancelled';
 
   @override
   String get subscriptionStatusPaused => 'paused';
@@ -14813,16 +15651,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not load templates. Pull down to retry.';
 
   @override
-  String get templatesLocationPickerBody =>
-      'Location is optional. Skip to create the item without a location.';
-
-  @override
-  String get templatesLocationPickerSkip => 'Skip, no location';
-
-  @override
-  String get templatesLocationPickerTitle => 'Choose a location';
-
-  @override
   String get templatesModule => 'Templates';
 
   @override
@@ -15187,10 +16015,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolsWipeBody =>
-      'This will permanently delete all items, locations, and related data. This cannot be undone.';
+      'Permanently delete every item in this collection.';
 
   @override
-  String get toolsWipeConfirm => 'Wipe Everything';
+  String get toolsWipeConfirm => 'Delete all items';
 
   @override
   String get toolsWipeConfirmLabel => 'Type DELETE to confirm';
@@ -15234,7 +16062,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get trashDeleteForever => 'Delete Forever';
+  String get trashDeleteForever => 'Delete forever';
 
   @override
   String get trashDeleteForeverConfirm => 'Delete Forever';
@@ -17625,6 +18453,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeLendingContactLabel => 'Contact';
 
   @override
+  String wardrobeLendingLentToValue(String contact) {
+    return 'Lent to $contact';
+  }
+
+  @override
   String get wardrobeLendingDueBackRequired => 'Select a due-back date';
 
   @override
@@ -17821,9 +18654,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeLookItemSlotLabel => 'Slot';
 
   @override
-  String get wardrobeLookItemPositionLabel => 'Position';
-
-  @override
   String get wardrobeRulesLoadError => 'Couldn\'t load rules';
 
   @override
@@ -17948,18 +18778,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeCalendarPlanSaveError => 'Couldn\'t save this plan';
 
   @override
-  String get wardrobeCalendarNoteNotPersistedWarning =>
-      'Plan saved, but the note couldn\'t be updated (a known server limitation)';
-
-  @override
   String get wardrobeCalendarPlanLookLabel => 'Look';
 
   @override
   String get wardrobeCalendarPlanNoteLabel => 'Note';
-
-  @override
-  String get wardrobeCalendarNotePersistWarning =>
-      'Note changes may not be saved (known server limitation)';
 
   @override
   String get wardrobeCalendarPlanStateMatched => 'Matched';
@@ -18120,17 +18942,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeImportSpreadsheetSkipColumn => 'Skip this column';
 
   @override
-  String wardrobeImportSpreadsheetUploadAction(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Import $count columns',
-      one: 'Import 1 column',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get wardrobeImportSpreadsheetDoneAction => 'Done';
 
   @override
@@ -18227,11 +19038,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wardrobeSharedViewerTitle => 'Shared wardrobe';
-
-  @override
-  String wardrobeSharedViewerSubtitle(String label) {
-    return 'Shared by $label';
-  }
 
   @override
   String get wardrobeSharedViewerEmpty => 'This share has no items.';
@@ -18450,9 +19256,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wardrobeAiAuditPerceptionHeader => 'Photo proposal batches';
-
-  @override
-  String get wardrobeAiAuditAccepted => 'accepted';
 
   @override
   String get wardrobeStatsRebuildAction => 'Rebuild stats';
@@ -20170,6 +20973,398 @@ class AppLocalizationsEn extends AppLocalizations {
       'Manage help and support destinations for this instance.';
 
   @override
+  String get adminAuthAllowedDomains => 'Allowed email domains';
+
+  @override
+  String get adminAuthAllowedDomainsHelper =>
+      'Separate with commas. Leave empty to allow any domain.';
+
+  @override
+  String get adminAuthAuthUrl => 'Authorization URL';
+
+  @override
+  String get adminAuthAutoRedirect => 'Redirect to this provider';
+
+  @override
+  String get adminAuthAutoRedirectHelper =>
+      'Skip the sign-in page and go straight to the provider.';
+
+  @override
+  String get adminAuthAutoRegister => 'Create accounts automatically';
+
+  @override
+  String get adminAuthAutoRegisterHelper =>
+      'New users get an account the first time they sign in.';
+
+  @override
+  String get adminAuthButtonText => 'Sign-in button text';
+
+  @override
+  String get adminAuthClientSecretKeep =>
+      'Leave empty to keep the current secret.';
+
+  @override
+  String get adminAuthCreated => 'Provider added.';
+
+  @override
+  String adminAuthDeleteNamedTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get adminAuthDeleted => 'Provider deleted.';
+
+  @override
+  String get adminAuthDisableInstead => 'Disable instead';
+
+  @override
+  String get adminAuthDisabledInstead =>
+      'Provider disabled. Linked accounts were kept.';
+
+  @override
+  String get adminAuthIssuerUrl => 'Issuer URL';
+
+  @override
+  String get adminAuthLinkedUsersBody =>
+      'Some users sign in with this provider, so it can\'t be deleted. Disable it instead? Their accounts are kept.';
+
+  @override
+  String get adminAuthLinkedUsersTitle => 'Provider in use';
+
+  @override
+  String get adminAuthPresetCustom => 'Custom OAuth 2.0';
+
+  @override
+  String get adminAuthPresetGithub => 'GitHub';
+
+  @override
+  String get adminAuthPresetGoogle => 'Google';
+
+  @override
+  String get adminAuthPresetOidc => 'OpenID Connect';
+
+  @override
+  String get adminAuthProviderType => 'Provider type';
+
+  @override
+  String get adminAuthRedirectUrl => 'Redirect URL';
+
+  @override
+  String get adminAuthRedirectUrlHelper =>
+      'Register this URL with the provider.';
+
+  @override
+  String get adminAuthScopes => 'Scopes';
+
+  @override
+  String get adminAuthScopesHelper =>
+      'Separate with spaces. Leave empty for the provider defaults.';
+
+  @override
+  String get adminAuthSlug => 'Identifier';
+
+  @override
+  String get adminAuthSlugHelper =>
+      'Lowercase letters, numbers and dashes. Part of the sign-in URL; can\'t be changed later.';
+
+  @override
+  String get adminAuthSlugInvalid =>
+      'Use lowercase letters, numbers and dashes.';
+
+  @override
+  String adminAuthToggleSemantics(String name) {
+    return 'Enable $name';
+  }
+
+  @override
+  String get adminAuthTokenUrl => 'Token URL';
+
+  @override
+  String get adminAuthUpdated => 'Provider updated.';
+
+  @override
+  String get adminAuthUserinfoUrl => 'User info URL';
+
+  @override
+  String get adminBackupActionsHint =>
+      'Backups cover the collection you are currently using.';
+
+  @override
+  String get adminBackupCancelJob => 'Cancel';
+
+  @override
+  String get adminBackupDayOfMonth => 'Day of month';
+
+  @override
+  String get adminBackupDayOfMonthHelper =>
+      'Days 29 to 31 are not available so every month runs.';
+
+  @override
+  String adminBackupDayOfMonthValue(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get adminBackupDayOfWeek => 'Day of week';
+
+  @override
+  String get adminBackupDeleted => 'Backup deleted.';
+
+  @override
+  String adminBackupDestinationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count extra destinations',
+      one: '1 extra destination',
+      zero: 'Stored on the server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminBackupDestinationsNote =>
+      'Remote destinations (S3, WebDAV, Google Drive) are managed in the web admin and kept when you edit a schedule here.';
+
+  @override
+  String get adminBackupExportDone => 'Backup created.';
+
+  @override
+  String get adminBackupFrequency => 'Frequency';
+
+  @override
+  String get adminBackupFrequencyDaily => 'Daily';
+
+  @override
+  String get adminBackupFrequencyMonthly => 'Monthly';
+
+  @override
+  String get adminBackupFrequencyWeekly => 'Weekly';
+
+  @override
+  String get adminBackupImportDone => 'Restore finished.';
+
+  @override
+  String get adminBackupImporting => 'Restoring…';
+
+  @override
+  String get adminBackupIncludeAttachments => 'Include attachments';
+
+  @override
+  String get adminBackupInvalidArchive =>
+      'This file isn\'t a valid Hoomi backup.';
+
+  @override
+  String get adminBackupJobFailed => 'The backup job failed.';
+
+  @override
+  String get adminBackupJobRunning =>
+      'A backup or restore is already running. Try again when it finishes.';
+
+  @override
+  String get adminBackupJobUnknown =>
+      'Lost track of the job. Pull to refresh to check its result.';
+
+  @override
+  String get adminBackupJobWarnings => 'Finished with warnings.';
+
+  @override
+  String adminBackupLastRun(String date) {
+    return 'Last run $date';
+  }
+
+  @override
+  String get adminBackupNeverRun => 'Not run yet';
+
+  @override
+  String get adminBackupOwnerOnly =>
+      'Only the collection owner can manage backups.';
+
+  @override
+  String get adminBackupRestoreConfirmAction => 'Replace data';
+
+  @override
+  String adminBackupRestoreConfirmBody(String file) {
+    return 'All current data in this collection will be deleted and replaced with the contents of $file. This can\'t be undone.';
+  }
+
+  @override
+  String get adminBackupRestoreConfirmTitle => 'Replace all data?';
+
+  @override
+  String get adminBackupRetention => 'Backups to keep';
+
+  @override
+  String get adminBackupRetentionHelper =>
+      'Between 1 and 100. Older backups are removed.';
+
+  @override
+  String get adminBackupScheduleDeleted => 'Schedule deleted.';
+
+  @override
+  String get adminBackupScheduleEnabled => 'Schedule active';
+
+  @override
+  String get adminBackupScheduleSaved => 'Schedule saved.';
+
+  @override
+  String get adminBackupScheduledBadge => 'Scheduled';
+
+  @override
+  String get adminBackupStrategyMergeHelp =>
+      'Adds records from the backup and keeps existing data.';
+
+  @override
+  String get adminBackupStrategyReplaceHelp =>
+      'Deletes current data, then restores the backup. Can\'t be undone.';
+
+  @override
+  String get adminBackupTimeOfDay => 'Time (UTC)';
+
+  @override
+  String adminBackupTimeUtc(String time) {
+    return '$time UTC';
+  }
+
+  @override
+  String get adminBrandingLogoFormats => 'PNG, JPEG or WebP image.';
+
+  @override
+  String get adminBrandingLogoRemoved => 'Logo removed.';
+
+  @override
+  String get adminBrandingSaved => 'Branding saved.';
+
+  @override
+  String get adminErrorForbidden => 'You don\'t have permission to do this.';
+
+  @override
+  String get adminErrorOffline =>
+      'You\'re offline. Check your connection and try again.';
+
+  @override
+  String get adminInstanceMaintenanceDescription =>
+      'Plan a weekly one-hour window for updates.';
+
+  @override
+  String get adminInstanceMaintenanceSection => 'Maintenance window';
+
+  @override
+  String get adminInstanceSecurityDescription =>
+      'Choose how long security events are kept.';
+
+  @override
+  String get adminInstanceSecuritySection => 'Security events';
+
+  @override
+  String get adminKeepEditing => 'Keep editing';
+
+  @override
+  String get adminLandingPageModeCode => 'Custom HTML';
+
+  @override
+  String get adminLandingPageModeDescription =>
+      'Choose what visitors see before they sign in.';
+
+  @override
+  String get adminLandingPageModeLabel => 'Page type';
+
+  @override
+  String get adminLandingPageModeVisual => 'Standard layout';
+
+  @override
+  String get adminLandingPageSanitizedNote =>
+      'Scripts, event handlers and embedded frames are removed when you save.';
+
+  @override
+  String get adminLandingPageSaved => 'Landing page saved.';
+
+  @override
+  String get adminLandingPageVisualHelper =>
+      'Hero, features and call to action. Edit its text in the web admin.';
+
+  @override
+  String get adminMaintenanceBanner => 'Show a banner before maintenance';
+
+  @override
+  String get adminMaintenanceDay => 'Day';
+
+  @override
+  String get adminMaintenanceEnabled => 'Enable maintenance window';
+
+  @override
+  String get adminMaintenanceTime => 'Start time (UTC)';
+
+  @override
+  String get adminMaintenanceTimeInvalid =>
+      'Use 24-hour HH:MM, for example 02:00.';
+
+  @override
+  String get adminMcpAccessFull => 'Full access';
+
+  @override
+  String get adminMcpAccessFullHelp => 'Read, change and delete data.';
+
+  @override
+  String get adminMcpAccessReadOnly => 'Read only';
+
+  @override
+  String get adminMcpAccessReadOnlyHelp =>
+      'AI assistants can look things up but not change them.';
+
+  @override
+  String get adminMcpAccessReadWrite => 'Read and write';
+
+  @override
+  String get adminMcpAccessReadWriteHelp =>
+      'Read data and create or update records.';
+
+  @override
+  String get adminMcpApiKeysBody =>
+      'AI assistants connect with personal API keys. Each key can be limited further.';
+
+  @override
+  String get adminMcpApiKeysTitle => 'API keys';
+
+  @override
+  String get adminMcpManageApiKeys => 'Manage API keys';
+
+  @override
+  String get adminMcpScopeNote =>
+      'Applies to the collection you are currently using.';
+
+  @override
+  String get adminModuleNotInPlan => 'Not included in the current plan';
+
+  @override
+  String get adminModuleRequired => 'Required';
+
+  @override
+  String get adminPositiveIntegerError => 'Enter a whole number of 1 or more.';
+
+  @override
+  String get adminReplaceLogo => 'Replace logo';
+
+  @override
+  String get adminScopeActiveCollection =>
+      'Changes apply to the collection you are currently using.';
+
+  @override
+  String get adminSecurityExportBeforePurge =>
+      'Export events before they are deleted';
+
+  @override
+  String get adminSecurityRetentionDays => 'Keep events for (days)';
+
+  @override
+  String get adminStorageLimitHelper => 'In MB. 0 means unlimited.';
+
+  @override
+  String adminSupportLinkNumber(int number) {
+    return 'Link $number';
+  }
+
+  @override
   String get adminTierActionError =>
       'The subscription tier change could not be completed.';
 
@@ -20202,6 +21397,443 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminUsersSubtitle =>
       'Find users and manage their access and instance role.';
+
+  @override
+  String get adminFilterAll => 'All';
+
+  @override
+  String get adminUsersFilterBlocked => 'Blocked';
+
+  @override
+  String get adminNoMatchesHeading => 'No matches';
+
+  @override
+  String get adminNoExpirationUnsupported =>
+      'An existing expiry date can be moved but not removed.';
+
+  @override
+  String get adminUsersFilterSuperusers => 'Admins';
+
+  @override
+  String get adminUsersSort => 'Sort users';
+
+  @override
+  String get adminUsersSortName => 'Name';
+
+  @override
+  String get adminUsersSortEmail => 'Email';
+
+  @override
+  String get adminUsersSortNewest => 'Newest first';
+
+  @override
+  String adminUsersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count users',
+      one: '1 user',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminUserBadgeSuperuser => 'Admin';
+
+  @override
+  String get adminUserBadge2fa => '2FA on';
+
+  @override
+  String get adminUserBadgeYou => 'You';
+
+  @override
+  String adminUserMembership(String collection, String role) {
+    return '$collection ($role)';
+  }
+
+  @override
+  String get adminUserNoCollections => 'Not in any collection';
+
+  @override
+  String adminBlockUserNamedTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get adminBlockUserNamedBody =>
+      'They\'re signed out everywhere and can\'t use Hoomi until you unblock them.';
+
+  @override
+  String adminUnblockUserNamedTitle(String name) {
+    return 'Unblock $name?';
+  }
+
+  @override
+  String get adminUnblockUserNamedBody => 'They can sign in again right away.';
+
+  @override
+  String adminDeleteUserNamedTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get adminDeleteUserNamedBody =>
+      'Their account and personal data are permanently removed. This can\'t be undone.';
+
+  @override
+  String get adminUserBlocked => 'User blocked';
+
+  @override
+  String get adminUserUnblocked => 'User unblocked';
+
+  @override
+  String get adminUserDeleted => 'User deleted';
+
+  @override
+  String get adminUnblockFilterPending => 'Pending';
+
+  @override
+  String get adminUnblockFilterApproved => 'Approved';
+
+  @override
+  String get adminUnblockFilterDenied => 'Denied';
+
+  @override
+  String adminUnblockRequestedOn(String date) {
+    return 'Requested $date';
+  }
+
+  @override
+  String adminUnblockAdminReason(String reason) {
+    return 'Reason given: $reason';
+  }
+
+  @override
+  String get adminUnblockApprovedToast =>
+      'Request approved. The user can sign in again.';
+
+  @override
+  String get adminUnblockDeniedToast => 'Request denied';
+
+  @override
+  String get adminUnblockNoneHeading => 'No requests';
+
+  @override
+  String get adminUnblockNoneBody => 'No unblock requests match this filter.';
+
+  @override
+  String get adminUnblockDenyHelper => 'The user sees this reason.';
+
+  @override
+  String get adminCollectionsSearch => 'Search collections';
+
+  @override
+  String adminCollectionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count collections',
+      one: '1 collection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminCollectionCreatedOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String get adminCollectionRequires2fa => '2FA required';
+
+  @override
+  String adminDeleteCollectionNamedTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get adminCollectionDeleted => 'Collection deleted';
+
+  @override
+  String get adminMemberChangeRole => 'Change role';
+
+  @override
+  String adminMemberChangeRoleTitle(String name) {
+    return 'Role for $name';
+  }
+
+  @override
+  String get adminRolesLoadError => 'Roles couldn\'t be loaded.';
+
+  @override
+  String get adminMemberRoleUpdated => 'Role updated';
+
+  @override
+  String get adminMemberRoleUpdateError => 'The role couldn\'t be changed.';
+
+  @override
+  String get adminMemberRemoved => 'Member removed';
+
+  @override
+  String get adminTierFree => 'Free';
+
+  @override
+  String adminTierPriceInterval(String price, String interval) {
+    return '$price · $interval';
+  }
+
+  @override
+  String get adminBillingNone => 'No billing interval';
+
+  @override
+  String get adminBillingMonthly => 'Monthly';
+
+  @override
+  String get adminBillingQuarterly => 'Quarterly';
+
+  @override
+  String get adminBillingAnnual => 'Yearly';
+
+  @override
+  String get adminBillingLifetime => 'Lifetime';
+
+  @override
+  String get adminTierBadgeDefault => 'Default';
+
+  @override
+  String get adminTierBadgeTrial => 'Trial';
+
+  @override
+  String get adminTierBadgeInactive => 'Inactive';
+
+  @override
+  String get adminTierUnlimited => 'Unlimited';
+
+  @override
+  String adminTierLimitValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get adminTierLimitCollections => 'Collections';
+
+  @override
+  String get adminTierLimitMembers => 'Members per collection';
+
+  @override
+  String get adminTierLimitGuests => 'Guests per collection';
+
+  @override
+  String get adminTierLimitStorageMb => 'Storage (MB)';
+
+  @override
+  String get adminTierLimitAiCalls => 'AI calls per month';
+
+  @override
+  String get adminTierLimitApiPerMinute => 'API requests per minute';
+
+  @override
+  String get adminTierLimitApiPerHour => 'API requests per hour';
+
+  @override
+  String get adminTierTrialDays => 'Trial length (days)';
+
+  @override
+  String get adminTierSectionDetails => 'Details';
+
+  @override
+  String get adminTierSectionPricing => 'Pricing';
+
+  @override
+  String get adminTierSectionLimits => 'Limits';
+
+  @override
+  String get adminTierSectionOptions => 'Options';
+
+  @override
+  String get adminTierSlug => 'Slug';
+
+  @override
+  String get adminTierSlugHelper =>
+      'Lowercase letters, numbers and dashes, e.g. pro-plan.';
+
+  @override
+  String get adminTierSlugError =>
+      'Use lowercase letters, numbers and dashes only.';
+
+  @override
+  String get adminTierDescription => 'Description';
+
+  @override
+  String get adminTierCurrency => 'Currency';
+
+  @override
+  String get adminTierCurrencyError =>
+      'Enter a 3-letter currency code, e.g. USD.';
+
+  @override
+  String get adminTierBillingInterval => 'Billing interval';
+
+  @override
+  String get adminTierLimitsHelper => '0 means unlimited.';
+
+  @override
+  String get adminTierActive => 'Active';
+
+  @override
+  String get adminTierActiveHelper =>
+      'Only active tiers can be given to users.';
+
+  @override
+  String get adminTierDefault => 'Default tier';
+
+  @override
+  String get adminTierDefaultHelper => 'New users get this tier.';
+
+  @override
+  String get adminTierTrial => 'Trial tier';
+
+  @override
+  String get adminTierTrialHelper => 'Ends after the trial length.';
+
+  @override
+  String get adminTierSortOrder => 'Sort order';
+
+  @override
+  String get adminWholeNumberError => 'Enter a whole number, 0 or more.';
+
+  @override
+  String get adminTierCreated => 'Tier created';
+
+  @override
+  String get adminTierSaved => 'Tier saved';
+
+  @override
+  String get adminTierDeactivated => 'Tier deleted. Users who have it keep it.';
+
+  @override
+  String adminDeleteTierNamedTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get adminDeleteTierSoftBody =>
+      'No one new can be given this tier. Users who have it keep it until you change their subscription.';
+
+  @override
+  String get adminManageSubscription => 'Manage subscription';
+
+  @override
+  String get adminNoSubscription => 'No subscription';
+
+  @override
+  String adminSubscriptionExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get adminSubscriptionNeverExpires => 'Never expires';
+
+  @override
+  String get adminSubscriptionStripe => 'Billed by Stripe';
+
+  @override
+  String get adminSubStatusActive => 'Active';
+
+  @override
+  String get adminSubStatusTrial => 'Trial';
+
+  @override
+  String get adminSubStatusExpired => 'Expired';
+
+  @override
+  String get adminSubStatusCancelled => 'Cancelled';
+
+  @override
+  String get adminSubStatusSuspended => 'Suspended';
+
+  @override
+  String get adminNoExpiration => 'No expiration';
+
+  @override
+  String get adminExpiryDate => 'Expiry date';
+
+  @override
+  String get adminChooseExpiryDate => 'Choose date';
+
+  @override
+  String get adminQuickAdd30Days => '+30 days';
+
+  @override
+  String get adminQuickAdd3Months => '+3 months';
+
+  @override
+  String get adminQuickAdd1Year => '+1 year';
+
+  @override
+  String get adminSubscriptionNotes => 'Notes';
+
+  @override
+  String get adminStripeManagedTitle => 'Billed through Stripe';
+
+  @override
+  String get adminStripeManagedBody =>
+      'Changing this subscription here doesn\'t change what Stripe bills.';
+
+  @override
+  String get adminChangeAnyway => 'Change anyway';
+
+  @override
+  String get adminSubscriptionUpdated => 'Subscription updated';
+
+  @override
+  String get adminSelectAllVisible => 'Select all';
+
+  @override
+  String adminSelectUser(String name) {
+    return 'Select $name';
+  }
+
+  @override
+  String get adminClearSelection => 'Clear selection';
+
+  @override
+  String adminBulkAssignTitle(String tier) {
+    return 'Give $tier to the selected users?';
+  }
+
+  @override
+  String adminBulkAssignBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count users get this tier.',
+      one: '1 user gets this tier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminBulkAssignDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tier given to $count users',
+      one: 'Tier given to 1 user',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminBulkAssignPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count users couldn\'t be updated and are still selected.',
+      one: '1 user couldn\'t be updated and is still selected.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get clearSearch => 'Clear search';
@@ -20254,6 +21886,152 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get securityPasskeyUnavailable =>
       'Passkey management is not available in this app yet.';
+
+  @override
+  String get authSocialDivider => 'or continue with';
+
+  @override
+  String authSocialContinueWith(String provider) {
+    return 'Continue with $provider';
+  }
+
+  @override
+  String get authSocialSso => 'Sign in with single sign-on';
+
+  @override
+  String get authSocialLoginFailed =>
+      'Sign-in with that provider didn\'t finish. Please try again.';
+
+  @override
+  String get authSocialOpenFailed => 'Couldn\'t open the browser.';
+
+  @override
+  String get profileReauthTitle => 'Confirm it\'s you';
+
+  @override
+  String get profileReauthBody =>
+      'Enter your password or a two-factor code to continue.';
+
+  @override
+  String get profileReauthPassword => 'Password';
+
+  @override
+  String get profileReauthCode => '2FA or recovery code';
+
+  @override
+  String get profileReauthUseCode => 'Use a 2FA or recovery code instead';
+
+  @override
+  String get profileReauthUsePassword => 'Use your password instead';
+
+  @override
+  String get profileReauthWrong => 'That didn\'t match. Try again.';
+
+  @override
+  String get profileReauthConfirm => 'Confirm';
+
+  @override
+  String get profileEmailTaken =>
+      'This email is already used by another account.';
+
+  @override
+  String get profileSessionsSignOutOthers => 'Sign out all other devices';
+
+  @override
+  String get profileSessionsSignOutOthersBody =>
+      'Every other device signed in to your account will be signed out. This device stays signed in.';
+
+  @override
+  String profileSessionsSignedOutOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Signed out $count devices.',
+      one: 'Signed out 1 device.',
+      zero: 'No other devices were signed in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileEventsShowMore => 'Show older events';
+
+  @override
+  String get profileEventEmailChanged => 'Email address changed';
+
+  @override
+  String get profileEventSessionRevoked => 'Session signed out';
+
+  @override
+  String get profileEventLoginFailed => 'Failed sign-in attempt';
+
+  @override
+  String get profileEventPasskeyAdded => 'Passkey added';
+
+  @override
+  String get profileEventPasskeyRemoved => 'Passkey removed';
+
+  @override
+  String get profilePasskeyAddOnWeb =>
+      'To add a passkey, open Hoomi in a web browser.';
+
+  @override
+  String get profilePasskeyUnnamed => 'Passkey';
+
+  @override
+  String profilePasskeyLastUsed(String date) {
+    return 'Last used $date';
+  }
+
+  @override
+  String profilePasskeyAddedOn(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String get profilePasskeyRename => 'Rename';
+
+  @override
+  String get profilePasskeyRenameTitle => 'Rename passkey';
+
+  @override
+  String get profilePasskeyNameLabel => 'Name';
+
+  @override
+  String get profilePasskeyRemove => 'Remove';
+
+  @override
+  String get profilePasskeyRemoveTitle => 'Remove this passkey?';
+
+  @override
+  String get profilePasskeyRemoveBody =>
+      'You won\'t be able to use it to sign in anymore.';
+
+  @override
+  String get profilePasskeyRemoved => 'Passkey removed.';
+
+  @override
+  String get profilePasskeyRenamed => 'Passkey renamed.';
+
+  @override
+  String get profileLinkAccount => 'Link another account';
+
+  @override
+  String get profileLinkAccountPick => 'Choose a provider to link';
+
+  @override
+  String get profileLinkOpenFailed =>
+      'Couldn\'t start linking. Check the connection and try again.';
+
+  @override
+  String get profileLinkSuccess => 'Account linked.';
+
+  @override
+  String get profileLinkAlreadyLinked =>
+      'That account is already linked to a Hoomi user.';
+
+  @override
+  String get profileLinkFailed => 'Linking didn\'t finish. Please try again.';
 
   @override
   String get securityDeleteAccountEmailLabel => 'Account email';
@@ -20516,7 +22294,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesTransactionsAllReset => 'Reset filters';
 
   @override
-  String get expensesTransactionsAllSearch => 'Search transactions';
+  String get expensesTransactionsAllSearch => 'Search note, merchant or place';
 
   @override
   String expensesTransactionsAllSelected(int count) {
@@ -20725,21 +22503,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintenanceNoItemsFound => 'No items found';
 
   @override
-  String get reportsLabelReplaceMode => 'Replace-Hoomi mode';
-
-  @override
-  String get reportsLabelReplaceNone => 'No replacement';
-
-  @override
-  String get reportsLabelReplaceAll => 'Replace all text';
-
-  @override
-  String get reportsLabelReplaceCustom => 'Custom text replacement';
-
-  @override
-  String get reportsLabelReplaceRegex => 'Regex replacement';
-
-  @override
   String moduleOffNotice(String module) {
     return '$module is turned off';
   }
@@ -20794,6 +22557,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shoppingModuleDescription =>
       'Build shopping lists and track store trips.';
+
+  @override
+  String get shoppingStoreAddAisleFailed => 'Could not add aisle. Try again.';
+
+  @override
+  String get shoppingStoreAddAisleTitle => 'Add aisle';
+
+  @override
+  String get shoppingStoreAddressOptional => 'Address (optional)';
+
+  @override
+  String get shoppingStoresClearSearch => 'Clear search';
+
+  @override
+  String shoppingStoresNoMatches(String query) {
+    return 'No stores match \"$query\"';
+  }
+
+  @override
+  String get shoppingStoresSearchHint => 'Search stores…';
+
+  @override
+  String get shoppingStoresSortName => 'Name (A–Z)';
+
+  @override
+  String get shoppingStoresSortRecent => 'Recently updated';
+
+  @override
+  String get shoppingStoresSortTooltip => 'Sort stores';
 
   @override
   String get subscriptionTrackerModuleDescription =>
@@ -20853,4 +22645,5577 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardDiscoverBrowse => 'Browse modules';
+
+  @override
+  String dashboardDiscoverMoreCount(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String dashboardGreetingAfternoonWithUser(String firstName) {
+    return 'Good afternoon, $firstName';
+  }
+
+  @override
+  String get dashboardGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String dashboardGreetingEveningWithUser(String firstName) {
+    return 'Good evening, $firstName';
+  }
+
+  @override
+  String get dashboardGreetingEvening => 'Good evening';
+
+  @override
+  String get dashboardStatLoading => 'Loading';
+
+  @override
+  String get dashboardNoHomeTitle => 'No home found';
+
+  @override
+  String get dashboardNoHomeBody =>
+      'You aren\'t a member of any home yet. Create your own, or join one with an invite from someone in your household.';
+
+  @override
+  String get dashboardNoHomeCreateAction => 'Create a home';
+
+  @override
+  String get dashboardNoHomeJoinAction => 'Join with invite code';
+
+  @override
+  String get dashboardNoHomeNameLabel => 'Home name';
+
+  @override
+  String get dashboardNoHomeNameHint => 'e.g. Our apartment';
+
+  @override
+  String get dashboardNoHomeNameRequired => 'Enter a name for your home';
+
+  @override
+  String get dashboardNoHomeCreateSubmit => 'Create home';
+
+  @override
+  String get dashboardNoHomeCreateError =>
+      'Couldn\'t create the home. Try again.';
+
+  @override
+  String get dashboardNoHomeCreateLimit =>
+      'You\'ve reached the number of homes your plan allows.';
+
+  @override
+  String get dashboardNoHomeJoinTitle => 'Join a home';
+
+  @override
+  String get dashboardNoHomeJoinBody =>
+      'Enter the invite code, or paste the invite link someone shared with you.';
+
+  @override
+  String get dashboardNoHomeCodeLabel => 'Invite code or link';
+
+  @override
+  String get dashboardNoHomeCodeRequired => 'Enter an invite code or link';
+
+  @override
+  String get dashboardNoHomeCodeInvalid =>
+      'That isn\'t a valid invite code or link';
+
+  @override
+  String get dashboardNoHomeJoinSubmit => 'Join home';
+
+  @override
+  String get dashboardNoHomeJoinNotFound =>
+      'No invite matches this code. Check it and try again.';
+
+  @override
+  String get dashboardNoHomeJoinUnusable =>
+      'This invite can\'t be used. It may have expired or been used up, or you may already be a member.';
+
+  @override
+  String get dashboardNoHomeJoinFull =>
+      'This home has reached its member limit.';
+
+  @override
+  String get dashboardNoHomeJoinExpired =>
+      'This invite has expired. Ask for a new one.';
+
+  @override
+  String get dashboardNoHomeJoinUsedUp =>
+      'This invite has already been used up. Ask for a new one.';
+
+  @override
+  String get dashboardNoHomeJoinAlreadyMember =>
+      'You\'re already a member of this home.';
+
+  @override
+  String get dashboardNoHomeOffline =>
+      'You\'re offline. Connect to the internet and try again.';
+
+  @override
+  String dashboardNoHomeWelcome(String name) {
+    return 'Welcome to $name';
+  }
+
+  @override
+  String get dashboardHomeLoadErrorTitle => 'Couldn\'t load your home';
+
+  @override
+  String get dashboardHomeLoadErrorBody =>
+      'Check your connection and try again.';
+
+  @override
+  String get dashboardSignOut => 'Sign out';
+
+  @override
+  String get dashboardCustomizeHint =>
+      'Drag to reorder. Switch off the sections you don\'t need.';
+
+  @override
+  String dashboardCustomizeDragHandle(String section) {
+    return 'Drag to reorder $section';
+  }
+
+  @override
+  String get dashboardAllHiddenTitle => 'Your dashboard is empty';
+
+  @override
+  String get dashboardAllHiddenBody =>
+      'Every section is hidden. Choose what to show here.';
+
+  @override
+  String get dashboardUpcomingToday => 'Today';
+
+  @override
+  String get dashboardUpcomingTomorrow => 'Tomorrow';
+
+  @override
+  String expensesStatisticsHeatmapCellTooltip(
+    String date,
+    int count,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$date: $_temp0 · $amount';
+  }
+
+  @override
+  String get expensesExplorerNameRequired => 'Enter a name';
+
+  @override
+  String get expensesExplorerDetailsSection => 'Details';
+
+  @override
+  String get expensesExplorerSettingsSection => 'Settings';
+
+  @override
+  String get expensesExplorerEndBeforeStart =>
+      'The end date must be on or after the start date.';
+
+  @override
+  String get expensesExplorerNotFound => 'This explorer no longer exists.';
+
+  @override
+  String get expensesExplorerDeleteError => 'Could not delete the explorer.';
+
+  @override
+  String get expensesExplorerResultsTimeBased =>
+      'Monthly trend and heatmap explorers have no grouped results. Open Statistics to see them over time.';
+
+  @override
+  String get expensesExplorerOpenStatistics => 'Open statistics';
+
+  @override
+  String get expensesClusterUnnamed => 'Unnamed cluster';
+
+  @override
+  String get expensesClusterAcceptedSuccess => 'Cluster accepted';
+
+  @override
+  String get expensesClusterRejectedSuccess => 'Cluster rejected';
+
+  @override
+  String get expensesClusterRejectConfirmTitle => 'Reject this cluster?';
+
+  @override
+  String get expensesClusterRejectConfirmBody =>
+      'These merchant names will stay separate. This can\'t be undone.';
+
+  @override
+  String get expensesClusterAcceptCategoryLabel => 'Category (optional)';
+
+  @override
+  String get expensesClustersLoadError => 'Could not load merchant clusters.';
+
+  @override
+  String get expensesNormalizationRulesLoadError =>
+      'Could not load normalization rules.';
+
+  @override
+  String expensesClusterSampleMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get expensesEnvelopeFormKindLabel => 'Envelope type';
+
+  @override
+  String get expensesEnvelopeFormCadenceLabel => 'Funding frequency';
+
+  @override
+  String get expensesEnvelopeFormTargetAmountLabel => 'Target amount';
+
+  @override
+  String get expensesEnvelopeFormAmountPerOccurrenceLabel =>
+      'Amount per funding';
+
+  @override
+  String get expensesEnvelopeFormStartDateLabel => 'Start date (optional)';
+
+  @override
+  String get expensesEnvelopeFormFundingAccountPickerLabel => 'Funding account';
+
+  @override
+  String get expensesEnvelopeFormNoAccounts =>
+      'Create an account first to fund this envelope.';
+
+  @override
+  String get expensesEnvelopeFormAmountInvalid =>
+      'Enter an amount greater than 0';
+
+  @override
+  String get expensesEnvelopeFormDueDateRequired => 'Pick a due date';
+
+  @override
+  String get expensesEnvelopeFormEditTitle => 'Edit envelope';
+
+  @override
+  String get expensesEnvelopesLoadError => 'Could not load envelopes.';
+
+  @override
+  String get expensesEnvelopeLoadError => 'Could not load this envelope.';
+
+  @override
+  String get expensesEnvelopeSaveError => 'Could not save the envelope.';
+
+  @override
+  String get expensesEnvelopeArchiveError => 'Could not archive the envelope.';
+
+  @override
+  String get expensesEnvelopeArchiveCta => 'Archive';
+
+  @override
+  String get expensesEnvelopeFundingEventsEmpty => 'No funding events yet.';
+
+  @override
+  String expensesEnvelopeDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get expensesEnvelopeStatusCompleted => 'Completed';
+
+  @override
+  String expensesEnvelopeProgress(int percent) {
+    return '$percent% of target';
+  }
+
+  @override
+  String get expensesCategoryIconGroupFood => 'Food & Dining';
+
+  @override
+  String get expensesCategoryIconGroupTransport => 'Transport & Travel';
+
+  @override
+  String get expensesCategoryIconGroupHome => 'Home & Living';
+
+  @override
+  String get expensesCategoryIconGroupHealth => 'Health & Wellness';
+
+  @override
+  String get expensesCategoryIconGroupShopping => 'Shopping';
+
+  @override
+  String get expensesCategoryIconGroupEntertainment => 'Entertainment';
+
+  @override
+  String get expensesCategoryIconGroupFinance => 'Finance';
+
+  @override
+  String get expensesCategoryIconGroupGeneral => 'General';
+
+  @override
+  String get expensesCategoryNameDuplicate =>
+      'A category with this name already exists here';
+
+  @override
+  String get expensesCategoryParentLockedHasChildren =>
+      'This category has subcategories, so it must stay top-level.';
+
+  @override
+  String get expensesCategoriesSearchHint => 'Search categories…';
+
+  @override
+  String get expensesClearSearch => 'Clear search';
+
+  @override
+  String get expensesCategoryFilterAll => 'All';
+
+  @override
+  String expensesDeleteCategoryBodyInUse(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count transactions use this category. The category will be hidden, but those transactions keep it.',
+      one:
+          '1 transaction uses this category. The category will be hidden, but the transaction keeps it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesDeleteCategoryBodyChildren(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count subcategories will be deleted too.',
+      one: 'Its subcategory will be deleted too.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesCategoryResetDefaultsWarning =>
+      'This deletes all your categories and restores the default set. Transactions and budgets that use them will lose their category. This cannot be undone.';
+
+  @override
+  String get expensesCategorySubcategoryLabel => 'Subcategory';
+
+  @override
+  String get expensesBudgetPeriodQuarterly => 'Quarterly';
+
+  @override
+  String get expensesBudgetPeriodYearly => 'Yearly';
+
+  @override
+  String expensesBudgetOverBy(String amount) {
+    return 'Over budget by $amount';
+  }
+
+  @override
+  String expensesBudgetRemaining(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get expensesBudgetProgressLoadError =>
+      'Could not load budget progress.';
+
+  @override
+  String get expensesBudgetNotFound => 'This budget no longer exists.';
+
+  @override
+  String get expensesDeleteTagSuccess => 'Tag deleted';
+
+  @override
+  String get expensesEditTagTitle => 'Edit Tag';
+
+  @override
+  String get expensesTagNameDuplicate => 'A tag with this name already exists';
+
+  @override
+  String get expensesRenameTagGroup => 'Rename group';
+
+  @override
+  String get expensesTagGroupNameDuplicate =>
+      'A group with this name already exists';
+
+  @override
+  String get expensesDeleteTagGroupSuccess => 'Tag group deleted';
+
+  @override
+  String get expensesCalendarPreviousMonth => 'Previous month';
+
+  @override
+  String get expensesCalendarNextMonth => 'Next month';
+
+  @override
+  String expensesTransactionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: 'No transactions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesExportError => 'Could not export transactions. Try again.';
+
+  @override
+  String get expensesTransactionTagsSaveError =>
+      'Transaction saved, but its tags could not be updated.';
+
+  @override
+  String get expensesTransactionsAllEmptyFilteredBody =>
+      'Try changing or clearing your filters.';
+
+  @override
+  String get expensesFormCalculatorTooltip => 'Calculator';
+
+  @override
+  String get expensesFormModifyBalanceHint =>
+      'Enter the wallet\'s new balance. Zero and negative values are allowed.';
+
+  @override
+  String get expensesWalletCategoryCash => 'Cash';
+
+  @override
+  String get expensesWalletCategoryChecking => 'Checking account';
+
+  @override
+  String get expensesWalletCategoryCreditCard => 'Credit card';
+
+  @override
+  String get expensesWalletCategoryVirtual => 'Virtual';
+
+  @override
+  String get expensesWalletCategoryDebt => 'Debt';
+
+  @override
+  String get expensesWalletCategoryReceivables => 'Receivables';
+
+  @override
+  String get expensesWalletCategoryInvestment => 'Investment';
+
+  @override
+  String get expensesWalletCategorySavings => 'Savings account';
+
+  @override
+  String get expensesWalletCategoryDeposit => 'Certificate of deposit';
+
+  @override
+  String get expensesWalletsActiveEmpty => 'No active wallets';
+
+  @override
+  String get expensesWalletsFirstRunBody =>
+      'A wallet is where your money lives — cash, a bank account or a card. Add your first one, then log expenses and income against it.';
+
+  @override
+  String get expensesWalletInitialBalanceInvalid => 'Enter a valid amount';
+
+  @override
+  String get expensesWalletSetOnceHint =>
+      'Can\'t be changed after the wallet is created.';
+
+  @override
+  String expensesExchangeRateRefreshedSources(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Updated from $count sources',
+      one: 'Updated from 1 source',
+      zero: 'No rate source was updated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesExchangeRatesEmptyHint =>
+      'Rates are fetched automatically every day. Tap Refresh to fetch them now, or set a custom rate.';
+
+  @override
+  String get expensesExchangeRateSamePair => 'Choose two different currencies';
+
+  @override
+  String get expensesExchangeRateInvalid => 'Enter a rate greater than 0';
+
+  @override
+  String get expensesFormatDateTokensHelper => 'e.g. YYYY-MM-DD, DD/MM/YYYY';
+
+  @override
+  String get expensesFormatValueRequired => 'This field is required';
+
+  @override
+  String get expensesMcpProbeError =>
+      'Couldn\'t reach the MCP endpoint. Check your connection and try again.';
+
+  @override
+  String get expensesImportAccountHelper =>
+      'Imported transactions are added to this account.';
+
+  @override
+  String get expensesImportAccountLabel => 'Import into account';
+
+  @override
+  String get expensesImportAccountsLoadError => 'Couldn\'t load your accounts.';
+
+  @override
+  String get expensesImportAnother => 'Import another file';
+
+  @override
+  String get expensesImportBatchesEmptyBody =>
+      'Every file you import appears here, so you can undo it later.';
+
+  @override
+  String get expensesImportChangeFile => 'Choose another file';
+
+  @override
+  String get expensesImportClustersLoadError =>
+      'Couldn\'t load merchant clusters.';
+
+  @override
+  String expensesImportClustersTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesImportFileEmpty => 'This file is empty.';
+
+  @override
+  String get expensesImportFileReadError =>
+      'Couldn\'t read the selected file. Try again.';
+
+  @override
+  String expensesImportFileTooLarge(int mb) {
+    return 'This file is too large. The limit is $mb MB.';
+  }
+
+  @override
+  String get expensesImportFormatCsvDefault => 'CSV (Hoomi template)';
+
+  @override
+  String get expensesImportFormatHelper =>
+      'Detected from the file name. Change it if the preview looks wrong.';
+
+  @override
+  String get expensesImportJobPollError =>
+      'Couldn\'t check the import status. Retrying…';
+
+  @override
+  String get expensesImportJobResume => 'Check again';
+
+  @override
+  String get expensesImportJobStalledTitle =>
+      'Import is taking longer than expected';
+
+  @override
+  String get expensesImportJobStoppedTracking =>
+      'Stopped tracking — the import keeps running in the background.';
+
+  @override
+  String get expensesImportJobStopTracking => 'Stop tracking';
+
+  @override
+  String get expensesImportNoAccounts =>
+      'Create an account first, then import into it.';
+
+  @override
+  String get expensesImportNormalizationRulesLoadError =>
+      'Couldn\'t load normalization rules.';
+
+  @override
+  String get expensesImportPreviewNoRows =>
+      'No transactions were found. Check that the format matches your file.';
+
+  @override
+  String get expensesImportReviewHint =>
+      'Tap Preview to check the first rows before importing.';
+
+  @override
+  String expensesImportRollbackBody(int count, String filename) {
+    return 'All $count transactions imported from “$filename” will be deleted. This can\'t be undone.';
+  }
+
+  @override
+  String get expensesImportRuleFormDescription =>
+      'When a transaction\'s description contains the pattern, it gets this category.';
+
+  @override
+  String get expensesImportRulePatternHintContains =>
+      'e.g. amazon (not case-sensitive)';
+
+  @override
+  String get expensesImportRulePriorityHelper =>
+      'Higher numbers are checked first.';
+
+  @override
+  String get expensesImportRulesEmptyBody =>
+      'Rules assign a category automatically when an imported description matches.';
+
+  @override
+  String expensesImportRunConfirmCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count transactions',
+      one: 'Import 1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesImportStepFile => 'Choose a file';
+
+  @override
+  String get expensesImportStepImport => 'Import';
+
+  @override
+  String get expensesImportStepImportHint =>
+      'Transactions that were already imported are skipped automatically.';
+
+  @override
+  String get expensesImportStepReview => 'Review';
+
+  @override
+  String get expensesImportStepSettings => 'Account and format';
+
+  @override
+  String get expensesImportTabNew => 'New import';
+
+  @override
+  String get expensesImportUnsupportedFile =>
+      'This file type isn\'t supported. Choose a CSV, OFX, QFX, QIF, Excel or bank statement file.';
+
+  @override
+  String get expensesImportViewBatches => 'View import history';
+
+  @override
+  String get expensesTemplateActions => 'Template actions';
+
+  @override
+  String get expensesTemplateClearDate => 'Clear date';
+
+  @override
+  String expensesTemplateCopyName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String get expensesTemplateDayOfMonthHelper =>
+      'In shorter months the last day is used.';
+
+  @override
+  String expensesTemplateDeleteConfirmBody(String name) {
+    return '“$name” will be deleted. Transactions it already created are kept.';
+  }
+
+  @override
+  String get expensesTemplateEndDate => 'End date';
+
+  @override
+  String get expensesTemplateEnds => 'Ends';
+
+  @override
+  String get expensesTemplateEndsAfter => 'After';
+
+  @override
+  String get expensesTemplateEndsNever => 'Never';
+
+  @override
+  String get expensesTemplateEndsOnDate => 'On date';
+
+  @override
+  String get expensesTemplateErrorAccountRequired =>
+      'Choose an account — scheduled templates post into it.';
+
+  @override
+  String get expensesTemplateErrorDayOfMonth => 'Day must be between 1 and 31.';
+
+  @override
+  String get expensesTemplateErrorEndBeforeStart =>
+      'The end date must be after the start date.';
+
+  @override
+  String get expensesTemplateErrorOccurrences => 'Enter 1 or more.';
+
+  @override
+  String expensesTemplateEveryNMonths(int n) {
+    return 'Every $n months';
+  }
+
+  @override
+  String expensesTemplateEveryNWeeks(int n) {
+    return 'Every $n weeks';
+  }
+
+  @override
+  String expensesTemplateEveryNYears(int n) {
+    return 'Every $n years';
+  }
+
+  @override
+  String get expensesTemplateMonth => 'Month';
+
+  @override
+  String get expensesTemplateMonthlyOnDay => 'On day';
+
+  @override
+  String get expensesTemplateMonthlyOnWeekday => 'On the';
+
+  @override
+  String get expensesTemplateNextRun => 'Next run';
+
+  @override
+  String get expensesTemplateOccurrences => 'Number of times';
+
+  @override
+  String get expensesTemplateOrdinal1 => '1st';
+
+  @override
+  String get expensesTemplateOrdinal2 => '2nd';
+
+  @override
+  String get expensesTemplateOrdinal3 => '3rd';
+
+  @override
+  String get expensesTemplateOrdinal4 => '4th';
+
+  @override
+  String get expensesTemplateOrdinal5 => '5th';
+
+  @override
+  String get expensesTemplatePause => 'Pause';
+
+  @override
+  String get expensesTemplatePausedSnackbar => 'Template paused';
+
+  @override
+  String expensesTemplatePreviewEndsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ends after $count times',
+      one: 'Ends after 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesTemplatePreviewEndsOn(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String get expensesTemplateRepeatEvery => 'Repeat every';
+
+  @override
+  String get expensesTemplateResume => 'Resume';
+
+  @override
+  String get expensesTemplateResumedSnackbar => 'Template resumed';
+
+  @override
+  String get expensesTemplateScheduledHint =>
+      'Creates the transaction automatically on a schedule.';
+
+  @override
+  String get expensesTemplateScheduleEveryNDays => 'Every N days';
+
+  @override
+  String get expensesTemplateStartDate => 'Starts on (optional)';
+
+  @override
+  String get expensesTemplateTimezoneHint => 'e.g. Europe/Berlin';
+
+  @override
+  String get expensesTemplateTypeLocked =>
+      'Can\'t be changed after the template is created.';
+
+  @override
+  String get expensesTemplateUnitDays => 'days';
+
+  @override
+  String get expensesTemplateUnitMonths => 'months';
+
+  @override
+  String get expensesTemplateUnitWeeks => 'weeks';
+
+  @override
+  String get expensesTemplateUnitYears => 'years';
+
+  @override
+  String get commonKeep => 'Keep';
+
+  @override
+  String get imageViewerRotateLeft => 'Rotate left';
+
+  @override
+  String get imageViewerRotateRight => 'Rotate right';
+
+  @override
+  String get imageViewerSetPrimaryFailed => 'Couldn\'t update the main photo';
+
+  @override
+  String get imageViewerLoadFailed => 'Image couldn\'t be loaded';
+
+  @override
+  String get safeAsyncSectionLoadFailed => 'Couldn\'t load this section.';
+
+  @override
+  String get biometricAuthRequired => 'Authentication required';
+
+  @override
+  String get biometricAdminReason => 'Authenticate to access admin settings';
+
+  @override
+  String templatesCopyName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String get recipesListLoadMore => 'Load more recipes';
+
+  @override
+  String recipesMealPlanRangeTooLong(int count) {
+    return 'A range can cover at most $count days, so the end date was moved.';
+  }
+
+  @override
+  String recipesAddToListNotAdded(String names) {
+    return 'Not added: $names';
+  }
+
+  @override
+  String get recipesDuplicateAction => 'Duplicate';
+
+  @override
+  String recipesDuplicateName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String get recipesDuplicateSuccess => 'Recipe duplicated';
+
+  @override
+  String get recipesDuplicateFailure =>
+      'Couldn\'t duplicate the recipe. Try again.';
+
+  @override
+  String get recipesSortName => 'Name (A–Z)';
+
+  @override
+  String get recipesClearAllFilters => 'Clear all';
+
+  @override
+  String recipesRemoveFilter(String label) {
+    return 'Remove filter: $label';
+  }
+
+  @override
+  String get recipeTagsNameDuplicate => 'A tag with this name already exists.';
+
+  @override
+  String get recipeTagsViewRecipes => 'Show recipes';
+
+  @override
+  String get sharedViewerTitle => 'Shared inventory';
+
+  @override
+  String get sharedViewerOpenApp => 'Open Hoomi';
+
+  @override
+  String sharedViewerItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharedViewerEmpty => 'No items in this share';
+
+  @override
+  String get sharedViewerExpiredTitle => 'This link has expired';
+
+  @override
+  String get sharedViewerExpiredBody => 'Ask the owner to share a new link.';
+
+  @override
+  String get sharedViewerNotFoundTitle => 'Link not found';
+
+  @override
+  String get sharedViewerNotFoundBody =>
+      'It may have been removed, or the link is incomplete.';
+
+  @override
+  String get sharedViewerLoadError => 'Couldn\'t load the shared items.';
+
+  @override
+  String get sharedViewerSearchHint => 'Search shared items';
+
+  @override
+  String sharedViewerNoMatches(String query) {
+    return 'No items match \"$query\"';
+  }
+
+  @override
+  String sharedViewerQuantity(int count) {
+    return 'Qty $count';
+  }
+
+  @override
+  String sharedViewerSharedBy(String name) {
+    return 'Shared by $name';
+  }
+
+  @override
+  String sharedViewerAvailableUntil(String date) {
+    return 'Available until $date';
+  }
+
+  @override
+  String get notificationsUnreadSemantics => 'Unread';
+
+  @override
+  String get notificationsJustNow => 'Just now';
+
+  @override
+  String notificationsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsDeleted => 'Notification deleted';
+
+  @override
+  String get notificationsUndo => 'Undo';
+
+  @override
+  String get notificationsUnreadEmptyTitle => 'No unread notifications';
+
+  @override
+  String get notificationsUnreadEmptyBody =>
+      'You have read everything. Switch to All to see earlier notifications.';
+
+  @override
+  String get notificationsShowAll => 'Show all';
+
+  @override
+  String get notificationsSectionToday => 'Today';
+
+  @override
+  String get notificationsSectionYesterday => 'Yesterday';
+
+  @override
+  String get notificationsSectionEarlier => 'Earlier';
+
+  @override
+  String get notificationsLoadMoreError => 'Could not load more notifications.';
+
+  @override
+  String get notificationsFilterAll => 'All';
+
+  @override
+  String get notificationsFilterUnread => 'Unread';
+
+  @override
+  String notificationsFilterUnreadCount(int count) {
+    return 'Unread ($count)';
+  }
+
+  @override
+  String get notificationsPrefSaveError =>
+      'Could not save that change. It was undone.';
+
+  @override
+  String get notificationsPrefChannelsHint =>
+      'Push, email digest and quiet hours';
+
+  @override
+  String get notificationsPrefTriggersTitle => 'Webhook triggers';
+
+  @override
+  String get notificationsPrefTriggersHint =>
+      'Choose which alerts each webhook notifier sends. If none are chosen for an alert, every active notifier sends it.';
+
+  @override
+  String get notificationsPrefExternalLabel => 'Webhook notifiers';
+
+  @override
+  String get notificationsPrefExternalHint =>
+      'Also send this alert to your webhook notifiers';
+
+  @override
+  String get notificationsTopicLowStock => 'Low stock';
+
+  @override
+  String get notificationsTopicWarrantyExpiration => 'Warranty expiring';
+
+  @override
+  String get notificationsTopicMaintenanceDue => 'Maintenance due';
+
+  @override
+  String get notificationsQuietHoursHint =>
+      'Set both a start and an end time, in this device\'s time zone. During quiet hours, push notifications and webhook alerts are paused.';
+
+  @override
+  String notificationsQuietHoursClear(String label) {
+    return 'Clear $label';
+  }
+
+  @override
+  String get scannerLookingUp => 'Looking up code…';
+
+  @override
+  String get scannerCameraErrorTitle => 'Camera unavailable';
+
+  @override
+  String get scannerCameraErrorBody =>
+      'Hoomi couldn\'t start the camera. You can still enter a code below.';
+
+  @override
+  String get scannerRetryCamera => 'Try again';
+
+  @override
+  String get scannerSwitchCamera => 'Switch camera';
+
+  @override
+  String get scannerUnavailableTitle => 'Item not available';
+
+  @override
+  String get scannerUnavailableBody =>
+      'This label belongs to an item that was deleted or is in another collection. Switch collections and scan again.';
+
+  @override
+  String get scannerLookupFailed =>
+      'Couldn\'t look up this code. Check your connection and try again.';
+
+  @override
+  String get scannerScanAgain => 'Scan again';
+
+  @override
+  String scannerQrLabelShareSubject(String itemName) {
+    return 'Hoomi QR label: $itemName';
+  }
+
+  @override
+  String get scannerQrLabelPrint => 'Print';
+
+  @override
+  String get scannerQrLabelPrintError => 'Could not print label.';
+
+  @override
+  String get foodQuantityWholeNumber => 'Enter a whole number greater than 0.';
+
+  @override
+  String get foodDiscardChangesTitle => 'Discard changes?';
+
+  @override
+  String get foodDiscardChangesBody =>
+      'Your unsaved changes to this item will be lost.';
+
+  @override
+  String get foodDiscardAction => 'Discard';
+
+  @override
+  String get foodKeepEditing => 'Keep editing';
+
+  @override
+  String get foodBarcodeNotFound =>
+      'No product found for this barcode. Enter the details manually.';
+
+  @override
+  String get foodBarcodeInvalidForLookup =>
+      'Product lookup needs an 8–14 digit EAN barcode.';
+
+  @override
+  String get foodDetailManageBatches => 'Manage batches';
+
+  @override
+  String foodCategoryDeleteInUse(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items use this category and will become uncategorized.',
+      one: '1 item uses this category and will become uncategorized.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodRemoveFilterTooltip => 'Remove filter';
+
+  @override
+  String get foodBarcodeLookupUnavailable =>
+      'Product lookup is unavailable right now. Try again later or enter the details manually.';
+
+  @override
+  String get foodNameDuplicate => 'A food item with this name already exists.';
+
+  @override
+  String get foodCategoryNameDuplicate =>
+      'A category with this name already exists.';
+
+  @override
+  String get itemsListAddFirstItem => 'Add your first item';
+
+  @override
+  String get itemsListSelectAll => 'Select all';
+
+  @override
+  String get itemsListSelectItem => 'Select';
+
+  @override
+  String get itemsListBulkDelete => 'Delete';
+
+  @override
+  String itemsListBulkDeleteConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count items?',
+      one: 'Delete 1 item?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListBulkDeleteConfirmBody =>
+      'Deleted items move to the trash, where you can restore them.';
+
+  @override
+  String itemsListBulkDeleteSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items moved to trash',
+      one: '1 item moved to trash',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemsListBulkDeletePartial(int deleted, int failed) {
+    return '$deleted deleted, $failed could not be deleted';
+  }
+
+  @override
+  String itemsListBulkEditErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be updated',
+      one: '1 item could not be updated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListArchivedChip => 'Including archived';
+
+  @override
+  String itemsListExcludedTagChip(String name) {
+    return 'Not: $name';
+  }
+
+  @override
+  String get itemsListAssetLookupError =>
+      'Couldn\'t look up that asset ID. Check your connection and try again.';
+
+  @override
+  String itemsListQuantitySemantics(int count) {
+    return 'Quantity $count';
+  }
+
+  @override
+  String itemsListLocationSemantics(String name) {
+    return 'Location $name';
+  }
+
+  @override
+  String get itemsListQuantityHelper =>
+      'Sets the same quantity on every selected item.';
+
+  @override
+  String get itemsListQuantityInvalid => 'Enter a whole number of 0 or more.';
+
+  @override
+  String get itemsListFilterReset => 'Reset';
+
+  @override
+  String get itemsListRemoveFieldFilter => 'Remove field filter';
+
+  @override
+  String itemsListTrashExpiresIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deleted permanently in $count days',
+      one: 'Deleted permanently in 1 day',
+      zero: 'Deleted permanently today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListTrashEmptyAction => 'Empty trash';
+
+  @override
+  String get itemsListTrashEmptyConfirmTitle => 'Empty trash?';
+
+  @override
+  String itemsListTrashEmptyConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items will be permanently deleted. This can\'t be undone.',
+      one: '1 item will be permanently deleted. This can\'t be undone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemsListTrashEmptyPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be deleted',
+      one: '1 item could not be deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsListConflictViewItem => 'View item';
+
+  @override
+  String get itemsListConflictMarkAll => 'Mark all reviewed';
+
+  @override
+  String itemsListConflictResolvedAt(String date) {
+    return 'Resolved $date';
+  }
+
+  @override
+  String get itemsListConflictUnnamed => 'Unnamed item';
+
+  @override
+  String get itemFormPurchasePriceLabel => 'Purchase price';
+
+  @override
+  String get itemFormInvalidNumber => 'Enter a valid number of 0 or more.';
+
+  @override
+  String get itemFormInvalidAssetId => 'Use digits only, e.g. 000-123.';
+
+  @override
+  String get itemFormAssetIdNumericHint => 'e.g. 000-123';
+
+  @override
+  String get itemFormDateBeforePurchase =>
+      'Can\'t be before the purchase date.';
+
+  @override
+  String get itemFormDateBeforeStart => 'Can\'t be before the coverage start.';
+
+  @override
+  String get itemFormDiscardTitle => 'Discard changes?';
+
+  @override
+  String get itemFormDiscardBody =>
+      'Your unsaved changes to this item will be lost.';
+
+  @override
+  String get itemFormDiscardAction => 'Discard';
+
+  @override
+  String get itemFormKeepEditing => 'Keep editing';
+
+  @override
+  String get itemFormSectionBasics => 'Basic info';
+
+  @override
+  String get itemFormSectionPlacement => 'Location & tags';
+
+  @override
+  String get itemFormSectionIdentification => 'Identification';
+
+  @override
+  String get itemFormDuplicateTitle => 'Possible duplicate';
+
+  @override
+  String get itemFormDuplicateBody => 'Similar items already exist:';
+
+  @override
+  String get itemFormDuplicateSaveAnyway => 'Save anyway';
+
+  @override
+  String get itemFormMediaFailed =>
+      'Item saved, but some attachments didn\'t upload.';
+
+  @override
+  String get itemFormSavedOfflinePartial =>
+      'Saved offline. Add photos and extra details once it has synced.';
+
+  @override
+  String get itemFormSaving => 'Saving…';
+
+  @override
+  String get itemFormSaveErrorNetwork =>
+      'You\'re offline. Check your connection and try again.';
+
+  @override
+  String get itemFormSaveErrorInvalid =>
+      'Some details aren\'t valid. Check the form and try again.';
+
+  @override
+  String get itemFormFixErrors => 'Check the highlighted fields.';
+
+  @override
+  String get itemFormDeleteAttachmentTitle => 'Delete attachment?';
+
+  @override
+  String itemFormDeleteAttachmentBody(String name) {
+    return '\"$name\" will be permanently deleted.';
+  }
+
+  @override
+  String itemFormRenameAttachmentLabel(String name) {
+    return 'Rename $name';
+  }
+
+  @override
+  String itemFormReorderAttachmentLabel(String name) {
+    return 'Reorder $name';
+  }
+
+  @override
+  String itemFormUploadingAttachmentLabel(String name) {
+    return 'Uploading $name';
+  }
+
+  @override
+  String get itemFormCoverPhotoHint =>
+      'The first photo is the cover photo. Drag to reorder.';
+
+  @override
+  String get itemFormRemoveField => 'Remove field';
+
+  @override
+  String get itemFormEditField => 'Edit field';
+
+  @override
+  String get itemFormFieldNameRequired => 'Enter a field name.';
+
+  @override
+  String get itemFormFieldTypeBoolean => 'Yes/No';
+
+  @override
+  String get itemFormAttachmentsNone => 'No attachments yet.';
+
+  @override
+  String get itemFormParentIsDescendant =>
+      'That item is inside this one, so it can\'t be its parent.';
+
+  @override
+  String get itemFormParentLoadError =>
+      'Couldn\'t load items. Check your connection and try again.';
+
+  @override
+  String get itemDetailOverdue => 'Overdue';
+
+  @override
+  String itemDetailLendingLentOn(String date) {
+    return 'Lent $date';
+  }
+
+  @override
+  String itemDetailLendingDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String itemDetailLendingReturnedOn(String date) {
+    return 'Returned $date';
+  }
+
+  @override
+  String get itemDetailMoreActions => 'More actions';
+
+  @override
+  String itemDetailLendingReturnConfirmBody(String borrower) {
+    return 'Mark the item lent to $borrower as returned today?';
+  }
+
+  @override
+  String get itemDetailLendingReturnBeforeLent =>
+      'The return date can\'t be before the lend date.';
+
+  @override
+  String itemDetailLendingCreated(String borrower) {
+    return 'Lent to $borrower.';
+  }
+
+  @override
+  String itemDetailMaintenanceEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemDetailMaintenanceCompletedOn => 'Completed on';
+
+  @override
+  String get itemDetailMaintenanceCostInvalid =>
+      'Enter a valid amount, like 12.50.';
+
+  @override
+  String get itemDetailMaintenanceDateRequired =>
+      'Pick a scheduled date or mark it completed.';
+
+  @override
+  String get itemDetailActivityUnknownField => 'A field';
+
+  @override
+  String get itemDetailActivityEmptyValue => '(empty)';
+
+  @override
+  String get itemDetailActivityCreated => 'Created';
+
+  @override
+  String get itemDetailActivityDeleted => 'Deleted';
+
+  @override
+  String get itemDetailActivityEdited => 'Edited';
+
+  @override
+  String get itemDetailActivityMoved => 'Moved';
+
+  @override
+  String get itemDetailActivityCondition => 'Condition';
+
+  @override
+  String get itemDetailActivityLent => 'Lent';
+
+  @override
+  String get itemDetailActivityCreatedBody => 'Item created';
+
+  @override
+  String get itemDetailActivityDeletedBody => 'Item moved to trash';
+
+  @override
+  String itemDetailActivityFieldChangedBody(
+    String field,
+    String oldValue,
+    String newValue,
+  ) {
+    return '$field: $oldValue → $newValue';
+  }
+
+  @override
+  String itemDetailActivityMovedBody(String from, String to) {
+    return 'Moved from $from to $to';
+  }
+
+  @override
+  String itemDetailActivityConditionBody(String from, String to) {
+    return 'Condition changed from $from to $to';
+  }
+
+  @override
+  String get itemDetailActivityLentBody => 'Item lent out';
+
+  @override
+  String get itemDetailActivityReturnedBody => 'Item returned';
+
+  @override
+  String get itemDetailActivityFilterEmptyTitle =>
+      'Nothing matches this filter';
+
+  @override
+  String get itemDetailActivityFilterEmptyBody =>
+      'Choose All to see every event for this item.';
+
+  @override
+  String get itemDetailDeleteBody =>
+      'It moves to the trash. You can restore it from there.';
+
+  @override
+  String get itemDetailDeleteConfirm => 'Move to trash';
+
+  @override
+  String get itemDetailDeleteKeep => 'Keep item';
+
+  @override
+  String get itemDetailMovedToTrash => 'Item moved to trash.';
+
+  @override
+  String get itemDetailUndo => 'Undo';
+
+  @override
+  String itemDetailDuplicateSuccess(String name) {
+    return 'Created $name.';
+  }
+
+  @override
+  String get itemDetailDuplicateError =>
+      'Couldn\'t duplicate this item. Try again.';
+
+  @override
+  String itemDetailPhotoCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get itemDetailSubItemsError => 'Couldn\'t load sub-items.';
+
+  @override
+  String get itemDetailFieldYes => 'Yes';
+
+  @override
+  String get itemDetailFieldNo => 'No';
+
+  @override
+  String get itemDetailDuplicateCopyPrefix => 'Copy of ';
+
+  @override
+  String get itemsListImportDone =>
+      'Import complete. Your items list is up to date.';
+
+  @override
+  String get locationBulkDuplicatePrefixLabel => 'Name prefix (optional)';
+
+  @override
+  String get locationBulkDuplicateDefaultPrefix => 'Copy of ';
+
+  @override
+  String get taxonomyPickerSelect => 'Select';
+
+  @override
+  String get taxonomyPickerNone => 'No selection';
+
+  @override
+  String get locationsUiExpand => 'Expand';
+
+  @override
+  String get locationsUiCollapse => 'Collapse';
+
+  @override
+  String locationsUiRowActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get locationsUiEdit => 'Edit location';
+
+  @override
+  String get locationsUiDelete => 'Delete location';
+
+  @override
+  String get locationsUiAddChild => 'Add sub-location';
+
+  @override
+  String get locationsUiOpenItem => 'Open item';
+
+  @override
+  String get locationsUiEmptyTitle => 'No locations yet';
+
+  @override
+  String get locationsUiEmptyBody =>
+      'Start with a room, then nest shelves, drawers or boxes inside it so you always know where things are.';
+
+  @override
+  String get locationsUiEmptyAction => 'Create first location';
+
+  @override
+  String get locationsUiFilterEmptyTitle => 'No locations match your filter';
+
+  @override
+  String get locationsUiFilterEmptyBody =>
+      'Adjust or clear the filter to see more locations.';
+
+  @override
+  String get locationsUiSearchHint => 'Search locations';
+
+  @override
+  String locationsUiSearchEmpty(String query) {
+    return 'No locations match “$query”';
+  }
+
+  @override
+  String get locationsUiClearSearch => 'Clear search';
+
+  @override
+  String get locationsUiRefreshPartial =>
+      'Saved, but the list could not be refreshed.';
+
+  @override
+  String get locationsUiFormCreateTitle => 'New location';
+
+  @override
+  String get locationsUiFormName => 'Name';
+
+  @override
+  String get locationsUiFormNameHint => 'e.g. Garage, Kitchen drawer';
+
+  @override
+  String get locationsUiFormDescription => 'Description';
+
+  @override
+  String get locationsUiFormNameRequired => 'Enter a name for this location.';
+
+  @override
+  String get locationsUiFormNameDuplicate =>
+      'A location with this name already exists here.';
+
+  @override
+  String get locationsUiFormCreateError =>
+      'Hoomi could not create this location. Check the connection and try again.';
+
+  @override
+  String get locationsUiFormUpdateError =>
+      'Hoomi could not save this location. Check the connection and try again.';
+
+  @override
+  String get locationsUiFormDetailsLoadError =>
+      'The current description could not be loaded. Saving will replace it with what is shown here.';
+
+  @override
+  String get locationsUiFormCreateAction => 'Create location';
+
+  @override
+  String get locationsUiFormSaveAction => 'Save changes';
+
+  @override
+  String get locationsUiCreated => 'Location created';
+
+  @override
+  String get locationsUiUpdated => 'Location updated';
+
+  @override
+  String get locationsUiDeleted => 'Location deleted';
+
+  @override
+  String get locationsUiDeleteError =>
+      'Hoomi could not delete this location. Try again.';
+
+  @override
+  String get locationsUiParentLabel => 'Parent location';
+
+  @override
+  String get locationsUiNoParent => 'None (top level)';
+
+  @override
+  String get locationsUiParentPickerTitle => 'Choose parent location';
+
+  @override
+  String get locationsUiParentBlocked => 'Can\'t move a location inside itself';
+
+  @override
+  String get locationsUiParentNoMatches => 'No locations match';
+
+  @override
+  String locationsUiDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String locationsUiDeleteItemsWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $count items stored directly in this location will be permanently deleted.',
+      one:
+          'The 1 item stored directly in this location will be permanently deleted.',
+      zero:
+          'Any items stored directly in this location will be permanently deleted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationsUiDeleteChildrenNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Its $count sub-locations move to the top level and keep their items.',
+      one: 'Its sub-location moves to the top level and keeps its items.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationsUiDeleteKeep => 'Keep location';
+
+  @override
+  String get locationsUiBackToLocations => 'Back to locations';
+
+  @override
+  String get locationsUiAddItemHere => 'Add item here';
+
+  @override
+  String get locationsUiSubLocations => 'Sub-locations';
+
+  @override
+  String locationsUiInParent(String parent) {
+    return 'In $parent';
+  }
+
+  @override
+  String get locationsUiBulkMove => 'Move to location';
+
+  @override
+  String get locationsUiBulkSetQuantity => 'Set quantity';
+
+  @override
+  String get locationsUiBulkMaintenance => 'Add maintenance entry';
+
+  @override
+  String get locationsUiBulkDuplicate => 'Duplicate';
+
+  @override
+  String get locationsUiBulkQuantityInvalid =>
+      'Enter a whole number of 0 or more.';
+
+  @override
+  String get locationsUiBulkContinue => 'Continue';
+
+  @override
+  String get locationsUiCostInvalid => 'Enter a valid amount.';
+
+  @override
+  String get floorPlanReplace => 'Replace image';
+
+  @override
+  String get floorPlanReplaceTitle => 'Replace floor plan?';
+
+  @override
+  String floorPlanReplaceBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The current image will be replaced. Its $count markers stay where they are, so move them if the new image is laid out differently.',
+      one:
+          'The current image will be replaced. Its marker stays where it is, so move it if the new image is laid out differently.',
+      zero: 'The current image will be replaced.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get floorPlanReplaceConfirm => 'Replace';
+
+  @override
+  String locationsDeleteItemsQuestion(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items are stored directly in this location. Where should they go?',
+      one: '1 item is stored directly in this location. Where should it go?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationsDeleteEmptyNote =>
+      'No items are stored directly in this location.';
+
+  @override
+  String locationsDeleteMoveToParent(String name) {
+    return 'Move them to “$name”';
+  }
+
+  @override
+  String get locationsDeleteMoveToTrash =>
+      'Move them to the trash (you can restore them later)';
+
+  @override
+  String get locationsDeleteHasItemsError =>
+      'This location still holds items. Reload and try again.';
+
+  @override
+  String get locationsInvalidParentError =>
+      'This parent can\'t be used. Choose a different location.';
+
+  @override
+  String get locationsFormDescriptionKeepHint =>
+      'Leave empty to keep the current description.';
+
+  @override
+  String get floorPlanSourceGallery => 'Choose from gallery';
+
+  @override
+  String get floorPlanSourceCamera => 'Take a photo';
+
+  @override
+  String get floorPlanUploadUnsupported =>
+      'Use a JPG, PNG, GIF, WebP or HEIC image.';
+
+  @override
+  String get floorPlanUploadTooLarge =>
+      'This image is larger than 10 MB. Choose a smaller one.';
+
+  @override
+  String get floorPlanUploaded => 'Floor plan saved';
+
+  @override
+  String get floorPlanDeleted => 'Floor plan deleted';
+
+  @override
+  String get floorPlanDeleteError =>
+      'Hoomi could not delete the floor plan. Try again.';
+
+  @override
+  String get floorPlanImageError =>
+      'Hoomi could not load the floor plan image.';
+
+  @override
+  String floorPlanMarkerSemantics(String itemName) {
+    return 'Marker: $itemName';
+  }
+
+  @override
+  String get floorPlanMarkerOpenItem => 'Open item';
+
+  @override
+  String get floorPlanMarkerRemove => 'Remove marker';
+
+  @override
+  String get floorPlanMoveHint =>
+      'Tap a marker for options. Long-press and drag to move it.';
+
+  @override
+  String get floorPlanCancelPlacement => 'Cancel placement';
+
+  @override
+  String get floorPlanSaving => 'Saving changes…';
+
+  @override
+  String get floorPlanUnnamedItem => 'Unnamed item';
+
+  @override
+  String get floorPlanNoPermissionBody =>
+      'Ask a collection admin to add a floor plan.';
+
+  @override
+  String get catalogTypeFilament => 'Filament';
+
+  @override
+  String get catalogTypeResin => 'Resin';
+
+  @override
+  String get catalogTypeSpool => 'Spool';
+
+  @override
+  String get catalogTypeSpare => 'Spare parts';
+
+  @override
+  String get catalogTypeReceipt => 'Receipt';
+
+  @override
+  String get catalogTypeIngredient => 'Ingredient';
+
+  @override
+  String get catalogTypeCleaning => 'Cleaning';
+
+  @override
+  String get catalogTypeHardware => 'Hardware';
+
+  @override
+  String get catalogTypeOffice => 'Office';
+
+  @override
+  String get catalogTypeClothing => 'Clothing';
+
+  @override
+  String get catalogTypeShoes => 'Shoes';
+
+  @override
+  String get catalogTypeAccessory => 'Accessory';
+
+  @override
+  String get catalogTypeWatch => 'Watch';
+
+  @override
+  String get catalogTypeBag => 'Bag';
+
+  @override
+  String get catalogTypeJewelry => 'Jewelry';
+
+  @override
+  String get catalogTypePerfume => 'Perfume';
+
+  @override
+  String get catalogTypeMeter => 'Meter';
+
+  @override
+  String get taxonomyPickerSelectLocations => 'Select locations';
+
+  @override
+  String get taxonomyPickerSelectLocation => 'Select location';
+
+  @override
+  String get taxonomyPickerSelectTags => 'Select tags';
+
+  @override
+  String get taxonomyPickerApply => 'Apply';
+
+  @override
+  String get taxonomyPickerSearchLabel => 'Search';
+
+  @override
+  String get taxonomyPickerRefresh => 'Refresh';
+
+  @override
+  String get taxonomyPickerClear => 'Clear selection';
+
+  @override
+  String taxonomyPickerSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+      zero: 'Nothing selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taxonomyPickerLoadError =>
+      'Couldn\'t load the options. Check the connection and try again.';
+
+  @override
+  String get taxonomyPickerNoLocations => 'No locations yet';
+
+  @override
+  String get taxonomyPickerNoTags => 'No tags yet';
+
+  @override
+  String get taxonomyPickerNoMatches => 'No matches';
+
+  @override
+  String get taxonomyPickerNoMatchesBody => 'Try a different search term.';
+
+  @override
+  String taxonomyPickerItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taxonomyPickerRemove(String label) {
+    return 'Remove $label';
+  }
+
+  @override
+  String get itemSearchSheetError =>
+      'Couldn\'t load items. Check the connection and try again.';
+
+  @override
+  String get itemSearchSheetNoItems => 'This location has no items yet.';
+
+  @override
+  String get profilePageDescription =>
+      'Your account details and sign-in security.';
+
+  @override
+  String get profileChangePasswordDescription =>
+      'Choose a new password for signing in.';
+
+  @override
+  String get editProfileDiscardTitle => 'Discard changes?';
+
+  @override
+  String get editProfileDiscardBody =>
+      'Your profile changes haven\'t been saved. If you leave now, they will be lost.';
+
+  @override
+  String get editProfileKeepEditing => 'Keep editing';
+
+  @override
+  String get editProfileDiscard => 'Discard';
+
+  @override
+  String get securityEventPasswordChanged => 'Password changed';
+
+  @override
+  String get securityEventTwoFactorEnabled =>
+      'Two-factor authentication turned on';
+
+  @override
+  String get securityEventTwoFactorDisabled =>
+      'Two-factor authentication turned off';
+
+  @override
+  String get securityEventRecoveryCodesRegenerated =>
+      'New recovery codes created';
+
+  @override
+  String get securityEventLinkedAccountAdded => 'Linked account added';
+
+  @override
+  String get securityEventLinkedAccountRemoved => 'Linked account removed';
+
+  @override
+  String get securityTotpCodeInvalid =>
+      'That code didn\'t work. Check your authenticator app and try again.';
+
+  @override
+  String get securityTotpSecretLabel => 'Secret key';
+
+  @override
+  String get securityTotpCopySecret => 'Copy secret key';
+
+  @override
+  String get securityTotpRecoveryCodesBody =>
+      'Save these codes somewhere safe. Each code works once if you lose access to your authenticator app. They won\'t be shown again.';
+
+  @override
+  String get securityTotpRecoveryCodesDone => 'I\'ve saved them';
+
+  @override
+  String get securityRegenerateCodesTitle => 'Create new recovery codes?';
+
+  @override
+  String get securityRegenerateCodesBody =>
+      'Your current recovery codes will stop working right away.';
+
+  @override
+  String get securityRegenerateCodesConfirm => 'Create new codes';
+
+  @override
+  String get securityLinkedAccountUnlinked => 'Account unlinked.';
+
+  @override
+  String get securityTotpTurnedOn => 'Two-factor authentication is on.';
+
+  @override
+  String get securityTotpTurnedOff => 'Authenticator app removed.';
+
+  @override
+  String get securityTotpOpenApp => 'Open in authenticator app';
+
+  @override
+  String get securityTotpOpenAppFailed =>
+      'No authenticator app found. Copy the secret key and add it manually.';
+
+  @override
+  String get stFormEssentials => 'Essentials';
+
+  @override
+  String get stFormEssentialsDescription =>
+      'What it is, what it costs and when it renews.';
+
+  @override
+  String get stFormMoreDetails => 'More details';
+
+  @override
+  String get stFormMoreDetailsDescription =>
+      'Optional: provider, website, start date, payment, contract and notes.';
+
+  @override
+  String get stFormCustomDays => 'Repeats every (days)';
+
+  @override
+  String get stFormCustomDaysInvalid =>
+      'Enter a whole number of days from 1 to 3650';
+
+  @override
+  String get stFormAmountInvalid => 'Enter an amount greater than 0, e.g. 9.99';
+
+  @override
+  String get stFormNameTooLong => 'Use 255 characters or fewer';
+
+  @override
+  String get stFormStartDate => 'Start date';
+
+  @override
+  String get stFormNextBeforeStart =>
+      'The next billing date can\'t be before the start date';
+
+  @override
+  String get stFormNotSet => 'Not set';
+
+  @override
+  String get stFormClearDate => 'Clear date';
+
+  @override
+  String stFormSelectDate(String label) {
+    return 'Select $label';
+  }
+
+  @override
+  String get stFormPaymentMethodHint => 'e.g. Visa ending 4242, PayPal';
+
+  @override
+  String get stFormUrlHint => 'e.g. netflix.com';
+
+  @override
+  String get stFormAutoRenewSubtitle =>
+      'Renews automatically at the end of each cycle';
+
+  @override
+  String get stFormContractNone => 'No fixed contract';
+
+  @override
+  String get stFormDiscardTitle => 'Discard changes?';
+
+  @override
+  String get stFormDiscardBody =>
+      'You have unsaved changes. If you leave now, they will be lost.';
+
+  @override
+  String get stFormKeepEditing => 'Keep editing';
+
+  @override
+  String get stFormDiscard => 'Discard';
+
+  @override
+  String get stFormNoPermission =>
+      'Only the household owner can change subscriptions.';
+
+  @override
+  String get stFormOpenWebsite => 'Open website';
+
+  @override
+  String get stFormOpenLinkError => 'The link could not be opened.';
+
+  @override
+  String get stFormMoreActions => 'More actions';
+
+  @override
+  String stFormPausedUntil(String date) {
+    return 'Paused until $date';
+  }
+
+  @override
+  String stFormEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stFormNotFoundTitle => 'Subscription not found';
+
+  @override
+  String get stFormNotFoundBody =>
+      'It may have been deleted on another device.';
+
+  @override
+  String get stFormBackToList => 'Back to subscriptions';
+
+  @override
+  String get stFormDocumentOpen => 'Open document';
+
+  @override
+  String stFormDocumentDeleteTitle(String title) {
+    return 'Delete \"$title\"?';
+  }
+
+  @override
+  String get stFormDocumentDeleteBody =>
+      'The document is removed from this subscription.';
+
+  @override
+  String get stFormDocumentDelete => 'Delete document';
+
+  @override
+  String get stFormDocumentDeleted => 'Document deleted';
+
+  @override
+  String get stFormDocumentAdded => 'Document added';
+
+  @override
+  String get stFormDocumentType => 'Type';
+
+  @override
+  String get stFormDocTypeDocument => 'Document';
+
+  @override
+  String get stFormDocTypeInvoice => 'Invoice';
+
+  @override
+  String get stFormDocTypeContract => 'Contract';
+
+  @override
+  String get stFormDocTypeReceipt => 'Receipt';
+
+  @override
+  String get stFormDocumentUrlHint =>
+      'Link to the file, e.g. in your cloud storage';
+
+  @override
+  String get stFormBudgetDelete => 'Remove budget';
+
+  @override
+  String get stFormBudgetClearAll => 'Clear all budgets';
+
+  @override
+  String get stFormBudgetClearBody =>
+      'Every monthly limit will be removed. Subscriptions are not affected.';
+
+  @override
+  String stFormBudgetRemoveTitle(String currency) {
+    return 'Remove the $currency budget?';
+  }
+
+  @override
+  String get stFormBudgetSaved => 'Budget saved';
+
+  @override
+  String get stFormBudgetRemoved => 'Budget removed';
+
+  @override
+  String stFormBudgetPercentUsed(String percent) {
+    return '$percent used';
+  }
+
+  @override
+  String stFormBudgetExcluded(String currencies) {
+    return 'Not counted (no budget): $currencies';
+  }
+
+  @override
+  String stFormBudgetEdit(String currency) {
+    return 'Edit $currency budget';
+  }
+
+  @override
+  String get stFormExportError => 'The export could not be created. Try again.';
+
+  @override
+  String get stFormMixedCurrencies => 'Totals per currency';
+
+  @override
+  String get stFormImportMapsTo => 'Maps to';
+
+  @override
+  String stFormImportReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows ready to import',
+      one: '1 row ready to import',
+      zero: 'No rows ready to import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stFormImportSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows will be skipped',
+      one: '1 row will be skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stFormImportMissingColumns(String fields) {
+    return 'Choose a column for: $fields';
+  }
+
+  @override
+  String get stFormImportErrName => 'name is missing';
+
+  @override
+  String get stFormImportErrAmount => 'amount is not a positive number';
+
+  @override
+  String get stFormImportErrCurrency =>
+      'currency must be a 3-letter code like EUR';
+
+  @override
+  String get stFormImportErrCycle =>
+      'billing cycle is not weekly, monthly, quarterly or yearly';
+
+  @override
+  String get stFormImportErrDate => 'date is not valid (use YYYY-MM-DD)';
+
+  @override
+  String stFormImportCommitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count subscriptions',
+      one: 'Import 1 subscription',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stFormImportTruncated(int shown, int total) {
+    return 'Only the first $shown of $total rows can be imported at once.';
+  }
+
+  @override
+  String get stFormImportFailedRows => 'Rows that failed';
+
+  @override
+  String get stFormImportViewList => 'View subscriptions';
+
+  @override
+  String get stFormImportChooseAnother => 'Choose another file';
+
+  @override
+  String get stFormImportDefaultsNote =>
+      'Missing category becomes Other. Missing start date becomes today; missing next billing date is calculated from the start date and cycle.';
+
+  @override
+  String stFormRequiredMark(String label) {
+    return '$label *';
+  }
+
+  @override
+  String stListMoreCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count more currencies',
+      one: '+1 more currency',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stListRenewingSoon => 'Renewing soon';
+
+  @override
+  String stListResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subscriptions',
+      one: '1 subscription',
+      zero: 'No subscriptions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stListDashboardEmptyBody =>
+      'Add the services you pay for regularly, like streaming, software or insurance, to see your monthly spend and upcoming renewals in one place. Already have a list? Import it from a CSV file.';
+
+  @override
+  String stListRenewalInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Renews in $count days',
+      one: 'Renews tomorrow',
+      zero: 'Renews today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stListHealthOk => 'Healthy';
+
+  @override
+  String get stListHealthMissingPayment => 'No payment method';
+
+  @override
+  String get stListActivityCreated => 'Added';
+
+  @override
+  String get stListActivityUpdated => 'Updated';
+
+  @override
+  String get stListActivityPaused => 'Paused';
+
+  @override
+  String get stListActivityResumed => 'Resumed';
+
+  @override
+  String get stListActivityCancelled => 'Cancelled';
+
+  @override
+  String get stListActivityReactivated => 'Reactivated';
+
+  @override
+  String get stListActivityReminded => 'Reminder sent';
+
+  @override
+  String get maintenanceStatusOverdue => 'Overdue';
+
+  @override
+  String get maintenanceFilterAll => 'All';
+
+  @override
+  String get maintenanceFilterOverdue => 'Overdue';
+
+  @override
+  String get maintenanceFilterThisWeek => 'This week';
+
+  @override
+  String get maintenanceFilterThisMonth => 'This month';
+
+  @override
+  String get maintenanceFilterEmptyTitle => 'Nothing matches this filter';
+
+  @override
+  String get maintenanceFilterEmptyBody =>
+      'Choose another filter to see more entries.';
+
+  @override
+  String get maintenanceShowAll => 'Show all';
+
+  @override
+  String get maintenanceSearchHint => 'Search maintenance';
+
+  @override
+  String get maintenanceEntryGoneSnackbar => 'This entry no longer exists.';
+
+  @override
+  String get subTrackerConflictAlreadyCancelled =>
+      'This subscription is already cancelled.';
+
+  @override
+  String get subTrackerConflictNotCancelled =>
+      'This subscription isn\'t cancelled.';
+
+  @override
+  String get subTrackerConflictPauseCancelled =>
+      'A cancelled subscription can\'t be paused.';
+
+  @override
+  String get subTrackerConflictAlreadyPaused =>
+      'This subscription is already paused.';
+
+  @override
+  String get subTrackerConflictNotPaused => 'This subscription isn\'t paused.';
+
+  @override
+  String get subTrackerConflictChanged =>
+      'This subscription was changed on another device. Check it and try again.';
+
+  @override
+  String subTrackerHistoryCurrencyNote(String currency) {
+    return 'Amounts in $currency. Other currencies aren\'t included.';
+  }
+
+  @override
+  String get maintenanceSnoozeAction => 'Snooze';
+
+  @override
+  String get maintenanceSnoozeTitle => 'Snooze until';
+
+  @override
+  String get maintenanceSnoozeOneWeek => '1 week';
+
+  @override
+  String get maintenanceSnoozeTwoWeeks => '2 weeks';
+
+  @override
+  String get maintenanceSnoozeOneMonth => '1 month';
+
+  @override
+  String get maintenanceSnoozePickDate => 'Pick a date';
+
+  @override
+  String maintenanceSnoozedSnackbar(String date) {
+    return 'Snoozed until $date';
+  }
+
+  @override
+  String get maintenanceSnoozeErrorSnackbar => 'Could not snooze. Try again.';
+
+  @override
+  String get maintenanceLoadMoreAction => 'Load more';
+
+  @override
+  String get maintenanceLoadMoreError => 'Could not load more entries.';
+
+  @override
+  String get maintenanceSelectItemTitle => 'Choose an item';
+
+  @override
+  String get maintenanceSelectItemHint => 'Search items';
+
+  @override
+  String get maintenanceItemsLoadError => 'Could not load your items.';
+
+  @override
+  String maintenanceDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String maintenanceCompletedOnDate(String date) {
+    return 'Completed $date';
+  }
+
+  @override
+  String get maintenanceNoDate => 'No date';
+
+  @override
+  String maintenanceOpenItem(String name) {
+    return 'Open item $name';
+  }
+
+  @override
+  String payWizardStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get payWizardStep1Body =>
+      'A one-time license lets you run Hoomi on your own server. After purchase you\'ll connect the app to it.';
+
+  @override
+  String get payGuardUpgradeBody => 'Upgrade your plan to unlock this feature.';
+
+  @override
+  String payGuardVerifyError(String featureName) {
+    return 'Couldn\'t verify your access to $featureName.';
+  }
+
+  @override
+  String get payGuardVerifyErrorGeneric =>
+      'Couldn\'t verify your access to this feature.';
+
+  @override
+  String get payCheckoutOpened =>
+      'Checkout opened in your browser. Your plan updates when you return to Hoomi.';
+
+  @override
+  String get printingExtraFieldCreateTitle => 'Create extra field';
+
+  @override
+  String get printingExtraFieldEditTitle => 'Edit extra field';
+
+  @override
+  String get printingExtraFieldCreateAction => 'Create';
+
+  @override
+  String get printingExtraFieldNameLabel => 'Name';
+
+  @override
+  String get printingExtraFieldNameRequired => 'Name is required';
+
+  @override
+  String get printingExtraFieldTypeLabel => 'Field type';
+
+  @override
+  String get printingExtraFieldTypeText => 'Text';
+
+  @override
+  String get printingExtraFieldTypeNumber => 'Number';
+
+  @override
+  String get printingExtraFieldTypeSelect => 'Single choice';
+
+  @override
+  String get printingExtraFieldTypeMultiselect => 'Multiple choice';
+
+  @override
+  String get printingExtraFieldTypeDate => 'Date';
+
+  @override
+  String get printingExtraFieldTypeBoolean => 'Yes / No';
+
+  @override
+  String get printingExtraFieldUnitLabel => 'Unit (optional)';
+
+  @override
+  String get printingExtraFieldUnitHint => 'mm, g, °C, …';
+
+  @override
+  String get printingExtraFieldDefaultLabel => 'Default value (optional)';
+
+  @override
+  String get printingExtraFieldDefaultHintNumber => 'e.g. 1.75';
+
+  @override
+  String get printingExtraFieldDefaultHintDate => 'YYYY-MM-DD';
+
+  @override
+  String get printingExtraFieldDefaultHintBoolean => 'true or false';
+
+  @override
+  String get printingExtraFieldDefaultInvalid =>
+      'This value doesn\'t match the field type';
+
+  @override
+  String get printingExtraFieldChoiceLabel => 'Choice';
+
+  @override
+  String get printingExtraFieldAddChoice => 'Add choice';
+
+  @override
+  String get printingExtraFieldChoicesRequired => 'Add at least one choice';
+
+  @override
+  String get printingExtraFieldSortOrderLabel => 'Sort order';
+
+  @override
+  String get printingExtraFieldWholeNumber => 'Enter a whole number';
+
+  @override
+  String printingExtraFieldAppliesTo(String entity) {
+    return 'Applies to: $entity';
+  }
+
+  @override
+  String printingExtraFieldSaved(String name) {
+    return 'Extra field \"$name\" saved';
+  }
+
+  @override
+  String get printingExtraFieldSaveFailed =>
+      'Couldn\'t save the extra field. Try again.';
+
+  @override
+  String get printingWidgetStatCardsSubtitle =>
+      'Inventory, cost, and job summary cards';
+
+  @override
+  String get printingWidgetConsumptionSubtitle => 'Filament usage over time';
+
+  @override
+  String get printingWidgetSpendSubtitle => 'Spending trends';
+
+  @override
+  String get printingWidgetUsageByTypeSubtitle => 'Breakdown by filament type';
+
+  @override
+  String get printingWidgetCostByMaterialSubtitle => 'Cost grouped by material';
+
+  @override
+  String get printingWidgetTimeByMaterialSubtitle => 'Print hours by material';
+
+  @override
+  String get printingWidgetTimeByPrinterSubtitle => 'Print hours per printer';
+
+  @override
+  String get printingSettingsMonthsSuffix => 'mo';
+
+  @override
+  String get printingSettingsDiscardTitle => 'Discard unsaved changes?';
+
+  @override
+  String get printingSettingsKeepEditing => 'Keep editing';
+
+  @override
+  String get printingBackupInvalidFile =>
+      'This file isn\'t a valid 3D printing backup.';
+
+  @override
+  String get printingPrinterAutoJobsTitle => 'Auto-tracked jobs';
+
+  @override
+  String get printingPrinterAutoJobsEmpty =>
+      'No auto-tracked jobs yet for this printer.';
+
+  @override
+  String get printingPrinterAutoJobsError => 'Couldn\'t load jobs.';
+
+  @override
+  String get printingJobUntitled => 'Untitled job';
+
+  @override
+  String get printingPrinterTestLoopbackRejected =>
+      'Can\'t test a printer on a loopback or link-local address';
+
+  @override
+  String get printingPrinterUrlInvalid =>
+      'Enter a valid URL starting with http://, https://, ws:// or wss://';
+
+  @override
+  String get printingLabelPresetWholeNumberMin1 =>
+      'Enter a whole number of at least 1.';
+
+  @override
+  String get printingFilamentFormResinTypeLabel => 'Resin type (optional)';
+
+  @override
+  String get printingFilamentFormMaterialHint => 'e.g. PLA, PETG';
+
+  @override
+  String get printingFilamentFormResinTypeHint => 'e.g. Standard, ABS-like';
+
+  @override
+  String get printingFilamentFormSectionBasics => 'Basics';
+
+  @override
+  String get printingFilamentFormSectionFilament => 'Filament settings';
+
+  @override
+  String get printingFilamentFormSectionResin => 'Resin settings';
+
+  @override
+  String get printingFilamentFormSectionCosts => 'Costs & details';
+
+  @override
+  String get printingFilamentFormManufacturerNone => 'None';
+
+  @override
+  String get printingFilamentFormDensityInvalid =>
+      'Enter a density greater than 0';
+
+  @override
+  String get printingFilamentFormNumberInvalid => 'Enter a valid number';
+
+  @override
+  String get printingFilamentFormTempRangeInvalid =>
+      'Max must not be below min';
+
+  @override
+  String get printingFilamentFormColorNameLabel => 'Color name (optional)';
+
+  @override
+  String printingFilamentFormColorsLabel(int count) {
+    return 'Colors ($count/5)';
+  }
+
+  @override
+  String get printingFilamentFormMaxColors => 'Maximum 5 colors';
+
+  @override
+  String printingFilamentFormRemoveColor(String color) {
+    return 'Remove color $color';
+  }
+
+  @override
+  String get printingTriStateYes => 'Yes';
+
+  @override
+  String get printingTriStateNo => 'No';
+
+  @override
+  String get printingFilamentFormNetWeight => 'Net weight (g)';
+
+  @override
+  String get printingFilamentFormSpoolWeight => 'Empty spool weight (g)';
+
+  @override
+  String get printingFilamentFormArticleNumber => 'Article number (optional)';
+
+  @override
+  String get printingFilamentDeleteHasSpools =>
+      'This material is still used by spools. Delete or reassign them first.';
+
+  @override
+  String get printingFilamentDeleteFailed =>
+      'Couldn\'t delete material. Try again.';
+
+  @override
+  String get printingCatalogEmptyFiltersBody =>
+      'No catalog entries match the active filters.';
+
+  @override
+  String get printingCatalogFilterCustomMaterial => 'Custom…';
+
+  @override
+  String get printingCatalogFilterCustomMaterialHint => 'e.g. PLA-CF';
+
+  @override
+  String printingCatalogSelectionCapHint(int max) {
+    return 'Select up to $max entries to import';
+  }
+
+  @override
+  String get printingCatalogBulkResultConflicts => 'Name conflicts';
+
+  @override
+  String get printingImportSheetErrorGeneric =>
+      'Couldn\'t import this filament. Try again.';
+
+  @override
+  String get printingSpoolArchiveConfirmTitle => 'Archive spool?';
+
+  @override
+  String get printingSpoolUnarchiveConfirmTitle => 'Unarchive spool?';
+
+  @override
+  String get printingSpoolArchiveConfirmBody =>
+      'It will be hidden from active lists. You can unarchive it at any time.';
+
+  @override
+  String get printingSpoolUnarchiveConfirmBody =>
+      'It will reappear in active lists.';
+
+  @override
+  String get printingSpoolArchivedSnackbar => 'Spool archived';
+
+  @override
+  String get printingSpoolUnarchivedSnackbar => 'Spool unarchived';
+
+  @override
+  String printingSpoolOpenLocationSemantics(String name) {
+    return 'Open location $name';
+  }
+
+  @override
+  String get printingSpoolLoadError =>
+      'Could not load this spool. Check your connection and try again.';
+
+  @override
+  String get printingSpoolDeleteError => 'Could not delete spool. Try again.';
+
+  @override
+  String get printingJobDeleteError => 'Could not delete job. Try again.';
+
+  @override
+  String get printingJobFormContinue => 'Continue';
+
+  @override
+  String get printingJobFormPrinterNone => 'No printer';
+
+  @override
+  String get printingJobFormPrinterLabel => 'Printer (optional)';
+
+  @override
+  String get printingJobFormNameRequired => 'Enter a job name';
+
+  @override
+  String get printingJobFormInvalidNumber => 'Enter a number of 0 or more';
+
+  @override
+  String printingJobFormSpoolRemaining(String grams) {
+    return 'Spool remaining: $grams g';
+  }
+
+  @override
+  String printingJobFormExceedsRemaining(String grams) {
+    return 'Weight used exceeds what is left on the spool ($grams g)';
+  }
+
+  @override
+  String get printingJobFormLockedHelper =>
+      'Can\'t be changed after the job is created';
+
+  @override
+  String get printingPriceInvalid => 'Enter a valid price';
+
+  @override
+  String printingSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String printingWeightHistoryJobRef(String id) {
+    return 'Job $id';
+  }
+
+  @override
+  String get printingSpendFilterOneYear => '1Y';
+
+  @override
+  String get printingSpendFilterTwoYears => '2Y';
+
+  @override
+  String get printingSpendFilterAll => 'All';
+
+  @override
+  String get printingChartNoData => 'No data yet';
+
+  @override
+  String get printingSpoolMoveFailed => 'Couldn\'t move the spool. Try again.';
+
+  @override
+  String get reportsExportsHeader => 'Export';
+
+  @override
+  String get reportsInsightsHeader => 'Insights';
+
+  @override
+  String get reportsInsuranceAllLocations => 'All locations';
+
+  @override
+  String get reportsInsuranceAllTags => 'All tags';
+
+  @override
+  String get reportsInsuranceNoLocations => 'No locations yet';
+
+  @override
+  String get reportsInsuranceNoTags => 'No tags yet';
+
+  @override
+  String get reportsInsuranceFiltersError =>
+      'Couldn\'t load the filter options.';
+
+  @override
+  String get reportsLabelRows => 'Rows';
+
+  @override
+  String get reportsLabelPageSetup => 'Page setup';
+
+  @override
+  String get reportsLabelSheetWidth => 'Sheet width (mm)';
+
+  @override
+  String get reportsLabelSheetHeight => 'Sheet height (mm)';
+
+  @override
+  String get reportsLabelTopMargin => 'Top/bottom margin (mm)';
+
+  @override
+  String get reportsLabelSideMargin => 'Side margins (mm)';
+
+  @override
+  String get reportsLabelStartPosition => 'Start at label';
+
+  @override
+  String get reportsLabelStartPositionHint =>
+      'Skip labels already used on the first sheet.';
+
+  @override
+  String reportsLabelLayoutInvalid(int min) {
+    return 'Labels don\'t fit: each one needs at least $min mm. Check rows, columns, margins and start position.';
+  }
+
+  @override
+  String reportsLabelCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count labels',
+      one: '1 label',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsLabelPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsErrorForbidden =>
+      'You don\'t have permission to export reports.';
+
+  @override
+  String get reportsErrorGeneric => 'Couldn\'t create the file. Try again.';
+
+  @override
+  String reportsCachedCopyShared(String date) {
+    return 'Couldn\'t reach the server, so the copy saved on $date was shared.';
+  }
+
+  @override
+  String get tagsSearchHint => 'Search tags';
+
+  @override
+  String tagsItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tagsEmptyTitle => 'No tags yet';
+
+  @override
+  String get tagsEmptySubtitle =>
+      'Tags group items across locations, like “Fragile” or “Under warranty”.';
+
+  @override
+  String get tagsCreateFirst => 'Create first tag';
+
+  @override
+  String tagsNoMatches(String query) {
+    return 'No tags match “$query”';
+  }
+
+  @override
+  String get tagsFieldName => 'Name';
+
+  @override
+  String get tagsFieldNameRequired => 'Enter a tag name';
+
+  @override
+  String get tagsFieldDescription => 'Description (optional)';
+
+  @override
+  String get tagsFieldColor => 'Color';
+
+  @override
+  String get tagsColorCustom => 'Custom color';
+
+  @override
+  String tagsColorOption(String color) {
+    return 'Color $color';
+  }
+
+  @override
+  String get tagsCreateAction => 'Create tag';
+
+  @override
+  String get tagsSaveFailed => 'Couldn\'t save the tag. Try again.';
+
+  @override
+  String get tagsDeleteFailed => 'Couldn\'t delete the tag. Try again.';
+
+  @override
+  String get tagsActionForbidden =>
+      'You don\'t have permission to change tags.';
+
+  @override
+  String get tagsActionOffline =>
+      'You\'re offline. Connect to the internet and try again.';
+
+  @override
+  String tagsDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String tagsDeleteDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It will be removed from $count items.',
+      one: 'It will be removed from 1 item.',
+      zero: 'No items use this tag.',
+    );
+    return '$_temp0 The items themselves are kept.';
+  }
+
+  @override
+  String get tagsDeleteKeep => 'Keep tag';
+
+  @override
+  String tagsDeleted(String name) {
+    return 'Tag “$name” deleted';
+  }
+
+  @override
+  String get tagDetailItemsHeader => 'Tagged items';
+
+  @override
+  String get tagDetailEmptyTitle => 'No items with this tag';
+
+  @override
+  String get tagDetailEmptySubtitle =>
+      'Add this tag to an item to see it here.';
+
+  @override
+  String get tagDetailLoadFailed =>
+      'Couldn\'t load this tag. Check your connection and try again.';
+
+  @override
+  String get tagDetailNotFound => 'This tag no longer exists.';
+
+  @override
+  String get tagDetailLoadMore => 'Load more items';
+
+  @override
+  String get itemTemplatesDefaultsSection => 'Item defaults';
+
+  @override
+  String get itemTemplatesDefaultsHint =>
+      'New items created from this template start with these values.';
+
+  @override
+  String get itemTemplatesItemName => 'Item name';
+
+  @override
+  String get itemTemplatesItemNameHelper =>
+      'Leave empty to use the template name.';
+
+  @override
+  String get itemTemplatesItemNameRequired => 'Item name is required.';
+
+  @override
+  String get itemTemplatesItemDescription => 'Item description';
+
+  @override
+  String get itemTemplatesQuantity => 'Quantity';
+
+  @override
+  String get itemTemplatesQuantityInvalid =>
+      'Enter a whole number of 1 or more.';
+
+  @override
+  String get itemTemplatesLocation => 'Location';
+
+  @override
+  String get itemTemplatesNoLocation => 'No location';
+
+  @override
+  String get itemTemplatesLocationRequired => 'Choose where the item goes.';
+
+  @override
+  String get itemTemplatesClearLocation => 'Clear location';
+
+  @override
+  String get itemTemplatesTags => 'Tags';
+
+  @override
+  String get itemTemplatesNoTags => 'No tags';
+
+  @override
+  String get itemTemplatesManufacturer => 'Manufacturer';
+
+  @override
+  String get itemTemplatesModelNumber => 'Model number';
+
+  @override
+  String get itemTemplatesInsured => 'Insured';
+
+  @override
+  String get itemTemplatesLifetimeWarranty => 'Lifetime warranty';
+
+  @override
+  String get itemTemplatesWarrantyDetails => 'Warranty details';
+
+  @override
+  String get itemTemplatesNotes => 'Notes';
+
+  @override
+  String get itemTemplatesCustomFields => 'Custom fields';
+
+  @override
+  String get itemTemplatesYes => 'Yes';
+
+  @override
+  String get itemTemplatesNo => 'No';
+
+  @override
+  String itemTemplatesCreatedOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String itemTemplatesUpdatedOn(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get itemTemplatesNotFoundTitle => 'Template not found';
+
+  @override
+  String get itemTemplatesNotFoundBody =>
+      'It may have been deleted on another device.';
+
+  @override
+  String get itemTemplatesBackToList => 'Back to templates';
+
+  @override
+  String get itemTemplatesDetailLoadError => 'Could not load this template.';
+
+  @override
+  String get itemTemplatesCreateItemTitle => 'Create item from template';
+
+  @override
+  String itemTemplatesCreateItemBody(String name) {
+    return 'Values come from \"$name\". Change anything before creating the item.';
+  }
+
+  @override
+  String itemTemplatesMoreActions(String name) {
+    return 'More actions for $name';
+  }
+
+  @override
+  String get wardrobeAiStatusPending => 'Pending';
+
+  @override
+  String get wardrobeAiStatusAccepted => 'Accepted';
+
+  @override
+  String get wardrobeAiStatusRejected => 'Rejected';
+
+  @override
+  String get wardrobeAiStatusSuppressed => 'Hidden';
+
+  @override
+  String get wardrobeAiStatusFailed => 'Failed';
+
+  @override
+  String get wardrobeAiStatusRunning => 'Running';
+
+  @override
+  String get wardrobeAiStatusSucceeded => 'Completed';
+
+  @override
+  String get wardrobeAiStatusUnavailable => 'Provider unavailable';
+
+  @override
+  String get wardrobeAiBatchKindPhoto => 'Photo analysis';
+
+  @override
+  String get wardrobeAiBatchKindLabel => 'Care label';
+
+  @override
+  String get wardrobeAiBatchKindReceipt => 'Receipt';
+
+  @override
+  String get wardrobeAiSourceOcr => 'Text recognition';
+
+  @override
+  String get wardrobeAiSourceClassify => 'Classification';
+
+  @override
+  String get wardrobeAiSourceColour => 'Color detection';
+
+  @override
+  String get wardrobeAiSourceMaterial => 'Material detection';
+
+  @override
+  String get wardrobeAiSourceGenerated => 'AI generated';
+
+  @override
+  String get wardrobeAiErrorPolicyDenied => 'the provider refused the request';
+
+  @override
+  String get wardrobeAiErrorInvalidApiKey => 'the API key was rejected';
+
+  @override
+  String get wardrobeAiErrorModelUnavailable =>
+      'the selected model isn\'t available';
+
+  @override
+  String get wardrobeAiErrorProviderUnavailable =>
+      'the provider couldn\'t be reached';
+
+  @override
+  String get wardrobeAiErrorUnknown => 'unknown error';
+
+  @override
+  String get wardrobeAiSuggestionWaiting => 'Waiting for the AI provider';
+
+  @override
+  String wardrobeAiProposalConfidence(String percent) {
+    return '$percent confidence';
+  }
+
+  @override
+  String get wardrobeAiActionFailed =>
+      'Couldn\'t save your decision. Try again.';
+
+  @override
+  String get wardrobeAiActionConflict =>
+      'This was already decided elsewhere. The list was refreshed.';
+
+  @override
+  String get wardrobeAiSuggestionAcceptedToast => 'Suggestion accepted';
+
+  @override
+  String get wardrobeAiSuggestionRejectedToast => 'Suggestion dismissed';
+
+  @override
+  String get wardrobeAiProposalAcceptedToast => 'Applied to the item';
+
+  @override
+  String get wardrobeAiProposalRejectedToast => 'Proposal rejected';
+
+  @override
+  String get wardrobeAiProposalRestoredToast => 'Proposal restored';
+
+  @override
+  String get wardrobeAiConsentProviderFallback => 'your configured AI provider';
+
+  @override
+  String get wardrobeAiSuggestionDetailsEmpty => 'No details yet.';
+
+  @override
+  String wardrobeAiAuditDurationMs(String duration) {
+    return '$duration ms';
+  }
+
+  @override
+  String wardrobeAiAuditBatchSummary(String accepted, String total) {
+    return '$accepted of $total accepted';
+  }
+
+  @override
+  String get wardrobeAiSettingsOwnerOnly =>
+      'Only the collection owner can change AI settings.';
+
+  @override
+  String get wardrobeAiSettingsModelRequired =>
+      'Enter a model to turn on the provider';
+
+  @override
+  String get wardrobeAiSettingsBaseUrlInvalid =>
+      'Enter a valid http(s) address without query or credentials';
+
+  @override
+  String get wardrobeAiSettingsClearKeyConfirmTitle => 'Remove the API key?';
+
+  @override
+  String get wardrobeAiSettingsClearKeyConfirmBody =>
+      'The AI provider and suggestions will be turned off until you save a new key.';
+
+  @override
+  String get wardrobeAiSettingsClearKeyAction => 'Remove';
+
+  @override
+  String get wardrobeAiSettingsKeyCleared => 'API key removed';
+
+  @override
+  String get wardrobeAiSettingsFlagError =>
+      'Couldn\'t change this setting. Try again.';
+
+  @override
+  String get wardrobeAiSettingsInvalidInput =>
+      'Some settings were rejected. Check the address, model and timeout.';
+
+  @override
+  String get wardrobeAiTestRequestError =>
+      'Couldn\'t run the connection test. Try again.';
+
+  @override
+  String get wardrobeAiTestUseModelHint => 'Tap a model to use it';
+
+  @override
+  String get wardrobeAiTestSelectedModelMissing =>
+      'The model you entered isn\'t offered by this provider.';
+
+  @override
+  String get wardrobeAiTestSaveHint =>
+      'Save your settings to keep this result.';
+
+  @override
+  String get wardrobeImportSourcePasteDesc =>
+      'Paste a product description or listing text';
+
+  @override
+  String get wardrobeImportSourceBarcodeDesc =>
+      'Scan or type the barcode on the tag';
+
+  @override
+  String get wardrobeImportSourceUrlDesc => 'Read details from a product page';
+
+  @override
+  String get wardrobeImportSourceSpreadsheetDesc =>
+      'Import many items at once from a CSV file';
+
+  @override
+  String get wardrobeImportUrlInvalid =>
+      'Enter a full web address starting with http:// or https://';
+
+  @override
+  String get wardrobeImportSourceUnavailable =>
+      'This import source isn\'t available on this server.';
+
+  @override
+  String get wardrobeImportNetworkError =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get wardrobeImportSelectAtLeastOne =>
+      'Select at least one field to import';
+
+  @override
+  String get wardrobeImportPreviewHint =>
+      'Uncheck anything you don\'t want. You can review the item before saving it.';
+
+  @override
+  String get wardrobeImportFieldBrand => 'Brand';
+
+  @override
+  String get wardrobeImportFieldSubcategory => 'Subcategory';
+
+  @override
+  String get wardrobeImportFieldMaterial => 'Material';
+
+  @override
+  String get wardrobeImportFieldEan => 'EAN / barcode';
+
+  @override
+  String get wardrobeImportFieldSku => 'SKU / article number';
+
+  @override
+  String wardrobeImportSpreadsheetColumnLetter(String letter) {
+    return 'Column $letter';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetColumnSample(String value) {
+    return 'e.g. $value';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows to import',
+      one: '1 row to import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSpreadsheetMappingHint =>
+      'Match each column to a wardrobe field. Columns set to Skip are ignored. The import is saved right away.';
+
+  @override
+  String get wardrobeImportSpreadsheetNameRequired =>
+      'Map one column to Name. Every item needs a name.';
+
+  @override
+  String get wardrobeImportSpreadsheetImportAction => 'Import items';
+
+  @override
+  String wardrobeImportSpreadsheetSkippedRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows were skipped',
+      one: '1 row was skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSpreadsheetReadError =>
+      'Couldn\'t read this file. Choose a CSV or TSV file with data rows.';
+
+  @override
+  String get wardrobeImportSpreadsheetTooManyRows =>
+      'This file has more than 5,000 rows. Split it into smaller files.';
+
+  @override
+  String get wardrobeImportImportMore => 'Import more';
+
+  @override
+  String get wardrobeExportCsvPreparing => 'Preparing your export…';
+
+  @override
+  String wardrobeExportCsvSaved(String path) {
+    return 'Export saved to $path';
+  }
+
+  @override
+  String get wardrobeExportCsvSaveDialogTitle => 'Save wardrobe export';
+
+  @override
+  String wardrobeShareExpiresOn(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String wardrobeShareExpiredOn(String date) {
+    return 'Expired $date';
+  }
+
+  @override
+  String wardrobeShareRevokedOn(String date) {
+    return 'Revoked $date';
+  }
+
+  @override
+  String wardrobeShareCreatedOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String get wardrobeShareNeverExpires => 'Never expires';
+
+  @override
+  String get wardrobeShareRevokedToast => 'Link revoked';
+
+  @override
+  String get wardrobeShareRevokeError =>
+      'Couldn\'t revoke this link. Try again.';
+
+  @override
+  String get wardrobeShareShareLinkAction => 'Share link';
+
+  @override
+  String get wardrobeSharesEmptyHint =>
+      'To share, select items in your wardrobe and tap Share.';
+
+  @override
+  String get wardrobeShareExpiryLabel => 'Link expires';
+
+  @override
+  String wardrobeShareExpiresEndOfDay(String date) {
+    return 'At the end of $date';
+  }
+
+  @override
+  String get wardrobeShareClearExpiry => 'Remove expiry date';
+
+  @override
+  String get wardrobeShareWhatIsShared =>
+      'Anyone with the link can see each item\'s name, category, colors, size and photos that aren\'t private. Purchase, resale and lending details stay hidden.';
+
+  @override
+  String get wardrobeShareShowDescription => 'Show description';
+
+  @override
+  String wardrobeShareItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeOwnerOnlyTitle =>
+      'Only the collection owner can open this.';
+
+  @override
+  String get wardrobeShareLinkReadyTitle => 'Link ready';
+
+  @override
+  String wardrobeShareLinkReadyBody(String label) {
+    return 'Send this link to $label. You can revoke it anytime under Shared links.';
+  }
+
+  @override
+  String wardrobeShareMoreActions(String label) {
+    return 'More actions for $label';
+  }
+
+  @override
+  String get wardrobeShareRecipientHint => 'Who is this for? e.g. Mom';
+
+  @override
+  String wardrobeSharedViewerAvailableUntil(String date) {
+    return 'Available until $date';
+  }
+
+  @override
+  String get wardrobeSharedViewerSeasons => 'Seasons';
+
+  @override
+  String get wardrobeSharedViewerOccasions => 'Occasions';
+
+  @override
+  String get wardrobeSharedViewerStyle => 'Style';
+
+  @override
+  String get wardrobeSharedViewerMaterials => 'Materials';
+
+  @override
+  String get wardrobeSharedViewerColors => 'Colors';
+
+  @override
+  String wardrobeSharedViewerPhotoLabel(String name) {
+    return 'Photo of $name';
+  }
+
+  @override
+  String get wardrobeHomeLoadingItems => 'Loading your wardrobe…';
+
+  @override
+  String get wardrobeHomeSearchHint => 'Search by name, brand, or notes';
+
+  @override
+  String get wardrobeHomeSortTooltip => 'Sort items';
+
+  @override
+  String get wardrobeHomeSortNameAsc => 'Name (A–Z)';
+
+  @override
+  String get wardrobeHomeSortNameDesc => 'Name (Z–A)';
+
+  @override
+  String get wardrobeHomeSortType => 'Type';
+
+  @override
+  String get wardrobeHomeSortNewest => 'Recently added';
+
+  @override
+  String wardrobeHomeAppliedView(String name) {
+    return 'Saved view: $name';
+  }
+
+  @override
+  String wardrobeHomeItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeHomeUnknownCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items need a location',
+      one: '1 item needs a location',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeHomeUnknownChecking => 'Checking where your items are…';
+
+  @override
+  String get wardrobeHomeUnknownAllPlacedTitle => 'Every item has a place';
+
+  @override
+  String get wardrobeHomeUnknownAllPlacedBody =>
+      'Nothing is waiting for a location right now.';
+
+  @override
+  String get wardrobeHomeLoadMoreError => 'Couldn\'t load more results';
+
+  @override
+  String get wardrobeSavedViewUpdateError => 'Couldn\'t update this saved view';
+
+  @override
+  String get wardrobeSavedViewPinError => 'Couldn\'t change the pin';
+
+  @override
+  String get wardrobeSavedViewPinLimitError =>
+      'You can pin up to 4 views. Unpin one first.';
+
+  @override
+  String get wardrobeSavedViewInvalidFilterError =>
+      'This saved view uses a filter that is no longer supported. Delete it and save it again.';
+
+  @override
+  String get wardrobeSavedViewNotFoundError =>
+      'This saved view no longer exists.';
+
+  @override
+  String get wardrobeCareSearchClearAction => 'Clear filters';
+
+  @override
+  String get wardrobeCareSearchIdleHint =>
+      'Choose one or more care instructions, then tap Search.';
+
+  @override
+  String get wardrobeTodayCameraError => 'Couldn\'t open the camera';
+
+  @override
+  String get wardrobeDashboardWidgetOpenTooltip => 'Open Wardrobe';
+
+  @override
+  String get wardrobeDashboardWidgetUnknownItem => 'Unnamed item';
+
+  @override
+  String get wardrobeLookOccasionAny => 'Any occasion';
+
+  @override
+  String get wardrobeLookOccasionCasual => 'Casual';
+
+  @override
+  String get wardrobeLookOccasionWork => 'Work';
+
+  @override
+  String get wardrobeLookOccasionFormal => 'Formal';
+
+  @override
+  String get wardrobeLookOccasionAthletic => 'Sport';
+
+  @override
+  String get wardrobeLookOccasionLoungewear => 'Lounging at home';
+
+  @override
+  String get wardrobeLookOccasionOutdoor => 'Outdoors';
+
+  @override
+  String get wardrobeLookOccasionWedding => 'Wedding';
+
+  @override
+  String get wardrobeLookOccasionFuneral => 'Funeral';
+
+  @override
+  String get wardrobeLookOccasionDate => 'Date';
+
+  @override
+  String get wardrobeLookOccasionParty => 'Party';
+
+  @override
+  String get wardrobeLookOccasionTravel => 'Travel';
+
+  @override
+  String get wardrobeLookSeasonAllSeason => 'All seasons';
+
+  @override
+  String get wardrobeLookSeasonSpring => 'Spring';
+
+  @override
+  String get wardrobeLookSeasonSummer => 'Summer';
+
+  @override
+  String get wardrobeLookSeasonAutumn => 'Autumn';
+
+  @override
+  String get wardrobeLookSeasonWinter => 'Winter';
+
+  @override
+  String get wardrobeLookWeatherAny => 'Any weather';
+
+  @override
+  String get wardrobeLookWeatherHot => 'Hot';
+
+  @override
+  String get wardrobeLookWeatherWarm => 'Warm';
+
+  @override
+  String get wardrobeLookWeatherMild => 'Mild';
+
+  @override
+  String get wardrobeLookWeatherCool => 'Cool';
+
+  @override
+  String get wardrobeLookWeatherCold => 'Cold';
+
+  @override
+  String get wardrobeLookWeatherRainy => 'Rainy';
+
+  @override
+  String get wardrobeLookWeatherSnowy => 'Snowy';
+
+  @override
+  String get wardrobeLookDressCodeNone => 'No dress code';
+
+  @override
+  String get wardrobeLookDressCodeBusiness => 'Business';
+
+  @override
+  String get wardrobeLookDressCodeBusinessCasual => 'Business casual';
+
+  @override
+  String get wardrobeLookDressCodeSmartCasual => 'Smart casual';
+
+  @override
+  String get wardrobeLookDressCodeCasual => 'Casual';
+
+  @override
+  String get wardrobeLookDressCodeBlackTie => 'Black tie';
+
+  @override
+  String get wardrobeLookDressCodeCocktail => 'Cocktail';
+
+  @override
+  String get wardrobeLookDressCodeCostume => 'Costume';
+
+  @override
+  String get wardrobeLookDressCodeActivewear => 'Activewear';
+
+  @override
+  String get wardrobeLookRoleTop => 'Top';
+
+  @override
+  String get wardrobeLookRoleBottom => 'Bottom';
+
+  @override
+  String get wardrobeLookRoleOuterwear => 'Outerwear';
+
+  @override
+  String get wardrobeLookRoleFootwear => 'Footwear';
+
+  @override
+  String get wardrobeLookRoleAccessory => 'Accessory';
+
+  @override
+  String get wardrobeLookRoleOnesie => 'One-piece';
+
+  @override
+  String get wardrobeLookRoleOther => 'Other';
+
+  @override
+  String get wardrobeRuleKindExcludes => 'Never wear together';
+
+  @override
+  String get wardrobeRuleKindRequires => 'Always wear with';
+
+  @override
+  String get wardrobeRuleKindClashesWith => 'Colours clash';
+
+  @override
+  String get wardrobeRuleKindRestrictedTo => 'Restricted to';
+
+  @override
+  String get wardrobeRuleKindHelpExcludes =>
+      'Flags a look that contains both items.';
+
+  @override
+  String get wardrobeRuleKindHelpRequires =>
+      'Flags a look that has the first item but not the second.';
+
+  @override
+  String get wardrobeRuleKindHelpClashesWith =>
+      'Flags a look that mixes these two colours.';
+
+  @override
+  String get wardrobeRuleKindHelpRestrictedTo =>
+      'Flags a look that uses this item or category for any other occasion.';
+
+  @override
+  String get wardrobeRuleOccasionsLabel => 'Allowed occasions';
+
+  @override
+  String get wardrobeRuleDimensionItem => 'Item';
+
+  @override
+  String get wardrobeRuleDimensionCategory => 'Category';
+
+  @override
+  String get wardrobeRuleDimensionSubcategory => 'Subcategory';
+
+  @override
+  String get wardrobeRuleDimensionColour => 'Colour';
+
+  @override
+  String get wardrobeRuleDimensionSeason => 'Season';
+
+  @override
+  String get wardrobeRuleDimensionFormality => 'Formality';
+
+  @override
+  String get wardrobeRuleDimensionCareClass => 'Care class';
+
+  @override
+  String get wardrobeRuleDimensionAny => 'Anything';
+
+  @override
+  String get wardrobeRuleSeverityWarning => 'Warn me';
+
+  @override
+  String get wardrobeRuleSeverityBlock => 'Block saving';
+
+  @override
+  String get wardrobeRuleColourHint => 'Colour name, e.g. red';
+
+  @override
+  String get wardrobeRuleCategoryHint => 'Category name, e.g. jackets';
+
+  @override
+  String get wardrobeRuleChooseItemAction => 'Choose item';
+
+  @override
+  String wardrobeRuleEnableToggle(String reason) {
+    return 'Rule enabled: $reason';
+  }
+
+  @override
+  String get wardrobeLendingConditionNotRecorded => 'Not recorded';
+
+  @override
+  String get wardrobeLendingDueToday => 'Due today';
+
+  @override
+  String get wardrobeLendingReturnTitle => 'Mark as returned?';
+
+  @override
+  String get wardrobeLendingReturnBody =>
+      'The item goes back into your wardrobe as owned.';
+
+  @override
+  String get wardrobeBorrowingReturnBody =>
+      'It will be removed from your borrowed list.';
+
+  @override
+  String get wardrobeLendingReturnNotesLabel => 'Return notes';
+
+  @override
+  String get wardrobeLendingEmptyHint =>
+      'To lend something, open the item and choose Lend out.';
+
+  @override
+  String wardrobeLendingDepositValue(String amount) {
+    return 'Deposit: $amount';
+  }
+
+  @override
+  String get wardrobePlanningUnknownItem => 'Unknown item';
+
+  @override
+  String wardrobePlanningActionsFor(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get wardrobePlanningUndoAction => 'Undo';
+
+  @override
+  String get wardrobePlanningOpenAction => 'Open';
+
+  @override
+  String get wardrobeLookNotFoundTitle => 'This look no longer exists';
+
+  @override
+  String get wardrobeLookBackToLooksAction => 'Back to looks';
+
+  @override
+  String get wardrobeLookSaveAnywayAction => 'Save anyway';
+
+  @override
+  String get wardrobeLookBlockedBody =>
+      'This breaks a rule that blocks saving. You can still save it.';
+
+  @override
+  String get wardrobeLookWarningsTitle => 'Saved with rule warnings';
+
+  @override
+  String get wardrobeLookItemRequiredLabel => 'Must-have piece';
+
+  @override
+  String get wardrobeLookItemRequiredHint =>
+      'Turn off for optional extras, like a scarf.';
+
+  @override
+  String get wardrobeLookItemOptionalBadge => 'Optional';
+
+  @override
+  String get wardrobeLookItemSearchHint => 'Search your items';
+
+  @override
+  String get wardrobeLookItemPickerNoMatch => 'No items match your search';
+
+  @override
+  String get wardrobeLookItemSlotHint => 'Optional, e.g. base layer';
+
+  @override
+  String wardrobeLookRatingStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeLookRulesHint =>
+      'Rules warn you when a look mixes pieces that don\'t go together.';
+
+  @override
+  String get wardrobeCalendarTodayAction => 'Today';
+
+  @override
+  String get wardrobeCalendarHint =>
+      'Tap a day to plan a look or see what was worn.';
+
+  @override
+  String get wardrobeCalendarNoLooksTitle => 'Create a look first';
+
+  @override
+  String get wardrobeCalendarNoLooksBody =>
+      'Plans use your saved looks. Put one together, then come back to schedule it.';
+
+  @override
+  String get wardrobeCalendarGoToLooksAction => 'Go to looks';
+
+  @override
+  String get wardrobeCalendarPlanStatePlanned => 'Upcoming';
+
+  @override
+  String get wardrobeDetailEnumOther => 'Other';
+
+  @override
+  String get wardrobeDetailCategoryTops => 'Tops';
+
+  @override
+  String get wardrobeDetailCategoryBottoms => 'Bottoms';
+
+  @override
+  String get wardrobeDetailCategoryOuterwear => 'Outerwear';
+
+  @override
+  String get wardrobeDetailCategoryDress => 'Dress';
+
+  @override
+  String get wardrobeDetailCategorySuit => 'Suit';
+
+  @override
+  String get wardrobeDetailCategoryUnderwear => 'Underwear';
+
+  @override
+  String get wardrobeDetailCategoryActivewear => 'Activewear';
+
+  @override
+  String get wardrobeDetailCategorySwimwear => 'Swimwear';
+
+  @override
+  String get wardrobeDetailCategoryFootwear => 'Footwear';
+
+  @override
+  String get wardrobeDetailCategoryAccessory => 'Accessory';
+
+  @override
+  String get wardrobeDetailCategoryWatch => 'Watch';
+
+  @override
+  String get wardrobeDetailCategoryBag => 'Bag';
+
+  @override
+  String get wardrobeDetailCategoryJewelry => 'Jewelry';
+
+  @override
+  String get wardrobeDetailCategoryPerfume => 'Perfume';
+
+  @override
+  String get wardrobeDetailPatternSolid => 'Solid';
+
+  @override
+  String get wardrobeDetailPatternStriped => 'Striped';
+
+  @override
+  String get wardrobeDetailPatternChecked => 'Checked';
+
+  @override
+  String get wardrobeDetailPatternFloral => 'Floral';
+
+  @override
+  String get wardrobeDetailPatternGraphic => 'Graphic';
+
+  @override
+  String get wardrobeDetailPatternAnimal => 'Animal print';
+
+  @override
+  String get wardrobeDetailPatternGeometric => 'Geometric';
+
+  @override
+  String get wardrobeDetailPatternTextured => 'Textured';
+
+  @override
+  String get wardrobeDetailSizeSystemEu => 'EU';
+
+  @override
+  String get wardrobeDetailSizeSystemUs => 'US';
+
+  @override
+  String get wardrobeDetailSizeSystemUk => 'UK';
+
+  @override
+  String get wardrobeDetailSizeSystemJp => 'Japan';
+
+  @override
+  String get wardrobeDetailSizeSystemInternational => 'International (S/M/L)';
+
+  @override
+  String get wardrobeDetailFitSlim => 'Slim';
+
+  @override
+  String get wardrobeDetailFitRegular => 'Regular';
+
+  @override
+  String get wardrobeDetailFitRelaxed => 'Relaxed';
+
+  @override
+  String get wardrobeDetailFitOversized => 'Oversized';
+
+  @override
+  String get wardrobeDetailFitTailored => 'Tailored';
+
+  @override
+  String get wardrobeDetailUsageDaily => 'Daily';
+
+  @override
+  String get wardrobeDetailUsageWeekly => 'Weekly';
+
+  @override
+  String get wardrobeDetailUsageMonthly => 'Monthly';
+
+  @override
+  String get wardrobeDetailUsageOccasionally => 'Occasionally';
+
+  @override
+  String get wardrobeDetailUsageRarely => 'Rarely';
+
+  @override
+  String get wardrobeDetailStatusWishlist => 'On wishlist';
+
+  @override
+  String get wardrobeDetailStatusOrdered => 'Ordered';
+
+  @override
+  String get wardrobeDetailStatusOwned => 'Owned';
+
+  @override
+  String get wardrobeDetailStatusInUse => 'In use';
+
+  @override
+  String get wardrobeDetailStatusInLaundry => 'In the laundry';
+
+  @override
+  String get wardrobeDetailStatusAtTailor => 'At the tailor';
+
+  @override
+  String get wardrobeDetailStatusAtDryCleaner => 'At the dry cleaner';
+
+  @override
+  String get wardrobeDetailStatusInRepair => 'In repair';
+
+  @override
+  String get wardrobeDetailStatusLent => 'Lent out';
+
+  @override
+  String get wardrobeDetailStatusForSale => 'For sale';
+
+  @override
+  String get wardrobeDetailStatusReserved => 'Reserved';
+
+  @override
+  String get wardrobeDetailStatusSold => 'Sold';
+
+  @override
+  String get wardrobeDetailStatusDonated => 'Donated';
+
+  @override
+  String get wardrobeDetailStatusLost => 'Lost';
+
+  @override
+  String get wardrobeDetailStatusDisposed => 'Disposed of';
+
+  @override
+  String get wardrobeDetailStatusArchived => 'Archived';
+
+  @override
+  String get wardrobeDetailStatusReasonLabel => 'Reason (optional)';
+
+  @override
+  String get wardrobeDetailStatusNewLabel => 'New status';
+
+  @override
+  String get wardrobeDetailPhotoTypeFront => 'Front';
+
+  @override
+  String get wardrobeDetailPhotoTypeBack => 'Back';
+
+  @override
+  String get wardrobeDetailPhotoTypeSide => 'Side';
+
+  @override
+  String get wardrobeDetailPhotoTypeDetail => 'Detail';
+
+  @override
+  String get wardrobeDetailPhotoTypeLabelTag => 'Label';
+
+  @override
+  String get wardrobeDetailPhotoTypeCare => 'Care label';
+
+  @override
+  String get wardrobeDetailPhotoTypeReceipt => 'Receipt';
+
+  @override
+  String get wardrobeDetailPhotoTypeDamage => 'Damage';
+
+  @override
+  String get wardrobeDetailPhotoTypeWorn => 'Worn';
+
+  @override
+  String get wardrobeDetailPhotoSettingsTitle => 'Photo settings';
+
+  @override
+  String get wardrobeDetailPhotoCutoutBadge => 'Cutout';
+
+  @override
+  String get wardrobeDetailPhotoCutoutDiscardSuccess => 'Cutout discarded';
+
+  @override
+  String get wardrobeDetailPhotoCutoutSaveSuccess => 'Cutout saved';
+
+  @override
+  String get wardrobeDetailPhotoOpenActions => 'Photo options';
+
+  @override
+  String get wardrobeDetailReturnStatusNone => 'No return';
+
+  @override
+  String get wardrobeDetailReturnStatusRequested => 'Return requested';
+
+  @override
+  String get wardrobeDetailReturnStatusReturned => 'Returned';
+
+  @override
+  String get wardrobeDetailReturnStatusPartiallyRefunded =>
+      'Partially refunded';
+
+  @override
+  String get wardrobeDetailReturnStatusRefunded => 'Refunded';
+
+  @override
+  String get wardrobeDetailPaymentMethodLabel => 'Payment method';
+
+  @override
+  String get wardrobeDetailDiscountLabel => 'Discount';
+
+  @override
+  String get wardrobeDetailTaxLabel => 'Tax';
+
+  @override
+  String get wardrobeDetailShippingLabel => 'Shipping';
+
+  @override
+  String get wardrobeDetailReturnStatusLabel => 'Return status';
+
+  @override
+  String get wardrobeDetailRefundLabel => 'Refund';
+
+  @override
+  String get wardrobeDetailLongTailFragrance => 'Fragrance concentration';
+
+  @override
+  String get wardrobeDetailLongTailWatchMovement => 'Watch movement';
+
+  @override
+  String get wardrobeDetailLongTailBagCapacity => 'Capacity (liters)';
+
+  @override
+  String get wardrobeDetailUnknownLocation => 'Unknown location';
+
+  @override
+  String get wardrobeDetailMoveSpecialPlaceOption => 'Other place';
+
+  @override
+  String get wardrobeDetailMoveSpecialPlaceLabel => 'Where is it?';
+
+  @override
+  String get wardrobeDetailMoveSelectLocation => 'Choose a location';
+
+  @override
+  String get wardrobeDetailMoveLocationsLoadError =>
+      'Couldn\'t load your locations';
+
+  @override
+  String get wardrobeDetailMoveNoLocations =>
+      'No locations yet. Choose \"Other place\" instead.';
+
+  @override
+  String wardrobeDetailWearRateSemantics(int count) {
+    return 'Rate $count of 5';
+  }
+
+  @override
+  String get wardrobeDetailConditionNew => 'New';
+
+  @override
+  String get wardrobeDetailConditionNewWithTags => 'New with tags';
+
+  @override
+  String get wardrobeDetailConditionLikeNew => 'Like new';
+
+  @override
+  String get wardrobeDetailConditionExcellent => 'Excellent';
+
+  @override
+  String get wardrobeDetailConditionGood => 'Good';
+
+  @override
+  String get wardrobeDetailConditionFair => 'Fair';
+
+  @override
+  String get wardrobeDetailConditionPoor => 'Poor';
+
+  @override
+  String get wardrobeDetailConditionUnknown => 'Unknown';
+
+  @override
+  String get wardrobeCareValueWashCold => 'Cold wash';
+
+  @override
+  String get wardrobeCareValueWash30 => '30 °C';
+
+  @override
+  String get wardrobeCareValueWash40 => '40 °C';
+
+  @override
+  String get wardrobeCareValueWash60 => '60 °C';
+
+  @override
+  String get wardrobeCareValueWash95 => '95 °C';
+
+  @override
+  String get wardrobeCareValueWashGentle => 'Gentle cycle';
+
+  @override
+  String get wardrobeCareValueWashNormal => 'Normal cycle';
+
+  @override
+  String get wardrobeCareValueWashHand => 'Hand wash';
+
+  @override
+  String get wardrobeCareValueBleachNone => 'Do not bleach';
+
+  @override
+  String get wardrobeCareValueBleachAny => 'Any bleach allowed';
+
+  @override
+  String get wardrobeCareValueBleachOnly => 'Non-chlorine bleach only';
+
+  @override
+  String get wardrobeCareValueDryTumble => 'Tumble dry';
+
+  @override
+  String get wardrobeCareValueDryNatural => 'Air dry';
+
+  @override
+  String get wardrobeCareValueDryBoth => 'Tumble or air dry';
+
+  @override
+  String get wardrobeCareValueIronNone => 'Do not iron';
+
+  @override
+  String get wardrobeCareValueIronLow => 'Iron on low heat';
+
+  @override
+  String get wardrobeCareValueIronMedium => 'Iron on medium heat';
+
+  @override
+  String get wardrobeCareValueIronHigh => 'Iron on high heat';
+
+  @override
+  String get wardrobeCareValueProfClean => 'Professional cleaning';
+
+  @override
+  String get wardrobeCareValueProfNone => 'No professional cleaning';
+
+  @override
+  String get wardrobeDetailRuleKindExcludes => 'Excludes';
+
+  @override
+  String get wardrobeDetailRuleKindRequires => 'Requires';
+
+  @override
+  String get wardrobeDetailRuleKindClashesWith => 'Clashes with';
+
+  @override
+  String get wardrobeDetailRuleKindRestrictedTo => 'Restricted to';
+
+  @override
+  String get wardrobeFormNotSetOption => 'Not set';
+
+  @override
+  String get wardrobeFormOtherSpecifyLabel => 'Please specify';
+
+  @override
+  String get wardrobeFormOtherSpecifyRequired => 'Describe this option';
+
+  @override
+  String get wardrobeFormCurrencyHint => 'e.g. EUR';
+
+  @override
+  String get wardrobeFormCurrencyInvalid => 'Use a 3-letter code like EUR';
+
+  @override
+  String get wardrobeFormPriceInvalid => 'Enter a valid amount';
+
+  @override
+  String get wardrobeFormFixErrors => 'Check the highlighted fields';
+
+  @override
+  String get wardrobeFormRemovePurchase => 'Remove purchase';
+
+  @override
+  String get wardrobeFormPurchaseRemovedNote =>
+      'The purchase details will be removed when you save.';
+
+  @override
+  String get wardrobeResaleRelistAction => 'Mark as listed';
+
+  @override
+  String get wardrobeResaleRelistSuccess => 'Listing is live';
+
+  @override
+  String get wardrobeResaleAlreadyListed =>
+      'This item already has a resale listing.';
+
+  @override
+  String get wardrobeFormListHint => 'Separate values with commas';
+
+  @override
+  String get wardrobeDedupIntro =>
+      'Find items you already own with the same barcode, product code or product link. Leave the fields empty to use the ones saved on this item.';
+
+  @override
+  String get wardrobeDedupBarcodeLabel => 'Barcode (EAN/UPC)';
+
+  @override
+  String get wardrobeDedupProductCodeLabel => 'Product code (SKU)';
+
+  @override
+  String get wardrobeDedupUrlLabel => 'Product link';
+
+  @override
+  String get wardrobeDedupExactBadge => 'Exact match';
+
+  @override
+  String wardrobeDedupMatchedOn(String keys) {
+    return 'Matched on: $keys';
+  }
+
+  @override
+  String get wardrobeDedupDismissError => 'Couldn\'t dismiss this match';
+
+  @override
+  String get wardrobeDedupOpenItem => 'Open item';
+
+  @override
+  String get wardrobeResaleNotListed => 'Not listed for resale yet.';
+
+  @override
+  String get wardrobeResaleStatusOfferPending => 'Offer pending';
+
+  @override
+  String get wardrobeResaleStatusExpired => 'Expired';
+
+  @override
+  String get wardrobeResaleNoPlatform => 'No platform yet (draft)';
+
+  @override
+  String get wardrobeResaleTitleRequired => 'Enter a title';
+
+  @override
+  String get wardrobeResalePricePositive => 'Enter a price greater than zero';
+
+  @override
+  String get wardrobeResaleFloorAboveAsking =>
+      'The minimum can\'t be higher than the asking price';
+
+  @override
+  String wardrobeResaleReduceTooHigh(String price) {
+    return 'Enter a price lower than $price';
+  }
+
+  @override
+  String get wardrobeResaleReduceReasonDefault => 'Price drop';
+
+  @override
+  String get wardrobeResaleConditionLabel => 'Condition';
+
+  @override
+  String get wardrobeResaleConditionNotStated => 'Not stated';
+
+  @override
+  String wardrobeResaleSuggestedPrice(String price) {
+    return 'Suggested price: $price';
+  }
+
+  @override
+  String get wardrobeResaleNetProceedsLabel => 'Net proceeds';
+
+  @override
+  String get wardrobeResaleProfitLossLabel => 'Profit / loss';
+
+  @override
+  String get wardrobeResaleSoldOnLabel => 'Sold on';
+
+  @override
+  String get wardrobeResaleMarketplaceLabel => 'Marketplace format';
+
+  @override
+  String get wardrobeResaleLoadError => 'Couldn\'t load the resale listing';
+
+  @override
+  String get wardrobeResaleActionError => 'Couldn\'t update the listing';
+
+  @override
+  String get wardrobeResaleCreateSuccess => 'Listing created';
+
+  @override
+  String get wardrobeResaleReduceSuccess => 'Price reduced';
+
+  @override
+  String get wardrobeResaleSoldSuccess => 'Marked as sold';
+
+  @override
+  String get wardrobeResaleUnmarkSuccess => 'Sale reversed';
+
+  @override
+  String get wardrobeResaleDelistSuccess => 'Listing delisted';
+
+  @override
+  String get wardrobeResaleDelistConfirmTitle => 'Delist this item?';
+
+  @override
+  String get wardrobeResaleDelistConfirmBody =>
+      'The listing stays in your history but is no longer offered for sale.';
+
+  @override
+  String get wardrobeResaleUnmarkConfirmTitle => 'Reverse this sale?';
+
+  @override
+  String get wardrobeResaleUnmarkConfirmBody =>
+      'The item goes back to \"for sale\" and the sale details are cleared.';
+
+  @override
+  String wardrobeResaleBelowFloorDetail(String net, String floor) {
+    return 'Net $net is below your minimum of $floor.';
+  }
+
+  @override
+  String get wardrobeAiSuggestionApplyUnavailable =>
+      'This suggestion can\'t be applied. An item it uses may have been removed.';
+
+  @override
+  String get wardrobeImportBarcodeInvalid => 'Enter 8 to 14 digits';
+
+  @override
+  String get wardrobeAiSuggestionDetailsTitle => 'Details';
+
+  @override
+  String wardrobeAiCreatedOn(String date) {
+    return 'Requested $date';
+  }
+
+  @override
+  String wardrobePickerAddSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count items',
+      one: 'Add 1 item',
+      zero: 'Add',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobePickerItemsEmpty =>
+      'No wardrobe items yet. Add items to your wardrobe first.';
+
+  @override
+  String get wardrobePickerItemsLoadError =>
+      'Couldn\'t load your wardrobe items';
+
+  @override
+  String get wardrobePickerLooksLoadError => 'Couldn\'t load your looks';
+
+  @override
+  String get wardrobePickerUnnamedLook => 'Untitled look';
+
+  @override
+  String get wardrobeReportKeepDescription =>
+      'Items you wear often. They earn their place.';
+
+  @override
+  String get wardrobeReportRepairDescription =>
+      'Damaged items, or items your outfit rules flagged, that are worth fixing.';
+
+  @override
+  String get wardrobeReportSellDescription =>
+      'Items you haven\'t worn in months that still have resale value.';
+
+  @override
+  String get wardrobeReportDonateDescription =>
+      'Items you haven\'t worn in months with little resale value.';
+
+  @override
+  String get wardrobeReportReplaceDescription =>
+      'Favourites you wear often that are showing damage.';
+
+  @override
+  String get wardrobeReportBuyDescription =>
+      'Gaps found by your outfit rules and looks.';
+
+  @override
+  String get wardrobeReportsCoverageStale =>
+      'Few wears logged recently, so this report may be incomplete.';
+
+  @override
+  String wardrobeReportsDaysOwned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Owned $count days',
+      one: 'Owned 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeReportsWearCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Worn $count times',
+      one: 'Worn once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeReportsGapLabel => 'Not in your wardrobe yet';
+
+  @override
+  String get wardrobeStyleProfileRecomputeError =>
+      'Couldn\'t update your style profile';
+
+  @override
+  String get wardrobeTripActivitiesLabel => 'Activities';
+
+  @override
+  String get wardrobeTripActivitiesHelp =>
+      'Used by Check packing, for example to remind you of formal wear.';
+
+  @override
+  String get wardrobeTripActivityFormal => 'Formal event';
+
+  @override
+  String get wardrobeTripActivityBusiness => 'Business';
+
+  @override
+  String get wardrobeTripActivityBeach => 'Beach';
+
+  @override
+  String get wardrobeTripActivityHiking => 'Hiking';
+
+  @override
+  String get wardrobeTripActivitySport => 'Sport';
+
+  @override
+  String get wardrobeTripBackToTrips => 'Back to trips';
+
+  @override
+  String get wardrobeTripDateOrderError =>
+      'The end date must be on or after the start date.';
+
+  @override
+  String get wardrobeTripDestinationHint => 'e.g. Paris';
+
+  @override
+  String get wardrobeTripDismissFindingError => 'Couldn\'t dismiss this advice';
+
+  @override
+  String wardrobeTripDurationLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripEvaluateWarningsError =>
+      'Couldn\'t check your packing';
+
+  @override
+  String get wardrobeTripFindingNoShoesTitle => 'No shoes packed';
+
+  @override
+  String get wardrobeTripFindingNoShoesBody =>
+      'Your trip has a formal activity but the pack list has no shoes.';
+
+  @override
+  String get wardrobeTripFindingNoFormalTitle => 'No formal outfit';
+
+  @override
+  String get wardrobeTripFindingNoFormalBody =>
+      'A formal activity is planned but nothing formal is on the pack list.';
+
+  @override
+  String get wardrobeTripFindingSimilarTitle => 'Very similar items';
+
+  @override
+  String get wardrobeTripFindingSimilarBody =>
+      'Two items on the pack list share the same category and color. One may be enough.';
+
+  @override
+  String wardrobeTripFindingRuleTitle(String rule) {
+    return 'Outfit rule: $rule';
+  }
+
+  @override
+  String wardrobeTripFindingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count packing tips found',
+      one: '1 packing tip found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripLoadError => 'Couldn\'t load this trip';
+
+  @override
+  String wardrobeTripMarkPackedAction(String name) {
+    return 'Mark $name as packed';
+  }
+
+  @override
+  String wardrobeTripMissingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items marked missing',
+      one: '1 item marked missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripMoreActions => 'More trip actions';
+
+  @override
+  String get wardrobeTripMoveToPacked => 'Mark as packed';
+
+  @override
+  String get wardrobeTripMoveToMissing => 'Mark as missing';
+
+  @override
+  String get wardrobeTripMoveToReturned => 'Mark as returned';
+
+  @override
+  String get wardrobeTripNotFoundTitle => 'Trip not found';
+
+  @override
+  String get wardrobeTripNotFoundBody =>
+      'This trip was deleted or belongs to another collection.';
+
+  @override
+  String get wardrobeTripPackFromLookNothingAdded =>
+      'This look has no items to pack.';
+
+  @override
+  String wardrobeTripPackItemActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get wardrobeTripPackItemAddError => 'Couldn\'t add to the pack list';
+
+  @override
+  String get wardrobeTripPackItemEmptyBody =>
+      'Add items one by one, or everything from a look.';
+
+  @override
+  String get wardrobeTripPackItemPickerTitle => 'Add to pack list';
+
+  @override
+  String get wardrobeTripPackItemRemoveAction => 'Remove from list';
+
+  @override
+  String get wardrobeTripPackItemRemoveTitle => 'Remove from pack list?';
+
+  @override
+  String get wardrobeTripPackItemRemoveBody =>
+      'The item stays in your wardrobe.';
+
+  @override
+  String get wardrobeTripPackItemRemoveError => 'Couldn\'t remove the item';
+
+  @override
+  String get wardrobeTripPackItemRemoved => 'Removed from pack list';
+
+  @override
+  String get wardrobeTripPackItemUnknown => 'Wardrobe item';
+
+  @override
+  String wardrobeTripPackItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items added',
+      one: '1 item added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripPackSourceFromLook => 'From a look';
+
+  @override
+  String get wardrobeTripPackStateError => 'Couldn\'t update the item';
+
+  @override
+  String wardrobeTripPackedProgress(int done, int total) {
+    return '$done of $total packed';
+  }
+
+  @override
+  String wardrobeTripTimingUpcoming(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Starts tomorrow',
+      zero: 'Starts today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTripTimingOngoing => 'On the trip now';
+
+  @override
+  String get wardrobeTripTimingPast => 'Past trip';
+
+  @override
+  String get wardrobeWishlistAdviceOwnSimilarTitle =>
+      'You already own similar items';
+
+  @override
+  String wardrobeWishlistAdviceOwnSimilarBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items you own match this entry.',
+      one: '1 item you own matches this entry.',
+    );
+    return '$_temp0 Do you really need another?';
+  }
+
+  @override
+  String get wardrobeWishlistAdviceColourFewTitle => 'Few items in this color';
+
+  @override
+  String wardrobeWishlistAdviceColourCountBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'This color goes with only $count items in your wardrobe, so it may be hard to combine.',
+      one:
+          'This color goes with only one item in your wardrobe, so it may be hard to combine.',
+      zero:
+          'Nothing in your wardrobe has this color yet, so it may be hard to combine.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeWishlistFulfillNotFound =>
+      'This wishlist entry no longer exists.';
+
+  @override
+  String get wardrobeWishlistFulfillAlreadyDone =>
+      'This entry is already marked as bought.';
+
+  @override
+  String get wardrobeWishlistFulfillInvalidItem =>
+      'Pick an item from this collection.';
+
+  @override
+  String wardrobeReportSlotGapName(String role, String look) {
+    return '$role for $look';
+  }
+
+  @override
+  String wardrobeReportReasonKeep(int wears, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wears,
+      locale: localeName,
+      other: 'Worn $wears times',
+      one: 'Worn once',
+    );
+    return '$_temp0 in the last $days days. A high-rotation piece.';
+  }
+
+  @override
+  String wardrobeReportReasonReplace(int wears, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wears,
+      locale: localeName,
+      other: 'Worn $wears times',
+      one: 'Worn once',
+    );
+    return '$_temp0 in the last $days days despite damage. Worth replacing.';
+  }
+
+  @override
+  String wardrobeReportReasonDonate(int days) {
+    return 'Not worn in the last $days days. Still usable, but with little resale value.';
+  }
+
+  @override
+  String wardrobeReportReasonSell(int days) {
+    return 'Not worn in the last $days days, and it still has resale value.';
+  }
+
+  @override
+  String wardrobeReportReasonSellPrice(int days, String price) {
+    return 'Not worn in the last $days days. You could get back about $price.';
+  }
+
+  @override
+  String get wardrobeReportReasonInRepair => 'Currently in repair.';
+
+  @override
+  String get wardrobeReportReasonDamageNote => 'Has a damage note.';
+
+  @override
+  String get wardrobeReportReasonRuleWarning =>
+      'One of your outfit rules flags this item.';
+
+  @override
+  String wardrobeReportReasonCategoryGap(String category) {
+    return 'An outfit rule needs something in $category, and you have nothing there.';
+  }
+
+  @override
+  String wardrobeReportReasonSlotGap(String role, String look) {
+    return 'The look \"$look\" has no $role.';
+  }
+
+  @override
+  String get wardrobeWishlistAdviceNoShoesTitle => 'No matching shoes';
+
+  @override
+  String get wardrobeWishlistAdviceNoShoesBody =>
+      'You have fewer than 2 pairs of shoes in this color family. This purchase may sit unworn.';
+
+  @override
+  String get wardrobeWishlistAdviceGapTitle => 'Fills a real gap';
+
+  @override
+  String wardrobeWishlistAdviceGapBody(String color) {
+    return 'You don\'t own anything in $color yet.';
+  }
+
+  @override
+  String get wardrobeWishlistAtTargetPrice =>
+      'The latest price is at or below your target.';
+
+  @override
+  String get wardrobeWishlistBackToList => 'Back to wishlist';
+
+  @override
+  String get wardrobeWishlistColourHint => 'e.g. Navy';
+
+  @override
+  String get wardrobeWishlistCountInvalid =>
+      'Enter a whole number of 0 or more.';
+
+  @override
+  String wardrobeWishlistDeadlineChip(String date) {
+    return 'Buy by $date';
+  }
+
+  @override
+  String get wardrobeWishlistDeadlineClear => 'Clear deadline';
+
+  @override
+  String get wardrobeWishlistDeadlineNone => 'No deadline';
+
+  @override
+  String get wardrobeWishlistExpectedOutfitsHelp =>
+      'How many outfits you could build with it.';
+
+  @override
+  String get wardrobeWishlistFabricHint => 'e.g. 100% wool';
+
+  @override
+  String get wardrobeWishlistFulfillError =>
+      'Couldn\'t mark this item as bought';
+
+  @override
+  String get wardrobeWishlistFulfillPickerTitle => 'Which item did you buy?';
+
+  @override
+  String get wardrobeWishlistFulfillSuccess => 'Marked as bought';
+
+  @override
+  String wardrobeWishlistFulfilledOn(String date) {
+    return 'Bought on $date';
+  }
+
+  @override
+  String get wardrobeWishlistItemLoadError =>
+      'Couldn\'t load this wishlist item';
+
+  @override
+  String get wardrobeWishlistMoreActions => 'More wishlist actions';
+
+  @override
+  String get wardrobeWishlistNotFoundTitle => 'Wishlist item not found';
+
+  @override
+  String get wardrobeWishlistNotFoundBody =>
+      'It was removed or belongs to another collection.';
+
+  @override
+  String get wardrobeWishlistOpenLink => 'Open product page';
+
+  @override
+  String get wardrobeWishlistOpenLinkError => 'Couldn\'t open the link';
+
+  @override
+  String wardrobeWishlistPriceChartSemantics(int count, String price) {
+    return 'Price chart with $count observations, latest $price';
+  }
+
+  @override
+  String get wardrobeWishlistPriceEventAdded => 'Price logged';
+
+  @override
+  String get wardrobeWishlistPriceEventError => 'Couldn\'t log the price';
+
+  @override
+  String get wardrobeWishlistPriceEventSourceHint =>
+      'e.g. shop or website (optional)';
+
+  @override
+  String get wardrobeWishlistPriceHistoryEmpty => 'No prices logged yet.';
+
+  @override
+  String get wardrobeWishlistPriceInvalid => 'Enter a valid price, e.g. 49.90';
+
+  @override
+  String get wardrobeWishlistPriceSourceManual => 'Logged manually';
+
+  @override
+  String wardrobeWishlistPriorityChip(String priority) {
+    return '$priority priority';
+  }
+
+  @override
+  String get wardrobeWishlistProductHint => 'e.g. Classic trench coat';
+
+  @override
+  String get wardrobeWishlistSizeHint => 'e.g. M or 40';
+
+  @override
+  String wardrobeWishlistTargetPriceChip(String price) {
+    return 'Target $price';
+  }
+
+  @override
+  String get wardrobeWishlistUrlInvalid =>
+      'Enter a link starting with http:// or https://';
+
+  @override
+  String get wardrobeWishlistViewBoughtItem => 'View the item';
+
+  @override
+  String wardrobeSharedViewerSharedWith(String label) {
+    return 'Shared with $label';
+  }
+
+  @override
+  String get aboutLinkError => 'Couldn\'t open the link.';
+
+  @override
+  String get settingsNoPermission =>
+      'You don\'t have permission to do this in this collection.';
+
+  @override
+  String get settingsOwnerRequired =>
+      'Only the collection\'s owner can do this.';
+
+  @override
+  String get settingsSystemRoleLocked =>
+      'Built-in roles can\'t be renamed or deleted.';
+
+  @override
+  String get settingsSystemRoleNameHint =>
+      'Built-in role names can\'t be changed.';
+
+  @override
+  String get settingsRolesSystemHint =>
+      'Built-in roles keep their names, but you can change what they allow (except Owner). Create a custom role for anything else.';
+
+  @override
+  String settingsLogRetryResult(int succeeded, int retried) {
+    return '$succeeded of $retried notifications delivered.';
+  }
+
+  @override
+  String get settingsLogLoadMore => 'Load older entries';
+
+  @override
+  String get settingsTrashEmptyAction => 'Empty trash';
+
+  @override
+  String get settingsTrashEmptyTitle => 'Empty the trash?';
+
+  @override
+  String get settingsTrashEmptyBody =>
+      'Every item in the trash is deleted for good. This can\'t be undone.';
+
+  @override
+  String settingsTrashEmptied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deleted $count items for good.',
+      one: 'Deleted 1 item for good.',
+      zero: 'The trash was already empty.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsBillingHistoryTitle => 'Billing history';
+
+  @override
+  String get settingsBillingPayment => 'Payment';
+
+  @override
+  String settingsBillingFailed(String date) {
+    return '$date · Payment failed';
+  }
+
+  @override
+  String get payStoreReceiptInUse =>
+      'This purchase is already linked to another Hoomi account.';
+
+  @override
+  String get payStorePending =>
+      'Your purchase is still pending. Your plan updates once the store confirms it.';
+
+  @override
+  String get payStoreVerifyLater =>
+      'Your purchase went through, but the server couldn\'t confirm it yet. Hoomi tries again the next time you open the app.';
+
+  @override
+  String get payStoreReceiptInvalid =>
+      'The store couldn\'t confirm this purchase. If you were charged, contact support.';
+
+  @override
+  String get settingsOfflineError => 'You\'re offline. Connect and try again.';
+
+  @override
+  String memberYou(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String settingsActionsFor(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get memberChangeRole => 'Change role';
+
+  @override
+  String memberChangeRoleTitle(String name) {
+    return 'Role for $name';
+  }
+
+  @override
+  String get memberRoleUnknown => 'No role';
+
+  @override
+  String get roleSystemOwner => 'Owner';
+
+  @override
+  String get roleSystemAdmin => 'Admin';
+
+  @override
+  String get roleSystemMember => 'Member';
+
+  @override
+  String get roleSystemGuest => 'Guest';
+
+  @override
+  String get membersNoMatches => 'No members match your search.';
+
+  @override
+  String get settingsShareLink => 'Share';
+
+  @override
+  String get inviteCreatedTitle => 'Invitation link ready';
+
+  @override
+  String get inviteCreatedBody =>
+      'Send this link to the people you want to invite. It is shown only once, so copy or share it now.';
+
+  @override
+  String get invitesListHint =>
+      'A link is shown only when you create it. Lost one? Delete it and create a new invitation.';
+
+  @override
+  String get inviteCreateHint =>
+      'New members join with the Member role. You can change it later under Members.';
+
+  @override
+  String get inviteUsesLabel => 'How many people can use it';
+
+  @override
+  String get inviteValidForLabel => 'Valid for';
+
+  @override
+  String inviteValidDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteUsesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uses left',
+      one: '1 use left',
+      zero: 'No uses left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareCreatedTitle => 'Share link ready';
+
+  @override
+  String get shareCreateScopeHint =>
+      'Anyone with the link can browse every item in this collection, without prices or private details.';
+
+  @override
+  String get shareClearExpiry => 'Remove expiry date';
+
+  @override
+  String get shareScopeAll => 'Whole collection';
+
+  @override
+  String get shareScopeFiltered => 'Selected items';
+
+  @override
+  String get permCategoryItems => 'Items';
+
+  @override
+  String get permCategoryLocations => 'Locations';
+
+  @override
+  String get permCategoryTags => 'Tags';
+
+  @override
+  String get permCategoryLabels => 'Labels';
+
+  @override
+  String get permCategoryFinancial => 'Prices & finances';
+
+  @override
+  String get permCategoryAttachments => 'Attachments';
+
+  @override
+  String get permCategoryMaintenance => 'Maintenance';
+
+  @override
+  String get permCategoryLending => 'Lending';
+
+  @override
+  String get permCategoryShares => 'Share links';
+
+  @override
+  String get permCategoryBackups => 'Backups';
+
+  @override
+  String get permCategoryUsers => 'Members';
+
+  @override
+  String get permCategoryRoles => 'Roles';
+
+  @override
+  String get permCategorySettings => 'Collection settings';
+
+  @override
+  String get permCategoryApiKeys => 'API keys';
+
+  @override
+  String get permCategoryReports => 'Reports';
+
+  @override
+  String get permCategoryNotifications => 'Notifications';
+
+  @override
+  String get permActionView => 'View';
+
+  @override
+  String get permActionCreate => 'Create';
+
+  @override
+  String get permActionEdit => 'Edit';
+
+  @override
+  String get permActionDelete => 'Delete';
+
+  @override
+  String get permActionInvite => 'Invite';
+
+  @override
+  String get permActionRemove => 'Remove';
+
+  @override
+  String get permActionRestore => 'Restore';
+
+  @override
+  String get permActionManage => 'Manage';
+
+  @override
+  String rolePermissionsSelected(int selected, int total) {
+    return '$selected of $total';
+  }
+
+  @override
+  String roleDeleteInUse(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count members still have this role. Give them another role first.',
+      one: '1 member still has this role. Give them another role first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apiKeyAccessInventory => 'Inventory access';
+
+  @override
+  String get apiKeyAccessNotifications => 'Notifications access';
+
+  @override
+  String get apiKeyAccessNone => 'None';
+
+  @override
+  String get apiKeyAccessRead => 'Read only';
+
+  @override
+  String get apiKeyAccessReadWrite => 'Read & write';
+
+  @override
+  String get apiKeyExpiryLabel => 'Expires after';
+
+  @override
+  String get apiKeyExpiryNever => 'Never';
+
+  @override
+  String get apiKeyExpired => 'Expired';
+
+  @override
+  String notifierDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get notifierDeleteBody =>
+      'Notifications will stop going to this destination.';
+
+  @override
+  String get trashRetentionHint =>
+      'Deleted items stay here for a while, then the server removes them for good.';
+
+  @override
+  String trashDeletedOn(String date) {
+    return 'Deleted $date';
+  }
+
+  @override
+  String trashPurgesOn(String date) {
+    return 'Removed for good on $date';
+  }
+
+  @override
+  String trashDeleteForeverTitle(String name) {
+    return 'Delete \"$name\" forever?';
+  }
+
+  @override
+  String get trashDeleteForeverBody =>
+      'The item and its photos and documents are removed for good. This cannot be undone.';
+
+  @override
+  String get toolsSectionData => 'Import, export & backup';
+
+  @override
+  String get toolsRun => 'Run';
+
+  @override
+  String toolsActionResult(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done. $count items updated.',
+      one: 'Done. 1 item updated.',
+      zero: 'Done. Nothing needed changing.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String toolsWipeResult(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Inventory wiped. $count items deleted.',
+      one: 'Inventory wiped. 1 item deleted.',
+      zero: 'Inventory wiped. There were no items.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toolsUtilityEnsureAssetIdsDescription =>
+      'Give every item without an asset ID the next free number.';
+
+  @override
+  String get toolsUtilitySetPrimaryPhotosDescription =>
+      'Make the first photo the main photo for items that have none.';
+
+  @override
+  String get toolsUtilityCreateThumbnailsDescription =>
+      'Create missing thumbnails so lists load faster.';
+
+  @override
+  String get toolsUtilityZeroDatetimesDescription =>
+      'Reset the time on purchase, sale and warranty dates to midnight. Fixes dates that show one day off.';
+
+  @override
+  String get toolsWipeDialogBody =>
+      'Every item in this collection, with its photos and documents, is deleted for good. This cannot be undone.';
+
+  @override
+  String get toolsWipeAlsoTags => 'Also delete all tags';
+
+  @override
+  String get toolsWipeAlsoLocations => 'Also delete all locations';
+
+  @override
+  String get toolsWipeAlsoMaintenance => 'Also delete all maintenance records';
+
+  @override
+  String get collectionReadOnlyHint =>
+      'Only members who can manage collection settings can change these.';
+
+  @override
+  String get collectionWarrantyDaysHelp =>
+      'How many days before a warranty ends you get a reminder. 0 = on the day itself.';
+
+  @override
+  String get subscriptionUsageLoadError =>
+      'Usage couldn\'t be loaded. Pull down to try again.';
+
+  @override
+  String get subscriptionStatusTrial => 'Trial';
+
+  @override
+  String get subscriptionStatusExpired => 'Expired';
+
+  @override
+  String get subscriptionStatusSuspended => 'Suspended';
+
+  @override
+  String get subscriptionPaymentOverdue =>
+      'Your last payment didn\'t go through. Update your payment details to keep your plan.';
+
+  @override
+  String get subscriptionUsageCollections => 'Collections';
+
+  @override
+  String get subscriptionUsageStorageMb => 'Storage (MB)';
+
+  @override
+  String get subscriptionUsageAiCalls => 'AI requests this month';
+
+  @override
+  String get notificationLogTopicLabel => 'Event';
+
+  @override
+  String get notificationLogStatusLabel => 'Status';
+
+  @override
+  String get notificationLogUnknownNotifier => 'Deleted notifier';
+
+  @override
+  String get notificationLogNotifier => 'Notifier';
+
+  @override
+  String itemsImportCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import complete. $count items imported.',
+      one: 'Import complete. 1 item imported.',
+      zero: 'Import complete. No rows were imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsBulkSetArchived => 'Archive or unarchive';
+
+  @override
+  String get itemsBulkArchivedSwitch => 'Archived';
+
+  @override
+  String get itemsDuplicateResetQuantity => 'Set the copy\'s quantity to 1';
+
+  @override
+  String get itemsLendingAlreadyLent =>
+      'This item is already lent out. Mark it as returned first.';
+
+  @override
+  String get itemsTabNoPermission =>
+      'You don\'t have permission to see this in this collection.';
+
+  @override
+  String get tagsNameTaken =>
+      'A tag with this name already exists. Choose another name.';
+
+  @override
+  String get tagsNoLongerExists =>
+      'This tag no longer exists. It may have been deleted on another device.';
+
+  @override
+  String get templatesStaleReference =>
+      'The chosen location or a tag no longer exists. Pick another one and try again.';
 }

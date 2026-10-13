@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -34,9 +35,8 @@ class ItemDetailState {
     this.primaryPhotoError,
   });
 
-  const ItemDetailState.initial(String itemId)
-    : itemId = itemId,
-      status = ItemDetailStatus.initial,
+  const ItemDetailState.initial(this.itemId)
+    : status = ItemDetailStatus.initial,
       detail = null,
       path = const <ItemPathEntry>[],
       isRefreshing = false,
@@ -113,6 +113,9 @@ class ItemDetailState {
 
 final itemDetailControllerProvider = StateNotifierProvider.autoDispose
     .family<ItemDetailController, ItemDetailState, String>((ref, itemId) {
+      // Re-fetch after a collection switch: the item may not exist in the new
+      // group, which then surfaces as the not-found state instead of stale data.
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ItemDetailController(
@@ -127,10 +130,12 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     required String itemId,
     required ItemsRepository repository,
     required CancelToken cancelToken,
-  }) : _repository = repository,
+  }) : _itemId = itemId,
+       _repository = repository,
        _cancelToken = cancelToken,
        super(ItemDetailState.initial(itemId));
 
+  final String _itemId;
   final ItemsRepository _repository;
   final CancelToken _cancelToken;
 
@@ -158,8 +163,10 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
 
     try {
       await _repository.deleteItem(state.itemId, cancelToken: _cancelToken);
+      if (!mounted) return;
       state = state.copyWith(deleteStatus: ItemDeleteStatus.success);
     } on QueuedOfflineException catch (e) {
+      if (!mounted) return;
       // Queued in the offline outbox (already removed from the local cache):
       // treat as success, keeping the exception so the UI can say so.
       state = state.copyWith(
@@ -167,7 +174,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         deleteError: e,
       );
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[ItemDetailController] deleteItem failed');
       state = state.copyWith(
         deleteStatus: ItemDeleteStatus.failure,
@@ -175,10 +182,24 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       );
     } catch (error) {
       printError(error, null, '[ItemDetailController] deleteItem failed');
+      if (!mounted) return;
       state = state.copyWith(
         deleteStatus: ItemDeleteStatus.failure,
         deleteError: error,
       );
+    }
+  }
+
+  /// Undo for [deleteItem]: the server soft-deletes into the trash, so the
+  /// item can be restored. Safe to call after this controller is disposed
+  /// (the detail screen is usually gone by the time the user taps Undo).
+  Future<bool> restoreItem() async {
+    try {
+      await _repository.restoreTrashItem(_itemId);
+      return true;
+    } catch (error) {
+      printError(error, null, '[ItemDetailController] restoreItem failed');
+      return false;
     }
   }
 
@@ -284,10 +305,12 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         request,
         cancelToken: _cancelToken,
       );
-      state = state.copyWith(actionStatus: ItemActionStatus.success);
+      if (mounted) {
+        state = state.copyWith(actionStatus: ItemActionStatus.success);
+      }
       return newItem;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return null;
+      if (e.type == DioExceptionType.cancel || !mounted) return null;
       printError(e, null, '[ItemDetailController] duplicateItem failed');
       state = state.copyWith(
         actionStatus: ItemActionStatus.failure,
@@ -296,6 +319,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       return null;
     } catch (error) {
       printError(error, null, '[ItemDetailController] duplicateItem failed');
+      if (!mounted) return null;
       state = state.copyWith(
         actionStatus: ItemActionStatus.failure,
         actionError: error,
@@ -312,10 +336,12 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
 
     try {
       await _repository.saveAsTemplate(state.itemId, cancelToken: _cancelToken);
-      state = state.copyWith(actionStatus: ItemActionStatus.success);
+      if (mounted) {
+        state = state.copyWith(actionStatus: ItemActionStatus.success);
+      }
       return true;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return false;
+      if (e.type == DioExceptionType.cancel || !mounted) return false;
       printError(e, null, '[ItemDetailController] saveAsTemplate failed');
       state = state.copyWith(
         actionStatus: ItemActionStatus.failure,
@@ -324,6 +350,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       return false;
     } catch (error) {
       printError(error, null, '[ItemDetailController] saveAsTemplate failed');
+      if (!mounted) return false;
       state = state.copyWith(
         actionStatus: ItemActionStatus.failure,
         actionError: error,
@@ -337,6 +364,10 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     final detail = state.detail!;
 
     final previousAttachments = detail.attachments;
+    final attachment = previousAttachments
+        .where((a) => a.id == attachmentId)
+        .firstOrNull;
+    if (attachment == null || attachment.primary) return;
     final optimisticList = previousAttachments
         .map((a) => a.copyWith(primary: a.id == attachmentId))
         .toList(growable: false);
@@ -344,10 +375,6 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     state = state.copyWith(
       detail: detail.copyWith(attachments: optimisticList),
       primaryPhotoStatus: ItemPrimaryPhotoStatus.submitting,
-    );
-
-    final attachment = previousAttachments.firstWhere(
-      (a) => a.id == attachmentId,
     );
 
     try {
@@ -361,9 +388,10 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         ),
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
       state = state.copyWith(primaryPhotoStatus: ItemPrimaryPhotoStatus.idle);
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[ItemDetailController] setPrimaryPhoto failed');
       state = state.copyWith(
         detail: detail.copyWith(attachments: previousAttachments),
@@ -372,6 +400,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       );
     } catch (error) {
       printError(error, null, '[ItemDetailController] setPrimaryPhoto failed');
+      if (!mounted) return;
       state = state.copyWith(
         detail: detail.copyWith(attachments: previousAttachments),
         primaryPhotoStatus: ItemPrimaryPhotoStatus.failure,
@@ -398,7 +427,12 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       // Saved to the offline outbox — keep the optimistic quantity.
     } catch (e) {
       printLog('[ItemDetailController] patchQuantity: $e');
-      state = state.copyWith(detail: detail.copyWith(quantity: current));
+      if (!mounted) return;
+      final latest = state.detail;
+      // Only roll back if no newer edit replaced the optimistic value.
+      if (latest != null && latest.quantity == newQty) {
+        state = state.copyWith(detail: latest.copyWith(quantity: current));
+      }
     }
   }
 
@@ -426,6 +460,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         state.itemId,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
 
       state = state.copyWith(
         status: ItemDetailStatus.loaded,
@@ -435,7 +470,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         clearError: true,
       );
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[ItemDetailController] _loadDetail failed');
       if (e is NotFoundException) {
         state = state.copyWith(
@@ -454,6 +489,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       );
     } catch (error) {
       printError(error, null, '[ItemDetailController] _loadDetail failed');
+      if (!mounted) return;
       if (error is NotFoundException) {
         state = state.copyWith(
           status: ItemDetailStatus.notFound,
@@ -481,6 +517,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
 
     try {
       final detail = await action();
+      if (!mounted) return;
       state = state.copyWith(
         detail: detail,
         mediaMutationStatus: ItemMediaMutationStatus.success,
@@ -491,6 +528,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         null,
         '[ItemDetailController] _runMediaMutation failed',
       );
+      if (!mounted) return;
       state = state.copyWith(
         mediaMutationStatus: ItemMediaMutationStatus.failure,
         mediaMutationError: error,

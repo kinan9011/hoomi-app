@@ -13,7 +13,7 @@ ProviderContainer _makeContainer(FoodRepository repo) {
     overrides: [foodRepositoryProvider.overrideWithValue(repo)],
   );
   // Keep the autoDispose provider alive for the duration of the test.
-  container.listen(foodAuditControllerProvider, (_, __) {});
+  container.listen(foodAuditControllerProvider(null), (_, _) {});
   return container;
 }
 
@@ -48,7 +48,7 @@ void main() {
 
     // Wait for initial load to complete.
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    final raw = container.read(foodAuditControllerProvider);
+    final raw = container.read(foodAuditControllerProvider(null));
     expect(raw.entries.length, 1);
     expect(raw.total, 1);
   });
@@ -98,9 +98,9 @@ void main() {
     addTearDown(container.dispose);
 
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    await container.read(foodAuditControllerProvider.notifier).loadMore();
+    await container.read(foodAuditControllerProvider(null).notifier).loadMore();
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    final state = container.read(foodAuditControllerProvider);
+    final state = container.read(foodAuditControllerProvider(null));
     expect(state.entries.length, 40);
     expect(state.hasMore, false);
   });

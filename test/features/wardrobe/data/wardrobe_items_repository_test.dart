@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/interceptors/group_header_interceptor.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_time_zone.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
 
 class _CapturedRequest {
@@ -119,7 +120,7 @@ void main() {
 
         expect(adapter.lastRequest?.method, 'GET');
         expect(adapter.lastRequest?.path, '/api/v1/wardrobe/items');
-        expect(adapter.lastRequest?.headers['X-Group-Id'], 'group-123');
+        expect(adapter.lastRequest?.headers['X-Tenant'], 'group-123');
         expect(items, hasLength(1));
         expect(items.single.name, 'Navy wool blazer');
         expect(items.single.attributes.wardrobeType, 'clothing');
@@ -213,55 +214,77 @@ void main() {
       expect(adapter.lastRequest?.path, '/api/v1/wardrobe/items/item-1');
     });
 
-    test('createItem field-error fallback: escaped JSON-array error string is '
-        'parsed into fieldErrors (items.md blocker)', () async {
-      adapter.throwError = _errorResponse('/api/v1/wardrobe/items', 422, {
-        'error': '[{"field":"name","error":"item name is required"}]',
-      });
+    test(
+      'createItem 422 {error, fields} surfaces fieldErrors (WR17)',
+      () async {
+        adapter.throwError = _errorResponse('/api/v1/wardrobe/items', 422, {
+          'error': 'Validation Error',
+          'fields': {'name': 'item name is required'},
+        });
 
-      try {
-        await repository.createItem(
-          const WardrobeItemWriteRequest(name: '', wardrobeType: 'clothing'),
-        );
-        fail('expected a ValidationException');
-      } on ValidationException catch (e) {
-        expect(e.fieldErrors['name'], ['item name is required']);
-      }
+        try {
+          await repository.createItem(
+            const WardrobeItemWriteRequest(name: '', wardrobeType: 'clothing'),
+          );
+          fail('expected a ValidationException');
+        } on ValidationException catch (e) {
+          expect(e.fieldErrors['name'], ['item name is required']);
+        }
+      },
+    );
+
+    test('updateItem with clearPurchase sends clear_purchase: true and no '
+        'key otherwise (WR15)', () async {
+      adapter.responseData = {
+        'id': 'item-1',
+        'group_id': 'g',
+        'name': 'x',
+        'attributes': {'wardrobe_type': 'clothing'},
+      };
+      await repository.updateItem(
+        'item-1',
+        const WardrobeItemWriteRequest(
+          name: 'x',
+          wardrobeType: 'clothing',
+          clearPurchase: true,
+        ),
+      );
+      expect((adapter.lastRequest?.body as Map)['clear_purchase'], true);
+
+      await repository.updateItem(
+        'item-1',
+        const WardrobeItemWriteRequest(name: 'x', wardrobeType: 'clothing'),
+      );
+      expect(
+        (adapter.lastRequest?.body as Map).containsKey('clear_purchase'),
+        isFalse,
+      );
     });
 
-    test('updateItem field-error fallback also applies to PUT', () async {
-      adapter
-          .throwError = _errorResponse('/api/v1/wardrobe/items/item-1', 422, {
-        'error':
-            '[{"field":"wardrobe_type","error":"wardrobe_type is immutable after create"}]',
-      });
-
-      try {
-        await repository.updateItem(
-          'item-1',
-          const WardrobeItemWriteRequest(name: 'x', wardrobeType: 'shoes'),
-        );
-        fail('expected a ValidationException');
-      } on ValidationException catch (e) {
-        expect(e.fieldErrors['wardrobe_type'], [
-          'wardrobe_type is immutable after create',
-        ]);
-      }
+    test('a purchase with cleared amounts sends explicit nulls (WR14)', () {
+      final json = const WardrobeItemWriteRequest(
+        name: 'x',
+        wardrobeType: 'clothing',
+        purchase: WardrobeItemPurchaseInput(currency: 'EUR'),
+      ).toJson();
+      final purchase = json['purchase'] as Map<String, dynamic>;
+      expect(purchase.containsKey('price_minor'), isTrue);
+      expect(purchase['price_minor'], isNull);
+      expect(purchase['purchase_date'], isNull);
     });
 
     test(
-      'fetchItem on a soft-deleted item surfaces the raw 500 as a '
-      'ServerException, never special-cased as not-found (items.md blocker)',
+      'fetchItem on a soft-deleted item is a NotFoundException (WR16)',
       () async {
         adapter.throwError = _errorResponse(
           '/api/v1/wardrobe/items/deleted-item',
-          500,
-          {'error': 'Unknown Error'},
+          404,
+          {'error': 'not found'},
         );
 
         await expectLater(
           repository.fetchItem('deleted-item'),
-          throwsA(isA<ServerException>()),
+          throwsA(isA<NotFoundException>()),
         );
       },
     );
@@ -586,25 +609,31 @@ void main() {
       },
     );
 
-    test(
-      'saved-view write failures surface as a generic 500 today '
-      '(search.md headline blocker) — repository does not special-case it',
-      () async {
-        adapter.throwError = _errorResponse(
-          '/api/v1/wardrobe/saved-views/view-1',
-          500,
-          {'error': 'Unknown Error'},
-        );
+    test('saved-view errors keep their status: 404 unknown view, 409 pin '
+        'limit (WR8)', () async {
+      adapter.throwError = _errorResponse(
+        '/api/v1/wardrobe/saved-views/view-1',
+        404,
+        {'error': 'saved view not found'},
+      );
+      await expectLater(
+        repository.updateSavedView(
+          'view-1',
+          const WardrobeSavedViewUpdateRequest(name: 'x'),
+        ),
+        throwsA(isA<NotFoundException>()),
+      );
 
-        await expectLater(
-          repository.updateSavedView(
-            'view-1',
-            const WardrobeSavedViewUpdateRequest(name: 'x'),
-          ),
-          throwsA(isA<ServerException>()),
-        );
-      },
-    );
+      adapter.throwError = _errorResponse(
+        '/api/v1/wardrobe/saved-views/view-1/pin',
+        409,
+        {'error': 'pin limit reached'},
+      );
+      await expectLater(
+        repository.pinSavedView('view-1', true),
+        throwsA(isA<ConflictException>()),
+      );
+    });
   });
 
   group('Status / timeline', () {
@@ -742,10 +771,39 @@ void main() {
       );
     });
 
-    test('fetchToday hits GET /wear/today', () async {
-      adapter.responseData = {'items': []};
-      await repository.fetchToday();
+    test('fetchToday hits GET /wear/today with the device tz and reads '
+        'worn_today_count (WR3)', () async {
+      adapter.responseData = {
+        'items': [
+          {
+            'profile_id': 'p1',
+            'item_id': 'i1',
+            'name': 'Blazer',
+            'times_worn': 4,
+            'worn_today_count': 2,
+          },
+          {'profile_id': 'p2', 'item_id': 'i2', 'name': 'Scarf'},
+        ],
+      };
+      final now = DateTime.now();
+      final today = await repository.fetchToday(now: now);
       expect(adapter.lastRequest?.path, '/api/v1/wardrobe/wear/today');
+      final tz = wardrobeTzParam(now);
+      expect(adapter.lastRequest?.queryParameters, {'tz': ?tz});
+      if (tz != null) {
+        expect(today.items.first.wornTodayCount, 2);
+        expect(today.wornTodayTotal, 1);
+      }
+    });
+
+    test('wardrobeTzForOffset maps whole-hour offsets to Etc zones', () {
+      expect(wardrobeTzForOffset(Duration.zero), 'UTC');
+      expect(wardrobeTzForOffset(const Duration(hours: 2)), 'Etc/GMT-2');
+      expect(wardrobeTzForOffset(const Duration(hours: -5)), 'Etc/GMT+5');
+      expect(
+        wardrobeTzForOffset(const Duration(hours: 5, minutes: 30)),
+        isNull,
+      );
     });
 
     test('rebuildStats decodes the stats ARRAY envelope', () async {

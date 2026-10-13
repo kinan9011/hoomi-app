@@ -5,51 +5,66 @@
 abstract final class PantryApiPaths {
   // --- Food ---
 
-  /// List / create food items.
+  /// GET (paginated `{items,total}`; query keys: see `FoodItemQuery`) /
+  /// POST (201, body `FoodItemCreate`, 409 on duplicate name) food items.
   static const String foodItems = '/api/v1/food/items';
 
-  /// List / create food categories.
+  /// GET (plain array, name A→Z, with `itemCount`) / POST (201; 409
+  /// `conflict` on a duplicate name) categories. Publishes `food.mutation`.
   static const String foodCategories = '/api/v1/food/categories';
 
-  /// Food safety alerts feed.
+  /// GET active food recalls (warnings) for the group — plain array.
   static const String foodSafetyAlerts = '/api/v1/food/warnings';
 
   /// Trigger a full-group warning re-match and return refreshed list.
   static const String foodWarningsCheck = '/api/v1/food/warnings/check';
 
-  /// Expired + soon counters for food.
+  /// GET `{expiredCount, expiringSoonCount}` (expired: <= today;
+  /// soon: after today, within 7 days).
   static const String foodExpiryStats = '/api/v1/food/expiry-stats';
 
-  /// Items per location.
+  /// GET `[{locationId, locationName, count}]`, largest first; the
+  /// no-location bucket has `locationId: ''`.
   static const String foodItemsByLocation = '/api/v1/food/items/by-location';
 
-  /// Food audit log.
+  /// GET `{entries,total}`, newest first; filters `foodItemId`, `action`,
+  /// `from`/`to`; `limit` (default 5, max 200) and `offset`.
   static const String foodAuditLog = '/api/v1/food/audit';
 
-  /// Barcode search for food items.
+  /// GET `?ean=` (8–14 digits) → OpenFoodFacts product; 404 unknown,
+  /// 429 after 30 lookups/min per group.
   static const String foodBarcodeSearch = '/api/v1/food/barcode';
 
-  /// Aggregate food stats for the group.
+  /// GET `{totalItems, expiringSoon, stockValue (cents), healthScore}`;
+  /// optional `?days=` expiring window (default 7).
   static const String foodStats = '/api/v1/food/items/stats';
 
-  /// GET / PATCH / DELETE a single food item.
+  /// GET / PUT (replaces every field) / DELETE (204) a single food item.
   static String foodItem(String id) => '/api/v1/food/items/$id';
 
-  /// Record a consumption event for a food item.
+  /// PATCH `{quantity>0}` (fractional allowed) — consumes across batches
+  /// first-expiry-first; over-consuming answers 422 `validation_failed`.
   static String foodItemConsume(String id) => '/api/v1/food/items/$id/consume';
 
-  /// Mark a food item as fully consumed (consumes all unconsumed batches).
+  /// PUT (no body) — marks only the earliest-expiring active batch consumed;
+  /// 409 `conflict` when every batch is already consumed.
   static String foodItemMarkConsumed(String id) =>
       '/api/v1/food/items/$id/mark-consumed';
 
-  /// List / create batches for a food item.
+  /// GET (plain array, earliest expiry first) / POST (201, quantity > 0)
+  /// batches of a food item.
   static String foodItemBatches(String id) => '/api/v1/food/items/$id/batches';
 
-  /// GET / PATCH / DELETE a specific batch.
+  /// PUT (omitted = unchanged, `""` clears) / DELETE (204) a batch; 409
+  /// `conflict` on a duplicate batch number.
   static String foodItemBatch(String itemId, String batchId) =>
       '/api/v1/food/items/$itemId/batches/$batchId';
 
-  /// GET / PATCH / DELETE a food category.
+  /// GET `[{id, createdAt, price, previousPrice}]` (cents), newest first.
+  static String foodItemPriceHistory(String id) =>
+      '/api/v1/food/items/$id/price-history';
+
+  /// GET / PUT / DELETE (204; items keep existing, uncategorised) a category.
   static String foodCategory(String id) => '/api/v1/food/categories/$id';
 
   // --- Supplies ---
@@ -94,14 +109,14 @@ abstract final class PantryApiPaths {
   /// List / create stores.
   static const String shoppingStores = '/api/v1/shopping/stores';
 
-  /// GET / PATCH / DELETE a shopping list.
+  /// GET / PUT (full replace) / DELETE a shopping list.
   static String shoppingList(String id) => '/api/v1/shopping/lists/$id';
 
   /// List / add items to a shopping list.
   static String shoppingListItems(String id) =>
       '/api/v1/shopping/lists/$id/items';
 
-  /// GET / PATCH / DELETE an item on a shopping list.
+  /// GET / PUT (full replace) / DELETE an item on a shopping list.
   static String shoppingListItem(String listId, String itemId) =>
       '/api/v1/shopping/lists/$listId/items/$itemId';
 
@@ -113,9 +128,13 @@ abstract final class PantryApiPaths {
   static String shoppingListComplete(String id) =>
       '/api/v1/shopping/lists/$id/complete';
 
-  /// GET / PATCH (archive) a shopping list.
+  /// PATCH: archive a shopping list.
   static String shoppingListArchive(String id) =>
       '/api/v1/shopping/lists/$id/archive';
+
+  /// Restore an archived list (to completed if it had been, else active).
+  static String shoppingListUnarchive(String id) =>
+      '/api/v1/shopping/lists/$id/unarchive';
 
   /// Save a shopping list as a reusable template.
   static String shoppingListSaveAsTemplate(String id) =>
@@ -125,7 +144,7 @@ abstract final class PantryApiPaths {
   static String shoppingListFromTemplate(String templateId) =>
       '/api/v1/shopping/lists/from-template/$templateId';
 
-  /// GET / PATCH / DELETE a store.
+  /// GET / PUT (full replace) / DELETE a store.
   static String shoppingStore(String id) => '/api/v1/shopping/stores/$id';
 
   /// SSE stream for real-time collaboration on a shopping list.
@@ -188,10 +207,6 @@ abstract final class PantryApiPaths {
 
   /// List / create recipes.
   static const String recipes = '/api/v1/recipes';
-
-  /// Recipe search / filter endpoint (alias of `/api/v1/recipes` with same
-  /// query params — backend reuses the list handler).
-  static const String recipeSearch = '/api/v1/recipes/search';
 
   /// Scrape a recipe from a public URL (returns preview payload).
   static const String recipeScrape = '/api/v1/recipes/scrape';

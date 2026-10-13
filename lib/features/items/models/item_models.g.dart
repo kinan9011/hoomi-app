@@ -59,7 +59,7 @@ _$ItemSummaryImpl _$$ItemSummaryImplFromJson(Map<String, dynamic> json) =>
           const <ItemTagSummary>[],
       imageId: json['imageId'] as String?,
       thumbnailId: json['thumbnailId'] as String?,
-      warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
+      warrantyExpires: _nullableDateOnlyFromJson(json['warrantyExpires']),
       barcode: json['barcode'] as String?,
     );
 
@@ -112,9 +112,9 @@ _$ItemAttachmentThumbnailImpl _$$ItemAttachmentThumbnailImplFromJson(
   Map<String, dynamic> json,
 ) => _$ItemAttachmentThumbnailImpl(
   id: json['id'] as String,
-  path: json['path'] as String,
+  path: json['path'] as String? ?? '',
   title: json['title'] as String?,
-  mimeType: json['mimeType'] as String?,
+  mimeType: _readThumbnailMimeType(json, 'mimeType') as String?,
 );
 
 Map<String, dynamic> _$$ItemAttachmentThumbnailImplToJson(
@@ -168,17 +168,17 @@ _$ItemDetailImpl _$$ItemDetailImplFromJson(
   createdAt: DateTime.parse(json['createdAt'] as String),
   updatedAt: DateTime.parse(json['updatedAt'] as String),
   purchasePrice: _nullableNumFromJson(json['purchasePrice']),
-  purchaseTime: _nullableDateTimeFromJson(json['purchaseTime']),
+  purchaseTime: _nullableDateOnlyFromJson(json['purchaseTime']),
   purchaseFrom: json['purchaseFrom'] as String?,
   insuranceValue: _nullableNumFromJson(json['insuranceValue']),
   insured: json['insured'] as bool? ?? false,
   insuranceProvider: json['insuranceProvider'] as String?,
   insurancePolicyNumber: json['insurancePolicyNumber'] as String?,
-  insuranceStartDate: _nullableDateTimeFromJson(json['insuranceStartDate']),
-  insuranceEndDate: _nullableDateTimeFromJson(json['insuranceEndDate']),
+  insuranceStartDate: _nullableDateOnlyFromJson(json['insuranceStartDate']),
+  insuranceEndDate: _nullableDateOnlyFromJson(json['insuranceEndDate']),
   insuranceNotes: json['insuranceNotes'] as String?,
   lifetimeWarranty: json['lifetimeWarranty'] as bool? ?? false,
-  warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
+  warrantyExpires: _nullableDateOnlyFromJson(json['warrantyExpires']),
   warrantyDetails: json['warrantyDetails'] as String?,
   serialNumber: json['serialNumber'] as String?,
   modelNumber: json['modelNumber'] as String?,
@@ -210,7 +210,7 @@ _$ItemDetailImpl _$$ItemDetailImplFromJson(
       const <ItemCustomField>[],
   archived: json['archived'] as bool? ?? false,
   syncChildItemsLocations: json['syncChildItemsLocations'] as bool? ?? false,
-  soldTime: _nullableDateTimeFromJson(json['soldTime']),
+  soldTime: _nullableDateOnlyFromJson(json['soldTime']),
   soldTo: json['soldTo'] as String?,
   soldPrice: _nullableNumFromJson(json['soldPrice']),
   soldNotes: json['soldNotes'] as String?,
@@ -262,12 +262,14 @@ Map<String, dynamic> _$$ItemDetailImplToJson(_$ItemDetailImpl instance) =>
 
 _$ItemsPageImpl _$$ItemsPageImplFromJson(Map<String, dynamic> json) =>
     _$ItemsPageImpl(
-      page: (json['page'] as num).toInt(),
-      pageSize: (json['pageSize'] as num).toInt(),
-      total: (json['total'] as num).toInt(),
-      items: (json['items'] as List<dynamic>)
-          .map((e) => ItemSummary.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      page: (json['page'] as num?)?.toInt() ?? 1,
+      pageSize: (json['pageSize'] as num?)?.toInt() ?? 0,
+      total: (json['total'] as num?)?.toInt() ?? 0,
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map((e) => ItemSummary.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <ItemSummary>[],
     );
 
 Map<String, dynamic> _$$ItemsPageImplToJson(_$ItemsPageImpl instance) =>
@@ -299,11 +301,14 @@ const _$BulkEditActionEnumMap = {
   BulkEditAction.addTags: 'add_tags',
   BulkEditAction.removeTags: 'remove_tags',
   BulkEditAction.setField: 'set_field',
+  BulkEditAction.setArchived: 'set_archived',
+  BulkEditAction.delete: 'delete',
 };
 
 _$BulkEditResultImpl _$$BulkEditResultImplFromJson(Map<String, dynamic> json) =>
     _$BulkEditResultImpl(
       updated: (json['updated'] as num?)?.toInt() ?? 0,
+      requested: (json['requested'] as num?)?.toInt() ?? 0,
       errors:
           (json['errors'] as List<dynamic>?)
               ?.map((e) => e as String)
@@ -313,7 +318,11 @@ _$BulkEditResultImpl _$$BulkEditResultImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$BulkEditResultImplToJson(
   _$BulkEditResultImpl instance,
-) => <String, dynamic>{'updated': instance.updated, 'errors': instance.errors};
+) => <String, dynamic>{
+  'updated': instance.updated,
+  'requested': instance.requested,
+  'errors': instance.errors,
+};
 
 _$ItemPathEntryImpl _$$ItemPathEntryImplFromJson(Map<String, dynamic> json) =>
     _$ItemPathEntryImpl(
@@ -339,14 +348,13 @@ _$MaintenanceEntrySummaryImpl _$$MaintenanceEntrySummaryImplFromJson(
 ) => _$MaintenanceEntrySummaryImpl(
   id: json['id'] as String,
   itemId: json['itemId'] as String,
-  completedDate: _nullableDateTimeFromJson(json['completedDate']),
-  scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
+  completedDate: _nullableDateOnlyFromJson(json['completedDate']),
+  scheduledDate: _nullableDateOnlyFromJson(json['scheduledDate']),
   name: json['name'] as String,
   description: json['description'] as String?,
   cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   recurringIntervalDays: (json['recurringIntervalDays'] as num?)?.toInt() ?? 0,
   itemName: json['itemName'] as String?,
-  itemID: json['itemID'] as String?,
 );
 
 Map<String, dynamic> _$$MaintenanceEntrySummaryImplToJson(
@@ -361,7 +369,6 @@ Map<String, dynamic> _$$MaintenanceEntrySummaryImplToJson(
   'cost': _numToJson(instance.cost),
   'recurringIntervalDays': instance.recurringIntervalDays,
   'itemName': instance.itemName,
-  'itemID': instance.itemID,
 };
 
 _$MaintenancePageImpl _$$MaintenancePageImplFromJson(
@@ -433,8 +440,8 @@ _$ItemUpdateRequestImpl _$$ItemUpdateRequestImplFromJson(
   insured: json['insured'] as bool? ?? false,
   insuranceProvider: json['insuranceProvider'] as String? ?? '',
   insurancePolicyNumber: json['insurancePolicyNumber'] as String? ?? '',
-  insuranceStartDate: _nullableDateTimeFromJson(json['insuranceStartDate']),
-  insuranceEndDate: _nullableDateTimeFromJson(json['insuranceEndDate']),
+  insuranceStartDate: _nullableDateOnlyFromJson(json['insuranceStartDate']),
+  insuranceEndDate: _nullableDateOnlyFromJson(json['insuranceEndDate']),
   insuranceValue: _nullableNumFromJson(json['insuranceValue']),
   insuranceNotes: json['insuranceNotes'] as String? ?? '',
   archived: json['archived'] as bool? ?? false,
@@ -447,12 +454,12 @@ _$ItemUpdateRequestImpl _$$ItemUpdateRequestImplFromJson(
   modelNumber: json['modelNumber'] as String? ?? '',
   manufacturer: json['manufacturer'] as String? ?? '',
   lifetimeWarranty: json['lifetimeWarranty'] as bool? ?? false,
-  warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
+  warrantyExpires: _nullableDateOnlyFromJson(json['warrantyExpires']),
   warrantyDetails: json['warrantyDetails'] as String? ?? '',
-  purchaseTime: _nullableDateTimeFromJson(json['purchaseTime']),
+  purchaseTime: _nullableDateOnlyFromJson(json['purchaseTime']),
   purchaseFrom: json['purchaseFrom'] as String? ?? '',
   purchasePrice: _nullableNumFromJson(json['purchasePrice']),
-  soldTime: _nullableDateTimeFromJson(json['soldTime']),
+  soldTime: _nullableDateOnlyFromJson(json['soldTime']),
   soldTo: json['soldTo'] as String? ?? '',
   soldPrice: _nullableNumFromJson(json['soldPrice']),
   soldNotes: json['soldNotes'] as String? ?? '',
@@ -574,8 +581,8 @@ _$LendingRecordImpl _$$LendingRecordImplFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       itemId: json['itemId'] as String,
       borrowerName: json['borrowerName'] as String,
-      lentDate: _nullableDateTimeFromJson(json['lentDate']),
-      expectedReturnDate: _nullableDateTimeFromJson(json['expectedReturnDate']),
+      lentDate: _nullableDateOnlyFromJson(json['lentDate']),
+      expectedReturnDate: _nullableDateOnlyFromJson(json['expectedReturnDate']),
       returnedDate: _nullableDateTimeFromJson(json['returnedDate']),
       notes: json['notes'] as String?,
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
@@ -588,7 +595,7 @@ Map<String, dynamic> _$$LendingRecordImplToJson(_$LendingRecordImpl instance) =>
       'borrowerName': instance.borrowerName,
       'lentDate': apiDateOnlyOrNull(instance.lentDate),
       'expectedReturnDate': apiDateOnlyOrNull(instance.expectedReturnDate),
-      'returnedDate': apiDateOnlyOrNull(instance.returnedDate),
+      'returnedDate': apiDateTimeOrNull(instance.returnedDate),
       'notes': instance.notes,
       'createdAt': apiDateTimeOrNull(instance.createdAt),
     };
@@ -597,8 +604,8 @@ _$LendingRecordCreateImpl _$$LendingRecordCreateImplFromJson(
   Map<String, dynamic> json,
 ) => _$LendingRecordCreateImpl(
   borrowerName: json['borrowerName'] as String,
-  lentDate: _nullableDateTimeFromJson(json['lentDate']),
-  expectedReturnDate: _nullableDateTimeFromJson(json['expectedReturnDate']),
+  lentDate: _nullableDateOnlyFromJson(json['lentDate']),
+  expectedReturnDate: _nullableDateOnlyFromJson(json['expectedReturnDate']),
   notes: json['notes'] as String?,
 );
 
@@ -606,7 +613,7 @@ Map<String, dynamic> _$$LendingRecordCreateImplToJson(
   _$LendingRecordCreateImpl instance,
 ) => <String, dynamic>{
   'borrowerName': instance.borrowerName,
-  if (apiDateOnlyOrNull(instance.lentDate) case final value?) 'lentDate': value,
+  'lentDate': _lentDateToJson(instance.lentDate),
   if (apiDateOnlyOrNull(instance.expectedReturnDate) case final value?)
     'expectedReturnDate': value,
   if (instance.notes case final value?) 'notes': value,
@@ -649,12 +656,14 @@ Map<String, dynamic> _$$ActivityLogEntryImplToJson(
 _$ActivityLogPageImpl _$$ActivityLogPageImplFromJson(
   Map<String, dynamic> json,
 ) => _$ActivityLogPageImpl(
-  page: (json['page'] as num).toInt(),
-  pageSize: (json['pageSize'] as num).toInt(),
-  total: (json['total'] as num).toInt(),
-  items: (json['items'] as List<dynamic>)
-      .map((e) => ActivityLogEntry.fromJson(e as Map<String, dynamic>))
-      .toList(),
+  page: (json['page'] as num?)?.toInt() ?? 1,
+  pageSize: (json['pageSize'] as num?)?.toInt() ?? 0,
+  total: (json['total'] as num?)?.toInt() ?? 0,
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map((e) => ActivityLogEntry.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ActivityLogEntry>[],
 );
 
 Map<String, dynamic> _$$ActivityLogPageImplToJson(
@@ -669,34 +678,38 @@ Map<String, dynamic> _$$ActivityLogPageImplToJson(
 _$ConditionEntryImpl _$$ConditionEntryImplFromJson(Map<String, dynamic> json) =>
     _$ConditionEntryImpl(
       id: json['id'] as String,
-      itemId: json['item_id'] as String?,
+      itemId: _readConditionItemId(json, 'itemId') as String?,
       condition: json['condition'] as String,
       notes: json['notes'] as String?,
       userId: json['userId'] as String?,
       userName: json['userName'] as String?,
-      createdAt: _nullableDateTimeFromJson(json['created_at']),
-      updatedAt: _nullableDateTimeFromJson(json['updated_at']),
+      createdAt: _nullableDateTimeFromJson(
+        _readConditionCreatedAt(json, 'createdAt'),
+      ),
+      updatedAt: _nullableDateTimeFromJson(
+        _readConditionUpdatedAt(json, 'updatedAt'),
+      ),
     );
 
 Map<String, dynamic> _$$ConditionEntryImplToJson(
   _$ConditionEntryImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
-  'item_id': instance.itemId,
+  'itemId': instance.itemId,
   'condition': instance.condition,
   'notes': instance.notes,
   'userId': instance.userId,
   'userName': instance.userName,
-  'created_at': apiDateTimeOrNull(instance.createdAt),
-  'updated_at': apiDateTimeOrNull(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$MaintenanceEntryCreateImpl _$$MaintenanceEntryCreateImplFromJson(
   Map<String, dynamic> json,
 ) => _$MaintenanceEntryCreateImpl(
   name: json['name'] as String,
-  scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
-  completedDate: _nullableDateTimeFromJson(json['completedDate']),
+  scheduledDate: _nullableDateOnlyFromJson(json['scheduledDate']),
+  completedDate: _nullableDateOnlyFromJson(json['completedDate']),
   cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   description: json['description'] as String?,
   recurringIntervalDays: (json['recurringIntervalDays'] as num?)?.toInt() ?? 0,
@@ -719,8 +732,8 @@ _$MaintenanceEntryUpdateImpl _$$MaintenanceEntryUpdateImplFromJson(
   Map<String, dynamic> json,
 ) => _$MaintenanceEntryUpdateImpl(
   name: json['name'] as String,
-  scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
-  completedDate: _nullableDateTimeFromJson(json['completedDate']),
+  scheduledDate: _nullableDateOnlyFromJson(json['scheduledDate']),
+  completedDate: _nullableDateOnlyFromJson(json['completedDate']),
   cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   description: json['description'] as String?,
   recurringIntervalDays: (json['recurringIntervalDays'] as num?)?.toInt() ?? 0,
@@ -745,9 +758,9 @@ _$ItemDuplicateRequestImpl _$$ItemDuplicateRequestImplFromJson(
   copyMaintenance: json['copyMaintenance'] as bool? ?? true,
   copyAttachments: json['copyAttachments'] as bool? ?? true,
   copyCustomFields: json['copyCustomFields'] as bool? ?? true,
-  copyChildren: json['copyChildren'] as bool?,
+  copyPrefix: json['copyPrefix'] as String?,
   nameSuffix: json['nameSuffix'] as String?,
-  quantityBehavior: json['quantityBehavior'] as String?,
+  quantity: (json['quantity'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$ItemDuplicateRequestImplToJson(
@@ -756,10 +769,21 @@ Map<String, dynamic> _$$ItemDuplicateRequestImplToJson(
   'copyMaintenance': instance.copyMaintenance,
   'copyAttachments': instance.copyAttachments,
   'copyCustomFields': instance.copyCustomFields,
-  if (instance.copyChildren case final value?) 'copyChildren': value,
+  if (instance.copyPrefix case final value?) 'copyPrefix': value,
   if (instance.nameSuffix case final value?) 'nameSuffix': value,
-  if (instance.quantityBehavior case final value?) 'quantityBehavior': value,
+  if (instance.quantity case final value?) 'quantity': value,
 };
+
+_$ItemDuplicateMatchImpl _$$ItemDuplicateMatchImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemDuplicateMatchImpl(
+  id: json['id'] as String? ?? '',
+  name: json['name'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$ItemDuplicateMatchImplToJson(
+  _$ItemDuplicateMatchImpl instance,
+) => <String, dynamic>{'id': instance.id, 'name': instance.name};
 
 _$TemplateCreateRequestImpl _$$TemplateCreateRequestImplFromJson(
   Map<String, dynamic> json,
@@ -775,7 +799,6 @@ _$ItemTemplateSummaryImpl _$$ItemTemplateSummaryImplFromJson(
   id: json['id'] as String,
   name: json['name'] as String,
   description: json['description'] as String?,
-  itemCount: (json['itemCount'] as num?)?.toInt(),
   createdAt: DateTime.parse(json['createdAt'] as String),
   updatedAt: DateTime.parse(json['updatedAt'] as String),
 );
@@ -786,10 +809,34 @@ Map<String, dynamic> _$$ItemTemplateSummaryImplToJson(
   'id': instance.id,
   'name': instance.name,
   'description': instance.description,
-  'itemCount': instance.itemCount,
   'createdAt': instance.createdAt.toIso8601String(),
   'updatedAt': instance.updatedAt.toIso8601String(),
 };
+
+_$TemplateRefImpl _$$TemplateRefImplFromJson(Map<String, dynamic> json) =>
+    _$TemplateRefImpl(
+      id: json['id'] as String,
+      name: json['name'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$TemplateRefImplToJson(_$TemplateRefImpl instance) =>
+    <String, dynamic>{'id': instance.id, 'name': instance.name};
+
+_$TemplateFieldImpl _$$TemplateFieldImplFromJson(Map<String, dynamic> json) =>
+    _$TemplateFieldImpl(
+      id: json['id'] as String?,
+      type: json['type'] as String? ?? 'text',
+      name: json['name'] as String? ?? '',
+      textValue: json['textValue'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$TemplateFieldImplToJson(_$TemplateFieldImpl instance) =>
+    <String, dynamic>{
+      if (instance.id case final value?) 'id': value,
+      'type': instance.type,
+      'name': instance.name,
+      'textValue': instance.textValue,
+    };
 
 _$ItemTemplateOutImpl _$$ItemTemplateOutImplFromJson(
   Map<String, dynamic> json,
@@ -797,9 +844,33 @@ _$ItemTemplateOutImpl _$$ItemTemplateOutImplFromJson(
   id: json['id'] as String,
   name: json['name'] as String,
   description: json['description'] as String?,
-  itemCount: (json['itemCount'] as num?)?.toInt(),
+  notes: json['notes'] as String? ?? '',
   createdAt: DateTime.parse(json['createdAt'] as String),
   updatedAt: DateTime.parse(json['updatedAt'] as String),
+  defaultQuantity: (json['defaultQuantity'] as num?)?.toInt() ?? 1,
+  defaultInsured: json['defaultInsured'] as bool? ?? false,
+  defaultName: json['defaultName'] as String? ?? '',
+  defaultDescription: json['defaultDescription'] as String? ?? '',
+  defaultManufacturer: json['defaultManufacturer'] as String? ?? '',
+  defaultModelNumber: json['defaultModelNumber'] as String? ?? '',
+  defaultLifetimeWarranty: json['defaultLifetimeWarranty'] as bool? ?? false,
+  defaultWarrantyDetails: json['defaultWarrantyDetails'] as String? ?? '',
+  defaultLocation: json['defaultLocation'] == null
+      ? null
+      : TemplateRef.fromJson(json['defaultLocation'] as Map<String, dynamic>),
+  defaultTags:
+      (json['defaultTags'] as List<dynamic>?)
+          ?.map((e) => TemplateRef.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <TemplateRef>[],
+  includeWarrantyFields: json['includeWarrantyFields'] as bool? ?? false,
+  includePurchaseFields: json['includePurchaseFields'] as bool? ?? false,
+  includeSoldFields: json['includeSoldFields'] as bool? ?? false,
+  fields:
+      (json['fields'] as List<dynamic>?)
+          ?.map((e) => TemplateField.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <TemplateField>[],
 );
 
 Map<String, dynamic> _$$ItemTemplateOutImplToJson(
@@ -808,9 +879,23 @@ Map<String, dynamic> _$$ItemTemplateOutImplToJson(
   'id': instance.id,
   'name': instance.name,
   'description': instance.description,
-  'itemCount': instance.itemCount,
+  'notes': instance.notes,
   'createdAt': instance.createdAt.toIso8601String(),
   'updatedAt': instance.updatedAt.toIso8601String(),
+  'defaultQuantity': instance.defaultQuantity,
+  'defaultInsured': instance.defaultInsured,
+  'defaultName': instance.defaultName,
+  'defaultDescription': instance.defaultDescription,
+  'defaultManufacturer': instance.defaultManufacturer,
+  'defaultModelNumber': instance.defaultModelNumber,
+  'defaultLifetimeWarranty': instance.defaultLifetimeWarranty,
+  'defaultWarrantyDetails': instance.defaultWarrantyDetails,
+  'defaultLocation': instance.defaultLocation?.toJson(),
+  'defaultTags': instance.defaultTags.map((e) => e.toJson()).toList(),
+  'includeWarrantyFields': instance.includeWarrantyFields,
+  'includePurchaseFields': instance.includePurchaseFields,
+  'includeSoldFields': instance.includeSoldFields,
+  'fields': instance.fields.map((e) => e.toJson()).toList(),
 };
 
 _$TemplatesPageImpl _$$TemplatesPageImplFromJson(Map<String, dynamic> json) =>
@@ -839,36 +924,60 @@ _$TemplateCreateBodyImpl _$$TemplateCreateBodyImplFromJson(
   Map<String, dynamic> json,
 ) => _$TemplateCreateBodyImpl(
   name: json['name'] as String,
-  description: json['description'] as String?,
+  description: json['description'] as String? ?? '',
+  notes: json['notes'] as String? ?? '',
+  defaultQuantity: (json['defaultQuantity'] as num?)?.toInt() ?? 1,
+  defaultInsured: json['defaultInsured'] as bool? ?? false,
+  defaultName: json['defaultName'] as String? ?? '',
+  defaultDescription: json['defaultDescription'] as String? ?? '',
+  defaultManufacturer: json['defaultManufacturer'] as String? ?? '',
+  defaultModelNumber: json['defaultModelNumber'] as String? ?? '',
+  defaultLifetimeWarranty: json['defaultLifetimeWarranty'] as bool? ?? false,
+  defaultWarrantyDetails: json['defaultWarrantyDetails'] as String? ?? '',
+  defaultLocationId: json['defaultLocationId'] as String?,
+  defaultTagIds:
+      (json['defaultTagIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  includeWarrantyFields: json['includeWarrantyFields'] as bool? ?? false,
+  includePurchaseFields: json['includePurchaseFields'] as bool? ?? false,
+  includeSoldFields: json['includeSoldFields'] as bool? ?? false,
+  fields:
+      (json['fields'] as List<dynamic>?)
+          ?.map((e) => TemplateField.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <TemplateField>[],
 );
 
 Map<String, dynamic> _$$TemplateCreateBodyImplToJson(
   _$TemplateCreateBodyImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
-  if (instance.description case final value?) 'description': value,
-};
-
-_$TemplateUpdateBodyImpl _$$TemplateUpdateBodyImplFromJson(
-  Map<String, dynamic> json,
-) => _$TemplateUpdateBodyImpl(
-  name: json['name'] as String,
-  description: json['description'] as String?,
-);
-
-Map<String, dynamic> _$$TemplateUpdateBodyImplToJson(
-  _$TemplateUpdateBodyImpl instance,
-) => <String, dynamic>{
-  'name': instance.name,
-  if (instance.description case final value?) 'description': value,
+  'description': instance.description,
+  'notes': instance.notes,
+  'defaultQuantity': instance.defaultQuantity,
+  'defaultInsured': instance.defaultInsured,
+  'defaultName': instance.defaultName,
+  'defaultDescription': instance.defaultDescription,
+  'defaultManufacturer': instance.defaultManufacturer,
+  'defaultModelNumber': instance.defaultModelNumber,
+  'defaultLifetimeWarranty': instance.defaultLifetimeWarranty,
+  'defaultWarrantyDetails': instance.defaultWarrantyDetails,
+  if (instance.defaultLocationId case final value?) 'defaultLocationId': value,
+  'defaultTagIds': instance.defaultTagIds,
+  'includeWarrantyFields': instance.includeWarrantyFields,
+  'includePurchaseFields': instance.includePurchaseFields,
+  'includeSoldFields': instance.includeSoldFields,
+  'fields': instance.fields.map((e) => e.toJson()).toList(),
 };
 
 _$OcrReceiptResultImpl _$$OcrReceiptResultImplFromJson(
   Map<String, dynamic> json,
 ) => _$OcrReceiptResultImpl(
-  purchasePrice: json['purchasePrice'] as String?,
+  purchasePrice: _ocrPriceFromJson(_readOcrPrice(json, 'purchasePrice')),
   vendor: json['vendor'] as String?,
-  purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
+  purchaseDate: _nullableDateOnlyFromJson(json['purchaseDate']),
 );
 
 Map<String, dynamic> _$$OcrReceiptResultImplToJson(
@@ -896,8 +1005,8 @@ _$ItemTrashOutImpl _$$ItemTrashOutImplFromJson(Map<String, dynamic> json) =>
       lowStockThreshold: (json['lowStockThreshold'] as num?)?.toInt() ?? 0,
       imageId: json['imageId'] as String?,
       thumbnailId: json['thumbnailId'] as String?,
-      warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
-      soldTime: _nullableDateTimeFromJson(json['soldTime']),
+      warrantyExpires: _nullableDateOnlyFromJson(json['warrantyExpires']),
+      soldTime: _nullableDateOnlyFromJson(json['soldTime']),
       deletedAt: _nullableDateTimeFromJson(json['deletedAt']),
       expiresAt: _nullableDateTimeFromJson(json['expiresAt']),
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
@@ -951,11 +1060,19 @@ _$TrashItemsResultImpl _$$TrashItemsResultImplFromJson(
           ?.map((e) => ItemTrashOut.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <ItemTrashOut>[],
+  page: (json['page'] as num?)?.toInt() ?? 1,
+  pageSize: (json['pageSize'] as num?)?.toInt() ?? 0,
+  total: (json['total'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$$TrashItemsResultImplToJson(
   _$TrashItemsResultImpl instance,
-) => <String, dynamic>{'items': instance.items};
+) => <String, dynamic>{
+  'items': instance.items,
+  'page': instance.page,
+  'pageSize': instance.pageSize,
+  'total': instance.total,
+};
 
 _$BarcodeProductImpl _$$BarcodeProductImplFromJson(Map<String, dynamic> json) =>
     _$BarcodeProductImpl(

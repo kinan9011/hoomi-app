@@ -16,8 +16,12 @@ import '../../../l10n/app_localizations.dart';
 /// The screen deliberately does not perform item lookup or navigation. It pops
 /// with the scanned or manually entered [String], preserving a small and
 /// reusable route contract.
+///
+/// Every layout draws its own close control (camera top bar, unsupported
+/// panel, wide side panel), so no AppBar by default: the old default stacked
+/// a bare back-button AppBar on top of the camera's own top bar.
 class FoodBarcodeScanScreen extends ConsumerStatefulWidget {
-  const FoodBarcodeScanScreen({super.key, this.showAppBar = true});
+  const FoodBarcodeScanScreen({super.key, this.showAppBar = false});
 
   final bool showAppBar;
   @override
@@ -300,7 +304,8 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
                           ),
                   ),
                   SizedBox(
-                    width: 360,
+                    width: (360 * MediaQuery.textScalerOf(context).scale(1))
+                        .clamp(360.0, 480.0),
                     child: _WideScannerSidePanel(
                       processing: _processing,
                       cameraSupported: _cameraScanningSupported,
@@ -583,74 +588,89 @@ class _WideScannerSidePanel extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Padding(
-      padding: const EdgeInsets.all(28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.qr_code_scanner_rounded, color: colorScheme.primary),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  l10n.scanTitle,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+    // SliverFillRemaining keeps the button pinned to the bottom, yet lets
+    // the panel scroll when 2x text makes the copy taller than the window.
+    return CustomScrollView(
+      slivers: [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.qr_code_scanner_rounded,
+                      color: colorScheme.primary,
+                    ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        l10n.scanTitle,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: l10n.closeScannerSemantic,
+                      onPressed: processing ? null : onClose,
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
+                Text(
+                  cameraSupported
+                      ? l10n.scanInstruction
+                      : l10n.desktopScannerTitle,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-              ),
-              IconButton(
-                tooltip: l10n.closeScannerSemantic,
-                onPressed: processing ? null : onClose,
-                icon: const Icon(Icons.close_rounded),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-          Text(
-            cameraSupported ? l10n.scanInstruction : l10n.desktopScannerTitle,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            cameraSupported
-                ? l10n.foodBarcodeScannerHelp
-                : l10n.desktopScannerBody,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const Spacer(),
-          if (processing)
-            Padding(
-              padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-              child: Row(
-                children: [
-                  const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  cameraSupported
+                      ? l10n.foodBarcodeScannerHelp
+                      : l10n.desktopScannerBody,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
                   ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Expanded(child: Text(l10n.foodBarcodeScannerProcessing)),
-                ],
-              ),
-            ),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: processing ? null : onManualEntry,
-              icon: const Icon(Icons.keyboard_alt_outlined),
-              label: Text(l10n.foodBarcodeManualEntry),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-              ),
+                ),
+                const Spacer(),
+                if (processing)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+                    child: Row(
+                      children: [
+                        const SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        const SizedBox(width: HoomiSpacing.sm),
+                        Expanded(
+                          child: Text(l10n.foodBarcodeScannerProcessing),
+                        ),
+                      ],
+                    ),
+                  ),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: processing ? null : onManualEntry,
+                    icon: const Icon(Icons.keyboard_alt_outlined),
+                    label: Text(l10n.foodBarcodeManualEntry),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -669,47 +689,51 @@ class _UnsupportedCameraPanel extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
+    // Scrollable: at 2x text the copy is taller than a phone screen.
     return ColoredBox(
       color: colorScheme.surfaceContainerLowest,
       child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 460),
-          child: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircleAvatar(
-                  radius: 36,
-                  backgroundColor: colorScheme.primaryContainer,
-                  foregroundColor: colorScheme.onPrimaryContainer,
-                  child: const Icon(Icons.keyboard_alt_outlined, size: 34),
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                Text(
-                  l10n.desktopScannerTitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(vertical: 56),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircleAvatar(
+                    radius: 36,
+                    backgroundColor: colorScheme.primaryContainer,
+                    foregroundColor: colorScheme.onPrimaryContainer,
+                    child: const Icon(Icons.keyboard_alt_outlined, size: 34),
                   ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  l10n.desktopScannerBody,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                if (showAction) ...[
                   const SizedBox(height: HoomiSpacing.lg),
-                  FilledButton.icon(
-                    onPressed: onManualEntry,
-                    icon: const Icon(Icons.keyboard_alt_outlined),
-                    label: Text(l10n.foodBarcodeManualEntry),
+                  Text(
+                    l10n.desktopScannerTitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Text(
+                    l10n.desktopScannerBody,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  if (showAction) ...[
+                    const SizedBox(height: HoomiSpacing.lg),
+                    FilledButton.icon(
+                      onPressed: onManualEntry,
+                      icon: const Icon(Icons.keyboard_alt_outlined),
+                      label: Text(l10n.foodBarcodeManualEntry),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -756,46 +780,48 @@ class _CameraErrorPanel extends StatelessWidget {
     return ColoredBox(
       color: const Color(0xF20B0B0B),
       child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.no_photography_outlined,
-                  size: 52,
-                  color: Colors.white,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                Text(
-                  permissionDenied
-                      ? l10n.cameraPermissionTitle
-                      : l10n.foodBarcodeScannerCameraErrorTitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.no_photography_outlined,
+                    size: 52,
                     color: Colors.white,
-                    fontWeight: FontWeight.w700,
                   ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  permissionDenied
-                      ? l10n.foodBarcodeScannerPermissionBody
-                      : l10n.foodBarcodeScannerCameraErrorBody,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: Colors.white70),
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                FilledButton.icon(
-                  onPressed: onRetry,
-                  icon: const Icon(Icons.refresh_rounded),
-                  label: Text(l10n.commonRetry),
-                ),
-              ],
+                  const SizedBox(height: HoomiSpacing.md),
+                  Text(
+                    permissionDenied
+                        ? l10n.cameraPermissionTitle
+                        : l10n.foodBarcodeScannerCameraErrorTitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Text(
+                    permissionDenied
+                        ? l10n.foodBarcodeScannerPermissionBody
+                        : l10n.foodBarcodeScannerCameraErrorBody,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: Colors.white70),
+                  ),
+                  const SizedBox(height: HoomiSpacing.lg),
+                  FilledButton.icon(
+                    onPressed: onRetry,
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: Text(l10n.commonRetry),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

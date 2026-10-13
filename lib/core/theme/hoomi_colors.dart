@@ -60,6 +60,18 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
   final Color danger;
   final Color info;
 
+  /// Black or white — whichever has the higher WCAG contrast on [background].
+  ///
+  /// Unlike [ThemeData.estimateBrightnessForColor] (which keeps white until
+  /// luminance ~0.34), this flips to black at the true crossover (~0.18), so
+  /// mid-tone fills such as the dark-mode danger red get legible text.
+  static Color readableOn(Color background) {
+    final l = background.computeLuminance();
+    final whiteContrast = 1.05 / (l + 0.05);
+    final blackContrast = (l + 0.05) / 0.05;
+    return blackContrast > whiteContrast ? Colors.black : Colors.white;
+  }
+
   /// Converts an OKLCH color to a Flutter [Color].
   ///
   /// Algorithm: OKLCH → OKLab → linear sRGB → gamma-compressed sRGB.

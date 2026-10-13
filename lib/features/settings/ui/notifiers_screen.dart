@@ -1,66 +1,83 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/notifiers_controller.dart';
 import '../models/settings_models.dart';
 import 'widgets/notifier_list_tile.dart';
+import 'widgets/settings_error_text.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class NotifiersScreen extends ConsumerWidget {
-  const NotifiersScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const NotifiersScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final state = ref.watch(notifiersControllerProvider);
     final controller = ref.read(notifiersControllerProvider.notifier);
+    final canManage =
+        ref.watch(authControllerProvider).user?.can('notifications:manage') ??
+        false;
 
     return ResponsiveScaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
-      // When optional app bar support is enabled, keep this title and create
-      // action single-source.
       appBar: AppBar(title: Text(l10n.notifiersTitle)),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showNotifierDialog(context, ref),
-        tooltip: l10n.notifierCreate,
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: canManage
+          ? FloatingActionButton.extended(
+              onPressed: () => _showNotifierDialog(context, ref),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.notifierCreate),
+            )
+          : null,
       body: Column(
         children: [
           if (state.sectionError != null)
-            AuthErrorBanner(message: l10n.settingsActionError),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                HoomiSpacing.sm,
+                HoomiSpacing.md,
+                0,
+              ),
+              child: AuthErrorBanner(
+                message: settingsErrorText(l10n, state.sectionError),
+              ),
+            ),
           Expanded(
             child: RefreshIndicator(
-              onRefresh: () async => controller.load(),
+              onRefresh: controller.load,
               child: state.notifiers.when(
                 loading: () => const LoadingView(),
-                error: (_, _) => Center(
-                  child: AuthErrorBanner(message: l10n.notifiersLoadError),
+                error: (error, _) => ErrorView(
+                  message: settingsErrorText(
+                    l10n,
+                    error,
+                    fallback: l10n.notifiersLoadError,
+                  ),
+                  onRetry: controller.load,
                 ),
                 data: (notifiers) {
                   if (notifiers.isEmpty) {
-                    return _buildEmpty(context, theme, colorScheme);
+                    return EmptyStateView(
+                      icon: Icons.webhook_outlined,
+                      title: l10n.notifiersEmpty,
+                      subtitle: canManage ? l10n.notifiersEmptyHint : null,
+                    );
                   }
                   return ListView.builder(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 80),
+                    padding: const EdgeInsets.only(bottom: 96),
                     itemCount: notifiers.length,
                     itemBuilder: (_, i) => NotifierListTile(
                       notifier: notifiers[i],
+                      canManage: canManage,
                       onEdit: () => _showNotifierDialog(
                         context,
                         ref,
@@ -74,19 +91,6 @@ class NotifiersScreen extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildEmpty(
-    BuildContext context,
-    ThemeData theme,
-    ColorScheme colorScheme,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    return EmptyStateView(
-      icon: Icons.webhook_outlined,
-      title: l10n.notifiersEmpty,
-      subtitle: l10n.notifiersEmptyHint,
     );
   }
 
@@ -324,15 +328,11 @@ class NotifiersScreen extends ConsumerWidget {
                     ),
                   ],
                   const SizedBox(height: HoomiSpacing.sm),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(l10n.notifierIsActive),
-                      Switch(
-                        value: isActive,
-                        onChanged: (v) => setStateLocal(() => isActive = v),
-                      ),
-                    ],
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.notifierIsActive),
+                    value: isActive,
+                    onChanged: (v) => setStateLocal(() => isActive = v),
                   ),
                 ],
               ),
@@ -371,29 +371,23 @@ class NotifiersScreen extends ConsumerWidget {
                                   );
                             }
                             if (!context.mounted) return;
-                            final succeeded =
-                                ref
-                                    .read(notifiersControllerProvider)
-                                    .sectionError ==
-                                null;
-                            if (succeeded) {
+                            final error = ref
+                                .read(notifiersControllerProvider)
+                                .sectionError;
+                            if (error == null) {
                               Navigator.pop(context);
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(l10n.settingsActionError),
+                                  content: Text(settingsErrorText(l10n, error)),
                                 ),
                               );
                             }
                           },
                     child: isSubmitting
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
+                        ? const SizedBox.square(
+                            dimension: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : Text(
                             existing == null
@@ -436,7 +430,11 @@ class _TypeLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: [Icon(icon, size: 16), const SizedBox(width: 4), Text(label)],
+      children: [
+        Icon(icon, size: 16),
+        const SizedBox(width: HoomiSpacing.xs),
+        Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+      ],
     );
   }
 }

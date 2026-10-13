@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../core/widgets/settings_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/currencies/currency_picker_field.dart';
+import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/collection_controller.dart';
+import 'widgets/settings_error_text.dart';
 
 class CollectionScreen extends ConsumerStatefulWidget {
-  const CollectionScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const CollectionScreen({super.key});
 
   @override
   ConsumerState<CollectionScreen> createState() => _CollectionScreenState();
@@ -27,19 +27,6 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   final _warrantyDaysController = TextEditingController();
   String? _selectedCurrency;
 
-  static const _currencyCodes = [
-    'USD',
-    'EUR',
-    'GBP',
-    'AED',
-    'SAR',
-    'EGP',
-    'TRY',
-    'INR',
-    'CNY',
-    'JPY',
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -50,10 +37,16 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
         .groupInfo
         .valueOrNull;
     if (groupInfo != null) {
-      _nameController.text = groupInfo.name;
-      _warrantyDaysController.text = groupInfo.warrantyAlertDays.toString();
-      _selectedCurrency = groupInfo.currency;
+      _seed(groupInfo.name, groupInfo.currency, groupInfo.warrantyAlertDays);
     }
+  }
+
+  /// The backend stores the currency lowercased; the picker lists codes
+  /// uppercased.
+  void _seed(String name, String currency, int warrantyDays) {
+    _nameController.text = name;
+    _warrantyDaysController.text = warrantyDays.toString();
+    _selectedCurrency = currency.isEmpty ? null : currency.toUpperCase();
   }
 
   @override
@@ -72,9 +65,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
       if (prev?.groupInfo.valueOrNull == null &&
           next.groupInfo.valueOrNull != null) {
         final info = next.groupInfo.valueOrNull!;
-        _nameController.text = info.name;
-        _warrantyDaysController.text = info.warrantyAlertDays.toString();
-        setState(() => _selectedCurrency = info.currency);
+        setState(() => _seed(info.name, info.currency, info.warrantyAlertDays));
       }
       if ((prev?.isSaving ?? false) &&
           !next.isSaving &&
@@ -87,24 +78,29 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
       }
     });
 
+    final canEdit =
+        ref.watch(authControllerProvider).user?.can('settings:edit') ?? false;
+
     return ResponsiveScaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(
         title: Text(l10n.collectionSettingsTitle),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: HoomiSpacing.sm),
-            child: state.isSaving
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : TextButton(
-                    onPressed: _onSave,
-                    child: Text(l10n.collectionSaveButton),
-                  ),
-          ),
+          if (canEdit && state.groupInfo.hasValue)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.sm),
+              child: state.isSaving
+                  ? const Padding(
+                      padding: EdgeInsets.all(HoomiSpacing.sm),
+                      child: SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    )
+                  : TextButton(
+                      onPressed: _onSave,
+                      child: Text(l10n.collectionSaveButton),
+                    ),
+            ),
         ],
       ),
       body: RefreshIndicator(
@@ -117,13 +113,33 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (state.sectionError != null)
-                AuthErrorBanner(message: l10n.settingsActionError),
+              if (state.sectionError != null) ...[
+                AuthErrorBanner(
+                  message: settingsErrorText(l10n, state.sectionError),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+              ],
+              if (!canEdit && state.groupInfo.hasValue) ...[
+                Text(
+                  l10n.collectionReadOnlyHint,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+              ],
               state.groupInfo.when(
                 loading: () => const LinearProgressIndicator(),
-                error: (_, _) =>
-                    AuthErrorBanner(message: l10n.collectionLoadError),
-                data: (_) => _buildForm(),
+                error: (error, _) => ErrorView(
+                  message: settingsErrorText(
+                    l10n,
+                    error,
+                    fallback: l10n.collectionLoadError,
+                  ),
+                  onRetry: () =>
+                      ref.read(collectionControllerProvider.notifier).load(),
+                ),
+                data: (_) => _buildForm(enabled: canEdit),
               ),
             ],
           ),
@@ -132,7 +148,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     );
   }
 
-  Widget _buildForm() {
+  Widget _buildForm({required bool enabled}) {
     final l10n = AppLocalizations.of(context)!;
     return SettingsCard(
       children: [
@@ -145,6 +161,8 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
               children: [
                 TextFormField(
                   controller: _nameController,
+                  enabled: enabled,
+                  maxLength: 255,
                   decoration: InputDecoration(
                     labelText: l10n.collectionNameLabel,
                     border: const OutlineInputBorder(),
@@ -155,30 +173,28 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                       : null,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                DropdownButtonFormField<String>(
-                  key: ValueKey(_selectedCurrency),
-                  initialValue: _selectedCurrency,
-                  decoration: InputDecoration(
-                    labelText: l10n.collectionCurrencyLabel,
-                    border: const OutlineInputBorder(),
+                IgnorePointer(
+                  ignoring: !enabled,
+                  child: CurrencyPickerField(
+                    value: _selectedCurrency,
+                    onChanged: (v) => setState(() => _selectedCurrency = v),
+                    decoration: InputDecoration(
+                      labelText: l10n.collectionCurrencyLabel,
+                      border: const OutlineInputBorder(),
+                      enabled: enabled,
+                    ),
+                    validator: (v) =>
+                        v == null ? l10n.collectionCurrencyRequired : null,
                   ),
-                  items: _currencyCodes
-                      .map(
-                        (code) => DropdownMenuItem(
-                          value: code,
-                          child: Text(_currencyLabel(l10n, code)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() => _selectedCurrency = v),
-                  validator: (v) =>
-                      v == null ? l10n.collectionCurrencyRequired : null,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   controller: _warrantyDaysController,
+                  enabled: enabled,
                   decoration: InputDecoration(
                     labelText: l10n.warrantyAlertDaysLabel,
+                    helperText: l10n.collectionWarrantyDaysHelp,
+                    helperMaxLines: 3,
                     suffixText: l10n.days,
                     border: const OutlineInputBorder(),
                   ),
@@ -187,7 +203,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                   textInputAction: TextInputAction.done,
                   validator: (v) {
                     final n = int.tryParse(v ?? '');
-                    if (n == null || n < 1 || n > 365) {
+                    if (n == null || n < 0 || n > 365) {
                       return l10n.collectionWarrantyDaysRange;
                     }
                     return null;
@@ -202,6 +218,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   }
 
   void _onSave() {
+    FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
     ref
         .read(collectionControllerProvider.notifier)
@@ -211,18 +228,4 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
           warrantyAlertDays: int.parse(_warrantyDaysController.text),
         );
   }
-
-  String _currencyLabel(AppLocalizations l10n, String code) => switch (code) {
-    'USD' => l10n.currencyUsd,
-    'EUR' => l10n.currencyEur,
-    'GBP' => l10n.currencyGbp,
-    'AED' => l10n.currencyAed,
-    'SAR' => l10n.currencySar,
-    'EGP' => l10n.currencyEgp,
-    'TRY' => l10n.currencyTry,
-    'INR' => l10n.currencyInr,
-    'CNY' => l10n.currencyCny,
-    'JPY' => l10n.currencyJpy,
-    _ => code,
-  };
 }

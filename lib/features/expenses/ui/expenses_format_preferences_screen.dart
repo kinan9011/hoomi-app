@@ -4,6 +4,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import '../../../core/routing/adaptive_shell.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -18,14 +21,9 @@ import '../models/expenses_models.dart';
 
 /// Form screen for per-group display format preferences.
 class ExpensesFormatPreferencesScreen extends ConsumerStatefulWidget {
-  // Optional app bar integration placeholder:
-  // final bool showAppBar;
-
-  /// Whether to show the top [AppBar]. Defaults to `true`.
+  /// Whether to show the top [AppBar]. Defaults to `true`; the settings hub
+  /// embeds this screen as a tab with `false`.
   final bool showAppBar;
-
-  // Optional app bar constructor placeholder:
-  // const ExpensesFormatPreferencesScreen({super.key, this.showAppBar = true});
 
   const ExpensesFormatPreferencesScreen({super.key, this.showAppBar = true});
 
@@ -60,6 +58,8 @@ class _ExpensesFormatPreferencesScreenState
     final isSaving = state.status == FormatPreferencesStatus.saving;
 
     return AppBar(
+      // Drawer entry point → branch root with no Back; reach the drawer.
+      leading: shellLeading(context),
       title: Text(l10n.expensesFormatTitle),
       actions: [
         IconButton(
@@ -92,8 +92,6 @@ class _ExpensesFormatPreferencesScreenState
     }
 
     return Scaffold(
-      // Optional app bar integration scaffold placeholder:
-      // appBar: widget.showAppBar ? _buildAppBar(context, l10n, state, controller) : null,
       appBar: widget.showAppBar
           ? _buildAppBar(context, l10n, state, controller)
           : null,
@@ -120,7 +118,7 @@ class _ExpensesFormatPreferencesScreenState
       case FormatPreferencesStatus.error:
         if (prefs == null) {
           return ErrorView(
-            message: state.error?.toString() ?? l10n.expensesFormatLoadError,
+            message: l10n.expensesFormatLoadError,
             onRetry: controller.load,
             retryLabel: l10n.expensesFormatRetry,
           );
@@ -166,9 +164,7 @@ class _ExpensesFormatPreferencesScreenState
                   if (state.status == FormatPreferencesStatus.error &&
                       state.error != null) ...[
                     HoomiInlineErrorBanner(
-                      message:
-                          state.error?.toString() ??
-                          l10n.expensesFormatSaveError,
+                      message: l10n.expensesFormatSaveError,
                       retryLabel: l10n.expensesFormatRetry,
                       onRetry: () =>
                           _save(context, controller, popOnSuccess: false),
@@ -279,11 +275,13 @@ class _ExpensesFormatPreferencesScreenState
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final colorScheme = Theme.of(context).colorScheme;
 
+    final locale = Localizations.localeOf(context).toLanguageTag();
     final sampleDate = _formatSampleDate(
       prefs.dateFormat,
       prefs.calendarSystem,
+      l10n,
     );
-    final sampleTime = _formatSampleTime(prefs.timeFormat);
+    final sampleTime = _formatSampleTime(prefs.timeFormat, locale);
     final sampleNumber = _formatSampleNumber(
       prefs.numberFormat,
       prefs.decimalPrecision,
@@ -416,11 +414,13 @@ class _ExpensesFormatPreferencesScreenState
     AppLocalizations l10n,
     FormatPreferencesController controller,
   ) {
+    // Same token style as the backend default and the web client
+    // (`DD/MM/YYYY`), so presets round-trip across clients.
     final datePresets = const [
-      'yyyy-MM-dd',
-      'dd/MM/yyyy',
-      'MM/dd/yyyy',
-      'dd.MM.yyyy',
+      'YYYY-MM-DD',
+      'DD/MM/YYYY',
+      'MM/DD/YYYY',
+      'DD.MM.YYYY',
     ];
 
     return HoomiOneUiFormSection(
@@ -435,11 +435,17 @@ class _ExpensesFormatPreferencesScreenState
             focusNode: _dateFocusNode,
             decoration: InputDecoration(
               labelText: l10n.expensesFormatDateFormatLabel,
-              helperText: l10n.expensesFormatDateFormatHelper,
+              helperText: l10n.expensesFormatDateTokensHelper,
+              errorText: _dateFmtCtrl.text.trim().isEmpty
+                  ? l10n.expensesFormatValueRequired
+                  : null,
               border: const OutlineInputBorder(),
               suffixIcon: _dateFmtCtrl.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear),
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).clearButtonTooltip,
                       onPressed: () {
                         _dateFmtCtrl.clear();
                         controller.updateDraft(prefs.copyWith(dateFormat: ''));
@@ -538,10 +544,16 @@ class _ExpensesFormatPreferencesScreenState
             decoration: InputDecoration(
               labelText: l10n.expensesFormatNumberFormatLabel,
               helperText: l10n.expensesFormatNumberFormatHelper,
+              errorText: _numberFmtCtrl.text.trim().isEmpty
+                  ? l10n.expensesFormatValueRequired
+                  : null,
               border: const OutlineInputBorder(),
               suffixIcon: _numberFmtCtrl.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear),
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).clearButtonTooltip,
                       onPressed: () {
                         _numberFmtCtrl.clear();
                         controller.updateDraft(
@@ -586,14 +598,18 @@ class _ExpensesFormatPreferencesScreenState
           ),
           const SizedBox(height: HoomiOneUi.sectionSpacing),
 
+          // The backend treats an empty value (NegativeFormat.none) as
+          // "unset → minus", so only the two real styles are offered.
           _EnumSegmentChoice<NegativeFormat>(
             label: l10n.expensesFormatNegativeFormatLabel,
-            value: prefs.negativeFormat,
-            options: NegativeFormat.values,
+            value: prefs.negativeFormat == NegativeFormat.none
+                ? NegativeFormat.minus
+                : prefs.negativeFormat,
+            options: const [NegativeFormat.minus, NegativeFormat.parens],
             labelOf: (v) => switch (v) {
               NegativeFormat.minus => l10n.expensesFormatNegativeMinus,
               NegativeFormat.parens => l10n.expensesFormatNegativeParens,
-              NegativeFormat.none => l10n.expensesFormatNegativeNone,
+              NegativeFormat.none => l10n.expensesFormatNegativeMinus,
             },
             onChanged: (v) =>
                 controller.updateDraft(prefs.copyWith(negativeFormat: v)),
@@ -686,6 +702,12 @@ class _ExpensesFormatPreferencesScreenState
     final navigator = Navigator.of(context);
     final draft = ref.read(formatPreferencesControllerProvider).preferences;
     if (draft == null) return;
+    if (draft.dateFormat.trim().isEmpty || draft.numberFormat.trim().isEmpty) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesFormatValueRequired)),
+      );
+      return;
+    }
     final ok = await controller.save(draft);
     if (!mounted) return;
     messenger.showSnackBar(
@@ -700,35 +722,41 @@ class _ExpensesFormatPreferencesScreenState
     }
   }
 
-  String _formatSampleDate(String pattern, CalendarSystem calendar) {
+  /// Renders the sample date for a pattern in either token style the
+  /// clients use (`DD/MM/YYYY` from the backend/web, `dd/MM/yyyy` ICU).
+  String _formatSampleDate(
+    String pattern,
+    CalendarSystem calendar,
+    AppLocalizations l10n,
+  ) {
     final now = DateTime(2026, 8, 1);
     if (pattern.trim().isEmpty) return '2026-08-01';
-    try {
-      var s = pattern;
-      s = s.replaceAll('yyyy', now.year.toString());
-      s = s.replaceAll('yy', (now.year % 100).toString().padLeft(2, '0'));
-      s = s.replaceAll('MM', now.month.toString().padLeft(2, '0'));
-      s = s.replaceAll('M', now.month.toString());
-      s = s.replaceAll('dd', now.day.toString().padLeft(2, '0'));
-      s = s.replaceAll('d', now.day.toString());
-      if (calendar == CalendarSystem.jalali) {
-        s += ' (Jalali)';
-      } else if (calendar == CalendarSystem.lunarAnnotation) {
-        s += ' (Lunar)';
-      }
-      return s;
-    } catch (_) {
-      return '2026-08-01';
-    }
+    var s = pattern
+        .replaceAll(RegExp('yyyy', caseSensitive: false), '${now.year}')
+        .replaceAll(
+          RegExp('yy', caseSensitive: false),
+          (now.year % 100).toString().padLeft(2, '0'),
+        )
+        .replaceAll('MM', now.month.toString().padLeft(2, '0'))
+        .replaceAll(
+          RegExp('dd', caseSensitive: false),
+          now.day.toString().padLeft(2, '0'),
+        );
+    s = s
+        .replaceAll(RegExp(r'(?<![0-9])M(?![0-9])'), '${now.month}')
+        .replaceAll(RegExp(r'(?<![0-9])[dD](?![0-9])'), '${now.day}');
+    return switch (calendar) {
+      CalendarSystem.gregorian => s,
+      CalendarSystem.jalali => '$s (${l10n.expensesFormatCalendarJalali})',
+      CalendarSystem.lunarAnnotation =>
+        '$s (${l10n.expensesFormatCalendarLunar})',
+    };
   }
 
-  String _formatSampleTime(TimeFormat timeFormat) {
-    switch (timeFormat) {
-      case TimeFormat.h12:
-        return '2:35 PM';
-      case TimeFormat.h24:
-        return '14:35';
-    }
+  String _formatSampleTime(TimeFormat timeFormat, String locale) {
+    final sample = DateTime(2026, 8, 1, 14, 35);
+    final pattern = timeFormat == TimeFormat.h12 ? 'h:mm a' : 'HH:mm';
+    return DateFormat(pattern, locale).format(sample);
   }
 
   String _formatSampleNumber(
@@ -738,9 +766,11 @@ class _ExpensesFormatPreferencesScreenState
     bool isNegative = false,
     NegativeFormat negativeFormat = NegativeFormat.minus,
   }) {
-    final hasCommaDecimal = formatPattern.contains(RegExp(r'\d,\d{2}$'));
-    final decimalSep = hasCommaDecimal ? ',' : '.';
-    final thousandSep = hasCommaDecimal ? '.' : ',';
+    // Read separators straight from a "1<group>234<decimal>56" pattern so
+    // "1 234,56" and "1'234.56" preview with their own grouping character.
+    final match = RegExp(r'^1(\D?)234(\D)\d+$').firstMatch(formatPattern);
+    final thousandSep = match?.group(1) ?? ',';
+    final decimalSep = match?.group(2) ?? '.';
 
     final absAmount = amount.abs();
     final integerPart = absAmount.truncate();
@@ -764,12 +794,11 @@ class _ExpensesFormatPreferencesScreenState
 
     if (isNegative) {
       switch (negativeFormat) {
-        case NegativeFormat.minus:
-          return '-$numStr';
         case NegativeFormat.parens:
           return '($numStr)';
-        case NegativeFormat.none:
-          return numStr;
+        case NegativeFormat.minus:
+        case NegativeFormat.none: // unset → backend default (minus)
+          return '-$numStr';
       }
     }
 

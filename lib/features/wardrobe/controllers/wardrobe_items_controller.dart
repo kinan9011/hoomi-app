@@ -1,18 +1,27 @@
 // Wardrobe items list controller (Phase 3). `GET /items` returns a bare,
-// unpaginated array (see items.md) — there is no server-side filter/search
-// query on that route, so the base list/type-filter here is deterministic
-// client-side filtering over the one fetched snapshot. Text search is a
-// distinct, race-safe path against `POST /search` (which IS cursor-paginated
-// and returns card-ready hits — see search.md; never add a per-hit detail
-// fetch here).
+// unpaginated array ordered by name (then id) — there is no server-side
+// filter/sort query on that route, so the type filter and the user's sort
+// choice ([WardrobeItemsSort]) are applied client-side over the one fetched
+// snapshot. Text search is a distinct, race-safe path against `POST /search`
+// (keyset cursor paging; the sort choice is sent to the server; card-ready
+// hits — never add a per-hit detail fetch here). The type filter applies to
+// both paths.
+//
+// Freshness: the provider rebuilds on a collection switch and reloads quietly
+// on `item.mutation` WebSocket events (every wardrobe item, wear, move,
+// status, bulk and import write sends one next to `wardrobe.mutation`).
 
 import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_items_repository.dart';
 import '../models/wardrobe_core_models.dart';
 import 'wardrobe_mutation_status.dart';
@@ -20,6 +29,10 @@ import 'wardrobe_mutation_status.dart';
 enum WardrobeItemsStatus { initial, loading, loaded, empty, failure }
 
 enum WardrobeSearchStatus { idle, loading, loaded, empty, failure }
+
+/// Order of the base item list (applied client-side) and of text search
+/// results (sent as the `/search` sort). `newest` = most recently added.
+enum WardrobeItemsSort { nameAsc, nameDesc, type, newest }
 
 class WardrobeItemsState {
   const WardrobeItemsState({
@@ -43,6 +56,7 @@ class WardrobeItemsState {
     required this.savedViewMutationStatus,
     this.savedViewError,
     this.appliedSavedViewId,
+    this.sort = WardrobeItemsSort.nameAsc,
   });
 
   const WardrobeItemsState.initial()
@@ -65,7 +79,8 @@ class WardrobeItemsState {
       savedViewsLoading = false,
       savedViewMutationStatus = WardrobeMutationStatus.idle,
       savedViewError = null,
-      appliedSavedViewId = null;
+      appliedSavedViewId = null,
+      sort = WardrobeItemsSort.nameAsc;
 
   final WardrobeItemsStatus status;
   final List<WardrobeItem> items;
@@ -89,17 +104,54 @@ class WardrobeItemsState {
   final WardrobeMutationStatus savedViewMutationStatus;
   final Object? savedViewError;
   final String? appliedSavedViewId;
+  final WardrobeItemsSort sort;
 
   bool get isSearching =>
       searchQuery.trim().isNotEmpty || appliedSavedViewId != null;
 
   bool get hasMoreSearchResults => searchCursor != null;
 
-  /// Deterministic client-side filter over the one fetched snapshot.
+  /// Deterministic client-side filter + sort over the one fetched snapshot.
   List<WardrobeItem> get visibleItems {
-    if (typeFilter == null) return items;
-    return items
-        .where((item) => item.attributes.wardrobeType == typeFilter)
+    final filtered = typeFilter == null
+        ? [...items]
+        : items
+              .where((item) => item.attributes.wardrobeType == typeFilter)
+              .toList();
+    int byName(WardrobeItem a, WardrobeItem b) {
+      final result = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      return result != 0 ? result : a.id.compareTo(b.id);
+    }
+
+    switch (sort) {
+      case WardrobeItemsSort.nameAsc:
+        filtered.sort(byName);
+      case WardrobeItemsSort.nameDesc:
+        filtered.sort((a, b) => byName(b, a));
+      case WardrobeItemsSort.type:
+        filtered.sort((a, b) {
+          final result = a.attributes.wardrobeType.compareTo(
+            b.attributes.wardrobeType,
+          );
+          return result != 0 ? result : byName(a, b);
+        });
+      case WardrobeItemsSort.newest:
+        final epoch = DateTime.fromMillisecondsSinceEpoch(0);
+        filtered.sort((a, b) {
+          final result = (b.createdAt ?? epoch).compareTo(a.createdAt ?? epoch);
+          return result != 0 ? result : byName(a, b);
+        });
+    }
+    return List.unmodifiable(filtered);
+  }
+
+  /// Search/saved-view hits narrowed by the type filter. Text search already
+  /// sends the filter to the server; an applied saved view runs its own
+  /// stored filter spec, so the chip is applied client-side on top.
+  List<WardrobeSearchHit> get visibleSearchHits {
+    if (typeFilter == null) return searchHits;
+    return searchHits
+        .where((hit) => hit.wardrobeType == typeFilter)
         .toList(growable: false);
   }
 
@@ -132,6 +184,7 @@ class WardrobeItemsState {
     bool clearSavedViewError = false,
     String? appliedSavedViewId,
     bool clearAppliedSavedViewId = false,
+    WardrobeItemsSort? sort,
   }) {
     return WardrobeItemsState(
       status: status ?? this.status,
@@ -161,18 +214,36 @@ class WardrobeItemsState {
       appliedSavedViewId: clearAppliedSavedViewId
           ? null
           : (appliedSavedViewId ?? this.appliedSavedViewId),
+      sort: sort ?? this.sort,
     );
   }
 }
 
 final wardrobeItemsControllerProvider =
     StateNotifierProvider<WardrobeItemsController, WardrobeItemsState>((ref) {
+      // Collection switch: rebuild so the list belongs to the new group.
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       final controller = WardrobeItemsController(
         repository: ref.watch(wardrobeItemsRepositoryProvider),
         cancelToken: cancelToken,
-      )..load();
+      );
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            itemCreated: (_) => controller.scheduleQuietReload(),
+            itemUpdated: (_) => controller.scheduleQuietReload(),
+            itemDeleted: (_) => controller.scheduleQuietReload(),
+          );
+        });
+      });
+      // Saved views load with the list (not from a screen's initState) so a
+      // provider rebuild — e.g. `ref.invalidate` after an edit elsewhere —
+      // does not drop the pinned-view bar.
+      controller
+        ..load()
+        ..loadSavedViews();
       return controller;
     });
 
@@ -188,6 +259,7 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
   final CancelToken _cancelToken;
 
   Timer? _searchDebounce;
+  Timer? _reloadDebounce;
   CancelToken? _searchCancelToken;
   int _searchRequestId = 0;
   int _listRequestId = 0;
@@ -195,6 +267,7 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
   @override
   void dispose() {
     _searchDebounce?.cancel();
+    _reloadDebounce?.cancel();
     _searchCancelToken?.cancel();
     super.dispose();
   }
@@ -206,7 +279,10 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
   Future<void> refresh() async {
     state = state.copyWith(isRefreshing: true, clearError: true);
     try {
-      await _loadItems(showLoading: state.items.isEmpty);
+      await Future.wait([
+        _loadItems(showLoading: state.items.isEmpty),
+        loadSavedViews(),
+      ]);
     } finally {
       if (mounted) {
         state = state.copyWith(isRefreshing: false);
@@ -216,8 +292,38 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
 
   Future<void> retry() => load();
 
+  /// Background reload (WebSocket echo, return to the screen) — never shows
+  /// the full-screen spinner and is coalesced so a burst of events costs one
+  /// request.
+  void scheduleQuietReload({
+    Duration delay = const Duration(milliseconds: 500),
+  }) {
+    _reloadDebounce?.cancel();
+    _reloadDebounce = Timer(delay, () {
+      if (mounted) unawaited(_loadItems(showLoading: false));
+    });
+  }
+
   void setTypeFilter(String? type) {
+    if (type == state.typeFilter) return;
     state = state.copyWith(typeFilter: type, clearTypeFilter: type == null);
+    // A text search is filtered server-side, so re-run it with the new type.
+    final query = state.searchQuery.trim();
+    if (query.isNotEmpty && state.appliedSavedViewId == null) {
+      _searchDebounce?.cancel();
+      unawaited(_runSearch(query));
+    }
+  }
+
+  void setSort(WardrobeItemsSort sort) {
+    if (sort == state.sort) return;
+    state = state.copyWith(sort: sort);
+    // A text search is sorted server-side, so re-run it with the new order.
+    final query = state.searchQuery.trim();
+    if (query.isNotEmpty && state.appliedSavedViewId == null) {
+      _searchDebounce?.cancel();
+      unawaited(_runSearch(query));
+    }
   }
 
   Future<void> _loadItems({required bool showLoading}) async {
@@ -420,11 +526,42 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
       return;
     }
 
+    // Show the loading state during the debounce too — otherwise the empty
+    // "no matches" state flashes while the user is still typing.
+    state = state.copyWith(
+      searchStatus: WardrobeSearchStatus.loading,
+      clearSearchError: true,
+    );
     _searchDebounce = Timer(
       const Duration(milliseconds: Env.searchDebounceMsec),
       () => unawaited(_runSearch(trimmed.trim())),
     );
   }
+
+  Map<String, WardrobeSearchFilterValue>? _typeFilterSpec() {
+    final type = state.typeFilter;
+    if (type == null) return null;
+    return {'item_type': WardrobeSearchFilterValue(op: 'eq', value: type)};
+  }
+
+  WardrobeSearchSort _searchSort() => switch (state.sort) {
+    WardrobeItemsSort.nameAsc => const WardrobeSearchSort(
+      field: 'name',
+      direction: 'asc',
+    ),
+    WardrobeItemsSort.nameDesc => const WardrobeSearchSort(
+      field: 'name',
+      direction: 'desc',
+    ),
+    WardrobeItemsSort.type => const WardrobeSearchSort(
+      field: 'item_type',
+      direction: 'asc',
+    ),
+    WardrobeItemsSort.newest => const WardrobeSearchSort(
+      field: 'created_at',
+      direction: 'desc',
+    ),
+  };
 
   Future<void> _runSearch(String query) async {
     // Supersede any in-flight search before starting a new one.
@@ -441,7 +578,12 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
 
     try {
       final result = await _repository.search(
-        WardrobeSearchRequest(query: query, limit: 25),
+        WardrobeSearchRequest(
+          query: query,
+          filters: _typeFilterSpec(),
+          sort: _searchSort(),
+          limit: 25,
+        ),
         cancelToken: searchCancelToken,
       );
       if (requestId != _searchRequestId || !mounted) return;
@@ -476,7 +618,7 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
     if (cursor == null || state.isSearchingMore) return;
 
     final requestId = _searchRequestId;
-    state = state.copyWith(isSearchingMore: true);
+    state = state.copyWith(isSearchingMore: true, clearSearchError: true);
     try {
       // `/saved-views/{id}/apply` takes no cursor — paging through an
       // applied view means resending its filter spec to `/search` with the
@@ -486,6 +628,8 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
           ? _searchRequestForAppliedView(appliedId, cursor: cursor)
           : WardrobeSearchRequest(
               query: state.searchQuery.trim(),
+              filters: _typeFilterSpec(),
+              sort: _searchSort(),
               limit: 25,
               cursor: cursor,
             );
@@ -500,6 +644,18 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
         clearSearchCursor: result.nextCursor == null,
         isSearchingMore: false,
       );
+    } on ValidationException {
+      // 400 on a page request = the cursor is stale (e.g. issued before a
+      // server upgrade). Restart from page one; a first page sends no
+      // cursor, so this cannot loop.
+      if (requestId != _searchRequestId || !mounted) return;
+      state = state.copyWith(isSearchingMore: false);
+      final appliedId = state.appliedSavedViewId;
+      if (appliedId != null) {
+        unawaited(applySavedView(appliedId));
+      } else {
+        unawaited(_runSearch(state.searchQuery.trim()));
+      }
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (requestId != _searchRequestId || !mounted) return;
@@ -556,10 +712,10 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
 
   // ─── Saved views ───────────────────────────────────────────────────────────
   //
-  // NOTE (search.md headline blocker): almost every non-2xx status on the
-  // saved-view write routes surfaces as a generic 500 today. This controller
-  // does not attempt to distinguish bad-request/conflict/not-found for these
-  // — only success vs failure.
+  // Saved views belong to the user AND the active collection; the provider
+  // rebuilds (and reloads them) on a collection switch. Failures keep the
+  // mapped [AppException] in `savedViewError`: 409 = pin limit, 404 = view
+  // gone, 400 = filter key the server can no longer apply.
 
   Future<void> loadSavedViews() async {
     state = state.copyWith(savedViewsLoading: true);
@@ -717,9 +873,8 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
     }
   }
 
-  /// Pin cap is enforced server-side (`ErrPinLimit`, max 4) — a failure here
-  /// is most likely that limit, surfaced only as a generic error today (see
-  /// the search.md headline blocker note above).
+  /// Pin cap is enforced server-side (max 4) — a 5th pin is a 409
+  /// ([ConflictException] in `savedViewError`).
   Future<bool> pinSavedView(String id, bool pinned) async {
     state = state.copyWith(
       savedViewMutationStatus: WardrobeMutationStatus.submitting,
@@ -782,8 +937,12 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
     _searchCancelToken = searchCancelToken;
     final requestId = ++_searchRequestId;
 
+    // The view replaces any typed query (its own spec carries the query).
     state = state.copyWith(
+      searchQuery: '',
       searchStatus: WardrobeSearchStatus.loading,
+      searchHits: const <WardrobeSearchHit>[],
+      clearSearchCursor: true,
       clearSearchError: true,
       appliedSavedViewId: id,
     );
@@ -820,6 +979,10 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
       state = state.copyWith(
         searchStatus: WardrobeSearchStatus.failure,
         searchError: error,
+        // 404: the view was deleted elsewhere — drop it from the bar.
+        savedViews: error is NotFoundException
+            ? state.savedViews.where((v) => v.id != id).toList(growable: false)
+            : null,
       );
     }
   }

@@ -35,19 +35,35 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
   /// and interactive even while the section is reloading.
   final Widget? headerExtra;
 
+  static const EdgeInsetsGeometry _bodyPadding = EdgeInsetsDirectional.fromSTEB(
+    HoomiSpacing.md,
+    0,
+    HoomiSpacing.md,
+    HoomiSpacing.md,
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
+    Widget error() => Padding(
+      padding: _bodyPadding,
+      child: DashboardInlineError(
+        message: l10n.analyticsSectionError,
+        retryLabel: l10n.analyticsSectionRetry,
+        onRetry: onRetry,
+      ),
+    );
+
     return HoomiCard(
       style: HoomiCardStyle.elevated,
       padding: EdgeInsets.zero,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
+            padding: const EdgeInsetsDirectional.fromSTEB(
               HoomiSpacing.md,
               HoomiSpacing.md,
               HoomiSpacing.md,
@@ -56,7 +72,10 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: theme.textTheme.titleMedium),
+                Semantics(
+                  header: true,
+                  child: Text(title, style: theme.textTheme.titleMedium),
+                ),
                 if (subtitle != null) ...[
                   const SizedBox(height: HoomiSpacing.xs),
                   Text(
@@ -69,27 +88,16 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
               ],
             ),
           ),
-          if (headerExtra != null) headerExtra!,
+          ?headerExtra,
           if (section.status == DashboardSectionStatus.empty)
             _SectionEmpty(message: emptyMessage)
           else if (section.isFailure && !section.hasData)
-            DashboardInlineError(
-              message: l10n.analyticsSectionError,
-              retryLabel: l10n.analyticsSectionRetry,
-              onRetry: onRetry,
-            )
+            error()
           else if (section.data != null)
             builder(section.data as T)
           else
             _AnalyticsSectionShimmer(height: shimmerHeight),
-          if (section.isFailure && section.hasData) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            DashboardInlineError(
-              message: l10n.analyticsSectionError,
-              retryLabel: l10n.analyticsSectionRetry,
-              onRetry: onRetry,
-            ),
-          ],
+          if (section.isFailure && section.hasData) error(),
         ],
       ),
     );
@@ -110,12 +118,7 @@ class _AnalyticsSectionShimmer extends StatelessWidget {
       highlightColor: colorScheme.surface,
       child: Container(
         height: height,
-        margin: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          0,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-        ),
+        margin: AnalyticsSectionShell._bodyPadding,
         decoration: BoxDecoration(
           color: colorScheme.outlineVariant,
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -133,21 +136,28 @@ class _SectionEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
+      padding: const EdgeInsetsDirectional.fromSTEB(
         HoomiSpacing.md,
-        0,
+        HoomiSpacing.sm,
         HoomiSpacing.md,
-        HoomiSpacing.md,
+        HoomiSpacing.lg,
       ),
-      child: Center(
-        child: Text(
-          message,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.insights_outlined, size: 32, color: muted),
+          if (message.isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+            ),
+          ],
+        ],
       ),
     );
   }

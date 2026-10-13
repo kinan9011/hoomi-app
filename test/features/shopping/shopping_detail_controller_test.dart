@@ -302,7 +302,7 @@ void main() {
     await tester.pumpAndSettle();
 
     tester
-        .widget<ReorderableListView>(find.byType(ReorderableListView))
+        .widget<SliverReorderableList>(find.byType(SliverReorderableList))
         .onReorder(1, 0);
     await tester.pumpAndSettle();
 
@@ -339,7 +339,7 @@ void main() {
     await tester.pumpWidget(_detailScreen(repo, prefs));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ReorderableListView), findsOneWidget);
+    expect(find.byType(SliverReorderableList), findsOneWidget);
   });
 
   testWidgets('delayed preference load does not overwrite a new sort choice', (
@@ -364,7 +364,7 @@ void main() {
     prefs.releaseLoad();
     await tester.pumpAndSettle();
 
-    expect(find.byType(ReorderableListView), findsOneWidget);
+    expect(find.byType(SliverReorderableList), findsOneWidget);
     expect(await prefs.getString('shopping_list_sort_list-1'), 'custom');
   });
 }

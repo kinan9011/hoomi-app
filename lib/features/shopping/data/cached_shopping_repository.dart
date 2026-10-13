@@ -1,27 +1,28 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
 
-import '../../../core/logging/logs.dart';
+import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../models/shopping_models.dart';
 import 'shopping_repository.dart';
 
 /// Cache-aware decorator for [ShoppingRepository].
 ///
-/// Phase 162 / OFFREAD-05: Tier 1 read-only cache for `shopping`. Mutations
-/// fall through to the inner repository.
+/// Phase 162 / OFFREAD-05: Tier 1 read cache for `shopping`. Reads are
+/// network-first: lists are shared by the household, so every load and
+/// pull-to-refresh must show what other members changed. The cached copy is
+/// served only when the server is unreachable. Mutations go straight to the
+/// inner repository (there is no outbox for shopping).
 class CachedShoppingRepository implements ShoppingRepository {
   CachedShoppingRepository({
     required ShoppingRepository inner,
     required this.db,
     required this.activeGroupId,
     DateTime Function()? clock,
-    Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
-       _clock = clock ?? DateTime.now,
-       _refreshCooldown = refreshCooldown;
+       _clock = clock ?? DateTime.now;
 
   static const _listsType = 'shopping_lists';
   static const _listType = 'shopping_list';
@@ -33,14 +34,26 @@ class CachedShoppingRepository implements ShoppingRepository {
   final AppDatabase db;
   final int? Function() activeGroupId;
   final DateTime Function() _clock;
-  final Duration _refreshCooldown;
-
-  final Set<String> _trackedKeys = <String>{};
-  DateTime? _lastRefreshAt;
 
   int? _gid() => activeGroupId();
-  String _hashParams(Map<String, Object?> p) =>
-      p.entries.map((e) => '${e.key}=${e.value}').join('&').hashCode.toString();
+
+  /// Persisted cache key for a set of query params. Built from the values
+  /// themselves (not `hashCode`, which is not stable across app launches).
+  String _paramsKey(Map<String, Object?> p) => p.entries
+      .where((e) => e.value != null)
+      .map((e) => '${e.key}=${e.value}')
+      .join('&');
+
+  /// Only an unreachable server (or a 5xx) falls back to the cache. A cancel,
+  /// 404 or validation error is a real answer and must reach the caller.
+  bool _canServeCached(Object error) {
+    if (error is DioException && error.type == DioExceptionType.cancel) {
+      return false;
+    }
+    if (error is! DioException && error is! AppException) return false;
+    final mapped = ApiErrorMapper.map(error);
+    return mapped is NetworkException || mapped is ServerException;
+  }
 
   Future<Map<String, dynamic>?> _read(int g, String type, String id) async {
     final row =
@@ -59,12 +72,16 @@ class CachedShoppingRepository implements ShoppingRepository {
     }
   }
 
+  /// Writes under [g], the group captured before the network call. Skipped
+  /// when the user switched group meanwhile, so one group's payload is never
+  /// filed under another.
   Future<void> _write(
     int g,
     String type,
     String id,
     Map<String, dynamic> payload,
   ) async {
+    if (_gid() != g) return;
     await db
         .into(db.cachedEntities)
         .insertOnConflictUpdate(
@@ -79,28 +96,16 @@ class CachedShoppingRepository implements ShoppingRepository {
         );
   }
 
-  Future<void> refreshTrackedKeys() async {
-    final now = _clock();
-    final last = _lastRefreshAt;
-    if (last != null && now.difference(last) < _refreshCooldown) return;
-    _lastRefreshAt = now;
-    for (final key in _trackedKeys.toList(growable: false)) {
-      try {
-        final g = _gid();
-        if (g == null) continue;
-        if (key.startsWith('$_listType:item:$g:')) {
-          final id = key.substring('$_listType:item:$g:'.length);
-          final fresh = await _inner.fetchList(id);
-          await _write(g, _listType, id, fresh.toJson());
-        } else if (key.startsWith('$_storeType:item:$g:')) {
-          final id = key.substring('$_storeType:item:$g:'.length);
-          final fresh = await _inner.fetchStore(id);
-          await _write(g, _storeType, id, fresh.toJson());
-        }
-      } catch (e) {
-        printLog('[CachedShoppingRepository] refresh $key failed: $e');
-      }
-    }
+  List<T>? _decodeList<T>(
+    Map<String, dynamic>? hit,
+    T Function(Map<String, dynamic>) fromJson,
+  ) {
+    final items = hit?['items'];
+    if (items is! List) return null;
+    return items
+        .whereType<Map<String, dynamic>>()
+        .map(fromJson)
+        .toList(growable: false);
   }
 
   Future<void> invalidateAll() async {
@@ -118,7 +123,6 @@ class CachedShoppingRepository implements ShoppingRepository {
             ]),
           ))
         .go();
-    _trackedKeys.clear();
   }
 
   @override
@@ -128,21 +132,7 @@ class CachedShoppingRepository implements ShoppingRepository {
   }) async {
     final g = _gid();
     if (g == null) return _inner.fetchLists(query, cancelToken: cancelToken);
-    final params = query.toQueryParameters();
-    final h = _hashParams({...params, 'cancel': cancelToken?.hashCode});
-    final id = 'list:$h';
-    final hit = await _read(g, _listsType, id);
-    if (hit != null) {
-      final items = hit['items'];
-      if (items is List) {
-        return items
-            .whereType<Map<String, dynamic>>()
-            .map(ShoppingListOut.fromJson)
-            .toList(growable: false);
-      }
-      return const <ShoppingListOut>[];
-    }
-
+    final id = 'list:${_paramsKey(query.toQueryParameters())}';
     try {
       final fresh = await _inner.fetchLists(query, cancelToken: cancelToken);
       await _write(g, _listsType, id, {
@@ -150,11 +140,14 @@ class CachedShoppingRepository implements ShoppingRepository {
       });
       return fresh;
     } catch (error, stackTrace) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
-        rethrow;
-      }
-      final local = await _searchLists(g, query);
-      if (local != null) return local;
+      if (!_canServeCached(error)) rethrow;
+      final cached =
+          _decodeList(
+            await _read(g, _listsType, id),
+            ShoppingListOut.fromJson,
+          ) ??
+          await _searchLists(g, query);
+      if (cached != null) return cached;
       Error.throwWithStackTrace(error, stackTrace);
     }
   }
@@ -166,25 +159,15 @@ class CachedShoppingRepository implements ShoppingRepository {
   }) async {
     final g = _gid();
     if (g == null) return _inner.fetchList(id, cancelToken: cancelToken);
-    _trackedKeys.add('$_listType:item:$g:$id');
-    final hit = await _read(g, _listType, id);
-    if (hit != null) {
-      final capturedG = g;
-      final capturedId = id;
-      scheduleMicrotask(() => _maybeRefreshList(capturedG, capturedId));
-      return ShoppingListOut.fromJson(hit);
-    }
-    final fresh = await _inner.fetchList(id, cancelToken: cancelToken);
-    await _write(g, _listType, id, fresh.toJson());
-    return fresh;
-  }
-
-  Future<void> _maybeRefreshList(int g, String id) async {
     try {
-      final fresh = await _inner.fetchList(id);
+      final fresh = await _inner.fetchList(id, cancelToken: cancelToken);
       await _write(g, _listType, id, fresh.toJson());
-    } catch (e) {
-      printLog('[CachedShoppingRepository] refresh list $id failed: $e');
+      return fresh;
+    } catch (error, stackTrace) {
+      if (!_canServeCached(error)) rethrow;
+      final hit = await _read(g, _listType, id);
+      if (hit != null) return ShoppingListOut.fromJson(hit);
+      Error.throwWithStackTrace(error, stackTrace);
     }
   }
 
@@ -202,23 +185,7 @@ class CachedShoppingRepository implements ShoppingRepository {
         cancelToken: cancelToken,
       );
     }
-    final h = _hashParams({
-      'storeId': storeId,
-      'cancel': cancelToken?.hashCode,
-    });
-    final id = 'items:$listId:$h';
-    final hit = await _read(g, _itemsType, id);
-    if (hit != null) {
-      final items = hit['items'];
-      if (items is List) {
-        return items
-            .whereType<Map<String, dynamic>>()
-            .map(ShoppingItemOut.fromJson)
-            .toList(growable: false);
-      }
-      return const <ShoppingItemOut>[];
-    }
-
+    final id = 'items:$listId:${_paramsKey({'storeId': storeId})}';
     try {
       final fresh = await _inner.fetchItems(
         listId,
@@ -230,11 +197,14 @@ class CachedShoppingRepository implements ShoppingRepository {
       });
       return fresh;
     } catch (error, stackTrace) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
-        rethrow;
-      }
-      final local = await _searchShoppingItems(g, listId, storeId);
-      if (local != null) return local;
+      if (!_canServeCached(error)) rethrow;
+      final cached =
+          _decodeList(
+            await _read(g, _itemsType, id),
+            ShoppingItemOut.fromJson,
+          ) ??
+          await _searchShoppingItems(g, listId, storeId);
+      if (cached != null) return cached;
       Error.throwWithStackTrace(error, stackTrace);
     }
   }
@@ -282,6 +252,9 @@ class CachedShoppingRepository implements ShoppingRepository {
         .where((list) {
           if (query.status != null && list.status != query.status) return false;
           if (query.isTemplate != null && list.isTemplate != query.isTemplate) {
+            return false;
+          }
+          if (query.storeId != null && list.storeId != query.storeId) {
             return false;
           }
           return true;
@@ -356,53 +329,41 @@ class CachedShoppingRepository implements ShoppingRepository {
     final g = _gid();
     if (g == null) return _inner.fetchStores(cancelToken: cancelToken);
     const id = 'all';
-    final hit = await _read(g, _storesType, id);
-    if (hit != null) {
-      final items = hit['items'];
-      if (items is List) {
-        return items
-            .whereType<Map<String, dynamic>>()
-            .map(StoreOut.fromJson)
-            .toList(growable: false);
-      }
-      return const <StoreOut>[];
+    try {
+      final fresh = await _inner.fetchStores(cancelToken: cancelToken);
+      await _write(g, _storesType, id, {
+        'items': fresh.map((s) => s.toJson()).toList(growable: false),
+      });
+      return fresh;
+    } catch (error, stackTrace) {
+      if (!_canServeCached(error)) rethrow;
+      final cached = _decodeList(
+        await _read(g, _storesType, id),
+        StoreOut.fromJson,
+      );
+      if (cached != null) return cached;
+      Error.throwWithStackTrace(error, stackTrace);
     }
-    final fresh = await _inner.fetchStores(cancelToken: cancelToken);
-    await _write(g, _storesType, id, {
-      'items': fresh.map((s) => s.toJson()).toList(growable: false),
-    });
-    return fresh;
   }
 
   @override
   Future<StoreOut> fetchStore(String id, {CancelToken? cancelToken}) async {
     final g = _gid();
     if (g == null) return _inner.fetchStore(id, cancelToken: cancelToken);
-    _trackedKeys.add('$_storeType:item:$g:$id');
-    final hit = await _read(g, _storeType, id);
-    if (hit != null) {
-      final capturedG = g;
-      final capturedId = id;
-      scheduleMicrotask(() => _maybeRefreshStore(capturedG, capturedId));
-      return StoreOut.fromJson(hit);
-    }
-    final fresh = await _inner.fetchStore(id, cancelToken: cancelToken);
-    await _write(g, _storeType, id, fresh.toJson());
-    return fresh;
-  }
-
-  Future<void> _maybeRefreshStore(int g, String id) async {
     try {
-      final fresh = await _inner.fetchStore(id);
+      final fresh = await _inner.fetchStore(id, cancelToken: cancelToken);
       await _write(g, _storeType, id, fresh.toJson());
-    } catch (e) {
-      printLog('[CachedShoppingRepository] refresh store $id failed: $e');
+      return fresh;
+    } catch (error, stackTrace) {
+      if (!_canServeCached(error)) rethrow;
+      final hit = await _read(g, _storeType, id);
+      if (hit != null) return StoreOut.fromJson(hit);
+      Error.throwWithStackTrace(error, stackTrace);
     }
   }
 
-  // Mutations bypass the cache, then invalidate its shopping data. Controllers
-  // reload after a successful mutation, so leaving the old read cache intact
-  // makes that reload return stale data until the page is recreated.
+  // Mutations bypass the cache, then invalidate its shopping data so an
+  // offline fallback never serves the pre-mutation copy (e.g. a deleted list).
   Future<T> _mutate<T>(Future<T> Function() operation) async {
     final result = await operation();
     await invalidateAll();
@@ -438,6 +399,12 @@ class CachedShoppingRepository implements ShoppingRepository {
   @override
   Future<ShoppingListOut> archiveList(String id, {CancelToken? cancelToken}) =>
       _mutate(() => _inner.archiveList(id, cancelToken: cancelToken));
+
+  @override
+  Future<ShoppingListOut> unarchiveList(
+    String id, {
+    CancelToken? cancelToken,
+  }) => _mutate(() => _inner.unarchiveList(id, cancelToken: cancelToken));
 
   @override
   Future<ShoppingListOut> saveAsTemplate(
@@ -491,6 +458,7 @@ class CachedShoppingRepository implements ShoppingRepository {
   Future<ShoppingItemOut> toggleItem(
     String listId,
     String itemId, {
+    bool? checked,
     int? actualQuantity,
     int? actualPrice,
     CancelToken? cancelToken,
@@ -498,6 +466,7 @@ class CachedShoppingRepository implements ShoppingRepository {
     () => _inner.toggleItem(
       listId,
       itemId,
+      checked: checked,
       actualQuantity: actualQuantity,
       actualPrice: actualPrice,
       cancelToken: cancelToken,
@@ -553,7 +522,7 @@ class CachedShoppingRepository implements ShoppingRepository {
   }) => _inner.fetchNewItems(listId, cancelToken: cancelToken);
 
   @override
-  Future<void> syncItems(
+  Future<SyncItemsResult> syncItems(
     String listId,
     List<String> itemIds, {
     CancelToken? cancelToken,

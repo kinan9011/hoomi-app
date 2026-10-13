@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/recipe_detail_controller.dart';
@@ -65,6 +66,15 @@ class _RecipeLinkPickerSheetState
   int _requestGeneration = 0;
 
   @override
+  void initState() {
+    super.initState();
+    // Show every recipe straight away; typing narrows the list.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _runSearch('');
+    });
+  }
+
+  @override
   void dispose() {
     _requestGeneration++;
     _debounce?.cancel();
@@ -85,18 +95,7 @@ class _RecipeLinkPickerSheetState
     final generation = ++_requestGeneration;
     _lastQuery = query;
 
-    if (query.isEmpty) {
-      if (!mounted) return;
-      setState(() {
-        _results = const [];
-        _hasSearched = false;
-        _loading = false;
-        _errorMessage = null;
-        _searchFailed = false;
-      });
-      return;
-    }
-
+    if (!mounted) return;
     setState(() {
       _loading = true;
       _hasSearched = true;
@@ -106,7 +105,9 @@ class _RecipeLinkPickerSheetState
 
     try {
       final repository = ref.read(recipesRepositoryProvider);
-      final results = await repository.fetchRecipes(RecipeQuery(q: query));
+      final results = await repository.fetchRecipes(
+        RecipeQuery(q: query.isEmpty ? null : query),
+      );
       if (!mounted || generation != _requestGeneration) return;
       setState(() {
         _results = results
@@ -135,10 +136,13 @@ class _RecipeLinkPickerSheetState
     });
 
     try {
-      await ref
-          .read(recipeDetailControllerProvider(widget.recipeId).notifier)
-          .linkRelated(summary.id);
+      final provider = recipeDetailControllerProvider(widget.recipeId);
+      await ref.read(provider.notifier).linkRelated(summary.id);
       if (!mounted) return;
+      // The controller reports failures through relatedStatus, not throws.
+      if (ref.read(provider).relatedStatus != RecipeMutationStatus.success) {
+        throw StateError('link failed');
+      }
       Navigator.pop(context);
     } catch (_) {
       if (!mounted) return;
@@ -197,7 +201,8 @@ class _RecipeLinkPickerSheetState
                 TextField(
                   controller: _searchController,
                   enabled: !_linking,
-                  autofocus: true,
+                  // No autofocus: the full list shows first, and the keyboard
+                  // would cover most of it.
                   textInputAction: TextInputAction.search,
                   decoration: InputDecoration(
                     hintText: l10n.recipeLinksPickerSearchHint,
@@ -252,6 +257,10 @@ class _RecipeLinkPickerSheetState
                   ),
                 ],
                 const SizedBox(height: HoomiSpacing.md),
+                if (_linking) ...[
+                  const LinearProgressIndicator(),
+                  const SizedBox(height: HoomiSpacing.sm),
+                ],
                 Expanded(child: _buildResults(context, l10n)),
               ],
             ),
@@ -273,6 +282,8 @@ class _RecipeLinkPickerSheetState
       );
     }
 
+    if (_results.isEmpty && _searchFailed) return const SizedBox.shrink();
+
     if (_results.isEmpty) {
       return EmptyStateView(
         icon: Icons.search_off_rounded,
@@ -287,14 +298,35 @@ class _RecipeLinkPickerSheetState
       separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
       itemBuilder: (context, index) {
         final result = _results[index];
+        final cover = result.coverUrl;
         return ListTile(
           enabled: !_linking,
+          minVerticalPadding: HoomiSpacing.sm,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
             side: BorderSide(color: colors.hairlineSoft),
           ),
-          title: Text(result.name),
-          trailing: _linking ? null : const Icon(Icons.add_link_rounded),
+          leading: ClipRRect(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            child: SizedBox.square(
+              dimension: 48,
+              child: cover == null
+                  ? ColoredBox(
+                      color: colors.surfaceAlt,
+                      child: Icon(
+                        Icons.menu_book_outlined,
+                        color: colors.inkMuted,
+                      ),
+                    )
+                  : HoomiNetworkImage(url: cover, thumbWidth: 160),
+            ),
+          ),
+          title: Text(
+            result.name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: Icon(Icons.add_link_rounded, color: colors.accentDeep),
           onTap: () => _select(result),
         );
       },

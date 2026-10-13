@@ -6,7 +6,8 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/hoomi_color_picker_field.dart';
+import '../../../core/widgets/hoomi_color_picker_field.dart'
+    show HoomiColorPickerField, hexStringToColor;
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
@@ -102,6 +103,7 @@ class _ExpensesTagsScreenState extends ConsumerState<ExpensesTagsScreen> {
         sliverBody = SliverFillRemaining(
           child: ErrorView(
             message: l10n.expensesTagsLoadError,
+            retryLabel: l10n.commonRetry,
             onRetry: () => ref
                 .read(tagsListControllerProvider(widget.groupId).notifier)
                 .load(),
@@ -114,7 +116,7 @@ class _ExpensesTagsScreenState extends ConsumerState<ExpensesTagsScreen> {
             child: _TagsEmptyState(
               groupId: widget.groupId,
               onAddTag: () =>
-                  _showCreateTagSheet(context, ref, groupId: widget.groupId),
+                  _showTagSheet(context, ref, groupId: widget.groupId),
             ),
           );
         } else if (filteredTags.isEmpty) {
@@ -146,7 +148,7 @@ class _ExpensesTagsScreenState extends ConsumerState<ExpensesTagsScreen> {
               backgroundColor: colors.accent,
               foregroundColor: colors.accentInk,
               onPressed: () =>
-                  _showCreateTagSheet(context, ref, groupId: widget.groupId),
+                  _showTagSheet(context, ref, groupId: widget.groupId),
               child: const Icon(Icons.add),
             ),
       body: SafeArea(
@@ -177,7 +179,7 @@ class _ExpensesTagsScreenState extends ConsumerState<ExpensesTagsScreen> {
                               top: HoomiSpacing.md,
                             ),
                             child: FilledButton.icon(
-                              onPressed: () => _showCreateTagSheet(
+                              onPressed: () => _showTagSheet(
                                 context,
                                 ref,
                                 groupId: widget.groupId,
@@ -351,8 +353,7 @@ class _TagListContent extends ConsumerWidget {
       },
       itemBuilder: (context, i) {
         final tag = tags[i];
-        final hex = tag.color.replaceFirst('#', '').padLeft(6, '0');
-        final color = Color(int.parse('FF$hex', radix: 16));
+        final color = hexStringToColor(tag.color);
         final colors = Theme.of(context).extension<HoomiColors>()!;
         final l10n = AppLocalizations.of(context)!;
 
@@ -364,6 +365,8 @@ class _TagListContent extends ConsumerWidget {
           child: HoomiOneUiInteractionBlock(
             padding: EdgeInsets.zero,
             child: ListTile(
+              onTap: () =>
+                  _showTagSheet(context, ref, groupId: groupId, tag: tag),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: HoomiSpacing.md,
                 vertical: HoomiSpacing.xs,
@@ -394,6 +397,8 @@ class _TagListContent extends ConsumerWidget {
               ),
               title: Text(
                 tag.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
@@ -434,13 +439,15 @@ class _TagChip extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final hex = tag.color.replaceFirst('#', '').padLeft(6, '0');
-    final color = Color(int.parse('FF$hex', radix: 16));
+    final l10n = AppLocalizations.of(context)!;
+    final color = hexStringToColor(tag.color);
 
-    return Chip(
+    return InputChip(
       avatar: CircleAvatar(backgroundColor: color, radius: 8),
       label: Text(tag.name),
+      onPressed: () => _showTagSheet(context, ref, groupId: groupId, tag: tag),
       deleteIcon: Icon(Icons.close, size: 18, color: colors.inkMuted),
+      deleteButtonTooltipMessage: l10n.expensesDeleteTagConfirm,
       onDeleted: () => _confirmDeleteTag(context, ref, tag, groupId),
       backgroundColor: colors.surfaceAlt,
       side: BorderSide.none,
@@ -474,6 +481,12 @@ Future<void> _confirmDeleteTag(
           await ref
               .read(tagsListControllerProvider(groupId).notifier)
               .delete(tag.id);
+          _syncOtherTagLists(ref, groupId, tag);
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.expensesDeleteTagSuccess)),
+            );
+          }
         } catch (_) {
           if (context.mounted) {
             ScaffoldMessenger.of(
@@ -511,10 +524,22 @@ const _kPalette = <String>[
   '#000000',
 ];
 
-Future<void> _showCreateTagSheet(
+/// Other lists that show the same tags (the all-tags list, the group's list
+/// and the tag-groups / transaction pickers) would otherwise stay stale.
+void _syncOtherTagLists(WidgetRef ref, String? groupId, TagOut? tag) {
+  ref.invalidate(tagGroupsListControllerProvider);
+  if (groupId != null) {
+    ref.invalidate(tagsListControllerProvider(null));
+  } else if (tag?.tagGroupId != null) {
+    ref.invalidate(tagsListControllerProvider(tag!.tagGroupId));
+  }
+}
+
+Future<void> _showTagSheet(
   BuildContext context,
   WidgetRef ref, {
   required String? groupId,
+  TagOut? tag,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -524,24 +549,31 @@ Future<void> _showCreateTagSheet(
         top: Radius.circular(HoomiSpacing.radiusXl),
       ),
     ),
-    builder: (_) => _CreateTagSheet(groupId: groupId),
+    builder: (_) => _TagSheet(groupId: groupId, tag: tag),
   );
 }
 
-class _CreateTagSheet extends ConsumerStatefulWidget {
-  const _CreateTagSheet({required this.groupId});
+class _TagSheet extends ConsumerStatefulWidget {
+  const _TagSheet({required this.groupId, this.tag});
 
   final String? groupId;
 
+  /// Non-null → edit mode.
+  final TagOut? tag;
+
   @override
-  ConsumerState<_CreateTagSheet> createState() => _CreateTagSheetState();
+  ConsumerState<_TagSheet> createState() => _TagSheetState();
 }
 
-class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
-  final _controller = TextEditingController();
+class _TagSheetState extends ConsumerState<_TagSheet> {
+  late final _controller = TextEditingController(text: widget.tag?.name ?? '');
   final _formKey = GlobalKey<FormState>();
-  var _selectedColor = _kPalette.first;
+  late var _selectedColor = widget.tag == null
+      ? _kPalette.first
+      : _tagHex(widget.tag!.color);
   var _saving = false;
+
+  bool get _isEdit => widget.tag != null;
 
   @override
   void dispose() {
@@ -551,25 +583,33 @@ class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
-    if (!_formKey.currentState!.validate()) return;
+    if (_saving || !_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
+    final messenger = ScaffoldMessenger.of(context);
+    final notifier = ref.read(
+      tagsListControllerProvider(widget.groupId).notifier,
+    );
     try {
-      await ref
-          .read(tagsListControllerProvider(widget.groupId).notifier)
-          .create(name: _controller.text.trim(), color: _selectedColor);
+      if (_isEdit) {
+        await notifier.update(
+          widget.tag!.id,
+          name: _controller.text.trim(),
+          color: _selectedColor,
+        );
+      } else {
+        await notifier.create(
+          name: _controller.text.trim(),
+          color: _selectedColor,
+        );
+      }
+      _syncOtherTagLists(ref, widget.groupId, widget.tag);
       if (mounted) Navigator.pop(context);
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.expensesTagSaved)));
-      }
+      messenger.showSnackBar(SnackBar(content: Text(l10n.expensesTagSaved)));
     } catch (_) {
-      if (mounted) {
-        setState(() => _saving = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.expensesTagSaveError)));
-      }
+      if (mounted) setState(() => _saving = false);
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesTagSaveError)),
+      );
     }
   }
 
@@ -577,12 +617,13 @@ class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final title = _isEdit ? l10n.expensesEditTagTitle : l10n.expensesAddTagCta;
 
     return Padding(
-      padding: EdgeInsets.only(
+      padding: EdgeInsetsDirectional.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
-        left: HoomiSpacing.lg,
-        right: HoomiSpacing.lg,
+        start: HoomiSpacing.lg,
+        end: HoomiSpacing.lg,
         top: HoomiSpacing.lg,
       ),
       child: Form(
@@ -605,10 +646,14 @@ class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
                 ),
               ),
 
-              Icon(Icons.add_circle_outline, size: 48, color: colors.accent),
+              Icon(
+                _isEdit ? Icons.edit_outlined : Icons.add_circle_outline,
+                size: 48,
+                color: colors.accent,
+              ),
               const SizedBox(height: HoomiSpacing.md),
               Text(
-                l10n.expensesAddTagCta,
+                title,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -619,9 +664,14 @@ class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
               const SizedBox(height: HoomiSpacing.lg),
               TextFormField(
                 controller: _controller,
-                autofocus: true,
+                autofocus: !_isEdit,
+                maxLength: 64,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _submit(),
                 decoration: InputDecoration(
                   labelText: l10n.expensesTagNameLabel,
+                  counterText: '',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
                       HoomiOneUi.compactThumbnailRadius,
@@ -632,6 +682,10 @@ class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
                   if (value == null || value.trim().isEmpty) {
                     return l10n.expensesTagNameRequired;
                   }
+                  final taken = ref
+                      .read(tagsListControllerProvider(widget.groupId).notifier)
+                      .isNameTaken(value, exceptId: widget.tag?.id);
+                  if (taken) return l10n.expensesTagNameDuplicate;
                   return null;
                 },
               ),
@@ -655,15 +709,17 @@ class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
                 child: FilledButton(
                   onPressed: _saving ? null : _submit,
                   child: _saving
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 24,
                           height: 24,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
-                            color: Colors.white,
+                            color: colors.accentInk,
                           ),
                         )
-                      : Text(l10n.expensesAddTagCta),
+                      : Text(
+                          _isEdit ? l10n.commonSave : l10n.expensesAddTagCta,
+                        ),
                 ),
               ),
               const SizedBox(height: HoomiSpacing.sm),
@@ -671,7 +727,7 @@ class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
                 height: 48,
                 child: TextButton(
                   onPressed: _saving ? null : () => Navigator.pop(context),
-                  child: Text(l10n.expensesDeleteTagCancel),
+                  child: Text(l10n.commonCancel),
                 ),
               ),
               const SizedBox(height: HoomiSpacing.lg),
@@ -681,4 +737,12 @@ class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
       ),
     );
   }
+}
+
+/// Normalizes a stored tag color to `#RRGGBB` for the picker.
+String _tagHex(String raw) {
+  final cleaned = raw.trim().replaceFirst('#', '');
+  return cleaned.length == 6 && int.tryParse(cleaned, radix: 16) != null
+      ? '#${cleaned.toUpperCase()}'
+      : _kPalette.first;
 }

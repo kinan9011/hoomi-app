@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
+
 /// Wraps a [FutureBuilder] / [StreamBuilder] child to surface a friendly
 /// error UI when the async snapshot fails or has no data. Prevents the
 /// red-screen crash for non-critical async UI (e.g. optional side panels,
@@ -28,8 +30,7 @@ class SafeAsyncBoundary<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     if (snapshot.hasError) {
       onError?.call(snapshot.error!, snapshot.stackTrace);
-      return errorBuilder?.call(context) ??
-          _DefaultError(message: snapshot.error.toString());
+      return errorBuilder?.call(context) ?? const _DefaultError();
     }
 
     switch (snapshot.connectionState) {
@@ -67,39 +68,39 @@ class SafeAsyncBoundary<T> extends StatelessWidget {
 }
 
 class _DefaultError extends StatelessWidget {
-  const _DefaultError({required this.message});
-  final String message;
+  const _DefaultError();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            Icons.error_outline,
-            color: Theme.of(context).colorScheme.onErrorContainer,
-            size: 20,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              // ponytail: default error text is a fallback when no localizations
-              // delegate is in scope; the production app injects [L10n]
-              // wrappers that override this via the [errorBuilder] param.
-              'Couldn\'t load this section — pull to retry.',
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onErrorContainer,
-              ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+    final colorScheme = Theme.of(context).colorScheme;
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: colorScheme.errorContainer,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.error_outline,
+              color: colorScheme.onErrorContainer,
+              size: 20,
             ),
-          ),
-        ],
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                // The raw error is never shown (it may hold URLs or server
+                // details); callers wanting specifics pass [errorBuilder].
+                AppLocalizations.of(context)?.safeAsyncSectionLoadFailed ??
+                    "Couldn't load this section.",
+                style: TextStyle(color: colorScheme.onErrorContainer),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

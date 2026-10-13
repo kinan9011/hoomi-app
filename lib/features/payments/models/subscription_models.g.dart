@@ -9,7 +9,11 @@ part of 'subscription_models.dart';
 _$SubscriptionStatusImpl _$$SubscriptionStatusImplFromJson(
   Map<String, dynamic> json,
 ) => _$SubscriptionStatusImpl(
-  tier: $enumDecode(_$SubscriptionTierEnumMap, json['tier']),
+  tier: $enumDecode(
+    _$SubscriptionTierEnumMap,
+    json['tier'],
+    unknownValue: SubscriptionTier.free,
+  ),
   isActive: json['isActive'] as bool,
   expiresAt: json['expiresAt'] as String?,
 );

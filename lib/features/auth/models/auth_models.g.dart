@@ -11,6 +11,7 @@ _$LoginRequestImpl _$$LoginRequestImplFromJson(Map<String, dynamic> json) =>
       email: json['username'] as String,
       password: json['password'] as String,
       stayLoggedIn: json['stayLoggedIn'] as bool,
+      deviceLabel: json['deviceLabel'] as String?,
     );
 
 Map<String, dynamic> _$$LoginRequestImplToJson(_$LoginRequestImpl instance) =>
@@ -18,6 +19,7 @@ Map<String, dynamic> _$$LoginRequestImplToJson(_$LoginRequestImpl instance) =>
       'username': instance.email,
       'password': instance.password,
       'stayLoggedIn': instance.stayLoggedIn,
+      if (instance.deviceLabel case final value?) 'deviceLabel': value,
     };
 
 _$RegisterRequestImpl _$$RegisterRequestImplFromJson(
@@ -76,6 +78,7 @@ _$AuthUserImpl _$$AuthUserImplFromJson(Map<String, dynamic> json) =>
               .toList() ??
           const <String>[],
       groupRole: json['groupRole'] as String? ?? '',
+      isCollectionOwner: json['isCollectionOwner'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$AuthUserImplToJson(_$AuthUserImpl instance) =>
@@ -92,6 +95,7 @@ Map<String, dynamic> _$$AuthUserImplToJson(_$AuthUserImpl instance) =>
       'oidcSubject': instance.oidcSubject,
       'permissions': instance.permissions,
       'groupRole': instance.groupRole,
+      'isCollectionOwner': instance.isCollectionOwner,
     };
 
 _$WrappedAuthUserImpl _$$WrappedAuthUserImplFromJson(
@@ -109,62 +113,50 @@ _$TwoFactorVerifyRequestImpl _$$TwoFactorVerifyRequestImplFromJson(
 ) => _$TwoFactorVerifyRequestImpl(
   method: json['method'] as String,
   code: json['code'] as String,
+  deviceLabel: json['deviceLabel'] as String?,
 );
 
 Map<String, dynamic> _$$TwoFactorVerifyRequestImplToJson(
   _$TwoFactorVerifyRequestImpl instance,
-) => <String, dynamic>{'method': instance.method, 'code': instance.code};
+) => <String, dynamic>{
+  'method': instance.method,
+  'code': instance.code,
+  if (instance.deviceLabel case final value?) 'deviceLabel': value,
+};
 
-_$OidcProviderImpl _$$OidcProviderImplFromJson(Map<String, dynamic> json) =>
-    _$OidcProviderImpl(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      redirectUrl: json['redirect_url'] as String,
-    );
+_$AuthProviderInfoImpl _$$AuthProviderInfoImplFromJson(
+  Map<String, dynamic> json,
+) => _$AuthProviderInfoImpl(
+  slug: json['slug'] as String,
+  displayName: json['displayName'] as String? ?? '',
+  buttonText: json['buttonText'] as String?,
+);
 
-Map<String, dynamic> _$$OidcProviderImplToJson(_$OidcProviderImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'redirect_url': instance.redirectUrl,
-    };
+Map<String, dynamic> _$$AuthProviderInfoImplToJson(
+  _$AuthProviderInfoImpl instance,
+) => <String, dynamic>{
+  'slug': instance.slug,
+  'displayName': instance.displayName,
+  'buttonText': instance.buttonText,
+};
 
 _$UnblockRequestImpl _$$UnblockRequestImplFromJson(Map<String, dynamic> json) =>
     _$UnblockRequestImpl(
       status: $enumDecode(_$UnblockStatusEnumMap, json['status']),
-      reason: json['reason'] as String?,
+      message: json['message'] as String? ?? '',
+      reason: json['adminReason'] as String?,
     );
 
 Map<String, dynamic> _$$UnblockRequestImplToJson(
   _$UnblockRequestImpl instance,
 ) => <String, dynamic>{
   'status': _$UnblockStatusEnumMap[instance.status]!,
-  'reason': instance.reason,
+  'message': instance.message,
+  'adminReason': instance.reason,
 };
 
 const _$UnblockStatusEnumMap = {
   UnblockStatus.pending: 'pending',
+  UnblockStatus.approved: 'approved',
   UnblockStatus.denied: 'denied',
 };
-
-_$PublicTierImpl _$$PublicTierImplFromJson(Map<String, dynamic> json) =>
-    _$PublicTierImpl(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      description: json['description'] as String?,
-      price: (json['price'] as num?)?.toDouble() ?? 0.0,
-      features:
-          (json['features'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const [],
-    );
-
-Map<String, dynamic> _$$PublicTierImplToJson(_$PublicTierImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'description': instance.description,
-      'price': instance.price,
-      'features': instance.features,
-    };

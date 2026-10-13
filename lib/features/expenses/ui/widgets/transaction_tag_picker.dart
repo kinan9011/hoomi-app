@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
@@ -8,7 +10,10 @@ import '../../models/expenses_models.dart';
 import '../../models/transaction_query.dart';
 
 /// One UI compliant tag filter picker for transactions.
-class TransactionTagPicker extends StatelessWidget {
+///
+/// Shows up to [maxVisibleChips] tags (selected tags always first and always
+/// visible); a "+N more" chip expands the full list so every tag is reachable.
+class TransactionTagPicker extends StatefulWidget {
   const TransactionTagPicker({
     super.key,
     required this.tags,
@@ -30,12 +35,24 @@ class TransactionTagPicker extends StatelessWidget {
   final int maxVisibleChips;
   final bool disabled;
 
+  @override
+  State<TransactionTagPicker> createState() => _TransactionTagPickerState();
+}
+
+class _TransactionTagPickerState extends State<TransactionTagPicker> {
+  bool _expanded = false;
+
+  List<String> get selectedIds => widget.selectedIds;
+  List<TagOut> get tags => widget.tags;
+  bool get disabled => widget.disabled;
+  TagFilterMode get mode => widget.mode;
+
   void _toggle(String id) {
     final next = List<String>.from(selectedIds);
     if (next.remove(id)) {
-      onTagsChanged(next);
+      widget.onTagsChanged(next);
     } else {
-      onTagsChanged([...next, id]);
+      widget.onTagsChanged([...next, id]);
     }
   }
 
@@ -51,11 +68,15 @@ class TransactionTagPicker extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-    final visible = tags.take(maxVisibleChips).toList();
-    final overflow = (selectedIds.length - visible.length).clamp(
-      0,
-      selectedIds.length,
-    );
+    final ordered = [
+      ...tags.where((t) => selectedIds.contains(t.id)),
+      ...tags.where((t) => !selectedIds.contains(t.id)),
+    ];
+    final visibleCount = _expanded
+        ? ordered.length
+        : math.max(widget.maxVisibleChips, selectedIds.length);
+    final visible = ordered.take(visibleCount).toList();
+    final overflow = ordered.length - visible.length;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +112,8 @@ class TransactionTagPicker extends StatelessWidget {
                 ),
               ),
               if (overflow > 0)
-                Chip(
+                ActionChip(
+                  onPressed: () => setState(() => _expanded = true),
                   label: Text(l10n.expensesTagPickerMore(overflow)),
                   backgroundColor: colors.surfaceAlt,
                   labelStyle: TextStyle(color: colors.inkMuted, fontSize: 12),
@@ -121,7 +143,7 @@ class TransactionTagPicker extends StatelessWidget {
               onChanged: disabled
                   ? null
                   : (m) {
-                      if (m != null) onModeChanged(m);
+                      if (m != null) widget.onModeChanged(m);
                     },
               items: TagFilterMode.values
                   .map(

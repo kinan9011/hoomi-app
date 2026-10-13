@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -200,6 +201,76 @@ void main() {
 
     expect(adapter.lastRequest?.path, '/api/v1/locations/loc-9');
     expect(adapter.lastRequest?.method, 'DELETE');
+    expect(adapter.lastRequest?.queryParameters, isEmpty);
+  });
+
+  test('deleteLocation sends where the items go', () async {
+    await repository.deleteLocation(
+      'loc-9',
+      items: LocationItemsOnDelete.moveToParent,
+    );
+    expect(adapter.lastRequest?.queryParameters, {'moveItemsTo': 'parent'});
+
+    await repository.deleteLocation(
+      'loc-9',
+      items: LocationItemsOnDelete.trash,
+    );
+    expect(adapter.lastRequest?.queryParameters, {'force': true});
+  });
+
+  test('deleteLocation maps 409 location_has_items to its code', () async {
+    adapter.statusCode = 409;
+    adapter.responseData = {
+      'error': 'location has items',
+      'code': 'location_has_items',
+    };
+
+    await expectLater(
+      repository.deleteLocation('loc-9'),
+      throwsA(
+        isA<AppException>().having((e) => e.code, 'code', 'location_has_items'),
+      ),
+    );
+  });
+
+  test(
+    'updateLocation omits a null description (keeps the stored one)',
+    () async {
+      adapter.responseData = {
+        'id': 'loc-1',
+        'name': 'Kitchen',
+        'createdAt': '2026-05-01T08:30:00.000Z',
+        'updatedAt': '2026-05-03T08:30:00.000Z',
+      };
+
+      await repository.updateLocation(
+        'loc-1',
+        const LocationUpdateInput(name: 'Kitchen'),
+      );
+
+      expect(
+        (adapter.lastRequest?.body as Map).containsKey('description'),
+        isFalse,
+      );
+    },
+  );
+
+  test('getLocation reads live item counts (L7/L31)', () async {
+    adapter.responseData = {
+      'id': 'loc-1',
+      'name': 'Garage',
+      'createdAt': '2026-05-01T08:30:00.000Z',
+      'updatedAt': '2026-05-03T08:30:00.000Z',
+      'itemCount': 2,
+      'itemCountRecursive': 5,
+      'totalQuantity': 52,
+    };
+
+    final loc = await repository.getLocation('loc-1');
+
+    expect(loc.itemCount, 2);
+    expect(loc.itemCountRecursive, 5);
+    expect(loc.totalQuantity, 52);
   });
 
   test('Dio failures map to AppException through repository guard', () async {
@@ -212,32 +283,35 @@ void main() {
     expect(repository.fetchLocations(), throwsA(isA<AppException>()));
   });
 
-  test('fetchCatalog hits /api/v1/locations/catalog and parses both groups', () async {
-    adapter.responseData = {
-      'core': [
-        {'key': 'food', 'label': 'Food'},
-        {'key': 'supplies', 'label': 'Supplies'},
-      ],
-      'modules': [
-        {
-          'moduleId': '3d-printing',
-          'name': '3D Printing',
-          'types': [
-            {'key': 'filament', 'label': 'Filament'},
-          ],
-        },
-      ],
-    };
+  test(
+    'fetchCatalog hits /api/v1/locations/catalog and parses both groups',
+    () async {
+      adapter.responseData = {
+        'core': [
+          {'key': 'food', 'label': 'Food'},
+          {'key': 'supplies', 'label': 'Supplies'},
+        ],
+        'modules': [
+          {
+            'moduleId': '3d-printing',
+            'name': '3D Printing',
+            'types': [
+              {'key': 'filament', 'label': 'Filament'},
+            ],
+          },
+        ],
+      };
 
-    final catalog = await repository.fetchCatalog();
+      final catalog = await repository.fetchCatalog();
 
-    expect(adapter.lastRequest?.path, '/api/v1/locations/catalog');
-    expect(adapter.lastRequest?.method, 'GET');
-    expect(catalog.core, hasLength(2));
-    expect(catalog.core.first.key, 'food');
-    expect(catalog.modules.single.moduleId, '3d-printing');
-    expect(catalog.modules.single.types.single.key, 'filament');
-  });
+      expect(adapter.lastRequest?.path, '/api/v1/locations/catalog');
+      expect(adapter.lastRequest?.method, 'GET');
+      expect(catalog.core, hasLength(2));
+      expect(catalog.core.first.key, 'food');
+      expect(catalog.modules.single.moduleId, '3d-printing');
+      expect(catalog.modules.single.types.single.key, 'filament');
+    },
+  );
 
   test(
     'createLocation posts itemTypes and assignedModules in the body',
@@ -293,7 +367,6 @@ void main() {
       expect(adapter.lastRequest?.method, 'PUT');
       expect(adapter.lastRequest?.body, {
         'name': 'Pantry',
-        'description': '',
         'parentId': null,
         'itemTypes': ['supplies'],
         'assignedModules': ['inventory'],
@@ -319,22 +392,88 @@ void main() {
     },
   );
 
+  test('fetchLocationTree sends CSV catalog filters when set', () async {
+    adapter.responseData = <Map<String, dynamic>>[];
+
+    await repository.fetchLocationTree(
+      itemTypes: ['filament'],
+      assignedModules: ['3d-printing'],
+    );
+
+    expect(adapter.lastRequest?.path, '/api/v1/locations/tree');
+    expect(adapter.lastRequest?.queryParameters, {
+      'withItems': true,
+      'itemTypes': 'filament',
+      'assignedModules': '3d-printing',
+    });
+  });
+
   test(
-    'fetchLocationTree sends CSV catalog filters when set',
+    'fetchLocationTree trusts the server-side catalog filter (L1)',
     () async {
-      adapter.responseData = <Map<String, dynamic>>[];
+      adapter.responseData = [
+        {
+          'id': 'pantry',
+          'name': 'Pantry',
+          'type': 'location',
+          'itemTypes': ['food'],
+        },
+        {
+          'id': 'closet',
+          'name': 'Closet',
+          'type': 'location',
+          'itemTypes': ['clothing'],
+        },
+      ];
 
-      await repository.fetchLocationTree(
-        itemTypes: ['filament'],
-        assignedModules: ['3d-printing'],
-      );
+      final tree = await repository.fetchLocationTree(itemTypes: ['food']);
 
-      expect(adapter.lastRequest?.path, '/api/v1/locations/tree');
-      expect(adapter.lastRequest?.queryParameters, {
-        'withItems': true,
-        'itemTypes': 'filament',
-        'assignedModules': '3d-printing',
-      });
+      // No second pass on the device: the server already filtered (and kept
+      // ancestors of matches), so whatever it returns is shown.
+      expect(tree.map((n) => n.id), ['pantry', 'closet']);
+      expect(adapter.lastRequest?.queryParameters['itemTypes'], 'food');
     },
   );
+
+  test('updateFloorPlanMarkers PUTs the web-compatible marker shape', () async {
+    adapter.statusCode = 204;
+    await repository.updateFloorPlanMarkers('loc-1', const [
+      FloorPlanMarker(
+        id: 'm-1',
+        x: 0.5,
+        y: 0.5,
+        itemId: 'item-1',
+        itemName: 'Drill',
+      ),
+    ]);
+
+    expect(adapter.lastRequest?.method, 'PUT');
+    expect(
+      adapter.lastRequest?.path,
+      '/api/v1/locations/loc-1/floor-plan/markers',
+    );
+    final body = adapter.lastRequest?.body as Map<String, dynamic>;
+    final marker = (body['markers'] as List).single as Map<String, dynamic>;
+    expect(marker['itemId'], 'item-1');
+    expect(marker['x'], 400);
+    expect(marker['y'], 300);
+    expect(marker['label'], 'Drill');
+  });
+
+  test('uploadFloorPlan maps failures to AppException', () async {
+    final file = File(
+      '${Directory.systemTemp.createTempSync('fp').path}/plan.png',
+    )..writeAsBytesSync([0x89, 0x50, 0x4E, 0x47]);
+    adapter.statusCode = 422;
+    adapter.responseData = {'error': 'unsupported file type'};
+
+    await expectLater(
+      repository.uploadFloorPlan('loc-1', file.path, filename: 'plan.png'),
+      throwsA(isA<ValidationException>()),
+    );
+    expect(adapter.lastRequest?.path, '/api/v1/locations/loc-1/floor-plan');
+    final form = adapter.lastRequest?.body as FormData;
+    expect(form.files.single.key, 'file');
+    expect(form.files.single.value.filename, 'plan.png');
+  });
 }

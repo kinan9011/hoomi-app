@@ -205,7 +205,7 @@ class _PrintingDashboardScreenState
                   horizontal: HoomiSpacing.sm,
                 ),
                 child: Text(
-                  l10n.locationItemCountLabel(count),
+                  l10n.printingSelectedCount(count),
                   style: Theme.of(
                     sheetContext,
                   ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
@@ -305,15 +305,6 @@ class _PrintingDashboardScreenState
       ),
       builder: (_) => const PrintingBatchSpoolFormSheet(),
     );
-  }
-
-  void _handleLeadingAction() {
-    if (_selecting) {
-      _exitSelection();
-      return;
-    }
-
-    context.go(Routes.dashboard_);
   }
 
   List<_DashboardAction> _dashboardActions(
@@ -523,11 +514,11 @@ class _PrintingDashboardScreenState
       );
     }
 
-    return WillPopScope(
-      onWillPop: () async {
-        if (!_selecting) return true;
-        _exitSelection();
-        return false;
+    return PopScope(
+      // Back while selecting only leaves selection mode.
+      canPop: !_selecting,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _exitSelection();
       },
       child: CallbackShortcuts(
         bindings: <ShortcutActivator, VoidCallback>{
@@ -579,7 +570,6 @@ class _PrintingDashboardScreenState
                           ),
                           sliver: SliverToBoxAdapter(
                             child: _DashboardOverviewCard(
-                              title: l10n.printingDashboardTitle,
                               description:
                                   l10n.printingDashboardOverviewDescription,
                               inventoryLabel: l10n.printingInventoryTitle,
@@ -753,13 +743,13 @@ class _PrintingDashboardScreenState
       automaticallyImplyLeading: false,
       leading: IconButton(
         tooltip: l10n.printingBulkDeleteCancel,
-        onPressed: _bulkBusy ? null : _handleLeadingAction,
+        onPressed: _bulkBusy ? null : _exitSelection,
         icon: const Icon(Icons.close_rounded),
       ),
       title: Semantics(
         label: l10n.printingSelectionModeSemantics(_selectedIds.length),
         child: Text(
-          l10n.printingBulkActionsCount(_selectedIds.length),
+          l10n.printingSelectedCount(_selectedIds.length),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -928,7 +918,6 @@ class _DashboardLayout {
 
 class _DashboardOverviewCard extends StatelessWidget {
   const _DashboardOverviewCard({
-    required this.title,
     required this.description,
     required this.inventoryLabel,
     required this.inventoryCount,
@@ -942,7 +931,6 @@ class _DashboardOverviewCard extends StatelessWidget {
     required this.showBatchSheet,
   });
 
-  final String title;
   final String description;
   final String inventoryLabel;
   final String createBatch;
@@ -967,74 +955,59 @@ class _DashboardOverviewCard extends StatelessWidget {
         border: Border.all(color: colorScheme.outlineVariant),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.xl),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final horizontal = constraints.maxWidth >= 880;
-
-            final metricsAndActions = Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // The shell app bar already shows the module title; the
+            // one-line description orients first-time users.
+            Text(
+              description,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Wrap(
+              spacing: HoomiSpacing.sm,
+              runSpacing: HoomiSpacing.sm,
               children: [
-                Wrap(
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.sm,
-                  children: [
-                    _MetricPill(
-                      icon: Icons.inventory_2_outlined,
-                      label: inventoryLabel,
-                      value: inventoryCount,
-                    ),
-                    _MetricPill(
-                      icon: Icons.warning_amber_rounded,
-                      label: lowStockLabel,
-                      value: lowStockCount,
-                      emphasized: lowStockCount > 0,
-                    ),
-                  ],
+                _MetricPill(
+                  icon: Icons.inventory_2_outlined,
+                  label: inventoryLabel,
+                  value: inventoryCount,
                 ),
-                const SizedBox(height: HoomiSpacing.lg),
-                Wrap(
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.sm,
-                  children: [
-                    FilledButton.icon(
-                      onPressed: onAdd,
-                      icon: const Icon(Icons.add_rounded),
-                      label: Text(addLabel),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: onScan,
-                      icon: const Icon(Icons.qr_code_scanner_rounded),
-                      label: Text(scanLabel),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: showBatchSheet,
-                      icon: const Icon(Icons.playlist_add_rounded),
-                      label: Text(createBatch),
-                    ),
-                  ],
+                _MetricPill(
+                  icon: Icons.warning_amber_rounded,
+                  label: lowStockLabel,
+                  value: lowStockCount,
+                  emphasized: lowStockCount > 0,
                 ),
               ],
-            );
-
-            if (!horizontal) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: HoomiSpacing.xl),
-                  metricsAndActions,
-                ],
-              );
-            }
-
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            ),
+            const SizedBox(height: HoomiSpacing.lg),
+            Wrap(
+              spacing: HoomiSpacing.sm,
+              runSpacing: HoomiSpacing.sm,
               children: [
-                const SizedBox(width: HoomiSpacing.xl2),
-                Expanded(flex: 2, child: metricsAndActions),
+                FilledButton.icon(
+                  onPressed: onAdd,
+                  icon: const Icon(Icons.add_rounded),
+                  label: Text(addLabel),
+                ),
+                OutlinedButton.icon(
+                  onPressed: onScan,
+                  icon: const Icon(Icons.qr_code_scanner_rounded),
+                  label: Text(scanLabel),
+                ),
+                OutlinedButton.icon(
+                  onPressed: showBatchSheet,
+                  icon: const Icon(Icons.playlist_add_rounded),
+                  label: Text(createBatch),
+                ),
               ],
-            );
-          },
+            ),
+          ],
         ),
       ),
     );
@@ -1246,7 +1219,7 @@ class _QuickActionTile extends StatelessWidget {
                 children: [
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      color: action.color.withOpacity(0.14),
+                      color: action.color.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Padding(

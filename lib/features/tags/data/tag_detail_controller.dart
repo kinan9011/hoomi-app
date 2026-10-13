@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
 import '../models/tag_models.dart';
@@ -39,6 +40,8 @@ class TagDetailState {
       isLoadingMore = false,
       error = null;
 
+  static const pageSize = 25;
+
   final String tagId;
   final TagDetailStatus status;
   final InventoryTag? tag;
@@ -51,7 +54,6 @@ class TagDetailState {
   bool get hasMore => items.length < total;
 
   TagDetailState copyWith({
-    String? tagId,
     TagDetailStatus? status,
     InventoryTag? tag,
     List<ItemSummary>? items,
@@ -62,7 +64,7 @@ class TagDetailState {
     bool clearError = false,
   }) {
     return TagDetailState(
-      tagId: tagId ?? this.tagId,
+      tagId: tagId,
       status: status ?? this.status,
       tag: tag ?? this.tag,
       items: items ?? this.items,
@@ -92,67 +94,83 @@ class TagDetailController extends StateNotifier<TagDetailState> {
   final TagsRepository _tagsRepo;
   final ItemsRepository _itemsRepo;
   final CancelToken _cancelToken;
+  int _loadSeq = 0;
 
+  /// Loads the tag and the first page of its items.
+  ///
+  /// Shows the full-screen spinner only on the first load; later calls
+  /// (pull-to-refresh, after an edit, on a WebSocket event) keep the current
+  /// content on screen and swap it when the response arrives.
   Future<void> load() async {
-    state = state.copyWith(status: TagDetailStatus.loading, clearError: true);
+    final seq = ++_loadSeq;
+    if (state.tag == null) {
+      state = state.copyWith(status: TagDetailStatus.loading, clearError: true);
+    }
     try {
-      final tag = await _tagsRepo.getTag(
-        state.tagId,
-        cancelToken: _cancelToken,
+      final results = await Future.wait([
+        _tagsRepo.getTag(state.tagId, cancelToken: _cancelToken),
+        _itemsRepo.fetchItems(
+          ItemsQuery(
+            tagIds: [state.tagId],
+            page: 1,
+            pageSize: TagDetailState.pageSize,
+          ),
+          cancelToken: _cancelToken,
+        ),
+      ]);
+      if (!mounted || seq != _loadSeq) return;
+      final tag = results[0] as InventoryTag;
+      final page = results[1] as ItemsPage;
+      state = TagDetailState(
+        tagId: state.tagId,
+        status: page.items.isEmpty
+            ? TagDetailStatus.empty
+            : TagDetailStatus.loaded,
+        tag: tag,
+        items: page.items,
+        total: page.total,
+        page: 1,
+        isLoadingMore: false,
       );
-      final page = await _itemsRepo.fetchItems(
-        ItemsQuery(tagIds: [state.tagId], page: 1, pageSize: 25),
-        cancelToken: _cancelToken,
-      );
-      if (mounted) {
-        state = state.copyWith(
-          status: page.items.isEmpty
-              ? TagDetailStatus.empty
-              : TagDetailStatus.loaded,
-          tag: tag,
-          items: page.items,
-          total: page.total,
-          page: 1,
-        );
-      }
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[TagDetailController] load failed');
-      if (mounted) {
-        state = state.copyWith(status: TagDetailStatus.failure, error: e);
-      }
     } catch (error) {
+      if (_isCancel(error)) return;
       printError(error, null, '[TagDetailController] load failed');
-      if (mounted) {
-        state = state.copyWith(status: TagDetailStatus.failure, error: error);
-      }
+      if (!mounted || seq != _loadSeq) return;
+      // Keep showing what we have when a background refresh fails.
+      state = state.tag == null
+          ? state.copyWith(status: TagDetailStatus.failure, error: error)
+          : state.copyWith(error: error);
     }
   }
 
   Future<void> loadMore() async {
     if (state.isLoadingMore || !state.hasMore) return;
-    state = state.copyWith(isLoadingMore: true);
+    final seq = _loadSeq;
+    state = state.copyWith(isLoadingMore: true, clearError: true);
     try {
       final nextPage = state.page + 1;
       final page = await _itemsRepo.fetchItems(
-        ItemsQuery(tagIds: [state.tagId], page: nextPage, pageSize: 25),
+        ItemsQuery(
+          tagIds: [state.tagId],
+          page: nextPage,
+          pageSize: TagDetailState.pageSize,
+        ),
         cancelToken: _cancelToken,
       );
-      if (mounted) {
-        state = state.copyWith(
-          items: [...state.items, ...page.items],
-          total: page.total,
-          page: nextPage,
-          isLoadingMore: false,
-        );
-      }
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[TagDetailController] loadMore failed');
-      if (mounted) {
-        state = state.copyWith(isLoadingMore: false, error: e);
-      }
+      // A reload replaced the list meanwhile; this page no longer fits it.
+      if (!mounted || seq != _loadSeq) return;
+      final known = state.items.map((i) => i.id).toSet();
+      state = state.copyWith(
+        items: [
+          ...state.items,
+          ...page.items.where((i) => !known.contains(i.id)),
+        ],
+        total: page.total,
+        page: nextPage,
+        isLoadingMore: false,
+      );
     } catch (error) {
+      if (_isCancel(error)) return;
       printError(error, null, '[TagDetailController] loadMore failed');
       if (mounted) {
         state = state.copyWith(isLoadingMore: false, error: error);
@@ -160,26 +178,20 @@ class TagDetailController extends StateNotifier<TagDetailState> {
     }
   }
 
-  Future<void> deleteTag(BuildContext context) async {
+  /// Deletes the tag. Returns null on success, otherwise the error, so the
+  /// screen can report it without losing what is on screen.
+  Future<Object?> deleteTag() async {
     try {
       await _tagsRepo.deleteTag(state.tagId, cancelToken: _cancelToken);
-      if (mounted && context.mounted) Navigator.of(context).maybePop();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[TagDetailController] deleteTag failed');
-      if (mounted)
-        state = state.copyWith(status: TagDetailStatus.failure, error: e);
+      return null;
     } catch (error) {
       printError(error, null, '[TagDetailController] deleteTag failed');
-      if (mounted)
-        state = state.copyWith(status: TagDetailStatus.failure, error: error);
+      return error;
     }
   }
 
-  Future<void> reload() async {
-    state = TagDetailState.initial(state.tagId);
-    await load();
-  }
+  static bool _isCancel(Object error) =>
+      error is DioException && error.type == DioExceptionType.cancel;
 }
 
 // ---------------------------------------------------------------------------
@@ -190,10 +202,20 @@ final tagDetailControllerProvider = StateNotifierProvider.autoDispose
     .family<TagDetailController, TagDetailState, String>((ref, tagId) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return TagDetailController(
+      final controller = TagDetailController(
         tagId: tagId,
         tagsRepository: ref.read(tagsRepositoryProvider),
         itemsRepository: ref.read(itemsRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      // Renames on another device and items (un)tagged anywhere.
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            tagMutated: (_) => controller.load(),
+            itemUpdated: (_) => controller.load(),
+          );
+        });
+      });
+      return controller;
     });

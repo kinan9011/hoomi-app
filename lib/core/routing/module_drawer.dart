@@ -2,67 +2,56 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/_shared/providers.dart';
-import '../../features/auth/auth_controller.dart';
 import '../../features/payments/models/subscription_models.dart';
 import '../../features/payments/ui/widgets/subscription_guard.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/hoomi_spacing.dart';
+import 'auth_redirect.dart' show isManifestModuleAllowed;
 import 'generated/manifest.dart';
 import '../env.dart';
-
-const String _signOutRouteId = 'signOut';
 
 /// Drawer entries — sourced from the manifest, filtering on [showInDrawer].
 ///
 /// When [enabled] is non-null, also drops entries whose module isn't enabled
-/// (treats the synthetic 'footer' module and any non-gateable module as
-/// always-visible).
+/// (non-gateable modules are always visible).
 List<RouteSpec> drawerEntries({Set<String>? enabled}) {
   final base = routeManifest.where((r) => r.showInDrawer);
   if (enabled == null) return base.toList(growable: false);
   return base
-      .where((r) => _isModuleEnabled(r.module, enabled))
+      .where((r) => isManifestModuleAllowed(r.module, enabled))
       .toList(growable: false);
 }
 
-/// True if a manifest module string is allowed through for the given enabled
-/// set. Modules that aren't tracked per-user (sign-out footer, core app
-/// sections, admin, standalone subroutes) are always allowed.
-bool _isModuleEnabled(String manifestModule, Set<String> enabled) {
-  switch (manifestModule) {
-    case 'footer':
-    case 'standalone':
-    case 'dashboard':
-    case 'items':
-    case 'locations':
-    case 'tags':
-    case 'settings':
-    case 'more':
-    case 'profile':
-    case 'appearance':
-    case 'billing':
-    case 'notifications':
-    case 'apiKeys':
-    case 'admin':
-      return true;
-    case 'threeDPrinting':
-      return enabled.contains('printing');
-    case 'pantry':
-      // Pantry spans food/supplies/shopping/recipes — show if any is enabled.
-      return enabled.contains('food') ||
-          enabled.contains('supplies') ||
-          enabled.contains('shopping') ||
-          enabled.contains('recipes');
-    default:
-      return enabled.contains(manifestModule);
+bool _isUnder(String route, String path) =>
+    route == path || route.startsWith('$path/');
+
+/// The drawer entry path that owns [route]: the longest entry path that is
+/// [route] itself or one of its ancestors, so `/expenses/wallets/42` keeps
+/// "Accounts" highlighted.
+String? _selectedEntryPath(String? route, Iterable<RouteSpec> entries) {
+  if (route == null) return null;
+  String? best;
+  for (final e in entries) {
+    if (_isUnder(route, e.path) &&
+        (best == null || e.path.length > best.length)) {
+      best = e.path;
+    }
   }
+  return best;
 }
 
 /// Build a tree of drawer entries from the flat manifest. Roots are entries
 /// whose parent is null or whose parent isn't itself a drawer entry. Children
 /// are drawer entries nested under those roots via [RouteSpec.parent].
-List<_DrawerNode> _drawerTree(String? selectedRoute, {Set<String>? enabled}) {
-  final entries = drawerEntries(enabled: enabled);
+List<_DrawerNode> _drawerTree(
+  String? selectedRoute, {
+  Set<String>? enabled,
+  Set<String> skipRoutes = const {},
+}) {
+  final entries = drawerEntries(
+    enabled: enabled,
+  ).where((e) => !skipRoutes.contains(e.path)).toList();
+  final selectedPath = _selectedEntryPath(selectedRoute, entries);
   final byId = {for (final e in entries) e.id: e};
   final children = <String, List<RouteSpec>>{};
   final roots = <RouteSpec>[];
@@ -79,7 +68,7 @@ List<_DrawerNode> _drawerTree(String? selectedRoute, {Set<String>? enabled}) {
       _DrawerNode(
         spec: r,
         children: children[r.id] ?? const [],
-        selectedRoute: selectedRoute,
+        selectedPath: selectedPath,
       ),
   ];
 }
@@ -88,24 +77,18 @@ class _DrawerNode {
   const _DrawerNode({
     required this.spec,
     required this.children,
-    required this.selectedRoute,
+    required this.selectedPath,
   });
 
   final RouteSpec spec;
   final List<RouteSpec> children;
-  final String? selectedRoute;
+
+  /// Path of the highlighted drawer entry (see [_selectedEntryPath]).
+  final String? selectedPath;
 
   bool get isLeaf => children.isEmpty;
   bool get isSelected =>
-      selectedRoute != null && selectedRoute!.startsWith(spec.path);
-  bool get isInitiallyExpanded =>
-      isSelected && children.any((c) => c.showInDrawer);
-}
-
-/// Footer entries — settings (real route) plus a synthetic sign-out action.
-/// Sign-out is not a route, so it lives outside the manifest.
-List<RouteSpec> footerEntries() {
-  return [];
+      selectedPath != null && _isUnder(selectedPath!, spec.path);
 }
 
 class ModuleDrawer extends ConsumerWidget {
@@ -116,21 +99,12 @@ class ModuleDrawer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSuperuser =
-        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
-    final enabled = ref.watch(enabledModulesProvider);
-
     return Drawer(
       child: SafeArea(
         bottom: false,
         child: ModuleNavigationTree(
           selectedRoute: selectedRoute,
           onNavigate: onNavigate,
-          isSuperuser: isSuperuser,
-          enabledModules: enabled,
-          onSignOut: () {
-            ref.read(authControllerProvider.notifier).logout();
-          },
         ),
       ),
     );
@@ -142,18 +116,23 @@ class ModuleNavigationTree extends ConsumerWidget {
     super.key,
     this.selectedRoute,
     this.onNavigate,
-    this.onSignOut,
     this.showHeader = true,
-    this.isSuperuser = false,
     this.enabledModules,
+    this.leading = const [],
+    this.skipRoutes = const {},
   });
 
   final String? selectedRoute;
   final void Function(String route)? onNavigate;
-  final VoidCallback? onSignOut;
   final bool showHeader;
-  final bool isSuperuser;
   final Set<String>? enabledModules;
+
+  /// Widgets scrolled above the module entries (e.g. the desktop sidebar's
+  /// primary destinations), so short windows scroll instead of overflowing.
+  final List<Widget> leading;
+
+  /// Entry paths already shown elsewhere (e.g. in [leading]).
+  final Set<String> skipRoutes;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -168,24 +147,23 @@ class ModuleNavigationTree extends ConsumerWidget {
       padding: const EdgeInsets.all(HoomiSpacing.md),
       children: [
         if (showHeader) _DrawerHeader(title: l10n.appTitle),
-        ..._drawerTree(selectedRoute, enabled: enabled).map(
-          (node) => node.isLeaf
+        ...leading,
+        for (final node in _drawerTree(
+          selectedRoute,
+          enabled: enabled,
+          skipRoutes: skipRoutes,
+        ))
+          node.isLeaf
               ? _DestinationTile(
                   spec: node.spec,
-                  selected: node.spec.path == selectedRoute,
+                  selected: node.spec.path == node.selectedPath,
                   onTap: () => onNavigate?.call(node.spec.path),
                 )
-              : _ExpandableGroup(node: node, onNavigate: onNavigate),
-        ),
-        const SizedBox(height: HoomiSpacing.lg),
-        const Divider(),
-        ...footerEntries().map(
-          (spec) => _FooterTile(
-            spec: spec,
-            selected: spec.path == selectedRoute,
-            onTap: () => onNavigate?.call(spec.path),
-          ),
-        ),
+              : _ExpandableGroup(
+                  key: ValueKey(node.spec.id),
+                  node: node,
+                  onNavigate: onNavigate,
+                ),
         const SizedBox(height: HoomiSpacing.xl),
       ],
     );
@@ -199,28 +177,45 @@ class _DrawerHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(
-            left: HoomiSpacing.sm,
-            right: HoomiSpacing.sm,
-            top: HoomiSpacing.md,
-            bottom: HoomiSpacing.sm,
-          ),
-          child: Text(
-            title,
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-            semanticsLabel: 'Application title: $title',
-          ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        HoomiSpacing.sm,
+        HoomiSpacing.md,
+        HoomiSpacing.sm,
+        HoomiSpacing.md,
+      ),
+      child: Semantics(
+        header: true,
+        child: Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
         ),
-        const SizedBox(height: HoomiSpacing.sm),
-      ],
+      ),
     );
   }
+}
+
+Widget? _premiumLock(BuildContext context, RouteSpec spec) {
+  if (!Env.paymentsEnabled || !spec.premium) return null;
+  return Icon(
+    Icons.lock_outline,
+    size: 18,
+    color: Theme.of(
+      context,
+    ).colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+    semanticLabel: AppLocalizations.of(context)!.payTierPremium,
+  );
+}
+
+Widget _premiumGuard(BuildContext context, RouteSpec spec, Widget child) {
+  if (!spec.premium) return child;
+  return SubscriptionGuard(
+    requiredTier: SubscriptionTier.premium,
+    featureName: AppLocalizations.of(context)!.payFeatureModules,
+    child: child,
+  );
 }
 
 class _DestinationTile extends StatelessWidget {
@@ -238,162 +233,144 @@ class _DestinationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final label = drawerLabel(spec.id, l10n);
 
-    final tile = ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      leading: Icon(drawerIcon(spec.id)),
-      title: Text(
-        label,
-        style: TextStyle(
-          fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+    return _premiumGuard(
+      context,
+      spec,
+      ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
+        leading: Icon(drawerIcon(spec.id)),
+        title: Text(
+          drawerLabel(spec.id, l10n),
+          style: TextStyle(
+            fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+          ),
+        ),
+        trailing: _premiumLock(context, spec),
+        selected: selected,
+        selectedColor: theme.colorScheme.primary,
+        selectedTileColor: theme.colorScheme.primaryContainer.withValues(
+          alpha: 0.4,
+        ),
+        onTap: onTap,
       ),
-      trailing: Env.paymentsEnabled && spec.premium
-          ? Icon(
-              Icons.lock_outline,
-              size: 18,
-              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
-              semanticLabel: 'Requires Premium Subscription',
-            )
-          : null,
-      selected: selected,
-      selectedColor: theme.colorScheme.primary,
-      selectedTileColor: theme.colorScheme.primaryContainer.withValues(
-        alpha: 0.4,
-      ),
-      onTap: onTap,
-    );
-
-    if (!spec.premium) return tile;
-
-    return SubscriptionGuard(
-      requiredTier: SubscriptionTier.premium,
-      featureName: l10n.payFeatureModules,
-      child: tile,
     );
   }
 }
 
-class _ExpandableGroup extends StatelessWidget {
-  const _ExpandableGroup({required this.node, required this.onNavigate});
+/// A module with sub-pages. Tapping the row opens the module's own root page
+/// (and reveals its sub-pages); the chevron only toggles the sub-pages.
+class _ExpandableGroup extends StatefulWidget {
+  const _ExpandableGroup({
+    super.key,
+    required this.node,
+    required this.onNavigate,
+  });
 
   final _DrawerNode node;
   final void Function(String route)? onNavigate;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final label = drawerLabel(node.spec.id, l10n);
-    final parentSelected = node.isSelected;
-
-    final children = <Widget>[
-      for (final child in node.children)
-        _DestinationTile(
-          spec: child,
-          selected: child.path == node.selectedRoute,
-          onTap: () => onNavigate?.call(child.path),
-        ),
-    ];
-
-    final tile = Theme(
-      data: theme.copyWith(
-        dividerColor: Colors.transparent,
-        splashColor: theme.colorScheme.primary.withValues(alpha: 0.08),
-        highlightColor: theme.colorScheme.primary.withValues(alpha: 0.05),
-      ),
-      child: ExpansionTile(
-        initiallyExpanded: node.isInitiallyExpanded,
-        tilePadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-        childrenPadding: const EdgeInsets.only(
-          left: HoomiSpacing.md,
-          bottom: HoomiSpacing.xs,
-        ),
-        shape: const RoundedRectangleBorder(
-          side: BorderSide(color: Colors.transparent),
-        ),
-        collapsedShape: const RoundedRectangleBorder(
-          side: BorderSide(color: Colors.transparent),
-        ),
-        iconColor: theme.colorScheme.primary,
-        collapsedIconColor: theme.colorScheme.onSurfaceVariant,
-        title: Text(
-          label,
-          style: TextStyle(
-            fontWeight: parentSelected ? FontWeight.bold : FontWeight.normal,
-            color: parentSelected
-                ? theme.colorScheme.primary
-                : theme.colorScheme.onSurface,
-          ),
-        ),
-        leading: Icon(
-          drawerIcon(node.spec.id),
-          color: parentSelected
-              ? theme.colorScheme.primary
-              : theme.colorScheme.onSurface,
-        ),
-        trailing: Env.paymentsEnabled && node.spec.premium
-            ? Icon(
-                Icons.lock_outline,
-                size: 18,
-                color: theme.colorScheme.onSurfaceVariant.withValues(
-                  alpha: 0.5,
-                ),
-                semanticLabel: 'Requires Premium Subscription',
-              )
-            : null,
-        children: children,
-      ),
-    );
-
-    if (!node.spec.premium) return tile;
-
-    return SubscriptionGuard(
-      requiredTier: SubscriptionTier.premium,
-      featureName: l10n.payFeatureModules,
-      child: tile,
-    );
-  }
+  State<_ExpandableGroup> createState() => _ExpandableGroupState();
 }
 
-class _FooterTile extends StatelessWidget {
-  const _FooterTile({
-    required this.spec,
-    required this.selected,
-    required this.onTap,
-  });
+class _ExpandableGroupState extends State<_ExpandableGroup> {
+  late bool _expanded = widget.node.isSelected;
 
-  final RouteSpec spec;
-  final bool selected;
-  final VoidCallback onTap;
+  @override
+  void didUpdateWidget(_ExpandableGroup old) {
+    super.didUpdateWidget(old);
+    // Follow navigation into the group (e.g. via search or a deep link).
+    if (widget.node.isSelected && !old.node.isSelected) _expanded = true;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final label = spec.id;
+    final node = widget.node;
+    final l10n = AppLocalizations.of(context)!;
+    final materialL10n = MaterialLocalizations.of(context);
     final theme = Theme.of(context);
+    final parentSelected = node.isSelected;
+    final rootSelected = node.selectedPath == node.spec.path;
+    final lock = _premiumLock(context, node.spec);
 
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+    final header = ListTile(
+      contentPadding: const EdgeInsetsDirectional.only(start: HoomiSpacing.sm),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      leading: Icon(drawerIcon(spec.id)),
+      leading: Icon(drawerIcon(node.spec.id)),
       title: Text(
-        label,
+        drawerLabel(node.spec.id, l10n),
         style: TextStyle(
-          fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+          fontWeight: parentSelected ? FontWeight.bold : FontWeight.normal,
         ),
       ),
-      selected: selected,
+      textColor: parentSelected ? theme.colorScheme.primary : null,
+      iconColor: parentSelected ? theme.colorScheme.primary : null,
+      selected: rootSelected,
       selectedColor: theme.colorScheme.primary,
       selectedTileColor: theme.colorScheme.primaryContainer.withValues(
         alpha: 0.4,
       ),
-      onTap: onTap,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ?lock,
+          IconButton(
+            tooltip: _expanded
+                ? materialL10n.expandedIconTapHint
+                : materialL10n.collapsedIconTapHint,
+            icon: AnimatedRotation(
+              turns: _expanded ? 0.5 : 0,
+              duration: const Duration(milliseconds: 200),
+              child: const Icon(Icons.expand_more),
+            ),
+            onPressed: () => setState(() => _expanded = !_expanded),
+          ),
+        ],
+      ),
+      onTap: () {
+        setState(() => _expanded = true);
+        widget.onNavigate?.call(node.spec.path);
+      },
+    );
+
+    return _premiumGuard(
+      context,
+      node.spec,
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          header,
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            alignment: AlignmentDirectional.topStart,
+            child: _expanded
+                ? Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: HoomiSpacing.md,
+                      bottom: HoomiSpacing.xs,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final child in node.children)
+                          _DestinationTile(
+                            spec: child,
+                            selected: child.path == node.selectedPath,
+                            onTap: () => widget.onNavigate?.call(child.path),
+                          ),
+                      ],
+                    ),
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -470,8 +447,6 @@ IconData drawerIcon(String id) {
       return Icons.assessment_outlined;
     case 'templatesRoot':
       return Icons.dashboard_customize_outlined;
-    case _signOutRouteId:
-      return Icons.logout_outlined;
     default:
       return Icons.circle_outlined;
   }

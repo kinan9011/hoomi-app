@@ -55,6 +55,17 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       }
     });
 
+    ref.listen(provider.select((state) => state.deleteStatus), (prev, next) {
+      if (next == SuppliesMutationStatus.failure && context.mounted) {
+        controller.clearDeleteFeedback();
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(content: Text(l10n.pantrySuppliesDeleteError)),
+          );
+      }
+    });
+
     // ref.listen for consume feedback
     ref.listen(provider.select((state) => state.consumeStatus), (prev, next) {
       if (next == SuppliesMutationStatus.success) {
@@ -138,16 +149,15 @@ class SupplyItemDetailScreen extends ConsumerWidget {
             item: item,
             state: state,
             canAddToShoppingList: canAddToShoppingList,
-            onShowRestockSheet: (initialQuantity) => _showRestockSheet(
+            onAddBatch: () =>
+                _showBatchSheet(context, PantryBatchFormMode.addBatch),
+            onShowEditBatchSheet: (batch) => _showBatchSheet(
               context,
-              item,
-              initialQuantity: initialQuantity,
+              PantryBatchFormMode.editBatch,
+              batch: batch,
             ),
-            onShowEditBatchSheet: (batch) =>
-                _showEditBatchSheet(context, item, batch),
             onShowDeleteBatchSheet: (batchId) =>
                 _showDeleteBatchSheet(context, batchId),
-            onShowRestockFromEmpty: () => _showRestockSheet(context, item),
             onAddToShoppingList: () =>
                 _showAddToShoppingListSheet(context, item),
           ),
@@ -156,7 +166,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       bottomNavigationBar: _DetailActionBar(
         item: item,
         state: state,
-        onRestock: () => _showRestockSheet(context, item),
+        onRestock: () => _showBatchSheet(context, PantryBatchFormMode.restock),
         onConsume: () => _showConsumeSheet(context, item, controller),
       ),
     );
@@ -248,10 +258,10 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     );
   }
 
-  void _showRestockSheet(
+  void _showBatchSheet(
     BuildContext context,
-    SupplyItemOut item, {
-    num? initialQuantity,
+    PantryBatchFormMode mode, {
+    SupplyItemBatchOut? batch,
   }) {
     showModalBottomSheet<void>(
       context: context,
@@ -264,10 +274,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
           top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
-      builder: (_) => _RestockSheetWrapper(
-        itemId: item.id,
-        initialQuantity: initialQuantity,
-      ),
+      builder: (_) => _BatchSheet(itemId: itemId, mode: mode, batch: batch),
     );
   }
 
@@ -309,26 +316,6 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     );
   }
 
-  void _showEditBatchSheet(
-    BuildContext context,
-    SupplyItemOut item,
-    SupplyItemBatchOut batch,
-  ) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      constraints: const BoxConstraints(maxWidth: 600),
-      useRootNavigator: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiOneUi.focusBlockRadius),
-        ),
-      ),
-      builder: (_) => _EditBatchSheetWrapper(itemId: item.id, batch: batch),
-    );
-  }
-
   void _showDeleteBatchSheet(BuildContext context, String batchId) {
     final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet<void>(
@@ -347,10 +334,25 @@ class SupplyItemDetailScreen extends ConsumerWidget {
         description: l10n.pantryBatchDeleteDescription,
         destructiveLabel: l10n.delete,
         keepLabel: l10n.pantrySuppliesDetailGoBack,
-        onConfirm: () {
-          ProviderScope.containerOf(context, listen: false)
-              .read(suppliesDetailControllerProvider(itemId).notifier)
-              .deleteBatch(batchId);
+        onConfirm: () async {
+          final container = ProviderScope.containerOf(context, listen: false);
+          final provider = suppliesDetailControllerProvider(itemId);
+          final messenger = ScaffoldMessenger.of(context);
+          await container.read(provider.notifier).deleteBatch(batchId);
+          final ok =
+              container.read(provider).batchStatus ==
+              SuppliesMutationStatus.success;
+          messenger
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(
+                  ok
+                      ? l10n.pantryBatchDeleteSuccess
+                      : l10n.pantrySuppliesBatchDeleteError,
+                ),
+              ),
+            );
         },
       ),
     );
@@ -364,20 +366,18 @@ class _Body extends StatelessWidget {
     required this.item,
     required this.state,
     required this.canAddToShoppingList,
-    required this.onShowRestockSheet,
+    required this.onAddBatch,
     required this.onShowEditBatchSheet,
     required this.onShowDeleteBatchSheet,
-    required this.onShowRestockFromEmpty,
     required this.onAddToShoppingList,
   });
 
   final SupplyItemOut item;
   final SuppliesDetailState state;
   final bool canAddToShoppingList;
-  final void Function(num initialQty) onShowRestockSheet;
+  final VoidCallback onAddBatch;
   final void Function(SupplyItemBatchOut batch) onShowEditBatchSheet;
   final void Function(String batchId) onShowDeleteBatchSheet;
-  final VoidCallback onShowRestockFromEmpty;
   final VoidCallback onAddToShoppingList;
 
   @override
@@ -386,8 +386,7 @@ class _Body extends StatelessWidget {
       context,
       maxWidth: HoomiOneUi.detailMaxContentWidth,
     );
-    final isRefreshing =
-        state.status == SuppliesDetailStatus.loading && state.detail != null;
+    final isRefreshing = state.isRefreshing;
 
     return CustomScrollView(
       key: PageStorageKey<String>('supply-item-detail-${item.id}'),
@@ -414,7 +413,7 @@ class _Body extends StatelessWidget {
               const SizedBox(height: HoomiOneUi.largeSectionSpacing),
               _BatchesSectionHeader(
                 count: item.batches.length,
-                onAdd: () => onShowRestockSheet(1),
+                onAdd: onAddBatch,
               ),
               const SizedBox(height: HoomiSpacing.sm),
             ],
@@ -424,7 +423,7 @@ class _Body extends StatelessWidget {
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
             sliver: SliverToBoxAdapter(
-              child: _EmptyBatchesCard(onAdd: onShowRestockFromEmpty),
+              child: _EmptyBatchesCard(onAdd: onAddBatch),
             ),
           )
         else
@@ -894,7 +893,10 @@ class _DetailActionBar extends StatelessWidget {
           );
 
           if (stack) {
+            // min: a max-height Column in bottomNavigationBar took the whole
+            // screen on phones and collapsed the body to zero height.
             return Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [restock, const SizedBox(height: 8), consume],
             );
@@ -988,17 +990,13 @@ class _StepperState extends State<_Stepper> {
   String? _error;
   bool _submitting = false;
 
-  num get _minimum =>
-      widget.available > 0 && widget.available < 1 ? widget.available : 1;
+  // Supplies quantities are whole numbers (Go `int` on the backend).
+  static const num _minimum = 1;
 
   @override
   void initState() {
     super.initState();
-    _quantityController = TextEditingController(
-      text:
-          (widget.available > 0 && widget.available < 1 ? widget.available : 1)
-              .toString(),
-    );
+    _quantityController = TextEditingController(text: '1');
   }
 
   @override
@@ -1029,6 +1027,11 @@ class _StepperState extends State<_Stepper> {
     return value;
   }
 
+  bool get _isWhole {
+    final value = _parseQuantity();
+    return value != null && value == value.truncate();
+  }
+
   void _setQuantity(num quantity) {
     _quantityController.text = formatSupplyQuantity(context, quantity);
     _quantityController.selection = TextSelection.collapsed(
@@ -1038,7 +1041,7 @@ class _StepperState extends State<_Stepper> {
 
   void _bump(num delta) {
     final current = _parseQuantity() ?? _minimum;
-    final next = (current + delta).clamp(_minimum, widget.available);
+    final next = (current.truncate() + delta).clamp(_minimum, widget.available);
     _setQuantity(next);
     if (_error != null) setState(() => _error = null);
   }
@@ -1049,6 +1052,10 @@ class _StepperState extends State<_Stepper> {
     final quantity = _parseQuantity();
     if (quantity == null) {
       setState(() => _error = l10n.pantrySuppliesConsumeQtyRequired);
+      return;
+    }
+    if (!_isWhole) {
+      setState(() => _error = l10n.foodQuantityWholeNumber);
       return;
     }
     if (quantity > widget.available) {
@@ -1090,7 +1097,7 @@ class _StepperState extends State<_Stepper> {
           child: TextField(
             controller: _quantityController,
             textAlign: TextAlign.center,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            keyboardType: TextInputType.number,
             textInputAction: TextInputAction.done,
             enabled: !disabled && !noStock,
             decoration: InputDecoration(
@@ -1326,113 +1333,83 @@ class _EmptyBatchesCard extends StatelessWidget {
   }
 }
 
-// ─── Restock Sheet Wrapper ───────────────────────────────────────────────────
+// ─── Batch / restock sheet ───────────────────────────────────────────────────
 
-class _RestockSheetWrapper extends ConsumerWidget {
-  const _RestockSheetWrapper({required this.itemId, this.initialQuantity});
+/// Add batch, edit batch and restock share one sheet. A failed write keeps
+/// the sheet open with the user's input and an inline error; success closes
+/// it and confirms with a snackbar.
+class _BatchSheet extends ConsumerWidget {
+  const _BatchSheet({required this.itemId, required this.mode, this.batch});
 
   final String itemId;
-  final num? initialQuantity;
+  final PantryBatchFormMode mode;
+  final SupplyItemBatchOut? batch;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final controller = ref.read(
-      suppliesDetailControllerProvider(itemId).notifier,
-    );
+    final provider = suppliesDetailControllerProvider(itemId);
+    final controller = ref.read(provider.notifier);
 
-    ref.listen(
-      suppliesDetailControllerProvider(itemId).select((s) => s.restockStatus),
-      (prev, next) {
-        if (next == SuppliesMutationStatus.success) {
-          controller.clearRestockFeedback();
-          if (context.mounted) {
-            final messenger = ScaffoldMessenger.of(context);
-            Navigator.of(context).pop();
-            messenger
-              ..clearSnackBars()
-              ..showSnackBar(
-                SnackBar(content: Text(l10n.pantrySuppliesRestockSuccess)),
-              );
-          }
-        } else if (next == SuppliesMutationStatus.failure) {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context)
-              ..clearSnackBars()
-              ..showSnackBar(
-                SnackBar(content: Text(l10n.pantrySuppliesRestockError)),
-              );
-          }
-        }
-      },
-    );
+    Future<void> run(
+      Future<void> Function() write,
+      SuppliesMutationStatus Function(SuppliesDetailState state) status,
+      String successMessage, {
+      bool restock = false,
+    }) async {
+      await write();
+      final state = ref.read(provider);
+      if (status(state) != SuppliesMutationStatus.success) {
+        // PantryBatchFormSheet turns this into its inline error (409 =
+        // duplicate batch number).
+        throw (restock ? state.restockError : state.batchError) ??
+            StateError('supplies batch write failed');
+      }
+      if (!context.mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      Navigator.of(context).pop();
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(successMessage)));
+    }
 
     return PantryBatchFormSheet(
-      mode: PantryBatchFormMode.restock,
-      initialQuantity: initialQuantity,
-      onRestockSubmit: (request) async {
-        await controller.restockItem(request);
-      },
-      onBatchSubmit: (food, supplies) async {},
-    );
-  }
-}
-
-// ─── Edit Batch Sheet Wrapper ─────────────────────────────────────────────────
-
-class _EditBatchSheetWrapper extends ConsumerWidget {
-  const _EditBatchSheetWrapper({required this.itemId, required this.batch});
-
-  final String itemId;
-  final SupplyItemBatchOut batch;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final controller = ref.read(
-      suppliesDetailControllerProvider(itemId).notifier,
-    );
-
-    ref.listen(
-      suppliesDetailControllerProvider(itemId).select((s) => s.batchStatus),
-      (prev, next) {
-        if (next == SuppliesMutationStatus.success) {
-          controller.clearBatchFeedback();
-          if (context.mounted) {
-            final messenger = ScaffoldMessenger.of(context);
-            Navigator.of(context).pop();
-            messenger
-              ..clearSnackBars()
-              ..showSnackBar(SnackBar(content: Text(l10n.pantryBatchUpdated)));
-          }
-        } else if (next == SuppliesMutationStatus.failure) {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context)
-              ..clearSnackBars()
-              ..showSnackBar(
-                SnackBar(content: Text(l10n.pantrySuppliesDetailError)),
-              );
-          }
-        }
-      },
-    );
-
-    return PantryBatchFormSheet(
-      mode: PantryBatchFormMode.editBatch,
+      mode: mode,
       initialBatch: batch,
-      onBatchSubmit: (food, supplies) async {
+      // Supplies quantities are integers on the backend.
+      wholeQuantity: true,
+      onRestockSubmit: (request) => run(
+        () => controller.restockItem(request),
+        (s) => s.restockStatus,
+        l10n.pantrySuppliesRestockSuccess,
+        restock: true,
+      ),
+      onBatchSubmit: (_, supplies) {
         final req = supplies!;
-        await controller.updateBatch(
-          batch.id,
-          SupplyItemBatchUpdate(
-            quantity: req.quantity,
-            price: req.price,
-            notes: req.notes,
-            purchaseDate: req.purchaseDate,
-            batchNumber: req.batchNumber,
-            lotNumber: req.lotNumber,
-            manufacturer: req.manufacturer,
+        final existing = batch;
+        if (existing == null) {
+          return run(
+            () => controller.addBatch(req),
+            (s) => s.batchStatus,
+            l10n.pantrySuppliesBatchAdded,
+          );
+        }
+        return run(
+          () => controller.updateBatch(
+            existing.id,
+            SupplyItemBatchUpdate(
+              quantity: req.quantity,
+              price: req.price,
+              expiryDate: req.expiryDate,
+              notes: req.notes,
+              purchaseDate: req.purchaseDate,
+              batchNumber: req.batchNumber,
+              lotNumber: req.lotNumber,
+              manufacturer: req.manufacturer,
+            ),
           ),
+          (s) => s.batchStatus,
+          l10n.pantryBatchUpdated,
         );
       },
     );

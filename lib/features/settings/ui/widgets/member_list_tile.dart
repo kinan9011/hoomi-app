@@ -3,30 +3,45 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/auth_controller.dart';
 import '../../controllers/members_controller.dart';
+import '../../controllers/roles_controller.dart';
 import '../../models/settings_models.dart';
+import 'role_display.dart';
 
+enum _MemberAction { changeRole, remove }
+
+/// One collection member: avatar, name, email and role. Actions live in an
+/// overflow menu so the name keeps the row's width on a phone.
 class MemberListTile extends ConsumerWidget {
   const MemberListTile({
     super.key,
     required this.member,
-    this.canManage = true,
+    this.canRemove = false,
+    this.canChangeRole = false,
   });
 
   final GroupMember member;
-  final bool canManage;
+  final bool canRemove;
+  final bool canChangeRole;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(membersControllerProvider);
-    final notifier = ref.read(membersControllerProvider.notifier);
-    final currentUserId = ref.read(authControllerProvider).user?.id ?? '';
+    final currentUserId = ref.watch(authControllerProvider).user?.id ?? '';
     final isSelf = member.id == currentUserId;
     final isRemoving = state.isRemoving && state.removingId == member.id;
+    final actions = [
+      if (canChangeRole && !isSelf) _MemberAction.changeRole,
+      if (canRemove && !isSelf) _MemberAction.remove,
+    ];
+    final name = member.name.trim().isEmpty ? member.email : member.name;
 
     return ListTile(
       leading: CircleAvatar(
@@ -40,39 +55,61 @@ class MemberListTile extends ConsumerWidget {
         ),
       ),
       title: Text(
-        member.name,
-        style: theme.textTheme.bodyMedium,
+        isSelf ? l10n.memberYou(name) : name,
+        style: theme.textTheme.bodyLarge,
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
       ),
       subtitle: Text(
-        member.email,
+        '${roleDisplayName(l10n, member.role)} · ${member.email}',
         style: theme.textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurfaceVariant,
         ),
         overflow: TextOverflow.ellipsis,
-        maxLines: 1,
+        maxLines: 2,
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildRoleChip(context, notifier, colorScheme, theme, isSelf),
-          if (canManage) ...[
-            const SizedBox(width: HoomiSpacing.xs),
-            _buildRemoveButton(
-              context,
-              notifier,
-              colorScheme,
-              isSelf,
-              isRemoving,
+      trailing: isRemoving
+          ? const SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : actions.isEmpty
+          ? null
+          : PopupMenuButton<_MemberAction>(
+              tooltip: l10n.settingsActionsFor(name),
+              onSelected: (action) => switch (action) {
+                _MemberAction.changeRole => _showRoleSheet(context, ref),
+                _MemberAction.remove => _showRemoveSheet(context, ref),
+              },
+              itemBuilder: (_) => [
+                for (final action in actions)
+                  PopupMenuItem(
+                    value: action,
+                    child: switch (action) {
+                      _MemberAction.changeRole => ListTile(
+                        leading: const Icon(Icons.badge_outlined),
+                        title: Text(l10n.memberChangeRole),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      _MemberAction.remove => ListTile(
+                        leading: Icon(
+                          Icons.person_remove_outlined,
+                          color: colorScheme.error,
+                        ),
+                        title: Text(
+                          l10n.memberRemoveConfirm,
+                          style: TextStyle(color: colorScheme.error),
+                        ),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    },
+                  ),
+              ],
             ),
-          ],
-        ],
-      ),
     );
   }
 
-  String _initials(String name, String email) {
+  static String _initials(String name, String email) {
     final parts = name.trim().split(' ').where((p) => p.isNotEmpty).toList();
     if (parts.isEmpty) {
       return email.isNotEmpty ? email[0].toUpperCase() : '?';
@@ -81,63 +118,21 @@ class MemberListTile extends ConsumerWidget {
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
 
-  Widget _buildRoleChip(
-    BuildContext context,
-    MembersController notifier,
-    ColorScheme colorScheme,
-    ThemeData theme,
-    bool isSelf,
-  ) {
-    final chip = Chip(
-      label: Text(_roleLabel(context, member.role)),
-      backgroundColor: colorScheme.secondaryContainer,
-      labelStyle: theme.textTheme.bodySmall?.copyWith(
-        fontWeight: FontWeight.w500,
-        color: colorScheme.onSecondaryContainer,
-      ),
-      padding: EdgeInsets.zero,
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  Future<void> _showRoleSheet(BuildContext context, WidgetRef ref) async {
+    final picked = await showModalBottomSheet<GroupRole>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => _RolePickerSheet(member: member),
     );
-
-    if (isSelf || !canManage) return chip;
-
-    return PopupMenuButton<String>(
-      onSelected: (role) => notifier.updateMemberRole(member.id, role),
-      itemBuilder: (_) => ['owner', 'editor', 'viewer']
-          .map(
-            (role) => PopupMenuItem<String>(
-              value: role,
-              child: Text(_roleLabel(context, role)),
-            ),
-          )
-          .toList(),
-      child: chip,
-    );
+    if (picked == null || picked.id == member.roleId) return;
+    await ref
+        .read(membersControllerProvider.notifier)
+        .updateMemberRole(member.id, picked.id, roleName: picked.name);
   }
 
-  Widget _buildRemoveButton(
-    BuildContext context,
-    MembersController notifier,
-    ColorScheme colorScheme,
-    bool isSelf,
-    bool isRemoving,
-  ) {
-    if (isSelf) return const SizedBox.shrink();
-    if (isRemoving) {
-      return const SizedBox(
-        width: 16,
-        height: 16,
-        child: CircularProgressIndicator(strokeWidth: 2),
-      );
-    }
-    return IconButton(
-      icon: Icon(Icons.person_remove_outlined, color: colorScheme.error),
-      onPressed: () => _showRemoveDialog(context, notifier),
-      tooltip: AppLocalizations.of(context)!.memberRemoveConfirm,
-    );
-  }
-
-  void _showRemoveDialog(BuildContext context, MembersController notifier) {
+  void _showRemoveSheet(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet<void>(
       context: context,
@@ -145,22 +140,87 @@ class MemberListTile extends ConsumerWidget {
       useSafeArea: true,
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.person_remove_outlined,
-        title: l10n.memberRemoveTitle(member.name),
+        title: l10n.memberRemoveTitle(
+          member.name.trim().isEmpty ? member.email : member.name,
+        ),
         description: l10n.memberRemoveBody,
         destructiveLabel: l10n.memberRemoveConfirm,
         keepLabel: l10n.cancel,
-        onConfirm: () => notifier.removeMember(member.id),
+        onConfirm: () => ref
+            .read(membersControllerProvider.notifier)
+            .removeMember(member.id),
       ),
     );
   }
+}
 
-  String _roleLabel(BuildContext context, String? role) {
+/// Lists the collection's roles (system and custom) to pick a new one.
+class _RolePickerSheet extends ConsumerWidget {
+  const _RolePickerSheet({required this.member});
+
+  final GroupMember member;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    return switch (role) {
-      'owner' => l10n.inviteRoleOwner,
-      'editor' => l10n.inviteRoleEditor,
-      'viewer' => l10n.inviteRoleViewer,
-      _ => l10n.memberDefaultRole,
-    };
+    final theme = Theme.of(context);
+    final roles = ref.watch(rolesControllerProvider).roles;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            HoomiSpacing.md,
+            0,
+            HoomiSpacing.md,
+            HoomiSpacing.sm,
+          ),
+          child: Text(
+            l10n.memberChangeRoleTitle(
+              member.name.trim().isEmpty ? member.email : member.name,
+            ),
+            style: theme.textTheme.titleMedium,
+          ),
+        ),
+        Flexible(
+          child: roles.when(
+            loading: () => const Padding(
+              padding: EdgeInsets.all(HoomiSpacing.lg),
+              child: LoadingView(),
+            ),
+            error: (_, _) => ErrorView(
+              message: l10n.rolesLoadError,
+              onRetry: () => ref.read(rolesControllerProvider.notifier).load(),
+            ),
+            data: (roles) => RadioGroup<String>(
+              groupValue: member.roleId,
+              onChanged: (id) => Navigator.of(
+                context,
+              ).pop(roles.where((r) => r.id == id).firstOrNull),
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final role in roles)
+                    RadioListTile<String>(
+                      value: role.id,
+                      title: Text(roleDisplayName(l10n, role.name)),
+                      subtitle: role.description.isEmpty
+                          ? null
+                          : Text(
+                              role.description,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+      ],
+    );
   }
 }

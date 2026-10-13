@@ -1,6 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -9,7 +10,9 @@ import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_unit_dropdown.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/widgets/error_view.dart';
 import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
+import 'package:hoomi_app/core/widgets/loading_view.dart';
 import 'package:hoomi_app/core/widgets/one_ui.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../../locations/data/locations_repository.dart';
@@ -23,7 +26,13 @@ import 'widgets/food_barcode_field.dart';
 import 'widgets/food_category_picker_sheet.dart';
 import 'widgets/food_icon_picker.dart';
 import 'widgets/food_location_picker.dart';
+import 'widgets/food_number_input.dart';
 
+/// Create (no [itemId]) or edit (with [itemId]) a food item.
+///
+/// Edit sends a full PUT (the backend replaces every field, including
+/// clearing category/location when null), so every field is hydrated from
+/// the loaded detail before the form can be submitted.
 class FoodItemCreateScreen extends ConsumerStatefulWidget {
   const FoodItemCreateScreen({super.key, this.itemId, this.showAppBar = true});
 
@@ -40,25 +49,33 @@ class FoodItemCreateScreen extends ConsumerStatefulWidget {
 class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   static const double _contentMaxWidth = 1120;
   static const double _wideLayoutBreakpoint = 900;
+  static const _scannerImageHosts = [
+    'world.openfoodfacts.org',
+    'images.openfoodfacts.org',
+    'static.openfoodfacts.org',
+    'fr.openfoodfacts.org',
+  ];
 
   final _formKey = GlobalKey<FormState>();
   final _scrollController = ScrollController();
+  final _nameFieldKey = GlobalKey<FormFieldState<String>>();
+  final _thresholdFieldKey = GlobalKey<FormFieldState<String>>();
+  final _batchQtyFieldKey = GlobalKey<FormFieldState<String>>();
+  final _batchPriceFieldKey = GlobalKey<FormFieldState<String>>();
 
-  late final TextEditingController _nameCtrl;
-  late final TextEditingController _descCtrl;
-  late final TextEditingController _barcodeCtrl;
-  late final TextEditingController _notesCtrl;
-  late final TextEditingController _lowStockCtrl;
-
-  late final TextEditingController _batchQtyCtrl;
-  late final TextEditingController _batchPriceCtrl;
-  late final TextEditingController _batchNumberCtrl;
-  late final TextEditingController _batchLotCtrl;
-  late final TextEditingController _batchManufacturerCtrl;
-  late final TextEditingController _batchNotesCtrl;
+  final _nameCtrl = TextEditingController();
+  final _descCtrl = TextEditingController();
+  final _barcodeCtrl = TextEditingController();
+  final _notesCtrl = TextEditingController();
+  final _lowStockCtrl = TextEditingController(text: '0');
+  final _batchQtyCtrl = TextEditingController();
+  final _batchPriceCtrl = TextEditingController();
+  final _batchNumberCtrl = TextEditingController();
+  final _batchLotCtrl = TextEditingController();
+  final _batchManufacturerCtrl = TextEditingController();
+  final _batchNotesCtrl = TextEditingController();
 
   PantryUnit _selectedUnit = PantryUnit.piece;
-  int _lowStockThreshold = 0;
   String? _selectedCategoryId;
   String? _selectedLocationId;
   String _icon = '';
@@ -67,28 +84,90 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   DateTime? _batchPurchaseDate;
   bool _batchExpanded = false;
   bool _didHydrateEditForm = false;
-  bool _isEditSubmitting = false;
+  bool _submitting = false;
+  bool _dirty = false;
+  String _pristine = '';
+
+  List<TextEditingController> get _textControllers => [
+    _nameCtrl,
+    _descCtrl,
+    _barcodeCtrl,
+    _notesCtrl,
+    _lowStockCtrl,
+    _batchQtyCtrl,
+    _batchPriceCtrl,
+    _batchNumberCtrl,
+    _batchLotCtrl,
+    _batchManufacturerCtrl,
+    _batchNotesCtrl,
+  ];
+
+  String get _locale => Localizations.localeOf(context).toString();
+
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
 
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController();
-    _descCtrl = TextEditingController();
-    _barcodeCtrl = TextEditingController();
-    _notesCtrl = TextEditingController();
-    _lowStockCtrl = TextEditingController(text: '0');
-    _batchQtyCtrl = TextEditingController();
-    _batchPriceCtrl = TextEditingController();
-    _batchNumberCtrl = TextEditingController();
-    _batchLotCtrl = TextEditingController();
-    _batchManufacturerCtrl = TextEditingController();
-    _batchNotesCtrl = TextEditingController();
-
-    if (!widget.isEditMode) {
+    _pristine = _snapshot();
+    if (widget.isEditMode) {
+      final detail = ref
+          .read(foodDetailControllerProvider(widget.itemId!))
+          .detail;
+      if (detail != null) _hydrate(detail);
+    } else {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => _prefillFromScanner(),
       );
     }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    for (final controller in _textControllers) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  // ─── Dirty tracking ─────────────────────────────────────────────────────
+
+  String _snapshot() => [
+    for (final controller in _textControllers) controller.text,
+    _selectedUnit.name,
+    _selectedCategoryId,
+    _selectedLocationId,
+    _icon,
+    _imageURL,
+    _batchExpiryDate,
+    _batchPurchaseDate,
+  ].join('\u0000');
+
+  void _updateDirty() {
+    final dirty = _snapshot() != _pristine;
+    if (dirty != _dirty && mounted) setState(() => _dirty = dirty);
+  }
+
+  void _change(VoidCallback update) {
+    setState(update);
+    _updateDirty();
+  }
+
+  void _hydrate(FoodItemOut detail) {
+    _didHydrateEditForm = true;
+    _nameCtrl.text = detail.name;
+    _descCtrl.text = detail.description;
+    _barcodeCtrl.text = detail.barcode;
+    _notesCtrl.text = detail.notes;
+    _selectedUnit = detail.unit;
+    _selectedCategoryId = detail.category?.id;
+    _selectedLocationId = detail.location?.id;
+    _lowStockCtrl.text = '${detail.lowStockThreshold}';
+    _icon = detail.icon;
+    _imageURL = detail.imageURL;
+    _pristine = _snapshot();
+    _dirty = false;
   }
 
   void _prefillFromScanner() {
@@ -96,204 +175,172 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     final params = GoRouterState.of(context).uri.queryParameters;
     if (params.isEmpty) return;
 
-    _nameCtrl.text = params['name'] ?? _nameCtrl.text;
-    _barcodeCtrl.text = params['barcode'] ?? _barcodeCtrl.text;
-    _descCtrl.text = params['description'] ?? _descCtrl.text;
-
-    final imageURLParam = params['imageUrl'];
-    if (imageURLParam != null && _isAllowedScannerImageHost(imageURLParam)) {
-      setState(() => _imageURL = imageURLParam);
-    }
-
-    if ((params['barcode'] != null || params['name'] != null) &&
-        _batchQtyCtrl.text.isEmpty) {
-      _batchQtyCtrl.text = '1';
-    }
+    setState(() {
+      _nameCtrl.text = params['name'] ?? _nameCtrl.text;
+      _barcodeCtrl.text = params['barcode'] ?? _barcodeCtrl.text;
+      _descCtrl.text = params['description'] ?? _descCtrl.text;
+      final imageURL = params['imageUrl'];
+      if (imageURL != null && _isAllowedScannerImageHost(imageURL)) {
+        _imageURL = imageURL;
+      }
+      if ((params['barcode'] != null || params['name'] != null) &&
+          _batchQtyCtrl.text.isEmpty) {
+        _batchQtyCtrl.text = '1';
+        _batchExpanded = true;
+      }
+    });
+    // Leaving now would throw away a scan: treat the prefill as a change.
+    _updateDirty();
   }
 
   bool _isAllowedScannerImageHost(String url) {
-    const allowed = [
-      'world.openfoodfacts.org',
-      'images.openfoodfacts.org',
-      'static.openfoodfacts.org',
-      'fr.openfoodfacts.org',
-    ];
-    try {
-      final parsed = Uri.parse(url);
-      if (parsed.scheme != 'https') return false;
-      return allowed.any(
-        (host) => parsed.host == host || parsed.host.endsWith('.$host'),
-      );
-    } catch (_) {
-      return false;
-    }
+    final parsed = Uri.tryParse(url);
+    if (parsed == null || parsed.scheme != 'https') return false;
+    return _scannerImageHosts.any(
+      (host) => parsed.host == host || parsed.host.endsWith('.$host'),
+    );
   }
 
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    _nameCtrl.dispose();
-    _descCtrl.dispose();
-    _barcodeCtrl.dispose();
-    _notesCtrl.dispose();
-    _lowStockCtrl.dispose();
-    _batchQtyCtrl.dispose();
-    _batchPriceCtrl.dispose();
-    _batchNumberCtrl.dispose();
-    _batchLotCtrl.dispose();
-    _batchManufacturerCtrl.dispose();
-    _batchNotesCtrl.dispose();
-    super.dispose();
-  }
+  // ─── Build ──────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final categories = ref.watch(foodCategoriesControllerProvider).categories;
-    final createSubmitting = ref.watch(
-      foodControllerProvider.select(
-        (state) => state.createStatus == FoodMutationStatus.submitting,
-      ),
-    );
+    final appBar = widget.showAppBar ? _buildAppBar(l10n) : null;
 
     if (widget.isEditMode) {
-      final detail = ref
-          .watch(foodDetailControllerProvider(widget.itemId!))
-          .detail;
-      if (detail != null && !_didHydrateEditForm) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!mounted || _didHydrateEditForm) return;
-          _didHydrateEditForm = true;
-          setState(() {
-            _nameCtrl.text = detail.name;
-            _descCtrl.text = detail.description;
-            _barcodeCtrl.text = detail.barcode;
-            _notesCtrl.text = detail.notes;
-            _selectedUnit = detail.unit;
-            _selectedCategoryId = detail.category?.id;
-            _selectedLocationId = detail.location?.id;
-            _lowStockThreshold = detail.lowStockThreshold;
-            _lowStockCtrl.text = '${detail.lowStockThreshold}';
-            _icon = detail.icon;
-            _imageURL = detail.imageURL;
-          });
-        });
+      final provider = foodDetailControllerProvider(widget.itemId!);
+      ref.listen(provider.select((state) => state.detail), (previous, next) {
+        if (next != null && !_didHydrateEditForm) {
+          setState(() => _hydrate(next));
+        }
+      });
+      final detailState = ref.watch(provider);
+      if (!_didHydrateEditForm) {
+        final failed =
+            detailState.status == FoodDetailStatus.failure ||
+            detailState.status == FoodDetailStatus.notFound;
+        return Scaffold(
+          appBar: appBar,
+          body: SafeArea(
+            top: !widget.showAppBar,
+            child: failed
+                ? ErrorView(
+                    message: detailState.status == FoodDetailStatus.notFound
+                        ? l10n.foodDetailNotFound
+                        : l10n.foodDetailError,
+                    retryLabel: l10n.commonRetry,
+                    onRetry: ref.read(provider.notifier).retry,
+                  )
+                : LoadingView(
+                    message: l10n.foodDetailLoading,
+                    semanticsLabel: l10n.foodDetailLoading,
+                  ),
+          ),
+        );
       }
     }
 
-    final categoryName = _selectedCategoryId == null
-        ? l10n.foodCategoryNone
-        : categories
-                  .where((category) => category.id == _selectedCategoryId)
-                  .firstOrNull
-                  ?.name ??
-              l10n.foodCategoryNone;
-    final isSubmitting = widget.isEditMode
-        ? _isEditSubmitting
-        : createSubmitting;
-
-    return Scaffold(
-      appBar: widget.showAppBar
-          ? _buildAppBar(context, widget.isEditMode, l10n)
-          : null,
-      body: SafeArea(
-        top: !widget.showAppBar,
-        child: Form(
-          key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final isWide = constraints.maxWidth >= _wideLayoutBreakpoint;
-              return Scrollbar(
-                controller: _scrollController,
-                thumbVisibility: isWide,
-                child: SingleChildScrollView(
+    return PopScope(
+      canPop: !_dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_confirmDiscard());
+      },
+      child: Scaffold(
+        appBar: appBar,
+        body: SafeArea(
+          top: !widget.showAppBar,
+          child: Form(
+            key: _formKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            onChanged: _updateDirty,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isWide = constraints.maxWidth >= _wideLayoutBreakpoint;
+                final product = _buildProductSection(l10n);
+                final storage = _buildStorageSection(l10n);
+                final notes = _buildNotesSection(l10n);
+                final batch = widget.isEditMode
+                    ? null
+                    : _buildBatchSection(l10n);
+                const gap = SizedBox(height: HoomiSpacing.md);
+                return Scrollbar(
                   controller: _scrollController,
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: const EdgeInsets.only(
-                    top: HoomiOneUi.sectionSpacing,
-                    bottom: HoomiOneUi.largeSectionSpacing,
-                  ),
-                  child: HoomiOneUiResponsiveContent(
-                    maxWidth: _contentMaxWidth,
-                    child: isWide
-                        ? Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                flex: 6,
-                                child: Column(
-                                  children: [
-                                    _buildProductSection(context, l10n),
-                                    const SizedBox(height: HoomiSpacing.md),
-                                    _buildNotesSection(context, l10n),
-                                  ],
+                  thumbVisibility: isWide,
+                  child: SingleChildScrollView(
+                    controller: _scrollController,
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: const EdgeInsets.only(
+                      top: HoomiOneUi.sectionSpacing,
+                      bottom: HoomiOneUi.largeSectionSpacing,
+                    ),
+                    child: HoomiOneUiResponsiveContent(
+                      maxWidth: _contentMaxWidth,
+                      child: isWide
+                          ? Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  flex: 6,
+                                  child: Column(
+                                    children: [product, gap, notes],
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: HoomiSpacing.lg),
-                              Expanded(
-                                flex: 5,
-                                child: Column(
-                                  children: [
-                                    _buildStorageSection(
-                                      context,
-                                      l10n,
-                                      categoryName,
-                                    ),
-                                    if (!widget.isEditMode) ...[
-                                      const SizedBox(height: HoomiSpacing.md),
-                                      _buildBatchSection(context, l10n),
+                                const SizedBox(width: HoomiSpacing.lg),
+                                Expanded(
+                                  flex: 5,
+                                  child: Column(
+                                    children: [
+                                      storage,
+                                      if (batch != null) ...[gap, batch],
                                     ],
-                                  ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          )
-                        : Column(
-                            children: [
-                              _buildProductSection(context, l10n),
-                              const SizedBox(height: HoomiSpacing.md),
-                              _buildStorageSection(context, l10n, categoryName),
-                              const SizedBox(height: HoomiSpacing.md),
-                              _buildNotesSection(context, l10n),
-                              if (!widget.isEditMode) ...[
-                                const SizedBox(height: HoomiSpacing.md),
-                                _buildBatchSection(context, l10n),
                               ],
-                            ],
-                          ),
+                            )
+                          : Column(
+                              children: [
+                                product,
+                                gap,
+                                storage,
+                                gap,
+                                notes,
+                                if (batch != null) ...[gap, batch],
+                              ],
+                            ),
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
-      ),
-      bottomNavigationBar: HoomiOneUiSubmitBar(
-        isSubmitting: isSubmitting,
-        submitLabel: widget.isEditMode
-            ? l10n.foodSaveChanges
-            : l10n.foodCreateCta,
-        cancelLabel: l10n.cancel,
-        onCancel: isSubmitting ? null : () => context.pop(),
-        onSubmit: isSubmitting ? null : _doSubmit,
+        bottomNavigationBar: _FoodFormSubmitBar(
+          isSubmitting: _submitting,
+          submitLabel: widget.isEditMode
+              ? l10n.foodSaveChanges
+              : l10n.foodCreateCta,
+          cancelLabel: l10n.cancel,
+          onCancel: () => Navigator.of(context).maybePop(),
+          onSubmit: _doSubmit,
+        ),
       ),
     );
   }
 
-  PreferredSizeWidget _buildAppBar(
-    BuildContext context,
-    bool isEditMode,
-    AppLocalizations l10n,
-  ) {
+  PreferredSizeWidget _buildAppBar(AppLocalizations l10n) {
     return AppBar(
       leading: const BackButton(),
-      title: Text(isEditMode ? l10n.foodEditTitle : l10n.foodCreateTitle),
+      title: Text(
+        widget.isEditMode ? l10n.foodEditTitle : l10n.foodCreateTitle,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 
-  Widget _buildProductSection(BuildContext context, AppLocalizations l10n) {
+  Widget _buildProductSection(AppLocalizations l10n) {
     return HoomiOneUiFormSection(
       focus: true,
       title: l10n.foodCreateProductSectionTitle,
@@ -302,9 +349,12 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AnimatedSize(
-            duration: const Duration(milliseconds: 220),
+            duration: HoomiOneUi.motionDuration(
+              context,
+              const Duration(milliseconds: 220),
+            ),
             curve: Curves.easeOutCubic,
-            alignment: Alignment.topCenter,
+            alignment: AlignmentDirectional.topCenter,
             child: _imageURL.isEmpty
                 ? const SizedBox.shrink()
                 : Padding(
@@ -314,7 +364,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                       nameListenable: _nameCtrl,
                       fallbackName: l10n.foodScannedProduct,
                       removeTooltip: l10n.foodImageRemoveTooltip,
-                      onClear: () => setState(() => _imageURL = ''),
+                      onClear: () => _change(() => _imageURL = ''),
                     ),
                   ),
           ),
@@ -323,13 +373,15 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
             children: [
               FoodIconPicker(
                 value: _icon,
-                onChanged: (value) => setState(() => _icon = value),
+                onChanged: (value) => _change(() => _icon = value),
               ),
               const SizedBox(width: HoomiSpacing.md),
               Expanded(
                 child: TextFormField(
+                  key: _nameFieldKey,
                   controller: _nameCtrl,
                   textInputAction: TextInputAction.next,
+                  textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(labelText: l10n.foodNameLabel),
                   validator: (value) => value == null || value.trim().isEmpty
                       ? l10n.foodNameRequired
@@ -347,6 +399,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           TextFormField(
             controller: _descCtrl,
             textInputAction: TextInputAction.newline,
+            textCapitalization: TextCapitalization.sentences,
             minLines: 2,
             maxLines: 4,
             decoration: InputDecoration(
@@ -359,11 +412,16 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     );
   }
 
-  Widget _buildStorageSection(
-    BuildContext context,
-    AppLocalizations l10n,
-    String categoryName,
-  ) {
+  Widget _buildStorageSection(AppLocalizations l10n) {
+    final categories = ref.watch(foodCategoriesControllerProvider).categories;
+    final categoryName = _selectedCategoryId == null
+        ? l10n.foodCategoryNone
+        : categories
+                  .where((category) => category.id == _selectedCategoryId)
+                  .firstOrNull
+                  ?.name ??
+              l10n.foodCategoryNone;
+
     return HoomiOneUiFormSection(
       focus: true,
       title: l10n.foodCreateStorageSectionTitle,
@@ -371,91 +429,59 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            label: l10n.foodSelectCategory,
-            button: true,
-            child: InkWell(
-              onTap: _showCategoryPicker,
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              child: InputDecorator(
-                decoration: InputDecoration(
-                  labelText: l10n.category,
-                  suffixIcon: const Icon(Icons.expand_more),
-                ),
-                child: Text(
-                  categoryName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ),
+          _PickerField(
+            label: l10n.category,
+            semanticsLabel: l10n.foodSelectCategory,
+            value: categoryName,
+            onTap: () => FoodCategoryPickerSheet.show(
+              context,
+              selectedCategoryId: _selectedCategoryId,
+              onSelected: (id) => _change(() => _selectedCategoryId = id),
             ),
           ),
           const SizedBox(height: HoomiSpacing.md),
           _LocationSelector(
             selectedLocationId: _selectedLocationId,
-            onChanged: (id) => setState(() => _selectedLocationId = id),
+            onChanged: (id) => _change(() => _selectedLocationId = id),
           ),
           const SizedBox(height: HoomiSpacing.md),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final useRow = constraints.maxWidth >= 520;
-              final unitField = PantryUnitDropdown(
-                value: _selectedUnit,
-                onChanged: (value) =>
-                    setState(() => _selectedUnit = value ?? _selectedUnit),
-                decoration: InputDecoration(labelText: l10n.foodUnitLabel),
-              );
-              final thresholdField = TextFormField(
-                controller: _lowStockCtrl,
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.done,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: InputDecoration(
-                  labelText: l10n.foodLowStockThresholdLabel,
-                ),
-                validator: (value) {
-                  final parsed = int.tryParse(value?.trim() ?? '');
-                  return parsed == null || parsed < 0
-                      ? l10n.foodLowStockThresholdInvalid
-                      : null;
-                },
-                onChanged: (value) {
-                  _lowStockThreshold = int.tryParse(value) ?? 0;
-                },
-              );
-
-              if (!useRow) {
-                return Column(
-                  children: [
-                    unitField,
-                    const SizedBox(height: HoomiSpacing.md),
-                    thresholdField,
-                  ],
-                );
-              }
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: unitField),
-                  const SizedBox(width: HoomiSpacing.md),
-                  Expanded(child: thresholdField),
-                ],
-              );
-            },
+          _ResponsivePair(
+            first: PantryUnitDropdown(
+              value: _selectedUnit,
+              onChanged: (value) =>
+                  _change(() => _selectedUnit = value ?? _selectedUnit),
+              decoration: InputDecoration(labelText: l10n.foodUnitLabel),
+            ),
+            second: TextFormField(
+              key: _thresholdFieldKey,
+              controller: _lowStockCtrl,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.done,
+              inputFormatters: const [FoodNumberInputFormatter()],
+              decoration: InputDecoration(
+                labelText: l10n.foodLowStockThresholdLabel,
+              ),
+              validator: (value) {
+                final parsed = parseFoodWholeNumber(value, _locale);
+                return parsed == null || parsed < 0
+                    ? l10n.foodLowStockThresholdInvalid
+                    : null;
+              },
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildNotesSection(BuildContext context, AppLocalizations l10n) {
+  Widget _buildNotesSection(AppLocalizations l10n) {
     return HoomiOneUiFormSection(
       title: l10n.foodCreateNotesSectionTitle,
       description: l10n.foodCreateNotesSectionBody,
       child: TextFormField(
         controller: _notesCtrl,
         textInputAction: TextInputAction.newline,
+        textCapitalization: TextCapitalization.sentences,
         minLines: 3,
         maxLines: 6,
         decoration: InputDecoration(
@@ -466,8 +492,13 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     );
   }
 
-  Widget _buildBatchSection(BuildContext context, AppLocalizations l10n) {
+  /// Collapsible first-batch section. The fields stay mounted while
+  /// collapsed so they still validate — an invalid quantity hidden in a
+  /// collapsed tile used to drop the whole batch silently.
+  Widget _buildBatchSection(AppLocalizations l10n) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
     return Card(
       elevation: 0,
       margin: EdgeInsets.zero,
@@ -477,161 +508,152 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
         side: BorderSide(color: colorScheme.outlineVariant),
       ),
-      child: ExpansionTile(
-        initiallyExpanded: _batchExpanded,
-        maintainState: true,
-        tilePadding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.xs,
-        ),
-        childrenPadding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          0,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-        ),
-        title: Text(
-          l10n.foodCreateBatchSection,
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        subtitle: Text(l10n.foodCreateBatchSectionBody),
-        onExpansionChanged: (value) => setState(() => _batchExpanded = value),
-        children: [_buildBatchFields(context, l10n)],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            expanded: _batchExpanded,
+            child: InkWell(
+              onTap: () => setState(() => _batchExpanded = !_batchExpanded),
+              child: Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.foodCreateBatchSection,
+                            style: textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n.foodCreateBatchSectionBody,
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    AnimatedRotation(
+                      turns: _batchExpanded ? 0.5 : 0,
+                      duration: HoomiOneUi.motionDuration(
+                        context,
+                        const Duration(milliseconds: 200),
+                      ),
+                      child: const Icon(Icons.expand_more),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Visibility(
+            visible: _batchExpanded,
+            maintainState: true,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                0,
+                HoomiSpacing.md,
+                HoomiSpacing.md,
+              ),
+              child: _buildBatchFields(l10n),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildBatchFields(BuildContext context, AppLocalizations l10n) {
-    final locale = Localizations.localeOf(context).toString();
-
+  Widget _buildBatchFields(AppLocalizations l10n) {
+    const gap = SizedBox(height: HoomiSpacing.md);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final useRow = constraints.maxWidth >= 520;
-            final quantityField = TextFormField(
-              controller: _batchQtyCtrl,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              textInputAction: TextInputAction.next,
-              inputFormatters: [_decimalInputFormatter],
-              decoration: InputDecoration(
-                labelText: l10n.foodBatchQuantityLabel,
-              ),
-              validator: (value) {
-                if (!_hasBatchInput) return null;
-                final quantity = _parseDecimal(value);
-                return quantity == null || quantity <= 0
-                    ? l10n.foodBatchQuantityInvalid
-                    : null;
-              },
-            );
-            final priceField = TextFormField(
-              controller: _batchPriceCtrl,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              textInputAction: TextInputAction.next,
-              inputFormatters: [_decimalInputFormatter],
-              decoration: InputDecoration(labelText: l10n.foodBatchPriceLabel),
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) return null;
-                final price = _parseDecimal(value);
-                return price == null || price < 0
-                    ? l10n.foodBatchPriceInvalid
-                    : null;
-              },
-            );
-
-            if (!useRow) {
-              return Column(
-                children: [
-                  quantityField,
-                  const SizedBox(height: HoomiSpacing.md),
-                  priceField,
-                ],
-              );
-            }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: quantityField),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(child: priceField),
-              ],
-            );
-          },
+        _ResponsivePair(
+          first: TextFormField(
+            key: _batchQtyFieldKey,
+            controller: _batchQtyCtrl,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: TextInputAction.next,
+            inputFormatters: const [FoodNumberInputFormatter()],
+            decoration: InputDecoration(labelText: l10n.foodBatchQuantityLabel),
+            validator: (value) {
+              if (!_hasBatchInput) return null;
+              final quantity = parseFoodNumber(value, _locale);
+              return quantity == null || quantity <= 0
+                  ? l10n.foodBatchQuantityInvalid
+                  : null;
+            },
+          ),
+          second: TextFormField(
+            key: _batchPriceFieldKey,
+            controller: _batchPriceCtrl,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: TextInputAction.next,
+            inputFormatters: const [FoodNumberInputFormatter()],
+            decoration: InputDecoration(labelText: l10n.foodBatchPriceLabel),
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) return null;
+              final price = parseFoodNumber(value, _locale);
+              return price == null || price < 0
+                  ? l10n.foodBatchPriceInvalid
+                  : null;
+            },
+          ),
         ),
-        const SizedBox(height: HoomiSpacing.md),
+        gap,
         TextFormField(
           controller: _batchNumberCtrl,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.foodBatchNumberLabel),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        TextFormField(
-          controller: _batchLotCtrl,
-          textInputAction: TextInputAction.next,
-          decoration: InputDecoration(labelText: l10n.foodBatchLotLabel),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-        TextFormField(
-          controller: _batchManufacturerCtrl,
-          textInputAction: TextInputAction.next,
-          decoration: InputDecoration(
-            labelText: l10n.foodBatchManufacturerLabel,
+        gap,
+        _ResponsivePair(
+          first: TextFormField(
+            controller: _batchLotCtrl,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(labelText: l10n.foodBatchLotLabel),
+          ),
+          second: TextFormField(
+            controller: _batchManufacturerCtrl,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.foodBatchManufacturerLabel,
+            ),
           ),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final useRow = constraints.maxWidth >= 520;
-            final expiryField = _DatePickerField(
-              label: l10n.foodBatchExpiryLabel,
-              value: _batchExpiryDate,
-              emptyLabel: l10n.foodDateNotSet,
-              clearTooltip: l10n.foodClearDate,
-              locale: locale,
-              onTap: _pickExpiryDate,
-              onClear: _batchExpiryDate == null
-                  ? null
-                  : () => setState(() => _batchExpiryDate = null),
-            );
-            final purchaseField = _DatePickerField(
-              label: l10n.foodBatchPurchaseDateLabel,
-              value: _batchPurchaseDate,
-              emptyLabel: l10n.foodDateNotSet,
-              clearTooltip: l10n.foodClearDate,
-              locale: locale,
-              onTap: _pickPurchaseDate,
-              onClear: _batchPurchaseDate == null
-                  ? null
-                  : () => setState(() => _batchPurchaseDate = null),
-            );
-
-            if (!useRow) {
-              return Column(
-                children: [
-                  expiryField,
-                  const SizedBox(height: HoomiSpacing.md),
-                  purchaseField,
-                ],
-              );
-            }
-            return Row(
-              children: [
-                Expanded(child: expiryField),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(child: purchaseField),
-              ],
-            );
-          },
+        gap,
+        _ResponsivePair(
+          first: _DatePickerField(
+            label: l10n.foodBatchExpiryLabel,
+            value: _batchExpiryDate,
+            emptyLabel: l10n.foodDateNotSet,
+            clearTooltip: l10n.foodClearDate,
+            onTap: _pickExpiryDate,
+            onClear: _batchExpiryDate == null
+                ? null
+                : () => _change(() => _batchExpiryDate = null),
+          ),
+          second: _DatePickerField(
+            label: l10n.foodBatchPurchaseDateLabel,
+            value: _batchPurchaseDate,
+            emptyLabel: l10n.foodDateNotSet,
+            clearTooltip: l10n.foodClearDate,
+            onTap: _pickPurchaseDate,
+            onClear: _batchPurchaseDate == null
+                ? null
+                : () => _change(() => _batchPurchaseDate = null),
+          ),
         ),
-        const SizedBox(height: HoomiSpacing.md),
+        gap,
         TextFormField(
           controller: _batchNotesCtrl,
           textInputAction: TextInputAction.newline,
@@ -646,98 +668,93 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     );
   }
 
+  // ─── Pickers + barcode ──────────────────────────────────────────────────
+
   Future<void> _pickExpiryDate() async {
-    final now = DateTime.now();
+    final first = DateTime(2000);
+    final last = DateTime(2100);
     final picked = await showDatePicker(
       context: context,
-      initialDate: _batchExpiryDate ?? now,
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
+      initialDate: _clampDate(_batchExpiryDate ?? DateTime.now(), first, last),
+      firstDate: first,
+      lastDate: last,
     );
-    if (picked != null && mounted) {
-      setState(() => _batchExpiryDate = picked);
-    }
+    if (picked != null && mounted) _change(() => _batchExpiryDate = picked);
   }
 
   Future<void> _pickPurchaseDate() async {
-    final now = DateTime.now();
+    final first = DateTime(2000);
+    final last = DateTime.now();
     final picked = await showDatePicker(
       context: context,
-      initialDate: _batchPurchaseDate ?? now,
-      firstDate: DateTime(2000),
-      lastDate: now,
+      initialDate: _clampDate(_batchPurchaseDate ?? last, first, last),
+      firstDate: first,
+      lastDate: last,
     );
-    if (picked != null && mounted) {
-      setState(() => _batchPurchaseDate = picked);
-    }
+    if (picked != null && mounted) _change(() => _batchPurchaseDate = picked);
   }
 
+  /// Fills only the fields the user has not typed into yet — a lookup used
+  /// to overwrite a hand-typed name with the OpenFoodFacts one (or blank it).
   Future<void> _onBarcodeScanned(String barcode) async {
-    _barcodeCtrl.text = barcode;
+    _change(() => _barcodeCtrl.text = barcode);
+    if (!isLookupableBarcode(barcode)) {
+      _showSnackBar(l10n.foodBarcodeInvalidForLookup);
+      return;
+    }
     try {
       final result = await ref
           .read(foodRepositoryProvider)
           .lookupBarcode(barcode);
       if (!mounted) return;
-      _nameCtrl.text = result.name;
-      _descCtrl.text = result.description;
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.foodBarcodeFilled)));
+      _change(() {
+        if (_nameCtrl.text.trim().isEmpty) _nameCtrl.text = result.name;
+        if (_descCtrl.text.trim().isEmpty) {
+          _descCtrl.text = result.description;
+        }
+        if (_imageURL.isEmpty && _isAllowedScannerImageHost(result.imageURL)) {
+          _imageURL = result.imageURL;
+        }
+      });
+      _showSnackBar(l10n.foodBarcodeFilled);
+    } on NotFoundException {
+      if (mounted) _showSnackBar(l10n.foodBarcodeNotFound);
     } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(l10n.foodBarcodeManualEntry),
-            duration: const Duration(seconds: 2),
-          ),
-        );
+      // 429 (rate limit), 503 (OpenFoodFacts down) or offline.
+      if (mounted) _showSnackBar(l10n.foodBarcodeLookupUnavailable);
     }
   }
 
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
-
-  Future<void> _showCategoryPicker() async {
-    final isWide = MediaQuery.sizeOf(context).width >= 720;
-    if (isWide) {
-      await showDialog<void>(
-        context: context,
-        builder: (dialogContext) => Dialog(
-          clipBehavior: Clip.antiAlias,
-          child: SizedBox(
-            width: 560,
-            height: 620,
-            child: FoodCategoryPickerSheet(
-              selectedCategoryId: _selectedCategoryId,
-              showDragHandle: false,
-              onSelected: (id) => setState(() => _selectedCategoryId = id),
-            ),
-          ),
-        ),
+  void _showSnackBar(String message) {
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
       );
-      return;
-    }
+  }
 
-    await showModalBottomSheet<void>(
+  Future<void> _confirmDiscard() async {
+    final discard = await showDialog<bool>(
       context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => SizedBox(
-        height: MediaQuery.sizeOf(context).height * 0.78,
-        child: FoodCategoryPickerSheet(
-          selectedCategoryId: _selectedCategoryId,
-          onSelected: (id) => setState(() => _selectedCategoryId = id),
-        ),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.foodDiscardChangesTitle),
+        content: Text(l10n.foodDiscardChangesBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.foodKeepEditing),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.foodDiscardAction),
+          ),
+        ],
       ),
     );
+    if (discard == true && mounted) Navigator.of(context).pop();
   }
+
+  // ─── Submit ─────────────────────────────────────────────────────────────
 
   bool get _hasBatchInput {
     return _batchQtyCtrl.text.trim().isNotEmpty ||
@@ -750,70 +767,114 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         _batchPurchaseDate != null;
   }
 
-  num? _parseDecimal(String? raw) {
-    final normalized = raw?.trim().replaceAll(',', '.');
-    if (normalized == null || normalized.isEmpty) return null;
-    return num.tryParse(normalized);
+  /// Scrolls to (and, for batch fields, expands) the first invalid field —
+  /// the sticky save bar is far from the name field on a phone.
+  void _revealFirstError() {
+    final keys = [
+      _nameFieldKey,
+      _thresholdFieldKey,
+      _batchQtyFieldKey,
+      _batchPriceFieldKey,
+    ];
+    final invalid = keys.where((key) => key.currentState?.hasError ?? false);
+    if (invalid.isEmpty) return;
+    final target = invalid.first;
+    if (target == _batchQtyFieldKey || target == _batchPriceFieldKey) {
+      setState(() => _batchExpanded = true);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final targetContext = target.currentContext;
+      if (targetContext == null || !targetContext.mounted) return;
+      Scrollable.ensureVisible(
+        targetContext,
+        alignment: 0.2,
+        duration: HoomiOneUi.motionDuration(
+          targetContext,
+          const Duration(milliseconds: 250),
+        ),
+      );
+    });
   }
 
   Future<void> _doSubmit() async {
+    if (_submitting) return;
     FocusManager.instance.primaryFocus?.unfocus();
     final formState = _formKey.currentState;
-    if (formState == null || !formState.validate()) return;
-
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-
-    if (widget.isEditMode) {
-      setState(() => _isEditSubmitting = true);
-      try {
-        final update = FoodItemUpdate(
-          name: _nameCtrl.text.trim(),
-          description: _descCtrl.text.trim(),
-          categoryId: _selectedCategoryId,
-          locationId: _selectedLocationId,
-          unit: _selectedUnit,
-          lowStockThreshold: _lowStockThreshold,
-          barcode: _barcodeCtrl.text.trim(),
-          notes: _notesCtrl.text.trim(),
-          icon: _icon,
-          imageURL: _imageURL,
-        );
-        await ref
-            .read(foodRepositoryProvider)
-            .updateFoodItem(widget.itemId!, update);
-        if (!mounted) return;
-
-        ref.invalidate(foodDetailControllerProvider(widget.itemId!));
-        ref.invalidate(foodControllerProvider);
-        messenger
-          ..clearSnackBars()
-          ..showSnackBar(SnackBar(content: Text(l10n.foodUpdateSuccess)));
-        context.pop();
-      } catch (error) {
-        if (!mounted) return;
-        setState(() => _isEditSubmitting = false);
-        final message = error is AppException
-            ? error.message
-            : l10n.foodUpdateError;
-        messenger
-          ..clearSnackBars()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(message),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-      }
+    if (formState == null || !formState.validate()) {
+      _revealFirstError();
       return;
     }
 
-    final quantity = _parseDecimal(_batchQtyCtrl.text);
+    setState(() => _submitting = true);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = this.l10n;
+    try {
+      final message = widget.isEditMode ? await _update() : await _create();
+      if (!mounted || message == null) return;
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
+        );
+      _dirty = false;
+      context.pop();
+    } catch (error) {
+      if (!mounted) return;
+      final fallback = widget.isEditMode
+          ? l10n.foodUpdateError
+          : l10n.foodCreateError;
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              error is ConflictException
+                  ? l10n.foodNameDuplicate
+                  : error is AppException && error.message.trim().isNotEmpty
+                  ? error.message
+                  : fallback,
+            ),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  /// Returns the success message; throws on failure. The detail controller
+  /// stores the saved copy and resyncs the other food screens.
+  Future<String?> _update() async {
+    await ref
+        .read(foodDetailControllerProvider(widget.itemId!).notifier)
+        .updateItem(
+          FoodItemUpdate(
+            name: _nameCtrl.text.trim(),
+            description: _descCtrl.text.trim(),
+            categoryId: _selectedCategoryId,
+            locationId: _selectedLocationId,
+            unit: _selectedUnit,
+            lowStockThreshold: parseFoodWholeNumber(
+              _lowStockCtrl.text,
+              _locale,
+            )!,
+            barcode: _barcodeCtrl.text.trim(),
+            notes: _notesCtrl.text.trim(),
+            icon: _icon,
+            imageURL: _imageURL,
+          ),
+        );
+    return l10n.foodUpdateSuccess;
+  }
+
+  /// Returns the success message; throws on failure.
+  Future<String?> _create() async {
+    final quantity = parseFoodNumber(_batchQtyCtrl.text, _locale);
     final firstBatch = _hasBatchInput && quantity != null && quantity > 0
         ? FoodItemBatchCreate(
             quantity: quantity,
             expiryDate: _batchExpiryDate,
-            price: _parseDecimal(_batchPriceCtrl.text),
+            price: parseFoodNumber(_batchPriceCtrl.text, _locale),
             batchNumber: _batchNumberCtrl.text.trim(),
             lotNumber: _batchLotCtrl.text.trim(),
             manufacturer: _batchManufacturerCtrl.text.trim(),
@@ -828,61 +889,113 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
             notes: '',
           );
 
-    final request = FoodItemCreate(
-      name: _nameCtrl.text.trim(),
-      description: _descCtrl.text.trim(),
-      categoryId: _selectedCategoryId,
-      locationId: _selectedLocationId,
-      unit: _selectedUnit,
-      lowStockThreshold: _lowStockThreshold,
-      barcode: _barcodeCtrl.text.trim(),
-      notes: _notesCtrl.text.trim(),
-      icon: _icon,
-      imageURL: _imageURL,
-      firstBatch: firstBatch,
+    final controller = ref.read(foodControllerProvider.notifier);
+    await controller.createItem(
+      FoodItemCreate(
+        name: _nameCtrl.text.trim(),
+        description: _descCtrl.text.trim(),
+        categoryId: _selectedCategoryId,
+        locationId: _selectedLocationId,
+        unit: _selectedUnit,
+        lowStockThreshold: parseFoodWholeNumber(_lowStockCtrl.text, _locale)!,
+        barcode: _barcodeCtrl.text.trim(),
+        notes: _notesCtrl.text.trim(),
+        icon: _icon,
+        imageURL: _imageURL,
+        firstBatch: firstBatch,
+      ),
     );
-
-    await ref.read(foodControllerProvider.notifier).createItem(request);
-    if (!mounted) return;
-
-    final stateAfterCreate = ref.read(foodControllerProvider);
-    if (stateAfterCreate.createStatus == FoodMutationStatus.failure) {
-      final error = stateAfterCreate.createError;
-      final message = error is AppException
-          ? error.message
-          : l10n.foodCreateError;
-      messenger
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
-        );
-      return;
+    final state = ref.read(foodControllerProvider);
+    if (state.createStatus == FoodMutationStatus.failure) {
+      final error = state.createError;
+      controller.clearCreateFeedback();
+      throw error ?? StateError('create failed');
     }
-
-    final warnings = stateAfterCreate.lastCreatedItem?.warnings ?? const [];
-    await ref.read(foodControllerProvider.notifier).refresh();
-    if (!mounted) return;
-    ref.read(foodControllerProvider.notifier).clearCreateFeedback();
-
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            warnings.isEmpty
-                ? l10n.foodCreateSuccess
-                : l10n.foodCreateSuccessWithWarnings(warnings.length),
-          ),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    context.pop();
+    final warnings = state.lastCreatedItem?.warnings ?? const [];
+    controller.clearCreateFeedback();
+    return warnings.isEmpty
+        ? l10n.foodCreateSuccess
+        : l10n.foodCreateSuccessWithWarnings(warnings.length);
   }
 }
 
-final _decimalInputFormatter = FilteringTextInputFormatter.allow(
-  RegExp(r'[0-9,.]'),
-);
+DateTime _clampDate(DateTime value, DateTime first, DateTime last) =>
+    value.isBefore(first) ? first : (value.isAfter(last) ? last : value);
+
+/// Two fields side by side when there is room, stacked on phones and at
+/// large text sizes.
+class _ResponsivePair extends StatelessWidget {
+  const _ResponsivePair({required this.first, required this.second});
+
+  final Widget first;
+  final Widget second;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 480 * scale) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              first,
+              const SizedBox(height: HoomiSpacing.md),
+              second,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: first),
+            const SizedBox(width: HoomiSpacing.md),
+            Expanded(child: second),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Read-only field that opens a picker (category).
+class _PickerField extends StatelessWidget {
+  const _PickerField({
+    required this.label,
+    required this.semanticsLabel,
+    required this.value,
+    required this.onTap,
+  });
+
+  final String label;
+  final String semanticsLabel;
+  final String value;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: semanticsLabel,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: label,
+            suffixIcon: const Icon(Icons.expand_more),
+          ),
+          child: Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class _DatePickerField extends StatelessWidget {
   const _DatePickerField({
@@ -890,7 +1003,6 @@ class _DatePickerField extends StatelessWidget {
     required this.value,
     required this.emptyLabel,
     required this.clearTooltip,
-    required this.locale,
     required this.onTap,
     this.onClear,
   });
@@ -899,12 +1011,12 @@ class _DatePickerField extends StatelessWidget {
   final DateTime? value;
   final String emptyLabel;
   final String clearTooltip;
-  final String locale;
   final VoidCallback onTap;
   final VoidCallback? onClear;
 
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
     return Semantics(
       button: true,
       label: label,
@@ -1028,10 +1140,6 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
     _future = ref.read(locationsRepositoryProvider).fetchLocations();
   }
 
-  void _retry() {
-    setState(_load);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -1048,7 +1156,13 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: HoomiSpacing.sm),
-                Expanded(child: Text(l10n.locationsLoading)),
+                Expanded(
+                  child: Text(
+                    l10n.locationsLoading,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ),
           );
@@ -1058,7 +1172,7 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
           return HoomiInlineErrorBanner(
             message: l10n.locationsLoadError,
             retryLabel: l10n.locationsReloadAction,
-            onRetry: _retry,
+            onRetry: () => setState(_load),
           );
         }
 
@@ -1068,6 +1182,80 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
           onSelected: widget.onChanged,
         );
       },
+    );
+  }
+}
+
+/// Sticky save bar. Unlike the shared HoomiOneUiSubmitBar it never squeezes
+/// its labels: on narrow or large-text layouts it shows the save button
+/// alone at full width (Back/Cancel stays in the app bar and system back).
+class _FoodFormSubmitBar extends StatelessWidget {
+  const _FoodFormSubmitBar({
+    required this.isSubmitting,
+    required this.submitLabel,
+    required this.cancelLabel,
+    required this.onCancel,
+    required this.onSubmit,
+  });
+
+  final bool isSubmitting;
+  final String submitLabel;
+  final String cancelLabel;
+  final VoidCallback onCancel;
+  final VoidCallback onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+
+    final submit = FilledButton(
+      onPressed: isSubmitting ? null : onSubmit,
+      style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+      child: isSubmitting
+          ? Semantics(
+              label: submitLabel,
+              child: SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: colorScheme.onSurface.withValues(alpha: 0.38),
+                ),
+              ),
+            )
+          : Text(submitLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
+    final cancel = TextButton(
+      onPressed: isSubmitting ? null : onCancel,
+      style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+      child: Text(cancelLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
+
+    return HoomiOneUiBottomActionBar(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxWidth < 300 * scale) {
+            return SizedBox(width: double.infinity, child: submit);
+          }
+          if (constraints.maxWidth >= 720) {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Flexible(child: cancel),
+                const SizedBox(width: HoomiSpacing.md),
+                SizedBox(width: 240, child: submit),
+              ],
+            );
+          }
+          return Row(
+            children: [
+              Flexible(child: cancel),
+              const SizedBox(width: HoomiSpacing.md),
+              Expanded(flex: 2, child: submit),
+            ],
+          );
+        },
+      ),
     );
   }
 }

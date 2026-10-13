@@ -48,6 +48,50 @@ class WsEvent with _$WsEvent {
   /// A recipe, ingredient, step, or meal plan entry was created, updated, or deleted.
   const factory WsEvent.recipeMutated() = WsEventRecipeMutated;
 
+  /// An item template was created, updated, duplicated, or deleted
+  /// (server topic `template.mutation`, no payload).
+  const factory WsEvent.templateMutated() = WsEventTemplateMutated;
+
+  // Payload topics below: the variant name is derived from the topic
+  // (`subscriptions.mutation` → `subscriptionsMutation`), so the payload's
+  // fields decode as-is. Every field is optional — bulk writes omit `id`, and
+  // a reconnect resync emits the variant with no fields at all.
+
+  /// A tracked subscription was written (server topic
+  /// `subscriptions.mutation`, payload `{id?, action}`).
+  const factory WsEvent.subscriptionsMutation({String? id, String? action}) =
+      WsEventSubscriptionsMutation;
+
+  /// Any wardrobe write (server topic `wardrobe.mutation`, payload
+  /// `{entity, action, id?}`). Item writes also send `item.mutation`.
+  const factory WsEvent.wardrobeMutation({
+    String? entity,
+    String? action,
+    String? id,
+  }) = WsEventWardrobeMutation;
+
+  /// An outfit plan was written (server topic `wardrobe.plan.mutation`).
+  const factory WsEvent.wardrobePlanMutation({
+    String? entity,
+    String? action,
+    String? id,
+  }) = WsEventWardrobePlanMutation;
+
+  /// A trip, its pack list or its warnings were written (server topic
+  /// `wardrobe.trip.mutation`; `id` is the trip id).
+  const factory WsEvent.wardrobeTripMutation({
+    String? entity,
+    String? action,
+    String? id,
+  }) = WsEventWardrobeTripMutation;
+
+  /// A wishlist entry was written (server topic `wardrobe.wishlist.mutation`).
+  const factory WsEvent.wardrobeWishlistMutation({
+    String? entity,
+    String? action,
+    String? id,
+  }) = WsEventWardrobeWishlistMutation;
+
   /// A printing spool crossed below the group's low-stock threshold
   /// (server topic `printing.spool.low`).
   const factory WsEvent.printingSpoolLow({

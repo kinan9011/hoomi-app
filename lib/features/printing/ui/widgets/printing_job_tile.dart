@@ -24,8 +24,9 @@ class PrintingJobTile extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
+    // The status badge text is part of the tile's semantics already.
     return Semantics(
-      label: '${job.name}, status: ${job.status}',
+      container: true,
       child: Container(
         margin: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.md,
@@ -37,7 +38,7 @@ class PrintingJobTile extends StatelessWidget {
           border: Border.all(color: colors.outline.withValues(alpha: 0.1)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.02),
+              color: Theme.of(context).shadowColor.withValues(alpha: 0.02),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
@@ -58,6 +59,8 @@ class PrintingJobTile extends StatelessWidget {
           ),
           title: Text(
             job.name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
           subtitle: _buildSubtitle(context, colors, textTheme),
@@ -83,7 +86,9 @@ class PrintingJobTile extends StatelessWidget {
         : null;
     final durationText = job.durationMins > 0 ? '${job.durationMins}m' : null;
     final dateText = job.printedAt != null
-        ? DateFormat('MMM d').format(job.printedAt!)
+        ? DateFormat.yMMMd(
+            Localizations.localeOf(context).toString(),
+          ).format(job.printedAt!)
         : null;
 
     final parts = <String>[];
@@ -109,7 +114,9 @@ class PrintingJobTile extends StatelessWidget {
                 Container(
                   width: 4,
                   height: 4,
-                  margin: const EdgeInsets.only(right: HoomiSpacing.sm),
+                  margin: const EdgeInsetsDirectional.only(
+                    end: HoomiSpacing.sm,
+                  ),
                   decoration: BoxDecoration(
                     color: colors.inkMuted.withValues(alpha: 0.5),
                     shape: BoxShape.circle,
@@ -145,6 +152,10 @@ class PrintingJobTile extends StatelessWidget {
         badgeColor = colors.danger;
         displayStatus = l10n.printingJobStatusFailed;
         break;
+      case 'cancelled':
+        badgeColor = colors.inkMuted;
+        displayStatus = l10n.printingJobStatusCancelled;
+        break;
       case 'in_progress':
         badgeColor = colors.info;
         displayStatus = l10n.printingJobStatusInProgress;
@@ -177,6 +188,7 @@ class PrintingJobTile extends StatelessWidget {
   Widget _buildPopupMenu(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return PopupMenuButton<String>(
+      tooltip: MaterialLocalizations.of(context).showMenuTooltip,
       icon: Icon(
         Icons.more_vert,
         color: Theme.of(context).extension<HoomiColors>()!.inkSoft,

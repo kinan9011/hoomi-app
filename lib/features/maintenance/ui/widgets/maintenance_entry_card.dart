@@ -3,393 +3,398 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/api/app_exception.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/models/item_models.dart';
+import '../../../items/ui/widgets/maintenance_entry_tile.dart'
+    show isMaintenanceOverdue;
 import '../../../items/ui/widgets/maintenance_form_sheet.dart';
 import '../../data/maintenance_controller.dart';
 
-class MaintenanceEntryCard extends ConsumerStatefulWidget {
-  const MaintenanceEntryCard({super.key, required this.entry});
+enum _CardAction { snooze, edit, delete }
+
+/// One maintenance task. Tap edits it; the item link opens the item. Secondary
+/// actions live in one overflow menu and the chips wrap, so the title keeps
+/// the full card width at 320dp / large text instead of wrapping one letter
+/// per line next to a row of icon buttons.
+class MaintenanceEntryCard extends ConsumerWidget {
+  const MaintenanceEntryCard({
+    super.key,
+    required this.entry,
+    this.busy = false,
+  });
 
   final MaintenanceEntrySummary entry;
 
-  @override
-  ConsumerState<MaintenanceEntryCard> createState() =>
-      _MaintenanceEntryCardState();
-}
-
-class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
-  bool get _isScheduled => widget.entry.completedDate == null;
-
-  bool get _isOverdue =>
-      widget.entry.scheduledDate != null &&
-      widget.entry.scheduledDate!.isBefore(DateTime.now()) &&
-      widget.entry.completedDate == null;
-
-  bool get _isCompleted => widget.entry.completedDate != null;
+  /// A mutation for this entry is in flight.
+  final bool busy;
 
   @override
-  void initState() {
-    super.initState();
-    // Register mutation-error listener once, not on every build.
-    // A single listener per card instance ensures exactly one snackbar per
-    // error event, even when multiple cards are visible simultaneously.
-    ref.listenManual<MaintenanceState>(maintenanceControllerProvider, (
-      prev,
-      next,
-    ) {
-      if (next.mutationError != null &&
-          prev?.mutationError != next.mutationError) {
-        final l10n = AppLocalizations.of(context)!;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              next.mutationError is QueuedOfflineException
-                  ? l10n.savedOfflineWillSync
-                  : _isScheduled
-                  ? l10n.maintenanceMarkCompleteErrorSnackbar
-                  : l10n.maintenanceDeleteErrorSnackbar,
-            ),
-          ),
-        );
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final state = ref.watch(maintenanceControllerProvider);
-    final entry = widget.entry;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final dateFormat = DateFormat.yMMMd(locale);
+    final completed = entry.completedDate != null;
+    final overdue = isMaintenanceOverdue(entry);
+    final description = entry.description?.trim() ?? '';
+    final itemName = entry.itemName?.trim() ?? '';
 
-    final scheduledDateText = entry.scheduledDate != null
-        ? DateFormat('MMM d, y').format(entry.scheduledDate!)
-        : '—';
-    final costText = entry.cost > 0 ? entry.cost.toStringAsFixed(2) : '—';
+    final (statusLabel, statusColor, statusIcon) = completed
+        ? (
+            l10n.maintenanceStatusCompleted,
+            colors.success,
+            Icons.check_circle_outline,
+          )
+        : overdue
+        ? (l10n.maintenanceStatusOverdue, colors.danger, Icons.schedule)
+        : (
+            l10n.maintenanceStatusScheduled,
+            colors.accent,
+            Icons.event_outlined,
+          );
 
-    return Semantics(
-      label: l10n.semanticsOpenMaintenanceEntry,
-      button: true,
-      child: Container(
-        decoration: BoxDecoration(
-          color: colors.surfaceAlt,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          onTap: () => context.push(Routes.itemsDetail_(id: entry.itemId)),
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header row
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
+    final dateLabel = completed
+        ? l10n.maintenanceCompletedOnDate(
+            dateFormat.format(entry.completedDate!),
+          )
+        : entry.scheduledDate != null
+        ? l10n.maintenanceDueOn(dateFormat.format(entry.scheduledDate!))
+        : l10n.maintenanceNoDate;
+
+    return Material(
+      color: colors.surfaceAlt,
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: busy ? null : () => _edit(context, ref),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            HoomiSpacing.md,
+            HoomiSpacing.sm,
+            HoomiSpacing.xs,
+            HoomiSpacing.md,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
                       child: Text(
                         entry.name,
-                        style: TextStyle(
-                          fontSize: 16,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                           color: colors.ink,
                         ),
                       ),
                     ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    _EntryStatusBadge(
-                      isOverdue: _isOverdue,
-                      isCompleted: _isCompleted,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                // Metadata row
-                Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_today_outlined,
-                      size: 16.0,
-                      color: colors.inkMuted,
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Text(
-                      scheduledDateText,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkMuted,
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.md),
-                    Icon(
-                      Icons.payments_outlined,
-                      size: 16.0,
-                      color: colors.inkMuted,
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Text(
-                      costText,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                // Footer row. Wrap (not Row) so the trailing action buttons
-                // flow onto a new line instead of overflowing horizontally
-                // at narrow widths under large text scales (e.g. ar@2x).
-                Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  alignment: WrapAlignment.spaceBetween,
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.xs,
-                  children: [
-                    ConstrainedBox(
-                      // minHeight keeps the tap target >= 48dp; maxWidth lets
-                      // the label ellipsize instead of forcing the chip to
-                      // its full intrinsic (unbounded, in a Wrap) width.
-                      constraints: const BoxConstraints(
-                        minHeight: 48,
-                        maxWidth: 180,
-                      ),
-                      child: ActionChip(
-                        avatar: const Icon(
-                          Icons.inventory_2_outlined,
-                          size: 14,
+                  ),
+                  PopupMenuButton<_CardAction>(
+                    tooltip: l10n.itemDetailMoreActions,
+                    enabled: !busy,
+                    onSelected: (action) => switch (action) {
+                      _CardAction.snooze => _snooze(context, ref),
+                      _CardAction.edit => _edit(context, ref),
+                      _CardAction.delete => _confirmDelete(context, ref),
+                    },
+                    itemBuilder: (context) => [
+                      if (!completed)
+                        _menuItem(
+                          _CardAction.snooze,
+                          Icons.snooze,
+                          l10n.maintenanceSnoozeAction,
                         ),
-                        label: Text(
-                          entry.itemName ?? entry.itemId,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w400,
-                            color: colors.inkMuted,
+                      _menuItem(
+                        _CardAction.edit,
+                        Icons.edit_outlined,
+                        l10n.maintenanceEditAction,
+                      ),
+                      _menuItem(
+                        _CardAction.delete,
+                        Icons.delete_outline,
+                        l10n.maintenanceDeleteAction,
+                        color: theme.colorScheme.error,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.sm),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: HoomiSpacing.xs,
+                      runSpacing: HoomiSpacing.xs,
+                      children: [
+                        HoomiStatusPill(
+                          label: statusLabel,
+                          icon: statusIcon,
+                          color: statusColor,
+                        ),
+                        HoomiMetaChip(
+                          icon: completed ? Icons.done_all : Icons.event,
+                          color: overdue ? colors.danger : null,
+                          label: dateLabel,
+                        ),
+                        if (entry.cost > 0)
+                          HoomiMetaChip(
+                            icon: Icons.payments_outlined,
+                            label: NumberFormat.simpleCurrency(
+                              locale: locale,
+                            ).format(entry.cost),
                           ),
-                        ),
-                        backgroundColor: colors.accentSoft,
-                        onPressed: () =>
-                            context.push(Routes.itemsDetail_(id: entry.itemId)),
-                      ),
-                    ),
-                    // Mark complete (scheduled only)
-                    if (_isScheduled)
-                      state.isSubmitting
-                          ? const SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: colors.accent,
-                                side: BorderSide(color: colors.accent),
-                              ),
-                              onPressed: () => ref
-                                  .read(maintenanceControllerProvider.notifier)
-                                  .markComplete(entry),
-                              child: Text(l10n.maintenanceMarkCompleteAction),
+                        if (entry.recurringIntervalDays > 0)
+                          HoomiMetaChip(
+                            icon: Icons.repeat,
+                            label: l10n.itemDetailMaintenanceEveryDays(
+                              entry.recurringIntervalDays,
                             ),
-                    // Snooze (scheduled only)
-                    if (_isScheduled)
-                      IconButton(
-                        icon: const Icon(Icons.snooze),
-                        tooltip: 'Snooze',
-                        onPressed: () => _showSnoozeSheet(context),
-                      ),
-                    // Edit
-                    IconButton(
-                      icon: Icon(Icons.edit_outlined, color: colors.inkMuted),
-                      tooltip: l10n.maintenanceEditAction,
-                      onPressed: () async {
-                        await showModalBottomSheet<void>(
-                          context: context,
-                          isScrollControlled: true,
-                          builder: (_) => MaintenanceFormSheet(
-                            itemId: entry.itemId,
-                            existing: entry,
                           ),
-                        );
-                        if (context.mounted) {
-                          ref
-                              .read(maintenanceControllerProvider.notifier)
-                              .load();
-                        }
-                      },
+                      ],
                     ),
-                    // Delete
-                    IconButton(
-                      icon: Icon(Icons.delete_outlined, color: colors.danger),
-                      tooltip: l10n.maintenanceDeleteAction,
-                      onPressed: () => _confirmDelete(context, l10n, colors),
+                    if (description.isNotEmpty) ...[
+                      const SizedBox(height: HoomiSpacing.sm),
+                      Text(
+                        description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colors.inkMuted,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: HoomiSpacing.sm),
+                    LayoutBuilder(
+                      builder: (context, constraints) => Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: HoomiSpacing.sm,
+                        runSpacing: HoomiSpacing.xs,
+                        children: [
+                          if (itemName.isNotEmpty)
+                            ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: constraints.maxWidth,
+                              ),
+                              child: Semantics(
+                                label: l10n.maintenanceOpenItem(itemName),
+                                button: true,
+                                excludeSemantics: true,
+                                child: TextButton.icon(
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: colors.inkMuted,
+                                    minimumSize: const Size(48, 48),
+                                  ),
+                                  onPressed: () => context.push(
+                                    Routes.itemsDetail_(id: entry.itemId),
+                                  ),
+                                  icon: const Icon(
+                                    Icons.inventory_2_outlined,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    itemName,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          if (!completed)
+                            ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: constraints.maxWidth,
+                                minHeight: 48,
+                              ),
+                              child: busy
+                                  ? const Padding(
+                                      padding: EdgeInsets.all(HoomiSpacing.sm),
+                                      child: SizedBox.square(
+                                        dimension: 24,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2.5,
+                                        ),
+                                      ),
+                                    )
+                                  : FilledButton.tonalIcon(
+                                      onPressed: () => ref
+                                          .read(
+                                            maintenanceControllerProvider
+                                                .notifier,
+                                          )
+                                          .markComplete(entry),
+                                      icon: const Icon(Icons.check, size: 18),
+                                      label: Text(
+                                        l10n.maintenanceMarkCompleteAction,
+                                      ),
+                                    ),
+                            ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 
-  Future<void> _showSnoozeSheet(BuildContext context) async {
-    await showModalBottomSheet<void>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Text(
-                'Snooze until...',
-                style: Theme.of(ctx).textTheme.titleMedium,
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_today),
-              title: const Text('1 week'),
-              onTap: () {
-                Navigator.pop(ctx);
-                if (mounted) _snooze(const Duration(days: 7));
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: const Text('2 weeks'),
-              onTap: () {
-                Navigator.pop(ctx);
-                if (mounted) _snooze(const Duration(days: 14));
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.event),
-              title: const Text('1 month'),
-              onTap: () {
-                Navigator.pop(ctx);
-                if (mounted) _snoozeOneMonth();
-              },
-            ),
-          ],
-        ),
+  PopupMenuItem<_CardAction> _menuItem(
+    _CardAction value,
+    IconData icon,
+    String label, {
+    Color? color,
+  }) {
+    return PopupMenuItem(
+      value: value,
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: HoomiSpacing.sm),
+          Flexible(
+            child: Text(label, style: TextStyle(color: color)),
+          ),
+        ],
       ),
     );
   }
 
-  void _snooze(Duration duration) {
-    ref
-        .read(maintenanceControllerProvider.notifier)
-        .snooze(widget.entry, duration);
+  Future<void> _edit(BuildContext context, WidgetRef ref) async {
+    // Read before the await: the card may be rebuilt away meanwhile.
+    final notifier = ref.read(maintenanceControllerProvider.notifier);
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) =>
+          MaintenanceFormSheet(itemId: entry.itemId, existing: entry),
+    );
+    if (notifier.mounted) await notifier.load();
   }
 
-  void _snoozeOneMonth() {
-    final base = widget.entry.scheduledDate ?? DateTime.now();
-    final newDate = DateTime(base.year, base.month + 1, base.day);
-    ref
-        .read(maintenanceControllerProvider.notifier)
-        .snoozeToDate(widget.entry, newDate);
+  Future<void> _snooze(BuildContext context, WidgetRef ref) async {
+    final notifier = ref.read(maintenanceControllerProvider.notifier);
+    final l10n = AppLocalizations.of(context)!;
+    final dateFormat = DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+
+    final choice = await showModalBottomSheet<Object>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  HoomiSpacing.md,
+                  0,
+                  HoomiSpacing.md,
+                  HoomiSpacing.sm,
+                ),
+                child: Text(
+                  l10n.maintenanceSnoozeTitle,
+                  style: Theme.of(ctx).textTheme.titleMedium,
+                ),
+              ),
+              for (final (option, icon, label) in [
+                (
+                  MaintenanceSnooze.oneWeek,
+                  Icons.calendar_view_week,
+                  l10n.maintenanceSnoozeOneWeek,
+                ),
+                (
+                  MaintenanceSnooze.twoWeeks,
+                  Icons.date_range,
+                  l10n.maintenanceSnoozeTwoWeeks,
+                ),
+                (
+                  MaintenanceSnooze.oneMonth,
+                  Icons.calendar_month,
+                  l10n.maintenanceSnoozeOneMonth,
+                ),
+              ])
+                ListTile(
+                  leading: Icon(icon),
+                  title: Text(label),
+                  subtitle: Text(
+                    dateFormat.format(
+                      maintenanceSnoozeTarget(entry, option, now),
+                    ),
+                  ),
+                  onTap: () => Navigator.pop(ctx, option),
+                ),
+              ListTile(
+                leading: const Icon(Icons.edit_calendar),
+                title: Text(l10n.maintenanceSnoozePickDate),
+                onTap: () => Navigator.pop(ctx, today),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (choice is MaintenanceSnooze) {
+      await notifier.snooze(entry, choice);
+    } else if (choice is DateTime && context.mounted) {
+      final picked = await showDatePicker(
+        context: context,
+        initialDate: maintenanceSnoozeTarget(
+          entry,
+          MaintenanceSnooze.oneWeek,
+          now,
+        ),
+        firstDate: today,
+        lastDate: DateTime(today.year + 10, 12, 31),
+      );
+      if (picked != null) await notifier.snoozeToDate(entry, picked);
+    }
   }
 
-  Future<void> _confirmDelete(
-    BuildContext context,
-    AppLocalizations l10n,
-    HoomiColors colors,
-  ) async {
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+    final notifier = ref.read(maintenanceControllerProvider.notifier);
+    final l10n = AppLocalizations.of(context)!;
+    final danger = Theme.of(context).colorScheme.error;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.maintenanceDeleteConfirmTitle),
-        content: Text(l10n.maintenanceDeleteConfirmBody(widget.entry.name)),
+        content: Text(l10n.maintenanceDeleteConfirmBody(entry.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(l10n.maintenanceDeleteConfirmCancel),
           ),
           TextButton(
-            style: TextButton.styleFrom(foregroundColor: colors.danger),
+            style: TextButton.styleFrom(foregroundColor: danger),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l10n.maintenanceDeleteAction),
           ),
         ],
       ),
     );
-    if (confirmed == true) {
-      await ref
-          .read(maintenanceControllerProvider.notifier)
-          .deleteEntry(widget.entry.id);
-      // Snackbar is shown only after the delete completes successfully.
-      // On failure (or a queued offline delete) the ref.listen block shows
-      // the error / "saved offline" snackbar instead.
-      if (context.mounted) {
-        final state = ref.read(maintenanceControllerProvider);
-        if (state.mutationError == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.maintenanceDeletedSnackbar)),
-          );
-        }
-      }
-    }
-  }
-}
-
-class _EntryStatusBadge extends StatelessWidget {
-  const _EntryStatusBadge({required this.isOverdue, required this.isCompleted});
-
-  final bool isOverdue;
-  final bool isCompleted;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    final Color badgeBackground;
-    final Color badgeTextColor;
-    final String statusLabel;
-
-    if (isCompleted) {
-      badgeBackground = Colors.transparent;
-      badgeTextColor = colors.inkMuted;
-      statusLabel = l10n.maintenanceStatusCompleted;
-    } else if (isOverdue) {
-      badgeBackground = colors.danger.withValues(alpha: 0.12);
-      badgeTextColor = colors.danger;
-      statusLabel = 'Overdue';
-    } else {
-      // scheduled
-      badgeBackground = colors.accentSoft;
-      badgeTextColor = colors.accent;
-      statusLabel = l10n.maintenanceStatusScheduled;
-    }
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.xs,
-        vertical: 2,
-      ),
-      decoration: BoxDecoration(
-        color: badgeBackground,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        statusLabel,
-        style: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w400,
-          color: badgeTextColor,
-        ),
-      ),
-    );
+    // Success / failure snackbars come from the screen's notice listener.
+    if (confirmed == true) await notifier.deleteEntry(entry.id);
   }
 }

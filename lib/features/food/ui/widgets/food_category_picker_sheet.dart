@@ -6,6 +6,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/food_categories_controller.dart';
+import 'food_picker_surface.dart';
 
 class FoodCategoryPickerSheet extends ConsumerStatefulWidget {
   const FoodCategoryPickerSheet({
@@ -18,6 +19,22 @@ class FoodCategoryPickerSheet extends ConsumerStatefulWidget {
   final String? selectedCategoryId;
   final ValueChanged<String?> onSelected;
   final bool showDragHandle;
+
+  /// Opens the picker as a dialog (wide) or bottom sheet (phone).
+  static Future<void> show(
+    BuildContext context, {
+    required String? selectedCategoryId,
+    required ValueChanged<String?> onSelected,
+  }) {
+    return showFoodPickerSurface<void>(
+      context: context,
+      builder: (_, showDragHandle) => FoodCategoryPickerSheet(
+        selectedCategoryId: selectedCategoryId,
+        showDragHandle: showDragHandle,
+        onSelected: onSelected,
+      ),
+    );
+  }
 
   @override
   ConsumerState<FoodCategoryPickerSheet> createState() =>
@@ -66,38 +83,9 @@ class _FoodCategoryPickerSheetState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (widget.showDragHandle) ...[
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: colors.hairlineSoft,
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusFull,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-            ] else
-              const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.foodFilterCategory,
-                    style: textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.commonClose,
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
-                ),
-              ],
+            FoodPickerHeader(
+              title: l10n.foodFilterCategory,
+              showDragHandle: widget.showDragHandle,
             ),
             const SizedBox(height: HoomiSpacing.sm),
             TextField(

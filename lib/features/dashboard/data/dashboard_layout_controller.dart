@@ -106,22 +106,14 @@ class DashboardLayoutController extends StateNotifier<DashboardLayoutState> {
 
     final known = {for (final s in DashboardSectionId.values) s.name: s};
 
-    List<DashboardSectionId> order;
-    if (savedOrder == null) {
-      order = DashboardSectionId.values;
-    } else {
-      // Unknown saved ids (a removed section) are dropped; any section
-      // introduced since the save (a new enum value) is appended so it's
-      // still reachable.
-      final restored = [
-        for (final name in savedOrder)
-          if (known[name] != null) known[name]!,
-      ];
-      final missing = DashboardSectionId.values.where(
-        (s) => !restored.contains(s),
-      );
-      order = [...restored, ...missing];
-    }
+    // Unknown saved ids (a removed section) are dropped, duplicates are
+    // collapsed (a repeated id would render a section twice and give the
+    // reorderable list duplicate keys), and any section introduced since
+    // the save (a new enum value) is appended so it's still reachable.
+    final order = _normalizeOrder([
+      for (final name in savedOrder ?? const <String>[])
+        if (known[name] != null) known[name]!,
+    ]);
 
     final hidden = <DashboardSectionId>{
       for (final name in savedHidden ?? const <String>[])
@@ -144,12 +136,28 @@ class DashboardLayoutController extends StateNotifier<DashboardLayoutState> {
     }
   }
 
-  /// Replaces the full section order. Any [DashboardSectionId] missing from
-  /// [order] is appended at the end (in enum order) so it stays reachable.
+  /// Replaces the full section order. Duplicates are dropped and any
+  /// [DashboardSectionId] missing from [order] is appended at the end (in
+  /// enum order) so it stays reachable.
   void setOrder(List<DashboardSectionId> order) {
-    final missing = DashboardSectionId.values.where((s) => !order.contains(s));
-    state = state.copyWith(order: [...order, ...missing]);
+    state = state.copyWith(order: _normalizeOrder(order));
     _persist();
+  }
+
+  /// First occurrence of each id, in the given order, followed by every
+  /// section not mentioned (enum order).
+  static List<DashboardSectionId> _normalizeOrder(
+    Iterable<DashboardSectionId> order,
+  ) {
+    final seen = <DashboardSectionId>{};
+    final result = [
+      for (final s in order)
+        if (seen.add(s)) s,
+    ];
+    for (final s in DashboardSectionId.values) {
+      if (seen.add(s)) result.add(s);
+    }
+    return List.unmodifiable(result);
   }
 
   void setHidden(DashboardSectionId id, {required bool hidden}) {

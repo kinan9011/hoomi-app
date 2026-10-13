@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/item_form_controller.dart';
 import '../../models/item_models.dart';
+
+/// Custom number fields are integers on the backend (`numberValue int`).
+final _wholeNumberFormatter = FilteringTextInputFormatter.allow(
+  RegExp('[-0-9\u0660-\u0669\u06F0-\u06F9]'),
+);
+
+int? _parseWhole(String text) => parseItemFormWholeNumber(text, 'en');
 
 class ItemCustomFieldsEditor extends StatefulWidget {
   const ItemCustomFieldsEditor({
@@ -25,6 +34,7 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
   final Map<String, TextEditingController> _valueControllers = {};
   String? _newFieldType = 'text';
   bool _addingNew = false;
+  bool _showNameError = false;
   final TextEditingController _newKeyController = TextEditingController();
   final TextEditingController _newValueController = TextEditingController();
 
@@ -43,7 +53,8 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
   }
 
   void _notify() {
-    widget.onChanged(_fields);
+    // Hand out a copy: the form state must not alias this mutable list.
+    widget.onChanged(List.unmodifiable(_fields));
   }
 
   String _fieldKey(ItemCustomField f) => f.id ?? f.name;
@@ -95,18 +106,22 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
   }
 
   void _commitAdd() {
-    if (_newKeyController.text.trim().isEmpty) return;
+    if (_newKeyController.text.trim().isEmpty) {
+      setState(() => _showNameError = true);
+      return;
+    }
     final newField = ItemCustomField(
       type: _newFieldType ?? 'text',
       name: _newKeyController.text.trim(),
       textValue: _newFieldType == 'text' ? _newValueController.text.trim() : '',
       numberValue: _newFieldType == 'number'
-          ? int.tryParse(_newValueController.text.trim()) ?? 0
+          ? _parseWhole(_newValueController.text) ?? 0
           : 0,
     );
     setState(() {
       _fields.add(newField);
       _addingNew = false;
+      _showNameError = false;
       _editingIndex = null;
     });
     _newKeyController.clear();
@@ -117,40 +132,52 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
   Widget _buildIdleRow(int index, ItemCustomField field) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    if (field.type == 'boolean') {
-      return ListTile(
-        leading: Icon(
-          Icons.lock_outline,
-          size: 16,
-          color: theme.colorScheme.outline,
-        ),
-        title: Text(field.name, style: theme.textTheme.labelLarge),
-        subtitle: Text(
-          field.booleanValue == true ? 'true' : 'false',
-          style: theme.textTheme.bodyMedium,
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-        dense: true,
-      );
-    }
+    final isBoolean = field.type == 'boolean';
     return ListTile(
-      leading: Icon(Icons.drag_handle, color: theme.colorScheme.outline),
+      leading: Icon(switch (field.type) {
+        'number' => Icons.numbers,
+        'boolean' => Icons.toggle_on_outlined,
+        _ => Icons.text_fields,
+      }, color: theme.colorScheme.onSurfaceVariant),
       title: Text(field.name, style: theme.textTheme.labelLarge),
-      subtitle: Text(
-        field.type == 'number' ? field.numberValue.toString() : field.textValue,
-        style: theme.textTheme.bodyMedium,
+      subtitle: isBoolean
+          ? null
+          : Text(
+              field.type == 'number'
+                  ? field.numberValue.toString()
+                  : field.textValue,
+              style: theme.textTheme.bodyMedium,
+            ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isBoolean)
+            Switch(
+              value: field.booleanValue,
+              onChanged: (value) {
+                setState(
+                  () => _fields[index] = field.copyWith(booleanValue: value),
+                );
+                _notify();
+              },
+            )
+          else
+            IconButton(
+              tooltip: l10n.itemFormEditField,
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () {
+                _ensureController(field);
+                setState(() => _editingIndex = index);
+              },
+            ),
+          IconButton(
+            tooltip: l10n.itemFormRemoveField,
+            icon: const Icon(Icons.delete_outline),
+            onPressed: () => _dismissField(index),
+          ),
+        ],
       ),
-      trailing: Tooltip(
-        message: l10n.itemFormFieldValueLabel,
-        child: IconButton(
-          icon: const Icon(Icons.edit_outlined),
-          onPressed: () {
-            _ensureController(field);
-            setState(() => _editingIndex = index);
-          },
-        ),
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+      contentPadding: EdgeInsets.zero,
       dense: true,
     );
   }
@@ -159,7 +186,7 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
     final l10n = AppLocalizations.of(context)!;
     final key = _fieldKey(field);
     return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
       child: Column(
         children: [
           TextFormField(
@@ -173,8 +200,11 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
           TextFormField(
             controller: _valueControllers[key],
             keyboardType: field.type == 'number'
-                ? TextInputType.number
+                ? const TextInputType.numberWithOptions(signed: true)
                 : TextInputType.text,
+            inputFormatters: field.type == 'number'
+                ? [_wholeNumberFormatter]
+                : null,
             decoration: InputDecoration(
               labelText: l10n.itemFormFieldValueLabel,
               hintText: field.type == 'number'
@@ -184,16 +214,17 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () {
+                final newName = _keyControllers[key]!.text.trim();
                 final updatedField = field.copyWith(
-                  name: _keyControllers[key]!.text.trim(),
+                  name: newName.isEmpty ? field.name : newName,
                   textValue: field.type == 'text'
                       ? _valueControllers[key]!.text.trim()
                       : field.textValue,
                   numberValue: field.type == 'number'
-                      ? int.tryParse(_valueControllers[key]!.text.trim()) ??
+                      ? _parseWhole(_valueControllers[key]!.text) ??
                             field.numberValue
                       : field.numberValue,
                 );
@@ -214,73 +245,81 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
   Widget _buildAddNewRow() {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final type = _newFieldType ?? 'text';
     return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          Text(l10n.itemFormFieldTypeLabel, style: theme.textTheme.bodySmall),
+          const SizedBox(height: HoomiSpacing.xs),
+          // Chips wrap instead of a fixed segmented row, so long labels
+          // (de) and large text never squeeze into one letter per line.
+          Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.xs,
             children: [
-              Text(
-                l10n.itemFormFieldTypeLabel,
-                style: theme.textTheme.bodySmall,
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              SegmentedButton<String>(
-                segments: [
-                  ButtonSegment(
-                    value: 'text',
-                    label: Text(l10n.itemFormFieldTypeText),
-                  ),
-                  ButtonSegment(
-                    value: 'number',
-                    label: Text(l10n.itemFormFieldTypeNumber),
-                  ),
-                ],
-                selected: {_newFieldType!},
-                onSelectionChanged: (s) =>
-                    setState(() => _newFieldType = s.first),
-                showSelectedIcon: false,
-              ),
+              for (final (value, label) in [
+                ('text', l10n.itemFormFieldTypeText),
+                ('number', l10n.itemFormFieldTypeNumber),
+                ('boolean', l10n.itemFormFieldTypeBoolean),
+              ])
+                ChoiceChip(
+                  label: Text(label),
+                  selected: type == value,
+                  onSelected: (_) => setState(() => _newFieldType = value),
+                ),
             ],
           ),
           const SizedBox(height: HoomiSpacing.sm),
           TextFormField(
             controller: _newKeyController,
+            textInputAction: TextInputAction.next,
             decoration: InputDecoration(
               labelText: l10n.itemFormFieldNameLabel,
               hintText: l10n.itemFormFieldNameHint,
+              errorText: _showNameError ? l10n.itemFormFieldNameRequired : null,
             ),
+            onChanged: (_) {
+              if (_showNameError) setState(() => _showNameError = false);
+            },
           ),
-          const SizedBox(height: HoomiSpacing.sm),
-          TextFormField(
-            controller: _newValueController,
-            keyboardType: _newFieldType == 'number'
-                ? TextInputType.number
-                : TextInputType.text,
-            decoration: InputDecoration(
-              labelText: l10n.itemFormFieldValueLabel,
-              hintText: _newFieldType == 'number'
-                  ? l10n.itemFormFieldValueHintNumber
-                  : l10n.itemFormFieldValueHintText,
+          if (type != 'boolean') ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            TextFormField(
+              controller: _newValueController,
+              keyboardType: type == 'number'
+                  ? const TextInputType.numberWithOptions(signed: true)
+                  : TextInputType.text,
+              inputFormatters: type == 'number'
+                  ? [_wholeNumberFormatter]
+                  : null,
+              decoration: InputDecoration(
+                labelText: l10n.itemFormFieldValueLabel,
+                hintText: type == 'number'
+                    ? l10n.itemFormFieldValueHintNumber
+                    : l10n.itemFormFieldValueHintText,
+              ),
+              onFieldSubmitted: (_) => _commitAdd(),
             ),
-          ),
+          ],
           const SizedBox(height: HoomiSpacing.sm),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextButton(
-                  onPressed: () => setState(() => _addingNew = false),
-                  child: Text(l10n.cancel),
-                ),
-                const SizedBox(width: HoomiSpacing.sm),
-                TextButton(
-                  onPressed: _commitAdd,
-                  child: Text(l10n.itemFormFieldDone),
-                ),
-              ],
-            ),
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: HoomiSpacing.sm,
+            children: [
+              TextButton(
+                onPressed: () => setState(() {
+                  _addingNew = false;
+                  _showNameError = false;
+                }),
+                child: Text(l10n.cancel),
+              ),
+              FilledButton.tonal(
+                onPressed: _commitAdd,
+                child: Text(l10n.itemFormFieldDone),
+              ),
+            ],
           ),
         ],
       ),

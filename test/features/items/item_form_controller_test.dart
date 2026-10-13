@@ -201,13 +201,15 @@ void main() {
       cancelToken: CancelToken(),
     );
     await controller.load();
+    controller.updateForm(quantityText: '');
 
     await controller.save();
 
     expect(controller.state.validationErrors.name, isNotNull);
     expect(controller.state.validationErrors.locationId, isNotNull);
     expect(controller.state.validationErrors.quantity, isNotNull);
-    expect(controller.state.validationErrors.value, isNotNull);
+    // Purchase price is optional (backend does not require it).
+    expect(controller.state.validationErrors.value, isNull);
     verifyNever(
       () =>
           repository.createItem(any(), cancelToken: any(named: 'cancelToken')),

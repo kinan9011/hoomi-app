@@ -31,11 +31,12 @@ class ItemAttachmentSheet extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
-                l10n.attachmentsTitle,
-                style: Theme.of(context).textTheme.titleLarge,
+              Expanded(
+                child: Text(
+                  l10n.attachmentsTitle,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
               ),
-              const Spacer(),
               IconButton(
                 tooltip: l10n.closeAttachments,
                 onPressed: () => Navigator.of(context).pop(),

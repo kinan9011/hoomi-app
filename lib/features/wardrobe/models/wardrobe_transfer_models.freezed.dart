@@ -27,10 +27,7 @@ mixin _$WardrobeImportCapabilities {
   bool get screenshot => throw _privateConstructorUsedError;
   bool get invoice => throw _privateConstructorUsedError;
   bool get receipt =>
-      throw _privateConstructorUsedError; // ponytail: the backend reports this true but `StageEmail` always 422s
-  // (crypto dependency is nil on the installed host) — hardcode false
-  // rather than let the source chip lie to the user. Backend ask in
-  // shares.md/import.md; flip this once the backend fixes the report.
+      throw _privateConstructorUsedError; // Reported from the host's crypto availability (WR57).
   bool get email => throw _privateConstructorUsedError;
   bool get barcode => throw _privateConstructorUsedError;
   bool get url => throw _privateConstructorUsedError;
@@ -240,10 +237,7 @@ class _$WardrobeImportCapabilitiesImpl extends _WardrobeImportCapabilities {
   @override
   @JsonKey()
   final bool receipt;
-  // ponytail: the backend reports this true but `StageEmail` always 422s
-  // (crypto dependency is nil on the installed host) — hardcode false
-  // rather than let the source chip lie to the user. Backend ask in
-  // shares.md/import.md; flip this once the backend fixes the report.
+  // Reported from the host's crypto availability (WR57).
   @override
   @JsonKey()
   final bool email;
@@ -326,10 +320,7 @@ abstract class _WardrobeImportCapabilities extends WardrobeImportCapabilities {
   @override
   bool get invoice;
   @override
-  bool get receipt; // ponytail: the backend reports this true but `StageEmail` always 422s
-  // (crypto dependency is nil on the installed host) — hardcode false
-  // rather than let the source chip lie to the user. Backend ask in
-  // shares.md/import.md; flip this once the backend fixes the report.
+  bool get receipt; // Reported from the host's crypto availability (WR57).
   @override
   bool get email;
   @override
@@ -1109,8 +1100,8 @@ class __$$WardrobeImportPreviewImplCopyWithImpl<$Res>
 class _$WardrobeImportPreviewImpl extends _WardrobeImportPreview {
   const _$WardrobeImportPreviewImpl({
     required this.sourceId,
-    required this.sourceType,
-    required this.sourceRef,
+    this.sourceType = '',
+    this.sourceRef = '',
     final List<WardrobeImportField> fields = const [],
     this.itemId,
     this.unavailable = false,
@@ -1125,8 +1116,10 @@ class _$WardrobeImportPreviewImpl extends _WardrobeImportPreview {
   @override
   final String sourceId;
   @override
+  @JsonKey()
   final String sourceType;
   @override
+  @JsonKey()
   final String sourceRef;
   final List<WardrobeImportField> _fields;
   @override
@@ -1209,8 +1202,8 @@ class _$WardrobeImportPreviewImpl extends _WardrobeImportPreview {
 abstract class _WardrobeImportPreview extends WardrobeImportPreview {
   const factory _WardrobeImportPreview({
     required final String sourceId,
-    required final String sourceType,
-    required final String sourceRef,
+    final String sourceType,
+    final String sourceRef,
     final List<WardrobeImportField> fields,
     final String? itemId,
     final bool unavailable,
@@ -3473,6 +3466,9 @@ mixin _$WardrobeRedactedItem {
   String get name => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
   String? get category => throw _privateConstructorUsedError;
+
+  /// Free text the owner typed when [category] is `other`.
+  String? get categoryOther => throw _privateConstructorUsedError;
   String? get primaryColor => throw _privateConstructorUsedError;
   List<String> get secondaryColors => throw _privateConstructorUsedError;
   String? get pattern => throw _privateConstructorUsedError;
@@ -3484,6 +3480,9 @@ mixin _$WardrobeRedactedItem {
   List<String> get occasions => throw _privateConstructorUsedError;
   List<String> get styleTags => throw _privateConstructorUsedError;
   List<WardrobeRedactedPhoto> get photos => throw _privateConstructorUsedError;
+
+  /// Date-only `YYYY-MM-DD` (`redact.go`), or `''` when the share
+  /// redacts exact timestamps.
   String get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeRedactedItem to a JSON map.
@@ -3508,6 +3507,7 @@ abstract class $WardrobeRedactedItemCopyWith<$Res> {
     String name,
     String? description,
     String? category,
+    String? categoryOther,
     String? primaryColor,
     List<String> secondaryColors,
     String? pattern,
@@ -3545,6 +3545,7 @@ class _$WardrobeRedactedItemCopyWithImpl<
     Object? name = null,
     Object? description = freezed,
     Object? category = freezed,
+    Object? categoryOther = freezed,
     Object? primaryColor = freezed,
     Object? secondaryColors = null,
     Object? pattern = freezed,
@@ -3575,6 +3576,10 @@ class _$WardrobeRedactedItemCopyWithImpl<
             category: freezed == category
                 ? _value.category
                 : category // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryOther: freezed == categoryOther
+                ? _value.categoryOther
+                : categoryOther // ignore: cast_nullable_to_non_nullable
                       as String?,
             primaryColor: freezed == primaryColor
                 ? _value.primaryColor
@@ -3644,6 +3649,7 @@ abstract class _$$WardrobeRedactedItemImplCopyWith<$Res>
     String name,
     String? description,
     String? category,
+    String? categoryOther,
     String? primaryColor,
     List<String> secondaryColors,
     String? pattern,
@@ -3677,6 +3683,7 @@ class __$$WardrobeRedactedItemImplCopyWithImpl<$Res>
     Object? name = null,
     Object? description = freezed,
     Object? category = freezed,
+    Object? categoryOther = freezed,
     Object? primaryColor = freezed,
     Object? secondaryColors = null,
     Object? pattern = freezed,
@@ -3707,6 +3714,10 @@ class __$$WardrobeRedactedItemImplCopyWithImpl<$Res>
         category: freezed == category
             ? _value.category
             : category // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        categoryOther: freezed == categoryOther
+            ? _value.categoryOther
+            : categoryOther // ignore: cast_nullable_to_non_nullable
                   as String?,
         primaryColor: freezed == primaryColor
             ? _value.primaryColor
@@ -3770,6 +3781,7 @@ class _$WardrobeRedactedItemImpl implements _WardrobeRedactedItem {
     required this.name,
     this.description,
     this.category,
+    this.categoryOther,
     this.primaryColor,
     final List<String> secondaryColors = const [],
     this.pattern,
@@ -3800,6 +3812,10 @@ class _$WardrobeRedactedItemImpl implements _WardrobeRedactedItem {
   final String? description;
   @override
   final String? category;
+
+  /// Free text the owner typed when [category] is `other`.
+  @override
+  final String? categoryOther;
   @override
   final String? primaryColor;
   final List<String> _secondaryColors;
@@ -3864,13 +3880,15 @@ class _$WardrobeRedactedItemImpl implements _WardrobeRedactedItem {
     return EqualUnmodifiableListView(_photos);
   }
 
+  /// Date-only `YYYY-MM-DD` (`redact.go`), or `''` when the share
+  /// redacts exact timestamps.
   @override
   @JsonKey()
   final String createdAt;
 
   @override
   String toString() {
-    return 'WardrobeRedactedItem(id: $id, name: $name, description: $description, category: $category, primaryColor: $primaryColor, secondaryColors: $secondaryColors, pattern: $pattern, materials: $materials, sizeLabel: $sizeLabel, sizeSystem: $sizeSystem, fit: $fit, seasons: $seasons, occasions: $occasions, styleTags: $styleTags, photos: $photos, createdAt: $createdAt)';
+    return 'WardrobeRedactedItem(id: $id, name: $name, description: $description, category: $category, categoryOther: $categoryOther, primaryColor: $primaryColor, secondaryColors: $secondaryColors, pattern: $pattern, materials: $materials, sizeLabel: $sizeLabel, sizeSystem: $sizeSystem, fit: $fit, seasons: $seasons, occasions: $occasions, styleTags: $styleTags, photos: $photos, createdAt: $createdAt)';
   }
 
   @override
@@ -3884,6 +3902,8 @@ class _$WardrobeRedactedItemImpl implements _WardrobeRedactedItem {
                 other.description == description) &&
             (identical(other.category, category) ||
                 other.category == category) &&
+            (identical(other.categoryOther, categoryOther) ||
+                other.categoryOther == categoryOther) &&
             (identical(other.primaryColor, primaryColor) ||
                 other.primaryColor == primaryColor) &&
             const DeepCollectionEquality().equals(
@@ -3922,6 +3942,7 @@ class _$WardrobeRedactedItemImpl implements _WardrobeRedactedItem {
     name,
     description,
     category,
+    categoryOther,
     primaryColor,
     const DeepCollectionEquality().hash(_secondaryColors),
     pattern,
@@ -3960,6 +3981,7 @@ abstract class _WardrobeRedactedItem implements WardrobeRedactedItem {
     required final String name,
     final String? description,
     final String? category,
+    final String? categoryOther,
     final String? primaryColor,
     final List<String> secondaryColors,
     final String? pattern,
@@ -3985,6 +4007,10 @@ abstract class _WardrobeRedactedItem implements WardrobeRedactedItem {
   String? get description;
   @override
   String? get category;
+
+  /// Free text the owner typed when [category] is `other`.
+  @override
+  String? get categoryOther;
   @override
   String? get primaryColor;
   @override
@@ -4007,6 +4033,9 @@ abstract class _WardrobeRedactedItem implements WardrobeRedactedItem {
   List<String> get styleTags;
   @override
   List<WardrobeRedactedPhoto> get photos;
+
+  /// Date-only `YYYY-MM-DD` (`redact.go`), or `''` when the share
+  /// redacts exact timestamps.
   @override
   String get createdAt;
 

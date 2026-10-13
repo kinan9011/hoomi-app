@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -21,9 +22,8 @@ class ActivityTabState {
     this.error,
   });
 
-  const ActivityTabState.initial(String itemId)
-    : itemId = itemId,
-      status = ActivityTabStatus.initial,
+  const ActivityTabState.initial(this.itemId)
+    : status = ActivityTabStatus.initial,
       entries = const [],
       currentPage = 1,
       totalCount = 0,
@@ -80,6 +80,7 @@ class ActivityTabState {
 /// Lazy load is triggered by the widget via addPostFrameCallback in initState (D-05).
 final activityTabControllerProvider = StateNotifierProvider.autoDispose
     .family<ActivityTabController, ActivityTabState, String>((ref, itemId) {
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ActivityTabController(
@@ -102,9 +103,21 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
   final ItemsRepository _repository;
   final CancelToken _cancelToken;
 
+  /// Bumped on every page-1 load so a slow response for a previous filter
+  /// (or a load-more started before a filter change) is dropped.
+  int _generation = 0;
+
+  bool _isStale(int generation) => !mounted || generation != _generation;
+
   /// Load page 1 with the currently selected filter.
   Future<void> load() async {
-    state = state.copyWith(status: ActivityTabStatus.loading, clearError: true);
+    final generation = ++_generation;
+    state = state.copyWith(
+      status: ActivityTabStatus.loading,
+      isLoadingMore: false,
+      isLoadingMoreError: false,
+      clearError: true,
+    );
     try {
       final page = await _repository.fetchActivity(
         state.itemId,
@@ -113,6 +126,7 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
         eventType: state.selectedFilter,
         cancelToken: _cancelToken,
       );
+      if (_isStale(generation)) return;
       state = state.copyWith(
         status: ActivityTabStatus.loaded,
         entries: page.items,
@@ -120,11 +134,12 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
         totalCount: page.total,
       );
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || _isStale(generation)) return;
       printError(e, null, '[ActivityTabController] load failed');
       state = state.copyWith(status: ActivityTabStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[ActivityTabController] load failed');
+      if (_isStale(generation)) return;
       state = state.copyWith(status: ActivityTabStatus.failure, error: error);
     }
   }
@@ -152,7 +167,8 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
     // Guard: no-op if nothing more to load or already loading more.
     if (!state.hasMore || state.isLoadingMore) return;
 
-    state = state.copyWith(isLoadingMore: true);
+    final generation = _generation;
+    state = state.copyWith(isLoadingMore: true, isLoadingMoreError: false);
     try {
       final nextPage = state.currentPage + 1;
       final page = await _repository.fetchActivity(
@@ -162,14 +178,21 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
         eventType: state.selectedFilter,
         cancelToken: _cancelToken,
       );
+      if (_isStale(generation)) return;
+      final seen = {for (final e in state.entries) e.id};
       state = state.copyWith(
-        entries: [...state.entries, ...page.items], // D-13: append, not replace
+        // D-13: append, not replace. Skip ids already shown — new events
+        // shift offset pagination by one row.
+        entries: [
+          ...state.entries,
+          ...page.items.where((e) => !seen.contains(e.id)),
+        ],
         currentPage: nextPage,
         totalCount: page.total,
         isLoadingMore: false,
       );
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || _isStale(generation)) return;
       printError(e, null, '[ActivityTabController] loadMore failed');
       state = state.copyWith(
         isLoadingMore: false,
@@ -178,6 +201,7 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
       );
     } catch (error) {
       printError(error, null, '[ActivityTabController] loadMore failed');
+      if (_isStale(generation)) return;
       state = state.copyWith(
         isLoadingMore: false,
         isLoadingMoreError: true,

@@ -1,10 +1,9 @@
 // Wardrobe AI repository — settings, per-group feature flags, perception
 // (photo/label/receipt proposals), and generative suggestions. See
 // `docs/wardrobe/CONTRACT.md` and
-// `test/features/wardrobe/fixtures/contracts/ai.md` for the frozen wire
-// contract, including exactly which of these routes are reachable on the
-// installed host today (settings/flags: yes; perception submit: always
-// 503; suggestion create: typically 409).
+// `test/features/wardrobe/fixtures/contracts/ai.md` for the wire contract.
+// Suggestion create 409s while the collection's suggestions flag is off;
+// settings, flags and the suggestion audit 403 for members (WR52).
 //
 // This repository never logs request/response bodies — an API key must
 // never reach `printLog`/`printError`, unlike every other Wardrobe

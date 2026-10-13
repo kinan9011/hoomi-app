@@ -100,6 +100,90 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @expensesFormHideAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amount'**
+  String get expensesFormHideAmount;
+
+  /// No description provided for @expensesFormHideAmountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows •••• in lists until you tap it'**
+  String get expensesFormHideAmountHint;
+
+  /// Screen reader label for a transaction amount masked because the transaction is marked 'hide amount'
+  ///
+  /// In en, this message translates to:
+  /// **'Amount hidden'**
+  String get amountHiddenLabel;
+
+  /// Screen reader tap hint on a masked amount; tapping reveals it for this session
+  ///
+  /// In en, this message translates to:
+  /// **'show amount'**
+  String get amountRevealHint;
+
+  /// No description provided for @syncBannerOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — showing saved data'**
+  String get syncBannerOffline;
+
+  /// No description provided for @syncBannerOfflinePending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Offline — 1 change waiting} other{Offline — {count} changes waiting}}'**
+  String syncBannerOfflinePending(int count);
+
+  /// No description provided for @syncBannerSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing {completed} of {total}'**
+  String syncBannerSyncing(int completed, int total);
+
+  /// No description provided for @syncBannerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync paused — tap to review'**
+  String get syncBannerError;
+
+  /// No description provided for @syncBannerReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get syncBannerReview;
+
+  /// No description provided for @syncBannerRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry sync'**
+  String get syncBannerRetry;
+
+  /// No description provided for @forceUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get forceUpdateTitle;
+
+  /// No description provided for @forceUpdateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} or later is required. Please update Hoomi to continue.'**
+  String forceUpdateBody(String version);
+
+  /// No description provided for @forceUpdateAppStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Update on the App Store'**
+  String get forceUpdateAppStore;
+
+  /// No description provided for @forceUpdatePlayStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Update on Google Play'**
+  String get forceUpdatePlayStore;
+
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
@@ -1492,6 +1576,108 @@ abstract class AppLocalizations {
   /// **'You\'re signed in'**
   String get authenticatedHeading;
 
+  /// Sign-in button label while a cooldown after failed attempts is running.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in {seconds}s'**
+  String authRetryInSeconds(int seconds);
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn\'t work. Check it and try again.'**
+  String get authErrorInvalidCode;
+
+  /// No description provided for @authErrorLocalLoginDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Password sign-in is turned off on this server.'**
+  String get authErrorLocalLoginDisabled;
+
+  /// No description provided for @authErrorRegistrationDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This server isn\'t accepting new sign-ups. Ask an administrator for an invite token.'**
+  String get authErrorRegistrationDisabled;
+
+  /// No description provided for @authErrorAccessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'This account can\'t sign in right now. Contact your administrator.'**
+  String get authErrorAccessDenied;
+
+  /// No description provided for @authErrorRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a moment and try again.'**
+  String get authErrorRateLimited;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Check the server URL and your connection.'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get authBackToSignIn;
+
+  /// No description provided for @authTwoFactorUseRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a recovery code instead'**
+  String get authTwoFactorUseRecovery;
+
+  /// No description provided for @authTwoFactorUseAuthenticator.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your authenticator app instead'**
+  String get authTwoFactorUseAuthenticator;
+
+  /// No description provided for @authTwoFactorRecoverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one of the recovery codes you saved when you turned on two-factor authentication.'**
+  String get authTwoFactorRecoverySubtitle;
+
+  /// No description provided for @authBlockedCheckStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Check status'**
+  String get authBlockedCheckStatus;
+
+  /// No description provided for @authBlockedDeniedNoReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was denied. You may submit a new request below.'**
+  String get authBlockedDeniedNoReason;
+
+  /// No description provided for @authBlockedApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request approved'**
+  String get authBlockedApprovedTitle;
+
+  /// No description provided for @authBlockedApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An administrator approved your request. Tap Check status to continue.'**
+  String get authBlockedApprovedBody;
+
+  /// No description provided for @authGroupTokenHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Paste an invite token to join an existing collection.'**
+  String get authGroupTokenHelper;
+
   /// No description provided for @backupsModule.
   ///
   /// In en, this message translates to:
@@ -1630,10 +1816,94 @@ abstract class AppLocalizations {
   /// **'Calendar'**
   String get calendarModule;
 
+  /// No description provided for @calendarSwitchToListView.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to list view'**
+  String get calendarSwitchToListView;
+
+  /// No description provided for @calendarGoToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to today'**
+  String get calendarGoToToday;
+
+  /// No description provided for @calendarPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPreviousMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get calendarFilterAll;
+
+  /// No description provided for @calendarFilterMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get calendarFilterMaintenance;
+
+  /// No description provided for @calendarFilterSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get calendarFilterSubscriptions;
+
+  /// No description provided for @calendarFilterWardrobe.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe'**
+  String get calendarFilterWardrobe;
+
+  /// No description provided for @calendarEventOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get calendarEventOverdue;
+
+  /// No description provided for @calendarEventPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get calendarEventPlanned;
+
+  /// No description provided for @calendarWardrobePlanUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned outfit'**
+  String get calendarWardrobePlanUntitled;
+
+  /// No description provided for @calendarRepeatsEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Repeats daily} other{Repeats every {count} days}}'**
+  String calendarRepeatsEveryDays(int count);
+
+  /// No description provided for @calendarMonthLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load events for {month}'**
+  String calendarMonthLoadError(String month);
+
+  /// No description provided for @calendarEventCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 event} other{{count} events}}'**
+  String calendarEventCount(int count);
+
   /// No description provided for @calendarNoDayEvents.
   ///
   /// In en, this message translates to:
-  /// **'No maintenance on {date}'**
+  /// **'No events on {date}'**
   String calendarNoDayEvents(String date);
 
   /// No description provided for @calendarRetry.
@@ -1647,12 +1917,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switch to month view'**
   String get calendarSwitchToMonthView;
-
-  /// No description provided for @calendarSwitchToWeekView.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to week view'**
-  String get calendarSwitchToWeekView;
 
   /// No description provided for @cameraPermissionBody.
   ///
@@ -1777,7 +2041,7 @@ abstract class AppLocalizations {
   /// No description provided for @collectionSaveButton.
   ///
   /// In en, this message translates to:
-  /// **'Save Collection'**
+  /// **'Save'**
   String get collectionSaveButton;
 
   /// No description provided for @collectionSaveSuccess.
@@ -1801,7 +2065,7 @@ abstract class AppLocalizations {
   /// Validation message for the warranty alert day range.
   ///
   /// In en, this message translates to:
-  /// **'Enter a value from 1 to 365.'**
+  /// **'Enter a number from 0 to 365.'**
   String get collectionWarrantyDaysRange;
 
   /// No description provided for @collectionsModule.
@@ -2152,12 +2416,6 @@ abstract class AppLocalizations {
   /// **'Could not load tags. Pull to refresh.'**
   String get couldNotLoadTags;
 
-  /// Error when a single template fails to load
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load template. Pull to refresh.'**
-  String get couldNotLoadTemplate;
-
   /// No description provided for @createAccount.
   ///
   /// In en, this message translates to:
@@ -2260,11 +2518,23 @@ abstract class AppLocalizations {
   /// **'Home Pulse'**
   String get dashboardHomePulse;
 
-  /// No description provided for @dashboardInsuredValue.
+  /// Dashboard hero card label: the sum of all items' purchase prices
   ///
   /// In en, this message translates to:
-  /// **'insured value'**
-  String get dashboardInsuredValue;
+  /// **'Total value'**
+  String get dashboardHeroTotalValue;
+
+  /// Caption under the dashboard hero total; currency is the household currency code, e.g. EUR
+  ///
+  /// In en, this message translates to:
+  /// **'Sum of purchase prices · {currency}'**
+  String dashboardHeroValueCaption(String currency);
+
+  /// Dashboard stat tile: number of tags in the household
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get dashboardTagsStat;
 
   /// No description provided for @dashboardInventorySnapshot.
   ///
@@ -2356,6 +2626,30 @@ abstract class AppLocalizations {
   /// **'No active shopping list'**
   String get dashboardNoActiveShoppingList;
 
+  /// Pantry expiry dashboard card when no food is expired or expiring within 7 days
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing expires in the next 7 days'**
+  String get dashboardPantryExpiryEmpty;
+
+  /// Progress of the active shopping list on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'{checked} of {total} items checked'**
+  String dashboardShoppingProgress(int checked, int total);
+
+  /// Hint of the quick-add field in the dashboard shopping list card
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item…'**
+  String get dashboardShoppingQuickAddHint;
+
+  /// When a meter was last read, on the dashboard ingestion health card
+  ///
+  /// In en, this message translates to:
+  /// **'Last reading: {date}'**
+  String dashboardUtilitiesLastReading(String date);
+
   /// Title for the dashboard pantry expiry widget section
   ///
   /// In en, this message translates to:
@@ -2427,6 +2721,94 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all'**
   String get dashboardSeeAll;
+
+  /// Fallback error in the dashboard expenses cards when the server sent no message
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your expenses.'**
+  String get dashboardExpensesLoadError;
+
+  /// Screen reader label for a dashboard budget row. percent is already formatted, e.g. 45%
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {percent} of budget used'**
+  String dashboardBudgetUsedSemantics(String name, String percent);
+
+  /// Spoken when a budget's spending exceeds its limit
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get dashboardBudgetOverLimit;
+
+  /// Spoken when a budget's progress could not be loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Progress unavailable'**
+  String get dashboardBudgetNoProgress;
+
+  /// Screen reader label for a recent transaction row
+  ///
+  /// In en, this message translates to:
+  /// **'{payee}, {amount}, {date}'**
+  String dashboardTransactionSemantics(
+    String payee,
+    String amount,
+    String date,
+  );
+
+  /// Relative date for a recent transaction, 2 to 6 days old
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String dashboardDaysAgo(int count);
+
+  /// Screen reader label for a low-balance account row
+  ///
+  /// In en, this message translates to:
+  /// **'{account}: balance {amount}'**
+  String dashboardLowBalanceSemantics(String account, String amount);
+
+  /// Badge showing days until an item's warranty expires
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Expires today} =1{1 day left} other{{count} days left}}'**
+  String dashboardWarrantyDaysLeft(int count);
+
+  /// Badge for a warranty whose end date has passed
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get dashboardWarrantyExpired;
+
+  /// Chart legend bucket that groups the smallest categories
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get dashboardChartOther;
+
+  /// End of a chart's screen reader summary when not every value is read out
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String dashboardChartMoreValues(int count);
+
+  /// Screen reader label for the lent items count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items lent out} =1{1 item lent out} other{{count} items lent out}}'**
+  String dashboardLentCountSemantics(int count);
+
+  /// Expected return date of a lent item
+  ///
+  /// In en, this message translates to:
+  /// **'Due back {date}'**
+  String dashboardLentDueBack(String date);
+
+  /// Shown in the maintenance due chip when the task has no scheduled date
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get dashboardMaintenanceNoDate;
 
   /// No description provided for @dashboardRetry.
   ///
@@ -6901,7 +7283,7 @@ abstract class AppLocalizations {
   /// No description provided for @foodActiveFiltersCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} active filters'**
+  /// **'{count, plural, =1{1 active filter} other{{count} active filters}}'**
   String foodActiveFiltersCount(int count);
 
   /// No description provided for @foodAddBatch.
@@ -8505,6 +8887,18 @@ abstract class AppLocalizations {
   /// **'The item could not be marked as consumed. Try again.'**
   String get foodMarkConsumedError;
 
+  /// No description provided for @foodMarkConsumedNothingLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to consume: every batch is already used up.'**
+  String get foodMarkConsumedNothingLeft;
+
+  /// No description provided for @pantryBatchNumberTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This item already has a batch with this number.'**
+  String get pantryBatchNumberTaken;
+
   /// No description provided for @foodMarkConsumedSuccess.
   ///
   /// In en, this message translates to:
@@ -8817,6 +9211,12 @@ abstract class AppLocalizations {
   /// **'Forgot your password?'**
   String get forgotPasswordHeading;
 
+  /// Forgot-password screen: the backend has no reset flow
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset is not available yet. Contact an administrator to reset your password.'**
+  String get forgotPasswordUnavailable;
+
   /// No description provided for @forgotPasswordSendAgain.
   ///
   /// In en, this message translates to:
@@ -8868,19 +9268,19 @@ abstract class AppLocalizations {
   /// No description provided for @globalSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search your inventory'**
+  /// **'Search everything'**
   String get globalSearchHint;
 
   /// No description provided for @globalSearchHintBody.
   ///
   /// In en, this message translates to:
-  /// **'Find items by name, description, or asset ID'**
+  /// **'Find items, pantry, shopping, expenses, screens and more'**
   String get globalSearchHintBody;
 
   /// No description provided for @globalSearchNoResults.
   ///
   /// In en, this message translates to:
-  /// **'No items found'**
+  /// **'No results'**
   String get globalSearchNoResults;
 
   /// No description provided for @globalSearchNoResultsBody.
@@ -8892,7 +9292,7 @@ abstract class AppLocalizations {
   /// No description provided for @globalSearchPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Search items...'**
+  /// **'Search…'**
   String get globalSearchPlaceholder;
 
   /// No description provided for @globalSearchRecent.
@@ -8912,6 +9312,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search'**
   String get globalSearchTooltip;
+
+  /// No description provided for @searchMinCharsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least {count} characters to search'**
+  String searchMinCharsHint(int count);
+
+  /// No description provided for @searchShortcutTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: press {shortcut} anywhere to open search'**
+  String searchShortcutTip(String shortcut);
+
+  /// No description provided for @searchOfflineError.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Connect to the internet to search.'**
+  String get searchOfflineError;
+
+  /// No description provided for @searchPartialError.
+  ///
+  /// In en, this message translates to:
+  /// **'Some results couldn\'t be loaded.'**
+  String get searchPartialError;
 
   /// No description provided for @groupLoadError.
   ///
@@ -11370,7 +11794,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenanceEmptyScheduledBody.
   ///
   /// In en, this message translates to:
-  /// **'Add maintenance tasks from an item\'s detail screen.'**
+  /// **'Tap + to schedule maintenance for one of your items.'**
   String get maintenanceEmptyScheduledBody;
 
   /// No description provided for @maintenanceEmptyScheduledTitle.
@@ -11426,6 +11850,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marked as complete'**
   String get maintenanceMarkedCompleteSnackbar;
+
+  /// No description provided for @maintenanceUndoCompleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get maintenanceUndoCompleteAction;
+
+  /// No description provided for @maintenanceCompletionUndoneSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as not done'**
+  String get maintenanceCompletionUndoneSnackbar;
+
+  /// No description provided for @maintenanceUndoCompleteErrorSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not undo. Try again.'**
+  String get maintenanceUndoCompleteErrorSnackbar;
 
   /// No description provided for @maintenanceModule.
   ///
@@ -11889,6 +12331,144 @@ abstract class AppLocalizations {
   /// **'Snack'**
   String get mealSlotSnack;
 
+  /// No description provided for @mealPlanPreviousWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get mealPlanPreviousWeek;
+
+  /// No description provided for @mealPlanNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get mealPlanNextWeek;
+
+  /// No description provided for @mealPlanShowWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Show week'**
+  String get mealPlanShowWeek;
+
+  /// No description provided for @mealPlanShowMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Show month'**
+  String get mealPlanShowMonth;
+
+  /// No description provided for @mealPlanAddMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a meal'**
+  String get mealPlanAddMeal;
+
+  /// No description provided for @mealPlanNoMealsThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals planned this week'**
+  String get mealPlanNoMealsThisWeek;
+
+  /// No description provided for @mealPlanLoadErrorPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your meal plan'**
+  String get mealPlanLoadErrorPeriod;
+
+  /// No description provided for @mealPlanDayMealCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 meal planned} other{{count} meals planned}}'**
+  String mealPlanDayMealCount(int count);
+
+  /// No description provided for @mealPlanOpenRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Open recipe'**
+  String get mealPlanOpenRecipe;
+
+  /// No description provided for @mealPlanEntryActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {recipeName}'**
+  String mealPlanEntryActions(String recipeName);
+
+  /// No description provided for @mealPlanEditEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit meal'**
+  String get mealPlanEditEntry;
+
+  /// No description provided for @mealPlanDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get mealPlanDateLabel;
+
+  /// No description provided for @mealPlanEditSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal updated.'**
+  String get mealPlanEditSuccess;
+
+  /// No description provided for @mealPlanEditFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the meal. Try again.'**
+  String get mealPlanEditFailure;
+
+  /// No description provided for @mealPlanRemovedUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'{recipeName} removed.'**
+  String mealPlanRemovedUndo(String recipeName);
+
+  /// No description provided for @mealPlanUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get mealPlanUndo;
+
+  /// No description provided for @mealPlanUndoFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore the meal.'**
+  String get mealPlanUndoFailure;
+
+  /// No description provided for @mealPlanDuplicateEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'This recipe is already planned for this meal.'**
+  String get mealPlanDuplicateEntry;
+
+  /// No description provided for @mealPlanBulkSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recipe added: {created} items added, {skipped} skipped.} other{{count} recipes added: {created} items added, {skipped} skipped.}}'**
+  String mealPlanBulkSummary(int count, int created, int skipped);
+
+  /// No description provided for @mealPlanBulkBodyScaled.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date range. Ingredients are scaled to how often each recipe is planned.'**
+  String get mealPlanBulkBodyScaled;
+
+  /// No description provided for @mealPlanRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get mealPlanRangeLabel;
+
+  /// No description provided for @mealPlanPickRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date range'**
+  String get mealPlanPickRange;
+
+  /// No description provided for @mealPlanBulkAllFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the recipes. Try again.'**
+  String get mealPlanBulkAllFailed;
+
   /// No description provided for @memberRemove.
   ///
   /// In en, this message translates to:
@@ -11940,7 +12520,7 @@ abstract class AppLocalizations {
   /// No description provided for @membersSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search members...'**
+  /// **'Search members…'**
   String get membersSearchHint;
 
   /// No description provided for @membersTile.
@@ -12150,7 +12730,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationLogRetried.
   ///
   /// In en, this message translates to:
-  /// **'Retried {count} notifications'**
+  /// **'{count, plural, =0{No failed notifications to retry.} =1{Retried 1 notification.} other{Retried {count} notifications.}}'**
   String notificationLogRetried(int count);
 
   /// No description provided for @notificationLogRetryFailed.
@@ -12168,13 +12748,13 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsToggleDescription.
   ///
   /// In en, this message translates to:
-  /// **'Receive alerts for maintenance, updates, and activity.'**
+  /// **'Show a banner when a notification arrives while Hoomi is open.'**
   String get notificationsToggleDescription;
 
   /// No description provided for @notificationsToggleLabel.
   ///
   /// In en, this message translates to:
-  /// **'Push Notifications'**
+  /// **'In-app alerts'**
   String get notificationsToggleLabel;
 
   /// No description provided for @notifierCreate.
@@ -12228,7 +12808,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifiersEmptyHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap + to add a notifier.'**
+  /// **'Add one to send alerts to Discord, Slack, Telegram and more.'**
   String get notifiersEmptyHint;
 
   /// Recoverable error shown when webhook notifiers fail to load.
@@ -13218,7 +13798,7 @@ abstract class AppLocalizations {
   /// No description provided for @pantrySuppliesCreateStockSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Stock is managed separately'**
+  /// **'Opening stock'**
   String get pantrySuppliesCreateStockSectionTitle;
 
   /// No description provided for @pantrySuppliesCreateStorageSectionBody.
@@ -13284,7 +13864,7 @@ abstract class AppLocalizations {
   /// No description provided for @pantrySuppliesDetailAddBatch.
   ///
   /// In en, this message translates to:
-  /// **'Add restock'**
+  /// **'Add batch'**
   String get pantrySuppliesDetailAddBatch;
 
   /// No description provided for @pantrySuppliesDetailBatchesSection.
@@ -13713,6 +14293,48 @@ abstract class AppLocalizations {
   /// **'Supplies'**
   String get pantrySuppliesTitle;
 
+  /// No description provided for @pantrySuppliesBatchAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch added'**
+  String get pantrySuppliesBatchAdded;
+
+  /// No description provided for @pantrySuppliesBatchDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the batch. Try again.'**
+  String get pantrySuppliesBatchDeleteError;
+
+  /// No description provided for @pantrySuppliesNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'A supply with this name already exists.'**
+  String get pantrySuppliesNameTaken;
+
+  /// No description provided for @pantrySuppliesCategoryNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'A category with this name already exists.'**
+  String get pantrySuppliesCategoryNameTaken;
+
+  /// No description provided for @pantrySuppliesInitialQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting quantity (optional)'**
+  String get pantrySuppliesInitialQuantityLabel;
+
+  /// No description provided for @pantrySuppliesInitialQuantityHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Creates a first batch. Add prices, expiry dates and more batches on the item page.'**
+  String get pantrySuppliesInitialQuantityHelper;
+
+  /// No description provided for @pantrySuppliesEditStockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock changes on the item page: restock, consume, or edit a batch.'**
+  String get pantrySuppliesEditStockHint;
+
   /// No description provided for @pantrySuppliesTotalCategoryNone.
   ///
   /// In en, this message translates to:
@@ -14034,7 +14656,7 @@ abstract class AppLocalizations {
   /// No description provided for @payWizardStep2ErrorFormat.
   ///
   /// In en, this message translates to:
-  /// **'URL must start with http:// or https://'**
+  /// **'Enter a full address, like https://hoomi.example.com'**
   String get payWizardStep2ErrorFormat;
 
   /// No description provided for @payWizardStep2FieldHelper.
@@ -17133,10 +17755,10 @@ abstract class AppLocalizations {
   /// **'{percent}% Remaining'**
   String printingRemaining(Object percent);
 
-  /// Helper text clarifying remaining weight field is informational only
+  /// Helper under the remaining weight field when creating a spool
   ///
   /// In en, this message translates to:
-  /// **'Used to verify entry — not stored separately'**
+  /// **'Leave empty for a new, full spool'**
   String get printingRemainingWeightHint;
 
   /// Remaining weight field label on spool create screen
@@ -17564,6 +18186,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low Stock'**
   String get printingSpoolLowStock;
+
+  /// No description provided for @printingNotifSpoolLowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool low'**
+  String get printingNotifSpoolLowTitle;
+
+  /// No description provided for @printingNotifSpoolLowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {percent}% remaining'**
+  String printingNotifSpoolLowBody(String name, String percent);
+
+  /// No description provided for @printingNotifSpoolEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool empty'**
+  String get printingNotifSpoolEmptyTitle;
+
+  /// No description provided for @printingNotifSpoolEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is empty'**
+  String printingNotifSpoolEmptyBody(String name);
+
+  /// No description provided for @printingCatalogImportErrorValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog data is incomplete or invalid'**
+  String get printingCatalogImportErrorValidation;
+
+  /// No description provided for @printingCatalogImportErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Filament data is invalid'**
+  String get printingCatalogImportErrorInvalid;
+
+  /// No description provided for @printingCatalogImportErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed'**
+  String get printingCatalogImportErrorFailed;
 
   /// No description provided for @printingSpoolNotes.
   ///
@@ -19036,6 +19700,126 @@ abstract class AppLocalizations {
   /// **'Enter a whole number.'**
   String get recipeCreateValidationWholeNumber;
 
+  /// No description provided for @recipeFormDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get recipeFormDiscardTitle;
+
+  /// No description provided for @recipeFormDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes. If you leave now, they will be lost.'**
+  String get recipeFormDiscardBody;
+
+  /// No description provided for @recipeFormKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get recipeFormKeepEditing;
+
+  /// No description provided for @recipeFormDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get recipeFormDiscard;
+
+  /// No description provided for @recipeFormSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get recipeFormSaveChanges;
+
+  /// No description provided for @recipeFormTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String recipeFormTooLong(int max);
+
+  /// No description provided for @recipeFormNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Grandma\'s lasagna'**
+  String get recipeFormNameHint;
+
+  /// No description provided for @recipeFormInstructionsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. You can also add step-by-step instructions after saving.'**
+  String get recipeFormInstructionsHelp;
+
+  /// No description provided for @recipeFormQuantityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1.5 or 1/2'**
+  String get recipeFormQuantityHint;
+
+  /// No description provided for @recipeFormIngredientNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Flour'**
+  String get recipeFormIngredientNameHint;
+
+  /// No description provided for @recipeFormManageInstantSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to ingredients, steps and photos are saved right away.'**
+  String get recipeFormManageInstantSave;
+
+  /// No description provided for @recipeFormReorderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reorder the steps. Try again.'**
+  String get recipeFormReorderFailed;
+
+  /// No description provided for @recipeFormDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete. Try again.'**
+  String get recipeFormDeleteFailed;
+
+  /// No description provided for @recipeFormFixErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted fields.'**
+  String get recipeFormFixErrors;
+
+  /// No description provided for @recipeScrapeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe name'**
+  String get recipeScrapeNameLabel;
+
+  /// No description provided for @recipeScrapeServings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 serving} other{{count} servings}}'**
+  String recipeScrapeServings(int count);
+
+  /// No description provided for @recipeScrapePrepTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep {minutes} min'**
+  String recipeScrapePrepTime(int minutes);
+
+  /// No description provided for @recipeScrapeCookTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook {minutes} min'**
+  String recipeScrapeCookTime(int minutes);
+
+  /// No description provided for @recipeScrapeRemoveTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {tag}'**
+  String recipeScrapeRemoveTag(String tag);
+
+  /// No description provided for @recipeScrapePaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get recipeScrapePaste;
+
   /// No description provided for @recipeDetailActions.
   ///
   /// In en, this message translates to:
@@ -19515,6 +20299,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tags'**
   String get recipeDetailTags;
+
+  /// No description provided for @recipeDetailIngredientUnitMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit mismatch'**
+  String get recipeDetailIngredientUnitMismatch;
+
+  /// No description provided for @recipeDetailIngredientUnlinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not linked to pantry'**
+  String get recipeDetailIngredientUnlinked;
+
+  /// No description provided for @recipeDetailIngredientsInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'{available} of {total} in stock'**
+  String recipeDetailIngredientsInStock(int available, int total);
+
+  /// No description provided for @recipeDetailItemActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String recipeDetailItemActions(String name);
+
+  /// No description provided for @recipeDetailServingsDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer servings'**
+  String get recipeDetailServingsDecrease;
+
+  /// No description provided for @recipeDetailServingsIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'More servings'**
+  String get recipeDetailServingsIncrease;
+
+  /// No description provided for @recipeDetailServingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 serving} other{{count} servings}}'**
+  String recipeDetailServingsCount(int count);
+
+  /// No description provided for @recipeDetailServingsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to {count}'**
+  String recipeDetailServingsReset(int count);
+
+  /// No description provided for @recipeDetailCookStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start cooking'**
+  String get recipeDetailCookStart;
+
+  /// No description provided for @recipeDetailCookStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish cooking'**
+  String get recipeDetailCookStop;
+
+  /// No description provided for @recipeDetailCookModeBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking mode: the screen stays on. Tap ingredients and steps to tick them off.'**
+  String get recipeDetailCookModeBanner;
+
+  /// No description provided for @recipeDetailCookToggleStepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks the step as done or not done'**
+  String get recipeDetailCookToggleStepHint;
+
+  /// No description provided for @recipeDetailStepsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} steps done'**
+  String recipeDetailStepsProgress(int done, int total);
+
+  /// No description provided for @recipeDetailTimerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {minutes}-minute timer'**
+  String recipeDetailTimerStart(int minutes);
+
+  /// No description provided for @recipeDetailTimerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel timer'**
+  String get recipeDetailTimerCancel;
+
+  /// No description provided for @recipeDetailTimerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer for step {number} is done'**
+  String recipeDetailTimerDone(int number);
+
+  /// No description provided for @recipeDetailShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share recipe'**
+  String get recipeDetailShare;
+
+  /// No description provided for @recipeDetailOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source: {source}'**
+  String recipeDetailOpenSource(String source);
+
+  /// No description provided for @recipeDetailNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe not found'**
+  String get recipeDetailNotFoundTitle;
+
+  /// No description provided for @recipeDetailNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted or belongs to another collection.'**
+  String get recipeDetailNotFoundBody;
+
+  /// No description provided for @recipeDetailBackToRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to recipes'**
+  String get recipeDetailBackToRecipes;
+
+  /// No description provided for @recipeDetailAddToListOpenList.
+  ///
+  /// In en, this message translates to:
+  /// **'Open list'**
+  String get recipeDetailAddToListOpenList;
+
+  /// No description provided for @recipeDetailAddToListLoadingLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading shopping lists…'**
+  String get recipeDetailAddToListLoadingLists;
+
+  /// No description provided for @recipeDetailAddToListListsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your shopping lists.'**
+  String get recipeDetailAddToListListsError;
+
+  /// No description provided for @recipeDetailAddToListSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No ingredients selected} =1{1 ingredient selected} other{{count} ingredients selected}}'**
+  String recipeDetailAddToListSelectedCount(int count);
+
+  /// No description provided for @recipeDetailAddToListRoundingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities are rounded up to whole units on the shopping list.'**
+  String get recipeDetailAddToListRoundingHint;
+
+  /// No description provided for @recipeDetailAddToListUnsupportedUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'This unit can\'t be used on shopping lists'**
+  String get recipeDetailAddToListUnsupportedUnit;
 
   /// No description provided for @recipeEditSubtitle.
   ///
@@ -20959,7 +21905,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsBomDescription.
   ///
   /// In en, this message translates to:
-  /// **'Download a complete CSV export of all inventory items, including quantities, values, and locations.'**
+  /// **'Download a CSV of all your items with asset IDs, locations, quantities, prices, serial and model numbers.'**
   String get reportsBomDescription;
 
   /// No description provided for @reportsBomDownload.
@@ -20974,12 +21920,6 @@ abstract class AppLocalizations {
   /// **'Downloading…'**
   String get reportsBomDownloading;
 
-  /// No description provided for @reportsBomError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t download the file. Check your connection and try again.'**
-  String get reportsBomError;
-
   /// No description provided for @reportsBomTitle.
   ///
   /// In en, this message translates to:
@@ -20989,20 +21929,14 @@ abstract class AppLocalizations {
   /// No description provided for @reportsInsuranceAddFilter.
   ///
   /// In en, this message translates to:
-  /// **'+ Add'**
+  /// **'Add'**
   String get reportsInsuranceAddFilter;
 
   /// No description provided for @reportsInsuranceDescription.
   ///
   /// In en, this message translates to:
-  /// **'Generate a PDF report of insured items, filtered by location and tags.'**
+  /// **'Create a PDF of your items and their insured value for your insurer. A location also includes its sub-locations. Leave the filters empty to include everything.'**
   String get reportsInsuranceDescription;
-
-  /// No description provided for @reportsInsuranceError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t generate report. Check your connection and try again.'**
-  String get reportsInsuranceError;
 
   /// No description provided for @reportsInsuranceGenerate.
   ///
@@ -21055,14 +21989,8 @@ abstract class AppLocalizations {
   /// No description provided for @reportsLabelDescription.
   ///
   /// In en, this message translates to:
-  /// **'Generate a PNG sheet of QR code labels for a range of asset IDs.'**
+  /// **'Create a print-ready PDF of QR code labels for a range of asset IDs.'**
   String get reportsLabelDescription;
-
-  /// No description provided for @reportsLabelError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t generate label sheet. Try again.'**
-  String get reportsLabelError;
 
   /// No description provided for @reportsLabelFromId.
   ///
@@ -21097,8 +22025,8 @@ abstract class AppLocalizations {
   /// No description provided for @reportsLabelValidationMaxRange.
   ///
   /// In en, this message translates to:
-  /// **'Max 100 labels per sheet'**
-  String get reportsLabelValidationMaxRange;
+  /// **'Up to {max} labels at a time'**
+  String reportsLabelValidationMaxRange(int max);
 
   /// No description provided for @reportsLabelValidationRange.
   ///
@@ -21247,7 +22175,7 @@ abstract class AppLocalizations {
   /// No description provided for @rolesEmptyHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap + to create a custom role.'**
+  /// **'Create a custom role to choose exactly what members can do.'**
   String get rolesEmptyHint;
 
   /// Recoverable error shown when roles fail to load.
@@ -21265,7 +22193,7 @@ abstract class AppLocalizations {
   /// No description provided for @rolesReadOnlyHint.
   ///
   /// In en, this message translates to:
-  /// **'System roles are read-only. Tap + to create a custom role.'**
+  /// **'System roles are read-only. Create a custom role to choose exactly what members can do.'**
   String get rolesReadOnlyHint;
 
   /// No description provided for @rolesTile.
@@ -21595,7 +22523,7 @@ abstract class AppLocalizations {
   /// No description provided for @securityPasskeysRegistered.
   ///
   /// In en, this message translates to:
-  /// **'You have {count} passkey{count, plural, =1 {} other {s}} registered.'**
+  /// **'{count, plural, =0{No passkeys registered.} =1{1 passkey registered.} other{{count} passkeys registered.}}'**
   String securityPasskeysRegistered(int count);
 
   /// No description provided for @securityPasskeyTitle.
@@ -21697,8 +22625,8 @@ abstract class AppLocalizations {
   /// No description provided for @securityTotpRecoveryCodesRemaining.
   ///
   /// In en, this message translates to:
-  /// **'{count} recovery codes remaining'**
-  String securityTotpRecoveryCodesRemaining(num count);
+  /// **'{count, plural, =0{No recovery codes left} =1{1 recovery code left} other{{count} recovery codes left}}'**
+  String securityTotpRecoveryCodesRemaining(int count);
 
   /// No description provided for @securityTotpRecoveryCodesTitle.
   ///
@@ -21825,12 +22753,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open subscription'**
   String get semanticsOpenSubscription;
-
-  /// Semantic label for opening a template
-  ///
-  /// In en, this message translates to:
-  /// **'Open template'**
-  String get semanticsOpenTemplate;
 
   /// Semantic label for the pause-subscription action
   ///
@@ -22012,6 +22934,12 @@ abstract class AppLocalizations {
   /// **'Server'**
   String get settingsSectionServer;
 
+  /// No description provided for @settingsStorageUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage used: {used} MB'**
+  String settingsStorageUsed(String used);
+
   /// No description provided for @settingsStorageUsage.
   ///
   /// In en, this message translates to:
@@ -22105,7 +23033,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharesEmptyHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap + to create a share link.'**
+  /// **'Create a link so anyone can browse this collection.'**
   String get sharesEmptyHint;
 
   /// No description provided for @sharesTile.
@@ -22276,6 +23204,12 @@ abstract class AppLocalizations {
   /// **'Could not save the aisle order. Try again.'**
   String get shoppingAisleReorderFailed;
 
+  /// No description provided for @shoppingAisleReorderHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder {aisleName}'**
+  String shoppingAisleReorderHandle(String aisleName);
+
   /// No description provided for @shoppingAislesCount.
   ///
   /// In en, this message translates to:
@@ -22299,6 +23233,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spending by store chart'**
   String get shoppingAnalyticsDonutChartLabel;
+
+  /// No description provided for @shoppingAnalyticsEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0 {Bought the same day} =1 {About every day} other {About every {days} days}}'**
+  String shoppingAnalyticsEveryDays(int days);
 
   /// No description provided for @shoppingAnalyticsFrequencyAverageDaysColumn.
   ///
@@ -22359,6 +23299,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No seasonal suggestions are available for this month.'**
   String get shoppingAnalyticsNoSeasonal;
+
+  /// No description provided for @shoppingAnalyticsNoStoreName.
+  ///
+  /// In en, this message translates to:
+  /// **'No store'**
+  String get shoppingAnalyticsNoStoreName;
 
   /// No description provided for @shoppingAnalyticsNoStores.
   ///
@@ -22444,6 +23390,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0 {No purchases} =1 {1 purchase} other {{count} purchases}}'**
   String shoppingAnalyticsPurchasesCount(int count);
 
+  /// No description provided for @shoppingAnalyticsRangeLastMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, =1 {Last month} other {Last {months} months}}'**
+  String shoppingAnalyticsRangeLastMonths(int months);
+
   /// No description provided for @shoppingAnalyticsRankedItemSemantics.
   ///
   /// In en, this message translates to:
@@ -22480,6 +23432,12 @@ abstract class AppLocalizations {
     String lastBought,
     String yearsBought,
   );
+
+  /// No description provided for @shoppingAnalyticsSeasonalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you usually buy in {month} but haven\'t bought yet this year.'**
+  String shoppingAnalyticsSeasonalSubtitle(String month);
 
   /// No description provided for @shoppingAnalyticsSeasonalTitle.
   ///
@@ -22541,11 +23499,23 @@ abstract class AppLocalizations {
   /// **'Top items'**
   String get shoppingAnalyticsTopItemsTitle;
 
+  /// No description provided for @shoppingAnalyticsTotalSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get shoppingAnalyticsTotalSpent;
+
   /// No description provided for @shoppingAnalyticsTotalsTitle.
   ///
   /// In en, this message translates to:
   /// **'Spending trend'**
   String get shoppingAnalyticsTotalsTitle;
+
+  /// No description provided for @shoppingAnalyticsWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'W{week}'**
+  String shoppingAnalyticsWeekLabel(String week);
 
   /// No description provided for @shoppingAnalyticsYearsBought.
   ///
@@ -22835,6 +23805,24 @@ abstract class AppLocalizations {
   /// **'Could not refresh this list. Showing the last loaded data.'**
   String get shoppingDetailShowingCachedData;
 
+  /// No description provided for @shoppingDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get shoppingDiscard;
+
+  /// No description provided for @shoppingDiscardChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes will be lost.'**
+  String get shoppingDiscardChangesBody;
+
+  /// No description provided for @shoppingDiscardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get shoppingDiscardChangesTitle;
+
   /// No description provided for @shoppingDismiss.
   ///
   /// In en, this message translates to:
@@ -23057,6 +24045,108 @@ abstract class AppLocalizations {
   /// **'Item photo'**
   String get shoppingItemPhotoTitle;
 
+  /// No description provided for @shoppingCheckAllFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check all items. Try again.'**
+  String get shoppingCheckAllFailure;
+
+  /// No description provided for @shoppingEditListAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit list'**
+  String get shoppingEditListAction;
+
+  /// No description provided for @shoppingItemDuplicateWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is already on the list.'**
+  String get shoppingItemDuplicateWarning;
+
+  /// No description provided for @shoppingItemHasPhotoSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a photo'**
+  String get shoppingItemHasPhotoSemantics;
+
+  /// No description provided for @shoppingItemLinkedSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to a pantry item'**
+  String get shoppingItemLinkedSemantics;
+
+  /// No description provided for @shoppingItemMenuRecordPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Record price paid'**
+  String get shoppingItemMenuRecordPrice;
+
+  /// No description provided for @shoppingItemPriceEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'est. {price}'**
+  String shoppingItemPriceEstimate(String price);
+
+  /// No description provided for @shoppingItemPricePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'paid {price}'**
+  String shoppingItemPricePaid(String price);
+
+  /// No description provided for @shoppingItemQuantityBumped.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already on the list. Quantity is now {quantity}.'**
+  String shoppingItemQuantityBumped(String name, int quantity);
+
+  /// No description provided for @shoppingItemRestoreFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore the item. Try again.'**
+  String get shoppingItemRestoreFailure;
+
+  /// No description provided for @shoppingItemRestoredWithoutPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Item restored, but its photo couldn\'t be restored.'**
+  String get shoppingItemRestoredWithoutPhoto;
+
+  /// No description provided for @shoppingListUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'List updated'**
+  String get shoppingListUpdated;
+
+  /// No description provided for @shoppingListUpdateFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the list. Try again.'**
+  String get shoppingListUpdateFailure;
+
+  /// No description provided for @shoppingMoveToNewListFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not move the items to a new list. Try again.'**
+  String get shoppingMoveToNewListFailure;
+
+  /// No description provided for @shoppingPhotoLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the photo.'**
+  String get shoppingPhotoLoadFailure;
+
+  /// No description provided for @shoppingQuantityDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get shoppingQuantityDecrease;
+
+  /// No description provided for @shoppingQuantityIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get shoppingQuantityIncrease;
+
   /// No description provided for @shoppingItemToggleFailure.
   ///
   /// In en, this message translates to:
@@ -23205,6 +24295,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. Weekly groceries'**
   String get shoppingListNameHint;
+
+  /// No description provided for @shoppingListNameFromTemplateHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave blank to use the template\'s name.'**
+  String get shoppingListNameFromTemplateHelper;
 
   /// No description provided for @shoppingListNameLabel.
   ///
@@ -23593,7 +24689,7 @@ abstract class AppLocalizations {
   /// No description provided for @shoppingPhotoRequirements.
   ///
   /// In en, this message translates to:
-  /// **'Choose a JPG, PNG, WebP, HEIC, or HEIF image up to 10 MB.'**
+  /// **'Choose a JPG, PNG, WebP, or GIF image up to 10 MB.'**
   String get shoppingPhotoRequirements;
 
   /// No description provided for @shoppingPhotoTooLarge.
@@ -24112,6 +25208,12 @@ abstract class AppLocalizations {
   /// **'Could not load templates. Try again.'**
   String get shoppingTemplatesLoadFailure;
 
+  /// No description provided for @shoppingTemplatesGoToLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to shopping lists'**
+  String get shoppingTemplatesGoToLists;
+
   /// No description provided for @shoppingTemplatesLoading.
   ///
   /// In en, this message translates to:
@@ -24184,6 +25286,12 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get shoppingTripDone;
 
+  /// No description provided for @shoppingTripFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish trip'**
+  String get shoppingTripFinish;
+
   /// No description provided for @shoppingTripEmptySubtitle.
   ///
   /// In en, this message translates to:
@@ -24226,6 +25334,18 @@ abstract class AppLocalizations {
   /// **'No stores saved. Add a store before starting a trip.'**
   String get shoppingTripNoStores;
 
+  /// No description provided for @shoppingTripNotAtStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at this store'**
+  String get shoppingTripNotAtStore;
+
+  /// No description provided for @shoppingTripOtherItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Other items'**
+  String get shoppingTripOtherItems;
+
   /// No description provided for @shoppingTripRefreshFailure.
   ///
   /// In en, this message translates to:
@@ -24261,6 +25381,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shopping Trip'**
   String get shoppingTripTitle;
+
+  /// No description provided for @shoppingUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get shoppingUndo;
+
+  /// No description provided for @shoppingRestoreListAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get shoppingRestoreListAction;
+
+  /// No description provided for @shoppingListRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'List restored'**
+  String get shoppingListRestored;
+
+  /// No description provided for @shoppingListRestoreFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore the list. Try again.'**
+  String get shoppingListRestoreFailure;
+
+  /// No description provided for @shoppingNewItemsSyncPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{created} synced to the template, {failed} could not be synced'**
+  String shoppingNewItemsSyncPartial(int created, int failed);
+
+  /// No description provided for @shoppingListStoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Store (optional)'**
+  String get shoppingListStoreLabel;
+
+  /// No description provided for @shoppingListNoStore.
+  ///
+  /// In en, this message translates to:
+  /// **'No store'**
+  String get shoppingListNoStore;
+
+  /// No description provided for @shoppingListNoColor.
+  ///
+  /// In en, this message translates to:
+  /// **'No color'**
+  String get shoppingListNoColor;
+
+  /// No description provided for @shoppingStoreListsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists for this store'**
+  String get shoppingStoreListsTitle;
+
+  /// No description provided for @shoppingStoreListsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No open lists for this store.'**
+  String get shoppingStoreListsEmpty;
 
   /// No description provided for @shoppingTripToggleFailure.
   ///
@@ -24739,7 +25919,7 @@ abstract class AppLocalizations {
   /// cancelled
   ///
   /// In en, this message translates to:
-  /// **'cancelled'**
+  /// **'Cancelled'**
   String get subscriptionStatusCancelled;
 
   /// paused
@@ -26554,24 +27734,6 @@ abstract class AppLocalizations {
   /// **'Could not load templates. Pull down to retry.'**
   String get templatesLoadError;
 
-  /// No description provided for @templatesLocationPickerBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Location is optional. Skip to create the item without a location.'**
-  String get templatesLocationPickerBody;
-
-  /// No description provided for @templatesLocationPickerSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip, no location'**
-  String get templatesLocationPickerSkip;
-
-  /// No description provided for @templatesLocationPickerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a location'**
-  String get templatesLocationPickerTitle;
-
   /// No description provided for @templatesModule.
   ///
   /// In en, this message translates to:
@@ -27289,13 +28451,13 @@ abstract class AppLocalizations {
   /// No description provided for @toolsWipeBody.
   ///
   /// In en, this message translates to:
-  /// **'This will permanently delete all items, locations, and related data. This cannot be undone.'**
+  /// **'Permanently delete every item in this collection.'**
   String get toolsWipeBody;
 
   /// No description provided for @toolsWipeConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Wipe Everything'**
+  /// **'Delete all items'**
   String get toolsWipeConfirm;
 
   /// No description provided for @toolsWipeConfirmLabel.
@@ -27361,7 +28523,7 @@ abstract class AppLocalizations {
   /// No description provided for @trashDeleteForever.
   ///
   /// In en, this message translates to:
-  /// **'Delete Forever'**
+  /// **'Delete forever'**
   String get trashDeleteForever;
 
   /// No description provided for @trashDeleteForeverConfirm.
@@ -31612,6 +32774,12 @@ abstract class AppLocalizations {
   /// **'Contact'**
   String get wardrobeLendingContactLabel;
 
+  /// No description provided for @wardrobeLendingLentToValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent to {contact}'**
+  String wardrobeLendingLentToValue(String contact);
+
   /// No description provided for @wardrobeLendingDueBackRequired.
   ///
   /// In en, this message translates to:
@@ -31978,12 +33146,6 @@ abstract class AppLocalizations {
   /// **'Slot'**
   String get wardrobeLookItemSlotLabel;
 
-  /// No description provided for @wardrobeLookItemPositionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Position'**
-  String get wardrobeLookItemPositionLabel;
-
   /// No description provided for @wardrobeRulesLoadError.
   ///
   /// In en, this message translates to:
@@ -32224,12 +33386,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t save this plan'**
   String get wardrobeCalendarPlanSaveError;
 
-  /// No description provided for @wardrobeCalendarNoteNotPersistedWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan saved, but the note couldn\'t be updated (a known server limitation)'**
-  String get wardrobeCalendarNoteNotPersistedWarning;
-
   /// No description provided for @wardrobeCalendarPlanLookLabel.
   ///
   /// In en, this message translates to:
@@ -32241,12 +33397,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note'**
   String get wardrobeCalendarPlanNoteLabel;
-
-  /// No description provided for @wardrobeCalendarNotePersistWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Note changes may not be saved (known server limitation)'**
-  String get wardrobeCalendarNotePersistWarning;
 
   /// No description provided for @wardrobeCalendarPlanStateMatched.
   ///
@@ -32536,12 +33686,6 @@ abstract class AppLocalizations {
   /// **'Skip this column'**
   String get wardrobeImportSpreadsheetSkipColumn;
 
-  /// No description provided for @wardrobeImportSpreadsheetUploadAction.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1 {Import 1 column} other {Import {count} columns}}'**
-  String wardrobeImportSpreadsheetUploadAction(int count);
-
   /// No description provided for @wardrobeImportSpreadsheetDoneAction.
   ///
   /// In en, this message translates to:
@@ -32679,12 +33823,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared wardrobe'**
   String get wardrobeSharedViewerTitle;
-
-  /// No description provided for @wardrobeSharedViewerSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared by {label}'**
-  String wardrobeSharedViewerSubtitle(String label);
 
   /// No description provided for @wardrobeSharedViewerEmpty.
   ///
@@ -33081,12 +34219,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo proposal batches'**
   String get wardrobeAiAuditPerceptionHeader;
-
-  /// No description provided for @wardrobeAiAuditAccepted.
-  ///
-  /// In en, this message translates to:
-  /// **'accepted'**
-  String get wardrobeAiAuditAccepted;
 
   /// No description provided for @wardrobeStatsRebuildAction.
   ///
@@ -35938,6 +37070,678 @@ abstract class AppLocalizations {
   /// **'Manage help and support destinations for this instance.'**
   String get adminSupportLinksSubtitle;
 
+  /// No description provided for @adminAuthAllowedDomains.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed email domains'**
+  String get adminAuthAllowedDomains;
+
+  /// No description provided for @adminAuthAllowedDomainsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate with commas. Leave empty to allow any domain.'**
+  String get adminAuthAllowedDomainsHelper;
+
+  /// No description provided for @adminAuthAuthUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorization URL'**
+  String get adminAuthAuthUrl;
+
+  /// No description provided for @adminAuthAutoRedirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Redirect to this provider'**
+  String get adminAuthAutoRedirect;
+
+  /// No description provided for @adminAuthAutoRedirectHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the sign-in page and go straight to the provider.'**
+  String get adminAuthAutoRedirectHelper;
+
+  /// No description provided for @adminAuthAutoRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Create accounts automatically'**
+  String get adminAuthAutoRegister;
+
+  /// No description provided for @adminAuthAutoRegisterHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'New users get an account the first time they sign in.'**
+  String get adminAuthAutoRegisterHelper;
+
+  /// No description provided for @adminAuthButtonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in button text'**
+  String get adminAuthButtonText;
+
+  /// No description provided for @adminAuthClientSecretKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to keep the current secret.'**
+  String get adminAuthClientSecretKeep;
+
+  /// No description provided for @adminAuthCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider added.'**
+  String get adminAuthCreated;
+
+  /// No description provided for @adminAuthDeleteNamedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String adminAuthDeleteNamedTitle(String name);
+
+  /// No description provided for @adminAuthDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider deleted.'**
+  String get adminAuthDeleted;
+
+  /// No description provided for @adminAuthDisableInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable instead'**
+  String get adminAuthDisableInstead;
+
+  /// No description provided for @adminAuthDisabledInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider disabled. Linked accounts were kept.'**
+  String get adminAuthDisabledInstead;
+
+  /// No description provided for @adminAuthIssuerUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Issuer URL'**
+  String get adminAuthIssuerUrl;
+
+  /// No description provided for @adminAuthLinkedUsersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some users sign in with this provider, so it can\'t be deleted. Disable it instead? Their accounts are kept.'**
+  String get adminAuthLinkedUsersBody;
+
+  /// No description provided for @adminAuthLinkedUsersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider in use'**
+  String get adminAuthLinkedUsersTitle;
+
+  /// No description provided for @adminAuthPresetCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom OAuth 2.0'**
+  String get adminAuthPresetCustom;
+
+  /// No description provided for @adminAuthPresetGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub'**
+  String get adminAuthPresetGithub;
+
+  /// No description provided for @adminAuthPresetGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get adminAuthPresetGoogle;
+
+  /// No description provided for @adminAuthPresetOidc.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenID Connect'**
+  String get adminAuthPresetOidc;
+
+  /// No description provided for @adminAuthProviderType.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider type'**
+  String get adminAuthProviderType;
+
+  /// No description provided for @adminAuthRedirectUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Redirect URL'**
+  String get adminAuthRedirectUrl;
+
+  /// No description provided for @adminAuthRedirectUrlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this URL with the provider.'**
+  String get adminAuthRedirectUrlHelper;
+
+  /// No description provided for @adminAuthScopes.
+  ///
+  /// In en, this message translates to:
+  /// **'Scopes'**
+  String get adminAuthScopes;
+
+  /// No description provided for @adminAuthScopesHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate with spaces. Leave empty for the provider defaults.'**
+  String get adminAuthScopesHelper;
+
+  /// No description provided for @adminAuthSlug.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifier'**
+  String get adminAuthSlug;
+
+  /// No description provided for @adminAuthSlugHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowercase letters, numbers and dashes. Part of the sign-in URL; can\'t be changed later.'**
+  String get adminAuthSlugHelper;
+
+  /// No description provided for @adminAuthSlugInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use lowercase letters, numbers and dashes.'**
+  String get adminAuthSlugInvalid;
+
+  /// No description provided for @adminAuthToggleSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable {name}'**
+  String adminAuthToggleSemantics(String name);
+
+  /// No description provided for @adminAuthTokenUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Token URL'**
+  String get adminAuthTokenUrl;
+
+  /// No description provided for @adminAuthUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider updated.'**
+  String get adminAuthUpdated;
+
+  /// No description provided for @adminAuthUserinfoUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'User info URL'**
+  String get adminAuthUserinfoUrl;
+
+  /// No description provided for @adminBackupActionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups cover the collection you are currently using.'**
+  String get adminBackupActionsHint;
+
+  /// No description provided for @adminBackupCancelJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get adminBackupCancelJob;
+
+  /// No description provided for @adminBackupDayOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of month'**
+  String get adminBackupDayOfMonth;
+
+  /// No description provided for @adminBackupDayOfMonthHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Days 29 to 31 are not available so every month runs.'**
+  String get adminBackupDayOfMonthHelper;
+
+  /// No description provided for @adminBackupDayOfMonthValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String adminBackupDayOfMonthValue(int day);
+
+  /// No description provided for @adminBackupDayOfWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of week'**
+  String get adminBackupDayOfWeek;
+
+  /// No description provided for @adminBackupDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup deleted.'**
+  String get adminBackupDeleted;
+
+  /// No description provided for @adminBackupDestinationsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Stored on the server} =1{1 extra destination} other{{count} extra destinations}}'**
+  String adminBackupDestinationsCount(int count);
+
+  /// No description provided for @adminBackupDestinationsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote destinations (S3, WebDAV, Google Drive) are managed in the web admin and kept when you edit a schedule here.'**
+  String get adminBackupDestinationsNote;
+
+  /// No description provided for @adminBackupExportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup created.'**
+  String get adminBackupExportDone;
+
+  /// No description provided for @adminBackupFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get adminBackupFrequency;
+
+  /// No description provided for @adminBackupFrequencyDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get adminBackupFrequencyDaily;
+
+  /// No description provided for @adminBackupFrequencyMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get adminBackupFrequencyMonthly;
+
+  /// No description provided for @adminBackupFrequencyWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get adminBackupFrequencyWeekly;
+
+  /// No description provided for @adminBackupImportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore finished.'**
+  String get adminBackupImportDone;
+
+  /// No description provided for @adminBackupImporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get adminBackupImporting;
+
+  /// No description provided for @adminBackupIncludeAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Include attachments'**
+  String get adminBackupIncludeAttachments;
+
+  /// No description provided for @adminBackupInvalidArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t a valid Hoomi backup.'**
+  String get adminBackupInvalidArchive;
+
+  /// No description provided for @adminBackupJobFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup job failed.'**
+  String get adminBackupJobFailed;
+
+  /// No description provided for @adminBackupJobRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'A backup or restore is already running. Try again when it finishes.'**
+  String get adminBackupJobRunning;
+
+  /// No description provided for @adminBackupJobUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost track of the job. Pull to refresh to check its result.'**
+  String get adminBackupJobUnknown;
+
+  /// No description provided for @adminBackupJobWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished with warnings.'**
+  String get adminBackupJobWarnings;
+
+  /// No description provided for @adminBackupLastRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Last run {date}'**
+  String adminBackupLastRun(String date);
+
+  /// No description provided for @adminBackupNeverRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Not run yet'**
+  String get adminBackupNeverRun;
+
+  /// No description provided for @adminBackupOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the collection owner can manage backups.'**
+  String get adminBackupOwnerOnly;
+
+  /// No description provided for @adminBackupRestoreConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace data'**
+  String get adminBackupRestoreConfirmAction;
+
+  /// No description provided for @adminBackupRestoreConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All current data in this collection will be deleted and replaced with the contents of {file}. This can\'t be undone.'**
+  String adminBackupRestoreConfirmBody(String file);
+
+  /// No description provided for @adminBackupRestoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all data?'**
+  String get adminBackupRestoreConfirmTitle;
+
+  /// No description provided for @adminBackupRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups to keep'**
+  String get adminBackupRetention;
+
+  /// No description provided for @adminBackupRetentionHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 1 and 100. Older backups are removed.'**
+  String get adminBackupRetentionHelper;
+
+  /// No description provided for @adminBackupScheduleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule deleted.'**
+  String get adminBackupScheduleDeleted;
+
+  /// No description provided for @adminBackupScheduleEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule active'**
+  String get adminBackupScheduleEnabled;
+
+  /// No description provided for @adminBackupScheduleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule saved.'**
+  String get adminBackupScheduleSaved;
+
+  /// No description provided for @adminBackupScheduledBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get adminBackupScheduledBadge;
+
+  /// No description provided for @adminBackupStrategyMergeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds records from the backup and keeps existing data.'**
+  String get adminBackupStrategyMergeHelp;
+
+  /// No description provided for @adminBackupStrategyReplaceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes current data, then restores the backup. Can\'t be undone.'**
+  String get adminBackupStrategyReplaceHelp;
+
+  /// No description provided for @adminBackupTimeOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time (UTC)'**
+  String get adminBackupTimeOfDay;
+
+  /// No description provided for @adminBackupTimeUtc.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} UTC'**
+  String adminBackupTimeUtc(String time);
+
+  /// No description provided for @adminBrandingLogoFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG, JPEG or WebP image.'**
+  String get adminBrandingLogoFormats;
+
+  /// No description provided for @adminBrandingLogoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo removed.'**
+  String get adminBrandingLogoRemoved;
+
+  /// No description provided for @adminBrandingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Branding saved.'**
+  String get adminBrandingSaved;
+
+  /// No description provided for @adminErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this.'**
+  String get adminErrorForbidden;
+
+  /// No description provided for @adminErrorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get adminErrorOffline;
+
+  /// No description provided for @adminInstanceMaintenanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a weekly one-hour window for updates.'**
+  String get adminInstanceMaintenanceDescription;
+
+  /// No description provided for @adminInstanceMaintenanceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance window'**
+  String get adminInstanceMaintenanceSection;
+
+  /// No description provided for @adminInstanceSecurityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how long security events are kept.'**
+  String get adminInstanceSecurityDescription;
+
+  /// No description provided for @adminInstanceSecuritySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Security events'**
+  String get adminInstanceSecuritySection;
+
+  /// No description provided for @adminKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get adminKeepEditing;
+
+  /// No description provided for @adminLandingPageModeCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom HTML'**
+  String get adminLandingPageModeCode;
+
+  /// No description provided for @adminLandingPageModeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what visitors see before they sign in.'**
+  String get adminLandingPageModeDescription;
+
+  /// No description provided for @adminLandingPageModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Page type'**
+  String get adminLandingPageModeLabel;
+
+  /// No description provided for @adminLandingPageModeVisual.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard layout'**
+  String get adminLandingPageModeVisual;
+
+  /// No description provided for @adminLandingPageSanitizedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Scripts, event handlers and embedded frames are removed when you save.'**
+  String get adminLandingPageSanitizedNote;
+
+  /// No description provided for @adminLandingPageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Landing page saved.'**
+  String get adminLandingPageSaved;
+
+  /// No description provided for @adminLandingPageVisualHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Hero, features and call to action. Edit its text in the web admin.'**
+  String get adminLandingPageVisualHelper;
+
+  /// No description provided for @adminMaintenanceBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a banner before maintenance'**
+  String get adminMaintenanceBanner;
+
+  /// No description provided for @adminMaintenanceDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get adminMaintenanceDay;
+
+  /// No description provided for @adminMaintenanceEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable maintenance window'**
+  String get adminMaintenanceEnabled;
+
+  /// No description provided for @adminMaintenanceTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time (UTC)'**
+  String get adminMaintenanceTime;
+
+  /// No description provided for @adminMaintenanceTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 24-hour HH:MM, for example 02:00.'**
+  String get adminMaintenanceTimeInvalid;
+
+  /// No description provided for @adminMcpAccessFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full access'**
+  String get adminMcpAccessFull;
+
+  /// No description provided for @adminMcpAccessFullHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Read, change and delete data.'**
+  String get adminMcpAccessFullHelp;
+
+  /// No description provided for @adminMcpAccessReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only'**
+  String get adminMcpAccessReadOnly;
+
+  /// No description provided for @adminMcpAccessReadOnlyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistants can look things up but not change them.'**
+  String get adminMcpAccessReadOnlyHelp;
+
+  /// No description provided for @adminMcpAccessReadWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and write'**
+  String get adminMcpAccessReadWrite;
+
+  /// No description provided for @adminMcpAccessReadWriteHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Read data and create or update records.'**
+  String get adminMcpAccessReadWriteHelp;
+
+  /// No description provided for @adminMcpApiKeysBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistants connect with personal API keys. Each key can be limited further.'**
+  String get adminMcpApiKeysBody;
+
+  /// No description provided for @adminMcpApiKeysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'API keys'**
+  String get adminMcpApiKeysTitle;
+
+  /// No description provided for @adminMcpManageApiKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage API keys'**
+  String get adminMcpManageApiKeys;
+
+  /// No description provided for @adminMcpScopeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to the collection you are currently using.'**
+  String get adminMcpScopeNote;
+
+  /// No description provided for @adminModuleNotInPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included in the current plan'**
+  String get adminModuleNotInPlan;
+
+  /// No description provided for @adminModuleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get adminModuleRequired;
+
+  /// No description provided for @adminPositiveIntegerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of 1 or more.'**
+  String get adminPositiveIntegerError;
+
+  /// No description provided for @adminReplaceLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace logo'**
+  String get adminReplaceLogo;
+
+  /// No description provided for @adminScopeActiveCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to the collection you are currently using.'**
+  String get adminScopeActiveCollection;
+
+  /// No description provided for @adminSecurityExportBeforePurge.
+  ///
+  /// In en, this message translates to:
+  /// **'Export events before they are deleted'**
+  String get adminSecurityExportBeforePurge;
+
+  /// No description provided for @adminSecurityRetentionDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep events for (days)'**
+  String get adminSecurityRetentionDays;
+
+  /// No description provided for @adminStorageLimitHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'In MB. 0 means unlimited.'**
+  String get adminStorageLimitHelper;
+
+  /// No description provided for @adminSupportLinkNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Link {number}'**
+  String adminSupportLinkNumber(int number);
+
   /// No description provided for @adminTierActionError.
   ///
   /// In en, this message translates to:
@@ -35985,6 +37789,720 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find users and manage their access and instance role.'**
   String get adminUsersSubtitle;
+
+  /// No description provided for @adminFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminFilterAll;
+
+  /// No description provided for @adminUsersFilterBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get adminUsersFilterBlocked;
+
+  /// No description provided for @adminNoMatchesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get adminNoMatchesHeading;
+
+  /// No description provided for @adminNoExpirationUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'An existing expiry date can be moved but not removed.'**
+  String get adminNoExpirationUnsupported;
+
+  /// No description provided for @adminUsersFilterSuperusers.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins'**
+  String get adminUsersFilterSuperusers;
+
+  /// No description provided for @adminUsersSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort users'**
+  String get adminUsersSort;
+
+  /// No description provided for @adminUsersSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get adminUsersSortName;
+
+  /// No description provided for @adminUsersSortEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get adminUsersSortEmail;
+
+  /// No description provided for @adminUsersSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get adminUsersSortNewest;
+
+  /// No description provided for @adminUsersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 user} other{{count} users}}'**
+  String adminUsersCount(int count);
+
+  /// No description provided for @adminUserBadgeSuperuser.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminUserBadgeSuperuser;
+
+  /// No description provided for @adminUserBadge2fa.
+  ///
+  /// In en, this message translates to:
+  /// **'2FA on'**
+  String get adminUserBadge2fa;
+
+  /// No description provided for @adminUserBadgeYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get adminUserBadgeYou;
+
+  /// No description provided for @adminUserMembership.
+  ///
+  /// In en, this message translates to:
+  /// **'{collection} ({role})'**
+  String adminUserMembership(String collection, String role);
+
+  /// No description provided for @adminUserNoCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in any collection'**
+  String get adminUserNoCollections;
+
+  /// No description provided for @adminBlockUserNamedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}?'**
+  String adminBlockUserNamedTitle(String name);
+
+  /// No description provided for @adminBlockUserNamedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'re signed out everywhere and can\'t use Hoomi until you unblock them.'**
+  String get adminBlockUserNamedBody;
+
+  /// No description provided for @adminUnblockUserNamedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock {name}?'**
+  String adminUnblockUserNamedTitle(String name);
+
+  /// No description provided for @adminUnblockUserNamedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They can sign in again right away.'**
+  String get adminUnblockUserNamedBody;
+
+  /// No description provided for @adminDeleteUserNamedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String adminDeleteUserNamedTitle(String name);
+
+  /// No description provided for @adminDeleteUserNamedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Their account and personal data are permanently removed. This can\'t be undone.'**
+  String get adminDeleteUserNamedBody;
+
+  /// No description provided for @adminUserBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'User blocked'**
+  String get adminUserBlocked;
+
+  /// No description provided for @adminUserUnblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'User unblocked'**
+  String get adminUserUnblocked;
+
+  /// No description provided for @adminUserDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'User deleted'**
+  String get adminUserDeleted;
+
+  /// No description provided for @adminUnblockFilterPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get adminUnblockFilterPending;
+
+  /// No description provided for @adminUnblockFilterApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get adminUnblockFilterApproved;
+
+  /// No description provided for @adminUnblockFilterDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied'**
+  String get adminUnblockFilterDenied;
+
+  /// No description provided for @adminUnblockRequestedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested {date}'**
+  String adminUnblockRequestedOn(String date);
+
+  /// No description provided for @adminUnblockAdminReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason given: {reason}'**
+  String adminUnblockAdminReason(String reason);
+
+  /// No description provided for @adminUnblockApprovedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Request approved. The user can sign in again.'**
+  String get adminUnblockApprovedToast;
+
+  /// No description provided for @adminUnblockDeniedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Request denied'**
+  String get adminUnblockDeniedToast;
+
+  /// No description provided for @adminUnblockNoneHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests'**
+  String get adminUnblockNoneHeading;
+
+  /// No description provided for @adminUnblockNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No unblock requests match this filter.'**
+  String get adminUnblockNoneBody;
+
+  /// No description provided for @adminUnblockDenyHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The user sees this reason.'**
+  String get adminUnblockDenyHelper;
+
+  /// No description provided for @adminCollectionsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search collections'**
+  String get adminCollectionsSearch;
+
+  /// No description provided for @adminCollectionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 collection} other{{count} collections}}'**
+  String adminCollectionsCount(int count);
+
+  /// No description provided for @adminCollectionCreatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String adminCollectionCreatedOn(String date);
+
+  /// No description provided for @adminCollectionRequires2fa.
+  ///
+  /// In en, this message translates to:
+  /// **'2FA required'**
+  String get adminCollectionRequires2fa;
+
+  /// No description provided for @adminDeleteCollectionNamedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String adminDeleteCollectionNamedTitle(String name);
+
+  /// No description provided for @adminCollectionDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection deleted'**
+  String get adminCollectionDeleted;
+
+  /// No description provided for @adminMemberChangeRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Change role'**
+  String get adminMemberChangeRole;
+
+  /// No description provided for @adminMemberChangeRoleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Role for {name}'**
+  String adminMemberChangeRoleTitle(String name);
+
+  /// No description provided for @adminRolesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles couldn\'t be loaded.'**
+  String get adminRolesLoadError;
+
+  /// No description provided for @adminMemberRoleUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Role updated'**
+  String get adminMemberRoleUpdated;
+
+  /// No description provided for @adminMemberRoleUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'The role couldn\'t be changed.'**
+  String get adminMemberRoleUpdateError;
+
+  /// No description provided for @adminMemberRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Member removed'**
+  String get adminMemberRemoved;
+
+  /// No description provided for @adminTierFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get adminTierFree;
+
+  /// No description provided for @adminTierPriceInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} · {interval}'**
+  String adminTierPriceInterval(String price, String interval);
+
+  /// No description provided for @adminBillingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No billing interval'**
+  String get adminBillingNone;
+
+  /// No description provided for @adminBillingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get adminBillingMonthly;
+
+  /// No description provided for @adminBillingQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get adminBillingQuarterly;
+
+  /// No description provided for @adminBillingAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get adminBillingAnnual;
+
+  /// No description provided for @adminBillingLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime'**
+  String get adminBillingLifetime;
+
+  /// No description provided for @adminTierBadgeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get adminTierBadgeDefault;
+
+  /// No description provided for @adminTierBadgeTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get adminTierBadgeTrial;
+
+  /// No description provided for @adminTierBadgeInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get adminTierBadgeInactive;
+
+  /// No description provided for @adminTierUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get adminTierUnlimited;
+
+  /// No description provided for @adminTierLimitValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String adminTierLimitValue(String label, String value);
+
+  /// No description provided for @adminTierLimitCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get adminTierLimitCollections;
+
+  /// No description provided for @adminTierLimitMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members per collection'**
+  String get adminTierLimitMembers;
+
+  /// No description provided for @adminTierLimitGuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests per collection'**
+  String get adminTierLimitGuests;
+
+  /// No description provided for @adminTierLimitStorageMb.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage (MB)'**
+  String get adminTierLimitStorageMb;
+
+  /// No description provided for @adminTierLimitAiCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'AI calls per month'**
+  String get adminTierLimitAiCalls;
+
+  /// No description provided for @adminTierLimitApiPerMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'API requests per minute'**
+  String get adminTierLimitApiPerMinute;
+
+  /// No description provided for @adminTierLimitApiPerHour.
+  ///
+  /// In en, this message translates to:
+  /// **'API requests per hour'**
+  String get adminTierLimitApiPerHour;
+
+  /// No description provided for @adminTierTrialDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial length (days)'**
+  String get adminTierTrialDays;
+
+  /// No description provided for @adminTierSectionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get adminTierSectionDetails;
+
+  /// No description provided for @adminTierSectionPricing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pricing'**
+  String get adminTierSectionPricing;
+
+  /// No description provided for @adminTierSectionLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits'**
+  String get adminTierSectionLimits;
+
+  /// No description provided for @adminTierSectionOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get adminTierSectionOptions;
+
+  /// No description provided for @adminTierSlug.
+  ///
+  /// In en, this message translates to:
+  /// **'Slug'**
+  String get adminTierSlug;
+
+  /// No description provided for @adminTierSlugHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowercase letters, numbers and dashes, e.g. pro-plan.'**
+  String get adminTierSlugHelper;
+
+  /// No description provided for @adminTierSlugError.
+  ///
+  /// In en, this message translates to:
+  /// **'Use lowercase letters, numbers and dashes only.'**
+  String get adminTierSlugError;
+
+  /// No description provided for @adminTierDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get adminTierDescription;
+
+  /// No description provided for @adminTierCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get adminTierCurrency;
+
+  /// No description provided for @adminTierCurrencyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 3-letter currency code, e.g. USD.'**
+  String get adminTierCurrencyError;
+
+  /// No description provided for @adminTierBillingInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing interval'**
+  String get adminTierBillingInterval;
+
+  /// No description provided for @adminTierLimitsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'0 means unlimited.'**
+  String get adminTierLimitsHelper;
+
+  /// No description provided for @adminTierActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminTierActive;
+
+  /// No description provided for @adminTierActiveHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Only active tiers can be given to users.'**
+  String get adminTierActiveHelper;
+
+  /// No description provided for @adminTierDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default tier'**
+  String get adminTierDefault;
+
+  /// No description provided for @adminTierDefaultHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'New users get this tier.'**
+  String get adminTierDefaultHelper;
+
+  /// No description provided for @adminTierTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial tier'**
+  String get adminTierTrial;
+
+  /// No description provided for @adminTierTrialHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends after the trial length.'**
+  String get adminTierTrialHelper;
+
+  /// No description provided for @adminTierSortOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort order'**
+  String get adminTierSortOrder;
+
+  /// No description provided for @adminWholeNumberError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number, 0 or more.'**
+  String get adminWholeNumberError;
+
+  /// No description provided for @adminTierCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tier created'**
+  String get adminTierCreated;
+
+  /// No description provided for @adminTierSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tier saved'**
+  String get adminTierSaved;
+
+  /// No description provided for @adminTierDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tier deleted. Users who have it keep it.'**
+  String get adminTierDeactivated;
+
+  /// No description provided for @adminDeleteTierNamedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String adminDeleteTierNamedTitle(String name);
+
+  /// No description provided for @adminDeleteTierSoftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No one new can be given this tier. Users who have it keep it until you change their subscription.'**
+  String get adminDeleteTierSoftBody;
+
+  /// No description provided for @adminManageSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get adminManageSubscription;
+
+  /// No description provided for @adminNoSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscription'**
+  String get adminNoSubscription;
+
+  /// No description provided for @adminSubscriptionExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String adminSubscriptionExpires(String date);
+
+  /// No description provided for @adminSubscriptionNeverExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Never expires'**
+  String get adminSubscriptionNeverExpires;
+
+  /// No description provided for @adminSubscriptionStripe.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed by Stripe'**
+  String get adminSubscriptionStripe;
+
+  /// No description provided for @adminSubStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminSubStatusActive;
+
+  /// No description provided for @adminSubStatusTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get adminSubStatusTrial;
+
+  /// No description provided for @adminSubStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get adminSubStatusExpired;
+
+  /// No description provided for @adminSubStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get adminSubStatusCancelled;
+
+  /// No description provided for @adminSubStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminSubStatusSuspended;
+
+  /// No description provided for @adminNoExpiration.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiration'**
+  String get adminNoExpiration;
+
+  /// No description provided for @adminExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get adminExpiryDate;
+
+  /// No description provided for @adminChooseExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get adminChooseExpiryDate;
+
+  /// No description provided for @adminQuickAdd30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'+30 days'**
+  String get adminQuickAdd30Days;
+
+  /// No description provided for @adminQuickAdd3Months.
+  ///
+  /// In en, this message translates to:
+  /// **'+3 months'**
+  String get adminQuickAdd3Months;
+
+  /// No description provided for @adminQuickAdd1Year.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 year'**
+  String get adminQuickAdd1Year;
+
+  /// No description provided for @adminSubscriptionNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get adminSubscriptionNotes;
+
+  /// No description provided for @adminStripeManagedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed through Stripe'**
+  String get adminStripeManagedTitle;
+
+  /// No description provided for @adminStripeManagedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing this subscription here doesn\'t change what Stripe bills.'**
+  String get adminStripeManagedBody;
+
+  /// No description provided for @adminChangeAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Change anyway'**
+  String get adminChangeAnyway;
+
+  /// No description provided for @adminSubscriptionUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription updated'**
+  String get adminSubscriptionUpdated;
+
+  /// No description provided for @adminSelectAllVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get adminSelectAllVisible;
+
+  /// No description provided for @adminSelectUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {name}'**
+  String adminSelectUser(String name);
+
+  /// No description provided for @adminClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get adminClearSelection;
+
+  /// No description provided for @adminBulkAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {tier} to the selected users?'**
+  String adminBulkAssignTitle(String tier);
+
+  /// No description provided for @adminBulkAssignBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 user gets this tier.} other{{count} users get this tier.}}'**
+  String adminBulkAssignBody(int count);
+
+  /// No description provided for @adminBulkAssignDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Tier given to 1 user} other{Tier given to {count} users}}'**
+  String adminBulkAssignDone(int count);
+
+  /// No description provided for @adminBulkAssignPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 user couldn\'t be updated and is still selected.} other{{count} users couldn\'t be updated and are still selected.}}'**
+  String adminBulkAssignPartial(int count);
 
   /// No description provided for @clearSearch.
   ///
@@ -36075,6 +38593,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passkey management is not available in this app yet.'**
   String get securityPasskeyUnavailable;
+
+  /// No description provided for @authSocialDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue with'**
+  String get authSocialDivider;
+
+  /// No description provided for @authSocialContinueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with {provider}'**
+  String authSocialContinueWith(String provider);
+
+  /// No description provided for @authSocialSso.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with single sign-on'**
+  String get authSocialSso;
+
+  /// No description provided for @authSocialLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in with that provider didn\'t finish. Please try again.'**
+  String get authSocialLoginFailed;
+
+  /// No description provided for @authSocialOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the browser.'**
+  String get authSocialOpenFailed;
+
+  /// No description provided for @profileReauthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get profileReauthTitle;
+
+  /// No description provided for @profileReauthBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password or a two-factor code to continue.'**
+  String get profileReauthBody;
+
+  /// No description provided for @profileReauthPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get profileReauthPassword;
+
+  /// No description provided for @profileReauthCode.
+  ///
+  /// In en, this message translates to:
+  /// **'2FA or recovery code'**
+  String get profileReauthCode;
+
+  /// No description provided for @profileReauthUseCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a 2FA or recovery code instead'**
+  String get profileReauthUseCode;
+
+  /// No description provided for @profileReauthUsePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your password instead'**
+  String get profileReauthUsePassword;
+
+  /// No description provided for @profileReauthWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t match. Try again.'**
+  String get profileReauthWrong;
+
+  /// No description provided for @profileReauthConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get profileReauthConfirm;
+
+  /// No description provided for @profileEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already used by another account.'**
+  String get profileEmailTaken;
+
+  /// No description provided for @profileSessionsSignOutOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out all other devices'**
+  String get profileSessionsSignOutOthers;
+
+  /// No description provided for @profileSessionsSignOutOthersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other device signed in to your account will be signed out. This device stays signed in.'**
+  String get profileSessionsSignOutOthersBody;
+
+  /// No description provided for @profileSessionsSignedOutOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No other devices were signed in.} =1{Signed out 1 device.} other{Signed out {count} devices.}}'**
+  String profileSessionsSignedOutOthers(int count);
+
+  /// No description provided for @profileEventsShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show older events'**
+  String get profileEventsShowMore;
+
+  /// No description provided for @profileEventEmailChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address changed'**
+  String get profileEventEmailChanged;
+
+  /// No description provided for @profileEventSessionRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Session signed out'**
+  String get profileEventSessionRevoked;
+
+  /// No description provided for @profileEventLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed sign-in attempt'**
+  String get profileEventLoginFailed;
+
+  /// No description provided for @profileEventPasskeyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey added'**
+  String get profileEventPasskeyAdded;
+
+  /// No description provided for @profileEventPasskeyRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey removed'**
+  String get profileEventPasskeyRemoved;
+
+  /// No description provided for @profilePasskeyAddOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'To add a passkey, open Hoomi in a web browser.'**
+  String get profilePasskeyAddOnWeb;
+
+  /// No description provided for @profilePasskeyUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey'**
+  String get profilePasskeyUnnamed;
+
+  /// No description provided for @profilePasskeyLastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {date}'**
+  String profilePasskeyLastUsed(String date);
+
+  /// No description provided for @profilePasskeyAddedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String profilePasskeyAddedOn(String date);
+
+  /// No description provided for @profilePasskeyRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get profilePasskeyRename;
+
+  /// No description provided for @profilePasskeyRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename passkey'**
+  String get profilePasskeyRenameTitle;
+
+  /// No description provided for @profilePasskeyNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profilePasskeyNameLabel;
+
+  /// No description provided for @profilePasskeyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get profilePasskeyRemove;
+
+  /// No description provided for @profilePasskeyRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this passkey?'**
+  String get profilePasskeyRemoveTitle;
+
+  /// No description provided for @profilePasskeyRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t be able to use it to sign in anymore.'**
+  String get profilePasskeyRemoveBody;
+
+  /// No description provided for @profilePasskeyRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey removed.'**
+  String get profilePasskeyRemoved;
+
+  /// No description provided for @profilePasskeyRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey renamed.'**
+  String get profilePasskeyRenamed;
+
+  /// No description provided for @profileLinkAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Link another account'**
+  String get profileLinkAccount;
+
+  /// No description provided for @profileLinkAccountPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a provider to link'**
+  String get profileLinkAccountPick;
+
+  /// No description provided for @profileLinkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start linking. Check the connection and try again.'**
+  String get profileLinkOpenFailed;
+
+  /// No description provided for @profileLinkSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account linked.'**
+  String get profileLinkSuccess;
+
+  /// No description provided for @profileLinkAlreadyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'That account is already linked to a Hoomi user.'**
+  String get profileLinkAlreadyLinked;
+
+  /// No description provided for @profileLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking didn\'t finish. Please try again.'**
+  String get profileLinkFailed;
 
   /// No description provided for @securityDeleteAccountEmailLabel.
   ///
@@ -36529,7 +39293,7 @@ abstract class AppLocalizations {
   /// No description provided for @expensesTransactionsAllSearch.
   ///
   /// In en, this message translates to:
-  /// **'Search transactions'**
+  /// **'Search note, merchant or place'**
   String get expensesTransactionsAllSearch;
 
   /// No description provided for @expensesTransactionsAllSelected.
@@ -36922,36 +39686,6 @@ abstract class AppLocalizations {
   /// **'No items found'**
   String get maintenanceNoItemsFound;
 
-  /// No description provided for @reportsLabelReplaceMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Replace-Hoomi mode'**
-  String get reportsLabelReplaceMode;
-
-  /// No description provided for @reportsLabelReplaceNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No replacement'**
-  String get reportsLabelReplaceNone;
-
-  /// No description provided for @reportsLabelReplaceAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Replace all text'**
-  String get reportsLabelReplaceAll;
-
-  /// No description provided for @reportsLabelReplaceCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom text replacement'**
-  String get reportsLabelReplaceCustom;
-
-  /// No description provided for @reportsLabelReplaceRegex.
-  ///
-  /// In en, this message translates to:
-  /// **'Regex replacement'**
-  String get reportsLabelReplaceRegex;
-
   /// No description provided for @moduleOffNotice.
   ///
   /// In en, this message translates to:
@@ -37035,6 +39769,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Build shopping lists and track store trips.'**
   String get shoppingModuleDescription;
+
+  /// No description provided for @shoppingStoreAddAisleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add aisle. Try again.'**
+  String get shoppingStoreAddAisleFailed;
+
+  /// No description provided for @shoppingStoreAddAisleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add aisle'**
+  String get shoppingStoreAddAisleTitle;
+
+  /// No description provided for @shoppingStoreAddressOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Address (optional)'**
+  String get shoppingStoreAddressOptional;
+
+  /// No description provided for @shoppingStoresClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get shoppingStoresClearSearch;
+
+  /// No description provided for @shoppingStoresNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No stores match \"{query}\"'**
+  String shoppingStoresNoMatches(String query);
+
+  /// No description provided for @shoppingStoresSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stores…'**
+  String get shoppingStoresSearchHint;
+
+  /// No description provided for @shoppingStoresSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (A–Z)'**
+  String get shoppingStoresSortName;
+
+  /// No description provided for @shoppingStoresSortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently updated'**
+  String get shoppingStoresSortRecent;
+
+  /// No description provided for @shoppingStoresSortTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort stores'**
+  String get shoppingStoresSortTooltip;
 
   /// No description provided for @subscriptionTrackerModuleDescription.
   ///
@@ -37137,6 +39925,8906 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse modules'**
   String get dashboardDiscoverBrowse;
+
+  /// Chip on the discover-modules card counting disabled modules not listed as chips
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String dashboardDiscoverMoreCount(int count);
+
+  /// No description provided for @dashboardGreetingAfternoonWithUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {firstName}'**
+  String dashboardGreetingAfternoonWithUser(String firstName);
+
+  /// No description provided for @dashboardGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get dashboardGreetingAfternoon;
+
+  /// No description provided for @dashboardGreetingEveningWithUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {firstName}'**
+  String dashboardGreetingEveningWithUser(String firstName);
+
+  /// No description provided for @dashboardGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get dashboardGreetingEvening;
+
+  /// Screen-reader value of a dashboard stat card while its number loads
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get dashboardStatLoading;
+
+  /// No description provided for @dashboardNoHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No home found'**
+  String get dashboardNoHomeTitle;
+
+  /// No description provided for @dashboardNoHomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You aren\'t a member of any home yet. Create your own, or join one with an invite from someone in your household.'**
+  String get dashboardNoHomeBody;
+
+  /// No description provided for @dashboardNoHomeCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a home'**
+  String get dashboardNoHomeCreateAction;
+
+  /// No description provided for @dashboardNoHomeJoinAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with invite code'**
+  String get dashboardNoHomeJoinAction;
+
+  /// No description provided for @dashboardNoHomeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Home name'**
+  String get dashboardNoHomeNameLabel;
+
+  /// No description provided for @dashboardNoHomeNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Our apartment'**
+  String get dashboardNoHomeNameHint;
+
+  /// No description provided for @dashboardNoHomeNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for your home'**
+  String get dashboardNoHomeNameRequired;
+
+  /// No description provided for @dashboardNoHomeCreateSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create home'**
+  String get dashboardNoHomeCreateSubmit;
+
+  /// No description provided for @dashboardNoHomeCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the home. Try again.'**
+  String get dashboardNoHomeCreateError;
+
+  /// No description provided for @dashboardNoHomeCreateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the number of homes your plan allows.'**
+  String get dashboardNoHomeCreateLimit;
+
+  /// No description provided for @dashboardNoHomeJoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a home'**
+  String get dashboardNoHomeJoinTitle;
+
+  /// No description provided for @dashboardNoHomeJoinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the invite code, or paste the invite link someone shared with you.'**
+  String get dashboardNoHomeJoinBody;
+
+  /// No description provided for @dashboardNoHomeCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code or link'**
+  String get dashboardNoHomeCodeLabel;
+
+  /// No description provided for @dashboardNoHomeCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an invite code or link'**
+  String get dashboardNoHomeCodeRequired;
+
+  /// No description provided for @dashboardNoHomeCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a valid invite code or link'**
+  String get dashboardNoHomeCodeInvalid;
+
+  /// No description provided for @dashboardNoHomeJoinSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Join home'**
+  String get dashboardNoHomeJoinSubmit;
+
+  /// No description provided for @dashboardNoHomeJoinNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite matches this code. Check it and try again.'**
+  String get dashboardNoHomeJoinNotFound;
+
+  /// No description provided for @dashboardNoHomeJoinUnusable.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite can\'t be used. It may have expired or been used up, or you may already be a member.'**
+  String get dashboardNoHomeJoinUnusable;
+
+  /// No description provided for @dashboardNoHomeJoinFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This home has reached its member limit.'**
+  String get dashboardNoHomeJoinFull;
+
+  /// No description provided for @dashboardNoHomeJoinExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite has expired. Ask for a new one.'**
+  String get dashboardNoHomeJoinExpired;
+
+  /// No description provided for @dashboardNoHomeJoinUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite has already been used up. Ask for a new one.'**
+  String get dashboardNoHomeJoinUsedUp;
+
+  /// No description provided for @dashboardNoHomeJoinAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already a member of this home.'**
+  String get dashboardNoHomeJoinAlreadyMember;
+
+  /// No description provided for @dashboardNoHomeOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Connect to the internet and try again.'**
+  String get dashboardNoHomeOffline;
+
+  /// Snackbar after creating or joining a home from the no-home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {name}'**
+  String dashboardNoHomeWelcome(String name);
+
+  /// No description provided for @dashboardHomeLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your home'**
+  String get dashboardHomeLoadErrorTitle;
+
+  /// No description provided for @dashboardHomeLoadErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get dashboardHomeLoadErrorBody;
+
+  /// No description provided for @dashboardSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get dashboardSignOut;
+
+  /// No description provided for @dashboardCustomizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder. Switch off the sections you don\'t need.'**
+  String get dashboardCustomizeHint;
+
+  /// No description provided for @dashboardCustomizeDragHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder {section}'**
+  String dashboardCustomizeDragHandle(String section);
+
+  /// No description provided for @dashboardAllHiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dashboard is empty'**
+  String get dashboardAllHiddenTitle;
+
+  /// No description provided for @dashboardAllHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every section is hidden. Choose what to show here.'**
+  String get dashboardAllHiddenBody;
+
+  /// No description provided for @dashboardUpcomingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dashboardUpcomingToday;
+
+  /// No description provided for @dashboardUpcomingTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get dashboardUpcomingTomorrow;
+
+  /// No description provided for @expensesStatisticsHeatmapCellTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {count, plural, =1{1 transaction} other{{count} transactions}} · {amount}'**
+  String expensesStatisticsHeatmapCellTooltip(
+    String date,
+    int count,
+    String amount,
+  );
+
+  /// No description provided for @expensesExplorerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get expensesExplorerNameRequired;
+
+  /// No description provided for @expensesExplorerDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get expensesExplorerDetailsSection;
+
+  /// No description provided for @expensesExplorerSettingsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get expensesExplorerSettingsSection;
+
+  /// No description provided for @expensesExplorerEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date must be on or after the start date.'**
+  String get expensesExplorerEndBeforeStart;
+
+  /// No description provided for @expensesExplorerNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This explorer no longer exists.'**
+  String get expensesExplorerNotFound;
+
+  /// No description provided for @expensesExplorerDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the explorer.'**
+  String get expensesExplorerDeleteError;
+
+  /// No description provided for @expensesExplorerResultsTimeBased.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly trend and heatmap explorers have no grouped results. Open Statistics to see them over time.'**
+  String get expensesExplorerResultsTimeBased;
+
+  /// No description provided for @expensesExplorerOpenStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Open statistics'**
+  String get expensesExplorerOpenStatistics;
+
+  /// No description provided for @expensesClusterUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed cluster'**
+  String get expensesClusterUnnamed;
+
+  /// No description provided for @expensesClusterAcceptedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster accepted'**
+  String get expensesClusterAcceptedSuccess;
+
+  /// No description provided for @expensesClusterRejectedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster rejected'**
+  String get expensesClusterRejectedSuccess;
+
+  /// No description provided for @expensesClusterRejectConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this cluster?'**
+  String get expensesClusterRejectConfirmTitle;
+
+  /// No description provided for @expensesClusterRejectConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These merchant names will stay separate. This can\'t be undone.'**
+  String get expensesClusterRejectConfirmBody;
+
+  /// No description provided for @expensesClusterAcceptCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category (optional)'**
+  String get expensesClusterAcceptCategoryLabel;
+
+  /// No description provided for @expensesClustersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load merchant clusters.'**
+  String get expensesClustersLoadError;
+
+  /// No description provided for @expensesNormalizationRulesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load normalization rules.'**
+  String get expensesNormalizationRulesLoadError;
+
+  /// No description provided for @expensesClusterSampleMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String expensesClusterSampleMore(int count);
+
+  /// No description provided for @expensesEnvelopeFormKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Envelope type'**
+  String get expensesEnvelopeFormKindLabel;
+
+  /// No description provided for @expensesEnvelopeFormCadenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding frequency'**
+  String get expensesEnvelopeFormCadenceLabel;
+
+  /// No description provided for @expensesEnvelopeFormTargetAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get expensesEnvelopeFormTargetAmountLabel;
+
+  /// No description provided for @expensesEnvelopeFormAmountPerOccurrenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount per funding'**
+  String get expensesEnvelopeFormAmountPerOccurrenceLabel;
+
+  /// No description provided for @expensesEnvelopeFormStartDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date (optional)'**
+  String get expensesEnvelopeFormStartDateLabel;
+
+  /// No description provided for @expensesEnvelopeFormFundingAccountPickerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding account'**
+  String get expensesEnvelopeFormFundingAccountPickerLabel;
+
+  /// No description provided for @expensesEnvelopeFormNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account first to fund this envelope.'**
+  String get expensesEnvelopeFormNoAccounts;
+
+  /// No description provided for @expensesEnvelopeFormAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0'**
+  String get expensesEnvelopeFormAmountInvalid;
+
+  /// No description provided for @expensesEnvelopeFormDueDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a due date'**
+  String get expensesEnvelopeFormDueDateRequired;
+
+  /// No description provided for @expensesEnvelopeFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit envelope'**
+  String get expensesEnvelopeFormEditTitle;
+
+  /// No description provided for @expensesEnvelopesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load envelopes.'**
+  String get expensesEnvelopesLoadError;
+
+  /// No description provided for @expensesEnvelopeLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this envelope.'**
+  String get expensesEnvelopeLoadError;
+
+  /// No description provided for @expensesEnvelopeSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the envelope.'**
+  String get expensesEnvelopeSaveError;
+
+  /// No description provided for @expensesEnvelopeArchiveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not archive the envelope.'**
+  String get expensesEnvelopeArchiveError;
+
+  /// No description provided for @expensesEnvelopeArchiveCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get expensesEnvelopeArchiveCta;
+
+  /// No description provided for @expensesEnvelopeFundingEventsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No funding events yet.'**
+  String get expensesEnvelopeFundingEventsEmpty;
+
+  /// No description provided for @expensesEnvelopeDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String expensesEnvelopeDueOn(String date);
+
+  /// No description provided for @expensesEnvelopeStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get expensesEnvelopeStatusCompleted;
+
+  /// No description provided for @expensesEnvelopeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of target'**
+  String expensesEnvelopeProgress(int percent);
+
+  /// No description provided for @expensesCategoryIconGroupFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food & Dining'**
+  String get expensesCategoryIconGroupFood;
+
+  /// No description provided for @expensesCategoryIconGroupTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport & Travel'**
+  String get expensesCategoryIconGroupTransport;
+
+  /// No description provided for @expensesCategoryIconGroupHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home & Living'**
+  String get expensesCategoryIconGroupHome;
+
+  /// No description provided for @expensesCategoryIconGroupHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health & Wellness'**
+  String get expensesCategoryIconGroupHealth;
+
+  /// No description provided for @expensesCategoryIconGroupShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get expensesCategoryIconGroupShopping;
+
+  /// No description provided for @expensesCategoryIconGroupEntertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get expensesCategoryIconGroupEntertainment;
+
+  /// No description provided for @expensesCategoryIconGroupFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get expensesCategoryIconGroupFinance;
+
+  /// No description provided for @expensesCategoryIconGroupGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get expensesCategoryIconGroupGeneral;
+
+  /// No description provided for @expensesCategoryNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A category with this name already exists here'**
+  String get expensesCategoryNameDuplicate;
+
+  /// No description provided for @expensesCategoryParentLockedHasChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'This category has subcategories, so it must stay top-level.'**
+  String get expensesCategoryParentLockedHasChildren;
+
+  /// No description provided for @expensesCategoriesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search categories…'**
+  String get expensesCategoriesSearchHint;
+
+  /// No description provided for @expensesClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get expensesClearSearch;
+
+  /// No description provided for @expensesCategoryFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get expensesCategoryFilterAll;
+
+  /// No description provided for @expensesDeleteCategoryBodyInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 transaction uses this category. The category will be hidden, but the transaction keeps it.} other{{count} transactions use this category. The category will be hidden, but those transactions keep it.}}'**
+  String expensesDeleteCategoryBodyInUse(int count);
+
+  /// No description provided for @expensesDeleteCategoryBodyChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Its subcategory will be deleted too.} other{Its {count} subcategories will be deleted too.}}'**
+  String expensesDeleteCategoryBodyChildren(int count);
+
+  /// No description provided for @expensesCategoryResetDefaultsWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes all your categories and restores the default set. Transactions and budgets that use them will lose their category. This cannot be undone.'**
+  String get expensesCategoryResetDefaultsWarning;
+
+  /// No description provided for @expensesCategorySubcategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcategory'**
+  String get expensesCategorySubcategoryLabel;
+
+  /// No description provided for @expensesBudgetPeriodQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get expensesBudgetPeriodQuarterly;
+
+  /// No description provided for @expensesBudgetPeriodYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get expensesBudgetPeriodYearly;
+
+  /// No description provided for @expensesBudgetOverBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget by {amount}'**
+  String expensesBudgetOverBy(String amount);
+
+  /// No description provided for @expensesBudgetRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String expensesBudgetRemaining(String amount);
+
+  /// No description provided for @expensesBudgetProgressLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load budget progress.'**
+  String get expensesBudgetProgressLoadError;
+
+  /// No description provided for @expensesBudgetNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This budget no longer exists.'**
+  String get expensesBudgetNotFound;
+
+  /// No description provided for @expensesDeleteTagSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag deleted'**
+  String get expensesDeleteTagSuccess;
+
+  /// No description provided for @expensesEditTagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Tag'**
+  String get expensesEditTagTitle;
+
+  /// No description provided for @expensesTagNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag with this name already exists'**
+  String get expensesTagNameDuplicate;
+
+  /// No description provided for @expensesRenameTagGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename group'**
+  String get expensesRenameTagGroup;
+
+  /// No description provided for @expensesTagGroupNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A group with this name already exists'**
+  String get expensesTagGroupNameDuplicate;
+
+  /// No description provided for @expensesDeleteTagGroupSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag group deleted'**
+  String get expensesDeleteTagGroupSuccess;
+
+  /// No description provided for @expensesCalendarPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get expensesCalendarPreviousMonth;
+
+  /// No description provided for @expensesCalendarNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get expensesCalendarNextMonth;
+
+  /// No description provided for @expensesTransactionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No transactions} =1{1 transaction} other{{count} transactions}}'**
+  String expensesTransactionsCount(int count);
+
+  /// No description provided for @expensesExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export transactions. Try again.'**
+  String get expensesExportError;
+
+  /// No description provided for @expensesTransactionTagsSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction saved, but its tags could not be updated.'**
+  String get expensesTransactionTagsSaveError;
+
+  /// No description provided for @expensesTransactionsAllEmptyFilteredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try changing or clearing your filters.'**
+  String get expensesTransactionsAllEmptyFilteredBody;
+
+  /// No description provided for @expensesFormCalculatorTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculator'**
+  String get expensesFormCalculatorTooltip;
+
+  /// No description provided for @expensesFormModifyBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the wallet\'s new balance. Zero and negative values are allowed.'**
+  String get expensesFormModifyBalanceHint;
+
+  /// No description provided for @expensesWalletCategoryCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get expensesWalletCategoryCash;
+
+  /// No description provided for @expensesWalletCategoryChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking account'**
+  String get expensesWalletCategoryChecking;
+
+  /// No description provided for @expensesWalletCategoryCreditCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit card'**
+  String get expensesWalletCategoryCreditCard;
+
+  /// No description provided for @expensesWalletCategoryVirtual.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual'**
+  String get expensesWalletCategoryVirtual;
+
+  /// No description provided for @expensesWalletCategoryDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt'**
+  String get expensesWalletCategoryDebt;
+
+  /// No description provided for @expensesWalletCategoryReceivables.
+  ///
+  /// In en, this message translates to:
+  /// **'Receivables'**
+  String get expensesWalletCategoryReceivables;
+
+  /// No description provided for @expensesWalletCategoryInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get expensesWalletCategoryInvestment;
+
+  /// No description provided for @expensesWalletCategorySavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings account'**
+  String get expensesWalletCategorySavings;
+
+  /// No description provided for @expensesWalletCategoryDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate of deposit'**
+  String get expensesWalletCategoryDeposit;
+
+  /// No description provided for @expensesWalletsActiveEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No active wallets'**
+  String get expensesWalletsActiveEmpty;
+
+  /// No description provided for @expensesWalletsFirstRunBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A wallet is where your money lives — cash, a bank account or a card. Add your first one, then log expenses and income against it.'**
+  String get expensesWalletsFirstRunBody;
+
+  /// No description provided for @expensesWalletInitialBalanceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get expensesWalletInitialBalanceInvalid;
+
+  /// No description provided for @expensesWalletSetOnceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be changed after the wallet is created.'**
+  String get expensesWalletSetOnceHint;
+
+  /// No description provided for @expensesExchangeRateRefreshedSources.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No rate source was updated} =1{Updated from 1 source} other{Updated from {count} sources}}'**
+  String expensesExchangeRateRefreshedSources(int count);
+
+  /// No description provided for @expensesExchangeRatesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates are fetched automatically every day. Tap Refresh to fetch them now, or set a custom rate.'**
+  String get expensesExchangeRatesEmptyHint;
+
+  /// No description provided for @expensesExchangeRateSamePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different currencies'**
+  String get expensesExchangeRateSamePair;
+
+  /// No description provided for @expensesExchangeRateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate greater than 0'**
+  String get expensesExchangeRateInvalid;
+
+  /// No description provided for @expensesFormatDateTokensHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. YYYY-MM-DD, DD/MM/YYYY'**
+  String get expensesFormatDateTokensHelper;
+
+  /// No description provided for @expensesFormatValueRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get expensesFormatValueRequired;
+
+  /// No description provided for @expensesMcpProbeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the MCP endpoint. Check your connection and try again.'**
+  String get expensesMcpProbeError;
+
+  /// No description provided for @expensesImportAccountHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported transactions are added to this account.'**
+  String get expensesImportAccountHelper;
+
+  /// No description provided for @expensesImportAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Import into account'**
+  String get expensesImportAccountLabel;
+
+  /// No description provided for @expensesImportAccountsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your accounts.'**
+  String get expensesImportAccountsLoadError;
+
+  /// No description provided for @expensesImportAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Import another file'**
+  String get expensesImportAnother;
+
+  /// No description provided for @expensesImportBatchesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every file you import appears here, so you can undo it later.'**
+  String get expensesImportBatchesEmptyBody;
+
+  /// No description provided for @expensesImportChangeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get expensesImportChangeFile;
+
+  /// No description provided for @expensesImportClustersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load merchant clusters.'**
+  String get expensesImportClustersLoadError;
+
+  /// No description provided for @expensesImportClustersTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String expensesImportClustersTransactions(int count);
+
+  /// No description provided for @expensesImportFileEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is empty.'**
+  String get expensesImportFileEmpty;
+
+  /// No description provided for @expensesImportFileReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the selected file. Try again.'**
+  String get expensesImportFileReadError;
+
+  /// No description provided for @expensesImportFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large. The limit is {mb} MB.'**
+  String expensesImportFileTooLarge(int mb);
+
+  /// No description provided for @expensesImportFormatCsvDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV (Hoomi template)'**
+  String get expensesImportFormatCsvDefault;
+
+  /// No description provided for @expensesImportFormatHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected from the file name. Change it if the preview looks wrong.'**
+  String get expensesImportFormatHelper;
+
+  /// No description provided for @expensesImportJobPollError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check the import status. Retrying…'**
+  String get expensesImportJobPollError;
+
+  /// No description provided for @expensesImportJobResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get expensesImportJobResume;
+
+  /// No description provided for @expensesImportJobStalledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import is taking longer than expected'**
+  String get expensesImportJobStalledTitle;
+
+  /// No description provided for @expensesImportJobStoppedTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped tracking — the import keeps running in the background.'**
+  String get expensesImportJobStoppedTracking;
+
+  /// No description provided for @expensesImportJobStopTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop tracking'**
+  String get expensesImportJobStopTracking;
+
+  /// No description provided for @expensesImportNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account first, then import into it.'**
+  String get expensesImportNoAccounts;
+
+  /// No description provided for @expensesImportNormalizationRulesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load normalization rules.'**
+  String get expensesImportNormalizationRulesLoadError;
+
+  /// No description provided for @expensesImportPreviewNoRows.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions were found. Check that the format matches your file.'**
+  String get expensesImportPreviewNoRows;
+
+  /// No description provided for @expensesImportReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Preview to check the first rows before importing.'**
+  String get expensesImportReviewHint;
+
+  /// No description provided for @expensesImportRollbackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} transactions imported from “{filename}” will be deleted. This can\'t be undone.'**
+  String expensesImportRollbackBody(int count, String filename);
+
+  /// No description provided for @expensesImportRuleFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When a transaction\'s description contains the pattern, it gets this category.'**
+  String get expensesImportRuleFormDescription;
+
+  /// No description provided for @expensesImportRulePatternHintContains.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. amazon (not case-sensitive)'**
+  String get expensesImportRulePatternHintContains;
+
+  /// No description provided for @expensesImportRulePriorityHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher numbers are checked first.'**
+  String get expensesImportRulePriorityHelper;
+
+  /// No description provided for @expensesImportRulesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules assign a category automatically when an imported description matches.'**
+  String get expensesImportRulesEmptyBody;
+
+  /// No description provided for @expensesImportRunConfirmCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 transaction} other{Import {count} transactions}}'**
+  String expensesImportRunConfirmCount(int count);
+
+  /// No description provided for @expensesImportStepFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get expensesImportStepFile;
+
+  /// No description provided for @expensesImportStepImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get expensesImportStepImport;
+
+  /// No description provided for @expensesImportStepImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions that were already imported are skipped automatically.'**
+  String get expensesImportStepImportHint;
+
+  /// No description provided for @expensesImportStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get expensesImportStepReview;
+
+  /// No description provided for @expensesImportStepSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and format'**
+  String get expensesImportStepSettings;
+
+  /// No description provided for @expensesImportTabNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New import'**
+  String get expensesImportTabNew;
+
+  /// No description provided for @expensesImportUnsupportedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type isn\'t supported. Choose a CSV, OFX, QFX, QIF, Excel or bank statement file.'**
+  String get expensesImportUnsupportedFile;
+
+  /// No description provided for @expensesImportViewBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'View import history'**
+  String get expensesImportViewBatches;
+
+  /// No description provided for @expensesTemplateActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Template actions'**
+  String get expensesTemplateActions;
+
+  /// No description provided for @expensesTemplateClearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get expensesTemplateClearDate;
+
+  /// No description provided for @expensesTemplateCopyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String expensesTemplateCopyName(String name);
+
+  /// No description provided for @expensesTemplateDayOfMonthHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'In shorter months the last day is used.'**
+  String get expensesTemplateDayOfMonthHelper;
+
+  /// No description provided for @expensesTemplateDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” will be deleted. Transactions it already created are kept.'**
+  String expensesTemplateDeleteConfirmBody(String name);
+
+  /// No description provided for @expensesTemplateEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get expensesTemplateEndDate;
+
+  /// No description provided for @expensesTemplateEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get expensesTemplateEnds;
+
+  /// No description provided for @expensesTemplateEndsAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get expensesTemplateEndsAfter;
+
+  /// No description provided for @expensesTemplateEndsNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get expensesTemplateEndsNever;
+
+  /// No description provided for @expensesTemplateEndsOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'On date'**
+  String get expensesTemplateEndsOnDate;
+
+  /// No description provided for @expensesTemplateErrorAccountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account — scheduled templates post into it.'**
+  String get expensesTemplateErrorAccountRequired;
+
+  /// No description provided for @expensesTemplateErrorDayOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Day must be between 1 and 31.'**
+  String get expensesTemplateErrorDayOfMonth;
+
+  /// No description provided for @expensesTemplateErrorEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date must be after the start date.'**
+  String get expensesTemplateErrorEndBeforeStart;
+
+  /// No description provided for @expensesTemplateErrorOccurrences.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 or more.'**
+  String get expensesTemplateErrorOccurrences;
+
+  /// No description provided for @expensesTemplateEveryNMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {n} months'**
+  String expensesTemplateEveryNMonths(int n);
+
+  /// No description provided for @expensesTemplateEveryNWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {n} weeks'**
+  String expensesTemplateEveryNWeeks(int n);
+
+  /// No description provided for @expensesTemplateEveryNYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {n} years'**
+  String expensesTemplateEveryNYears(int n);
+
+  /// No description provided for @expensesTemplateMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get expensesTemplateMonth;
+
+  /// No description provided for @expensesTemplateMonthlyOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On day'**
+  String get expensesTemplateMonthlyOnDay;
+
+  /// No description provided for @expensesTemplateMonthlyOnWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'On the'**
+  String get expensesTemplateMonthlyOnWeekday;
+
+  /// No description provided for @expensesTemplateNextRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Next run'**
+  String get expensesTemplateNextRun;
+
+  /// No description provided for @expensesTemplateOccurrences.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of times'**
+  String get expensesTemplateOccurrences;
+
+  /// No description provided for @expensesTemplateOrdinal1.
+  ///
+  /// In en, this message translates to:
+  /// **'1st'**
+  String get expensesTemplateOrdinal1;
+
+  /// No description provided for @expensesTemplateOrdinal2.
+  ///
+  /// In en, this message translates to:
+  /// **'2nd'**
+  String get expensesTemplateOrdinal2;
+
+  /// No description provided for @expensesTemplateOrdinal3.
+  ///
+  /// In en, this message translates to:
+  /// **'3rd'**
+  String get expensesTemplateOrdinal3;
+
+  /// No description provided for @expensesTemplateOrdinal4.
+  ///
+  /// In en, this message translates to:
+  /// **'4th'**
+  String get expensesTemplateOrdinal4;
+
+  /// No description provided for @expensesTemplateOrdinal5.
+  ///
+  /// In en, this message translates to:
+  /// **'5th'**
+  String get expensesTemplateOrdinal5;
+
+  /// No description provided for @expensesTemplatePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get expensesTemplatePause;
+
+  /// No description provided for @expensesTemplatePausedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Template paused'**
+  String get expensesTemplatePausedSnackbar;
+
+  /// No description provided for @expensesTemplatePreviewEndsAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Ends after 1 time} other{Ends after {count} times}}'**
+  String expensesTemplatePreviewEndsAfter(int count);
+
+  /// No description provided for @expensesTemplatePreviewEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String expensesTemplatePreviewEndsOn(String date);
+
+  /// No description provided for @expensesTemplateRepeatEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every'**
+  String get expensesTemplateRepeatEvery;
+
+  /// No description provided for @expensesTemplateResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get expensesTemplateResume;
+
+  /// No description provided for @expensesTemplateResumedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Template resumed'**
+  String get expensesTemplateResumedSnackbar;
+
+  /// No description provided for @expensesTemplateScheduledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Creates the transaction automatically on a schedule.'**
+  String get expensesTemplateScheduledHint;
+
+  /// No description provided for @expensesTemplateScheduleEveryNDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N days'**
+  String get expensesTemplateScheduleEveryNDays;
+
+  /// No description provided for @expensesTemplateStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on (optional)'**
+  String get expensesTemplateStartDate;
+
+  /// No description provided for @expensesTemplateTimezoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Europe/Berlin'**
+  String get expensesTemplateTimezoneHint;
+
+  /// No description provided for @expensesTemplateTypeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be changed after the template is created.'**
+  String get expensesTemplateTypeLocked;
+
+  /// No description provided for @expensesTemplateUnitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get expensesTemplateUnitDays;
+
+  /// No description provided for @expensesTemplateUnitMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'months'**
+  String get expensesTemplateUnitMonths;
+
+  /// No description provided for @expensesTemplateUnitWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'weeks'**
+  String get expensesTemplateUnitWeeks;
+
+  /// No description provided for @expensesTemplateUnitYears.
+  ///
+  /// In en, this message translates to:
+  /// **'years'**
+  String get expensesTemplateUnitYears;
+
+  /// Default cancel label on destructive confirmation sheets
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get commonKeep;
+
+  /// Tooltip for the rotate-left button in the image cropper
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate left'**
+  String get imageViewerRotateLeft;
+
+  /// Tooltip for the rotate-right button in the image cropper
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate right'**
+  String get imageViewerRotateRight;
+
+  /// Snackbar when setting the primary photo fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the main photo'**
+  String get imageViewerSetPrimaryFailed;
+
+  /// Accessibility label for a broken image placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Image couldn\'t be loaded'**
+  String get imageViewerLoadFailed;
+
+  /// Fallback error shown when an optional section fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this section.'**
+  String get safeAsyncSectionLoadFailed;
+
+  /// Biometric gate in front of admin settings
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication required'**
+  String get biometricAuthRequired;
+
+  /// Biometric gate in front of admin settings
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticate to access admin settings'**
+  String get biometricAdminReason;
+
+  /// Name for a duplicated item template
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String templatesCopyName(String name);
+
+  /// No description provided for @recipesListLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more recipes'**
+  String get recipesListLoadMore;
+
+  /// No description provided for @recipesMealPlanRangeTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A range can cover at most {count} days, so the end date was moved.'**
+  String recipesMealPlanRangeTooLong(int count);
+
+  /// No description provided for @recipesAddToListNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added: {names}'**
+  String recipesAddToListNotAdded(String names);
+
+  /// No description provided for @recipesDuplicateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get recipesDuplicateAction;
+
+  /// No description provided for @recipesDuplicateName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String recipesDuplicateName(String name);
+
+  /// No description provided for @recipesDuplicateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe duplicated'**
+  String get recipesDuplicateSuccess;
+
+  /// No description provided for @recipesDuplicateFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t duplicate the recipe. Try again.'**
+  String get recipesDuplicateFailure;
+
+  /// Recipe list sort option: alphabetical by name
+  ///
+  /// In en, this message translates to:
+  /// **'Name (A–Z)'**
+  String get recipesSortName;
+
+  /// Button that removes every active recipe list filter
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get recipesClearAllFilters;
+
+  /// Tooltip for the remove icon on an active recipe filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Remove filter: {label}'**
+  String recipesRemoveFilter(String label);
+
+  /// Validation error when a recipe tag name is already used
+  ///
+  /// In en, this message translates to:
+  /// **'A tag with this name already exists.'**
+  String get recipeTagsNameDuplicate;
+
+  /// Menu action that opens the recipe list filtered by this tag
+  ///
+  /// In en, this message translates to:
+  /// **'Show recipes'**
+  String get recipeTagsViewRecipes;
+
+  /// No description provided for @sharedViewerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared inventory'**
+  String get sharedViewerTitle;
+
+  /// No description provided for @sharedViewerOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Hoomi'**
+  String get sharedViewerOpenApp;
+
+  /// No description provided for @sharedViewerItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String sharedViewerItemCount(int count);
+
+  /// No description provided for @sharedViewerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items in this share'**
+  String get sharedViewerEmpty;
+
+  /// No description provided for @sharedViewerExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This link has expired'**
+  String get sharedViewerExpiredTitle;
+
+  /// No description provided for @sharedViewerExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the owner to share a new link.'**
+  String get sharedViewerExpiredBody;
+
+  /// No description provided for @sharedViewerNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link not found'**
+  String get sharedViewerNotFoundTitle;
+
+  /// No description provided for @sharedViewerNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed, or the link is incomplete.'**
+  String get sharedViewerNotFoundBody;
+
+  /// No description provided for @sharedViewerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the shared items.'**
+  String get sharedViewerLoadError;
+
+  /// No description provided for @sharedViewerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search shared items'**
+  String get sharedViewerSearchHint;
+
+  /// No description provided for @sharedViewerNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match \"{query}\"'**
+  String sharedViewerNoMatches(String query);
+
+  /// No description provided for @sharedViewerQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty {count}'**
+  String sharedViewerQuantity(int count);
+
+  /// No description provided for @sharedViewerSharedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by {name}'**
+  String sharedViewerSharedBy(String name);
+
+  /// No description provided for @sharedViewerAvailableUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Available until {date}'**
+  String sharedViewerAvailableUntil(String date);
+
+  /// No description provided for @notificationsUnreadSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsUnreadSemantics;
+
+  /// No description provided for @notificationsJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get notificationsJustNow;
+
+  /// No description provided for @notificationsMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute ago} other{{count} minutes ago}}'**
+  String notificationsMinutesAgo(int count);
+
+  /// No description provided for @notificationsHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String notificationsHoursAgo(int count);
+
+  /// No description provided for @notificationsDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String notificationsDaysAgo(int count);
+
+  /// No description provided for @notificationsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification deleted'**
+  String get notificationsDeleted;
+
+  /// No description provided for @notificationsUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get notificationsUndo;
+
+  /// No description provided for @notificationsUnreadEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No unread notifications'**
+  String get notificationsUnreadEmptyTitle;
+
+  /// No description provided for @notificationsUnreadEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have read everything. Switch to All to see earlier notifications.'**
+  String get notificationsUnreadEmptyBody;
+
+  /// No description provided for @notificationsShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get notificationsShowAll;
+
+  /// No description provided for @notificationsSectionToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notificationsSectionToday;
+
+  /// No description provided for @notificationsSectionYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get notificationsSectionYesterday;
+
+  /// No description provided for @notificationsSectionEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notificationsSectionEarlier;
+
+  /// No description provided for @notificationsLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more notifications.'**
+  String get notificationsLoadMoreError;
+
+  /// No description provided for @notificationsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notificationsFilterAll;
+
+  /// No description provided for @notificationsFilterUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsFilterUnread;
+
+  /// No description provided for @notificationsFilterUnreadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread ({count})'**
+  String notificationsFilterUnreadCount(int count);
+
+  /// No description provided for @notificationsPrefSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that change. It was undone.'**
+  String get notificationsPrefSaveError;
+
+  /// No description provided for @notificationsPrefChannelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, email digest and quiet hours'**
+  String get notificationsPrefChannelsHint;
+
+  /// No description provided for @notificationsPrefTriggersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook triggers'**
+  String get notificationsPrefTriggersTitle;
+
+  /// No description provided for @notificationsPrefTriggersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which alerts each webhook notifier sends. If none are chosen for an alert, every active notifier sends it.'**
+  String get notificationsPrefTriggersHint;
+
+  /// No description provided for @notificationsPrefExternalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook notifiers'**
+  String get notificationsPrefExternalLabel;
+
+  /// No description provided for @notificationsPrefExternalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Also send this alert to your webhook notifiers'**
+  String get notificationsPrefExternalHint;
+
+  /// No description provided for @notificationsTopicLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get notificationsTopicLowStock;
+
+  /// No description provided for @notificationsTopicWarrantyExpiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty expiring'**
+  String get notificationsTopicWarrantyExpiration;
+
+  /// No description provided for @notificationsTopicMaintenanceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance due'**
+  String get notificationsTopicMaintenanceDue;
+
+  /// No description provided for @notificationsQuietHoursHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set both a start and an end time, in this device\'s time zone. During quiet hours, push notifications and webhook alerts are paused.'**
+  String get notificationsQuietHoursHint;
+
+  /// No description provided for @notificationsQuietHoursClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {label}'**
+  String notificationsQuietHoursClear(String label);
+
+  /// No description provided for @scannerLookingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up code…'**
+  String get scannerLookingUp;
+
+  /// No description provided for @scannerCameraErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable'**
+  String get scannerCameraErrorTitle;
+
+  /// No description provided for @scannerCameraErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi couldn\'t start the camera. You can still enter a code below.'**
+  String get scannerCameraErrorBody;
+
+  /// No description provided for @scannerRetryCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get scannerRetryCamera;
+
+  /// No description provided for @scannerSwitchCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch camera'**
+  String get scannerSwitchCamera;
+
+  /// No description provided for @scannerUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item not available'**
+  String get scannerUnavailableTitle;
+
+  /// No description provided for @scannerUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This label belongs to an item that was deleted or is in another collection. Switch collections and scan again.'**
+  String get scannerUnavailableBody;
+
+  /// No description provided for @scannerLookupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t look up this code. Check your connection and try again.'**
+  String get scannerLookupFailed;
+
+  /// No description provided for @scannerScanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get scannerScanAgain;
+
+  /// Share-sheet subject for an exported item QR label
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi QR label: {itemName}'**
+  String scannerQrLabelShareSubject(String itemName);
+
+  /// No description provided for @scannerQrLabelPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get scannerQrLabelPrint;
+
+  /// No description provided for @scannerQrLabelPrintError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not print label.'**
+  String get scannerQrLabelPrintError;
+
+  /// No description provided for @foodQuantityWholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than 0.'**
+  String get foodQuantityWholeNumber;
+
+  /// No description provided for @foodDiscardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get foodDiscardChangesTitle;
+
+  /// No description provided for @foodDiscardChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsaved changes to this item will be lost.'**
+  String get foodDiscardChangesBody;
+
+  /// No description provided for @foodDiscardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get foodDiscardAction;
+
+  /// No description provided for @foodKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get foodKeepEditing;
+
+  /// No description provided for @foodBarcodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No product found for this barcode. Enter the details manually.'**
+  String get foodBarcodeNotFound;
+
+  /// No description provided for @foodBarcodeInvalidForLookup.
+  ///
+  /// In en, this message translates to:
+  /// **'Product lookup needs an 8–14 digit EAN barcode.'**
+  String get foodBarcodeInvalidForLookup;
+
+  /// No description provided for @foodDetailManageBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage batches'**
+  String get foodDetailManageBatches;
+
+  /// No description provided for @foodCategoryDeleteInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item uses this category and will become uncategorized.} other{{count} items use this category and will become uncategorized.}}'**
+  String foodCategoryDeleteInUse(int count);
+
+  /// No description provided for @foodRemoveFilterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove filter'**
+  String get foodRemoveFilterTooltip;
+
+  /// No description provided for @foodBarcodeLookupUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Product lookup is unavailable right now. Try again later or enter the details manually.'**
+  String get foodBarcodeLookupUnavailable;
+
+  /// No description provided for @foodNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A food item with this name already exists.'**
+  String get foodNameDuplicate;
+
+  /// No description provided for @foodCategoryNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A category with this name already exists.'**
+  String get foodCategoryNameDuplicate;
+
+  /// CTA on the empty items list
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first item'**
+  String get itemsListAddFirstItem;
+
+  /// Bulk selection bar: select every loaded item
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get itemsListSelectAll;
+
+  /// Item card menu entry that starts multi-select
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get itemsListSelectItem;
+
+  /// Bulk selection bar delete button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get itemsListBulkDelete;
+
+  /// Bulk delete confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 item?} other{Delete {count} items?}}'**
+  String itemsListBulkDeleteConfirmTitle(int count);
+
+  /// Bulk delete confirmation body
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted items move to the trash, where you can restore them.'**
+  String get itemsListBulkDeleteConfirmBody;
+
+  /// Bulk delete success snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item moved to trash} other{{count} items moved to trash}}'**
+  String itemsListBulkDeleteSuccess(int count);
+
+  /// Bulk delete partial failure snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'{deleted} deleted, {failed} could not be deleted'**
+  String itemsListBulkDeletePartial(int deleted, int failed);
+
+  /// Bulk edit partial-failure detail
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item could not be updated} other{{count} items could not be updated}}'**
+  String itemsListBulkEditErrors(int count);
+
+  /// Active filter chip when archived items are included
+  ///
+  /// In en, this message translates to:
+  /// **'Including archived'**
+  String get itemsListArchivedChip;
+
+  /// Active filter chip for an excluded tag
+  ///
+  /// In en, this message translates to:
+  /// **'Not: {name}'**
+  String itemsListExcludedTagChip(String name);
+
+  /// Snackbar when #asset-id lookup fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t look up that asset ID. Check your connection and try again.'**
+  String get itemsListAssetLookupError;
+
+  /// Screen reader text on item card
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity {count}'**
+  String itemsListQuantitySemantics(int count);
+
+  /// Screen reader text on item card
+  ///
+  /// In en, this message translates to:
+  /// **'Location {name}'**
+  String itemsListLocationSemantics(String name);
+
+  /// Helper under the bulk quantity field
+  ///
+  /// In en, this message translates to:
+  /// **'Sets the same quantity on every selected item.'**
+  String get itemsListQuantityHelper;
+
+  /// Validation error for bulk quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of 0 or more.'**
+  String get itemsListQuantityInvalid;
+
+  /// Filter sheet reset button
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get itemsListFilterReset;
+
+  /// Tooltip on the remove-custom-field-filter button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove field filter'**
+  String get itemsListRemoveFieldFilter;
+
+  /// Trash row subtitle: days until auto purge
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Deleted permanently today} =1{Deleted permanently in 1 day} other{Deleted permanently in {count} days}}'**
+  String itemsListTrashExpiresIn(int count);
+
+  /// Trash AppBar action
+  ///
+  /// In en, this message translates to:
+  /// **'Empty trash'**
+  String get itemsListTrashEmptyAction;
+
+  /// Empty trash confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Empty trash?'**
+  String get itemsListTrashEmptyConfirmTitle;
+
+  /// Empty trash confirmation body
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item will be permanently deleted. This can\'t be undone.} other{{count} items will be permanently deleted. This can\'t be undone.}}'**
+  String itemsListTrashEmptyConfirmBody(int count);
+
+  /// Snackbar after emptying trash partly failed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item could not be deleted} other{{count} items could not be deleted}}'**
+  String itemsListTrashEmptyPartial(int count);
+
+  /// Conflict review row action
+  ///
+  /// In en, this message translates to:
+  /// **'View item'**
+  String get itemsListConflictViewItem;
+
+  /// Conflict review sheet action
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all reviewed'**
+  String get itemsListConflictMarkAll;
+
+  /// Conflict review row: when it was resolved
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved {date}'**
+  String itemsListConflictResolvedAt(String date);
+
+  /// Conflict review row title when the snapshot has no name
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed item'**
+  String get itemsListConflictUnnamed;
+
+  /// Item form: purchase price field label
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase price'**
+  String get itemFormPurchasePriceLabel;
+
+  /// Item form: invalid decimal number
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number of 0 or more.'**
+  String get itemFormInvalidNumber;
+
+  /// Item form: asset ID must be numeric
+  ///
+  /// In en, this message translates to:
+  /// **'Use digits only, e.g. 000-123.'**
+  String get itemFormInvalidAssetId;
+
+  /// Item form: asset ID hint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 000-123'**
+  String get itemFormAssetIdNumericHint;
+
+  /// Item form: date earlier than purchase date
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be before the purchase date.'**
+  String get itemFormDateBeforePurchase;
+
+  /// Item form: insurance end before start
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be before the coverage start.'**
+  String get itemFormDateBeforeStart;
+
+  /// Item form: unsaved changes dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get itemFormDiscardTitle;
+
+  /// Item form: unsaved changes dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsaved changes to this item will be lost.'**
+  String get itemFormDiscardBody;
+
+  /// Item form: discard changes action
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get itemFormDiscardAction;
+
+  /// Item form: keep editing action
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get itemFormKeepEditing;
+
+  /// Item form: basic info section header
+  ///
+  /// In en, this message translates to:
+  /// **'Basic info'**
+  String get itemFormSectionBasics;
+
+  /// Item form: location/tags section header
+  ///
+  /// In en, this message translates to:
+  /// **'Location & tags'**
+  String get itemFormSectionPlacement;
+
+  /// Item form: identification (asset ID, barcode, serial) section
+  ///
+  /// In en, this message translates to:
+  /// **'Identification'**
+  String get itemFormSectionIdentification;
+
+  /// Item form: duplicate warning dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicate'**
+  String get itemFormDuplicateTitle;
+
+  /// Item form: duplicate warning dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Similar items already exist:'**
+  String get itemFormDuplicateBody;
+
+  /// Item form: save despite duplicate warning
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get itemFormDuplicateSaveAnyway;
+
+  /// Item form: partial attachment upload failure
+  ///
+  /// In en, this message translates to:
+  /// **'Item saved, but some attachments didn\'t upload.'**
+  String get itemFormMediaFailed;
+
+  /// Item form: create queued offline, extended fields not saved
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offline. Add photos and extra details once it has synced.'**
+  String get itemFormSavedOfflinePartial;
+
+  /// Item form: save in progress
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get itemFormSaving;
+
+  /// Item form: network error on save
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get itemFormSaveErrorNetwork;
+
+  /// Item form: server validation error on save
+  ///
+  /// In en, this message translates to:
+  /// **'Some details aren\'t valid. Check the form and try again.'**
+  String get itemFormSaveErrorInvalid;
+
+  /// Item form: client validation failed
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted fields.'**
+  String get itemFormFixErrors;
+
+  /// Item form: delete attachment confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete attachment?'**
+  String get itemFormDeleteAttachmentTitle;
+
+  /// Item form: delete attachment confirmation body
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" will be permanently deleted.'**
+  String itemFormDeleteAttachmentBody(String name);
+
+  /// Item form: semantics label for renaming an attachment
+  ///
+  /// In en, this message translates to:
+  /// **'Rename {name}'**
+  String itemFormRenameAttachmentLabel(String name);
+
+  /// Item form: semantics label for reorder handle
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder {name}'**
+  String itemFormReorderAttachmentLabel(String name);
+
+  /// Item form: semantics label for upload progress
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {name}'**
+  String itemFormUploadingAttachmentLabel(String name);
+
+  /// Item form: hint above queued photos
+  ///
+  /// In en, this message translates to:
+  /// **'The first photo is the cover photo. Drag to reorder.'**
+  String get itemFormCoverPhotoHint;
+
+  /// Item form: remove custom field tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Remove field'**
+  String get itemFormRemoveField;
+
+  /// Item form: edit custom field tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Edit field'**
+  String get itemFormEditField;
+
+  /// Item form: custom field name required
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a field name.'**
+  String get itemFormFieldNameRequired;
+
+  /// Item form: boolean custom field type
+  ///
+  /// In en, this message translates to:
+  /// **'Yes/No'**
+  String get itemFormFieldTypeBoolean;
+
+  /// Item form: empty attachments hint
+  ///
+  /// In en, this message translates to:
+  /// **'No attachments yet.'**
+  String get itemFormAttachmentsNone;
+
+  /// Item form parent picker: picked a descendant (would create a cycle)
+  ///
+  /// In en, this message translates to:
+  /// **'That item is inside this one, so it can\'t be its parent.'**
+  String get itemFormParentIsDescendant;
+
+  /// Item form parent picker: load failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load items. Check your connection and try again.'**
+  String get itemFormParentLoadError;
+
+  /// Status pill on an overdue loan or maintenance entry
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get itemDetailOverdue;
+
+  /// Lend date chip
+  ///
+  /// In en, this message translates to:
+  /// **'Lent {date}'**
+  String itemDetailLendingLentOn(String date);
+
+  /// Expected return date chip
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String itemDetailLendingDueOn(String date);
+
+  /// Returned date chip
+  ///
+  /// In en, this message translates to:
+  /// **'Returned {date}'**
+  String itemDetailLendingReturnedOn(String date);
+
+  /// Tooltip of overflow menus on the item detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get itemDetailMoreActions;
+
+  /// Confirm dialog body for marking a loan returned
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the item lent to {borrower} as returned today?'**
+  String itemDetailLendingReturnConfirmBody(String borrower);
+
+  /// Validation error in the lend sheet
+  ///
+  /// In en, this message translates to:
+  /// **'The return date can\'t be before the lend date.'**
+  String get itemDetailLendingReturnBeforeLent;
+
+  /// Snackbar after creating a loan
+  ///
+  /// In en, this message translates to:
+  /// **'Lent to {borrower}.'**
+  String itemDetailLendingCreated(String borrower);
+
+  /// Recurring maintenance interval chip
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
+  String itemDetailMaintenanceEveryDays(int count);
+
+  /// Label of the completion date field in the maintenance form
+  ///
+  /// In en, this message translates to:
+  /// **'Completed on'**
+  String get itemDetailMaintenanceCompletedOn;
+
+  /// Maintenance form cost validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount, like 12.50.'**
+  String get itemDetailMaintenanceCostInvalid;
+
+  /// Maintenance form error when neither date is set (the server requires one)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a scheduled date or mark it completed.'**
+  String get itemDetailMaintenanceDateRequired;
+
+  /// Activity log fallback when the changed field is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'A field'**
+  String get itemDetailActivityUnknownField;
+
+  /// Activity log placeholder for an empty old/new value
+  ///
+  /// In en, this message translates to:
+  /// **'(empty)'**
+  String get itemDetailActivityEmptyValue;
+
+  /// Activity event type pill
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get itemDetailActivityCreated;
+
+  /// Activity event type pill
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get itemDetailActivityDeleted;
+
+  /// Activity event type pill
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get itemDetailActivityEdited;
+
+  /// Activity event type pill
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get itemDetailActivityMoved;
+
+  /// Activity event type pill
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get itemDetailActivityCondition;
+
+  /// Activity event type pill
+  ///
+  /// In en, this message translates to:
+  /// **'Lent'**
+  String get itemDetailActivityLent;
+
+  /// Activity log description
+  ///
+  /// In en, this message translates to:
+  /// **'Item created'**
+  String get itemDetailActivityCreatedBody;
+
+  /// Activity log description
+  ///
+  /// In en, this message translates to:
+  /// **'Item moved to trash'**
+  String get itemDetailActivityDeletedBody;
+
+  /// Activity log description for a field change
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: {oldValue} → {newValue}'**
+  String itemDetailActivityFieldChangedBody(
+    String field,
+    String oldValue,
+    String newValue,
+  );
+
+  /// Activity log description for a location move
+  ///
+  /// In en, this message translates to:
+  /// **'Moved from {from} to {to}'**
+  String itemDetailActivityMovedBody(String from, String to);
+
+  /// Activity log description for a condition change
+  ///
+  /// In en, this message translates to:
+  /// **'Condition changed from {from} to {to}'**
+  String itemDetailActivityConditionBody(String from, String to);
+
+  /// Activity log description
+  ///
+  /// In en, this message translates to:
+  /// **'Item lent out'**
+  String get itemDetailActivityLentBody;
+
+  /// Activity log description
+  ///
+  /// In en, this message translates to:
+  /// **'Item returned'**
+  String get itemDetailActivityReturnedBody;
+
+  /// Activity empty state when a filter chip is active
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches this filter'**
+  String get itemDetailActivityFilterEmptyTitle;
+
+  /// Activity empty state body when a filter chip is active
+  ///
+  /// In en, this message translates to:
+  /// **'Choose All to see every event for this item.'**
+  String get itemDetailActivityFilterEmptyBody;
+
+  /// Delete item confirmation body (server soft-deletes)
+  ///
+  /// In en, this message translates to:
+  /// **'It moves to the trash. You can restore it from there.'**
+  String get itemDetailDeleteBody;
+
+  /// Delete item confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Move to trash'**
+  String get itemDetailDeleteConfirm;
+
+  /// Delete item cancel button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep item'**
+  String get itemDetailDeleteKeep;
+
+  /// Snackbar after deleting an item
+  ///
+  /// In en, this message translates to:
+  /// **'Item moved to trash.'**
+  String get itemDetailMovedToTrash;
+
+  /// Snackbar action restoring a deleted item
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get itemDetailUndo;
+
+  /// Snackbar after duplicating an item
+  ///
+  /// In en, this message translates to:
+  /// **'Created {name}.'**
+  String itemDetailDuplicateSuccess(String name);
+
+  /// Inline error in the duplicate dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t duplicate this item. Try again.'**
+  String get itemDetailDuplicateError;
+
+  /// Photo gallery position counter
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String itemDetailPhotoCounter(int current, int total);
+
+  /// Sub-items section error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load sub-items.'**
+  String get itemDetailSubItemsError;
+
+  /// Boolean custom field value
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get itemDetailFieldYes;
+
+  /// Boolean custom field value
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get itemDetailFieldNo;
+
+  /// Prefix the server prepends to a duplicated item's name (keep the trailing space)
+  ///
+  /// In en, this message translates to:
+  /// **'Copy of '**
+  String get itemDetailDuplicateCopyPrefix;
+
+  /// Snackbar after a CSV import succeeds (backend returns no count)
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete. Your items list is up to date.'**
+  String get itemsListImportDone;
+
+  /// Label for the prefix added before each duplicated item's name
+  ///
+  /// In en, this message translates to:
+  /// **'Name prefix (optional)'**
+  String get locationBulkDuplicatePrefixLabel;
+
+  /// Default prefix for duplicated item names; keep the trailing space
+  ///
+  /// In en, this message translates to:
+  /// **'Copy of '**
+  String get locationBulkDuplicateDefaultPrefix;
+
+  /// Button that opens the location/tag picker
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get taxonomyPickerSelect;
+
+  /// Shown when no locations/tags are picked
+  ///
+  /// In en, this message translates to:
+  /// **'No selection'**
+  String get taxonomyPickerNone;
+
+  /// Tooltip: expand a location tree row
+  ///
+  /// In en, this message translates to:
+  /// **'Expand'**
+  String get locationsUiExpand;
+
+  /// Tooltip: collapse a location tree row
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse'**
+  String get locationsUiCollapse;
+
+  /// Tooltip of the per-location overflow menu
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String locationsUiRowActions(String name);
+
+  /// No description provided for @locationsUiEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit location'**
+  String get locationsUiEdit;
+
+  /// No description provided for @locationsUiDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete location'**
+  String get locationsUiDelete;
+
+  /// No description provided for @locationsUiAddChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Add sub-location'**
+  String get locationsUiAddChild;
+
+  /// No description provided for @locationsUiOpenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Open item'**
+  String get locationsUiOpenItem;
+
+  /// No description provided for @locationsUiEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations yet'**
+  String get locationsUiEmptyTitle;
+
+  /// No description provided for @locationsUiEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a room, then nest shelves, drawers or boxes inside it so you always know where things are.'**
+  String get locationsUiEmptyBody;
+
+  /// No description provided for @locationsUiEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create first location'**
+  String get locationsUiEmptyAction;
+
+  /// No description provided for @locationsUiFilterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations match your filter'**
+  String get locationsUiFilterEmptyTitle;
+
+  /// No description provided for @locationsUiFilterEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust or clear the filter to see more locations.'**
+  String get locationsUiFilterEmptyBody;
+
+  /// No description provided for @locationsUiSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search locations'**
+  String get locationsUiSearchHint;
+
+  /// No description provided for @locationsUiSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations match “{query}”'**
+  String locationsUiSearchEmpty(String query);
+
+  /// No description provided for @locationsUiClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get locationsUiClearSearch;
+
+  /// No description provided for @locationsUiRefreshPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but the list could not be refreshed.'**
+  String get locationsUiRefreshPartial;
+
+  /// No description provided for @locationsUiFormCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New location'**
+  String get locationsUiFormCreateTitle;
+
+  /// No description provided for @locationsUiFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get locationsUiFormName;
+
+  /// No description provided for @locationsUiFormNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Garage, Kitchen drawer'**
+  String get locationsUiFormNameHint;
+
+  /// No description provided for @locationsUiFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get locationsUiFormDescription;
+
+  /// No description provided for @locationsUiFormNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for this location.'**
+  String get locationsUiFormNameRequired;
+
+  /// No description provided for @locationsUiFormNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A location with this name already exists here.'**
+  String get locationsUiFormNameDuplicate;
+
+  /// No description provided for @locationsUiFormCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not create this location. Check the connection and try again.'**
+  String get locationsUiFormCreateError;
+
+  /// No description provided for @locationsUiFormUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not save this location. Check the connection and try again.'**
+  String get locationsUiFormUpdateError;
+
+  /// No description provided for @locationsUiFormDetailsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The current description could not be loaded. Saving will replace it with what is shown here.'**
+  String get locationsUiFormDetailsLoadError;
+
+  /// No description provided for @locationsUiFormCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create location'**
+  String get locationsUiFormCreateAction;
+
+  /// No description provided for @locationsUiFormSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get locationsUiFormSaveAction;
+
+  /// No description provided for @locationsUiCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Location created'**
+  String get locationsUiCreated;
+
+  /// No description provided for @locationsUiUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Location updated'**
+  String get locationsUiUpdated;
+
+  /// No description provided for @locationsUiDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Location deleted'**
+  String get locationsUiDeleted;
+
+  /// No description provided for @locationsUiDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not delete this location. Try again.'**
+  String get locationsUiDeleteError;
+
+  /// No description provided for @locationsUiParentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent location'**
+  String get locationsUiParentLabel;
+
+  /// No description provided for @locationsUiNoParent.
+  ///
+  /// In en, this message translates to:
+  /// **'None (top level)'**
+  String get locationsUiNoParent;
+
+  /// No description provided for @locationsUiParentPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose parent location'**
+  String get locationsUiParentPickerTitle;
+
+  /// No description provided for @locationsUiParentBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t move a location inside itself'**
+  String get locationsUiParentBlocked;
+
+  /// No description provided for @locationsUiParentNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations match'**
+  String get locationsUiParentNoMatches;
+
+  /// No description provided for @locationsUiDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String locationsUiDeleteTitle(String name);
+
+  /// Location delete warning. Backend cascades item deletion for items directly in the location.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {Any items stored directly in this location will be permanently deleted.} =1 {The 1 item stored directly in this location will be permanently deleted.} other {The {count} items stored directly in this location will be permanently deleted.}}'**
+  String locationsUiDeleteItemsWarning(int count);
+
+  /// No description provided for @locationsUiDeleteChildrenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Its sub-location moves to the top level and keeps its items.} other {Its {count} sub-locations move to the top level and keep their items.}}'**
+  String locationsUiDeleteChildrenNote(int count);
+
+  /// No description provided for @locationsUiDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep location'**
+  String get locationsUiDeleteKeep;
+
+  /// No description provided for @locationsUiBackToLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to locations'**
+  String get locationsUiBackToLocations;
+
+  /// No description provided for @locationsUiAddItemHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item here'**
+  String get locationsUiAddItemHere;
+
+  /// No description provided for @locationsUiSubLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-locations'**
+  String get locationsUiSubLocations;
+
+  /// No description provided for @locationsUiInParent.
+  ///
+  /// In en, this message translates to:
+  /// **'In {parent}'**
+  String locationsUiInParent(String parent);
+
+  /// No description provided for @locationsUiBulkMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to location'**
+  String get locationsUiBulkMove;
+
+  /// No description provided for @locationsUiBulkSetQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Set quantity'**
+  String get locationsUiBulkSetQuantity;
+
+  /// No description provided for @locationsUiBulkMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Add maintenance entry'**
+  String get locationsUiBulkMaintenance;
+
+  /// No description provided for @locationsUiBulkDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get locationsUiBulkDuplicate;
+
+  /// No description provided for @locationsUiBulkQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of 0 or more.'**
+  String get locationsUiBulkQuantityInvalid;
+
+  /// No description provided for @locationsUiBulkContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get locationsUiBulkContinue;
+
+  /// No description provided for @locationsUiCostInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount.'**
+  String get locationsUiCostInvalid;
+
+  /// Floor plan app bar action that uploads a new image
+  ///
+  /// In en, this message translates to:
+  /// **'Replace image'**
+  String get floorPlanReplace;
+
+  /// No description provided for @floorPlanReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace floor plan?'**
+  String get floorPlanReplaceTitle;
+
+  /// No description provided for @floorPlanReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{The current image will be replaced.} =1{The current image will be replaced. Its marker stays where it is, so move it if the new image is laid out differently.} other{The current image will be replaced. Its {count} markers stay where they are, so move them if the new image is laid out differently.}}'**
+  String floorPlanReplaceBody(int count);
+
+  /// No description provided for @floorPlanReplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get floorPlanReplaceConfirm;
+
+  /// No description provided for @locationsDeleteItemsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is stored directly in this location. Where should it go?} other{{count} items are stored directly in this location. Where should they go?}}'**
+  String locationsDeleteItemsQuestion(int count);
+
+  /// No description provided for @locationsDeleteEmptyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No items are stored directly in this location.'**
+  String get locationsDeleteEmptyNote;
+
+  /// No description provided for @locationsDeleteMoveToParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Move them to “{name}”'**
+  String locationsDeleteMoveToParent(String name);
+
+  /// No description provided for @locationsDeleteMoveToTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Move them to the trash (you can restore them later)'**
+  String get locationsDeleteMoveToTrash;
+
+  /// No description provided for @locationsDeleteHasItemsError.
+  ///
+  /// In en, this message translates to:
+  /// **'This location still holds items. Reload and try again.'**
+  String get locationsDeleteHasItemsError;
+
+  /// No description provided for @locationsInvalidParentError.
+  ///
+  /// In en, this message translates to:
+  /// **'This parent can\'t be used. Choose a different location.'**
+  String get locationsInvalidParentError;
+
+  /// No description provided for @locationsFormDescriptionKeepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to keep the current description.'**
+  String get locationsFormDescriptionKeepHint;
+
+  /// No description provided for @floorPlanSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get floorPlanSourceGallery;
+
+  /// No description provided for @floorPlanSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get floorPlanSourceCamera;
+
+  /// No description provided for @floorPlanUploadUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a JPG, PNG, GIF, WebP or HEIC image.'**
+  String get floorPlanUploadUnsupported;
+
+  /// No description provided for @floorPlanUploadTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This image is larger than 10 MB. Choose a smaller one.'**
+  String get floorPlanUploadTooLarge;
+
+  /// No description provided for @floorPlanUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor plan saved'**
+  String get floorPlanUploaded;
+
+  /// No description provided for @floorPlanDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor plan deleted'**
+  String get floorPlanDeleted;
+
+  /// No description provided for @floorPlanDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not delete the floor plan. Try again.'**
+  String get floorPlanDeleteError;
+
+  /// No description provided for @floorPlanImageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load the floor plan image.'**
+  String get floorPlanImageError;
+
+  /// No description provided for @floorPlanMarkerSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Marker: {itemName}'**
+  String floorPlanMarkerSemantics(String itemName);
+
+  /// No description provided for @floorPlanMarkerOpenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Open item'**
+  String get floorPlanMarkerOpenItem;
+
+  /// No description provided for @floorPlanMarkerRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove marker'**
+  String get floorPlanMarkerRemove;
+
+  /// No description provided for @floorPlanMoveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a marker for options. Long-press and drag to move it.'**
+  String get floorPlanMoveHint;
+
+  /// No description provided for @floorPlanCancelPlacement.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel placement'**
+  String get floorPlanCancelPlacement;
+
+  /// No description provided for @floorPlanSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving changes…'**
+  String get floorPlanSaving;
+
+  /// No description provided for @floorPlanUnnamedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed item'**
+  String get floorPlanUnnamedItem;
+
+  /// No description provided for @floorPlanNoPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a collection admin to add a floor plan.'**
+  String get floorPlanNoPermissionBody;
+
+  /// No description provided for @catalogTypeFilament.
+  ///
+  /// In en, this message translates to:
+  /// **'Filament'**
+  String get catalogTypeFilament;
+
+  /// No description provided for @catalogTypeResin.
+  ///
+  /// In en, this message translates to:
+  /// **'Resin'**
+  String get catalogTypeResin;
+
+  /// No description provided for @catalogTypeSpool.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool'**
+  String get catalogTypeSpool;
+
+  /// No description provided for @catalogTypeSpare.
+  ///
+  /// In en, this message translates to:
+  /// **'Spare parts'**
+  String get catalogTypeSpare;
+
+  /// No description provided for @catalogTypeReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get catalogTypeReceipt;
+
+  /// No description provided for @catalogTypeIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient'**
+  String get catalogTypeIngredient;
+
+  /// No description provided for @catalogTypeCleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning'**
+  String get catalogTypeCleaning;
+
+  /// No description provided for @catalogTypeHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware'**
+  String get catalogTypeHardware;
+
+  /// No description provided for @catalogTypeOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get catalogTypeOffice;
+
+  /// No description provided for @catalogTypeClothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing'**
+  String get catalogTypeClothing;
+
+  /// No description provided for @catalogTypeShoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoes'**
+  String get catalogTypeShoes;
+
+  /// No description provided for @catalogTypeAccessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessory'**
+  String get catalogTypeAccessory;
+
+  /// No description provided for @catalogTypeWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get catalogTypeWatch;
+
+  /// No description provided for @catalogTypeBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Bag'**
+  String get catalogTypeBag;
+
+  /// No description provided for @catalogTypeJewelry.
+  ///
+  /// In en, this message translates to:
+  /// **'Jewelry'**
+  String get catalogTypeJewelry;
+
+  /// No description provided for @catalogTypePerfume.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfume'**
+  String get catalogTypePerfume;
+
+  /// No description provided for @catalogTypeMeter.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter'**
+  String get catalogTypeMeter;
+
+  /// No description provided for @taxonomyPickerSelectLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Select locations'**
+  String get taxonomyPickerSelectLocations;
+
+  /// No description provided for @taxonomyPickerSelectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select location'**
+  String get taxonomyPickerSelectLocation;
+
+  /// No description provided for @taxonomyPickerSelectTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Select tags'**
+  String get taxonomyPickerSelectTags;
+
+  /// No description provided for @taxonomyPickerApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get taxonomyPickerApply;
+
+  /// No description provided for @taxonomyPickerSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get taxonomyPickerSearchLabel;
+
+  /// No description provided for @taxonomyPickerRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get taxonomyPickerRefresh;
+
+  /// No description provided for @taxonomyPickerClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get taxonomyPickerClear;
+
+  /// No description provided for @taxonomyPickerSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing selected} =1{1 selected} other{{count} selected}}'**
+  String taxonomyPickerSelectedCount(int count);
+
+  /// No description provided for @taxonomyPickerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the options. Check the connection and try again.'**
+  String get taxonomyPickerLoadError;
+
+  /// No description provided for @taxonomyPickerNoLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations yet'**
+  String get taxonomyPickerNoLocations;
+
+  /// No description provided for @taxonomyPickerNoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get taxonomyPickerNoTags;
+
+  /// No description provided for @taxonomyPickerNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get taxonomyPickerNoMatches;
+
+  /// No description provided for @taxonomyPickerNoMatchesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term.'**
+  String get taxonomyPickerNoMatchesBody;
+
+  /// No description provided for @taxonomyPickerItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String taxonomyPickerItemCount(int count);
+
+  /// No description provided for @taxonomyPickerRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {label}'**
+  String taxonomyPickerRemove(String label);
+
+  /// No description provided for @itemSearchSheetError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load items. Check the connection and try again.'**
+  String get itemSearchSheetError;
+
+  /// No description provided for @itemSearchSheetNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'This location has no items yet.'**
+  String get itemSearchSheetNoItems;
+
+  /// No description provided for @profilePageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account details and sign-in security.'**
+  String get profilePageDescription;
+
+  /// No description provided for @profileChangePasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password for signing in.'**
+  String get profileChangePasswordDescription;
+
+  /// No description provided for @editProfileDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get editProfileDiscardTitle;
+
+  /// No description provided for @editProfileDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile changes haven\'t been saved. If you leave now, they will be lost.'**
+  String get editProfileDiscardBody;
+
+  /// No description provided for @editProfileKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get editProfileKeepEditing;
+
+  /// No description provided for @editProfileDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get editProfileDiscard;
+
+  /// No description provided for @securityEventPasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get securityEventPasswordChanged;
+
+  /// No description provided for @securityEventTwoFactorEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication turned on'**
+  String get securityEventTwoFactorEnabled;
+
+  /// No description provided for @securityEventTwoFactorDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication turned off'**
+  String get securityEventTwoFactorDisabled;
+
+  /// No description provided for @securityEventRecoveryCodesRegenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'New recovery codes created'**
+  String get securityEventRecoveryCodesRegenerated;
+
+  /// No description provided for @securityEventLinkedAccountAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked account added'**
+  String get securityEventLinkedAccountAdded;
+
+  /// No description provided for @securityEventLinkedAccountRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked account removed'**
+  String get securityEventLinkedAccountRemoved;
+
+  /// No description provided for @securityTotpCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn\'t work. Check your authenticator app and try again.'**
+  String get securityTotpCodeInvalid;
+
+  /// No description provided for @securityTotpSecretLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret key'**
+  String get securityTotpSecretLabel;
+
+  /// No description provided for @securityTotpCopySecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy secret key'**
+  String get securityTotpCopySecret;
+
+  /// No description provided for @securityTotpRecoveryCodesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save these codes somewhere safe. Each code works once if you lose access to your authenticator app. They won\'t be shown again.'**
+  String get securityTotpRecoveryCodesBody;
+
+  /// No description provided for @securityTotpRecoveryCodesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve saved them'**
+  String get securityTotpRecoveryCodesDone;
+
+  /// No description provided for @securityRegenerateCodesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new recovery codes?'**
+  String get securityRegenerateCodesTitle;
+
+  /// No description provided for @securityRegenerateCodesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current recovery codes will stop working right away.'**
+  String get securityRegenerateCodesBody;
+
+  /// No description provided for @securityRegenerateCodesConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new codes'**
+  String get securityRegenerateCodesConfirm;
+
+  /// No description provided for @securityLinkedAccountUnlinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Account unlinked.'**
+  String get securityLinkedAccountUnlinked;
+
+  /// No description provided for @securityTotpTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication is on.'**
+  String get securityTotpTurnedOn;
+
+  /// No description provided for @securityTotpTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator app removed.'**
+  String get securityTotpTurnedOff;
+
+  /// No description provided for @securityTotpOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in authenticator app'**
+  String get securityTotpOpenApp;
+
+  /// No description provided for @securityTotpOpenAppFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No authenticator app found. Copy the secret key and add it manually.'**
+  String get securityTotpOpenAppFailed;
+
+  /// No description provided for @stFormEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Essentials'**
+  String get stFormEssentials;
+
+  /// No description provided for @stFormEssentialsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is, what it costs and when it renews.'**
+  String get stFormEssentialsDescription;
+
+  /// No description provided for @stFormMoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get stFormMoreDetails;
+
+  /// No description provided for @stFormMoreDetailsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: provider, website, start date, payment, contract and notes.'**
+  String get stFormMoreDetailsDescription;
+
+  /// No description provided for @stFormCustomDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats every (days)'**
+  String get stFormCustomDays;
+
+  /// No description provided for @stFormCustomDaysInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of days from 1 to 3650'**
+  String get stFormCustomDaysInvalid;
+
+  /// No description provided for @stFormAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0, e.g. 9.99'**
+  String get stFormAmountInvalid;
+
+  /// No description provided for @stFormNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 255 characters or fewer'**
+  String get stFormNameTooLong;
+
+  /// No description provided for @stFormStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get stFormStartDate;
+
+  /// No description provided for @stFormNextBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The next billing date can\'t be before the start date'**
+  String get stFormNextBeforeStart;
+
+  /// No description provided for @stFormNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get stFormNotSet;
+
+  /// No description provided for @stFormClearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get stFormClearDate;
+
+  /// No description provided for @stFormSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {label}'**
+  String stFormSelectDate(String label);
+
+  /// No description provided for @stFormPaymentMethodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Visa ending 4242, PayPal'**
+  String get stFormPaymentMethodHint;
+
+  /// No description provided for @stFormUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. netflix.com'**
+  String get stFormUrlHint;
+
+  /// No description provided for @stFormAutoRenewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically at the end of each cycle'**
+  String get stFormAutoRenewSubtitle;
+
+  /// No description provided for @stFormContractNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No fixed contract'**
+  String get stFormContractNone;
+
+  /// No description provided for @stFormDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get stFormDiscardTitle;
+
+  /// No description provided for @stFormDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes. If you leave now, they will be lost.'**
+  String get stFormDiscardBody;
+
+  /// No description provided for @stFormKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get stFormKeepEditing;
+
+  /// No description provided for @stFormDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get stFormDiscard;
+
+  /// No description provided for @stFormNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the household owner can change subscriptions.'**
+  String get stFormNoPermission;
+
+  /// No description provided for @stFormOpenWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Open website'**
+  String get stFormOpenWebsite;
+
+  /// No description provided for @stFormOpenLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be opened.'**
+  String get stFormOpenLinkError;
+
+  /// No description provided for @stFormMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get stFormMoreActions;
+
+  /// No description provided for @stFormPausedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused until {date}'**
+  String stFormPausedUntil(String date);
+
+  /// No description provided for @stFormEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
+  String stFormEveryDays(int count);
+
+  /// No description provided for @stFormNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription not found'**
+  String get stFormNotFoundTitle;
+
+  /// No description provided for @stFormNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted on another device.'**
+  String get stFormNotFoundBody;
+
+  /// No description provided for @stFormBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to subscriptions'**
+  String get stFormBackToList;
+
+  /// No description provided for @stFormDocumentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open document'**
+  String get stFormDocumentOpen;
+
+  /// No description provided for @stFormDocumentDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{title}\"?'**
+  String stFormDocumentDeleteTitle(String title);
+
+  /// No description provided for @stFormDocumentDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The document is removed from this subscription.'**
+  String get stFormDocumentDeleteBody;
+
+  /// No description provided for @stFormDocumentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete document'**
+  String get stFormDocumentDelete;
+
+  /// No description provided for @stFormDocumentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Document deleted'**
+  String get stFormDocumentDeleted;
+
+  /// No description provided for @stFormDocumentAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Document added'**
+  String get stFormDocumentAdded;
+
+  /// No description provided for @stFormDocumentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get stFormDocumentType;
+
+  /// No description provided for @stFormDocTypeDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get stFormDocTypeDocument;
+
+  /// No description provided for @stFormDocTypeInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get stFormDocTypeInvoice;
+
+  /// No description provided for @stFormDocTypeContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract'**
+  String get stFormDocTypeContract;
+
+  /// No description provided for @stFormDocTypeReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get stFormDocTypeReceipt;
+
+  /// No description provided for @stFormDocumentUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to the file, e.g. in your cloud storage'**
+  String get stFormDocumentUrlHint;
+
+  /// No description provided for @stFormBudgetDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove budget'**
+  String get stFormBudgetDelete;
+
+  /// No description provided for @stFormBudgetClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all budgets'**
+  String get stFormBudgetClearAll;
+
+  /// No description provided for @stFormBudgetClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every monthly limit will be removed. Subscriptions are not affected.'**
+  String get stFormBudgetClearBody;
+
+  /// No description provided for @stFormBudgetRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the {currency} budget?'**
+  String stFormBudgetRemoveTitle(String currency);
+
+  /// No description provided for @stFormBudgetSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget saved'**
+  String get stFormBudgetSaved;
+
+  /// No description provided for @stFormBudgetRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget removed'**
+  String get stFormBudgetRemoved;
+
+  /// No description provided for @stFormBudgetPercentUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} used'**
+  String stFormBudgetPercentUsed(String percent);
+
+  /// No description provided for @stFormBudgetExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted (no budget): {currencies}'**
+  String stFormBudgetExcluded(String currencies);
+
+  /// No description provided for @stFormBudgetEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {currency} budget'**
+  String stFormBudgetEdit(String currency);
+
+  /// No description provided for @stFormExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'The export could not be created. Try again.'**
+  String get stFormExportError;
+
+  /// No description provided for @stFormMixedCurrencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals per currency'**
+  String get stFormMixedCurrencies;
+
+  /// No description provided for @stFormImportMapsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps to'**
+  String get stFormImportMapsTo;
+
+  /// No description provided for @stFormImportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No rows ready to import} =1{1 row ready to import} other{{count} rows ready to import}}'**
+  String stFormImportReady(int count);
+
+  /// No description provided for @stFormImportSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row will be skipped} other{{count} rows will be skipped}}'**
+  String stFormImportSkipped(int count);
+
+  /// No description provided for @stFormImportMissingColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a column for: {fields}'**
+  String stFormImportMissingColumns(String fields);
+
+  /// No description provided for @stFormImportErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'name is missing'**
+  String get stFormImportErrName;
+
+  /// No description provided for @stFormImportErrAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'amount is not a positive number'**
+  String get stFormImportErrAmount;
+
+  /// No description provided for @stFormImportErrCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'currency must be a 3-letter code like EUR'**
+  String get stFormImportErrCurrency;
+
+  /// No description provided for @stFormImportErrCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'billing cycle is not weekly, monthly, quarterly or yearly'**
+  String get stFormImportErrCycle;
+
+  /// No description provided for @stFormImportErrDate.
+  ///
+  /// In en, this message translates to:
+  /// **'date is not valid (use YYYY-MM-DD)'**
+  String get stFormImportErrDate;
+
+  /// No description provided for @stFormImportCommitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 subscription} other{Import {count} subscriptions}}'**
+  String stFormImportCommitCount(int count);
+
+  /// No description provided for @stFormImportTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {shown} of {total} rows can be imported at once.'**
+  String stFormImportTruncated(int shown, int total);
+
+  /// No description provided for @stFormImportFailedRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows that failed'**
+  String get stFormImportFailedRows;
+
+  /// No description provided for @stFormImportViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'View subscriptions'**
+  String get stFormImportViewList;
+
+  /// No description provided for @stFormImportChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get stFormImportChooseAnother;
+
+  /// No description provided for @stFormImportDefaultsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing category becomes Other. Missing start date becomes today; missing next billing date is calculated from the start date and cycle.'**
+  String get stFormImportDefaultsNote;
+
+  /// No description provided for @stFormRequiredMark.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} *'**
+  String stFormRequiredMark(String label);
+
+  /// No description provided for @stListMoreCurrencies.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{+1 more currency} other{+{count} more currencies}}'**
+  String stListMoreCurrencies(int count);
+
+  /// No description provided for @stListRenewingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewing soon'**
+  String get stListRenewingSoon;
+
+  /// No description provided for @stListResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No subscriptions} =1{1 subscription} other{{count} subscriptions}}'**
+  String stListResultCount(int count);
+
+  /// No description provided for @stListDashboardEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the services you pay for regularly, like streaming, software or insurance, to see your monthly spend and upcoming renewals in one place. Already have a list? Import it from a CSV file.'**
+  String get stListDashboardEmptyBody;
+
+  /// No description provided for @stListRenewalInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Renews today} =1{Renews tomorrow} other{Renews in {count} days}}'**
+  String stListRenewalInDays(int count);
+
+  /// No description provided for @stListHealthOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get stListHealthOk;
+
+  /// No description provided for @stListHealthMissingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment method'**
+  String get stListHealthMissingPayment;
+
+  /// No description provided for @stListActivityCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get stListActivityCreated;
+
+  /// No description provided for @stListActivityUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get stListActivityUpdated;
+
+  /// No description provided for @stListActivityPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get stListActivityPaused;
+
+  /// No description provided for @stListActivityResumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Resumed'**
+  String get stListActivityResumed;
+
+  /// No description provided for @stListActivityCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get stListActivityCancelled;
+
+  /// No description provided for @stListActivityReactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivated'**
+  String get stListActivityReactivated;
+
+  /// No description provided for @stListActivityReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sent'**
+  String get stListActivityReminded;
+
+  /// No description provided for @maintenanceStatusOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get maintenanceStatusOverdue;
+
+  /// No description provided for @maintenanceFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get maintenanceFilterAll;
+
+  /// No description provided for @maintenanceFilterOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get maintenanceFilterOverdue;
+
+  /// No description provided for @maintenanceFilterThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get maintenanceFilterThisWeek;
+
+  /// No description provided for @maintenanceFilterThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get maintenanceFilterThisMonth;
+
+  /// No description provided for @maintenanceFilterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches this filter'**
+  String get maintenanceFilterEmptyTitle;
+
+  /// No description provided for @maintenanceFilterEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another filter to see more entries.'**
+  String get maintenanceFilterEmptyBody;
+
+  /// No description provided for @maintenanceShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get maintenanceShowAll;
+
+  /// No description provided for @maintenanceSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search maintenance'**
+  String get maintenanceSearchHint;
+
+  /// No description provided for @maintenanceEntryGoneSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry no longer exists.'**
+  String get maintenanceEntryGoneSnackbar;
+
+  /// No description provided for @subTrackerConflictAlreadyCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription is already cancelled.'**
+  String get subTrackerConflictAlreadyCancelled;
+
+  /// No description provided for @subTrackerConflictNotCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription isn\'t cancelled.'**
+  String get subTrackerConflictNotCancelled;
+
+  /// No description provided for @subTrackerConflictPauseCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'A cancelled subscription can\'t be paused.'**
+  String get subTrackerConflictPauseCancelled;
+
+  /// No description provided for @subTrackerConflictAlreadyPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription is already paused.'**
+  String get subTrackerConflictAlreadyPaused;
+
+  /// No description provided for @subTrackerConflictNotPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription isn\'t paused.'**
+  String get subTrackerConflictNotPaused;
+
+  /// No description provided for @subTrackerConflictChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription was changed on another device. Check it and try again.'**
+  String get subTrackerConflictChanged;
+
+  /// No description provided for @subTrackerHistoryCurrencyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts in {currency}. Other currencies aren\'t included.'**
+  String subTrackerHistoryCurrencyNote(String currency);
+
+  /// No description provided for @maintenanceSnoozeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze'**
+  String get maintenanceSnoozeAction;
+
+  /// No description provided for @maintenanceSnoozeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze until'**
+  String get maintenanceSnoozeTitle;
+
+  /// No description provided for @maintenanceSnoozeOneWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week'**
+  String get maintenanceSnoozeOneWeek;
+
+  /// No description provided for @maintenanceSnoozeTwoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'2 weeks'**
+  String get maintenanceSnoozeTwoWeeks;
+
+  /// No description provided for @maintenanceSnoozeOneMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'1 month'**
+  String get maintenanceSnoozeOneMonth;
+
+  /// No description provided for @maintenanceSnoozePickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get maintenanceSnoozePickDate;
+
+  /// No description provided for @maintenanceSnoozedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed until {date}'**
+  String maintenanceSnoozedSnackbar(String date);
+
+  /// No description provided for @maintenanceSnoozeErrorSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not snooze. Try again.'**
+  String get maintenanceSnoozeErrorSnackbar;
+
+  /// No description provided for @maintenanceLoadMoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get maintenanceLoadMoreAction;
+
+  /// No description provided for @maintenanceLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more entries.'**
+  String get maintenanceLoadMoreError;
+
+  /// No description provided for @maintenanceSelectItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get maintenanceSelectItemTitle;
+
+  /// No description provided for @maintenanceSelectItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items'**
+  String get maintenanceSelectItemHint;
+
+  /// No description provided for @maintenanceItemsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your items.'**
+  String get maintenanceItemsLoadError;
+
+  /// No description provided for @maintenanceDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String maintenanceDueOn(String date);
+
+  /// No description provided for @maintenanceCompletedOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {date}'**
+  String maintenanceCompletedOnDate(String date);
+
+  /// No description provided for @maintenanceNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get maintenanceNoDate;
+
+  /// No description provided for @maintenanceOpenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Open item {name}'**
+  String maintenanceOpenItem(String name);
+
+  /// Self-host wizard progress label
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String payWizardStepOf(int current, int total);
+
+  /// No description provided for @payWizardStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-time license lets you run Hoomi on your own server. After purchase you\'ll connect the app to it.'**
+  String get payWizardStep1Body;
+
+  /// No description provided for @payGuardUpgradeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade your plan to unlock this feature.'**
+  String get payGuardUpgradeBody;
+
+  /// Subscription guard error when the tier could not be loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t verify your access to {featureName}.'**
+  String payGuardVerifyError(String featureName);
+
+  /// No description provided for @payGuardVerifyErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t verify your access to this feature.'**
+  String get payGuardVerifyErrorGeneric;
+
+  /// No description provided for @payCheckoutOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout opened in your browser. Your plan updates when you return to Hoomi.'**
+  String get payCheckoutOpened;
+
+  /// Title of the dialog that creates a custom extra field definition
+  ///
+  /// In en, this message translates to:
+  /// **'Create extra field'**
+  String get printingExtraFieldCreateTitle;
+
+  /// Title of the dialog that edits a custom extra field definition
+  ///
+  /// In en, this message translates to:
+  /// **'Edit extra field'**
+  String get printingExtraFieldEditTitle;
+
+  /// Submit button that creates a new extra field
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get printingExtraFieldCreateAction;
+
+  /// Label of the extra field name input
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get printingExtraFieldNameLabel;
+
+  /// Validation error when the extra field name is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get printingExtraFieldNameRequired;
+
+  /// Label of the extra field type dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Field type'**
+  String get printingExtraFieldTypeLabel;
+
+  /// Extra field type: free text
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get printingExtraFieldTypeText;
+
+  /// Extra field type: number
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get printingExtraFieldTypeNumber;
+
+  /// Extra field type: pick one option
+  ///
+  /// In en, this message translates to:
+  /// **'Single choice'**
+  String get printingExtraFieldTypeSelect;
+
+  /// Extra field type: pick several options
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple choice'**
+  String get printingExtraFieldTypeMultiselect;
+
+  /// Extra field type: date
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get printingExtraFieldTypeDate;
+
+  /// Extra field type: boolean
+  ///
+  /// In en, this message translates to:
+  /// **'Yes / No'**
+  String get printingExtraFieldTypeBoolean;
+
+  /// Label of the optional unit input for number extra fields
+  ///
+  /// In en, this message translates to:
+  /// **'Unit (optional)'**
+  String get printingExtraFieldUnitLabel;
+
+  /// Hint with unit examples
+  ///
+  /// In en, this message translates to:
+  /// **'mm, g, °C, …'**
+  String get printingExtraFieldUnitHint;
+
+  /// Label of the optional default value input
+  ///
+  /// In en, this message translates to:
+  /// **'Default value (optional)'**
+  String get printingExtraFieldDefaultLabel;
+
+  /// Hint for a number default value
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1.75'**
+  String get printingExtraFieldDefaultHintNumber;
+
+  /// Hint for a date default value
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get printingExtraFieldDefaultHintDate;
+
+  /// Hint for a yes/no default value
+  ///
+  /// In en, this message translates to:
+  /// **'true or false'**
+  String get printingExtraFieldDefaultHintBoolean;
+
+  /// Validation error when the default value can't be parsed for the selected type
+  ///
+  /// In en, this message translates to:
+  /// **'This value doesn\'t match the field type'**
+  String get printingExtraFieldDefaultInvalid;
+
+  /// Label of the input used to add a choice to a select field
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get printingExtraFieldChoiceLabel;
+
+  /// Tooltip of the button that adds a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Add choice'**
+  String get printingExtraFieldAddChoice;
+
+  /// Hint/error when a select field has no choices
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one choice'**
+  String get printingExtraFieldChoicesRequired;
+
+  /// Label of the sort order input
+  ///
+  /// In en, this message translates to:
+  /// **'Sort order'**
+  String get printingExtraFieldSortOrderLabel;
+
+  /// Validation error for a non-integer sort order
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number'**
+  String get printingExtraFieldWholeNumber;
+
+  /// Badge showing which entity the extra field belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to: {entity}'**
+  String printingExtraFieldAppliesTo(String entity);
+
+  /// Snackbar after saving an extra field
+  ///
+  /// In en, this message translates to:
+  /// **'Extra field \"{name}\" saved'**
+  String printingExtraFieldSaved(String name);
+
+  /// Snackbar when saving an extra field fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the extra field. Try again.'**
+  String get printingExtraFieldSaveFailed;
+
+  /// Dashboard config: description of the summary stats widget
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory, cost, and job summary cards'**
+  String get printingWidgetStatCardsSubtitle;
+
+  /// Dashboard config: description of the consumption chart
+  ///
+  /// In en, this message translates to:
+  /// **'Filament usage over time'**
+  String get printingWidgetConsumptionSubtitle;
+
+  /// Dashboard config: description of the spend chart
+  ///
+  /// In en, this message translates to:
+  /// **'Spending trends'**
+  String get printingWidgetSpendSubtitle;
+
+  /// Dashboard config: description of the usage by type widget
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown by filament type'**
+  String get printingWidgetUsageByTypeSubtitle;
+
+  /// Dashboard config: description of the cost by material widget
+  ///
+  /// In en, this message translates to:
+  /// **'Cost grouped by material'**
+  String get printingWidgetCostByMaterialSubtitle;
+
+  /// Dashboard config: description of the time by material widget
+  ///
+  /// In en, this message translates to:
+  /// **'Print hours by material'**
+  String get printingWidgetTimeByMaterialSubtitle;
+
+  /// Dashboard config: description of the time by printer widget
+  ///
+  /// In en, this message translates to:
+  /// **'Print hours per printer'**
+  String get printingWidgetTimeByPrinterSubtitle;
+
+  /// Short suffix for a month count in settings inputs
+  ///
+  /// In en, this message translates to:
+  /// **'mo'**
+  String get printingSettingsMonthsSuffix;
+
+  /// Confirmation title when leaving printing settings with unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'Discard unsaved changes?'**
+  String get printingSettingsDiscardTitle;
+
+  /// Button that cancels leaving the settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get printingSettingsKeepEditing;
+
+  /// Shown when the picked import file contains no backup data
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t a valid 3D printing backup.'**
+  String get printingBackupInvalidFile;
+
+  /// Printer detail section header for jobs tracked via Moonraker
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-tracked jobs'**
+  String get printingPrinterAutoJobsTitle;
+
+  /// Empty state of the auto-tracked jobs section
+  ///
+  /// In en, this message translates to:
+  /// **'No auto-tracked jobs yet for this printer.'**
+  String get printingPrinterAutoJobsEmpty;
+
+  /// Error state of the auto-tracked jobs section
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load jobs.'**
+  String get printingPrinterAutoJobsError;
+
+  /// Fallback name for a print job without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled job'**
+  String get printingJobUntitled;
+
+  /// Shown when the user tests a printer URL pointing at localhost/link-local
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t test a printer on a loopback or link-local address'**
+  String get printingPrinterTestLoopbackRejected;
+
+  /// Validation error for the Moonraker URL field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid URL starting with http://, https://, ws:// or wss://'**
+  String get printingPrinterUrlInvalid;
+
+  /// Validation error for label preset columns/rows/copies
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of at least 1.'**
+  String get printingLabelPresetWholeNumberMin1;
+
+  /// Filament form: material field label when the type is resin
+  ///
+  /// In en, this message translates to:
+  /// **'Resin type (optional)'**
+  String get printingFilamentFormResinTypeLabel;
+
+  /// Filament form: material field hint for filaments
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. PLA, PETG'**
+  String get printingFilamentFormMaterialHint;
+
+  /// Filament form: material field hint for resins
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Standard, ABS-like'**
+  String get printingFilamentFormResinTypeHint;
+
+  /// Filament form: section heading for name/material/manufacturer
+  ///
+  /// In en, this message translates to:
+  /// **'Basics'**
+  String get printingFilamentFormSectionBasics;
+
+  /// Filament form: section heading for diameter and temperatures
+  ///
+  /// In en, this message translates to:
+  /// **'Filament settings'**
+  String get printingFilamentFormSectionFilament;
+
+  /// Filament form: section heading for resin-only fields
+  ///
+  /// In en, this message translates to:
+  /// **'Resin settings'**
+  String get printingFilamentFormSectionResin;
+
+  /// Filament form: section heading for price, weights, article number, notes
+  ///
+  /// In en, this message translates to:
+  /// **'Costs & details'**
+  String get printingFilamentFormSectionCosts;
+
+  /// Filament form: manufacturer dropdown option for no manufacturer
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get printingFilamentFormManufacturerNone;
+
+  /// Filament form: density validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a density greater than 0'**
+  String get printingFilamentFormDensityInvalid;
+
+  /// Printing forms: generic invalid number validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get printingFilamentFormNumberInvalid;
+
+  /// Filament form: max temperature lower than min temperature
+  ///
+  /// In en, this message translates to:
+  /// **'Max must not be below min'**
+  String get printingFilamentFormTempRangeInvalid;
+
+  /// Filament form: color name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Color name (optional)'**
+  String get printingFilamentFormColorNameLabel;
+
+  /// Filament form: colors list heading with count out of the max of 5
+  ///
+  /// In en, this message translates to:
+  /// **'Colors ({count}/5)'**
+  String printingFilamentFormColorsLabel(int count);
+
+  /// Filament form: shown when the 5-color cap is reached
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 5 colors'**
+  String get printingFilamentFormMaxColors;
+
+  /// Filament form: tooltip on a color chip's delete icon
+  ///
+  /// In en, this message translates to:
+  /// **'Remove color {color}'**
+  String printingFilamentFormRemoveColor(String color);
+
+  /// Tri-state dropdown option: yes
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get printingTriStateYes;
+
+  /// Tri-state dropdown option: no
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get printingTriStateNo;
+
+  /// Filament form / import diff: net filament weight label
+  ///
+  /// In en, this message translates to:
+  /// **'Net weight (g)'**
+  String get printingFilamentFormNetWeight;
+
+  /// Filament form / import diff: empty spool weight label
+  ///
+  /// In en, this message translates to:
+  /// **'Empty spool weight (g)'**
+  String get printingFilamentFormSpoolWeight;
+
+  /// Filament form: article number field label
+  ///
+  /// In en, this message translates to:
+  /// **'Article number (optional)'**
+  String get printingFilamentFormArticleNumber;
+
+  /// Snackbar when a material cannot be deleted because spools reference it
+  ///
+  /// In en, this message translates to:
+  /// **'This material is still used by spools. Delete or reassign them first.'**
+  String get printingFilamentDeleteHasSpools;
+
+  /// Snackbar when deleting a material fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete material. Try again.'**
+  String get printingFilamentDeleteFailed;
+
+  /// Catalog empty state body when filters (but no search text) yield nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No catalog entries match the active filters.'**
+  String get printingCatalogEmptyFiltersBody;
+
+  /// Catalog filter sheet: chip to enter a custom material
+  ///
+  /// In en, this message translates to:
+  /// **'Custom…'**
+  String get printingCatalogFilterCustomMaterial;
+
+  /// Catalog filter sheet: custom material field hint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. PLA-CF'**
+  String get printingCatalogFilterCustomMaterialHint;
+
+  /// Catalog footer: shown when too many entries are selected for bulk import
+  ///
+  /// In en, this message translates to:
+  /// **'Select up to {max} entries to import'**
+  String printingCatalogSelectionCapHint(int max);
+
+  /// Bulk import result: heading for entries whose name already exists
+  ///
+  /// In en, this message translates to:
+  /// **'Name conflicts'**
+  String get printingCatalogBulkResultConflicts;
+
+  /// Catalog import sheet: generic import failure
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t import this filament. Try again.'**
+  String get printingImportSheetErrorGeneric;
+
+  /// Title of the confirm dialog shown before archiving a spool
+  ///
+  /// In en, this message translates to:
+  /// **'Archive spool?'**
+  String get printingSpoolArchiveConfirmTitle;
+
+  /// Title of the confirm dialog shown before unarchiving a spool
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive spool?'**
+  String get printingSpoolUnarchiveConfirmTitle;
+
+  /// Body of the archive spool confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'It will be hidden from active lists. You can unarchive it at any time.'**
+  String get printingSpoolArchiveConfirmBody;
+
+  /// Body of the unarchive spool confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'It will reappear in active lists.'**
+  String get printingSpoolUnarchiveConfirmBody;
+
+  /// Snackbar after archiving a spool
+  ///
+  /// In en, this message translates to:
+  /// **'Spool archived'**
+  String get printingSpoolArchivedSnackbar;
+
+  /// Snackbar after unarchiving a spool
+  ///
+  /// In en, this message translates to:
+  /// **'Spool unarchived'**
+  String get printingSpoolUnarchivedSnackbar;
+
+  /// Screen reader label for the tappable location row on spool detail
+  ///
+  /// In en, this message translates to:
+  /// **'Open location {name}'**
+  String printingSpoolOpenLocationSemantics(String name);
+
+  /// Error shown when the spool detail fails to load (not a 404)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this spool. Check your connection and try again.'**
+  String get printingSpoolLoadError;
+
+  /// Snackbar when deleting a spool fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete spool. Try again.'**
+  String get printingSpoolDeleteError;
+
+  /// Snackbar when deleting a print job fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete job. Try again.'**
+  String get printingJobDeleteError;
+
+  /// Confirm button of the job status change dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get printingJobFormContinue;
+
+  /// Printer dropdown option meaning no printer is linked
+  ///
+  /// In en, this message translates to:
+  /// **'No printer'**
+  String get printingJobFormPrinterNone;
+
+  /// Label of the printer dropdown in the print job form
+  ///
+  /// In en, this message translates to:
+  /// **'Printer (optional)'**
+  String get printingJobFormPrinterLabel;
+
+  /// Validation error when the job name is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a job name'**
+  String get printingJobFormNameRequired;
+
+  /// Validation error for weight/duration fields in the job form
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number of 0 or more'**
+  String get printingJobFormInvalidNumber;
+
+  /// Helper under the weight field showing what is left on the spool
+  ///
+  /// In en, this message translates to:
+  /// **'Spool remaining: {grams} g'**
+  String printingJobFormSpoolRemaining(String grams);
+
+  /// Error when a completed job uses more filament than remains
+  ///
+  /// In en, this message translates to:
+  /// **'Weight used exceeds what is left on the spool ({grams} g)'**
+  String printingJobFormExceedsRemaining(String grams);
+
+  /// Helper text on job form fields the server does not allow editing
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be changed after the job is created'**
+  String get printingJobFormLockedHelper;
+
+  /// Validation error for a malformed or negative price
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price'**
+  String get printingPriceInvalid;
+
+  /// Title shown while multi-selecting spools
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String printingSelectedCount(int count);
+
+  /// Reference to the print job that caused a weight change
+  ///
+  /// In en, this message translates to:
+  /// **'Job {id}'**
+  String printingWeightHistoryJobRef(String id);
+
+  /// Spend chart range: last year (keep very short)
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get printingSpendFilterOneYear;
+
+  /// Spend chart range: last two years (keep very short)
+  ///
+  /// In en, this message translates to:
+  /// **'2Y'**
+  String get printingSpendFilterTwoYears;
+
+  /// Spend chart range: all time (keep very short)
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get printingSpendFilterAll;
+
+  /// Placeholder shown inside an analytics chart that has no data
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get printingChartNoData;
+
+  /// Snackbar when moving a spool to another location fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t move the spool. Try again.'**
+  String get printingSpoolMoveFailed;
+
+  /// No description provided for @reportsExportsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get reportsExportsHeader;
+
+  /// No description provided for @reportsInsightsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get reportsInsightsHeader;
+
+  /// No description provided for @reportsInsuranceAllLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'All locations'**
+  String get reportsInsuranceAllLocations;
+
+  /// No description provided for @reportsInsuranceAllTags.
+  ///
+  /// In en, this message translates to:
+  /// **'All tags'**
+  String get reportsInsuranceAllTags;
+
+  /// No description provided for @reportsInsuranceNoLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations yet'**
+  String get reportsInsuranceNoLocations;
+
+  /// No description provided for @reportsInsuranceNoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get reportsInsuranceNoTags;
+
+  /// No description provided for @reportsInsuranceFiltersError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the filter options.'**
+  String get reportsInsuranceFiltersError;
+
+  /// No description provided for @reportsLabelRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows'**
+  String get reportsLabelRows;
+
+  /// No description provided for @reportsLabelPageSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Page setup'**
+  String get reportsLabelPageSetup;
+
+  /// No description provided for @reportsLabelSheetWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet width (mm)'**
+  String get reportsLabelSheetWidth;
+
+  /// No description provided for @reportsLabelSheetHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet height (mm)'**
+  String get reportsLabelSheetHeight;
+
+  /// No description provided for @reportsLabelTopMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Top/bottom margin (mm)'**
+  String get reportsLabelTopMargin;
+
+  /// No description provided for @reportsLabelSideMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Side margins (mm)'**
+  String get reportsLabelSideMargin;
+
+  /// No description provided for @reportsLabelStartPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at label'**
+  String get reportsLabelStartPosition;
+
+  /// No description provided for @reportsLabelStartPositionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip labels already used on the first sheet.'**
+  String get reportsLabelStartPositionHint;
+
+  /// No description provided for @reportsLabelLayoutInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels don\'t fit: each one needs at least {min} mm. Check rows, columns, margins and start position.'**
+  String reportsLabelLayoutInvalid(int min);
+
+  /// No description provided for @reportsLabelCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 label} other{{count} labels}}'**
+  String reportsLabelCount(int count);
+
+  /// No description provided for @reportsLabelPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
+  String reportsLabelPages(int count);
+
+  /// No description provided for @reportsErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to export reports.'**
+  String get reportsErrorForbidden;
+
+  /// No description provided for @reportsErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the file. Try again.'**
+  String get reportsErrorGeneric;
+
+  /// No description provided for @reportsCachedCopyShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the server, so the copy saved on {date} was shared.'**
+  String reportsCachedCopyShared(String date);
+
+  /// No description provided for @tagsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tags'**
+  String get tagsSearchHint;
+
+  /// No description provided for @tagsItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String tagsItemCount(int count);
+
+  /// No description provided for @tagsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get tagsEmptyTitle;
+
+  /// No description provided for @tagsEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags group items across locations, like “Fragile” or “Under warranty”.'**
+  String get tagsEmptySubtitle;
+
+  /// No description provided for @tagsCreateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Create first tag'**
+  String get tagsCreateFirst;
+
+  /// No description provided for @tagsNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags match “{query}”'**
+  String tagsNoMatches(String query);
+
+  /// No description provided for @tagsFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get tagsFieldName;
+
+  /// No description provided for @tagsFieldNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a tag name'**
+  String get tagsFieldNameRequired;
+
+  /// No description provided for @tagsFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get tagsFieldDescription;
+
+  /// No description provided for @tagsFieldColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get tagsFieldColor;
+
+  /// No description provided for @tagsColorCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom color'**
+  String get tagsColorCustom;
+
+  /// No description provided for @tagsColorOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Color {color}'**
+  String tagsColorOption(String color);
+
+  /// No description provided for @tagsCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create tag'**
+  String get tagsCreateAction;
+
+  /// No description provided for @tagsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the tag. Try again.'**
+  String get tagsSaveFailed;
+
+  /// No description provided for @tagsDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the tag. Try again.'**
+  String get tagsDeleteFailed;
+
+  /// No description provided for @tagsActionForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to change tags.'**
+  String get tagsActionForbidden;
+
+  /// No description provided for @tagsActionOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Connect to the internet and try again.'**
+  String get tagsActionOffline;
+
+  /// No description provided for @tagsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String tagsDeleteTitle(String name);
+
+  /// No description provided for @tagsDeleteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items use this tag.} =1{It will be removed from 1 item.} other{It will be removed from {count} items.}} The items themselves are kept.'**
+  String tagsDeleteDescription(int count);
+
+  /// No description provided for @tagsDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep tag'**
+  String get tagsDeleteKeep;
+
+  /// No description provided for @tagsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag “{name}” deleted'**
+  String tagsDeleted(String name);
+
+  /// No description provided for @tagDetailItemsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Tagged items'**
+  String get tagDetailItemsHeader;
+
+  /// No description provided for @tagDetailEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No items with this tag'**
+  String get tagDetailEmptyTitle;
+
+  /// No description provided for @tagDetailEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this tag to an item to see it here.'**
+  String get tagDetailEmptySubtitle;
+
+  /// No description provided for @tagDetailLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this tag. Check your connection and try again.'**
+  String get tagDetailLoadFailed;
+
+  /// No description provided for @tagDetailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This tag no longer exists.'**
+  String get tagDetailNotFound;
+
+  /// No description provided for @tagDetailLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more items'**
+  String get tagDetailLoadMore;
+
+  /// No description provided for @itemTemplatesDefaultsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Item defaults'**
+  String get itemTemplatesDefaultsSection;
+
+  /// No description provided for @itemTemplatesDefaultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New items created from this template start with these values.'**
+  String get itemTemplatesDefaultsHint;
+
+  /// No description provided for @itemTemplatesItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get itemTemplatesItemName;
+
+  /// No description provided for @itemTemplatesItemNameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to use the template name.'**
+  String get itemTemplatesItemNameHelper;
+
+  /// No description provided for @itemTemplatesItemNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name is required.'**
+  String get itemTemplatesItemNameRequired;
+
+  /// No description provided for @itemTemplatesItemDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Item description'**
+  String get itemTemplatesItemDescription;
+
+  /// No description provided for @itemTemplatesQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get itemTemplatesQuantity;
+
+  /// No description provided for @itemTemplatesQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of 1 or more.'**
+  String get itemTemplatesQuantityInvalid;
+
+  /// No description provided for @itemTemplatesLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get itemTemplatesLocation;
+
+  /// No description provided for @itemTemplatesNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No location'**
+  String get itemTemplatesNoLocation;
+
+  /// No description provided for @itemTemplatesLocationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the item goes.'**
+  String get itemTemplatesLocationRequired;
+
+  /// No description provided for @itemTemplatesClearLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear location'**
+  String get itemTemplatesClearLocation;
+
+  /// No description provided for @itemTemplatesTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get itemTemplatesTags;
+
+  /// No description provided for @itemTemplatesNoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags'**
+  String get itemTemplatesNoTags;
+
+  /// No description provided for @itemTemplatesManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get itemTemplatesManufacturer;
+
+  /// No description provided for @itemTemplatesModelNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Model number'**
+  String get itemTemplatesModelNumber;
+
+  /// No description provided for @itemTemplatesInsured.
+  ///
+  /// In en, this message translates to:
+  /// **'Insured'**
+  String get itemTemplatesInsured;
+
+  /// No description provided for @itemTemplatesLifetimeWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime warranty'**
+  String get itemTemplatesLifetimeWarranty;
+
+  /// No description provided for @itemTemplatesWarrantyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty details'**
+  String get itemTemplatesWarrantyDetails;
+
+  /// No description provided for @itemTemplatesNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get itemTemplatesNotes;
+
+  /// No description provided for @itemTemplatesCustomFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom fields'**
+  String get itemTemplatesCustomFields;
+
+  /// No description provided for @itemTemplatesYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get itemTemplatesYes;
+
+  /// No description provided for @itemTemplatesNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get itemTemplatesNo;
+
+  /// No description provided for @itemTemplatesCreatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String itemTemplatesCreatedOn(String date);
+
+  /// No description provided for @itemTemplatesUpdatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String itemTemplatesUpdatedOn(String date);
+
+  /// No description provided for @itemTemplatesNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Template not found'**
+  String get itemTemplatesNotFoundTitle;
+
+  /// No description provided for @itemTemplatesNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted on another device.'**
+  String get itemTemplatesNotFoundBody;
+
+  /// No description provided for @itemTemplatesBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to templates'**
+  String get itemTemplatesBackToList;
+
+  /// No description provided for @itemTemplatesDetailLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this template.'**
+  String get itemTemplatesDetailLoadError;
+
+  /// No description provided for @itemTemplatesCreateItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create item from template'**
+  String get itemTemplatesCreateItemTitle;
+
+  /// No description provided for @itemTemplatesCreateItemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Values come from \"{name}\". Change anything before creating the item.'**
+  String itemTemplatesCreateItemBody(String name);
+
+  /// No description provided for @itemTemplatesMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {name}'**
+  String itemTemplatesMoreActions(String name);
+
+  /// No description provided for @wardrobeAiStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get wardrobeAiStatusPending;
+
+  /// No description provided for @wardrobeAiStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get wardrobeAiStatusAccepted;
+
+  /// No description provided for @wardrobeAiStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get wardrobeAiStatusRejected;
+
+  /// No description provided for @wardrobeAiStatusSuppressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get wardrobeAiStatusSuppressed;
+
+  /// No description provided for @wardrobeAiStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get wardrobeAiStatusFailed;
+
+  /// No description provided for @wardrobeAiStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get wardrobeAiStatusRunning;
+
+  /// No description provided for @wardrobeAiStatusSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get wardrobeAiStatusSucceeded;
+
+  /// No description provided for @wardrobeAiStatusUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider unavailable'**
+  String get wardrobeAiStatusUnavailable;
+
+  /// No description provided for @wardrobeAiBatchKindPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo analysis'**
+  String get wardrobeAiBatchKindPhoto;
+
+  /// No description provided for @wardrobeAiBatchKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Care label'**
+  String get wardrobeAiBatchKindLabel;
+
+  /// No description provided for @wardrobeAiBatchKindReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get wardrobeAiBatchKindReceipt;
+
+  /// No description provided for @wardrobeAiSourceOcr.
+  ///
+  /// In en, this message translates to:
+  /// **'Text recognition'**
+  String get wardrobeAiSourceOcr;
+
+  /// No description provided for @wardrobeAiSourceClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classification'**
+  String get wardrobeAiSourceClassify;
+
+  /// No description provided for @wardrobeAiSourceColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Color detection'**
+  String get wardrobeAiSourceColour;
+
+  /// No description provided for @wardrobeAiSourceMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Material detection'**
+  String get wardrobeAiSourceMaterial;
+
+  /// No description provided for @wardrobeAiSourceGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'AI generated'**
+  String get wardrobeAiSourceGenerated;
+
+  /// No description provided for @wardrobeAiErrorPolicyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'the provider refused the request'**
+  String get wardrobeAiErrorPolicyDenied;
+
+  /// No description provided for @wardrobeAiErrorInvalidApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'the API key was rejected'**
+  String get wardrobeAiErrorInvalidApiKey;
+
+  /// No description provided for @wardrobeAiErrorModelUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'the selected model isn\'t available'**
+  String get wardrobeAiErrorModelUnavailable;
+
+  /// No description provided for @wardrobeAiErrorProviderUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'the provider couldn\'t be reached'**
+  String get wardrobeAiErrorProviderUnavailable;
+
+  /// No description provided for @wardrobeAiErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'unknown error'**
+  String get wardrobeAiErrorUnknown;
+
+  /// No description provided for @wardrobeAiSuggestionWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the AI provider'**
+  String get wardrobeAiSuggestionWaiting;
+
+  /// No description provided for @wardrobeAiProposalConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} confidence'**
+  String wardrobeAiProposalConfidence(String percent);
+
+  /// No description provided for @wardrobeAiActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your decision. Try again.'**
+  String get wardrobeAiActionFailed;
+
+  /// No description provided for @wardrobeAiActionConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This was already decided elsewhere. The list was refreshed.'**
+  String get wardrobeAiActionConflict;
+
+  /// No description provided for @wardrobeAiSuggestionAcceptedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion accepted'**
+  String get wardrobeAiSuggestionAcceptedToast;
+
+  /// No description provided for @wardrobeAiSuggestionRejectedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion dismissed'**
+  String get wardrobeAiSuggestionRejectedToast;
+
+  /// No description provided for @wardrobeAiProposalAcceptedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to the item'**
+  String get wardrobeAiProposalAcceptedToast;
+
+  /// No description provided for @wardrobeAiProposalRejectedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal rejected'**
+  String get wardrobeAiProposalRejectedToast;
+
+  /// No description provided for @wardrobeAiProposalRestoredToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal restored'**
+  String get wardrobeAiProposalRestoredToast;
+
+  /// No description provided for @wardrobeAiConsentProviderFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'your configured AI provider'**
+  String get wardrobeAiConsentProviderFallback;
+
+  /// No description provided for @wardrobeAiSuggestionDetailsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No details yet.'**
+  String get wardrobeAiSuggestionDetailsEmpty;
+
+  /// No description provided for @wardrobeAiAuditDurationMs.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} ms'**
+  String wardrobeAiAuditDurationMs(String duration);
+
+  /// No description provided for @wardrobeAiAuditBatchSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{accepted} of {total} accepted'**
+  String wardrobeAiAuditBatchSummary(String accepted, String total);
+
+  /// No description provided for @wardrobeAiSettingsOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the collection owner can change AI settings.'**
+  String get wardrobeAiSettingsOwnerOnly;
+
+  /// No description provided for @wardrobeAiSettingsModelRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a model to turn on the provider'**
+  String get wardrobeAiSettingsModelRequired;
+
+  /// No description provided for @wardrobeAiSettingsBaseUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid http(s) address without query or credentials'**
+  String get wardrobeAiSettingsBaseUrlInvalid;
+
+  /// No description provided for @wardrobeAiSettingsClearKeyConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the API key?'**
+  String get wardrobeAiSettingsClearKeyConfirmTitle;
+
+  /// No description provided for @wardrobeAiSettingsClearKeyConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI provider and suggestions will be turned off until you save a new key.'**
+  String get wardrobeAiSettingsClearKeyConfirmBody;
+
+  /// No description provided for @wardrobeAiSettingsClearKeyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get wardrobeAiSettingsClearKeyAction;
+
+  /// No description provided for @wardrobeAiSettingsKeyCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'API key removed'**
+  String get wardrobeAiSettingsKeyCleared;
+
+  /// No description provided for @wardrobeAiSettingsFlagError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change this setting. Try again.'**
+  String get wardrobeAiSettingsFlagError;
+
+  /// No description provided for @wardrobeAiSettingsInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Some settings were rejected. Check the address, model and timeout.'**
+  String get wardrobeAiSettingsInvalidInput;
+
+  /// No description provided for @wardrobeAiTestRequestError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t run the connection test. Try again.'**
+  String get wardrobeAiTestRequestError;
+
+  /// No description provided for @wardrobeAiTestUseModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a model to use it'**
+  String get wardrobeAiTestUseModelHint;
+
+  /// No description provided for @wardrobeAiTestSelectedModelMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The model you entered isn\'t offered by this provider.'**
+  String get wardrobeAiTestSelectedModelMissing;
+
+  /// No description provided for @wardrobeAiTestSaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your settings to keep this result.'**
+  String get wardrobeAiTestSaveHint;
+
+  /// No description provided for @wardrobeImportSourcePasteDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a product description or listing text'**
+  String get wardrobeImportSourcePasteDesc;
+
+  /// No description provided for @wardrobeImportSourceBarcodeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or type the barcode on the tag'**
+  String get wardrobeImportSourceBarcodeDesc;
+
+  /// No description provided for @wardrobeImportSourceUrlDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Read details from a product page'**
+  String get wardrobeImportSourceUrlDesc;
+
+  /// No description provided for @wardrobeImportSourceSpreadsheetDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Import many items at once from a CSV file'**
+  String get wardrobeImportSourceSpreadsheetDesc;
+
+  /// No description provided for @wardrobeImportUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a full web address starting with http:// or https://'**
+  String get wardrobeImportUrlInvalid;
+
+  /// No description provided for @wardrobeImportSourceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This import source isn\'t available on this server.'**
+  String get wardrobeImportSourceUnavailable;
+
+  /// No description provided for @wardrobeImportNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get wardrobeImportNetworkError;
+
+  /// No description provided for @wardrobeImportSelectAtLeastOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one field to import'**
+  String get wardrobeImportSelectAtLeastOne;
+
+  /// No description provided for @wardrobeImportPreviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncheck anything you don\'t want. You can review the item before saving it.'**
+  String get wardrobeImportPreviewHint;
+
+  /// No description provided for @wardrobeImportFieldBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get wardrobeImportFieldBrand;
+
+  /// No description provided for @wardrobeImportFieldSubcategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcategory'**
+  String get wardrobeImportFieldSubcategory;
+
+  /// No description provided for @wardrobeImportFieldMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get wardrobeImportFieldMaterial;
+
+  /// No description provided for @wardrobeImportFieldEan.
+  ///
+  /// In en, this message translates to:
+  /// **'EAN / barcode'**
+  String get wardrobeImportFieldEan;
+
+  /// No description provided for @wardrobeImportFieldSku.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU / article number'**
+  String get wardrobeImportFieldSku;
+
+  /// No description provided for @wardrobeImportSpreadsheetColumnLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {letter}'**
+  String wardrobeImportSpreadsheetColumnLetter(String letter);
+
+  /// No description provided for @wardrobeImportSpreadsheetColumnSample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {value}'**
+  String wardrobeImportSpreadsheetColumnSample(String value);
+
+  /// No description provided for @wardrobeImportSpreadsheetRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row to import} other{{count} rows to import}}'**
+  String wardrobeImportSpreadsheetRows(int count);
+
+  /// No description provided for @wardrobeImportSpreadsheetMappingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Match each column to a wardrobe field. Columns set to Skip are ignored. The import is saved right away.'**
+  String get wardrobeImportSpreadsheetMappingHint;
+
+  /// No description provided for @wardrobeImportSpreadsheetNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Map one column to Name. Every item needs a name.'**
+  String get wardrobeImportSpreadsheetNameRequired;
+
+  /// No description provided for @wardrobeImportSpreadsheetImportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import items'**
+  String get wardrobeImportSpreadsheetImportAction;
+
+  /// No description provided for @wardrobeImportSpreadsheetSkippedRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row was skipped} other{{count} rows were skipped}}'**
+  String wardrobeImportSpreadsheetSkippedRows(int count);
+
+  /// No description provided for @wardrobeImportSpreadsheetReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read this file. Choose a CSV or TSV file with data rows.'**
+  String get wardrobeImportSpreadsheetReadError;
+
+  /// No description provided for @wardrobeImportSpreadsheetTooManyRows.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has more than 5,000 rows. Split it into smaller files.'**
+  String get wardrobeImportSpreadsheetTooManyRows;
+
+  /// No description provided for @wardrobeImportImportMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Import more'**
+  String get wardrobeImportImportMore;
+
+  /// No description provided for @wardrobeExportCsvPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your export…'**
+  String get wardrobeExportCsvPreparing;
+
+  /// No description provided for @wardrobeExportCsvSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Export saved to {path}'**
+  String wardrobeExportCsvSaved(String path);
+
+  /// No description provided for @wardrobeExportCsvSaveDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save wardrobe export'**
+  String get wardrobeExportCsvSaveDialogTitle;
+
+  /// No description provided for @wardrobeShareExpiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String wardrobeShareExpiresOn(String date);
+
+  /// No description provided for @wardrobeShareExpiredOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired {date}'**
+  String wardrobeShareExpiredOn(String date);
+
+  /// No description provided for @wardrobeShareRevokedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked {date}'**
+  String wardrobeShareRevokedOn(String date);
+
+  /// No description provided for @wardrobeShareCreatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String wardrobeShareCreatedOn(String date);
+
+  /// No description provided for @wardrobeShareNeverExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Never expires'**
+  String get wardrobeShareNeverExpires;
+
+  /// No description provided for @wardrobeShareRevokedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Link revoked'**
+  String get wardrobeShareRevokedToast;
+
+  /// No description provided for @wardrobeShareRevokeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t revoke this link. Try again.'**
+  String get wardrobeShareRevokeError;
+
+  /// No description provided for @wardrobeShareShareLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link'**
+  String get wardrobeShareShareLinkAction;
+
+  /// No description provided for @wardrobeSharesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To share, select items in your wardrobe and tap Share.'**
+  String get wardrobeSharesEmptyHint;
+
+  /// No description provided for @wardrobeShareExpiryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Link expires'**
+  String get wardrobeShareExpiryLabel;
+
+  /// No description provided for @wardrobeShareExpiresEndOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'At the end of {date}'**
+  String wardrobeShareExpiresEndOfDay(String date);
+
+  /// No description provided for @wardrobeShareClearExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove expiry date'**
+  String get wardrobeShareClearExpiry;
+
+  /// No description provided for @wardrobeShareWhatIsShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with the link can see each item\'s name, category, colors, size and photos that aren\'t private. Purchase, resale and lending details stay hidden.'**
+  String get wardrobeShareWhatIsShared;
+
+  /// No description provided for @wardrobeShareShowDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Show description'**
+  String get wardrobeShareShowDescription;
+
+  /// No description provided for @wardrobeShareItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String wardrobeShareItemCount(int count);
+
+  /// No description provided for @wardrobeOwnerOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the collection owner can open this.'**
+  String get wardrobeOwnerOnlyTitle;
+
+  /// No description provided for @wardrobeShareLinkReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link ready'**
+  String get wardrobeShareLinkReadyTitle;
+
+  /// No description provided for @wardrobeShareLinkReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this link to {label}. You can revoke it anytime under Shared links.'**
+  String wardrobeShareLinkReadyBody(String label);
+
+  /// No description provided for @wardrobeShareMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {label}'**
+  String wardrobeShareMoreActions(String label);
+
+  /// No description provided for @wardrobeShareRecipientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is this for? e.g. Mom'**
+  String get wardrobeShareRecipientHint;
+
+  /// No description provided for @wardrobeSharedViewerAvailableUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Available until {date}'**
+  String wardrobeSharedViewerAvailableUntil(String date);
+
+  /// No description provided for @wardrobeSharedViewerSeasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons'**
+  String get wardrobeSharedViewerSeasons;
+
+  /// No description provided for @wardrobeSharedViewerOccasions.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasions'**
+  String get wardrobeSharedViewerOccasions;
+
+  /// No description provided for @wardrobeSharedViewerStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get wardrobeSharedViewerStyle;
+
+  /// No description provided for @wardrobeSharedViewerMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get wardrobeSharedViewerMaterials;
+
+  /// No description provided for @wardrobeSharedViewerColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors'**
+  String get wardrobeSharedViewerColors;
+
+  /// No description provided for @wardrobeSharedViewerPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {name}'**
+  String wardrobeSharedViewerPhotoLabel(String name);
+
+  /// No description provided for @wardrobeHomeLoadingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your wardrobe…'**
+  String get wardrobeHomeLoadingItems;
+
+  /// No description provided for @wardrobeHomeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, brand, or notes'**
+  String get wardrobeHomeSearchHint;
+
+  /// No description provided for @wardrobeHomeSortTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort items'**
+  String get wardrobeHomeSortTooltip;
+
+  /// No description provided for @wardrobeHomeSortNameAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (A–Z)'**
+  String get wardrobeHomeSortNameAsc;
+
+  /// No description provided for @wardrobeHomeSortNameDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (Z–A)'**
+  String get wardrobeHomeSortNameDesc;
+
+  /// No description provided for @wardrobeHomeSortType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get wardrobeHomeSortType;
+
+  /// No description provided for @wardrobeHomeSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently added'**
+  String get wardrobeHomeSortNewest;
+
+  /// No description provided for @wardrobeHomeAppliedView.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved view: {name}'**
+  String wardrobeHomeAppliedView(String name);
+
+  /// No description provided for @wardrobeHomeItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items yet} =1{1 item} other{{count} items}}'**
+  String wardrobeHomeItemCount(int count);
+
+  /// No description provided for @wardrobeHomeUnknownCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item needs a location} other{{count} items need a location}}'**
+  String wardrobeHomeUnknownCount(int count);
+
+  /// No description provided for @wardrobeHomeUnknownChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking where your items are…'**
+  String get wardrobeHomeUnknownChecking;
+
+  /// No description provided for @wardrobeHomeUnknownAllPlacedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item has a place'**
+  String get wardrobeHomeUnknownAllPlacedTitle;
+
+  /// No description provided for @wardrobeHomeUnknownAllPlacedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting for a location right now.'**
+  String get wardrobeHomeUnknownAllPlacedBody;
+
+  /// No description provided for @wardrobeHomeLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more results'**
+  String get wardrobeHomeLoadMoreError;
+
+  /// No description provided for @wardrobeSavedViewUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update this saved view'**
+  String get wardrobeSavedViewUpdateError;
+
+  /// No description provided for @wardrobeSavedViewPinError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the pin'**
+  String get wardrobeSavedViewPinError;
+
+  /// No description provided for @wardrobeSavedViewPinLimitError.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pin up to 4 views. Unpin one first.'**
+  String get wardrobeSavedViewPinLimitError;
+
+  /// No description provided for @wardrobeSavedViewInvalidFilterError.
+  ///
+  /// In en, this message translates to:
+  /// **'This saved view uses a filter that is no longer supported. Delete it and save it again.'**
+  String get wardrobeSavedViewInvalidFilterError;
+
+  /// No description provided for @wardrobeSavedViewNotFoundError.
+  ///
+  /// In en, this message translates to:
+  /// **'This saved view no longer exists.'**
+  String get wardrobeSavedViewNotFoundError;
+
+  /// No description provided for @wardrobeCareSearchClearAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get wardrobeCareSearchClearAction;
+
+  /// No description provided for @wardrobeCareSearchIdleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more care instructions, then tap Search.'**
+  String get wardrobeCareSearchIdleHint;
+
+  /// No description provided for @wardrobeTodayCameraError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the camera'**
+  String get wardrobeTodayCameraError;
+
+  /// No description provided for @wardrobeDashboardWidgetOpenTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wardrobe'**
+  String get wardrobeDashboardWidgetOpenTooltip;
+
+  /// No description provided for @wardrobeDashboardWidgetUnknownItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed item'**
+  String get wardrobeDashboardWidgetUnknownItem;
+
+  /// No description provided for @wardrobeLookOccasionAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any occasion'**
+  String get wardrobeLookOccasionAny;
+
+  /// No description provided for @wardrobeLookOccasionCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get wardrobeLookOccasionCasual;
+
+  /// No description provided for @wardrobeLookOccasionWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get wardrobeLookOccasionWork;
+
+  /// No description provided for @wardrobeLookOccasionFormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Formal'**
+  String get wardrobeLookOccasionFormal;
+
+  /// No description provided for @wardrobeLookOccasionAthletic.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get wardrobeLookOccasionAthletic;
+
+  /// No description provided for @wardrobeLookOccasionLoungewear.
+  ///
+  /// In en, this message translates to:
+  /// **'Lounging at home'**
+  String get wardrobeLookOccasionLoungewear;
+
+  /// No description provided for @wardrobeLookOccasionOutdoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoors'**
+  String get wardrobeLookOccasionOutdoor;
+
+  /// No description provided for @wardrobeLookOccasionWedding.
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding'**
+  String get wardrobeLookOccasionWedding;
+
+  /// No description provided for @wardrobeLookOccasionFuneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Funeral'**
+  String get wardrobeLookOccasionFuneral;
+
+  /// No description provided for @wardrobeLookOccasionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get wardrobeLookOccasionDate;
+
+  /// No description provided for @wardrobeLookOccasionParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Party'**
+  String get wardrobeLookOccasionParty;
+
+  /// No description provided for @wardrobeLookOccasionTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get wardrobeLookOccasionTravel;
+
+  /// No description provided for @wardrobeLookSeasonAllSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'All seasons'**
+  String get wardrobeLookSeasonAllSeason;
+
+  /// No description provided for @wardrobeLookSeasonSpring.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring'**
+  String get wardrobeLookSeasonSpring;
+
+  /// No description provided for @wardrobeLookSeasonSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get wardrobeLookSeasonSummer;
+
+  /// No description provided for @wardrobeLookSeasonAutumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn'**
+  String get wardrobeLookSeasonAutumn;
+
+  /// No description provided for @wardrobeLookSeasonWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get wardrobeLookSeasonWinter;
+
+  /// No description provided for @wardrobeLookWeatherAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any weather'**
+  String get wardrobeLookWeatherAny;
+
+  /// No description provided for @wardrobeLookWeatherHot.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot'**
+  String get wardrobeLookWeatherHot;
+
+  /// No description provided for @wardrobeLookWeatherWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm'**
+  String get wardrobeLookWeatherWarm;
+
+  /// No description provided for @wardrobeLookWeatherMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get wardrobeLookWeatherMild;
+
+  /// No description provided for @wardrobeLookWeatherCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool'**
+  String get wardrobeLookWeatherCool;
+
+  /// No description provided for @wardrobeLookWeatherCold.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold'**
+  String get wardrobeLookWeatherCold;
+
+  /// No description provided for @wardrobeLookWeatherRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainy'**
+  String get wardrobeLookWeatherRainy;
+
+  /// No description provided for @wardrobeLookWeatherSnowy.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowy'**
+  String get wardrobeLookWeatherSnowy;
+
+  /// No description provided for @wardrobeLookDressCodeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No dress code'**
+  String get wardrobeLookDressCodeNone;
+
+  /// No description provided for @wardrobeLookDressCodeBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get wardrobeLookDressCodeBusiness;
+
+  /// No description provided for @wardrobeLookDressCodeBusinessCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Business casual'**
+  String get wardrobeLookDressCodeBusinessCasual;
+
+  /// No description provided for @wardrobeLookDressCodeSmartCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart casual'**
+  String get wardrobeLookDressCodeSmartCasual;
+
+  /// No description provided for @wardrobeLookDressCodeCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get wardrobeLookDressCodeCasual;
+
+  /// No description provided for @wardrobeLookDressCodeBlackTie.
+  ///
+  /// In en, this message translates to:
+  /// **'Black tie'**
+  String get wardrobeLookDressCodeBlackTie;
+
+  /// No description provided for @wardrobeLookDressCodeCocktail.
+  ///
+  /// In en, this message translates to:
+  /// **'Cocktail'**
+  String get wardrobeLookDressCodeCocktail;
+
+  /// No description provided for @wardrobeLookDressCodeCostume.
+  ///
+  /// In en, this message translates to:
+  /// **'Costume'**
+  String get wardrobeLookDressCodeCostume;
+
+  /// No description provided for @wardrobeLookDressCodeActivewear.
+  ///
+  /// In en, this message translates to:
+  /// **'Activewear'**
+  String get wardrobeLookDressCodeActivewear;
+
+  /// No description provided for @wardrobeLookRoleTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get wardrobeLookRoleTop;
+
+  /// No description provided for @wardrobeLookRoleBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom'**
+  String get wardrobeLookRoleBottom;
+
+  /// No description provided for @wardrobeLookRoleOuterwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Outerwear'**
+  String get wardrobeLookRoleOuterwear;
+
+  /// No description provided for @wardrobeLookRoleFootwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Footwear'**
+  String get wardrobeLookRoleFootwear;
+
+  /// No description provided for @wardrobeLookRoleAccessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessory'**
+  String get wardrobeLookRoleAccessory;
+
+  /// No description provided for @wardrobeLookRoleOnesie.
+  ///
+  /// In en, this message translates to:
+  /// **'One-piece'**
+  String get wardrobeLookRoleOnesie;
+
+  /// No description provided for @wardrobeLookRoleOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wardrobeLookRoleOther;
+
+  /// No description provided for @wardrobeRuleKindExcludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Never wear together'**
+  String get wardrobeRuleKindExcludes;
+
+  /// No description provided for @wardrobeRuleKindRequires.
+  ///
+  /// In en, this message translates to:
+  /// **'Always wear with'**
+  String get wardrobeRuleKindRequires;
+
+  /// No description provided for @wardrobeRuleKindClashesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours clash'**
+  String get wardrobeRuleKindClashesWith;
+
+  /// No description provided for @wardrobeRuleKindRestrictedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted to'**
+  String get wardrobeRuleKindRestrictedTo;
+
+  /// No description provided for @wardrobeRuleKindHelpExcludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Flags a look that contains both items.'**
+  String get wardrobeRuleKindHelpExcludes;
+
+  /// No description provided for @wardrobeRuleKindHelpRequires.
+  ///
+  /// In en, this message translates to:
+  /// **'Flags a look that has the first item but not the second.'**
+  String get wardrobeRuleKindHelpRequires;
+
+  /// No description provided for @wardrobeRuleKindHelpClashesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Flags a look that mixes these two colours.'**
+  String get wardrobeRuleKindHelpClashesWith;
+
+  /// No description provided for @wardrobeRuleKindHelpRestrictedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Flags a look that uses this item or category for any other occasion.'**
+  String get wardrobeRuleKindHelpRestrictedTo;
+
+  /// No description provided for @wardrobeRuleOccasionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed occasions'**
+  String get wardrobeRuleOccasionsLabel;
+
+  /// No description provided for @wardrobeRuleDimensionItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get wardrobeRuleDimensionItem;
+
+  /// No description provided for @wardrobeRuleDimensionCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get wardrobeRuleDimensionCategory;
+
+  /// No description provided for @wardrobeRuleDimensionSubcategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcategory'**
+  String get wardrobeRuleDimensionSubcategory;
+
+  /// No description provided for @wardrobeRuleDimensionColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get wardrobeRuleDimensionColour;
+
+  /// No description provided for @wardrobeRuleDimensionSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get wardrobeRuleDimensionSeason;
+
+  /// No description provided for @wardrobeRuleDimensionFormality.
+  ///
+  /// In en, this message translates to:
+  /// **'Formality'**
+  String get wardrobeRuleDimensionFormality;
+
+  /// No description provided for @wardrobeRuleDimensionCareClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Care class'**
+  String get wardrobeRuleDimensionCareClass;
+
+  /// No description provided for @wardrobeRuleDimensionAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything'**
+  String get wardrobeRuleDimensionAny;
+
+  /// No description provided for @wardrobeRuleSeverityWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me'**
+  String get wardrobeRuleSeverityWarning;
+
+  /// No description provided for @wardrobeRuleSeverityBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block saving'**
+  String get wardrobeRuleSeverityBlock;
+
+  /// No description provided for @wardrobeRuleColourHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour name, e.g. red'**
+  String get wardrobeRuleColourHint;
+
+  /// No description provided for @wardrobeRuleCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name, e.g. jackets'**
+  String get wardrobeRuleCategoryHint;
+
+  /// No description provided for @wardrobeRuleChooseItemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose item'**
+  String get wardrobeRuleChooseItemAction;
+
+  /// No description provided for @wardrobeRuleEnableToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule enabled: {reason}'**
+  String wardrobeRuleEnableToggle(String reason);
+
+  /// No description provided for @wardrobeLendingConditionNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get wardrobeLendingConditionNotRecorded;
+
+  /// No description provided for @wardrobeLendingDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get wardrobeLendingDueToday;
+
+  /// No description provided for @wardrobeLendingReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as returned?'**
+  String get wardrobeLendingReturnTitle;
+
+  /// No description provided for @wardrobeLendingReturnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The item goes back into your wardrobe as owned.'**
+  String get wardrobeLendingReturnBody;
+
+  /// No description provided for @wardrobeBorrowingReturnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from your borrowed list.'**
+  String get wardrobeBorrowingReturnBody;
+
+  /// No description provided for @wardrobeLendingReturnNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Return notes'**
+  String get wardrobeLendingReturnNotesLabel;
+
+  /// No description provided for @wardrobeLendingEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To lend something, open the item and choose Lend out.'**
+  String get wardrobeLendingEmptyHint;
+
+  /// No description provided for @wardrobeLendingDepositValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit: {amount}'**
+  String wardrobeLendingDepositValue(String amount);
+
+  /// No description provided for @wardrobePlanningUnknownItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown item'**
+  String get wardrobePlanningUnknownItem;
+
+  /// No description provided for @wardrobePlanningActionsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String wardrobePlanningActionsFor(String name);
+
+  /// No description provided for @wardrobePlanningUndoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wardrobePlanningUndoAction;
+
+  /// No description provided for @wardrobePlanningOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get wardrobePlanningOpenAction;
+
+  /// No description provided for @wardrobeLookNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This look no longer exists'**
+  String get wardrobeLookNotFoundTitle;
+
+  /// No description provided for @wardrobeLookBackToLooksAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to looks'**
+  String get wardrobeLookBackToLooksAction;
+
+  /// No description provided for @wardrobeLookSaveAnywayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get wardrobeLookSaveAnywayAction;
+
+  /// No description provided for @wardrobeLookBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This breaks a rule that blocks saving. You can still save it.'**
+  String get wardrobeLookBlockedBody;
+
+  /// No description provided for @wardrobeLookWarningsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved with rule warnings'**
+  String get wardrobeLookWarningsTitle;
+
+  /// No description provided for @wardrobeLookItemRequiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Must-have piece'**
+  String get wardrobeLookItemRequiredLabel;
+
+  /// No description provided for @wardrobeLookItemRequiredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off for optional extras, like a scarf.'**
+  String get wardrobeLookItemRequiredHint;
+
+  /// No description provided for @wardrobeLookItemOptionalBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get wardrobeLookItemOptionalBadge;
+
+  /// No description provided for @wardrobeLookItemSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your items'**
+  String get wardrobeLookItemSearchHint;
+
+  /// No description provided for @wardrobeLookItemPickerNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match your search'**
+  String get wardrobeLookItemPickerNoMatch;
+
+  /// No description provided for @wardrobeLookItemSlotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, e.g. base layer'**
+  String get wardrobeLookItemSlotHint;
+
+  /// No description provided for @wardrobeLookRatingStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String wardrobeLookRatingStars(int count);
+
+  /// No description provided for @wardrobeLookRulesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules warn you when a look mixes pieces that don\'t go together.'**
+  String get wardrobeLookRulesHint;
+
+  /// No description provided for @wardrobeCalendarTodayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get wardrobeCalendarTodayAction;
+
+  /// No description provided for @wardrobeCalendarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to plan a look or see what was worn.'**
+  String get wardrobeCalendarHint;
+
+  /// No description provided for @wardrobeCalendarNoLooksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a look first'**
+  String get wardrobeCalendarNoLooksTitle;
+
+  /// No description provided for @wardrobeCalendarNoLooksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans use your saved looks. Put one together, then come back to schedule it.'**
+  String get wardrobeCalendarNoLooksBody;
+
+  /// No description provided for @wardrobeCalendarGoToLooksAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to looks'**
+  String get wardrobeCalendarGoToLooksAction;
+
+  /// No description provided for @wardrobeCalendarPlanStatePlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get wardrobeCalendarPlanStatePlanned;
+
+  /// No description provided for @wardrobeDetailEnumOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wardrobeDetailEnumOther;
+
+  /// No description provided for @wardrobeDetailCategoryTops.
+  ///
+  /// In en, this message translates to:
+  /// **'Tops'**
+  String get wardrobeDetailCategoryTops;
+
+  /// No description provided for @wardrobeDetailCategoryBottoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottoms'**
+  String get wardrobeDetailCategoryBottoms;
+
+  /// No description provided for @wardrobeDetailCategoryOuterwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Outerwear'**
+  String get wardrobeDetailCategoryOuterwear;
+
+  /// No description provided for @wardrobeDetailCategoryDress.
+  ///
+  /// In en, this message translates to:
+  /// **'Dress'**
+  String get wardrobeDetailCategoryDress;
+
+  /// No description provided for @wardrobeDetailCategorySuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Suit'**
+  String get wardrobeDetailCategorySuit;
+
+  /// No description provided for @wardrobeDetailCategoryUnderwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Underwear'**
+  String get wardrobeDetailCategoryUnderwear;
+
+  /// No description provided for @wardrobeDetailCategoryActivewear.
+  ///
+  /// In en, this message translates to:
+  /// **'Activewear'**
+  String get wardrobeDetailCategoryActivewear;
+
+  /// No description provided for @wardrobeDetailCategorySwimwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Swimwear'**
+  String get wardrobeDetailCategorySwimwear;
+
+  /// No description provided for @wardrobeDetailCategoryFootwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Footwear'**
+  String get wardrobeDetailCategoryFootwear;
+
+  /// No description provided for @wardrobeDetailCategoryAccessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessory'**
+  String get wardrobeDetailCategoryAccessory;
+
+  /// No description provided for @wardrobeDetailCategoryWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get wardrobeDetailCategoryWatch;
+
+  /// No description provided for @wardrobeDetailCategoryBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Bag'**
+  String get wardrobeDetailCategoryBag;
+
+  /// No description provided for @wardrobeDetailCategoryJewelry.
+  ///
+  /// In en, this message translates to:
+  /// **'Jewelry'**
+  String get wardrobeDetailCategoryJewelry;
+
+  /// No description provided for @wardrobeDetailCategoryPerfume.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfume'**
+  String get wardrobeDetailCategoryPerfume;
+
+  /// No description provided for @wardrobeDetailPatternSolid.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid'**
+  String get wardrobeDetailPatternSolid;
+
+  /// No description provided for @wardrobeDetailPatternStriped.
+  ///
+  /// In en, this message translates to:
+  /// **'Striped'**
+  String get wardrobeDetailPatternStriped;
+
+  /// No description provided for @wardrobeDetailPatternChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get wardrobeDetailPatternChecked;
+
+  /// No description provided for @wardrobeDetailPatternFloral.
+  ///
+  /// In en, this message translates to:
+  /// **'Floral'**
+  String get wardrobeDetailPatternFloral;
+
+  /// No description provided for @wardrobeDetailPatternGraphic.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphic'**
+  String get wardrobeDetailPatternGraphic;
+
+  /// No description provided for @wardrobeDetailPatternAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal print'**
+  String get wardrobeDetailPatternAnimal;
+
+  /// No description provided for @wardrobeDetailPatternGeometric.
+  ///
+  /// In en, this message translates to:
+  /// **'Geometric'**
+  String get wardrobeDetailPatternGeometric;
+
+  /// No description provided for @wardrobeDetailPatternTextured.
+  ///
+  /// In en, this message translates to:
+  /// **'Textured'**
+  String get wardrobeDetailPatternTextured;
+
+  /// No description provided for @wardrobeDetailSizeSystemEu.
+  ///
+  /// In en, this message translates to:
+  /// **'EU'**
+  String get wardrobeDetailSizeSystemEu;
+
+  /// No description provided for @wardrobeDetailSizeSystemUs.
+  ///
+  /// In en, this message translates to:
+  /// **'US'**
+  String get wardrobeDetailSizeSystemUs;
+
+  /// No description provided for @wardrobeDetailSizeSystemUk.
+  ///
+  /// In en, this message translates to:
+  /// **'UK'**
+  String get wardrobeDetailSizeSystemUk;
+
+  /// No description provided for @wardrobeDetailSizeSystemJp.
+  ///
+  /// In en, this message translates to:
+  /// **'Japan'**
+  String get wardrobeDetailSizeSystemJp;
+
+  /// No description provided for @wardrobeDetailSizeSystemInternational.
+  ///
+  /// In en, this message translates to:
+  /// **'International (S/M/L)'**
+  String get wardrobeDetailSizeSystemInternational;
+
+  /// No description provided for @wardrobeDetailFitSlim.
+  ///
+  /// In en, this message translates to:
+  /// **'Slim'**
+  String get wardrobeDetailFitSlim;
+
+  /// No description provided for @wardrobeDetailFitRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get wardrobeDetailFitRegular;
+
+  /// No description provided for @wardrobeDetailFitRelaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get wardrobeDetailFitRelaxed;
+
+  /// No description provided for @wardrobeDetailFitOversized.
+  ///
+  /// In en, this message translates to:
+  /// **'Oversized'**
+  String get wardrobeDetailFitOversized;
+
+  /// No description provided for @wardrobeDetailFitTailored.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailored'**
+  String get wardrobeDetailFitTailored;
+
+  /// No description provided for @wardrobeDetailUsageDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get wardrobeDetailUsageDaily;
+
+  /// No description provided for @wardrobeDetailUsageWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get wardrobeDetailUsageWeekly;
+
+  /// No description provided for @wardrobeDetailUsageMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get wardrobeDetailUsageMonthly;
+
+  /// No description provided for @wardrobeDetailUsageOccasionally.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasionally'**
+  String get wardrobeDetailUsageOccasionally;
+
+  /// No description provided for @wardrobeDetailUsageRarely.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarely'**
+  String get wardrobeDetailUsageRarely;
+
+  /// No description provided for @wardrobeDetailStatusWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'On wishlist'**
+  String get wardrobeDetailStatusWishlist;
+
+  /// No description provided for @wardrobeDetailStatusOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get wardrobeDetailStatusOrdered;
+
+  /// No description provided for @wardrobeDetailStatusOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get wardrobeDetailStatusOwned;
+
+  /// No description provided for @wardrobeDetailStatusInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get wardrobeDetailStatusInUse;
+
+  /// No description provided for @wardrobeDetailStatusInLaundry.
+  ///
+  /// In en, this message translates to:
+  /// **'In the laundry'**
+  String get wardrobeDetailStatusInLaundry;
+
+  /// No description provided for @wardrobeDetailStatusAtTailor.
+  ///
+  /// In en, this message translates to:
+  /// **'At the tailor'**
+  String get wardrobeDetailStatusAtTailor;
+
+  /// No description provided for @wardrobeDetailStatusAtDryCleaner.
+  ///
+  /// In en, this message translates to:
+  /// **'At the dry cleaner'**
+  String get wardrobeDetailStatusAtDryCleaner;
+
+  /// No description provided for @wardrobeDetailStatusInRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'In repair'**
+  String get wardrobeDetailStatusInRepair;
+
+  /// No description provided for @wardrobeDetailStatusLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent out'**
+  String get wardrobeDetailStatusLent;
+
+  /// No description provided for @wardrobeDetailStatusForSale.
+  ///
+  /// In en, this message translates to:
+  /// **'For sale'**
+  String get wardrobeDetailStatusForSale;
+
+  /// No description provided for @wardrobeDetailStatusReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get wardrobeDetailStatusReserved;
+
+  /// No description provided for @wardrobeDetailStatusSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get wardrobeDetailStatusSold;
+
+  /// No description provided for @wardrobeDetailStatusDonated.
+  ///
+  /// In en, this message translates to:
+  /// **'Donated'**
+  String get wardrobeDetailStatusDonated;
+
+  /// No description provided for @wardrobeDetailStatusLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get wardrobeDetailStatusLost;
+
+  /// No description provided for @wardrobeDetailStatusDisposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposed of'**
+  String get wardrobeDetailStatusDisposed;
+
+  /// No description provided for @wardrobeDetailStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get wardrobeDetailStatusArchived;
+
+  /// No description provided for @wardrobeDetailStatusReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get wardrobeDetailStatusReasonLabel;
+
+  /// No description provided for @wardrobeDetailStatusNewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New status'**
+  String get wardrobeDetailStatusNewLabel;
+
+  /// No description provided for @wardrobeDetailPhotoTypeFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get wardrobeDetailPhotoTypeFront;
+
+  /// No description provided for @wardrobeDetailPhotoTypeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get wardrobeDetailPhotoTypeBack;
+
+  /// No description provided for @wardrobeDetailPhotoTypeSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side'**
+  String get wardrobeDetailPhotoTypeSide;
+
+  /// No description provided for @wardrobeDetailPhotoTypeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Detail'**
+  String get wardrobeDetailPhotoTypeDetail;
+
+  /// No description provided for @wardrobeDetailPhotoTypeLabelTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get wardrobeDetailPhotoTypeLabelTag;
+
+  /// No description provided for @wardrobeDetailPhotoTypeCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Care label'**
+  String get wardrobeDetailPhotoTypeCare;
+
+  /// No description provided for @wardrobeDetailPhotoTypeReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get wardrobeDetailPhotoTypeReceipt;
+
+  /// No description provided for @wardrobeDetailPhotoTypeDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get wardrobeDetailPhotoTypeDamage;
+
+  /// No description provided for @wardrobeDetailPhotoTypeWorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn'**
+  String get wardrobeDetailPhotoTypeWorn;
+
+  /// No description provided for @wardrobeDetailPhotoSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo settings'**
+  String get wardrobeDetailPhotoSettingsTitle;
+
+  /// No description provided for @wardrobeDetailPhotoCutoutBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Cutout'**
+  String get wardrobeDetailPhotoCutoutBadge;
+
+  /// No description provided for @wardrobeDetailPhotoCutoutDiscardSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Cutout discarded'**
+  String get wardrobeDetailPhotoCutoutDiscardSuccess;
+
+  /// No description provided for @wardrobeDetailPhotoCutoutSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Cutout saved'**
+  String get wardrobeDetailPhotoCutoutSaveSuccess;
+
+  /// No description provided for @wardrobeDetailPhotoOpenActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo options'**
+  String get wardrobeDetailPhotoOpenActions;
+
+  /// No description provided for @wardrobeDetailReturnStatusNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No return'**
+  String get wardrobeDetailReturnStatusNone;
+
+  /// No description provided for @wardrobeDetailReturnStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Return requested'**
+  String get wardrobeDetailReturnStatusRequested;
+
+  /// No description provided for @wardrobeDetailReturnStatusReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get wardrobeDetailReturnStatusReturned;
+
+  /// No description provided for @wardrobeDetailReturnStatusPartiallyRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially refunded'**
+  String get wardrobeDetailReturnStatusPartiallyRefunded;
+
+  /// No description provided for @wardrobeDetailReturnStatusRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get wardrobeDetailReturnStatusRefunded;
+
+  /// No description provided for @wardrobeDetailPaymentMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get wardrobeDetailPaymentMethodLabel;
+
+  /// No description provided for @wardrobeDetailDiscountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get wardrobeDetailDiscountLabel;
+
+  /// No description provided for @wardrobeDetailTaxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get wardrobeDetailTaxLabel;
+
+  /// No description provided for @wardrobeDetailShippingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get wardrobeDetailShippingLabel;
+
+  /// No description provided for @wardrobeDetailReturnStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Return status'**
+  String get wardrobeDetailReturnStatusLabel;
+
+  /// No description provided for @wardrobeDetailRefundLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get wardrobeDetailRefundLabel;
+
+  /// No description provided for @wardrobeDetailLongTailFragrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Fragrance concentration'**
+  String get wardrobeDetailLongTailFragrance;
+
+  /// No description provided for @wardrobeDetailLongTailWatchMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch movement'**
+  String get wardrobeDetailLongTailWatchMovement;
+
+  /// No description provided for @wardrobeDetailLongTailBagCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity (liters)'**
+  String get wardrobeDetailLongTailBagCapacity;
+
+  /// No description provided for @wardrobeDetailUnknownLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown location'**
+  String get wardrobeDetailUnknownLocation;
+
+  /// No description provided for @wardrobeDetailMoveSpecialPlaceOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Other place'**
+  String get wardrobeDetailMoveSpecialPlaceOption;
+
+  /// No description provided for @wardrobeDetailMoveSpecialPlaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get wardrobeDetailMoveSpecialPlaceLabel;
+
+  /// No description provided for @wardrobeDetailMoveSelectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location'**
+  String get wardrobeDetailMoveSelectLocation;
+
+  /// No description provided for @wardrobeDetailMoveLocationsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your locations'**
+  String get wardrobeDetailMoveLocationsLoadError;
+
+  /// No description provided for @wardrobeDetailMoveNoLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations yet. Choose \"Other place\" instead.'**
+  String get wardrobeDetailMoveNoLocations;
+
+  /// No description provided for @wardrobeDetailWearRateSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {count} of 5'**
+  String wardrobeDetailWearRateSemantics(int count);
+
+  /// No description provided for @wardrobeDetailConditionNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get wardrobeDetailConditionNew;
+
+  /// No description provided for @wardrobeDetailConditionNewWithTags.
+  ///
+  /// In en, this message translates to:
+  /// **'New with tags'**
+  String get wardrobeDetailConditionNewWithTags;
+
+  /// No description provided for @wardrobeDetailConditionLikeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Like new'**
+  String get wardrobeDetailConditionLikeNew;
+
+  /// No description provided for @wardrobeDetailConditionExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get wardrobeDetailConditionExcellent;
+
+  /// No description provided for @wardrobeDetailConditionGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get wardrobeDetailConditionGood;
+
+  /// No description provided for @wardrobeDetailConditionFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get wardrobeDetailConditionFair;
+
+  /// No description provided for @wardrobeDetailConditionPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get wardrobeDetailConditionPoor;
+
+  /// No description provided for @wardrobeDetailConditionUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get wardrobeDetailConditionUnknown;
+
+  /// No description provided for @wardrobeCareValueWashCold.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold wash'**
+  String get wardrobeCareValueWashCold;
+
+  /// No description provided for @wardrobeCareValueWash30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 °C'**
+  String get wardrobeCareValueWash30;
+
+  /// No description provided for @wardrobeCareValueWash40.
+  ///
+  /// In en, this message translates to:
+  /// **'40 °C'**
+  String get wardrobeCareValueWash40;
+
+  /// No description provided for @wardrobeCareValueWash60.
+  ///
+  /// In en, this message translates to:
+  /// **'60 °C'**
+  String get wardrobeCareValueWash60;
+
+  /// No description provided for @wardrobeCareValueWash95.
+  ///
+  /// In en, this message translates to:
+  /// **'95 °C'**
+  String get wardrobeCareValueWash95;
+
+  /// No description provided for @wardrobeCareValueWashGentle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle cycle'**
+  String get wardrobeCareValueWashGentle;
+
+  /// No description provided for @wardrobeCareValueWashNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal cycle'**
+  String get wardrobeCareValueWashNormal;
+
+  /// No description provided for @wardrobeCareValueWashHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand wash'**
+  String get wardrobeCareValueWashHand;
+
+  /// No description provided for @wardrobeCareValueBleachNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not bleach'**
+  String get wardrobeCareValueBleachNone;
+
+  /// No description provided for @wardrobeCareValueBleachAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any bleach allowed'**
+  String get wardrobeCareValueBleachAny;
+
+  /// No description provided for @wardrobeCareValueBleachOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-chlorine bleach only'**
+  String get wardrobeCareValueBleachOnly;
+
+  /// No description provided for @wardrobeCareValueDryTumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Tumble dry'**
+  String get wardrobeCareValueDryTumble;
+
+  /// No description provided for @wardrobeCareValueDryNatural.
+  ///
+  /// In en, this message translates to:
+  /// **'Air dry'**
+  String get wardrobeCareValueDryNatural;
+
+  /// No description provided for @wardrobeCareValueDryBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Tumble or air dry'**
+  String get wardrobeCareValueDryBoth;
+
+  /// No description provided for @wardrobeCareValueIronNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not iron'**
+  String get wardrobeCareValueIronNone;
+
+  /// No description provided for @wardrobeCareValueIronLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Iron on low heat'**
+  String get wardrobeCareValueIronLow;
+
+  /// No description provided for @wardrobeCareValueIronMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Iron on medium heat'**
+  String get wardrobeCareValueIronMedium;
+
+  /// No description provided for @wardrobeCareValueIronHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Iron on high heat'**
+  String get wardrobeCareValueIronHigh;
+
+  /// No description provided for @wardrobeCareValueProfClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional cleaning'**
+  String get wardrobeCareValueProfClean;
+
+  /// No description provided for @wardrobeCareValueProfNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No professional cleaning'**
+  String get wardrobeCareValueProfNone;
+
+  /// No description provided for @wardrobeDetailRuleKindExcludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Excludes'**
+  String get wardrobeDetailRuleKindExcludes;
+
+  /// No description provided for @wardrobeDetailRuleKindRequires.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires'**
+  String get wardrobeDetailRuleKindRequires;
+
+  /// No description provided for @wardrobeDetailRuleKindClashesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Clashes with'**
+  String get wardrobeDetailRuleKindClashesWith;
+
+  /// No description provided for @wardrobeDetailRuleKindRestrictedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted to'**
+  String get wardrobeDetailRuleKindRestrictedTo;
+
+  /// No description provided for @wardrobeFormNotSetOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get wardrobeFormNotSetOption;
+
+  /// No description provided for @wardrobeFormOtherSpecifyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Please specify'**
+  String get wardrobeFormOtherSpecifyLabel;
+
+  /// No description provided for @wardrobeFormOtherSpecifyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe this option'**
+  String get wardrobeFormOtherSpecifyRequired;
+
+  /// No description provided for @wardrobeFormCurrencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. EUR'**
+  String get wardrobeFormCurrencyHint;
+
+  /// No description provided for @wardrobeFormCurrencyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a 3-letter code like EUR'**
+  String get wardrobeFormCurrencyInvalid;
+
+  /// No description provided for @wardrobeFormPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get wardrobeFormPriceInvalid;
+
+  /// No description provided for @wardrobeFormFixErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted fields'**
+  String get wardrobeFormFixErrors;
+
+  /// No description provided for @wardrobeFormRemovePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove purchase'**
+  String get wardrobeFormRemovePurchase;
+
+  /// No description provided for @wardrobeFormPurchaseRemovedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase details will be removed when you save.'**
+  String get wardrobeFormPurchaseRemovedNote;
+
+  /// No description provided for @wardrobeResaleRelistAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as listed'**
+  String get wardrobeResaleRelistAction;
+
+  /// No description provided for @wardrobeResaleRelistSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing is live'**
+  String get wardrobeResaleRelistSuccess;
+
+  /// No description provided for @wardrobeResaleAlreadyListed.
+  ///
+  /// In en, this message translates to:
+  /// **'This item already has a resale listing.'**
+  String get wardrobeResaleAlreadyListed;
+
+  /// No description provided for @wardrobeFormListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate values with commas'**
+  String get wardrobeFormListHint;
+
+  /// No description provided for @wardrobeDedupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Find items you already own with the same barcode, product code or product link. Leave the fields empty to use the ones saved on this item.'**
+  String get wardrobeDedupIntro;
+
+  /// No description provided for @wardrobeDedupBarcodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode (EAN/UPC)'**
+  String get wardrobeDedupBarcodeLabel;
+
+  /// No description provided for @wardrobeDedupProductCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product code (SKU)'**
+  String get wardrobeDedupProductCodeLabel;
+
+  /// No description provided for @wardrobeDedupUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product link'**
+  String get wardrobeDedupUrlLabel;
+
+  /// No description provided for @wardrobeDedupExactBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact match'**
+  String get wardrobeDedupExactBadge;
+
+  /// No description provided for @wardrobeDedupMatchedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched on: {keys}'**
+  String wardrobeDedupMatchedOn(String keys);
+
+  /// No description provided for @wardrobeDedupDismissError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t dismiss this match'**
+  String get wardrobeDedupDismissError;
+
+  /// No description provided for @wardrobeDedupOpenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Open item'**
+  String get wardrobeDedupOpenItem;
+
+  /// No description provided for @wardrobeResaleNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not listed for resale yet.'**
+  String get wardrobeResaleNotListed;
+
+  /// No description provided for @wardrobeResaleStatusOfferPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer pending'**
+  String get wardrobeResaleStatusOfferPending;
+
+  /// No description provided for @wardrobeResaleStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get wardrobeResaleStatusExpired;
+
+  /// No description provided for @wardrobeResaleNoPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'No platform yet (draft)'**
+  String get wardrobeResaleNoPlatform;
+
+  /// No description provided for @wardrobeResaleTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title'**
+  String get wardrobeResaleTitleRequired;
+
+  /// No description provided for @wardrobeResalePricePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price greater than zero'**
+  String get wardrobeResalePricePositive;
+
+  /// No description provided for @wardrobeResaleFloorAboveAsking.
+  ///
+  /// In en, this message translates to:
+  /// **'The minimum can\'t be higher than the asking price'**
+  String get wardrobeResaleFloorAboveAsking;
+
+  /// No description provided for @wardrobeResaleReduceTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price lower than {price}'**
+  String wardrobeResaleReduceTooHigh(String price);
+
+  /// No description provided for @wardrobeResaleReduceReasonDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Price drop'**
+  String get wardrobeResaleReduceReasonDefault;
+
+  /// No description provided for @wardrobeResaleConditionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get wardrobeResaleConditionLabel;
+
+  /// No description provided for @wardrobeResaleConditionNotStated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated'**
+  String get wardrobeResaleConditionNotStated;
+
+  /// No description provided for @wardrobeResaleSuggestedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested price: {price}'**
+  String wardrobeResaleSuggestedPrice(String price);
+
+  /// No description provided for @wardrobeResaleNetProceedsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Net proceeds'**
+  String get wardrobeResaleNetProceedsLabel;
+
+  /// No description provided for @wardrobeResaleProfitLossLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit / loss'**
+  String get wardrobeResaleProfitLossLabel;
+
+  /// No description provided for @wardrobeResaleSoldOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold on'**
+  String get wardrobeResaleSoldOnLabel;
+
+  /// No description provided for @wardrobeResaleMarketplaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace format'**
+  String get wardrobeResaleMarketplaceLabel;
+
+  /// No description provided for @wardrobeResaleLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the resale listing'**
+  String get wardrobeResaleLoadError;
+
+  /// No description provided for @wardrobeResaleActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the listing'**
+  String get wardrobeResaleActionError;
+
+  /// No description provided for @wardrobeResaleCreateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing created'**
+  String get wardrobeResaleCreateSuccess;
+
+  /// No description provided for @wardrobeResaleReduceSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Price reduced'**
+  String get wardrobeResaleReduceSuccess;
+
+  /// No description provided for @wardrobeResaleSoldSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as sold'**
+  String get wardrobeResaleSoldSuccess;
+
+  /// No description provided for @wardrobeResaleUnmarkSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale reversed'**
+  String get wardrobeResaleUnmarkSuccess;
+
+  /// No description provided for @wardrobeResaleDelistSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing delisted'**
+  String get wardrobeResaleDelistSuccess;
+
+  /// No description provided for @wardrobeResaleDelistConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delist this item?'**
+  String get wardrobeResaleDelistConfirmTitle;
+
+  /// No description provided for @wardrobeResaleDelistConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The listing stays in your history but is no longer offered for sale.'**
+  String get wardrobeResaleDelistConfirmBody;
+
+  /// No description provided for @wardrobeResaleUnmarkConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this sale?'**
+  String get wardrobeResaleUnmarkConfirmTitle;
+
+  /// No description provided for @wardrobeResaleUnmarkConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The item goes back to \"for sale\" and the sale details are cleared.'**
+  String get wardrobeResaleUnmarkConfirmBody;
+
+  /// No description provided for @wardrobeResaleBelowFloorDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {net} is below your minimum of {floor}.'**
+  String wardrobeResaleBelowFloorDetail(String net, String floor);
+
+  /// No description provided for @wardrobeAiSuggestionApplyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This suggestion can\'t be applied. An item it uses may have been removed.'**
+  String get wardrobeAiSuggestionApplyUnavailable;
+
+  /// No description provided for @wardrobeImportBarcodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 8 to 14 digits'**
+  String get wardrobeImportBarcodeInvalid;
+
+  /// No description provided for @wardrobeAiSuggestionDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get wardrobeAiSuggestionDetailsTitle;
+
+  /// No description provided for @wardrobeAiCreatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested {date}'**
+  String wardrobeAiCreatedOn(String date);
+
+  /// No description provided for @wardrobePickerAddSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Add} =1{Add 1 item} other{Add {count} items}}'**
+  String wardrobePickerAddSelected(int count);
+
+  /// No description provided for @wardrobePickerItemsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No wardrobe items yet. Add items to your wardrobe first.'**
+  String get wardrobePickerItemsEmpty;
+
+  /// No description provided for @wardrobePickerItemsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your wardrobe items'**
+  String get wardrobePickerItemsLoadError;
+
+  /// No description provided for @wardrobePickerLooksLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your looks'**
+  String get wardrobePickerLooksLoadError;
+
+  /// No description provided for @wardrobePickerUnnamedLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled look'**
+  String get wardrobePickerUnnamedLook;
+
+  /// No description provided for @wardrobeReportKeepDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you wear often. They earn their place.'**
+  String get wardrobeReportKeepDescription;
+
+  /// No description provided for @wardrobeReportRepairDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged items, or items your outfit rules flagged, that are worth fixing.'**
+  String get wardrobeReportRepairDescription;
+
+  /// No description provided for @wardrobeReportSellDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you haven\'t worn in months that still have resale value.'**
+  String get wardrobeReportSellDescription;
+
+  /// No description provided for @wardrobeReportDonateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you haven\'t worn in months with little resale value.'**
+  String get wardrobeReportDonateDescription;
+
+  /// No description provided for @wardrobeReportReplaceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites you wear often that are showing damage.'**
+  String get wardrobeReportReplaceDescription;
+
+  /// No description provided for @wardrobeReportBuyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaps found by your outfit rules and looks.'**
+  String get wardrobeReportBuyDescription;
+
+  /// No description provided for @wardrobeReportsCoverageStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Few wears logged recently, so this report may be incomplete.'**
+  String get wardrobeReportsCoverageStale;
+
+  /// No description provided for @wardrobeReportsDaysOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Owned 1 day} other{Owned {count} days}}'**
+  String wardrobeReportsDaysOwned(int count);
+
+  /// No description provided for @wardrobeReportsWearCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Worn once} other{Worn {count} times}}'**
+  String wardrobeReportsWearCount(int count);
+
+  /// No description provided for @wardrobeReportsGapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in your wardrobe yet'**
+  String get wardrobeReportsGapLabel;
+
+  /// No description provided for @wardrobeStyleProfileRecomputeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update your style profile'**
+  String get wardrobeStyleProfileRecomputeError;
+
+  /// No description provided for @wardrobeTripActivitiesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get wardrobeTripActivitiesLabel;
+
+  /// No description provided for @wardrobeTripActivitiesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used by Check packing, for example to remind you of formal wear.'**
+  String get wardrobeTripActivitiesHelp;
+
+  /// No description provided for @wardrobeTripActivityFormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Formal event'**
+  String get wardrobeTripActivityFormal;
+
+  /// No description provided for @wardrobeTripActivityBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get wardrobeTripActivityBusiness;
+
+  /// No description provided for @wardrobeTripActivityBeach.
+  ///
+  /// In en, this message translates to:
+  /// **'Beach'**
+  String get wardrobeTripActivityBeach;
+
+  /// No description provided for @wardrobeTripActivityHiking.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiking'**
+  String get wardrobeTripActivityHiking;
+
+  /// No description provided for @wardrobeTripActivitySport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get wardrobeTripActivitySport;
+
+  /// No description provided for @wardrobeTripBackToTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to trips'**
+  String get wardrobeTripBackToTrips;
+
+  /// No description provided for @wardrobeTripDateOrderError.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date must be on or after the start date.'**
+  String get wardrobeTripDateOrderError;
+
+  /// No description provided for @wardrobeTripDestinationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Paris'**
+  String get wardrobeTripDestinationHint;
+
+  /// No description provided for @wardrobeTripDismissFindingError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t dismiss this advice'**
+  String get wardrobeTripDismissFindingError;
+
+  /// No description provided for @wardrobeTripDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String wardrobeTripDurationLabel(int count);
+
+  /// No description provided for @wardrobeTripEvaluateWarningsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check your packing'**
+  String get wardrobeTripEvaluateWarningsError;
+
+  /// No description provided for @wardrobeTripFindingNoShoesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No shoes packed'**
+  String get wardrobeTripFindingNoShoesTitle;
+
+  /// No description provided for @wardrobeTripFindingNoShoesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip has a formal activity but the pack list has no shoes.'**
+  String get wardrobeTripFindingNoShoesBody;
+
+  /// No description provided for @wardrobeTripFindingNoFormalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No formal outfit'**
+  String get wardrobeTripFindingNoFormalTitle;
+
+  /// No description provided for @wardrobeTripFindingNoFormalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A formal activity is planned but nothing formal is on the pack list.'**
+  String get wardrobeTripFindingNoFormalBody;
+
+  /// No description provided for @wardrobeTripFindingSimilarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Very similar items'**
+  String get wardrobeTripFindingSimilarTitle;
+
+  /// No description provided for @wardrobeTripFindingSimilarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Two items on the pack list share the same category and color. One may be enough.'**
+  String get wardrobeTripFindingSimilarBody;
+
+  /// No description provided for @wardrobeTripFindingRuleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit rule: {rule}'**
+  String wardrobeTripFindingRuleTitle(String rule);
+
+  /// No description provided for @wardrobeTripFindingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 packing tip found} other{{count} packing tips found}}'**
+  String wardrobeTripFindingsCount(int count);
+
+  /// No description provided for @wardrobeTripLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this trip'**
+  String get wardrobeTripLoadError;
+
+  /// No description provided for @wardrobeTripMarkPackedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} as packed'**
+  String wardrobeTripMarkPackedAction(String name);
+
+  /// No description provided for @wardrobeTripMissingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item marked missing} other{{count} items marked missing}}'**
+  String wardrobeTripMissingCount(int count);
+
+  /// No description provided for @wardrobeTripMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More trip actions'**
+  String get wardrobeTripMoreActions;
+
+  /// No description provided for @wardrobeTripMoveToPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as packed'**
+  String get wardrobeTripMoveToPacked;
+
+  /// No description provided for @wardrobeTripMoveToMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as missing'**
+  String get wardrobeTripMoveToMissing;
+
+  /// No description provided for @wardrobeTripMoveToReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as returned'**
+  String get wardrobeTripMoveToReturned;
+
+  /// No description provided for @wardrobeTripNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip not found'**
+  String get wardrobeTripNotFoundTitle;
+
+  /// No description provided for @wardrobeTripNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip was deleted or belongs to another collection.'**
+  String get wardrobeTripNotFoundBody;
+
+  /// No description provided for @wardrobeTripPackFromLookNothingAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'This look has no items to pack.'**
+  String get wardrobeTripPackFromLookNothingAdded;
+
+  /// No description provided for @wardrobeTripPackItemActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String wardrobeTripPackItemActions(String name);
+
+  /// No description provided for @wardrobeTripPackItemAddError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add to the pack list'**
+  String get wardrobeTripPackItemAddError;
+
+  /// No description provided for @wardrobeTripPackItemEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add items one by one, or everything from a look.'**
+  String get wardrobeTripPackItemEmptyBody;
+
+  /// No description provided for @wardrobeTripPackItemPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to pack list'**
+  String get wardrobeTripPackItemPickerTitle;
+
+  /// No description provided for @wardrobeTripPackItemRemoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from list'**
+  String get wardrobeTripPackItemRemoveAction;
+
+  /// No description provided for @wardrobeTripPackItemRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from pack list?'**
+  String get wardrobeTripPackItemRemoveTitle;
+
+  /// No description provided for @wardrobeTripPackItemRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The item stays in your wardrobe.'**
+  String get wardrobeTripPackItemRemoveBody;
+
+  /// No description provided for @wardrobeTripPackItemRemoveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove the item'**
+  String get wardrobeTripPackItemRemoveError;
+
+  /// No description provided for @wardrobeTripPackItemRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from pack list'**
+  String get wardrobeTripPackItemRemoved;
+
+  /// No description provided for @wardrobeTripPackItemUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe item'**
+  String get wardrobeTripPackItemUnknown;
+
+  /// No description provided for @wardrobeTripPackItemsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item added} other{{count} items added}}'**
+  String wardrobeTripPackItemsAdded(int count);
+
+  /// No description provided for @wardrobeTripPackSourceFromLook.
+  ///
+  /// In en, this message translates to:
+  /// **'From a look'**
+  String get wardrobeTripPackSourceFromLook;
+
+  /// No description provided for @wardrobeTripPackStateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the item'**
+  String get wardrobeTripPackStateError;
+
+  /// No description provided for @wardrobeTripPackedProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} packed'**
+  String wardrobeTripPackedProgress(int done, int total);
+
+  /// No description provided for @wardrobeTripTimingUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Starts today} =1{Starts tomorrow} other{In {days} days}}'**
+  String wardrobeTripTimingUpcoming(int days);
+
+  /// No description provided for @wardrobeTripTimingOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'On the trip now'**
+  String get wardrobeTripTimingOngoing;
+
+  /// No description provided for @wardrobeTripTimingPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past trip'**
+  String get wardrobeTripTimingPast;
+
+  /// No description provided for @wardrobeWishlistAdviceOwnSimilarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You already own similar items'**
+  String get wardrobeWishlistAdviceOwnSimilarTitle;
+
+  /// No description provided for @wardrobeWishlistAdviceOwnSimilarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item you own matches this entry.} other{{count} items you own match this entry.}} Do you really need another?'**
+  String wardrobeWishlistAdviceOwnSimilarBody(int count);
+
+  /// No description provided for @wardrobeWishlistAdviceColourFewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Few items in this color'**
+  String get wardrobeWishlistAdviceColourFewTitle;
+
+  /// No description provided for @wardrobeWishlistAdviceColourCountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing in your wardrobe has this color yet, so it may be hard to combine.} =1{This color goes with only one item in your wardrobe, so it may be hard to combine.} other{This color goes with only {count} items in your wardrobe, so it may be hard to combine.}}'**
+  String wardrobeWishlistAdviceColourCountBody(int count);
+
+  /// No description provided for @wardrobeWishlistFulfillNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This wishlist entry no longer exists.'**
+  String get wardrobeWishlistFulfillNotFound;
+
+  /// No description provided for @wardrobeWishlistFulfillAlreadyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry is already marked as bought.'**
+  String get wardrobeWishlistFulfillAlreadyDone;
+
+  /// No description provided for @wardrobeWishlistFulfillInvalidItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an item from this collection.'**
+  String get wardrobeWishlistFulfillInvalidItem;
+
+  /// No description provided for @wardrobeReportSlotGapName.
+  ///
+  /// In en, this message translates to:
+  /// **'{role} for {look}'**
+  String wardrobeReportSlotGapName(String role, String look);
+
+  /// No description provided for @wardrobeReportReasonKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'{wears, plural, =1{Worn once} other{Worn {wears} times}} in the last {days} days. A high-rotation piece.'**
+  String wardrobeReportReasonKeep(int wears, int days);
+
+  /// No description provided for @wardrobeReportReasonReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'{wears, plural, =1{Worn once} other{Worn {wears} times}} in the last {days} days despite damage. Worth replacing.'**
+  String wardrobeReportReasonReplace(int wears, int days);
+
+  /// No description provided for @wardrobeReportReasonDonate.
+  ///
+  /// In en, this message translates to:
+  /// **'Not worn in the last {days} days. Still usable, but with little resale value.'**
+  String wardrobeReportReasonDonate(int days);
+
+  /// No description provided for @wardrobeReportReasonSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Not worn in the last {days} days, and it still has resale value.'**
+  String wardrobeReportReasonSell(int days);
+
+  /// No description provided for @wardrobeReportReasonSellPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Not worn in the last {days} days. You could get back about {price}.'**
+  String wardrobeReportReasonSellPrice(int days, String price);
+
+  /// No description provided for @wardrobeReportReasonInRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently in repair.'**
+  String get wardrobeReportReasonInRepair;
+
+  /// No description provided for @wardrobeReportReasonDamageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a damage note.'**
+  String get wardrobeReportReasonDamageNote;
+
+  /// No description provided for @wardrobeReportReasonRuleWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'One of your outfit rules flags this item.'**
+  String get wardrobeReportReasonRuleWarning;
+
+  /// No description provided for @wardrobeReportReasonCategoryGap.
+  ///
+  /// In en, this message translates to:
+  /// **'An outfit rule needs something in {category}, and you have nothing there.'**
+  String wardrobeReportReasonCategoryGap(String category);
+
+  /// No description provided for @wardrobeReportReasonSlotGap.
+  ///
+  /// In en, this message translates to:
+  /// **'The look \"{look}\" has no {role}.'**
+  String wardrobeReportReasonSlotGap(String role, String look);
+
+  /// No description provided for @wardrobeWishlistAdviceNoShoesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching shoes'**
+  String get wardrobeWishlistAdviceNoShoesTitle;
+
+  /// No description provided for @wardrobeWishlistAdviceNoShoesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have fewer than 2 pairs of shoes in this color family. This purchase may sit unworn.'**
+  String get wardrobeWishlistAdviceNoShoesBody;
+
+  /// No description provided for @wardrobeWishlistAdviceGapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills a real gap'**
+  String get wardrobeWishlistAdviceGapTitle;
+
+  /// No description provided for @wardrobeWishlistAdviceGapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t own anything in {color} yet.'**
+  String wardrobeWishlistAdviceGapBody(String color);
+
+  /// No description provided for @wardrobeWishlistAtTargetPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest price is at or below your target.'**
+  String get wardrobeWishlistAtTargetPrice;
+
+  /// No description provided for @wardrobeWishlistBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to wishlist'**
+  String get wardrobeWishlistBackToList;
+
+  /// No description provided for @wardrobeWishlistColourHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Navy'**
+  String get wardrobeWishlistColourHint;
+
+  /// No description provided for @wardrobeWishlistCountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of 0 or more.'**
+  String get wardrobeWishlistCountInvalid;
+
+  /// No description provided for @wardrobeWishlistDeadlineChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy by {date}'**
+  String wardrobeWishlistDeadlineChip(String date);
+
+  /// No description provided for @wardrobeWishlistDeadlineClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear deadline'**
+  String get wardrobeWishlistDeadlineClear;
+
+  /// No description provided for @wardrobeWishlistDeadlineNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No deadline'**
+  String get wardrobeWishlistDeadlineNone;
+
+  /// No description provided for @wardrobeWishlistExpectedOutfitsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How many outfits you could build with it.'**
+  String get wardrobeWishlistExpectedOutfitsHelp;
+
+  /// No description provided for @wardrobeWishlistFabricHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 100% wool'**
+  String get wardrobeWishlistFabricHint;
+
+  /// No description provided for @wardrobeWishlistFulfillError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t mark this item as bought'**
+  String get wardrobeWishlistFulfillError;
+
+  /// No description provided for @wardrobeWishlistFulfillPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which item did you buy?'**
+  String get wardrobeWishlistFulfillPickerTitle;
+
+  /// No description provided for @wardrobeWishlistFulfillSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as bought'**
+  String get wardrobeWishlistFulfillSuccess;
+
+  /// No description provided for @wardrobeWishlistFulfilledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought on {date}'**
+  String wardrobeWishlistFulfilledOn(String date);
+
+  /// No description provided for @wardrobeWishlistItemLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this wishlist item'**
+  String get wardrobeWishlistItemLoadError;
+
+  /// No description provided for @wardrobeWishlistMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More wishlist actions'**
+  String get wardrobeWishlistMoreActions;
+
+  /// No description provided for @wardrobeWishlistNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist item not found'**
+  String get wardrobeWishlistNotFoundTitle;
+
+  /// No description provided for @wardrobeWishlistNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was removed or belongs to another collection.'**
+  String get wardrobeWishlistNotFoundBody;
+
+  /// No description provided for @wardrobeWishlistOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open product page'**
+  String get wardrobeWishlistOpenLink;
+
+  /// No description provided for @wardrobeWishlistOpenLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link'**
+  String get wardrobeWishlistOpenLinkError;
+
+  /// No description provided for @wardrobeWishlistPriceChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Price chart with {count} observations, latest {price}'**
+  String wardrobeWishlistPriceChartSemantics(int count, String price);
+
+  /// No description provided for @wardrobeWishlistPriceEventAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Price logged'**
+  String get wardrobeWishlistPriceEventAdded;
+
+  /// No description provided for @wardrobeWishlistPriceEventError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t log the price'**
+  String get wardrobeWishlistPriceEventError;
+
+  /// No description provided for @wardrobeWishlistPriceEventSourceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. shop or website (optional)'**
+  String get wardrobeWishlistPriceEventSourceHint;
+
+  /// No description provided for @wardrobeWishlistPriceHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices logged yet.'**
+  String get wardrobeWishlistPriceHistoryEmpty;
+
+  /// No description provided for @wardrobeWishlistPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price, e.g. 49.90'**
+  String get wardrobeWishlistPriceInvalid;
+
+  /// No description provided for @wardrobeWishlistPriceSourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged manually'**
+  String get wardrobeWishlistPriceSourceManual;
+
+  /// No description provided for @wardrobeWishlistPriorityChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{priority} priority'**
+  String wardrobeWishlistPriorityChip(String priority);
+
+  /// No description provided for @wardrobeWishlistProductHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Classic trench coat'**
+  String get wardrobeWishlistProductHint;
+
+  /// No description provided for @wardrobeWishlistSizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. M or 40'**
+  String get wardrobeWishlistSizeHint;
+
+  /// No description provided for @wardrobeWishlistTargetPriceChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Target {price}'**
+  String wardrobeWishlistTargetPriceChip(String price);
+
+  /// No description provided for @wardrobeWishlistUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a link starting with http:// or https://'**
+  String get wardrobeWishlistUrlInvalid;
+
+  /// No description provided for @wardrobeWishlistViewBoughtItem.
+  ///
+  /// In en, this message translates to:
+  /// **'View the item'**
+  String get wardrobeWishlistViewBoughtItem;
+
+  /// No description provided for @wardrobeSharedViewerSharedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with {label}'**
+  String wardrobeSharedViewerSharedWith(String label);
+
+  /// No description provided for @aboutLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get aboutLinkError;
+
+  /// No description provided for @settingsNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this in this collection.'**
+  String get settingsNoPermission;
+
+  /// No description provided for @settingsOwnerRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the collection\'s owner can do this.'**
+  String get settingsOwnerRequired;
+
+  /// No description provided for @settingsSystemRoleLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in roles can\'t be renamed or deleted.'**
+  String get settingsSystemRoleLocked;
+
+  /// No description provided for @settingsSystemRoleNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in role names can\'t be changed.'**
+  String get settingsSystemRoleNameHint;
+
+  /// No description provided for @settingsRolesSystemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in roles keep their names, but you can change what they allow (except Owner). Create a custom role for anything else.'**
+  String get settingsRolesSystemHint;
+
+  /// No description provided for @settingsLogRetryResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{succeeded} of {retried} notifications delivered.'**
+  String settingsLogRetryResult(int succeeded, int retried);
+
+  /// No description provided for @settingsLogLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load older entries'**
+  String get settingsLogLoadMore;
+
+  /// No description provided for @settingsTrashEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty trash'**
+  String get settingsTrashEmptyAction;
+
+  /// No description provided for @settingsTrashEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty the trash?'**
+  String get settingsTrashEmptyTitle;
+
+  /// No description provided for @settingsTrashEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item in the trash is deleted for good. This can\'t be undone.'**
+  String get settingsTrashEmptyBody;
+
+  /// No description provided for @settingsTrashEmptied.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{The trash was already empty.} =1{Deleted 1 item for good.} other{Deleted {count} items for good.}}'**
+  String settingsTrashEmptied(int count);
+
+  /// No description provided for @settingsBillingHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing history'**
+  String get settingsBillingHistoryTitle;
+
+  /// No description provided for @settingsBillingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get settingsBillingPayment;
+
+  /// No description provided for @settingsBillingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · Payment failed'**
+  String settingsBillingFailed(String date);
+
+  /// No description provided for @payStoreReceiptInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase is already linked to another Hoomi account.'**
+  String get payStoreReceiptInUse;
+
+  /// No description provided for @payStorePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is still pending. Your plan updates once the store confirms it.'**
+  String get payStorePending;
+
+  /// No description provided for @payStoreVerifyLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase went through, but the server couldn\'t confirm it yet. Hoomi tries again the next time you open the app.'**
+  String get payStoreVerifyLater;
+
+  /// No description provided for @payStoreReceiptInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The store couldn\'t confirm this purchase. If you were charged, contact support.'**
+  String get payStoreReceiptInvalid;
+
+  /// No description provided for @settingsOfflineError.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Connect and try again.'**
+  String get settingsOfflineError;
+
+  /// No description provided for @memberYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String memberYou(String name);
+
+  /// No description provided for @settingsActionsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String settingsActionsFor(String name);
+
+  /// No description provided for @memberChangeRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Change role'**
+  String get memberChangeRole;
+
+  /// No description provided for @memberChangeRoleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Role for {name}'**
+  String memberChangeRoleTitle(String name);
+
+  /// No description provided for @memberRoleUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No role'**
+  String get memberRoleUnknown;
+
+  /// No description provided for @roleSystemOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roleSystemOwner;
+
+  /// No description provided for @roleSystemAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleSystemAdmin;
+
+  /// No description provided for @roleSystemMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get roleSystemMember;
+
+  /// No description provided for @roleSystemGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get roleSystemGuest;
+
+  /// No description provided for @membersNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No members match your search.'**
+  String get membersNoMatches;
+
+  /// No description provided for @settingsShareLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get settingsShareLink;
+
+  /// No description provided for @inviteCreatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation link ready'**
+  String get inviteCreatedTitle;
+
+  /// No description provided for @inviteCreatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this link to the people you want to invite. It is shown only once, so copy or share it now.'**
+  String get inviteCreatedBody;
+
+  /// No description provided for @invitesListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A link is shown only when you create it. Lost one? Delete it and create a new invitation.'**
+  String get invitesListHint;
+
+  /// No description provided for @inviteCreateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New members join with the Member role. You can change it later under Members.'**
+  String get inviteCreateHint;
+
+  /// No description provided for @inviteUsesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people can use it'**
+  String get inviteUsesLabel;
+
+  /// No description provided for @inviteValidForLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for'**
+  String get inviteValidForLabel;
+
+  /// No description provided for @inviteValidDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String inviteValidDays(int days);
+
+  /// No description provided for @inviteUsesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No uses left} =1{1 use left} other{{count} uses left}}'**
+  String inviteUsesLeft(int count);
+
+  /// No description provided for @shareCreatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link ready'**
+  String get shareCreatedTitle;
+
+  /// No description provided for @shareCreateScopeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with the link can browse every item in this collection, without prices or private details.'**
+  String get shareCreateScopeHint;
+
+  /// No description provided for @shareClearExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove expiry date'**
+  String get shareClearExpiry;
+
+  /// No description provided for @shareScopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole collection'**
+  String get shareScopeAll;
+
+  /// No description provided for @shareScopeFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected items'**
+  String get shareScopeFiltered;
+
+  /// No description provided for @permCategoryItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get permCategoryItems;
+
+  /// No description provided for @permCategoryLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get permCategoryLocations;
+
+  /// No description provided for @permCategoryTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get permCategoryTags;
+
+  /// No description provided for @permCategoryLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels'**
+  String get permCategoryLabels;
+
+  /// No description provided for @permCategoryFinancial.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices & finances'**
+  String get permCategoryFinancial;
+
+  /// No description provided for @permCategoryAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get permCategoryAttachments;
+
+  /// No description provided for @permCategoryMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get permCategoryMaintenance;
+
+  /// No description provided for @permCategoryLending.
+  ///
+  /// In en, this message translates to:
+  /// **'Lending'**
+  String get permCategoryLending;
+
+  /// No description provided for @permCategoryShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Share links'**
+  String get permCategoryShares;
+
+  /// No description provided for @permCategoryBackups.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get permCategoryBackups;
+
+  /// No description provided for @permCategoryUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get permCategoryUsers;
+
+  /// No description provided for @permCategoryRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get permCategoryRoles;
+
+  /// No description provided for @permCategorySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection settings'**
+  String get permCategorySettings;
+
+  /// No description provided for @permCategoryApiKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'API keys'**
+  String get permCategoryApiKeys;
+
+  /// No description provided for @permCategoryReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get permCategoryReports;
+
+  /// No description provided for @permCategoryNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get permCategoryNotifications;
+
+  /// No description provided for @permActionView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get permActionView;
+
+  /// No description provided for @permActionCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get permActionCreate;
+
+  /// No description provided for @permActionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get permActionEdit;
+
+  /// No description provided for @permActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get permActionDelete;
+
+  /// No description provided for @permActionInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get permActionInvite;
+
+  /// No description provided for @permActionRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get permActionRemove;
+
+  /// No description provided for @permActionRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get permActionRestore;
+
+  /// No description provided for @permActionManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get permActionManage;
+
+  /// No description provided for @rolePermissionsSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{selected} of {total}'**
+  String rolePermissionsSelected(int selected, int total);
+
+  /// No description provided for @roleDeleteInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 member still has this role. Give them another role first.} other{{count} members still have this role. Give them another role first.}}'**
+  String roleDeleteInUse(int count);
+
+  /// No description provided for @apiKeyAccessInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory access'**
+  String get apiKeyAccessInventory;
+
+  /// No description provided for @apiKeyAccessNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications access'**
+  String get apiKeyAccessNotifications;
+
+  /// No description provided for @apiKeyAccessNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get apiKeyAccessNone;
+
+  /// No description provided for @apiKeyAccessRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only'**
+  String get apiKeyAccessRead;
+
+  /// No description provided for @apiKeyAccessReadWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Read & write'**
+  String get apiKeyAccessReadWrite;
+
+  /// No description provided for @apiKeyExpiryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires after'**
+  String get apiKeyExpiryLabel;
+
+  /// No description provided for @apiKeyExpiryNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get apiKeyExpiryNever;
+
+  /// No description provided for @apiKeyExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get apiKeyExpired;
+
+  /// No description provided for @notifierDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String notifierDeleteTitle(String name);
+
+  /// No description provided for @notifierDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications will stop going to this destination.'**
+  String get notifierDeleteBody;
+
+  /// No description provided for @trashRetentionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted items stay here for a while, then the server removes them for good.'**
+  String get trashRetentionHint;
+
+  /// No description provided for @trashDeletedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {date}'**
+  String trashDeletedOn(String date);
+
+  /// No description provided for @trashPurgesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed for good on {date}'**
+  String trashPurgesOn(String date);
+
+  /// No description provided for @trashDeleteForeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\" forever?'**
+  String trashDeleteForeverTitle(String name);
+
+  /// No description provided for @trashDeleteForeverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The item and its photos and documents are removed for good. This cannot be undone.'**
+  String get trashDeleteForeverBody;
+
+  /// No description provided for @toolsSectionData.
+  ///
+  /// In en, this message translates to:
+  /// **'Import, export & backup'**
+  String get toolsSectionData;
+
+  /// No description provided for @toolsRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get toolsRun;
+
+  /// No description provided for @toolsActionResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Done. Nothing needed changing.} =1{Done. 1 item updated.} other{Done. {count} items updated.}}'**
+  String toolsActionResult(int count);
+
+  /// No description provided for @toolsWipeResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Inventory wiped. There were no items.} =1{Inventory wiped. 1 item deleted.} other{Inventory wiped. {count} items deleted.}}'**
+  String toolsWipeResult(int count);
+
+  /// No description provided for @toolsUtilityEnsureAssetIdsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Give every item without an asset ID the next free number.'**
+  String get toolsUtilityEnsureAssetIdsDescription;
+
+  /// No description provided for @toolsUtilitySetPrimaryPhotosDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the first photo the main photo for items that have none.'**
+  String get toolsUtilitySetPrimaryPhotosDescription;
+
+  /// No description provided for @toolsUtilityCreateThumbnailsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create missing thumbnails so lists load faster.'**
+  String get toolsUtilityCreateThumbnailsDescription;
+
+  /// No description provided for @toolsUtilityZeroDatetimesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the time on purchase, sale and warranty dates to midnight. Fixes dates that show one day off.'**
+  String get toolsUtilityZeroDatetimesDescription;
+
+  /// No description provided for @toolsWipeDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item in this collection, with its photos and documents, is deleted for good. This cannot be undone.'**
+  String get toolsWipeDialogBody;
+
+  /// No description provided for @toolsWipeAlsoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete all tags'**
+  String get toolsWipeAlsoTags;
+
+  /// No description provided for @toolsWipeAlsoLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete all locations'**
+  String get toolsWipeAlsoLocations;
+
+  /// No description provided for @toolsWipeAlsoMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete all maintenance records'**
+  String get toolsWipeAlsoMaintenance;
+
+  /// No description provided for @collectionReadOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only members who can manage collection settings can change these.'**
+  String get collectionReadOnlyHint;
+
+  /// No description provided for @collectionWarrantyDaysHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days before a warranty ends you get a reminder. 0 = on the day itself.'**
+  String get collectionWarrantyDaysHelp;
+
+  /// No description provided for @subscriptionUsageLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage couldn\'t be loaded. Pull down to try again.'**
+  String get subscriptionUsageLoadError;
+
+  /// No description provided for @subscriptionStatusTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get subscriptionStatusTrial;
+
+  /// No description provided for @subscriptionStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get subscriptionStatusExpired;
+
+  /// No description provided for @subscriptionStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get subscriptionStatusSuspended;
+
+  /// No description provided for @subscriptionPaymentOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last payment didn\'t go through. Update your payment details to keep your plan.'**
+  String get subscriptionPaymentOverdue;
+
+  /// No description provided for @subscriptionUsageCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get subscriptionUsageCollections;
+
+  /// No description provided for @subscriptionUsageStorageMb.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage (MB)'**
+  String get subscriptionUsageStorageMb;
+
+  /// No description provided for @subscriptionUsageAiCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'AI requests this month'**
+  String get subscriptionUsageAiCalls;
+
+  /// No description provided for @notificationLogTopicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get notificationLogTopicLabel;
+
+  /// No description provided for @notificationLogStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get notificationLogStatusLabel;
+
+  /// No description provided for @notificationLogUnknownNotifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted notifier'**
+  String get notificationLogUnknownNotifier;
+
+  /// No description provided for @notificationLogNotifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifier'**
+  String get notificationLogNotifier;
+
+  /// Snackbar after a CSV import; count = rows created or updated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Import complete. No rows were imported.} =1{Import complete. 1 item imported.} other{Import complete. {count} items imported.}}'**
+  String itemsImportCount(int count);
+
+  /// No description provided for @itemsBulkSetArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive or unarchive'**
+  String get itemsBulkSetArchived;
+
+  /// No description provided for @itemsBulkArchivedSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get itemsBulkArchivedSwitch;
+
+  /// No description provided for @itemsDuplicateResetQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the copy\'s quantity to 1'**
+  String get itemsDuplicateResetQuantity;
+
+  /// No description provided for @itemsLendingAlreadyLent.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is already lent out. Mark it as returned first.'**
+  String get itemsLendingAlreadyLent;
+
+  /// No description provided for @itemsTabNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to see this in this collection.'**
+  String get itemsTabNoPermission;
+
+  /// No description provided for @tagsNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag with this name already exists. Choose another name.'**
+  String get tagsNameTaken;
+
+  /// No description provided for @tagsNoLongerExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This tag no longer exists. It may have been deleted on another device.'**
+  String get tagsNoLongerExists;
+
+  /// No description provided for @templatesStaleReference.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen location or a tag no longer exists. Pick another one and try again.'**
+  String get templatesStaleReference;
 }
 
 class _AppLocalizationsDelegate

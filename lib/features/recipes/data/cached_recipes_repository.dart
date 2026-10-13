@@ -1,10 +1,12 @@
 // ignore_for_file: prefer_initializing_formals
 
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:drift/drift.dart' show Value;
 
+import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/events/local_mutation_event.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/offline/client_id_generator.dart';
@@ -18,9 +20,18 @@ import 'recipes_repository.dart';
 
 /// Cache-aware decorator that wraps [RecipesRepository].
 ///
-/// Phase 163 (Tier 2 Write+Sync Rollout) replicates the items pilot pattern
-/// for the four Tier 2 modules. `recipe_add_to_list` is intentionally NOT
-/// wrapped (it is a shopping-list mutation, out of scope for this phase).
+/// Reads are **network-first**: recipes are shared by the household and are
+/// edited from several screens, so every load, pull-to-refresh and
+/// post-mutation reload must show the server's current state. The cached copy
+/// is served only when the server is unreachable (no response, or a 5xx).
+/// List results are cached per query, so a search or filter never returns
+/// another query's rows.
+///
+/// Recipe create/update/delete go through the offline outbox. Sub-resources
+/// (ingredients, steps, photos, tags, favorite, links) pass straight through;
+/// the next network-first read refreshes the cached detail.
+/// `recipe_add_to_list` is intentionally NOT queued (it is a shopping-list
+/// mutation).
 class CachedRecipesRepository implements RecipesRepository {
   CachedRecipesRepository({
     required RecipesRepository inner,
@@ -49,14 +60,32 @@ class CachedRecipesRepository implements RecipesRepository {
 
   int? _groupId() => activeGroupId();
 
-  Future<List<RecipeOutSummary>?> _readList(int groupId) async {
+  static String _listKey(RecipeQuery query) => 'list:${query.cacheKey}';
+
+  /// Only an unreachable server (or a 5xx) falls back to the cache. A cancel,
+  /// 404 or validation error is a real answer and must reach the caller.
+  static bool _canServeCached(Object error) {
+    if (error is DioException && error.type == DioExceptionType.cancel) {
+      return false;
+    }
+    if (error is! DioException && error is! AppException) return false;
+    final mapped = ApiErrorMapper.map(error);
+    return mapped is NetworkException || mapped is ServerException;
+  }
+
+  Future<List<RecipeOutSummary>?> _readList(int groupId, String key) async {
     final query = db.select(db.cachedEntities)
       ..where((t) => t.groupId.equals(groupId))
-      ..where((t) => t.entityType.equals(_listEntityType));
+      ..where((t) => t.entityType.equals(_listEntityType))
+      ..where((t) => t.entityId.equals(key));
     final row = await query.getSingleOrNull();
     if (row == null) return null;
+    return _decodeList(row.payloadJson);
+  }
+
+  static List<RecipeOutSummary>? _decodeList(String payloadJson) {
     try {
-      final decoded = jsonDecode(row.payloadJson);
+      final decoded = jsonDecode(payloadJson);
       if (decoded is! List) return null;
       return decoded
           .whereType<Map<String, dynamic>>()
@@ -83,15 +112,23 @@ class CachedRecipesRepository implements RecipesRepository {
     }
   }
 
-  Future<void> _writeList(int groupId, List<RecipeOutSummary> items) async {
+  /// Writes under [groupId], the group captured before the network call.
+  /// Skipped when the user switched group meanwhile, so one group's payload
+  /// is never filed under another.
+  Future<void> _writeList(
+    int groupId,
+    String key,
+    List<RecipeOutSummary> items,
+  ) async {
+    if (_groupId() != groupId) return;
     await db
         .into(db.cachedEntities)
         .insertOnConflictUpdate(
           CachedEntitiesCompanion.insert(
-            id: '$groupId:$_listEntityType:all',
+            id: '$groupId:$_listEntityType:$key',
             groupId: groupId,
             entityType: _listEntityType,
-            entityId: 'all',
+            entityId: key,
             payloadJson: jsonEncode(items.map((e) => e.toJson()).toList()),
             updatedAt: _clock().millisecondsSinceEpoch,
           ),
@@ -99,6 +136,7 @@ class CachedRecipesRepository implements RecipesRepository {
   }
 
   Future<void> _writeEntry(int groupId, RecipeOut entry) async {
+    if (_groupId() != groupId) return;
     await db
         .into(db.cachedEntities)
         .insertOnConflictUpdate(
@@ -119,6 +157,36 @@ class CachedRecipesRepository implements RecipesRepository {
           ..where((t) => t.entityType.equals(_entityType))
           ..where((t) => t.entityId.equals(id)))
         .go();
+  }
+
+  /// Drops [id] from every cached list so an offline list never shows a
+  /// recipe that was deleted.
+  Future<void> _pruneFromLists(int groupId, String id) async {
+    final rows =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.equals(_listEntityType)))
+            .get();
+    for (final row in rows) {
+      final items = _decodeList(row.payloadJson);
+      if (items == null || !items.any((r) => r.id == id)) continue;
+      await db
+          .into(db.cachedEntities)
+          .insertOnConflictUpdate(
+            row
+                .toCompanion(false)
+                .copyWith(
+                  payloadJson: Value(
+                    jsonEncode(
+                      items
+                          .where((r) => r.id != id)
+                          .map((r) => r.toJson())
+                          .toList(),
+                    ),
+                  ),
+                ),
+          );
+    }
   }
 
   void _fireLocalMutation(int? groupId, OutboxOperation op, String entityId) {
@@ -150,13 +218,26 @@ class CachedRecipesRepository implements RecipesRepository {
         .go();
   }
 
+  /// The main list's first unfiltered page, the offline search base.
+  static const _unfilteredFirstPage = RecipeQuery(
+    page: 1,
+    pageSize: RecipeQuery.defaultPageSize,
+  );
+
+  /// Re-fetches the unfiltered first page when it is cached (so the offline
+  /// copy stays current). Network failures are swallowed.
   Future<void> refreshTrackedKeys() async {
     final groupId = _groupId();
     if (groupId == null) return;
-    final hit = await _readList(groupId);
-    if (hit == null) return;
-    final refreshed = await _inner.fetchRecipes(const RecipeQuery());
-    await _writeList(groupId, refreshed);
+    const query = _unfilteredFirstPage;
+    final key = _listKey(query);
+    if (await _readList(groupId, key) == null) return;
+    try {
+      final refreshed = await _inner.fetchRecipes(query);
+      await _writeList(groupId, key, refreshed);
+    } catch (e) {
+      printLog('[CachedRecipesRepository] list refresh failed: $e');
+    }
   }
 
   // ─── Read methods ────────────────────────────────────────────────────
@@ -170,17 +251,58 @@ class CachedRecipesRepository implements RecipesRepository {
     if (groupId == null) {
       return _inner.fetchRecipes(query, cancelToken: cancelToken);
     }
-    final hit = await _readList(groupId);
-    if (hit != null) {
-      // Background refresh is intentionally not scheduled for list queries
-      // (matches the items pilot pattern); the next user-facing mutation
-      // or manual refresh re-fetches.
-      return hit;
+    final key = _listKey(query);
+    try {
+      final fresh = await _inner.fetchRecipes(query, cancelToken: cancelToken);
+      await _writeList(groupId, key, fresh);
+      return fresh;
+    } catch (error, stackTrace) {
+      if (!_canServeCached(error)) rethrow;
+      final cached =
+          await _readList(groupId, key) ??
+          await _searchUnfilteredList(groupId, query);
+      if (cached != null) return cached;
+      Error.throwWithStackTrace(error, stackTrace);
     }
-    final result = await _inner.fetchRecipes(query, cancelToken: cancelToken);
-    await _writeList(groupId, result);
-    return result;
   }
+
+  /// Offline fallback for a first-page text search that was never run
+  /// online: filters the cached unfiltered list (same sort and page size) by
+  /// name. Other filters (favorites, tags, category) can not be evaluated on
+  /// summaries, so they return `null`.
+  Future<List<RecipeOutSummary>?> _searchUnfilteredList(
+    int groupId,
+    RecipeQuery query,
+  ) async {
+    final params = query.toQueryParameters();
+    const paging = {'q', 'sort', 'page', 'pageSize'};
+    if (params.keys.any((k) => !paging.contains(k))) return null;
+    if ((query.page ?? 1) > 1) return null;
+    final base = RecipeQuery(sort: query.sort).withPage(
+      query.page,
+      query.pageSize,
+    );
+    final all = await _readList(groupId, _listKey(base));
+    if (all == null) return null;
+    final needle = (params['q'] as String?)?.toLowerCase();
+    if (needle == null) return all;
+    return all
+        .where((r) => r.name.toLowerCase().contains(needle))
+        .toList(growable: false);
+  }
+
+  @override
+  Future<RecipeOut> duplicateRecipe(
+    String id, {
+    String? name,
+    bool photos = true,
+    CancelToken? cancelToken,
+  }) => _inner.duplicateRecipe(
+    id,
+    name: name,
+    photos: photos,
+    cancelToken: cancelToken,
+  );
 
   @override
   Future<RecipeOut> fetchRecipe(String id, {CancelToken? cancelToken}) async {
@@ -188,25 +310,21 @@ class CachedRecipesRepository implements RecipesRepository {
     if (groupId == null) {
       return _inner.fetchRecipe(id, cancelToken: cancelToken);
     }
-    final hit = await _readEntry(groupId, id);
-    if (hit != null) {
-      // Schedule a non-blocking background refresh. The scheduleMicrotask
-      // captures `this`, so a closed database in the test teardown will
-      // surface as a Bad State; production code never closes the DB.
-      unawaited(_refreshDetail(groupId, id));
-      return hit;
-    }
-    final result = await _inner.fetchRecipe(id, cancelToken: cancelToken);
-    await _writeEntry(groupId, result);
-    return result;
-  }
-
-  Future<void> _refreshDetail(int groupId, String id) async {
     try {
-      final fresh = await _inner.fetchRecipe(id);
+      final fresh = await _inner.fetchRecipe(id, cancelToken: cancelToken);
       await _writeEntry(groupId, fresh);
-    } catch (e) {
-      printLog('[CachedRecipesRepository] refresh $id failed: $e');
+      return fresh;
+    } catch (error, stackTrace) {
+      if (error is NotFoundException) {
+        // Deleted on the server: drop the stale offline copy too.
+        await _deleteEntry(groupId, id);
+        await _pruneFromLists(groupId, id);
+        rethrow;
+      }
+      if (!_canServeCached(error)) rethrow;
+      final hit = await _readEntry(groupId, id);
+      if (hit != null) return hit;
+      Error.throwWithStackTrace(error, stackTrace);
     }
   }
 
@@ -283,6 +401,10 @@ class CachedRecipesRepository implements RecipesRepository {
 
     if (outbox == null) {
       await _inner.deleteRecipe(id, cancelToken: cancelToken);
+      if (groupId != null) {
+        await _deleteEntry(groupId, id);
+        await _pruneFromLists(groupId, id);
+      }
       return;
     }
 
@@ -295,6 +417,7 @@ class CachedRecipesRepository implements RecipesRepository {
 
     if (groupId != null) {
       await _deleteEntry(groupId, id);
+      await _pruneFromLists(groupId, id);
     }
     _pendingSyncRegistry?.clear(id);
     _fireLocalMutation(groupId, OutboxOperation.delete, id);
@@ -502,4 +625,7 @@ class CachedRecipesRepository implements RecipesRepository {
 
   @override
   String photoFileUrl(String photoId) => _inner.photoFileUrl(photoId);
+
+  @override
+  String absoluteMediaUrl(String url) => _inner.absoluteMediaUrl(url);
 }

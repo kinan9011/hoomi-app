@@ -2,10 +2,24 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/items_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
+
+/// True for the 422 the server answers when a chosen location or tag is not
+/// (or no longer) in the collection (TPL1–TPL4).
+bool isStaleTemplateReference(Object error) =>
+    error is ValidationException &&
+    error.fieldErrors.keys.any(
+      const {
+        'defaultLocationId',
+        'defaultTagIds',
+        'locationId',
+        'tagIds',
+      }.contains,
+    );
 
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
   return TemplatesRepository(ref.watch(dioProvider));
@@ -91,30 +105,45 @@ class TemplatesRepository {
     );
   }
 
-  // ⚠ INVENTED: POST /api/v1/templates/{id}/duplicate is not in the swagger spec.
-  Future<void> duplicateTemplate(String id, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.post<void>(
+  /// `POST /templates/{id}/duplicate` copies the template atomically under
+  /// [name], including tags the GET would drop (TPL5).
+  Future<ItemTemplateOut> duplicateTemplate(
+    String id, {
+    required String name,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
         ItemsApiPaths.templateDuplicate(id),
+        data: {'name': name},
         cancelToken: cancelToken,
       ),
     );
+    return ItemTemplateOut.fromJson(response.data ?? const {});
   }
 
-  /// Creates an item from this template. Passing [locationId] assigns the new
-  /// item to that location. Never sends `{'locationId': null}` — uses empty
-  /// map when null (T-18-01 mitigation).
+  /// `POST /templates/{id}/create-item`. The backend requires [name] and
+  /// [locationId]; quantity, tags and the template's other defaults come from
+  /// the template unless given here.
   Future<ItemSummary> createItemFromTemplate(
     String id, {
-    String? locationId,
+    required String name,
+    required String locationId,
+    String description = '',
+    List<String> tagIds = const [],
+    int? quantity,
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         ItemsApiPaths.templateCreateItem(id),
-        data: locationId != null
-            ? {'locationId': locationId}
-            : const <String, dynamic>{},
+        data: {
+          'name': name,
+          'description': description,
+          'locationId': locationId,
+          'tagIds': tagIds,
+          'quantity': ?quantity,
+        },
         cancelToken: cancelToken,
       ),
     );

@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/expenses_api_paths.dart';
+import '../../../core/api/server_config_provider.dart';
 import '../../../core/logging/logs.dart';
 import '../models/expenses_models.dart';
 import 'expenses_repository.dart';
@@ -81,6 +82,11 @@ class McpInfoController extends StateNotifier<McpInfoState> {
         cancelToken: _cancelToken,
       );
       if (!mounted) return;
+      final rpcError = response.error;
+      if (rpcError != null) {
+        // A JSON-RPC error (e.g. auth) is a failed probe, not "no tools".
+        throw StateError('MCP ${rpcError.code}: ${rpcError.message}');
+      }
       final tools = _extractTools(response.result);
       final info = McpInfo(
         endpoint: _endpoint,
@@ -125,9 +131,13 @@ final mcpInfoControllerProvider =
     StateNotifierProvider.autoDispose<McpInfoController, McpInfoState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
+      // Absolute URL: external MCP clients need host + path, not just path.
+      final base = ref
+          .read(currentBaseUrlProvider)
+          .replaceFirst(RegExp(r'/+$'), '');
       final controller = McpInfoController(
         repository: ref.read(expensesRepositoryProvider),
-        endpoint: ExpensesApiPaths.mcp,
+        endpoint: '$base${ExpensesApiPaths.mcp}',
         cancelToken: cancelToken,
       );
       controller.probe();

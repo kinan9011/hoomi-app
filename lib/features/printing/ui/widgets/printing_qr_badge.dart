@@ -38,7 +38,7 @@ class PrintingQrBadge extends StatelessWidget {
       );
       if (payloads.isEmpty) return const SizedBox.shrink();
       if (payloads.length == 1) {
-        return QrImageView(data: payloads.first, size: size);
+        return _qr(payloads.first);
       }
       return Row(
         mainAxisSize: MainAxisSize.min,
@@ -46,7 +46,7 @@ class PrintingQrBadge extends StatelessWidget {
           for (final p in payloads)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: QrImageView(data: p, size: size),
+              child: _qr(p),
             ),
         ],
       );
@@ -60,4 +60,9 @@ class PrintingQrBadge extends StatelessWidget {
       );
     }
   }
+
+  // Always dark-on-white: scanners need the contrast and quiet zone, and a
+  // transparent background renders black modules on black in dark mode.
+  Widget _qr(String data) =>
+      QrImageView(data: data, size: size, backgroundColor: Colors.white);
 }

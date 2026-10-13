@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/env.dart';
 import 'package:hoomi_app/core/utils/backoff.dart';
+import 'package:hoomi_app/core/websocket/websocket_event.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
 
 void main() {
@@ -149,7 +150,7 @@ void main() {
         final service = WebSocketService(
           baseUrl: 'http://localhost:7745',
           token: 'test-token',
-          channelFactory: (_, __) => _FakeChannel(streamController.stream),
+          channelFactory: (_, _) => _FakeChannel(streamController.stream),
         );
 
         service.connect();
@@ -185,6 +186,285 @@ void main() {
     });
   });
 
+  group('WebSocketService audit regressions', () {
+    test('sends the active group as the tenant query parameter', () {
+      Uri? captured;
+      final service = WebSocketService(
+        baseUrl: 'https://api.example.com',
+        token: 'tok',
+        groupId: 'group-b',
+        channelFactory: (uri, _) {
+          captured = uri;
+          return _FakeChannel(const Stream<dynamic>.empty());
+        },
+      );
+      service.connect();
+      expect(captured?.path, '/api/v1/ws/events');
+      expect(captured?.queryParameters, {
+        'access_token': 'tok',
+        'tenant': 'group-b',
+      });
+      service.dispose();
+    });
+
+    test('decodes the backend {"event": topic} format; drops ping', () async {
+      final incoming = StreamController<dynamic>.broadcast();
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 'test-token',
+        channelFactory: (_, _) => _FakeChannel(incoming.stream),
+      );
+      final events = <WsEvent>[];
+      final sub = service.events.listen(events.add);
+
+      service.connect();
+      await Future<void>.delayed(Duration.zero);
+      for (final topic in [
+        'ping',
+        'item.mutation',
+        'tag.mutation',
+        'location.mutation',
+        'unknown.topic',
+      ]) {
+        incoming.add('{"event":"$topic"}');
+      }
+      await Future<void>.delayed(Duration.zero);
+
+      expect(events, hasLength(3));
+      expect(events[0], isA<WsEventItemUpdated>());
+      expect(events[1], isA<WsEventTagMutated>());
+      expect(events[2], isA<WsEventLocationMutated>());
+      await sub.cancel();
+      service.dispose();
+    });
+
+    test('2026-10-13 topics: template, subscriptions, wardrobe', () async {
+      final incoming = StreamController<dynamic>.broadcast();
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 't',
+        channelFactory: (_, _) => _FakeChannel(incoming.stream),
+      );
+      final events = <WsEvent>[];
+      final sub = service.events.listen(events.add);
+      service.connect();
+      await Future<void>.delayed(Duration.zero);
+
+      incoming
+        ..add('{"event":"template.mutation"}')
+        ..add(
+          '{"event":"subscriptions.mutation",'
+          '"data":{"id":"s1","action":"updated"}}',
+        )
+        ..add('{"event":"subscriptions.mutation","data":{"action":"imported"}}')
+        ..add(
+          '{"event":"wardrobe.mutation",'
+          '"data":{"entity":"look","action":"deleted","id":"l1"}}',
+        )
+        ..add(
+          '{"event":"wardrobe.plan.mutation",'
+          '"data":{"entity":"plan","action":"created","id":"p1"}}',
+        )
+        ..add(
+          '{"event":"wardrobe.trip.mutation",'
+          '"data":{"entity":"trip","action":"updated"}}',
+        )
+        ..add(
+          '{"event":"wardrobe.wishlist.mutation",'
+          '"data":{"entity":"wishlist","action":"deleted","id":"w1"}}',
+        )
+        // Notification topics are forwarded too; they have no variant.
+        ..add('{"event":"low_stock","data":{"item_id":"i1"}}')
+        ..add(
+          '{"event":"printing.spool.updated","data":{"id":"s2","spoolId":"s2",'
+          '"filamentName":"PETG","previousAutoArchived":false,'
+          '"autoArchived":true,"autoArchiveEmpty":true}}',
+        );
+      await Future<void>.delayed(Duration.zero);
+
+      expect(events, const [
+        WsEvent.templateMutated(),
+        WsEvent.subscriptionsMutation(id: 's1', action: 'updated'),
+        WsEvent.subscriptionsMutation(action: 'imported'),
+        WsEvent.wardrobeMutation(entity: 'look', action: 'deleted', id: 'l1'),
+        WsEvent.wardrobePlanMutation(
+          entity: 'plan',
+          action: 'created',
+          id: 'p1',
+        ),
+        WsEvent.wardrobeTripMutation(entity: 'trip', action: 'updated'),
+        WsEvent.wardrobeWishlistMutation(
+          entity: 'wishlist',
+          action: 'deleted',
+          id: 'w1',
+        ),
+        WsEvent.printingSpoolUpdated(
+          spoolId: 's2',
+          filamentName: 'PETG',
+          autoArchived: true,
+        ),
+      ]);
+      await sub.cancel();
+      service.dispose();
+    });
+
+    test('kernel topics with data decode to the matching variant', () async {
+      expect(
+        WebSocketService.variantForTopic('printing.label_preset.created'),
+        'printingLabelPresetCreated',
+      );
+      final incoming = StreamController<dynamic>.broadcast();
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 't',
+        channelFactory: (_, _) => _FakeChannel(incoming.stream),
+      );
+      final events = <WsEvent>[];
+      final sub = service.events.listen(events.add);
+      service.connect();
+      await Future<void>.delayed(Duration.zero);
+
+      incoming
+        ..add('{"event":"food.mutation"}')
+        ..add(
+          '{"event":"printing.spool.low","data":{"spoolId":"s1",'
+          '"filamentName":"PLA","percentRemaining":5,"weightRemaining":50}}',
+        );
+      await Future<void>.delayed(Duration.zero);
+
+      expect(events[0], isA<WsEventFoodMutated>());
+      expect(
+        events[1],
+        const WsEvent.printingSpoolLow(
+          spoolId: 's1',
+          filamentName: 'PLA',
+          percentRemaining: 5,
+          weightRemaining: 50,
+        ),
+      );
+      await sub.cancel();
+      service.dispose();
+    });
+
+    testWidgets('silent socket is replaced after staleAfter', (tester) async {
+      final channels = <_FakeChannel>[];
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 't',
+        channelFactory: (_, _) {
+          final c = _FakeChannel(StreamController<dynamic>().stream);
+          channels.add(c);
+          return c;
+        },
+      );
+      service.connect();
+      await tester.pump();
+      expect(channels, hasLength(1));
+
+      // Past the watchdog plus the first backoff step (<= 2s with jitter).
+      await tester.pump(WebSocketService.staleAfter);
+      await tester.pump(const Duration(seconds: 3));
+
+      expect(channels.first.sink.closed, isTrue);
+      expect(channels, hasLength(2));
+      service.dispose();
+    });
+
+    test(
+      'a reconnect (not the first connect) emits the resync events',
+      () async {
+        final service = WebSocketService(
+          baseUrl: 'http://localhost:7745',
+          token: 't',
+          channelFactory: (_, _) =>
+              _FakeChannel(StreamController<dynamic>().stream),
+        );
+        final events = <WsEvent>[];
+        final sub = service.events.listen(events.add);
+
+        service.connect();
+        await Future<void>.delayed(Duration.zero);
+        expect(events, isEmpty);
+
+        service.manualReconnect();
+        await Future<void>.delayed(Duration.zero);
+        expect(events, WebSocketService.resyncEvents);
+
+        await sub.cancel();
+        service.dispose();
+      },
+    );
+
+    test('reconnecting closes the previous socket', () {
+      final channels = <_FakeChannel>[];
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 'tok',
+        channelFactory: (_, _) {
+          final c = _FakeChannel(StreamController<dynamic>().stream);
+          channels.add(c);
+          return c;
+        },
+      );
+      service.connect();
+      service.manualReconnect();
+      expect(channels, hasLength(2));
+      expect(channels.first.sink.closed, isTrue);
+      expect(channels.last.sink.closed, isFalse);
+      service.dispose();
+    });
+
+    test('late ready of a closed socket does not report connected', () async {
+      final ready = Completer<void>();
+      final service = WebSocketService(
+        baseUrl: 'http://localhost:7745',
+        token: 'tok',
+        channelFactory: (_, _) => _FakeChannel(
+          StreamController<dynamic>().stream,
+          ready: ready.future,
+        ),
+      );
+      service.connect();
+      service.disconnect();
+      ready.complete();
+      await Future<void>.delayed(Duration.zero);
+      expect(service.connectionState.value, WsConnectionState.disconnected);
+      service.dispose();
+    });
+
+    testWidgets(
+      'long outage never degrades into a zero-delay reconnect storm',
+      (tester) async {
+        // Every attempt fails (stream closes, ready never completes). Before
+        // the clamp, attempt 63+ overflowed pow(2, n) and the delay hit 0s.
+        var connects = 0;
+        final service = WebSocketService(
+          baseUrl: 'http://localhost:7745',
+          token: 'tok',
+          channelFactory: (_, _) {
+            connects++;
+            // Safety valve so a regression fails instead of hanging.
+            if (connects > 200) {
+              return _FakeChannel(
+                StreamController<dynamic>().stream,
+                ready: Completer<void>().future,
+              );
+            }
+            return _FakeChannel(
+              const Stream<dynamic>.empty(),
+              ready: Completer<void>().future,
+            );
+          },
+        );
+        service.connect();
+        // ~31s for the first 5 attempts, then 30s each: 63 attempts ≈ 30 min.
+        await tester.pump(const Duration(minutes: 40));
+        expect(connects, inInclusiveRange(70, 90));
+        service.dispose();
+      },
+    );
+  });
+
   group('WebSocket URL derivation', () {
     test('replaces http with ws', () {
       final uri = Uri.parse('http://localhost:7745');
@@ -207,13 +487,14 @@ _FakeChannel _noOpChannelFactory(Uri uri, Iterable<String>? protocols) {
 
 /// Minimal fake that satisfies the channel contract used by WebSocketService.
 class _FakeChannel {
-  _FakeChannel(this._stream);
+  _FakeChannel(this._stream, {Future<void>? ready})
+    : ready = ready ?? Future.value();
 
   final Stream<dynamic> _stream;
 
   Stream<dynamic> get stream => _stream;
-  Future<void> get ready => Future.value();
-  _FakeSink get sink => _FakeSink();
+  final Future<void> ready;
+  final _FakeSink sink = _FakeSink();
 }
 
 class _FakeSink {

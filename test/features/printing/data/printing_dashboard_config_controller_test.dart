@@ -87,7 +87,24 @@ void main() {
     await controller.setVisible('low_stock', false);
 
     expect(controller.state.widgets.first.id, originalFirstId);
+    // The optimistic toggle is rolled back (the snapshot used to be taken
+    // after the write, so this stayed false).
+    expect(controller.state.widgets.first.visible, isTrue);
     expect(controller.state.error, isA<DioException>());
+  });
+
+  test('load() orders widgets by `order` so reorder indices match', () async {
+    final repo = _FakeRepo()
+      ..result = DashboardConfigOut(
+        widgets: [
+          WidgetConfig(id: 'b', order: 1),
+          WidgetConfig(id: 'a', order: 0),
+        ],
+      );
+    final controller = _controller(repo);
+    await controller.load();
+
+    expect(controller.state.widgets.map((w) => w.id), ['a', 'b']);
   });
 
   test('reorder noop when oldIndex == adjustedNew', () async {

@@ -44,6 +44,16 @@ void main() {
       );
     });
 
+    test('server spool label URL /printing/{uuid} (labelmaker format)', () {
+      expect(
+        extractSpoolUuid(
+          'https://hoomi.example.com/printing/'
+          '12345678-1234-1234-1234-123456789ABC',
+        ),
+        '12345678-1234-1234-1234-123456789abc',
+      );
+    });
+
     test('Arbitrary host passes (no allow-list)', () {
       expect(
         extractSpoolUuid(

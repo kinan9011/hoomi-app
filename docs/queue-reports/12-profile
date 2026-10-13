@@ -1,0 +1,124 @@
+
+Bugs fixed
+
+┌─────┬───────────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────────────────┐
+│  #  │                              Bug                              │                                  Fix                                  │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│     │ Signing out and then in as someone else showed the previous   │ Both providers are now tied to the signed-in user and reset when the  │
+│ 1   │ user's profile and security data. The providers were global   │ account changes. The profile shows straight away from the signed-in   │
+│     │ and never reset.                                              │ user's data, then refreshes.                                          │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 2   │ A failed profile save replaced the Profile screen underneath  │ A save only updates the screen on success. A failure shows an inline  │
+│     │ with an error page.                                           │ error on the form.                                                    │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 3   │ Pressing Save before the profile had loaded did nothing but   │ The form shows a loading or retry screen until the profile is loaded. │
+│     │ still showed "Profile updated".                               │                                                                       │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 4   │ Every security event showed as "Security activity". The app   │ All 7 backend event types are mapped, each with its own icon.         │
+│     │ expected login_success, the backend sends login.              │                                                                       │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 5   │ A second "Regenerate recovery codes" never showed the new     │ Codes are returned straight to the screen. The codes sheet can't be   │
+│     │ codes.                                                        │ dismissed by accident.                                                │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 6   │ Once 2FA setup started, there was no way to cancel it.        │ Added Cancel.                                                         │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 7   │ A wrong 2FA code sent the user back to the QR screen with a   │ The code entry stays open with an inline "That code didn't work" and  │
+│     │ generic banner at the top of the page.                        │ the boxes turn red.                                                   │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 8   │ The page-level error banner never cleared, and its Retry      │ Removed. Each action now shows a snackbar where it happened.          │
+│     │ reloaded data instead of retrying the action.                 │                                                                       │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 9   │ The QR code was black on a dark surface in dark mode, so it   │ It always sits on a white background now.                             │
+│     │ couldn't be scanned.                                          │                                                                       │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 10  │ Pull-to-refresh didn't reload the sessions or events          │ It now reloads any section the user has opened.                       │
+│     │ sections.                                                     │                                                                       │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 11  │ Revoking a session reloaded the whole list with a spinner.    │ The session is removed from the list directly.                        │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 12  │ Initials could break emoji or combined letters, and the       │ Initials keep whole characters, and the text size follows the avatar  │
+│     │ avatar text overflowed at large text sizes.                   │ size.                                                                 │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 13  │ The delete-account email check was case-sensitive.            │ It now ignores case.                                                  │
+├─────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ 14  │ Some calls could update the screen after leaving it, which    │ Guarded.                                                              │
+│     │ can crash.                                                    │                                                                       │
+└─────┴───────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────┘
+
+Unreadable text (the "one letter per line" problem)
+
+- The main cause was in a shared core widget, so the fix applies to every screen that uses it. The big page header title (HoomiOneUiViewingHeader)
+  is 40px. At 2x text size it became 80px per letter and broke even "Profile" mid-word. I capped its scaling at 1.3x, the way iOS and Android
+  large titles do. The new stress test caught this.
+- The "This device" badge on sessions moved under the title. Before, it could squeeze the device name down to one letter per line.
+- Card titles in the 2FA and passkey cards now wrap instead of overflowing.
+- The delete-account buttons are stacked full width, so long German labels stay readable.
+
+UI/UX improvements
+
+Profile
+- The email no longer appears three times. The header shows a short description instead.
+- Added pull-to-refresh.
+- Added a "Change Password" shortcut.
+
+Edit profile
+- Removed the tall header and the description that appeared twice.
+- The avatar initials update as you type the name.
+- Leaving with unsaved changes asks "Discard changes?".
+- Saving with no changes just closes without calling the server.
+- Name field capitalises words; email field has autocorrect off.
+
+2FA
+- QR code, secret key with a copy button, and code entry are on one screen, so the old "Enter Code" tap is gone.
+- Added an "Open in authenticator app" button for people setting up on the same phone.
+- A warning shows when 2 or fewer recovery codes are left.
+- Regenerating codes now asks for confirmation first, because the old codes stop working.
+
+Sessions: raw browser strings now read like "Chrome · Android" or "Hoomi app". The current device is listed first.
+
+Passkeys: the card only appears if the account already has passkeys. The backend can't add or remove them yet, so an empty card was just noise.
+
+Linked accounts: microsoft-entra now reads "Microsoft Entra". Unlinking shows a success or failure message.
+
+Localization
+
+- Added 26 new keys in English, German and Arabic.
+- Fixed plurals: the English passkey plural was broken, English recovery codes had no plural, and Arabic recovery codes had no plural forms.
+- Added the missing German securityTotpSection.
+- The 2FA code boxes, secret key and recovery codes always read left to right, even in Arabic.
+
+Side effect to check in your diff: I rewrote the three ARB files with a script. That expanded some one-line placeholder definitions onto several
+lines and removed duplicate keys. The values are the same, since the later duplicate is the one Flutter already used. It does make the ARB diff
+noisier.
+
+Tests
+
+- Profile tests: 50 pass. I added profile_screens_test.dart and removed two placeholder test files that only had skipped stubs. I updated
+  security_controller_test.dart and added 5 cases (SEC-09 to SEC-13).
+- Stress tests: Profile, Edit profile and Security at 320dp width and 2x text, in English, German and Arabic, light and dark. They check for no
+  layout exceptions and no squeezed text. Security is also tested at desktop width.
+- Other suites: core widgets, accessibility and settings ran 167 passing and 2 failing. The 2 failures are in sync_diagnostics_screen_test and
+  come from outbox status logic, not from these changes.
+- I did not run the routing suite. Your notes say it already had many failures, and the profile routes didn't change.
+
+Remaining limits
+
+- Adding a linked account isn't possible. The backend has no endpoint listing providers you can link, and no way to return to the app after
+  signing in.
+- Passkeys are read-only.
+- There is no "sign out all other sessions"; sessions can only be revoked one at a time.
+- An email-already-taken error shows the generic "could not update" message, because the backend returns 500 for every error.
+
+Backend handoff
+
+I added PR1–PR7 to .planning/BACKEND-HANDOFF-realtime.md:
+
+- PR1 – security bug: DELETE /users/self/auth-links/{id} doesn't check who owns the link, so any signed-in user can delete another user's linked
+  account by its ID.
+- PR2: turning off 2FA, deleting the account, regenerating recovery codes and changing the email all work without re-entering a password or code.
+- PR3: PUT /users/self returns 500 for every error and doesn't validate the name or email.
+- PR4: deviceLabel is never set on sessions, and there's no "sign out all other sessions" endpoint.
+- PR5: passkey registration and deletion return 501, and there's no list endpoint.
+- PR6: no endpoint lists providers you can link, link responses have no display name, and there's no way back into the app after the provider's
+  sign-in page.
+- PR7: no events for email changes, session revokes or failed logins, and no paging.

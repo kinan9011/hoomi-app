@@ -1,0 +1,47 @@
+● Preferences module report
+
+  lib/features/preferences has no screens or widgets. It holds only the data layer for GET/PATCH /api/v1/users/self/preferences. So the UI/UX, RTL,
+  theme and text-width checks have nothing to look at in this module. The screens that use this data belong to onboarding and settings.
+
+  Bugs found and fixed
+
+  1. Crash on every app start (preferences_controller.dart). The provider starts load() before the user signs in, so the request fails with 401.
+     Nothing caught that error, so it was reported as an uncaught exception and spammed Sentry. Offline starts did the same. load() now logs the
+     error and keeps the current state.
+  2. Old data overwrote a fresh save. At sign-in, the app reloads preferences and saves the onboarding draft at the same moment. If the reload
+     answered last, its old data replaced what was just saved. A reload that started before a successful save now drops its response.
+  3. Error after the controller was disposed. The controller is rebuilt when the server URL changes. A request still in flight then tried to set
+     state on the old controller, which throws. That case now does nothing.
+  4. Save request sent fields it shouldn't. The backend's PATCH only updates the fields it receives, but the app always sent every field:
+     - a blank locale: '' makes the server reject the request with 422 unknown_locale;
+     - an empty dashboard_layout: {} erased the layout saved on the server.
+
+     PreferencesRepository.patchBody now leaves out fields that aren't set.
+  5. Possible crash on missing module list. If the server sends enabled_modules: null, the app crashed reading it. It now defaults to an empty list.
+  6. Removed dead code. The PreferencesController.loaded getter wasn't used anywhere, and its comment wrongly said the route guard relies on it.
+     That guard actually uses EnabledModulesController.loaded.
+
+  Tests
+
+  - I added 6 tests:
+    - errors in load() are swallowed;
+    - patch() still throws on failure, so the onboarding draft is kept for a retry;
+    - an older reload doesn't overwrite a save;
+    - a reload after dispose doesn't throw;
+    - the PATCH body leaves out unset fields;
+    - a null enabled_modules is read as an empty list.
+  - The preferences tests plus the onboarding, auth controller, modules screen, adaptive shell and app smoke tests that use this module: 68 of 68
+    pass.
+  - flutter analyze on the whole project shows no errors or warnings. The 202 existing infos are unchanged.
+  - I ran a full build_runner build (no filter). It deleted no files.
+
+  Remaining issues
+
+  - Backend issues are logged in .planning/BACKEND-HANDOFF-realtime.md under "User preferences gaps":
+    - PF1: the server can return null instead of an empty list for modules or layout.
+    - PF2: module IDs aren't validated and the layout has no size limit.
+    - PF3: if the server can't encode a field, it silently keeps the old value and still answers 200.
+  - Product question: language and enabled modules are stored on the device. The server copy is written during onboarding but only read once, to
+    fill in modules on a fresh install. So someone who picked Arabic on one device won't get Arabic on a new one. I didn't change this because it's
+    a decision for you; it's noted in the handoff.
+  - Nothing is committed yet.

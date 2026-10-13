@@ -1,19 +1,22 @@
 // `/wardrobe/looks/:id/edit` — meta-only edit form (name/occasion/season/
 // weather/dress_code/notes/rating). Item membership is edited from the
-// look detail screen, never here — the request this screen builds never
-// includes an `items` field, so an omitted/null `items` leaves the
-// existing item set untouched server-side (see looks.md).
+// look detail screen; a meta save omits `items`, so the server keeps them.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../controllers/wardrobe_calendar_controller.dart';
 import '../../controllers/wardrobe_look_detail_controller.dart';
+import '../../controllers/wardrobe_looks_controller.dart';
 import '../../models/wardrobe_planning_models.dart';
+import 'widgets/wardrobe_look_findings.dart';
 import 'widgets/wardrobe_look_meta_form.dart';
 
 class WardrobeLookFormScreen extends ConsumerStatefulWidget {
@@ -37,39 +40,52 @@ class _WardrobeLookFormScreenState
     super.dispose();
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit({bool forceSave = false}) async {
     final controller = _formController;
     if (controller == null || !controller.isValid) return;
     setState(() => _submitting = true);
-    final ok = await ref
-        .read(wardrobeLookDetailControllerProvider(widget.lookId).notifier)
-        .updateMeta(
-          WardrobeLookWriteRequest(
-            name: controller.nameController.text.trim(),
-            occasion: controller.occasion.value,
-            season: controller.season.value,
-            weather: controller.weather.value,
-            dressCode: controller.dressCode.value,
-            notes: controller.notesController.text.trim().isEmpty
-                ? null
-                : controller.notesController.text.trim(),
-            rating: controller.rating.value == 0
-                ? null
-                : controller.rating.value,
-          ),
-        );
+    final detail = ref.read(
+      wardrobeLookDetailControllerProvider(widget.lookId).notifier,
+    );
+    final ok = await detail.updateMeta(
+      WardrobeLookWriteRequest(
+        name: controller.nameController.text.trim(),
+        occasion: controller.occasion.value,
+        season: controller.season.value,
+        weather: controller.weather.value,
+        dressCode: controller.dressCode.value,
+        notes: controller.notesController.text.trim().isEmpty
+            ? null
+            : controller.notesController.text.trim(),
+        rating: controller.rating.value == 0 ? null : controller.rating.value,
+      ),
+      forceSave: forceSave,
+    );
     if (!mounted) return;
     setState(() => _submitting = false);
     final l10n = AppLocalizations.of(context)!;
+    final state = ref.read(wardrobeLookDetailControllerProvider(widget.lookId));
+    final blocks = state.saveBlocks;
+    if (!ok && blocks != null && blocks.isNotEmpty) {
+      final force = await showWardrobeLookBlockedDialog(context, blocks);
+      if (force && mounted) await _submit(forceSave: true);
+      return;
+    }
     if (ok) {
+      // Names show in the looks list and in calendar plans.
+      ref.invalidate(wardrobeLooksControllerProvider);
+      ref.invalidate(wardrobeCalendarControllerProvider);
       context.pop();
     }
+    final warnings = wardrobeLookWarningsMessage(l10n, state.lastWarnings);
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
         SnackBar(
           content: Text(
-            ok ? l10n.wardrobeLookSaveSuccess : l10n.wardrobeLookSaveError,
+            ok
+                ? (warnings ?? l10n.wardrobeLookSaveSuccess)
+                : l10n.wardrobeLookSaveError,
           ),
         ),
       );
@@ -82,8 +98,23 @@ class _WardrobeLookFormScreenState
       wardrobeLookDetailControllerProvider(widget.lookId),
     );
 
-    if (state.status == WardrobeLookDetailStatus.loading &&
-        state.meta == null) {
+    if (state.status == WardrobeLookDetailStatus.notFound) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.wardrobeLookEditTitle)),
+        body: EmptyStateView(
+          icon: Icons.style_outlined,
+          title: l10n.wardrobeLookNotFoundTitle,
+          action: FilledButton(
+            onPressed: () => context.go(Routes.wardrobeLooks_),
+            child: Text(l10n.wardrobeLookBackToLooksAction),
+          ),
+        ),
+      );
+    }
+
+    if (state.meta == null &&
+        (state.status == WardrobeLookDetailStatus.loading ||
+            state.status == WardrobeLookDetailStatus.initial)) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.wardrobeLookEditTitle)),
         body: LoadingView(
@@ -119,55 +150,32 @@ class _WardrobeLookFormScreenState
       rating: state.meta?.rating,
     );
 
-    final blocks = state.saveBlocks;
-
     return Scaffold(
       appBar: AppBar(title: Text(l10n.wardrobeLookEditTitle)),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (blocks != null && blocks.isNotEmpty)
-                Card(
-                  color: Theme.of(context).colorScheme.errorContainer,
-                  child: Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.wardrobeLookBlockedTitle,
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                        for (final block in blocks)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 4),
-                            child: Text(
-                              block.explanation ?? block.subjectSummary ?? '',
-                            ),
-                          ),
-                      ],
-                    ),
+        child: Align(
+          alignment: AlignmentDirectional.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  WardrobeLookMetaForm(controller: _formController!),
+                  const SizedBox(height: HoomiSpacing.lg),
+                  FilledButton(
+                    onPressed: _submitting ? null : _submit,
+                    child: _submitting
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(l10n.save),
                   ),
-                ),
-              if (blocks != null && blocks.isNotEmpty)
-                const SizedBox(height: HoomiSpacing.md),
-              WardrobeLookMetaForm(controller: _formController!),
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton(
-                onPressed: _submitting ? null : _submit,
-                child: _submitting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(l10n.save),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

@@ -120,9 +120,17 @@ class _ShoppingNewItemsSheetState extends ConsumerState<ShoppingNewItemsSheet> {
                         final item = items[index];
                         return CheckboxListTile(
                           value: _selected.contains(item.id),
-                          title: Text(item.name),
+                          title: Text(
+                            item.name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                           subtitle: Text(
-                            '${item.quantity} ${item.unit}'.trim(),
+                            shoppingQuantityLabel(
+                              l10n,
+                              item.quantity,
+                              item.unit,
+                            ),
                           ),
                           onChanged: _submitting
                               ? null
@@ -179,13 +187,22 @@ class _ShoppingNewItemsSheetState extends ConsumerState<ShoppingNewItemsSheet> {
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _submitting = true);
     try {
-      await ref
+      final result = await ref
           .read(shoppingDetailControllerProvider(widget.listId).notifier)
           .syncNewItems(_selected.toList(growable: false));
       if (!mounted) return;
       Navigator.of(context).pop();
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.shoppingNewItemsSynced(_selected.length))),
+        SnackBar(
+          content: Text(
+            result.failed > 0
+                ? l10n.shoppingNewItemsSyncPartial(
+                    result.created,
+                    result.failed,
+                  )
+                : l10n.shoppingNewItemsSynced(result.created),
+          ),
+        ),
       );
     } catch (_) {
       if (!mounted) return;

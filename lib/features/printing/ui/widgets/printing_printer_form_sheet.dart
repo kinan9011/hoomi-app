@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/app_exception.dart';
@@ -130,6 +131,7 @@ class _PrintingPrinterFormSheetState
                   ],
                   TextFormField(
                     controller: _nameCtrl,
+                    inputFormatters: [LengthLimitingTextInputFormatter(255)],
                     decoration: InputDecoration(
                       labelText: l10n.printingPrinterFieldName,
                       border: const OutlineInputBorder(),
@@ -147,22 +149,8 @@ class _PrintingPrinterFormSheetState
                       border: const OutlineInputBorder(),
                     ),
                     keyboardType: TextInputType.url,
-                    validator: (v) {
-                      if (v == null || v.trim().isEmpty) {
-                        return l10n.printingPrinterUrlRequired;
-                      }
-                      final t = v.trim();
-                      // Accept any URL scheme: http(s):// and ws(s)://. The
-                      // backend normalizes ws/wss to ws internally; the UI
-                      // keeps the user's literal form.
-                      if (!t.startsWith('http://') &&
-                          !t.startsWith('https://') &&
-                          !t.startsWith('ws://') &&
-                          !t.startsWith('wss://')) {
-                        return l10n.invalidServerUrlError;
-                      }
-                      return null;
-                    },
+                    inputFormatters: [LengthLimitingTextInputFormatter(512)],
+                    validator: (v) => _validateUrl(v, l10n),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   if (_isEditing)
@@ -199,41 +187,29 @@ class _PrintingPrinterFormSheetState
                     onChanged: (v) => setState(() => _enabled = v),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          icon: _testing
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : const Icon(Icons.wifi_tethering),
-                          label: Text(l10n.printingPrinterTestConnectionButton),
-                          onPressed: _testing
-                              ? null
-                              : () => _onTestConnection(l10n),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: _submitting ? null : _onSubmit,
-                          child: _submitting
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : Text(l10n.save),
-                        ),
-                      ),
-                    ],
+                  // Stacked full-width buttons: long German/Arabic labels
+                  // were squeezed into half-width columns on phones.
+                  OutlinedButton.icon(
+                    icon: _testing
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.wifi_tethering),
+                    label: Text(l10n.printingPrinterTestConnectionButton),
+                    onPressed: _testing ? null : () => _onTestConnection(l10n),
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  FilledButton(
+                    onPressed: _submitting ? null : _onSubmit,
+                    child: _submitting
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(l10n.save),
                   ),
                 ],
               ),
@@ -257,31 +233,31 @@ class _PrintingPrinterFormSheetState
           ).textTheme.labelMedium?.copyWith(color: colors.inkMuted),
         ),
         const SizedBox(height: HoomiSpacing.xs),
-        SegmentedButton<_ApiKeyMode>(
-          segments: [
-            ButtonSegment(
-              value: _ApiKeyMode.keep,
-              label: Text(l10n.printingPrinterApiKeyKeep),
-            ),
-            ButtonSegment(
-              value: _ApiKeyMode.set,
-              label: Text(l10n.printingPrinterApiKeySet),
-            ),
-            ButtonSegment(
-              value: _ApiKeyMode.clear,
-              label: Text(l10n.printingPrinterApiKeyClear),
-            ),
+        // Wrap of chips instead of a SegmentedButton: three long labels
+        // ("Vorhandenen behalten", …) wrapped letter-by-letter on phones.
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.xs,
+          children: [
+            for (final (mode, label) in [
+              (_ApiKeyMode.keep, l10n.printingPrinterApiKeyKeep),
+              (_ApiKeyMode.set, l10n.printingPrinterApiKeySet),
+              (_ApiKeyMode.clear, l10n.printingPrinterApiKeyClear),
+            ])
+              ChoiceChip(
+                label: Text(label),
+                selected: _apiKeyMode == mode,
+                onSelected: (_) async {
+                  if (mode == _apiKeyMode) return;
+                  if (mode == _ApiKeyMode.clear &&
+                      widget.existing?.hasApiKey == true) {
+                    final ok = await _confirmClearApiKey(l10n);
+                    if (!ok || !mounted) return;
+                  }
+                  setState(() => _apiKeyMode = mode);
+                },
+              ),
           ],
-          selected: {_apiKeyMode},
-          onSelectionChanged: (sel) async {
-            final next = sel.first;
-            if (next == _ApiKeyMode.clear &&
-                widget.existing?.hasApiKey == true) {
-              final ok = await _confirmClearApiKey(l10n);
-              if (!ok) return;
-            }
-            setState(() => _apiKeyMode = next);
-          },
         ),
       ],
     );
@@ -336,23 +312,20 @@ class _PrintingPrinterFormSheetState
           ),
         ),
         const SizedBox(height: HoomiSpacing.xs),
-        Row(
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.xs,
           children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.inbox_outlined),
-                label: Text(l10n.printingPrinterPickSpool),
-                onPressed: () => _openSpoolPicker(l10n),
-              ),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.inbox_outlined),
+              label: Text(l10n.printingPrinterPickSpool),
+              onPressed: () => _openSpoolPicker(l10n),
             ),
-            const SizedBox(width: HoomiSpacing.sm),
             if (showUnassign)
-              Expanded(
-                child: OutlinedButton.icon(
-                  icon: const Icon(Icons.link_off),
-                  label: Text(l10n.printingPrinterUnassignSpool),
-                  onPressed: () => _onUnassign(l10n),
-                ),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.link_off),
+                label: Text(l10n.printingPrinterUnassignSpool),
+                onPressed: () => _onUnassign(l10n),
               ),
           ],
         ),
@@ -370,8 +343,11 @@ class _PrintingPrinterFormSheetState
       await ref.read(printingSpoolsControllerProvider.notifier).refresh();
     }
     if (!mounted) return;
-    final spools = ref.read(printingSpoolsControllerProvider).allSpools;
-    if (!context.mounted) return;
+    final spools = ref
+        .read(printingSpoolsControllerProvider)
+        .allSpools
+        .where((s) => !s.archived)
+        .toList(growable: false);
 
     final picked = await showDialog<SpoolOut?>(
       context: context,
@@ -390,10 +366,8 @@ class _PrintingPrinterFormSheetState
                       (s) => SimpleDialogOption(
                         onPressed: () => Navigator.of(dialogContext).pop(s),
                         child: Text(
-                          s.lotNumber?.isNotEmpty == true
-                              ? '#${s.lotNumber}'
-                              : s.id,
-                          maxLines: 1,
+                          _spoolLabel(s),
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -403,13 +377,22 @@ class _PrintingPrinterFormSheetState
       },
     );
 
-    if (picked != null) {
+    if (picked != null && mounted) {
       setState(() {
         _activeSpoolId = picked.id;
-        _activeSpoolName = picked.lotNumber ?? picked.id;
+        _activeSpoolName = _spoolLabel(picked);
         _unassignRequested = false;
       });
     }
+  }
+
+  /// "PLA Black · #LOT42" — the bare UUID only as a last resort.
+  String _spoolLabel(SpoolOut s) {
+    final parts = [
+      if (s.filament?.name.isNotEmpty == true) s.filament!.name,
+      if (s.lotNumber?.isNotEmpty == true) '#${s.lotNumber}',
+    ];
+    return parts.isEmpty ? s.id : parts.join(' · ');
   }
 
   Future<void> _onUnassign(AppLocalizations l10n) async {
@@ -430,7 +413,7 @@ class _PrintingPrinterFormSheetState
         ],
       ),
     );
-    if (ok != true) return;
+    if (ok != true || !mounted) return;
     setState(() {
       _unassignRequested = true;
       _activeSpoolId = null;
@@ -442,16 +425,17 @@ class _PrintingPrinterFormSheetState
 
   Future<void> _onTestConnection(AppLocalizations l10n) async {
     final url = _urlCtrl.text.trim();
-    if (url.isEmpty) return;
-
     // SSRF preflight (divergence #4): reject loopback / link-local hosts
     // before hitting the backend, which would otherwise SSRF itself.
-    final rejection = _ssrfPreflightRejection(url);
+    final rejection =
+        _validateUrl(url, l10n) ??
+        (_isLoopbackOrLinkLocal(url)
+            ? l10n.printingPrinterTestLoopbackRejected
+            : null);
     if (rejection != null) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(rejection)));
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(rejection)));
       return;
     }
 
@@ -511,6 +495,7 @@ class _PrintingPrinterFormSheetState
           moonrakerUrl: _urlCtrl.text.trim(),
           apiKey: _apiKeyCtrl.text.trim(),
           activeSpoolId: _unassignRequested ? null : _activeSpoolId,
+          enabled: _enabled,
         );
         await ref
             .read(printingPrintersControllerProvider.notifier)
@@ -549,55 +534,45 @@ String _printerErrorMessage(AppLocalizations l10n, Object? error) {
   return l10n.printingPrinterSaveErrorSnackbar;
 }
 
-/// Returns a localized rejection message if [url] targets a loopback or
-/// link-local host (per divergence #4). Returns null if the URL is safe
-/// to probe. Hostname comparisons are case-insensitive.
-String? _ssrfPreflightRejection(String url) {
-  final uri = Uri.tryParse(url);
-  if (uri == null) return null;
-  final host = uri.host;
-  if (host.isEmpty) return null;
-  final lower = host.toLowerCase();
+String? _validateUrl(String? v, AppLocalizations l10n) {
+  final t = v?.trim() ?? '';
+  if (t.isEmpty) return l10n.printingPrinterUrlRequired;
+  // Accept http(s):// and ws(s)://. The backend normalizes ws/wss to ws
+  // internally; the UI keeps the user's literal form.
+  final uri = Uri.tryParse(t);
+  const schemes = {'http', 'https', 'ws', 'wss'};
+  if (uri == null || !schemes.contains(uri.scheme) || uri.host.isEmpty) {
+    return l10n.printingPrinterUrlInvalid;
+  }
+  return null;
+}
+
+/// True if [url] targets a loopback or link-local host (divergence #4).
+/// Hostname comparisons are case-insensitive.
+bool _isLoopbackOrLinkLocal(String url) {
+  final lower = Uri.tryParse(url)?.host.toLowerCase() ?? '';
+  if (lower.isEmpty) return false;
 
   // Plain 'localhost' and any *.localhost subdomain (RFC 6761).
-  if (lower == 'localhost' || lower.endsWith('.localhost')) {
-    return 'Cannot test a printer on a loopback or link-local address';
-  }
+  if (lower == 'localhost' || lower.endsWith('.localhost')) return true;
 
-  // IPv4 literals — parse and inspect the first octet / ranges.
+  // IPv4 literals: 127.0.0.0/8 loopback, 169.254.0.0/16 link-local
+  // (includes 169.254.169.254 cloud metadata).
   final ipv4 = _parseIpv4(lower);
   if (ipv4 != null) {
-    final a = ipv4[0];
-    final b = ipv4[1];
-    // 127.0.0.0/8 — loopback.
-    if (a == 127) {
-      return 'Cannot test a printer on a loopback or link-local address';
-    }
-    // 169.254.0.0/16 — link-local (includes 169.254.169.254 cloud metadata).
-    if (a == 169 && b == 254) {
-      return 'Cannot test a printer on a loopback or link-local address';
-    }
+    if (ipv4[0] == 127) return true;
+    if (ipv4[0] == 169 && ipv4[1] == 254) return true;
   }
 
-  // IPv6 — strip brackets if present.
-  if (lower.startsWith('[') && lower.endsWith(']')) {
-    final inner = lower.substring(1, lower.length - 1);
-    if (inner == '::1' || inner == '::') {
-      return 'Cannot test a printer on a loopback or link-local address';
-    }
-    // fe80::/10 — link-local IPv6.
-    if (inner.startsWith('fe8') ||
-        inner.startsWith('fe9') ||
-        inner.startsWith('fea') ||
-        inner.startsWith('feb')) {
-      return 'Cannot test a printer on a loopback or link-local address';
-    }
-  }
-  if (lower == '::1') {
-    return 'Cannot test a printer on a loopback or link-local address';
-  }
-
-  return null;
+  // IPv6 — Uri.host drops the brackets. ::1 loopback, fe80::/10 link-local.
+  final inner = lower.startsWith('[') && lower.endsWith(']')
+      ? lower.substring(1, lower.length - 1)
+      : lower;
+  if (inner == '::1' || inner == '::') return true;
+  return inner.startsWith('fe8') ||
+      inner.startsWith('fe9') ||
+      inner.startsWith('fea') ||
+      inner.startsWith('feb');
 }
 
 /// Parses an IPv4 dotted-quad into four octets, or null on malformed input.

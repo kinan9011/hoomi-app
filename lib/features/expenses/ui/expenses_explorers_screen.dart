@@ -39,7 +39,11 @@ class ExpensesExplorersScreen extends ConsumerWidget {
         if (state.explorers.isEmpty) {
           body = const _ExplorersEmptyState();
         } else {
-          body = _ExplorersList(explorers: state.explorers);
+          body = RefreshIndicator(
+            onRefresh: () =>
+                ref.read(explorersListControllerProvider.notifier).load(),
+            child: _ExplorersList(explorers: state.explorers),
+          );
         }
     }
 
@@ -109,6 +113,7 @@ class _ExplorersList extends StatelessWidget {
         return cmp != 0 ? cmp : a.name.compareTo(b.name);
       });
     return ListView.separated(
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiOneUi.minimumSideMargin,
         vertical: HoomiSpacing.md,
@@ -159,6 +164,8 @@ class _ExplorerRow extends ConsumerWidget {
                   children: [
                     Text(
                       explorer.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -185,6 +192,8 @@ class _ExplorerRow extends ConsumerWidget {
             const SizedBox(height: HoomiSpacing.md),
             Text(
               description,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 14, color: colors.inkMuted),
             ),
           ],

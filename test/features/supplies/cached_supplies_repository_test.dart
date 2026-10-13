@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/features/supplies/data/cached_supplies_repository.dart';
@@ -83,20 +85,23 @@ void main() {
       expect(rows.single.entityId, 'sup-1');
     });
 
-    test('cache hit returns cached value without network round-trip', () async {
-      await db
-          .into(db.cachedEntities)
-          .insert(
-            CachedEntitiesCompanion.insert(
-              id: '1:supplies_item:sup-1',
-              groupId: 1,
-              entityType: 'supplies_item',
-              entityId: 'sup-1',
-              payloadJson:
-                  '{"id":"sup-1","name":"Cached","description":"","quantity":1,"unit":"pieces","lowStockThreshold":0,"barcode":"","notes":"","icon":"","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
-              updatedAt: 1700000000000,
-            ),
-          );
+    Future<void> seedCachedItem() => db
+        .into(db.cachedEntities)
+        .insert(
+          CachedEntitiesCompanion.insert(
+            id: '1:supplies_item:sup-1',
+            groupId: 1,
+            entityType: 'supplies_item',
+            entityId: 'sup-1',
+            payloadJson:
+                '{"id":"sup-1","name":"Cached","description":"","quantity":1,"unit":"pieces","lowStockThreshold":0,"barcode":"","notes":"","icon":"","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
+            updatedAt: 1700000000000,
+          ),
+        );
+
+    test('online read is network-first: a cached row never hides fresh '
+        'data (stale after every write before)', () async {
+      await seedCachedItem();
       when(
         () => inner.fetchSupplyItem(
           any(),
@@ -105,9 +110,56 @@ void main() {
       ).thenAnswer((_) async => sampleItem());
 
       final result = await cache.fetchSupplyItem('sup-1');
-      expect(result.name, 'Cached');
+      expect(result.name, 'Batteries');
+      final row = await db.select(db.cachedEntities).getSingle();
+      expect(row.payloadJson, contains('Batteries'));
+    });
 
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+    test('serves the cache when the server is unreachable', () async {
+      await seedCachedItem();
+      when(
+        () => inner.fetchSupplyItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const NetworkException(message: 'offline'));
+
+      final result = await cache.fetchSupplyItem('sup-1');
+      expect(result.name, 'Cached');
+    });
+
+    test('offline device reads the cache without a request', () async {
+      await seedCachedItem();
+      final offline = CachedSuppliesRepository(
+        inner: inner,
+        db: db,
+        activeGroupId: () => activeGroupId,
+        isOnline: () => false,
+      );
+
+      final result = await offline.fetchSupplyItem('sup-1');
+      expect(result.name, 'Cached');
+      verifyNever(
+        () => inner.fetchSupplyItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    });
+
+    test('a 404 surfaces instead of resurrecting a deleted item', () async {
+      await seedCachedItem();
+      when(
+        () => inner.fetchSupplyItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const NotFoundException(message: 'gone'));
+
+      expect(
+        () => cache.fetchSupplyItem('sup-1'),
+        throwsA(isA<NotFoundException>()),
+      );
     });
   });
 
@@ -124,8 +176,14 @@ void main() {
 
       final result = await cache.fetchSupplyItems(const SupplyItemQuery());
       expect(result.items, hasLength(1));
+      // The cancel token used to be part of the key: every call wrote a new
+      // row that was never read again.
+      await cache.fetchSupplyItems(
+        const SupplyItemQuery(),
+        cancelToken: CancelToken(),
+      );
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'supplies_items'), isNotEmpty);
+      expect(rows.where((r) => r.entityType == 'supplies_items'), hasLength(1));
     });
   });
 

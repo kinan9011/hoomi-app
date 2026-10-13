@@ -27,6 +27,33 @@ class _LocationBulkMaintenanceSheetState
   final _cost = TextEditingController(text: '0');
   final _notes = TextEditingController();
   DateTime? _scheduledDate;
+  String? _costError;
+
+  /// Accepts both `12.50` and the German/Arabic-style `12,50`.
+  num? _parseCost() {
+    final raw = _cost.text.trim().replaceAll(',', '.');
+    if (raw.isEmpty) return 0;
+    final value = num.tryParse(raw);
+    return value == null || value < 0 ? null : value;
+  }
+
+  void _submit() {
+    final cost = _parseCost();
+    if (cost == null) {
+      setState(
+        () => _costError = AppLocalizations.of(context)!.locationsUiCostInvalid,
+      );
+      return;
+    }
+    widget.onSubmit(
+      MaintenanceEntryCreate(
+        name: _name.text.trim(),
+        cost: cost,
+        description: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
+        scheduledDate: _scheduledDate,
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -70,6 +97,8 @@ class _LocationBulkMaintenanceSheetState
             const SizedBox(height: HoomiSpacing.md),
             TextField(
               controller: _name,
+              autofocus: true,
+              textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 labelText: l10n.locationBulkMaintenanceName,
               ),
@@ -77,9 +106,15 @@ class _LocationBulkMaintenanceSheetState
             const SizedBox(height: HoomiSpacing.sm),
             TextField(
               controller: _cost,
-              keyboardType: TextInputType.number,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              onChanged: (_) {
+                if (_costError != null) setState(() => _costError = null);
+              },
               decoration: InputDecoration(
                 labelText: l10n.locationBulkMaintenanceCost,
+                errorText: _costError,
               ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
@@ -96,7 +131,9 @@ class _LocationBulkMaintenanceSheetState
               label: Text(
                 _scheduledDate == null
                     ? l10n.locationBulkMaintenanceScheduled
-                    : DateFormat.yMMMd().format(_scheduledDate!),
+                    : DateFormat.yMMMd(
+                        Localizations.localeOf(context).toLanguageTag(),
+                      ).format(_scheduledDate!),
               ),
               onPressed: () async {
                 final picked = await showDatePicker(
@@ -111,19 +148,14 @@ class _LocationBulkMaintenanceSheetState
             const SizedBox(height: HoomiSpacing.lg),
             FilledButton(
               key: const Key('applyButton'),
-              onPressed: _name.text.trim().isEmpty
-                  ? null
-                  : () => widget.onSubmit(
-                      MaintenanceEntryCreate(
-                        name: _name.text.trim(),
-                        cost: num.tryParse(_cost.text.trim()) ?? 0,
-                        description: _notes.text.trim().isEmpty
-                            ? null
-                            : _notes.text.trim(),
-                        scheduledDate: _scheduledDate,
-                      ),
-                    ),
-              child: Text(l10n.locationBulkMaintenanceApply(widget.count)),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+              ),
+              onPressed: _name.text.trim().isEmpty ? null : _submit,
+              child: Text(
+                l10n.locationBulkMaintenanceApply(widget.count),
+                textAlign: TextAlign.center,
+              ),
             ),
           ],
         ),

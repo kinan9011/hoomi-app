@@ -2,6 +2,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hoomi_app/core/api/api_date.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 
 part 'item_models.freezed.dart';
 part 'item_models.g.dart';
@@ -51,7 +52,7 @@ class ItemSummary with _$ItemSummary {
     @Default(<ItemTagSummary>[]) List<ItemTagSummary> tags,
     String? imageId,
     @JsonKey(name: 'thumbnailId') String? thumbnailId,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
     String? barcode,
   }) = _ItemSummary;
@@ -79,14 +80,20 @@ class ItemCustomField with _$ItemCustomField {
 class ItemAttachmentThumbnail with _$ItemAttachmentThumbnail {
   const factory ItemAttachmentThumbnail({
     required String id,
-    required String path,
+    // camelCase attachment DTO (IT12). Builds before that embedded a raw
+    // `ent.Attachment` (snake_case, optional `path`); cached rows may still
+    // carry `mime_type`.
+    @Default('') String path,
     String? title,
-    String? mimeType,
+    @JsonKey(readValue: _readThumbnailMimeType) String? mimeType,
   }) = _ItemAttachmentThumbnail;
 
   factory ItemAttachmentThumbnail.fromJson(Map<String, dynamic> json) =>
       _$ItemAttachmentThumbnailFromJson(json);
 }
+
+Object? _readThumbnailMimeType(Map<dynamic, dynamic> json, String _) =>
+    _readEither(json, 'mimeType', 'mime_type');
 
 @freezed
 class ItemAttachment with _$ItemAttachment {
@@ -124,7 +131,7 @@ class ItemDetail with _$ItemDetail {
     required DateTime updatedAt,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? purchasePrice,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseTime,
     String? purchaseFrom,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -132,13 +139,13 @@ class ItemDetail with _$ItemDetail {
     @Default(false) bool insured,
     String? insuranceProvider,
     String? insurancePolicyNumber,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? insuranceStartDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? insuranceEndDate,
     String? insuranceNotes,
     @Default(false) bool lifetimeWarranty,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
     String? warrantyDetails,
     String? serialNumber,
@@ -155,7 +162,7 @@ class ItemDetail with _$ItemDetail {
     @Default(<ItemCustomField>[]) List<ItemCustomField> fields,
     @Default(false) bool archived,
     @Default(false) bool syncChildItemsLocations,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? soldTime,
     String? soldTo,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -188,10 +195,10 @@ class ItemDetail with _$ItemDetail {
 @freezed
 class ItemsPage with _$ItemsPage {
   const factory ItemsPage({
-    required int page,
-    required int pageSize,
-    required int total,
-    required List<ItemSummary> items,
+    @Default(1) int page,
+    @Default(0) int pageSize,
+    @Default(0) int total,
+    @Default(<ItemSummary>[]) List<ItemSummary> items,
   }) = _ItemsPage;
 
   factory ItemsPage.fromJson(Map<String, dynamic> json) =>
@@ -201,10 +208,15 @@ class ItemsPage with _$ItemsPage {
 enum ItemsSort { newest, updated, name, valueHigh, valueLow }
 
 extension ItemsSortX on ItemsSort {
-  String? get backendOrderBy => switch (this) {
+  /// Server-side order (IT5): name is case-insensitive, unknown prices sort
+  /// last, and `id` breaks ties so paging is stable. "Value" is the purchase
+  /// price (the form's value field).
+  String get backendOrderBy => switch (this) {
     ItemsSort.newest => 'createdAt',
     ItemsSort.updated => 'updatedAt',
-    ItemsSort.name || ItemsSort.valueHigh || ItemsSort.valueLow => null,
+    ItemsSort.name => 'name',
+    ItemsSort.valueHigh => 'purchasePrice:desc',
+    ItemsSort.valueLow => 'purchasePrice:asc',
   };
 }
 
@@ -268,10 +280,7 @@ class ItemsQuery with _$ItemsQuery {
         query['onlyWithoutPhoto'] = true;
     }
 
-    final orderBy = sort.backendOrderBy;
-    if (orderBy != null) {
-      query['orderBy'] = orderBy;
-    }
+    query['orderBy'] = sort.backendOrderBy;
 
     if (parentId != null) query['parentIds'] = [parentId!];
 
@@ -288,6 +297,14 @@ enum BulkEditAction {
   removeTags,
   @JsonValue('set_field')
   setField,
+
+  /// value `"true"` / `"false"`.
+  @JsonValue('set_archived')
+  setArchived,
+
+  /// Moves the items to the trash; value ignored (needs `items:delete`).
+  @JsonValue('delete')
+  delete,
 }
 
 @freezed
@@ -306,6 +323,9 @@ class BulkEditRequest with _$BulkEditRequest {
 class BulkEditResult with _$BulkEditResult {
   const factory BulkEditResult({
     @Default(0) int updated,
+
+    /// Ids sent; `requested - updated` matched no item of the collection.
+    @Default(0) int requested,
     @Default(<String>[]) List<String> errors,
   }) = _BulkEditResult;
 
@@ -337,16 +357,15 @@ class MaintenanceEntrySummary with _$MaintenanceEntrySummary {
   const factory MaintenanceEntrySummary({
     required String id,
     required String itemId,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? completedDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? scheduledDate,
     required String name,
     String? description,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num cost,
     @Default(0) int recurringIntervalDays,
     String? itemName,
-    String? itemID,
   }) = _MaintenanceEntrySummary;
 
   factory MaintenanceEntrySummary.fromJson(Map<String, dynamic> json) =>
@@ -399,13 +418,13 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default('') String insuranceProvider,
     @Default('') String insurancePolicyNumber,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? insuranceStartDate,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
@@ -426,14 +445,14 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default('') String manufacturer,
     @Default(false) bool lifetimeWarranty,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? warrantyExpires,
     @Default('') String warrantyDetails,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
@@ -446,7 +465,7 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     )
     num? purchasePrice,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
@@ -464,6 +483,9 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default('') String itemType,
     @Default('') String condition,
     @Default(0) int lowStockThreshold,
+    // The backend only runs its duplicate check when the name or serial
+    // changed (IT8), so a rename can answer 409 [ItemDuplicateMatch]es; true
+    // after the user chose "Save anyway". Offline replays always skip it.
     @Default(false) bool skipDuplicateCheck,
     @JsonKey(includeIfNull: false) String? barcode,
   }) = _ItemUpdateRequest;
@@ -522,11 +544,12 @@ class LendingRecord with _$LendingRecord {
     required String id,
     required String itemId,
     required String borrowerName,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? lentDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expectedReturnDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    // Set server-side to `time.Now()` — a real timestamp, not a calendar date.
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? returnedDate,
     String? notes,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -543,14 +566,12 @@ class LendingRecord with _$LendingRecord {
 class LendingRecordCreate with _$LendingRecordCreate {
   const factory LendingRecordCreate({
     required String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    // Calendar dates "YYYY-MM-DD" (`types.Date`, IT10); the server defaults
+    // an empty lent date to today, the app always sends one.
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: _lentDateToJson)
     DateTime? lentDate,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
@@ -561,6 +582,8 @@ class LendingRecordCreate with _$LendingRecordCreate {
   factory LendingRecordCreate.fromJson(Map<String, dynamic> json) =>
       _$LendingRecordCreateFromJson(json);
 }
+
+String _lentDateToJson(DateTime? value) => apiDateOnly(value ?? DateTime.now());
 
 @freezed
 class LendingReturnBody with _$LendingReturnBody {
@@ -593,10 +616,10 @@ class ActivityLogEntry with _$ActivityLogEntry {
 @freezed
 class ActivityLogPage with _$ActivityLogPage {
   const factory ActivityLogPage({
-    required int page,
-    required int pageSize,
-    required int total,
-    required List<ActivityLogEntry> items,
+    @Default(1) int page,
+    @Default(0) int pageSize,
+    @Default(0) int total,
+    @Default(<ActivityLogEntry>[]) List<ActivityLogEntry> items,
   }) = _ActivityLogPage;
 
   factory ActivityLogPage.fromJson(Map<String, dynamic> json) =>
@@ -607,19 +630,21 @@ class ActivityLogPage with _$ActivityLogPage {
 class ConditionEntry with _$ConditionEntry {
   const factory ConditionEntry({
     required String id,
-    @JsonKey(name: 'item_id') String? itemId,
+    // Backend `repo.ConditionEntryOut` is camelCase; the snake_case fallback
+    // keeps cache rows written by older builds readable.
+    @JsonKey(readValue: _readConditionItemId) String? itemId,
     required String condition,
     String? notes,
     String? userId,
     String? userName,
     @JsonKey(
-      name: 'created_at',
+      readValue: _readConditionCreatedAt,
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
-      name: 'updated_at',
+      readValue: _readConditionUpdatedAt,
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateTimeOrNull,
     )
@@ -630,18 +655,25 @@ class ConditionEntry with _$ConditionEntry {
       _$ConditionEntryFromJson(json);
 }
 
+Object? _readConditionItemId(Map<dynamic, dynamic> json, String _) =>
+    _readEither(json, 'itemId', 'item_id');
+Object? _readConditionCreatedAt(Map<dynamic, dynamic> json, String _) =>
+    _readEither(json, 'createdAt', 'created_at');
+Object? _readConditionUpdatedAt(Map<dynamic, dynamic> json, String _) =>
+    _readEither(json, 'updatedAt', 'updated_at');
+
 @freezed
 class MaintenanceEntryCreate with _$MaintenanceEntryCreate {
   const factory MaintenanceEntryCreate({
     required String name,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
@@ -662,13 +694,13 @@ class MaintenanceEntryUpdate with _$MaintenanceEntryUpdate {
   const factory MaintenanceEntryUpdate({
     required String name,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
+      fromJson: _nullableDateOnlyFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
@@ -684,27 +716,28 @@ class MaintenanceEntryUpdate with _$MaintenanceEntryUpdate {
       _$MaintenanceEntryUpdateFromJson(json);
 }
 
+/// Parses a backend timestamp. Go's zero time (`0001-01-01…`, any
+/// precision/offset), `""`, and unparseable values mean "unset" → null, so one
+/// odd value can never fail the whole payload.
 DateTime? _nullableDateTimeFromJson(Object? value) {
-  if (value == null) {
-    return null;
-  }
-
-  if (value is String) {
-    final trimmed = value.trim();
-    if (trimmed.isEmpty ||
-        trimmed == '0001-01-01T00:00:00Z' ||
-        trimmed == '0001-01-01T00:00:00.000Z' ||
-        trimmed == '0001-01-01T00:00:00+00:00' ||
-        trimmed == '0001-01-01T00:00:00.000+00:00' ||
-        trimmed == '0001-01-01') {
-      return null;
-    }
-
-    return DateTime.parse(trimmed);
-  }
-
-  return null;
+  if (value is! String) return null;
+  final parsed = DateTime.tryParse(value.trim());
+  if (parsed == null || parsed.year <= 1) return null;
+  return parsed;
 }
+
+/// Parses a calendar-date field (`types.Date` "YYYY-MM-DD", or a `time.Time`
+/// the app sent as midnight UTC) into a local date with no time part, so
+/// `toLocal()`/formatting can never shift it to the previous/next day.
+DateTime? _nullableDateOnlyFromJson(Object? value) {
+  final parsed = _nullableDateTimeFromJson(value);
+  if (parsed == null) return null;
+  return DateTime(parsed.year, parsed.month, parsed.day);
+}
+
+/// Reads [key] or, for cache rows written before the key was fixed, [legacy].
+Object? _readEither(Map<dynamic, dynamic> json, String key, String legacy) =>
+    json.containsKey(key) ? json[key] : json[legacy];
 
 num? _nullableNumFromJson(Object? value) {
   if (value == null) {
@@ -742,13 +775,52 @@ class ItemDuplicateRequest with _$ItemDuplicateRequest {
     @Default(true) bool copyMaintenance,
     @Default(true) bool copyAttachments,
     @Default(true) bool copyCustomFields,
-    @JsonKey(includeIfNull: false) bool? copyChildren,
+    // `repo.DuplicateOptions`: the server adds no text of its own (IT9), so
+    // the copy keeps the original name unless a localized prefix/suffix is
+    // sent.
+    @JsonKey(includeIfNull: false) String? copyPrefix,
     @JsonKey(includeIfNull: false) String? nameSuffix,
-    @JsonKey(includeIfNull: false) String? quantityBehavior,
+
+    /// Overrides the copied quantity (e.g. 1 to reset); null keeps it.
+    @JsonKey(includeIfNull: false) int? quantity,
   }) = _ItemDuplicateRequest;
 
   factory ItemDuplicateRequest.fromJson(Map<String, dynamic> json) =>
       _$ItemDuplicateRequestFromJson(json);
+}
+
+/// One existing item the backend flagged when a create (or a PUT sent with
+/// `skipDuplicateCheck: false`) answered 409 `{"matches": [ItemSummary…]}`.
+/// Name matches carry only `id` + `name`; a serial-number hit is a sentinel
+/// with the nil UUID and a message as its name.
+@freezed
+class ItemDuplicateMatch with _$ItemDuplicateMatch {
+  const ItemDuplicateMatch._();
+
+  const factory ItemDuplicateMatch({
+    @Default('') String id,
+    @Default('') String name,
+  }) = _ItemDuplicateMatch;
+
+  factory ItemDuplicateMatch.fromJson(Map<String, dynamic> json) =>
+      _$ItemDuplicateMatchFromJson(json);
+
+  static const _nilUuid = '00000000-0000-0000-0000-000000000000';
+
+  /// False for the serial-number sentinel, which links to no item.
+  bool get isItem => id.isNotEmpty && id != _nilUuid;
+
+  /// The matches of a duplicate-warning 409, or null when [error] is anything
+  /// else. Retry the request with `skipDuplicateCheck: true` to save anyway.
+  static List<ItemDuplicateMatch>? fromError(Object error) {
+    if (error is! ConflictException) return null;
+    final details = error.details;
+    if (details is! Map || details['matches'] is! List) return null;
+    return (details['matches'] as List)
+        .whereType<Map<dynamic, dynamic>>()
+        .map((m) => ItemDuplicateMatch.fromJson(Map<String, dynamic>.from(m)))
+        .toList(growable: false);
+  }
 }
 
 @freezed
@@ -760,7 +832,7 @@ class TemplateCreateRequest with _$TemplateCreateRequest {
       _$TemplateCreateRequestFromJson(json);
 }
 
-// Phase 18: Templates
+// Phase 18: Templates (backend repo/repo_item_templates.go)
 
 @freezed
 class ItemTemplateSummary with _$ItemTemplateSummary {
@@ -768,7 +840,6 @@ class ItemTemplateSummary with _$ItemTemplateSummary {
     required String id,
     required String name,
     String? description,
-    int? itemCount,
     required DateTime createdAt,
     required DateTime updatedAt,
   }) = _ItemTemplateSummary;
@@ -777,15 +848,54 @@ class ItemTemplateSummary with _$ItemTemplateSummary {
       _$ItemTemplateSummaryFromJson(json);
 }
 
+/// `{id, name}` of a template's default location or tag.
+@freezed
+class TemplateRef with _$TemplateRef {
+  const factory TemplateRef({required String id, @Default('') String name}) =
+      _TemplateRef;
+
+  factory TemplateRef.fromJson(Map<String, dynamic> json) =>
+      _$TemplateRefFromJson(json);
+}
+
+/// A custom field copied onto every item created from the template.
+@freezed
+class TemplateField with _$TemplateField {
+  const factory TemplateField({
+    @JsonKey(includeIfNull: false) String? id,
+    @Default('text') String type,
+    @Default('') String name,
+    @Default('') String textValue,
+  }) = _TemplateField;
+
+  factory TemplateField.fromJson(Map<String, dynamic> json) =>
+      _$TemplateFieldFromJson(json);
+}
+
 @freezed
 class ItemTemplateOut with _$ItemTemplateOut {
+  @JsonSerializable(explicitToJson: true)
   const factory ItemTemplateOut({
     required String id,
     required String name,
     String? description,
-    int? itemCount,
+    @Default('') String notes,
     required DateTime createdAt,
     required DateTime updatedAt,
+    @Default(1) int defaultQuantity,
+    @Default(false) bool defaultInsured,
+    @Default('') String defaultName,
+    @Default('') String defaultDescription,
+    @Default('') String defaultManufacturer,
+    @Default('') String defaultModelNumber,
+    @Default(false) bool defaultLifetimeWarranty,
+    @Default('') String defaultWarrantyDetails,
+    TemplateRef? defaultLocation,
+    @Default(<TemplateRef>[]) List<TemplateRef> defaultTags,
+    @Default(false) bool includeWarrantyFields,
+    @Default(false) bool includePurchaseFields,
+    @Default(false) bool includeSoldFields,
+    @Default(<TemplateField>[]) List<TemplateField> fields,
   }) = _ItemTemplateOut;
 
   factory ItemTemplateOut.fromJson(Map<String, dynamic> json) =>
@@ -805,42 +915,90 @@ class TemplatesPage with _$TemplatesPage {
       _$TemplatesPageFromJson(json);
 }
 
+/// Body of `POST /templates` and `PUT /templates/{id}`. The PUT replaces
+/// every column (an omitted location/tag list/field is cleared), so an update
+/// must always carry the whole template — build it with
+/// [TemplateCreateBody.fromTemplate].
 @freezed
 class TemplateCreateBody with _$TemplateCreateBody {
+  @JsonSerializable(explicitToJson: true)
   const factory TemplateCreateBody({
     required String name,
-    @JsonKey(includeIfNull: false) String? description,
+    @Default('') String description,
+    @Default('') String notes,
+    @Default(1) int defaultQuantity,
+    @Default(false) bool defaultInsured,
+    @Default('') String defaultName,
+    @Default('') String defaultDescription,
+    @Default('') String defaultManufacturer,
+    @Default('') String defaultModelNumber,
+    @Default(false) bool defaultLifetimeWarranty,
+    @Default('') String defaultWarrantyDetails,
+    @JsonKey(includeIfNull: false) String? defaultLocationId,
+    @Default(<String>[]) List<String> defaultTagIds,
+    @Default(false) bool includeWarrantyFields,
+    @Default(false) bool includePurchaseFields,
+    @Default(false) bool includeSoldFields,
+    @Default(<TemplateField>[]) List<TemplateField> fields,
   }) = _TemplateCreateBody;
+
+  /// Every value of [t]; [keepFieldIds] false makes the fields new ones (for
+  /// a copy) instead of updating [t]'s in place.
+  factory TemplateCreateBody.fromTemplate(
+    ItemTemplateOut t, {
+    String? name,
+    bool keepFieldIds = true,
+  }) => TemplateCreateBody(
+    name: name ?? t.name,
+    description: t.description ?? '',
+    notes: t.notes,
+    defaultQuantity: t.defaultQuantity,
+    defaultInsured: t.defaultInsured,
+    defaultName: t.defaultName,
+    defaultDescription: t.defaultDescription,
+    defaultManufacturer: t.defaultManufacturer,
+    defaultModelNumber: t.defaultModelNumber,
+    defaultLifetimeWarranty: t.defaultLifetimeWarranty,
+    defaultWarrantyDetails: t.defaultWarrantyDetails,
+    defaultLocationId: t.defaultLocation?.id,
+    defaultTagIds: [for (final tag in t.defaultTags) tag.id],
+    includeWarrantyFields: t.includeWarrantyFields,
+    includePurchaseFields: t.includePurchaseFields,
+    includeSoldFields: t.includeSoldFields,
+    fields: [for (final f in t.fields) keepFieldIds ? f : f.copyWith(id: null)],
+  );
 
   factory TemplateCreateBody.fromJson(Map<String, dynamic> json) =>
       _$TemplateCreateBodyFromJson(json);
 }
 
-@freezed
-class TemplateUpdateBody with _$TemplateUpdateBody {
-  const factory TemplateUpdateBody({
-    required String name,
-    @JsonKey(includeIfNull: false) String? description,
-  }) = _TemplateUpdateBody;
-
-  factory TemplateUpdateBody.fromJson(Map<String, dynamic> json) =>
-      _$TemplateUpdateBodyFromJson(json);
-}
+/// Create and update share one body (backend `ItemTemplateCreate` and
+/// `ItemTemplateUpdate` are identical apart from the path id).
+typedef TemplateUpdateBody = TemplateCreateBody;
 
 // Phase 14: OCR
 
 @freezed
 class OcrReceiptResult with _$OcrReceiptResult {
   const factory OcrReceiptResult({
+    // Backend `services.ReceiptData` sends the amount as a number under
+    // `price`; kept as text because it pre-fills the price input verbatim.
+    @JsonKey(readValue: _readOcrPrice, fromJson: _ocrPriceFromJson)
     String? purchasePrice,
     String? vendor,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
   }) = _OcrReceiptResult;
 
   factory OcrReceiptResult.fromJson(Map<String, dynamic> json) =>
       _$OcrReceiptResultFromJson(json);
 }
+
+Object? _readOcrPrice(Map<dynamic, dynamic> json, String _) =>
+    _readEither(json, 'price', 'purchasePrice');
+
+String? _ocrPriceFromJson(Object? value) =>
+    _nullableNumFromJson(value)?.toString();
 
 // Phase 116: Trash, Barcode, Active Lending
 
@@ -863,9 +1021,9 @@ class ItemTrashOut with _$ItemTrashOut {
     @Default(0) int lowStockThreshold,
     String? imageId,
     String? thumbnailId,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? soldTime,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? deletedAt,
@@ -889,6 +1047,9 @@ class ItemTrashOut with _$ItemTrashOut {
 class TrashItemsResult with _$TrashItemsResult {
   const factory TrashItemsResult({
     @Default(<ItemTrashOut>[]) List<ItemTrashOut> items,
+    @Default(1) int page,
+    @Default(0) int pageSize,
+    @Default(0) int total,
   }) = _TrashItemsResult;
 
   factory TrashItemsResult.fromJson(Map<String, dynamic> json) =>

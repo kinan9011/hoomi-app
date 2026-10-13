@@ -45,6 +45,14 @@ class DashboardRepository {
     return RecentItemsPage.fromJson(response.data ?? const {});
   }
 
+  /// Upper bound used by callers that need every open maintenance entry
+  /// (the cache decorator and the "Upcoming" strip) rather than a preview.
+  static const int maxMaintenanceAlerts = 500;
+
+  /// Open (not yet completed) maintenance entries, soonest first.
+  ///
+  /// The server orders by scheduled date with undated entries last and
+  /// applies [limit].
   Future<List<MaintenanceAlert>> fetchMaintenanceAlerts({
     int limit = 10,
     CancelToken? cancelToken,
@@ -52,7 +60,7 @@ class DashboardRepository {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/maintenance',
-        queryParameters: {'status': 'scheduled', 'page': 1, 'pageSize': limit},
+        queryParameters: {'status': 'scheduled', 'limit': limit},
         cancelToken: cancelToken,
       ),
     );

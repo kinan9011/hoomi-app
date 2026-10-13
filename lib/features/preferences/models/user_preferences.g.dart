@@ -11,9 +11,11 @@ _$UserPreferencesImpl _$$UserPreferencesImplFromJson(
 ) => _$UserPreferencesImpl(
   locale: json['locale'] as String,
   currency: json['currency'] as String,
-  enabledModules: (json['enabled_modules'] as List<dynamic>)
-      .map((e) => e as String)
-      .toList(),
+  enabledModules:
+      (json['enabled_modules'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
   dashboardLayout:
       json['dashboard_layout'] as Map<String, dynamic>? ??
       const <String, dynamic>{},

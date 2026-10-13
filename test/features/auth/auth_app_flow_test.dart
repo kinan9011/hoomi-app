@@ -7,6 +7,8 @@ import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
@@ -14,7 +16,10 @@ import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
+import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../helpers/test_database.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(_InMemorySecureStorage());
@@ -190,7 +195,23 @@ class _AuthFlowDashboardController extends DashboardController {
   Future<void> refresh() async {}
 }
 
+/// Pre-seeded currencies so the post-auth currencies gate lets the app
+/// through to the dashboard without a network fetch.
+class _StubCurrenciesController extends CurrenciesController {
+  _StubCurrenciesController({required super.prefs})
+    : super(repository: SettingsRepository(Dio())) {
+    state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
+  }
+}
+
 void main() {
+  // Without mock values SharedPreferences.getInstance() never completes
+  // inside testWidgets' fake-async zone and the first test hangs.
+  // Onboarding done, so unauthenticated users land on login, not first-run.
+  setUp(
+    () => SharedPreferences.setMockInitialValues({'onboarding_complete': true}),
+  );
+
   testWidgets('checking state renders sessionLoading', (tester) async {
     tester.view.physicalSize = const Size(1200, 2400);
     tester.view.devicePixelRatio = 1;
@@ -214,9 +235,7 @@ void main() {
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
-          sharedPreferencesProvider.overrideWithValue(
-            await SharedPreferences.getInstance(),
-          ),
+          ...await hoomiAppTestOverrides(),
         ],
         child: const HoomiApp(),
       ),
@@ -224,7 +243,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('hoomi'), findsOneWidget);
-    
+
     // Fast-forward fake time to allow the splash timer to complete
     // so the test runner doesn't hang at teardown.
     await tester.pump(const Duration(milliseconds: 1500));
@@ -255,9 +274,7 @@ void main() {
             serverConfigControllerProvider.overrideWith(
               (ref) => _TestServerConfigController('http://localhost:7745'),
             ),
-            sharedPreferencesProvider.overrideWithValue(
-              await SharedPreferences.getInstance(),
-            ),
+            ...await hoomiAppTestOverrides(),
           ],
           child: const HoomiApp(),
         ),
@@ -294,9 +311,7 @@ void main() {
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
-          sharedPreferencesProvider.overrideWithValue(
-            await SharedPreferences.getInstance(),
-          ),
+          ...await hoomiAppTestOverrides(),
         ],
         child: const HoomiApp(),
       ),
@@ -346,30 +361,49 @@ void main() {
           dashboardControllerProvider.overrideWith(
             (ref) => dashboardController,
           ),
+          currenciesControllerProvider.overrideWith(
+            (ref) => _StubCurrenciesController(
+              prefs: ref.watch(sharedPreferencesProvider),
+            ),
+          ),
           paymentRepositoryProvider.overrideWith(
             (ref) => _FakePaymentRepository(),
           ),
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
-          sharedPreferencesProvider.overrideWithValue(
-            await SharedPreferences.getInstance(),
-          ),
+          ...await hoomiAppTestOverrides(),
         ],
         child: const HoomiApp(),
       ),
     );
-    await tester.pumpAndSettle();
-
-    expect(find.text('Home Pulse'), findsOneWidget);
-
-    // Navigate to Settings
-    await tester.tap(find.text('Settings'));
+    // The dashboard keeps ambient animations running, so it never settles;
+    // pump a bounded amount of time instead.
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('Sign Out'), findsOneWidget);
+    // The authenticated shell is up (bottom navigation is visible).
+    expect(find.text('Items'), findsWidgets);
+
+    // Sign Out lives in the More tab and asks for confirmation.
+    await tester.tap(find.text('More').last);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    // Scroll the tile clear of the bottom navigation bar before tapping.
+    await tester.scrollUntilVisible(
+      find.text('Sign Out'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -300));
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Sign Out'));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    // Confirm in the sheet: its destructive button reuses the 'Sign Out' label.
+    await tester.tap(find.text('Sign Out').last);
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
 

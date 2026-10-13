@@ -50,21 +50,30 @@ class CurrenciesController extends StateNotifier<List<CurrencyDto>> {
     }
   }
 
-  /// Fetches from backend and updates [state] + cache. Returns true on
-  /// success. Callers gate UI on this.
+  /// Fetches from backend and updates [state] + cache. Returns true when a
+  /// non-empty list landed in [state]; the bootstrap gate waits on it.
+  ///
+  /// A failed cache write is logged, not fatal: the list is already in
+  /// memory, and failing here locked the user on the bootstrap screen.
   Future<bool> refresh() async {
+    final List<CurrencyDto> list;
     try {
-      final list = await _repository.fetchCurrencies();
-      final cached = await _prefs.setString(
-        _cacheKey,
-        jsonEncode(list.map((c) => c.toJson()).toList()),
-      );
-      if (!cached) return false;
-      state = list;
-      return true;
+      list = await _repository.fetchCurrencies();
     } catch (e, st) {
       printError(e, st, '[CurrenciesController] refresh failed');
       return false;
     }
+    // An empty list would pass this gate and bounce straight back to it.
+    if (list.isEmpty) return false;
+    state = list;
+    try {
+      await _prefs.setString(
+        _cacheKey,
+        jsonEncode(list.map((c) => c.toJson()).toList()),
+      );
+    } catch (e, st) {
+      printError(e, st, '[CurrenciesController] cache write failed');
+    }
+    return true;
   }
 }

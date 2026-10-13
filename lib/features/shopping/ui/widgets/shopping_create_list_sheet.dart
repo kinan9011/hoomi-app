@@ -6,6 +6,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_lists_controller.dart';
 import '../../data/shopping_repository.dart';
 import '../../models/shopping_models.dart';
+import 'shopping_list_store_color_fields.dart';
 import 'shopping_ui_helpers.dart';
 
 final _shoppingTemplatesProvider =
@@ -28,6 +29,10 @@ class ShoppingCreateListSheet extends ConsumerStatefulWidget {
 
 class _ShoppingCreateListSheetState
     extends ConsumerState<ShoppingCreateListSheet> {
+  // Backend caps name at 255 and description at 1000 UTF-8 bytes.
+  static const _nameMaxLength = 100;
+  static const _descriptionMaxLength = 400;
+
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
   late final TextEditingController _descriptionController;
@@ -36,8 +41,11 @@ class _ShoppingCreateListSheetState
   late final FocusNode _budgetFocus;
 
   bool _fromTemplate = false;
+  bool _submitting = false;
   String? _selectedTemplateId;
   String? _selectedDefaultCategory;
+  String _storeId = '';
+  String _color = '';
 
   @override
   void initState() {
@@ -61,9 +69,17 @@ class _ShoppingCreateListSheetState
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
+    // The keyboard "done" action bypasses the disabled button, so guard here.
+    if (_submitting) return;
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final controller = ref.read(shoppingListsControllerProvider.notifier);
+    final name = _nameController.text.trim();
+    final description = _descriptionController.text.trim();
     final budgetText = _budgetController.text.trim();
     final budget = budgetText.isEmpty
         ? 0
@@ -71,243 +87,314 @@ class _ShoppingCreateListSheetState
             budgetText,
             Localizations.localeOf(context),
           )!;
+    final templateId = _fromTemplate ? _selectedTemplateId : null;
+    // No template to pick (none saved, still loading, or failed): the sheet
+    // already explains why, so don't fall back to creating an empty list.
+    if (_fromTemplate && templateId == null) return;
 
-    ref
-        .read(shoppingListsControllerProvider.notifier)
-        .createList(
-          ShoppingListCreate(
-            name: _nameController.text.trim(),
-            description: _descriptionController.text.trim(),
-            budget: budget,
-            isTemplate: false,
-            sourceTemplateId: _fromTemplate ? _selectedTemplateId : null,
-            defaultCategory: _selectedDefaultCategory ?? '',
+    setState(() => _submitting = true);
+    // POST /lists with sourceTemplateId only links the template; the
+    // from-template endpoint is the one that copies its items.
+    final created = templateId == null
+        ? await controller.createList(
+            ShoppingListCreate(
+              name: name,
+              description: description,
+              budget: budget,
+              defaultCategory: _selectedDefaultCategory ?? '',
+              storeId: _storeId.isEmpty ? null : _storeId,
+              color: _color.isEmpty ? null : _color,
+            ),
+          )
+        : await controller.createFromTemplate(
+            templateId,
+            name: name.isEmpty ? null : name,
+            description: description.isEmpty ? null : description,
+            defaultCategory: _selectedDefaultCategory,
+            budget: budget > 0 ? budget : null,
+            storeId: _storeId.isEmpty ? null : _storeId,
+            color: _color.isEmpty ? null : _color,
+          );
+
+    // The messenger outlives the sheet, so report the outcome even if the
+    // sheet was dismissed mid-request.
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            created == null
+                ? l10n.shoppingListCreateFailure
+                : l10n.shoppingListCreated,
           ),
-        );
+        ),
+      );
+    if (!mounted) return;
+    if (created == null) {
+      setState(() => _submitting = false);
+      return;
+    }
+    navigator.pop(created);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final state = ref.watch(shoppingListsControllerProvider);
-    final isSubmitting =
-        state.createStatus == ShoppingMutationStatus.submitting;
+    final isSubmitting = _submitting;
     final templates = ref.watch(_shoppingTemplatesProvider);
 
-    ref.listen<ShoppingListsState>(shoppingListsControllerProvider, (
-      previous,
-      next,
-    ) {
-      if (previous?.createStatus != ShoppingMutationStatus.submitting) return;
-      if (!mounted) return;
-
-      if (next.createStatus == ShoppingMutationStatus.success) {
-        Navigator.of(context).pop();
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.shoppingListCreated)));
-      } else if (next.createStatus == ShoppingMutationStatus.failure) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.shoppingListCreateFailure)));
-      }
-    });
-
-    return SafeArea(
-      child: Align(
-        alignment: AlignmentDirectional.bottomCenter,
-        child: ConstrainedBox(
-          constraints: shoppingModalConstraints(context),
-          child: SingleChildScrollView(
-            padding: EdgeInsetsDirectional.fromSTEB(
-              HoomiSpacing.lg,
-              HoomiSpacing.sm,
-              HoomiSpacing.lg,
-              MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
-            ),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l10n.shoppingCreateListTitle,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    l10n.shoppingCreateListSubtitle,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.lg),
-                  TextFormField(
-                    controller: _nameController,
-                    autofocus: true,
-                    textInputAction: TextInputAction.next,
-                    onFieldSubmitted: (_) => _descriptionFocus.requestFocus(),
-                    decoration: InputDecoration(
-                      labelText: l10n.shoppingListNameLabel,
-                      hintText: l10n.shoppingListNameHint,
-                    ),
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? l10n.shoppingListNameRequired
-                        : null,
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  TextFormField(
-                    controller: _descriptionController,
-                    focusNode: _descriptionFocus,
-                    minLines: 2,
-                    maxLines: 4,
-                    textInputAction: TextInputAction.next,
-                    onFieldSubmitted: (_) => _budgetFocus.requestFocus(),
-                    decoration: InputDecoration(
-                      labelText: l10n.shoppingDescriptionOptionalLabel,
-                      hintText: l10n.shoppingDescriptionHint,
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  DropdownButtonFormField<String>(
-                    initialValue: _selectedDefaultCategory ?? '',
-                    decoration: InputDecoration(
-                      labelText: l10n.shoppingDefaultCategoryLabel,
-                    ),
-                    items: [
-                      DropdownMenuItem<String>(
-                        value: '',
-                        child: Text(l10n.shoppingCategoryMixed),
+    return PopScope(
+      canPop: !isSubmitting,
+      child: SafeArea(
+        child: Align(
+          alignment: AlignmentDirectional.bottomCenter,
+          child: ConstrainedBox(
+            constraints: shoppingModalConstraints(context),
+            child: SingleChildScrollView(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                HoomiSpacing.lg,
+                HoomiSpacing.sm,
+                HoomiSpacing.lg,
+                MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
+              ),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.shoppingCreateListTitle,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
                       ),
-                      DropdownMenuItem<String>(
-                        value: 'food',
-                        child: Text(l10n.shoppingCategoryFood),
+                    ),
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Text(
+                      l10n.shoppingCreateListSubtitle,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
-                      DropdownMenuItem<String>(
-                        value: 'supplies',
-                        child: Text(l10n.shoppingCategorySupplies),
+                    ),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    TextFormField(
+                      controller: _nameController,
+                      autofocus: true,
+                      textInputAction: TextInputAction.next,
+                      onFieldSubmitted: (_) => _descriptionFocus.requestFocus(),
+                      enabled: !isSubmitting,
+                      maxLength: _nameMaxLength,
+                      decoration: InputDecoration(
+                        labelText: l10n.shoppingListNameLabel,
+                        hintText: l10n.shoppingListNameHint,
+                        helperText: _fromTemplate
+                            ? l10n.shoppingListNameFromTemplateHelper
+                            : null,
+                        counterText: '',
+                      ),
+                      validator: (value) =>
+                          !_fromTemplate &&
+                              (value == null || value.trim().isEmpty)
+                          ? l10n.shoppingListNameRequired
+                          : null,
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    TextFormField(
+                      controller: _descriptionController,
+                      focusNode: _descriptionFocus,
+                      enabled: !isSubmitting,
+                      maxLength: _descriptionMaxLength,
+                      minLines: 2,
+                      maxLines: 4,
+                      textInputAction: TextInputAction.next,
+                      onFieldSubmitted: (_) => _budgetFocus.requestFocus(),
+                      decoration: InputDecoration(
+                        labelText: l10n.shoppingDescriptionOptionalLabel,
+                        hintText: l10n.shoppingDescriptionHint,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    DropdownButtonFormField<String>(
+                      initialValue: _selectedDefaultCategory ?? '',
+                      decoration: InputDecoration(
+                        labelText: l10n.shoppingDefaultCategoryLabel,
+                      ),
+                      items: [
+                        DropdownMenuItem<String>(
+                          value: '',
+                          child: Text(l10n.shoppingCategoryMixed),
+                        ),
+                        DropdownMenuItem<String>(
+                          value: 'food',
+                          child: Text(l10n.shoppingCategoryFood),
+                        ),
+                        DropdownMenuItem<String>(
+                          value: 'supplies',
+                          child: Text(l10n.shoppingCategorySupplies),
+                        ),
+                      ],
+                      onChanged: isSubmitting
+                          ? null
+                          : (value) {
+                              setState(() {
+                                _selectedDefaultCategory =
+                                    value == null || value.isEmpty
+                                    ? null
+                                    : value;
+                              });
+                            },
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    ShoppingListStoreColorFields(
+                      storeId: _storeId,
+                      color: _color,
+                      enabled: !isSubmitting,
+                      onStoreChanged: (v) => setState(() => _storeId = v),
+                      onColorChanged: (v) => setState(() => _color = v),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    TextFormField(
+                      controller: _budgetController,
+                      focusNode: _budgetFocus,
+                      enabled: !isSubmitting,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      textInputAction: TextInputAction.done,
+                      onFieldSubmitted: (_) => _submit(),
+                      decoration: InputDecoration(
+                        labelText: l10n.shoppingBudgetOptionalLabel,
+                        helperText: l10n.shoppingMoneyInputHelper,
+                      ),
+                      validator: (value) {
+                        final raw = value?.trim() ?? '';
+                        if (raw.isEmpty) return null;
+                        final parsed = parseShoppingMajorAmountToMinorUnits(
+                          raw,
+                          Localizations.localeOf(context),
+                        );
+                        if (parsed == null) return l10n.shoppingBudgetInvalid;
+                        if (parsed < 0) return l10n.shoppingBudgetNonNegative;
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    SwitchListTile.adaptive(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l10n.shoppingStartFromTemplate),
+                      subtitle: Text(l10n.shoppingStartFromTemplateSubtitle),
+                      value: _fromTemplate,
+                      onChanged: isSubmitting
+                          ? null
+                          : (value) {
+                              setState(() {
+                                _fromTemplate = value;
+                                if (!value) _selectedTemplateId = null;
+                              });
+                            },
+                    ),
+                    if (_fromTemplate) ...[
+                      const SizedBox(height: HoomiSpacing.sm),
+                      templates.when(
+                        data: (list) => list.isEmpty
+                            ? _NoTemplatesHint(
+                                message: l10n.shoppingTemplatesEmptyBody,
+                              )
+                            : DropdownButtonFormField<String>(
+                                initialValue: _selectedTemplateId,
+                                isExpanded: true,
+                                decoration: InputDecoration(
+                                  labelText: l10n.shoppingSelectTemplate,
+                                ),
+                                items: [
+                                  for (final template in list)
+                                    DropdownMenuItem(
+                                      value: template.id,
+                                      child: Text(
+                                        template.name,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                ],
+                                onChanged: isSubmitting
+                                    ? null
+                                    : (value) {
+                                        setState(
+                                          () => _selectedTemplateId = value,
+                                        );
+                                      },
+                                validator: (value) =>
+                                    _fromTemplate && value == null
+                                    ? l10n.shoppingTemplateRequired
+                                    : null,
+                              ),
+                        loading: () => const LinearProgressIndicator(),
+                        error: (_, _) => _TemplatesError(
+                          onRetry: () =>
+                              ref.invalidate(_shoppingTemplatesProvider),
+                        ),
                       ),
                     ],
-                    onChanged: isSubmitting
-                        ? null
-                        : (value) {
-                            setState(() {
-                              _selectedDefaultCategory =
-                                  value == null || value.isEmpty ? null : value;
-                            });
-                          },
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  TextFormField(
-                    controller: _budgetController,
-                    focusNode: _budgetFocus,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    textInputAction: TextInputAction.done,
-                    onFieldSubmitted: (_) => _submit(),
-                    decoration: InputDecoration(
-                      labelText: l10n.shoppingBudgetOptionalLabel,
-                      helperText: l10n.shoppingMoneyInputHelper,
-                    ),
-                    validator: (value) {
-                      final raw = value?.trim() ?? '';
-                      if (raw.isEmpty) return null;
-                      final parsed = parseShoppingMajorAmountToMinorUnits(
-                        raw,
-                        Localizations.localeOf(context),
-                      );
-                      if (parsed == null) return l10n.shoppingBudgetInvalid;
-                      if (parsed < 0) return l10n.shoppingBudgetNonNegative;
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l10n.shoppingStartFromTemplate),
-                    subtitle: Text(l10n.shoppingStartFromTemplateSubtitle),
-                    value: _fromTemplate,
-                    onChanged: isSubmitting
-                        ? null
-                        : (value) {
-                            setState(() {
-                              _fromTemplate = value;
-                              if (!value) _selectedTemplateId = null;
-                            });
-                          },
-                  ),
-                  if (_fromTemplate) ...[
-                    const SizedBox(height: HoomiSpacing.sm),
-                    templates.when(
-                      data: (list) => DropdownButtonFormField<String>(
-                        initialValue: _selectedTemplateId,
-                        isExpanded: true,
-                        decoration: InputDecoration(
-                          labelText: l10n.shoppingSelectTemplate,
+                    const SizedBox(height: HoomiSpacing.lg),
+                    OverflowBar(
+                      alignment: MainAxisAlignment.end,
+                      spacing: HoomiSpacing.sm,
+                      overflowSpacing: HoomiSpacing.sm,
+                      children: [
+                        OutlinedButton(
+                          onPressed: isSubmitting
+                              ? null
+                              : () => Navigator.of(context).pop(),
+                          child: Text(l10n.shoppingDismiss),
                         ),
-                        items: [
-                          for (final template in list)
-                            DropdownMenuItem(
-                              value: template.id,
-                              child: Text(
-                                template.name,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                        ],
-                        onChanged: isSubmitting
-                            ? null
-                            : (value) {
-                                setState(() => _selectedTemplateId = value);
-                              },
-                        validator: (value) => _fromTemplate && value == null
-                            ? l10n.shoppingTemplateRequired
-                            : null,
-                      ),
-                      loading: () => const LinearProgressIndicator(),
-                      error: (_, __) => _TemplatesError(
-                        onRetry: () =>
-                            ref.invalidate(_shoppingTemplatesProvider),
-                      ),
+                        FilledButton.icon(
+                          onPressed: isSubmitting ? null : _submit,
+                          icon: isSubmitting
+                              ? const SizedBox.square(
+                                  dimension: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Icon(Icons.add),
+                          label: Text(l10n.shoppingCreateListTooltip),
+                        ),
+                      ],
                     ),
                   ],
-                  const SizedBox(height: HoomiSpacing.lg),
-                  OverflowBar(
-                    alignment: MainAxisAlignment.end,
-                    spacing: HoomiSpacing.sm,
-                    overflowSpacing: HoomiSpacing.sm,
-                    children: [
-                      OutlinedButton(
-                        onPressed: isSubmitting
-                            ? null
-                            : () => Navigator.of(context).pop(),
-                        child: Text(l10n.shoppingDismiss),
-                      ),
-                      FilledButton.icon(
-                        onPressed: isSubmitting ? null : _submit,
-                        icon: isSubmitting
-                            ? const SizedBox.square(
-                                dimension: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Icon(Icons.add),
-                        label: Text(l10n.shoppingCreateListTooltip),
-                      ),
-                    ],
-                  ),
-                ],
+                ),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _NoTemplatesHint extends StatelessWidget {
+  const _NoTemplatesHint({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.info_outline, color: theme.colorScheme.onSurfaceVariant),
+        const SizedBox(width: HoomiSpacing.sm),
+        Expanded(
+          child: Text(
+            message,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -54,7 +54,7 @@ void main() {
         mockService.dispose();
       });
 
-      container.listen(wsEventStreamProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
 
       eventController.add(const WsEvent.itemCreated(itemId: 'item-1'));
       await Future<void>.delayed(Duration.zero);
@@ -79,7 +79,7 @@ void main() {
         mockService.dispose();
       });
 
-      container.listen(wsEventStreamProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
 
       eventController.add(const WsEvent.locationMutated());
       await Future<void>.delayed(Duration.zero);
@@ -103,6 +103,7 @@ void main() {
         () => notificationsRepo.fetchNotifications(
           page: any(named: 'page'),
           pageSize: any(named: 'pageSize'),
+          read: any(named: 'read'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer(
@@ -161,8 +162,8 @@ void main() {
     });
 
     test('WS-03a: item created event dispatches without error', () async {
-      container.listen(wsEventStreamProvider, (_, __) {});
-      container.listen(wsEventStreamProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
 
       eventController.add(const WsEvent.itemCreated(itemId: 'item-1'));
       await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -171,8 +172,8 @@ void main() {
     });
 
     test('WS-03a: item updated event dispatches without error', () async {
-      container.listen(wsEventStreamProvider, (_, __) {});
-      container.listen(wsEventStreamProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
 
       eventController.add(const WsEvent.itemUpdated(itemId: 'item-2'));
       await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -181,8 +182,8 @@ void main() {
     });
 
     test('WS-03a: item deleted event dispatches without error', () async {
-      container.listen(wsEventStreamProvider, (_, __) {});
-      container.listen(wsEventStreamProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
 
       eventController.add(const WsEvent.itemDeleted(itemId: 'item-3'));
       await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -191,8 +192,8 @@ void main() {
     });
 
     test('WS-03b: location mutated event dispatches without error', () async {
-      container.listen(wsEventStreamProvider, (_, __) {});
-      container.listen(wsEventStreamProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
 
       eventController.add(const WsEvent.locationMutated());
       await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -201,8 +202,8 @@ void main() {
     });
 
     test('WS-03b: tag mutated event dispatches without error', () async {
-      container.listen(wsEventStreamProvider, (_, __) {});
-      container.listen(wsEventStreamProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
 
       eventController.add(const WsEvent.tagMutated());
       await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -213,8 +214,8 @@ void main() {
     test(
       'WS-03c: maintenance mutated event dispatches without error',
       () async {
-        container.listen(wsEventStreamProvider, (_, __) {});
-        container.listen(wsEventStreamProvider, (_, __) {});
+        container.listen(wsEventStreamProvider, (_, _) {});
+        container.listen(wsEventStreamProvider, (_, _) {});
 
         eventController.add(const WsEvent.maintenanceMutated());
         await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -226,8 +227,8 @@ void main() {
     test(
       'WS-03c: notification received event calls fetchUnreadCount',
       () async {
-        container.listen(wsEventStreamProvider, (_, __) {});
-        container.listen(wsEventStreamProvider, (_, __) {});
+        container.listen(wsEventStreamProvider, (_, _) {});
+        container.listen(wsEventStreamProvider, (_, _) {});
 
         eventController.add(const WsEvent.notificationReceived());
         await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -241,8 +242,8 @@ void main() {
     });
 
     test('handles multiple events sequentially', () async {
-      container.listen(wsEventStreamProvider, (_, __) {});
-      container.listen(wsEventStreamProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
+      container.listen(wsEventStreamProvider, (_, _) {});
 
       eventController
         ..add(const WsEvent.itemCreated(itemId: 'a'))

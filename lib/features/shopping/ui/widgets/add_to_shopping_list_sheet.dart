@@ -41,6 +41,7 @@ class _AddToShoppingListSheetState
   bool _submitting = false;
 
   Future<void> _submit(String listId) async {
+    if (_submitting) return;
     setState(() => _submitting = true);
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
@@ -58,6 +59,8 @@ class _AddToShoppingListSheetState
               suppliesItemId: widget.suppliesItemId,
             ),
           );
+      // The target list's item count changed.
+      ref.invalidate(shoppingListsControllerProvider);
       if (!mounted) return;
       Navigator.pop(context, true);
       messenger
@@ -85,6 +88,12 @@ class _AddToShoppingListSheetState
               list.status == ShoppingListStatus.active && !list.isTemplate,
         )
         .toList(growable: false);
+    final loading =
+        activeLists.isEmpty &&
+        (listsState.status == ShoppingListsStatus.initial ||
+            listsState.status == ShoppingListsStatus.loading);
+    final failed =
+        activeLists.isEmpty && listsState.status == ShoppingListsStatus.failure;
     final selectedListId = activeLists.any((list) => list.id == _selectedListId)
         ? _selectedListId
         : activeLists.isEmpty
@@ -94,7 +103,12 @@ class _AddToShoppingListSheetState
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        padding: EdgeInsetsDirectional.fromSTEB(
+          HoomiSpacing.lg,
+          HoomiSpacing.lg,
+          HoomiSpacing.lg,
+          HoomiSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -105,8 +119,31 @@ class _AddToShoppingListSheetState
                 context,
               ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
             ),
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              widget.name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
             const SizedBox(height: HoomiSpacing.lg),
-            if (activeLists.isEmpty)
+            if (loading)
+              const LinearProgressIndicator()
+            else if (failed)
+              Row(
+                children: [
+                  Expanded(child: Text(l10n.shoppingListsLoadFailure)),
+                  TextButton(
+                    onPressed: () => ref
+                        .read(shoppingListsControllerProvider.notifier)
+                        .retry(),
+                    child: Text(l10n.shoppingRetry),
+                  ),
+                ],
+              )
+            else if (activeLists.isEmpty)
               Text(
                 l10n.recipeAddToListNoActiveLists,
                 style: TextStyle(color: colors.danger),
@@ -114,6 +151,7 @@ class _AddToShoppingListSheetState
             else
               DropdownButtonFormField<String>(
                 initialValue: selectedListId,
+                isExpanded: true,
                 decoration: InputDecoration(
                   labelText: l10n.recipeAddToListShoppingListLabel,
                 ),

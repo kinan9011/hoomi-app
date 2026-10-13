@@ -10,16 +10,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/routing/generated/manifest.dart';
-
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/clusters_controller.dart';
 import '../models/expenses_v23_models.dart';
+
+const _kClusterStatuses = ['pending', 'accepted', 'rejected'];
+
+String _statusLabel(AppLocalizations l10n, String status) => switch (status) {
+  'pending' => l10n.expensesImportClustersStatusPending,
+  'accepted' => l10n.expensesImportClustersStatusAccepted,
+  'rejected' => l10n.expensesImportClustersStatusRejected,
+  _ => status,
+};
 
 class ExpensesClustersScreen extends ConsumerStatefulWidget {
   const ExpensesClustersScreen({super.key, this.showAppBar = false});
@@ -35,7 +46,6 @@ class _ExpensesClustersScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(clustersListControllerProvider);
     final controller = ref.read(clustersListControllerProvider.notifier);
 
@@ -61,7 +71,7 @@ class _ExpensesClustersScreenState
               value: state.statusFilter,
               onChanged: controller.setStatusFilter,
             ),
-            Expanded(child: _body(context, state, colors, l10n, controller)),
+            Expanded(child: _body(context, state, l10n, controller)),
           ],
         ),
       ),
@@ -71,7 +81,6 @@ class _ExpensesClustersScreenState
   Widget _body(
     BuildContext context,
     ClustersListState state,
-    HoomiColors colors,
     AppLocalizations l10n,
     ClustersListController controller,
   ) {
@@ -80,43 +89,41 @@ class _ExpensesClustersScreenState
       case ClustersListStatus.loading:
         return const LoadingView();
       case ClustersListStatus.error:
-        if (state.clusters.isEmpty) {
-          return EmptyStateView(
-            icon: Icons.error_outline,
-            title: state.error?.toString() ?? l10n.expensesStatisticsLoadError,
-          );
-        }
-        return Column(
-          children: [
-            _ErrorBanner(
-              message: state.error?.toString() ?? '',
-              colors: colors,
-            ),
-            Expanded(child: _list(context, state.clusters, l10n)),
-          ],
+        return ErrorView(
+          message: l10n.expensesClustersLoadError,
+          onRetry: controller.load,
         );
       case ClustersListStatus.loaded:
-        if (state.clusters.isEmpty) {
-          return EmptyStateView(
-            icon: Icons.scatter_plot_outlined,
-            title: l10n.expensesClustersEmpty,
-          );
-        }
         return RefreshIndicator(
           onRefresh: controller.load,
-          child: _list(context, state.clusters, l10n),
+          child: state.clusters.isEmpty
+              // Scrollable so pull-to-refresh also works on the empty state.
+              ? LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: Center(
+                        child: EmptyStateView(
+                          icon: Icons.scatter_plot_outlined,
+                          title: l10n.expensesClustersEmpty,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              : _list(state.clusters, l10n),
         );
     }
   }
 
-  Widget _list(
-    BuildContext context,
-    List<MerchantClusterOut> clusters,
-    AppLocalizations l10n,
-  ) {
+  Widget _list(List<MerchantClusterOut> clusters, AppLocalizations l10n) {
     return HoomiOneUiResponsiveContent(
       padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
       child: ListView.separated(
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
         itemCount: clusters.length,
         separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
@@ -136,31 +143,27 @@ class _StatusFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final options = const ['pending', 'accepted', 'rejected'];
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.md,
         vertical: HoomiSpacing.sm,
       ),
-      child: Row(
-        children: [
-          Text(l10n.expensesClustersStatusFilter),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Wrap(
-              spacing: HoomiSpacing.xs,
-              children: options
-                  .map(
-                    (o) => ChoiceChip(
-                      label: Text(o),
-                      selected: o == value,
-                      onSelected: (_) => onChanged(o),
-                    ),
-                  )
-                  .toList(growable: false),
-            ),
-          ),
-        ],
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Wrap(
+          spacing: HoomiSpacing.xs,
+          runSpacing: HoomiSpacing.xs,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(l10n.expensesClustersStatusFilter),
+            for (final o in _kClusterStatuses)
+              ChoiceChip(
+                label: Text(_statusLabel(l10n, o)),
+                selected: o == value,
+                onSelected: (_) => onChanged(o),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -176,7 +179,10 @@ class _ClusterCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final action = ref.watch(clusterActionControllerProvider);
+    // One mutation at a time across the list.
+    final anyBusy = action.inFlightId != null;
     final isBusy = action.inFlightId == cluster.id;
+    final hiddenSamples = cluster.sampleMerchants.length - 5;
 
     return Card(
       child: Padding(
@@ -187,8 +193,10 @@ class _ClusterCard extends ConsumerWidget {
           children: [
             Text(
               cluster.canonicalName.isEmpty
-                  ? '(unnamed)'
+                  ? l10n.expensesClusterUnnamed
                   : cluster.canonicalName,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -206,19 +214,25 @@ class _ClusterCard extends ConsumerWidget {
               Wrap(
                 spacing: HoomiSpacing.xs,
                 runSpacing: HoomiSpacing.xs,
-                children: cluster.sampleMerchants
-                    .take(5)
-                    .map(
-                      (m) => Chip(
-                        label: Text(
-                          m,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                        visualDensity: VisualDensity.compact,
+                children: [
+                  for (final m in cluster.sampleMerchants.take(5))
+                    Chip(
+                      label: Text(
+                        m,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
                       ),
-                    )
-                    .toList(growable: false),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  if (hiddenSamples > 0)
+                    Chip(
+                      label: Text(
+                        l10n.expensesClusterSampleMore(hiddenSamples),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                ],
               ),
             ],
             const SizedBox(height: HoomiSpacing.sm),
@@ -227,22 +241,27 @@ class _ClusterCard extends ConsumerWidget {
               children: [
                 if (cluster.status == 'pending') ...[
                   TextButton(
-                    onPressed: isBusy
+                    onPressed: anyBusy
                         ? null
                         : () => _onReject(context, ref, cluster.id),
-                    child: Text(l10n.commonCancel),
+                    child: Text(l10n.expensesImportClustersReject),
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
                   FilledButton.icon(
-                    onPressed: isBusy
+                    onPressed: anyBusy
                         ? null
                         : () => _onAccept(context, ref, cluster),
-                    icon: const Icon(Icons.check),
-                    label: Text(l10n.expensesClustersTitle),
+                    icon: isBusy
+                        ? const SizedBox.square(
+                            dimension: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.check),
+                    label: Text(l10n.expensesImportClustersAccept),
                   ),
                 ] else
                   Chip(
-                    label: Text(cluster.status),
+                    label: Text(_statusLabel(l10n, cluster.status)),
                     visualDensity: VisualDensity.compact,
                   ),
               ],
@@ -260,7 +279,11 @@ class _ClusterCard extends ConsumerWidget {
   ) async {
     final messenger = ScaffoldMessenger.of(context);
     final controller = ref.read(clusterActionControllerProvider.notifier);
-    final accepted = await _showAcceptDialog(context, cluster);
+    final list = ref.read(clustersListControllerProvider.notifier);
+    final accepted = await showDialog<(String, String?)>(
+      context: context,
+      builder: (_) => _AcceptClusterDialog(cluster: cluster),
+    );
     if (accepted == null) return;
     final result = await controller.accept(
       cluster.id,
@@ -269,117 +292,149 @@ class _ClusterCard extends ConsumerWidget {
     );
     if (result != null) {
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportJobCompleted)),
+        SnackBar(content: Text(l10n.expensesClusterAcceptedSuccess)),
       );
-      await ref.read(clustersListControllerProvider.notifier).load();
+      await list.load();
     } else {
-      messenger.showSnackBar(SnackBar(content: Text(_errorMessage(ref, l10n))));
+      messenger.showSnackBar(SnackBar(content: Text(_errorMessage(ref))));
     }
   }
 
   Future<void> _onReject(BuildContext context, WidgetRef ref, String id) async {
     final messenger = ScaffoldMessenger.of(context);
     final controller = ref.read(clusterActionControllerProvider.notifier);
+    final list = ref.read(clustersListControllerProvider.notifier);
+    var confirmed = false;
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: false,
+      builder: (_) => SafeArea(
+        child: ConfirmDeleteSheet(
+          icon: Icons.block_outlined,
+          title: l10n.expensesClusterRejectConfirmTitle,
+          description: l10n.expensesClusterRejectConfirmBody,
+          destructiveLabel: l10n.expensesImportClustersReject,
+          keepLabel: l10n.commonCancel,
+          onConfirm: () => confirmed = true,
+        ),
+      ),
+    );
+    if (!confirmed) return;
     final result = await controller.reject(id);
     if (result != null) {
-      await ref.read(clustersListControllerProvider.notifier).load();
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesClusterRejectedSuccess)),
+      );
+      await list.load();
     } else {
-      messenger.showSnackBar(SnackBar(content: Text(_errorMessage(ref, l10n))));
+      messenger.showSnackBar(SnackBar(content: Text(_errorMessage(ref))));
     }
   }
 
-  String _errorMessage(WidgetRef ref, AppLocalizations l10n) {
+  String _errorMessage(WidgetRef ref) {
     final err = ref.read(clusterActionControllerProvider).lastError;
-    if (err is ArgumentError)
+    if (err is ArgumentError) {
       return l10n.expensesClusterAcceptCanonicalNameRequired;
-    // Best-effort mapping for 404 / 409 responses.
-    final text = err?.toString() ?? '';
-    if (text.contains('404')) return l10n.expensesClusterNotFound;
-    if (text.contains('409')) return l10n.expensesClusterAlreadyProcessed;
-    return text;
-  }
-
-  /// Returns the canonical name + optional category id, or null if cancelled.
-  Future<(String, String?)?> _showAcceptDialog(
-    BuildContext context,
-    MerchantClusterOut cluster,
-  ) async {
-    final nameCtrl = TextEditingController(text: cluster.canonicalName);
-    final categoryCtrl = TextEditingController();
-    String? errorText;
-    return showDialog<(String, String?)>(
-      context: context,
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (ctx, setState) {
-            return AlertDialog(
-              title: Text(l10n.expensesClusterAcceptTitle),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(
-                    controller: nameCtrl,
-                    decoration: InputDecoration(
-                      labelText: l10n.expensesClusterAcceptCanonicalNameLabel,
-                      errorText: errorText,
-                      border: const OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  TextField(
-                    controller: categoryCtrl,
-                    decoration: InputDecoration(
-                      labelText: l10n.expensesClusterAcceptCategoryOptional,
-                      border: const OutlineInputBorder(),
-                    ),
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(ctx).pop(null),
-                  child: Text(l10n.commonCancel),
-                ),
-                FilledButton(
-                  onPressed: () {
-                    final v = nameCtrl.text.trim();
-                    if (v.isEmpty) {
-                      setState(
-                        () => errorText =
-                            l10n.expensesClusterAcceptCanonicalNameRequired,
-                      );
-                      return;
-                    }
-                    Navigator.of(ctx).pop((
-                      v,
-                      categoryCtrl.text.trim().isEmpty
-                          ? null
-                          : categoryCtrl.text.trim(),
-                    ));
-                  },
-                  child: Text(l10n.expensesClustersTitle),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
+    }
+    if (err is NotFoundException) return l10n.expensesClusterNotFound;
+    if (err is ConflictException) return l10n.expensesClusterAlreadyProcessed;
+    return l10n.commonActionFailed;
   }
 }
 
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.message, required this.colors});
-  final String message;
-  final HoomiColors colors;
+/// Canonical name + optional category picker. Pops `(name, categoryId?)`.
+class _AcceptClusterDialog extends ConsumerStatefulWidget {
+  const _AcceptClusterDialog({required this.cluster});
+
+  final MerchantClusterOut cluster;
+
+  @override
+  ConsumerState<_AcceptClusterDialog> createState() =>
+      _AcceptClusterDialogState();
+}
+
+class _AcceptClusterDialogState extends ConsumerState<_AcceptClusterDialog> {
+  late final TextEditingController _name = TextEditingController(
+    text: widget.cluster.canonicalName,
+  );
+  String? _categoryId;
+  String? _error;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _submit(AppLocalizations l10n) {
+    final v = _name.text.trim();
+    if (v.isEmpty) {
+      setState(() => _error = l10n.expensesClusterAcceptCanonicalNameRequired);
+      return;
+    }
+    Navigator.of(context).pop((v, _categoryId));
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: colors.danger,
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Text(message),
+    final l10n = AppLocalizations.of(context)!;
+    final categories =
+        ref.watch(clusterCategoryOptionsProvider).valueOrNull ?? const [];
+    return AlertDialog(
+      title: Text(l10n.expensesClusterAcceptTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _name,
+              autofocus: true,
+              maxLength: 128,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _submit(l10n),
+              onChanged: (_) {
+                if (_error != null) setState(() => _error = null);
+              },
+              decoration: InputDecoration(
+                labelText: l10n.expensesClusterAcceptCanonicalNameLabel,
+                errorText: _error,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            DropdownButtonFormField<String?>(
+              initialValue: _categoryId,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: l10n.expensesClusterAcceptCategoryLabel,
+                border: const OutlineInputBorder(),
+              ),
+              items: [
+                DropdownMenuItem<String?>(
+                  value: null,
+                  child: Text(l10n.expensesFormCategoryNone),
+                ),
+                for (final c in categories)
+                  DropdownMenuItem<String?>(
+                    value: c.id,
+                    child: Text(c.name, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _categoryId = v),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          onPressed: () => _submit(l10n),
+          child: Text(l10n.expensesImportClustersAccept),
+        ),
+      ],
     );
   }
 }
@@ -405,19 +460,12 @@ class ExpensesNormalizationRulesScreen extends ConsumerWidget {
         top: !showAppBar,
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
-              ),
-              child: Row(
-                children: [
-                  Text(l10n.expensesNormalizationRulesActiveToggle),
-                  Switch(value: state.active, onChanged: controller.setActive),
-                ],
-              ),
+            SwitchListTile(
+              title: Text(l10n.expensesNormalizationRulesActiveToggle),
+              value: state.active,
+              onChanged: controller.setActive,
             ),
-            Expanded(child: _body(context, state, l10n)),
+            Expanded(child: _body(context, state, l10n, controller)),
           ],
         ),
       ),
@@ -428,15 +476,17 @@ class ExpensesNormalizationRulesScreen extends ConsumerWidget {
     BuildContext context,
     NormalizationRulesState state,
     AppLocalizations l10n,
+    NormalizationRulesController controller,
   ) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     switch (state.status) {
       case NormalizationRulesStatus.idle:
       case NormalizationRulesStatus.loading:
         return const LoadingView();
       case NormalizationRulesStatus.error:
-        return EmptyStateView(
-          icon: Icons.error_outline,
-          title: state.error?.toString() ?? '',
+        return ErrorView(
+          message: l10n.expensesNormalizationRulesLoadError,
+          onRetry: controller.load,
         );
       case NormalizationRulesStatus.loaded:
         if (state.rules.isEmpty) {
@@ -445,25 +495,46 @@ class ExpensesNormalizationRulesScreen extends ConsumerWidget {
             title: l10n.expensesNormalizationRulesEmpty,
           );
         }
-        return ListView.separated(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
+        return RefreshIndicator(
+          onRefresh: controller.load,
+          child: ListView.separated(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.md,
+              vertical: HoomiSpacing.sm,
+            ),
+            itemCount: state.rules.length,
+            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
+            itemBuilder: (context, i) {
+              final rule = state.rules[i];
+              return Card(
+                child: ListTile(
+                  title: Text(
+                    rule.replacement,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  subtitle: Text(
+                    '${l10n.expensesNormalizationRulesColPattern}: '
+                    '${rule.pattern.join(' · ')}',
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: Tooltip(
+                    message: rule.active
+                        ? l10n.expensesNormalizationRulesActiveToggle
+                        : l10n.notifierIsInactive,
+                    child: Icon(
+                      rule.active
+                          ? Icons.check_circle_outline
+                          : Icons.cancel_outlined,
+                      color: rule.active ? colors.success : colors.inkMuted,
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
-          itemCount: state.rules.length,
-          separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
-          itemBuilder: (context, i) {
-            final rule = state.rules[i];
-            return Card(
-              child: ListTile(
-                title: Text(rule.replacement),
-                subtitle: Text(rule.pattern.join(' · ')),
-                trailing: rule.active
-                    ? const Icon(Icons.check_circle_outline)
-                    : const Icon(Icons.cancel_outlined),
-              ),
-            );
-          },
         );
     }
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/utils/subscription_http_url.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
@@ -8,23 +10,75 @@ import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../data/subscription_tracker_detail_controller.dart';
-import '../../data/export_helper.dart';
 import '../../data/subscription_tracker_repository.dart';
+import '../../data/subscription_tracker_sync.dart';
 import '../../models/subscription_tracker_models.dart';
-import 'insights_widgets.dart';
+import 'subscription_form_utils.dart';
+import 'subscription_list_enums.dart';
 
 final subscriptionTrackerDocumentsProvider = FutureProvider.autoDispose
     .family<List<SubscriptionDocumentOut>, String>((ref, id) {
-      return ref.read(subscriptionTrackerRepositoryProvider).fetchDocuments(id);
+      watchSubscriptionTrackerChanges(ref);
+      return ref
+          .watch(subscriptionTrackerRepositoryProvider)
+          .fetchDocuments(id);
     });
 
-// ─── Documents sheet (B2) ────────────────────────────────────────────────────
+/// Opens an http(s) [url] in the external browser. Anything else is refused.
+Future<void> openSubscriptionLink(BuildContext context, String url) async {
+  final l10n = AppLocalizations.of(context)!;
+  final messenger = ScaffoldMessenger.of(context);
+  var opened = false;
+  if (SubscriptionHttpUrl.isValid(url)) {
+    try {
+      opened = await launchUrl(
+        Uri.parse(url.trim()),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+  }
+  if (!opened) {
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(l10n.stFormOpenLinkError)));
+  }
+}
 
+const _documentTypes = ['document', 'invoice', 'contract', 'receipt'];
+
+String _documentTypeLabel(AppLocalizations l10n, String type) {
+  return switch (type) {
+    'invoice' => l10n.stFormDocTypeInvoice,
+    'contract' => l10n.stFormDocTypeContract,
+    'receipt' => l10n.stFormDocTypeReceipt,
+    _ => l10n.stFormDocTypeDocument,
+  };
+}
+
+IconData _documentTypeIcon(String type) {
+  return switch (type) {
+    'invoice' => Icons.receipt_long_outlined,
+    'contract' => Icons.handshake_outlined,
+    'receipt' => Icons.receipt_outlined,
+    _ => Icons.description_outlined,
+  };
+}
+
+/// Documents attached to one subscription. The backend stores links (title,
+/// type, URL, date, notes); "download" opens the link externally.
 class SubscriptionDocumentsSheet extends ConsumerWidget {
-  const SubscriptionDocumentsSheet({super.key, required this.subscriptionId});
+  const SubscriptionDocumentsSheet({
+    super.key,
+    required this.subscriptionId,
+    this.canEdit = true,
+  });
 
   final String subscriptionId;
+
+  /// Adding and deleting is owner-only on the backend.
+  final bool canEdit;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,6 +86,8 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
     final async = ref.watch(
       subscriptionTrackerDocumentsProvider(subscriptionId),
     );
+    final maxListHeight = MediaQuery.sizeOf(context).height * 0.55;
+
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -41,152 +97,75 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
           children: [
             Text(
               l10n.subTrackerDocumentsHeader,
-              style: Theme.of(context).textTheme.titleMedium,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            async.when(
-              data: (docs) => SizedBox(
-                height: 320,
-                child: docs.isEmpty
-                    ? EmptyStateView(
-                        icon: Icons.description_outlined,
-                        title: l10n.subTrackerDocumentsEmpty,
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxListHeight),
+              child: async.when(
+                data: (docs) => docs.isEmpty
+                    ? SingleChildScrollView(
+                        child: EmptyStateView(
+                          icon: Icons.description_outlined,
+                          title: l10n.subTrackerDocumentsEmpty,
+                        ),
                       )
                     : ListView.builder(
+                        shrinkWrap: true,
                         itemCount: docs.length,
-                        itemBuilder: (_, i) {
-                          final d = docs[i];
-                          return ListTile(
-                            title: Text(d.title),
-                            subtitle: d.url != null ? Text(d.url!) : null,
-                            trailing: IconButton(
-                              icon: const Icon(Icons.delete_outline),
-                              onPressed: () => _delete(context, ref, d),
-                            ),
-                          );
-                        },
+                        itemBuilder: (_, i) => _DocumentTile(
+                          document: docs[i],
+                          canEdit: canEdit,
+                          onDelete: () => _delete(context, ref, docs[i]),
+                        ),
                       ),
-              ),
-              loading: () => const LoadingView(),
-              error: (e, _) => ErrorView(
-                message: l10n.subTrackerDocumentsError,
-                onRetry: () => ref.invalidate(
-                  subscriptionTrackerDocumentsProvider(subscriptionId),
+                loading: () => const LoadingView(),
+                error: (e, _) => SingleChildScrollView(
+                  child: ErrorView(
+                    message: l10n.subTrackerDocumentsError,
+                    retryLabel: l10n.retry,
+                    onRetry: () => ref.invalidate(
+                      subscriptionTrackerDocumentsProvider(subscriptionId),
+                    ),
+                  ),
                 ),
-                retryLabel: l10n.retry,
               ),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            FilledButton.icon(
-              icon: const Icon(Icons.add),
-              label: Text(l10n.subTrackerAddDocument),
-              onPressed: () => _add(context, ref),
-            ),
+            if (canEdit) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.subTrackerAddDocument),
+                onPressed: () => _add(context, ref),
+              ),
+            ],
           ],
         ),
       ),
     );
   }
 
+  void _changed(WidgetRef ref) {
+    ref.invalidate(subscriptionTrackerDocumentsProvider(subscriptionId));
+    // Detail insights show the document count.
+    ref.read(subscriptionTrackerDataRevisionProvider.notifier).bump();
+  }
+
   Future<void> _add(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    final formKey = GlobalKey<FormState>();
-    final titleCtl = TextEditingController();
-    final urlCtl = TextEditingController();
-    final notesCtl = TextEditingController();
-    final ok = await showModalBottomSheet<bool>(
+    final messenger = ScaffoldMessenger.of(context);
+    final added = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setModalState) => Padding(
-          padding: EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-            MediaQuery.viewInsetsOf(ctx).bottom + HoomiSpacing.md,
-          ),
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: titleCtl,
-                  decoration: InputDecoration(
-                    labelText: l10n.subTrackerDocumentTitle,
-                  ),
-                  validator: (value) => value == null || value.trim().isEmpty
-                      ? l10n.subTrackerErrorRequired
-                      : null,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextFormField(
-                  controller: urlCtl,
-                  decoration: InputDecoration(
-                    labelText: l10n.subTrackerDocumentUrl,
-                  ),
-                  validator: (value) =>
-                      value != null &&
-                          value.trim().isNotEmpty &&
-                          !SubscriptionHttpUrl.isValid(value.trim())
-                      ? l10n.subTrackerUrlInvalid
-                      : null,
-                  onChanged: (_) => setModalState(() {}),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextField(
-                  controller: notesCtl,
-                  decoration: InputDecoration(
-                    labelText: l10n.subTrackerDocumentNotes,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                FilledButton(
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {
-                      Navigator.of(ctx).pop(true);
-                    }
-                  },
-                  child: Text(l10n.subTrackerAddDocument),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+      useSafeArea: true,
+      builder: (_) => _AddDocumentSheet(subscriptionId: subscriptionId),
     );
-    final title = titleCtl.text.trim();
-    final url = urlCtl.text.trim();
-    final notes = notesCtl.text.trim();
-    titleCtl.dispose();
-    urlCtl.dispose();
-    notesCtl.dispose();
-    if (ok != true) return;
-    try {
-      await ref
-          .read(subscriptionTrackerRepositoryProvider)
-          .createDocument(
-            subscriptionId,
-            SubscriptionDocumentCreate(
-              title: title,
-              url: url.isEmpty ? null : url,
-              notes: notes,
-            ),
-          );
-      ref.invalidate(subscriptionTrackerDocumentsProvider(subscriptionId));
-      ref
-          .read(
-            subscriptionTrackerDetailControllerProvider(
-              subscriptionId,
-            ).notifier,
-          )
-          .load();
-    } catch (_) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.subTrackerMutationError)));
-    }
+    if (added != true) return;
+    _changed(ref);
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(l10n.stFormDocumentAdded)));
   }
 
   Future<void> _delete(
@@ -195,14 +174,17 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
     SubscriptionDocumentOut d,
   ) async {
     final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
     var confirmed = false;
     await showModalBottomSheet<void>(
       context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.delete_outline,
-        title: d.title,
-        description: l10n.subTrackerConfirmDelete,
-        destructiveLabel: l10n.subTrackerDelete,
+        title: l10n.stFormDocumentDeleteTitle(d.title),
+        description: l10n.stFormDocumentDeleteBody,
+        destructiveLabel: l10n.stFormDocumentDelete,
         keepLabel: l10n.subTrackerDismiss,
         onConfirm: () => confirmed = true,
       ),
@@ -212,294 +194,244 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
       await ref
           .read(subscriptionTrackerRepositoryProvider)
           .deleteDocument(subscriptionId, d.id);
-      ref.invalidate(subscriptionTrackerDocumentsProvider(subscriptionId));
-    } catch (_) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.subTrackerMutationError)));
+      _changed(ref);
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(l10n.stFormDocumentDeleted)));
+    } catch (error) {
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              error is ForbiddenException
+                  ? l10n.stFormNoPermission
+                  : l10n.subTrackerMutationError,
+            ),
+          ),
+        );
     }
   }
 }
 
-// ─── Bulk reminder sheet (B3) ────────────────────────────────────────────────
-
-class SubscriptionBulkReminderSheet extends ConsumerStatefulWidget {
-  const SubscriptionBulkReminderSheet({
-    super.key,
-    required this.subscriptionIds,
+class _DocumentTile extends StatelessWidget {
+  const _DocumentTile({
+    required this.document,
+    required this.canEdit,
+    required this.onDelete,
   });
 
-  final List<String> subscriptionIds;
+  final SubscriptionDocumentOut document;
+  final bool canEdit;
+  final VoidCallback onDelete;
 
   @override
-  ConsumerState<SubscriptionBulkReminderSheet> createState() =>
-      _SubscriptionBulkReminderSheetState();
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final url = document.url?.trim() ?? '';
+    final canOpen = url.isNotEmpty && SubscriptionHttpUrl.isValid(url);
+    final meta = [
+      _documentTypeLabel(l10n, document.documentType),
+      if (document.documentDate != null)
+        formatSubscriptionDate(context, document.documentDate!),
+    ].join(' · ');
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(_documentTypeIcon(document.documentType)),
+      title: Text(document.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+      subtitle: Text(
+        document.notes.isEmpty ? meta : '$meta\n${document.notes}',
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+      ),
+      onTap: canOpen ? () => openSubscriptionLink(context, url) : null,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (canOpen)
+            IconButton(
+              icon: const Icon(Icons.open_in_new),
+              tooltip: l10n.stFormDocumentOpen,
+              onPressed: () => openSubscriptionLink(context, url),
+            ),
+          if (canEdit)
+            IconButton(
+              icon: const Icon(Icons.delete_outline),
+              tooltip: l10n.stFormDocumentDelete,
+              onPressed: onDelete,
+            ),
+        ],
+      ),
+    );
+  }
 }
 
-class _SubscriptionBulkReminderSheetState
-    extends ConsumerState<SubscriptionBulkReminderSheet> {
-  final _noteCtl = TextEditingController();
+class _AddDocumentSheet extends ConsumerStatefulWidget {
+  const _AddDocumentSheet({required this.subscriptionId});
+
+  final String subscriptionId;
+
+  @override
+  ConsumerState<_AddDocumentSheet> createState() => _AddDocumentSheetState();
+}
+
+class _AddDocumentSheetState extends ConsumerState<_AddDocumentSheet> {
+  final _formKey = GlobalKey<FormState>();
+  final _titleCtl = TextEditingController();
+  final _urlCtl = TextEditingController();
+  final _notesCtl = TextEditingController();
+  String _type = _documentTypes.first;
   bool _saving = false;
+  String? _error;
 
   @override
   void dispose() {
-    _noteCtl.dispose();
+    _titleCtl.dispose();
+    _urlCtl.dispose();
+    _notesCtl.dispose();
     super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
+    final l10n = AppLocalizations.of(context)!;
+    final url = normalizeWebsiteUrl(_urlCtl.text);
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      await ref
+          .read(subscriptionTrackerRepositoryProvider)
+          .createDocument(
+            widget.subscriptionId,
+            SubscriptionDocumentCreate(
+              title: _titleCtl.text.trim(),
+              documentType: _type,
+              url: url.isEmpty ? null : url,
+              notes: _notesCtl.text.trim(),
+            ),
+          );
+      if (mounted) Navigator.of(context).pop(true);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _error = error is ForbiddenException
+            ? l10n.stFormNoPermission
+            : l10n.subTrackerMutationError;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     return Padding(
-      padding: EdgeInsets.only(
-        left: HoomiSpacing.md,
-        right: HoomiSpacing.md,
-        top: HoomiSpacing.md,
-        bottom: MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.md,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            l10n.subTrackerBulkReminderTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          TextField(
-            controller: _noteCtl,
-            decoration: InputDecoration(
-              labelText: l10n.subTrackerBulkReminderNote,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          FilledButton(
-            onPressed: _saving ? null : _submit,
-            child: Text(l10n.subTrackerBulkReminderApply),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _submit() async {
-    if (_saving) return;
-    setState(() => _saving = true);
-    try {
-      await ref
-          .read(subscriptionTrackerRepositoryProvider)
-          .bulkReminder(
-            SubscriptionBulkReminderRequest(
-              subscriptionIds: widget.subscriptionIds,
-              note: _noteCtl.text.trim(),
-            ),
-          );
-      if (mounted) Navigator.of(context).pop(widget.subscriptionIds.length);
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
-}
-
-// ─── Saved views sheet (B3) ──────────────────────────────────────────────────
-
-class SubscriptionSavedViewsSheet extends ConsumerWidget {
-  const SubscriptionSavedViewsSheet({super.key, required this.onApply});
-
-  final void Function(SubscriptionSavedView view) onApply;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    return SafeArea(
-      child: Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.subTrackerSavedViewsTitle,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            FutureBuilder<List<SubscriptionSavedView>>(
-              future: ref
-                  .read(subscriptionTrackerRepositoryProvider)
-                  .fetchSavedViews(),
-              builder: (_, snap) {
-                if (snap.connectionState != ConnectionState.done) {
-                  return const Padding(
-                    padding: EdgeInsets.all(HoomiSpacing.md),
-                    child: LoadingView(),
-                  );
-                }
-                final views = snap.data ?? const <SubscriptionSavedView>[];
-                if (views.isEmpty) {
-                  return const Padding(
-                    padding: EdgeInsets.all(HoomiSpacing.md),
-                    child: EmptyStateView(
-                      icon: Icons.bookmark_border_outlined,
-                      title: 'No saved views',
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.subTrackerAddDocument,
+                style: theme.textTheme.titleLarge,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _titleCtl,
+                enabled: !_saving,
+                autofocus: true,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.next,
+                decoration: InputDecoration(
+                  labelText: l10n.subTrackerDocumentTitle,
+                ),
+                validator: (value) {
+                  final v = value?.trim() ?? '';
+                  if (v.isEmpty) return l10n.subTrackerErrorRequired;
+                  if (v.length > 255) return l10n.stFormNameTooLong;
+                  return null;
+                },
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              DropdownButtonFormField<String>(
+                initialValue: _type,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: l10n.stFormDocumentType),
+                items: [
+                  for (final t in _documentTypes)
+                    DropdownMenuItem(
+                      value: t,
+                      child: Text(
+                        _documentTypeLabel(l10n, t),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  );
-                }
-                return SizedBox(
-                  height: 240,
-                  child: ListView.builder(
-                    itemCount: views.length,
-                    itemBuilder: (_, i) {
-                      final v = views[i];
-                      return ListTile(
-                        title: Text(v.label),
-                        subtitle: Text(
-                          v.category.isEmpty ? v.search : v.category,
-                        ),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline),
-                          onPressed: () async {
-                            await ref
-                                .read(subscriptionTrackerRepositoryProvider)
-                                .deleteSavedView(v.key);
-                            if (context.mounted) {
-                              (context as Element).markNeedsBuild();
-                            }
-                          },
-                        ),
-                        onTap: () {
-                          Navigator.of(context).pop();
-                          onApply(v);
-                        },
-                      );
-                    },
+                ],
+                onChanged: _saving
+                    ? null
+                    : (v) => setState(() => _type = v ?? _documentTypes.first),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              TextFormField(
+                controller: _urlCtl,
+                enabled: !_saving,
+                keyboardType: TextInputType.url,
+                autocorrect: false,
+                textInputAction: TextInputAction.next,
+                decoration: InputDecoration(
+                  labelText: l10n.subTrackerDocumentUrl,
+                  helperText: l10n.stFormDocumentUrlHint,
+                  helperMaxLines: 2,
+                  errorMaxLines: 2,
+                ),
+                validator: (value) {
+                  final url = normalizeWebsiteUrl(value ?? '');
+                  return url.isNotEmpty && !SubscriptionHttpUrl.isValid(url)
+                      ? l10n.subTrackerUrlInvalid
+                      : null;
+                },
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              TextFormField(
+                controller: _notesCtl,
+                enabled: !_saving,
+                minLines: 1,
+                maxLines: 4,
+                decoration: InputDecoration(
+                  labelText: l10n.subTrackerDocumentNotes,
+                ),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  _error!,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.error,
                   ),
-                );
-              },
-            ),
-          ],
+                ),
+              ],
+              const SizedBox(height: HoomiSpacing.md),
+              FilledButton(
+                style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
+                onPressed: _saving ? null : _save,
+                child: _saving
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.subTrackerAddDocument),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
-
-// ─── Export sheet (C3) ───────────────────────────────────────────────────────
-
-class SubscriptionExportSheet extends ConsumerStatefulWidget {
-  const SubscriptionExportSheet({super.key, required this.query});
-
-  final SubscriptionListQuery query;
-
-  @override
-  ConsumerState<SubscriptionExportSheet> createState() =>
-      _SubscriptionExportSheetState();
-}
-
-class _SubscriptionExportSheetState
-    extends ConsumerState<SubscriptionExportSheet> {
-  SubscriptionExportFormat _format = SubscriptionExportFormat.csv;
-  bool _scopeAll = false;
-  String? _result;
-  bool _exporting = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: EdgeInsets.only(
-        left: HoomiSpacing.md,
-        right: HoomiSpacing.md,
-        top: HoomiSpacing.md,
-        bottom: MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.md,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.subTrackerExportTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(l10n.subTrackerExportFormat),
-          RadioGroup<SubscriptionExportFormat>(
-            groupValue: _format,
-            onChanged: (value) => setState(() => _format = value!),
-            child: Column(
-              children: [
-                RadioListTile<SubscriptionExportFormat>(
-                  title: Text(l10n.subTrackerExportCsv),
-                  value: SubscriptionExportFormat.csv,
-                ),
-                RadioListTile<SubscriptionExportFormat>(
-                  title: Text(l10n.subTrackerExportJson),
-                  value: SubscriptionExportFormat.json,
-                ),
-              ],
-            ),
-          ),
-          Text(l10n.subTrackerExportScope),
-          RadioGroup<bool>(
-            groupValue: _scopeAll,
-            onChanged: (value) => setState(() => _scopeAll = value!),
-            child: Column(
-              children: [
-                RadioListTile<bool>(
-                  title: Text(l10n.subTrackerExportScopeCurrent),
-                  value: false,
-                ),
-                RadioListTile<bool>(
-                  title: Text(l10n.subTrackerExportScopeAll),
-                  value: true,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          FilledButton(
-            onPressed: _exporting ? null : _runExport,
-            child: Text(l10n.subTrackerExportShare),
-          ),
-          if (_result != null) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            SelectableText(
-              _result!,
-              style: const TextStyle(fontSize: 11),
-              maxLines: 6,
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Future<void> _runExport() async {
-    final l10n = AppLocalizations.of(context)!;
-    setState(() => _exporting = true);
-    try {
-      final req = SubscriptionExportRequest(
-        format: _format,
-        search: widget.query.search,
-        category: widget.query.category,
-        status: widget.query.status,
-      );
-      final resp = await ref
-          .read(subscriptionTrackerRepositoryProvider)
-          .exportSubscriptions(req);
-      await exportAndSaveFile(resp);
-      if (mounted) {
-        setState(() => _result = l10n.subTrackerExportReady(resp.filename));
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() => _result = l10n.subTrackerSaveError);
-      }
-    } finally {
-      if (mounted) setState(() => _exporting = false);
-    }
-  }
-}
-
-// ponytail: silence unused-import warnings on roadmap paths we touch.
-// ignore: unused_element
-void _unusedRenewalForecastHeader() =>
-    RenewalForecastHeader(forecast: const SubscriptionRenewalForecast());

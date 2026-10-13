@@ -60,9 +60,20 @@ void main() {
         controller.setSearch('apple');
         await Future<void>.delayed(const Duration(milliseconds: 600));
 
-        // Controller updates query (state.query.name=='apple').
+        // Only `q` is sent: the server ANDs `name` with `q`, so sending
+        // both hid description/notes matches.
         expect(controller.state.query.q, 'apple');
-        expect(controller.state.query.name, 'apple');
+        expect(controller.state.query.name, isNull);
+        final sent =
+            verify(
+                  () => repository.fetchFoodItems(
+                    captureAny(),
+                    cancelToken: any(named: 'cancelToken'),
+                  ),
+                ).captured.last
+                as FoodItemQuery;
+        expect(sent.toQueryParameters(), containsPair('q', 'apple'));
+        expect(sent.toQueryParameters().containsKey('name'), isFalse);
         // Backend returns all items.
         expect(controller.state.items.length, 3);
 

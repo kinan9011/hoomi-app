@@ -10,6 +10,7 @@ import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/utilities_models.dart';
 import '../utilities_meter_detail_screen.dart';
+import 'utilities_meter_card.dart';
 
 class MeterDetailStatsSection extends ConsumerWidget {
   const MeterDetailStatsSection({super.key, required this.meter});
@@ -48,25 +49,33 @@ class MeterDetailStatsSection extends ConsumerWidget {
           ),
           MeterDetailStatTile(
             label: l10n.utilitiesStatsMtdCostTile,
-            value: stats.costToDate.total.toStringAsFixed(2),
+            value: utilitiesMoney(
+              context,
+              stats.costToDate.total,
+              stats.currency,
+            ),
             unit: '',
             color: colors.warning,
           ),
           MeterDetailStatTile(
             label: l10n.utilitiesStatsPrepaidTile,
-            value: stats.prepaidToDate.toStringAsFixed(2),
+            value: utilitiesMoney(context, stats.prepaidToDate, stats.currency),
             unit: '',
             color: colors.info,
           ),
           MeterDetailStatTile(
             label: l10n.utilitiesStatsBalanceTile,
-            value: stats.balance.toStringAsFixed(2),
+            value: utilitiesMoney(context, stats.balance, stats.currency),
             unit: '',
             color: stats.balance >= 0 ? colors.success : colors.danger,
           ),
           MeterDetailStatTile(
             label: l10n.utilitiesStatsProjectionTile,
-            value: stats.projection.projectedSettlement.toStringAsFixed(2),
+            value: utilitiesMoney(
+              context,
+              stats.projection.projectedSettlement,
+              stats.currency,
+            ),
             unit: '',
             color: colors.accent,
           ),

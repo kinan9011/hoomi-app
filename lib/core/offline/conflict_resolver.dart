@@ -39,6 +39,11 @@ sealed class ConflictResolution {
   /// Factory: ordinary sync, no conflict.
   const factory ConflictResolution.convergedSync() = ConvergedSync;
 
+  /// The server is unchanged since the queued mutation's baseline (D-05):
+  /// no conflict, so the engine replays the local mutation and writes no
+  /// trace.
+  const factory ConflictResolution.ordinarySync() = OrdinarySync;
+
   /// LWW with the server newer. The server's snapshot is authoritative;
   /// the engine overwrites the local cache with it.
   const factory ConflictResolution.lwwServerNewer({
@@ -96,6 +101,18 @@ class ConvergedSync extends ConflictResolution {
   ResolutionWinner? get winner => null;
   @override
   String? get resolvedSnapshotJson => null;
+}
+
+class OrdinarySync extends ConflictResolution {
+  const OrdinarySync();
+  @override
+  ConflictKind? get kind => null;
+  @override
+  ResolutionWinner get winner => ResolutionWinner.local;
+  @override
+  String? get resolvedSnapshotJson => null;
+  @override
+  bool get replayLocal => true;
 }
 
 class LwwServerNewer extends ConflictResolution {
@@ -229,19 +246,16 @@ class ConflictResolver {
         localSnapshotJson: localSnapshotJson,
       );
     }
-    if (_timestampsEqual(serverUpdatedAt, baselineUpdatedAt)) {
-      if (_payloadsEqual(serverSnapshotJson, localSnapshotJson)) {
-        return const ConflictResolution.convergedSync();
-      }
-      // D-04: equal timestamps with differing content → server fallback.
-      return ConflictResolution.lwwServerNewer(
-        serverSnapshotJson: serverSnapshotJson,
-        localSnapshotJson: localSnapshotJson,
-      );
-    }
     if (_payloadsEqual(serverSnapshotJson, localSnapshotJson)) {
       return const ConflictResolution.convergedSync();
     }
+    if (_timestampsEqual(serverUpdatedAt, baselineUpdatedAt)) {
+      // D-05: nobody touched the server row since the user's baseline, so
+      // this is an ordinary replay, not a conflict.
+      return const ConflictResolution.ordinarySync();
+    }
+    // The server drifted past the baseline: server wins. Deliberately not
+    // compared against the (device-clock) local mutation time (T-161-03).
     if (serverUpdatedAt.isAfter(baselineUpdatedAt)) {
       return ConflictResolution.lwwServerNewer(
         serverSnapshotJson: serverSnapshotJson,
@@ -259,12 +273,18 @@ class ConflictResolver {
     required DateTime? baselineUpdatedAt,
     required String? serverSnapshotJson,
     required String localSnapshotJson,
+    DateTime? serverUpdatedAt,
     bool fetchFailed = false,
   }) {
     if (fetchFailed) return const ConflictResolution.retryNextCycle();
     if (serverSnapshotJson == null) {
       // Both sides deleted (D-09) — convergence, not a conflict.
       return const ConflictResolution.convergedSync();
+    }
+    if (baselineUpdatedAt != null &&
+        _timestampsEqual(serverUpdatedAt, baselineUpdatedAt)) {
+      // D-05: server unchanged since the baseline — plain delete, no trace.
+      return const ConflictResolution.ordinarySync();
     }
     // Server has content; local delete still wins (D-06, D-08) but the
     // trace surfaces the server snapshot that was overridden.

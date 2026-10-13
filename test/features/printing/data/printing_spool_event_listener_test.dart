@@ -62,9 +62,10 @@ class _TrackingSpoolsController extends PrintingSpoolsController {
 
   static int instances = 0;
   final int id = instances++;
+  int loads = 0;
 
   @override
-  Future<void> load() async {}
+  Future<void> load() async => loads++;
 }
 
 class _TrackingPrintersController extends PrintingPrintersController {
@@ -110,11 +111,15 @@ class _TrackingSpoolDetailController extends PrintingSpoolDetailController {
        );
 
   static final Map<String, int> instances = <String, int>{};
+  int refreshes = 0;
 
   @override
   Future<void> load() async {
     instances[state.spoolId] = (instances[state.spoolId] ?? 0) + 1;
   }
+
+  @override
+  Future<void> refresh() async => refreshes++;
 }
 
 void main() {
@@ -270,7 +275,9 @@ void main() {
       },
     );
 
-    test('printingSpoolCreated invalidates spools controller', () async {
+    // Spool events reload the list in place: invalidating it would drop
+    // the user's search / archived / type filters.
+    test('printingSpoolCreated reloads the spools list in place', () async {
       final beforeNotifier =
           container.read(printingSpoolsControllerProvider.notifier)
               as _TrackingSpoolsController;
@@ -285,10 +292,11 @@ void main() {
       final afterNotifier =
           container.read(printingSpoolsControllerProvider.notifier)
               as _TrackingSpoolsController;
-      expect(afterNotifier.id, isNot(beforeNotifier.id));
+      expect(afterNotifier.id, beforeNotifier.id);
+      expect(afterNotifier.loads, 1);
     });
 
-    test('printingSpoolDeleted invalidates spools controller', () async {
+    test('printingSpoolDeleted reloads the spools list in place', () async {
       final beforeNotifier =
           container.read(printingSpoolsControllerProvider.notifier)
               as _TrackingSpoolsController;
@@ -297,7 +305,8 @@ void main() {
       final afterNotifier =
           container.read(printingSpoolsControllerProvider.notifier)
               as _TrackingSpoolsController;
-      expect(afterNotifier.id, isNot(beforeNotifier.id));
+      expect(afterNotifier.id, beforeNotifier.id);
+      expect(afterNotifier.loads, 1);
     });
 
     test('printingPrinterCreated invalidates printers controller', () async {
@@ -344,7 +353,7 @@ void main() {
     );
 
     test(
-      'printingSpoolBatch invalidates list once AND each detail id once',
+      'printingSpoolBatch reloads the list once AND invalidates each detail',
       () async {
         // Pre-warm three detail providers so the family instantiates.
         final beforeA =
@@ -369,7 +378,8 @@ void main() {
         final afterListNotifier =
             container.read(printingSpoolsControllerProvider.notifier)
                 as _TrackingSpoolsController;
-        expect(afterListNotifier.id, isNot(beforeListNotifier.id));
+        expect(afterListNotifier.id, beforeListNotifier.id);
+        expect(afterListNotifier.loads, 1);
 
         // Each detail provider should have been re-created.
         final afterA =
@@ -384,6 +394,26 @@ void main() {
         expect(identical(afterA, beforeA), isFalse);
         expect(identical(afterB, beforeB), isFalse);
         expect(identical(afterC, beforeC), isFalse);
+      },
+    );
+
+    test(
+      'printingSpoolUpdated reloads the list and refreshes an open detail',
+      () async {
+        final detail =
+            container.read(
+                  printingSpoolDetailControllerProvider('s-9').notifier,
+                )
+                as _TrackingSpoolDetailController;
+        eventController.add(
+          WsEvent.printingSpoolUpdated(spoolId: 's-9', filamentName: 'PLA'),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final list =
+            container.read(printingSpoolsControllerProvider.notifier)
+                as _TrackingSpoolsController;
+        expect(list.loads, 1);
+        expect(detail.refreshes, 1);
       },
     );
 

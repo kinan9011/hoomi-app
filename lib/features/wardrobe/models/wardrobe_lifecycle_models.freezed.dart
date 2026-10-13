@@ -2602,6 +2602,22 @@ mixin _$WardrobeLendingDetail {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get nextReminderAt => throw _privateConstructorUsedError;
 
+  /// Stored due-back instant (`due_back`). Older rows may lack it; read
+  /// [dueBack] instead.
+  @JsonKey(
+    name: 'due_back',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  DateTime? get storedDueBack => throw _privateConstructorUsedError;
+
+  /// Who the item was lent to.
+  String? get contact => throw _privateConstructorUsedError;
+
+  /// Notes written when the item came back (separate from the lend-time
+  /// [conditionNotes]).
+  String? get returnNotes => throw _privateConstructorUsedError;
+
   /// Serializes this WardrobeLendingDetail to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -2639,6 +2655,14 @@ abstract class $WardrobeLendingDetailCopyWith<$Res> {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? nextReminderAt,
+    @JsonKey(
+      name: 'due_back',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? storedDueBack,
+    String? contact,
+    String? returnNotes,
   });
 }
 
@@ -2673,6 +2697,9 @@ class _$WardrobeLendingDetailCopyWithImpl<
     Object? conditionNotes = freezed,
     Object? reminderDays = freezed,
     Object? nextReminderAt = freezed,
+    Object? storedDueBack = freezed,
+    Object? contact = freezed,
+    Object? returnNotes = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2728,6 +2755,18 @@ class _$WardrobeLendingDetailCopyWithImpl<
                 ? _value.nextReminderAt
                 : nextReminderAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            storedDueBack: freezed == storedDueBack
+                ? _value.storedDueBack
+                : storedDueBack // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            contact: freezed == contact
+                ? _value.contact
+                : contact // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            returnNotes: freezed == returnNotes
+                ? _value.returnNotes
+                : returnNotes // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2763,6 +2802,14 @@ abstract class _$$WardrobeLendingDetailImplCopyWith<$Res>
       toJson: _nullableDateTimeToJson,
     )
     DateTime? nextReminderAt,
+    @JsonKey(
+      name: 'due_back',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? storedDueBack,
+    String? contact,
+    String? returnNotes,
   });
 }
 
@@ -2794,6 +2841,9 @@ class __$$WardrobeLendingDetailImplCopyWithImpl<$Res>
     Object? conditionNotes = freezed,
     Object? reminderDays = freezed,
     Object? nextReminderAt = freezed,
+    Object? storedDueBack = freezed,
+    Object? contact = freezed,
+    Object? returnNotes = freezed,
   }) {
     return _then(
       _$WardrobeLendingDetailImpl(
@@ -2849,6 +2899,18 @@ class __$$WardrobeLendingDetailImplCopyWithImpl<$Res>
             ? _value.nextReminderAt
             : nextReminderAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        storedDueBack: freezed == storedDueBack
+            ? _value.storedDueBack
+            : storedDueBack // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        contact: freezed == contact
+            ? _value.contact
+            : contact // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        returnNotes: freezed == returnNotes
+            ? _value.returnNotes
+            : returnNotes // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2857,7 +2919,7 @@ class __$$WardrobeLendingDetailImplCopyWithImpl<$Res>
 /// @nodoc
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-class _$WardrobeLendingDetailImpl implements _WardrobeLendingDetail {
+class _$WardrobeLendingDetailImpl extends _WardrobeLendingDetail {
   const _$WardrobeLendingDetailImpl({
     required this.id,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -2878,7 +2940,15 @@ class _$WardrobeLendingDetailImpl implements _WardrobeLendingDetail {
       toJson: _nullableDateTimeToJson,
     )
     this.nextReminderAt,
-  });
+    @JsonKey(
+      name: 'due_back',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.storedDueBack,
+    this.contact,
+    this.returnNotes,
+  }) : super._();
 
   factory _$WardrobeLendingDetailImpl.fromJson(Map<String, dynamic> json) =>
       _$$WardrobeLendingDetailImplFromJson(json);
@@ -2913,9 +2983,28 @@ class _$WardrobeLendingDetailImpl implements _WardrobeLendingDetail {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? nextReminderAt;
 
+  /// Stored due-back instant (`due_back`). Older rows may lack it; read
+  /// [dueBack] instead.
+  @override
+  @JsonKey(
+    name: 'due_back',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  final DateTime? storedDueBack;
+
+  /// Who the item was lent to.
+  @override
+  final String? contact;
+
+  /// Notes written when the item came back (separate from the lend-time
+  /// [conditionNotes]).
+  @override
+  final String? returnNotes;
+
   @override
   String toString() {
-    return 'WardrobeLendingDetail(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, groupId: $groupId, itemId: $itemId, hostLendingRecordId: $hostLendingRecordId, depositMinor: $depositMinor, currency: $currency, conditionBefore: $conditionBefore, conditionAfter: $conditionAfter, conditionNotes: $conditionNotes, reminderDays: $reminderDays, nextReminderAt: $nextReminderAt)';
+    return 'WardrobeLendingDetail(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, groupId: $groupId, itemId: $itemId, hostLendingRecordId: $hostLendingRecordId, depositMinor: $depositMinor, currency: $currency, conditionBefore: $conditionBefore, conditionAfter: $conditionAfter, conditionNotes: $conditionNotes, reminderDays: $reminderDays, nextReminderAt: $nextReminderAt, storedDueBack: $storedDueBack, contact: $contact, returnNotes: $returnNotes)';
   }
 
   @override
@@ -2945,7 +3034,12 @@ class _$WardrobeLendingDetailImpl implements _WardrobeLendingDetail {
             (identical(other.reminderDays, reminderDays) ||
                 other.reminderDays == reminderDays) &&
             (identical(other.nextReminderAt, nextReminderAt) ||
-                other.nextReminderAt == nextReminderAt));
+                other.nextReminderAt == nextReminderAt) &&
+            (identical(other.storedDueBack, storedDueBack) ||
+                other.storedDueBack == storedDueBack) &&
+            (identical(other.contact, contact) || other.contact == contact) &&
+            (identical(other.returnNotes, returnNotes) ||
+                other.returnNotes == returnNotes));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2965,6 +3059,9 @@ class _$WardrobeLendingDetailImpl implements _WardrobeLendingDetail {
     conditionNotes,
     reminderDays,
     nextReminderAt,
+    storedDueBack,
+    contact,
+    returnNotes,
   );
 
   /// Create a copy of WardrobeLendingDetail
@@ -2985,7 +3082,7 @@ class _$WardrobeLendingDetailImpl implements _WardrobeLendingDetail {
   }
 }
 
-abstract class _WardrobeLendingDetail implements WardrobeLendingDetail {
+abstract class _WardrobeLendingDetail extends WardrobeLendingDetail {
   const factory _WardrobeLendingDetail({
     required final String id,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -3006,7 +3103,16 @@ abstract class _WardrobeLendingDetail implements WardrobeLendingDetail {
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? nextReminderAt,
+    @JsonKey(
+      name: 'due_back',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? storedDueBack,
+    final String? contact,
+    final String? returnNotes,
   }) = _$WardrobeLendingDetailImpl;
+  const _WardrobeLendingDetail._() : super._();
 
   factory _WardrobeLendingDetail.fromJson(Map<String, dynamic> json) =
       _$WardrobeLendingDetailImpl.fromJson;
@@ -3040,6 +3146,25 @@ abstract class _WardrobeLendingDetail implements WardrobeLendingDetail {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get nextReminderAt;
+
+  /// Stored due-back instant (`due_back`). Older rows may lack it; read
+  /// [dueBack] instead.
+  @override
+  @JsonKey(
+    name: 'due_back',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  DateTime? get storedDueBack;
+
+  /// Who the item was lent to.
+  @override
+  String? get contact;
+
+  /// Notes written when the item came back (separate from the lend-time
+  /// [conditionNotes]).
+  @override
+  String? get returnNotes;
 
   /// Create a copy of WardrobeLendingDetail
   /// with the given fields replaced by the non-null parameter values.

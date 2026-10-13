@@ -771,11 +771,12 @@ void main() {
       expect(category.parentId, isNull);
     });
 
-    test('parent_id set parses as non-null parentId', () {
+    test('parentCategoryId set parses as non-null parentId', () {
+      // Backend CategoryOutV2 uses camelCase `parentCategoryId`.
       final json = {
         'id': 'c2',
         'name': 'Fast Food',
-        'parent_id': 'c1',
+        'parentCategoryId': 'c1',
         'color': '#F44336',
         'icon': 'fastfood_outlined',
       };

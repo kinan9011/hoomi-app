@@ -45,11 +45,14 @@ void main() {
   late CancelToken cancelToken;
   late WardrobeLifecycleController controller;
 
+  var lendingChanged = 0;
+
   WardrobeLifecycleController build() => WardrobeLifecycleController(
     itemId: 'item-1',
     lifecycleRepository: lifecycleRepository,
     planningRepository: planningRepository,
     cancelToken: cancelToken,
+    onLendingChanged: () => lendingChanged++,
   );
 
   void stubDefaults() {
@@ -88,6 +91,7 @@ void main() {
     lifecycleRepository = _MockLifecycleRepository();
     planningRepository = _MockPlanningRepository();
     cancelToken = CancelToken();
+    lendingChanged = 0;
     stubDefaults();
     controller = build();
   });
@@ -386,11 +390,23 @@ void main() {
         ),
       ).thenAnswer((_) async => lending.copyWith(conditionAfter: 'good'));
 
-      final ok = await controller.returnLent();
+      final ok = await controller.returnLent(notes: 'All good');
 
       expect(ok, isTrue);
       expect(controller.state.isLentOut, isFalse);
       expect(controller.state.returnStatus, WardrobeMutationStatus.success);
+      // The group-wide /wardrobe/lending list is told to refresh.
+      expect(lendingChanged, 1);
+      final sent =
+          verify(
+                () => lifecycleRepository.returnLent(
+                  'item-1',
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as WardrobeLendReturnRequest;
+      expect(sent.notes, 'All good');
     });
 
     test('returnLent is a no-op when nothing is currently lent out', () async {

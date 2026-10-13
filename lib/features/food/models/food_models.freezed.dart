@@ -663,7 +663,7 @@ FoodItemBatchCreate _$FoodItemBatchCreateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$FoodItemBatchCreate {
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   num get quantity => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
@@ -671,7 +671,9 @@ mixin _$FoodItemBatchCreate {
     includeIfNull: false,
   )
   DateTime? get expiryDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price => throw _privateConstructorUsedError;
   String get batchNumber => throw _privateConstructorUsedError;
   String get lotNumber => throw _privateConstructorUsedError;
@@ -702,15 +704,14 @@ abstract class $FoodItemBatchCreateCopyWith<$Res> {
   ) = _$FoodItemBatchCreateCopyWithImpl<$Res, FoodItemBatchCreate>;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson) num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     String batchNumber,
     String lotNumber,
     String manufacturer,
@@ -798,15 +799,14 @@ abstract class _$$FoodItemBatchCreateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson) num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     String batchNumber,
     String lotNumber,
     String manufacturer,
@@ -887,15 +887,15 @@ class __$$FoodItemBatchCreateImplCopyWithImpl<$Res>
 @JsonSerializable(explicitToJson: true)
 class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
   const _$FoodItemBatchCreateImpl({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
+    required this.quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     this.expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    this.price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) this.price,
     required this.batchNumber,
     required this.lotNumber,
     required this.manufacturer,
@@ -912,7 +912,7 @@ class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
       _$$FoodItemBatchCreateImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   final num quantity;
   @override
   @JsonKey(
@@ -921,8 +921,10 @@ class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
     includeIfNull: false,
   )
   final DateTime? expiryDate;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   final num? price;
   @override
   final String batchNumber;
@@ -999,7 +1001,7 @@ class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
 
 abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
   const factory _FoodItemBatchCreate({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
     required final num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -1007,8 +1009,7 @@ abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
       includeIfNull: false,
     )
     final DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    final num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) final num? price,
     required final String batchNumber,
     required final String lotNumber,
     required final String manufacturer,
@@ -1025,7 +1026,7 @@ abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
       _$FoodItemBatchCreateImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   num get quantity;
   @override
   @JsonKey(
@@ -1034,8 +1035,10 @@ abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
     includeIfNull: false,
   )
   DateTime? get expiryDate;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price;
   @override
   String get batchNumber;
@@ -1067,24 +1070,19 @@ FoodItemBatchUpdate _$FoodItemBatchUpdateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$FoodItemBatchUpdate {
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   num get quantity => throw _privateConstructorUsedError;
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   DateTime? get expiryDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents;
+  /// null goes out as 0 (no price), since an omitted price is "unchanged".
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson)
   num? get price => throw _privateConstructorUsedError;
   String get batchNumber => throw _privateConstructorUsedError;
   String get lotNumber => throw _privateConstructorUsedError;
   String get manufacturer => throw _privateConstructorUsedError;
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
 
@@ -1106,23 +1104,14 @@ abstract class $FoodItemBatchUpdateCopyWith<$Res> {
   ) = _$FoodItemBatchUpdateCopyWithImpl<$Res, FoodItemBatchUpdate>;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson) num quantity,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson) num? price,
     String batchNumber,
     String lotNumber,
     String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? purchaseDate,
     String notes,
   });
@@ -1202,23 +1191,14 @@ abstract class _$$FoodItemBatchUpdateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson) num quantity,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson) num? price,
     String batchNumber,
     String lotNumber,
     String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? purchaseDate,
     String notes,
   });
@@ -1291,23 +1271,15 @@ class __$$FoodItemBatchUpdateImplCopyWithImpl<$Res>
 @JsonSerializable(explicitToJson: true)
 class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
   const _$FoodItemBatchUpdateImpl({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
+    required this.quantity,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     this.expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    this.price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson) this.price,
     required this.batchNumber,
     required this.lotNumber,
     required this.manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     this.purchaseDate,
     required this.notes,
   });
@@ -1316,17 +1288,16 @@ class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
       _$$FoodItemBatchUpdateImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   final num quantity;
   @override
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   final DateTime? expiryDate;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents;
+  /// null goes out as 0 (no price), since an omitted price is "unchanged".
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson)
   final num? price;
   @override
   final String batchNumber;
@@ -1335,11 +1306,7 @@ class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
   @override
   final String manufacturer;
   @override
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   final DateTime? purchaseDate;
   @override
   final String notes;
@@ -1403,24 +1370,16 @@ class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
 
 abstract class _FoodItemBatchUpdate implements FoodItemBatchUpdate {
   const factory _FoodItemBatchUpdate({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
     required final num quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     final DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson)
     final num? price,
     required final String batchNumber,
     required final String lotNumber,
     required final String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     final DateTime? purchaseDate,
     required final String notes,
   }) = _$FoodItemBatchUpdateImpl;
@@ -1429,17 +1388,16 @@ abstract class _FoodItemBatchUpdate implements FoodItemBatchUpdate {
       _$FoodItemBatchUpdateImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   num get quantity;
   @override
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   DateTime? get expiryDate;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents;
+  /// null goes out as 0 (no price), since an omitted price is "unchanged".
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson)
   num? get price;
   @override
   String get batchNumber;
@@ -1448,11 +1406,7 @@ abstract class _FoodItemBatchUpdate implements FoodItemBatchUpdate {
   @override
   String get manufacturer;
   @override
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   DateTime? get purchaseDate;
   @override
   String get notes;
@@ -1476,7 +1430,9 @@ mixin _$FoodItemBatchOut {
   num get quantity => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expiryDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price => throw _privateConstructorUsedError;
   String get batchNumber => throw _privateConstructorUsedError;
   String get lotNumber => throw _privateConstructorUsedError;
@@ -1513,8 +1469,7 @@ abstract class $FoodItemBatchOutCopyWith<$Res> {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     String batchNumber,
     String lotNumber,
     String manufacturer,
@@ -1628,8 +1583,7 @@ abstract class _$$FoodItemBatchOutImplCopyWith<$Res>
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     String batchNumber,
     String lotNumber,
     String manufacturer,
@@ -1735,8 +1689,7 @@ class _$FoodItemBatchOutImpl implements _FoodItemBatchOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    this.price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) this.price,
     required this.batchNumber,
     required this.lotNumber,
     required this.manufacturer,
@@ -1762,8 +1715,10 @@ class _$FoodItemBatchOutImpl implements _FoodItemBatchOut {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? expiryDate;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   final num? price;
   @override
   final String batchNumber;
@@ -1861,8 +1816,7 @@ abstract class _FoodItemBatchOut implements FoodItemBatchOut {
     required final num quantity,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? expiryDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    final num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) final num? price,
     required final String batchNumber,
     required final String lotNumber,
     required final String manufacturer,
@@ -1888,8 +1842,10 @@ abstract class _FoodItemBatchOut implements FoodItemBatchOut {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expiryDate;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price;
   @override
   String get batchNumber;
@@ -2715,7 +2671,9 @@ mixin _$FoodItemOut {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expiryDate => throw _privateConstructorUsedError;
   int get lowStockThreshold => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price => throw _privateConstructorUsedError;
   String get barcode => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -2760,8 +2718,7 @@ abstract class $FoodItemOutCopyWith<$Res> {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     int lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     String barcode,
     String notes,
     String icon,
@@ -2954,8 +2911,7 @@ abstract class _$$FoodItemOutImplCopyWith<$Res>
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     int lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     String barcode,
     String notes,
     String icon,
@@ -3114,8 +3070,7 @@ class _$FoodItemOutImpl implements _FoodItemOut {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.expiryDate,
     required this.lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    this.price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) this.price,
     required this.barcode,
     required this.notes,
     required this.icon,
@@ -3155,8 +3110,10 @@ class _$FoodItemOutImpl implements _FoodItemOut {
   final DateTime? expiryDate;
   @override
   final int lowStockThreshold;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   final num? price;
   @override
   final String barcode;
@@ -3302,8 +3259,7 @@ abstract class _FoodItemOut implements FoodItemOut {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? expiryDate,
     required final int lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    final num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) final num? price,
     required final String barcode,
     required final String notes,
     required final String icon,
@@ -3341,8 +3297,10 @@ abstract class _FoodItemOut implements FoodItemOut {
   DateTime? get expiryDate;
   @override
   int get lowStockThreshold;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price;
   @override
   String get barcode;
@@ -3395,6 +3353,10 @@ mixin _$FoodItemQuery {
   String? get locationId => throw _privateConstructorUsedError;
   int? get limit => throw _privateConstructorUsedError;
   int? get offset => throw _privateConstructorUsedError;
+  String? get sort => throw _privateConstructorUsedError;
+  String? get order => throw _privateConstructorUsedError;
+  int? get expiresWithinDays => throw _privateConstructorUsedError;
+  bool? get includeConsumed => throw _privateConstructorUsedError;
 
   /// Serializes this FoodItemQuery to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3423,6 +3385,10 @@ abstract class $FoodItemQueryCopyWith<$Res> {
     String? locationId,
     int? limit,
     int? offset,
+    String? sort,
+    String? order,
+    int? expiresWithinDays,
+    bool? includeConsumed,
   });
 }
 
@@ -3450,6 +3416,10 @@ class _$FoodItemQueryCopyWithImpl<$Res, $Val extends FoodItemQuery>
     Object? locationId = freezed,
     Object? limit = freezed,
     Object? offset = freezed,
+    Object? sort = freezed,
+    Object? order = freezed,
+    Object? expiresWithinDays = freezed,
+    Object? includeConsumed = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3489,6 +3459,22 @@ class _$FoodItemQueryCopyWithImpl<$Res, $Val extends FoodItemQuery>
                 ? _value.offset
                 : offset // ignore: cast_nullable_to_non_nullable
                       as int?,
+            sort: freezed == sort
+                ? _value.sort
+                : sort // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            order: freezed == order
+                ? _value.order
+                : order // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            expiresWithinDays: freezed == expiresWithinDays
+                ? _value.expiresWithinDays
+                : expiresWithinDays // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            includeConsumed: freezed == includeConsumed
+                ? _value.includeConsumed
+                : includeConsumed // ignore: cast_nullable_to_non_nullable
+                      as bool?,
           )
           as $Val,
     );
@@ -3514,6 +3500,10 @@ abstract class _$$FoodItemQueryImplCopyWith<$Res>
     String? locationId,
     int? limit,
     int? offset,
+    String? sort,
+    String? order,
+    int? expiresWithinDays,
+    bool? includeConsumed,
   });
 }
 
@@ -3540,6 +3530,10 @@ class __$$FoodItemQueryImplCopyWithImpl<$Res>
     Object? locationId = freezed,
     Object? limit = freezed,
     Object? offset = freezed,
+    Object? sort = freezed,
+    Object? order = freezed,
+    Object? expiresWithinDays = freezed,
+    Object? includeConsumed = freezed,
   }) {
     return _then(
       _$FoodItemQueryImpl(
@@ -3579,6 +3573,22 @@ class __$$FoodItemQueryImplCopyWithImpl<$Res>
             ? _value.offset
             : offset // ignore: cast_nullable_to_non_nullable
                   as int?,
+        sort: freezed == sort
+            ? _value.sort
+            : sort // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        order: freezed == order
+            ? _value.order
+            : order // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        expiresWithinDays: freezed == expiresWithinDays
+            ? _value.expiresWithinDays
+            : expiresWithinDays // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        includeConsumed: freezed == includeConsumed
+            ? _value.includeConsumed
+            : includeConsumed // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }
@@ -3597,6 +3607,10 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
     this.locationId,
     this.limit,
     this.offset,
+    this.sort,
+    this.order,
+    this.expiresWithinDays,
+    this.includeConsumed,
   }) : super._();
 
   factory _$FoodItemQueryImpl.fromJson(Map<String, dynamic> json) =>
@@ -3620,10 +3634,18 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
   final int? limit;
   @override
   final int? offset;
+  @override
+  final String? sort;
+  @override
+  final String? order;
+  @override
+  final int? expiresWithinDays;
+  @override
+  final bool? includeConsumed;
 
   @override
   String toString() {
-    return 'FoodItemQuery(q: $q, name: $name, categoryId: $categoryId, expired: $expired, expiringSoon: $expiringSoon, lowStock: $lowStock, locationId: $locationId, limit: $limit, offset: $offset)';
+    return 'FoodItemQuery(q: $q, name: $name, categoryId: $categoryId, expired: $expired, expiringSoon: $expiringSoon, lowStock: $lowStock, locationId: $locationId, limit: $limit, offset: $offset, sort: $sort, order: $order, expiresWithinDays: $expiresWithinDays, includeConsumed: $includeConsumed)';
   }
 
   @override
@@ -3643,7 +3665,13 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
             (identical(other.locationId, locationId) ||
                 other.locationId == locationId) &&
             (identical(other.limit, limit) || other.limit == limit) &&
-            (identical(other.offset, offset) || other.offset == offset));
+            (identical(other.offset, offset) || other.offset == offset) &&
+            (identical(other.sort, sort) || other.sort == sort) &&
+            (identical(other.order, order) || other.order == order) &&
+            (identical(other.expiresWithinDays, expiresWithinDays) ||
+                other.expiresWithinDays == expiresWithinDays) &&
+            (identical(other.includeConsumed, includeConsumed) ||
+                other.includeConsumed == includeConsumed));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3659,6 +3687,10 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
     locationId,
     limit,
     offset,
+    sort,
+    order,
+    expiresWithinDays,
+    includeConsumed,
   );
 
   /// Create a copy of FoodItemQuery
@@ -3686,6 +3718,10 @@ abstract class _FoodItemQuery extends FoodItemQuery {
     final String? locationId,
     final int? limit,
     final int? offset,
+    final String? sort,
+    final String? order,
+    final int? expiresWithinDays,
+    final bool? includeConsumed,
   }) = _$FoodItemQueryImpl;
   const _FoodItemQuery._() : super._();
 
@@ -3710,6 +3746,14 @@ abstract class _FoodItemQuery extends FoodItemQuery {
   int? get limit;
   @override
   int? get offset;
+  @override
+  String? get sort;
+  @override
+  String? get order;
+  @override
+  int? get expiresWithinDays;
+  @override
+  bool? get includeConsumed;
 
   /// Create a copy of FoodItemQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -3918,7 +3962,7 @@ ConsumeRequest _$ConsumeRequestFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ConsumeRequest {
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   num get quantity => throw _privateConstructorUsedError;
 
   /// Serializes this ConsumeRequest to a JSON map.
@@ -3939,7 +3983,7 @@ abstract class $ConsumeRequestCopyWith<$Res> {
   ) = _$ConsumeRequestCopyWithImpl<$Res, ConsumeRequest>;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson) num quantity,
   });
 }
 
@@ -3980,7 +4024,7 @@ abstract class _$$ConsumeRequestImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson) num quantity,
   });
 }
 
@@ -4013,14 +4057,15 @@ class __$$ConsumeRequestImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ConsumeRequestImpl implements _ConsumeRequest {
   const _$ConsumeRequestImpl({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
+    required this.quantity,
   });
 
   factory _$ConsumeRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$ConsumeRequestImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   final num quantity;
 
   @override
@@ -4060,7 +4105,7 @@ class _$ConsumeRequestImpl implements _ConsumeRequest {
 
 abstract class _ConsumeRequest implements ConsumeRequest {
   const factory _ConsumeRequest({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
     required final num quantity,
   }) = _$ConsumeRequestImpl;
 
@@ -4068,7 +4113,7 @@ abstract class _ConsumeRequest implements ConsumeRequest {
       _$ConsumeRequestImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _wireQuantityToJson)
   num get quantity;
 
   /// Create a copy of ConsumeRequest
@@ -4344,7 +4389,9 @@ FoodStats _$FoodStatsFromJson(Map<String, dynamic> json) {
 mixin _$FoodStats {
   int get totalItems => throw _privateConstructorUsedError;
   int get expiringSoon => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+
+  /// Sum of active batch prices in major currency units (wire: cents).
+  @JsonKey(fromJson: _centsOrZeroFromJson, toJson: _centsOrZeroToJson)
   num get stockValue => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
   num get healthScore => throw _privateConstructorUsedError;
@@ -4367,7 +4414,8 @@ abstract class $FoodStatsCopyWith<$Res> {
   $Res call({
     int totalItems,
     int expiringSoon,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num stockValue,
+    @JsonKey(fromJson: _centsOrZeroFromJson, toJson: _centsOrZeroToJson)
+    num stockValue,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num healthScore,
   });
 }
@@ -4428,7 +4476,8 @@ abstract class _$$FoodStatsImplCopyWith<$Res>
   $Res call({
     int totalItems,
     int expiringSoon,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num stockValue,
+    @JsonKey(fromJson: _centsOrZeroFromJson, toJson: _centsOrZeroToJson)
+    num stockValue,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num healthScore,
   });
 }
@@ -4481,7 +4530,8 @@ class _$FoodStatsImpl implements _FoodStats {
   const _$FoodStatsImpl({
     required this.totalItems,
     required this.expiringSoon,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.stockValue = 0,
+    @JsonKey(fromJson: _centsOrZeroFromJson, toJson: _centsOrZeroToJson)
+    this.stockValue = 0,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.healthScore = 0,
   });
 
@@ -4492,8 +4542,10 @@ class _$FoodStatsImpl implements _FoodStats {
   final int totalItems;
   @override
   final int expiringSoon;
+
+  /// Sum of active batch prices in major currency units (wire: cents).
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _centsOrZeroFromJson, toJson: _centsOrZeroToJson)
   final num stockValue;
   @override
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
@@ -4547,7 +4599,8 @@ abstract class _FoodStats implements FoodStats {
   const factory _FoodStats({
     required final int totalItems,
     required final int expiringSoon,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num stockValue,
+    @JsonKey(fromJson: _centsOrZeroFromJson, toJson: _centsOrZeroToJson)
+    final num stockValue,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num healthScore,
   }) = _$FoodStatsImpl;
 
@@ -4558,8 +4611,10 @@ abstract class _FoodStats implements FoodStats {
   int get totalItems;
   @override
   int get expiringSoon;
+
+  /// Sum of active batch prices in major currency units (wire: cents).
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _centsOrZeroFromJson, toJson: _centsOrZeroToJson)
   num get stockValue;
   @override
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
@@ -5212,6 +5267,249 @@ abstract class _FoodLocationSummary implements FoodLocationSummary {
       throw _privateConstructorUsedError;
 }
 
+FoodPriceHistoryOut _$FoodPriceHistoryOutFromJson(Map<String, dynamic> json) {
+  return _FoodPriceHistoryOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodPriceHistoryOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
+  num? get price => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
+  num? get previousPrice => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodPriceHistoryOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodPriceHistoryOutCopyWith<FoodPriceHistoryOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodPriceHistoryOutCopyWith<$Res> {
+  factory $FoodPriceHistoryOutCopyWith(
+    FoodPriceHistoryOut value,
+    $Res Function(FoodPriceHistoryOut) then,
+  ) = _$FoodPriceHistoryOutCopyWithImpl<$Res, FoodPriceHistoryOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? previousPrice,
+  });
+}
+
+/// @nodoc
+class _$FoodPriceHistoryOutCopyWithImpl<$Res, $Val extends FoodPriceHistoryOut>
+    implements $FoodPriceHistoryOutCopyWith<$Res> {
+  _$FoodPriceHistoryOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = freezed,
+    Object? price = freezed,
+    Object? previousPrice = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            previousPrice: freezed == previousPrice
+                ? _value.previousPrice
+                : previousPrice // ignore: cast_nullable_to_non_nullable
+                      as num?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodPriceHistoryOutImplCopyWith<$Res>
+    implements $FoodPriceHistoryOutCopyWith<$Res> {
+  factory _$$FoodPriceHistoryOutImplCopyWith(
+    _$FoodPriceHistoryOutImpl value,
+    $Res Function(_$FoodPriceHistoryOutImpl) then,
+  ) = __$$FoodPriceHistoryOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? previousPrice,
+  });
+}
+
+/// @nodoc
+class __$$FoodPriceHistoryOutImplCopyWithImpl<$Res>
+    extends _$FoodPriceHistoryOutCopyWithImpl<$Res, _$FoodPriceHistoryOutImpl>
+    implements _$$FoodPriceHistoryOutImplCopyWith<$Res> {
+  __$$FoodPriceHistoryOutImplCopyWithImpl(
+    _$FoodPriceHistoryOutImpl _value,
+    $Res Function(_$FoodPriceHistoryOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = freezed,
+    Object? price = freezed,
+    Object? previousPrice = freezed,
+  }) {
+    return _then(
+      _$FoodPriceHistoryOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        previousPrice: freezed == previousPrice
+            ? _value.previousPrice
+            : previousPrice // ignore: cast_nullable_to_non_nullable
+                  as num?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodPriceHistoryOutImpl implements _FoodPriceHistoryOut {
+  const _$FoodPriceHistoryOutImpl({
+    required this.id,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.createdAt,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) this.price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) this.previousPrice,
+  });
+
+  factory _$FoodPriceHistoryOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodPriceHistoryOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
+  final num? price;
+  @override
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
+  final num? previousPrice;
+
+  @override
+  String toString() {
+    return 'FoodPriceHistoryOut(id: $id, createdAt: $createdAt, price: $price, previousPrice: $previousPrice)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodPriceHistoryOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.previousPrice, previousPrice) ||
+                other.previousPrice == previousPrice));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, createdAt, price, previousPrice);
+
+  /// Create a copy of FoodPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodPriceHistoryOutImplCopyWith<_$FoodPriceHistoryOutImpl> get copyWith =>
+      __$$FoodPriceHistoryOutImplCopyWithImpl<_$FoodPriceHistoryOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodPriceHistoryOutImplToJson(this);
+  }
+}
+
+abstract class _FoodPriceHistoryOut implements FoodPriceHistoryOut {
+  const factory _FoodPriceHistoryOut({
+    required final String id,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? createdAt,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) final num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
+    final num? previousPrice,
+  }) = _$FoodPriceHistoryOutImpl;
+
+  factory _FoodPriceHistoryOut.fromJson(Map<String, dynamic> json) =
+      _$FoodPriceHistoryOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
+  num? get price;
+  @override
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
+  num? get previousPrice;
+
+  /// Create a copy of FoodPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodPriceHistoryOutImplCopyWith<_$FoodPriceHistoryOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 FoodAuditLogOut _$FoodAuditLogOutFromJson(Map<String, dynamic> json) {
   return _FoodAuditLogOut.fromJson(json);
 }
@@ -5778,6 +6076,9 @@ FoodAuditLogQuery _$FoodAuditLogQueryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$FoodAuditLogQuery {
+  String? get foodItemId => throw _privateConstructorUsedError;
+  String? get action => throw _privateConstructorUsedError;
+  String? get from => throw _privateConstructorUsedError;
   int? get limit => throw _privateConstructorUsedError;
   int? get offset => throw _privateConstructorUsedError;
 
@@ -5798,7 +6099,13 @@ abstract class $FoodAuditLogQueryCopyWith<$Res> {
     $Res Function(FoodAuditLogQuery) then,
   ) = _$FoodAuditLogQueryCopyWithImpl<$Res, FoodAuditLogQuery>;
   @useResult
-  $Res call({int? limit, int? offset});
+  $Res call({
+    String? foodItemId,
+    String? action,
+    String? from,
+    int? limit,
+    int? offset,
+  });
 }
 
 /// @nodoc
@@ -5815,9 +6122,27 @@ class _$FoodAuditLogQueryCopyWithImpl<$Res, $Val extends FoodAuditLogQuery>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? limit = freezed, Object? offset = freezed}) {
+  $Res call({
+    Object? foodItemId = freezed,
+    Object? action = freezed,
+    Object? from = freezed,
+    Object? limit = freezed,
+    Object? offset = freezed,
+  }) {
     return _then(
       _value.copyWith(
+            foodItemId: freezed == foodItemId
+                ? _value.foodItemId
+                : foodItemId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            action: freezed == action
+                ? _value.action
+                : action // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            from: freezed == from
+                ? _value.from
+                : from // ignore: cast_nullable_to_non_nullable
+                      as String?,
             limit: freezed == limit
                 ? _value.limit
                 : limit // ignore: cast_nullable_to_non_nullable
@@ -5841,7 +6166,13 @@ abstract class _$$FoodAuditLogQueryImplCopyWith<$Res>
   ) = __$$FoodAuditLogQueryImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int? limit, int? offset});
+  $Res call({
+    String? foodItemId,
+    String? action,
+    String? from,
+    int? limit,
+    int? offset,
+  });
 }
 
 /// @nodoc
@@ -5857,9 +6188,27 @@ class __$$FoodAuditLogQueryImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? limit = freezed, Object? offset = freezed}) {
+  $Res call({
+    Object? foodItemId = freezed,
+    Object? action = freezed,
+    Object? from = freezed,
+    Object? limit = freezed,
+    Object? offset = freezed,
+  }) {
     return _then(
       _$FoodAuditLogQueryImpl(
+        foodItemId: freezed == foodItemId
+            ? _value.foodItemId
+            : foodItemId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        action: freezed == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        from: freezed == from
+            ? _value.from
+            : from // ignore: cast_nullable_to_non_nullable
+                  as String?,
         limit: freezed == limit
             ? _value.limit
             : limit // ignore: cast_nullable_to_non_nullable
@@ -5876,11 +6225,23 @@ class __$$FoodAuditLogQueryImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$FoodAuditLogQueryImpl extends _FoodAuditLogQuery {
-  const _$FoodAuditLogQueryImpl({this.limit, this.offset}) : super._();
+  const _$FoodAuditLogQueryImpl({
+    this.foodItemId,
+    this.action,
+    this.from,
+    this.limit,
+    this.offset,
+  }) : super._();
 
   factory _$FoodAuditLogQueryImpl.fromJson(Map<String, dynamic> json) =>
       _$$FoodAuditLogQueryImplFromJson(json);
 
+  @override
+  final String? foodItemId;
+  @override
+  final String? action;
+  @override
+  final String? from;
   @override
   final int? limit;
   @override
@@ -5888,7 +6249,7 @@ class _$FoodAuditLogQueryImpl extends _FoodAuditLogQuery {
 
   @override
   String toString() {
-    return 'FoodAuditLogQuery(limit: $limit, offset: $offset)';
+    return 'FoodAuditLogQuery(foodItemId: $foodItemId, action: $action, from: $from, limit: $limit, offset: $offset)';
   }
 
   @override
@@ -5896,13 +6257,18 @@ class _$FoodAuditLogQueryImpl extends _FoodAuditLogQuery {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FoodAuditLogQueryImpl &&
+            (identical(other.foodItemId, foodItemId) ||
+                other.foodItemId == foodItemId) &&
+            (identical(other.action, action) || other.action == action) &&
+            (identical(other.from, from) || other.from == from) &&
             (identical(other.limit, limit) || other.limit == limit) &&
             (identical(other.offset, offset) || other.offset == offset));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, limit, offset);
+  int get hashCode =>
+      Object.hash(runtimeType, foodItemId, action, from, limit, offset);
 
   /// Create a copy of FoodAuditLogQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -5922,13 +6288,24 @@ class _$FoodAuditLogQueryImpl extends _FoodAuditLogQuery {
 }
 
 abstract class _FoodAuditLogQuery extends FoodAuditLogQuery {
-  const factory _FoodAuditLogQuery({final int? limit, final int? offset}) =
-      _$FoodAuditLogQueryImpl;
+  const factory _FoodAuditLogQuery({
+    final String? foodItemId,
+    final String? action,
+    final String? from,
+    final int? limit,
+    final int? offset,
+  }) = _$FoodAuditLogQueryImpl;
   const _FoodAuditLogQuery._() : super._();
 
   factory _FoodAuditLogQuery.fromJson(Map<String, dynamic> json) =
       _$FoodAuditLogQueryImpl.fromJson;
 
+  @override
+  String? get foodItemId;
+  @override
+  String? get action;
+  @override
+  String? get from;
   @override
   int? get limit;
   @override

@@ -1,5 +1,9 @@
+import 'dart:async';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/recipes/data/recipe_add_to_list_controller.dart';
 import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
@@ -100,5 +104,59 @@ void main() {
     final state = container.read(recipeAddToListControllerProvider('r2'));
     expect(state.status, RecipeAddToListStatus.failure);
     expect(state.error, isNotNull);
+  });
+
+  test('invalid input fails fast without a request', () async {
+    final repo = _MockRepo();
+    final controller = RecipeAddToListController(repo, 'r1', CancelToken());
+    addTearDown(controller.dispose);
+
+    await controller.submit(
+      shoppingListId: 'l1',
+      servings: 2,
+      mode: 'selected',
+      selections: const [
+        IngredientSelection(ingredientId: 'i1', include: false, quantity: 0),
+      ],
+    );
+    expect(controller.state.status, RecipeAddToListStatus.failure);
+    expect(controller.state.error, isA<ValidationException>());
+
+    await controller.submit(
+      shoppingListId: '',
+      servings: 2,
+      mode: 'all',
+      selections: const [],
+    );
+    expect(controller.state.error, isA<ValidationException>());
+    verifyNever(
+      () => repo.addToShoppingList(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    );
+  });
+
+  test('a response after the sheet closed does not throw', () async {
+    final repo = _MockRepo();
+    final completer = Completer<AddToListResponse>();
+    when(
+      () => repo.addToShoppingList(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) => completer.future);
+    final controller = RecipeAddToListController(repo, 'r1', CancelToken());
+    final pending = controller.submit(
+      shoppingListId: 'l1',
+      servings: 2,
+      mode: 'all',
+      selections: const [],
+    );
+    controller.dispose();
+    completer.complete(const AddToListResponse());
+    await expectLater(pending, completes);
   });
 }

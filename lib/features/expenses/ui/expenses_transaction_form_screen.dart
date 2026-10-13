@@ -10,6 +10,8 @@ import 'package:intl/intl.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/account_list_controller.dart';
@@ -20,18 +22,18 @@ import '../data/tag_groups_list_controller.dart';
 import '../data/tags_list_controller.dart';
 import '../data/templates_list_controller.dart';
 import '../data/templates_match_controller.dart';
-import '../data/transaction_detail_controller.dart';
 import '../data/transaction_form_controller.dart';
 import '../data/transaction_list_controller.dart';
-import '../data/transaction_pictures_controller.dart';
 import '../models/expenses_models.dart';
+import '../models/expenses_money.dart';
 import 'expenses_transaction_pictures.dart';
 import 'expenses_transactions_map_view.dart';
 
 const _kNoCategory = '__none__';
 const _kNoTemplate = '__none__';
 const _kMaxPictures = 10;
-const _kCommentMaxLength = 1000;
+// Backend `TransactionCreateV2.Comment` is validated with `max=255`.
+const _kCommentMaxLength = 255;
 const _kMatchDebounce = Duration(milliseconds: 500);
 const _kOrphanGroupId = '__orphan__';
 
@@ -55,7 +57,13 @@ List<CategoryOut> filterCategoriesForType(
 }
 
 class _SplitLine {
-  const _SplitLine({this.categoryId, this.amount = ''});
+  _SplitLine({this.categoryId, this.amount = '', int? id})
+    : id = id ?? _nextId++;
+
+  static int _nextId = 0;
+
+  /// Stable identity so removing a line keeps each row's text field state.
+  final int id;
   final String? categoryId;
   final String amount;
 
@@ -65,6 +73,7 @@ class _SplitLine {
     bool clearCategory = false,
   }) {
     return _SplitLine(
+      id: id,
       categoryId: clearCategory ? null : (categoryId ?? this.categoryId),
       amount: amount ?? this.amount,
     );
@@ -108,6 +117,7 @@ class _ExpensesTransactionFormScreenState
   final _locationNameController = TextEditingController();
   final _geoLatController = TextEditingController();
   final _geoLngController = TextEditingController();
+  final _amountFocus = FocusNode();
   Timer? _matchDebounce;
   String _matchKeyword = '';
 
@@ -119,10 +129,23 @@ class _ExpensesTransactionFormScreenState
   List<String> _tagIds = const [];
 
   bool _splitEnabled = false;
+  bool _hideAmount = false;
   List<_SplitLine> _splitLines = const [];
 
   bool _submitting = false;
   bool _scanning = false;
+
+  /// Edit mode: true until the transaction has been fetched and applied.
+  bool _prefilling = false;
+  bool _prefillFailed = false;
+
+  /// Edit mode: tag ids on the server, to detect removals on save.
+  List<String> _originalTagIds = const [];
+
+  /// Edit mode: accounts of the transaction before editing (list refresh).
+  String? _originalAccountId;
+  String? _originalDestAccountId;
+  ProviderSubscription<AccountListState>? _accountsSub;
   String _templateSelectValue = _kNoTemplate;
   final List<XFile> _queuedPictures = [];
 
@@ -140,17 +163,44 @@ class _ExpensesTransactionFormScreenState
       _type == TransactionType.income || _type == TransactionType.expense;
   bool get _showDestAccount => _type == TransactionType.transfer;
   bool get _showTags => _showCategory;
-  bool get _showSplit => _showCategory;
+  // Splits can only be created; the update endpoint does not accept them.
+  bool get _showSplit => _showCategory && !_isEdit;
+
+  /// Modify-balance sends the *target* balance, which may be 0 or negative.
+  bool get _isModifyBalance => _type == TransactionType.modifyBalance;
 
   // ── Account / category helpers ──────────────────────────────────────────────
 
+  /// Wallets a transaction can be booked on: leaf accounts that are active,
+  /// plus (when editing) the wallets the transaction already uses.
   List<AccountOut> _leafAccounts(List<AccountOut> all) {
     final parentIds = <String>{};
     for (final a in all) {
       final pid = a.parentAccountId;
       if (pid != null && pid.isNotEmpty) parentIds.add(pid);
     }
-    return all.where((a) => !parentIds.contains(a.id)).toList(growable: false);
+    return all
+        .where(
+          (a) =>
+              !parentIds.contains(a.id) &&
+              (a.status == AccountStatus.active ||
+                  a.id == _originalAccountId ||
+                  a.id == _originalDestAccountId),
+        )
+        .toList(growable: false);
+  }
+
+  String get _decimalSeparator => expensesDecimalSeparator(context);
+
+  double? _parseAmount(String value) =>
+      parseExpensesAmount(value, decimalSeparator: _decimalSeparator);
+
+  /// Formats a major-unit amount for an input field using the locale's
+  /// decimal separator (`12,50` in German) without grouping.
+  String _formatAmountInput(double value) {
+    final text = value.toStringAsFixed(2);
+    final sep = _decimalSeparator;
+    return sep == '.' ? text : text.replaceAll('.', sep);
   }
 
   List<AccountOut> _destAccounts(List<AccountOut> leafs) =>
@@ -164,25 +214,40 @@ class _ExpensesTransactionFormScreenState
   @override
   void initState() {
     super.initState();
-    _accountId = widget.accountId;
+    _accountId = (widget.accountId?.isEmpty ?? true) ? null : widget.accountId;
     _date = widget.initialDate ?? DateTime.now();
-    if (!_isEdit && widget.initialAmount != null) {
-      _amountController.text = widget.initialAmount!.toStringAsFixed(2);
-    }
     if (!_isEdit && widget.initialComment != null) {
       _commentController.text = widget.initialComment!;
     }
     _commentController.addListener(_onCommentChanged);
     if (_isEdit) {
+      _prefilling = true;
       WidgetsBinding.instance.addPostFrameCallback((_) => _prefill());
     } else {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _seedDefaults());
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (widget.initialAmount != null) {
+          _amountController.text = _formatAmountInput(widget.initialAmount!);
+        }
+        _seedDefaults();
+        // Wallets may still be loading on a cold start: seed once they land.
+        _accountsSub = ref.listenManual<AccountListState>(
+          accountListControllerProvider,
+          (_, next) {
+            if (_accountId == null && next.accounts.isNotEmpty) {
+              _seedDefaults();
+            }
+          },
+        );
+      });
     }
   }
 
   @override
   void dispose() {
+    _accountsSub?.close();
     _matchDebounce?.cancel();
+    _amountFocus.dispose();
     _amountController.dispose();
     _destAmountController.dispose();
     _commentController.removeListener(_onCommentChanged);
@@ -194,93 +259,135 @@ class _ExpensesTransactionFormScreenState
   }
 
   void _seedDefaults() {
+    if (!mounted) return;
     final accounts = ref.read(accountListControllerProvider).accounts;
     final leafs = _leafAccounts(accounts);
-    if (leafs.isNotEmpty && (_accountId == null || _accountId!.isEmpty)) {
+    if (_accountId != null && !leafs.any((a) => a.id == _accountId)) {
+      // Deep link / stale wallet id that is not bookable: fall back.
+      if (leafs.isNotEmpty) _accountId = null;
+    }
+    if (leafs.isNotEmpty && _accountId == null) {
       _accountId = leafs.first.id;
     }
-    if (_type == TransactionType.transfer && _destAccountId == null) {
-      final dests = _destAccounts(leafs);
-      if (dests.length == 1) _destAccountId = dests.first.id;
-    }
-    if (mounted) setState(() {});
+    _seedDestAccount(leafs);
+    setState(() {});
+  }
+
+  /// Transfers: pre-select the destination when only one wallet is left.
+  void _seedDestAccount(List<AccountOut> leafs) {
+    if (_type != TransactionType.transfer || _destAccountId != null) return;
+    final dests = _destAccounts(leafs);
+    if (dests.length == 1) _destAccountId = dests.first.id;
   }
 
   Future<void> _prefill() async {
-    final tx = ref
-        .read(transactionDetailControllerProvider(widget.transactionId!))
-        .valueOrNull;
-    if (tx == null || !mounted) return;
-    _amountController.text = (double.tryParse(tx.amount) ?? 0).toStringAsFixed(
-      2,
-    );
-    if (tx.destAmount != '0') {
-      _destAmountController.text = (double.tryParse(tx.destAmount) ?? 0)
-          .toStringAsFixed(2);
-    }
-    _type = tx.type;
-    _accountId = tx.accountId;
-    _destAccountId = tx.destAccountId;
-    _categoryId = tx.categoryId;
-    _commentController.text = tx.comment;
-    _locationNameController.text = tx.locationName ?? '';
-    _geoLatController.text = tx.geoLatitude?.toStringAsFixed(6) ?? '';
-    _geoLngController.text = tx.geoLongitude?.toStringAsFixed(6) ?? '';
-    _date = tx.date;
-    _tagIds = const [];
-    setState(() {});
-    ref
-        .read(
-          transactionPicturesControllerProvider(widget.transactionId!).notifier,
-        )
-        .load();
+    if (!mounted) return;
+    setState(() {
+      _prefilling = true;
+      _prefillFailed = false;
+    });
+    final repo = ref.read(expensesRepositoryProvider);
+    final TransactionOut tx;
     try {
-      final tags = await ref
-          .read(expensesRepositoryProvider)
-          .getTransactionTags(widget.transactionId!);
+      // Always fetch fresh: the cached detail may predate an earlier edit.
+      tx = await repo.fetchTransaction(widget.transactionId!);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _prefilling = false;
+        _prefillFailed = true;
+      });
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _amountController.text = _formatAmountInput(tx.displayAmount);
+      if (tx.destAmount != '0') {
+        _destAmountController.text = _formatAmountInput(tx.displayDestAmount);
+      }
+      _type = tx.type;
+      _accountId = tx.accountId;
+      _destAccountId = tx.destAccountId;
+      _originalAccountId = tx.accountId;
+      _originalDestAccountId = tx.destAccountId;
+      _categoryId = tx.categoryId;
+      _commentController.text = tx.comment;
+      _hideAmount = tx.hideAmount;
+      _locationNameController.text = tx.locationName ?? '';
+      _geoLatController.text = tx.geoLatitude?.toStringAsFixed(6) ?? '';
+      _geoLngController.text = tx.geoLongitude?.toStringAsFixed(6) ?? '';
+      _date = tx.date ?? DateTime.now();
+      _tagIds = tx.tags.map((t) => t.id).toList(growable: false);
+      _originalTagIds = _tagIds;
+      _prefilling = false;
+    });
+    try {
+      final tags = await repo.getTransactionTags(widget.transactionId!);
       if (!mounted) return;
       setState(() {
         _tagIds = tags.map((t) => t.id).toList(growable: false);
+        _originalTagIds = _tagIds;
       });
     } catch (_) {
-      // Leave _tagIds empty
+      // Keep the tags embedded in the transaction payload.
     }
   }
 
   void _applyTemplate(TemplateOut t) {
+    _matchDebounce?.cancel();
     setState(() {
       _type = t.transactionType;
       if (t.accountId != null && t.accountId!.isNotEmpty) {
         _accountId = t.accountId;
       }
-      if (t.categoryId != null && t.categoryId!.isNotEmpty) {
-        _categoryId = t.categoryId;
-      }
-      _amountController.text = (double.tryParse(t.amount) ?? 0).toStringAsFixed(
-        2,
+      _categoryId = _showCategory && (t.categoryId?.isNotEmpty ?? false)
+          ? t.categoryId
+          : null;
+      // Template amounts are Int64String cents, like transactions.
+      _amountController.text = _formatAmountInput(
+        expensesMinorToMajor(t.amount),
       );
-      if (t.relatedAccountId != null && t.relatedAccountId!.isNotEmpty) {
-        _destAccountId = t.relatedAccountId;
-      }
+      _destAccountId =
+          _showDestAccount && (t.relatedAccountId?.isNotEmpty ?? false)
+          ? t.relatedAccountId
+          : null;
       if (t.relatedAccountAmount != '0') {
-        _destAmountController.text =
-            (double.tryParse(t.relatedAccountAmount) ?? 0).toStringAsFixed(2);
+        _destAmountController.text = _formatAmountInput(
+          expensesMinorToMajor(t.relatedAccountAmount),
+        );
       }
-      if (t.tagIds.isNotEmpty) _tagIds = List<String>.from(t.tagIds);
+      if (_showTags && t.tagIds.isNotEmpty) {
+        _tagIds = List<String>.from(t.tagIds);
+      }
+      if (!_showSplit) {
+        _splitEnabled = false;
+        _splitLines = const [];
+      }
       _commentController.text = t.comment;
       _templateSelectValue = t.id;
+      // Hide the suggestion list once a template has been applied.
+      _matchKeyword = '';
     });
+    // Setting the comment above re-armed the suggestion debounce.
+    _matchDebounce?.cancel();
     _clearFieldErrors();
   }
 
+  /// Debounces template suggestions: only the settled keyword is watched,
+  /// so typing does not fire one match request per keystroke.
   void _onCommentChanged() {
-    final text = _commentController.text;
-    _matchKeyword = text;
+    final text = _commentController.text.trim();
     _matchDebounce?.cancel();
-    if (text.trim().length < 2) return;
+    if (text.length < 2) {
+      if (_matchKeyword.isNotEmpty && mounted) {
+        setState(() => _matchKeyword = '');
+      }
+      return;
+    }
+    if (text == _matchKeyword) return;
     _matchDebounce = Timer(_kMatchDebounce, () {
-      if (!mounted || _matchKeyword != text) return;
-      ref.read(templatesMatchControllerProvider(text.trim()));
+      if (!mounted || _commentController.text.trim() != text) return;
+      setState(() => _matchKeyword = text);
     });
   }
 
@@ -308,7 +415,11 @@ class _ExpensesTransactionFormScreenState
     String? dateErr;
 
     final amountNum = _parseAmount(_amountController.text);
-    if (amountNum == null || amountNum <= 0) {
+    if (amountNum == null) {
+      amountErr = _amountController.text.trim().isEmpty
+          ? l10n.expensesTransactionAmountRequired
+          : l10n.expensesTransactionAmountInvalid;
+    } else if (amountNum <= 0 && !_isModifyBalance) {
       amountErr = l10n.expensesTransactionAmountInvalid;
     }
     if (_accountId == null || _accountId!.isEmpty) {
@@ -367,26 +478,7 @@ class _ExpensesTransactionFormScreenState
     return src.currency.toLowerCase() != dst.currency.toLowerCase();
   }
 
-  static String _toMinorUnits(double major) => (major * 100).round().toString();
-
-  static double? _parseAmount(String value) {
-    final compact = value.trim().replaceAll(RegExp(r'\s+'), '');
-    if (compact.isEmpty) return null;
-    final lastComma = compact.lastIndexOf(',');
-    final lastDot = compact.lastIndexOf('.');
-    String normalized;
-    if (lastComma >= 0 && lastDot >= 0) {
-      normalized = lastComma > lastDot
-          ? compact.replaceAll('.', '').replaceFirst(',', '.')
-          : compact.replaceAll(',', '');
-    } else if (lastComma >= 0) {
-      normalized = compact.replaceAll(',', '.');
-    } else {
-      normalized = compact;
-    }
-    final parsed = double.tryParse(normalized);
-    return parsed != null && parsed.isFinite ? parsed : null;
-  }
+  static String _toMinorUnits(double major) => expensesMajorToMinor(major);
 
   void _openCalculator() {
     showModalBottomSheet<void>(
@@ -397,11 +489,12 @@ class _ExpensesTransactionFormScreenState
           top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
-      builder: (_) => _CalculatorModal(
+      builder: (sheetContext) => _CalculatorModal(
         initialValue: _parseAmount(_amountController.text) ?? 0,
         onConfirm: (result) {
-          _amountController.text = result.toStringAsFixed(2);
-          Navigator.pop(context);
+          _amountController.text = _formatAmountInput(result);
+          _clearFieldErrors();
+          Navigator.pop(sheetContext);
         },
       ),
     );
@@ -424,9 +517,10 @@ class _ExpensesTransactionFormScreenState
       if (!mounted) return;
       setState(() {
         _scanning = false;
-        final amount = double.tryParse(result.amount);
-        if (amount != null && amount > 0) {
-          _amountController.text = amount.toStringAsFixed(2);
+        // Receipt amounts are Int64String cents.
+        final amount = expensesMinorToMajor(result.amount);
+        if (amount > 0) {
+          _amountController.text = _formatAmountInput(amount);
         }
         if (result.merchant.isNotEmpty && _commentController.text.isEmpty) {
           _commentController.text = result.merchant;
@@ -461,10 +555,13 @@ class _ExpensesTransactionFormScreenState
   }
 
   Future<void> _submit({required bool andAddAnother}) async {
+    // Re-entrancy guard: two taps in the same frame must not create twice.
+    if (_submitting || _prefilling) return;
     final l10n = AppLocalizations.of(context)!;
     final accounts = ref.read(accountListControllerProvider).accounts;
     final leafs = _leafAccounts(accounts);
     if (!_validate(l10n, leafs)) return;
+    FocusScope.of(context).unfocus();
 
     setState(() => _submitting = true);
 
@@ -473,7 +570,8 @@ class _ExpensesTransactionFormScreenState
         ? _toMinorUnits(_parseAmount(_destAmountController.text) ?? 0)
         : '0';
     final dateMs = _date!.millisecondsSinceEpoch.toString();
-    final tz = DateTime.now().timeZoneOffset.inMinutes;
+    // Offset at the transaction's own date (DST may differ from today).
+    final tz = _date!.timeZoneOffset.inMinutes;
 
     final geoLat = double.tryParse(_geoLatController.text.trim());
     final geoLng = double.tryParse(_geoLngController.text.trim());
@@ -488,7 +586,7 @@ class _ExpensesTransactionFormScreenState
       transactionTime: dateMs,
       timezoneUtcOffset: tz,
       comment: _commentController.text.trim(),
-      hideAmount: false,
+      hideAmount: _hideAmount,
       scheduledCreated: false,
       geoLatitude: geoLat,
       geoLongitude: geoLng,
@@ -503,8 +601,8 @@ class _ExpensesTransactionFormScreenState
       transactionFormControllerProvider(widget.transactionId).notifier,
     );
 
+    final TransactionOut tx;
     try {
-      TransactionOut tx;
       if (!_isEdit) {
         if (_splitEnabled && _splitLines.isNotEmpty) {
           final splits = _splitLines
@@ -549,47 +647,12 @@ class _ExpensesTransactionFormScreenState
             transactionTime: sharedBody.transactionTime,
             timezoneUtcOffset: sharedBody.timezoneUtcOffset,
             comment: sharedBody.comment,
+            hideAmount: sharedBody.hideAmount,
             geoLatitude: sharedBody.geoLatitude,
             geoLongitude: sharedBody.geoLongitude,
             locationName: sharedBody.locationName,
           ),
         );
-      }
-
-      if (_showTags && _tagIds.isNotEmpty) {
-        await repo.assignTransactionTags(
-          tx.id,
-          AssignTagsRequest(tagIds: _tagIds),
-        );
-      }
-
-      int failed = 0;
-      if (!_isEdit) {
-        for (final xf in _queuedPictures) {
-          try {
-            await repo.uploadPicture(tx.id, xf.path, filename: xf.name);
-          } catch (_) {
-            failed++;
-          }
-        }
-      }
-
-      if (!mounted) return;
-      ref.invalidate(transactionListControllerProvider(tx.accountId));
-      if (!mounted) return;
-
-      if (failed > 0) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(l10n.expensesFormPicturesQueueUploadError(failed)),
-          ),
-        );
-      }
-
-      if (andAddAnother) {
-        _resetForNextEntry();
-      } else {
-        context.pop(true);
       }
     } catch (_) {
       if (!mounted) return;
@@ -597,10 +660,78 @@ class _ExpensesTransactionFormScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.expensesTransactionSaveError)),
       );
+      return;
+    }
+
+    // The transaction exists from here on: follow-up failures are reported
+    // but must not leave the form re-submittable (that would duplicate it).
+    var tagsFailed = false;
+    final tagsChanged = _isEdit
+        ? !_sameIds(_tagIds, _originalTagIds)
+        : _tagIds.isNotEmpty;
+    if (_showTags && tagsChanged) {
+      try {
+        await repo.assignTransactionTags(
+          tx.id,
+          AssignTagsRequest(tagIds: _tagIds),
+        );
+      } catch (_) {
+        tagsFailed = true;
+      }
+    }
+
+    var failed = 0;
+    if (!_isEdit) {
+      for (final xf in _queuedPictures) {
+        try {
+          await repo.uploadPicture(tx.id, xf.path, filename: xf.name);
+        } catch (_) {
+          failed++;
+        }
+      }
+    }
+
+    if (!mounted) return;
+    refreshTransactionViews(
+      ref,
+      accountIds: {
+        tx.accountId,
+        tx.destAccountId,
+        _originalAccountId,
+        _originalDestAccountId,
+      },
+      transactionId: _isEdit ? tx.id : null,
+    );
+
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          tagsFailed
+              ? l10n.expensesTransactionTagsSaveError
+              : failed > 0
+              ? l10n.expensesFormPicturesQueueUploadError(failed)
+              : _isEdit
+              ? l10n.expensesTransactionUpdatedSuccess
+              : l10n.expensesTransactionSavedSuccess,
+        ),
+      ),
+    );
+
+    if (andAddAnother) {
+      _resetForNextEntry();
+    } else {
+      context.pop(true);
     }
   }
 
+  static bool _sameIds(List<String> a, List<String> b) =>
+      a.length == b.length && a.toSet().containsAll(b);
+
+  /// Keeps wallet, type and date (the usual batch-entry context) and clears
+  /// everything that is specific to the previous entry.
   void _resetForNextEntry() {
+    _matchDebounce?.cancel();
     _amountController.clear();
     _destAmountController.clear();
     _commentController.clear();
@@ -608,17 +739,17 @@ class _ExpensesTransactionFormScreenState
     _geoLatController.clear();
     _geoLngController.clear();
     _categoryId = null;
-    _destAccountId = null;
     _tagIds = const [];
     _splitEnabled = false;
     _splitLines = const [];
     _templateSelectValue = _kNoTemplate;
+    _matchKeyword = '';
     _queuedPictures.clear();
     _clearFieldErrors();
     setState(() {
       _submitting = false;
-      _date = DateTime.now();
     });
+    _amountFocus.requestFocus();
   }
 
   @override
@@ -633,9 +764,8 @@ class _ExpensesTransactionFormScreenState
     final categoriesState = ref.watch(categoryListControllerProvider);
     final tagGroupsState = ref.watch(tagGroupsListControllerProvider);
     final templatesState = ref.watch(templatesListControllerProvider);
-    final matchKeyword = _commentController.text.trim();
-    final matchState = matchKeyword.length >= 2
-        ? ref.watch(templatesMatchControllerProvider(matchKeyword))
+    final matchState = !_isEdit && _matchKeyword.length >= 2
+        ? ref.watch(templatesMatchControllerProvider(_matchKeyword))
         : null;
 
     final allAccounts = accountsState.accounts;
@@ -648,6 +778,21 @@ class _ExpensesTransactionFormScreenState
         .where((a) => a.id == _destAccountId)
         .firstOrNull;
     final filteredCategories = _filteredCategories(categoriesState.categories);
+
+    if (_isEdit && (_prefilling || _prefillFailed)) {
+      return Scaffold(
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        body: SafeArea(
+          child: _prefillFailed
+              ? ErrorView(
+                  message: l10n.expensesTransactionLoadError,
+                  onRetry: _prefill,
+                  retryLabel: l10n.commonRetry,
+                )
+              : const LoadingView(),
+        ),
+      );
+    }
 
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -804,9 +949,14 @@ class _ExpensesTransactionFormScreenState
                 Expanded(
                   child: TextFormField(
                     controller: _amountController,
-                    keyboardType: const TextInputType.numberWithOptions(
+                    focusNode: _amountFocus,
+                    // Fast entry: open the keypad right away for new entries.
+                    autofocus: !_isEdit && widget.initialAmount == null,
+                    keyboardType: TextInputType.numberWithOptions(
                       decimal: true,
+                      signed: _isModifyBalance,
                     ),
+                    textInputAction: TextInputAction.done,
                     textAlign: TextAlign.center,
                     style: HoomiOneUi.expandedTitle(
                       context,
@@ -816,7 +966,12 @@ class _ExpensesTransactionFormScreenState
                     decoration: InputDecoration(
                       border: InputBorder.none,
                       errorText: _amountError,
-                      hintText: '0.00',
+                      errorMaxLines: 2,
+                      hintText: _formatAmountInput(0),
+                      helperText: _isModifyBalance
+                          ? l10n.expensesFormModifyBalanceHint
+                          : null,
+                      helperMaxLines: 2,
                       contentPadding: EdgeInsets.zero,
                     ),
                   ),
@@ -824,7 +979,7 @@ class _ExpensesTransactionFormScreenState
                 IconButton(
                   icon: const Icon(Icons.calculate_outlined, size: 28),
                   color: colors.accent,
-                  tooltip: l10n.expensesTransactionAmountLabel,
+                  tooltip: l10n.expensesFormCalculatorTooltip,
                   onPressed: _submitting ? null : _openCalculator,
                 ),
               ],
@@ -848,6 +1003,18 @@ class _ExpensesTransactionFormScreenState
                   : l10n.expensesReceiptScan,
             ),
           ),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: _hideAmount,
+            onChanged: _submitting
+                ? null
+                : (v) => setState(() => _hideAmount = v),
+            title: Text(
+              l10n.expensesFormHideAmount,
+              style: HoomiOneUi.mainList(context),
+            ),
+            subtitle: Text(l10n.expensesFormHideAmountHint),
+          ),
         ],
       ),
     );
@@ -857,8 +1024,9 @@ class _ExpensesTransactionFormScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: HoomiSpacing.sm,
           children: [
             Text(
               l10n.expensesTransactionTypeLabel,
@@ -901,12 +1069,32 @@ class _ExpensesTransactionFormScreenState
           showSelectedIcon: false,
           onSelectionChanged: _isEdit
               ? null
-              : (s) => setState(() {
-                  _type = s.first;
-                  if (!_showCategory) _categoryId = null;
-                  if (!_showTags) _tagIds = const [];
-                  if (!_showDestAccount) _destAccountId = null;
-                }),
+              : (s) {
+                  setState(() {
+                    _type = s.first;
+                    if (!_showCategory) _categoryId = null;
+                    if (!_showTags) _tagIds = const [];
+                    if (!_showDestAccount) _destAccountId = null;
+                    if (!_showSplit) {
+                      _splitEnabled = false;
+                      _splitLines = const [];
+                    }
+                    _seedDestAccount(
+                      _leafAccounts(
+                        ref.read(accountListControllerProvider).accounts,
+                      ),
+                    );
+                    // A category picked for expense may not exist for income.
+                    final cats = _filteredCategories(
+                      ref.read(categoryListControllerProvider).categories,
+                    );
+                    if (_categoryId != null &&
+                        !cats.any((c) => c.id == _categoryId)) {
+                      _categoryId = null;
+                    }
+                  });
+                  _clearFieldErrors();
+                },
         ),
       ],
     );
@@ -999,6 +1187,7 @@ class _ExpensesTransactionFormScreenState
                   if (_destAccountId == _accountId) _destAccountId = null;
                 } else {
                   _accountId = (v == null || v.isEmpty) ? null : v;
+                  if (_destAccountId == _accountId) _destAccountId = null;
                 }
               });
               _clearFieldErrors();
@@ -1012,7 +1201,11 @@ class _ExpensesTransactionFormScreenState
   ) {
     final grouped = _groupCategories(categories);
     return DropdownButtonFormField<String>(
-      initialValue: _categoryId ?? _kNoCategory,
+      // A value missing from the items (categories still loading, or the
+      // transaction's category is hidden / of another type) would throw.
+      initialValue: categories.any((c) => c.id == _categoryId)
+          ? _categoryId
+          : _kNoCategory,
       decoration: InputDecoration(
         labelText: l10n.expensesTransactionCategoryLabel,
         hintText: l10n.expensesTransactionCategoryOptional,
@@ -1024,15 +1217,17 @@ class _ExpensesTransactionFormScreenState
           child: Text(l10n.expensesFormCategoryNone),
         ),
         for (final group in grouped) ...[
+          // Parents stay selectable (a transaction may be booked on the
+          // parent itself); children are indented beneath it.
           if (group.parent != null && group.children.isNotEmpty)
             DropdownMenuItem(
-              enabled: false,
-              value: '__group_${group.parent!.id}',
+              value: group.parent!.id,
               child: Text(
                 group.parent!.name,
-                style: HoomiOneUi.subheader(context)?.copyWith(
-                  color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
-                ),
+                overflow: TextOverflow.ellipsis,
+                style: HoomiOneUi.mainList(
+                  context,
+                )?.copyWith(fontWeight: FontWeight.w600),
               ),
             ),
           for (final c in group.children)
@@ -1086,6 +1281,7 @@ class _ExpensesTransactionFormScreenState
       controller: _destAmountController,
       enabled: !_submitting,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      textInputAction: TextInputAction.done,
       onChanged: (_) => _clearFieldErrors(),
       decoration: InputDecoration(
         labelText: l10n.expensesFormDestAmountLabel,
@@ -1129,13 +1325,15 @@ class _ExpensesTransactionFormScreenState
       initialTime: TimeOfDay.fromDateTime(_date ?? now),
     );
     if (!mounted) return;
+    // Dismissing the time picker keeps the previously chosen time.
+    final keepTime = _date ?? now;
     setState(() {
       _date = DateTime(
         pickedDate.year,
         pickedDate.month,
         pickedDate.day,
-        pickedTime?.hour ?? 12,
-        pickedTime?.minute ?? 0,
+        pickedTime?.hour ?? keepTime.hour,
+        pickedTime?.minute ?? keepTime.minute,
       );
       _dateError = null;
     });
@@ -1146,8 +1344,9 @@ class _ExpensesTransactionFormScreenState
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = today.subtract(const Duration(days: 1));
-    final datePart = DateFormat.yMMMd().format(d);
-    final timePart = DateFormat.Hm().format(d);
+    final locale = Localizations.localeOf(context).toString();
+    final datePart = DateFormat.yMMMd(locale).format(d);
+    final timePart = DateFormat.Hm(locale).format(d);
     final target = DateTime(d.year, d.month, d.day);
     final prefix = target == today
         ? l10n.expensesTransactionToday
@@ -1315,7 +1514,13 @@ class _ExpensesTransactionFormScreenState
     switch (status) {
       case LocationPermissionStatus.serviceOff:
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.expensesFormLocationGpsServiceOff)),
+          SnackBar(
+            content: Text(l10n.expensesFormLocationGpsServiceOff),
+            action: SnackBarAction(
+              label: l10n.expensesFormLocationPermissionOpenSettings,
+              onPressed: () => geo.Geolocator.openLocationSettings(),
+            ),
+          ),
         );
         return;
       case LocationPermissionStatus.denied:
@@ -1325,7 +1530,9 @@ class _ExpensesTransactionFormScreenState
             content: Text(l10n.expensesFormLocationPermissionDenied),
             action: SnackBarAction(
               label: l10n.expensesFormLocationPermissionOpenSettings,
-              onPressed: () => geo.Geolocator.openLocationSettings(),
+              // The permission lives in the app settings, not the
+              // system location switch.
+              onPressed: () => geo.Geolocator.openAppSettings(),
             ),
           ),
         );
@@ -1357,63 +1564,48 @@ class _ExpensesTransactionFormScreenState
     final suggestions =
         matchState?.matches
             .where((m) => m.id != _templateSelectValue)
+            .take(5)
             .toList() ??
-        const [];
-    final showSuggestions =
-        suggestions.isNotEmpty && _commentController.text.trim().length >= 2;
+        const <TemplateOut>[];
+    final showSuggestions = suggestions.isNotEmpty && _matchKeyword.isNotEmpty;
     return HoomiOneUiFormSection(
       title: l10n.expensesTransactionNotesLabel,
       description: '',
-      child: Stack(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextFormField(
-                controller: _commentController,
-                maxLines: 3,
-                maxLength: _kCommentMaxLength,
-                enabled: !_submitting,
-                decoration: const InputDecoration(border: OutlineInputBorder()),
-              ),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(
-                  l10n.expensesFormCommentCounter(
-                    _commentController.text.characters.length,
-                  ),
-                  style: HoomiOneUi.subList(context),
-                ),
-              ),
-            ],
+          TextFormField(
+            controller: _commentController,
+            maxLines: 3,
+            minLines: 1,
+            maxLength: _kCommentMaxLength,
+            enabled: !_submitting,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              hintText: l10n.expensesTransactionNotesHint,
+              border: const OutlineInputBorder(),
+            ),
           ),
+          // Template suggestions render inline (not as an overlay) so they
+          // are never clipped by the section and stay reachable by scroll.
           if (showSuggestions)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 56,
-              child: Material(
-                elevation: 4,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxHeight: 192),
-                  child: ListView.separated(
-                    shrinkWrap: true,
-                    itemCount: suggestions.length,
-                    separatorBuilder: (_, _) => const Divider(height: 1),
-                    itemBuilder: (_, i) {
-                      final t = suggestions[i];
-                      return ListTile(
-                        dense: true,
-                        title: Text(t.name, overflow: TextOverflow.ellipsis),
-                        subtitle: Text(
-                          (double.tryParse(t.amount) ?? 0).toStringAsFixed(2),
-                        ),
-                        onTap: () => _applyTemplate(t),
-                      );
-                    },
-                  ),
-                ),
+            Material(
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  for (final t in suggestions)
+                    ListTile(
+                      dense: true,
+                      leading: const Icon(Icons.bolt_outlined, size: 20),
+                      title: Text(t.name, overflow: TextOverflow.ellipsis),
+                      subtitle: Text(
+                        _formatAmountInput(expensesMinorToMajor(t.amount)),
+                      ),
+                      onTap: _submitting ? null : () => _applyTemplate(t),
+                    ),
+                ],
               ),
             ),
         ],
@@ -1475,7 +1667,7 @@ class _ExpensesTransactionFormScreenState
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${l10n.expensesFormSplitRemaining}: ${remaining.toStringAsFixed(2)}',
+                  '${l10n.expensesFormSplitRemaining}: ${_formatAmountInput(remaining)}',
                   style: HoomiOneUi.subList(context),
                 ),
                 if (!valid)
@@ -1500,13 +1692,17 @@ class _ExpensesTransactionFormScreenState
   ) {
     final line = _splitLines[i];
     return Padding(
+      key: ValueKey('split-line-${line.id}'),
       padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
       child: Row(
         children: [
           Expanded(
             flex: 3,
             child: DropdownButtonFormField<String>(
-              initialValue: line.categoryId ?? _kNoCategory,
+              initialValue: categories.any((c) => c.id == line.categoryId)
+                  ? line.categoryId
+                  : _kNoCategory,
+              isExpanded: true,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 isDense: true,
@@ -1517,7 +1713,10 @@ class _ExpensesTransactionFormScreenState
                   child: Text(l10n.expensesFormCategoryNone),
                 ),
                 for (final c in categories)
-                  DropdownMenuItem(value: c.id, child: Text(c.name)),
+                  DropdownMenuItem(
+                    value: c.id,
+                    child: Text(c.name, overflow: TextOverflow.ellipsis),
+                  ),
               ],
               onChanged: _submitting
                   ? null
@@ -1539,7 +1738,11 @@ class _ExpensesTransactionFormScreenState
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: const InputDecoration(border: OutlineInputBorder()),
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                isDense: true,
+                hintText: _formatAmountInput(0),
+              ),
               onChanged: (v) => setState(() {
                 _splitLines = List.of(_splitLines);
                 _splitLines[i] = line.copyWith(amount: v);

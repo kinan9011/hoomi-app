@@ -369,7 +369,7 @@ Map<String, dynamic> _$$SpoolCreateImplToJson(_$SpoolCreateImpl instance) =>
       'weightTotal': _doubleToJson(instance.weightTotal),
       'weightUsed': _doubleToJson(instance.weightUsed),
       'price': _doubleToJson(instance.price),
-      'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
+      'purchaseDate': apiDateWithMidnightUTCOrNull(instance.purchaseDate),
       'lotNumber': instance.lotNumber,
       'notes': instance.notes,
       'visibility': instance.visibility,
@@ -409,7 +409,7 @@ Map<String, dynamic> _$$SpoolBatchCreateImplToJson(
   'weightTotal': _doubleToJson(instance.weightTotal),
   'weightUsed': _doubleToJson(instance.weightUsed),
   'price': _doubleToJson(instance.price),
-  'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
+  'purchaseDate': apiDateWithMidnightUTCOrNull(instance.purchaseDate),
   'lotNumber': instance.lotNumber,
   'notes': instance.notes,
   'visibility': instance.visibility,
@@ -590,7 +590,7 @@ Map<String, dynamic> _$$PrintJobCreateImplToJson(
   'weightUsed': _doubleToJson(instance.weightUsed),
   'durationMins': instance.durationMins,
   'status': instance.status,
-  'printedAt': instance.printedAt.toIso8601String(),
+  'printedAt': apiDateTime(instance.printedAt),
   'printerName': instance.printerName,
   'notes': instance.notes,
   'source': instance.source,
@@ -601,6 +601,8 @@ Map<String, dynamic> _$$PrintJobCreateImplToJson(
 _$PrintJobUpdateImpl _$$PrintJobUpdateImplFromJson(Map<String, dynamic> json) =>
     _$PrintJobUpdateImpl(
       name: json['name'] as String?,
+      weightUsed: (json['weightUsed'] as num?)?.toDouble(),
+      printerId: json['printerId'] as String?,
       durationMins: (json['durationMins'] as num?)?.toInt(),
       status: json['status'] as String?,
       printedAt: _nullableDateTimeFromJson(json['printedAt']),
@@ -612,6 +614,8 @@ Map<String, dynamic> _$$PrintJobUpdateImplToJson(
   _$PrintJobUpdateImpl instance,
 ) => <String, dynamic>{
   if (instance.name case final value?) 'name': value,
+  if (instance.weightUsed case final value?) 'weightUsed': value,
+  if (instance.printerId case final value?) 'printerId': value,
   if (instance.durationMins case final value?) 'durationMins': value,
   if (instance.status case final value?) 'status': value,
   if (apiDateTimeOrNull(instance.printedAt) case final value?)
@@ -1092,6 +1096,7 @@ _$CatalogImportErrorImpl _$$CatalogImportErrorImplFromJson(
 ) => _$CatalogImportErrorImpl(
   externalId: json['externalId'] as String,
   error: json['error'] as String,
+  code: json['code'] as String? ?? '',
 );
 
 Map<String, dynamic> _$$CatalogImportErrorImplToJson(
@@ -1099,6 +1104,7 @@ Map<String, dynamic> _$$CatalogImportErrorImplToJson(
 ) => <String, dynamic>{
   'externalId': instance.externalId,
   'error': instance.error,
+  'code': instance.code,
 };
 
 _$CatalogBulkImportResultImpl _$$CatalogBulkImportResultImplFromJson(
@@ -1604,6 +1610,7 @@ _$PrinterCreateImpl _$$PrinterCreateImplFromJson(Map<String, dynamic> json) =>
       moonrakerUrl: json['moonrakerUrl'] as String,
       apiKey: json['apiKey'] as String? ?? '',
       activeSpoolId: json['activeSpoolId'] as String?,
+      enabled: json['enabled'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$$PrinterCreateImplToJson(_$PrinterCreateImpl instance) =>
@@ -1612,6 +1619,7 @@ Map<String, dynamic> _$$PrinterCreateImplToJson(_$PrinterCreateImpl instance) =>
       'moonrakerUrl': instance.moonrakerUrl,
       'apiKey': instance.apiKey,
       'activeSpoolId': instance.activeSpoolId,
+      'enabled': instance.enabled,
     };
 
 _$PrinterUpdateImpl _$$PrinterUpdateImplFromJson(Map<String, dynamic> json) =>

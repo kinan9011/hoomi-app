@@ -2,7 +2,6 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
-import 'package:hoomi_app/features/calendar/data/cached_calendar_repository.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/maintenance/data/cached_maintenance_repository.dart';
@@ -20,11 +19,6 @@ class _MockSubscriptionTrackerRepository extends Mock
 
 class _MockWardrobePlanningRepository extends Mock
     implements WardrobePlanningRepository {}
-
-class _FakeOnlineStatus implements OnlineStatusSnapshot {
-  @override
-  bool get isOnline => true;
-}
 
 /// Integration test for the phase 163 success criterion #2: "Calendar
 /// recurrence rules expanded locally while offline produce the exact same
@@ -45,8 +39,9 @@ class _FakeOnlineStatus implements OnlineStatusSnapshot {
 ///    re-fetches the server list and the cache is updated to include
 ///    the new 2026-07-31 entry.
 /// 6. Re-render the calendar view for July 2026. Asserts:
-///    - 2026-07-01 has the completed entry (no future occurrences from
-///      it because the original entry is now completed).
+///    - 2026-07-25 (its completion day) has the completed entry, and
+///      nothing is left on 2026-07-01 (no future occurrences from it
+///      because the original entry is now completed).
 ///    - 2026-07-31 has the new server-created entry.
 ///    - No duplicate entry on 2026-07-31 (the original entry's
 ///      recurrence expansion no longer surfaces because the original
@@ -54,6 +49,8 @@ class _FakeOnlineStatus implements OnlineStatusSnapshot {
 ///      and the recurrence expander also produces 2026-07-31, the
 ///      dedup rule prefers the stored entry).
 void main() {
+  setUpAll(() => registerFallbackValue(<String, Object?>{}));
+
   test(
     'offline_mark_complete_of_recurring_entry_produces_no_duplicate_or_missing_events_after_sync',
     () async {
@@ -79,7 +76,6 @@ void main() {
         name: 'Recurring maintenance',
         itemId: 'item-1',
         itemName: 'Test Item',
-        itemID: 'item-1',
         scheduledDate: DateTime.utc(2026, 7, 1),
         recurringIntervalDays: 30,
       );
@@ -91,7 +87,6 @@ void main() {
         name: 'Recurring maintenance',
         itemId: 'item-1',
         itemName: 'Test Item',
-        itemID: 'item-1',
         scheduledDate: DateTime.utc(2026, 7, 31),
         recurringIntervalDays: 30,
       );
@@ -103,7 +98,6 @@ void main() {
         name: 'Recurring maintenance',
         itemId: 'item-1',
         itemName: 'Test Item',
-        itemID: 'item-1',
         scheduledDate: DateTime.utc(2026, 7, 1),
         completedDate: DateTime.utc(2026, 7, 25),
         recurringIntervalDays: 30,
@@ -116,11 +110,13 @@ void main() {
           status: any(named: 'status'),
           page: any(named: 'page'),
           pageSize: any(named: 'pageSize'),
+          filters: any(named: 'filters'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((inv) async {
+        // The calendar asks for one range-filtered `status=both` list.
         final status = inv.namedArguments[#status] as String;
-        if (status == 'scheduled') {
+        if (status == 'both') {
           return MaintenancePage(
             items: serverState,
             total: serverState.length,
@@ -131,16 +127,15 @@ void main() {
         return const MaintenancePage();
       });
       when(
-        () => maintenanceInner.markComplete(
+        () => maintenanceInner.patchEntry(
           any(),
-          name: any(named: 'name'),
+          any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer((inv) async {
-        // Server-side: mark complete returns the completed original,
-        // and on the next pull the new server-created entry appears.
+      ).thenAnswer((_) async {
+        // Server-side: completing the original creates the follow-up, which
+        // shows on the next pull.
         serverState = [completedOriginalEntry, serverCreatedEntry];
-        return completedOriginalEntry;
       });
       when(
         () => subscriptionInner.fetchCalendar(
@@ -150,13 +145,11 @@ void main() {
         ),
       ).thenAnswer((_) async => const SubscriptionCalendarOut(days: {}));
 
-      final calendarRepo = CachedCalendarRepository(
-        inner: _StubCalendarInner(),
-        maintenance: maintenanceRepo,
-        subscriptionTracker: subscriptionInner,
-        wardrobePlanning: _MockWardrobePlanningRepository(),
-        activeGroupId: () => 1,
-        onlineStatus: _FakeOnlineStatus(),
+      // Production wiring (cachedCalendarRepositoryProvider).
+      final calendarRepo = CalendarRepository(
+        maintenanceRepo,
+        subscriptionInner,
+        _MockWardrobePlanningRepository(),
       );
 
       // ── Step 2: initial calendar view for July 2026 ──
@@ -171,22 +164,26 @@ void main() {
       expect(initialView[DateTime.utc(2026, 7, 1)], hasLength(1));
       expect(initialView[DateTime.utc(2026, 7, 31)], hasLength(1));
 
-      // ── Step 3: mark complete while offline ──
-      await maintenanceRepo.markComplete('m1', name: 'Recurring maintenance');
+      // ── Step 3: mark complete (PATCH {completedDate}) through the outbox ──
+      const completion = {'completedDate': '2026-07-25'};
+      await maintenanceRepo.patchEntry('m1', completion);
 
-      // Verify the outbox has a pending markComplete row.
+      // The outbox row carries the PATCH body and was dispatched.
       final outboxRows = await db.select(db.outboxEntries).get();
       expect(outboxRows, hasLength(1));
       expect(outboxRows.first.entityType, 'maintenance_entry');
       expect(outboxRows.first.operation, 'update');
       expect(outboxRows.first.status, 'synced');
+      verify(
+        () => maintenanceInner.patchEntry(
+          'm1',
+          completion,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
 
-      // ── Step 4: engine drain — flushOutbox dispatches markComplete ──
-      // The integration test does NOT call the real engine (it would
-      // require the conflict resolver). Instead, simulate the server
-      // processing the markComplete by updating serverState.
-      await maintenanceInner.markComplete('m1', name: 'Recurring maintenance');
-      serverState = [completedOriginalEntry, serverCreatedEntry];
+      // ── Step 4: the server now holds the completed original + follow-up ──
+      expect(serverState, [completedOriginalEntry, serverCreatedEntry]);
 
       // ── Step 5: re-render the calendar view for July 2026 ──
       // We need to refresh the maintenance cache. Call the maintenance
@@ -198,29 +195,17 @@ void main() {
 
       // ── Step 6: assertions ──
       // The post-sync calendar should show:
-      // - 2026-07-01: the completed original entry (no future expansion
-      //   because it's completed; or the same entry plus its own
-      //   2026-07-31 expansion if the cache still has it as scheduled
-      //   with completedDate set).
-      // - 2026-07-31: the new server-created entry. AND the original
-      //   entry's recurrence expansion (if the original is still in the
-      //   cache as a scheduled entry with completedDate). After dedup
-      //   against stored entries, the synthetic occurrence is suppressed
-      //   because the new server-created entry shares the same date.
-      //
-      // The exact contract:
-      // - The set of dates MUST be {2026-07-01, 2026-07-31} (no missing).
-      // - 2026-07-31 MUST NOT have duplicates (the synthetic occurrence
-      //   from the original entry's expansion is suppressed because the
-      //   stored server-created entry already occupies that date).
+      // - 2026-07-25: the completed original entry, on the day it was done
+      //   (a completed entry is one occurrence, never expanded).
+      // - 2026-07-31: the new server-created entry, exactly once — the
+      //   completed original no longer expands onto it.
       expect(
         postSyncView.keys,
-        containsAll([DateTime.utc(2026, 7, 1), DateTime.utc(2026, 7, 31)]),
+        containsAll([DateTime.utc(2026, 7, 25), DateTime.utc(2026, 7, 31)]),
       );
+      expect(postSyncView.keys, isNot(contains(DateTime.utc(2026, 7, 1))));
       // No duplicate: at most one entry on 2026-07-31.
       expect(postSyncView[DateTime.utc(2026, 7, 31)], hasLength(1));
     },
   );
 }
-
-class _StubCalendarInner extends Mock implements CalendarRepository {}

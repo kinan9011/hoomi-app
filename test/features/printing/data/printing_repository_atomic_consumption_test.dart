@@ -12,10 +12,7 @@ RequestOptions _options() => RequestOptions(path: '', extra: const {});
 Response<T> _resp<T>(T data, {int status = 200}) =>
     Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
-DioException _dioError({
-  required int status,
-  Map<String, dynamic>? body,
-}) {
+DioException _dioError({required int status, Map<String, dynamic>? body}) {
   return DioException(
     requestOptions: _options(),
     response: Response<dynamic>(
@@ -61,7 +58,10 @@ void main() {
         });
       });
 
-      final result = await repo.useSpool('s1', SpoolUseRequest(useWeightG: 25.5));
+      final result = await repo.useSpool(
+        's1',
+        SpoolUseRequest(useWeightG: 25.5),
+      );
 
       expect(captured!['useWeightG'], 25.5);
       expect(captured!.containsKey('useLengthMm'), false);
@@ -87,7 +87,10 @@ void main() {
         });
       });
 
-      final result = await repo.useSpool('s1', SpoolUseRequest(useLengthMm: 1500));
+      final result = await repo.useSpool(
+        's1',
+        SpoolUseRequest(useLengthMm: 1500),
+      );
 
       expect(captured!['useLengthMm'], 1500);
       expect(captured!.containsKey('useWeightG'), false);
@@ -101,9 +104,7 @@ void main() {
           data: any(named: 'data'),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenThrow(_dioError(status: 422, body: {
-        'message': 'invalid',
-      }));
+      ).thenThrow(_dioError(status: 422, body: {'message': 'invalid'}));
 
       expect(
         () => repo.useSpool('s1', SpoolUseRequest(useWeightG: -5)),
@@ -118,9 +119,9 @@ void main() {
           data: any(named: 'data'),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenThrow(_dioError(status: 409, body: {
-        'message': 'optimistic concurrency',
-      }));
+      ).thenThrow(
+        _dioError(status: 409, body: {'message': 'optimistic concurrency'}),
+      );
 
       expect(
         () => repo.useSpool('s1', SpoolUseRequest(useWeightG: 5)),
@@ -149,7 +150,10 @@ void main() {
         });
       });
 
-      final result = await repo.measureSpool('s1', SpoolMeasureRequest(grossWeightG: 850));
+      final result = await repo.measureSpool(
+        's1',
+        SpoolMeasureRequest(grossWeightG: 850),
+      );
 
       expect(captured!['grossWeightG'], 850);
       expect(result.id, 's1');
@@ -162,9 +166,9 @@ void main() {
           data: any(named: 'data'),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenThrow(_dioError(status: 422, body: {
-        'message': 'gross must exceed tare',
-      }));
+      ).thenThrow(
+        _dioError(status: 422, body: {'message': 'gross must exceed tare'}),
+      );
 
       expect(
         () => repo.measureSpool('s1', SpoolMeasureRequest(grossWeightG: 100)),

@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import '../../helpers/test_database.dart';
 import 'package:hoomi_app/app.dart';
+import 'package:hoomi_app/core/api/dio_provider.dart';
+import 'package:hoomi_app/core/env.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
@@ -169,7 +172,11 @@ void main() {
   late SharedPreferences prefs;
 
   setUp(() async {
-    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    SharedPreferences.setMockInitialValues({
+      'onboarding_complete': true,
+      // Reports is an optional, device-local module.
+      Env.keyEnabledModules: <String>['reports'],
+    });
     prefs = await SharedPreferences.getInstance();
   });
 
@@ -198,6 +205,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...await hoomiAppTestOverrides(),
+          // The screen loads analytics; keep it off the auth interceptor.
+          dioProvider.overrideWith((ref) => Dio()),
           authControllerProvider.overrideWith((ref) => authController),
           dashboardControllerProvider.overrideWith(
             (ref) => _StubDashboardController(),

@@ -103,40 +103,14 @@ void main() {
     expect(controller.state.planMutationStatus, WardrobeMutationStatus.failure);
   });
 
-  test(
-    'updatePlan detects the known note-not-persisted backend gap honestly',
-    () async {
-      await controller.load();
-      // The server silently ignores `note` (calendar.md blocker) — it
-      // echoes back the OLD note, not the one just submitted.
-      when(
-        () => repository.updatePlan(
-          'plan-1',
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (_) async => WardrobePlanEntry(
-          id: 'plan-1',
-          lookId: 'look-1',
-          note: 'old note',
-          createdAt: DateTime.utc(2026, 1, 20),
-        ),
-      );
-
-      final ok = await controller.updatePlan(
-        'plan-1',
-        const WardrobePlanUpdateRequest(note: 'brand new note'),
-      );
-
-      expect(ok, isTrue);
-      expect(controller.state.lastNoteNotPersisted, isTrue);
-    },
-  );
-
-  test(
-    'updatePlan does not flag lastNoteNotPersisted when no note was submitted',
-    () async {
+  group('editPlan', () {
+    final plan = WardrobePlanEntry(
+      id: 'plan-1',
+      lookId: 'look-1',
+      note: 'old note',
+      createdAt: DateTime.utc(2026, 1, 20),
+    );
+    test('a look-only change uses PUT with just look_id', () async {
       await controller.load();
       when(
         () => repository.updatePlan(
@@ -148,19 +122,112 @@ void main() {
         (_) async => WardrobePlanEntry(
           id: 'plan-1',
           lookId: 'look-2',
+          note: 'old note',
           createdAt: DateTime.utc(2026, 1, 20),
         ),
       );
 
-      final ok = await controller.updatePlan(
-        'plan-1',
-        const WardrobePlanUpdateRequest(lookId: 'look-2'),
+      final ok = await controller.editPlan(
+        plan,
+        lookId: 'look-2',
+        note: ' old note ',
       );
 
       expect(ok, isTrue);
-      expect(controller.state.lastNoteNotPersisted, isFalse);
-    },
-  );
+      final sent =
+          verify(
+                () => repository.updatePlan(
+                  'plan-1',
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as WardrobePlanUpdateRequest;
+      expect(sent.lookId, 'look-2');
+      expect(sent.plannedOn, isNull);
+      expect(sent.note, isNull);
+      verifyNever(
+        () => repository.createPlan(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    });
+
+    for (final (label, note, sentNote) in [
+      ('a note change', 'new note', 'new note'),
+      ('clearing the note', '  ', ''),
+    ]) {
+      test('$label is one PUT with just note (WR24)', () async {
+        await controller.load();
+        when(
+          () => repository.updatePlan(
+            'plan-1',
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => WardrobePlanEntry(
+            id: 'plan-1',
+            lookId: 'look-1',
+            note: sentNote,
+            createdAt: DateTime.utc(2026, 1, 20),
+          ),
+        );
+
+        final ok = await controller.editPlan(
+          plan,
+          lookId: 'look-1',
+          note: note,
+        );
+
+        expect(ok, isTrue);
+        final sent =
+            verify(
+                  () => repository.updatePlan(
+                    'plan-1',
+                    captureAny(),
+                    cancelToken: any(named: 'cancelToken'),
+                  ),
+                ).captured.single
+                as WardrobePlanUpdateRequest;
+        expect(sent.toJson(), {'note': sentNote});
+        verifyNever(
+          () => repository.createPlan(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        );
+        verifyNever(
+          () => repository.deletePlan(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        );
+        expect(
+          controller.state.planMutationStatus,
+          WardrobeMutationStatus.success,
+        );
+      });
+    }
+
+    test('no change makes no request', () async {
+      await controller.load();
+      final ok = await controller.editPlan(
+        plan,
+        lookId: 'look-1',
+        note: 'old note',
+      );
+      expect(ok, isTrue);
+      verifyNever(
+        () => repository.updatePlan(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    });
+  });
 
   test('deletePlan success reloads the month', () async {
     await controller.load();

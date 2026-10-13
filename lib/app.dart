@@ -9,6 +9,11 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'core/notifications/notification_service.dart';
 import 'core/offline/client_id_generator.dart';
 import 'core/offline/pending_sync_exception.dart';
+import 'core/api/dio_provider.dart';
+import 'features/auth/auth_controller.dart';
+import 'features/dashboard/ui/widgets/no_home_sheets.dart';
+import 'features/notifications/controllers/notifications_controller.dart';
+import 'features/profile/data/auth_link_flow.dart';
 import 'features/payments/data/payment_repository.dart';
 import 'features/payments/data/subscription_status_notifier.dart';
 import 'features/payments/models/subscription_models.dart';
@@ -39,6 +44,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
     super.initState();
     _paymentRepository = ref.read(paymentRepositoryProvider);
     NotificationService.instance.onNotificationTap = _handleNotificationRoute;
+    NotificationService.instance.onPushReceived = _refreshNotifications;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializePayments();
       _initializeDeepLinks();
@@ -52,6 +58,11 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
   void _handleNotificationRoute(String route) {
     if (!mounted) return;
     ref.read(goRouterProvider).push(route);
+  }
+
+  void _refreshNotifications() {
+    if (!mounted) return;
+    ref.read(notificationsControllerProvider.notifier).refresh();
   }
 
   Future<void> _initializePayments() async {
@@ -88,6 +99,11 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
       ref.read(goRouterProvider).go(Routes.printingSpoolDetail_(id: id));
       return;
     }
+    final scheme = uri.scheme.toLowerCase();
+    if (scheme == 'https' || scheme == 'http') {
+      if (mounted) _handleWebLink(uri);
+      return;
+    }
     if (!mounted || uri.scheme != 'hoomi') {
       return;
     }
@@ -114,7 +130,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
           SnackBar(content: Text(l10n.payDeepLinkSuccessToast(tier))),
         );
 
-      case 'items':
+      case 'items' || 'item': // singular: legacy in-app QR labels
         if (uri.pathSegments.isEmpty) {
           printLog('[App] deep link items: missing id');
           return;
@@ -130,7 +146,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
         }
         router.go(Routes.itemsDetail_(id: id));
 
-      case 'locations':
+      case 'locations' || 'location': // singular: location QR labels
         if (uri.pathSegments.isEmpty) {
           printLog('[App] deep link locations: missing id');
           return;
@@ -157,8 +173,52 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
         final token = uri.pathSegments[1];
         router.go('${Routes.sharedView_}/wardrobe/$token');
 
+      case 'auth':
+        // Provider sign-in (A1) and account linking (PR6) return here.
+        switch (uri.path) {
+          case '/callback':
+            await ref
+                .read(authControllerProvider.notifier)
+                .completeSocialLogin(uri);
+          case '/linked':
+            await ref.read(authLinkFlowProvider.notifier).complete(uri);
+          default:
+            printLog('[App] unhandled auth deep link path: ${uri.path}');
+        }
+
       default:
         printLog('[App] unhandled deep link host: ${uri.host}');
+    }
+  }
+
+  /// Verified App Links (SH5/D12): the server's web paths
+  /// `/shared/<token>` (public share viewer) and `/invite/<token>` (join a
+  /// home; opens the join sheet prefilled).
+  void _handleWebLink(Uri uri) {
+    final segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+    if (segments.length < 2) {
+      printLog('[App] unhandled app link: ${uri.path}');
+      return;
+    }
+    final router = ref.read(goRouterProvider);
+    final token = segments[1];
+    switch (segments.first) {
+      case 'shared':
+        router.go('${Routes.sharedView_}/$token');
+      case 'invite':
+        if ((ref.read(activeAuthTokenProvider) ?? '').isEmpty) {
+          printLog('[App] invite link while signed out: ignored');
+          return;
+        }
+        router.go(Routes.dashboard_);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          // The router's own navigator: this widget sits above it.
+          final navContext = router.routerDelegate.navigatorKey.currentContext;
+          if (navContext == null || !navContext.mounted) return;
+          showJoinHomeSheet(navContext, onDone: () {}, code: token);
+        });
+      default:
+        printLog('[App] unhandled app link: ${uri.path}');
     }
   }
 
@@ -183,6 +243,12 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
     )) {
       NotificationService.instance.onNotificationTap = null;
     }
+    if (identical(
+      NotificationService.instance.onPushReceived,
+      _refreshNotifications,
+    )) {
+      NotificationService.instance.onPushReceived = null;
+    }
     super.dispose();
   }
 
@@ -192,32 +258,34 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
     final appearance = ref.watch(appearanceNotifierProvider);
     final locale = ref.watch(localeNotifierProvider);
 
-    return NetworkBanner(
-      onOpenDiagnostics: () {
-        // Phase 164 OFFUX-03 — the pending/error banner taps land here.
-        // Push (not go) so the user returns to whatever screen they were on.
-        final router = ref.read(goRouterProvider);
-        router.push(Routes.syncDiagnostics_);
-      },
-      child: MaterialApp.router(
-        onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-        theme: AppTheme.buildTheme(
-          state: appearance,
-          brightness: Brightness.light,
-        ),
-        darkTheme: AppTheme.buildTheme(
-          state: appearance,
-          brightness: Brightness.dark,
-        ),
-        themeMode: appearance.themeMode,
-        locale: locale,
-        localizationsDelegates: const [
-          ...AppLocalizations.localizationsDelegates,
-          FlutterQuillLocalizations.delegate,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        debugShowCheckedModeBanner: false,
-        routerConfig: router,
+    return MaterialApp.router(
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+      theme: AppTheme.buildTheme(
+        state: appearance,
+        brightness: Brightness.light,
+      ),
+      darkTheme: AppTheme.buildTheme(
+        state: appearance,
+        brightness: Brightness.dark,
+      ),
+      themeMode: appearance.themeMode,
+      locale: locale,
+      localizationsDelegates: const [
+        ...AppLocalizations.localizationsDelegates,
+        FlutterQuillLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      debugShowCheckedModeBanner: false,
+      routerConfig: router,
+      // Inside the app so the banner gets Directionality, Theme (dark mode)
+      // and Localizations; above it, its Row could not even lay out.
+      builder: (context, child) => NetworkBanner(
+        onOpenDiagnostics: () {
+          // Phase 164 OFFUX-03 — the pending/error banner taps land here.
+          // Push (not go) so the user returns to whatever screen they were on.
+          router.push(Routes.syncDiagnostics_);
+        },
+        child: child!,
       ),
     );
   }

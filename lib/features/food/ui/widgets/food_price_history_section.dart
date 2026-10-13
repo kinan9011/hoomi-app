@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
@@ -6,33 +7,43 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/food_price_history_provider.dart';
 import '../../models/food_models.dart';
 
-class FoodPriceHistorySection extends StatelessWidget {
-  const FoodPriceHistorySection({super.key, required this.batches});
+/// The item's recorded price changes (`GET …/price-history`); items without
+/// any (prices set before the server recorded them) show their batch prices.
+class FoodPriceHistorySection extends ConsumerWidget {
+  const FoodPriceHistorySection({
+    super.key,
+    required this.itemId,
+    required this.batches,
+  });
 
+  final String itemId;
   final List<FoodItemBatchOut> batches;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
-    final pricedBatches =
-        batches
-            .where(
-              (batch) =>
-                  batch.price != null &&
-                  (batch.purchaseDate != null || batch.createdAt != null),
-            )
-            .toList()
-          ..sort(
-            (a, b) => (b.purchaseDate ?? b.createdAt!).compareTo(
-              a.purchaseDate ?? a.createdAt!,
-            ),
-          );
-    final visibleBatches = pricedBatches.take(5).toList(growable: false);
+    final history = [
+      for (final entry
+          in ref.watch(foodPriceHistoryProvider(itemId)).valueOrNull ??
+              const <FoodPriceHistoryOut>[])
+        if (entry.price != null && entry.createdAt != null)
+          (date: entry.createdAt!.toLocal(), price: entry.price!),
+    ];
+    final rows = history.isNotEmpty
+        ? history
+        : ([
+            for (final batch in batches)
+              if (batch.price != null &&
+                  (batch.purchaseDate != null || batch.createdAt != null))
+                (date: _dateOf(batch), price: batch.price!),
+          ]..sort((a, b) => b.date.compareTo(a.date)));
+    final visibleRows = rows.take(5).toList(growable: false);
 
     return HoomiCard(
       child: Column(
@@ -40,13 +51,13 @@ class FoodPriceHistorySection extends StatelessWidget {
         children: [
           SectionHeader(label: l10n.foodDetailPriceHistory),
           const SizedBox(height: HoomiSpacing.sm),
-          if (visibleBatches.isEmpty)
+          if (visibleRows.isEmpty)
             Text(
               l10n.foodDetailNoPriceHistory,
               style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
             )
           else
-            for (var index = 0; index < visibleBatches.length; index++) ...[
+            for (var index = 0; index < visibleRows.length; index++) ...[
               if (index > 0) Divider(height: 1, color: colors.hairlineSoft),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
@@ -54,10 +65,9 @@ class FoodPriceHistorySection extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        DateFormat.yMMMd(locale).format(
-                          visibleBatches[index].purchaseDate ??
-                              visibleBatches[index].createdAt!,
-                        ),
+                        DateFormat.yMMMd(
+                          locale,
+                        ).format(visibleRows[index].date),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: textTheme.bodySmall?.copyWith(
@@ -70,7 +80,7 @@ class FoodPriceHistorySection extends StatelessWidget {
                       child: Text(
                         NumberFormat.simpleCurrency(
                           locale: locale,
-                        ).format(visibleBatches[index].price),
+                        ).format(visibleRows[index].price),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.end,
@@ -89,3 +99,8 @@ class FoodPriceHistorySection extends StatelessWidget {
     );
   }
 }
+
+/// Purchase date (a calendar date) or, failing that, the server's UTC
+/// creation instant shown in local time.
+DateTime _dateOf(FoodItemBatchOut batch) =>
+    batch.purchaseDate ?? batch.createdAt!.toLocal();

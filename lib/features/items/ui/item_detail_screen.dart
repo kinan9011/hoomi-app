@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/api/items_api_paths.dart';
 import '../../../core/routing/generated/manifest.dart';
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../auth/auth_controller.dart';
@@ -16,6 +17,8 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/item_detail_controller.dart';
+import '../data/items_controller.dart';
+import '../models/item_models.dart';
 import 'widgets/duplicate_item_dialog.dart';
 import 'widgets/item_detail_attachment_adder.dart';
 import 'widgets/item_delete_dialog.dart';
@@ -29,15 +32,40 @@ import 'widgets/tabs/maintenance_tab_view.dart';
 
 final showAllFieldsProvider = StateProvider.autoDispose<bool>((ref) => true);
 
-class ItemDetailScreen extends ConsumerWidget {
+class ItemDetailScreen extends ConsumerStatefulWidget {
   const ItemDetailScreen({super.key, required this.itemId});
 
   final String itemId;
 
+  @override
+  ConsumerState<ItemDetailScreen> createState() => _ItemDetailScreenState();
+}
+
+enum _MenuAction { link, showAll, duplicate, subitem, template, delete }
+
+class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
+  String get itemId => widget.itemId;
+
+  @override
+  void initState() {
+    super.initState();
+    // The edit form returns here with `context.go(detail)`, which builds a
+    // fresh screen while the (still-listened) provider keeps the pre-edit
+    // detail. Re-fetch whenever we mount onto an already-loaded provider.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (ref.read(itemDetailControllerProvider(itemId)).detail != null) {
+        ref.read(itemDetailControllerProvider(itemId).notifier).refresh();
+      }
+    });
+  }
+
   Future<void> _copyLink(BuildContext context, AppLocalizations l10n) async {
     final messenger = ScaffoldMessenger.of(context);
-    final path = Uri.parse('/items/${itemId}').toString();
-    await Clipboard.setData(ClipboardData(text: path));
+    // App deep link (registered in AndroidManifest / Info.plist), not a bare
+    // route path that nothing can open.
+    final link = Uri(scheme: 'hoomi', host: 'items', path: '/$itemId');
+    await Clipboard.setData(ClipboardData(text: link.toString()));
     messenger.showSnackBar(SnackBar(content: Text(l10n.shareLinkCopied)));
   }
 
@@ -90,79 +118,203 @@ class ItemDetailScreen extends ConsumerWidget {
     );
   }
 
+  /// Shared by the loading / not-found / error states so the user always has
+  /// a way back (deep links have nothing to pop to).
+  Widget _stateScaffold(BuildContext context, Widget body) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: SafeArea(child: body),
+    );
+  }
+
+  void _leave(BuildContext context) {
+    final router = GoRouter.of(context);
+    if (router.canPop()) {
+      router.pop();
+    } else {
+      router.go(Routes.items_);
+    }
+  }
+
+  Future<void> _delete(BuildContext context, ItemDetail detail) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    final controller = ref.read(itemDetailControllerProvider(itemId).notifier);
+    // Captured now: the list provider outlives this screen, the detail one
+    // does not.
+    final itemsNotifier = ref.exists(itemsControllerProvider)
+        ? ref.read(itemsControllerProvider.notifier)
+        : null;
+
+    await ItemDeleteDialog.show(
+      context,
+      itemName: detail.name,
+      onConfirm: () async {
+        await controller.deleteItem();
+        if (!context.mounted) return;
+        final deleteState = ref.read(itemDetailControllerProvider(itemId));
+        final ok = deleteState.deleteStatus == ItemDeleteStatus.success;
+        final queued = deleteState.deleteError is QueuedOfflineException;
+        if (!ok) {
+          messenger.showSnackBar(SnackBar(content: Text(l10n.deleteItemError)));
+          return;
+        }
+        itemsNotifier?.refreshAfterItemMutation();
+        messenger
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                queued
+                    ? l10n.savedOfflineWillSync
+                    : l10n.itemDetailMovedToTrash,
+              ),
+              // Undo needs the server's trash; an offline-queued delete has
+              // not reached it yet.
+              action: queued
+                  ? null
+                  : SnackBarAction(
+                      label: l10n.itemDetailUndo,
+                      onPressed: () async {
+                        final restored = await controller.restoreItem();
+                        itemsNotifier?.refreshAfterItemMutation();
+                        messenger.showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              restored
+                                  ? l10n.trashRestoreSuccess
+                                  : l10n.trashRestoreError,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          );
+        if (router.canPop()) {
+          router.pop();
+        } else {
+          router.go(Routes.items_);
+        }
+      },
+    );
+  }
+
+  Future<void> _saveAsTemplate(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final controller = ref.read(itemDetailControllerProvider(itemId).notifier);
+    final success = await controller.saveAsTemplate();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          success ? l10n.saveAsTemplateSuccess : l10n.saveAsTemplateError,
+        ),
+        action: success
+            ? null
+            : SnackBarAction(
+                label: l10n.saveAsTemplateRetry,
+                onPressed: () => _saveAsTemplate(context),
+              ),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(itemDetailControllerProvider(itemId));
     final controller = ref.read(itemDetailControllerProvider(itemId).notifier);
     final showAll = ref.watch(showAllFieldsProvider);
+    final detail = state.detail;
 
-    if (state.status == ItemDetailStatus.loading && state.detail == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: LoadingView(
-            message: l10n.itemDetailLoading,
-            semanticsLabel: l10n.itemDetailLoading,
-          ),
-        ),
-      );
-    }
-
-    if (state.status == ItemDetailStatus.notFound && state.detail == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: Center(
-            child: EmptyStateView(
-              icon: Icons.search_off_outlined,
-              title: l10n.itemDetailNotFoundTitle,
-              subtitle: l10n.itemDetailNotFoundBody,
-              action: FilledButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                child: Text(l10n.itemBackToInventory),
+    if (detail == null) {
+      switch (state.status) {
+        case ItemDetailStatus.notFound:
+          return _stateScaffold(
+            context,
+            Center(
+              child: EmptyStateView(
+                icon: Icons.search_off_outlined,
+                title: l10n.itemDetailNotFoundTitle,
+                subtitle: l10n.itemDetailNotFoundBody,
+                action: FilledButton(
+                  onPressed: () => _leave(context),
+                  child: Text(l10n.itemBackToInventory),
+                ),
               ),
             ),
-          ),
-        ),
-      );
+          );
+        case ItemDetailStatus.failure:
+          return _stateScaffold(
+            context,
+            ErrorView(
+              message: l10n.itemDetailLoadError,
+              retryLabel: l10n.itemDetailRetry,
+              onRetry: controller.retry,
+            ),
+          );
+        case ItemDetailStatus.initial ||
+            ItemDetailStatus.loading ||
+            ItemDetailStatus.loaded:
+          return _stateScaffold(
+            context,
+            LoadingView(
+              message: l10n.itemDetailLoading,
+              semanticsLabel: l10n.itemDetailLoading,
+            ),
+          );
+      }
     }
 
-    if (state.status == ItemDetailStatus.failure && state.detail == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          child: ErrorView(
-            message: l10n.itemDetailLoadError,
-            retryLabel: l10n.itemDetailRetry,
-            onRetry: controller.retry,
-          ),
-        ),
-      );
-    }
-
-    final detail = state.detail;
-    if (detail == null) {
-      return const SizedBox.shrink();
-    }
-
+    // Backend permission names (routes.go): items:create / items:edit /
+    // items:delete, attachments:create. `items:write` is never granted by
+    // the server; it is kept only as a legacy alias.
     final user = ref.watch(authControllerProvider).user;
-    final canWrite = user?.can('items:write') ?? false;
-    final canEdit = canWrite || (user?.can('items:edit') ?? false);
-    final canDelete = user?.can('items:delete') ?? false;
-    final showMenu = canEdit || canDelete || canWrite;
+    bool can(String p) => user?.can(p) ?? false;
+    final legacyWrite = can('items:write');
+    final canCreate = legacyWrite || can('items:create');
+    final canEdit = legacyWrite || can('items:edit');
+    final canDelete = can('items:delete');
+    final canAttach = legacyWrite || can('attachments:create');
     final isActionInFlight = state.actionStatus == ItemActionStatus.submitting;
+
+    PopupMenuItem<_MenuAction> menuItem(
+      _MenuAction value,
+      IconData icon,
+      String label, {
+      Color? color,
+    }) {
+      return PopupMenuItem(
+        value: value,
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: color),
+            const SizedBox(width: 12),
+            // Flexible: long German labels at large text wrap instead of
+            // overflowing the menu's 280dp max width.
+            Flexible(
+              child: Text(label, style: TextStyle(color: color)),
+            ),
+          ],
+        ),
+      );
+    }
 
     return DefaultTabController(
       length: 5,
       child: Builder(
         builder: (context) {
-          // Access the TabController provided by DefaultTabController
           final tabController = DefaultTabController.of(context);
 
           return Scaffold(
             appBar: AppBar(
-              title: Text(detail.name),
+              title: Text(
+                detail.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               bottom: isActionInFlight
                   ? const PreferredSize(
                       preferredSize: Size.fromHeight(4.0),
@@ -175,201 +327,99 @@ class ItemDetailScreen extends ConsumerWidget {
                   tooltip: l10n.printLabelTooltip,
                   onPressed: () {
                     final useAsset = detail.assetId.isNotEmpty;
-                    final path = useAsset
-                        ? '/api/v1/labelmaker/asset/${detail.assetId}'
-                        : '/api/v1/labelmaker/item/${detail.id}';
                     LabelMakerDialog.show(
                       context,
                       qrPayload: useAsset ? detail.assetId : detail.id,
-                      labelPath: path,
+                      labelPath: useAsset
+                          ? ItemsApiPaths.labelmakerAsset(detail.assetId)
+                          : ItemsApiPaths.labelmakerItem(detail.id),
                       title: detail.name,
                     );
                   },
                 ),
                 if (canEdit)
                   IconButton(
-                    icon: const Icon(Icons.edit),
+                    icon: const Icon(Icons.edit_outlined),
                     tooltip: l10n.edit,
-                    onPressed: () {
-                      context.push(Routes.itemsEdit_(id: itemId));
+                    onPressed: () async {
+                      await context.push(Routes.itemsEdit_(id: itemId));
+                      // Back-button return (save returns via `go`, handled
+                      // in initState).
+                      if (mounted) controller.refresh();
                     },
                   ),
-                if (showMenu)
-                  PopupMenuButton<String>(
-                    enabled: !isActionInFlight,
-                    onSelected: (value) async {
-                      switch (value) {
-                        case 'duplicate':
-                          if (context.mounted) {
-                            await showDialog<void>(
-                              context: context,
-                              builder: (_) =>
-                                  DuplicateItemDialog(itemId: itemId),
-                            );
-                          }
-                        case 'link':
-                          if (context.mounted) {
-                            _copyLink(context, l10n);
-                          }
-                        case 'showAll':
-                          ref.read(showAllFieldsProvider.notifier).state =
-                              !showAll;
-                        case 'subitem':
-                          if (context.mounted) {
-                            context.push(
-                              Uri(
-                                path: Routes.itemsNew_,
-                                queryParameters: {'parentId': itemId},
-                              ).toString(),
-                            );
-                          }
-                        case 'template':
-                          if (!context.mounted) return;
-                          final messenger = ScaffoldMessenger.of(context);
-                          final success = await controller.saveAsTemplate();
-                          messenger.showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                success
-                                    ? l10n.saveAsTemplateSuccess
-                                    : l10n.saveAsTemplateError,
-                              ),
-                              action: success
-                                  ? null
-                                  : SnackBarAction(
-                                      label: l10n.saveAsTemplateRetry,
-                                      onPressed: () =>
-                                          controller.saveAsTemplate(),
-                                    ),
-                            ),
-                          );
-                        case 'delete':
-                          if (!context.mounted) return;
-                          final messenger = ScaffoldMessenger.of(context);
-                          final router = GoRouter.of(context);
-                          await ItemDeleteDialog.show(
-                            context,
-                            itemName: detail.name,
-                            onConfirm: () async {
-                              await controller.deleteItem();
-                              if (!context.mounted) return;
-                              final deleteState = ref.read(
-                                itemDetailControllerProvider(itemId),
-                              );
-                              final ok =
-                                  deleteState.deleteStatus ==
-                                  ItemDeleteStatus.success;
-                              final queued =
-                                  deleteState.deleteError
-                                      is QueuedOfflineException;
-                              messenger.showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    queued
-                                        ? l10n.savedOfflineWillSync
-                                        : ok
-                                        ? l10n.deleteItemSuccess
-                                        : l10n.deleteItemError,
-                                  ),
-                                ),
-                              );
-                              if (ok) {
-                                if (router.canPop()) {
-                                  router.pop();
-                                } else {
-                                  router.go(Routes.dashboard_);
-                                }
-                              }
-                            },
-                          );
-                      }
-                    },
-                    itemBuilder: (context) => [
-                      PopupMenuItem(
-                        value: 'link',
-                        child: Row(
-                          children: [
-                            const Icon(Icons.link, size: 18),
-                            const SizedBox(width: 8),
-                            Text(l10n.copyItemLinkTooltip),
-                          ],
-                        ),
+                PopupMenuButton<_MenuAction>(
+                  enabled: !isActionInFlight,
+                  tooltip: l10n.itemDetailMoreActions,
+                  onSelected: (value) async {
+                    switch (value) {
+                      case _MenuAction.duplicate:
+                        await showDialog<void>(
+                          context: context,
+                          builder: (_) => DuplicateItemDialog(itemId: itemId),
+                        );
+                      case _MenuAction.link:
+                        await _copyLink(context, l10n);
+                      case _MenuAction.showAll:
+                        ref.read(showAllFieldsProvider.notifier).state =
+                            !showAll;
+                      case _MenuAction.subitem:
+                        context.push(
+                          Uri(
+                            path: Routes.itemsNew_,
+                            queryParameters: {'parentId': itemId},
+                          ).toString(),
+                        );
+                      case _MenuAction.template:
+                        await _saveAsTemplate(context);
+                      case _MenuAction.delete:
+                        await _delete(context, detail);
+                    }
+                  },
+                  itemBuilder: (context) => [
+                    menuItem(
+                      _MenuAction.link,
+                      Icons.link,
+                      l10n.copyItemLinkTooltip,
+                    ),
+                    CheckedPopupMenuItem(
+                      value: _MenuAction.showAll,
+                      checked: showAll,
+                      child: Text(l10n.showAllFieldsTooltip),
+                    ),
+                    if (canCreate) ...[
+                      menuItem(
+                        _MenuAction.duplicate,
+                        Icons.copy_all_outlined,
+                        l10n.duplicateItemMenuLabel,
                       ),
-                      PopupMenuItem(
-                        value: 'showAll',
-                        child: Row(
-                          children: [
-                            Icon(
-                              showAll
-                                  ? Icons.check_box
-                                  : Icons.check_box_outline_blank,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(l10n.showAllFieldsTooltip),
-                          ],
-                        ),
+                      menuItem(
+                        _MenuAction.subitem,
+                        Icons.add_box_outlined,
+                        l10n.createSubItemMenuLabel,
                       ),
-                      if (canWrite) ...[
-                        PopupMenuItem(
-                          value: 'duplicate',
-                          child: Row(
-                            children: [
-                              const Icon(Icons.copy_all_outlined, size: 18),
-                              const SizedBox(width: 8),
-                              Text(l10n.duplicateItemMenuLabel),
-                            ],
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: 'subitem',
-                          child: Row(
-                            children: [
-                              const Icon(Icons.add_box_outlined, size: 18),
-                              const SizedBox(width: 8),
-                              Text(l10n.createSubItemMenuLabel),
-                            ],
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: 'template',
-                          child: Row(
-                            children: [
-                              const Icon(Icons.save_outlined, size: 18),
-                              const SizedBox(width: 8),
-                              Text(l10n.saveAsTemplateMenuLabel),
-                            ],
-                          ),
-                        ),
-                      ],
-                      if (canDelete)
-                        PopupMenuItem(
-                          value: 'delete',
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.delete_outline,
-                                size: 18,
-                                color: Theme.of(context).colorScheme.error,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                l10n.itemDeleteTooltip,
-                                style: TextStyle(
-                                  color: Theme.of(context).colorScheme.error,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                      menuItem(
+                        _MenuAction.template,
+                        Icons.save_outlined,
+                        l10n.saveAsTemplateMenuLabel,
+                      ),
                     ],
-                  ),
+                    if (canDelete) ...[
+                      const PopupMenuDivider(),
+                      menuItem(
+                        _MenuAction.delete,
+                        Icons.delete_outline,
+                        l10n.itemDeleteTooltip,
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ],
+                  ],
+                ),
               ],
             ),
             body: SafeArea(
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  // Determine if we are on a wide screen (desktop/tablet landscape)
                   final isWideScreen = constraints.maxWidth >= 800;
 
                   final tabViews = [
@@ -378,8 +428,11 @@ class ItemDetailScreen extends ConsumerWidget {
                       detail: detail,
                       path: state.path,
                       showAll: showAll,
-                      onSetPrimary: controller.setPrimaryPhoto,
-                      canWrite: canWrite,
+                      onSetPrimary: canAttach
+                          ? controller.setPrimaryPhoto
+                          : null,
+                      canWrite: canAttach,
+                      canEditQuantity: canEdit,
                       onAddAttachment: (category) =>
                           _showAttachmentAdder(context, ref, category),
                     ),
@@ -390,7 +443,9 @@ class ItemDetailScreen extends ConsumerWidget {
                   ];
 
                   if (isWideScreen) {
-                    // Desktop/Web Layout: NavigationRail on the left, content on the right
+                    // Desktop/tablet: NavigationRail + content card that
+                    // fills the remaining height (tabs scroll themselves).
+                    final theme = Theme.of(context);
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -398,31 +453,10 @@ class ItemDetailScreen extends ConsumerWidget {
                           animation: tabController,
                           builder: (context, child) {
                             return NavigationRail(
-                              backgroundColor: Theme.of(
-                                context,
-                              ).colorScheme.surface,
+                              backgroundColor: theme.colorScheme.surface,
                               selectedIndex: tabController.index,
-                              onDestinationSelected: (index) {
-                                tabController.animateTo(index);
-                              },
+                              onDestinationSelected: tabController.animateTo,
                               labelType: NavigationRailLabelType.all,
-                              selectedLabelTextStyle: Theme.of(context)
-                                  .textTheme
-                                  .labelLarge
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                              unselectedLabelTextStyle: Theme.of(context)
-                                  .textTheme
-                                  .labelLarge
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
-                                  ),
                               destinations: [
                                 NavigationRailDestination(
                                   icon: const Icon(Icons.info_outline),
@@ -456,11 +490,8 @@ class ItemDetailScreen extends ConsumerWidget {
                         const VerticalDivider(thickness: 1, width: 1),
                         Expanded(
                           child: ColoredBox(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .surfaceContainerHighest
-                                .withOpacity(0.3),
-                            child: SingleChildScrollView(
+                            color: theme.colorScheme.surfaceContainerLowest,
+                            child: Padding(
                               padding: const EdgeInsets.all(24.0),
                               child: Align(
                                 alignment: Alignment.topCenter,
@@ -473,48 +504,32 @@ class ItemDetailScreen extends ConsumerWidget {
                                         CrossAxisAlignment.stretch,
                                     children: [
                                       // CONFLICT-04: compact badge when the
-                                      // active item has an unreviewed conflict
-                                      // trace. Sits above the tab content; the
-                                      // slot collapses to SizedBox.shrink()
-                                      // when the count is 0.
+                                      // active item has an unreviewed
+                                      // conflict trace; collapses when 0.
                                       Padding(
                                         padding: const EdgeInsets.only(
-                                          bottom: 8.0,
+                                          bottom: 8,
                                         ),
-                                        child: Consumer(
-                                          builder: (context, ref, _) {
-                                            final activeId = ref.watch(
-                                              itemDetailControllerProvider(
-                                                itemId,
-                                              ).select((s) => s.detail?.id),
-                                            );
-                                            if (activeId == null) {
-                                              return const SizedBox.shrink();
-                                            }
-                                            return ConflictResolvedBadge(
-                                              entityType: 'item',
-                                              entityId: activeId,
-                                            );
-                                          },
+                                        child: ConflictResolvedBadge(
+                                          entityType: 'item',
+                                          entityId: detail.id,
                                         ),
                                       ),
-                                      Card(
-                                        margin: EdgeInsets.zero,
-                                        elevation: 0,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
+                                      Expanded(
+                                        child: Card(
+                                          margin: EdgeInsets.zero,
+                                          elevation: 0,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              16,
+                                            ),
+                                            side: BorderSide(
+                                              color: theme
+                                                  .colorScheme
+                                                  .outlineVariant,
+                                            ),
                                           ),
-                                          side: BorderSide(
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.outlineVariant,
-                                            width: 1,
-                                          ),
-                                        ),
-                                        clipBehavior: Clip.antiAlias,
-                                        child: SizedBox(
-                                          height: 600,
+                                          clipBehavior: Clip.antiAlias,
                                           child: TabBarView(
                                             controller: tabController,
                                             children: tabViews,
@@ -532,8 +547,7 @@ class ItemDetailScreen extends ConsumerWidget {
                     );
                   }
 
-                  // Mobile Layout: NestedScrollView so the header collapses when
-                  // scrolling and the TabBar stays pinned.
+                  // Mobile: pinned, scrollable TabBar over the tab views.
                   return NestedScrollView(
                     headerSliverBuilder: (context, innerBoxIsScrolled) => [
                       SliverPersistentHeader(

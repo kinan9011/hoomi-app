@@ -18,6 +18,13 @@ _$TransactionListOutImpl _$$TransactionListOutImplFromJson(
   totalIncome: json['totalIncome'] as String? ?? '0',
   totalExpense: json['totalExpense'] as String? ?? '0',
   totalNet: json['totalNet'] as String? ?? '0',
+  totals:
+      (json['totals'] as List<dynamic>?)
+          ?.map(
+            (e) => TransactionCurrencyTotal.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const <TransactionCurrencyTotal>[],
   page: (json['page'] as num?)?.toInt() ?? 1,
   pageSize: (json['pageSize'] as num?)?.toInt() ?? 25,
 );
@@ -30,6 +37,25 @@ Map<String, dynamic> _$$TransactionListOutImplToJson(
   'totalIncome': instance.totalIncome,
   'totalExpense': instance.totalExpense,
   'totalNet': instance.totalNet,
+  'totals': instance.totals,
   'page': instance.page,
   'pageSize': instance.pageSize,
+};
+
+_$TransactionCurrencyTotalImpl _$$TransactionCurrencyTotalImplFromJson(
+  Map<String, dynamic> json,
+) => _$TransactionCurrencyTotalImpl(
+  currency: json['currency'] as String? ?? '',
+  income: json['income'] as String? ?? '0',
+  expense: json['expense'] as String? ?? '0',
+  net: json['net'] as String? ?? '0',
+);
+
+Map<String, dynamic> _$$TransactionCurrencyTotalImplToJson(
+  _$TransactionCurrencyTotalImpl instance,
+) => <String, dynamic>{
+  'currency': instance.currency,
+  'income': instance.income,
+  'expense': instance.expense,
+  'net': instance.net,
 };

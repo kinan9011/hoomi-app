@@ -170,6 +170,8 @@ _$ShoppingListCreateImpl _$$ShoppingListCreateImplFromJson(
   isTemplate: json['isTemplate'] as bool? ?? false,
   sourceTemplateId: json['sourceTemplateId'] as String?,
   budget: json['budget'] == null ? 0 : _intFromJson(json['budget']),
+  storeId: json['storeId'] as String?,
+  color: json['color'] as String?,
 );
 
 Map<String, dynamic> _$$ShoppingListCreateImplToJson(
@@ -181,6 +183,8 @@ Map<String, dynamic> _$$ShoppingListCreateImplToJson(
   'isTemplate': instance.isTemplate,
   'sourceTemplateId': instance.sourceTemplateId,
   'budget': _intToJson(instance.budget),
+  if (instance.storeId case final value?) 'storeId': value,
+  if (instance.color case final value?) 'color': value,
 };
 
 _$ShoppingListUpdateImpl _$$ShoppingListUpdateImplFromJson(
@@ -190,6 +194,8 @@ _$ShoppingListUpdateImpl _$$ShoppingListUpdateImplFromJson(
   description: json['description'] as String?,
   defaultCategory: json['defaultCategory'] as String?,
   budget: _nullableIntFromJson(json['budget']),
+  storeId: json['storeId'] as String?,
+  color: json['color'] as String?,
 );
 
 Map<String, dynamic> _$$ShoppingListUpdateImplToJson(
@@ -199,6 +205,8 @@ Map<String, dynamic> _$$ShoppingListUpdateImplToJson(
   'description': instance.description,
   'defaultCategory': instance.defaultCategory,
   'budget': _nullableIntToJson(instance.budget),
+  if (instance.storeId case final value?) 'storeId': value,
+  if (instance.color case final value?) 'color': value,
 };
 
 _$ShoppingListOutImpl _$$ShoppingListOutImplFromJson(
@@ -223,6 +231,8 @@ _$ShoppingListOutImpl _$$ShoppingListOutImplFromJson(
   actualTotal: json['actualTotal'] == null
       ? 0
       : _intFromJson(json['actualTotal']),
+  storeId: json['storeId'] as String?,
+  color: json['color'] as String? ?? '',
 );
 
 Map<String, dynamic> _$$ShoppingListOutImplToJson(
@@ -243,6 +253,8 @@ Map<String, dynamic> _$$ShoppingListOutImplToJson(
   'budget': _intToJson(instance.budget),
   'estimatedTotal': _intToJson(instance.estimatedTotal),
   'actualTotal': _intToJson(instance.actualTotal),
+  'storeId': instance.storeId,
+  'color': instance.color,
 };
 
 _$ShoppingListQueryImpl _$$ShoppingListQueryImplFromJson(
@@ -250,6 +262,7 @@ _$ShoppingListQueryImpl _$$ShoppingListQueryImplFromJson(
 ) => _$ShoppingListQueryImpl(
   status: _nullableShoppingListStatusFromJson(json['status']),
   isTemplate: json['isTemplate'] as bool?,
+  storeId: json['storeId'] as String?,
 );
 
 Map<String, dynamic> _$$ShoppingListQueryImplToJson(
@@ -257,6 +270,7 @@ Map<String, dynamic> _$$ShoppingListQueryImplToJson(
 ) => <String, dynamic>{
   'status': _nullableShoppingListStatusToJson(instance.status),
   'isTemplate': instance.isTemplate,
+  'storeId': instance.storeId,
 };
 
 _$ShoppingItemCreateImpl _$$ShoppingItemCreateImplFromJson(
@@ -438,6 +452,17 @@ _$SyncItemsRequestImpl _$$SyncItemsRequestImplFromJson(
 Map<String, dynamic> _$$SyncItemsRequestImplToJson(
   _$SyncItemsRequestImpl instance,
 ) => <String, dynamic>{'itemIds': instance.itemIds};
+
+_$SyncItemsResultImpl _$$SyncItemsResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$SyncItemsResultImpl(
+  created: (json['created'] as num?)?.toInt() ?? 0,
+  failed: (json['failed'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$SyncItemsResultImplToJson(
+  _$SyncItemsResultImpl instance,
+) => <String, dynamic>{'created': instance.created, 'failed': instance.failed};
 
 _$ShoppingPriceHistoryOutImpl _$$ShoppingPriceHistoryOutImplFromJson(
   Map<String, dynamic> json,

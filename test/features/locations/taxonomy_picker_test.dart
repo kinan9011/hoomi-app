@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
@@ -80,7 +81,11 @@ void main() {
         overrides: [
           taxonomyControllerProvider.overrideWith((ref) => controller),
         ],
-        child: MaterialApp(home: Scaffold(body: child)),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: child),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -99,7 +104,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Select Locations'), findsOneWidget);
+    expect(find.text('Select locations'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Garage'), findsOneWidget);
 
@@ -107,7 +112,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Garage'), findsOneWidget);
 
-    await tester.tap(find.text('Apply Location Filters'));
+    await tester.tap(find.text('Apply'));
     await tester.pumpAndSettle();
     expect(applied, contains('loc-root'));
   });
@@ -125,7 +130,7 @@ void main() {
 
     await tester.tap(find.byType(CheckboxListTile));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Apply Tag Filters'));
+    await tester.tap(find.text('Apply'));
     await tester.pumpAndSettle();
 
     expect(applied, ['tag-1']);

@@ -42,6 +42,7 @@ _$AuthLinkImpl _$$AuthLinkImplFromJson(Map<String, dynamic> json) =>
       userId: json['userId'] as String,
       providerSlug: json['providerSlug'] as String,
       providerEmail: json['providerEmail'] as String,
+      displayName: json['displayName'] as String? ?? '',
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: DateTime.parse(json['updatedAt'] as String),
     );
@@ -52,52 +53,51 @@ Map<String, dynamic> _$$AuthLinkImplToJson(_$AuthLinkImpl instance) =>
       'userId': instance.userId,
       'providerSlug': instance.providerSlug,
       'providerEmail': instance.providerEmail,
+      'displayName': instance.displayName,
       'createdAt': instance.createdAt.toIso8601String(),
       'updatedAt': instance.updatedAt.toIso8601String(),
     };
-
-_$WebAuthnRegisterOptionsImpl _$$WebAuthnRegisterOptionsImplFromJson(
-  Map<String, dynamic> json,
-) => _$WebAuthnRegisterOptionsImpl(
-  options: json['options'] as Map<String, dynamic>? ?? const {},
-);
-
-Map<String, dynamic> _$$WebAuthnRegisterOptionsImplToJson(
-  _$WebAuthnRegisterOptionsImpl instance,
-) => <String, dynamic>{'options': instance.options};
-
-_$WebAuthnAttestationRequestImpl _$$WebAuthnAttestationRequestImplFromJson(
-  Map<String, dynamic> json,
-) => _$WebAuthnAttestationRequestImpl(
-  credential: json['credential'] as Map<String, dynamic>,
-);
-
-Map<String, dynamic> _$$WebAuthnAttestationRequestImplToJson(
-  _$WebAuthnAttestationRequestImpl instance,
-) => <String, dynamic>{'credential': instance.credential};
 
 _$WebAuthnCredentialImpl _$$WebAuthnCredentialImplFromJson(
   Map<String, dynamic> json,
 ) => _$WebAuthnCredentialImpl(
   id: json['id'] as String,
-  attestationType: json['attestationType'] as String,
-  signCount: (json['signCount'] as num).toInt(),
-  name: json['name'] as String,
+  name: json['name'] as String? ?? '',
+  createdAt: DateTime.parse(json['createdAt'] as String),
   lastUsedAt: json['lastUsedAt'] == null
       ? null
       : DateTime.parse(json['lastUsedAt'] as String),
-  createdAt: DateTime.parse(json['createdAt'] as String),
+  transports:
+      (json['transports'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  backupEligible: json['backupEligible'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$$WebAuthnCredentialImplToJson(
   _$WebAuthnCredentialImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
-  'attestationType': instance.attestationType,
-  'signCount': instance.signCount,
   'name': instance.name,
-  'lastUsedAt': instance.lastUsedAt?.toIso8601String(),
   'createdAt': instance.createdAt.toIso8601String(),
+  'lastUsedAt': instance.lastUsedAt?.toIso8601String(),
+  'transports': instance.transports,
+  'backupEligible': instance.backupEligible,
+};
+
+_$AvailableAuthProviderImpl _$$AvailableAuthProviderImplFromJson(
+  Map<String, dynamic> json,
+) => _$AvailableAuthProviderImpl(
+  slug: json['slug'] as String,
+  displayName: json['displayName'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$AvailableAuthProviderImplToJson(
+  _$AvailableAuthProviderImpl instance,
+) => <String, dynamic>{
+  'slug': instance.slug,
+  'displayName': instance.displayName,
 };
 
 _$UserSessionImpl _$$UserSessionImplFromJson(Map<String, dynamic> json) =>

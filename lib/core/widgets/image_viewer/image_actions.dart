@@ -210,12 +210,12 @@ class _CropScreenState extends State<_CropScreen> {
         title: Text(widget.l10n.imageViewerEditTooltip),
         actions: [
           IconButton(
-            tooltip: 'Rotate left',
+            tooltip: widget.l10n.imageViewerRotateLeft,
             icon: const Icon(Icons.rotate_left),
             onPressed: _busy ? null : () => _controller.rotateLeft(),
           ),
           IconButton(
-            tooltip: 'Rotate right',
+            tooltip: widget.l10n.imageViewerRotateRight,
             icon: const Icon(Icons.rotate_right),
             onPressed: _busy ? null : () => _controller.rotateRight(),
           ),

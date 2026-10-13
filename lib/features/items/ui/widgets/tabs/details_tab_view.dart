@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/theme/breakpoints.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/inline_error_banner.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/item_detail_controller.dart';
 import '../../../models/item_models.dart';
@@ -18,6 +19,7 @@ class DetailsTabView extends StatelessWidget {
     required this.showAll,
     this.onSetPrimary,
     this.canWrite = true,
+    this.canEditQuantity = true,
     this.onAddAttachment,
   });
 
@@ -26,9 +28,12 @@ class DetailsTabView extends StatelessWidget {
   final List<ItemPathEntry> path;
   final bool showAll;
   final void Function(String attachmentId)? onSetPrimary;
-  // canWrite retained for API compatibility; edit/delete actions live in AppBar.
-  // ignore: unused_field
+
+  /// Attachment permission: gates the add-photo / add-attachment buttons.
   final bool canWrite;
+
+  /// `items:edit`: gates the inline quantity stepper.
+  final bool canEditQuantity;
 
   /// Optional handler invoked with the requested category
   /// ('photo'|'warranty'|'manual'|'receipt'|'other') when the user taps one
@@ -62,6 +67,7 @@ class DetailsTabView extends StatelessWidget {
                           itemId: itemId,
                           photos: detail.photos,
                           onAddPhoto: photoAddCb,
+                          onSetPrimary: onSetPrimary,
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         ItemDetailSections(
@@ -70,6 +76,7 @@ class DetailsTabView extends StatelessWidget {
                           showAll: showAll,
                           onSetPrimary: onSetPrimary,
                           canWrite: canWrite,
+                          canEditQuantity: canEditQuantity,
                           onAddAttachment: onAddAttachment,
                         ),
                       ],
@@ -85,6 +92,7 @@ class DetailsTabView extends StatelessWidget {
                                 itemId: itemId,
                                 photos: detail.photos,
                                 onAddPhoto: photoAddCb,
+                                onSetPrimary: onSetPrimary,
                               ),
                             ],
                           ),
@@ -102,6 +110,7 @@ class DetailsTabView extends StatelessWidget {
                                 showAll: showAll,
                                 onSetPrimary: onSetPrimary,
                                 canWrite: canWrite,
+                                canEditQuantity: canEditQuantity,
                                 onAddAttachment: onAddAttachment,
                               ),
                             ],
@@ -124,31 +133,20 @@ class DetailsTabView extends StatelessWidget {
                           const SizedBox(height: HoomiSpacing.md),
                         ],
                         if (state.error != null && state.detail != null) ...[
-                          Card(
-                            child: ListTile(
-                              leading: const Icon(Icons.error_outline),
-                              title: Text(l10n.itemDetailStaleWarning),
-                              trailing: TextButton(
-                                onPressed: controller.retry,
-                                child: Text(l10n.retry),
-                              ),
-                            ),
+                          HoomiInlineErrorBanner(
+                            message: l10n.itemDetailStaleWarning,
+                            retryLabel: l10n.retry,
+                            onRetry: controller.retry,
                           ),
                           const SizedBox(height: HoomiSpacing.md),
                         ],
                         if (state.mediaMutationStatus ==
                                 ItemMediaMutationStatus.failure &&
                             state.detail != null) ...[
-                          Card(
-                            child: ListTile(
-                              leading: const Icon(Icons.warning_amber_outlined),
-                              title: Text(l10n.itemMediaMutationFailure),
-                              trailing: TextButton(
-                                onPressed:
-                                    controller.clearMediaMutationFeedback,
-                                child: Text(l10n.dismiss),
-                              ),
-                            ),
+                          HoomiInlineErrorBanner(
+                            message: l10n.itemMediaMutationFailure,
+                            retryLabel: l10n.dismiss,
+                            onRetry: controller.clearMediaMutationFeedback,
                           ),
                           const SizedBox(height: HoomiSpacing.md),
                         ],

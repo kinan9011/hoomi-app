@@ -3,8 +3,30 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/utils/calendar_days.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../subscription_tracker/ui/widgets/billing_cycle_badge.dart';
 import '../../models/calendar_event.dart';
+
+/// Colour shared by an event's card dot, its month-grid marker and the
+/// matching filter chip, so the chips double as the legend.
+Color calendarEventColor(CalendarEvent event, HoomiColors colors) {
+  return switch (event) {
+    CalendarEventMaintenance(:final entry) when entry.completedDate != null =>
+      colors.success,
+    final CalendarEventMaintenance e when _isOverdue(e) => colors.danger,
+    CalendarEventMaintenance() => colors.accent,
+    CalendarEventSubscription() => colors.info,
+    CalendarEventWardrobePlan() => colors.accentDeep,
+  };
+}
+
+/// An open maintenance occurrence whose day is before today.
+bool _isOverdue(CalendarEventMaintenance event) {
+  final day = event.date ?? event.entry.scheduledDate;
+  if (event.entry.completedDate != null || day == null) return false;
+  return calendarDate(day).isBefore(localToday(DateTime.now()));
+}
 
 class CalendarEventCard extends StatelessWidget {
   const CalendarEventCard({super.key, required this.event, this.onTap});
@@ -12,79 +34,54 @@ class CalendarEventCard extends StatelessWidget {
   final CalendarEvent event;
   final VoidCallback? onTap;
 
-  Color _dotColor(HoomiColors colors) {
-    if (event is CalendarEventMaintenance) {
-      final entry = (event as CalendarEventMaintenance).entry;
-      if (entry.completedDate != null) {
-        return colors.inkMuted;
-      } else if (entry.scheduledDate != null &&
-          entry.scheduledDate!.isBefore(DateTime.now())) {
-        return colors.danger;
-      }
-      return colors.accent;
-    } else if (event is CalendarEventSubscription) {
-      return colors.primary;
-    } else if (event is CalendarEventWardrobePlan) {
-      return colors.accentDeep;
-    }
-    return colors.inkMuted;
-  }
-
-  String _statusLabel() {
-    if (event is CalendarEventMaintenance) {
-      final entry = (event as CalendarEventMaintenance).entry;
-      if (entry.completedDate != null) {
-        return 'Completed';
-      } else if (entry.scheduledDate != null &&
-          entry.scheduledDate!.isBefore(DateTime.now())) {
-        return 'Overdue';
-      }
-      return 'Scheduled';
-    } else if (event is CalendarEventSubscription) {
-      final sub = (event as CalendarEventSubscription).subscription;
-      return sub.billingCycle.toUpperCase();
-    } else if (event is CalendarEventWardrobePlan) {
-      return 'Planned';
-    }
-    return '';
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).languageCode;
+    final locale = Localizations.localeOf(context).toString();
+    final accent = calendarEventColor(event, colors);
 
-    String title = '';
-    String subtitleIcon = '';
-    String subtitleText = '';
-    String dateText = '';
-
-    if (event is CalendarEventMaintenance) {
-      final entry = (event as CalendarEventMaintenance).entry;
-      title = entry.name;
-      subtitleIcon = 'inventory';
-      subtitleText = entry.itemName ?? entry.itemId;
-
-      final displayDate = entry.completedDate ?? entry.scheduledDate;
-      dateText = displayDate != null
-          ? DateFormat('MMM d, y').format(displayDate)
-          : '';
-    } else if (event is CalendarEventSubscription) {
-      final sub = (event as CalendarEventSubscription).subscription;
-      title = sub.name;
-      subtitleIcon = 'payment';
-      final f = NumberFormat.simpleCurrency(name: sub.currency, locale: locale);
-      subtitleText = f.format(sub.amount);
-
-      dateText = DateFormat('MMM d, y').format(sub.nextBilling);
-    } else if (event is CalendarEventWardrobePlan) {
-      final wardrobeEvent = event as CalendarEventWardrobePlan;
-      title = wardrobeEvent.plan.lookName ?? wardrobeEvent.plan.note ?? '';
-      subtitleIcon = 'wardrobe';
-      subtitleText = 'Wardrobe';
-      dateText = DateFormat('MMM d, y').format(wardrobeEvent.date);
-    }
+    final (
+      String title,
+      IconData icon,
+      String subtitle,
+      String status,
+    ) = switch (event) {
+      CalendarEventMaintenance(:final entry) => (
+        entry.name,
+        Icons.build_outlined,
+        [
+          entry.itemName ?? '',
+          if (entry.completedDate == null && entry.recurringIntervalDays > 0)
+            l10n.calendarRepeatsEveryDays(entry.recurringIntervalDays),
+        ].where((s) => s.isNotEmpty).join(' · '),
+        entry.completedDate != null
+            ? l10n.calendarEventCompleted
+            : _isOverdue(event as CalendarEventMaintenance)
+            ? l10n.calendarEventOverdue
+            : l10n.calendarEventScheduled,
+      ),
+      CalendarEventSubscription(:final subscription) => (
+        subscription.name,
+        Icons.autorenew,
+        NumberFormat.simpleCurrency(
+          name: subscription.currency,
+          locale: locale,
+        ).format(subscription.amount),
+        subscriptionCycleLabel(l10n, subscription.billingCycle),
+      ),
+      CalendarEventWardrobePlan(:final plan) => (
+        _firstNonBlank([plan.lookName, plan.note]) ??
+            l10n.calendarWardrobePlanUntitled,
+        Icons.checkroom_outlined,
+        // The look name is the title; a note adds context under it.
+        _firstNonBlank([plan.lookName]) != null
+            ? (_firstNonBlank([plan.note]) ?? '')
+            : '',
+        l10n.calendarEventPlanned,
+      ),
+    };
 
     return Semantics(
       label: l10n.semanticsOpenCalendarEvent,
@@ -92,95 +89,98 @@ class CalendarEventCard extends StatelessWidget {
       child: Material(
         color: colors.surfaceAlt,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => onTap?.call(),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Row 1: title + dot + status label
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Text(
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 20, color: accent),
+                ),
+                const SizedBox(width: HoomiSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
                         title,
-                        style: TextStyle(
-                          fontSize: 16,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                           color: colors.ink,
                         ),
                       ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: _dotColor(colors),
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Text(
-                      _statusLabel(),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                // Row 2: subtitle + date
-                Row(
-                  children: [
-                    Icon(
-                      switch (subtitleIcon) {
-                        'inventory' => Icons.inventory_2_outlined,
-                        'wardrobe' => Icons.checkroom_outlined,
-                        _ => Icons.payment_outlined,
-                      },
-                      size: 16,
-                      color: colors.inkMuted,
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Flexible(
-                      child: Text(
-                        subtitleText,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w400,
-                          color: colors.inkMuted,
+                      if (subtitle.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colors.inkMuted,
+                          ),
                         ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.md),
-                    Icon(
-                      Icons.calendar_today_outlined,
-                      size: 16,
-                      color: colors.inkMuted,
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Text(
-                      dateText,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkMuted,
-                      ),
-                    ),
-                  ],
+                      ],
+                      const SizedBox(height: HoomiSpacing.xs),
+                      _StatusPill(label: status, color: accent),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  static String? _firstNonBlank(List<String?> values) {
+    for (final value in values) {
+      if (value != null && value.trim().isNotEmpty) return value.trim();
+    }
+    return null;
+  }
+}
+
+class _StatusPill extends StatelessWidget {
+  const _StatusPill({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: HoomiSpacing.xs),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.copyWith(color: colors.inkSoft),
+          ),
+        ),
+      ],
     );
   }
 }

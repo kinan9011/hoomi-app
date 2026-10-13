@@ -1,17 +1,23 @@
 // ignore_for_file: invalid_annotation_target
 
+import 'dart:convert';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'settings_models.freezed.dart';
 part 'settings_models.g.dart';
 
 /// Request body for PUT /api/v1/users/self.
-/// Backend requires both name and email even for name-only updates.
+/// Backend requires both name and email even for name-only updates. An email
+/// change also needs [password] or a 2FA/recovery [code] (403
+/// `reauth_required`).
 @freezed
 class UserUpdateRequest with _$UserUpdateRequest {
   const factory UserUpdateRequest({
     required String name,
     required String email,
+    @JsonKey(includeIfNull: false) String? password,
+    @JsonKey(includeIfNull: false) String? code,
   }) = _UserUpdateRequest;
 
   factory UserUpdateRequest.fromJson(Map<String, dynamic> json) =>
@@ -19,12 +25,15 @@ class UserUpdateRequest with _$UserUpdateRequest {
 }
 
 /// Group/collection info returned by GET /api/v1/groups.
+///
+/// The backend stores [currency] lowercased (`"usd"`) and omits it when
+/// unset; compare codes case-insensitively.
 @freezed
 class GroupInfo with _$GroupInfo {
   const factory GroupInfo({
     required String id,
     required String name,
-    required String currency,
+    @Default('') String currency,
     @Default(0) int warrantyAlertDays,
   }) = _GroupInfo;
 
@@ -32,9 +41,13 @@ class GroupInfo with _$GroupInfo {
       _$GroupInfoFromJson(json);
 }
 
-/// A member of a group returned by GET /api/v1/groups/members.
-/// Backend returns UserSummary: { id, name, email, isOwner }.
-/// role and joinedAt are optional — not in the UserSummary schema.
+/// A member of a group.
+///
+/// GET /api/v1/groups/members returns UserSummary `{id, name, email,
+/// isOwner}`; `isOwner` = holds this collection's Owner role. The member's
+/// collection role comes from
+/// GET /api/v1/groups/members/roles and is merged in by the repository:
+/// [role] is the role name, [roleId] the id that role changes send.
 @freezed
 class GroupMember with _$GroupMember {
   const factory GroupMember({
@@ -43,6 +56,7 @@ class GroupMember with _$GroupMember {
     required String email,
     @Default(false) bool isOwner,
     @Default(null) String? role,
+    @Default('') String roleId,
     @Default(null) DateTime? joinedAt,
   }) = _GroupMember;
 
@@ -55,23 +69,29 @@ class GroupMember with _$GroupMember {
 class GroupStorageInfo with _$GroupStorageInfo {
   const factory GroupStorageInfo({
     required int usedBytes,
-    required int limitBytes,
-    required double percentUsed,
+    // Backend sends `null` when the collection has no quota (`*int64`).
+    @Default(0) int limitBytes,
+    @Default(0) double percentUsed,
   }) = _GroupStorageInfo;
 
   factory GroupStorageInfo.fromJson(Map<String, dynamic> json) =>
       _$GroupStorageInfoFromJson(json);
 }
 
-/// An invitation to a group returned by GET /api/v1/groups/invitations.
+/// An invitation to a group.
+///
+/// The backend sends `{id, expiresAt, uses}` (plus `group` on the list);
+/// `token` comes back only from POST, once. `role` and `createdAt` are not
+/// sent (joiners always get the Member role), so they are optional.
 @freezed
 class GroupInvitation with _$GroupInvitation {
   const factory GroupInvitation({
     required String id,
-    required String token,
-    required String role,
-    required DateTime createdAt,
+    @Default('') String token,
+    @Default('') String role,
+    DateTime? createdAt,
     DateTime? expiresAt,
+    @Default(0) int uses,
   }) = _GroupInvitation;
 
   factory GroupInvitation.fromJson(Map<String, dynamic> json) =>
@@ -126,6 +146,10 @@ class GroupNotifier with _$GroupNotifier {
 }
 
 /// A public share link returned by GET /api/v1/shares.
+///
+/// The backend sends `tagIds` / `itemIds` as JSON-encoded strings (`"[]"`),
+/// so they go through [_idList]. [scope] is `all` (whole collection) or
+/// `filtered`.
 @freezed
 class GroupShare with _$GroupShare {
   const factory GroupShare({
@@ -135,8 +159,9 @@ class GroupShare with _$GroupShare {
     required String groupId,
     DateTime? expiresAt,
     String? locationId,
-    @Default([]) List<String> tagIds,
-    @Default([]) List<String> itemIds,
+    @JsonKey(fromJson: _idList) @Default([]) List<String> tagIds,
+    @JsonKey(fromJson: _idList) @Default([]) List<String> itemIds,
+    @Default('all') String scope,
   }) = _GroupShare;
 
   factory GroupShare.fromJson(Map<String, dynamic> json) =>
@@ -174,63 +199,61 @@ class NotificationLogQuery with _$NotificationLogQuery {
 /// NOT used inside any @freezed model.
 enum NotifierType { generic, discord, slack, telegram, gotify }
 
-/// Subscription detail returned by GET /api/v1/users/self/subscription.
+/// Subscription returned by GET /api/v1/users/self/subscription (the
+/// backend's `SubscriptionContext`). A 404 means "no subscription".
 @freezed
 class UserSubscriptionDetail with _$UserSubscriptionDetail {
   const factory UserSubscriptionDetail({
-    required String tier,
-    required bool isActive,
-    String? expiresAt,
-    String? renewsAt,
-    String? cancelledAt,
+    @Default('free') String tierSlug,
+
+    /// `active`, `trial`, `expired`, `cancelled` or `suspended`.
+    @Default('active') String status,
+
+    /// `paid`, `past_due`, `unpaid` or null.
+    String? paymentStatus,
+    DateTime? expiresAt,
+    DateTime? currentPeriodEnd,
+    @Default(false) bool isInGracePeriod,
+    @Default('') String assignedBy,
+    @Default(0) int maxCollections,
+    @Default(0) int maxMembersPerCollection,
+    @Default(0) int storageLimitMb,
+    @Default(0) int aiCallsPerMonth,
   }) = _UserSubscriptionDetail;
+
+  const UserSubscriptionDetail._();
+
+  bool get isActive => status == 'active' || status == 'trial';
 
   factory UserSubscriptionDetail.fromJson(Map<String, dynamic> json) =>
       _$UserSubscriptionDetailFromJson(json);
 }
 
-/// Usage stats returned by GET /api/v1/users/self/usage.
-/// Nullable max fields indicate unlimited (treat -1 as unlimited in UI).
+/// Usage returned by GET /api/v1/users/self/usage. Limits live on
+/// [UserSubscriptionDetail]; a limit of 0 or less means unlimited.
 @freezed
 class UserUsage with _$UserUsage {
   const factory UserUsage({
-    required int itemsUsed,
-    int? itemsMax,
-    required int storageUsedMb,
-    int? storageMaxMb,
-    required int membersUsed,
-    int? membersMax,
+    @Default(0) int collectionCount,
+    @Default(0) int storageUsedMb,
+    @Default(0) int aiCallsThisPeriod,
   }) = _UserUsage;
 
   factory UserUsage.fromJson(Map<String, dynamic> json) =>
       _$UserUsageFromJson(json);
 }
 
-/// One entry in GET /api/v1/users/self/payments.
-@freezed
-class PaymentEntry with _$PaymentEntry {
-  const factory PaymentEntry({
-    required String id,
-    required String description,
-    required double amount,
-    required String currency,
-    required String status,
-    required DateTime paidAt,
-  }) = _PaymentEntry;
-
-  factory PaymentEntry.fromJson(Map<String, dynamic> json) =>
-      _$PaymentEntryFromJson(json);
-}
-
-/// One entry in GET /api/v1/trash.
+/// One entry in GET /api/v1/trash/items (an ItemSummary plus `deletedAt`
+/// and `expiresAt`, when the server deletes it for good).
 @freezed
 class TrashItem with _$TrashItem {
   const factory TrashItem({
     required String id,
     required String name,
-    required String type,
+    @JsonKey(name: 'itemType') @Default('') String type,
     required DateTime deletedAt,
-    String? locationName,
+    DateTime? expiresAt,
+    @JsonKey(readValue: _locationName) String? locationName,
   }) = _TrashItem;
 
   factory TrashItem.fromJson(Map<String, dynamic> json) =>
@@ -238,32 +261,81 @@ class TrashItem with _$TrashItem {
 }
 
 /// Request body for POST /api/v1/shares.
-/// [locationId] and [tagIds] are included for future use but not exposed in UI (per D-12).
-// Run: flutter pub run build_runner build --delete-conflicting-outputs
+///
+/// The backend refuses a share without a filter unless [scope] is `all`,
+/// and refuses `all` combined with a filter, so [scope] is only sent when
+/// neither [locationId] nor [tagIds] is set (see the repository).
+/// [expiresAt] must carry a timezone: send it as UTC.
 @freezed
 class CreateShareRequest with _$CreateShareRequest {
   const factory CreateShareRequest({
-    @JsonKey(name: 'expiresAt') DateTime? expiresAt,
-    @JsonKey(name: 'locationId') String? locationId,
-    @JsonKey(name: 'tagIds') List<String>? tagIds,
+    @JsonKey(toJson: _utcIso) DateTime? expiresAt,
+    String? locationId,
+    List<String>? tagIds,
+    String? scope,
   }) = _CreateShareRequest;
 
   factory CreateShareRequest.fromJson(Map<String, dynamic> json) =>
       _$CreateShareRequestFromJson(json);
 }
 
-/// An API key returned by GET /api/v1/api-keys.
-/// The [value] field is only populated in the POST create response;
-/// it is null in all subsequent GET list responses.
+/// An API key returned by GET /api/v1/api-keys (snake_case on the wire).
+/// [value] is the secret (`raw_key`), sent only once by POST; it is null in
+/// every list response.
 @freezed
 class ApiKey with _$ApiKey {
   const factory ApiKey({
     required String id,
     required String name,
-    required DateTime createdAt,
-    DateTime? lastUsedAt,
-    String? value,
+    @JsonKey(name: 'created_at') required DateTime createdAt,
+    @JsonKey(name: 'last_used_at') DateTime? lastUsedAt,
+    @JsonKey(name: 'expires_at') DateTime? expiresAt,
+    @JsonKey(name: 'key_prefix') @Default('') String keyPrefix,
+    @JsonKey(name: 'raw_key') String? value,
   }) = _ApiKey;
+
+  const ApiKey._();
+
+  bool get isExpired =>
+      expiresAt != null && expiresAt!.isBefore(DateTime.now());
 
   factory ApiKey.fromJson(Map<String, dynamic> json) => _$ApiKeyFromJson(json);
 }
+
+/// One billing record from GET /api/v1/users/self/payments. [amount] is in
+/// the currency's smallest unit (cents); it and [currency] are null when the
+/// provider didn't report them. [status] is `paid` or `failed`.
+@freezed
+class BillingEntry with _$BillingEntry {
+  const factory BillingEntry({
+    required String id,
+    @Default('') String description,
+    int? amount,
+    String? currency,
+    @Default('paid') String status,
+    required DateTime paidAt,
+  }) = _BillingEntry;
+
+  factory BillingEntry.fromJson(Map<String, dynamic> json) =>
+      _$BillingEntryFromJson(json);
+}
+
+/// Decodes an id list the backend sends either as a JSON array or as a
+/// JSON-encoded string (`"[\"a\",\"b\"]"`, `""`).
+List<String> _idList(Object? raw) {
+  Object? value = raw;
+  if (value is String) {
+    if (value.trim().isEmpty) return const [];
+    try {
+      value = jsonDecode(value);
+    } on FormatException {
+      return const [];
+    }
+  }
+  return value is List ? value.whereType<String>().toList() : const [];
+}
+
+Object? _locationName(Map<dynamic, dynamic> json, String key) =>
+    json[key] ?? (json['location'] as Map?)?['name'];
+
+String? _utcIso(DateTime? value) => value?.toUtc().toIso8601String();

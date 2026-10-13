@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/api/api_date.dart';
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/items_api_paths.dart';
 import '../../../core/logging/logs.dart';
@@ -17,16 +17,26 @@ class MaintenanceRepository {
 
   final Dio _dio;
 
+  /// `GET /maintenance`. [status] is `scheduled`, `completed` or `both`
+  /// (completed pages come newest first). [filters] passes the server's
+  /// `q`, `scheduledFrom/To`, `completedFrom/To`, `dueBefore` and `from/to`
+  /// (`YYYY-MM-DD`; `*From` inclusive, `*To` exclusive, `from/to` inclusive).
   Future<MaintenancePage> fetchMaintenance({
     required String status,
     int page = 1,
     int pageSize = 25,
+    Map<String, String> filters = const {},
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<dynamic>(
         ItemsApiPaths.maintenanceList,
-        queryParameters: {'status': status, 'page': page, 'pageSize': pageSize},
+        queryParameters: {
+          'status': status,
+          'page': page,
+          'pageSize': pageSize,
+          ...filters,
+        },
         cancelToken: cancelToken,
       ),
     );
@@ -54,44 +64,53 @@ class MaintenanceRepository {
     }
   }
 
-  Future<MaintenanceEntrySummary> markComplete(
-    String entryId, {
-    required String name,
+  /// `PUT /maintenance/{id}` replaces every field (an omitted date, cost,
+  /// description or interval is cleared server-side). Only replays full-body
+  /// outbox rows queued by older builds; the list actions use [patchEntry].
+  Future<MaintenanceEntrySummary> updateEntry(
+    String entryId,
+    MaintenanceEntryUpdate request, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         ItemsApiPaths.maintenance(entryId),
-        data: {'name': name, 'completedDate': apiDateOnly(DateTime.now())},
+        data: request.toJson(),
         cancelToken: cancelToken,
       ),
     );
     return MaintenanceEntrySummary.fromJson(response.data ?? const {});
   }
 
-  Future<MaintenanceEntrySummary> snoozeEntry(
-    String entryId, {
-    required String name,
-    required DateTime newScheduledDate,
+  /// `PATCH /maintenance/{id}`: changes only the sent fields (complete:
+  /// `{completedDate}`, snooze: `{scheduledDate}`, dates as `YYYY-MM-DD`), so
+  /// it can't overwrite another device's edit of the cost or notes.
+  Future<void> patchEntry(
+    String entryId,
+    Map<String, Object?> fields, {
     CancelToken? cancelToken,
   }) async {
-    final response = await _guard(
-      () => _dio.put<Map<String, dynamic>>(
-        ItemsApiPaths.maintenance(entryId),
-        data: {'name': name, 'scheduledDate': apiDateOnly(newScheduledDate)},
-        cancelToken: cancelToken,
-      ),
-    );
-    return MaintenanceEntrySummary.fromJson(response.data ?? const {});
-  }
-
-  Future<void> deleteEntry(String entryId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(
+      () => _dio.patch<dynamic>(
         ItemsApiPaths.maintenance(entryId),
+        data: fields,
         cancelToken: cancelToken,
       ),
     );
+  }
+
+  /// A 404 means another device already deleted the entry: the goal state.
+  Future<void> deleteEntry(String entryId, {CancelToken? cancelToken}) async {
+    try {
+      await _guard(
+        () => _dio.delete<void>(
+          ItemsApiPaths.maintenance(entryId),
+          cancelToken: cancelToken,
+        ),
+      );
+    } on NotFoundException {
+      return;
+    }
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

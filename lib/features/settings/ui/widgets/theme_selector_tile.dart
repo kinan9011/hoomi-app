@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/appearance_notifier.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import 'settings_choice_chips.dart';
 
-/// A settings tile that allows the user to select a theme mode.
-/// Uses a [SegmentedButton] with three segments: Light, Dark, System.
-/// Selection immediately updates [ThemeModeNotifier] (D-07).
+/// Settings row for the theme mode (Light / Dark / System).
+/// Selection immediately updates the appearance notifier (D-07).
 class ThemeSelectorTile extends ConsumerWidget {
   const ThemeSelectorTile({super.key});
 
@@ -16,20 +17,20 @@ class ThemeSelectorTile extends ConsumerWidget {
     final currentThemeMode = ref.watch(themeModeNotifierProvider);
 
     return ListTile(
+      leading: const Icon(Icons.brightness_6_outlined),
       title: Text(l10n.themeLabel),
-      subtitle: SegmentedButton<ThemeMode>(
-        segments: [
-          ButtonSegment(value: ThemeMode.light, label: Text(l10n.themeLight)),
-          ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark)),
-          ButtonSegment(value: ThemeMode.system, label: Text(l10n.themeSystem)),
-        ],
-        selected: {currentThemeMode},
-        multiSelectionEnabled: false,
-        onSelectionChanged: (selection) {
-          ref
-              .read(appearanceNotifierProvider.notifier)
-              .setThemeMode(selection.first);
-        },
+      subtitle: Padding(
+        padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+        child: SettingsChoiceChips<ThemeMode>(
+          options: [
+            (ThemeMode.light, l10n.themeLight),
+            (ThemeMode.dark, l10n.themeDark),
+            (ThemeMode.system, l10n.themeSystem),
+          ],
+          selected: currentThemeMode,
+          onSelected: (mode) =>
+              ref.read(appearanceNotifierProvider.notifier).setThemeMode(mode),
+        ),
       ),
     );
   }

@@ -64,8 +64,9 @@ class ExpensesRepository {
     AccountUpdate request, {
     CancelToken? cancelToken,
   }) async {
+    // Backend registers only `PUT /accounts/{id}` (PATCH → 405).
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         ExpensesApiPaths.account(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -139,19 +140,6 @@ class ExpensesRepository {
         .toList(growable: false);
   }
 
-  Future<CategoryOut> fetchCategory(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        ExpensesApiPaths.category(id),
-        cancelToken: cancelToken,
-      ),
-    );
-    return CategoryOut.fromJson(response.data ?? const {});
-  }
-
   Future<CategoryOut> createCategory(
     CategoryCreate request, {
     CancelToken? cancelToken,
@@ -172,7 +160,8 @@ class ExpensesRepository {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      // Backend route is PUT /categories/{id} (routes_expenses.go).
+      () => _dio.put<Map<String, dynamic>>(
         ExpensesApiPaths.category(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -257,8 +246,9 @@ class ExpensesRepository {
     TransactionUpdate request, {
     CancelToken? cancelToken,
   }) async {
+    // Backend routes only `PUT /transactions/{id}` (PATCH → 405).
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         ExpensesApiPaths.transaction(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -772,7 +762,8 @@ class ExpensesRepository {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      // Backend route is PUT /budgets/{id} (routes_expenses.go).
+      () => _dio.put<Map<String, dynamic>>(
         ExpensesApiPaths.budget(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -811,13 +802,17 @@ class ExpensesRepository {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.post<List<dynamic>>(
+      () => _dio.post<dynamic>(
         ExpensesApiPaths.categoriesResetDefaults,
         data: const <String, dynamic>{},
         cancelToken: cancelToken,
       ),
     );
-    final data = response.data ?? const <dynamic>[];
+    final data = response.data;
+    // The Go handler answers 204 No Content; re-read the seeded list then.
+    if (data is! List || data.isEmpty) {
+      return fetchCategories(cancelToken: cancelToken);
+    }
     return data
         .whereType<Map<String, dynamic>>()
         .map(CategoryOut.fromJson)
@@ -1227,17 +1222,23 @@ class ExpensesRepository {
     );
   }
 
-  Future<TransactionListOut> fetchExplorerResults(
+  /// GET `/analysis-configs/{id}/results` — `AmountsQueryRow[]` (OpenAPI
+  /// `getExplorerResults`; backend `GetExplorerResults`).
+  Future<List<AmountsQueryRow>> fetchExplorerResults(
     String id, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<List<dynamic>>(
         ExpensesApiPaths.explorerResults(id),
         cancelToken: cancelToken,
       ),
     );
-    return TransactionListOut.fromJson(response.data ?? const {});
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(AmountsQueryRow.fromJson)
+        .toList(growable: false);
   }
 
   // ─── Format Preferences (Phase 111, API-14) ────────────────────────────────

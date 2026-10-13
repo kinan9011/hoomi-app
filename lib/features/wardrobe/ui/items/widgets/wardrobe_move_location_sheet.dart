@@ -67,21 +67,28 @@ class _WardrobeMoveLocationSheetState
   late final TextEditingController _noteController;
   bool _submitting = false;
   String? _noteError;
+  String? _locationError;
   late Future<List<LocationSummary>> _locationsFuture;
 
   @override
   void initState() {
     super.initState();
     final current = widget.current;
-    _useSpecificLocation = current?.locationId != null;
+    final hasPseudo =
+        current?.pseudoLocation != null && current!.pseudoLocation != 'none';
+    // Default to a specific location unless the item currently sits in a
+    // pseudo place — that's the common "put it in the closet" case.
+    _useSpecificLocation = !hasPseudo;
     _selectedLocationId = current?.locationId;
-    _selectedPseudo =
-        (current?.pseudoLocation != null && current!.pseudoLocation != 'none')
+    _selectedPseudo = hasPseudo
         ? current.pseudoLocation!
         : kWardrobePseudoLocations.first;
     _noteController = TextEditingController(text: current?.note ?? '');
-    _locationsFuture = ref.read(locationsRepositoryProvider).fetchLocations();
+    _locationsFuture = _loadLocations();
   }
+
+  Future<List<LocationSummary>> _loadLocations() =>
+      ref.read(locationsRepositoryProvider).fetchLocations();
 
   @override
   void dispose() {
@@ -91,12 +98,20 @@ class _WardrobeMoveLocationSheetState
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
-    if (_selectedPseudo == 'other' && _noteController.text.trim().isEmpty) {
+    final note = _noteController.text.trim();
+    // Mirror the backend's validateDestination: exactly one destination,
+    // and "other" needs a note (location.md).
+    if (_useSpecificLocation && _selectedLocationId == null) {
+      setState(() => _locationError = l10n.wardrobeDetailMoveSelectLocation);
+      return;
+    }
+    if (!_useSpecificLocation && _selectedPseudo == 'other' && note.isEmpty) {
       setState(() => _noteError = l10n.wardrobeDetailMoveNoteRequired);
       return;
     }
     setState(() {
       _noteError = null;
+      _locationError = null;
       _submitting = true;
     });
 
@@ -104,15 +119,11 @@ class _WardrobeMoveLocationSheetState
         ? WardrobeMoveRequest(
             locationId: _selectedLocationId,
             pseudoLocation: 'none',
-            note: _noteController.text.trim().isEmpty
-                ? null
-                : _noteController.text.trim(),
+            note: note.isEmpty ? null : note,
           )
         : WardrobeMoveRequest(
             pseudoLocation: _selectedPseudo,
-            note: _noteController.text.trim().isEmpty
-                ? null
-                : _noteController.text.trim(),
+            note: note.isEmpty ? null : note,
           );
 
     final ok = await widget.onSubmit(request);
@@ -123,6 +134,70 @@ class _WardrobeMoveLocationSheetState
     }
   }
 
+  Widget _locationPicker(AppLocalizations l10n) {
+    return FutureBuilder<List<LocationSummary>>(
+      future: _locationsFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+            child: Center(
+              child: SizedBox.square(
+                dimension: 24,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+          );
+        }
+        if (snapshot.hasError) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.wardrobeDetailMoveLocationsLoadError,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+              TextButton.icon(
+                onPressed: () => setState(() {
+                  _locationsFuture = _loadLocations();
+                }),
+                icon: const Icon(Icons.refresh),
+                label: Text(l10n.retry),
+              ),
+            ],
+          );
+        }
+        final locations = snapshot.data ?? const <LocationSummary>[];
+        if (locations.isEmpty) {
+          return Text(
+            l10n.wardrobeDetailMoveNoLocations,
+            style: Theme.of(context).textTheme.bodyMedium,
+          );
+        }
+        final known = locations.any((l) => l.id == _selectedLocationId);
+        return DropdownButtonFormField<String>(
+          initialValue: known ? _selectedLocationId : null,
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeDetailMoveSelectLocation,
+            errorText: _locationError,
+          ),
+          items: [
+            for (final location in locations)
+              DropdownMenuItem(
+                value: location.id,
+                child: Text(location.name, overflow: TextOverflow.ellipsis),
+              ),
+          ],
+          onChanged: (value) => setState(() {
+            _selectedLocationId = value;
+            _locationError = null;
+          }),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -130,9 +205,9 @@ class _WardrobeMoveLocationSheetState
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.only(
-          left: HoomiSpacing.lg,
-          right: HoomiSpacing.lg,
+        padding: EdgeInsetsDirectional.only(
+          start: HoomiSpacing.lg,
+          end: HoomiSpacing.lg,
           top: HoomiSpacing.lg,
           bottom: HoomiSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
         ),
@@ -149,87 +224,71 @@ class _WardrobeMoveLocationSheetState
               ),
               const SizedBox(height: HoomiSpacing.md),
               SegmentedButton<bool>(
+                showSelectedIcon: false,
                 segments: [
                   ButtonSegment(
                     value: true,
-                    label: Text(l10n.wardrobeDetailMoveLocationOption),
+                    icon: const Icon(Icons.place_outlined),
+                    label: Text(
+                      l10n.wardrobeDetailMoveLocationOption,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   ButtonSegment(
                     value: false,
-                    label: Text(l10n.wardrobeDetailLocationSection),
+                    icon: const Icon(Icons.local_laundry_service_outlined),
+                    label: Text(
+                      l10n.wardrobeDetailMoveSpecialPlaceOption,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ],
                 selected: {_useSpecificLocation},
-                onSelectionChanged: (selection) =>
-                    setState(() => _useSpecificLocation = selection.first),
+                onSelectionChanged: (selection) => setState(() {
+                  _useSpecificLocation = selection.first;
+                  _locationError = null;
+                  _noteError = null;
+                }),
               ),
               const SizedBox(height: HoomiSpacing.md),
               if (_useSpecificLocation)
-                FutureBuilder<List<LocationSummary>>(
-                  future: _locationsFuture,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const Padding(
-                        padding: EdgeInsets.symmetric(
-                          vertical: HoomiSpacing.md,
-                        ),
-                        child: Center(
-                          child: SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                        ),
-                      );
-                    }
-                    final locations =
-                        snapshot.data ?? const <LocationSummary>[];
-                    return DropdownButtonFormField<String>(
-                      initialValue: _selectedLocationId,
-                      decoration: InputDecoration(
-                        labelText: l10n.wardrobeDetailMoveLocationOption,
-                      ),
-                      items: [
-                        for (final location in locations)
-                          DropdownMenuItem(
-                            value: location.id,
-                            child: Text(
-                              location.name,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                      ],
-                      onChanged: (value) =>
-                          setState(() => _selectedLocationId = value),
-                    );
-                  },
-                )
+                _locationPicker(l10n)
               else
                 DropdownButtonFormField<String>(
                   initialValue: _selectedPseudo,
+                  isExpanded: true,
                   decoration: InputDecoration(
-                    labelText: l10n.wardrobeDetailLocationSection,
+                    labelText: l10n.wardrobeDetailMoveSpecialPlaceLabel,
                   ),
                   items: [
                     for (final value in kWardrobePseudoLocations)
                       DropdownMenuItem(
                         value: value,
-                        child: Text(wardrobePseudoLocationLabel(l10n, value)),
+                        child: Text(
+                          wardrobePseudoLocationLabel(l10n, value),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                   ],
-                  onChanged: (value) => setState(
-                    () => _selectedPseudo = value ?? _selectedPseudo,
-                  ),
+                  onChanged: (value) => setState(() {
+                    _selectedPseudo = value ?? _selectedPseudo;
+                    _noteError = null;
+                  }),
                 ),
               const SizedBox(height: HoomiSpacing.md),
               TextField(
                 controller: _noteController,
                 minLines: 1,
                 maxLines: 3,
+                // Backend caps the note at 100 characters.
+                maxLength: 100,
                 decoration: InputDecoration(
                   labelText: l10n.wardrobeDetailMoveNoteLabel,
                   errorText: _noteError,
                 ),
-                onChanged: (_) => setState(() => _noteError = null),
+                onChanged: (_) {
+                  if (_noteError != null) setState(() => _noteError = null);
+                },
               ),
               const SizedBox(height: HoomiSpacing.lg),
               FilledButton(
@@ -237,10 +296,7 @@ class _WardrobeMoveLocationSheetState
                 child: _submitting
                     ? const SizedBox.square(
                         dimension: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
+                        child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : Text(l10n.wardrobeDetailMoveSubmit),
               ),

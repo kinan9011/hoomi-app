@@ -38,7 +38,7 @@ abstract final class ItemsApiPaths {
 
   // ── Labelmaker ────────────────────────────────────────────────────────────
   static String labelmakerItem(String id) => '/api/v1/labelmaker/item/$id';
-  static String labelmakerAsset(String id) => '/api/v1/labelmaker/assets/$id';
+  static String labelmakerAsset(String id) => '/api/v1/labelmaker/asset/$id';
 
   // ── Trash ─────────────────────────────────────────────────────────────────
   static const String trashItems = '/api/v1/trash/items';
@@ -56,6 +56,10 @@ abstract final class ItemsApiPaths {
   static String template(String id) => '/api/v1/templates/$id';
   static String templateCreateItem(String id) =>
       '/api/v1/templates/$id/create-item';
+  static String templateDuplicate(String id) =>
+      '/api/v1/templates/$id/duplicate';
+  static String templateFromItem(String itemId) =>
+      '/api/v1/templates/from-item/$itemId';
 
   // ── Maintenance (top-level resource) ─────────────────────────────────────
   static const String maintenanceList = '/api/v1/maintenance';
@@ -65,10 +69,6 @@ abstract final class ItemsApiPaths {
   static const String lendingActiveCount = '/api/v1/lending/active-count';
   static String lending(String id) => '/api/v1/lending/$id';
   static String lendingReturn(String id) => '/api/v1/lending/$id/return';
-
-  // ── Templates (additional) ───────────────────────────────────────────────
-  static String templateDuplicate(String id) =>
-      '/api/v1/templates/$id/duplicate';
 
   // ── Shared view ─────────────────────────────────────────────────────────
   static String shared(String token) => '/api/v1/shared/$token';

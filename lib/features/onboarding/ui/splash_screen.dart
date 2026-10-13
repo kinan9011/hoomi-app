@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,13 +22,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Kick off the minimum display time and auth check concurrently.
-    // The router redirect fires when authControllerProvider state changes.
-    Future.wait([
-      Future<void>.delayed(const Duration(milliseconds: 1500)),
-      ref.read(authControllerProvider.notifier).checkSession(),
-    ]);
-    // Do NOT call context.go() — GoRouter redirect handles all navigation.
+    // The router redirect fires when authControllerProvider state changes, so
+    // nothing awaits this. (A 1.5s "minimum display" delay used to sit next
+    // to it but nothing waited on it either.) Do NOT call context.go().
+    unawaited(ref.read(authControllerProvider.notifier).checkSession());
   }
 
   @override

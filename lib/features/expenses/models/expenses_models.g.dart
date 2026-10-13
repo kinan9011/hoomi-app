@@ -174,50 +174,50 @@ Map<String, dynamic> _$$ReconciliationStatementImplToJson(
 _$CategoryCreateImpl _$$CategoryCreateImplFromJson(Map<String, dynamic> json) =>
     _$CategoryCreateImpl(
       name: json['name'] as String,
-      parentId: json['parent_id'] as String?,
+      parentId: json['parentCategoryId'] as String?,
       color: json['color'] as String? ?? '#F44336',
       icon: json['icon'] as String? ?? 'category_outlined',
-      categoryType: json['category_type'] as String?,
+      categoryType: json['categoryType'] as String?,
     );
 
 Map<String, dynamic> _$$CategoryCreateImplToJson(
   _$CategoryCreateImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
-  'parent_id': instance.parentId,
+  'parentCategoryId': instance.parentId,
   'color': instance.color,
   'icon': instance.icon,
-  'category_type': instance.categoryType,
+  'categoryType': instance.categoryType,
 };
 
 _$CategoryUpdateImpl _$$CategoryUpdateImplFromJson(Map<String, dynamic> json) =>
     _$CategoryUpdateImpl(
       name: json['name'] as String?,
-      parentId: json['parent_id'] as String?,
+      parentId: json['parentCategoryId'] as String?,
       color: json['color'] as String?,
       icon: json['icon'] as String?,
-      categoryType: json['category_type'] as String?,
+      categoryType: json['categoryType'] as String?,
     );
 
 Map<String, dynamic> _$$CategoryUpdateImplToJson(
   _$CategoryUpdateImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
-  'parent_id': instance.parentId,
+  'parentCategoryId': instance.parentId,
   'color': instance.color,
   'icon': instance.icon,
-  'category_type': instance.categoryType,
+  'categoryType': instance.categoryType,
 };
 
 _$CategoryOutImpl _$$CategoryOutImplFromJson(Map<String, dynamic> json) =>
     _$CategoryOutImpl(
       id: json['id'] as String,
       name: json['name'] as String,
-      parentId: json['parent_id'] as String?,
+      parentId: json['parentCategoryId'] as String?,
       color: json['color'] as String? ?? '#F44336',
       icon: json['icon'] as String? ?? 'category_outlined',
-      transactionCount: (json['transaction_count'] as num?)?.toInt() ?? 0,
-      categoryType: json['category_type'] as String?,
+      transactionCount: (json['transactionCount'] as num?)?.toInt() ?? 0,
+      categoryType: json['categoryType'] as String?,
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
       updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
     );
@@ -226,11 +226,11 @@ Map<String, dynamic> _$$CategoryOutImplToJson(_$CategoryOutImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'parent_id': instance.parentId,
+      'parentCategoryId': instance.parentId,
       'color': instance.color,
       'icon': instance.icon,
-      'transaction_count': instance.transactionCount,
-      'category_type': instance.categoryType,
+      'transactionCount': instance.transactionCount,
+      'categoryType': instance.categoryType,
       'createdAt': apiDateTimeOrNull(instance.createdAt),
       'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
@@ -1147,9 +1147,9 @@ const _$ExchangeRateHistoryRangeEnumMap = {
 _$RateHistoryOutImpl _$$RateHistoryOutImplFromJson(Map<String, dynamic> json) =>
     _$RateHistoryOutImpl(
       id: json['id'] as String,
-      rate: (json['rate'] as num).toInt(),
+      rate: _flexibleIntFromJson(json['rate']),
       sourceName: json['sourceName'] as String,
-      fetchedAtMs: (json['fetchedAtMs'] as num).toInt(),
+      fetchedAtMs: _flexibleIntFromJson(json['fetchedAtMs']),
       deltaPct: (json['deltaPct'] as num).toDouble(),
     );
 
@@ -1165,14 +1165,14 @@ Map<String, dynamic> _$$RateHistoryOutImplToJson(
 
 _$ParsedRowOutImpl _$$ParsedRowOutImplFromJson(Map<String, dynamic> json) =>
     _$ParsedRowOutImpl(
-      date: (json['date'] as num).toInt(),
-      amount: (json['amount'] as num).toDouble(),
-      currency: json['currency'] as String,
-      description: json['description'] as String,
-      type: json['type'] as String,
-      hash: json['hash'] as String,
-      comment: json['comment'] as String? ?? '',
-      categoryName: json['categoryName'] as String? ?? '',
+      date: (_parsedRowValue(json, 'date') as num).toInt(),
+      amount: (_parsedRowValue(json, 'amount') as num).toDouble(),
+      currency: _parsedRowValue(json, 'currency') as String? ?? '',
+      description: _parsedRowValue(json, 'description') as String? ?? '',
+      type: _parsedRowValue(json, 'type') as String? ?? '',
+      hash: _parsedRowValue(json, 'hash') as String? ?? '',
+      comment: _parsedRowValue(json, 'comment') as String? ?? '',
+      categoryName: _parsedRowValue(json, 'categoryName') as String? ?? '',
     );
 
 Map<String, dynamic> _$$ParsedRowOutImplToJson(_$ParsedRowOutImpl instance) =>
@@ -1222,7 +1222,9 @@ _$ImportBatchOutImpl _$$ImportBatchOutImplFromJson(Map<String, dynamic> json) =>
       filename: json['filename'] as String? ?? '',
       format: json['format'] as String? ?? '',
       rowCount: (json['rowCount'] as num?)?.toInt() ?? 0,
-      importedAtMs: json['importedAtMs'] as String? ?? '0',
+      importedAtMs: json['importedAtMs'] == null
+          ? '0'
+          : _int64StringFromJson(json['importedAtMs']),
       notes: json['notes'] as String? ?? '',
     );
 

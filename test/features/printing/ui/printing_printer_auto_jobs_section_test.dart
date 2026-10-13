@@ -7,6 +7,7 @@ import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:hoomi_app/features/printing/ui/widgets/printing_printer_auto_jobs_section.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockDio extends Mock implements Dio {}
@@ -19,6 +20,8 @@ Widget _wrap({required PrintingRepository repo}) {
     ],
     child: MaterialApp(
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: const Scaffold(
         body: SingleChildScrollView(
           child: PrintingPrinterAutoJobsSection(printer: _printer),
@@ -96,6 +99,8 @@ void main() {
         ],
         child: MaterialApp(
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(
             body: SingleChildScrollView(
               child: PrintingPrinterAutoJobsSection(

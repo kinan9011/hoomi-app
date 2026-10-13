@@ -13,13 +13,16 @@
 //   ambiguous (the request may have already landed) and is never queued,
 //   because no Wardrobe mutation endpoint is idempotent server-side
 //   (outbox.md): a replayed wear/move would double it. `updateItem` has no
-//   real conflict-detection path either — `WardrobeItem` carries no
-//   `updated_at` field at all (see its model doc comment), so a replayed
-//   PUT is just a full-replacement last-write-wins, same as an online one.
+//   real conflict-detection path either (the server takes no
+//   `updated_at` precondition), so a replayed PUT is just a
+//   full-replacement last-write-wins, same as an online one.
 // - `create`/`delete` are not queued: create has no local id to key a cache
 //   row on, and delete is rare enough offline that surfacing a plain
 //   network error (existing behavior) is an acceptable ceiling for this
 //   wave. `SyncEngine._dispatchWardrobe` only handles the four kinds above.
+//   A successful delete (single or bulk `soft_delete`) drops the item from
+//   the cached list and detail, so going offline right after it does not
+//   bring the item back.
 //
 // ponytail: no reconnect-triggered background refresh (unlike the Tier 1
 // decorators) — item detail already does its own foreground refetch, and a
@@ -142,6 +145,61 @@ class CachedWardrobeItemsRepository extends WardrobeItemsRepository
       );
       if (cached == null) rethrow;
       return WardrobeItem.fromJson(cached);
+    }
+  }
+
+  // ─── Deletes (not queued; keep the cache in step) ─────────────────────────
+
+  @override
+  Future<void> deleteItem(String id, {CancelToken? cancelToken}) async {
+    await _inner.deleteItem(id, cancelToken: cancelToken);
+    await _forgetCached({id});
+  }
+
+  @override
+  Future<WardrobeBulkResult> bulk(
+    WardrobeBulkRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final result = await _inner.bulk(request, cancelToken: cancelToken);
+    if (request.op == 'soft_delete' && result.applied.isNotEmpty) {
+      await _forgetCached(result.applied.toSet());
+    }
+    return result;
+  }
+
+  /// Best-effort: a cache failure must never fail a delete that the server
+  /// already applied.
+  Future<void> _forgetCached(Set<String> ids) async {
+    final groupId = activeGroupId();
+    if (groupId == null) return;
+    try {
+      for (final id in ids) {
+        await deleteCachedJson(
+          groupId: groupId,
+          entityType: _detailType,
+          entityId: id,
+        );
+      }
+      final cached = await readCachedJson(
+        groupId: groupId,
+        entityType: _listType,
+        entityId: 'all',
+      );
+      final rawItems = cached?['items'];
+      if (rawItems is! List) return;
+      await writeCachedJson(
+        groupId: groupId,
+        entityType: _listType,
+        entityId: 'all',
+        payload: {
+          'items': rawItems
+              .where((raw) => !(raw is Map && ids.contains(raw['id'])))
+              .toList(growable: false),
+        },
+      );
+    } catch (_) {
+      // Best-effort; the next online list load rewrites the cache anyway.
     }
   }
 

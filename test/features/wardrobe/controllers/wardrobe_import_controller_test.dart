@@ -1,7 +1,10 @@
 // Unit tests for WardrobeImportController: the source -> stage -> preview
 // -> apply/discard state machine (Wave 6).
 
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_import_controller.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_transfer_repository.dart';
@@ -181,73 +184,144 @@ void main() {
   );
 
   group('spreadsheet', () {
-    test('pickSpreadsheet auto-maps recognizable headers', () {
-      controller.pickSpreadsheet(
-        bytes: [1, 2, 3],
+    List<int> csv(String text) => utf8.encode(text);
+
+    test('pickSpreadsheet parses the header and auto-maps recognizable '
+        'columns by index', () {
+      final ok = controller.pickSpreadsheet(
+        bytes: csv('Name,Unknown Column,Price\nCoat,x,100\n'),
         filename: 'closet.csv',
-        columns: const ['Name', 'Unknown Column', 'Price'],
-        hasHeader: true,
       );
 
+      expect(ok, isTrue);
       expect(controller.state.stage, WardrobeImportStage.spreadsheetMapping);
       expect(controller.state.spreadsheetMapping, {
-        'Name': 'name',
-        'Unknown Column': '',
-        'Price': 'price',
+        0: 'name',
+        1: '',
+        2: 'price',
       });
+      expect(controller.state.spreadsheetDataRows, 1);
+      expect(controller.state.spreadsheetReady, isTrue);
+    });
+
+    test('an empty file is rejected and stays on the source picker', () {
+      final ok = controller.pickSpreadsheet(
+        bytes: csv('\n\n'),
+        filename: 'empty.csv',
+      );
+
+      expect(ok, isFalse);
+      expect(controller.state.stage, WardrobeImportStage.pickSource);
     });
 
     test('setSpreadsheetColumnMapping overrides one column', () {
-      controller.pickSpreadsheet(
-        bytes: [1],
-        filename: 'closet.csv',
-        columns: const ['Name'],
-        hasHeader: true,
-      );
+      controller.pickSpreadsheet(bytes: csv('Name\nCoat'), filename: 'c.csv');
 
-      controller.setSpreadsheetColumnMapping('Name', 'brand');
+      controller.setSpreadsheetColumnMapping(0, 'brand');
 
-      expect(controller.state.spreadsheetMapping, {'Name': 'brand'});
+      expect(controller.state.spreadsheetMapping, {0: 'brand'});
+      // No column maps to name any more — upload is blocked.
+      expect(controller.state.spreadsheetHasNameColumn, isFalse);
+      expect(controller.state.spreadsheetReady, isFalse);
     });
 
-    test(
-      'uploadSpreadsheet drops skipped ("") columns before sending',
-      () async {
-        controller.pickSpreadsheet(
-          bytes: [1],
-          filename: 'closet.csv',
-          columns: const ['Name', 'Junk'],
+    test('uploadSpreadsheet sends raw header keys and drops skipped columns, '
+        'then reports new items', () async {
+      var itemsChanged = 0;
+      controller = WardrobeImportController(
+        repository: repository,
+        cancelToken: CancelToken(),
+        onItemsChanged: () => itemsChanged++,
+      );
+      controller.pickSpreadsheet(
+        bytes: csv('Name, Junk\nJacket,x\n'),
+        filename: 'closet.csv',
+      );
+
+      when(
+        () => repository.importSpreadsheet(
+          any(),
+          'closet.csv',
+          mapping: {'Name': 'name'},
           hasHeader: true,
-        );
-        controller.setSpreadsheetColumnMapping('Junk', '');
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const WardrobeSpreadsheetResult(
+          importSourceId: 'src-9',
+          items: [
+            WardrobeSpreadsheetImportedItem(
+              profileId: 'p1',
+              itemId: 'i1',
+              name: 'Jacket',
+            ),
+          ],
+        ),
+      );
 
-        when(
-          () => repository.importSpreadsheet(
-            any(),
-            'closet.csv',
-            mapping: {'Name': 'name'},
-            hasHeader: true,
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer(
-          (_) async => const WardrobeSpreadsheetResult(
-            importSourceId: 'src-9',
-            items: [
-              WardrobeSpreadsheetImportedItem(
-                profileId: 'p1',
-                itemId: 'i1',
-                name: 'Jacket',
-              ),
-            ],
-          ),
-        );
+      await controller.uploadSpreadsheet();
 
-        await controller.uploadSpreadsheet();
+      expect(controller.state.stage, WardrobeImportStage.spreadsheetResult);
+      expect(controller.state.spreadsheetResult?.items.single.name, 'Jacket');
+      expect(itemsChanged, 1);
+    });
 
-        expect(controller.state.stage, WardrobeImportStage.spreadsheetResult);
-        expect(controller.state.spreadsheetResult?.items.single.name, 'Jacket');
-      },
-    );
+    test('without a header row the mapping keys are column letters and the '
+        'first row counts as data', () async {
+      controller.pickSpreadsheet(
+        bytes: csv('Jacket,Zara\nCoat,H&M\n'),
+        filename: 'raw.csv',
+      );
+      controller.setSpreadsheetHasHeader(false);
+      expect(controller.state.spreadsheetDataRows, 2);
+      controller.setSpreadsheetColumnMapping(0, 'name');
+      controller.setSpreadsheetColumnMapping(1, 'brand');
+
+      when(
+        () => repository.importSpreadsheet(
+          any(),
+          'raw.csv',
+          mapping: {'A': 'name', 'B': 'brand'},
+          hasHeader: false,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const WardrobeSpreadsheetResult(importSourceId: 'src'),
+      );
+
+      await controller.uploadSpreadsheet();
+
+      verify(
+        () => repository.importSpreadsheet(
+          any(),
+          'raw.csv',
+          mapping: {'A': 'name', 'B': 'brand'},
+          hasHeader: false,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    });
+
+    test('more than 5000 data rows blocks the upload client-side', () async {
+      final rows = List.filled(5001, 'Coat').join('\n');
+      controller.pickSpreadsheet(
+        bytes: csv('Name\n$rows\n'),
+        filename: 'big.csv',
+      );
+
+      expect(controller.state.spreadsheetDataRows, 5001);
+      expect(controller.state.spreadsheetReady, isFalse);
+      await controller.uploadSpreadsheet();
+      verifyNever(
+        () => repository.importSpreadsheet(
+          any(),
+          any(),
+          mapping: any(named: 'mapping'),
+          hasHeader: any(named: 'hasHeader'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    });
 
     test(
       'resetSpreadsheet keeps capabilities and clears spreadsheet state',
@@ -258,21 +332,79 @@ void main() {
           (_) async => const WardrobeImportCapabilities(paste: true),
         );
         await controller.loadCapabilities();
-        controller.pickSpreadsheet(
-          bytes: [1],
-          filename: 'closet.csv',
-          columns: const ['Name'],
-          hasHeader: true,
-        );
+        controller.pickSpreadsheet(bytes: csv('Name\nCoat'), filename: 'c.csv');
 
         controller.resetSpreadsheet();
 
         expect(controller.state.stage, WardrobeImportStage.pickSource);
         expect(controller.state.capabilities?.paste, isTrue);
-        expect(controller.state.spreadsheetColumns, isEmpty);
+        expect(controller.state.spreadsheetPreview, isNull);
+        expect(controller.state.spreadsheetMapping, isEmpty);
       },
     );
   });
+
+  test(
+    'apply refuses when every field was unchecked (that is a discard)',
+    () async {
+      when(
+        () => repository.stagePaste(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => stagedPreview);
+      await controller.stagePaste('Brand: X');
+      controller.toggleField('name');
+      controller.toggleField('price');
+
+      expect(controller.state.acceptedCount, 0);
+      expect(await controller.apply(), isFalse);
+      verifyNever(
+        () => repository.apply(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    },
+  );
+
+  test(
+    'disposing the provider rejects a staged source on a live token',
+    () async {
+      final container = ProviderContainer(
+        overrides: [
+          wardrobeTransferRepositoryProvider.overrideWithValue(repository),
+        ],
+      );
+      final sub = container.listen(wardrobeImportControllerProvider, (_, _) {});
+      CancelToken? usedToken;
+      var called = false;
+      when(
+        () => repository.stagePaste(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => stagedPreview);
+      when(
+        () =>
+            repository.reject('src-1', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((invocation) async {
+        called = true;
+        usedToken = invocation.namedArguments[#cancelToken] as CancelToken?;
+      });
+
+      await container
+          .read(wardrobeImportControllerProvider.notifier)
+          .stagePaste('Brand: X');
+      sub.close();
+      container.dispose();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(called, isTrue);
+      expect(usedToken?.isCancelled ?? false, isFalse);
+    },
+  );
 
   test('discardIfStaged is a no-op once applied (done stage)', () async {
     when(

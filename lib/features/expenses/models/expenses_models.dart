@@ -181,10 +181,10 @@ enum TransactionStatus {
 class CategoryCreate with _$CategoryCreate {
   const factory CategoryCreate({
     required String name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     @Default('#F44336') String color,
     @Default('category_outlined') String icon,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'categoryType') String? categoryType,
   }) = _CategoryCreate;
 
   factory CategoryCreate.fromJson(Map<String, dynamic> json) =>
@@ -195,10 +195,10 @@ class CategoryCreate with _$CategoryCreate {
 class CategoryUpdate with _$CategoryUpdate {
   const factory CategoryUpdate({
     String? name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     String? color,
     String? icon,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'categoryType') String? categoryType,
   }) = _CategoryUpdate;
 
   factory CategoryUpdate.fromJson(Map<String, dynamic> json) =>
@@ -210,11 +210,11 @@ class CategoryOut with _$CategoryOut {
   const factory CategoryOut({
     required String id,
     required String name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     @Default('#F44336') String color,
     @Default('category_outlined') String icon,
-    @JsonKey(name: 'transaction_count') @Default(0) int transactionCount,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'transactionCount') @Default(0) int transactionCount,
+    @JsonKey(name: 'categoryType') String? categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -604,6 +604,25 @@ extension TransactionOutDate on TransactionOut {
   }
 }
 
+/// Converts an Int64String minor-unit (cents) wire amount to major units
+/// (e.g. `"1250"` → `12.5`). Returns 0 on parse errors. All transaction,
+/// template, receipt and map-point amounts use this wire convention.
+double expensesMinorToMajor(String? minor) {
+  final n = num.tryParse((minor ?? '').trim());
+  return n == null ? 0 : n / 100;
+}
+
+/// Converts a major-unit amount to its Int64String minor-unit wire value.
+String expensesMajorToMinor(double major) => (major * 100).round().toString();
+
+extension TransactionOutMoney on TransactionOut {
+  /// [amount] in major units (wire value is Int64String cents).
+  double get displayAmount => expensesMinorToMajor(amount);
+
+  /// [destAmount] in major units (wire value is Int64String cents).
+  double get displayDestAmount => expensesMinorToMajor(destAmount);
+}
+
 @freezed
 class CalendarOut with _$CalendarOut {
   const factory CalendarOut({
@@ -825,6 +844,24 @@ extension BudgetProgressOutX on BudgetProgressOut {
   double get displaySpent => double.tryParse(spent) ?? 0.0;
   double get displayLimit => double.tryParse(limit) ?? 0.0;
   double get displayRemaining => double.tryParse(remaining) ?? 0.0;
+
+  /// The backend sends spent / limit / remaining as minor units (cents) in an
+  /// Int64String, while `BudgetOut.amount` is in major units. These getters
+  /// convert to major units for display (see docs/api/divergences.md #1).
+  double get spentMajor => displaySpent / 100;
+  double get limitMajor => displayLimit / 100;
+  double get remainingMajor => displayRemaining / 100;
+
+  /// Current period bounds — unix-ms Int64Strings on the wire. The end is
+  /// exclusive (the first instant of the next period).
+  DateTime? get periodStartDate => _budgetMsToUtc(periodStart);
+  DateTime? get periodEndDate => _budgetMsToUtc(periodEnd);
+}
+
+DateTime? _budgetMsToUtc(String raw) {
+  final ms = int.tryParse(raw);
+  if (ms == null) return null;
+  return DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true);
 }
 
 // ─── Exchange Rate Models (Phase 105, MOD-08) ────────────────────────────────
@@ -931,15 +968,16 @@ class ExchangeRateHistoryQuery with _$ExchangeRateHistoryQuery {
 
 @freezed
 class RateHistoryOut with _$RateHistoryOut {
-  // `sourceName` + `fetchedAtMs` + `rate` are wire-camelCase. `fetchedAtMs`
-  // and `rate` arrive as JSON integers on the wire (e.g. 1785444627495,
-  // 717400) — keeping them as `int` avoids a parse-time TypeError when the
-  // backend omits quotes.
+  // `sourceName` + `fetchedAtMs` + `rate` are wire-camelCase. The backend
+  // serialises `rate` and `fetchedAtMs` with Go's `,string` tag (int64 as a
+  // JSON string, e.g. "10850000000"); older deployments sent bare integers.
+  // [_flexibleIntFromJson] accepts both so neither shape throws.
   const factory RateHistoryOut({
     required String id,
-    required int rate,
+    @JsonKey(fromJson: _flexibleIntFromJson) required int rate,
     @JsonKey(name: 'sourceName') required String sourceName,
-    @JsonKey(name: 'fetchedAtMs') required int fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs', fromJson: _flexibleIntFromJson)
+    required int fetchedAtMs,
     @JsonKey(name: 'deltaPct') required double deltaPct,
   }) = _RateHistoryOut;
 
@@ -962,15 +1000,19 @@ extension RateHistoryOutDisplay on RateHistoryOut {
 
 @freezed
 class ParsedRowOut with _$ParsedRowOut {
+  /// `amount` is signed minor units (cents, negative = outflow) and `date`
+  /// is unix ms — see backend `importers.ParsedRow`. The backend struct has no
+  /// JSON tags, so it serialises PascalCase keys (`Date`, `Amount`, …); every
+  /// field reads either spelling via [_parsedRowValue].
   const factory ParsedRowOut({
-    required int date,
-    required double amount,
-    required String currency,
-    required String description,
-    required String type,
-    required String hash,
-    @Default('') String comment,
-    @Default('') String categoryName,
+    @JsonKey(readValue: _parsedRowValue) required int date,
+    @JsonKey(readValue: _parsedRowValue) required double amount,
+    @JsonKey(readValue: _parsedRowValue) @Default('') String currency,
+    @JsonKey(readValue: _parsedRowValue) @Default('') String description,
+    @JsonKey(readValue: _parsedRowValue) @Default('') String type,
+    @JsonKey(readValue: _parsedRowValue) @Default('') String hash,
+    @JsonKey(readValue: _parsedRowValue) @Default('') String comment,
+    @JsonKey(readValue: _parsedRowValue) @Default('') String categoryName,
   }) = _ParsedRowOut;
 
   factory ParsedRowOut.fromJson(Map<String, dynamic> json) =>
@@ -1011,7 +1053,11 @@ class ImportBatchOut with _$ImportBatchOut {
     @JsonKey(name: 'filename') @Default('') String filename,
     @JsonKey(name: 'format') @Default('') String format,
     @JsonKey(name: 'rowCount') @Default(0) int rowCount,
-    @JsonKey(name: 'importedAtMs') @Default('0') String importedAtMs,
+    // Backend sends a JSON number (int64 without `,string`); OpenAPI says
+    // Int64String. Accept both.
+    @JsonKey(name: 'importedAtMs', fromJson: _int64StringFromJson)
+    @Default('0')
+    String importedAtMs,
     @JsonKey(name: 'notes') @Default('') String notes,
   }) = _ImportBatchOut;
 
@@ -1438,6 +1484,25 @@ class ExplorerOut with _$ExplorerOut {
 }
 
 // ─── Private Serialization Helpers ───────────────────────────────────────────
+
+/// Reads [key] or its PascalCase twin (`date` → `Date`).
+Object? _parsedRowValue(Map<dynamic, dynamic> json, String key) =>
+    json[key] ?? json['${key[0].toUpperCase()}${key.substring(1)}'];
+
+/// Int64String tolerant of a bare JSON number.
+String _int64StringFromJson(Object? value) {
+  if (value == null) return '0';
+  if (value is num) return value.toInt().toString();
+  return value.toString();
+}
+
+/// Parses an int64 that may arrive as a JSON number or as a decimal string
+/// (Go `json:",string"`). Unparseable values fall back to 0.
+int _flexibleIntFromJson(Object? value) {
+  if (value is num) return value.toInt();
+  if (value is String) return int.tryParse(value.trim()) ?? 0;
+  return 0;
+}
 
 DateTime? _nullableDateTimeFromJson(Object? value) {
   if (value == null) {

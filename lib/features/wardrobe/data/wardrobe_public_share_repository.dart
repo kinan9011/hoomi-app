@@ -2,7 +2,7 @@
 //
 // Standalone unauthenticated Dio — mirrors
 // `features/shared/data/shared_view_repository.dart`. No Authorization or
-// X-Group-Id header is ever attached (see shares.md: the backend's public
+// X-Tenant header is ever attached (see shares.md: the backend's public
 // routes are mounted with zero middleware and expect none).
 
 import 'package:dio/dio.dart';

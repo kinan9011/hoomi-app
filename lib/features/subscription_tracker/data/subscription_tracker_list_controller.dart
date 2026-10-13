@@ -7,6 +7,7 @@ import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../models/subscription_tracker_models.dart';
 import 'subscription_tracker_repository.dart';
+import 'subscription_tracker_sync.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -96,6 +97,9 @@ class SubscriptionTrackerListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
+/// Rebuilt from scratch on active-group / user switch (no data from the
+/// previous group or account survives). Writes made elsewhere on this device
+/// trigger a silent reload that keeps search and filters.
 final subscriptionTrackerListControllerProvider =
     StateNotifierProvider<
       SubscriptionTrackerListController,
@@ -103,10 +107,23 @@ final subscriptionTrackerListControllerProvider =
     >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return SubscriptionTrackerListController(
+      final revision = ref.read(
+        subscriptionTrackerDataRevisionProvider.notifier,
+      );
+      late final SubscriptionTrackerListController controller;
+      watchSubscriptionTrackerChanges(
+        ref,
+        onChange: () => controller.load(),
+        owner: () => controller,
+      );
+      controller = SubscriptionTrackerListController(
         repository: ref.read(subscriptionTrackerRepositoryProvider),
         cancelToken: cancelToken,
+        // Captured now: the global notifier outlives this (possibly already
+        // disposed) provider when a write completes after the page closed.
+        onDataChanged: (source) => revision.bump(source: source),
       )..load();
+      return controller;
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
@@ -116,13 +133,20 @@ class SubscriptionTrackerListController
   SubscriptionTrackerListController({
     required SubscriptionTrackerRepository repository,
     required CancelToken cancelToken,
+    void Function(Object source)? onDataChanged,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onDataChanged = onDataChanged,
        super(const SubscriptionTrackerListState.initial());
 
   final SubscriptionTrackerRepository _repository;
   final CancelToken _cancelToken;
+  final void Function(Object source)? _onDataChanged;
   Timer? _searchDebounce;
+
+  /// Incremented per [load]; responses from an older load are dropped so a
+  /// slow request can't overwrite the result of a newer filter.
+  int _loadSeq = 0;
 
   @override
   void dispose() {
@@ -132,7 +156,12 @@ class SubscriptionTrackerListController
 
   // ─── Load / Refresh ─────────────────────────────────────────────────────────
 
+  /// Loads every subscription matching the search and filters (all applied
+  /// by the server), paging through the backend's 100-row cap. Sorting stays
+  /// local (the "status" sort has no server key, and a re-sort needs no
+  /// refetch).
   Future<void> load() async {
+    final seq = ++_loadSeq;
     state = state.copyWith(
       status: state.allSubscriptions.isEmpty
           ? SubscriptionTrackerListStatus.loading
@@ -142,46 +171,56 @@ class SubscriptionTrackerListController
 
     try {
       final query = SubscriptionListQuery(
+        search: state.searchQuery,
         category: state.categoryFilter,
         active: state.activeFilter,
+        pausedOnly: state.pausedOnly,
       );
-      final page = await _repository.fetchSubscriptions(
-        query: query,
-        cancelToken: _cancelToken,
-      );
-      if (!mounted) return;
+      final items = await _fetchAllPages(query);
+      if (!mounted || seq != _loadSeq) return;
       state = state.copyWith(
-        status: page.data.isEmpty
+        status: items.isEmpty
             ? SubscriptionTrackerListStatus.empty
             : SubscriptionTrackerListStatus.loaded,
-        allSubscriptions: page.data,
+        allSubscriptions: items,
+        filteredSubscriptions: items,
         clearError: true,
       );
-      _applyLocalFilters();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
-      printError(e, null, '[SubscriptionTrackerListController] load failed');
-      state = state.copyWith(
-        status: state.allSubscriptions.isEmpty
-            ? SubscriptionTrackerListStatus.failure
-            : state.status,
-        error: e,
-      );
+      _onLoadError(e, seq);
     } catch (error) {
-      if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SubscriptionTrackerListController] load failed',
-      );
-      state = state.copyWith(
-        status: state.allSubscriptions.isEmpty
-            ? SubscriptionTrackerListStatus.failure
-            : state.status,
-        error: error,
-      );
+      _onLoadError(error, seq);
     }
+  }
+
+  /// Pages through `GET /subscriptions` (server cap: 100 rows per page).
+  Future<List<TrackedSubscriptionOut>> _fetchAllPages(
+    SubscriptionListQuery query,
+  ) async {
+    const pageSize = 100;
+    final merged = <TrackedSubscriptionOut>[];
+    // Hard stop guards against a server that ignores `offset`.
+    for (var guard = 0; guard < 100; guard++) {
+      final page = await _repository.fetchSubscriptions(
+        query: query.page(limit: pageSize, offset: merged.length),
+        cancelToken: _cancelToken,
+      );
+      merged.addAll(page.data);
+      if (page.data.length < pageSize || merged.length >= page.total) break;
+    }
+    return merged;
+  }
+
+  void _onLoadError(Object error, int seq) {
+    if (!mounted || seq != _loadSeq) return;
+    printError(error, null, '[SubscriptionTrackerListController] load failed');
+    state = state.copyWith(
+      status: state.allSubscriptions.isEmpty
+          ? SubscriptionTrackerListStatus.failure
+          : state.status,
+      error: error,
+    );
   }
 
   Future<void> refresh() async {
@@ -197,13 +236,25 @@ class SubscriptionTrackerListController
 
   // ─── Filters ─────────────────────────────────────────────────────────────────
 
+  /// Debounced server search over name, provider, category, payment method,
+  /// notes and tags (case-insensitive).
   void setSearchQuery(String query) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(Duration(milliseconds: Env.searchDebounceMsec), () {
-      if (!mounted) return;
-      state = state.copyWith(searchQuery: query);
-      _applyLocalFilters();
-    });
+    final trimmed = query.trim();
+    void apply() {
+      if (!mounted || trimmed == state.searchQuery) return;
+      state = state.copyWith(searchQuery: trimmed);
+      load();
+    }
+
+    if (trimmed.isEmpty) {
+      apply(); // Clearing should feel instant.
+    } else {
+      _searchDebounce = Timer(
+        Duration(milliseconds: Env.searchDebounceMsec),
+        apply,
+      );
+    }
   }
 
   Future<void> applyFilters({
@@ -211,6 +262,10 @@ class SubscriptionTrackerListController
     bool? active,
     bool? pausedOnly,
   }) async {
+    final changed =
+        category != state.categoryFilter ||
+        active != state.activeFilter ||
+        (pausedOnly ?? state.pausedOnly) != state.pausedOnly;
     state = state.copyWith(
       categoryFilter: category,
       clearCategoryFilter: category == null,
@@ -218,59 +273,80 @@ class SubscriptionTrackerListController
       clearActiveFilter: active == null,
       pausedOnly: pausedOnly ?? state.pausedOnly,
     );
-    // category and active require server-side refetch; pausedOnly is client-side
-    await load();
+    if (changed || state.allSubscriptions.isEmpty) await load();
   }
 
-  /// Explicitly sets the [pausedOnly] client-side filter without triggering
-  /// a server refetch. Parallel to [applyFilters] for server-side filters.
-  void setPausedOnly(bool value) {
+  /// Sets the paused-only filter (server `status=paused`) and reloads.
+  Future<void> setPausedOnly(bool value) async {
+    if (value == state.pausedOnly) return;
     state = state.copyWith(pausedOnly: value);
-    _applyLocalFilters();
+    await load();
   }
 
   // ─── Create ──────────────────────────────────────────────────────────────────
 
-  Future<void> createSubscription(TrackedSubscriptionCreate request) async {
+  /// Creates a subscription. Returns the created row (so the caller can open
+  /// its detail page) or `null` on failure; [SubscriptionTrackerListState.
+  /// createError] then holds the error. Stats, upcoming, history and the
+  /// list itself are refreshed.
+  Future<TrackedSubscriptionOut?> createSubscription(
+    TrackedSubscriptionCreate request,
+  ) async {
     if (state.createStatus == SubscriptionTrackerMutationStatus.submitting) {
-      return;
+      return null;
     }
     state = state.copyWith(
       createStatus: SubscriptionTrackerMutationStatus.submitting,
       clearCreateError: true,
     );
     try {
-      await _repository.createSubscription(request, cancelToken: _cancelToken);
-      if (!mounted) return;
+      final created = await _repository.createSubscription(
+        request,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return created;
+      // Show it immediately; the reload below applies the filters.
+      final items = [
+        ...state.allSubscriptions.where((s) => s.id != created.id),
+        created,
+      ];
       state = state.copyWith(
         createStatus: SubscriptionTrackerMutationStatus.success,
+        allSubscriptions: items,
+        filteredSubscriptions: items,
+        status: SubscriptionTrackerListStatus.loaded,
       );
-      if (!mounted) return;
-      await load();
+      _onDataChanged?.call(this);
+      unawaited(load());
+      return created;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
-      printError(
-        e,
-        null,
-        '[SubscriptionTrackerListController] createSubscription failed',
-      );
-      state = state.copyWith(
-        createStatus: SubscriptionTrackerMutationStatus.failure,
-        createError: e,
-      );
+      if (e.type == DioExceptionType.cancel) {
+        if (mounted) {
+          state = state.copyWith(
+            createStatus: SubscriptionTrackerMutationStatus.idle,
+          );
+        }
+        return null;
+      }
+      _onCreateError(e);
+      return null;
     } catch (error) {
-      if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SubscriptionTrackerListController] createSubscription failed',
-      );
-      state = state.copyWith(
-        createStatus: SubscriptionTrackerMutationStatus.failure,
-        createError: error,
-      );
+      _onCreateError(error);
+      return null;
     }
+  }
+
+  void _onCreateError(Object error) {
+    if (!mounted) return;
+    printError(
+      error,
+      null,
+      '[SubscriptionTrackerListController] createSubscription failed',
+    );
+    state = state.copyWith(
+      createStatus: SubscriptionTrackerMutationStatus.failure,
+      createError: error,
+    );
   }
 
   void clearCreateFeedback() {
@@ -278,28 +354,5 @@ class SubscriptionTrackerListController
       createStatus: SubscriptionTrackerMutationStatus.idle,
       clearCreateError: true,
     );
-  }
-
-  // ─── Local Filters ───────────────────────────────────────────────────────────
-
-  void _applyLocalFilters() {
-    var items = state.allSubscriptions;
-
-    // Client-side: paused filter
-    if (state.pausedOnly) {
-      items = items.where((s) => s.isPaused).toList(growable: false);
-    }
-
-    // Client-side: text search on name
-    final query = state.searchQuery.toLowerCase().trim();
-    if (query.isNotEmpty) {
-      items = items
-          .where((s) => s.name.toLowerCase().contains(query))
-          .toList(growable: false);
-    }
-
-    // Do NOT touch status here — status reflects the last server fetch outcome.
-    // UI should derive empty-state display from filteredSubscriptions.isEmpty.
-    state = state.copyWith(filteredSubscriptions: items);
   }
 }

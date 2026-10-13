@@ -47,16 +47,48 @@ class _SecuritySessionsSectionState
         destructiveLabel: l10n.securityRevoke,
         keepLabel: l10n.cancel,
         onConfirm: () async {
-          final notifier = ref.read(securityControllerProvider.notifier);
-          await notifier.revokeSession(session.id);
+          final ok = await ref
+              .read(securityControllerProvider.notifier)
+              .revokeSession(session.id);
           if (!mounted) return;
-          final failed =
-              ref.read(securityControllerProvider).sectionError != null;
-          if (!failed) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.securitySessionRevoked)),
-            );
-          }
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                ok ? l10n.securitySessionRevoked : l10n.securityActionError,
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _revokeOthers() async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.logout,
+        title: l10n.profileSessionsSignOutOthers,
+        description: l10n.profileSessionsSignOutOthersBody,
+        destructiveLabel: l10n.profileSessionsSignOutOthers,
+        keepLabel: l10n.cancel,
+        onConfirm: () async {
+          final revoked = await ref
+              .read(securityControllerProvider.notifier)
+              .revokeOtherSessions();
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                revoked == null
+                    ? l10n.securityActionError
+                    : l10n.profileSessionsSignedOutOthers(revoked),
+              ),
+            ),
+          );
         },
       ),
     );
@@ -94,20 +126,38 @@ class _SecuritySessionsSectionState
                 ),
               ),
               data: (items) {
-                if (!_loaded) return const SizedBox.shrink();
                 if (items.isEmpty) {
                   return EmptyStateView(
                     icon: Icons.devices_other_outlined,
                     title: l10n.securityNoActiveSessions,
                   );
                 }
+                // Current device first, then most recent sign-in.
+                final sorted = [...items]
+                  ..sort((a, b) {
+                    if (a.isCurrent != b.isCurrent) return a.isCurrent ? -1 : 1;
+                    return b.createdAt.compareTo(a.createdAt);
+                  });
                 return Column(
                   children: [
-                    for (final session in items)
+                    for (final session in sorted)
                       _SessionTile(
                         key: ValueKey(session.id),
                         session: session,
                         onRevoke: () => _revokeSession(session),
+                      ),
+                    if (sorted.any((session) => !session.isCurrent))
+                      Padding(
+                        padding: const EdgeInsets.all(HoomiSpacing.md),
+                        child: OutlinedButton.icon(
+                          key: const Key('security.sessions.revokeOthers'),
+                          icon: const Icon(Icons.logout),
+                          label: Text(
+                            l10n.profileSessionsSignOutOthers,
+                            textAlign: TextAlign.center,
+                          ),
+                          onPressed: _revokeOthers,
+                        ),
                       ),
                   ],
                 );
@@ -152,13 +202,27 @@ class _SessionTile extends StatelessWidget {
       title: Text(
         _deviceLabel(session, l10n),
         style: theme.textTheme.bodyMedium,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
       ),
-      subtitle: metadata.isEmpty ? null : Text(metadata.join(' · ')),
-      trailing: session.isCurrent
-          ? HoomiStatusPill(
+      // The "this device" pill sits under the title, not in `trailing`, so a
+      // long translation or large text can't squeeze the title to one letter
+      // per line.
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (metadata.isNotEmpty) Text(metadata.join(' · ')),
+          if (session.isCurrent) ...[
+            const SizedBox(height: HoomiSpacing.xs),
+            HoomiStatusPill(
               label: l10n.securityThisDevice,
               color: theme.colorScheme.primary,
-            )
+            ),
+          ],
+        ],
+      ),
+      trailing: session.isCurrent
+          ? null
           : IconButton(
               icon: Icon(Icons.logout, color: theme.colorScheme.error),
               tooltip: l10n.securityRevokeSessionTooltip,
@@ -176,8 +240,42 @@ String _deviceLabel(UserSession session, AppLocalizations l10n) {
   final device = session.deviceLabel?.trim();
   if (device != null && device.isNotEmpty) return device;
   final agent = session.userAgent.trim();
-  if (agent.isNotEmpty) return agent;
+  if (agent.isNotEmpty) return summarizeUserAgent(agent);
   return l10n.securityUnknownDevice;
+}
+
+/// `Mozilla/5.0 (Linux; Android 15; …) Chrome/129 …` → `Chrome · Android`.
+/// Fallback for sessions without a `deviceLabel` (web sign-ins, old tokens).
+/// ponytail: substring sniffing, not a UA parser; unknown agents pass through.
+@visibleForTesting
+String summarizeUserAgent(String agent) {
+  if (agent.startsWith('Dart/')) return 'Hoomi app';
+  String? first(List<(String, String)> rules) {
+    for (final (needle, name) in rules) {
+      if (agent.contains(needle)) return name;
+    }
+    return null;
+  }
+
+  // Order matters: Edge/Opera UAs also contain "Chrome", Chrome contains "Safari".
+  final browser = first(const [
+    ('Edg/', 'Edge'),
+    ('OPR/', 'Opera'),
+    ('Firefox/', 'Firefox'),
+    ('Chrome/', 'Chrome'),
+    ('Safari/', 'Safari'),
+  ]);
+  final os = first(const [
+    ('Android', 'Android'),
+    ('iPhone', 'iPhone'),
+    ('iPad', 'iPad'),
+    ('Windows', 'Windows'),
+    ('Mac OS X', 'macOS'),
+    ('CrOS', 'ChromeOS'),
+    ('Linux', 'Linux'),
+  ]);
+  final parts = [?browser, ?os];
+  return parts.isEmpty ? agent : parts.join(' · ');
 }
 
 class _SectionProgress extends StatelessWidget {

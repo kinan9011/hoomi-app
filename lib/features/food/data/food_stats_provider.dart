@@ -2,11 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/food_models.dart';
 import 'food_repository.dart';
+import 'food_sync.dart';
 
-/// Fetches pantry stats from the Food API.
-/// autoDispose prevents stale data when the dashboard is not visible.
+/// `GET /food/items/stats` — totals for the active collection.
+/// `expiringSoon` = active batch expiring after today and within 7 days
+/// (expired items are excluded and lower `healthScore` instead);
+/// `stockValue` is in major currency units.
+///
+/// Reloads on a collection switch and after any food write.
 final foodStatsProvider = FutureProvider.autoDispose<FoodStats>((ref) {
-  // Use ref.watch — not ref.read — so the provider tracks the dependency
-  // and rebuilds when the repository changes (e.g. after re-auth).
+  watchFoodDataChanges(ref);
   return ref.watch(foodRepositoryProvider).fetchStats();
 });

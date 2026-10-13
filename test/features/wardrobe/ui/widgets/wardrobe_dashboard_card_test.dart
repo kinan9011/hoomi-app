@@ -11,23 +11,46 @@ import 'package:hoomi_app/features/wardrobe/ui/widgets/wardrobe_dashboard_card.d
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _FakeItemsRepository extends WardrobeItemsRepository {
-  _FakeItemsRepository({this.todayCount = 0, this.cpwRows = const []})
-    : super(Dio());
+  _FakeItemsRepository({
+    this.todayCount = 0,
+    this.idleCount = 0,
+    this.cpwRows = const [],
+    this.failAll = false,
+  }) : super(Dio());
 
+  /// Items with `worn_today_count > 0`.
   final int todayCount;
+
+  /// Items listed by `/wear/today` that were NOT worn today (the endpoint
+  /// lists every active item).
+  final int idleCount;
   final List<WardrobeCostPerWearRow> cpwRows;
+  final bool failAll;
 
   @override
-  Future<WardrobeTodayResponse> fetchToday({CancelToken? cancelToken}) async {
+  Future<WardrobeTodayResponse> fetchToday({
+    DateTime? now,
+    CancelToken? cancelToken,
+  }) async {
+    if (failAll) throw Exception('today down');
     return WardrobeTodayResponse(
-      items: List.generate(
-        todayCount,
-        (i) => WardrobeTodayItem(
-          profileId: 'p$i',
-          itemId: 'item-$i',
-          name: 'Item $i',
-        ),
-      ),
+      items: [
+        for (var i = 0; i < todayCount; i++)
+          WardrobeTodayItem(
+            profileId: 'p$i',
+            itemId: 'item-$i',
+            name: 'Item $i',
+            timesWorn: 1,
+            wornTodayCount: 1,
+            lastWorn: DateTime.now(),
+          ),
+        for (var i = 0; i < idleCount; i++)
+          WardrobeTodayItem(
+            profileId: 'idle$i',
+            itemId: 'idle-$i',
+            name: 'Idle $i',
+          ),
+      ],
     );
   }
 
@@ -37,10 +60,34 @@ class _FakeItemsRepository extends WardrobeItemsRepository {
     String? order,
     CancelToken? cancelToken,
   }) async {
+    if (failAll) throw Exception('cpw down');
     return WardrobeCostPerWearDashboard(
       headline: const WardrobeCostPerWearHeadline(),
       rows: cpwRows,
       coverage: const WardrobeCoverage(),
+    );
+  }
+}
+
+class _LendingRepository extends WardrobeLifecycleRepository {
+  _LendingRepository() : super(Dio());
+
+  @override
+  Future<WardrobeActiveLendingsResponse> fetchActiveLendings({
+    CancelToken? cancelToken,
+  }) async {
+    return WardrobeActiveLendingsResponse(
+      lendings: [
+        WardrobeLendingDetail(
+          id: 'l1',
+          createdAt: DateTime(2026),
+          updatedAt: DateTime(2026),
+          groupId: 'g',
+          itemId: 'idle-0',
+          hostLendingRecordId: 'h1',
+          nextReminderAt: DateTime.now().add(const Duration(days: 2)),
+        ),
+      ],
     );
   }
 }
@@ -96,7 +143,7 @@ void main() {
     await tester.pumpWidget(
       _wrap(const WardrobeDashboardCard(), [
         wardrobeItemsRepositoryProvider.overrideWithValue(
-          _FakeItemsRepository(todayCount: 3),
+          _FakeItemsRepository(todayCount: 3, idleCount: 5),
         ),
         wardrobeLifecycleRepositoryProvider.overrideWithValue(
           _FailingLifecycleRepository(),
@@ -134,5 +181,45 @@ void main() {
 
     expect(find.text('Best cost per wear'), findsOneWidget);
     expect(find.text('Denim Jacket'), findsOneWidget);
+  });
+
+  testWidgets('a lending row shows the item name, never its id', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(const WardrobeDashboardCard(), [
+        wardrobeItemsRepositoryProvider.overrideWithValue(
+          _FakeItemsRepository(idleCount: 1),
+        ),
+        wardrobeLifecycleRepositoryProvider.overrideWithValue(
+          _LendingRepository(),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Lending due'), findsOneWidget);
+    expect(find.text('Idle 0'), findsOneWidget);
+    expect(find.text('idle-0'), findsNothing);
+    expect(find.text('0 worn today'), findsOneWidget);
+  });
+
+  testWidgets('shows the error + retry when every source fails', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(const WardrobeDashboardCard(), [
+        wardrobeItemsRepositoryProvider.overrideWithValue(
+          _FakeItemsRepository(failAll: true),
+        ),
+        wardrobeLifecycleRepositoryProvider.overrideWithValue(
+          _FailingLifecycleRepository(),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text("Couldn't load your wardrobe overview"), findsOneWidget);
+    expect(find.text('Retry'), findsOneWidget);
   });
 }

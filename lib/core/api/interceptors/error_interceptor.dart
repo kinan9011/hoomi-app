@@ -12,7 +12,7 @@ class ErrorInterceptor extends Interceptor {
     // code + method + URI is enough to diagnose the failure.
     final summary =
         '[ErrorInterceptor] '
-        '${err.requestOptions.method} ${err.requestOptions.uri} '
+        '${err.requestOptions.method} ${redactUri(err.requestOptions.uri)} '
         '-> ${err.response?.statusCode ?? 'no-response'} '
         '(type: ${err.type.name})';
     printError(err, null, summary);
@@ -20,21 +20,8 @@ class ErrorInterceptor extends Interceptor {
     handler.next(err.copyWith(error: mappedError));
   }
 
-  /// Kept for backward compatibility but no longer called. Bodies are not
-  /// logged at all per S-001; this helper is a no-op so any future caller
-  /// that invokes it does not leak data.
-  // ignore: unused_element
-  static String _summarize(dynamic data) {
-    // ignore: unused_element_parameter
-    data;
-    return '<body-redacted-s001>';
-  }
-
-  /// Keys whose values must never appear in logs even if a caller insists on
-  /// logging a redacted body in the future. Matched case-insensitively.
-  /// Currently unused because the S-001 audit policy is "never log bodies";
-  /// retained as a single source of truth so any future logging code can
-  /// reuse the redaction set without re-listing the keys.
+  /// Keys whose values must never appear in logs. Matched case-insensitively.
+  /// [LoggingInterceptor] masks these in debug request-body logs.
   static const Set<String> sensitiveKeys = <String>{
     'authorization',
     'set-cookie',
@@ -44,5 +31,25 @@ class ErrorInterceptor extends Interceptor {
     'attachmenttoken',
     'fcm_token',
     'refresh_token',
+    'api_key',
+    'secret',
+    'clientsecret',
+    'access_token',
   };
+
+  /// [uri] with the values of sensitive query parameters (e.g. the shopping
+  /// SSE `access_token`) masked, for log lines.
+  static Uri redactUri(Uri uri) {
+    if (!uri.hasQuery) return uri;
+    return uri.replace(
+      queryParameters: uri.queryParametersAll.map(
+        (key, values) => MapEntry(
+          key,
+          sensitiveKeys.contains(key.toLowerCase())
+              ? const ['***redacted***']
+              : values,
+        ),
+      ),
+    );
+  }
 }

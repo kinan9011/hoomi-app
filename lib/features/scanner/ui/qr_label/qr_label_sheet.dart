@@ -6,6 +6,8 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'qr_label_exporter.dart';
 
+enum _LabelAction { save, share, print }
+
 class QrLabelSheet extends StatefulWidget {
   const QrLabelSheet({super.key, required this.itemId, required this.itemName});
 
@@ -18,150 +20,210 @@ class QrLabelSheet extends StatefulWidget {
 
 class _QrLabelSheetState extends State<QrLabelSheet> {
   final _boundaryKey = GlobalKey();
+  final _shareButtonKey = GlobalKey();
   final _exporter = const QrLabelExporter();
-  bool _saving = false;
-  bool _sharing = false;
+  _LabelAction? _running;
+
+  String get _fileName =>
+      QrLabelExporter.fileNameFor(widget.itemName, widget.itemId);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final data = 'hoomi://item/${widget.itemId}';
+    final data = QrLabelExporter.payloadFor(widget.itemId);
 
-    return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.outlineVariant,
-              borderRadius: BorderRadius.circular(999),
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(l10n.qrLabelTitle, style: theme.textTheme.headlineSmall),
-          const SizedBox(height: HoomiSpacing.lg),
-          RepaintBoundary(
-            key: _boundaryKey,
-            child: Container(
-              color: Colors.white,
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Semantics(
-                    label: l10n.qrCodeSemantic(widget.itemName),
-                    child: QrImageView(
-                      data: data,
-                      size: 200,
-                      backgroundColor: Colors.white,
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        HoomiSpacing.lg,
+        HoomiSpacing.md,
+        HoomiSpacing.lg,
+        HoomiSpacing.lg,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.qrLabelTitle,
+                style: theme.textTheme.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: HoomiSpacing.lg),
+              Center(
+                child: RepaintBoundary(
+                  key: _boundaryKey,
+                  // The label is always printed black-on-white, whatever the
+                  // app theme.
+                  child: Container(
+                    width: 232,
+                    color: Colors.white,
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Semantics(
+                          label: l10n.qrCodeSemantic(widget.itemName),
+                          image: true,
+                          child: QrImageView(
+                            data: data,
+                            size: 200,
+                            padding: EdgeInsets.zero,
+                            backgroundColor: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        Text(
+                          widget.itemName,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          textScaler: TextScaler.noScaling,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Text(
-                    widget.itemName,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              SelectableText(
+                data,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.lg),
+              // Wrap, not a Row of Expanded: three translated labels side by
+              // side squeeze to one letter per line on narrow phones.
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: HoomiSpacing.sm,
+                runSpacing: HoomiSpacing.sm,
+                children: [
+                  if (QrLabelExporter.canSaveToGallery)
+                    _ActionButton(
+                      label: l10n.qrLabelSaveToGallery,
+                      icon: Icons.save_alt,
+                      running: _running == _LabelAction.save,
+                      onPressed: _running == null ? _saveToGallery : null,
                     ),
+                  _ActionButton(
+                    key: _shareButtonKey,
+                    label: l10n.qrLabelShare,
+                    icon: Icons.share,
+                    running: _running == _LabelAction.share,
+                    onPressed: _running == null ? _share : null,
+                  ),
+                  _ActionButton(
+                    label: l10n.scannerQrLabelPrint,
+                    icon: Icons.print_outlined,
+                    running: _running == _LabelAction.print,
+                    onPressed: _running == null ? _print : null,
                   ),
                 ],
               ),
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            data,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall,
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _saving ? null : _saveToGallery,
-                  icon: _saving
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.save_alt),
-                  label: Text(l10n.qrLabelSaveToGallery),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _sharing ? null : _share,
-                  icon: _sharing
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.share),
-                  label: Text(l10n.qrLabelShare),
-                ),
-              ),
             ],
           ),
-          const SizedBox(height: HoomiSpacing.lg),
-        ],
+        ),
       ),
     );
   }
 
-  Future<void> _saveToGallery() async {
-    final l10n = AppLocalizations.of(context)!;
-    setState(() => _saving = true);
+  Future<void> _run(
+    _LabelAction action,
+    Future<void> Function() task, {
+    required String errorMessage,
+    String? successMessage,
+  }) async {
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _running = action);
     try {
-      await _exporter.saveToGallery(_boundaryKey);
-      if (!mounted) {
-        return;
+      await task();
+      if (successMessage != null) {
+        messenger.showSnackBar(SnackBar(content: Text(successMessage)));
       }
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.qrLabelSaveSuccess)));
-    } catch (e) {
-      printLog('[QrLabelSheet] _saveToGallery failed: $e');
-      if (!mounted) {
-        return;
-      }
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.qrLabelSaveError)));
+    } catch (e, st) {
+      printError(e, st, '[QrLabelSheet] ${action.name} failed');
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage)));
     } finally {
-      if (mounted) {
-        setState(() => _saving = false);
-      }
+      if (mounted) setState(() => _running = null);
     }
   }
 
-  Future<void> _share() async {
+  Future<void> _saveToGallery() {
     final l10n = AppLocalizations.of(context)!;
-    setState(() => _sharing = true);
-    try {
-      await _exporter.share(_boundaryKey, widget.itemName);
-    } catch (e) {
-      printLog('[QrLabelSheet] _share failed: $e');
-      if (!mounted) {
-        return;
-      }
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.qrLabelShareError)));
-    } finally {
-      if (mounted) {
-        setState(() => _sharing = false);
-      }
-    }
+    return _run(
+      _LabelAction.save,
+      () => _exporter.saveToGallery(_boundaryKey, _fileName),
+      successMessage: l10n.qrLabelSaveSuccess,
+      errorMessage: l10n.qrLabelSaveError,
+    );
+  }
+
+  Future<void> _share() {
+    final l10n = AppLocalizations.of(context)!;
+    final box =
+        _shareButtonKey.currentContext?.findRenderObject() as RenderBox?;
+    final origin = box != null && box.hasSize
+        ? box.localToGlobal(Offset.zero) & box.size
+        : null;
+    return _run(
+      _LabelAction.share,
+      () => _exporter.share(
+        _boundaryKey,
+        fileName: _fileName,
+        subject: l10n.scannerQrLabelShareSubject(widget.itemName),
+        sharePositionOrigin: origin,
+      ),
+      errorMessage: l10n.qrLabelShareError,
+    );
+  }
+
+  Future<void> _print() {
+    final l10n = AppLocalizations.of(context)!;
+    return _run(
+      _LabelAction.print,
+      () => _exporter.printLabel(_boundaryKey, _fileName),
+      errorMessage: l10n.scannerQrLabelPrintError,
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  const _ActionButton({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.running,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool running;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+      icon: running
+          ? const SizedBox.square(
+              dimension: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Icon(icon),
+      label: Text(label, textAlign: TextAlign.center),
+    );
   }
 }

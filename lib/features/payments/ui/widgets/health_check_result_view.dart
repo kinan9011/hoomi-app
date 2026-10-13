@@ -45,8 +45,7 @@ class HealthCheckResultView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Semantics(
-              liveRegion: true,
+            ExcludeSemantics(
               child: Icon(
                 Icons.check_circle_outline,
                 size: 32,
@@ -54,12 +53,17 @@ class HealthCheckResultView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.payWizardStep3SuccessMsg,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors?.success ?? theme.colorScheme.primary,
+            // The message (not the icon) is the live region, so screen
+            // readers announce the result itself.
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                l10n.payWizardStep3SuccessMsg,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors?.success ?? theme.colorScheme.primary,
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
             ),
             const SizedBox(height: HoomiSpacing.md),
             PurchaseLoadingButton(
@@ -81,8 +85,7 @@ class HealthCheckResultView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(
-            liveRegion: true,
+          ExcludeSemantics(
             child: Icon(
               Icons.error_outline,
               size: 32,
@@ -90,12 +93,15 @@ class HealthCheckResultView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            errorMessage ?? l10n.payWizardStep3FailureMsg,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors?.danger ?? theme.colorScheme.error,
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              errorMessage ?? l10n.payWizardStep3FailureMsg,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors?.danger ?? theme.colorScheme.error,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
           ),
           const SizedBox(height: HoomiSpacing.md),
           Wrap(

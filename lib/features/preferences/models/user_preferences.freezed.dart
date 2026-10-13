@@ -22,7 +22,8 @@ UserPreferences _$UserPreferencesFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$UserPreferences {
   String get locale => throw _privateConstructorUsedError;
-  String get currency => throw _privateConstructorUsedError;
+  String get currency =>
+      throw _privateConstructorUsedError; // The server never sends null since PF1; the default stays as a cheap guard.
   @JsonKey(name: 'enabled_modules')
   List<String> get enabledModules => throw _privateConstructorUsedError;
   @JsonKey(name: 'dashboard_layout')
@@ -164,7 +165,7 @@ class _$UserPreferencesImpl implements _UserPreferences {
     required this.locale,
     required this.currency,
     @JsonKey(name: 'enabled_modules')
-    required final List<String> enabledModules,
+    final List<String> enabledModules = const <String>[],
     @JsonKey(name: 'dashboard_layout')
     final Map<String, dynamic> dashboardLayout = const <String, dynamic>{},
   }) : _enabledModules = enabledModules,
@@ -177,7 +178,9 @@ class _$UserPreferencesImpl implements _UserPreferences {
   final String locale;
   @override
   final String currency;
+  // The server never sends null since PF1; the default stays as a cheap guard.
   final List<String> _enabledModules;
+  // The server never sends null since PF1; the default stays as a cheap guard.
   @override
   @JsonKey(name: 'enabled_modules')
   List<String> get enabledModules {
@@ -249,8 +252,7 @@ abstract class _UserPreferences implements UserPreferences {
   const factory _UserPreferences({
     required final String locale,
     required final String currency,
-    @JsonKey(name: 'enabled_modules')
-    required final List<String> enabledModules,
+    @JsonKey(name: 'enabled_modules') final List<String> enabledModules,
     @JsonKey(name: 'dashboard_layout')
     final Map<String, dynamic> dashboardLayout,
   }) = _$UserPreferencesImpl;
@@ -261,7 +263,7 @@ abstract class _UserPreferences implements UserPreferences {
   @override
   String get locale;
   @override
-  String get currency;
+  String get currency; // The server never sends null since PF1; the default stays as a cheap guard.
   @override
   @JsonKey(name: 'enabled_modules')
   List<String> get enabledModules;

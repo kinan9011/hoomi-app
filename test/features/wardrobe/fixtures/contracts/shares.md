@@ -109,7 +109,7 @@ message) — same envelope as every other wardrobe error.
 
 `WardrobePublicShareRepository` uses a standalone `Dio` (no interceptors,
 same pattern as `features/shared/data/shared_view_repository.dart`) —
-**no `Authorization` or `X-Group-Id` header is ever sent.** It maps 410 to
+**no `Authorization` or `X-Tenant` header is ever sent.** It maps 410 to
 an `expired` state and 404/400 to a `notFound` state itself, since the
 app's shared `ApiErrorMapper` turns every non-2xx into an `AppException`
 subtype that doesn't distinguish "expired" from "not found" the way this

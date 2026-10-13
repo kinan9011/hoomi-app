@@ -122,4 +122,81 @@ void main() {
       expect(ctrl.state.readings.any((r) => r.id == 'r1'), isTrue);
     });
   });
+
+  group('ReadingHistoryController ordering', () {
+    // Day offsets → readings; ids are 'r<day>'.
+    List<MeterReadingOut> days(Iterable<int> ds) => [
+      for (final d in ds)
+        _reading(
+          'r$d',
+          d.toDouble(),
+        ).copyWith(readingAt: DateTime.utc(2026, 1, 1).add(Duration(days: d))),
+    ];
+
+    void stubPage(int page, List<MeterReadingOut> items, int total) {
+      when(
+        () => repo.fetchReadings(
+          'm1',
+          page: page,
+          limit: any(named: 'limit'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async =>
+            ReadingsPage(page: page, pageSize: 3, total: total, items: items),
+      );
+    }
+
+    test('oldest-first server: loads the last pages, newest first', () async {
+      // 7 readings, server pages of 3 ascending: [0,1,2] [3,4,5] [6].
+      stubPage(1, days([0, 1, 2]), 7);
+      stubPage(2, days([3, 4, 5]), 7);
+      stubPage(3, days([6]), 7);
+
+      final ctrl = _build(repo);
+      await ctrl.load();
+
+      expect(ctrl.state.readings.map((r) => r.id), ['r6', 'r5', 'r4', 'r3']);
+      expect(ctrl.state.hasMore, isTrue);
+
+      await ctrl.loadMore();
+      expect(ctrl.state.readings.map((r) => r.id), [
+        'r6',
+        'r5',
+        'r4',
+        'r3',
+        'r2',
+        'r1',
+        'r0',
+      ]);
+      expect(ctrl.state.hasMore, isFalse);
+    });
+
+    test('newest-first server: pages forward unchanged', () async {
+      stubPage(1, days([6, 5, 4]), 6);
+      stubPage(2, days([3, 2, 1]), 6);
+
+      final ctrl = _build(repo);
+      await ctrl.load();
+      expect(ctrl.state.readings.map((r) => r.id), ['r6', 'r5', 'r4']);
+
+      await ctrl.loadMore();
+      expect(ctrl.state.readings.map((r) => r.id), [
+        'r6',
+        'r5',
+        'r4',
+        'r3',
+        'r2',
+        'r1',
+      ]);
+      verifyNever(
+        () => repo.fetchReadings(
+          'm1',
+          page: 3,
+          limit: any(named: 'limit'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    });
+  });
 }

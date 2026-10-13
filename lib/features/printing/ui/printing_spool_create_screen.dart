@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../locations/data/taxonomy_controller.dart';
+import '../../locations/models/location_models.dart';
 import '../data/printing_filaments_controller.dart';
 import '../data/printing_locations_controller.dart';
 import '../data/printing_spools_controller.dart';
@@ -14,6 +16,7 @@ import '../data/printing_spool_detail_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_filament_picker_sheet.dart';
 import 'widgets/printing_location_picker_sheet.dart';
+import 'widgets/printing_number_input.dart';
 
 /// Screen for creating a new filament spool.
 ///
@@ -43,6 +46,7 @@ class _PrintingSpoolCreateScreenState
   DateTime? _purchasedAt;
   DateTime? _openedAt;
   bool _submitting = false;
+  bool _prefilled = false;
   String? _filamentError;
 
   bool get isEditMode => widget.spoolId != null;
@@ -56,30 +60,35 @@ class _PrintingSpoolCreateScreenState
     _notesCtrl = TextEditingController();
 
     if (isEditMode) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final detail = ref
-            .read(printingSpoolDetailControllerProvider(widget.spoolId!))
-            .spool;
-        if (detail != null && mounted) {
-          setState(() {
-            _selectedFilamentId = detail.filament?.id;
-            _selectedFilamentName = detail.filament?.name;
-            _selectedLocationId = detail.locationId;
-            _initialWeightCtrl.text = detail.weightTotal > 0
-                ? detail.weightTotal.toString()
-                : '';
-            _remainingWeightCtrl.text = detail.weightRemaining > 0
-                ? detail.weightRemaining.toString()
-                : '';
-            _priceCtrl.text = detail.price > 0 ? detail.price.toString() : '';
-            _notesCtrl.text = detail.notes;
-            _purchasedAt = detail.purchaseDate;
-            _openedAt = detail.openedAt;
-          });
-        }
+      // Prefill once the spool is available — immediately when coming from
+      // the detail screen, or after the fetch when deep-linked to /edit.
+      // listenManual also keeps the autoDispose detail provider alive.
+      final provider = printingSpoolDetailControllerProvider(widget.spoolId!);
+      ref.listenManual(provider, (_, next) {
+        final spool = next.spool;
+        if (spool != null && !_prefilled) setState(() => _prefill(spool));
       });
+      final spool = ref.read(provider).spool;
+      if (spool != null) _prefill(spool);
     }
   }
+
+  void _prefill(SpoolOut detail) {
+    _prefilled = true;
+    _selectedFilamentId = detail.filament?.id;
+    _selectedFilamentName = detail.filament?.name;
+    _selectedLocationId = detail.locationId;
+    _initialWeightCtrl.text = detail.weightTotal > 0
+        ? _formatNumber(detail.weightTotal)
+        : '';
+    _priceCtrl.text = detail.price > 0 ? _formatNumber(detail.price) : '';
+    _notesCtrl.text = detail.notes;
+    _purchasedAt = detail.purchaseDate;
+    _openedAt = detail.openedAt;
+  }
+
+  static String _formatNumber(double v) =>
+      v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
 
   @override
   void dispose() {
@@ -132,11 +141,12 @@ class _PrintingSpoolCreateScreenState
       builder: (_) =>
           PrintingLocationPickerSheet(selectedLocationId: _selectedLocationId),
     );
-    if (!mounted) {
+    // null = dismissed without choosing: keep the current location.
+    if (!mounted || picked == null) {
       return;
     }
     setState(() {
-      _selectedLocationId = picked;
+      _selectedLocationId = picked == kPrintingLocationCleared ? null : picked;
     });
   }
 
@@ -150,22 +160,34 @@ class _PrintingSpoolCreateScreenState
       firstDate: DateTime(2000),
       lastDate: DateTime.now().add(const Duration(days: 365)),
     );
-    if (d != null) {
+    if (d != null && mounted) {
       onPicked(d);
     }
   }
 
   String? _selectedLocationName() {
-    if (_selectedLocationId == null) {
+    final id = _selectedLocationId;
+    if (id == null) {
       return null;
     }
-    final locations = ref.read(printingLocationsControllerProvider).locations;
-    for (final loc in locations) {
-      if (loc.id == _selectedLocationId) {
-        return loc.name;
+    // The picker shows the full location tree, so resolve from it first
+    // (covers nested locations); fall back to the flat printing list.
+    String? findIn(List<LocationTreeNode> nodes) {
+      for (final node in nodes) {
+        if (node.id == id) return node.name;
+        final hit = findIn(node.children);
+        if (hit != null) return hit;
       }
+      return null;
     }
-    return null;
+
+    return findIn(ref.watch(taxonomyControllerProvider).locationTree) ??
+        ref
+            .watch(printingLocationsControllerProvider)
+            .locations
+            .where((loc) => loc.id == id)
+            .map((loc) => loc.name)
+            .firstOrNull;
   }
 
   // ─── Submit ───────────────────────────────────────────────────────────────
@@ -184,14 +206,14 @@ class _PrintingSpoolCreateScreenState
 
     setState(() => _submitting = true);
 
-    final initialWeight =
-        double.tryParse(_initialWeightCtrl.text.trim()) ?? 0.0;
+    final initialWeight = parsePrintingDecimal(_initialWeightCtrl.text) ?? 0.0;
+    final price = parsePrintingDecimal(_priceCtrl.text) ?? 0.0;
 
     if (isEditMode) {
       final request = SpoolUpdate(
         materialId: _selectedFilamentId,
         weightTotal: initialWeight,
-        price: double.tryParse(_priceCtrl.text.trim()) ?? 0.0,
+        price: price,
         purchaseDate: _purchasedAt,
         openedAt: _openedAt,
         notes: _notesCtrl.text.trim(),
@@ -199,40 +221,42 @@ class _PrintingSpoolCreateScreenState
         clearLocationId: _selectedLocationId == null,
       );
 
+      final provider = printingSpoolDetailControllerProvider(widget.spoolId!);
+      // updateSpool rethrows after setting mutationStatus; the status below
+      // decides the feedback.
       try {
-        await ref
-            .read(
-              printingSpoolDetailControllerProvider(widget.spoolId!).notifier,
-            )
-            .updateSpool(request);
-
-        if (!mounted) {
-          return;
-        }
-
-        setState(() => _submitting = false);
-        context.pop();
-        ScaffoldMessenger.of(context)
-          ..clearSnackBars()
-          ..showSnackBar(
-            SnackBar(content: Text(l10n.printingSpoolUpdatedSnackbar)),
-          );
-      } catch (_) {
-        if (!mounted) {
-          return;
-        }
-        setState(() => _submitting = false);
-        ScaffoldMessenger.of(context)
-          ..clearSnackBars()
-          ..showSnackBar(
-            SnackBar(content: Text(l10n.printingSpoolSaveErrorSnackbar)),
-          );
+        await ref.read(provider.notifier).updateSpool(request);
+      } catch (_) {}
+      if (!mounted) {
+        return;
       }
+      setState(() => _submitting = false);
+      final failed =
+          ref.read(provider).mutationStatus == PrintingMutationStatus.failure;
+      final messenger = ScaffoldMessenger.of(context);
+      if (!failed) context.pop();
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              failed
+                  ? l10n.printingSpoolSaveErrorSnackbar
+                  : l10n.printingSpoolUpdatedSnackbar,
+            ),
+          ),
+        );
     } else {
+      // "Remaining" lets users add a partly used spool; the backend stores
+      // it as weightUsed.
+      final remaining = parsePrintingDecimal(_remainingWeightCtrl.text);
       final request = SpoolCreate(
         materialId: _selectedFilamentId!,
         weightTotal: initialWeight,
-        price: double.tryParse(_priceCtrl.text.trim()) ?? 0.0,
+        weightUsed: remaining == null
+            ? 0
+            : (initialWeight - remaining).clamp(0.0, initialWeight),
+        price: price,
         purchaseDate: _purchasedAt,
         notes: _notesCtrl.text.trim(),
         locationId: _selectedLocationId,
@@ -248,8 +272,9 @@ class _PrintingSpoolCreateScreenState
         }
 
         setState(() => _submitting = false);
+        final messenger = ScaffoldMessenger.of(context);
         context.pop();
-        ScaffoldMessenger.of(context)
+        messenger
           ..clearSnackBars()
           ..showSnackBar(
             SnackBar(content: Text(l10n.printingSpoolAddedSnackbar)),
@@ -301,16 +326,25 @@ class _PrintingSpoolCreateScreenState
           horizontal: HoomiSpacing.xs,
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              label,
-              style: textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+            Expanded(
+              child: Text(
+                label,
+                style: textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
+            const SizedBox(width: HoomiSpacing.sm),
             Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  date == null ? '—' : DateFormat('MMM d, y').format(date),
+                  date == null
+                      ? '—'
+                      : DateFormat.yMMMd(
+                          Localizations.localeOf(context).toString(),
+                        ).format(date),
                   style: textTheme.bodyLarge?.copyWith(color: colors.inkMuted),
                 ),
                 const SizedBox(width: HoomiSpacing.sm),
@@ -342,6 +376,7 @@ class _PrintingSpoolCreateScreenState
         ),
         leading: IconButton(
           icon: const Icon(Icons.close),
+          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
           onPressed: () => context.pop(),
         ),
         backgroundColor: colors.surface,
@@ -376,14 +411,17 @@ class _PrintingSpoolCreateScreenState
                             contentPadding: EdgeInsets.zero,
                           ),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                _selectedFilamentName ?? '—',
-                                style: textTheme.bodyLarge?.copyWith(
-                                  color: _selectedFilamentName == null
-                                      ? colors.inkMuted
-                                      : colors.ink,
+                              Expanded(
+                                child: Text(
+                                  _selectedFilamentName ?? '—',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme.bodyLarge?.copyWith(
+                                    color: _selectedFilamentName == null
+                                        ? colors.inkMuted
+                                        : colors.ink,
+                                  ),
                                 ),
                               ),
                               Icon(
@@ -412,14 +450,17 @@ class _PrintingSpoolCreateScreenState
                             contentPadding: EdgeInsets.zero,
                           ),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                _selectedLocationName() ?? '—',
-                                style: textTheme.bodyLarge?.copyWith(
-                                  color: _selectedLocationId == null
-                                      ? colors.inkMuted
-                                      : colors.ink,
+                              Expanded(
+                                child: Text(
+                                  _selectedLocationName() ?? '—',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme.bodyLarge?.copyWith(
+                                    color: _selectedLocationId == null
+                                        ? colors.inkMuted
+                                        : colors.ink,
+                                  ),
                                 ),
                               ),
                               Icon(
@@ -442,6 +483,7 @@ class _PrintingSpoolCreateScreenState
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
+                      inputFormatters: [printingDecimalFormatter],
                       decoration: InputDecoration(
                         labelText: l10n.printingInitialWeightLabel,
                         border: InputBorder.none,
@@ -451,56 +493,69 @@ class _PrintingSpoolCreateScreenState
                         if (v == null || v.trim().isEmpty) {
                           return l10n.printingValidationNoWeight;
                         }
-                        final n = double.tryParse(v.trim());
+                        final n = parsePrintingDecimal(v);
                         if (n == null || n <= 0) {
                           return l10n.printingValidationNoWeight;
                         }
                         return null;
                       },
                     ),
-                    const Divider(height: HoomiSpacing.lg),
-                    TextFormField(
-                      controller: _remainingWeightCtrl,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      decoration: InputDecoration(
-                        labelText: l10n.printingRemainingWeightLabel,
-                        helperText: l10n.printingRemainingWeightHint,
-                        helperStyle: textTheme.bodySmall?.copyWith(
-                          color: colors.inkMuted,
+                    // Remaining can't be PUT on edit (SpoolUpdate has no
+                    // weightUsed) — consumption is recorded via Adjust weight.
+                    if (!isEditMode) ...[
+                      const Divider(height: HoomiSpacing.lg),
+                      TextFormField(
+                        controller: _remainingWeightCtrl,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
                         ),
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.zero,
+                        inputFormatters: [printingDecimalFormatter],
+                        decoration: InputDecoration(
+                          labelText: l10n.printingRemainingWeightLabel,
+                          helperText: l10n.printingRemainingWeightHint,
+                          helperStyle: textTheme.bodySmall?.copyWith(
+                            color: colors.inkMuted,
+                          ),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                        validator: (v) {
+                          if (v == null || v.trim().isEmpty) {
+                            return null;
+                          }
+                          final remaining = parsePrintingDecimal(v);
+                          if (remaining == null || remaining < 0) {
+                            return l10n.printingWeightAdjustValidationPositive;
+                          }
+                          final initial = parsePrintingDecimal(
+                            _initialWeightCtrl.text,
+                          );
+                          if (initial != null && remaining > initial) {
+                            return l10n.printingValidationWeightExceeds;
+                          }
+                          return null;
+                        },
                       ),
-                      validator: (v) {
-                        if (v == null || v.trim().isEmpty) {
-                          return null;
-                        }
-                        final remaining = double.tryParse(v.trim());
-                        if (remaining == null) {
-                          return null;
-                        }
-                        final initial = double.tryParse(
-                          _initialWeightCtrl.text.trim(),
-                        );
-                        if (initial != null && remaining > initial) {
-                          return l10n.printingValidationWeightExceeds;
-                        }
-                        return null;
-                      },
-                    ),
+                    ],
                     const Divider(height: HoomiSpacing.lg),
                     TextFormField(
                       controller: _priceCtrl,
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
+                      inputFormatters: [printingDecimalFormatter],
                       decoration: InputDecoration(
                         labelText: l10n.printingPriceFieldLabel,
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.zero,
                       ),
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) return null;
+                        final n = parsePrintingDecimal(v);
+                        return n == null || n < 0
+                            ? l10n.printingPriceInvalid
+                            : null;
+                      },
                     ),
                   ], colors),
 

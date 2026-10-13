@@ -95,12 +95,13 @@ class BudgetProgressController extends StateNotifier<BudgetProgressState> {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final budgetProgressControllerProvider =
-    StateNotifierProvider.family<
-      BudgetProgressController,
-      BudgetProgressState,
-      String
-    >((ref, budgetId) {
+// autoDispose: progress depends on transactions added elsewhere, so a cached
+// instance would show stale "spent" values for the whole app session.
+final budgetProgressControllerProvider = StateNotifierProvider.autoDispose
+    .family<BudgetProgressController, BudgetProgressState, String>((
+      ref,
+      budgetId,
+    ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       final controller = BudgetProgressController(

@@ -13,12 +13,15 @@ void main() {
   late CancelToken cancelToken;
   late WardrobeDashboardController controller;
 
+  final now = DateTime(2026, 10, 13, 15);
+
   setUp(() {
     repository = _MockWardrobeItemsRepository();
     cancelToken = CancelToken();
     controller = WardrobeDashboardController(
       repository: repository,
       cancelToken: cancelToken,
+      clock: () => now,
     );
   });
 
@@ -28,45 +31,61 @@ void main() {
     expect(controller.state.status, WardrobeDashboardStatus.initial);
   });
 
-  test('load populates item count and today-worn count', () async {
-    when(
-      () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer(
-      (_) async => const [
-        WardrobeItem(
-          id: 'i1',
-          groupId: 'g',
-          name: 'Blazer',
-          attributes: WardrobeItemAttributes(wardrobeType: 'clothing'),
+  test(
+    'one /wear/today call yields both counts: every listed item counts '
+    'toward the total, worn_today_count > 0 counts as worn today (WR3)',
+    () async {
+      when(
+        () => repository.fetchToday(
+          now: any(named: 'now'),
+          cancelToken: any(named: 'cancelToken'),
         ),
-        WardrobeItem(
-          id: 'i2',
-          groupId: 'g',
-          name: 'Shoes',
-          attributes: WardrobeItemAttributes(wardrobeType: 'shoes'),
+      ).thenAnswer(
+        (_) async => WardrobeTodayResponse(
+          items: [
+            WardrobeTodayItem(
+              profileId: 'p1',
+              itemId: 'i1',
+              name: 'Blazer',
+              timesWorn: 3,
+              wornTodayCount: 2,
+              lastWorn: DateTime(2026, 10, 13, 8),
+            ),
+            WardrobeTodayItem(
+              profileId: 'p2',
+              itemId: 'i2',
+              name: 'Shoes',
+              timesWorn: 9,
+              lastWorn: DateTime(2026, 10, 12, 23),
+            ),
+            const WardrobeTodayItem(profileId: 'p3', itemId: 'i3', name: 'Bag'),
+          ],
         ),
-      ],
-    );
-    when(
-      () => repository.fetchToday(cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer(
-      (_) async => const WardrobeTodayResponse(
-        items: [
-          WardrobeTodayItem(profileId: 'p1', itemId: 'i1', name: 'Blazer'),
-        ],
-      ),
-    );
+      );
 
-    await controller.load();
+      await controller.load();
 
-    expect(controller.state.status, WardrobeDashboardStatus.loaded);
-    expect(controller.state.itemCount, 2);
-    expect(controller.state.todayWornCount, 1);
-  });
+      expect(controller.state.status, WardrobeDashboardStatus.loaded);
+      expect(controller.state.itemCount, 3);
+      expect(controller.state.todayWornCount, 1);
+      verify(
+        () => repository.fetchToday(
+          now: now,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+      verifyNever(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      );
+    },
+  );
 
   test('load sets failure state on error', () async {
     when(
-      () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchToday(
+        now: any(named: 'now'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenThrow(Exception('network error'));
 
     await controller.load();
@@ -77,16 +96,19 @@ void main() {
 
   test('refresh clears a previous error on success', () async {
     when(
-      () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchToday(
+        now: any(named: 'now'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenThrow(Exception('boom'));
     await controller.load();
     expect(controller.state.status, WardrobeDashboardStatus.failure);
 
     when(
-      () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer((_) async => const []);
-    when(
-      () => repository.fetchToday(cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchToday(
+        now: any(named: 'now'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => const WardrobeTodayResponse());
 
     await controller.refresh();

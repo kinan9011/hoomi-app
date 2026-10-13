@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
 class ConditionEntryTile extends StatelessWidget {
@@ -10,20 +11,9 @@ class ConditionEntryTile extends StatelessWidget {
 
   final ConditionEntry entry;
 
-  /// Color-coded dot: green=new, blue=good, yellow=fair, red=poor.
-  Color _conditionColor(BuildContext context, String condition) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return switch (condition) {
-      'new' => isDark ? const Color(0xFF81C784) : const Color(0xFF2E7D32),
-      'good' => isDark ? const Color(0xFF64B5F6) : const Color(0xFF1565C0),
-      'fair' => isDark ? const Color(0xFFFFD54F) : const Color(0xFFF9A825),
-      'poor' => isDark ? const Color(0xFFEF9A9A) : const Color(0xFFC62828),
-      _ => Theme.of(context).colorScheme.outline,
-    };
-  }
-
-  String _conditionLabel(BuildContext context, String condition) {
-    final l10n = AppLocalizations.of(context)!;
+  /// Localized label for the backend `condition` enum (new/good/fair/poor);
+  /// unknown values are shown as-is.
+  static String conditionLabel(AppLocalizations l10n, String condition) {
     return switch (condition) {
       'new' => l10n.conditionNew,
       'good' => l10n.conditionGood,
@@ -33,11 +23,31 @@ class ConditionEntryTile extends StatelessWidget {
     };
   }
 
+  static Color _conditionColor(BuildContext context, String condition) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return switch (condition) {
+      'new' => colors.success,
+      'good' => colors.accent,
+      'fair' => colors.warning,
+      'poor' => colors.danger,
+      _ => colors.inkMuted,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final color = _conditionColor(context, entry.condition);
+    final dateFormat = DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).add_jm();
+    final notes = entry.notes?.trim() ?? '';
+    final userName = entry.userName?.trim() ?? '';
+    final meta = [
+      if (entry.createdAt != null)
+        dateFormat.format(entry.createdAt!.toLocal()),
+      if (userName.isNotEmpty) userName,
+    ].join(' · ');
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -47,41 +57,31 @@ class ConditionEntryTile extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Colored dot — condition color only on this element, not full row background.
           Container(
             width: 12,
             height: 12,
-            margin: const EdgeInsets.only(top: 4),
-            decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+            margin: const EdgeInsetsDirectional.only(top: 4),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: _conditionColor(context, entry.condition),
+            ),
           ),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      _conditionLabel(context, entry.condition),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (entry.notes != null) ...[
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: Text(
-                          entry.notes!,
-                          style: theme.textTheme.bodyMedium,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ],
+                Text(
+                  conditionLabel(l10n, entry.condition),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-                if (entry.createdAt != null)
+                if (notes.isNotEmpty)
+                  Text(notes, style: theme.textTheme.bodyMedium),
+                if (meta.isNotEmpty)
                   Text(
-                    DateFormat.yMMMd(locale).format(entry.createdAt!),
+                    meta,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),

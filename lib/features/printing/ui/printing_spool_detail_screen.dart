@@ -72,9 +72,11 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
         appBar: AppBar(),
         body: SafeArea(
           child: ErrorView(
-            message: l10n.printingSpoolNotFound,
-            retryLabel: l10n.printingSpoolNotFoundAction,
-            onRetry: () => Navigator.of(context).maybePop(),
+            message: l10n.printingSpoolLoadError,
+            retryLabel: l10n.retry,
+            onRetry: ref
+                .read(printingSpoolDetailControllerProvider(spoolId).notifier)
+                .refresh,
           ),
         ),
       );
@@ -108,6 +110,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
           // Popup delete menu
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
+            tooltip: MaterialLocalizations.of(context).showMenuTooltip,
             itemBuilder: (_) => [
               PopupMenuItem(
                 value: 'edit',
@@ -134,7 +137,11 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                         ? Icons.unarchive_outlined
                         : Icons.archive_outlined,
                   ),
-                  title: Text(spool.archived ? 'Unarchive' : 'Archive'),
+                  title: Text(
+                    spool.archived
+                        ? l10n.printingBulkActionUnarchive
+                        : l10n.printingBulkActionArchive,
+                  ),
                   dense: true,
                 ),
               ),
@@ -152,7 +159,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
             ],
             onSelected: (v) async {
               if (v == 'edit') {
-                context.push("/3d-printing/${spoolId}/edit");
+                context.push(Routes.printingSpoolEdit_(id: spoolId));
               } else if (v == 'label') {
                 showPrintingLabelSheet(context, ref, spoolId);
               } else if (v == 'delete') {
@@ -198,9 +205,14 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                           label: l10n.printingPrintJobsSection,
                         ),
                       ),
+                      const SizedBox(width: HoomiSpacing.sm),
                       FilledButton.icon(
                         icon: const Icon(Icons.add, size: 20),
-                        label: Text(l10n.printingAddJob),
+                        label: Text(
+                          l10n.printingAddJob,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         style: FilledButton.styleFrom(
                           visualDensity: VisualDensity.compact,
                           shape: RoundedRectangleBorder(
@@ -235,6 +247,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                           const SizedBox(height: HoomiSpacing.md),
                           Text(
                             l10n.printingEmptyJobs,
+                            textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(color: colors.inkMuted),
                           ),
@@ -328,14 +341,24 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
         title: l10n.printingDeleteSpoolMenu,
         description: l10n.printingDeleteSpoolConfirm,
         destructiveLabel: l10n.printingDeleteSpoolMenu,
-        keepLabel: l10n.printingSpoolNotFoundAction,
+        keepLabel: l10n.cancel,
         onConfirm: () async {
-          await ref
-              .read(printingSpoolsControllerProvider.notifier)
-              .deleteSpool(spoolId);
+          final messenger = ScaffoldMessenger.of(context);
+          try {
+            await ref
+                .read(printingSpoolsControllerProvider.notifier)
+                .deleteSpool(spoolId);
+          } catch (_) {
+            messenger
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(content: Text(l10n.printingSpoolDeleteError)),
+              );
+            return;
+          }
           if (!context.mounted) return;
           context.pop();
-          ScaffoldMessenger.of(context)
+          messenger
             ..clearSnackBars()
             ..showSnackBar(
               SnackBar(content: Text(l10n.printingSpoolDeletedSnackbar)),
@@ -354,11 +377,15 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(archive ? 'Archive spool' : 'Unarchive spool'),
+        title: Text(
+          archive
+              ? l10n.printingSpoolArchiveConfirmTitle
+              : l10n.printingSpoolUnarchiveConfirmTitle,
+        ),
         content: Text(
           archive
-              ? 'Archive this spool? It will be hidden from active lists.'
-              : 'Unarchive this spool? It will reappear in active lists.',
+              ? l10n.printingSpoolArchiveConfirmBody
+              : l10n.printingSpoolUnarchiveConfirmBody,
         ),
         actions: [
           TextButton(
@@ -367,29 +394,39 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(archive ? 'Archive' : 'Unarchive'),
+            child: Text(
+              archive
+                  ? l10n.printingBulkActionArchive
+                  : l10n.printingBulkActionUnarchive,
+            ),
           ),
         ],
       ),
     );
     if (confirmed != true) return;
     if (!context.mounted) return;
+    final provider = printingSpoolDetailControllerProvider(spoolId);
+    // updateSpool rethrows after setting mutationStatus; the status below
+    // decides the feedback.
     try {
       await ref
-          .read(printingSpoolDetailControllerProvider(spoolId).notifier)
+          .read(provider.notifier)
           .updateSpool(SpoolUpdate(archived: archive));
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(archive ? 'Spool archived.' : 'Spool unarchived.'),
+    } catch (_) {}
+    if (!context.mounted) return;
+    final failed =
+        ref.read(provider).mutationStatus == PrintingMutationStatus.failure;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          failed
+              ? l10n.printingSpoolSaveErrorSnackbar
+              : archive
+              ? l10n.printingSpoolArchivedSnackbar
+              : l10n.printingSpoolUnarchivedSnackbar,
         ),
-      );
-    } catch (_) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.printingSpoolSaveErrorSnackbar)),
-      );
-    }
+      ),
+    );
   }
 
   void _showDeleteJobConfirm(
@@ -410,14 +447,23 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
         title: l10n.printingJobDeleteMenu,
         description: l10n.printingJobDeleteConfirm,
         destructiveLabel: l10n.printingJobDeleteMenu,
-        keepLabel: l10n.printingSpoolNotFoundAction,
+        keepLabel: l10n.cancel,
         onConfirm: () async {
-          await ref
-              .read(printingSpoolDetailControllerProvider(spoolId).notifier)
-              .deleteJob(jobId);
+          final provider = printingSpoolDetailControllerProvider(spoolId);
+          // deleteJob reports failure via mutationStatus, it never throws.
+          await ref.read(provider.notifier).deleteJob(jobId);
           if (!context.mounted) return;
+          final failed =
+              ref.read(provider).mutationStatus ==
+              PrintingMutationStatus.failure;
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.printingJobDeletedSnackbar)),
+            SnackBar(
+              content: Text(
+                failed
+                    ? l10n.printingJobDeleteError
+                    : l10n.printingJobDeletedSnackbar,
+              ),
+            ),
           );
         },
       ),
@@ -483,8 +529,8 @@ class _SpoolHeaderSection extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [swatchColor.withValues(alpha: 0.7), swatchColor],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
+                    begin: AlignmentDirectional.centerStart,
+                    end: AlignmentDirectional.centerEnd,
                   ),
                 ),
               ),
@@ -521,6 +567,8 @@ class _SpoolHeaderSection extends StatelessWidget {
                             children: [
                               Text(
                                 filamentName,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                                 style: textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -580,6 +628,9 @@ class _DetailGrid extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final locale = Localizations.localeOf(context).toString();
+    final date = DateFormat.yMMMd(locale);
+    final dateTime = DateFormat.yMMMd(locale).add_Hm();
     final locations = ref.watch(printingLocationsControllerProvider).locations;
     final resolvedName = spool.locationId == null
         ? null
@@ -597,7 +648,12 @@ class _DetailGrid extends ConsumerWidget {
       _DetailRow(
         icon: Icons.payments_outlined,
         label: l10n.printingSpoolPrice,
-        value: spool.price > 0 ? spool.price.toStringAsFixed(2) : '—',
+        value: spool.price > 0
+            ? NumberFormat.decimalPatternDigits(
+                locale: locale,
+                decimalDigits: 2,
+              ).format(spool.price)
+            : '—',
       ),
       _DetailRow(
         icon: Icons.place_outlined,
@@ -609,28 +665,26 @@ class _DetailGrid extends ConsumerWidget {
         icon: Icons.shopping_bag_outlined,
         label: l10n.printingSpoolPurchaseDate,
         value: spool.purchaseDate != null
-            ? DateFormat('MMM d, y').format(spool.purchaseDate!)
+            ? date.format(spool.purchaseDate!)
             : '—',
       ),
       _DetailRow(
         icon: Icons.inventory_2_outlined,
         label: l10n.printingSpoolOpenedAt,
-        value: spool.openedAt != null
-            ? DateFormat('MMM d, y').format(spool.openedAt!)
-            : '—',
+        value: spool.openedAt != null ? date.format(spool.openedAt!) : '—',
       ),
       _DetailRow(
         icon: Icons.play_arrow_outlined,
         label: l10n.printingConsumptionFirstUsed,
         value: spool.firstUsedAt != null
-            ? DateFormat.yMMMd().add_Hm().format(spool.firstUsedAt!)
+            ? dateTime.format(spool.firstUsedAt!)
             : l10n.printingConsumptionNotYetUsed,
       ),
       _DetailRow(
         icon: Icons.update,
         label: l10n.printingConsumptionLastUsed,
         value: spool.lastUsedAt != null
-            ? DateFormat.yMMMd().add_Hm().format(spool.lastUsedAt!)
+            ? dateTime.format(spool.lastUsedAt!)
             : l10n.printingConsumptionNotYetUsed,
       ),
     ];
@@ -664,25 +718,13 @@ class _DetailGrid extends ConsumerWidget {
     HoomiColors colors,
     _DetailRow r,
   ) {
-    Widget valueWidget;
-    if (r.locationId != null) {
-      valueWidget = Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            r.value,
-            style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(width: 4),
-          Icon(Icons.chevron_right, size: 18, color: colors.inkMuted),
-        ],
-      );
-    } else {
-      valueWidget = Text(
-        r.value,
-        style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-      );
-    }
+    final valueText = Text(
+      r.value,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.end,
+      style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+    );
 
     final body = Padding(
       padding: const EdgeInsets.symmetric(
@@ -693,13 +735,20 @@ class _DetailGrid extends ConsumerWidget {
         children: [
           Icon(r.icon, size: 20, color: colors.inkMuted),
           const SizedBox(width: HoomiSpacing.md),
+          // Label and value share the row so neither collapses into a
+          // one-letter-per-line column on narrow screens or long values.
           Expanded(
             child: Text(
               r.label,
               style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
             ),
           ),
-          valueWidget,
+          const SizedBox(width: HoomiSpacing.sm),
+          Flexible(child: valueText),
+          if (r.locationId != null) ...[
+            const SizedBox(width: 4),
+            Icon(Icons.chevron_right, size: 18, color: colors.inkMuted),
+          ],
         ],
       ),
     );
@@ -707,7 +756,9 @@ class _DetailGrid extends ConsumerWidget {
     if (r.locationId == null) return body;
     return Semantics(
       button: true,
-      label: 'Open location ${r.value}',
+      label: AppLocalizations.of(
+        context,
+      )!.printingSpoolOpenLocationSemantics(r.value),
       child: InkWell(
         key: const Key('spoolDetailLocationCell'),
         onTap: () => context.push(Routes.locationDetail_(id: r.locationId!)),

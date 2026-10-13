@@ -86,6 +86,12 @@ void main() {
         find.byKey(const Key('currencies.bootstrap.retry')),
         findsOneWidget,
       );
+      // A dead server must not trap the user: sign out reaches the login
+      // screen's server URL field.
+      expect(
+        find.byKey(const Key('currencies.bootstrap.signOut')),
+        findsOneWidget,
+      );
 
       when(() => repo.fetchCurrencies()).thenAnswer(
         (_) async => const [

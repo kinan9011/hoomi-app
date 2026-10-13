@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/loading_view.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 import '../../../locations/models/location_models.dart';
 import '../../../locations/ui/widgets/catalog_chips.dart';
@@ -184,25 +183,23 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            SegmentedButton<PhotoFilter>(
-              segments: [
-                ButtonSegment(
-                  value: PhotoFilter.any,
-                  label: Text(l10n.itemsPhotoFilterAny),
-                ),
-                ButtonSegment(
-                  value: PhotoFilter.withPhoto,
-                  label: Text(l10n.itemsHasPhotos),
-                ),
-                ButtonSegment(
-                  value: PhotoFilter.withoutPhoto,
-                  label: Text(l10n.itemsWithoutPhotos),
-                ),
+            // Wrapping chips instead of a SegmentedButton: three equal
+            // segments at 320dp / 2x text broke labels one letter per line.
+            Wrap(
+              spacing: HoomiSpacing.sm,
+              runSpacing: HoomiSpacing.sm,
+              children: [
+                for (final (value, label) in [
+                  (PhotoFilter.any, l10n.itemsPhotoFilterAny),
+                  (PhotoFilter.withPhoto, l10n.itemsHasPhotos),
+                  (PhotoFilter.withoutPhoto, l10n.itemsWithoutPhotos),
+                ])
+                  ChoiceChip(
+                    label: Text(label),
+                    selected: _photoFilter == value,
+                    onSelected: (_) => setState(() => _photoFilter = value),
+                  ),
               ],
-              selected: {_photoFilter},
-              onSelectionChanged: (values) {
-                setState(() => _photoFilter = values.single);
-              },
             ),
             const SizedBox(height: HoomiSpacing.md),
             DropdownButtonFormField<int>(
@@ -221,35 +218,69 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
               },
             ),
             const SizedBox(height: HoomiSpacing.lg),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: () async {
-                  await widget.onApply(
-                    locationIds: _locationIds,
-                    tagIds: _tagIds,
-                    includeArchived: _includeArchived,
-                    photoFilter: _photoFilter,
-                    pageSize: _pageSize,
-                    negateTags: _negateTags,
-                    customFieldFilters: _customFieldFilters
-                        .where((f) => f.fieldName.isNotEmpty)
-                        .map((f) => '${f.fieldName}=${f.value}')
-                        .toList(growable: false),
-                    itemTypes: _itemTypes,
-                    assignedModules: _assignedModules,
-                  );
-                  if (context.mounted) {
-                    Navigator.of(context).pop();
-                  }
-                },
-                icon: const Icon(Icons.check),
-                label: Text(l10n.itemsApplyFilters),
-              ),
+            // OverflowBar stacks the buttons when they don't fit side by
+            // side (German at 2x text) instead of squeezing the labels.
+            OverflowBar(
+              alignment: MainAxisAlignment.end,
+              spacing: HoomiSpacing.sm,
+              overflowSpacing: HoomiSpacing.sm,
+              overflowAlignment: OverflowBarAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: _reset,
+                  child: Text(l10n.itemsListFilterReset),
+                ),
+                FilledButton.icon(
+                  onPressed: _apply,
+                  icon: const Icon(Icons.check),
+                  label: Text(l10n.itemsApplyFilters),
+                ),
+              ],
             ),
           ],
         ),
       ),
+    );
+  }
+
+  void _reset() {
+    setState(() {
+      _locationIds = const <String>[];
+      _tagIds = const <String>[];
+      _includeArchived = false;
+      _photoFilter = PhotoFilter.any;
+      _pageSize = 25;
+      _negateTags = false;
+      _itemTypes = const <String>[];
+      _assignedModules = const <String>[];
+      _customFieldFilters = [];
+      for (final c in _valueControllers) {
+        c.dispose();
+      }
+      _valueControllers.clear();
+    });
+  }
+
+  /// Closes first, then applies: the list shows its own loading state, and
+  /// the sheet no longer sits there unresponsive for the whole request (and
+  /// then closes anyway when it fails).
+  void _apply() {
+    final apply = widget.onApply;
+    final filters = _customFieldFilters
+        .where((f) => f.fieldName.isNotEmpty)
+        .map((f) => '${f.fieldName}=${f.value}')
+        .toList(growable: false);
+    Navigator.of(context).pop();
+    apply(
+      locationIds: _locationIds,
+      tagIds: _tagIds,
+      includeArchived: _includeArchived,
+      photoFilter: _photoFilter,
+      pageSize: _pageSize,
+      negateTags: _negateTags,
+      customFieldFilters: filters,
+      itemTypes: _itemTypes,
+      assignedModules: _assignedModules,
     );
   }
 
@@ -260,60 +291,72 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
   ) {
     final filter = _customFieldFilters[index];
     final valueCtrl = _valueControllers[index];
+    // Name on its own line with the remove button, value underneath: two
+    // fields side by side left ~100dp each at 320dp.
     return Padding(
       padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: _fieldsLoading
-                ? const LoadingView()
-                : DropdownButtonFormField<String>(
-                    initialValue: filter.fieldName.isNotEmpty
-                        ? filter.fieldName
-                        : null,
-                    decoration: InputDecoration(
-                      labelText: l10n.itemsCustomFieldName,
-                    ),
-                    items: _availableFieldNames
-                        .map(
-                          (name) =>
-                              DropdownMenuItem(value: name, child: Text(name)),
-                        )
-                        .toList(growable: false),
-                    onChanged: (val) {
-                      if (val != null) {
-                        setState(() {
-                          _customFieldFilters[index] = (
-                            fieldName: val,
-                            value: filter.value,
-                          );
-                        });
-                      }
-                    },
-                  ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: TextField(
-              controller: valueCtrl,
-              decoration: InputDecoration(
-                labelText: l10n.itemsCustomFieldValue,
+          Row(
+            children: [
+              Expanded(
+                child: _fieldsLoading
+                    ? const LinearProgressIndicator()
+                    : DropdownButtonFormField<String>(
+                        isExpanded: true,
+                        initialValue:
+                            _availableFieldNames.contains(filter.fieldName)
+                            ? filter.fieldName
+                            : null,
+                        decoration: InputDecoration(
+                          labelText: l10n.itemsCustomFieldName,
+                        ),
+                        items: _availableFieldNames
+                            .map(
+                              (name) => DropdownMenuItem(
+                                value: name,
+                                child: Text(
+                                  name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            )
+                            .toList(growable: false),
+                        onChanged: (val) {
+                          if (val != null) {
+                            setState(() {
+                              _customFieldFilters[index] = (
+                                fieldName: val,
+                                value: _valueControllers[index].text,
+                              );
+                            });
+                          }
+                        },
+                      ),
               ),
-              onChanged: (val) {
-                _customFieldFilters[index] = (
-                  fieldName: filter.fieldName,
-                  value: val,
-                );
-              },
-            ),
+              IconButton(
+                icon: const Icon(Icons.close),
+                tooltip: l10n.itemsListRemoveFieldFilter,
+                onPressed: () => setState(() {
+                  _customFieldFilters.removeAt(index);
+                  _valueControllers.removeAt(index).dispose();
+                }),
+              ),
+            ],
           ),
-          IconButton(
-            icon: const Icon(Icons.close),
-            onPressed: () => setState(() {
-              _customFieldFilters.removeAt(index);
-              _valueControllers.removeAt(index).dispose();
-            }),
+          TextField(
+            controller: valueCtrl,
+            decoration: InputDecoration(labelText: l10n.itemsCustomFieldValue),
+            onChanged: (val) {
+              // Read the current entry: `filter` was captured at build time
+              // and would overwrite a field name picked after this build.
+              _customFieldFilters[index] = (
+                fieldName: _customFieldFilters[index].fieldName,
+                value: val,
+              );
+            },
           ),
         ],
       ),

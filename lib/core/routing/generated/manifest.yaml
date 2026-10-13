@@ -295,7 +295,8 @@ routes:
     path: /pantry/supplies/:id/batches
     module: pantry
     parent: pantrySuppliesDetail
-    screen: SuppliesBatchesScreen
+    # Batches live on the detail screen; this path stays for old links.
+    screen: SupplyItemDetailScreen
     params:
       id: uuid
     show_in_drawer: false
@@ -399,7 +400,7 @@ routes:
     screen: RecipeCreateScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: recipesCategories
     path: /recipes/categories
     module: recipes
@@ -443,7 +444,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingRoot
     path: /3d-printing
     module: threeDPrinting
@@ -718,9 +719,7 @@ routes:
   - id: subscriptionTrackerCalendar
     path: /subscription-tracker/calendar
     module: subscriptionTracker
-    parent: subscriptionTrackerRoot
-    screen: SubscriptionTrackerCalendarScreen
-    show_in_drawer: false
+    redirect_to: /subscription-tracker
     show_drawer: false
     show_back_button: true
   - id: subscriptionTrackerBudgets

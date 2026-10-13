@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 // ─── Status Enum ─────────────────────────────────────────────────────────────
 
@@ -72,6 +73,7 @@ final printingAnalyticsControllerProvider =
     StateNotifierProvider<PrintingAnalyticsController, PrintingAnalyticsState>((
       ref,
     ) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingAnalyticsController(

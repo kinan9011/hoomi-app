@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
@@ -6,13 +7,13 @@ import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_ui_helpers.dart';
 
-class ShoppingBudgetBar extends StatelessWidget {
+class ShoppingBudgetBar extends ConsumerWidget {
   const ShoppingBudgetBar({super.key, required this.list});
 
   final ShoppingListOut list;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final budget = list.budget;
     if (budget <= 0) return const SizedBox.shrink();
 
@@ -27,8 +28,17 @@ class ShoppingBudgetBar extends StatelessWidget {
         : rawRatio >= 0.8
         ? colors.warning
         : colors.success;
-    final spentLabel = formatShoppingMinorAmount(context, spent);
-    final budgetLabel = formatShoppingMinorAmount(context, budget);
+    final currency = ref.watch(shoppingCurrencyProvider);
+    final spentLabel = formatShoppingMinorAmount(
+      context,
+      spent,
+      currency: currency,
+    );
+    final budgetLabel = formatShoppingMinorAmount(
+      context,
+      budget,
+      currency: currency,
+    );
 
     return Semantics(
       label: l10n.shoppingBudgetProgressSemantics(spentLabel, budgetLabel),

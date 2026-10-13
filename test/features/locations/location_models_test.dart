@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/painting.dart' show Size;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 
@@ -132,32 +135,35 @@ void main() {
       });
     });
 
-    test('LocationCreateInput and LocationUpdateInput serialize catalog arrays', () {
-      const create = LocationCreateInput(
-        name: 'Pantry',
-        itemTypes: ['food'],
-        assignedModules: ['food'],
-      );
-      const update = LocationUpdateInput(
-        name: 'Pantry',
-        itemTypes: ['food'],
-        assignedModules: ['food'],
-      );
-      expect(create.toJson(), {
-        'name': 'Pantry',
-        'description': '',
-        'parentId': null,
-        'itemTypes': ['food'],
-        'assignedModules': ['food'],
-      });
-      expect(update.toJson(), {
-        'name': 'Pantry',
-        'description': '',
-        'parentId': null,
-        'itemTypes': ['food'],
-        'assignedModules': ['food'],
-      });
-    });
+    test(
+      'LocationCreateInput and LocationUpdateInput serialize catalog arrays',
+      () {
+        const create = LocationCreateInput(
+          name: 'Pantry',
+          itemTypes: ['food'],
+          assignedModules: ['food'],
+        );
+        const update = LocationUpdateInput(
+          name: 'Pantry',
+          itemTypes: ['food'],
+          assignedModules: ['food'],
+        );
+        expect(create.toJson(), {
+          'name': 'Pantry',
+          'description': '',
+          'parentId': null,
+          'itemTypes': ['food'],
+          'assignedModules': ['food'],
+        });
+        expect(update.toJson(), {
+          'name': 'Pantry',
+          'description': null,
+          'parentId': null,
+          'itemTypes': ['food'],
+          'assignedModules': ['food'],
+        });
+      },
+    );
   });
 
   group('filterLocationTree', () {
@@ -179,7 +185,10 @@ void main() {
     test('returns the tree untouched when both filters are empty', () {
       final tree = [
         node(id: 'a'),
-        node(id: 'b', children: [node(id: 'b1')]),
+        node(
+          id: 'b',
+          children: [node(id: 'b1')],
+        ),
       ];
       final filtered = filterLocationTree(tree);
       expect(filtered, tree);
@@ -191,30 +200,15 @@ void main() {
         node(id: 'b', itemTypes: ['supplies']),
         node(id: 'c', itemTypes: ['food', 'supplies']),
       ];
-      final filtered = filterLocationTree(
-        tree,
-        itemTypes: ['food', 'other'],
-      );
+      final filtered = filterLocationTree(tree, itemTypes: ['food', 'other']);
       expect(filtered.map((n) => n.id), ['a', 'c']);
     });
 
     test('assignedModules filter uses OR within and AND across dimensions', () {
       final tree = [
-        node(
-          id: 'a',
-          itemTypes: ['food'],
-          assignedModules: ['food'],
-        ),
-        node(
-          id: 'b',
-          itemTypes: ['supplies'],
-          assignedModules: ['inventory'],
-        ),
-        node(
-          id: 'c',
-          itemTypes: ['food'],
-          assignedModules: ['3d-printing'],
-        ),
+        node(id: 'a', itemTypes: ['food'], assignedModules: ['food']),
+        node(id: 'b', itemTypes: ['supplies'], assignedModules: ['inventory']),
+        node(id: 'c', itemTypes: ['food'], assignedModules: ['3d-printing']),
       ];
       final filtered = filterLocationTree(
         tree,
@@ -235,4 +229,86 @@ void main() {
       expect(filtered.map((n) => n.id), ['a', 'b']);
     });
   });
+
+  group('floor plan markers (web + app interop)', () {
+    test('parses web markers: stage pixels, label, no id', () {
+      final plan = FloorPlan.fromJson({
+        'id': 'fp-1',
+        'markers': jsonEncode([
+          {'itemId': 'item-1', 'x': 400, 'y': 150, 'label': 'Drill'},
+        ]),
+      });
+      final m = plan.markers.single;
+      expect(m.itemId, 'item-1');
+      expect(m.x, closeTo(0.5, 1e-9));
+      expect(m.y, closeTo(0.25, 1e-9));
+      expect(m.itemName, 'Drill');
+      expect(m.id, isNotEmpty);
+    });
+
+    test('keeps normalised app markers and skips malformed entries', () {
+      final plan = FloorPlan.fromJson({
+        'markers': [
+          {'id': 'm-1', 'itemId': 'item-1', 'x': 0.2, 'y': 0.8},
+          {'id': 'm-2', 'x': 0.1, 'y': 0.1}, // no item
+          {'itemId': 'item-3', 'x': 'bad', 'y': 1},
+          'garbage',
+        ],
+      });
+      expect(plan.markers.map((m) => m.id), ['m-1']);
+      expect(plan.markers.single.x, 0.2);
+    });
+
+    test(
+      'invalid marker JSON string yields no markers instead of throwing',
+      () {
+        expect(FloorPlan.fromJson({'markers': '{not json'}).markers, isEmpty);
+        expect(FloorPlan.fromJson({'markers': ''}).markers, isEmpty);
+      },
+    );
+
+    test('toApiJson writes the web shape in stage pixels', () {
+      const m = FloorPlanMarker(
+        id: 'm-1',
+        x: 0.5,
+        y: 0.25,
+        itemId: 'item-1',
+        itemName: 'Drill',
+      );
+      final json = m.toApiJson();
+      expect(json['itemId'], 'item-1');
+      expect(json['x'], 400);
+      expect(json['y'], 150);
+      expect(json['label'], 'Drill');
+      // Round-trips through the API parser to the same position.
+      final back = FloorPlan.fromJson({
+        'markers': [json],
+      }).markers.single;
+      expect(back.x, closeTo(0.5, 1e-9));
+      expect(back.y, closeTo(0.25, 1e-9));
+      expect(back.id, 'm-1');
+    });
+
+    test('cache round trip (toJson/fromJson) keeps positions', () {
+      const plan = FloorPlan(
+        id: 'fp-1',
+        markers: [FloorPlanMarker(id: 'a', x: 0.9, y: 0.1, itemId: 'i')],
+      );
+      final back = FloorPlan.fromJson(
+        jsonDecode(jsonEncode(plan.toJson())) as Map<String, dynamic>,
+      );
+      expect(back.markers.single.x, 0.9);
+      expect(back.markers.single.y, 0.1);
+    });
+  });
+
+  test(
+    'floorPlanStageSize matches the web editor fit (max 800x600, no upscale)',
+    () {
+      expect(floorPlanStageSize(const Size(1600, 600)), const Size(800, 300));
+      expect(floorPlanStageSize(const Size(600, 1200)), const Size(300, 600));
+      expect(floorPlanStageSize(const Size(400, 300)), const Size(400, 300));
+      expect(floorPlanStageSize(Size.zero), const Size(800, 600));
+    },
+  );
 }

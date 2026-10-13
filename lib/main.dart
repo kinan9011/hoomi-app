@@ -51,6 +51,7 @@ import 'features/calendar/data/cached_calendar_repository_provider.dart';
 import 'features/calendar/data/calendar_repository.dart';
 import 'features/wardrobe/data/cached_wardrobe_items_repository_provider.dart';
 import 'features/wardrobe/data/wardrobe_items_repository.dart';
+import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -94,6 +95,8 @@ Future<void> main() async {
       if (staleMinVersion != null) {
         runApp(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: ForceUpdateDialog(minVersion: staleMinVersion),
             debugShowCheckedModeBanner: false,
           ),

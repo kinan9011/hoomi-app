@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/features/locations/data/cached_locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
@@ -108,6 +111,186 @@ void main() {
         LocationCreateInput(name: 'New', description: ''),
       );
       expect(result.id, 'loc-new');
+    });
+  });
+
+  group('network-first reads', () {
+    test(
+      'second getLocation returns fresh server data, not the cache',
+      () async {
+        var name = 'Garage';
+        when(
+          () => inner.getLocation(
+            'loc-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => sampleLocation().copyWith(name: name));
+        expect((await cache.getLocation('loc-1')).name, 'Garage');
+        name = 'Workshop';
+        expect((await cache.getLocation('loc-1')).name, 'Workshop');
+      },
+    );
+
+    test('tree refreshes after a create (was frozen at first fetch)', () async {
+      var nodes = [const LocationTreeNode(id: 'a', name: 'A')];
+      when(
+        () => inner.fetchLocationTree(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => nodes);
+      expect(await cache.fetchLocationTree(), hasLength(1));
+      nodes = [...nodes, const LocationTreeNode(id: 'b', name: 'B')];
+      expect(await cache.fetchLocationTree(), hasLength(2));
+    });
+
+    test('serves the cached tree when the network is unreachable', () async {
+      when(
+        () => inner.fetchLocationTree(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => [
+          const LocationTreeNode(id: 'a', name: 'A', itemTypes: ['food']),
+          const LocationTreeNode(id: 'b', name: 'B', itemTypes: ['clothing']),
+        ],
+      );
+      await cache.fetchLocationTree();
+      // The filtered read goes to the server first (L1); offline it falls
+      // back to filtering the cached full tree.
+      when(
+        () => inner.fetchLocationTree(
+          cancelToken: any(named: 'cancelToken'),
+          itemTypes: any(named: 'itemTypes'),
+          assignedModules: any(named: 'assignedModules'),
+        ),
+      ).thenThrow(const NetworkException(message: 'offline'));
+      final offline = await cache.fetchLocationTree(itemTypes: ['food']);
+      expect(offline.map((n) => n.id), ['a']);
+    });
+
+    test('4xx answers are rethrown, not masked by the cache', () async {
+      when(
+        () =>
+            inner.getLocation('loc-1', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleLocation());
+      await cache.getLocation('loc-1');
+      when(
+        () =>
+            inner.getLocation('loc-1', cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(const NotFoundException(message: 'gone'));
+      expect(
+        () => cache.getLocation('loc-1'),
+        throwsA(isA<NotFoundException>()),
+      );
+    });
+
+    test('offline flag serves cache without hitting the network', () async {
+      var online = true;
+      final offlineAware = CachedLocationsRepository(
+        inner: inner,
+        db: db,
+        activeGroupId: () => activeGroupId,
+        isOnline: () => online,
+      );
+      when(
+        () =>
+            inner.getLocation('loc-1', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleLocation());
+      await offlineAware.getLocation('loc-1');
+      online = false;
+      await offlineAware.getLocation('loc-1');
+      verify(
+        () =>
+            inner.getLocation('loc-1', cancelToken: any(named: 'cancelToken')),
+      ).called(1);
+    });
+
+    test(
+      'a group switch mid-request does not file data under the new group',
+      () async {
+        final completer = Completer<LocationSummary>();
+        when(
+          () => inner.getLocation(
+            'loc-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) => completer.future);
+        final pending = cache.getLocation('loc-1');
+        await Future<void>.delayed(Duration.zero);
+        activeGroupId = 2;
+        completer.complete(sampleLocation());
+        await pending;
+        final rows = await db.select(db.cachedEntities).get();
+        expect(rows.where((r) => r.groupId == 2), isEmpty);
+      },
+    );
+
+    test('offline filterChildren keeps only top-level locations', () async {
+      when(
+        () => inner.fetchLocationTree(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => [
+          const LocationTreeNode(
+            id: 'root',
+            name: 'Root',
+            children: [LocationTreeNode(id: 'child', name: 'Child')],
+          ),
+        ],
+      );
+      await cache.fetchLocationTree();
+      when(
+        () => inner.fetchLocations(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => [sampleLocation(id: 'root'), sampleLocation(id: 'child')],
+      );
+      await cache.fetchLocations();
+      when(
+        () => inner.fetchLocations(
+          filterChildren: true,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const NetworkException(message: 'offline'));
+      final top = await cache.fetchLocations(filterChildren: true);
+      expect(top.map((l) => l.id), ['root']);
+    });
+  });
+
+  group('mutations update the cache', () {
+    test('deleteLocation drops the cached detail', () async {
+      when(
+        () =>
+            inner.getLocation('loc-1', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleLocation());
+      when(
+        () => inner.deleteLocation(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+      await cache.getLocation('loc-1');
+      await cache.deleteLocation('loc-1');
+      final rows = await db.select(db.cachedEntities).get();
+      expect(rows.where((r) => r.entityId == 'loc-1'), isEmpty);
+    });
+
+    test('deleteFloorPlan makes the offline answer "no plan"', () async {
+      when(
+        () => inner.fetchFloorPlan(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const FloorPlan(id: 'fp-1'));
+      when(
+        () => inner.deleteFloorPlan(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+      await cache.fetchFloorPlan('loc-1');
+      await cache.deleteFloorPlan('loc-1');
+      when(
+        () => inner.fetchFloorPlan(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const NetworkException(message: 'offline'));
+      expect(await cache.fetchFloorPlan('loc-1'), isNull);
     });
   });
 }

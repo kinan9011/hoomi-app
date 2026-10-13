@@ -39,6 +39,10 @@ class LocationCatalogState {
   }
 }
 
+// The catalog is server-global (module registry), so one load per app run
+// is enough; CatalogChips triggers it via loadIfNeeded(). Known keys are
+// labelled client-side (catalogTypeLabel), so read-only badges do not need
+// the fetch.
 final locationCatalogProvider =
     StateNotifierProvider<LocationCatalogController, LocationCatalogState>(
       (ref) => LocationCatalogController(
@@ -53,8 +57,10 @@ class LocationCatalogController extends StateNotifier<LocationCatalogState> {
 
   final LocationsRepository _repository;
 
+  /// Loads once; a failed load is retried on the next call (e.g. the next
+  /// time a catalog editor opens) instead of sticking with the empty catalog.
   Future<void> loadIfNeeded() async {
-    if (state.loaded || state.isLoading) return;
+    if ((state.loaded && state.error == null) || state.isLoading) return;
     await load();
   }
 
@@ -63,11 +69,13 @@ class LocationCatalogController extends StateNotifier<LocationCatalogState> {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       final catalog = await _repository.fetchCatalog();
+      if (!mounted) return;
       state = state.copyWith(catalog: catalog, isLoading: false, loaded: true);
     } catch (error) {
       // ponytail: catalog is non-critical for UX — degrade to empty
       // instead of surfacing an error toast. Chips hide when empty.
       printLog('[LocationCatalogController] load failed: $error');
+      if (!mounted) return;
       state = state.copyWith(
         catalog: LocationCatalog.empty(),
         isLoading: false,

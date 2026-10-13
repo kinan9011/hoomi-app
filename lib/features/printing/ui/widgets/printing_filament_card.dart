@@ -5,7 +5,9 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/theme/appearance_notifier.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
+import 'printing_number_input.dart';
 
 /// Tappable card displaying a filament's color swatch, name, type badge, and manufacturer.
 class PrintingFilamentCard extends ConsumerWidget {
@@ -13,10 +15,14 @@ class PrintingFilamentCard extends ConsumerWidget {
     super.key,
     required this.filament,
     required this.onTap,
+    this.trailing,
   });
 
   final FilamentOut filament;
   final VoidCallback onTap;
+
+  /// Replaces the default chevron (e.g. with an actions menu).
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,28 +31,18 @@ class PrintingFilamentCard extends ConsumerWidget {
 
     final manufacturerName = filament.manufacturer?.name ?? '';
     final hasManufacturer = manufacturerName.isNotEmpty;
-
-    // Build specs list
-    final specPills = <Widget>[];
-    if (filament.diameter != null) {
-      specPills.add(_specBadge('${filament.diameter} mm', colors));
-    }
-    if (filament.wavelength != null) {
-      specPills.add(_specBadge('${filament.wavelength} nm', colors));
-    }
-    if (filament.printTempMin != null || filament.printTempMax != null) {
-      final minT = filament.printTempMin ?? 0;
-      final maxT = filament.printTempMax ?? 0;
-      if (minT > 0 && maxT > 0) {
-        specPills.add(_specBadge('$minT-$maxT°C', colors));
-      }
-    }
+    final specPills = filamentSpecBadges(context, filament, colors);
 
     return Semantics(
-      label: '${filament.name}, ${filament.type}',
+      label: '${filament.name}, ${filamentTypeLabel(context, filament.type)}',
       child: HoomiCard(
         onTap: onTap,
-        padding: EdgeInsets.all(density.cardPad),
+        padding: EdgeInsetsDirectional.fromSTEB(
+          density.cardPad,
+          density.cardPad,
+          trailing == null ? density.cardPad : HoomiSpacing.xs,
+          density.cardPad,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -60,58 +56,35 @@ class PrintingFilamentCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Text(
+                    filament.name,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  // Wrap, not Row: with long translations or large text the
+                  // badges + manufacturer overflowed the card.
+                  Wrap(
+                    spacing: HoomiSpacing.sm,
+                    runSpacing: HoomiSpacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Expanded(
-                        child: Text(
-                          filament.name,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w600),
+                      FilamentTypeBadge(type: filament.type),
+                      if (filament.material.isNotEmpty)
+                        FilamentMaterialBadge(filament.material),
+                      if (hasManufacturer)
+                        Text(
+                          manufacturerName,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: colors.inkMuted,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Row(
-                    children: [
-                      _typeBadge(filament.type, colors),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.sm,
-                          vertical: HoomiSpacing.xs,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colors.accentSoft.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(
-                            HoomiSpacing.radiusXs,
-                          ),
-                        ),
-                        child: Text(
-                          filament.material.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: colors.accentDeep,
-                          ),
-                        ),
-                      ),
-                      if (hasManufacturer) ...[
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            manufacturerName,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: colors.inkMuted,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                   if (specPills.isNotEmpty) ...[
@@ -126,7 +99,7 @@ class PrintingFilamentCard extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: HoomiSpacing.xs),
-            Icon(Icons.chevron_right, color: colors.inkMuted),
+            trailing ?? Icon(Icons.chevron_right, color: colors.inkMuted),
           ],
         ),
       ),
@@ -134,45 +107,113 @@ class PrintingFilamentCard extends ConsumerWidget {
   }
 }
 
-Widget _typeBadge(String type, HoomiColors colors) {
-  final isResin = type.toLowerCase() == 'resin';
-  return Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: HoomiSpacing.sm,
-      vertical: HoomiSpacing.xs,
-    ),
-    decoration: BoxDecoration(
-      color: isResin ? colors.info.withValues(alpha: 0.12) : colors.surfaceAlt,
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-    ),
-    child: Text(
-      isResin ? 'Resin' : 'Filament',
-      style: TextStyle(
-        fontSize: 11,
-        fontWeight: FontWeight.w600,
-        color: isResin ? colors.info : colors.inkSoft,
-      ),
-    ),
-  );
+String filamentTypeLabel(BuildContext context, String type) {
+  final l10n = AppLocalizations.of(context)!;
+  return type.toLowerCase() == 'resin'
+      ? l10n.printingFilamentTypeResin
+      : l10n.printingFilamentTypeFilament;
 }
 
-Widget _specBadge(String text, HoomiColors colors) {
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(4),
-      border: Border.all(color: colors.hairlineSoft, width: 1),
-      color: colors.surfaceAlt,
-    ),
-    child: Text(
-      text,
-      style: TextStyle(
-        fontSize: 11,
-        fontWeight: FontWeight.w500,
-        color: colors.inkSoft,
+/// Small "Filament" / "Resin" pill.
+class FilamentTypeBadge extends StatelessWidget {
+  const FilamentTypeBadge({super.key, required this.type});
+
+  final String type;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final isResin = type.toLowerCase() == 'resin';
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: HoomiSpacing.xs,
       ),
-    ),
-  );
+      decoration: BoxDecoration(
+        color: isResin
+            ? colors.info.withValues(alpha: 0.12)
+            : colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+      ),
+      child: Text(
+        filamentTypeLabel(context, type),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: isResin ? colors.info : colors.inkSoft,
+        ),
+      ),
+    );
+  }
+}
+
+/// Uppercase material pill (e.g. "PLA").
+class FilamentMaterialBadge extends StatelessWidget {
+  const FilamentMaterialBadge(this.material, {super.key});
+
+  final String material;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: HoomiSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: colors.accentSoft.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+      ),
+      child: Text(
+        material.toUpperCase(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          color: colors.accentDeep,
+        ),
+      ),
+    );
+  }
+}
+
+/// Diameter / wavelength / print-temp pills, locale-formatted.
+List<Widget> filamentSpecBadges(
+  BuildContext context,
+  FilamentOut filament,
+  HoomiColors colors,
+) {
+  final texts = <String>[
+    if (filament.diameter != null)
+      '${printingNum(context, filament.diameter!)} mm',
+    if (filament.wavelength != null) '${filament.wavelength} nm',
+    if ((filament.printTempMin ?? 0) > 0 && (filament.printTempMax ?? 0) > 0)
+      '${filament.printTempMin}–${filament.printTempMax} °C',
+  ];
+  return [
+    for (final text in texts)
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: colors.hairlineSoft, width: 1),
+          color: colors.surfaceAlt,
+        ),
+        child: Text(
+          text,
+          textDirection: TextDirection.ltr,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w500,
+            color: colors.inkSoft,
+          ),
+        ),
+      ),
+  ];
 }
 
 class FilamentColorSwatch extends StatelessWidget {

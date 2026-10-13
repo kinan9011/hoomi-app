@@ -36,7 +36,6 @@ PrintingCatalogUrlValidation validatePrintingCatalogJsonUrl(String raw) {
   final host = uri.host.toLowerCase();
   if (host.isEmpty) return const PrintingCatalogUrlInvalid('host');
   if (host == 'localhost' ||
-      host == '::1' ||
       host.endsWith('.localhost') ||
       host.endsWith('.local')) {
     return const PrintingCatalogUrlInvalid('localhost');
@@ -56,15 +55,16 @@ PrintingCatalogUrlValidation validatePrintingCatalogJsonUrl(String raw) {
         a == 0;
     if (isPrivate) return const PrintingCatalogUrlInvalid('private_ip');
   }
-  if (host.startsWith('[') && host.endsWith(']')) {
-    // IPv6 literal — backend enforces uniqueness / scope-id; we accept
-    // the wire shape and let the backend reject.
-    return const PrintingCatalogUrlValid();
-  }
-  if (host.startsWith('fe80:') ||
-      host.startsWith('fc') ||
-      host.startsWith('fd')) {
-    return const PrintingCatalogUrlInvalid('link_local_or_ula');
+  // IPv6 literals: Uri.host drops the brackets, so a ':' marks one. Only
+  // literals get the loopback/link-local/ULA check — a hostname such as
+  // `fdcatalog.com` must not be rejected for its "fd" prefix.
+  if (host.contains(':')) {
+    if (host == '::1' ||
+        host.startsWith('fe80:') ||
+        host.startsWith('fc') ||
+        host.startsWith('fd')) {
+      return const PrintingCatalogUrlInvalid('link_local_or_ula');
+    }
   }
   return const PrintingCatalogUrlValid();
 }
@@ -99,28 +99,16 @@ class _PrintingCatalogJsonPreviewSheetState
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
-    final result = validatePrintingCatalogJsonUrl(_controller.text);
-    switch (result) {
-      case PrintingCatalogUrlInvalid(:final reason):
-        setState(() {
-          _validationError = switch (reason) {
-            'empty' => l10n.printingCatalogJsonPreviewInvalidUrl,
-            'parse' => l10n.printingCatalogJsonPreviewInvalidUrl,
-            'scheme' => l10n.printingCatalogJsonPreviewInvalidUrl,
-            'credentials' => l10n.printingCatalogJsonPreviewInvalidUrl,
-            'host' => l10n.printingCatalogJsonPreviewInvalidUrl,
-            'localhost' => l10n.printingCatalogJsonPreviewInvalidUrl,
-            'private_ip' => l10n.printingCatalogJsonPreviewInvalidUrl,
-            'link_local_or_ula' => l10n.printingCatalogJsonPreviewInvalidUrl,
-            _ => l10n.printingCatalogJsonPreviewInvalidUrl,
-          };
-        });
-        return;
-      case PrintingCatalogUrlValid():
-        setState(() => _validationError = null);
-        await widget.onSubmit(_controller.text.trim());
-      // ignore: no_default_cases
+    if (validatePrintingCatalogJsonUrl(_controller.text)
+        is PrintingCatalogUrlInvalid) {
+      // One message covers every reason (scheme, credentials, private host).
+      setState(
+        () => _validationError = l10n.printingCatalogJsonPreviewInvalidUrl,
+      );
+      return;
     }
+    setState(() => _validationError = null);
+    await widget.onSubmit(_controller.text.trim());
   }
 
   @override
@@ -148,6 +136,7 @@ class _PrintingCatalogJsonPreviewSheetState
                 ),
               ),
               IconButton(
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.close),
               ),
@@ -157,6 +146,9 @@ class _PrintingCatalogJsonPreviewSheetState
             controller: _controller,
             enabled: !widget.isSubmitting,
             keyboardType: TextInputType.url,
+            textInputAction: TextInputAction.go,
+            autocorrect: false,
+            onSubmitted: (_) => widget.isSubmitting ? null : _submit(),
             inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
             decoration: InputDecoration(
               labelText: l10n.printingCatalogJsonPreviewUrlLabel,
@@ -172,7 +164,7 @@ class _PrintingCatalogJsonPreviewSheetState
               ),
               style: Theme.of(
                 context,
-              ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              ).textTheme.bodySmall?.copyWith(color: colors.danger),
             ),
           ],
           const SizedBox(height: HoomiSpacing.md),

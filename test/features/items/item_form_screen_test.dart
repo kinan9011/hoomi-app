@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/items/data/item_form_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
@@ -29,12 +30,27 @@ class _TestItemFormController extends ItemFormController {
   _TestItemFormController({
     required super.args,
     required ItemFormState initialState,
+    this.saveError,
   }) : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = initialState;
   }
 
+  /// When set, [save] fails with this error instead of calling the server.
+  final Object? saveError;
+
   @override
   Future<void> load() async {}
+
+  @override
+  Future<void> save({
+    String locale = 'en',
+    bool skipDuplicateCheck = false,
+  }) async {
+    if (saveError == null) {
+      return super.save(locale: locale, skipDuplicateCheck: skipDuplicateCheck);
+    }
+    state = state.copyWith(status: ItemFormStatus.failure, error: saveError);
+  }
 }
 
 class _TestTaxonomyController extends TaxonomyController {
@@ -76,8 +92,13 @@ void main() {
     WidgetTester tester, {
     required ItemFormArgs args,
     required ItemFormState state,
+    Object? saveError,
   }) async {
-    final controller = _TestItemFormController(args: args, initialState: state);
+    final controller = _TestItemFormController(
+      args: args,
+      initialState: state,
+      saveError: saveError,
+    );
     final taxonomyController = _TestTaxonomyController();
 
     await tester.pumpWidget(
@@ -117,12 +138,12 @@ void main() {
       args: args,
       state: ItemFormState.initial(args).copyWith(
         status: ItemFormStatus.ready,
-        validationErrors: const ItemFormValidationErrors(
-          name: ItemFormValidationError.requiredName,
-          locationId: ItemFormValidationError.requiredLocation,
-          quantity: ItemFormValidationError.requiredQuantity,
-          value: ItemFormValidationError.requiredValue,
-        ),
+        validationErrors: const ItemFormValidationErrors({
+          ItemFormField.name: ItemFormValidationError.requiredName,
+          ItemFormField.location: ItemFormValidationError.requiredLocation,
+          ItemFormField.quantity: ItemFormValidationError.requiredQuantity,
+          ItemFormField.value: ItemFormValidationError.invalidNumber,
+        }),
       ),
     );
 
@@ -135,7 +156,7 @@ void main() {
       find.text('Enter a quantity before saving this item.'),
       findsOneWidget,
     );
-    expect(find.text('Enter a value before saving this item.'), findsOneWidget);
+    expect(find.text('Enter a valid number of 0 or more.'), findsOneWidget);
   });
 
   testWidgets('edit mode renders save title and attachment section', (
@@ -161,5 +182,38 @@ void main() {
     expect(find.text('Attachments'), findsWidgets);
     expect(find.text('Purchase'), findsOneWidget);
     expect(find.text('Warranty'), findsOneWidget);
+  });
+
+  testWidgets('a 422 parentId says the parent sits below this item (IT14)', (
+    tester,
+  ) async {
+    const args = ItemFormArgs.edit('item-1');
+    await pumpForm(
+      tester,
+      args: args,
+      state: ItemFormState.initial(args).copyWith(
+        status: ItemFormStatus.ready,
+        itemId: 'item-1',
+        name: 'Workshop Lamp',
+        locationId: 'loc-1',
+        quantityText: '2',
+      ),
+      saveError: const ValidationException(
+        message: 'Validation Error',
+        fieldErrors: {
+          'parentId': ['an item cannot be its own parent'],
+        },
+      ),
+    );
+
+    await tester.tap(find.text('Save Item Changes'));
+    await tester.pump();
+
+    expect(
+      find.text(
+        lookupAppLocalizations(const Locale('en')).itemFormParentIsDescendant,
+      ),
+      findsOneWidget,
+    );
   });
 }

@@ -371,6 +371,18 @@ void main() {
     },
   );
 
+  /// Engine whose flush succeeds without touching rows, so a retry test
+  /// observes the reset itself rather than the mocked repository failing
+  /// the immediate re-flush.
+  _CountingSyncEngine countingEngine() => _CountingSyncEngine(
+    itemsRepository: itemsRepository,
+    outbox: outbox,
+    activeGroupId: () => activeGroupId,
+    db: db,
+    resolver: ConflictResolver(),
+    conflictStore: conflictStore,
+  );
+
   testWidgets('per-row retry resets failed mutation to pending', (
     tester,
   ) async {
@@ -381,7 +393,9 @@ void main() {
       status: 'failed',
       attempts: 2,
     );
-    final container = buildContainer();
+    final counting = countingEngine();
+    addTearDown(counting.dispose);
+    final container = buildContainer(engineOverride: counting);
     addTearDown(container.dispose);
 
     await tester.pumpWidget(_wrap(const SyncDiagnosticsScreen(), container));
@@ -396,6 +410,8 @@ void main() {
     final rows = await db.select(db.outboxEntries).get();
     expect(rows.single.status, 'pending');
     expect(rows.single.attempts, 0);
+    // The retry also kicks off a sync right away.
+    expect(counting.flushCalls, 1);
   });
 
   testWidgets('retry-all flips every failed row back to pending', (
@@ -413,7 +429,9 @@ void main() {
       op: OutboxOperation.create,
       status: 'failed',
     );
-    final container = buildContainer();
+    final counting = countingEngine();
+    addTearDown(counting.dispose);
+    final container = buildContainer(engineOverride: counting);
     addTearDown(container.dispose);
 
     await tester.pumpWidget(_wrap(const SyncDiagnosticsScreen(), container));

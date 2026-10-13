@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -62,6 +63,7 @@ final printingExtraFieldDefsControllerProvider =
       PrintingExtraFieldDefsController,
       PrintingExtraFieldDefsState
     >((ref) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingExtraFieldDefsController(
@@ -91,12 +93,14 @@ class PrintingExtraFieldDefsController
           : state.status,
       clearError: true,
     );
+    final entityType = state.entityType;
     try {
       final list = await _repository.fetchExtraFieldDefs(
-        entity: state.entityType,
+        entity: entityType,
         cancelToken: _cancelToken,
       );
-      if (!mounted) return;
+      // A quick tab switch must not show the previous entity's defs.
+      if (!mounted || entityType != state.entityType) return;
       state = state.copyWith(
         status: list.isEmpty
             ? PrintingExtraFieldDefsStatus.empty

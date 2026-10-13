@@ -312,7 +312,16 @@ class OutboxController extends ChangeNotifier {
   /// After a queued create for [clientId] lands server-side as [serverId],
   /// repoints every still-pending row (e.g. an offline edit of the
   /// just-created entity) at the server id so its replay hits the real row.
-  Future<void> remapEntityId(String clientId, String serverId) async {
+  ///
+  /// [baselineUpdatedAt] (the created row's server `updatedAt`) is stamped
+  /// on remapped rows that had no baseline — they were queued against a
+  /// placeholder — so the resolver sees "server unchanged since baseline"
+  /// and replays them instead of discarding them as a server-wins conflict.
+  Future<void> remapEntityId(
+    String clientId,
+    String serverId, {
+    DateTime? baselineUpdatedAt,
+  }) async {
     final rows = await (_db.select(
       _db.outboxEntries,
     )..where((t) => t.status.equals('pending'))).get();
@@ -324,7 +333,13 @@ class OutboxController extends ChangeNotifier {
       await (_db.update(
         _db.outboxEntries,
       )..where((t) => t.id.equals(r.id))).write(
-        OutboxEntriesCompanion(payloadJson: Value(jsonEncode(payload))),
+        OutboxEntriesCompanion(
+          payloadJson: Value(jsonEncode(payload)),
+          baselineUpdatedAt:
+              r.baselineUpdatedAt == null && baselineUpdatedAt != null
+              ? Value(baselineUpdatedAt.millisecondsSinceEpoch)
+              : const Value.absent(),
+        ),
       );
       changed = true;
     }
@@ -338,7 +353,9 @@ class OutboxController extends ChangeNotifier {
   Future<void> incrementAttempts(String id) async {
     final row = await (_db.select(
       _db.outboxEntries,
-    )..where((t) => t.id.equals(id))).getSingle();
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    // Discarded / purged (logout) while the dispatch was in flight.
+    if (row == null) return;
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       OutboxEntriesCompanion(attempts: Value(row.attempts + 1)),
     );

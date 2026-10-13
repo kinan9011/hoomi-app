@@ -6,7 +6,7 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 void main() {
-  Widget _wrap(Widget child) {
+  Widget wrap(Widget child) {
     return MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -18,7 +18,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      _wrap(
+      wrap(
         const PrintingQrBadge(
           mode: QRDisplayMode.webscheme,
           spoolId: 'abc-123',
@@ -32,7 +32,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      _wrap(
+      wrap(
         const PrintingQrBadge(
           mode: QRDisplayMode.both,
           spoolId: 'abc-123',
@@ -47,7 +47,7 @@ void main() {
     'renders the inline fallback message when baseUrl is null and mode is url',
     (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           const PrintingQrBadge(
             mode: QRDisplayMode.url,
             spoolId: 'abc-123',
@@ -63,7 +63,7 @@ void main() {
 
   testWidgets('renders nothing meaningful for none mode', (tester) async {
     await tester.pumpWidget(
-      _wrap(
+      wrap(
         const PrintingQrBadge(
           mode: QRDisplayMode.none,
           spoolId: 'abc-123',

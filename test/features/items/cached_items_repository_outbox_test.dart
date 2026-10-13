@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/events/local_mutation_event.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
@@ -83,18 +85,24 @@ void main() {
     );
   }
 
-  group('createItem with outbox', () {
-    test('returns a client- prefixed id and enqueues create', () async {
+  DioException connectionError() => DioException.connectionError(
+    requestOptions: RequestOptions(path: '/api/v1/items'),
+    reason: 'offline',
+  );
+
+  group('createItem with outbox (online)', () {
+    test('returns the server item and marks the outbox row synced', () async {
       when(
         () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => sampleSummary(id: 'client-aaa'));
+      ).thenAnswer((_) async => sampleSummary(id: 'server-id'));
 
       final result = await cache.createItem(
         const ItemCreateRequest(name: 'New', locationId: 'loc-1'),
       );
 
-      expect(result.id, startsWith('client-'));
-      expect(result.name, 'New');
+      // The caller (item form) uploads media and PUTs against this id, so
+      // it must be the server's — never a client- placeholder.
+      expect(result.id, 'server-id');
 
       final rows = await db.select(db.outboxEntries).get();
       expect(rows, hasLength(1));
@@ -103,30 +111,29 @@ void main() {
       expect(rows.single.groupId, 1);
       expect(rows.single.sessionId, 'session-test');
       expect(rows.single.idempotencyKey, startsWith('idem-'));
-
-      // Pending registry marks the new id.
-      expect(registry.isPending(result.id), isTrue);
+      expect(rows.single.status, 'synced');
+      expect(await outbox.pendingForActiveGroup(), isEmpty);
+      expect(registry.isPending(result.id), isFalse);
     });
 
-    test('writes a placeholder cache row for the client- id', () async {
+    test('writes the server row through to the cache', () async {
       when(
         () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => sampleSummary(id: 'client-zzz'));
+      ).thenAnswer((_) async => sampleSummary(id: 'server-id'));
 
-      final result = await cache.createItem(
-        const ItemCreateRequest(name: 'Cached', locationId: 'loc-1'),
+      await cache.createItem(
+        const ItemCreateRequest(name: 'New', locationId: 'loc-1'),
       );
 
       final cacheRows = await db.select(db.cachedEntities).get();
-      expect(cacheRows, hasLength(1));
-      expect(cacheRows.single.entityId, result.id);
-      expect(cacheRows.single.payloadJson, contains('"name":"Cached"'));
+      expect(cacheRows.single.entityId, 'server-id');
+      expect(cacheRows.single.payloadJson, contains('"name":"Workshop Lamp"'));
     });
 
-    test('emits a LocalMutationEvent for create', () async {
+    test('emits a LocalMutationEvent with the server id', () async {
       when(
         () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => sampleSummary(id: 'client-bbb'));
+      ).thenAnswer((_) async => sampleSummary(id: 'server-id'));
 
       final events = <LocalMutationEvent>[];
       final sub = bus.events.listen(events.add);
@@ -141,43 +148,79 @@ void main() {
       expect(events, hasLength(1));
       expect(events.single.operation, 'create');
       expect(events.single.entityType, 'item');
-      expect(events.single.entityId, startsWith('client-'));
+      expect(events.single.entityId, 'server-id');
     });
 
-    test('marks the outbox row synced once the direct-dispatch network call '
-        'succeeds', () async {
+    test('a 409 duplicate warning reaches the caller and is not queued '
+        'for replay', () async {
       when(
         () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => sampleSummary(id: 'client-synced'));
-
-      await cache.createItem(
-        const ItemCreateRequest(name: 'New', locationId: 'loc-1'),
+      ).thenThrow(
+        const ConflictException(
+          message: 'conflict',
+          details: {
+            'matches': [
+              {'id': 'item-9', 'name': 'Workshop Lamps'},
+            ],
+          },
+        ),
       );
 
-      // createItem's direct network dispatch is unawaited — give the
-      // microtask/then chain a turn to complete before asserting.
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+      Object? error;
+      try {
+        await cache.createItem(
+          const ItemCreateRequest(name: 'Workshop Lamp', locationId: 'loc-1'),
+        );
+      } catch (e) {
+        error = e;
+      }
 
-      final rows = await db.select(db.outboxEntries).get();
-      expect(rows, hasLength(1));
-      expect(rows.single.status, 'synced');
+      expect(ItemDuplicateMatch.fromError(error!), hasLength(1));
+      expect(await db.select(db.outboxEntries).get(), isEmpty);
+      expect(await db.select(db.cachedEntities).get(), isEmpty);
     });
+  });
 
-    test('leaves the outbox row pending when the direct-dispatch network '
-        'call throws', () async {
+  group('createItem with outbox (offline)', () {
+    test('returns a client- placeholder and keeps the row pending', () async {
       when(
         () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => throw Exception('offline'));
+      ).thenThrow(connectionError());
 
-      await cache.createItem(
-        const ItemCreateRequest(name: 'New', locationId: 'loc-1'),
+      final result = await cache.createItem(
+        const ItemCreateRequest(name: 'Cached', locationId: 'loc-1'),
       );
 
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(result.id, startsWith('client-'));
+      expect(result.name, 'Cached');
+      expect(registry.isPending(result.id), isTrue);
 
       final rows = await db.select(db.outboxEntries).get();
-      expect(rows, hasLength(1));
       expect(rows.single.status, 'pending');
+      expect(rows.single.payloadJson, contains(result.id));
+
+      final cacheRows = await db.select(db.cachedEntities).get();
+      expect(cacheRows.single.entityId, result.id);
+      expect(cacheRows.single.payloadJson, contains('"name":"Cached"'));
+      expect(cacheRows.single.payloadJson, contains('"locationId":"loc-1"'));
+    });
+
+    test('emits a LocalMutationEvent for the placeholder', () async {
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(connectionError());
+
+      final events = <LocalMutationEvent>[];
+      final sub = bus.events.listen(events.add);
+
+      await cache.createItem(
+        const ItemCreateRequest(name: 'New', locationId: 'loc-1'),
+      );
+
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+      await sub.cancel();
+
+      expect(events.single.entityId, startsWith('client-'));
     });
   });
 
@@ -200,6 +243,66 @@ void main() {
       expect(rows, hasLength(1));
       expect(rows.single.operation, 'update');
       expect(rows.single.payloadJson, contains('"name":"Renamed"'));
+    });
+
+    test('updateItem writes the server response through to the detail '
+        'cache', () async {
+      await db
+          .into(db.cachedEntities)
+          .insert(
+            CachedEntitiesCompanion.insert(
+              id: '1:item:item-1',
+              groupId: 1,
+              entityType: 'item',
+              entityId: 'item-1',
+              payloadJson: '{"id":"item-1","name":"Old name"}',
+              updatedAt: 1700000000000,
+            ),
+          );
+      when(
+        () => inner.updateItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleDetail());
+
+      await cache.updateItem(
+        'item-1',
+        const ItemUpdateRequest(name: 'Workshop Lamp', locationId: 'loc-1'),
+      );
+
+      final row = await db.select(db.cachedEntities).getSingle();
+      expect(row.payloadJson, contains('"name":"Workshop Lamp"'));
+      final outboxRow = await db.select(db.outboxEntries).getSingle();
+      expect(outboxRow.status, 'synced');
+    });
+
+    test('updateItem notifies listeners only after the server applied '
+        'the change', () async {
+      final pending = Completer<ItemDetail>();
+      when(
+        () => inner.updateItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) => pending.future);
+      final events = <LocalMutationEvent>[];
+      final sub = bus.events.listen(events.add);
+
+      final done = cache.updateItem(
+        'item-1',
+        const ItemUpdateRequest(name: 'Renamed', locationId: 'loc-1'),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(events, isEmpty);
+
+      pending.complete(sampleDetail());
+      await done;
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+      await sub.cancel();
+      expect(events.single.operation, 'update');
     });
 
     test('patchItem enqueues an update row', () async {
@@ -307,95 +410,34 @@ void main() {
     });
   });
 
-  // F-004 audit: cached_items_repository.dart fires both the background POST
-  // and an outbox row; without a guard the SyncEngine flush loop will POST
-  // the same clientId a second time and collide on the backend primary key.
+  // F-004 audit: SyncEngine.flushOutbox must never POST the same clientId
+  // while createItem's own dispatch is still in flight.
   group('F-004 in-flight dispatch guard', () {
-    test('createItem fires exactly one POST and ends with the row removed '
-        'from the flush queue', () async {
-      when(
-        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => sampleSummary(id: 'server-id'));
-
-      final result = await cache.createItem(
-        const ItemCreateRequest(name: 'New Item', locationId: 'loc-1'),
-      );
-
-      // Drain microtasks so the unawaited background .then() callback runs
-      // (markSynced + markDispatchComplete fire in the next microtask).
-      await Future<void>.delayed(Duration.zero);
-
-      // The background call ran exactly once.
-      verify(
-        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-      ).called(1);
-
-      // After the background call resolved and called markSynced, the row
-      // is excluded from the pending queue (status='synced').
-      final pendingAfter = await outbox.pendingForActiveGroup();
-      expect(
-        pendingAfter,
-        isEmpty,
-        reason: 'background call success path marks the row synced',
-      );
-
-      // The optimistic placeholder is returned to the caller.
-      expect(
-        result.id,
-        isNot('server-id'),
-        reason: 'caller sees the clientId optimistic row immediately',
-      );
-
-      // The cache write-through updated the cached row with the server
-      // snapshot.
-      final cached = await db
-          .select(db.cachedEntities)
-          .get()
-          .then((rows) => rows.firstWhere((r) => r.entityType == 'item'));
-      expect(
-        cached.payloadJson.contains('server-id'),
-        isTrue,
-        reason: 'background call wrote the server snapshot through',
-      );
-    });
-
-    test('outbox.pendingForActiveGroup skips rows whose background dispatch '
-        'is still in flight', () async {
-      // Use a Completer so the background call does NOT resolve before the
-      // flush loop runs. This simulates the race window.
+    test('the create row is hidden from the flush queue while in flight, '
+        'and exactly one POST is sent', () async {
       final pendingCall = Completer<ItemSummary>();
       when(
         () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) => pendingCall.future);
 
-      // Trigger the create; the background POST is now in flight.
-      await cache.createItem(
+      final created = cache.createItem(
         const ItemCreateRequest(name: 'Race Item', locationId: 'loc-1'),
       );
+      // Let enqueue + dispatch start.
+      await Future<void>.delayed(const Duration(milliseconds: 20));
 
-      // While the background call is in flight, the outbox row must be
-      // marked dispatching and therefore excluded from the flush queue.
-      final pendingDuringRace = await outbox.pendingForActiveGroup();
       expect(
-        pendingDuringRace,
+        await outbox.pendingForActiveGroup(),
         isEmpty,
         reason: 'in-flight rows are filtered out of the flush queue',
       );
-
-      // The full unfiltered queue still contains the row (sanity: the
-      // row exists, it's just hidden from flush).
       final allRows = await db.select(db.outboxEntries).get();
       expect(allRows.where((r) => r.status == 'pending'), hasLength(1));
 
-      // Now resolve the background call and verify markDispatchComplete
-      // clears the flag.
       pendingCall.complete(sampleSummary(id: 'server-id'));
-      await Future<void>.delayed(Duration.zero);
+      expect((await created).id, 'server-id');
 
-      // Background success marks the row synced, so it stays out of the
-      // pending queue.
-      final pendingAfterResolve = await outbox.pendingForActiveGroup();
-      expect(pendingAfterResolve, isEmpty);
+      expect(await outbox.pendingForActiveGroup(), isEmpty);
       verify(
         () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
       ).called(1);

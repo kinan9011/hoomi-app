@@ -9,7 +9,9 @@ import '../../../../core/widgets/one_ui.dart';
 import '../../../../core/widgets/settings_card.dart';
 import '../../../../core/widgets/settings_tile.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/auth_link_flow.dart';
 import '../../data/security_controller.dart';
+import '../../models/security_models.dart';
 
 class SecurityAuthLinksSection extends ConsumerStatefulWidget {
   const SecurityAuthLinksSection({super.key});
@@ -23,10 +25,76 @@ class _SecurityAuthLinksSectionState
     extends ConsumerState<SecurityAuthLinksSection> {
   String? _unlinkingId;
 
+  bool _starting = false;
+
+  /// Lists the providers the user can still link, then opens the chosen one
+  /// in the browser. The result arrives via `hoomi://auth/linked` (PR6).
+  Future<void> _pickProvider(
+    AppLocalizations l10n,
+    List<AvailableAuthProvider> providers,
+  ) async {
+    final slug = await showModalBottomSheet<String>(
+      context: context,
+      useSafeArea: true,
+      builder: (sheetContext) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            ListTile(
+              title: Text(
+                l10n.profileLinkAccountPick,
+                style: HoomiOneUi.title(sheetContext),
+              ),
+            ),
+            for (final provider in providers)
+              ListTile(
+                key: ValueKey('link.${provider.slug}'),
+                leading: const Icon(Icons.link),
+                title: Text(
+                  provider.displayName.isEmpty
+                      ? _providerName(provider.slug)
+                      : provider.displayName,
+                ),
+                onTap: () => Navigator.of(sheetContext).pop(provider.slug),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (slug == null || !mounted) return;
+    setState(() => _starting = true);
+    final opened = await ref.read(authLinkFlowProvider.notifier).begin(slug);
+    if (!mounted) return;
+    setState(() => _starting = false);
+    if (!opened) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.profileLinkOpenFailed)));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(securityControllerProvider);
+
+    // The browser hands the link result back through the app's deep link.
+    ref.listen<AuthLinkOutcome?>(authLinkFlowProvider, (_, outcome) {
+      if (outcome == null) return;
+      ref.read(authLinkFlowProvider.notifier).consume();
+      if (outcome == AuthLinkOutcome.linked) {
+        ref.read(securityControllerProvider.notifier).load();
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(switch (outcome) {
+            AuthLinkOutcome.linked => l10n.profileLinkSuccess,
+            AuthLinkOutcome.alreadyLinked => l10n.profileLinkAlreadyLinked,
+            AuthLinkOutcome.failed => l10n.profileLinkFailed,
+          }),
+        ),
+      );
+    });
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,7 +128,9 @@ class _SecurityAuthLinksSectionState
                   (link) => SettingsTile(
                     key: ValueKey(link.id),
                     icon: Icons.link,
-                    title: link.providerSlug,
+                    title: link.displayName.isEmpty
+                        ? _providerName(link.providerSlug)
+                        : link.displayName,
                     subtitle: link.providerEmail,
                     trailing: IconButton(
                       icon: _unlinkingId == link.id
@@ -75,6 +145,21 @@ class _SecurityAuthLinksSectionState
                           : null,
                     ),
                   ),
+                ),
+              if (state.availableProviders.isNotEmpty)
+                SettingsTile(
+                  key: const Key('security.links.add'),
+                  icon: Icons.add_link,
+                  title: l10n.profileLinkAccount,
+                  trailing: _starting
+                      ? const SizedBox.square(
+                          dimension: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : null,
+                  onTap: _starting
+                      ? null
+                      : () => _pickProvider(l10n, state.availableProviders),
                 ),
             ],
           ),
@@ -101,12 +186,30 @@ class _SecurityAuthLinksSectionState
         onConfirm: () async {
           if (_unlinkingId != null) return;
           setState(() => _unlinkingId = id);
-          await ref
+          final ok = await ref
               .read(securityControllerProvider.notifier)
               .deleteAuthLink(id);
-          if (mounted) setState(() => _unlinkingId = null);
+          if (!mounted) return;
+          setState(() => _unlinkingId = null);
+          ScaffoldMessenger.of(this.context).showSnackBar(
+            SnackBar(
+              content: Text(
+                ok
+                    ? l10n.securityLinkedAccountUnlinked
+                    : l10n.securityActionError,
+              ),
+            ),
+          );
         },
       ),
     );
   }
 }
+
+/// `google` → `Google`, `azure-ad` → `Azure Ad`. Fallback for when the
+/// server sends no `displayName`.
+String _providerName(String slug) => slug
+    .split(RegExp(r'[-_\s]+'))
+    .where((part) => part.isNotEmpty)
+    .map((part) => part[0].toUpperCase() + part.substring(1))
+    .join(' ');

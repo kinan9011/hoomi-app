@@ -10,7 +10,7 @@ class MockRequestInterceptorHandler extends Mock
 void main() {
   group('GroupHeaderInterceptor', () {
     test(
-      'COL-SW-02a: onRequest injects X-Group-Id header when groupId is set',
+      'COL-SW-02a: onRequest injects X-Tenant header when groupId is set',
       () {
         final interceptor = GroupHeaderInterceptor(
           readGroupId: () => 'group-123',
@@ -20,13 +20,13 @@ void main() {
 
         interceptor.onRequest(options, handler);
 
-        expect(options.headers['X-Group-Id'], equals('group-123'));
+        expect(options.headers['X-Tenant'], equals('group-123'));
         verify(() => handler.next(options)).called(1);
       },
     );
 
     test(
-      'COL-SW-02b: onRequest skips X-Group-Id header when groupId is null',
+      'COL-SW-02b: onRequest skips X-Tenant header when groupId is null',
       () {
         final interceptor = GroupHeaderInterceptor(readGroupId: () => null);
         final options = RequestOptions(path: '/test');
@@ -34,9 +34,25 @@ void main() {
 
         interceptor.onRequest(options, handler);
 
-        expect(options.headers.containsKey('X-Group-Id'), isFalse);
+        expect(options.headers.containsKey('X-Tenant'), isFalse);
         verify(() => handler.next(options)).called(1);
       },
     );
+
+    test('skipTenantKey sends the request without X-Tenant', () {
+      final interceptor = GroupHeaderInterceptor(
+        readGroupId: () => 'group-123',
+      );
+      final options = RequestOptions(
+        path: '/test',
+        extra: {GroupHeaderInterceptor.skipTenantKey: true},
+      );
+      final handler = MockRequestInterceptorHandler();
+
+      interceptor.onRequest(options, handler);
+
+      expect(options.headers.containsKey('X-Tenant'), isFalse);
+      verify(() => handler.next(options)).called(1);
+    });
   });
 }

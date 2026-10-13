@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/app_exception.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_label_presets_controller.dart';
 import '../../data/printing_repository.dart';
@@ -94,18 +95,24 @@ class _PrintingLabelPresetFormDialogState
     super.dispose();
   }
 
+  /// Accepts a decimal comma ("5,5") as well as a dot.
+  static double? _parseDouble(String raw) =>
+      double.tryParse(raw.trim().replaceAll(',', '.'));
+
   String? _validateName(String? v) {
     final l10n = AppLocalizations.of(context)!;
-    if (v == null || v.trim().isEmpty)
+    if (v == null || v.trim().isEmpty) {
       return l10n.printingLabelPresetNameRequired;
+    }
     return null;
   }
 
   String? _validateMargin(String? v) {
     final l10n = AppLocalizations.of(context)!;
-    if (v == null || v.trim().isEmpty)
+    if (v == null || v.trim().isEmpty) {
       return l10n.printingLabelPresetMarginRequired;
-    final parsed = double.tryParse(v.trim());
+    }
+    final parsed = _parseDouble(v);
     if (parsed == null || parsed < 0) {
       return l10n.printingLabelPresetMarginRequired;
     }
@@ -116,7 +123,7 @@ class _PrintingLabelPresetFormDialogState
     if (v == null || v.trim().isEmpty) return null;
     final parsed = int.tryParse(v.trim());
     if (parsed == null || parsed < 1) {
-      return AppLocalizations.of(context)!.printingLabelPresetMarginRequired;
+      return AppLocalizations.of(context)!.printingLabelPresetWholeNumberMin1;
     }
     return null;
   }
@@ -128,7 +135,7 @@ class _PrintingLabelPresetFormDialogState
         context,
       )!.printingLabelPresetCustomDimsRequired;
     }
-    final parsed = double.tryParse(v.trim());
+    final parsed = _parseDouble(v);
     if (parsed == null || parsed <= 0) {
       return AppLocalizations.of(
         context,
@@ -143,8 +150,8 @@ class _PrintingLabelPresetFormDialogState
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     setState(() => _submitting = true);
-    final w = _isCustom ? double.tryParse(_widthMm.text.trim()) : null;
-    final h = _isCustom ? double.tryParse(_heightMm.text.trim()) : null;
+    final w = _isCustom ? _parseDouble(_widthMm.text) : null;
+    final h = _isCustom ? _parseDouble(_heightMm.text) : null;
     try {
       final repo = ref.read(printingRepositoryProvider);
       final controller = ref.read(
@@ -160,11 +167,10 @@ class _PrintingLabelPresetFormDialogState
                 heightMm: h,
                 columns: int.tryParse(_columns.text.trim()) ?? 1,
                 rows: int.tryParse(_rows.text.trim()) ?? 8,
-                marginTopMm: double.tryParse(_marginTop.text.trim()) ?? 5.0,
-                marginRightMm: double.tryParse(_marginRight.text.trim()) ?? 5.0,
-                marginBottomMm:
-                    double.tryParse(_marginBottom.text.trim()) ?? 5.0,
-                marginLeftMm: double.tryParse(_marginLeft.text.trim()) ?? 5.0,
+                marginTopMm: _parseDouble(_marginTop.text) ?? 5.0,
+                marginRightMm: _parseDouble(_marginRight.text) ?? 5.0,
+                marginBottomMm: _parseDouble(_marginBottom.text) ?? 5.0,
+                marginLeftMm: _parseDouble(_marginLeft.text) ?? 5.0,
                 perItemCopies: int.tryParse(_perItemCopies.text.trim()) ?? 1,
                 template: _template.text.trim().isEmpty
                     ? 'default'
@@ -180,11 +186,10 @@ class _PrintingLabelPresetFormDialogState
                 heightMm: h,
                 columns: int.tryParse(_columns.text.trim()) ?? 1,
                 rows: int.tryParse(_rows.text.trim()) ?? 8,
-                marginTopMm: double.tryParse(_marginTop.text.trim()) ?? 5.0,
-                marginRightMm: double.tryParse(_marginRight.text.trim()) ?? 5.0,
-                marginBottomMm:
-                    double.tryParse(_marginBottom.text.trim()) ?? 5.0,
-                marginLeftMm: double.tryParse(_marginLeft.text.trim()) ?? 5.0,
+                marginTopMm: _parseDouble(_marginTop.text) ?? 5.0,
+                marginRightMm: _parseDouble(_marginRight.text) ?? 5.0,
+                marginBottomMm: _parseDouble(_marginBottom.text) ?? 5.0,
+                marginLeftMm: _parseDouble(_marginLeft.text) ?? 5.0,
                 perItemCopies: int.tryParse(_perItemCopies.text.trim()) ?? 1,
                 template: _template.text.trim().isEmpty
                     ? 'default'
@@ -247,8 +252,10 @@ class _PrintingLabelPresetFormDialogState
                 TextFormField(
                   key: const ValueKey('presetName'),
                   controller: _name,
+                  maxLength: 100,
                   decoration: InputDecoration(
                     labelText: l10n.printingLabelPresetNameLabel,
+                    counterText: '',
                   ),
                   validator: _validateName,
                 ),
@@ -258,29 +265,30 @@ class _PrintingLabelPresetFormDialogState
                   style: theme.textTheme.labelMedium,
                 ),
                 const SizedBox(height: 8),
-                SegmentedButton<PaperSize>(
-                  segments: [
-                    ButtonSegment(
-                      value: PaperSize.a4,
-                      label: Text(l10n.printingLabelPresetPaperSizeA4),
-                    ),
-                    ButtonSegment(
-                      value: PaperSize.letter,
-                      label: Text(l10n.printingLabelPresetPaperSizeLetter),
-                    ),
-                    ButtonSegment(
-                      value: PaperSize.mm62,
-                      label: Text(l10n.printingLabelPresetPaperSize62mm),
-                    ),
-                    ButtonSegment(
-                      value: PaperSize.custom,
-                      label: Text(l10n.printingLabelPresetPaperSizeCustom),
-                    ),
+                Wrap(
+                  spacing: HoomiSpacing.sm,
+                  runSpacing: HoomiSpacing.xs,
+                  children: [
+                    for (final (value, label) in <(PaperSize, String)>[
+                      (PaperSize.a4, l10n.printingLabelPresetPaperSizeA4),
+                      (
+                        PaperSize.letter,
+                        l10n.printingLabelPresetPaperSizeLetter,
+                      ),
+                      (PaperSize.mm62, l10n.printingLabelPresetPaperSize62mm),
+                      (
+                        PaperSize.custom,
+                        l10n.printingLabelPresetPaperSizeCustom,
+                      ),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: _paperSize == value,
+                        onSelected: _submitting
+                            ? null
+                            : (_) => setState(() => _paperSize = value),
+                      ),
                   ],
-                  selected: {_paperSize},
-                  onSelectionChanged: _submitting
-                      ? null
-                      : (s) => setState(() => _paperSize = s.first),
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -340,18 +348,16 @@ class _PrintingLabelPresetFormDialogState
                         validator: _validateIntGE1,
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: TextFormField(
-                        controller: _perItemCopies,
-                        keyboardType: TextInputType.number,
-                        decoration: InputDecoration(
-                          labelText: l10n.printingLabelPresetPerItemCopies,
-                        ),
-                        validator: _validateIntGE1,
-                      ),
-                    ),
                   ],
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _perItemCopies,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: l10n.printingLabelPresetPerItemCopies,
+                  ),
+                  validator: _validateIntGE1,
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -428,29 +434,27 @@ class _PrintingLabelPresetFormDialogState
                   style: theme.textTheme.labelMedium,
                 ),
                 const SizedBox(height: 8),
-                SegmentedButton<QRDisplayMode>(
-                  segments: [
-                    ButtonSegment(
-                      value: QRDisplayMode.url,
-                      label: Text(l10n.printingLabelPresetQrModeUrl),
-                    ),
-                    ButtonSegment(
-                      value: QRDisplayMode.webscheme,
-                      label: Text(l10n.printingLabelPresetQrModeWebscheme),
-                    ),
-                    ButtonSegment(
-                      value: QRDisplayMode.both,
-                      label: Text(l10n.printingLabelPresetQrModeBoth),
-                    ),
-                    ButtonSegment(
-                      value: QRDisplayMode.none,
-                      label: Text(l10n.printingLabelPresetQrModeNone),
-                    ),
+                Wrap(
+                  spacing: HoomiSpacing.sm,
+                  runSpacing: HoomiSpacing.xs,
+                  children: [
+                    for (final (value, label) in <(QRDisplayMode, String)>[
+                      (QRDisplayMode.url, l10n.printingLabelPresetQrModeUrl),
+                      (
+                        QRDisplayMode.webscheme,
+                        l10n.printingLabelPresetQrModeWebscheme,
+                      ),
+                      (QRDisplayMode.both, l10n.printingLabelPresetQrModeBoth),
+                      (QRDisplayMode.none, l10n.printingLabelPresetQrModeNone),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: _qrMode == value,
+                        onSelected: _submitting
+                            ? null
+                            : (_) => setState(() => _qrMode = value),
+                      ),
                   ],
-                  selected: {_qrMode},
-                  onSelectionChanged: _submitting
-                      ? null
-                      : (s) => setState(() => _qrMode = s.first),
                 ),
               ],
             ),

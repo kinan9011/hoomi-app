@@ -16,12 +16,8 @@ import '../data/category_list_controller.dart';
 import '../models/expenses_models.dart';
 import 'widgets/category_tile.dart';
 
-// Optional app bar integration placeholders per design system contract:
-// final bool showAppBar;
-// this.showAppBar = true,
-// appBar: showAppBar ? _buildAppBar(context, l10n) : null,
-
-enum _CategoryTypeFilter { all, income, expense, both }
+/// Filter values mirror the backend `category_type` enum.
+enum _CategoryTypeFilter { all, expense, income, transfer }
 
 /// S4 — Category list with One UI responsive layout, real-time search, type filtering,
 /// hierarchy grouping, and drag-reorder shortcut.
@@ -53,6 +49,13 @@ class _ExpensesCategoryListScreenState
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  Future<void> _openReorder() async {
+    await context.push<bool>(Routes.expensesBudgetCategoriesReorder_);
+    // The reorder screen saves or resets server-side; pick up the new state.
+    if (!mounted) return;
+    await ref.read(categoryListControllerProvider.notifier).load();
   }
 
   @override
@@ -145,8 +148,7 @@ class _ExpensesCategoryListScreenState
         IconButton(
           icon: const Icon(Icons.sort_rounded),
           tooltip: l10n.expensesCategoryReorderTitle,
-          onPressed: () =>
-              context.push(Routes.expensesBudgetCategoriesReorder_),
+          onPressed: _openReorder,
         ),
       ],
     );
@@ -172,19 +174,32 @@ class _ExpensesCategoryListScreenState
         _CategoryTypeFilter.all => true,
         _CategoryTypeFilter.income => c.categoryType == 'income',
         _CategoryTypeFilter.expense => c.categoryType == 'expense',
-        _CategoryTypeFilter.both => c.categoryType == null,
+        _CategoryTypeFilter.transfer => c.categoryType == 'transfer',
       };
     }).toList();
 
     // 3. Compute Metrics
     final totalCount = categories.length;
-    final incomeCount = categories
-        .where((c) => c.categoryType == 'income')
-        .length;
-    final expenseCount = categories
-        .where((c) => c.categoryType == 'expense')
-        .length;
-    final bothCount = categories.where((c) => c.categoryType == null).length;
+    int countOf(String type) =>
+        categories.where((c) => c.categoryType == type).length;
+
+    Widget chip(
+      _CategoryTypeFilter value,
+      String label,
+      int count, {
+      IconData? icon,
+      Color? iconColor,
+    }) {
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.xs),
+        child: FilterChip(
+          selected: _typeFilter == value,
+          avatar: icon == null ? null : Icon(icon, size: 14, color: iconColor),
+          label: Text('$label ($count)'),
+          onSelected: (_) => setState(() => _typeFilter = value),
+        ),
+      );
+    }
 
     return RefreshIndicator(
       onRefresh: () => ref.read(categoryListControllerProvider.notifier).load(),
@@ -206,11 +221,13 @@ class _ExpensesCategoryListScreenState
                         child: TextField(
                           controller: _searchController,
                           onChanged: (_) => setState(() {}),
+                          textInputAction: TextInputAction.search,
                           decoration: InputDecoration(
-                            hintText: l10n.expensesCategoryNameHint,
+                            hintText: l10n.expensesCategoriesSearchHint,
                             prefixIcon: const Icon(Icons.search_rounded),
                             suffixIcon: _searchController.text.isNotEmpty
                                 ? IconButton(
+                                    tooltip: l10n.expensesClearSearch,
                                     icon: const Icon(Icons.close_rounded),
                                     onPressed: () {
                                       _searchController.clear();
@@ -236,9 +253,7 @@ class _ExpensesCategoryListScreenState
                       IconButton.filledTonal(
                         icon: const Icon(Icons.swap_vert_rounded),
                         tooltip: l10n.expensesCategoryReorderTitle,
-                        onPressed: () => context.push(
-                          Routes.expensesBudgetCategoriesReorder_,
-                        ),
+                        onPressed: _openReorder,
                       ),
                       if (isDesktop) ...[
                         const SizedBox(width: HoomiSpacing.sm),
@@ -258,60 +273,33 @@ class _ExpensesCategoryListScreenState
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        FilterChip(
-                          selected: _typeFilter == _CategoryTypeFilter.all,
-                          label: Text(
-                            '${l10n.expensesCategoryTypeBoth} ($totalCount)',
-                          ),
-                          onSelected: (_) => setState(
-                            () => _typeFilter = _CategoryTypeFilter.all,
-                          ),
+                        chip(
+                          _CategoryTypeFilter.all,
+                          l10n.expensesCategoryFilterAll,
+                          totalCount,
                         ),
-                        const SizedBox(width: HoomiSpacing.xs),
-                        FilterChip(
-                          selected: _typeFilter == _CategoryTypeFilter.income,
-                          avatar: Icon(
-                            Icons.arrow_downward_rounded,
-                            size: 14,
-                            color: colors.success,
-                          ),
-                          label: Text(
-                            '${l10n.expensesCategoryTypeIncome} ($incomeCount)',
-                          ),
-                          onSelected: (_) => setState(
-                            () => _typeFilter = _CategoryTypeFilter.income,
-                          ),
+                        chip(
+                          _CategoryTypeFilter.expense,
+                          l10n.expensesCategoryTypeExpense,
+                          countOf('expense'),
+                          icon: Icons.arrow_upward_rounded,
+                          iconColor: colors.danger,
                         ),
-                        const SizedBox(width: HoomiSpacing.xs),
-                        FilterChip(
-                          selected: _typeFilter == _CategoryTypeFilter.expense,
-                          avatar: Icon(
-                            Icons.arrow_upward_rounded,
-                            size: 14,
-                            color: colors.danger,
-                          ),
-                          label: Text(
-                            '${l10n.expensesCategoryTypeExpense} ($expenseCount)',
-                          ),
-                          onSelected: (_) => setState(
-                            () => _typeFilter = _CategoryTypeFilter.expense,
-                          ),
+                        chip(
+                          _CategoryTypeFilter.income,
+                          l10n.expensesCategoryTypeIncome,
+                          countOf('income'),
+                          icon: Icons.arrow_downward_rounded,
+                          iconColor: colors.success,
                         ),
-                        const SizedBox(width: HoomiSpacing.xs),
-                        FilterChip(
-                          selected: _typeFilter == _CategoryTypeFilter.both,
-                          avatar: Icon(
-                            Icons.swap_vert_rounded,
-                            size: 14,
-                            color: colors.accent,
+                        if (countOf('transfer') > 0)
+                          chip(
+                            _CategoryTypeFilter.transfer,
+                            l10n.expensesTransactionTypeTransfer,
+                            countOf('transfer'),
+                            icon: Icons.swap_horiz_rounded,
+                            iconColor: colors.accent,
                           ),
-                          label: Text(
-                            '${l10n.expensesCategoryTypeBoth} ($bothCount)',
-                          ),
-                          onSelected: (_) => setState(
-                            () => _typeFilter = _CategoryTypeFilter.both,
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -324,29 +312,9 @@ class _ExpensesCategoryListScreenState
           // Categories List/Grid Area
           Expanded(
             child: typeFiltered.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(HoomiSpacing.xl),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.search_off_rounded,
-                            size: 48,
-                            color: colors.inkMuted,
-                          ),
-                          const SizedBox(height: HoomiSpacing.md),
-                          Text(
-                            l10n.expensesCategoriesEmpty,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: colors.ink,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                ? EmptyStateView(
+                    icon: Icons.search_off_rounded,
+                    title: l10n.globalSearchNoResults,
                   )
                 : isDesktop
                 ? _buildDesktopGrid(
@@ -373,23 +341,20 @@ class _ExpensesCategoryListScreenState
     required List<CategoryOut> allCategories,
     required List<CategoryOut> filteredCategories,
   }) {
-    // Organize by roots and children
+    // Organize by roots and children. The backend returns categories ordered
+    // by display_order (set on the reorder screen), so keep that order.
     final filteredIds = filteredCategories.map((c) => c.id).toSet();
-    final roots =
-        allCategories
-            .where((c) => c.parentId == null && filteredIds.contains(c.id))
-            .toList()
-          ..sort((a, b) => a.name.compareTo(b.name));
+    final roots = allCategories
+        .where((c) => c.parentId == null && filteredIds.contains(c.id))
+        .toList();
 
     // Also include children whose parent might not match filter if searching
     final items = <({CategoryOut category, bool isChild})>[];
     for (final root in roots) {
       items.add((category: root, isChild: false));
-      final children =
-          allCategories
-              .where((c) => c.parentId == root.id && filteredIds.contains(c.id))
-              .toList()
-            ..sort((a, b) => a.name.compareTo(b.name));
+      final children = allCategories
+          .where((c) => c.parentId == root.id && filteredIds.contains(c.id))
+          .toList();
       for (final child in children) {
         items.add((category: child, isChild: true));
       }
@@ -397,11 +362,9 @@ class _ExpensesCategoryListScreenState
 
     // Add orphaned subcategories if parent was filtered out
     final processedIds = items.map((i) => i.category.id).toSet();
-    final orphaned =
-        filteredCategories
-            .where((c) => c.parentId != null && !processedIds.contains(c.id))
-            .toList()
-          ..sort((a, b) => a.name.compareTo(b.name));
+    final orphaned = filteredCategories
+        .where((c) => c.parentId != null && !processedIds.contains(c.id))
+        .toList();
     for (final child in orphaned) {
       items.add((category: child, isChild: true));
     }
@@ -437,11 +400,9 @@ class _ExpensesCategoryListScreenState
     required List<CategoryOut> filteredCategories,
   }) {
     final filteredIds = filteredCategories.map((c) => c.id).toSet();
-    final roots =
-        allCategories
-            .where((c) => c.parentId == null && filteredIds.contains(c.id))
-            .toList()
-          ..sort((a, b) => a.name.compareTo(b.name));
+    final roots = allCategories
+        .where((c) => c.parentId == null && filteredIds.contains(c.id))
+        .toList();
 
     return GridView.builder(
       padding: const EdgeInsets.symmetric(
@@ -456,13 +417,9 @@ class _ExpensesCategoryListScreenState
       itemCount: roots.length,
       itemBuilder: (context, index) {
         final root = roots[index];
-        final children =
-            allCategories
-                .where(
-                  (c) => c.parentId == root.id && filteredIds.contains(c.id),
-                )
-                .toList()
-              ..sort((a, b) => a.name.compareTo(b.name));
+        final children = allCategories
+            .where((c) => c.parentId == root.id && filteredIds.contains(c.id))
+            .toList();
 
         return HoomiCard(
           child: Column(
@@ -514,7 +471,24 @@ Future<bool?> _showDeleteSheet(
   CategoryOut category,
   AppLocalizations l10n,
 ) async {
-  final hasTransactions = category.transactionCount > 0;
+  // Backend DeleteCategory also removes the direct subcategories, and only
+  // soft-deletes (hides) the category when transactions still reference it.
+  final children = ref
+      .read(categoryListControllerProvider)
+      .categories
+      .where((c) => c.parentId == category.id)
+      .toList(growable: false);
+  final inUse =
+      category.transactionCount +
+      children.fold<int>(0, (sum, c) => sum + c.transactionCount);
+  final description = [
+    if (inUse > 0)
+      l10n.expensesDeleteCategoryBodyInUse(inUse)
+    else
+      l10n.expensesDeleteCategoryBody,
+    if (children.isNotEmpty)
+      l10n.expensesDeleteCategoryBodyChildren(children.length),
+  ].join('\n\n');
   var confirmed = false;
 
   await showModalBottomSheet<void>(
@@ -527,9 +501,7 @@ Future<bool?> _showDeleteSheet(
     builder: (_) => ConfirmDeleteSheet(
       icon: Icons.delete_outline_rounded,
       title: l10n.expensesDeleteCategoryTitle,
-      description: hasTransactions
-          ? l10n.expensesDeleteCategoryBodyWithTransactions
-          : l10n.expensesDeleteCategoryBody,
+      description: description,
       destructiveLabel: l10n.expensesDeleteCategoryConfirm,
       keepLabel: l10n.expensesDeleteCategoryCancel,
       onConfirm: () {
@@ -538,20 +510,18 @@ Future<bool?> _showDeleteSheet(
     ),
   );
 
-  if (confirmed) {
-    try {
-      await ref
-          .read(categoryListControllerProvider.notifier)
-          .delete(category.id);
-      return true;
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.expensesDeleteCategoryError)),
-        );
-      }
-      return false;
-    }
+  if (!confirmed || !context.mounted) return false;
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  try {
+    await ref.read(categoryListControllerProvider.notifier).delete(category.id);
+    messenger?.showSnackBar(
+      SnackBar(content: Text(l10n.expensesDeleteCategorySuccess)),
+    );
+    return true;
+  } catch (_) {
+    messenger?.showSnackBar(
+      SnackBar(content: Text(l10n.expensesDeleteCategoryError)),
+    );
+    return false;
   }
-  return false;
 }

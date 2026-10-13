@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/env.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 enum PrintingCatalogStatus {
   initial,
@@ -131,6 +132,7 @@ final printingCatalogControllerProvider =
     StateNotifierProvider<PrintingCatalogController, PrintingCatalogState>((
       ref,
     ) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingCatalogController(
@@ -349,8 +351,9 @@ class PrintingCatalogController extends StateNotifier<PrintingCatalogState> {
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel ||
           !mounted ||
-          requestGeneration != _generation)
+          requestGeneration != _generation) {
         return;
+      }
       state = state.copyWith(
         status: state.items.isEmpty
             ? PrintingCatalogStatus.failure

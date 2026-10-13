@@ -26,19 +26,22 @@ void main() {
   });
 
   group('Phase 22 — async imports (v2.3 §2)', () {
-    test('enqueueImport POSTs multipart /import and reads {job_id} (202)', () async {
-      adapter.onPostMultipartJson = (_) => {'job_id': 'job-abc'};
-      final tmp = await _writeTempCsv('enqueue');
-      final out = await repo.enqueueImport(
-        filePath: tmp.path,
-        format: 'csv-default',
-        accountId: 'acc-1',
-        notes: 'trial',
-      );
-      expect(out.jobId, 'job-abc');
-      expect(adapter.lastPost, ExpensesApiPaths.importEnqueue);
-      expect(adapter.lastPostWasMultipart, isTrue);
-    });
+    test(
+      'enqueueImport POSTs multipart /import and reads {job_id} (202)',
+      () async {
+        adapter.onPostMultipartJson = (_) => {'job_id': 'job-abc'};
+        final tmp = await _writeTempCsv('enqueue');
+        final out = await repo.enqueueImport(
+          filePath: tmp.path,
+          format: 'csv-default',
+          accountId: 'acc-1',
+          notes: 'trial',
+        );
+        expect(out.jobId, 'job-abc');
+        expect(adapter.lastPost, ExpensesApiPaths.importEnqueue);
+        expect(adapter.lastPostWasMultipart, isTrue);
+      },
+    );
 
     test('fetchImportJob GETs /import/jobs/{id}', () async {
       adapter.onGet = (_) => {
@@ -106,30 +109,33 @@ void main() {
       expect(adapter.lastGetQuery, {'status': 'pending'});
     });
 
-    test('acceptCluster POSTs /clusters/{id}/accept with canonical_name', () async {
-      adapter.onPost = (_, body) => {
-        'id': 'cl-1',
-        'batch_id': 'b-1',
-        'canonical_name': body?['canonical_name'] ?? 'Starbucks',
-        'member_count': 4,
-        'transaction_count': 17,
-        'sample_merchants': [],
-        'status': 'accepted',
-        'created_at': '2026-07-27T10:15:00Z',
-        'updated_at': '2026-07-27T10:15:00Z',
-      };
-      final out = await repo.acceptCluster(
-        'cl-1',
-        const ClusterAcceptRequest(
-          canonicalName: 'Starbucks',
-          categoryId: 'cat-1',
-        ),
-      );
-      expect(out.status, 'accepted');
-      expect(adapter.lastPost, '/api/v1/expenses/clusters/cl-1/accept');
-      expect(adapter.lastPostBody?['canonical_name'], 'Starbucks');
-      expect(adapter.lastPostBody?['category_id'], 'cat-1');
-    });
+    test(
+      'acceptCluster POSTs /clusters/{id}/accept with canonical_name',
+      () async {
+        adapter.onPost = (_, body) => {
+          'id': 'cl-1',
+          'batch_id': 'b-1',
+          'canonical_name': body?['canonical_name'] ?? 'Starbucks',
+          'member_count': 4,
+          'transaction_count': 17,
+          'sample_merchants': [],
+          'status': 'accepted',
+          'created_at': '2026-07-27T10:15:00Z',
+          'updated_at': '2026-07-27T10:15:00Z',
+        };
+        final out = await repo.acceptCluster(
+          'cl-1',
+          const ClusterAcceptRequest(
+            canonicalName: 'Starbucks',
+            categoryId: 'cat-1',
+          ),
+        );
+        expect(out.status, 'accepted');
+        expect(adapter.lastPost, '/api/v1/expenses/clusters/cl-1/accept');
+        expect(adapter.lastPostBody?['canonical_name'], 'Starbucks');
+        expect(adapter.lastPostBody?['category_id'], 'cat-1');
+      },
+    );
 
     test('rejectCluster POSTs /clusters/{id}/reject', () async {
       adapter.onPost = (_, _) => {
@@ -148,29 +154,32 @@ void main() {
       expect(adapter.lastPost, '/api/v1/expenses/clusters/cl-1/reject');
     });
 
-    test('fetchNormalizationRules GETs /clusters/rules with active filter', () async {
-      adapter.onGet = (_) => [
-        {
-          'id': 'r-1',
-          'batch_id': 'b-1',
-          'cluster_id': 'cl-1',
-          'pattern': ['STARBUCKS #1234', 'STARBUCKS #5678'],
-          'replacement': 'Starbucks',
-          'target_field': 'merchant',
-          'category_id': 'cat-1',
-          'status': 'active',
-          'active': true,
-          'created_at': '2026-07-27T10:20:00Z',
-          'updated_at': '2026-07-27T10:20:00Z',
-        },
-      ];
-      final rules = await repo.fetchNormalizationRules(active: true);
-      expect(rules, hasLength(1));
-      expect(rules.first.replacement, 'Starbucks');
-      expect(rules.first.active, isTrue);
-      expect(adapter.lastGet, '/api/v1/expenses/clusters/rules');
-      expect(adapter.lastGetQuery, {'active': 'true'});
-    });
+    test(
+      'fetchNormalizationRules GETs /clusters/rules with active filter',
+      () async {
+        adapter.onGet = (_) => [
+          {
+            'id': 'r-1',
+            'batch_id': 'b-1',
+            'cluster_id': 'cl-1',
+            'pattern': ['STARBUCKS #1234', 'STARBUCKS #5678'],
+            'replacement': 'Starbucks',
+            'target_field': 'merchant',
+            'category_id': 'cat-1',
+            'status': 'active',
+            'active': true,
+            'created_at': '2026-07-27T10:20:00Z',
+            'updated_at': '2026-07-27T10:20:00Z',
+          },
+        ];
+        final rules = await repo.fetchNormalizationRules(active: true);
+        expect(rules, hasLength(1));
+        expect(rules.first.replacement, 'Starbucks');
+        expect(rules.first.active, isTrue);
+        expect(adapter.lastGet, '/api/v1/expenses/clusters/rules');
+        expect(adapter.lastGetQuery, {'active': 'true'});
+      },
+    );
   });
 
   group('Phase 24 — envelope budgeting (v2.3 §4)', () {
@@ -301,31 +310,34 @@ void main() {
       expect(adapter.lastPatch, '/api/v1/expenses/envelopes/env-1');
     });
 
-    test('archiveEnvelope DELETEs /envelopes/{id} and returns archived row', () async {
-      adapter.onDeleteJson = (_) => {
-        'id': 'env-1',
-        'groupId': 'g-1',
-        'name': 'Vacation',
-        'kind': 'expense',
-        'targetAmount': '200000',
-        'currency': 'EUR',
-        'fundingAccountId': 'acc-1',
-        'currentBalance': '60000',
-        'dueDate': '2026-07-01',
-        'status': 'archived',
-        'cadence': 'monthly',
-        'amountPerOccurrence': '20000',
-        'startDate': '2026-07-01',
-        'rolloverSurplus': true,
-        'rolloverBalance': '0',
-        'notes': '',
-        'createdAt': '2026-06-10T08:00:00Z',
-        'updatedAt': '2026-07-28T00:00:00Z',
-      };
-      final env = await repo.archiveEnvelope('env-1');
-      expect(env.status, 'archived');
-      expect(adapter.lastDelete, '/api/v1/expenses/envelopes/env-1');
-    });
+    test(
+      'archiveEnvelope DELETEs /envelopes/{id} and returns archived row',
+      () async {
+        adapter.onDeleteJson = (_) => {
+          'id': 'env-1',
+          'groupId': 'g-1',
+          'name': 'Vacation',
+          'kind': 'expense',
+          'targetAmount': '200000',
+          'currency': 'EUR',
+          'fundingAccountId': 'acc-1',
+          'currentBalance': '60000',
+          'dueDate': '2026-07-01',
+          'status': 'archived',
+          'cadence': 'monthly',
+          'amountPerOccurrence': '20000',
+          'startDate': '2026-07-01',
+          'rolloverSurplus': true,
+          'rolloverBalance': '0',
+          'notes': '',
+          'createdAt': '2026-06-10T08:00:00Z',
+          'updatedAt': '2026-07-28T00:00:00Z',
+        };
+        final env = await repo.archiveEnvelope('env-1');
+        expect(env.status, 'archived');
+        expect(adapter.lastDelete, '/api/v1/expenses/envelopes/env-1');
+      },
+    );
 
     test('fetchEnvelopeForecast GETs /envelopes/{id}/forecast', () async {
       adapter.onGet = (_) => {
@@ -359,7 +371,10 @@ void main() {
       expect(events, hasLength(1));
       expect(events.first.status, 'applied');
       expect(events.first.allocationTxId, isNull);
-      expect(adapter.lastGet, '/api/v1/expenses/envelopes/env-1/funding-events');
+      expect(
+        adapter.lastGet,
+        '/api/v1/expenses/envelopes/env-1/funding-events',
+      );
     });
   });
 }
@@ -415,9 +430,7 @@ class MockAdapter implements HttpClientAdapter {
         lastPostBody = body;
         lastPostWasMultipart = isMultipart;
         try {
-          result = isMultipart
-              ? onPostMultipartJson(path)
-              : onPost(path, body);
+          result = isMultipart ? onPostMultipartJson(path) : onPost(path, body);
         } on NoSuchMethodError {
           result = onPost(path);
         }

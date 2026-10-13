@@ -1,14 +1,20 @@
 // Wardrobe trips list controller (Phase 5) — `/wardrobe/trips`.
 //
 // Manages listing trips, creating trips, deleting trips, and pull-to-refresh.
+// Rebuilt on a collection switch (it used to keep showing the previous
+// collection's trips). The detail screen pushes its edits back through
+// [WardrobeTripsController.upsertTrip] so counters and names stay current.
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_trips_repository.dart';
 import '../models/wardrobe_secondary_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeTripsListStatus { initial, loading, loaded, empty, failure }
 
@@ -23,6 +29,8 @@ class WardrobeTripsState {
     this.lastCreatedTripId,
     required this.pendingDeleteIds,
     this.deleteError,
+    this.hasMore = false,
+    this.isLoadingMore = false,
   });
 
   const WardrobeTripsState.initial()
@@ -34,7 +42,9 @@ class WardrobeTripsState {
       createError = null,
       lastCreatedTripId = null,
       pendingDeleteIds = const <String>{},
-      deleteError = null;
+      deleteError = null,
+      hasMore = false,
+      isLoadingMore = false;
 
   final WardrobeTripsListStatus status;
   final List<WardrobeTrip> trips;
@@ -45,6 +55,10 @@ class WardrobeTripsState {
   final String? lastCreatedTripId;
   final Set<String> pendingDeleteIds;
   final Object? deleteError;
+
+  /// WR45: the server pages `GET /trips`; true while another page follows.
+  final bool hasMore;
+  final bool isLoadingMore;
 
   WardrobeTripsState copyWith({
     WardrobeTripsListStatus? status,
@@ -60,6 +74,8 @@ class WardrobeTripsState {
     Set<String>? pendingDeleteIds,
     Object? deleteError,
     bool clearDeleteError = false,
+    bool? hasMore,
+    bool? isLoadingMore,
   }) {
     return WardrobeTripsState(
       status: status ?? this.status,
@@ -73,18 +89,28 @@ class WardrobeTripsState {
           : (lastCreatedTripId ?? this.lastCreatedTripId),
       pendingDeleteIds: pendingDeleteIds ?? this.pendingDeleteIds,
       deleteError: clearDeleteError ? null : (deleteError ?? this.deleteError),
+      hasMore: hasMore ?? this.hasMore,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     );
   }
 }
 
 final wardrobeTripsControllerProvider =
     StateNotifierProvider<WardrobeTripsController, WardrobeTripsState>((ref) {
+      // A collection switch must not keep showing the old collection's trips.
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeTripsController(
+      final controller = WardrobeTripsController(
         repository: ref.watch(wardrobeTripsRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => e is WsEventWardrobeTripMutation,
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeTripsController extends StateNotifier<WardrobeTripsState> {
@@ -128,21 +154,61 @@ class WardrobeTripsController extends StateNotifier<WardrobeTripsState> {
             ? WardrobeTripsListStatus.empty
             : WardrobeTripsListStatus.loaded,
         trips: response.trips,
+        hasMore: response.hasMore,
         clearError: true,
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[WardrobeTripsController] load failed');
-      state = state.copyWith(status: WardrobeTripsListStatus.failure, error: e);
+      _fail(e, showLoading: showLoading);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[WardrobeTripsController] load failed');
-      state = state.copyWith(
-        status: WardrobeTripsListStatus.failure,
-        error: error,
-      );
+      _fail(error, showLoading: showLoading);
     }
+  }
+
+  /// Appends the next page (WR45). A failure keeps the loaded rows and is
+  /// reported through [WardrobeTripsState.error].
+  Future<void> loadMore() async {
+    if (!state.hasMore || state.isLoadingMore) return;
+    state = state.copyWith(isLoadingMore: true, clearError: true);
+    try {
+      final response = await _repository.fetchTrips(
+        offset: state.trips.length,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      final known = {for (final t in state.trips) t.id};
+      state = state.copyWith(
+        trips: [
+          ...state.trips,
+          ...response.trips.where((t) => !known.contains(t.id)),
+        ],
+        hasMore: response.hasMore,
+        isLoadingMore: false,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel || !mounted) return;
+      printError(e, null, '[WardrobeTripsController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, error: e);
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[WardrobeTripsController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, error: error);
+    }
+  }
+
+  /// A failed background refresh keeps the trips already on screen (the
+  /// screen reports [WardrobeTripsState.error] in a snackbar) instead of
+  /// replacing the whole list with an error page.
+  void _fail(Object error, {required bool showLoading}) {
+    final keepList = !showLoading && state.trips.isNotEmpty;
+    state = state.copyWith(
+      status: keepList ? state.status : WardrobeTripsListStatus.failure,
+      error: error,
+    );
   }
 
   Future<String?> createTrip(WardrobeTripWriteRequest request) async {
@@ -191,8 +257,15 @@ class WardrobeTripsController extends StateNotifier<WardrobeTripsState> {
     try {
       await _repository.deleteTrip(id, cancelToken: _cancelToken);
       if (!mounted) return true;
+      final remaining = state.trips
+          .where((t) => t.id != id)
+          .toList(growable: false);
       state = state.copyWith(
-        trips: state.trips.where((t) => t.id != id).toList(growable: false),
+        trips: remaining,
+        status:
+            remaining.isEmpty && state.status == WardrobeTripsListStatus.loaded
+            ? WardrobeTripsListStatus.empty
+            : state.status,
         pendingDeleteIds: {...state.pendingDeleteIds}..remove(id),
       );
       return true;
@@ -209,5 +282,24 @@ class WardrobeTripsController extends StateNotifier<WardrobeTripsState> {
 
   void clearDeleteFeedback() {
     state = state.copyWith(clearDeleteError: true);
+  }
+
+  /// Replaces (or adds) [trip] in the loaded list after an edit or a pack
+  /// state change on the detail screen, without a loading flash.
+  void upsertTrip(WardrobeTrip trip) {
+    final exists = state.trips.any((t) => t.id == trip.id);
+    final trips = exists
+        ? state.trips
+              .map((t) => t.id == trip.id ? trip : t)
+              .toList(growable: false)
+        : [...state.trips, trip];
+    state = state.copyWith(
+      trips: trips,
+      status: trips.isEmpty
+          ? WardrobeTripsListStatus.empty
+          : (state.status == WardrobeTripsListStatus.empty
+                ? WardrobeTripsListStatus.loaded
+                : state.status),
+    );
   }
 }

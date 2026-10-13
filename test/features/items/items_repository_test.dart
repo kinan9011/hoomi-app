@@ -1,8 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
+import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 
@@ -40,9 +43,14 @@ Map<String, dynamic> _itemDetailPayload() {
 
 class _RecordingAdapter implements HttpClientAdapter {
   _CapturedRequest? lastRequest;
+  final List<_CapturedRequest> requests = [];
   int statusCode = 200;
   Object? responseData;
   DioException? throwError;
+
+  /// Per-request override: return `(statusCode, body)`; null falls back to
+  /// [statusCode] / [responseData].
+  (int, Object?)? Function(RequestOptions options)? respond;
 
   @override
   void close({bool force = false}) {}
@@ -60,16 +68,20 @@ class _RecordingAdapter implements HttpClientAdapter {
       queryParameters: Map<String, dynamic>.from(options.queryParameters),
       body: options.data,
     );
+    requests.add(lastRequest!);
 
     if (throwError != null) {
       throw throwError!;
     }
 
-    final payload = responseData == null ? '' : jsonEncode(responseData);
+    final override = respond?.call(options);
+    final status = override?.$1 ?? statusCode;
+    final data = override == null ? responseData : override.$2;
+    final payload = data == null ? '' : jsonEncode(data);
 
     return ResponseBody.fromString(
       payload,
-      statusCode,
+      status,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],
       },
@@ -128,6 +140,28 @@ void main() {
       'orderBy': 'createdAt',
     });
   });
+
+  test(
+    'getItemByAssetId filters with q=#<id> (backend ignores assetId)',
+    () async {
+      adapter.responseData = {
+        'page': 1,
+        'pageSize': 1,
+        'total': 0,
+        'items': [],
+      };
+
+      final result = await repository.getItemByAssetId('000-001');
+
+      expect(result, isNull);
+      expect(adapter.lastRequest?.path, '/api/v1/items');
+      expect(adapter.lastRequest?.queryParameters, {
+        'q': '#000-001',
+        'page': 1,
+        'pageSize': 1,
+      });
+    },
+  );
 
   test('bulkEdit posts supported action bodies to the backend', () async {
     adapter.responseData = {'updated': 2, 'errors': []};
@@ -254,6 +288,17 @@ void main() {
     expect(adapter.lastRequest?.path, '/api/v1/items/item-1');
     expect(adapter.lastRequest?.method, 'PUT');
     expect(adapter.lastRequest?.body, containsPair('assetId', 'A-101'));
+    // IT8: the server checks only a changed name/serial, so a plain PUT no
+    // longer opts out of the duplicate check.
+    expect(
+      adapter.lastRequest?.body,
+      containsPair('skipDuplicateCheck', false),
+    );
+    // IT15: an unknown price goes out as absent (= null, clears it).
+    expect(
+      (adapter.lastRequest?.body as Map).containsKey('purchasePrice'),
+      isFalse,
+    );
 
     await repository.patchItem(
       'item-1',
@@ -337,12 +382,23 @@ void main() {
 
       final result = await repository.createLendingRecord(
         'item-1',
-        const LendingRecordCreate(borrowerName: 'Alice'),
+        LendingRecordCreate(
+          borrowerName: 'Alice',
+          lentDate: DateTime(2026, 5, 1),
+          expectedReturnDate: DateTime(2026, 5, 15),
+          notes: 'Careful',
+        ),
       );
 
       expect(adapter.lastRequest?.path, '/api/v1/items/item-1/lending');
       expect(adapter.lastRequest?.method, 'POST');
-      expect((adapter.lastRequest?.body as Map)['borrowerName'], 'Alice');
+      // IT10: lending dates are `types.Date` → "YYYY-MM-DD".
+      expect(adapter.lastRequest?.body, {
+        'borrowerName': 'Alice',
+        'lentDate': '2026-05-01',
+        'expectedReturnDate': '2026-05-15',
+        'notes': 'Careful',
+      });
       expect(result.id, 'record-1');
     });
 
@@ -414,8 +470,17 @@ void main() {
     test(
       'fetchConditionEntries sends GET to items/{id}/condition-entries',
       () async {
+        // repo.ConditionEntryOut is camelCase.
         adapter.responseData = [
-          {'id': 'ce-1', 'item_id': 'item-1', 'condition': 'good'},
+          {
+            'id': 'ce-1',
+            'itemId': 'item-1',
+            'condition': 'good',
+            'notes': '',
+            'createdAt': '2026-05-01T08:30:00Z',
+            'userId': null,
+            'userName': 'Kinan',
+          },
         ];
 
         final result = await repository.fetchConditionEntries('item-1');
@@ -427,6 +492,8 @@ void main() {
         expect(adapter.lastRequest?.method, 'GET');
         expect(result, isA<List<ConditionEntry>>());
         expect(result.single.condition, 'good');
+        expect(result.single.itemId, 'item-1');
+        expect(result.single.createdAt, DateTime.utc(2026, 5, 1, 8, 30));
       },
     );
   });
@@ -549,4 +616,253 @@ void main() {
       expect(downloaded.requestOptions.responseType, ResponseType.bytes);
     },
   );
+
+  group('backend contract fixes', () {
+    test('fetchCustomFieldValues sends the required field param', () async {
+      adapter.responseData = ['220', '110'];
+
+      final values = await repository.fetchCustomFieldValues('Voltage');
+
+      expect(adapter.lastRequest?.path, '/api/v1/items/fields/values');
+      expect(adapter.lastRequest?.queryParameters, {'field': 'Voltage'});
+      expect(values, ['220', '110']);
+    });
+
+    test('importItems posts the CSV as `csv` and returns {count}', () async {
+      final dir = await Directory.systemTemp.createTemp('items_import');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/items.csv')
+        ..writeAsStringSync('HB.name\nLamp\n');
+      adapter.responseData = {'count': 3};
+
+      final count = await repository.importItems(file);
+
+      expect(adapter.lastRequest?.path, '/api/v1/items/import');
+      expect(adapter.lastRequest?.method, 'POST');
+      final form = adapter.lastRequest?.body as FormData;
+      expect(form.files.single.key, 'csv');
+      expect(form.files.single.value.filename, 'items.csv');
+      expect(count, 3);
+    });
+
+    test(
+      'exportItems sends the selection as comma-separated itemIds',
+      () async {
+        adapter.responseData = 'a,b';
+
+        await repository.exportItems(itemIds: const ['item-1', 'item-2']);
+        expect(adapter.lastRequest?.path, '/api/v1/items/export');
+        expect(adapter.lastRequest?.queryParameters, {
+          'itemIds': 'item-1,item-2',
+        });
+
+        await repository.exportItems();
+        expect(adapter.lastRequest?.queryParameters, isEmpty);
+      },
+    );
+
+    test('ocrReceipt posts {itemId, attachmentId} in one call', () async {
+      adapter.responseData = {
+        'price': 12.5,
+        'vendor': 'Hardware Store',
+        'purchaseDate': '2026-04-21T00:00:00Z',
+      };
+
+      final result = await repository.ocrReceipt('item-1', 'att-1');
+
+      expect(adapter.requests.map((r) => '${r.method} ${r.path}'), [
+        'POST /api/v1/ocr/receipt',
+      ]);
+      expect(adapter.lastRequest?.body, {
+        'itemId': 'item-1',
+        'attachmentId': 'att-1',
+      });
+      expect(result.purchasePrice, '12.5');
+      expect(result.vendor, 'Hardware Store');
+      expect(result.purchaseDate, DateTime(2026, 4, 21));
+    });
+
+    test('saveAsTemplate posts to /templates/from-item/{id}', () async {
+      adapter
+        ..statusCode = 201
+        ..responseData = {'id': 'tpl-1'};
+
+      await repository.saveAsTemplate('item-1');
+
+      expect(adapter.requests.map((r) => '${r.method} ${r.path}'), [
+        'POST /api/v1/templates/from-item/item-1',
+      ]);
+    });
+
+    test('searchFromBarcode sends productEAN and maps 204 to []', () async {
+      adapter
+        ..statusCode = 204
+        ..responseData = null;
+
+      final products = await repository.searchFromBarcode('4006381333931');
+
+      expect(adapter.lastRequest?.path, '/api/v1/products/search-from-barcode');
+      expect(adapter.lastRequest?.queryParameters, {
+        'productEAN': '4006381333931',
+      });
+      expect(products, isEmpty);
+    });
+
+    test(
+      'fetchTrashItems parses the {items, page, pageSize, total} page',
+      () async {
+        adapter.responseData = {
+          'page': 1,
+          'pageSize': 1,
+          'total': 1,
+          'items': [
+            {
+              'id': 'item-1',
+              'assetId': '000-001',
+              'name': 'Lamp',
+              'quantity': 1,
+              'createdAt': '2026-05-01T08:30:00Z',
+              'updatedAt': '2026-05-01T08:30:00Z',
+              'soldTime': '0001-01-01T00:00:00Z',
+              'deletedAt': '2026-05-02T08:30:00Z',
+              'expiresAt': '2026-06-01T08:30:00Z',
+              'purchasePrice': null,
+              'tags': [],
+            },
+          ],
+        };
+
+        final result = await repository.fetchTrashItems();
+
+        expect(adapter.lastRequest?.path, '/api/v1/trash/items');
+        expect(result.items.single.name, 'Lamp');
+        expect(result.items.single.soldTime, isNull);
+        expect(result.items.single.purchasePrice, isNull);
+        expect(result.items.single.expiresAt, DateTime.utc(2026, 6, 1, 8, 30));
+      },
+    );
+
+    test('purgeTrash is one DELETE /trash/items returning {deleted}', () async {
+      adapter.responseData = {'deleted': 4};
+
+      final deleted = await repository.purgeTrash();
+
+      expect(adapter.requests.map((r) => '${r.method} ${r.path}'), [
+        'DELETE /api/v1/trash/items',
+      ]);
+      expect(deleted, 4);
+    });
+
+    test(
+      'bulk delete / set_archived use the new actions; result has requested',
+      () async {
+        adapter.responseData = {'updated': 1, 'requested': 2, 'errors': []};
+
+        final result = await repository.bulkEdit(
+          const BulkEditRequest(
+            itemIds: ['item-1', 'item-2'],
+            action: BulkEditAction.delete,
+            value: '',
+          ),
+        );
+        expect(adapter.lastRequest?.body, containsPair('action', 'delete'));
+        expect(result.updated, 1);
+        expect(result.requested, 2);
+
+        await repository.bulkEdit(
+          const BulkEditRequest(
+            itemIds: ['item-1'],
+            action: BulkEditAction.setArchived,
+            value: 'true',
+          ),
+        );
+        expect(adapter.lastRequest?.body, {
+          'itemIds': ['item-1'],
+          'action': 'set_archived',
+          'value': 'true',
+        });
+      },
+    );
+
+    test('trash restore / permanent delete hit the 204 endpoints', () async {
+      adapter
+        ..statusCode = 204
+        ..responseData = null;
+
+      await repository.restoreTrashItem('item-1');
+      expect(adapter.lastRequest?.method, 'POST');
+      expect(adapter.lastRequest?.path, '/api/v1/trash/items/item-1/restore');
+
+      await repository.permanentlyDeleteTrashItem('item-1');
+      expect(adapter.lastRequest?.method, 'DELETE');
+      expect(adapter.lastRequest?.path, '/api/v1/trash/items/item-1/permanent');
+    });
+
+    test('duplicateItem forwards copyPrefix and the quantity reset', () async {
+      adapter
+        ..statusCode = 201
+        ..responseData = _itemDetailPayload();
+
+      await repository.duplicateItem(
+        'item-1',
+        const ItemDuplicateRequest(copyPrefix: 'Kopie von ', quantity: 1),
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/duplicate');
+      expect(adapter.lastRequest?.body, {
+        'copyMaintenance': true,
+        'copyAttachments': true,
+        'copyCustomFields': true,
+        'copyPrefix': 'Kopie von ',
+        'quantity': 1,
+      });
+    });
+
+    test('a 409 duplicate warning surfaces its matches', () async {
+      adapter
+        ..statusCode = 409
+        ..responseData = {
+          'matches': [
+            {'id': 'item-9', 'name': 'Workshop Lamps'},
+          ],
+        };
+
+      Object? error;
+      try {
+        await repository.createItem(
+          const ItemCreateRequest(name: 'Workshop Lamp', locationId: 'loc-1'),
+        );
+      } catch (e) {
+        error = e;
+      }
+
+      expect(error, isA<ConflictException>());
+      final matches = ItemDuplicateMatch.fromError(error!);
+      expect(matches?.single.name, 'Workshop Lamps');
+    });
+  });
+
+  test('upload limit comes from /status maxUploadSizeMb (IT15)', () async {
+    adapter.responseData = {'maxUploadSizeMb': 25};
+    var container = ProviderContainer(
+      overrides: [dioProvider.overrideWithValue(dio)],
+    );
+    addTearDown(container.dispose);
+    expect(
+      await container.read(itemAttachmentMaxBytesProvider.future),
+      25 * 1024 * 1024,
+    );
+    expect(adapter.lastRequest?.path, '/api/v1/status');
+
+    // Older servers omit it: fall back to the 10 MB default.
+    adapter.responseData = {'build': {}};
+    container = ProviderContainer(
+      overrides: [dioProvider.overrideWithValue(dio)],
+    );
+    addTearDown(container.dispose);
+    expect(
+      await container.read(itemAttachmentMaxBytesProvider.future),
+      kItemAttachmentDefaultMaxBytes,
+    );
+  });
 }

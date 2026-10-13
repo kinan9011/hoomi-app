@@ -22,11 +22,7 @@ void main() {
     });
 
     test('toQueryParameters forwards fiscalYearStart when > 0', () {
-      const q = StatsQuery(
-        startTime: '0',
-        endTime: '1',
-        fiscalYearStart: 7,
-      );
+      const q = StatsQuery(startTime: '0', endTime: '1', fiscalYearStart: 7);
       final params = q.toQueryParameters();
       expect(params['fiscalYearStart'], 7);
     });
@@ -41,20 +37,22 @@ void main() {
       expect(c.cacheKey, contains('fys=0'));
     });
 
-    test('copyWith preserves all other fields when overriding fiscalYearStart',
-        () {
-      const q = StatsQuery(
-        startTime: '1700000000000',
-        endTime: '1730000000000',
-        accountId: 'acc-1',
-        fiscalYearStart: 1,
-      );
-      final next = q.copyWith(fiscalYearStart: 7);
-      expect(next.startTime, '1700000000000');
-      expect(next.endTime, '1730000000000');
-      expect(next.accountId, 'acc-1');
-      expect(next.fiscalYearStart, 7);
-    });
+    test(
+      'copyWith preserves all other fields when overriding fiscalYearStart',
+      () {
+        const q = StatsQuery(
+          startTime: '1700000000000',
+          endTime: '1730000000000',
+          accountId: 'acc-1',
+          fiscalYearStart: 1,
+        );
+        final next = q.copyWith(fiscalYearStart: 7);
+        expect(next.startTime, '1700000000000');
+        expect(next.endTime, '1730000000000');
+        expect(next.accountId, 'acc-1');
+        expect(next.fiscalYearStart, 7);
+      },
+    );
 
     test('default fiscalYearStart is 0', () {
       const q = StatsQuery(startTime: '0', endTime: '1');
@@ -64,10 +62,11 @@ void main() {
 
   group('NegativeFormat — v2.3 contract (Phase 21)', () {
     test('exposes exactly three variants: minus, parens, none', () {
-      expect(
-        NegativeFormat.values.map((e) => e.name).toList(),
-        ['minus', 'parens', 'none'],
-      );
+      expect(NegativeFormat.values.map((e) => e.name).toList(), [
+        'minus',
+        'parens',
+        'none',
+      ]);
     });
 
     test('rejected "parentheses" token is not present', () {

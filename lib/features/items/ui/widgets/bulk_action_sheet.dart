@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
@@ -22,6 +23,7 @@ class BulkActionSheet extends ConsumerStatefulWidget {
 class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
   BulkEditAction _action = BulkEditAction.setLocation;
   List<String> _selectedIds = const <String>[];
+  bool _archived = true;
   late final TextEditingController _quantityController;
 
   @override
@@ -44,6 +46,16 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
     final controller = ref.read(itemsControllerProvider.notifier);
     final viewInsets = MediaQuery.viewInsetsOf(context);
     final isSubmitting = state.bulkEditStatus == BulkEditStatus.submitting;
+    final quantityText = _quantityController.text.trim();
+    final quantityValid =
+        (int.tryParse(quantityText) ?? -1) >= 0 && quantityText.isNotEmpty;
+    // Apply stays disabled until the action has a value; the backend
+    // rejects an empty value with a 4xx the user never saw explained.
+    final hasValue = switch (_action) {
+      BulkEditAction.setField => quantityValid,
+      BulkEditAction.setArchived || BulkEditAction.delete => true,
+      _ => _selectedIds.isNotEmpty,
+    };
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -89,6 +101,10 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
                   value: BulkEditAction.setField,
                   child: Text(l10n.itemsBulkSetField),
                 ),
+                DropdownMenuItem(
+                  value: BulkEditAction.setArchived,
+                  child: Text(l10n.itemsBulkSetArchived),
+                ),
               ],
               onChanged: isSubmitting
                   ? null
@@ -103,15 +119,30 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
                     },
             ),
             const SizedBox(height: HoomiSpacing.md),
-            if (_action == BulkEditAction.setField)
+            if (_action == BulkEditAction.setArchived)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.itemsBulkArchivedSwitch),
+                value: _archived,
+                onChanged: isSubmitting
+                    ? null
+                    : (value) => setState(() => _archived = value),
+              )
+            else if (_action == BulkEditAction.setField)
               TextField(
                 controller: _quantityController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
+                // Whole numbers only: the backend scans "%d", so "2.5" was
+                // silently stored as 2.
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
                   labelText: l10n.itemsQuantityFieldLabel,
-                  helperText: l10n.itemsQuantityFieldHelper,
+                  helperText: l10n.itemsListQuantityHelper,
+                  helperMaxLines: 2,
+                  errorText: quantityText.isEmpty || quantityValid
+                      ? null
+                      : l10n.itemsListQuantityInvalid,
                 ),
               )
             else
@@ -139,7 +170,13 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
                         state.lastBulkEditResult!.updated,
                       ),
               ),
-              for (final error in state.lastBulkEditResult!.errors) Text(error),
+              if (state.lastBulkEditResult!.errors.isNotEmpty)
+                Text(
+                  l10n.itemsListBulkEditErrors(
+                    state.lastBulkEditResult!.errors.length,
+                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
             ],
             if (state.bulkEditError != null) ...[
               const SizedBox(height: HoomiSpacing.md),
@@ -152,7 +189,7 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed: isSubmitting
+                onPressed: isSubmitting || !hasValue
                     ? null
                     : () async {
                         final value = switch (_action) {
@@ -162,6 +199,8 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
                           BulkEditAction.removeTags => _selectedIds.join(','),
                           BulkEditAction.setField =>
                             'quantity:${_quantityController.text.trim()}',
+                          BulkEditAction.setArchived => '$_archived',
+                          BulkEditAction.delete => '',
                         };
                         await controller.applyBulkEdit(_action, value);
                         if (context.mounted &&
@@ -199,7 +238,9 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
     final labelsById = switch (_action) {
       BulkEditAction.setLocation => _locationLabels(state),
       BulkEditAction.addTags || BulkEditAction.removeTags => _tagLabels(state),
-      BulkEditAction.setField => const <String, String>{},
+      BulkEditAction.setField ||
+      BulkEditAction.setArchived ||
+      BulkEditAction.delete => const <String, String>{},
     };
 
     return _selectedIds
@@ -259,7 +300,9 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
             applyLabel: l10n.itemsBulkApply,
             onApply: (ids) => setState(() => _selectedIds = ids),
           ),
-          BulkEditAction.setField => const SizedBox.shrink(),
+          BulkEditAction.setField ||
+          BulkEditAction.setArchived ||
+          BulkEditAction.delete => const SizedBox.shrink(),
         };
       },
     );

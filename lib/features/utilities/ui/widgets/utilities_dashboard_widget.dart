@@ -10,6 +10,7 @@ import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/utilities_dashboard_provider.dart';
+import 'utilities_meter_card.dart';
 
 class UtilitiesDashboardWidget extends ConsumerWidget {
   const UtilitiesDashboardWidget({super.key});
@@ -84,7 +85,11 @@ class UtilitiesDashboardWidget extends ConsumerWidget {
             ),
             _MetricChip(
               label: l10n.utilitiesCostEngineCost,
-              value: data.meterStats.costToDate.total.toStringAsFixed(2),
+              value: utilitiesMoney(
+                context,
+                data.meterStats.costToDate.total,
+                data.meterStats.currency,
+              ),
               colors: colors,
             ),
             if (data.meterStats.anomalies.isNotEmpty)

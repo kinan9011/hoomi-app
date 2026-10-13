@@ -27,17 +27,14 @@ class WardrobeImportCapabilities with _$WardrobeImportCapabilities {
     @Default(false) bool screenshot,
     @Default(false) bool invoice,
     @Default(false) bool receipt,
-    // ponytail: the backend reports this true but `StageEmail` always 422s
-    // (crypto dependency is nil on the installed host) — hardcode false
-    // rather than let the source chip lie to the user. Backend ask in
-    // shares.md/import.md; flip this once the backend fixes the report.
+    // Reported from the host's crypto availability (WR57).
     @Default(false) bool email,
     @Default(false) bool barcode,
     @Default(false) bool url,
   }) = _WardrobeImportCapabilities;
 
   factory WardrobeImportCapabilities.fromJson(Map<String, dynamic> json) =>
-      _$WardrobeImportCapabilitiesFromJson(json).copyWith(email: false);
+      _$WardrobeImportCapabilitiesFromJson(json);
 
   /// The response envelope is `{"capabilities": {...}}`; unwrap before
   /// decoding. Spreadsheet import has no capability flag — the route is
@@ -87,8 +84,8 @@ class WardrobeImportPreview with _$WardrobeImportPreview {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeImportPreview({
     required String sourceId,
-    required String sourceType,
-    required String sourceRef,
+    @Default('') String sourceType,
+    @Default('') String sourceRef,
     @Default([]) List<WardrobeImportField> fields,
     String? itemId,
     @Default(false) bool unavailable,
@@ -180,9 +177,8 @@ class WardrobeSharePolicy with _$WardrobeSharePolicy {
   factory WardrobeSharePolicy.fromJson(Map<String, dynamic> json) =>
       _$WardrobeSharePolicyFromJson(json);
 
-  /// Every flag `true` — the backend has no server-side default-deny (see
-  /// shares.md blockers), so the client always sends this explicitly rather
-  /// than relying on server defaults.
+  /// Every flag `true` — the same as the server's default for an omitted
+  /// policy (WR54); the client still sends it explicitly.
   factory WardrobeSharePolicy.strict({String viewerLabel = ''}) =>
       WardrobeSharePolicy(viewerLabel: viewerLabel);
 }
@@ -263,6 +259,9 @@ class WardrobeRedactedItem with _$WardrobeRedactedItem {
     required String name,
     String? description,
     String? category,
+
+    /// Free text the owner typed when [category] is `other`.
+    String? categoryOther,
     String? primaryColor,
     @Default([]) List<String> secondaryColors,
     String? pattern,
@@ -274,6 +273,9 @@ class WardrobeRedactedItem with _$WardrobeRedactedItem {
     @Default([]) List<String> occasions,
     @Default([]) List<String> styleTags,
     @Default([]) List<WardrobeRedactedPhoto> photos,
+
+    /// Date-only `YYYY-MM-DD` (`redact.go`), or `''` when the share
+    /// redacts exact timestamps.
     @Default('') String createdAt,
   }) = _WardrobeRedactedItem;
 

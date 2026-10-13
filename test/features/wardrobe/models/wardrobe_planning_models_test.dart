@@ -7,9 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_planning_models.dart';
 
 void main() {
-  group('Looks — capitalized-field DTOs (looks.md blocker)', () {
-    test('WardrobeLookSaveResult (POST/PUT /looks) uses lowercase keys, but '
-        'nested Finding rows inside warnings/blocks are PascalCase', () {
+  group('Looks — snake_case DTOs (WR34)', () {
+    test('WardrobeLookSaveResult (POST/PUT /looks) and its nested findings '
+        'use snake_case keys', () {
       final result = WardrobeLookSaveResult.fromJson({
         'look': {'id': 'dd000001-0000-4000-8000-000000000001'},
         'items': [
@@ -47,48 +47,48 @@ void main() {
       final json = result.toJson();
       expect(json.containsKey('look'), isTrue);
       expect(json.containsKey('items'), isTrue);
-      // The nested Finding stays PascalCase on the way back out too.
       expect((json['blocks'] as List).single, {
         'severity': 'block',
         'rule_id': 'ee000001-0000-4000-8000-000000000001',
         'subject_summary': 'formal vs activewear',
         'explanation': "these don't pair",
         'forced': false,
+        'code': null,
+        'params': <String, dynamic>{},
       });
     });
 
-    test('WardrobeLookDetail (GET /looks/{id}) uses PascalCase Look/Items keys '
-        'end to end — a genuinely different casing from SaveResult', () {
+    test('WardrobeLookDetail parses the snake_case look/items keys', () {
       final detail = WardrobeLookDetail.fromJson({
-        'Look': {
+        'look': {
           'id': 'dd000001-0000-4000-8000-000000000001',
           'name': 'Casual Friday',
+          'occasion': 'work',
         },
-        'Items': [
+        'items': [
           {
             'item_id': 'c9c9c9c9-0000-4000-8000-000000000002',
-            'role': 'top',
-            'slot': 'torso',
-            'position': 0,
-            'required': true,
+            'role': 'footwear',
+            'slot': '',
+            'position': 2,
+            'required': false,
           },
         ],
+        'cover_url': '/photos/x',
+        'item_covers': <String, String>{},
       });
 
-      expect((detail.look as Map)['name'], 'Casual Friday');
-      expect(detail.items.single.role, 'top');
-
-      final json = detail.toJson();
-      expect(json.containsKey('Look'), isTrue);
-      expect(json.containsKey('Items'), isTrue);
-      expect(json.containsKey('look'), isFalse);
+      expect((detail.look as Map)['occasion'], 'work');
+      expect(detail.items.single.role, 'footwear');
+      expect(detail.items.single.position, 2);
+      expect(detail.items.single.isRequired, isFalse);
     });
 
-    test('WardrobeLookCloneResult (POST /looks/{id}/clone) uses PascalCase '
-        'NewLookID/Items keys', () {
+    test('WardrobeLookCloneResult (POST /looks/{id}/clone) uses '
+        'new_look_id/items keys', () {
       final clone = WardrobeLookCloneResult.fromJson({
-        'NewLookID': 'dd000002-0000-4000-8000-000000000002',
-        'Items': [
+        'new_look_id': 'dd000002-0000-4000-8000-000000000002',
+        'items': [
           {
             'item_id': 'c9c9c9c9-0000-4000-8000-000000000002',
             'role': 'top',
@@ -100,10 +100,7 @@ void main() {
       });
 
       expect(clone.newLookId, 'dd000002-0000-4000-8000-000000000002');
-      expect(
-        clone.toJson()['NewLookID'],
-        'dd000002-0000-4000-8000-000000000002',
-      );
+      expect(clone.items.single.slot, 'torso');
     });
 
     test('WardrobeLookBlockedBody parses the bespoke would_be_blocked 422 '
@@ -155,6 +152,26 @@ void main() {
   });
 
   group('Rules', () {
+    test('a disabled rule has no "enabled" key (ent omitempty) and must '
+        'decode as disabled, not enabled', () {
+      final rule = WardrobeRule.fromJson({
+        'id': 'ee000001-0000-4000-8000-000000000001',
+        'group_id': 'a0a0a0a0-0000-4000-8000-000000000000',
+        'kind': 'excludes',
+        'subject_kind': 'item',
+        'subject_value': 'c9c9c9c9-0000-4000-8000-000000000002',
+        'target_kind': 'item',
+        'target_value': 'c9c9c9c9-0000-4000-8000-000000000003',
+        'severity': 'warning',
+        'reason': 'Too similar',
+      });
+      expect(rule.enabled, isFalse);
+      expect(
+        WardrobeRule.fromJson({...rule.toJson(), 'enabled': true}).enabled,
+        isTrue,
+      );
+    });
+
     test('WardrobeRule preserves the British "colour" spelling verbatim', () {
       final rule = WardrobeRule.fromJson({
         'id': 'ee000001-0000-4000-8000-000000000001',

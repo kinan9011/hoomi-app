@@ -1,11 +1,13 @@
 // Derives whether the AI surface should actually be shown, from the
-// settings GET (ai.md). A settings fetch failure (network, 403 for a
-// member without read access, or otherwise) is treated as unavailable —
+// settings GET (ai.md; owner-only, WR52 — screens never ask for a member).
+// A settings fetch failure (network, 403, or otherwise) is treated as
+// unavailable —
 // never as "assume ready" — since showing AI actions that then fail is
 // worse than hiding them.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../settings/controllers/active_group_notifier.dart';
 import '../models/wardrobe_ai_models.dart';
 import 'wardrobe_ai_repository.dart';
 
@@ -25,23 +27,17 @@ class WardrobeAiAvailability {
   /// True only when every precondition the backend's own generative client
   /// checks before prompting is met client-side too (ai.md): credential
   /// storage configured, provider enabled, a key on file, and the last
-  /// connection test reported `ready`. Perception submit ignores all of
-  /// this and 503s unconditionally on the installed host regardless — see
-  /// [WardrobeAiAvailability.perceptionReallyAvailable].
+  /// connection test reported `ready`.
   final bool providerReady;
 
   bool get generativeEnabled => settings?.generativeEnabled ?? false;
   bool get perceptionEnabled => settings?.perceptionEnabled ?? false;
-
-  /// Perception submit is unconditionally 503 on the installed host (nil
-  /// run callback, ai.md) — never claim it is available regardless of
-  /// settings. Kept as its own getter so a future host that wires the
-  /// runner only needs this one place updated.
-  bool get perceptionReallyAvailable => false;
 }
 
 final wardrobeAiAvailabilityProvider =
     FutureProvider.autoDispose<WardrobeAiAvailability>((ref) async {
+      // Settings are per group — re-derive after a collection switch.
+      ref.watch(activeGroupIdProvider);
       final repository = ref.watch(wardrobeAiRepositoryProvider);
       try {
         final settings = await repository.fetchSettings();

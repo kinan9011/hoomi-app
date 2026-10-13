@@ -155,4 +155,85 @@ void main() {
 
     expect(find.text('Worn 12 times'), findsOneWidget);
   });
+
+  testWidgets('an item with worn_today_count > 0 shows as worn and counts in '
+      'the header, from the server data alone (WR3)', (tester) async {
+    when(() => repository.fetchToday()).thenAnswer(
+      (_) async => WardrobeTodayResponse(
+        items: [
+          _blazer.copyWith(wornTodayCount: 1),
+          const WardrobeTodayItem(
+            profileId: 'p2',
+            itemId: 'item-2',
+            name: 'Old scarf',
+          ),
+        ],
+      ),
+    );
+
+    await pumpToday(tester, canManage: false);
+
+    expect(find.text('1 worn today'), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+  });
+
+  testWidgets('owner actions are labelled, not icon-only', (tester) async {
+    await pumpToday(tester);
+
+    expect(find.text('Wore it'), findsOneWidget);
+    expect(find.text('To laundry'), findsOneWidget);
+    expect(find.text('Snap photo'), findsOneWidget);
+  });
+
+  testWidgets('a failed reload keeps the list on screen', (tester) async {
+    await pumpToday(tester);
+    when(() => repository.fetchToday()).thenThrow(Exception('offline'));
+
+    await tester.drag(find.byType(ListView), const Offset(0, 400));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Navy blazer'), findsOneWidget);
+    expect(find.text("Couldn't load today's wear"), findsOneWidget);
+  });
+
+  testWidgets('narrow, Arabic, 200% text has no overflow', (tester) async {
+    tester.view.physicalSize = const Size(320, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          wardrobeItemsRepositoryProvider.overrideWithValue(repository),
+          wardrobeCapabilitiesProvider.overrideWithValue(
+            const WardrobeCapabilities(
+              canRead: true,
+              canManageItems: true,
+              canManageLifecycle: true,
+              canManagePlanning: true,
+              canManageSharing: false,
+              canManageAI: false,
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: const WardrobeTodayScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
 }

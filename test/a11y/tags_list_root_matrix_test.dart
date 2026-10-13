@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/websocket/websocket_event.dart';
+import 'package:hoomi_app/core/websocket/websocket_provider.dart';
+import 'package:hoomi_app/features/tags/data/tags_providers.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
 import 'package:hoomi_app/features/tags/ui/tags_list_screen.dart';
@@ -43,7 +46,15 @@ List<Override> _buildOverrides() {
   final repo = _MockTagsRepository();
   when(() => repo.fetchTags()).thenAnswer((_) async => _tagFixtures);
 
-  return [tagsRepositoryProvider.overrideWith((ref) => repo)];
+  return [
+    tagsRepositoryProvider.overrideWith((ref) => repo),
+    tagPermissionsProvider.overrideWithValue((
+      create: true,
+      edit: true,
+      delete: true,
+    )),
+    wsEventStreamProvider.overrideWith((ref) => const Stream<WsEvent>.empty()),
+  ];
 }
 
 void main() {

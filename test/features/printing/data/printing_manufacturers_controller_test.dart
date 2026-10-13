@@ -13,6 +13,7 @@ class _FakeRepo implements PrintingRepository {
   int createCalls = 0;
   int updateCalls = 0;
   int deleteCalls = 0;
+  ManufacturerUpdate? lastUpdate;
 
   @override
   Future<List<ManufacturerOut>> fetchManufacturers({
@@ -44,6 +45,7 @@ class _FakeRepo implements PrintingRepository {
     CancelToken? cancelToken,
   }) async {
     updateCalls += 1;
+    lastUpdate = request;
     return updateResult ??
         ManufacturerOut(id: id, name: request.name, comment: request.comment);
   }
@@ -141,4 +143,31 @@ void main() {
       PrintingManufacturersMutationStatus.success,
     );
   });
+
+  test(
+    'updateManufacturer omits extraFields it does not edit (PRT6)',
+    () async {
+      // The PUT leaves omitted keys untouched.
+      final repo = _FakeRepo()
+        ..result = [
+          const ManufacturerOut(
+            id: 'mfr-1',
+            name: 'ACME',
+            extraFields: {'country': 'DE'},
+          ),
+        ];
+      final controller = _controller(repo);
+      await controller.load();
+
+      await controller.updateManufacturer(
+        'mfr-1',
+        const ManufacturerUpdate(name: 'ACME 2'),
+      );
+
+      expect(
+        manufacturerUpdateToJson(repo.lastUpdate!).containsKey('extraFields'),
+        isFalse,
+      );
+    },
+  );
 }

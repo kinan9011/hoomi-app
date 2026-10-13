@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'subscription_list_enums.dart';
 
@@ -46,15 +47,18 @@ class _SubscriptionColumnsSheetState extends State<SubscriptionColumnsSheet> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(HoomiSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.subTrackerColumns,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.subTrackerColumns,
+                style: HoomiOneUi.title(context),
+              ),
             ),
             const SizedBox(height: HoomiSpacing.md),
             Wrap(

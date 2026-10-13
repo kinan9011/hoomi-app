@@ -18,6 +18,18 @@ void main() {
       expect(job.printerId, isNull);
     });
 
+    test('printedAt is sent as UTC with an offset (Go time.Time)', () {
+      // A local DateTime.toIso8601String() has no zone and Go rejects it.
+      final local = DateTime(2024, 1, 15, 12, 30);
+      final json = PrintJobCreate(
+        name: 'x',
+        weightUsed: 1,
+        printedAt: local,
+      ).toJson();
+      expect(json['printedAt'], local.toUtc().toIso8601String());
+      expect(json['printedAt'], endsWith('Z'));
+    });
+
     test('moonrakerJobId + printerId serialised when set', () {
       final job = PrintJobCreate(
         name: 'Bracket',
@@ -52,7 +64,37 @@ void main() {
       expect(json['name'], 'Bracket');
       expect(json['notes'], 'updated');
       expect(json.containsKey('durationMins'), isFalse);
+      expect(json.containsKey('weightUsed'), isFalse);
+      expect(json.containsKey('printerId'), isFalse);
     });
+
+    test('weightUsed and printerId corrections go on the wire (PRT2)', () {
+      final json = const PrintJobUpdate(
+        weightUsed: 0,
+        printerId: 'p-2',
+      ).toJson();
+      expect(json['weightUsed'], 0);
+      expect(json['printerId'], 'p-2');
+    });
+  });
+
+  test('PrintJobCreate sends weightUsed 0 (PRT2: failed 0 g jobs)', () {
+    final json = PrintJobCreate(
+      name: 'Failed',
+      weightUsed: 0,
+      status: 'failed',
+      printedAt: DateTime.utc(2024),
+    ).toJson();
+    expect(json['weightUsed'], 0);
+  });
+
+  test('printerCreateToJson sends enabled only when false (PRT8)', () {
+    const on = PrinterCreate(name: 'V', moonrakerUrl: 'http://v');
+    expect(printerCreateToJson(on).containsKey('enabled'), isFalse);
+    final off = printerCreateToJson(
+      const PrinterCreate(name: 'V', moonrakerUrl: 'http://v', enabled: false),
+    );
+    expect(off['enabled'], isFalse);
   });
 
   group('PrintJobOut', () {

@@ -14,8 +14,7 @@ import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../models/wardrobe_lifecycle_models.dart';
 import '../wardrobe_item_format.dart';
-
-const List<String> _kConditions = ['new', 'excellent', 'good', 'fair', 'poor'];
+import 'wardrobe_section_card.dart';
 
 class WardrobeItemLendingSection extends StatelessWidget {
   const WardrobeItemLendingSection({
@@ -77,39 +76,43 @@ class WardrobeItemLendingSection extends StatelessWidget {
     final lending = activeLending;
 
     if (lending == null) {
-      return Row(
+      return Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: HoomiSpacing.sm,
+        runSpacing: HoomiSpacing.sm,
         children: [
-          Expanded(
-            child: Text(
-              l10n.wardrobeLendingNotLentOut,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.inkSoft,
-              ),
-            ),
+          Text(
+            l10n.wardrobeLendingNotLentOut,
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
           ),
           if (canManage)
-            OutlinedButton(
+            OutlinedButton.icon(
               onPressed: () => _openLendOut(context),
-              child: Text(l10n.wardrobeLendOutAction),
+              icon: const Icon(Icons.outbox_outlined, size: 18),
+              label: Text(l10n.wardrobeLendOutAction),
             ),
         ],
       );
     }
 
+    // nextReminderAt is reminderDays before the real due date; use dueBack.
+    final dueBack = lending.dueBack?.toLocal();
     final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
     final overdue =
-        lending.nextReminderAt != null && lending.nextReminderAt!.isBefore(now);
+        dueBack != null &&
+        DateTime(dueBack.year, dueBack.month, dueBack.day).isBefore(today);
 
     final rows = <(String, String)>[
-      if (lending.nextReminderAt != null)
-        (
-          l10n.wardrobeLendingDueBackLabel,
-          dateFormat.format(lending.nextReminderAt!.toLocal()),
-        ),
+      if (dueBack != null)
+        (l10n.wardrobeLendingDueBackLabel, dateFormat.format(dueBack)),
+      if (lending.contact?.trim().isNotEmpty ?? false)
+        (l10n.wardrobeLendingContactLabel, lending.contact!.trim()),
       if (lending.conditionBefore != null)
         (
           l10n.wardrobeLendingConditionBeforeLabel,
-          formatWardrobeEnumValue(lending.conditionBefore!),
+          wardrobeConditionLabel(l10n, lending.conditionBefore!),
         ),
       if (lending.conditionNotes != null && lending.conditionNotes!.isNotEmpty)
         (l10n.wardrobeLendingNotesLabel, lending.conditionNotes!),
@@ -118,46 +121,20 @@ class WardrobeItemLendingSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Chip(
-              avatar: Icon(
-                overdue
-                    ? Icons.warning_amber_outlined
-                    : Icons.swap_horiz_outlined,
-                size: 18,
-                color: overdue ? colors.danger : colors.accent,
-              ),
-              label: Text(
-                overdue
-                    ? l10n.wardrobeLendingOverdueBadge
-                    : l10n.wardrobeLendingLentOutBadge,
-              ),
-            ),
-          ],
+        Chip(
+          avatar: Icon(
+            overdue ? Icons.warning_amber_outlined : Icons.swap_horiz_outlined,
+            size: 18,
+            color: overdue ? colors.danger : colors.accent,
+          ),
+          label: Text(
+            overdue
+                ? l10n.wardrobeLendingOverdueBadge
+                : l10n.wardrobeLendingLentOutBadge,
+          ),
         ),
         const SizedBox(height: HoomiSpacing.xs),
-        for (final row in rows)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 160,
-                  child: Text(
-                    row.$1,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.inkSoft,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Text(row.$2, style: theme.textTheme.bodyMedium),
-                ),
-              ],
-            ),
-          ),
+        WardrobeDetailRows(rows: rows),
         if (canManage) ...[
           const SizedBox(height: HoomiSpacing.sm),
           Align(
@@ -237,18 +214,19 @@ class _LendOutDialogState extends State<_LendOutDialog> {
             const SizedBox(height: HoomiSpacing.sm),
             DropdownButtonFormField<String?>(
               initialValue: _condition,
+              isExpanded: true,
               decoration: InputDecoration(
                 labelText: l10n.wardrobeLendingConditionBeforeLabel,
               ),
               items: [
                 DropdownMenuItem<String?>(
                   value: null,
-                  child: Text(l10n.wardrobeCareNoChange),
+                  child: Text(l10n.wardrobeFormNotSetOption),
                 ),
-                for (final condition in _kConditions)
+                for (final condition in kWardrobeLendingConditions)
                   DropdownMenuItem<String?>(
                     value: condition,
-                    child: Text(formatWardrobeEnumValue(condition)),
+                    child: Text(wardrobeConditionLabel(l10n, condition)),
                   ),
               ],
               onChanged: (value) => setState(() => _condition = value),
@@ -316,24 +294,26 @@ class _ReturnDialogState extends State<_ReturnDialog> {
     final l10n = widget.l10n;
     return AlertDialog(
       title: Text(l10n.wardrobeLendReturnAction),
+      scrollable: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           DropdownButtonFormField<String?>(
             initialValue: _condition,
+            isExpanded: true,
             decoration: InputDecoration(
               labelText: l10n.wardrobeLendingConditionAfterLabel,
             ),
             items: [
               DropdownMenuItem<String?>(
                 value: null,
-                child: Text(l10n.wardrobeCareNoChange),
+                child: Text(l10n.wardrobeFormNotSetOption),
               ),
-              for (final condition in _kConditions)
+              for (final condition in kWardrobeLendingConditions)
                 DropdownMenuItem<String?>(
                   value: condition,
-                  child: Text(formatWardrobeEnumValue(condition)),
+                  child: Text(wardrobeConditionLabel(l10n, condition)),
                 ),
             ],
             onChanged: (value) => setState(() => _condition = value),

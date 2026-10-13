@@ -8,6 +8,8 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/hoomi_color_picker_field.dart'
+    show hexStringToColor;
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
@@ -90,6 +92,7 @@ class _ExpensesTagGroupsScreenState
         sliverBody = SliverFillRemaining(
           child: ErrorView(
             message: l10n.expensesTagGroupsLoadError,
+            retryLabel: l10n.commonRetry,
             onRetry: () =>
                 ref.read(tagGroupsListControllerProvider.notifier).load(),
           ),
@@ -99,7 +102,7 @@ class _ExpensesTagGroupsScreenState
           sliverBody = SliverFillRemaining(
             hasScrollBody: false,
             child: _TagGroupsEmptyState(
-              onAddGroup: () => _showCreateGroupSheet(context, ref),
+              onAddGroup: () => _showGroupSheet(context, ref),
             ),
           );
         } else if (filteredGroups.isEmpty) {
@@ -131,7 +134,7 @@ class _ExpensesTagGroupsScreenState
               tooltip: l10n.expensesAddTagGroupCta,
               backgroundColor: colors.accent,
               foregroundColor: colors.accentInk,
-              onPressed: () => _showCreateGroupSheet(context, ref),
+              onPressed: () => _showGroupSheet(context, ref),
               child: const Icon(Icons.add),
             ),
       body: SafeArea(
@@ -162,8 +165,7 @@ class _ExpensesTagGroupsScreenState
                               top: HoomiSpacing.md,
                             ),
                             child: FilledButton.icon(
-                              onPressed: () =>
-                                  _showCreateGroupSheet(context, ref),
+                              onPressed: () => _showGroupSheet(context, ref),
                               icon: const Icon(Icons.add, size: 20),
                               label: Text(l10n.expensesAddTagGroupCta),
                             ),
@@ -297,6 +299,8 @@ class _TagGroupsList extends ConsumerWidget {
               shape: const Border(),
               title: Text(
                 group.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -318,11 +322,23 @@ class _TagGroupsList extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
-                    tooltip: l10n.expensesAddTagCta,
-                    icon: Icon(Icons.add, color: colors.accent),
-                    onPressed: () => context.push(
-                      Routes.expensesTagGroupDetail_(groupId: group.id),
-                    ),
+                    tooltip: l10n.expensesTagsTitle,
+                    icon: Icon(Icons.sell_outlined, color: colors.accent),
+                    onPressed: () async {
+                      await context.push(
+                        Routes.expensesTagGroupDetail_(groupId: group.id),
+                      );
+                      // Tags may have been added / edited in the group.
+                      await ref
+                          .read(tagGroupsListControllerProvider.notifier)
+                          .load();
+                    },
+                  ),
+                  IconButton(
+                    tooltip: l10n.expensesRenameTagGroup,
+                    icon: Icon(Icons.edit_outlined, color: colors.inkMuted),
+                    onPressed: () =>
+                        _showGroupSheet(context, ref, group: group),
                   ),
                   IconButton(
                     tooltip: l10n.expensesDeleteTagGroupConfirm,
@@ -342,8 +358,7 @@ class _TagGroupsList extends ConsumerWidget {
                   )
                 else
                   ...tags.map((tag) {
-                    final hex = tag.color.replaceFirst('#', '').padLeft(6, '0');
-                    final color = Color(int.parse('FF$hex', radix: 16));
+                    final color = hexStringToColor(tag.color);
                     return ListTile(
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: HoomiSpacing.lg,
@@ -404,6 +419,11 @@ Future<void> _confirmDeleteGroup(
           await ref
               .read(tagGroupsListControllerProvider.notifier)
               .delete(group.id);
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.expensesDeleteTagGroupSuccess)),
+            );
+          }
         } catch (_) {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -416,9 +436,13 @@ Future<void> _confirmDeleteGroup(
   );
 }
 
-// ─── Create Group Sheet ───────────────────────────────────────────────────────
+// ─── Create / Rename Group Sheet ─────────────────────────────────────────────
 
-Future<void> _showCreateGroupSheet(BuildContext context, WidgetRef ref) {
+Future<void> _showGroupSheet(
+  BuildContext context,
+  WidgetRef ref, {
+  TagGroupOut? group,
+}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -427,22 +451,28 @@ Future<void> _showCreateGroupSheet(BuildContext context, WidgetRef ref) {
         top: Radius.circular(HoomiSpacing.radiusXl),
       ),
     ),
-    builder: (_) => const _CreateTagGroupSheet(),
+    builder: (_) => _TagGroupSheet(group: group),
   );
 }
 
-class _CreateTagGroupSheet extends ConsumerStatefulWidget {
-  const _CreateTagGroupSheet();
+class _TagGroupSheet extends ConsumerStatefulWidget {
+  const _TagGroupSheet({this.group});
+
+  /// Non-null → rename mode.
+  final TagGroupOut? group;
 
   @override
-  ConsumerState<_CreateTagGroupSheet> createState() =>
-      _CreateTagGroupSheetState();
+  ConsumerState<_TagGroupSheet> createState() => _TagGroupSheetState();
 }
 
-class _CreateTagGroupSheetState extends ConsumerState<_CreateTagGroupSheet> {
-  final _controller = TextEditingController();
+class _TagGroupSheetState extends ConsumerState<_TagGroupSheet> {
+  late final _controller = TextEditingController(
+    text: widget.group?.name ?? '',
+  );
   final _formKey = GlobalKey<FormState>();
   var _saving = false;
+
+  bool get _isEdit => widget.group != null;
 
   @override
   void dispose() {
@@ -452,25 +482,25 @@ class _CreateTagGroupSheetState extends ConsumerState<_CreateTagGroupSheet> {
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
-    if (!_formKey.currentState!.validate()) return;
+    if (_saving || !_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
+    final messenger = ScaffoldMessenger.of(context);
+    final notifier = ref.read(tagGroupsListControllerProvider.notifier);
     try {
-      await ref
-          .read(tagGroupsListControllerProvider.notifier)
-          .create(_controller.text.trim());
+      if (_isEdit) {
+        await notifier.rename(widget.group!.id, _controller.text.trim());
+      } else {
+        await notifier.create(_controller.text.trim());
+      }
       if (mounted) Navigator.pop(context);
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.expensesTagGroupSaved)));
-      }
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesTagGroupSaved)),
+      );
     } catch (_) {
-      if (mounted) {
-        setState(() => _saving = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.expensesTagGroupSaveError)));
-      }
+      if (mounted) setState(() => _saving = false);
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesTagGroupSaveError)),
+      );
     }
   }
 
@@ -478,12 +508,15 @@ class _CreateTagGroupSheetState extends ConsumerState<_CreateTagGroupSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final title = _isEdit
+        ? l10n.expensesRenameTagGroup
+        : l10n.expensesAddTagGroupCta;
 
     return Padding(
-      padding: EdgeInsets.only(
+      padding: EdgeInsetsDirectional.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
-        left: HoomiSpacing.lg,
-        right: HoomiSpacing.lg,
+        start: HoomiSpacing.lg,
+        end: HoomiSpacing.lg,
         top: HoomiSpacing.lg,
       ),
       child: Form(
@@ -506,10 +539,14 @@ class _CreateTagGroupSheetState extends ConsumerState<_CreateTagGroupSheet> {
                 ),
               ),
 
-              Icon(Icons.add_circle_outline, size: 48, color: colors.accent),
+              Icon(
+                _isEdit ? Icons.edit_outlined : Icons.add_circle_outline,
+                size: 48,
+                color: colors.accent,
+              ),
               const SizedBox(height: HoomiSpacing.md),
               Text(
-                l10n.expensesAddTagGroupCta,
+                title,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -521,8 +558,13 @@ class _CreateTagGroupSheetState extends ConsumerState<_CreateTagGroupSheet> {
               TextFormField(
                 controller: _controller,
                 autofocus: true,
+                maxLength: 64,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _submit(),
                 decoration: InputDecoration(
                   labelText: l10n.expensesTagGroupNameLabel,
+                  counterText: '',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
                       HoomiOneUi.compactThumbnailRadius,
@@ -533,6 +575,10 @@ class _CreateTagGroupSheetState extends ConsumerState<_CreateTagGroupSheet> {
                   if (value == null || value.trim().isEmpty) {
                     return l10n.expensesTagGroupNameRequired;
                   }
+                  final taken = ref
+                      .read(tagGroupsListControllerProvider.notifier)
+                      .isNameTaken(value, exceptId: widget.group?.id);
+                  if (taken) return l10n.expensesTagGroupNameDuplicate;
                   return null;
                 },
               ),
@@ -542,15 +588,19 @@ class _CreateTagGroupSheetState extends ConsumerState<_CreateTagGroupSheet> {
                 child: FilledButton(
                   onPressed: _saving ? null : _submit,
                   child: _saving
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 24,
                           height: 24,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
-                            color: Colors.white,
+                            color: colors.accentInk,
                           ),
                         )
-                      : Text(l10n.expensesAddTagGroupCta),
+                      : Text(
+                          _isEdit
+                              ? l10n.commonSave
+                              : l10n.expensesAddTagGroupCta,
+                        ),
                 ),
               ),
               const SizedBox(height: HoomiSpacing.sm),
@@ -558,7 +608,7 @@ class _CreateTagGroupSheetState extends ConsumerState<_CreateTagGroupSheet> {
                 height: 48,
                 child: TextButton(
                   onPressed: _saving ? null : () => Navigator.pop(context),
-                  child: Text(l10n.expensesDeleteTagGroupCancel),
+                  child: Text(l10n.commonCancel),
                 ),
               ),
               const SizedBox(height: HoomiSpacing.lg),

@@ -33,7 +33,8 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
   final TextEditingController _searchController = TextEditingController();
   List<ItemSummary> _items = [];
   bool _loading = true;
-  String _error = '';
+  bool _error = false;
+  int _requestId = 0;
   Timer? _debounce;
 
   @override
@@ -58,16 +59,18 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
   }
 
   Future<void> _load(String query) async {
+    // Drop responses from superseded searches (typing fast).
+    final requestId = ++_requestId;
     setState(() {
       _loading = true;
-      _error = '';
+      _error = false;
     });
 
     try {
       final result = await ref
           .read(itemsRepositoryProvider)
           .fetchItems(ItemsQuery(search: query, pageSize: 50));
-      if (mounted) {
+      if (mounted && requestId == _requestId) {
         setState(() {
           _items = result.items;
           _loading = false;
@@ -75,13 +78,20 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
       }
     } catch (e) {
       printLog('[ItemParentPicker] _load failed: $e');
-      if (mounted) {
+      if (mounted && requestId == _requestId) {
         setState(() {
-          _error = e.toString();
+          _error = true;
           _loading = false;
         });
       }
     }
+  }
+
+  /// A descendant chosen as parent is rejected by the server on save (422
+  /// `parentId`, IT14); the form reports it.
+  void _select(ItemSummary item) {
+    widget.onSelect(item.id, item.name);
+    Navigator.of(context).pop();
   }
 
   @override
@@ -151,9 +161,9 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
       return const LoadingView();
     }
 
-    if (_error.isNotEmpty) {
+    if (_error) {
       return ErrorView(
-        message: _error,
+        message: l10n.itemFormParentLoadError,
         onRetry: () => _load(_searchController.text),
         retryLabel: l10n.itemFormSaveRetry,
       );
@@ -173,14 +183,13 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
       itemBuilder: (context, index) {
         final item = _items[index];
         if (item.id == widget.excludeItemId) return const SizedBox.shrink();
+        final selected = item.id == widget.currentParentId;
         return ListTile(
           title: Text(item.name),
           subtitle: item.location != null ? Text(item.location!.name) : null,
-          selected: item.id == widget.currentParentId,
-          onTap: () {
-            widget.onSelect(item.id, item.name);
-            Navigator.of(context).pop();
-          },
+          selected: selected,
+          trailing: selected ? const Icon(Icons.check) : null,
+          onTap: () => _select(item),
         );
       },
     );

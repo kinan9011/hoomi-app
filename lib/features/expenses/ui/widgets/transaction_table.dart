@@ -3,11 +3,13 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hidden_amount_text.dart';
 import '../../../../core/widgets/meta_chip.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../models/transaction_list_out.dart';
+import '../../models/expenses_money.dart';
 
 /// One UI compliant data table for transaction listings on tablet and desktop screens.
 class TransactionTable extends StatelessWidget {
@@ -21,6 +23,7 @@ class TransactionTable extends StatelessWidget {
     required this.onEdit,
     required this.onDelete,
     required this.onTap,
+    this.onSelectAll,
   });
 
   final TransactionListOut data;
@@ -31,6 +34,10 @@ class TransactionTable extends StatelessWidget {
   final void Function(String) onEdit;
   final void Function(String) onDelete;
   final void Function(String) onTap;
+
+  /// Header "select all" checkbox. Without it DataTable would call every
+  /// row's toggle, which inverts a partial selection instead of selecting all.
+  final ValueChanged<bool?>? onSelectAll;
 
   String _sign(TransactionType t) => switch (t) {
     TransactionType.income => '+',
@@ -56,6 +63,9 @@ class TransactionTable extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final dateFormat = DateFormat.yMd(
+      Localizations.localeOf(context).toString(),
+    );
 
     return HoomiOneUiFocusBlock(
       padding: EdgeInsets.zero,
@@ -149,9 +159,11 @@ class TransactionTable extends StatelessWidget {
             rows: data.transactions.map((t) {
               final acc = accountsById[t.accountId];
               final cat = categoriesById[t.categoryId ?? ''];
-              final formattedAmount = double.tryParse(t.amount) != null
-                  ? NumberFormat('#,##0.00').format(double.parse(t.amount))
-                  : t.amount;
+              final formattedAmount = formatExpensesMoney(
+                context,
+                t.displayAmount,
+                currency: acc?.currency,
+              );
 
               return DataRow(
                 selected: selectedIds.contains(t.id),
@@ -159,7 +171,7 @@ class TransactionTable extends StatelessWidget {
                 cells: [
                   DataCell(
                     Text(
-                      t.date == null ? '-' : DateFormat.yMd().format(t.date!),
+                      t.date == null ? '-' : dateFormat.format(t.date!),
                       style: HoomiOneUi.body(
                         context,
                       )?.copyWith(fontWeight: FontWeight.w500),
@@ -211,8 +223,10 @@ class TransactionTable extends StatelessWidget {
                     onTap: () => onTap(t.id),
                   ),
                   DataCell(
-                    Text(
-                      '${_sign(t.type)}$formattedAmount ${acc?.currency.toUpperCase() ?? ''}',
+                    HiddenAmountText(
+                      text: '${_sign(t.type)}$formattedAmount',
+                      hidden: t.hideAmount,
+                      revealKey: t.id,
                       style: HoomiOneUi.body(context)?.copyWith(
                         color: _typeColor(t.type, colors),
                         fontWeight: FontWeight.w700,
@@ -226,7 +240,7 @@ class TransactionTable extends StatelessWidget {
                       children: [
                         IconButton(
                           icon: const Icon(Icons.edit_outlined, size: 18),
-                          tooltip: l10n.expensesTransactionsTitle,
+                          tooltip: l10n.edit,
                           onPressed: () => onEdit(t.id),
                         ),
                         IconButton(
@@ -235,9 +249,7 @@ class TransactionTable extends StatelessWidget {
                             size: 18,
                             color: colors.danger,
                           ),
-                          tooltip: l10n.expensesTransactionsAllDeleteSelected(
-                            1,
-                          ),
+                          tooltip: l10n.delete,
                           onPressed: () => onDelete(t.id),
                         ),
                       ],
@@ -247,6 +259,7 @@ class TransactionTable extends StatelessWidget {
               );
             }).toList(),
             showCheckboxColumn: true,
+            onSelectAll: onSelectAll,
           ),
         ),
       ),

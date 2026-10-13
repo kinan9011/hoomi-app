@@ -196,6 +196,23 @@ class UtilitiesRepository {
     );
   }
 
+  /// Newest reading, or null when the meter has none. The list endpoint pages
+  /// oldest-first with a fixed size (ignoring `order`), so the newest sits on
+  /// the last page; a newest-first server has it on page 1.
+  Future<MeterReadingOut?> fetchLatestReading(String meterId) async {
+    final first = await fetchReadings(meterId);
+    var items = first.items;
+    final ascending =
+        items.length > 1 &&
+        items.first.readingAt.isBefore(items.last.readingAt);
+    if (ascending && first.total > items.length) {
+      final lastPage = (first.total + items.length - 1) ~/ items.length;
+      items = (await fetchReadings(meterId, page: lastPage)).items;
+    }
+    if (items.isEmpty) return null;
+    return items.reduce((a, b) => b.readingAt.isAfter(a.readingAt) ? b : a);
+  }
+
   Future<MeterReadingOut> createReading(
     String meterId,
     MeterReadingCreate request, {
@@ -294,15 +311,17 @@ class UtilitiesRepository {
     if (q != null) {
       if (q.granularity != null) {
         params['granularity'] = switch (q.granularity!) {
-          StatsGranularity.day => 'day',
-          StatsGranularity.week => 'week',
-          StatsGranularity.month => 'month',
-          StatsGranularity.quarter => 'quarter',
-          StatsGranularity.year => 'year',
+          // Backend buckets on daily|weekly|monthly|quarterly|yearly; any
+          // other value yields one point per reading.
+          StatsGranularity.day => 'daily',
+          StatsGranularity.week => 'weekly',
+          StatsGranularity.month => 'monthly',
+          StatsGranularity.quarter => 'quarterly',
+          StatsGranularity.year => 'yearly',
         };
       }
-      if (q.from != null) params['from'] = apiDateWithMidnightUTC(q.from!);
-      if (q.to != null) params['to'] = apiDateWithMidnightUTC(q.to!);
+      if (q.from != null) params['from'] = _dayStart(q.from!);
+      if (q.to != null) params['to'] = _dayEnd(q.to!);
       if (q.compare != null) params['compare'] = q.compare;
     }
     final response = await _guard(
@@ -313,30 +332,6 @@ class UtilitiesRepository {
       ),
     );
     return MeterStatsOut.fromJson(response.data ?? const {});
-  }
-
-  Future<List<MeterReadingOut>> fetchAllReadings(
-    String meterId, {
-    int limit = 10000,
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        UtilitiesApiPaths.readings(meterId),
-        queryParameters: {
-          'page': 1,
-          'limit': limit,
-          'orderBy': 'recordedAt',
-          'order': 'asc',
-        },
-        cancelToken: cancelToken,
-      ),
-    );
-    final data = response.data ?? const <String, dynamic>{};
-    return (data['items'] as List<dynamic>? ?? [])
-        .whereType<Map<String, dynamic>>()
-        .map(MeterReadingOut.fromJson)
-        .toList(growable: false);
   }
 
   // ─── Prepayments ──────────────────────────────────────────────────────────────
@@ -487,9 +482,15 @@ class UtilitiesRepository {
     DateTime? to,
     CancelToken? cancelToken,
   }) async {
-    final params = <String, dynamic>{};
-    if (from != null) params['from'] = apiDateWithMidnightUTC(from);
-    if (to != null) params['to'] = apiDateWithMidnightUTC(to);
+    // The server rejects spans over 2 years; clamp [from] so long-lived
+    // meters still export their most recent 2 years.
+    final end = to ?? DateTime.now();
+    final earliest = DateTime(end.year, end.month, end.day - 728);
+    final start = from == null || from.isBefore(earliest) ? earliest : from;
+    final params = <String, dynamic>{
+      'from': _dayStart(start),
+      'to': _dayEnd(end),
+    };
     final response = await _guard(
       () => _dio.get<List<int>>(
         UtilitiesApiPaths.readingsCsv(meterId),
@@ -547,6 +548,18 @@ class UtilitiesRepository {
       ),
     );
     return IngestResponse.fromJson(response.data ?? const {});
+  }
+
+  /// Local midnight of [d]'s calendar day, as an RFC 3339 UTC instant.
+  static String _dayStart(DateTime d) {
+    final l = d.toLocal();
+    return apiDateTime(DateTime(l.year, l.month, l.day));
+  }
+
+  /// Last second of [d]'s local calendar day, so ranges include today.
+  static String _dayEnd(DateTime d) {
+    final l = d.toLocal();
+    return apiDateTime(DateTime(l.year, l.month, l.day, 23, 59, 59));
   }
 
   // ─── Guard ───────────────────────────────────────────────────────────────────

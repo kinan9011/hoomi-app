@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
 import 'package:hoomi_app/core/offline/pending_sync_registry.dart';
@@ -14,6 +15,8 @@ class _MockMaintenanceRepository extends Mock
     implements MaintenanceRepository {}
 
 void main() {
+  setUpAll(() => registerFallbackValue(const MaintenanceEntryUpdate(name: '')));
+
   late AppDatabase db;
   late OutboxController outbox;
   late _MockMaintenanceRepository inner;
@@ -55,11 +58,43 @@ void main() {
       name: 'Test $id',
       itemId: 'item-1',
       itemName: 'Test Item',
-      itemID: 'item-1',
       scheduledDate: scheduledDate,
       completedDate: completedDate,
       recurringIntervalDays: recurringIntervalDays,
     );
+  }
+
+  void stubFetch(Future<MaintenancePage> Function(Invocation) answer) {
+    when(
+      () => inner.fetchMaintenance(
+        status: any(named: 'status'),
+        page: any(named: 'page'),
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(answer);
+  }
+
+  void stubUpdate(MaintenanceEntrySummary result) {
+    when(
+      () => inner.updateEntry(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => result);
+  }
+
+  Future<List<MaintenancePage>> cachedPages() async {
+    final rows = await (db.select(
+      db.cachedEntities,
+    )..where((t) => t.entityType.equals('maintenance_list'))).get();
+    return [
+      for (final r in rows)
+        MaintenancePage.fromJson(
+          jsonDecode(r.payloadJson) as Map<String, dynamic>,
+        ),
+    ];
   }
 
   group('fetchMaintenance', () {
@@ -98,33 +133,57 @@ void main() {
       );
     });
 
-    test('cache hit returns from cache without calling network', () async {
-      final page = MaintenancePage(
-        items: [entry(id: 'm1', scheduledDate: DateTime.utc(2026, 7, 15))],
-        total: 1,
-        page: 1,
-        pageSize: 25,
-      );
-      when(
-        () => inner.fetchMaintenance(
-          status: any(named: 'status'),
-          page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => page);
-
-      await repo.fetchMaintenance(status: 'scheduled');
-      final result2 = await repo.fetchMaintenance(status: 'scheduled');
-      expect(result2.items.first.id, 'm1');
-      verify(
-        () => inner.fetchMaintenance(
-          status: 'scheduled',
+    test('is network-first: every read refreshes the cache', () async {
+      var call = 0;
+      stubFetch((_) async {
+        call++;
+        return MaintenancePage(
+          items: [entry(id: 'm$call')],
+          total: 1,
           page: 1,
           pageSize: 25,
-          cancelToken: null,
-        ),
-      ).called(1);
+        );
+      });
+
+      await repo.fetchMaintenance(status: 'scheduled');
+      final second = await repo.fetchMaintenance(status: 'scheduled');
+
+      expect(second.items.single.id, 'm2');
+      expect((await cachedPages()).single.items.single.id, 'm2');
+    });
+
+    test('serves the cached page when the network fails', () async {
+      stubFetch(
+        (_) async => MaintenancePage(items: [entry(id: 'm1')], total: 1),
+      );
+      await repo.fetchMaintenance(status: 'scheduled');
+      stubFetch((_) async => throw const NetworkException(message: 'offline'));
+
+      final result = await repo.fetchMaintenance(status: 'scheduled');
+
+      expect(result.items.single.id, 'm1');
+    });
+
+    test('rethrows a network failure with nothing cached', () async {
+      stubFetch((_) async => throw const NetworkException(message: 'offline'));
+      expect(
+        () => repo.fetchMaintenance(status: 'scheduled'),
+        throwsA(isA<NetworkException>()),
+      );
+    });
+
+    test('does not mask auth errors with cached data', () async {
+      stubFetch(
+        (_) async => MaintenancePage(items: [entry(id: 'm1')], total: 1),
+      );
+      await repo.fetchMaintenance(status: 'scheduled');
+      stubFetch(
+        (_) async => throw const ForbiddenException(message: 'no access'),
+      );
+      expect(
+        () => repo.fetchMaintenance(status: 'scheduled'),
+        throwsA(isA<ForbiddenException>()),
+      );
     });
 
     test('group isolation: group 2 cannot see group 1 cache', () async {
@@ -164,128 +223,91 @@ void main() {
     });
   });
 
-  group('markComplete', () {
+  group('updateEntry', () {
+    const request = MaintenanceEntryUpdate(
+      name: 'Test m1',
+      completedDate: null,
+      cost: 12.5,
+      description: 'notes',
+      recurringIntervalDays: 30,
+    );
+
+    test('enqueues the full PUT body and dispatches it', () async {
+      final body = request.copyWith(completedDate: DateTime(2026, 7, 25));
+      stubUpdate(entry(id: 'm1', completedDate: DateTime(2026, 7, 25)));
+
+      final result = await repo.updateEntry('m1', body);
+
+      expect(result.completedDate, isNotNull);
+      final rows = await db.select(db.outboxEntries).get();
+      expect(rows, hasLength(1));
+      expect(rows.single.entityType, 'maintenance_entry');
+      expect(rows.single.operation, 'update');
+      expect(rows.single.status, 'synced');
+      final payload = jsonDecode(rows.single.payloadJson) as Map;
+      expect(payload['kind'], 'put');
+      expect(payload['request'], body.toJson());
+      verify(() => inner.updateEntry('m1', body, cancelToken: null)).called(1);
+    });
+
     test(
-      'enqueues outbox row with operation=update, kind=markComplete',
+      'completing moves the entry out of the cached Scheduled page',
       () async {
-        final updated = entry(
-          id: 'm1',
-          scheduledDate: DateTime.utc(2026, 7, 15),
-          completedDate: DateTime.utc(2026, 7, 25),
-        );
-        when(
-          () => inner.markComplete(
-            any(),
-            name: any(named: 'name'),
-            cancelToken: any(named: 'cancelToken'),
+        stubFetch(
+          (_) async => MaintenancePage(
+            items: [
+              entry(id: 'm1', scheduledDate: DateTime(2026, 7, 15)),
+              entry(id: 'm2', scheduledDate: DateTime(2026, 7, 20)),
+            ],
+            total: 2,
           ),
-        ).thenAnswer((_) async => updated);
+        );
+        await repo.fetchMaintenance(status: 'scheduled');
+        stubUpdate(entry(id: 'm1', completedDate: DateTime(2026, 7, 25)));
 
-        await repo.markComplete('m1', name: 'Test m1');
+        await repo.updateEntry(
+          'm1',
+          request.copyWith(
+            scheduledDate: DateTime(2026, 7, 15),
+            completedDate: DateTime(2026, 7, 25),
+          ),
+        );
 
-        final outboxRows = await db.select(db.outboxEntries).get();
-        expect(outboxRows, hasLength(1));
-        expect(outboxRows.first.entityType, 'maintenance_entry');
-        expect(outboxRows.first.operation, 'update');
-        final payload =
-            jsonDecode(outboxRows.first.payloadJson) as Map<String, dynamic>;
-        expect(payload['id'], 'm1');
-        expect(payload['kind'], 'markComplete');
-        expect(payload['name'], 'Test m1');
+        final page = (await cachedPages()).single;
+        expect(page.items.map((e) => e.id), ['m2']);
+        expect(page.total, 1);
+        final detail =
+            await (db.select(db.cachedEntities)
+                  ..where((t) => t.entityType.equals('maintenance_entry'))
+                  ..where((t) => t.entityId.equals('m1')))
+                .getSingle();
+        final cached = MaintenanceEntrySummary.fromJson(
+          jsonDecode(detail.payloadJson) as Map<String, dynamic>,
+        );
+        expect(cached.completedDate, DateTime(2026, 7, 25));
+        expect(cached.cost, 12.5);
+        expect(cached.recurringIntervalDays, 30);
       },
     );
 
-    test('applies optimistic completedDate to existing cache entry', () async {
-      final page = MaintenancePage(
-        items: [entry(id: 'm1', scheduledDate: DateTime.utc(2026, 7, 15))],
-        total: 1,
-        page: 1,
-        pageSize: 25,
-      );
-      when(
-        () => inner.fetchMaintenance(
-          status: any(named: 'status'),
-          page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-          cancelToken: any(named: 'cancelToken'),
+    test('snoozing updates the entry in place on the cached page', () async {
+      stubFetch(
+        (_) async => MaintenancePage(
+          items: [entry(id: 'm1', scheduledDate: DateTime(2026, 7, 15))],
+          total: 1,
         ),
-      ).thenAnswer((_) async => page);
+      );
       await repo.fetchMaintenance(status: 'scheduled');
+      stubUpdate(entry(id: 'm1', scheduledDate: DateTime(2026, 8, 15)));
 
-      final updated = entry(
-        id: 'm1',
-        scheduledDate: DateTime.utc(2026, 7, 15),
-        completedDate: DateTime.utc(2026, 7, 25),
-      );
-      when(
-        () => inner.markComplete(
-          any(),
-          name: any(named: 'name'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => updated);
-
-      await repo.markComplete('m1', name: 'Test m1');
-
-      final detailRows =
-          await (db.select(db.cachedEntities)
-                ..where((t) => t.entityType.equals('maintenance_entry'))
-                ..where((t) => t.entityId.equals('m1')))
-              .get();
-      expect(detailRows, hasLength(1));
-      final cached =
-          jsonDecode(detailRows.first.payloadJson) as Map<String, dynamic>;
-      expect(cached['completedDate'], isNotNull);
-    });
-
-    test('returns server response and marks outbox synced', () async {
-      final updated = entry(id: 'm1', completedDate: DateTime.utc(2026, 7, 25));
-      when(
-        () => inner.markComplete(
-          any(),
-          name: any(named: 'name'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => updated);
-
-      final result = await repo.markComplete('m1', name: 'Test m1');
-      expect(result.id, 'm1');
-      expect(result.completedDate, isNotNull);
-
-      final outboxRows = await db.select(db.outboxEntries).get();
-      expect(outboxRows, hasLength(1));
-      expect(outboxRows.first.status, 'synced');
-    });
-  });
-
-  group('snoozeEntry', () {
-    test('enqueues outbox row with kind=snooze and newScheduledDate', () async {
-      when(
-        () => inner.snoozeEntry(
-          any(),
-          name: any(named: 'name'),
-          newScheduledDate: any(named: 'newScheduledDate'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((inv) async {
-        return entry(
-          id: 'm1',
-          scheduledDate: inv.namedArguments[#newScheduledDate] as DateTime,
-        );
-      });
-
-      await repo.snoozeEntry(
+      await repo.updateEntry(
         'm1',
-        name: 'Test m1',
-        newScheduledDate: DateTime.utc(2026, 8, 15),
+        request.copyWith(scheduledDate: DateTime(2026, 8, 15)),
       );
 
-      final outboxRows = await db.select(db.outboxEntries).get();
-      expect(outboxRows, hasLength(1));
-      final payload =
-          jsonDecode(outboxRows.first.payloadJson) as Map<String, dynamic>;
-      expect(payload['kind'], 'snooze');
-      expect(payload['newScheduledDate'], '2026-08-15T00:00:00.000Z');
+      final page = (await cachedPages()).single;
+      expect(page.items.single.scheduledDate, DateTime(2026, 8, 15));
+      expect(page.total, 1);
     });
   });
 
@@ -327,6 +349,7 @@ void main() {
                   ..where((t) => t.entityId.equals('m1')))
                 .get();
         expect(detailRows, isEmpty);
+        expect((await cachedPages()).single.items, isEmpty);
       },
     );
   });
@@ -439,16 +462,12 @@ void main() {
         db: db,
         activeGroupId: () => groupId,
       );
-      final updated = entry(id: 'm1', completedDate: DateTime.utc(2026, 7, 25));
-      when(
-        () => inner.markComplete(
-          any(),
-          name: any(named: 'name'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => updated);
+      stubUpdate(entry(id: 'm1', completedDate: DateTime(2026, 7, 25)));
 
-      final result = await noOutboxRepo.markComplete('m1', name: 'Test m1');
+      final result = await noOutboxRepo.updateEntry(
+        'm1',
+        const MaintenanceEntryUpdate(name: 'Test m1'),
+      );
       expect(result.id, 'm1');
 
       final outboxRows = await db.select(db.outboxEntries).get();

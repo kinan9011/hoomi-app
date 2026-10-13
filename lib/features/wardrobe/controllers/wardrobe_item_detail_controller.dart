@@ -4,11 +4,11 @@
 //
 // Backend blockers this controller is deliberately built around (see
 // docs/wardrobe/CONTRACT.md):
-//  - GET /items/{id} on a soft-deleted item 500s, not 404s — a 500 here is
-//    surfaced as a plain failure, never special-cased as "deleted".
-//  - Create/update validation errors are pre-parsed into `fieldErrors` by
-//    the repository's `_mapItemWriteError` — this controller only forwards
-//    the resulting ValidationException, it never re-parses `error` itself.
+//  - GET /items/{id} on a missing or soft-deleted item is 404 (WR16) →
+//    `notFound`; a 500 stays a plain retryable failure.
+//  - Create/update validation errors are 422 `{error, fields}` (WR17): the
+//    shared mapper's ValidationException carries `fieldErrors`, which this
+//    controller only forwards.
 //  - Photo PATCH is all-or-nothing for private/exportable/aiShareable — the
 //    controller always sends the full desired trio, never a partial diff.
 //  - wear/today-count 404s vs wear/status 422s for the same underlying
@@ -238,26 +238,33 @@ class WardrobeItemDetailController
       );
       if (!mounted) return false;
 
-      final location = await _tolerant(
+      // The secondary sections are independent — fetch them in parallel so
+      // the detail screen isn't five round trips slower than it needs to be.
+      final locationFuture = _tolerant(
         () => _repository.fetchItemLocation(
           state.itemId,
           cancelToken: _cancelToken,
         ),
       );
-      final photos = await _tolerant(
+      final photosFuture = _tolerant(
         () => _repository.fetchPhotos(state.itemId, cancelToken: _cancelToken),
       );
-      final timeline = await _tolerant(
+      final timelineFuture = _tolerant(
         () =>
             _repository.fetchTimeline(state.itemId, cancelToken: _cancelToken),
       );
-      final todayCount = await _tolerant(
+      final todayCountFuture = _tolerant(
         () => _repository.fetchTodayCount(
           state.itemId,
           cancelToken: _cancelToken,
         ),
       );
-      final costPerWearRow = await _fetchCostPerWearRow();
+      final costPerWearFuture = _fetchCostPerWearRow();
+      final location = await locationFuture;
+      final photos = await photosFuture;
+      final timeline = await timelineFuture;
+      final todayCount = await todayCountFuture;
+      final costPerWearRow = await costPerWearFuture;
       if (!mounted) return false;
 
       state = state.copyWith(
@@ -295,9 +302,8 @@ class WardrobeItemDetailController
         error: error,
       );
     } else {
-      // Includes the confirmed items.md blocker: a soft-deleted item's GET
-      // 500s instead of 404ing. Never special-case a 500 as "deleted" — it
-      // surfaces as a plain retryable failure.
+      // Never special-case a 500 as "deleted" — it surfaces as a plain
+      // retryable failure.
       state = state.copyWith(
         status: state.item == null
             ? WardrobeItemDetailStatus.failure
@@ -329,7 +335,10 @@ class WardrobeItemDetailController
     try {
       return await action();
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) rethrow;
+      // A cancel only happens on dispose; swallowing it (instead of
+      // rethrowing) keeps the parallel section fetches in [_loadDetail]
+      // from leaving unhandled errors behind — callers check `mounted`.
+      if (e.type == DioExceptionType.cancel) return null;
       printError(
         e,
         null,
@@ -397,10 +406,9 @@ class WardrobeItemDetailController
     try {
       await _repository.deleteItem(state.itemId, cancelToken: _cancelToken);
       if (!mounted) return true;
-      state = state.copyWith(
-        deleteStatus: WardrobeMutationStatus.success,
-        clearItem: true,
-      );
+      // The last loaded item is kept (not cleared) so the screen can keep
+      // rendering through the pop transition after a successful delete.
+      state = state.copyWith(deleteStatus: WardrobeMutationStatus.success);
       return true;
     } catch (error) {
       if (!mounted) return false;

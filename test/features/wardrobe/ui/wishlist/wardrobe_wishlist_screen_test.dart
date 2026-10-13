@@ -11,7 +11,8 @@ import 'package:hoomi_app/features/wardrobe/ui/wishlist/wardrobe_wishlist_screen
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockWishlistRepository extends Mock implements WardrobeWishlistRepository {}
+class _MockWishlistRepository extends Mock
+    implements WardrobeWishlistRepository {}
 
 void main() {
   late _MockWishlistRepository repository;
@@ -67,7 +68,9 @@ void main() {
     expect(find.byIcon(Icons.add), findsWidgets);
   });
 
-  testWidgets('renders wishlist cards with priority and target price', (tester) async {
+  testWidgets('renders wishlist cards with priority and target price', (
+    tester,
+  ) async {
     when(
       () => repository.fetchWishlist(
         includeFulfilled: any(named: 'includeFulfilled'),
@@ -94,6 +97,6 @@ void main() {
 
     expect(find.text('Italian Wool Overcoat'), findsOneWidget);
     expect(find.text('High priority'), findsOneWidget);
-    expect(find.text('250.00 EUR'), findsOneWidget);
+    expect(find.text('€250.00'), findsOneWidget);
   });
 }

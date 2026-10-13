@@ -8,6 +8,7 @@ import '../../tags/data/tags_repository.dart';
 import '../../tags/models/tag_models.dart';
 import '../models/location_models.dart';
 import 'locations_repository.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 enum TaxonomyLoadStatus { initial, loading, loaded, empty, failure }
 
@@ -130,6 +131,9 @@ class TaxonomyState {
 
 final taxonomyControllerProvider =
     StateNotifierProvider<TaxonomyController, TaxonomyState>((ref) {
+      // Rebuild for the new collection after a switch (shell keeps this
+      // alive); `select` compares by value so startup re-sets are no-ops.
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       final controller = TaxonomyController(
@@ -165,6 +169,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
+    if (!mounted) return;
     state = state.copyWith(
       locationsStatus: TaxonomyLoadStatus.loading,
       tagsStatus: TaxonomyLoadStatus.loading,
@@ -176,6 +181,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
   }
 
   Future<void> refresh() async {
+    if (!mounted) return;
     state = state.copyWith(
       isRefreshing: true,
       clearLocationsError: true,
@@ -185,7 +191,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     try {
       await _reloadData();
     } finally {
-      state = state.copyWith(isRefreshing: false);
+      if (mounted) state = state.copyWith(isRefreshing: false);
     }
   }
 
@@ -198,7 +204,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     state = state.copyWith(expandedLocationIds: next);
   }
 
-  Future<void> createLocation(
+  Future<bool> createLocation(
     LocationCreateInput input, {
     Iterable<String> activeLocationFilterIds = const <String>[],
     Iterable<String> activeTagFilterIds = const <String>[],
@@ -210,7 +216,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     );
   }
 
-  Future<void> updateLocation(
+  Future<bool> updateLocation(
     String id,
     LocationUpdateInput input, {
     Iterable<String> activeLocationFilterIds = const <String>[],
@@ -223,19 +229,20 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     );
   }
 
-  Future<void> deleteLocation(
+  Future<bool> deleteLocation(
     String id, {
+    LocationItemsOnDelete items = LocationItemsOnDelete.none,
     Iterable<String> activeLocationFilterIds = const <String>[],
     Iterable<String> activeTagFilterIds = const <String>[],
   }) {
     return _runMutation(
-      action: () => _locationsRepository.deleteLocation(id),
+      action: () => _locationsRepository.deleteLocation(id, items: items),
       activeLocationFilterIds: activeLocationFilterIds,
       activeTagFilterIds: activeTagFilterIds,
     );
   }
 
-  Future<void> createTag(
+  Future<bool> createTag(
     TagCreateInput input, {
     Iterable<String> activeLocationFilterIds = const <String>[],
     Iterable<String> activeTagFilterIds = const <String>[],
@@ -247,7 +254,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     );
   }
 
-  Future<void> updateTag(
+  Future<bool> updateTag(
     String id,
     TagUpdateInput input, {
     Iterable<String> activeLocationFilterIds = const <String>[],
@@ -260,7 +267,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     );
   }
 
-  Future<void> deleteTag(
+  Future<bool> deleteTag(
     String id, {
     Iterable<String> activeLocationFilterIds = const <String>[],
     Iterable<String> activeTagFilterIds = const <String>[],
@@ -337,6 +344,11 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
       tagsError = error;
     }
 
+    // The provider is rebuilt on group switch and on every location/tag
+    // WebSocket event (which our own mutations trigger), so this controller
+    // may be gone by the time the requests return.
+    if (!mounted) return;
+
     final resolvedLocationTree = nextLocationTree ?? state.locationTree;
     final resolvedTags = nextTags ?? state.tags;
     final prunedExpanded = _pruneExpandedIds(
@@ -367,20 +379,39 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     );
   }
 
-  Future<void> _runMutation({
+  /// Runs [action] and reloads. Returns whether the mutation itself
+  /// succeeded — callers should use this rather than reading
+  /// `mutationStatus` afterwards, because a WebSocket echo of the mutation
+  /// can rebuild the provider (fresh, idle state) before the await returns.
+  Future<bool> _runMutation({
     required Future<void> Function() action,
     required Iterable<String> activeLocationFilterIds,
     required Iterable<String> activeTagFilterIds,
   }) async {
-    state = state.copyWith(
-      mutationStatus: TaxonomyMutationStatus.submitting,
-      clearMutationError: true,
-      clearMutationNote: true,
-    );
+    if (mounted) {
+      state = state.copyWith(
+        mutationStatus: TaxonomyMutationStatus.submitting,
+        clearMutationError: true,
+        clearMutationNote: true,
+      );
+    }
 
     try {
       await action();
+    } catch (error) {
+      printError(error, null, '[TaxonomyController] _runMutation failed');
+      if (mounted) {
+        state = state.copyWith(
+          mutationStatus: TaxonomyMutationStatus.failure,
+          mutationError: error,
+        );
+      }
+      return false;
+    }
+
+    try {
       await _reloadData();
+      if (!mounted) return true;
 
       final staleIds = findStaleFilterIds(
         activeLocationIds: activeLocationFilterIds,
@@ -403,12 +434,18 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
         ),
       );
     } catch (error) {
-      printError(error, null, '[TaxonomyController] _runMutation failed');
-      state = state.copyWith(
-        mutationStatus: TaxonomyMutationStatus.failure,
-        mutationError: error,
-      );
+      // The mutation landed; only the follow-up reload failed.
+      printError(error, null, '[TaxonomyController] reload after mutation');
+      if (mounted) {
+        state = state.copyWith(
+          mutationStatus: TaxonomyMutationStatus.success,
+          mutationNote: const TaxonomyMutationNote(
+            type: TaxonomyMutationNoteType.refreshFailure,
+          ),
+        );
+      }
     }
+    return true;
   }
 
   TaxonomyLoadStatus _resolveStatus({

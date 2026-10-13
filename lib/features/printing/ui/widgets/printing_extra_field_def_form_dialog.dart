@@ -2,8 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_extra_field_defs_controller.dart';
 import '../../models/printing_models.dart';
+
+/// Localized label for an extra-field `fieldType` (raw value as fallback).
+String localizedExtraFieldType(String type, AppLocalizations l10n) =>
+    switch (type) {
+      'text' => l10n.printingExtraFieldTypeText,
+      'number' => l10n.printingExtraFieldTypeNumber,
+      'select' => l10n.printingExtraFieldTypeSelect,
+      'multiselect' => l10n.printingExtraFieldTypeMultiselect,
+      'date' => l10n.printingExtraFieldTypeDate,
+      'boolean' => l10n.printingExtraFieldTypeBoolean,
+      _ => type,
+    };
+
+/// Localized label for an extra-field `entityType`.
+String localizedExtraFieldEntity(String entityType, AppLocalizations l10n) =>
+    switch (entityType) {
+      'manufacturer' => l10n.printingExtraFieldsEntityManufacturer,
+      'filament' => l10n.printingExtraFieldsEntityFilament,
+      _ => l10n.printingExtraFieldsEntitySpool,
+    };
 
 /// AlertDialog for creating or editing an extra-field definition.
 ///
@@ -46,6 +67,7 @@ class _PrintingExtraFieldDefFormDialogState
   late String _fieldType;
   late List<String> _choices;
   bool _submitting = false;
+  bool _showChoicesError = false;
 
   bool get _isEditing => widget.existing != null;
 
@@ -83,6 +105,7 @@ class _PrintingExtraFieldDefFormDialogState
     setState(() {
       _choices = [..._choices, raw]..sort();
       _choiceCtrl.clear();
+      _showChoicesError = false;
     });
   }
 
@@ -91,20 +114,30 @@ class _PrintingExtraFieldDefFormDialogState
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    final l10n = AppLocalizations.of(context)!;
+    // A choice typed but not yet added would otherwise be silently lost.
+    if (_hasChoices) _addChoice();
+    final formValid = _formKey.currentState!.validate();
+    if (!formValid || (_hasChoices && _choices.isEmpty)) {
+      setState(() => _showChoicesError = _hasChoices && _choices.isEmpty);
+      return;
+    }
     setState(() => _submitting = true);
 
     final name = _nameCtrl.text.trim();
-    final unit = _unitCtrl.text.trim().isEmpty ? null : _unitCtrl.text.trim();
-    final defaultValue = _defaultCtrl.text.trim().isEmpty
-        ? null
-        : _defaultCtrl.text.trim();
+    final unit = _isNumeric && _unitCtrl.text.trim().isNotEmpty
+        ? _unitCtrl.text.trim()
+        : null;
+    final defaultValue = _normalizedDefault();
     final sortOrder = int.tryParse(_sortCtrl.text.trim()) ?? 0;
+    final choices = _hasChoices ? List.of(_choices) : const <String>[];
+    final messenger = ScaffoldMessenger.of(context);
 
     try {
       final notifier = ref.read(
         printingExtraFieldDefsControllerProvider.notifier,
       );
+      // Both calls rethrow on failure.
       if (_isEditing) {
         await notifier.updateExtraFieldDef(
           widget.existing!.id,
@@ -113,7 +146,7 @@ class _PrintingExtraFieldDefFormDialogState
             fieldType: _fieldType,
             unit: unit,
             defaultValue: defaultValue,
-            choices: _hasChoices ? List.of(_choices) : const <String>[],
+            choices: choices,
             multiChoice: _fieldType == 'multiselect',
             sortOrder: sortOrder,
           ),
@@ -126,44 +159,66 @@ class _PrintingExtraFieldDefFormDialogState
             fieldType: _fieldType,
             unit: unit,
             defaultValue: defaultValue,
-            choices: _hasChoices ? List.of(_choices) : const <String>[],
+            choices: choices,
             multiChoice: _fieldType == 'multiselect',
             sortOrder: sortOrder,
           ),
         );
       }
       if (!mounted) return;
-      final state = ref.read(printingExtraFieldDefsControllerProvider);
-      if (state.mutationStatus ==
-          PrintingExtraFieldDefsMutationStatus.failure) {
-        setState(() => _submitting = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Failed to save extra field. Try again.'),
-          ),
-        );
-      } else {
-        Navigator.of(context).pop();
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Extra field "$name" saved.')));
-      }
+      Navigator.of(context).pop();
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.printingExtraFieldSaved(name))),
+      );
     } catch (_) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to save extra field. Try again.')),
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.printingExtraFieldSaveFailed)),
       );
     }
   }
 
+  /// Trimmed default value in the canonical form the backend stores
+  /// ("1.75" not "1,75"), or null when empty.
+  String? _normalizedDefault() {
+    final raw = _defaultCtrl.text.trim();
+    if (raw.isEmpty) return null;
+    return switch (_fieldType) {
+      'number' => raw.replaceAll(',', '.'),
+      'boolean' => raw.toLowerCase(),
+      _ => raw,
+    };
+  }
+
+  String? _validateDefault(String? v, AppLocalizations l10n) {
+    final raw = v?.trim() ?? '';
+    if (raw.isEmpty) return null;
+    final ok = switch (_fieldType) {
+      'number' => double.tryParse(raw.replaceAll(',', '.')) != null,
+      'date' =>
+        RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw) &&
+            DateTime.tryParse(raw) != null,
+      'boolean' => const {'true', 'false'}.contains(raw.toLowerCase()),
+      'select' => _choices.contains(raw),
+      _ => true,
+    };
+    return ok ? null : l10n.printingExtraFieldDefaultInvalid;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     return AlertDialog(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
       ),
-      title: Text(_isEditing ? 'Edit Extra Field' : 'Create Extra Field'),
+      title: Text(
+        _isEditing
+            ? l10n.printingExtraFieldEditTitle
+            : l10n.printingExtraFieldCreateTitle,
+      ),
       content: SizedBox(
         width: 480,
         child: Form(
@@ -173,60 +228,68 @@ class _PrintingExtraFieldDefFormDialogState
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _entityBadge(widget.entityType),
+                _entityBadge(l10n),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   key: const ValueKey('extraFieldName'),
                   controller: _nameCtrl,
-                  decoration: const InputDecoration(labelText: 'Name'),
+                  decoration: InputDecoration(
+                    labelText: l10n.printingExtraFieldNameLabel,
+                  ),
                   maxLength: 100,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return 'Name is required';
-                    }
-                    if (v.trim().length > 100) {
-                      return 'Max 100 characters';
-                    }
-                    return null;
-                  },
+                  textInputAction: TextInputAction.next,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? l10n.printingExtraFieldNameRequired
+                      : null,
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 DropdownButtonFormField<String>(
                   key: const ValueKey('extraFieldType'),
                   initialValue: _fieldType,
-                  decoration: const InputDecoration(labelText: 'Field type'),
-                  items: _fieldTypes
-                      .map(
-                        (t) =>
-                            DropdownMenuItem<String>(value: t, child: Text(t)),
-                      )
-                      .toList(),
-                  onChanged: (v) {
-                    if (v == null || v == _fieldType) return;
-                    setState(() {
-                      _fieldType = v;
-                      if (!_hasChoices) _choices = const <String>[];
-                    });
-                  },
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: l10n.printingExtraFieldTypeLabel,
+                  ),
+                  items: [
+                    for (final t in _fieldTypes)
+                      DropdownMenuItem<String>(
+                        value: t,
+                        child: Text(
+                          localizedExtraFieldType(t, l10n),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    // Keep an unknown server value selectable instead of
+                    // crashing the dropdown assertion.
+                    if (!_fieldTypes.contains(_fieldType))
+                      DropdownMenuItem<String>(
+                        value: _fieldType,
+                        child: Text(_fieldType),
+                      ),
+                  ],
+                  onChanged: _submitting
+                      ? null
+                      : (v) {
+                          if (v == null || v == _fieldType) return;
+                          setState(() {
+                            _fieldType = v;
+                            if (!_hasChoices) {
+                              _choices = const <String>[];
+                              _showChoicesError = false;
+                            }
+                          });
+                        },
                 ),
                 if (_isNumeric) ...[
                   const SizedBox(height: HoomiSpacing.sm),
                   TextFormField(
                     controller: _unitCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Unit (optional)',
-                      hintText: 'mm, g, °C, ...',
+                    decoration: InputDecoration(
+                      labelText: l10n.printingExtraFieldUnitLabel,
+                      hintText: l10n.printingExtraFieldUnitHint,
                     ),
                   ),
                 ],
-                const SizedBox(height: HoomiSpacing.sm),
-                TextFormField(
-                  controller: _defaultCtrl,
-                  decoration: InputDecoration(
-                    labelText: 'Default value (optional)',
-                    hintText: _hintForType(),
-                  ),
-                ),
                 if (_hasChoices) ...[
                   const SizedBox(height: HoomiSpacing.sm),
                   Row(
@@ -235,31 +298,36 @@ class _PrintingExtraFieldDefFormDialogState
                         child: TextFormField(
                           key: const ValueKey('extraFieldChoiceInput'),
                           controller: _choiceCtrl,
-                          decoration: const InputDecoration(
-                            labelText: 'Choice',
+                          decoration: InputDecoration(
+                            labelText: l10n.printingExtraFieldChoiceLabel,
                           ),
                           textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) => _addChoice(),
                         ),
                       ),
-                      const SizedBox(width: HoomiSpacing.sm),
+                      const SizedBox(width: HoomiSpacing.xs),
                       IconButton(
                         key: const ValueKey('extraFieldAddChoiceBtn'),
                         onPressed: _addChoice,
                         icon: const Icon(Icons.add),
-                        tooltip: 'Add choice',
+                        tooltip: l10n.printingExtraFieldAddChoice,
                       ),
                     ],
                   ),
                   const SizedBox(height: HoomiSpacing.xs),
                   if (_choices.isEmpty)
                     Text(
-                      'Add at least one choice',
-                      style: Theme.of(context).textTheme.bodySmall,
+                      l10n.printingExtraFieldChoicesRequired,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: _showChoicesError
+                            ? theme.colorScheme.error
+                            : null,
+                      ),
                     )
                   else
                     Wrap(
                       spacing: HoomiSpacing.xs,
+                      runSpacing: HoomiSpacing.xs,
                       children: [
                         for (final c in _choices)
                           InputChip(
@@ -271,9 +339,41 @@ class _PrintingExtraFieldDefFormDialogState
                 ],
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
+                  key: const ValueKey('extraFieldDefault'),
+                  controller: _defaultCtrl,
+                  decoration: InputDecoration(
+                    labelText: l10n.printingExtraFieldDefaultLabel,
+                    hintText: switch (_fieldType) {
+                      'number' => l10n.printingExtraFieldDefaultHintNumber,
+                      'date' => l10n.printingExtraFieldDefaultHintDate,
+                      'boolean' => l10n.printingExtraFieldDefaultHintBoolean,
+                      _ => null,
+                    },
+                  ),
+                  keyboardType: _isNumeric
+                      ? const TextInputType.numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        )
+                      : null,
+                  validator: (v) => _validateDefault(v, l10n),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                TextFormField(
+                  key: const ValueKey('extraFieldSortOrder'),
                   controller: _sortCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Sort order'),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    signed: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: l10n.printingExtraFieldSortOrderLabel,
+                  ),
+                  validator: (v) =>
+                      (v == null ||
+                          v.trim().isEmpty ||
+                          int.tryParse(v.trim()) != null)
+                      ? null
+                      : l10n.printingExtraFieldWholeNumber,
                 ),
               ],
             ),
@@ -282,8 +382,8 @@ class _PrintingExtraFieldDefFormDialogState
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Dismiss'),
+          onPressed: _submitting ? null : () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           key: const ValueKey('extraFieldSubmitBtn'),
@@ -294,41 +394,30 @@ class _PrintingExtraFieldDefFormDialogState
                   height: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : Text(_isEditing ? 'Save' : 'Create'),
+              : Text(
+                  _isEditing ? l10n.save : l10n.printingExtraFieldCreateAction,
+                ),
         ),
       ],
     );
   }
 
-  String _hintForType() {
-    switch (_fieldType) {
-      case 'number':
-        return 'e.g. 1.75';
-      case 'date':
-        return 'YYYY-MM-DD';
-      case 'boolean':
-        return 'true / false';
-      default:
-        return '';
-    }
-  }
-
-  Widget _entityBadge(String entityType) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.sm,
-          vertical: 2,
+  Widget _entityBadge(AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: 2,
+      ),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+      ),
+      child: Text(
+        l10n.printingExtraFieldAppliesTo(
+          localizedExtraFieldEntity(widget.entityType, l10n),
         ),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-        ),
-        child: Text(
-          'Entity: $entityType',
-          style: Theme.of(context).textTheme.labelSmall,
-        ),
+        style: theme.textTheme.labelSmall,
       ),
     );
   }

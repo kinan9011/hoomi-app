@@ -1,9 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../models/food_models.dart';
 import 'food_repository.dart';
+import 'food_sync.dart';
+
+/// [FoodCategoriesState.mutationError] code for a name another category of
+/// the collection already uses (checked locally first; the server's unique
+/// index answers 409).
+const String kFoodCategoryDuplicateNameCode = 'duplicate_category_name';
 
 enum FoodCategoriesStatus { initial, loading, loaded, empty, failure }
 
@@ -38,6 +45,16 @@ class FoodCategoriesState {
   final Object? mutationError;
   final String searchQuery;
   final FoodCategoryNameSort nameSort;
+
+  /// Whether another category (not [exceptId]) is already named [name].
+  /// Compared trimmed and case-insensitively.
+  bool isDuplicateName(String name, {String? exceptId}) {
+    final normalized = name.trim().toLowerCase();
+    if (normalized.isEmpty) return false;
+    return categories.any(
+      (c) => c.id != exceptId && c.name.trim().toLowerCase() == normalized,
+    );
+  }
 
   List<FoodCategoryOut> get visibleCategories {
     final query = searchQuery.trim().toLowerCase();
@@ -87,22 +104,66 @@ final foodCategoriesControllerProvider =
     StateNotifierProvider<FoodCategoriesController, FoodCategoriesState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return FoodCategoriesController(
+      late final FoodCategoriesController controller;
+      controller = FoodCategoriesController(
         repository: ref.read(foodRepositoryProvider),
         cancelToken: cancelToken,
+        onMutated: () => notifyFoodDataChanged(ref, source: controller),
       )..load();
+      // Item writes change `itemCount`; a group switch rebuilds.
+      watchFoodDataChanges(
+        ref,
+        onChange: controller.reloadAfterExternalChange,
+        owner: () => controller,
+      );
+      return controller;
     });
 
 class FoodCategoriesController extends StateNotifier<FoodCategoriesState> {
   FoodCategoriesController({
     required FoodRepository repository,
     required CancelToken cancelToken,
+    void Function()? onMutated,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onMutated = onMutated,
        super(const FoodCategoriesState.initial());
 
   final FoodRepository _repository;
   final CancelToken _cancelToken;
+
+  /// Reports a successful write (item lists embed category names).
+  final void Function()? _onMutated;
+
+  /// Silent reload after a write made elsewhere; skipped while this
+  /// controller is writing (the write reloads on its own).
+  void reloadAfterExternalChange() {
+    if (!mounted ||
+        state.status == FoodCategoriesStatus.initial ||
+        state.mutationStatus == FoodCategoryMutationStatus.submitting) {
+      return;
+    }
+    _reload();
+  }
+
+  /// Fails the mutation locally when [name] is empty or taken (saves a
+  /// round-trip; the server answers 422 / 409).
+  bool _rejectInvalidName(String name, {String? exceptId}) {
+    final AppException? error = name.trim().isEmpty
+        ? const ValidationException(message: '', code: 'empty_name')
+        : state.isDuplicateName(name, exceptId: exceptId)
+        ? const ConflictException(
+            message: '',
+            code: kFoodCategoryDuplicateNameCode,
+          )
+        : null;
+    if (error == null) return false;
+    state = state.copyWith(
+      mutationStatus: FoodCategoryMutationStatus.failure,
+      mutationError: error,
+    );
+    return true;
+  }
 
   Future<void> load() async {
     state = state.copyWith(
@@ -139,12 +200,14 @@ class FoodCategoriesController extends StateNotifier<FoodCategoriesState> {
   Future<void> retry() => load();
 
   Future<void> createCategory(FoodCategoryCreate request) async {
+    if (_rejectInvalidName(request.name)) return;
     state = state.copyWith(
       mutationStatus: FoodCategoryMutationStatus.submitting,
       clearMutationError: true,
     );
     try {
       await _repository.createCategory(request, cancelToken: _cancelToken);
+      _onMutated?.call();
       await _reload();
       if (!mounted) return;
       state = state.copyWith(
@@ -165,12 +228,14 @@ class FoodCategoriesController extends StateNotifier<FoodCategoriesState> {
   }
 
   Future<void> updateCategory(String id, FoodCategoryUpdate request) async {
+    if (_rejectInvalidName(request.name, exceptId: id)) return;
     state = state.copyWith(
       mutationStatus: FoodCategoryMutationStatus.submitting,
       clearMutationError: true,
     );
     try {
       await _repository.updateCategory(id, request, cancelToken: _cancelToken);
+      _onMutated?.call();
       await _reload();
       if (!mounted) return;
       state = state.copyWith(
@@ -197,6 +262,7 @@ class FoodCategoriesController extends StateNotifier<FoodCategoriesState> {
     );
     try {
       await _repository.deleteCategory(id, cancelToken: _cancelToken);
+      _onMutated?.call();
       await _reload();
       if (!mounted) return;
       state = state.copyWith(

@@ -29,5 +29,28 @@ void main() {
 
       expect(result.normalizedValue, 'https://demo.hoomi.app');
     });
+
+    // Regression: these parsed with an authority, so they were accepted and
+    // produced a Dio base URL with no host or with a query glued to paths.
+    test('rejects urls without a host or with a query/fragment', () {
+      for (final input in [
+        'https:///api',
+        'https://?a=1',
+        'https://:443',
+        'https://demo.hoomi.app?x=1',
+        'https://demo.hoomi.app#top',
+        'https://demo .hoomi.app',
+        'http://localhost:99999',
+      ]) {
+        expect(validateServerUrl(input).isValid, isFalse, reason: input);
+      }
+    });
+
+    test('removes every trailing slash', () {
+      expect(
+        validateServerUrl('https://demo.hoomi.app//').normalizedValue,
+        'https://demo.hoomi.app',
+      );
+    });
   });
 }

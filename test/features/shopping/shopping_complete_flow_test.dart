@@ -1,148 +1,149 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/features/shopping/data/shopping_detail_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:mocktail/mocktail.dart';
 
+/// The list-level steps behind "Complete list", run through the real
+/// [ShoppingDetailController]; only the repository is mocked.
+
 class _MockRepo extends Mock implements ShoppingRepository {}
 
+const _list = ShoppingListOut(
+  id: 'list-1',
+  name: 'Test',
+  status: ShoppingListStatus.active,
+);
+
+const _loose = ShoppingItemOut(
+  id: 'item-1',
+  name: 'Loose item',
+  quantity: 1,
+  unit: 'pieces',
+  checked: false,
+);
+
 void main() {
-  test('complete then load unlinked then move', () async {
-    final repo = _MockRepo();
-    const listId = 'list-1';
-    const itemId = 'item-1';
-    const targetListId = 'list-2';
+  late _MockRepo repo;
+  late ShoppingListOut serverList;
+  late List<ShoppingItemOut> serverItems;
+  late ShoppingDetailController controller;
 
+  setUp(() async {
+    repo = _MockRepo();
+    serverList = _list;
+    serverItems = [_loose];
     when(
-      () => repo.completeList(listId, cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer(
-      (_) async => const ShoppingListOut(
-        id: listId,
-        name: 'Test',
-        status: ShoppingListStatus.completed,
-        budget: 0,
-        estimatedTotal: 0,
-        actualTotal: 0,
-        itemCount: 0,
-        checkedCount: 0,
-      ),
+      () => repo.fetchList('list-1', cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => serverList);
+    when(
+      () => repo.fetchItems('list-1', cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => List.of(serverItems));
+
+    controller = ShoppingDetailController(
+      listId: 'list-1',
+      repository: repo,
+      cancelToken: CancelToken(),
     );
+    addTearDown(controller.dispose);
+    await controller.load();
+    clearInteractions(repo);
+  });
 
-    when(
-      () => repo.fetchUnlinkedItems(
-        listId,
-        cancelToken: any(named: 'cancelToken'),
-      ),
-    ).thenAnswer(
-      (_) async => [
-        const ShoppingItemOut(
-          id: itemId,
-          name: 'Loose item',
-          quantity: 1,
-          unit: 'piece',
-          checked: false,
+  test(
+    'completeList forwards the review actions and reloads the list',
+    () async {
+      when(
+        () => repo.completeList(
+          'list-1',
+          request: any(named: 'request'),
+          cancelToken: any(named: 'cancelToken'),
         ),
-      ],
-    );
+      ).thenAnswer((_) async {
+        serverList = _list.copyWith(status: ShoppingListStatus.completed);
+        return serverList;
+      });
+      const request = CompleteListRequest(
+        itemActions: [
+          CompleteItemAction(shoppingItemId: 'item-1', action: 'add_new'),
+        ],
+      );
 
-    when(
-      () => repo.moveItem(
-        itemId,
-        targetListId,
-        cancelToken: any(named: 'cancelToken'),
-      ),
-    ).thenAnswer(
-      (_) async => const ShoppingItemOut(
-        id: itemId,
-        name: 'Loose item',
-        quantity: 1,
-        unit: 'piece',
-        checked: false,
-      ),
-    );
+      final result = await controller.completeList(request: request);
 
-    await repo.completeList(listId);
-    final unlinked = await repo.fetchUnlinkedItems(listId);
-    expect(unlinked.length, 1);
-    await repo.moveItem(itemId, targetListId);
-    verify(
-      () => repo.moveItem(
-        itemId,
-        targetListId,
-        cancelToken: any(named: 'cancelToken'),
-      ),
-    ).called(1);
-  });
-
-  test('sync items with selected ids', () async {
-    final repo = _MockRepo();
-    when(
-      () => repo.syncItems('list-1', [
-        'a',
-        'b',
-      ], cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer((_) async {});
-
-    await repo.syncItems('list-1', ['a', 'b']);
-    verify(
-      () => repo.syncItems('list-1', [
-        'a',
-        'b',
-      ], cancelToken: any(named: 'cancelToken')),
-    ).called(1);
-  });
-
-  test('fetchNewItems returns list', () async {
-    final repo = _MockRepo();
-    when(
-      () =>
-          repo.fetchNewItems('list-1', cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer(
-      (_) async => [
-        const ShoppingItemOut(
-          id: 'a',
-          name: 'New item',
-          quantity: 1,
-          unit: 'piece',
-          checked: false,
+      expect(result.status, ShoppingListStatus.completed);
+      verify(
+        () => repo.completeList(
+          'list-1',
+          request: request,
+          cancelToken: any(named: 'cancelToken'),
         ),
-      ],
-    );
+      ).called(1);
+      expect(controller.state.list?.status, ShoppingListStatus.completed);
+    },
+  );
 
-    final result = await repo.fetchNewItems('list-1');
-    expect(result.length, 1);
-    expect(result.first.name, 'New item');
-  });
-
-  test('completeList forwards itemActions request payload', () async {
-    final repo = _MockRepo();
+  test('a failed completeList throws and keeps the list active', () async {
     when(
       () => repo.completeList(
         'list-1',
         request: any(named: 'request'),
         cancelToken: any(named: 'cancelToken'),
       ),
-    ).thenAnswer((inv) async {
-      final req = inv.namedArguments[#request] as CompleteListRequest?;
-      expect(req, isNotNull);
-      expect(req!.itemActions.length, 1);
-      expect(req.itemActions.first.shoppingItemId, 'a');
-      expect(req.itemActions.first.action, 'add_new');
-      return const ShoppingListOut(
-        id: 'list-1',
-        name: 'L',
-        status: ShoppingListStatus.completed,
-      );
-    });
+    ).thenThrow(Exception('offline'));
 
-    final result = await repo.completeList(
-      'list-1',
-      request: CompleteListRequest(
-        itemActions: [
-          CompleteItemAction(shoppingItemId: 'a', action: 'add_new'),
-        ],
+    await expectLater(controller.completeList(), throwsException);
+    expect(controller.state.list?.status, ShoppingListStatus.active);
+  });
+
+  test('loadUnlinkedItems asks for this list', () async {
+    when(
+      () => repo.fetchUnlinkedItems(
+        'list-1',
+        cancelToken: any(named: 'cancelToken'),
       ),
-    );
-    expect(result.status, ShoppingListStatus.completed);
+    ).thenAnswer((_) async => const [_loose]);
+
+    expect(await controller.loadUnlinkedItems(), [_loose]);
+  });
+
+  test(
+    'moveItemTo drops the item at once and restores it on failure',
+    () async {
+      when(
+        () => repo.moveItem(
+          'item-1',
+          'list-2',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('offline'));
+
+      final future = controller.moveItemTo('item-1', 'list-2');
+      expect(controller.state.items, isEmpty);
+
+      expect(await future, isFalse);
+      expect(controller.state.items.single.id, 'item-1');
+    },
+  );
+
+  test('syncNewItems sends the picked ids and reloads', () async {
+    when(
+      () => repo.syncItems('list-1', [
+        'a',
+        'b',
+      ], cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const SyncItemsResult(created: 2));
+
+    expect((await controller.syncNewItems(['a', 'b'])).created, 2);
+
+    verifyInOrder([
+      () => repo.syncItems('list-1', [
+        'a',
+        'b',
+      ], cancelToken: any(named: 'cancelToken')),
+      () => repo.fetchItems('list-1', cancelToken: any(named: 'cancelToken')),
+    ]);
   });
 }

@@ -5,6 +5,11 @@
 // pending row survives 90 days server-side unless applied or rejected), so
 // this controller always rejects on discard/dispose-without-apply rather
 // than leaving an orphaned staged source behind.
+//
+// Spreadsheet import has no preview server-side (the upload commits), so
+// the mapping step validates what it can first: a column mapped to `name`
+// (required per row), 1–5000 data rows, and header-vs-letter mapping keys
+// matching the backend's `columnHeader`.
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +18,7 @@ import '../../../core/logging/logs.dart';
 import '../data/wardrobe_spreadsheet_mapping.dart';
 import '../data/wardrobe_transfer_repository.dart';
 import '../models/wardrobe_transfer_models.dart';
+import 'wardrobe_items_controller.dart';
 
 enum WardrobeImportSource { paste, barcode, url, spreadsheet }
 
@@ -40,7 +46,7 @@ class WardrobeImportState {
     this.prefill = const {},
     this.spreadsheetBytes,
     this.spreadsheetFilename,
-    this.spreadsheetColumns = const [],
+    this.spreadsheetPreview,
     this.spreadsheetHasHeader = true,
     this.spreadsheetMapping = const {},
     this.spreadsheetResult,
@@ -57,7 +63,7 @@ class WardrobeImportState {
       prefill = const {},
       spreadsheetBytes = null,
       spreadsheetFilename = null,
-      spreadsheetColumns = const [],
+      spreadsheetPreview = null,
       spreadsheetHasHeader = true,
       spreadsheetMapping = const {},
       spreadsheetResult = null;
@@ -76,12 +82,33 @@ class WardrobeImportState {
 
   final List<int>? spreadsheetBytes;
   final String? spreadsheetFilename;
-  final List<String> spreadsheetColumns;
+  final WardrobeSpreadsheetPreview? spreadsheetPreview;
   final bool spreadsheetHasHeader;
 
-  /// column -> field_key ('' means "skip this column").
-  final Map<String, String> spreadsheetMapping;
+  /// column index -> field_key ('' means "skip this column").
+  final Map<int, String> spreadsheetMapping;
   final WardrobeSpreadsheetResult? spreadsheetResult;
+
+  /// Number of columns in the picked file.
+  int get spreadsheetColumnCount => spreadsheetPreview?.columnCount ?? 0;
+
+  /// Rows the backend would import with the current header choice.
+  int get spreadsheetDataRows =>
+      spreadsheetPreview?.dataRows(hasHeader: spreadsheetHasHeader) ?? 0;
+
+  /// Every imported row needs a name — at least one column must map to it.
+  bool get spreadsheetHasNameColumn =>
+      spreadsheetMapping.values.contains('name');
+
+  /// Whether the mapping step may upload.
+  bool get spreadsheetReady =>
+      spreadsheetHasNameColumn &&
+      spreadsheetDataRows > 0 &&
+      spreadsheetDataRows <= wardrobeSpreadsheetMaxRows;
+
+  /// Fields the user still wants applied in the preview step.
+  int get acceptedCount =>
+      preview?.fields.where((f) => accepted[f.fieldKey] ?? true).length ?? 0;
 
   WardrobeImportState copyWith({
     WardrobeImportCapabilities? capabilities,
@@ -95,9 +122,9 @@ class WardrobeImportState {
     Map<String, String>? prefill,
     List<int>? spreadsheetBytes,
     String? spreadsheetFilename,
-    List<String>? spreadsheetColumns,
+    WardrobeSpreadsheetPreview? spreadsheetPreview,
     bool? spreadsheetHasHeader,
-    Map<String, String>? spreadsheetMapping,
+    Map<int, String>? spreadsheetMapping,
     WardrobeSpreadsheetResult? spreadsheetResult,
   }) {
     return WardrobeImportState(
@@ -111,7 +138,7 @@ class WardrobeImportState {
       prefill: prefill ?? this.prefill,
       spreadsheetBytes: spreadsheetBytes ?? this.spreadsheetBytes,
       spreadsheetFilename: spreadsheetFilename ?? this.spreadsheetFilename,
-      spreadsheetColumns: spreadsheetColumns ?? this.spreadsheetColumns,
+      spreadsheetPreview: spreadsheetPreview ?? this.spreadsheetPreview,
       spreadsheetHasHeader: spreadsheetHasHeader ?? this.spreadsheetHasHeader,
       spreadsheetMapping: spreadsheetMapping ?? this.spreadsheetMapping,
       spreadsheetResult: spreadsheetResult ?? this.spreadsheetResult,
@@ -125,12 +152,21 @@ final wardrobeImportControllerProvider =
       WardrobeImportState
     >((ref) {
       final cancelToken = CancelToken();
+      late final WardrobeImportController controller;
+      // Registered before the cancel: the dispose-time reject must not run
+      // on an already-cancelled token, or it never reaches the server.
+      ref.onDispose(() => controller.discardIfStaged(useCancelToken: false));
       ref.onDispose(cancelToken.cancel);
-      final controller = WardrobeImportController(
+      controller = WardrobeImportController(
         repository: ref.watch(wardrobeTransferRepositoryProvider),
         cancelToken: cancelToken,
+        onItemsChanged: () {
+          // New items exist now — refresh the wardrobe list if it is alive.
+          if (ref.exists(wardrobeItemsControllerProvider)) {
+            ref.read(wardrobeItemsControllerProvider.notifier).refresh();
+          }
+        },
       );
-      ref.onDispose(controller.discardIfStaged);
       return controller;
     });
 
@@ -138,6 +174,7 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
   WardrobeImportController({
     required WardrobeTransferRepository repository,
     required CancelToken cancelToken,
+    this.onItemsChanged,
   }) : _repository = repository,
        _cancelToken = cancelToken,
        super(const WardrobeImportState.initial());
@@ -145,7 +182,11 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
   final WardrobeTransferRepository _repository;
   final CancelToken _cancelToken;
 
+  /// Called after an apply/spreadsheet import created items.
+  final void Function()? onItemsChanged;
+
   Future<void> loadCapabilities() async {
+    if (state.error != null) state = state.copyWith(clearError: true);
     try {
       final caps = await _repository.capabilities(cancelToken: _cancelToken);
       if (!mounted) return;
@@ -214,6 +255,10 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
   Future<bool> apply() async {
     final preview = state.preview;
     if (preview == null || !preview.hasSource) return false;
+    if (state.stage == WardrobeImportStage.applying) return false;
+    // Rejecting every field is a discard, not an apply — the backend would
+    // still create an empty "Imported item" draft.
+    if (preview.fields.isNotEmpty && state.acceptedCount == 0) return false;
 
     state = state.copyWith(
       stage: WardrobeImportStage.applying,
@@ -254,6 +299,7 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
         prefill: prefill,
         clearError: true,
       );
+      onItemsChanged?.call();
       return true;
     } on Object catch (error, stackTrace) {
       if (!mounted) return false;
@@ -278,53 +324,71 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
   // immediately (see import.md) — so this goes source -> mapping -> upload
   // -> result, never through the paste/barcode/url preview stage.
 
-  void pickSpreadsheet({
-    required List<int> bytes,
-    required String filename,
-    required List<String> columns,
-    required bool hasHeader,
-  }) {
+  /// Parses the picked file and moves to the mapping step. Returns `false`
+  /// (and stays put) when the file has no readable rows.
+  bool pickSpreadsheet({required List<int> bytes, required String filename}) {
+    final preview = readSpreadsheetPreview(bytes);
+    if (preview == null) return false;
     state = state.copyWith(
       stage: WardrobeImportStage.spreadsheetMapping,
       spreadsheetBytes: bytes,
       spreadsheetFilename: filename,
-      spreadsheetColumns: columns,
-      spreadsheetHasHeader: hasHeader,
-      spreadsheetMapping: {
-        for (final column in columns) column: autoMapImportColumn(column),
-      },
+      spreadsheetPreview: preview,
+      spreadsheetHasHeader: true,
+      spreadsheetMapping: _autoMapping(preview),
       clearError: true,
     );
+    return true;
   }
 
-  void setSpreadsheetColumnMapping(String column, String fieldKey) {
-    final next = Map<String, String>.from(state.spreadsheetMapping);
+  static Map<int, String> _autoMapping(WardrobeSpreadsheetPreview preview) => {
+    for (var i = 0; i < preview.firstRow.length; i++)
+      i: autoMapImportColumn(preview.firstRow[i]),
+  };
+
+  void setSpreadsheetColumnMapping(int column, String fieldKey) {
+    final next = Map<int, String>.from(state.spreadsheetMapping);
     next[column] = fieldKey;
     state = state.copyWith(spreadsheetMapping: next);
   }
 
+  /// Without a header row the first row is data, so header-based guesses
+  /// no longer apply; switching back re-applies them where nothing was
+  /// mapped yet.
   void setSpreadsheetHasHeader(bool hasHeader) {
-    state = state.copyWith(spreadsheetHasHeader: hasHeader);
+    final preview = state.spreadsheetPreview;
+    var mapping = state.spreadsheetMapping;
+    if (preview != null &&
+        !state.spreadsheetMapping.values.any((v) => v.isNotEmpty)) {
+      mapping = hasHeader ? _autoMapping(preview) : const {};
+    }
+    state = state.copyWith(
+      spreadsheetHasHeader: hasHeader,
+      spreadsheetMapping: mapping,
+    );
   }
 
   Future<void> uploadSpreadsheet() async {
     final bytes = state.spreadsheetBytes;
     final filename = state.spreadsheetFilename;
-    if (bytes == null || filename == null) return;
+    final preview = state.spreadsheetPreview;
+    if (bytes == null || filename == null || preview == null) return;
+    if (!state.spreadsheetReady) return;
+    if (state.stage == WardrobeImportStage.spreadsheetUploading) return;
 
     state = state.copyWith(
       stage: WardrobeImportStage.spreadsheetUploading,
       clearError: true,
     );
     try {
-      final mapping = {
-        for (final entry in state.spreadsheetMapping.entries)
-          if (entry.value.isNotEmpty) entry.key: entry.value,
-      };
       final result = await _repository.importSpreadsheet(
         bytes,
         filename,
-        mapping: mapping,
+        mapping: buildSpreadsheetWireMapping(
+          mapping: state.spreadsheetMapping,
+          firstRow: preview.firstRow,
+          hasHeader: state.spreadsheetHasHeader,
+        ),
         hasHeader: state.spreadsheetHasHeader,
         cancelToken: _cancelToken,
       );
@@ -334,6 +398,7 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
         spreadsheetResult: result,
         clearError: true,
       );
+      if (result.items.isNotEmpty) onItemsChanged?.call();
     } on Object catch (error, stackTrace) {
       if (!mounted) return;
       printError(error, stackTrace, '[WardrobeImportController] spreadsheet');
@@ -354,13 +419,18 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
   }
 
   /// Called on dispose too — a staged-but-never-applied source should not
-  /// silently linger for its 90-day retention window.
-  Future<void> discardIfStaged() async {
+  /// silently linger for its 90-day retention window. The dispose-time call
+  /// passes [useCancelToken] `false`: the provider's token is cancelled
+  /// during the same teardown.
+  Future<void> discardIfStaged({bool useCancelToken = true}) async {
     final sourceId = state.preview?.sourceId;
     if (sourceId == null || !(state.preview?.hasSource ?? false)) return;
     if (state.stage == WardrobeImportStage.done) return;
     try {
-      await _repository.reject(sourceId, cancelToken: _cancelToken);
+      await _repository.reject(
+        sourceId,
+        cancelToken: useCancelToken ? _cancelToken : null,
+      );
     } on Object catch (error, stackTrace) {
       printError(error, stackTrace, '[WardrobeImportController] discard');
     }

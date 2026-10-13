@@ -20,15 +20,30 @@ class ExpensesCategoriesPieChart extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final l10n = AppLocalizations.of(context)!;
 
-    if (rows.isEmpty) {
+    // Wire amounts are int64 cents — chart in major units.
+    double major(CategoryStatRow r) => r.displayAmount.abs() / 100;
+    final total = rows.fold<double>(0, (sum, r) => sum + major(r));
+
+    // An all-zero breakdown would hand fl_chart a 0-sum pie (NaN angles).
+    if (rows.isEmpty || total <= 0) {
       return EmptyStateView(
         icon: Icons.pie_chart_outline,
         title: l10n.expensesStatisticsCategoriesEmpty,
       );
     }
 
-    final total = rows.fold<double>(0, (sum, r) => sum + r.displayAmount.abs());
-    final fmt = NumberFormat.compact(locale: locale);
+    final currencies = {
+      for (final r in rows)
+        if (r.currency.isNotEmpty) r.currency.toUpperCase(),
+    };
+    // Only attach a symbol when every row shares one currency; mixed
+    // currencies are listed per row by the backend and can't share a symbol.
+    final fmt = currencies.length == 1
+        ? NumberFormat.compactSimpleCurrency(
+            locale: locale,
+            name: currencies.first,
+          )
+        : NumberFormat.compact(locale: locale);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -45,12 +60,20 @@ class ExpensesCategoriesPieChart extends StatelessWidget {
                   for (final r in rows)
                     PieChartSectionData(
                       color: _parseColor(r.color, theme),
-                      value: r.displayAmount.abs(),
-                      title: total > 0
-                          ? '${((r.displayAmount.abs() / total) * 100).toStringAsFixed(0)}%'
+                      value: major(r),
+                      // Labels on slivers under 5% overlap their neighbours.
+                      title: major(r) / total >= 0.05
+                          ? NumberFormat.percentPattern(
+                              locale,
+                            ).format(major(r) / total)
                           : '',
+                      // Category colours are user-picked: pick the label
+                      // ink by slice luminance, not by theme.
                       titleStyle: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onPrimary,
+                        color:
+                            _parseColor(r.color, theme).computeLuminance() > 0.5
+                            ? Colors.black87
+                            : Colors.white,
                         fontWeight: FontWeight.w600,
                       ),
                       radius: 60,
@@ -63,8 +86,10 @@ class ExpensesCategoriesPieChart extends StatelessWidget {
         const SizedBox(width: HoomiSpacing.md),
         Expanded(
           flex: 2,
-          child: ListView(
-            shrinkWrap: true,
+          // A Column (not a nested ListView) so drags on the legend still
+          // scroll the dashboard.
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               for (final r in rows)
                 Padding(
@@ -89,7 +114,7 @@ class ExpensesCategoriesPieChart extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        fmt.format(r.displayAmount.abs()),
+                        fmt.format(major(r)),
                         style: theme.textTheme.bodySmall,
                       ),
                     ],

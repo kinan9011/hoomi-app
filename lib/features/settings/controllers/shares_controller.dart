@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
+import 'active_group_notifier.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -22,14 +24,14 @@ class SharesState {
   final AsyncValue<List<GroupShare>> shares;
   final bool isCreating;
   final String? deletingId;
-  final String? sectionError;
+  final Object? sectionError;
 
   SharesState copyWith({
     AsyncValue<List<GroupShare>>? shares,
     bool? isCreating,
     String? deletingId,
     bool clearDeletingId = false,
-    String? sectionError,
+    Object? sectionError,
     bool clearSectionError = false,
   }) {
     return SharesState(
@@ -45,6 +47,10 @@ class SharesState {
 
 final sharesControllerProvider =
     StateNotifierProvider<SharesController, SharesState>((ref) {
+      // Rebuild (and reload) on login/logout and collection switch, so a
+      // switch never shows the previous collection's data.
+      ref.watch(activeAuthTokenProvider);
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return SharesController(
@@ -65,7 +71,10 @@ class SharesController extends StateNotifier<SharesState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(shares: const AsyncLoading());
+    state = state.copyWith(
+      shares: const AsyncLoading(),
+      clearSectionError: true,
+    );
     try {
       final data = await _repository.fetchShares(cancelToken: _cancelToken);
       state = state.copyWith(shares: AsyncData(data));
@@ -79,7 +88,9 @@ class SharesController extends StateNotifier<SharesState> {
     }
   }
 
-  Future<void> createShare({DateTime? expiresAt}) async {
+  /// Creates a link to the whole collection. Returns it, or null on error.
+  Future<GroupShare?> createShare({DateTime? expiresAt}) async {
+    if (state.isCreating) return null;
     state = state.copyWith(isCreating: true, clearSectionError: true);
     try {
       final newShare = await _repository.createShare(
@@ -91,13 +102,14 @@ class SharesController extends StateNotifier<SharesState> {
         shares: AsyncData([newShare, ...current]),
         isCreating: false,
       );
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[SharesController] createShare failed');
-      state = state.copyWith(isCreating: false, sectionError: e.toString());
+      return newShare;
     } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return null;
+      }
       printError(error, null, '[SharesController] createShare failed');
-      state = state.copyWith(isCreating: false, sectionError: error.toString());
+      state = state.copyWith(isCreating: false, sectionError: error);
+      return null;
     }
   }
 
@@ -106,6 +118,7 @@ class SharesController extends StateNotifier<SharesState> {
     state = state.copyWith(
       shares: AsyncData(current.where((s) => s.id != id).toList()),
       deletingId: id,
+      clearSectionError: true,
     );
     try {
       await _repository.deleteShare(id, cancelToken: _cancelToken);
@@ -117,7 +130,7 @@ class SharesController extends StateNotifier<SharesState> {
       state = state.copyWith(
         shares: AsyncData([...current]),
         clearDeletingId: true,
-        sectionError: e.toString(),
+        sectionError: e,
       );
     } catch (error) {
       printError(error, null, '[SharesController] revokeShare failed');
@@ -125,7 +138,7 @@ class SharesController extends StateNotifier<SharesState> {
       state = state.copyWith(
         shares: AsyncData([...current]),
         clearDeletingId: true,
-        sectionError: error.toString(),
+        sectionError: error,
       );
     }
   }

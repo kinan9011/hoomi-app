@@ -24,8 +24,10 @@ int computeBackoff(
   int maxDelaySeconds = 30,
   Random? random,
 }) {
+  // Clamp the exponent: int `pow(2, n)` wraps to negative at n=63 and to 0
+  // from n=64, which turned a long outage into a zero-delay retry loop.
   final base = min(
-    initialDelaySeconds * pow(2, attempt).toInt(),
+    initialDelaySeconds * pow(2, attempt.clamp(0, 30)).toInt(),
     maxDelaySeconds,
   );
   final jitterCeiling = (base * 0.2).ceil();

@@ -40,10 +40,14 @@ class QuickCreateSheet extends StatelessWidget {
   final bool canPrinting;
   final bool canUtilities;
 
-  Future<void> _quickCreateMeterReading(BuildContext context) async {
+  /// [context] must outlive this sheet (pass the navigator's): the meter
+  /// picker resolves after this sheet is gone, and a sheet context then
+  /// reported unmounted, so the reading form never opened.
+  static Future<void> _quickCreateMeterReading(BuildContext context) async {
     final meterId = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       builder: (_) => const UtilitiesMeterPickerSheet(),
     );
     if (meterId == null || !context.mounted) return;
@@ -63,7 +67,7 @@ class QuickCreateSheet extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>();
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -83,10 +87,7 @@ class QuickCreateSheet extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: HoomiSpacing.md),
-            Wrap(
-              spacing: HoomiSpacing.md,
-              runSpacing: HoomiSpacing.md,
-              alignment: WrapAlignment.center,
+            _QuickGrid(
               children: [
                 if (canItems)
                   _QuickCell(
@@ -192,8 +193,9 @@ class QuickCreateSheet extends StatelessWidget {
                     icon: Icons.speed_outlined,
                     label: l10n.quickCreateMeterReading,
                     onTap: () {
-                      Navigator.of(context).pop();
-                      _quickCreateMeterReading(context);
+                      final navigator = Navigator.of(context);
+                      navigator.pop();
+                      _quickCreateMeterReading(navigator.context);
                     },
                   ),
               ],
@@ -202,6 +204,38 @@ class QuickCreateSheet extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Lays cells out in equal columns sized off the available width and text
+/// scale, so labels get a whole line ("Neuer Zählerstand") instead of being
+/// squeezed into 80dp and broken one letter per line.
+class _QuickGrid extends StatelessWidget {
+  const _QuickGrid({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = HoomiSpacing.sm;
+        final columns = ((constraints.maxWidth + gap) / (160 * scale + gap))
+            .floor()
+            .clamp(1, 3);
+        final cellWidth =
+            (constraints.maxWidth - gap * (columns - 1)) / columns;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final child in children)
+              SizedBox(width: cellWidth, child: child),
+          ],
+        );
+      },
     );
   }
 }
@@ -224,37 +258,43 @@ class _QuickCell extends StatelessWidget {
     final accentSoft =
         colors?.accentSoft ?? Theme.of(context).colorScheme.primaryContainer;
     final ink = colors?.ink ?? Theme.of(context).colorScheme.onSurface;
+    final hairline =
+        colors?.hairlineSoft ?? Theme.of(context).colorScheme.outlineVariant;
 
-    return SizedBox(
-      width: 80,
+    return Material(
+      type: MaterialType.transparency,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        child: Ink(
+          padding: const EdgeInsets.all(HoomiSpacing.sm),
+          decoration: BoxDecoration(
+            border: Border.all(color: hairline),
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+          child: Row(
             children: [
               Container(
-                width: 56,
-                height: 56,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
                   color: accentSoft,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: accent, size: 24),
+                child: Icon(icon, color: accent, size: 20),
               ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: ink,
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: ink,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),

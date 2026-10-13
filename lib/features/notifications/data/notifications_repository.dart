@@ -15,21 +15,36 @@ final notificationsRepositoryProvider = Provider<NotificationsRepository>((
   return NotificationsRepository(ref.watch(dioProvider));
 });
 
+/// The quiet-hours zone (SN16) for a device at UTC [offset]. The app has no
+/// time-zone plugin, so the device's IANA name is unknown; a whole-hour
+/// offset maps to `Etc/GMT∓N` (IANA inverts the sign). Null for other
+/// offsets. It follows DST changes the next time the settings are saved.
+String? deviceQuietHoursTimeZone(Duration offset) {
+  if (offset.inMinutes % 60 != 0) return null;
+  final hours = offset.inHours;
+  if (hours == 0) return 'Etc/UTC';
+  return 'Etc/GMT${hours > 0 ? '-' : '+'}${hours.abs()}';
+}
+
 class NotificationsRepository {
   const NotificationsRepository(this._dio);
 
   final Dio _dio;
 
   /// Fetches a paginated list of notifications.
+  /// [read] `false` asks the server for unread notifications only (SN12).
   Future<PaginatedNotifications> fetchNotifications({
     required int page,
     required int pageSize,
+    bool? read,
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<dynamic>(
         NotificationsApiPaths.notifications,
-        queryParameters: {'page': page, 'pageSize': pageSize},
+        // The backend reads `limit` (UserNotificationQuery); `pageSize` was
+        // ignored, so it silently used its default of 50.
+        queryParameters: {'page': page, 'limit': pageSize, 'read': ?read},
         cancelToken: cancelToken,
       ),
     );
@@ -59,7 +74,7 @@ class NotificationsRepository {
         cancelToken: cancelToken,
       ),
     );
-    return (response.data?['count'] as int?) ?? 0;
+    return (response.data?['count'] as num?)?.toInt() ?? 0;
   }
 
   /// Deletes a single notification by [id].
@@ -67,6 +82,16 @@ class NotificationsRepository {
     await _guard(
       () => _dio.delete<void>(
         NotificationsApiPaths.notification(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// `POST /notifications/{id}/read` (SN12).
+  Future<void> markRead(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>(
+        NotificationsApiPaths.markRead(id),
         cancelToken: cancelToken,
       ),
     );
@@ -183,11 +208,7 @@ class NotificationsRepository {
     final response = await _guard(
       () => _dio.get<List<int>>(
         NotificationsApiPaths.logExport,
-        queryParameters: {
-          if (topic != null) 'topic': topic,
-          if (status != null) 'status': status,
-          if (limit != null) 'limit': limit,
-        },
+        queryParameters: {'topic': ?topic, 'status': ?status, 'limit': ?limit},
         options: Options(responseType: ResponseType.bytes),
       ),
     );
@@ -210,20 +231,41 @@ class NotificationsRepository {
         NotificationsApiPaths.notificationChannels,
       ),
     );
-    return NotificationChannelSettings.fromJson(response.data!);
+    return _channelSettingsFromJson(response.data);
   }
 
   /// PUT /api/v1/users/self/notification-channels.
+  ///
+  /// A `null` quiet-hours time clears it (SN15). [NotificationChannelSettings.timeZone]
+  /// is refreshed from the device unless it holds a real IANA zone set
+  /// elsewhere (see [deviceQuietHoursTimeZone]). [now] is for tests.
   Future<NotificationChannelSettings> updateChannelSettings(
-    NotificationChannelSettings settings,
-  ) async {
+    NotificationChannelSettings settings, {
+    DateTime? now,
+  }) async {
+    final stored = settings.timeZone;
+    final timeZone = (stored == null || stored.startsWith('Etc/'))
+        ? deviceQuietHoursTimeZone((now ?? DateTime.now()).timeZoneOffset) ??
+              stored
+        : stored;
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         NotificationsApiPaths.notificationChannels,
-        data: settings.toJson(),
+        data: {...settings.toJson(), 'timeZone': timeZone},
       ),
     );
-    return NotificationChannelSettings.fromJson(response.data!);
+    return _channelSettingsFromJson(response.data);
+  }
+
+  static NotificationChannelSettings _channelSettingsFromJson(
+    Map<String, dynamic>? json,
+  ) {
+    final settings = NotificationChannelSettings.fromJson(json ?? const {});
+    String? orNull(String? v) => (v == null || v.isEmpty) ? null : v;
+    return settings.copyWith(
+      quietHoursStart: orNull(settings.quietHoursStart),
+      quietHoursEnd: orNull(settings.quietHoursEnd),
+    );
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

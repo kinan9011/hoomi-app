@@ -14,7 +14,8 @@ class SettingsApiPaths {
 
   // ── User self ─────────────────────────────────────────────────────────
   static const String usersSelf = '/api/v1/users/self';
-  static const String usersChangePassword = '/api/v1/users/change-password';
+  static const String usersChangePassword =
+      '/api/v1/users/self/change-password';
   static const String usersSelfPayments = '/api/v1/users/self/payments';
   static const String usersSelfSubscription = '/api/v1/users/self/subscription';
   static const String usersSelfUsage = '/api/v1/users/self/usage';
@@ -33,6 +34,7 @@ class SettingsApiPaths {
   static const String groupsInvitations = '/api/v1/groups/invitations';
   static String groupsInvitation(String id) => '/api/v1/groups/invitations/$id';
   static const String groupsMembers = '/api/v1/groups/members';
+  static const String groupsMembersRoles = '/api/v1/groups/members/roles';
   static String groupsMember(String id) => '/api/v1/groups/members/$id';
   static String groupsMemberRole(String id) =>
       '/api/v1/groups/members/$id/role';
@@ -56,6 +58,8 @@ class SettingsApiPaths {
   static const String subscriptionCancel = '/api/v1/subscription/cancel';
 
   // ── Trash ─────────────────────────────────────────────────────────────
-  static const String trash = '/api/v1/trash';
-  static String trashRestore(String id) => '/api/v1/trash/$id/restore';
+  static const String trash = '/api/v1/trash/items';
+  static String trashRestore(String id) => '/api/v1/trash/items/$id/restore';
+  static String trashPermanent(String id) =>
+      '/api/v1/trash/items/$id/permanent';
 }

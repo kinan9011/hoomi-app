@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/location_service.dart';
 import '../expenses_transactions_map_view.dart';
 
 class ExpensesLocationMapPickerScreen extends ConsumerStatefulWidget {
@@ -25,13 +26,36 @@ class _ExpensesLocationMapPickerScreenState
     extends ConsumerState<ExpensesLocationMapPickerScreen> {
   MapLatLng? _picked;
 
+  /// Without a starting point the map would centre on 0,0 (open ocean); use
+  /// the device position when available so the user starts nearby.
+  MapLatLng? _deviceCentre;
+
+  bool get _hasInitial =>
+      widget.initialLat != null && widget.initialLng != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_hasInitial) _locateDevice();
+  }
+
+  Future<void> _locateDevice() async {
+    try {
+      final pos = await ref.read(locationServiceProvider).getCurrentPosition();
+      if (!mounted || pos == null) return;
+      setState(() => _deviceCentre = (lat: pos.lat, lng: pos.lng));
+    } catch (_) {
+      // Fall back to the transactions' centre.
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final initial = (widget.initialLat != null && widget.initialLng != null)
+    final MapLatLng? initial = _hasInitial
         ? (lat: widget.initialLat!, lng: widget.initialLng!)
-        : null;
+        : _deviceCentre;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.expensesFormLocationPickOnMapTitle)),
       body: Column(
@@ -45,7 +69,12 @@ class _ExpensesLocationMapPickerScreenState
             ),
           ),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              16,
+              16,
+              16 + MediaQuery.paddingOf(context).bottom,
+            ),
             color: colors.surfaceAlt,
             child: Row(
               children: [

@@ -93,7 +93,9 @@ void main() {
 
     test('logout() invokes the F-022 purge helper', () async {
       // Seed the per-user tables with a row so we can assert the purge ran.
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: 'group-1:item:secret',
               groupId: 1,
@@ -111,35 +113,48 @@ void main() {
         read: container.read,
         tokenStore: tokenStore,
       );
-      controller.state = AuthState(status: AuthStatus.authenticated, user: user);
+      controller.state = AuthState(
+        status: AuthStatus.authenticated,
+        user: user,
+      );
 
       await controller.logout();
 
       // F-022: the cached row was purged.
-      final remaining =
-          await db.select(db.cachedEntities).get();
-      expect(remaining, isEmpty,
-          reason: 'cached_entities table must be empty after logout');
-    });
-
-    test('logout() clears token, purges Drift, and emits unauthenticated',
-        () async {
-      when(() => tokenStore.clearToken()).thenAnswer((_) async {});
-      when(() => repository.logout()).thenAnswer((_) async {});
-
-      final controller = AuthController(
-        read: container.read,
-        tokenStore: tokenStore,
+      final remaining = await db.select(db.cachedEntities).get();
+      expect(
+        remaining,
+        isEmpty,
+        reason: 'cached_entities table must be empty after logout',
       );
-      controller.state = AuthState(status: AuthStatus.authenticated, user: user);
-
-      await controller.logout();
-
-      verify(() => tokenStore.clearToken()).called(1);
-      verify(() => repository.logout()).called(1);
-      expect(controller.state.status, AuthStatus.unauthenticated,
-          reason: 'logout emits unauthenticated state');
     });
+
+    test(
+      'logout() clears token, purges Drift, and emits unauthenticated',
+      () async {
+        when(() => tokenStore.clearToken()).thenAnswer((_) async {});
+        when(() => repository.logout()).thenAnswer((_) async {});
+
+        final controller = AuthController(
+          read: container.read,
+          tokenStore: tokenStore,
+        );
+        controller.state = AuthState(
+          status: AuthStatus.authenticated,
+          user: user,
+        );
+
+        await controller.logout();
+
+        verify(() => tokenStore.clearToken()).called(1);
+        verify(() => repository.logout()).called(1);
+        expect(
+          controller.state.status,
+          AuthStatus.unauthenticated,
+          reason: 'logout emits unauthenticated state',
+        );
+      },
+    );
 
     test('logout() still completes if purge throws (non-fatal)', () async {
       // Force the authPurgeProvider to throw by overriding the AppDatabase
@@ -171,13 +186,19 @@ void main() {
         read: brokenContainer.read,
         tokenStore: tokenStore,
       );
-      controller.state = AuthState(status: AuthStatus.authenticated, user: user);
+      controller.state = AuthState(
+        status: AuthStatus.authenticated,
+        user: user,
+      );
 
       // Should NOT throw even if purge fails.
       await controller.logout();
 
-      expect(controller.state.status, AuthStatus.unauthenticated,
-          reason: 'purge failure must not block logout completion');
+      expect(
+        controller.state.status,
+        AuthStatus.unauthenticated,
+        reason: 'purge failure must not block logout completion',
+      );
     });
   });
 }

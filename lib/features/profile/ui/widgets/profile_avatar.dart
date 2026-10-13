@@ -15,7 +15,7 @@ class ProfileAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
-    final initials = _extractInitials(user);
+    final initials = extractInitials(user);
 
     return Semantics(
       label: user.name.isNotEmpty ? user.name : user.email,
@@ -24,31 +24,35 @@ class ProfileAvatar extends StatelessWidget {
         backgroundColor: colors.accentSoft,
         child: Text(
           initials,
+          // Scales with the avatar, not the user's text size, so two letters
+          // always fit inside the circle.
+          textScaler: TextScaler.noScaling,
           style: theme.textTheme.titleLarge?.copyWith(
             color: colors.accent,
             fontWeight: FontWeight.w600,
+            fontSize: size * 0.36,
           ),
         ),
       ),
     );
   }
 
-  static String _extractInitials(AuthUser user) {
-    final name = user.name.trim();
-    if (name.isEmpty) {
-      final emailInitial = user.email.isNotEmpty
-          ? user.email[0].toUpperCase()
-          : '?';
-      return emailInitial;
-    }
+  /// First letter of the first and last name, or of the email when the name
+  /// is blank. Uses grapheme clusters so emoji/combined letters stay intact.
+  @visibleForTesting
+  static String extractInitials(AuthUser user) {
+    final parts = user.name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((part) => part.isNotEmpty)
+        .toList();
+    String first(String value) => value.characters.first.toUpperCase();
 
-    final parts = name.split(RegExp(r'\s+'));
-    if (parts.length == 1) {
-      return parts[0][0].toUpperCase();
+    if (parts.isEmpty) {
+      final email = user.email.trim();
+      return email.isEmpty ? '?' : first(email);
     }
-
-    final first = parts.first[0].toUpperCase();
-    final last = parts.last[0].toUpperCase();
-    return '$first$last';
+    if (parts.length == 1) return first(parts.single);
+    return '${first(parts.first)}${first(parts.last)}';
   }
 }

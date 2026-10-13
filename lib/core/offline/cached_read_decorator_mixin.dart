@@ -129,10 +129,12 @@ mixin CachedReadDecorator {
     final keys = trackedKeys.toList(growable: false);
     for (final key in keys) {
       try {
-        final payload = await refresher(key);
-        if (payload == null) continue;
+        // Capture the group *before* the fetch: a switch while it is in
+        // flight must not file the old group's payload under the new one.
         final groupId = activeGroupId();
         if (groupId == null) continue;
+        final payload = await refresher(key);
+        if (payload == null || activeGroupId() != groupId) continue;
         final parts = key.split(':');
         if (parts.length < 3) continue;
         final entityType = parts[0];

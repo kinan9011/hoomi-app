@@ -41,11 +41,11 @@ class ExchangeRateHistoryState {
 
 // ─── Provider ────────────────────────────────────────────────────────────────
 
-/// Family by `ExchangeRateHistoryQuery.cacheKey` (e.g. `EUR|USD|7D`).
-/// Auto-fires `load()` on first access — same pattern as
-/// `tagsListControllerProvider`.
-final exchangeRateHistoryControllerProvider =
-    StateNotifierProvider.family<
+/// Family by [ExchangeRateHistoryQuery] (pair + range). Auto-fires `load()`
+/// on first access. autoDispose so each pair/range the user flips through is
+/// not cached forever and a revisit shows fresh snapshots.
+final exchangeRateHistoryControllerProvider = StateNotifierProvider.autoDispose
+    .family<
       ExchangeRateHistoryController,
       ExchangeRateHistoryState,
       ExchangeRateHistoryQuery

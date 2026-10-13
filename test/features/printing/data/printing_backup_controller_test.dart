@@ -141,6 +141,20 @@ void main() {
       expect(controller.state.importStatus, PrintingBackupImportStatus.success);
     });
 
+    test('importBackup asks the open lists to refresh', () async {
+      final repo = _FakeRepo()..importResult = BackupImportResult(imported: 3);
+      final file = File('${tempDir.path}/b.json')..writeAsStringSync('{}');
+      var refreshed = 0;
+      final controller = PrintingBackupController(
+        repository: repo,
+        cancelToken: CancelToken(),
+        onImported: () => refreshed++,
+      );
+      await controller.importBackup(file);
+
+      expect(refreshed, 1);
+    });
+
     test('importBackup rejects files exceeding 25 MiB', () async {
       final repo = _FakeRepo();
       // Use a fake file whose `length()` returns over the cap.

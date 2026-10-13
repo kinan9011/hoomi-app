@@ -88,10 +88,16 @@ class PrintingTableView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: HoomiSpacing.sm),
-                      Text(
-                        spool.filament?.name ??
-                            l10n.printingSpoolUnknownFilament,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      // Bounded so one long name can't stretch the table.
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 240),
+                        child: Text(
+                          spool.filament?.name ??
+                              l10n.printingSpoolUnknownFilament,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
                       ),
                     ],
                   ),
@@ -117,7 +123,14 @@ class PrintingTableView extends StatelessWidget {
                 ),
               if (visibleColumns.contains(PrintingTableColumn.notes))
                 DataCell(
-                  Text(spool.notes.isNotEmpty ? spool.notes : '-'),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 280),
+                    child: Text(
+                      spool.notes.isNotEmpty ? spool.notes : '-',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   onTap: () =>
                       selecting ? onToggleSelected(spool.id) : onTap(spool.id),
                   onLongPress: () => onLongPress(spool.id),

@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -32,7 +34,7 @@ import 'widgets/items_table_view.dart';
 import 'conflict_review_sheet.dart';
 import '../../shell/widgets/quick_create_fab.dart';
 
-enum _AppBarAction { importCsv, exportCsv }
+enum _AppBarAction { importCsv, exportCsv, trash }
 
 class ItemsListScreen extends ConsumerStatefulWidget {
   const ItemsListScreen({super.key});
@@ -81,7 +83,35 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       },
     );
 
-    // 2. Handle Stale Filters Side-Effects
+    // 2. Bulk edit outcome. The sheet closes on success/partial success, so
+    // the result it rendered was never seen; report it here instead.
+    ref.listen<BulkEditStatus>(
+      itemsControllerProvider.select((state) => state.bulkEditStatus),
+      (previous, status) {
+        if (status != BulkEditStatus.success &&
+            status != BulkEditStatus.partialSuccess) {
+          return;
+        }
+        final notifier = ref.read(itemsControllerProvider.notifier);
+        final result = ref.read(itemsControllerProvider).lastBulkEditResult;
+        final updated = result?.updated ?? 0;
+        final errors = result?.errors.length ?? 0;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              status == BulkEditStatus.success
+                  ? l10n.itemsBulkSuccess(updated)
+                  : '${l10n.itemsBulkPartialSuccess(updated)} '
+                        '${l10n.itemsListBulkEditErrors(errors)}',
+            ),
+          ),
+        );
+        // Deferred: don't mutate the notifier from inside its own listener.
+        Future.microtask(notifier.clearBulkEditFeedback);
+      },
+    );
+
+    // 3. Handle Stale Filters Side-Effects
     ref.listen<TaxonomyState>(taxonomyControllerProvider, (previous, current) {
       final query = ref.read(itemsControllerProvider).query;
       final staleIds = current.lastStaleIds;
@@ -124,6 +154,25 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     });
   }
 
+  /// Infinite scroll: fetch the next page when the user nears the end. The
+  /// "Load more" button in the footer stays as the fallback (first page
+  /// shorter than the viewport, keyboard/switch access).
+  bool _onScrollNotification(ScrollNotification notification) {
+    if (notification.depth != 0 ||
+        notification.metrics.axis != Axis.vertical ||
+        notification.metrics.extentAfter > 600) {
+      return false;
+    }
+    final state = ref.read(itemsControllerProvider);
+    if (state.hasMore &&
+        !state.isLoadingMore &&
+        state.appendError == null &&
+        state.status == ItemsStatus.loaded) {
+      ref.read(itemsControllerProvider.notifier).loadMore();
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -133,7 +182,6 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     // Attach side-effect listeners
     _setupListeners(context, l10n);
 
-    // Early Returns with AnimatedSwitchers for smooth full-page transitions
     if (state.status == ItemsStatus.loading && state.items.isEmpty) {
       return Scaffold(
         body: SafeArea(
@@ -157,12 +205,16 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       );
     }
 
+    final isMac = defaultTargetPlatform == TargetPlatform.macOS;
+
     return CallbackShortcuts(
       bindings: {
+        // `defaultTargetPlatform`, not dart:io `Platform`, which throws on
+        // web and crashed this screen's first build there.
         SingleActivator(
           LogicalKeyboardKey.keyF,
-          meta: Platform.isMacOS,
-          control: !Platform.isMacOS,
+          meta: isMac,
+          control: !isMac,
         ): () =>
             _searchFocusNode.requestFocus(),
       },
@@ -196,205 +248,52 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                       LayoutBreakpoint.expanded => HoomiSpacing.xl,
                     };
 
-                    return CustomScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      slivers: [
-                        SliverPadding(
-                          padding: EdgeInsets.fromLTRB(
-                            hPad,
-                            HoomiSpacing.sm,
-                            hPad,
-                            HoomiSpacing.xl,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                      child: ItemsSearchField(
-                                        controller: _searchController,
-                                        focusNode: _searchFocusNode,
-                                        isExpanded: _searchFocusNode.hasFocus,
-                                        hintText: l10n.itemsSearchHint,
-                                        filterTooltip: l10n.itemsFilterTooltip,
-                                        sortTooltip: l10n.itemsSortTooltip,
-                                        onChanged: controller.updateSearch,
-                                        onFilterTap: () =>
-                                            _showFilterSheet(context),
-                                        onSortSelected: controller.applySort,
-                                        selectedSort: state.query.sort,
-                                        onInfoTap: () =>
-                                            _showSearchTipsSheet(context),
-                                        onSubmitted: _onSearchSubmitted,
-                                      ),
-                                    ),
-                                    AnimatedSize(
-                                      duration: const Duration(
-                                        milliseconds: 300,
-                                      ),
-                                      curve: Curves.easeOutCubic,
-                                      child: _searchFocusNode.hasFocus
-                                          ? const SizedBox(width: 0)
-                                          : SingleChildScrollView(
-                                              scrollDirection: Axis.horizontal,
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  const SizedBox(
-                                                    width: HoomiSpacing.xs,
-                                                  ),
-                                                  PopupMenuButton<
-                                                    _AppBarAction
-                                                  >(
-                                                    icon: const Icon(
-                                                      Icons.more_vert,
-                                                    ),
-                                                    onSelected: (action) {
-                                                      switch (action) {
-                                                        case _AppBarAction
-                                                            .importCsv:
-                                                          _onImportCsv(context);
-                                                        case _AppBarAction
-                                                            .exportCsv:
-                                                          _onExportCsv(context);
-                                                      }
-                                                    },
-                                                    itemBuilder: (_) => [
-                                                      PopupMenuItem(
-                                                        value: _AppBarAction
-                                                            .importCsv,
-                                                        child: Text(
-                                                          l10n.itemsImportCsv,
-                                                        ),
-                                                      ),
-                                                      PopupMenuItem(
-                                                        value: _AppBarAction
-                                                            .exportCsv,
-                                                        child: Text(
-                                                          l10n.itemsExportCsv,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: HoomiSpacing.md),
-                                if (state.isRefreshing)
-                                  const LinearProgressIndicator(),
-
-                                // Header or Bulk Selection Bar with smooth transition
-                                AnimatedSwitcher(
-                                  duration: const Duration(milliseconds: 300),
-                                  child: state.isSelectionMode
-                                      ? BulkSelectionBar(
-                                          key: const ValueKey('bulk_bar'),
-                                          selectedCount:
-                                              state.selectedItemIds.length,
-                                          onClearSelection:
-                                              controller.clearSelection,
-                                          onChooseAction: () =>
-                                              _showBulkActionSheet(context),
-                                        )
-                                      : _ItemsHeader(
-                                          key: const ValueKey('header_bar'),
-                                          resultCountLabel: l10n
-                                              .itemsShownCount(
-                                                state.shownCount,
-                                                state.total,
-                                              ),
-                                          viewMode: state.viewMode,
-                                          onViewModeChanged:
-                                              controller.setViewMode,
-                                        ),
-                                ),
-                                const SizedBox(height: HoomiSpacing.sm),
-
-                                ActiveFilterChips(
-                                  query: state.query,
-                                  onRemoveLocation: (value) =>
-                                      controller.applyFilters(
-                                        locationIds: state.query.locationIds
-                                            .where((item) => item != value)
-                                            .toList(),
-                                      ),
-                                  onRemoveTag: (value) =>
-                                      controller.applyFilters(
-                                        tagIds: state.query.tagIds
-                                            .where((item) => item != value)
-                                            .toList(),
-                                      ),
-                                  onClearAll: controller.clearFilters,
-                                  onRemoveCustomFieldFilter: (filter) =>
-                                      controller.applyFilters(
-                                        customFieldFilters: state
-                                            .query
-                                            .customFieldFilters
-                                            .where((f) => f != filter)
-                                            .toList(),
-                                      ),
-                                  onToggleNegateTags: () =>
-                                      controller.applyFilters(
-                                        negateTags: !state.query.negateTags,
-                                      ),
-                                ),
-
-                                if (state.error != null &&
-                                    state.items.isNotEmpty) ...[
-                                  const SizedBox(height: HoomiSpacing.md),
-                                  ItemsInlineError(
-                                    message: l10n.itemsQueryError,
-                                    retryLabel: l10n.itemsRetry,
-                                    onRetry: controller.retry,
-                                  ),
-                                ],
-                                const SizedBox(height: HoomiSpacing.md),
-
-                                // CONFLICT-04: tappable banner above the
-                                // items list when at least one conflict
-                                // is unreviewed. Hidden when count is 0.
-                                const UnreviewedConflictBanner(),
-
-                                // Main Content Area with AnimatedSwitcher for UX polish
-                                AnimatedSwitcher(
-                                  duration: const Duration(milliseconds: 300),
-                                  layoutBuilder:
-                                      (currentChild, previousChildren) => Stack(
-                                        alignment: Alignment.topCenter,
-                                        children: <Widget>[
-                                          ...previousChildren,
-                                          if (currentChild != null)
-                                            currentChild,
-                                        ],
-                                      ),
-                                  child: _buildMainContent(
-                                    state,
-                                    l10n,
-                                    controller,
-                                  ),
-                                ),
-
-                                const SizedBox(height: HoomiSpacing.md),
-                                ItemsPaginationFooter(
-                                  hasMore: state.hasMore,
-                                  isLoadingMore: state.isLoadingMore,
-                                  appendError: state.appendError,
-                                  onLoadMore: controller.loadMore,
-                                  onRetryLoadMore: controller.retryLoadMore,
-                                ),
-                              ],
+                    return NotificationListener<ScrollNotification>(
+                      onNotification: _onScrollNotification,
+                      child: CustomScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        slivers: [
+                          SliverPadding(
+                            padding: EdgeInsets.fromLTRB(
+                              hPad,
+                              HoomiSpacing.sm,
+                              hPad,
+                              0,
+                            ),
+                            sliver: SliverToBoxAdapter(
+                              child: _buildHeader(
+                                context,
+                                state,
+                                l10n,
+                                controller,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                          SliverPadding(
+                            padding: EdgeInsets.symmetric(horizontal: hPad),
+                            sliver: _buildMainContent(state, l10n, controller),
+                          ),
+                          SliverPadding(
+                            // Bottom inset keeps the footer and the last
+                            // card clear of the FAB.
+                            padding: EdgeInsets.fromLTRB(
+                              hPad,
+                              HoomiSpacing.md,
+                              hPad,
+                              HoomiSpacing.xl + 72,
+                            ),
+                            sliver: SliverToBoxAdapter(
+                              child: ItemsPaginationFooter(
+                                hasMore: state.hasMore,
+                                isLoadingMore: state.isLoadingMore,
+                                appendError: state.appendError,
+                                onLoadMore: controller.loadMore,
+                                onRetryLoadMore: controller.retryLoadMore,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     );
                   },
                 ),
@@ -406,42 +305,226 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     );
   }
 
+  Widget _buildHeader(
+    BuildContext context,
+    ItemsState state,
+    AppLocalizations l10n,
+    ItemsController controller,
+  ) {
+    final query = state.query;
+    final activeFilterCount =
+        query.locationIds.length +
+        query.tagIds.length +
+        query.customFieldFilters.length +
+        query.itemTypes.length +
+        query.assignedModules.length +
+        (query.includeArchived ? 1 : 0) +
+        (query.photoFilter != PhotoFilter.any ? 1 : 0);
+    final allLoadedSelected =
+        state.items.isNotEmpty &&
+        state.selectedItemIds.length >= state.items.length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Search + filter only: sort, view mode and import/export live in
+        // the header row below so the field keeps a usable width at 320dp.
+        ItemsSearchField(
+          controller: _searchController,
+          focusNode: _searchFocusNode,
+          hintText: l10n.itemsSearchHint,
+          filterTooltip: l10n.itemsFilterTooltip,
+          sortTooltip: l10n.itemsSortTooltip,
+          onChanged: controller.updateSearch,
+          onFilterTap: () => _showFilterSheet(context),
+          onSortSelected: controller.applySort,
+          selectedSort: query.sort,
+          onInfoTap: () => _showSearchTipsSheet(context),
+          onSubmitted: _onSearchSubmitted,
+          showSort: false,
+          activeFilterCount: activeFilterCount,
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        if (state.isRefreshing) const LinearProgressIndicator(),
+
+        // Header or Bulk Selection Bar with smooth transition
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          child: state.isSelectionMode
+              ? BulkSelectionBar(
+                  key: const ValueKey('bulk_bar'),
+                  selectedCount: state.selectedItemIds.length,
+                  isBusy: state.bulkEditStatus == BulkEditStatus.submitting,
+                  onClearSelection: controller.clearSelection,
+                  onSelectAll: allLoadedSelected ? null : controller.selectAll,
+                  onDelete: () => _confirmBulkDelete(),
+                  onChooseAction: () => _showBulkActionSheet(context),
+                )
+              : _ItemsHeader(
+                  key: const ValueKey('header_bar'),
+                  resultCountLabel: l10n.itemsShownCount(
+                    state.shownCount,
+                    state.total,
+                  ),
+                  sort: query.sort,
+                  onSortSelected: controller.applySort,
+                  viewMode: state.viewMode,
+                  onViewModeChanged: controller.setViewMode,
+                  onMenuAction: (action) => switch (action) {
+                    _AppBarAction.importCsv => _onImportCsv(),
+                    _AppBarAction.exportCsv => _onExportCsv(),
+                    _AppBarAction.trash => context.go(Routes.trash_),
+                  },
+                ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+
+        ActiveFilterChips(
+          query: query,
+          onRemoveLocation: (value) => controller.applyFilters(
+            locationIds: query.locationIds
+                .where((item) => item != value)
+                .toList(),
+          ),
+          onRemoveTag: (value) => controller.applyFilters(
+            tagIds: query.tagIds.where((item) => item != value).toList(),
+          ),
+          onClearAll: controller.clearFilters,
+          onRemoveCustomFieldFilter: (filter) => controller.applyFilters(
+            customFieldFilters: query.customFieldFilters
+                .where((f) => f != filter)
+                .toList(),
+          ),
+          onToggleNegateTags: () =>
+              controller.applyFilters(negateTags: !query.negateTags),
+          onClearArchived: () =>
+              controller.applyFilters(includeArchived: false),
+          onClearPhotoFilter: () =>
+              controller.applyFilters(photoFilter: PhotoFilter.any),
+          onResetPageSize: () => controller.applyFilters(pageSize: 25),
+          onResetSort: () => controller.applySort(ItemsSort.newest),
+          onRemoveItemType: (type) => controller.applyFilters(
+            itemTypes: query.itemTypes.where((t) => t != type).toList(),
+          ),
+          onRemoveModule: (module) => controller.applyFilters(
+            assignedModules: query.assignedModules
+                .where((m) => m != module)
+                .toList(),
+          ),
+        ),
+
+        if (state.error != null && state.items.isNotEmpty) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          ItemsInlineError(
+            message: l10n.itemsQueryError,
+            retryLabel: l10n.itemsRetry,
+            onRetry: controller.retry,
+          ),
+        ],
+        const SizedBox(height: HoomiSpacing.md),
+
+        // CONFLICT-04: tappable banner above the items list when at least
+        // one conflict is unreviewed. Hidden when count is 0.
+        const UnreviewedConflictBanner(),
+      ],
+    );
+  }
+
   Widget _buildMainContent(
     ItemsState state,
     AppLocalizations l10n,
     ItemsController controller,
   ) {
     if (state.status == ItemsStatus.empty) {
-      return EmptyStateView(
-        key: const ValueKey('empty_state'),
-        icon: Icons.inventory_2_outlined,
-        title: state.hasActiveQuery
-            ? l10n.itemsNoResultsTitle
-            : l10n.itemsEmptyTitle,
-        subtitle: state.hasActiveQuery
-            ? l10n.itemsNoResultsBody
-            : l10n.itemsEmptyBody,
+      final hasQuery = state.hasActiveQuery;
+      return SliverToBoxAdapter(
+        child: EmptyStateView(
+          key: const ValueKey('empty_state'),
+          icon: Icons.inventory_2_outlined,
+          title: hasQuery ? l10n.itemsNoResultsTitle : l10n.itemsEmptyTitle,
+          subtitle: hasQuery ? l10n.itemsNoResultsBody : l10n.itemsEmptyBody,
+          action: hasQuery
+              ? OutlinedButton.icon(
+                  onPressed: controller.clearFilters,
+                  icon: const Icon(Icons.filter_alt_off_outlined),
+                  label: Text(l10n.itemsClearAllFilters),
+                )
+              : FilledButton.icon(
+                  onPressed: () => context.push(Routes.itemsNew_),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.itemsListAddFirstItem),
+                ),
+        ),
       );
     }
 
     if (state.viewMode == ItemsViewMode.table) {
-      return ItemsTableView(
-        key: const ValueKey('table_view'),
-        items: state.items,
-        sort: state.query.sort,
-        onSort: controller.applySort,
-        onRowTap: (itemId) => context.go(Routes.itemsDetail_(id: itemId)),
+      return SliverToBoxAdapter(
+        child: ItemsTableView(
+          key: const ValueKey('table_view'),
+          items: state.items,
+          sort: state.query.sort,
+          onSort: controller.applySort,
+          onRowTap: (itemId) => context.go(Routes.itemsDetail_(id: itemId)),
+          selectedItemIds: state.selectedItemIds,
+          onToggleSelection: controller.toggleSelection,
+          onSelectAll: (all) =>
+              all ? controller.selectAll() : controller.clearSelection(),
+        ),
       );
     }
 
     return ItemsResultsGrid(
       key: const ValueKey('grid_view'),
+      sliver: true,
       items: state.items,
       selectedItemIds: state.selectedItemIds,
       isSelectionMode: state.isSelectionMode,
       onLongPressItem: controller.enterSelection,
       onTapSelectedItem: controller.toggleSelection,
       onOpenItem: (itemId) => context.go(Routes.itemsDetail_(id: itemId)),
+    );
+  }
+
+  Future<void> _confirmBulkDelete() async {
+    final l10n = AppLocalizations.of(context)!;
+    final count = ref.read(itemsControllerProvider).selectedItemIds.length;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.itemsListBulkDeleteConfirmTitle(count)),
+        content: Text(l10n.itemsListBulkDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.itemsListBulkDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await ref
+        .read(itemsControllerProvider.notifier)
+        .deleteSelected();
+    if (!mounted) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          result.failed == 0
+              ? l10n.itemsListBulkDeleteSuccess(result.deleted)
+              : l10n.itemsListBulkDeletePartial(result.deleted, result.failed),
+        ),
+      ),
     );
   }
 
@@ -490,6 +573,8 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
   }
 
   Future<void> _showBulkActionSheet(BuildContext context) async {
+    // Drop the previous run's result/error so the sheet opens clean.
+    ref.read(itemsControllerProvider.notifier).clearBulkEditFeedback();
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -499,7 +584,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
         ),
       ),
       builder: (context) =>
-          BulkActionSheet(onExport: () => _onExportSelected(context)),
+          BulkActionSheet(onExport: () => _onExportCsv(selectedOnly: true)),
     );
   }
 
@@ -524,9 +609,20 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     if (assetId.isEmpty) return;
 
     final l10n = AppLocalizations.of(context)!;
-    final item = await ref
-        .read(itemsControllerProvider.notifier)
-        .lookupByAssetId(assetId);
+    final messenger = ScaffoldMessenger.of(context);
+    final ItemSummary? item;
+    try {
+      item = await ref
+          .read(itemsControllerProvider.notifier)
+          .lookupByAssetId(assetId);
+    } catch (e) {
+      printLog('[ItemsListScreen] asset lookup: $e');
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.itemsListAssetLookupError)),
+      );
+      return;
+    }
 
     if (!mounted) return;
 
@@ -539,7 +635,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     }
   }
 
-  Future<void> _onImportCsv(BuildContext context) async {
+  Future<void> _onImportCsv() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['csv'],
@@ -574,69 +670,42 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
           children: [
             const CircularProgressIndicator(),
             const SizedBox(width: HoomiSpacing.md),
-            Text(l10n.itemsImporting),
+            Expanded(child: Text(l10n.itemsImporting)),
           ],
         ),
       ),
     );
+    // showDialog pushes on the root navigator; Navigator.of(context) from
+    // inside the shell is the branch navigator and popped the wrong route.
+    final dialogNavigator = Navigator.of(context, rootNavigator: true);
+
+    final messenger = ScaffoldMessenger.of(context);
+    final notifier = ref.read(itemsControllerProvider.notifier);
 
     try {
-      final count = await ref
-          .read(itemsControllerProvider.notifier)
-          .importItems(file);
+      final count = await notifier.importItems(file);
+      dialogNavigator.pop(); // dismiss dialog even if this screen left
       if (!mounted) return;
-
-      Navigator.of(context).pop(); // dismiss dialog
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.itemsImportSuccess(count))));
-      ref.read(itemsControllerProvider.notifier).refresh();
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.itemsImportCount(count))),
+      );
+      notifier.refresh();
     } catch (e) {
       printLog('[ItemsListScreen] _onImportCsv: $e');
+      dialogNavigator.pop(); // dismiss dialog even if this screen left
       if (!mounted) return;
-
-      Navigator.of(context).pop(); // dismiss dialog
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.itemsImportError)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.itemsImportError)));
     }
   }
 
-  Future<void> _onExportSelected(BuildContext context) async {
+  Future<void> _onExportCsv({bool selectedOnly = false}) async {
     final l10n = AppLocalizations.of(context)!;
+    final notifier = ref.read(itemsControllerProvider.notifier);
     File? exportFile;
     try {
-      final bytes = await ref
-          .read(itemsControllerProvider.notifier)
-          .exportSelected();
-      if (!mounted) return;
-
-      final dir = await getTemporaryDirectory();
-      exportFile = File('${dir.path}/hoomi-selected-export.csv');
-      await exportFile.writeAsBytes(bytes, flush: true);
-      await Share.shareXFiles([XFile(exportFile.path)]);
-    } catch (e) {
-      printLog('[ItemsListScreen] _onExportSelected: $e');
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.itemsExportError)));
-    } finally {
-      try {
-        await exportFile?.delete();
-      } catch (e) {
-        printLog('[ItemsListScreen] _onExportSelected cleanup: $e');
-      }
-    }
-  }
-
-  Future<void> _onExportCsv(BuildContext context) async {
-    final l10n = AppLocalizations.of(context)!;
-    File? exportFile;
-    try {
-      final bytes = await ref
-          .read(itemsControllerProvider.notifier)
-          .exportItems();
+      final bytes = selectedOnly
+          ? await notifier.exportSelected()
+          : await notifier.exportItems();
       if (!mounted) return;
 
       final dir = await getTemporaryDirectory();
@@ -663,44 +732,92 @@ class _ItemsHeader extends StatelessWidget {
   const _ItemsHeader({
     super.key,
     required this.resultCountLabel,
+    required this.sort,
+    required this.onSortSelected,
     required this.viewMode,
     required this.onViewModeChanged,
+    required this.onMenuAction,
   });
 
   final String resultCountLabel;
+  final ItemsSort sort;
+  final ValueChanged<ItemsSort> onSortSelected;
   final ItemsViewMode viewMode;
   final ValueChanged<ItemsViewMode> onViewModeChanged;
+  final ValueChanged<_AppBarAction> onMenuAction;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final nextMode = viewMode == ItemsViewMode.grid
+        ? ItemsViewMode.table
+        : ItemsViewMode.grid;
 
+    // Count text is the only flexible child; the three 48dp icon buttons
+    // keep their size, and secondary actions sit in the overflow menu.
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
           child: Text(
             resultCountLabel,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
-        IconButton(
-          icon: const Icon(Icons.grid_view),
-          color: viewMode == ItemsViewMode.grid
-              ? theme.colorScheme.primary
-              : theme.colorScheme.onSurfaceVariant,
-          tooltip: AppLocalizations.of(context)!.itemsViewToggleGrid,
-          onPressed: () => onViewModeChanged(ItemsViewMode.grid),
+        PopupMenuButton<ItemsSort>(
+          tooltip: l10n.itemsSortTooltip,
+          initialValue: sort,
+          icon: const Icon(Icons.sort),
+          onSelected: onSortSelected,
+          itemBuilder: (context) => [
+            for (final (value, label) in [
+              (ItemsSort.newest, l10n.itemsSortNewest),
+              (ItemsSort.updated, l10n.itemsSortUpdated),
+              (ItemsSort.name, l10n.itemsSortName),
+              (ItemsSort.valueHigh, l10n.itemsSortValueHigh),
+              (ItemsSort.valueLow, l10n.itemsSortValueLow),
+            ])
+              CheckedPopupMenuItem(
+                value: value,
+                checked: value == sort,
+                child: Text(label),
+              ),
+          ],
         ),
         IconButton(
-          icon: const Icon(Icons.table_rows),
-          color: viewMode == ItemsViewMode.table
-              ? theme.colorScheme.primary
-              : theme.colorScheme.onSurfaceVariant,
-          tooltip: AppLocalizations.of(context)!.itemsViewToggleTable,
-          onPressed: () => onViewModeChanged(ItemsViewMode.table),
+          icon: Icon(
+            nextMode == ItemsViewMode.table
+                ? Icons.table_rows_outlined
+                : Icons.grid_view,
+          ),
+          tooltip: nextMode == ItemsViewMode.table
+              ? l10n.itemsViewToggleTable
+              : l10n.itemsViewToggleGrid,
+          onPressed: () => onViewModeChanged(nextMode),
+        ),
+        PopupMenuButton<_AppBarAction>(
+          tooltip: l10n.commonMore,
+          icon: const Icon(Icons.more_vert),
+          onSelected: onMenuAction,
+          itemBuilder: (_) => [
+            PopupMenuItem(
+              value: _AppBarAction.importCsv,
+              child: Text(l10n.itemsImportCsv),
+            ),
+            PopupMenuItem(
+              value: _AppBarAction.exportCsv,
+              child: Text(l10n.itemsExportCsv),
+            ),
+            PopupMenuItem(
+              value: _AppBarAction.trash,
+              child: Text(l10n.trashTitle),
+            ),
+          ],
         ),
       ],
     );

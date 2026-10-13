@@ -37,7 +37,9 @@ class SupplyItemCard extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: l10n.pantrySuppliesQuantityWithUnit(quantity, unit),
+      // The name first: screen readers otherwise announced only the stock.
+      label:
+          '${item.name}, ${l10n.pantrySuppliesQuantityWithUnit(quantity, unit)}',
       child: AbsorbPointer(
         absorbing: isBusy,
         child: Material(
@@ -240,8 +242,8 @@ class _MetaValue extends StatelessWidget {
       children: [
         Icon(icon, size: 15, color: color),
         const SizedBox(width: 4),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 190),
+        // Flexible: a fixed 190dp box overflowed narrow phones.
+        Flexible(
           child: Text(
             label,
             maxLines: 1,
@@ -275,11 +277,13 @@ class _StatusLabel extends StatelessWidget {
         children: [
           Icon(icon, size: 15, color: tone),
           const SizedBox(width: 4),
-          Text(
-            label,
-            style: HoomiOneUi.subList(
-              context,
-            )?.copyWith(color: tone, fontWeight: FontWeight.w500),
+          Flexible(
+            child: Text(
+              label,
+              style: HoomiOneUi.subList(
+                context,
+              )?.copyWith(color: tone, fontWeight: FontWeight.w500),
+            ),
           ),
         ],
       ),

@@ -29,6 +29,12 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- Deep links are handled by app_links (lib/app.dart), as on iOS
+                 (FlutterDeepLinkingEnabled=false). Flutter's own handler would
+                 also push hoomi://host/path into GoRouter as an unknown route. -->
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -64,11 +70,31 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="hoomi" android:host="wardrobe"/>
             </intent-filter>
+            <!-- Provider sign-in (hoomi://auth/callback) and account linking
+                 (hoomi://auth/linked) return from the browser. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="hoomi" android:host="auth"/>
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="web+hoomi"/>
+            </intent-filter>
+            <!-- Verified App Links (SH5/D12): the server's
+                 /.well-known/assetlinks.json covers /shared/* and /invite/*
+                 once HBOX_APP_LINKS_ANDROID_* is set. Self-hosted servers
+                 open in the browser. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="hoomi-backend.kinan.me"/>
+                <data android:pathPrefix="/shared/"/>
+                <data android:pathPrefix="/invite/"/>
             </intent-filter>
         </activity>
         <!-- FCM default notification channel for Android 8.0+ -->

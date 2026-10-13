@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
 import '../../auth/auth_controller.dart';
+import 'active_group_notifier.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -26,7 +28,7 @@ class MembersState {
   final String searchQuery;
   final bool isRemoving;
   final String? removingId;
-  final String? sectionError;
+  final Object? sectionError;
 
   MembersState copyWith({
     AsyncValue<List<GroupMember>>? members,
@@ -34,7 +36,7 @@ class MembersState {
     bool? isRemoving,
     String? removingId,
     bool clearRemovingId = false,
-    String? sectionError,
+    Object? sectionError,
     bool clearSectionError = false,
   }) {
     return MembersState(
@@ -51,6 +53,10 @@ class MembersState {
 
 final membersControllerProvider =
     StateNotifierProvider<MembersController, MembersState>((ref) {
+      // Rebuild (and reload) on login/logout and collection switch, so a
+      // switch never shows the previous collection's data.
+      ref.watch(activeAuthTokenProvider);
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return MembersController(
@@ -88,13 +94,17 @@ class MembersController extends StateNotifier<MembersState> {
   }
 
   Future<void> load() async {
-    state = state.copyWith(members: const AsyncLoading());
+    state = state.copyWith(
+      members: const AsyncLoading(),
+      clearSectionError: true,
+    );
     try {
       final data = await _repository.fetchMembers(cancelToken: _cancelToken);
       state = state.copyWith(members: AsyncData(data));
     } catch (error, stack) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, stack, '[MembersController] load failed');
       state = state.copyWith(members: AsyncError(error, stack));
     }
@@ -116,31 +126,46 @@ class MembersController extends StateNotifier<MembersState> {
       }
       state = state.copyWith(isRemoving: false, clearRemovingId: true);
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[MembersController] removeMember failed');
       state = state.copyWith(
         isRemoving: false,
         clearRemovingId: true,
-        sectionError: error.toString(),
+        sectionError: error,
       );
     }
   }
 
-  Future<void> updateMemberRole(String memberId, String role) async {
+  /// Assigns the collection role [roleId] (named [roleName]) to a member.
+  Future<void> updateMemberRole(
+    String memberId,
+    String roleId, {
+    String? roleName,
+  }) async {
     state = state.copyWith(clearSectionError: true);
     try {
       await _repository.updateMemberRole(
         memberId,
-        role,
+        roleId,
         cancelToken: _cancelToken,
       );
-      await load();
+      final current = state.members.valueOrNull;
+      if (current != null) {
+        state = state.copyWith(
+          members: AsyncData([
+            for (final m in current)
+              m.id == memberId ? m.copyWith(roleId: roleId, role: roleName) : m,
+          ]),
+        );
+      }
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[MembersController] updateMemberRole failed');
-      state = state.copyWith(sectionError: error.toString());
+      state = state.copyWith(sectionError: error);
     }
   }
 

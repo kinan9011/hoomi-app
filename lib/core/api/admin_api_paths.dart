@@ -12,9 +12,6 @@ class AdminApiPaths {
   static const String users = '/api/v1/admin/users';
   static String user(String userId) => '/api/v1/admin/users/$userId';
   static String userBlock(String userId) => '/api/v1/admin/users/$userId/block';
-  static String userUnblock(String userId) =>
-      '/api/v1/admin/users/$userId/unblock';
-  static String userRole(String userId) => '/api/v1/admin/users/$userId/role';
 
   // ── Unblock requests ──────────────────────────────────────────────────
   static const String unblockRequests = '/api/v1/admin/unblock-requests';
@@ -30,8 +27,6 @@ class AdminApiPaths {
   static const String subscriptionUsers = '/api/v1/admin/subscription/users';
   static String subscriptionUser(String userId) =>
       '/api/v1/admin/subscription/users/$userId';
-  static const String subscriptionBulkAssign =
-      '/api/v1/admin/subscription/users/bulk';
 
   // ── Collections ───────────────────────────────────────────────────────
   static const String collections = '/api/v1/admin/collections';
@@ -44,7 +39,8 @@ class AdminApiPaths {
 
   // ── Settings, MCP, landing ────────────────────────────────────────────
   static const String settings = '/api/v1/admin/settings';
-  static const String mcpConfig = '/api/v1/admin/mcp/config';
+  // GET for any user, PUT superuser-only; there is no /admin/ variant.
+  static const String mcpConfig = '/api/v1/mcp/config';
   static const String landingPage = '/api/v1/admin/landing-page';
 
   // ── Auth providers (OIDC) ─────────────────────────────────────────────

@@ -30,6 +30,7 @@ import '../data/wardrobe_lifecycle_repository.dart';
 import '../data/wardrobe_planning_repository.dart';
 import '../models/wardrobe_lifecycle_models.dart';
 import '../models/wardrobe_planning_models.dart';
+import 'wardrobe_lending_controller.dart';
 import 'wardrobe_mutation_status.dart';
 
 enum WardrobeCareLoadStatus { initial, loading, loaded, notFound, failure }
@@ -195,6 +196,9 @@ final wardrobeLifecycleControllerProvider = StateNotifierProvider.autoDispose
         lifecycleRepository: ref.watch(wardrobeLifecycleRepositoryProvider),
         planningRepository: ref.watch(wardrobePlanningRepositoryProvider),
         cancelToken: cancelToken,
+        // Lend/return change the group-wide `/wardrobe/lending` list too.
+        onLendingChanged: () =>
+            ref.invalidate(wardrobeLendingControllerProvider),
       )..load();
     });
 
@@ -205,14 +209,17 @@ class WardrobeLifecycleController
     required WardrobeLifecycleRepository lifecycleRepository,
     required WardrobePlanningRepository planningRepository,
     required CancelToken cancelToken,
+    void Function()? onLendingChanged,
   }) : _lifecycleRepository = lifecycleRepository,
        _planningRepository = planningRepository,
        _cancelToken = cancelToken,
+       _onLendingChanged = onLendingChanged,
        super(WardrobeLifecycleState.initial(itemId));
 
   final WardrobeLifecycleRepository _lifecycleRepository;
   final WardrobePlanningRepository _planningRepository;
   final CancelToken _cancelToken;
+  final void Function()? _onLendingChanged;
 
   // ─── Load ────────────────────────────────────────────────────────────────
 
@@ -514,6 +521,7 @@ class WardrobeLifecycleController
         cancelToken: _cancelToken,
       );
       if (!mounted) return true;
+      _onLendingChanged?.call();
       state = state.copyWith(
         activeLending: response.detail,
         lendStatus: WardrobeMutationStatus.success,
@@ -548,17 +556,22 @@ class WardrobeLifecycleController
       clearReturnError: true,
     );
     try {
-      await _lifecycleRepository.returnLent(
-        state.itemId,
-        WardrobeLendReturnRequest(
-          lendingDetailId: current.id,
-          hostRecordId: current.hostLendingRecordId,
-          conditionAfter: conditionAfter,
-          notes: notes,
-        ),
-        cancelToken: _cancelToken,
-      );
+      try {
+        await _lifecycleRepository.returnLent(
+          state.itemId,
+          WardrobeLendReturnRequest(
+            lendingDetailId: current.id,
+            hostRecordId: current.hostLendingRecordId,
+            conditionAfter: conditionAfter,
+            notes: notes,
+          ),
+          cancelToken: _cancelToken,
+        );
+      } catch (error) {
+        if (!wardrobeReturnAlreadyDone(error)) rethrow;
+      }
       if (!mounted) return true;
+      _onLendingChanged?.call();
       state = state.copyWith(
         clearActiveLending: true,
         returnStatus: WardrobeMutationStatus.success,

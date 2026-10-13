@@ -49,8 +49,8 @@ class TagsListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-/// Family by `String?` — null means "all orphan tags", non-null means "tags for
-/// that group".
+/// Family by `String?` — null means "all tags" (GET /tags without a filter),
+/// non-null means "tags for that group".
 final tagsListControllerProvider =
     StateNotifierProvider.family<TagsListController, TagsListState, String?>((
       ref,
@@ -145,44 +145,80 @@ class TagsListController extends StateNotifier<TagsListState> {
         cancelToken: _cancelToken,
       );
       if (!mounted) return created;
-      state = state.copyWith(tags: [...state.tags, created]);
+      state = state.copyWith(tags: [...state.tags, created], clearError: true);
       return created;
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
       printError(error, null, '[TagsListController] create failed');
-      state = state.copyWith(error: error);
       rethrow;
     } catch (error) {
       if (!mounted) rethrow;
       printError(error, null, '[TagsListController] create failed');
-      state = state.copyWith(error: error);
       rethrow;
     }
   }
 
+  /// True when another loaded tag already uses [name] (trimmed,
+  /// case-insensitive). The backend does not enforce unique tag names.
+  bool isNameTaken(String name, {String? exceptId}) {
+    final needle = name.trim().toLowerCase();
+    return state.tags.any(
+      (t) => t.id != exceptId && t.name.trim().toLowerCase() == needle,
+    );
+  }
+
+  /// PUT /tags/{id} — rename / recolour a tag.
+  Future<TagOut> update(
+    String id, {
+    required String name,
+    required String color,
+  }) async {
+    try {
+      final updated = await _repository.updateTag(
+        id,
+        TagUpdate(name: name, color: color),
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return updated;
+      state = state.copyWith(
+        tags: [for (final t in state.tags) t.id == id ? updated : t],
+        clearError: true,
+      );
+      return updated;
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (mounted) {
+        printError(error, null, '[TagsListController] update failed');
+      }
+      rethrow;
+    } catch (error) {
+      if (mounted) {
+        printError(error, null, '[TagsListController] update failed');
+      }
+      rethrow;
+    }
+  }
+
+  /// Optimistic delete; restores the tag at its original position on error.
   Future<void> delete(String id) async {
-    final removed = state.tags.where((t) => t.id == id).toList();
-    final updated = state.tags.where((t) => t.id != id).toList(growable: false);
-    state = state.copyWith(tags: updated);
+    final previous = state.tags;
+    state = state.copyWith(
+      tags: previous.where((t) => t.id != id).toList(growable: false),
+    );
     try {
       await _repository.deleteTag(id, cancelToken: _cancelToken);
+      if (mounted) state = state.copyWith(clearError: true);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, null, '[TagsListController] delete failed');
-      if (removed.isNotEmpty) {
-        state = state.copyWith(tags: [...state.tags, ...removed]);
-      }
-      state = state.copyWith(error: error);
+      state = state.copyWith(tags: previous);
       rethrow;
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[TagsListController] delete failed');
-      if (removed.isNotEmpty) {
-        state = state.copyWith(tags: [...state.tags, ...removed]);
-      }
-      state = state.copyWith(error: error);
+      state = state.copyWith(tags: previous);
       rethrow;
     }
   }

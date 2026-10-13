@@ -14,10 +14,12 @@
 // the import / export dialogs can be exercised without the file_picker and
 // share_plus platform channels.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -42,13 +44,15 @@ Future<String?> defaultPickJsonFile() async {
   final result = await FilePicker.platform.pickFiles(
     type: FileType.custom,
     allowedExtensions: ['json'],
+    // Bytes are needed where no file path exists (web); JSON exports are
+    // small, so reading them into memory is fine everywhere.
+    withData: true,
   );
-  if (result == null ||
-      result.files.isEmpty ||
-      result.files.single.path == null) {
-    return null;
-  }
-  return File(result.files.single.path!).readAsString();
+  if (result == null || result.files.isEmpty) return null;
+  final file = result.files.single;
+  if (file.bytes != null) return utf8.decode(file.bytes!, allowMalformed: true);
+  if (file.path != null) return File(file.path!).readAsString();
+  return null;
 }
 
 Future<void> defaultShareJsonFile(String filename, String content) async {
@@ -100,7 +104,18 @@ class _TemplateImportDialogState extends ConsumerState<TemplateImportDialog> {
       _status = null;
     });
     final l10n = AppLocalizations.of(context)!;
-    final json = await widget.pickJsonFile();
+    String? json;
+    try {
+      json = await widget.pickJsonFile();
+    } catch (e) {
+      printLog('[TemplateImportDialog] pick failed: $e');
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _status = l10n.expensesImportFileReadError;
+      });
+      return;
+    }
     if (!mounted) return;
     if (json == null) {
       setState(() {
@@ -219,9 +234,7 @@ class _TemplateExportDialogState extends ConsumerState<TemplateExportDialog> {
       printLog('[TemplateExportDialog] share failed: $e');
       if (!mounted) return;
       setState(() => _busy = false);
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.templatesExportSnackbar(0))),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l10n.commonActionFailed)));
     }
   }
 
@@ -329,6 +342,10 @@ class TemplateRuleBuilder extends ConsumerWidget {
                           final r = state.importRules[i];
                           return _RuleRow(
                             rule: r,
+                            categoryName: state.categories
+                                .where((c) => c.id == r.categoryId)
+                                .map((c) => c.name)
+                                .firstOrNull,
                             onDelete: () => notifier.deleteRule(r.id),
                           );
                         },
@@ -336,7 +353,7 @@ class TemplateRuleBuilder extends ConsumerWidget {
               ),
               const SizedBox(height: HoomiSpacing.sm),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: TextButton(
                   key: const Key('templateTools.ruleBuilderClose'),
                   onPressed: () => Navigator.of(context).pop(),
@@ -416,7 +433,7 @@ class _RuleFormState extends State<_RuleForm> {
           controller: _pattern,
           decoration: InputDecoration(
             labelText: l10n.templatesToolsRulePatternLabel,
-            hintText: l10n.templatesToolsRulePatternHint,
+            hintText: l10n.expensesImportRulePatternHintContains,
             border: const OutlineInputBorder(),
           ),
         ),
@@ -446,14 +463,16 @@ class _RuleFormState extends State<_RuleForm> {
           key: const Key('templateTools.rulePriority'),
           controller: _priority,
           keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           decoration: InputDecoration(
             labelText: l10n.templatesToolsRulePriorityLabel,
+            helperText: l10n.expensesImportRulePriorityHelper,
             border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
         Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: FilledButton.icon(
             key: const Key('templateTools.ruleAdd'),
             onPressed: _submit,
@@ -467,10 +486,15 @@ class _RuleFormState extends State<_RuleForm> {
 }
 
 class _RuleRow extends StatelessWidget {
-  const _RuleRow({required this.rule, required this.onDelete});
+  const _RuleRow({
+    required this.rule,
+    required this.onDelete,
+    this.categoryName,
+  });
 
   final ImportRuleOut rule;
   final VoidCallback onDelete;
+  final String? categoryName;
 
   @override
   Widget build(BuildContext context) {
@@ -501,7 +525,10 @@ class _RuleRow extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${rule.categoryId ?? '—'} · p${rule.priority}',
+                  AppLocalizations.of(context)!.expensesImportRuleDetails(
+                    categoryName ?? '—',
+                    rule.priority,
+                  ),
                   style: TextStyle(color: colors.inkMuted, fontSize: 12),
                 ),
               ],
@@ -655,7 +682,7 @@ class _TemplateTagPresetState extends ConsumerState<TemplateTagPreset> {
               ),
             const SizedBox(height: HoomiSpacing.sm),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 key: const Key('templateTools.presetClose'),
                 onPressed: () => Navigator.of(context).pop(),

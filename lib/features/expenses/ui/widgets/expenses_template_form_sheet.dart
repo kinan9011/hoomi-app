@@ -18,7 +18,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
+import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -28,7 +30,15 @@ import 'expenses_template_frequency_picker.dart';
 import 'expenses_template_tag_picker.dart';
 
 class TemplateFormSheet extends ConsumerStatefulWidget {
-  const TemplateFormSheet({super.key, this.template, this.isScheduled = false});
+  const TemplateFormSheet({
+    super.key,
+    this.template,
+    this.isScheduled = false,
+    this.showTitle = true,
+  });
+
+  /// Hide the in-sheet title when hosted by a page that has its own AppBar.
+  final bool showTitle;
 
   /// When non-null, the sheet is in edit mode and pre-populates from this
   /// template. When null, the sheet is in create mode.
@@ -68,6 +78,11 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
   late bool _isScheduled;
   bool _submitting = false;
 
+  /// Validation messages appear only after the first save attempt, not
+  /// while the user is still filling in an empty form.
+  bool _showErrors = false;
+  String? _saveError;
+
   @override
   void initState() {
     super.initState();
@@ -100,16 +115,15 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
 
   TemplateForm _formFromTemplate(TemplateOut t) {
     final next = t.scheduleNextTime == '0' ? '' : t.scheduleNextTime;
+    // Wire amounts are minor units (cents); the form edits major units.
     return TemplateForm(
       name: t.name,
       transactionType: t.transactionType,
-      amount: t.amount,
+      amount: templateAmountFromMinor(t.amount),
       accountId: t.accountId,
       categoryId: t.categoryId,
       relatedAccountId: t.relatedAccountId,
-      relatedAccountAmount: t.relatedAccountAmount.isEmpty
-          ? '0'
-          : t.relatedAccountAmount,
+      relatedAccountAmount: templateAmountFromMinor(t.relatedAccountAmount),
       comment: t.comment,
       scheduleType: t.scheduleType,
       scheduleInterval: t.scheduleInterval,
@@ -139,13 +153,17 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
   }
 
   Future<void> _onSave() async {
+    if (_submitting) return;
     final errors =
         validateTemplateForm(_form, isScheduled: _isScheduled) ?? const {};
     if (errors.isNotEmpty) {
-      setState(() {});
+      setState(() => _showErrors = true);
       return;
     }
-    setState(() => _submitting = true);
+    setState(() {
+      _submitting = true;
+      _saveError = null;
+    });
     final notifier = ref.read(templatesPageControllerProvider.notifier);
     final bool ok;
     if (widget.template == null) {
@@ -158,13 +176,26 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
       );
     }
     if (!mounted) return;
-    setState(() => _submitting = false);
     if (ok) {
       Navigator.of(context).pop(true);
+      return;
     }
-    // On failure: mutationError is set on the controller state; the
-    // TemplatesScreen's ref.listenManual listener shows the snackbar.
-    // The sheet remains open so the user can retry.
+    // On failure the sheet stays open (values preserved) and shows the
+    // error inline — a snackbar behind a modal sheet is easy to miss, and
+    // the routed form screen has no screen-level listener.
+    final l10n = AppLocalizations.of(context)!;
+    final err = ref.read(templatesPageControllerProvider).mutationError;
+    setState(() {
+      _submitting = false;
+      _saveError = err == null
+          ? l10n.commonActionFailed
+          : userErrorMessage(
+              err,
+              widget.template == null
+                  ? l10n.templatesCreateError
+                  : l10n.templatesUpdateError,
+            );
+    });
   }
 
   String? _errorFor(String code) {
@@ -178,6 +209,10 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
       'transferSameAccount' => l10n.templatesErrorTransferSame,
       'scheduleInterval' => l10n.templatesErrorInterval,
       'scheduleNext' => l10n.templatesFieldNextTimeRequired,
+      'scheduleAccount' => l10n.expensesTemplateErrorAccountRequired,
+      'scheduleDayOfMonth' => l10n.expensesTemplateErrorDayOfMonth,
+      'scheduleEndBeforeStart' => l10n.expensesTemplateErrorEndBeforeStart,
+      'scheduleOccurrences' => l10n.expensesTemplateErrorOccurrences,
       _ => null,
     };
   }
@@ -188,13 +223,43 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final state = ref.watch(templatesPageControllerProvider);
-    final errors =
-        validateTemplateForm(_form, isScheduled: _isScheduled) ?? const {};
+    final errors = _showErrors
+        ? (validateTemplateForm(_form, isScheduled: _isScheduled) ?? const {})
+        : const <String>{};
     final hasErrors = errors.isNotEmpty;
     final showCategory =
         _form.transactionType == TransactionType.expense ||
         _form.transactionType == TransactionType.income;
     final showDestination = _form.transactionType == TransactionType.transfer;
+    final isEdit = widget.template != null;
+
+    // DropdownButtonFormField asserts that its value is one of the items. A
+    // template can reference an archived/deleted account or category, or the
+    // destination can collide with a newly chosen source — fall back to
+    // "none" instead of crashing.
+    final accountIds = {for (final a in state.accounts) a.id};
+    final categoryOptions = state.categories
+        .where(
+          (c) =>
+              c.categoryType == null ||
+              c.categoryType!.isEmpty ||
+              c.categoryType == _form.transactionType.wireValue ||
+              c.id == _form.categoryId,
+        )
+        .toList(growable: false);
+    final accountValue = accountIds.contains(_form.accountId)
+        ? _form.accountId
+        : null;
+    final categoryValue = categoryOptions.any((c) => c.id == _form.categoryId)
+        ? _form.categoryId
+        : null;
+    final destinationOptions = state.accounts
+        .where((a) => a.id != _form.accountId)
+        .toList(growable: false);
+    final destinationValue =
+        destinationOptions.any((a) => a.id == _form.relatedAccountId)
+        ? _form.relatedAccountId
+        : null;
 
     final title = widget.template == null
         ? l10n.templatesCreateTitle
@@ -216,8 +281,10 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(title, style: theme.textTheme.titleLarge),
-              const SizedBox(height: HoomiSpacing.md),
+              if (widget.showTitle) ...[
+                Text(title, style: theme.textTheme.titleLarge),
+                const SizedBox(height: HoomiSpacing.md),
+              ],
               TextFormField(
                 key: const Key('templateForm.name'),
                 initialValue: _form.name,
@@ -226,6 +293,8 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
                   border: const OutlineInputBorder(),
                 ),
                 textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.next,
+                maxLength: 64, // backend: validate:"required,max=64"
                 onChanged: (v) => _updateForm(_form.copyWith(name: v)),
               ),
               if (errors.contains('name')) ...[
@@ -268,13 +337,20 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
                 initialValue: _form.amount,
                 decoration: InputDecoration(
                   labelText: l10n.templatesFieldAmount,
+                  suffixText: state.accounts
+                      .where((a) => a.id == _form.accountId)
+                      .map((a) => a.currency.toUpperCase())
+                      .firstOrNull,
                   border: const OutlineInputBorder(),
                 ),
+                textInputAction: TextInputAction.next,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                   signed: false,
                 ),
                 inputFormatters: [
+                  // Accept the locale's comma as decimal separator too.
+                  _CommaToDotFormatter(),
                   FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
                   _MaxOneDotFormatter(),
                 ],
@@ -298,9 +374,13 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
               const SizedBox(height: HoomiSpacing.md),
               DropdownButtonFormField<String>(
                 key: const Key('templateForm.account'),
-                initialValue: _form.accountId,
+                initialValue: accountValue,
+                isExpanded: true,
                 decoration: InputDecoration(
                   labelText: l10n.templatesFieldAccount,
+                  errorText: errors.contains('scheduleAccount')
+                      ? _errorFor('scheduleAccount')
+                      : null,
                   border: const OutlineInputBorder(),
                 ),
                 items: [
@@ -308,41 +388,52 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
                   ...state.accounts.map(
                     (a) => DropdownMenuItem<String>(
                       value: a.id,
-                      child: Text(a.name),
+                      child: Text(a.name, overflow: TextOverflow.ellipsis),
                     ),
                   ),
                 ],
-                onChanged: (v) => _updateForm(_form.copyWith(accountId: v)),
+                onChanged: (v) => _updateForm(
+                  _form.copyWith(accountId: v, clearAccountId: v == null),
+                ),
               ),
               if (showCategory) ...[
                 const SizedBox(height: HoomiSpacing.md),
-                DropdownButtonFormField<String>(
-                  key: const Key('templateForm.category'),
-                  initialValue: _form.categoryId,
-                  decoration: InputDecoration(
-                    labelText: l10n.templatesFieldCategory,
-                    border: const OutlineInputBorder(),
-                  ),
-                  items: [
-                    const DropdownMenuItem<String>(
-                      value: null,
-                      child: Text('—'),
+                // Re-key per type so a cleared category also resets the
+                // field's internal value.
+                KeyedSubtree(
+                  key: ValueKey(_form.transactionType),
+                  child: DropdownButtonFormField<String>(
+                    key: const Key('templateForm.category'),
+                    initialValue: categoryValue,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      labelText: l10n.templatesFieldCategory,
+                      border: const OutlineInputBorder(),
                     ),
-                    ...state.categories.map(
-                      (c) => DropdownMenuItem<String>(
-                        value: c.id,
-                        child: Text(c.name),
+                    items: [
+                      const DropdownMenuItem<String>(
+                        value: null,
+                        child: Text('—'),
                       ),
+                      ...categoryOptions.map(
+                        (c) => DropdownMenuItem<String>(
+                          value: c.id,
+                          child: Text(c.name, overflow: TextOverflow.ellipsis),
+                        ),
+                      ),
+                    ],
+                    onChanged: (v) => _updateForm(
+                      _form.copyWith(categoryId: v, clearCategoryId: v == null),
                     ),
-                  ],
-                  onChanged: (v) => _updateForm(_form.copyWith(categoryId: v)),
+                  ),
                 ),
               ],
               if (showDestination) ...[
                 const SizedBox(height: HoomiSpacing.md),
                 DropdownButtonFormField<String>(
                   key: const Key('templateForm.relatedAccount'),
-                  initialValue: _form.relatedAccountId,
+                  initialValue: destinationValue,
+                  isExpanded: true,
                   decoration: InputDecoration(
                     labelText: l10n.templatesFieldRelatedAccount,
                     border: const OutlineInputBorder(),
@@ -352,17 +443,19 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
                       value: null,
                       child: Text('—'),
                     ),
-                    ...state.accounts
-                        .where((a) => a.id != _form.accountId)
-                        .map(
-                          (a) => DropdownMenuItem<String>(
-                            value: a.id,
-                            child: Text(a.name),
-                          ),
-                        ),
+                    ...destinationOptions.map(
+                      (a) => DropdownMenuItem<String>(
+                        value: a.id,
+                        child: Text(a.name, overflow: TextOverflow.ellipsis),
+                      ),
+                    ),
                   ],
-                  onChanged: (v) =>
-                      _updateForm(_form.copyWith(relatedAccountId: v)),
+                  onChanged: (v) => _updateForm(
+                    _form.copyWith(
+                      relatedAccountId: v,
+                      clearRelatedAccountId: v == null,
+                    ),
+                  ),
                 ),
                 if (errors.contains('transferDest') ||
                     errors.contains('transferSameAccount')) ...[
@@ -386,6 +479,7 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
                   border: const OutlineInputBorder(),
                 ),
                 maxLines: 2,
+                maxLength: 255, // backend: validate:"omitempty,max=255"
                 onChanged: (v) => _updateForm(_form.copyWith(comment: v)),
               ),
               const SizedBox(height: HoomiSpacing.md),
@@ -406,19 +500,28 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
               SwitchListTile(
                 key: const Key('templateForm.isScheduled'),
                 title: Text(l10n.templatesFieldIsScheduled),
+                // The backend update DTO has no templateType, so the kind
+                // cannot change after creation. Flipping it off on a
+                // scheduled template used to send interval 0 for a row that
+                // stays "scheduled" — which hangs the backend scheduler.
+                subtitle: isEdit
+                    ? Text(l10n.expensesTemplateTypeLocked)
+                    : Text(l10n.expensesTemplateScheduledHint),
                 value: _isScheduled,
                 contentPadding: EdgeInsets.zero,
-                onChanged: (v) {
-                  setState(() {
-                    _isScheduled = v;
-                    if (v && _form.scheduleInterval == 0) {
-                      _form = _form.copyWith(
-                        scheduleInterval: 1,
-                        scheduleType: ScheduleType.monthly,
-                      );
-                    }
-                  });
-                },
+                onChanged: isEdit
+                    ? null
+                    : (v) {
+                        setState(() {
+                          _isScheduled = v;
+                          if (v && _form.scheduleInterval == 0) {
+                            _form = _form.copyWith(
+                              scheduleInterval: 1,
+                              scheduleType: ScheduleType.monthly,
+                            );
+                          }
+                        });
+                      },
               ),
               if (_isScheduled) ...[
                 const SizedBox(height: HoomiSpacing.md),
@@ -428,30 +531,30 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
                   onChanged: _updateForm,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                _DatePickerField(
+                TemplateDateField(
                   fieldKey: const Key('templateForm.nextTime'),
-                  label: l10n.templatesFieldNextTime,
-                  valueMs: _form.scheduleNextTime,
-                  onPicked: (date) => _updateForm(
-                    _form.copyWith(
-                      scheduleNextTime: date.millisecondsSinceEpoch.toString(),
-                    ),
+                  label: l10n.expensesTemplateNextRun,
+                  valueMs: int.tryParse(_form.scheduleNextTime) ?? 0,
+                  errorText: errors.contains('scheduleNext')
+                      ? _errorFor('scheduleNext')
+                      : null,
+                  onChanged: (ms) => _updateForm(
+                    _form.copyWith(scheduleNextTime: ms.toString()),
                   ),
                 ),
-                if (errors.contains('scheduleNext')) ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    _errorFor('scheduleNext')!,
-                    style: TextStyle(color: colors.danger, fontSize: 12),
-                  ),
-                ],
-                if (errors.contains('scheduleInterval')) ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    _errorFor('scheduleInterval')!,
-                    style: TextStyle(color: colors.danger, fontSize: 12),
-                  ),
-                ],
+                for (final code in const [
+                  'scheduleInterval',
+                  'scheduleDayOfMonth',
+                  'scheduleEndBeforeStart',
+                  'scheduleOccurrences',
+                ])
+                  if (errors.contains(code)) ...[
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Text(
+                      _errorFor(code)!,
+                      style: TextStyle(color: colors.danger, fontSize: 12),
+                    ),
+                  ],
                 const SizedBox(height: HoomiSpacing.md),
                 _PreviewCard(form: _form),
               ],
@@ -471,6 +574,14 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
                 tagGroups: state.tagGroups,
                 onChanged: _updateForm,
               ),
+              if (_saveError != null) ...[
+                const SizedBox(height: HoomiSpacing.md),
+                Text(
+                  _saveError!,
+                  key: const Key('templateForm.saveError'),
+                  style: TextStyle(color: colors.danger, fontSize: 13),
+                ),
+              ],
               const SizedBox(height: HoomiSpacing.lg),
               FilledButton.icon(
                 key: const Key('templateForm.saveButton'),
@@ -479,10 +590,7 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
                     ? const SizedBox(
                         width: 18,
                         height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
+                        child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.save_outlined),
                 label: Text(l10n.templatesSaveAction),
@@ -502,39 +610,63 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
   };
 }
 
+/// Human-readable summary of a template's schedule, shared by the form
+/// preview and the template card.
+String describeTemplateFrequency(
+  AppLocalizations l10n,
+  ScheduleType type,
+  int interval,
+) {
+  final n = interval < 1 ? 1 : interval;
+  return switch (type) {
+    ScheduleType.daily =>
+      n == 1 ? l10n.templatesFieldTypeDaily : l10n.templatesFieldTypeEveryN(n),
+    ScheduleType.everyNdays => l10n.templatesFieldTypeEveryN(n),
+    ScheduleType.weekly =>
+      n == 1
+          ? l10n.templatesFieldTypeWeekly
+          : l10n.expensesTemplateEveryNWeeks(n),
+    ScheduleType.monthly =>
+      n == 1
+          ? l10n.templatesFieldTypeMonthly
+          : l10n.expensesTemplateEveryNMonths(n),
+    ScheduleType.yearly =>
+      n == 1
+          ? l10n.templatesFieldTypeYearly
+          : l10n.expensesTemplateEveryNYears(n),
+  };
+}
+
 class _PreviewCard extends StatelessWidget {
   const _PreviewCard({required this.form});
 
   final TemplateForm form;
 
-  String _frequency(AppLocalizations l10n) {
-    return switch (form.scheduleType) {
-      ScheduleType.daily => l10n.templatesFieldTypeDaily,
-      ScheduleType.weekly => l10n.templatesFieldTypeWeekly,
-      ScheduleType.monthly => l10n.templatesFieldTypeMonthly,
-      ScheduleType.yearly => l10n.templatesFieldTypeYearly,
-      ScheduleType.everyNdays => l10n.templatesFieldTypeEveryN(
-        form.scheduleInterval,
-      ),
-    };
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final locale = Localizations.localeOf(context).toString();
+    final dateFmt = DateFormat.yMMMd(locale);
+    String date(int ms) =>
+        dateFmt.format(DateTime.fromMillisecondsSinceEpoch(ms));
+    final days = parseTemplateDaysOfWeek(form.scheduleDaysOfWeek);
+    final next = int.tryParse(form.scheduleNextTime) ?? 0;
     final lines = <String>[
-      _frequency(l10n),
-      if (form.scheduleType == ScheduleType.weekly &&
-          form.scheduleDaysOfWeek.isNotEmpty)
-        '${l10n.templatesFieldDaysOfWeek}: ${form.scheduleDaysOfWeek}',
+      describeTemplateFrequency(l10n, form.scheduleType, form.scheduleInterval),
+      if (form.scheduleType == ScheduleType.weekly && days.isNotEmpty)
+        '${l10n.templatesFieldDaysOfWeek}: '
+            '${(days.toList()..sort()).map((d) => templateWeekdayName(locale, d, short: true)).join(', ')}',
       if (form.scheduleType == ScheduleType.monthly &&
           form.scheduleDayOfMonth != null)
         '${l10n.templatesFieldDayOfMonth}: ${form.scheduleDayOfMonth}',
+      if (next > 0) l10n.templatesCardScheduleNext(date(next)),
+      if (form.scheduleEndDate > 0)
+        l10n.expensesTemplatePreviewEndsOn(date(form.scheduleEndDate)),
+      if (form.scheduleOccurrenceCount != null)
+        l10n.expensesTemplatePreviewEndsAfter(form.scheduleOccurrenceCount!),
       if (form.scheduleTimezone.isNotEmpty)
         '${l10n.templatesFieldTimezone}: ${form.scheduleTimezone}',
-      if (form.scheduleOccurrenceCount != null)
-        '${l10n.templatesFieldOccurrenceCount}: ${form.scheduleOccurrenceCount}',
     ];
     return Container(
       key: const Key('templateForm.preview'),
@@ -575,57 +707,13 @@ class _MaxOneDotFormatter extends TextInputFormatter {
   }
 }
 
-class _DatePickerField extends StatelessWidget {
-  const _DatePickerField({
-    required this.fieldKey,
-    required this.label,
-    required this.valueMs,
-    required this.onPicked,
-  });
-
-  final Key fieldKey;
-  final String label;
-  final String valueMs;
-  final ValueChanged<DateTime> onPicked;
-
-  String _format() {
-    if (valueMs.isEmpty || valueMs == '0') return '';
-    final n = int.tryParse(valueMs);
-    if (n == null) return '';
-    final d = DateTime.fromMillisecondsSinceEpoch(n);
-    final m = d.month.toString().padLeft(2, '0');
-    final day = d.day.toString().padLeft(2, '0');
-    return '${d.year}-$m-$day';
-  }
-
+class _CommaToDotFormatter extends TextInputFormatter {
   @override
-  Widget build(BuildContext context) {
-    final display = _format();
-    return InkWell(
-      key: fieldKey,
-      onTap: () async {
-        final now = DateTime.now();
-        final initial = (valueMs.isEmpty || valueMs == '0')
-            ? now
-            : DateTime.fromMillisecondsSinceEpoch(
-                int.tryParse(valueMs) ?? now.millisecondsSinceEpoch,
-              );
-        final picked = await showDatePicker(
-          context: context,
-          initialDate: initial,
-          firstDate: DateTime(2000),
-          lastDate: DateTime(2100),
-        );
-        if (picked != null) onPicked(picked);
-      },
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
-          suffixIcon: const Icon(Icons.calendar_today),
-        ),
-        child: Text(display.isEmpty ? '—' : display),
-      ),
-    );
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    if (!newValue.text.contains(',')) return newValue;
+    return newValue.copyWith(text: newValue.text.replaceAll(',', '.'));
   }
 }

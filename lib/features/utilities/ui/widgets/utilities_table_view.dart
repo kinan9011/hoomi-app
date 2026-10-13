@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/widgets/hoomi_data_table.dart';
@@ -165,8 +164,10 @@ class UtilitiesTableView extends StatelessWidget {
                       Text(
                         stats == null
                             ? '-'
-                            : NumberFormat.simpleCurrency().format(
+                            : utilitiesMoney(
+                                context,
                                 stats.costToDate.total,
+                                stats.currency,
                               ),
                         style: TextStyle(color: colors.inkSoft),
                       ),
@@ -189,7 +190,12 @@ class UtilitiesTableView extends StatelessWidget {
                             stats == null
                                 ? statusLabel
                                 : l10n.utilitiesCardBalance(
-                                    signedAmount(stats.balance),
+                                    utilitiesMoney(
+                                      context,
+                                      stats.balance,
+                                      stats.currency,
+                                      signed: true,
+                                    ),
                                   ),
                             style: TextStyle(
                               fontWeight: FontWeight.w500,

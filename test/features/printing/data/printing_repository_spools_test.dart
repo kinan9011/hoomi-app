@@ -39,6 +39,8 @@ void main() {
             invocation.namedArguments[#queryParameters]
                 as Map<String, dynamic>?;
         expect(qp?['archived'], false);
+        // Without all=true the backend pages at 50 spools.
+        expect(qp?['all'], true);
         return _resp<dynamic>(<String, dynamic>{
           'items': <Map<String, dynamic>>[
             {
@@ -127,7 +129,7 @@ void main() {
       },
     );
 
-    test('clearLocationId emits null + flag', () async {
+    test('clearLocationId emits locationId: null only (PRT3)', () async {
       Map<String, dynamic>? captured;
       when(
         () => dio.put<Map<String, dynamic>>(
@@ -149,8 +151,9 @@ void main() {
 
       await repo.updateSpool('spool-1', SpoolUpdate(clearLocationId: true));
 
+      expect(captured!.containsKey('locationId'), isTrue);
       expect(captured!['locationId'], isNull);
-      expect(captured!['clearLocationId'], true);
+      expect(captured!.containsKey('clearLocationId'), isFalse);
     });
   });
 

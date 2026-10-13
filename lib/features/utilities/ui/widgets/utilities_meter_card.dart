@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
@@ -61,11 +62,23 @@ String balanceStatusLabel(AppLocalizations l10n, MeterBalanceStatus status) {
   };
 }
 
-String signedAmount(double value) {
-  final formatted = value.abs().toStringAsFixed(2);
-  if (value > 0) return '+$formatted';
-  if (value < 0) return '-$formatted';
-  return formatted;
+/// Formats a meter money value in the user's locale. [currency] is the ISO
+/// code from the stats response (D9); without it a plain 2-decimal number is
+/// shown. [signed] prefixes positive values with `+`.
+String utilitiesMoney(
+  BuildContext context,
+  double value,
+  String? currency, {
+  bool signed = false,
+}) {
+  final locale = Localizations.localeOf(context).toLanguageTag();
+  final code = currency?.trim().toUpperCase() ?? '';
+  final fmt = code.isEmpty
+      ? NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: 2)
+      : NumberFormat.simpleCurrency(locale: locale, name: code);
+  final formatted = fmt.format(signed ? value.abs() : value);
+  if (!signed || value == 0) return formatted;
+  return value > 0 ? '+$formatted' : '-$formatted';
 }
 
 /// Tappable card representing a single utility meter.
@@ -213,7 +226,12 @@ class UtilitiesMeterCard extends ConsumerWidget {
                               stats == null
                                   ? statusLabel
                                   : l10n.utilitiesCardBalance(
-                                      signedAmount(stats!.balance),
+                                      utilitiesMoney(
+                                        context,
+                                        stats!.balance,
+                                        stats!.currency,
+                                        signed: true,
+                                      ),
                                     ),
                               style: TextStyle(
                                 fontSize: 13,
@@ -251,7 +269,11 @@ class UtilitiesMeterCard extends ConsumerWidget {
                         const SizedBox(height: HoomiSpacing.xs),
                         Text(
                           l10n.utilitiesCardCostToDate(
-                            stats!.costToDate.total.toStringAsFixed(2),
+                            utilitiesMoney(
+                              context,
+                              stats!.costToDate.total,
+                              stats!.currency,
+                            ),
                           ),
                           style: TextStyle(
                             fontSize: 11,

@@ -1224,6 +1224,8 @@ WardrobeAiModelOption _$WardrobeAiModelOptionFromJson(
 /// @nodoc
 mixin _$WardrobeAiModelOption {
   String get id => throw _privateConstructorUsedError;
+
+  /// `omitempty` server-side — fall back to [id] when blank.
   String get displayName => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeAiModelOption to a JSON map.
@@ -1326,17 +1328,17 @@ class __$$WardrobeAiModelOptionImplCopyWithImpl<$Res>
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class _$WardrobeAiModelOptionImpl implements _WardrobeAiModelOption {
-  const _$WardrobeAiModelOptionImpl({
-    required this.id,
-    required this.displayName,
-  });
+  const _$WardrobeAiModelOptionImpl({required this.id, this.displayName = ''});
 
   factory _$WardrobeAiModelOptionImpl.fromJson(Map<String, dynamic> json) =>
       _$$WardrobeAiModelOptionImplFromJson(json);
 
   @override
   final String id;
+
+  /// `omitempty` server-side — fall back to [id] when blank.
   @override
+  @JsonKey()
   final String displayName;
 
   @override
@@ -1379,7 +1381,7 @@ class _$WardrobeAiModelOptionImpl implements _WardrobeAiModelOption {
 abstract class _WardrobeAiModelOption implements WardrobeAiModelOption {
   const factory _WardrobeAiModelOption({
     required final String id,
-    required final String displayName,
+    final String displayName,
   }) = _$WardrobeAiModelOptionImpl;
 
   factory _WardrobeAiModelOption.fromJson(Map<String, dynamic> json) =
@@ -1387,6 +1389,8 @@ abstract class _WardrobeAiModelOption implements WardrobeAiModelOption {
 
   @override
   String get id;
+
+  /// `omitempty` server-side — fall back to [id] when blank.
   @override
   String get displayName;
 
@@ -3492,7 +3496,10 @@ mixin _$WardrobePerceptionProposal {
   /// | `vision_gen`.
   String get source => throw _privateConstructorUsedError;
   String get fieldKey => throw _privateConstructorUsedError;
-  Object get value => throw _privateConstructorUsedError;
+
+  /// Raw JSON (`interface{}` server-side): a string, number, list or
+  /// object — never assume a type when rendering.
+  Object? get value => throw _privateConstructorUsedError;
   double get confidence => throw _privateConstructorUsedError;
   String? get rationale => throw _privateConstructorUsedError;
   String get provider => throw _privateConstructorUsedError;
@@ -3531,7 +3538,7 @@ abstract class $WardrobePerceptionProposalCopyWith<$Res> {
     String itemId,
     String source,
     String fieldKey,
-    Object value,
+    Object? value,
     double confidence,
     String? rationale,
     String provider,
@@ -3566,7 +3573,7 @@ class _$WardrobePerceptionProposalCopyWithImpl<
     Object? itemId = null,
     Object? source = null,
     Object? fieldKey = null,
-    Object? value = null,
+    Object? value = freezed,
     Object? confidence = null,
     Object? rationale = freezed,
     Object? provider = null,
@@ -3595,7 +3602,7 @@ class _$WardrobePerceptionProposalCopyWithImpl<
                 ? _value.fieldKey
                 : fieldKey // ignore: cast_nullable_to_non_nullable
                       as String,
-            value: null == value ? _value.value : value,
+            value: freezed == value ? _value.value : value,
             confidence: null == confidence
                 ? _value.confidence
                 : confidence // ignore: cast_nullable_to_non_nullable
@@ -3652,7 +3659,7 @@ abstract class _$$WardrobePerceptionProposalImplCopyWith<$Res>
     String itemId,
     String source,
     String fieldKey,
-    Object value,
+    Object? value,
     double confidence,
     String? rationale,
     String provider,
@@ -3687,7 +3694,7 @@ class __$$WardrobePerceptionProposalImplCopyWithImpl<$Res>
     Object? itemId = null,
     Object? source = null,
     Object? fieldKey = null,
-    Object? value = null,
+    Object? value = freezed,
     Object? confidence = null,
     Object? rationale = freezed,
     Object? provider = null,
@@ -3716,7 +3723,7 @@ class __$$WardrobePerceptionProposalImplCopyWithImpl<$Res>
             ? _value.fieldKey
             : fieldKey // ignore: cast_nullable_to_non_nullable
                   as String,
-        value: null == value ? _value.value : value,
+        value: freezed == value ? _value.value : value,
         confidence: null == confidence
             ? _value.confidence
             : confidence // ignore: cast_nullable_to_non_nullable
@@ -3767,12 +3774,12 @@ class _$WardrobePerceptionProposalImpl implements _WardrobePerceptionProposal {
     required this.itemId,
     required this.source,
     required this.fieldKey,
-    required this.value,
+    this.value,
     required this.confidence,
     this.rationale,
-    required this.provider,
-    required this.modelVersion,
-    required this.aiShareableUsed,
+    this.provider = '',
+    this.modelVersion = '',
+    this.aiShareableUsed = false,
     required this.status,
     required this.createdAt,
     this.decidedAt,
@@ -3794,17 +3801,23 @@ class _$WardrobePerceptionProposalImpl implements _WardrobePerceptionProposal {
   final String source;
   @override
   final String fieldKey;
+
+  /// Raw JSON (`interface{}` server-side): a string, number, list or
+  /// object — never assume a type when rendering.
   @override
-  final Object value;
+  final Object? value;
   @override
   final double confidence;
   @override
   final String? rationale;
   @override
+  @JsonKey()
   final String provider;
   @override
+  @JsonKey()
   final String modelVersion;
   @override
+  @JsonKey()
   final bool aiShareableUsed;
 
   /// `pending` | `accepted` | `rejected` | `suppressed` | `failed`.
@@ -3896,12 +3909,12 @@ abstract class _WardrobePerceptionProposal
     required final String itemId,
     required final String source,
     required final String fieldKey,
-    required final Object value,
+    final Object? value,
     required final double confidence,
     final String? rationale,
-    required final String provider,
-    required final String modelVersion,
-    required final bool aiShareableUsed,
+    final String provider,
+    final String modelVersion,
+    final bool aiShareableUsed,
     required final String status,
     required final DateTime createdAt,
     final DateTime? decidedAt,
@@ -3922,8 +3935,11 @@ abstract class _WardrobePerceptionProposal
   String get source;
   @override
   String get fieldKey;
+
+  /// Raw JSON (`interface{}` server-side): a string, number, list or
+  /// object — never assume a type when rendering.
   @override
-  Object get value;
+  Object? get value;
   @override
   double get confidence;
   @override
@@ -5098,7 +5114,12 @@ mixin _$WardrobeSuggestion {
   String get id => throw _privateConstructorUsedError;
   String get groupId => throw _privateConstructorUsedError;
   String get kind => throw _privateConstructorUsedError;
+
+  /// A nil Go map marshals as `null` (every `pending-runner` row) —
+  /// defaulted so one such row never breaks the whole list decode.
   Map<String, dynamic> get payload => throw _privateConstructorUsedError;
+
+  /// `pending-runner` while the host has no usable LLM client.
   String get reasoning => throw _privateConstructorUsedError;
 
   /// `create_look` | `add_pack_items` | `update_resale_listing` |
@@ -5423,18 +5444,18 @@ class _$WardrobeSuggestionImpl implements _WardrobeSuggestion {
     required this.id,
     required this.groupId,
     required this.kind,
-    required final Map<String, dynamic> payload,
-    required this.reasoning,
-    required this.applyKind,
+    final Map<String, dynamic> payload = const <String, dynamic>{},
+    this.reasoning = '',
+    this.applyKind = '',
     this.applyTargetId,
     final Map<String, dynamic>? applyDiff,
     required this.status,
-    required this.provider,
-    required this.modelVersion,
-    required this.manifestVersion,
+    this.provider = '',
+    this.modelVersion = '',
+    this.manifestVersion = '',
     this.promptHash,
     this.responseHash,
-    required this.correlationId,
+    this.correlationId = '',
     required this.createdAt,
     this.decidedAt,
     this.decidedBy,
@@ -5450,20 +5471,30 @@ class _$WardrobeSuggestionImpl implements _WardrobeSuggestion {
   final String groupId;
   @override
   final String kind;
+
+  /// A nil Go map marshals as `null` (every `pending-runner` row) —
+  /// defaulted so one such row never breaks the whole list decode.
   final Map<String, dynamic> _payload;
+
+  /// A nil Go map marshals as `null` (every `pending-runner` row) —
+  /// defaulted so one such row never breaks the whole list decode.
   @override
+  @JsonKey()
   Map<String, dynamic> get payload {
     if (_payload is EqualUnmodifiableMapView) return _payload;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableMapView(_payload);
   }
 
+  /// `pending-runner` while the host has no usable LLM client.
   @override
+  @JsonKey()
   final String reasoning;
 
   /// `create_look` | `add_pack_items` | `update_resale_listing` |
   /// `add_wishlist_items` | `create_capsule_look`.
   @override
+  @JsonKey()
   final String applyKind;
   @override
   final String? applyTargetId;
@@ -5481,16 +5512,20 @@ class _$WardrobeSuggestionImpl implements _WardrobeSuggestion {
   @override
   final String status;
   @override
+  @JsonKey()
   final String provider;
   @override
+  @JsonKey()
   final String modelVersion;
   @override
+  @JsonKey()
   final String manifestVersion;
   @override
   final String? promptHash;
   @override
   final String? responseHash;
   @override
+  @JsonKey()
   final String correlationId;
   @override
   final DateTime createdAt;
@@ -5590,18 +5625,18 @@ abstract class _WardrobeSuggestion implements WardrobeSuggestion {
     required final String id,
     required final String groupId,
     required final String kind,
-    required final Map<String, dynamic> payload,
-    required final String reasoning,
-    required final String applyKind,
+    final Map<String, dynamic> payload,
+    final String reasoning,
+    final String applyKind,
     final String? applyTargetId,
     final Map<String, dynamic>? applyDiff,
     required final String status,
-    required final String provider,
-    required final String modelVersion,
-    required final String manifestVersion,
+    final String provider,
+    final String modelVersion,
+    final String manifestVersion,
     final String? promptHash,
     final String? responseHash,
-    required final String correlationId,
+    final String correlationId,
     required final DateTime createdAt,
     final DateTime? decidedAt,
     final String? decidedBy,
@@ -5616,8 +5651,13 @@ abstract class _WardrobeSuggestion implements WardrobeSuggestion {
   String get groupId;
   @override
   String get kind;
+
+  /// A nil Go map marshals as `null` (every `pending-runner` row) —
+  /// defaulted so one such row never breaks the whole list decode.
   @override
   Map<String, dynamic> get payload;
+
+  /// `pending-runner` while the host has no usable LLM client.
   @override
   String get reasoning;
 
@@ -5939,9 +5979,9 @@ class _$WardrobeSuggestionAuditEntryImpl
     required this.kind,
     required this.provider,
     required this.modelVersion,
-    required this.promptHash,
+    this.promptHash = '',
     this.responseHash,
-    required this.inputBytes,
+    this.inputBytes = 0,
     this.outputBytes,
     required this.durationMs,
     required this.status,
@@ -5963,10 +6003,12 @@ class _$WardrobeSuggestionAuditEntryImpl
   @override
   final String modelVersion;
   @override
+  @JsonKey()
   final String promptHash;
   @override
   final String? responseHash;
   @override
+  @JsonKey()
   final int inputBytes;
   @override
   final int? outputBytes;
@@ -6060,9 +6102,9 @@ abstract class _WardrobeSuggestionAuditEntry
     required final String kind,
     required final String provider,
     required final String modelVersion,
-    required final String promptHash,
+    final String promptHash,
     final String? responseHash,
-    required final int inputBytes,
+    final int inputBytes,
     final int? outputBytes,
     required final int durationMs,
     required final String status,

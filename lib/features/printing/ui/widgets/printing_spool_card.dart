@@ -102,7 +102,7 @@ class PrintingSpoolCard extends ConsumerWidget {
                   if (spool.archived || spool.autoArchived) ...[
                     const SizedBox(height: HoomiSpacing.xs),
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: _ArchiveChip(
                         isAuto: spool.autoArchived && !spool.archived,
                         autoLabel: AppLocalizations.of(
@@ -174,11 +174,15 @@ class _ArchiveChip extends StatelessWidget {
           children: [
             Icon(icon, size: 14, color: fg),
             const SizedBox(width: HoomiSpacing.xs),
-            Text(
-              label,
-              style: textTheme.labelSmall?.copyWith(
-                color: fg,
-                fontWeight: FontWeight.w600,
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.labelSmall?.copyWith(
+                  color: fg,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],

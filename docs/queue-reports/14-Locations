@@ -1,0 +1,101 @@
+Preferences module report
+
+  lib/features/preferences has no screens or widgets. It holds only the data layer for GET/PATCH /api/v1/users/self/preferences. So the UI/UX, RTL,
+  theme and text-width checks have nothing to look at in this module. The screens that use this data belong to onboarding and settings.
+
+  Bugs found and fixed
+
+  1. Crash on every app start (preferences_controller.dart). The provider starts load() before the user signs in, so the request fails with 401.
+     Nothing caught that error, so it was reported as an uncaught exception and spammed Sentry. Offline starts did the same. load() now logs the
+     error and keeps the current state.
+  2. Old data overwrote a fresh save. At sign-in, the app reloads preferences and saves the onboarding draft at the same moment. If the reload
+     answered last, its old data replaced what was just saved. A reload that started before a successful save now drops its response.
+  3. Error after the controller was disposed. The controller is rebuilt when the server URL changes. A request still in flight then tried to set
+     state on the old controller, which throws. That case now does nothing.
+  4. Save request sent fields it shouldn't. The backend's PATCH only updates the fields it receives, but the app always sent every field:
+     - a blank locale: '' makes the server reject the request with 422 unknown_locale;
+     - an empty dashboard_layout: {} erased the layout saved on the server.
+
+     PreferencesRepository.patchBody now leaves out fields that aren't set.
+  5. Possible crash on missing module list. If the server sends enabled_modules: null, the app crashed reading it. It now defaults to an empty list.
+  6. Removed dead code. The PreferencesController.loaded getter wasn't used anywhere, and its comment wrongly said the route guard relies on it.
+     That guard actually uses EnabledModulesController.loaded.
+
+  Tests
+
+  - I added 6 tests:
+    - errors in load() are swallowed;
+    - patch() still throws on failure, so the onboarding draft is kept for a retry;
+    - an older reload doesn't overwrite a save;
+    - a reload after dispose doesn't throw;
+    - the PATCH body leaves out unset fields;
+    - a null enabled_modules is read as an empty list.
+  - The preferences tests plus the onboarding, auth controller, modules screen, adaptive shell and app smoke tests that use this module: 68 of 68
+    pass.
+  - flutter analyze on the whole project shows no errors or warnings. The 202 existing infos are unchanged.
+  - I ran a full build_runner build (no filter). It deleted no files.
+
+  Remaining issues
+
+  - Backend issues are logged in .planning/BACKEND-HANDOFF-realtime.md under "User preferences gaps":
+    - PF1: the server can return null instead of an empty list for modules or layout.
+    - PF2: module IDs aren't validated and the layout has no size limit.
+    - PF3: if the server can't encode a field, it silently keeps the old value and still answers 200.
+  - Product question: language and enabled modules are stored on the device. The server copy is written during onboarding but only read once, to
+    fill in modules on a fresh install. So someone who picked Arabic on one device won't get Arabic on a new one. I didn't change this because it's
+    a decision for you; it's noted in the handoff.
+  - Nothing is committed yet.
+
+✻ Brewed for 6m 20s · done Montag, 22:07
+  ⎿  SessionStart:resume says: GSD update available: 1.14.0 → 1.16.0. Run /gsd-update.
+  - Pickers: the taxonomy picker showed raw IDs and overflowed at 320px with large text. Item types were English only, and a selected value missing
+    from the catalog couldn't be deselected. Item search had no debounce, and slower old results could overwrite newer ones.
+  - Permissions: create, edit and delete actions are now hidden according to the locations:*, items:* and maintenance:create permissions.
+
+  UI/UX improvements
+
+  - Letters on separate lines (the bug you reported): each tree row had four fixed 48px buttons plus growing indentation, leaving the name about
+    56px at 320px width. The actions now sit in one "more" menu, names wrap to 2 lines and then cut off, and indentation is capped.
+  - Tree: locations that hold only items can now be expanded. Search shows matches with their full path. The empty state guides first-time users,
+    and a failed refresh shows a retry banner instead of hiding the tree.
+  - Detail screen: shows the parent, description and sub-locations. Its menu has edit, add sub-location, floor plan, print label and delete.
+  - Floor plan: tap a marker to open the item or remove the marker; long-press and drag to move it. Pins have 48dp touch targets. "Replace image"
+    warns how many markers will be lost.
+  - Localization: 105 new strings in English, German and Arabic. Icons point the right way in Arabic (right-to-left). Checked in dark mode.
+
+  Tests
+
+  - New test files:
+    - locations_layout_test.dart (35 tests)
+    - taxonomy_widgets_layout_test.dart (17)
+    - floor_plan_screen_test.dart (13)
+    - item_search_sheet_test.dart, location_form_sheet_test.dart and location_parent_picker_test.dart
+  - What they check: the layout tests run at 320×640 with 2× text in German and Arabic, plus tablet and desktop widths. Before the fixes they failed
+    9 cases.
+  - flutter analyze: no errors or warnings in the project. The locations folder has no issues at all.
+  - Combined run (locations, items, tags, templates, a11y, routing, reports, search, supplies, wardrobe, printing, food): 1704 passed, 9 skipped, 21
+    failed.
+  - The 21 failures were already there: they are in printing, one in tags and one in templates. I ran the same tests on a clean checkout of the last
+    commit and they fail the same way, so none come from this audit.
+
+  Remaining issues
+
+  - Marker format: markers are now saved in the web's format. Markers saved by older app builds may shift slightly on images that aren't 4:3.
+  - Client-side only: sorting by name or value, tree search, and the duplicate-name check work only on loaded data.
+  - Floor plan: works only online, and marker labels don't update when an item is renamed.
+  - Not tested on a real device: everything was checked with widget tests only.
+
+  Backend handoff
+
+  I added a "Locations module gaps" section to .planning/BACKEND-HANDOFF-realtime.md:
+  - L30 (data loss): deleting a location permanently deletes its items.
+  - L32 (security): the parent isn't validated, so a location can create a loop or point into another group.
+  - L1: the tree ignores the item-type and module filters.
+  - L2: floor plan markers have no defined format.
+  - L3: replacing a floor plan deletes its markers.
+  - L4: deleting a location leaves the floor plan image behind.
+  - L5: floor plan permissions are wrong.
+  - L6: HEIC images are rejected.
+  - L7: itemCount is actually a total quantity.
+  - L31: location detail has no item count.
+  - L33: the tree lacks descriptions, but saving overwrites them.

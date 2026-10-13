@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
@@ -31,8 +30,10 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final notifier = ref.read(securityControllerProvider.notifier);
-    final hasActionError = ref.watch(
-      securityControllerProvider.select((state) => state.sectionError != null),
+    final hasPasskeys = ref.watch(
+      securityControllerProvider.select(
+        (state) => (state.status.valueOrNull?.webauthnCount ?? 0) > 0,
+      ),
     );
 
     return ResponsiveScaffold(
@@ -58,23 +59,15 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
                       title: l10n.securityTitle,
                       subtitle: l10n.securityPageDescription,
                     ),
-                    if (hasActionError) ...[
-                      HoomiInlineErrorBanner(
-                        message: l10n.securityActionError,
-                        retryLabel: l10n.securityLoadRetry,
-                        onRetry: notifier.load,
-                      ),
-                      const SizedBox(height: HoomiSpacing.lg),
-                    ],
                     LayoutBuilder(
                       builder: (context, constraints) {
                         final expanded = constraints.maxWidth >= 840;
                         final authentication = _SecurityColumn(
                           title: l10n.securityAuthenticationSection,
-                          children: const [
-                            SecurityTotpSection(),
-                            SecurityWebAuthnSection(),
-                            SecurityAuthLinksSection(),
+                          children: [
+                            const SecurityTotpSection(),
+                            if (hasPasskeys) const SecurityWebAuthnSection(),
+                            const SecurityAuthLinksSection(),
                           ],
                         );
                         final activity = _SecurityColumn(

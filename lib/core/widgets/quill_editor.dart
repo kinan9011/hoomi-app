@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
@@ -36,6 +38,17 @@ class _HoomiQuillEditorState extends State<HoomiQuillEditor> {
   late final FocusNode _focusNode;
   late final ScrollController _scrollController;
 
+  /// JSON of the document as last reported through `onChanged`. Lets
+  /// [didUpdateWidget] recognize the caller echoing our own delta back (the
+  /// usual `onChanged: (d) => _delta = d` + `initialDelta: _delta` loop) and
+  /// skip resetting the document — a reset moves the cursor to offset 0 and
+  /// wipes undo history mid-typing. Also suppresses selection-only emits.
+  String? _lastEmittedJson;
+
+  /// True while the document is swapped programmatically, so the swap isn't
+  /// echoed to `onChanged` from inside the parent's build.
+  bool _replacing = false;
+
   @override
   void initState() {
     super.initState();
@@ -49,6 +62,7 @@ class _HoomiQuillEditorState extends State<HoomiQuillEditor> {
     );
     _focusNode = FocusNode();
     _scrollController = ScrollController();
+    _lastEmittedJson = jsonEncode(doc.toDelta().toJson());
     _controller.addListener(_emitChange);
   }
 
@@ -58,10 +72,21 @@ class _HoomiQuillEditorState extends State<HoomiQuillEditor> {
     // ponytail: parent prefill() (e.g. edit-mode load) mutates the delta
     // after first mount. Without this hook the controller keeps the empty
     // Document from initState and the editor stays blank.
-    if (!identical(widget.initialDelta, oldWidget.initialDelta) &&
-        (widget.initialDelta?.isNotEmpty ?? false)) {
-      _controller.document = Document.fromJson(widget.initialDelta as List);
+    final next = widget.initialDelta;
+    if (identical(next, oldWidget.initialDelta) ||
+        next == null ||
+        next.isEmpty) {
+      return;
     }
+    final nextJson = jsonEncode(next);
+    if (nextJson == _lastEmittedJson) return;
+    _replacing = true;
+    try {
+      _controller.document = Document.fromJson(next);
+    } finally {
+      _replacing = false;
+    }
+    _lastEmittedJson = nextJson;
   }
 
   @override
@@ -74,9 +99,14 @@ class _HoomiQuillEditorState extends State<HoomiQuillEditor> {
   }
 
   void _emitChange() {
-    if (widget.onChanged == null) return;
+    if (_replacing || widget.onChanged == null) return;
     final raw = _controller.document.toDelta().toJson();
-    widget.onChanged!(raw as List<dynamic>);
+    final json = jsonEncode(raw);
+    // The controller also notifies on pure selection moves; only report
+    // actual content changes.
+    if (json == _lastEmittedJson) return;
+    _lastEmittedJson = json;
+    widget.onChanged!(raw);
   }
 
   @override
@@ -86,6 +116,15 @@ class _HoomiQuillEditorState extends State<HoomiQuillEditor> {
     final customStyles = DefaultStyles(
       paragraph: DefaultTextBlockStyle(
         TextStyle(fontSize: 14, color: colors.ink, height: 1.5),
+        const HorizontalSpacing(0, 0),
+        const VerticalSpacing(6, 0),
+        const VerticalSpacing(0, 0),
+        null,
+      ),
+      // flutter_quill's default placeholder is 20sp grey — larger than the
+      // 14sp body it stands in for, and low-contrast on dark surfaces.
+      placeHolder: DefaultTextBlockStyle(
+        TextStyle(fontSize: 14, color: colors.inkMuted, height: 1.5),
         const HorizontalSpacing(0, 0),
         const VerticalSpacing(6, 0),
         const VerticalSpacing(0, 0),

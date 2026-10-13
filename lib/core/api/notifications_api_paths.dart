@@ -6,6 +6,7 @@ abstract final class NotificationsApiPaths {
   static const String unreadCount = '/api/v1/notifications/unread-count';
   static const String markAllRead = '/api/v1/notifications/mark-all-read';
   static String notification(String id) => '/api/v1/notifications/$id';
+  static String markRead(String id) => '/api/v1/notifications/$id/read';
 
   // ── Preferences + triggers ──────────────────────────────────────────
   static const String preferences = '/api/v1/notifications/preferences';
@@ -15,6 +16,7 @@ abstract final class NotificationsApiPaths {
   static const String log = '/api/v1/notifications/log';
   static const String logExport = '/api/v1/notifications/log/export';
   static const String logRetry = '/api/v1/notifications/log/retry';
+  static const String logTopics = '/api/v1/notifications/topics';
 
   // ── Notification channels (user-level settings) ─────────────────────
   static const String notificationChannels =

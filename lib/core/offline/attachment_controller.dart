@@ -27,6 +27,7 @@ class AttachmentController extends ChangeNotifier {
   final int? Function() _activeGroupId;
   final String? Function()? _sessionIdProvider;
   bool _uploading = false;
+  bool _disposed = false;
 
   int pendingAttachmentCount = 0;
   int failedAttachmentCount = 0;
@@ -107,6 +108,19 @@ class AttachmentController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// [refresh] / [resync] finish asynchronously and may land after the
+  /// provider rebuilt and disposed this controller.
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
   void _clearCounts() {
     pendingAttachmentCount = 0;
     failedAttachmentCount = 0;
@@ -134,6 +148,7 @@ final attachmentControllerProvider =
         sessionIdProvider: () => ref.read(outboxSessionIdProvider),
       );
       unawaited(controller.refresh());
-      ref.onDispose(controller.dispose);
+      // ChangeNotifierProvider already disposes the notifier; an extra
+      // ref.onDispose(controller.dispose) double-disposes and throws in debug.
       return controller;
     });

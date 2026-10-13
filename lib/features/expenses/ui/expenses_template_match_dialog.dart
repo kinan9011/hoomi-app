@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,17 +34,24 @@ class _ExpensesTemplateMatchDialogState
     extends ConsumerState<_ExpensesTemplateMatchDialog> {
   final _controller = TextEditingController();
   String _keyword = '';
+  Timer? _debounce;
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
+  /// Debounced so a pasted / typed payee triggers one search, not one per
+  /// keystroke.
   void _onChanged(String value) {
     final next = value.trim();
+    _debounce?.cancel();
     if (next == _keyword) return;
-    setState(() => _keyword = next);
+    _debounce = Timer(const Duration(milliseconds: 300), () {
+      if (mounted) setState(() => _keyword = next);
+    });
   }
 
   @override
@@ -70,7 +79,11 @@ class _ExpensesTemplateMatchDialogState
                 hintText: l10n.expensesTemplateMatchHint,
               ),
               onChanged: _onChanged,
-              onSubmitted: (_) {},
+              textInputAction: TextInputAction.search,
+              onSubmitted: (value) {
+                _debounce?.cancel();
+                setState(() => _keyword = value.trim());
+              },
             ),
             const SizedBox(height: HoomiSpacing.md),
             SizedBox(height: 240, child: _buildBody(state, colors, l10n)),
@@ -80,7 +93,7 @@ class _ExpensesTemplateMatchDialogState
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(l10n.expensesTemplateDeleteCancel),
+          child: Text(l10n.commonCancel),
         ),
       ],
     );
@@ -102,7 +115,13 @@ class _ExpensesTemplateMatchDialogState
       case TemplatesMatchStatus.loading:
         return const LoadingView();
       case TemplatesMatchStatus.error:
-        return ErrorView(message: l10n.expensesTemplateMatchLoadError);
+        return ErrorView(
+          message: l10n.expensesTemplateMatchLoadError,
+          onRetry: () => ref
+              .read(templatesMatchControllerProvider(_keyword.trim()).notifier)
+              .match(),
+          retryLabel: l10n.commonRetry,
+        );
       case TemplatesMatchStatus.loaded:
         if (state.matches.isEmpty) {
           return Center(
@@ -118,7 +137,7 @@ class _ExpensesTemplateMatchDialogState
           itemBuilder: (context, i) {
             final tpl = state.matches[i];
             return ListTile(
-              title: Text(tpl.name),
+              title: Text(tpl.name, overflow: TextOverflow.ellipsis),
               subtitle: Text(
                 tpl.comment.isEmpty ? tpl.templateType : tpl.comment,
               ),

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../_shared/providers.dart';
-import '../../_shared/module_definitions.dart';
-import '../../../core/routing/adaptive_shell.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
+import '../../../core/env.dart';
+import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -15,9 +15,12 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/settings_card.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
 import '../../auth/auth_controller.dart';
 import '../../payments/ui/widgets/tier_badge.dart';
 import '../../profile/ui/widgets/profile_avatar.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../settings/models/settings_models.dart';
 import '../../settings/ui/widgets/force_offline_tile.dart';
@@ -25,11 +28,13 @@ import '../../settings/ui/widgets/language_selector_tile.dart';
 import '../../settings/ui/widgets/notification_toggle_tile.dart';
 import '../../settings/ui/widgets/server_url_stub_tile.dart';
 import '../../settings/ui/widgets/theme_selector_tile.dart';
-import '../../../core/env.dart';
 
 final _groupStorageProvider = FutureProvider.autoDispose<GroupStorageInfo>((
   ref,
 ) {
+  // The More tab stays mounted across collection switches; refetch for the
+  // new collection instead of showing the old one's usage.
+  ref.watch(activeGroupIdProvider.select((id) => id));
   return ref.watch(settingsRepositoryProvider).fetchGroupStorage();
 });
 
@@ -37,12 +42,7 @@ final _groupStorageProvider = FutureProvider.autoDispose<GroupStorageInfo>((
 ///
 /// Refactored to serve as the unified, One UI-compliant settings hub.
 class MoreMenuScreen extends ConsumerWidget {
-  const MoreMenuScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const MoreMenuScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -67,14 +67,9 @@ class MoreMenuScreen extends ConsumerWidget {
 
     return ResponsiveScaffold(
       maxContentWidth: HoomiOneUi.formMaxContentWidth,
-      // appBar: showAppBar ? _buildAppBar(context) : null,
-      // When optional app bar support is enabled, keep this title and
-      // navigation treatment single-source.
       body: ListView(
         padding: const EdgeInsets.only(bottom: HoomiOneUi.largeSectionSpacing),
         children: [
-          // When optional app bar support is enabled, hide this page header so the
-          // title and navigation action remain single-source.
           HoomiOneUiViewingHeader(
             title: l10n.more,
             subtitle: l10n.settingsSubtitle,
@@ -156,11 +151,6 @@ class MoreMenuScreen extends ConsumerWidget {
                 icon: Icons.palette_outlined,
                 title: l10n.appearance,
                 onTap: () => context.push(Routes.appearance_),
-              ),
-              SettingsTile(
-                icon: Icons.delete_outline,
-                title: l10n.trashTitle,
-                onTap: () => context.go(Routes.trash_),
               ),
             ],
           ),
@@ -416,19 +406,29 @@ class _GroupStorageTile extends ConsumerWidget {
       loading: () => const SizedBox.shrink(),
       error: (e, s) => const SizedBox.shrink(),
       data: (info) {
-        if (info.limitBytes <= 0) return const SizedBox.shrink();
-        final usedMb = (info.usedBytes / (1024 * 1024)).toStringAsFixed(1);
-        final limitMb = (info.limitBytes / (1024 * 1024)).toStringAsFixed(1);
-        final pct = info.limitBytes > 0
-            ? (info.usedBytes / info.limitBytes).clamp(0.0, 1.0)
-            : 0.0;
+        final mb = NumberFormat(
+          '#,##0.#',
+          Localizations.localeOf(context).toLanguageTag(),
+        );
+        String toMb(int bytes) => mb.format(bytes / (1024 * 1024));
+        // No quota: still worth showing what the collection uses.
+        if (info.limitBytes <= 0) {
+          return SettingsTile(
+            icon: Icons.storage_outlined,
+            title: l10n.settingsStorageUsed(toMb(info.usedBytes)),
+          );
+        }
+        final pct = (info.usedBytes / info.limitBytes).clamp(0.0, 1.0);
 
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             SettingsTile(
               icon: Icons.storage_outlined,
-              title: l10n.settingsStorageUsage(usedMb, limitMb),
+              title: l10n.settingsStorageUsage(
+                toMb(info.usedBytes),
+                toMb(info.limitBytes),
+              ),
             ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),

@@ -57,7 +57,10 @@ class HoomiTypography extends ThemeExtension<HoomiTypography> {
     // TextTheme. Production builds keep the Plus Jakarta Sans typography.
     final base =
         (const bool.fromEnvironment('FLUTTER_TEST') ||
-            kDebugMode && Platform.environment.containsKey('FLUTTER_TEST'))
+            // Platform throws on web; guard before touching it.
+            !kIsWeb &&
+                kDebugMode &&
+                Platform.environment.containsKey('FLUTTER_TEST'))
         ? const TextTheme()
         : GoogleFonts.plusJakartaSansTextTheme();
     final color =

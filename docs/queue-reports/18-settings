@@ -1,0 +1,112 @@
+● Settings + Profile + Home audit: report
+
+  Settings, Profile and Home are fixed and pass flutter analyze with no issues. Their 233 tests all pass; 16 old placeholder tests are skipped.
+  Nothing is committed; the changes sit in the working tree on pantry-audit with the earlier pantry and utilities work. I found no new test failures
+  elsewhere in the app.
+
+  Security issue, backend. Turning off two-factor login (DELETE /users/self/totp) and deleting the account (DELETE /users/self) ask for no password
+  or code. Anyone holding a valid login token can do both. The app now confirms these actions on screen, but only the server can actually protect
+  them.
+
+  Bugs fixed
+
+  Settings. Several screens were calling the backend with wrong addresses or wrong data, so they failed against the real server:
+  - Change password always failed with "not found"; the path is now /users/self/change-password, which I checked against the backend routes.
+  - Trash used an address that doesn't exist and couldn't read the server's reply. It now works and adds "delete forever".
+  - Invites sent a field the server rejects. The invite code, which the server returns only once, is now shown in a dialog to copy.
+  - Changing a member's role sent the wrong field, and role names showed blank.
+  - API keys and share links crashed while reading server replies, and copied share links pointed to the wrong address.
+  - Subscription: the screen didn't match the server's data at all, and users without a subscription saw an error. They now see the free plan.
+  - Backup export and import: export saved a job ID instead of the file, and import sent options the server rejects. Both now wait for the server
+    job.
+  - Permissions: the app checked permission names that don't exist on the backend. Every non-superuser had management buttons hidden. I checked the
+    new names against the backend.
+  - Stale data: list screens kept showing the previous household's or previous user's data after a switch or re-login.
+  - Crashes and errors: dialogs could crash while closing, a currency outside 10 hard-coded ones crashed collection settings, and some errors were
+    silently swallowed. Delete-notifier and maintenance utilities now ask for confirmation, and the Privacy and Terms links work.
+
+  Profile
+  - Saving the profile hid the screen behind a spinner, and a failed save could later report "Profile updated" without saving.
+  - A second user signing in on the same device could see the previous user's profile, 2FA status and sessions.
+  - 2FA setup:
+    - There was no way to cancel setup.
+    - A wrong code reset the whole setup.
+    - The recovery-codes sheet could be closed by accident, losing the codes.
+    - The QR code was invisible in dark mode.
+  - All security events showed as generic "Security activity".
+  - The session list crashed on narrow screens at large text.
+  - Delete account was silently disabled before the profile loaded, and the email check was case-sensitive.
+  - Opening /profile directly gave no way back out; there's now a "Back to home" button.
+
+  Home
+  - Every refresh, and every live update from the server, replaced the whole home with a spinner.
+  - Cached data was always one fetch behind, so numbers looked old even while online.
+  - Starting the app offline showed "No home found".
+  - Switching household kept showing the old household's data.
+  - The hero card said "insured value" but shows purchase value; it now says "Total value".
+  - Free users saw seven dead locked cards, and premium users saw them too.
+  - The stat cards did nothing when tapped.
+  - The 4 dashboard tests that were failing before the audit are fixed.
+
+  UI/UX improvements
+
+  - Settings:
+    - Every list screen now has loading, error-with-retry and empty states, plus pull-to-refresh.
+    - Saves and deletes confirm with a short message.
+    - Destructive actions ask first.
+    - The Modules screen shows readable names instead of internal IDs.
+    - Language selection has a "System" option.
+  - Profile:
+    - A clear edit button.
+    - Shortcuts to Security, Change password and Appearance.
+    - Sign out with a confirmation.
+    - Editing warns before you lose unsaved changes, and Save stays off until something changes.
+    - "Sign out all other devices".
+  - Home:
+    - The greeting changes with the time of day.
+    - A new household gets a "Let's set up your home" card instead of a wall of zeros.
+    - Free users see one "Unlock home insights" card.
+    - Stat cards open Items, Locations or Maintenance, and a new "Under warranty" card replaces the duplicate total value.
+    - Two columns on screens 840dp and wider.
+    - Screen-reader labels throughout.
+  - Translations: about 77 new keys in English, German and Arabic. About 270 Settings strings and 30 Home strings that were still English or
+    placeholders in German and Arabic now have real translations.
+
+  Tests run
+
+  - flutter test for settings, profile, dashboard and preferences: 233 pass, 16 skipped placeholders.
+  - New tests render each screen in Arabic (right-to-left) with dark theme, 320dp width and text scale 2.0, and fail on any overflow. There are also
+    German and wide-screen versions, a backend-contract test for Settings, and controller tests for the bugs above.
+  - Core, shell, routing and smoke suites: 44 failures. I compared against a clean copy of HEAD: the same failures exist there, with none new, and
+    one HEAD failure now passes.
+  - Whole-project flutter analyze: 32 errors, all in test files of calendar, expenses, items, printing, search and shopping. Those modules are
+    unchanged since HEAD, so the errors were already there.
+
+  Edits outside the three modules
+
+  - lib/core/api/settings_api_paths.dart: corrected change-password path and added the member-roles path.
+  - lib/core/api/group_api_paths.dart: removed an unused constant that still held the old wrong path.
+  - lib/core/widgets/section_header.dart: the "See all" link moves under the title when it doesn't fit.
+  - lib/features/shell/ui/more_menu_screen.dart: handles a group with no storage limit.
+  - The three translation files: keys added only. The duplicate keys in them (commonCancel and a few others) were there before and are unchanged.
+
+  Remaining issues
+
+  - Backend gaps, still open:
+    - No endpoint to sign out all other sessions; the app signs them out one by one.
+    - Adding a passkey returns "not implemented".
+    - Users have no avatar field, so the app shows initials only.
+    - PUT /users/self returns a generic 500 for every failure, including an email that's already taken.
+    - There's no endpoint to empty the whole trash.
+    - The maintenance list ignores paging, so the app trims it.
+  - Not built:
+    - There's no button to link a new sign-in provider.
+    - "Create Collection" on the no-collections screen opens the edit screen, because the app has no create-collection call.
+    - The analytics and expense home widgets exist but aren't used anywhere.
+  - Not redesigned:
+    - The Settings landing page is the shell's MoreMenuScreen; it is already grouped into sections.
+    - The "Expires in N days" text isn't plural-aware.
+    - The upgrade banner in subscription_guard.dart is hard-coded English.
+  - Not checked: I haven't run the app on a device or emulator. All checks were widget, unit and controller tests.
+
+  I saved a project memory with the backend gaps and the failures that already existed.

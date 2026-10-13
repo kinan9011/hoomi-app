@@ -2,14 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/users_controller.dart';
 import '../../models/admin_models.dart';
+import 'admin_feedback.dart';
+
+enum _UserAction { block, unblock, delete }
 
 class UserListTile extends ConsumerWidget {
   const UserListTile({super.key, required this.user});
 
   final AdminUser user;
+
+  String get _displayName => user.name.trim().isEmpty ? user.email : user.name;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,239 +27,218 @@ class UserListTile extends ConsumerWidget {
     final isActioning = ref.watch(
       usersControllerProvider.select((state) => state.actionUserId == user.id),
     );
+    final isSelf = ref.watch(adminCurrentUserIdProvider) == user.id;
+    final dangerColor = hoomiColors?.danger ?? colorScheme.error;
+    final successColor = hoomiColors?.success ?? colorScheme.primary;
+
+    final memberships = user.memberships.isEmpty
+        ? l10n.adminUserNoCollections
+        : user.memberships
+              .map(
+                (m) => l10n.adminUserMembership(
+                  m.groupName,
+                  _roleLabel(m.roleName, l10n),
+                ),
+              )
+              .join(', ');
+
+    final pills = <Widget>[
+      if (isSelf) HoomiStatusPill(label: l10n.adminUserBadgeYou),
+      if (user.isBlocked)
+        HoomiStatusPill(
+          icon: Icons.block,
+          label: l10n.adminUsersFilterBlocked,
+          color: dangerColor,
+        ),
+      if (user.isSuperuser)
+        HoomiStatusPill(
+          icon: Icons.admin_panel_settings_outlined,
+          label: l10n.adminUserBadgeSuperuser,
+          color: colorScheme.primary,
+        ),
+      if (user.has2fa)
+        HoomiStatusPill(
+          icon: Icons.verified_user_outlined,
+          label: l10n.adminUserBadge2fa,
+          color: successColor,
+        ),
+    ];
 
     return ListTile(
-      leading: CircleAvatar(
-        radius: 20,
-        backgroundColor: colorScheme.primaryContainer,
-        child: Text(
-          _initials(user.name, user.email),
-          style: TextStyle(color: colorScheme.onPrimaryContainer),
+      contentPadding: const EdgeInsetsDirectional.only(start: 0, end: 0),
+      leading: ExcludeSemantics(
+        child: CircleAvatar(
+          radius: 20,
+          backgroundColor: user.isBlocked
+              ? colorScheme.errorContainer
+              : colorScheme.primaryContainer,
+          foregroundColor: user.isBlocked
+              ? colorScheme.onErrorContainer
+              : colorScheme.onPrimaryContainer,
+          child: Text(_initials(user.name, user.email)),
         ),
       ),
       title: Text(
-        user.name.trim().isEmpty ? user.email : user.name,
+        _displayName,
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
         style: theme.textTheme.bodyLarge,
       ),
-      subtitle: Text(
-        l10n.adminUserMetadata(user.email, _roleLabel(user.role, l10n)),
-        overflow: TextOverflow.ellipsis,
-        maxLines: 1,
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-        ),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (user.name.trim().isNotEmpty)
+            Text(
+              user.email,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          Text(
+            memberships,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          if (pills.isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.xs),
+            Wrap(
+              spacing: HoomiSpacing.xs,
+              runSpacing: HoomiSpacing.xs,
+              children: pills,
+            ),
+          ],
+        ],
       ),
+      isThreeLine: true,
       trailing: isActioning
-          ? const SizedBox(
-              width: 16,
-              height: 16,
-              child: CircularProgressIndicator(strokeWidth: 2),
+          ? const SizedBox.square(
+              dimension: 48,
+              child: Center(
+                child: SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
             )
-          : PopupMenuButton<String>(
+          // The backend refuses to block or delete the signed-in admin.
+          : isSelf
+          ? null
+          : PopupMenuButton<_UserAction>(
               tooltip: l10n.moreOptions,
               icon: const Icon(Icons.more_vert),
-              onSelected: (value) => _onAction(
-                context,
-                ref,
-                l10n,
-                hoomiColors,
-                colorScheme,
-                value,
-              ),
-              itemBuilder: (_) => _buildItems(l10n, hoomiColors, colorScheme),
+              onSelected: (action) => _onAction(context, ref, l10n, action),
+              itemBuilder: (_) => [
+                if (!user.isBlocked)
+                  _menuItem(
+                    _UserAction.block,
+                    Icons.block,
+                    l10n.adminBlock,
+                    dangerColor,
+                  ),
+                if (user.isBlocked)
+                  _menuItem(
+                    _UserAction.unblock,
+                    Icons.lock_open,
+                    l10n.adminUnblock,
+                    successColor,
+                  ),
+                _menuItem(
+                  _UserAction.delete,
+                  Icons.delete_outline,
+                  l10n.adminDelete,
+                  dangerColor,
+                ),
+              ],
             ),
     );
   }
 
-  String _initials(String name, String email) {
-    final parts = name.trim().split(' ').where((p) => p.isNotEmpty).toList();
-    if (parts.isEmpty) {
-      return email.isNotEmpty ? email[0].toUpperCase() : '?';
-    }
-    if (parts.length == 1) return parts[0][0].toUpperCase();
-    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
-  }
-
-  List<PopupMenuEntry<String>> _buildItems(
-    AppLocalizations l10n,
-    HoomiColors? hoomiColors,
-    ColorScheme colorScheme,
+  PopupMenuItem<_UserAction> _menuItem(
+    _UserAction value,
+    IconData icon,
+    String label,
+    Color color,
   ) {
-    final dangerColor = hoomiColors?.danger ?? colorScheme.error;
-    final successColor = hoomiColors?.success ?? colorScheme.primary;
-
-    return [
-      if (!user.isBlocked)
-        PopupMenuItem<String>(
-          value: 'block',
-          child: Row(
-            children: [
-              Icon(Icons.block, color: dangerColor),
-              const SizedBox(width: 8),
-              Text(l10n.adminBlock, style: TextStyle(color: dangerColor)),
-            ],
-          ),
-        ),
-      if (user.isBlocked)
-        PopupMenuItem<String>(
-          value: 'unblock',
-          child: Row(
-            children: [
-              Icon(Icons.lock_open, color: successColor),
-              const SizedBox(width: 8),
-              Text(l10n.adminUnblock, style: TextStyle(color: successColor)),
-            ],
-          ),
-        ),
-      PopupMenuItem<String>(
-        value: 'assign_role',
-        child: Row(
-          children: [
-            const Icon(Icons.badge_outlined),
-            const SizedBox(width: 8),
-            Text(l10n.adminAssignRoleTitle),
-          ],
-        ),
-      ),
-      PopupMenuItem<String>(
-        value: 'delete',
-        child: Row(
-          children: [
-            Icon(Icons.delete_outline, color: dangerColor),
-            const SizedBox(width: 8),
-            Text(l10n.adminDelete, style: TextStyle(color: dangerColor)),
-          ],
-        ),
-      ),
-    ];
-  }
-
-  Future<void> _onAction(
-    BuildContext context,
-    WidgetRef ref,
-    AppLocalizations l10n,
-    HoomiColors? hoomiColors,
-    ColorScheme colorScheme,
-    String value,
-  ) async {
-    final notifier = ref.read(usersControllerProvider.notifier);
-    switch (value) {
-      case 'block':
-        final confirmed = await _showConfirmDialog(
-          context,
-          l10n,
-          hoomiColors,
-          colorScheme,
-          title: l10n.adminBlockUserTitle,
-          body: l10n.adminBlockUserBody,
-          confirmLabel: l10n.adminBlock,
-        );
-        if (confirmed == true) {
-          await notifier.blockUser(user.id);
-        }
-      case 'unblock':
-        await notifier.unblockUser(user.id);
-      case 'assign_role':
-        if (context.mounted) {
-          await _showRoleDialog(context, ref, l10n);
-        }
-      case 'delete':
-        final confirmed = await _showConfirmDialog(
-          context,
-          l10n,
-          hoomiColors,
-          colorScheme,
-          title: l10n.adminDeleteUserTitle,
-          body: l10n.adminDeleteUserBody,
-          confirmLabel: l10n.adminDelete,
-        );
-        if (confirmed == true) {
-          await notifier.deleteUser(user.id);
-        }
-    }
-  }
-
-  Future<bool?> _showConfirmDialog(
-    BuildContext context,
-    AppLocalizations l10n,
-    HoomiColors? hoomiColors,
-    ColorScheme colorScheme, {
-    required String title,
-    required String body,
-    required String confirmLabel,
-  }) {
-    final dangerColor = hoomiColors?.danger ?? colorScheme.error;
-    return showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title),
-        content: Text(body),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: FilledButton.styleFrom(backgroundColor: dangerColor),
-            child: Text(confirmLabel),
+    return PopupMenuItem<_UserAction>(
+      value: value,
+      child: Row(
+        children: [
+          Icon(icon, color: color),
+          const SizedBox(width: HoomiSpacing.sm),
+          Flexible(
+            child: Text(label, style: TextStyle(color: color)),
           ),
         ],
       ),
     );
   }
 
-  Future<void> _showRoleDialog(
+  Future<void> _onAction(
     BuildContext context,
     WidgetRef ref,
     AppLocalizations l10n,
+    _UserAction action,
   ) async {
-    String selectedRole = user.role;
-    final role = await showDialog<String>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setStateLocal) => AlertDialog(
-          title: Text(l10n.adminAssignRoleTitle),
-          content: DropdownButtonFormField<String>(
-            initialValue: selectedRole,
-            items: ['owner', 'editor', 'viewer']
-                .map(
-                  (role) => DropdownMenuItem<String>(
-                    value: role,
-                    child: Text(_roleLabel(role, l10n)),
-                  ),
-                )
-                .toList(),
-            onChanged: (v) {
-              if (v != null) setStateLocal(() => selectedRole = v);
-            },
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(l10n.cancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx, selectedRole),
-              child: Text(l10n.adminAssign),
-            ),
-          ],
-        ),
+    final notifier = ref.read(usersControllerProvider.notifier);
+    final name = _displayName;
+    final (title, body, confirm, success) = switch (action) {
+      _UserAction.block => (
+        l10n.adminBlockUserNamedTitle(name),
+        l10n.adminBlockUserNamedBody,
+        l10n.adminBlock,
+        l10n.adminUserBlocked,
       ),
+      _UserAction.unblock => (
+        l10n.adminUnblockUserNamedTitle(name),
+        l10n.adminUnblockUserNamedBody,
+        l10n.adminUnblock,
+        l10n.adminUserUnblocked,
+      ),
+      _UserAction.delete => (
+        l10n.adminDeleteUserNamedTitle(name),
+        l10n.adminDeleteUserNamedBody,
+        l10n.adminDelete,
+        l10n.adminUserDeleted,
+      ),
+    };
+    final confirmed = await confirmAdminAction(
+      context,
+      title: title,
+      body: body,
+      confirmLabel: confirm,
+      destructive: action != _UserAction.unblock,
     );
-    if (role != null) {
-      await ref
-          .read(usersControllerProvider.notifier)
-          .assignRole(user.id, role);
-    }
+    if (!confirmed) return;
+    final ok = await switch (action) {
+      _UserAction.block => notifier.blockUser(user.id),
+      _UserAction.unblock => notifier.unblockUser(user.id),
+      _UserAction.delete => notifier.deleteUser(user.id),
+    };
+    if (!context.mounted) return;
+    showAdminSnackBar(context, ok ? success : l10n.adminUserActionError);
   }
 
-  String _roleLabel(String role, AppLocalizations l10n) => switch (role) {
-    'owner' => l10n.adminRoleOwner,
-    'editor' => l10n.adminRoleEditor,
-    'viewer' => l10n.adminRoleViewer,
-    _ => role,
-  };
+  static String _initials(String name, String email) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
+    if (parts.isEmpty) {
+      return email.isNotEmpty ? email[0].toUpperCase() : '?';
+    }
+    if (parts.length == 1) return parts.first[0].toUpperCase();
+    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
+  }
+
+  /// Built-in role names get a translated label; custom roles show as named.
+  static String _roleLabel(String role, AppLocalizations l10n) =>
+      switch (role.toLowerCase()) {
+        'owner' => l10n.adminRoleOwner,
+        'editor' => l10n.adminRoleEditor,
+        'viewer' => l10n.adminRoleViewer,
+        _ => role,
+      };
 }

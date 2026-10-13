@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/food/data/food_categories_controller.dart';
 import 'package:hoomi_app/features/food/data/food_repository.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
@@ -24,7 +25,7 @@ ProviderContainer _container(FoodRepository repo) {
   final c = ProviderContainer(
     overrides: [foodRepositoryProvider.overrideWithValue(repo)],
   );
-  c.listen(foodCategoriesControllerProvider, (_, __) {});
+  c.listen(foodCategoriesControllerProvider, (_, _) {});
   return c;
 }
 
@@ -44,6 +45,7 @@ void main() {
       ],
     );
     registerFallbackValue(CancelToken());
+    registerFallbackValue(const FoodCategoryCreate(name: '', description: ''));
   });
 
   test('setSearch filters name + description case-insensitively', () async {
@@ -112,5 +114,34 @@ void main() {
         .map((c) => c.name)
         .toList();
     expect(ascAgain, asc);
+  });
+
+  test('duplicate or empty names fail locally (server answers 500)', () async {
+    final c = _container(repo);
+    final notifier = c.read(foodCategoriesControllerProvider.notifier);
+    await notifier.load();
+
+    await notifier.createCategory(
+      const FoodCategoryCreate(name: ' dairy ', description: ''),
+    );
+    var state = c.read(foodCategoriesControllerProvider);
+    expect(state.mutationStatus, FoodCategoryMutationStatus.failure);
+    expect(
+      (state.mutationError as ConflictException).code,
+      kFoodCategoryDuplicateNameCode,
+    );
+
+    await notifier.updateCategory(
+      '2',
+      const FoodCategoryUpdate(name: '  ', description: ''),
+    );
+    state = c.read(foodCategoriesControllerProvider);
+    expect(state.mutationError, isA<ValidationException>());
+
+    // Renaming a category to its own name is not a duplicate.
+    expect(state.isDuplicateName('Dairy', exceptId: '1'), isFalse);
+    verifyNever(
+      () => repo.createCategory(any(), cancelToken: any(named: 'cancelToken')),
+    );
   });
 }

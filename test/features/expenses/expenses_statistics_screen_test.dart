@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/statistics_controller.dart';
@@ -17,7 +18,7 @@ import 'package:hoomi_app/features/expenses/ui/expenses_statistics_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  Widget _wrap(Widget child, List<Override> overrides) {
+  Widget wrap(Widget child, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp(
@@ -33,7 +34,7 @@ void main() {
   group('Statistics chart widgets', () {
     testWidgets('categories pie chart renders rows + legend', (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           Scaffold(
             body: ExpensesCategoriesPieChart(
               rows: const [
@@ -65,7 +66,7 @@ void main() {
 
     testWidgets('categories pie chart empty state', (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           const Scaffold(body: ExpensesCategoriesPieChart(rows: [])),
           const [],
         ),
@@ -76,7 +77,7 @@ void main() {
 
     testWidgets('monthly bar chart renders + empty state', (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           Scaffold(
             body: ExpensesMonthlyBarChart(
               rows: const [
@@ -104,7 +105,7 @@ void main() {
 
     testWidgets('asset-trends line chart renders', (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           Scaffold(
             body: ExpensesAssetTrendsLineChart(
               rows: const [
@@ -130,7 +131,7 @@ void main() {
 
     testWidgets('asset-trends empty state', (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           const Scaffold(body: ExpensesAssetTrendsLineChart(rows: [])),
           const [],
         ),
@@ -140,7 +141,7 @@ void main() {
 
     testWidgets('sankey stacked-bar approximation renders', (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           Scaffold(
             body: ExpensesSankeyChart(
               rows: const [
@@ -160,14 +161,14 @@ void main() {
 
     testWidgets('sankey empty state', (tester) async {
       await tester.pumpWidget(
-        _wrap(const Scaffold(body: ExpensesSankeyChart(rows: [])), const []),
+        wrap(const Scaffold(body: ExpensesSankeyChart(rows: [])), const []),
       );
       expect(find.text('No flow data for this filter.'), findsOneWidget);
     });
 
     testWidgets('heatmap renders + empty state', (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           Scaffold(
             body: ExpensesHeatmapChart(
               rows: const [
@@ -184,9 +185,159 @@ void main() {
       expect(find.text('M'), findsOneWidget);
     });
 
+    testWidgets('categories pie with all-zero amounts shows empty state', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrap(
+          const Scaffold(
+            body: ExpensesCategoriesPieChart(
+              rows: [
+                CategoryStatRow(
+                  categoryId: 'c1',
+                  categoryName: 'Food',
+                  amount: '0',
+                  currency: 'EUR',
+                ),
+              ],
+            ),
+          ),
+          const [],
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(PieChart), findsNothing);
+      expect(find.text('No category data for this filter.'), findsOneWidget);
+    });
+
+    testWidgets('categories legend shows cents as major currency units', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrap(
+          const Scaffold(
+            body: ExpensesCategoriesPieChart(
+              rows: [
+                CategoryStatRow(
+                  categoryId: 'c1',
+                  categoryName: 'Food',
+                  amount: '12500', // 125.00 EUR in cents
+                  currency: 'EUR',
+                ),
+              ],
+            ),
+          ),
+          const [],
+        ),
+      );
+      await tester.pump();
+      expect(find.text('€125'), findsOneWidget);
+    });
+
+    testWidgets('monthly bar labels follow the locale', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: ThemeData(extensions: [HoomiColors.light]),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('de'),
+            home: const Scaffold(
+              body: ExpensesMonthlyBarChart(
+                rows: [
+                  MonthlyTrendRow(month: '2026-03', income: '1', expense: '1'),
+                  MonthlyTrendRow(month: '2026-05', income: '1', expense: '1'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(
+        find.text(DateFormat.MMM('de').format(DateTime(2026, 3))),
+        findsOneWidget,
+      );
+      expect(find.text('Mar'), findsNothing);
+    });
+
+    testWidgets('asset trends with a single point and negative balance', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrap(
+          const Scaffold(
+            body: ExpensesAssetTrendsLineChart(
+              rows: [
+                AssetTrendPoint(
+                  date: '2026-05-10',
+                  accountId: 'a1',
+                  balance: '-2500',
+                ),
+              ],
+            ),
+          ),
+          const [],
+        ),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(LineChart), findsOneWidget);
+    });
+
+    testWidgets('heatmap rows are real weekdays', (tester) async {
+      // 2026-05-13 is a Wednesday: the grid must start on Monday 05-11 and
+      // leave Mon/Tue blank, with the single active cell tooltip on Wed.
+      await tester.pumpWidget(
+        wrap(
+          const Scaffold(
+            body: ExpensesHeatmapChart(
+              rows: [
+                HeatmapDayRow(date: '2026-05-13', count: 2, amount: '990'),
+              ],
+            ),
+          ),
+          const [],
+        ),
+      );
+      await tester.pump();
+      final tooltip = tester.widget<Tooltip>(find.byType(Tooltip));
+      expect(tooltip.message, 'May 13, 2026: 2 transactions · 9.9');
+      expect(find.text('W'), findsOneWidget);
+    });
+
+    testWidgets('amounts chart labels groups with dimension names', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrap(
+          const Scaffold(
+            body: ExpensesAmountsChart(
+              rows: [
+                AmountsQueryRow(
+                  dimensionId: 'd1',
+                  dimensionName: 'Groceries',
+                  totalExpense: '20000',
+                ),
+                AmountsQueryRow(
+                  dimensionId: 'd2',
+                  dimensionName: 'Salary',
+                  totalIncome: '300000',
+                ),
+              ],
+            ),
+          ),
+          const [],
+        ),
+      );
+      await tester.pump();
+      expect(find.text('Groceries'), findsOneWidget);
+      expect(find.text('Salary'), findsOneWidget);
+    });
+
     testWidgets('amounts chart renders rows', (tester) async {
       await tester.pumpWidget(
-        _wrap(
+        wrap(
           Scaffold(
             body: ExpensesAmountsChart(
               rows: const [
@@ -254,16 +405,24 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        _wrap(const ExpensesStatisticsScreen(), [
+        wrap(const ExpensesStatisticsScreen(), [
           statisticsControllerProvider.overrideWith(
             (ref) => _FakeStatisticsController(state),
+          ),
+          statisticsAccountNamesProvider.overrideWith(
+            (ref) async => const {'a1': 'Checking'},
           ),
         ]),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Statistics'), findsOneWidget);
+      // Asset-trends legend resolves account ids to names.
+      expect(find.text('Checking'), findsOneWidget);
+      // The route's AppBar/title comes from the shell (manifest
+      // show_back_button: true), so the bare screen has no "Statistics" text.
+      expect(find.text('Statistics'), findsNothing);
       // Segmented button "By category" overlaps the section title — both exist
       // so check "at least one" rather than exactly one.
+      expect(find.text('By category'), findsWidgets);
       expect(find.text('Monthly trend'), findsOneWidget);
       expect(find.text('Asset trends'), findsOneWidget);
       expect(find.text('Income → expense flow'), findsOneWidget);
@@ -282,10 +441,11 @@ void main() {
         amounts: [],
       ).copyWith(error: 'boom');
       await tester.pumpWidget(
-        _wrap(const ExpensesStatisticsScreen(), [
+        wrap(const ExpensesStatisticsScreen(), [
           statisticsControllerProvider.overrideWith(
             (ref) => _FakeStatisticsController(state),
           ),
+          statisticsAccountNamesProvider.overrideWith((ref) async => const {}),
         ]),
       );
       await tester.pumpAndSettle();

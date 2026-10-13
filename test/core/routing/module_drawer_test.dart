@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/routing/module_drawer.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
@@ -63,6 +64,16 @@ void main() {
         paymentRepositoryProvider.overrideWith(
           (ref) => _FakePaymentRepository(),
         ),
+        enabledModulesProvider.overrideWithValue(const {
+          'food',
+          'supplies',
+          'shopping',
+          'recipes',
+          'printing',
+          'utilities',
+          'subscriptionTracker',
+          'expenses',
+        }),
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -123,7 +134,8 @@ void main() {
     expect(find.text('Transactions'), findsOneWidget);
     expect(find.text('Categories'), findsOneWidget);
     expect(find.text('Budgets'), findsOneWidget);
-    expect(find.text('Tags'), findsOneWidget);
+    // Core Tags entry plus the Expenses > Tags child.
+    expect(find.text('Tags'), findsNWidgets(2));
     expect(find.text('Templates'), findsOneWidget);
     expect(find.text('Format'), findsOneWidget);
   });
@@ -148,9 +160,37 @@ void main() {
     expect(navigated, '/pantry');
   });
 
-  testWidgets('footer renders settings before sign out and sign out logs out', (
+  testWidgets('group header opens its root page; chevron only toggles', (
     tester,
   ) async {
+    await useTallSurface(tester);
+    final navigated = <String>[];
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _DrawerTestController(
+      read: container.read,
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      buildHarness(controller, onNavigate: navigated.add),
+    );
+    await tester.pumpAndSettle();
+
+    // Regression: the Expenses header used to only expand, leaving the
+    // Expenses overview (/expenses) unreachable from the drawer.
+    await tester.tap(find.text('Expenses'));
+    await tester.pumpAndSettle();
+    expect(navigated, ['/expenses']);
+    expect(find.text('Accounts'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Collapse').first);
+    await tester.pumpAndSettle();
+    expect(navigated, ['/expenses']);
+    expect(find.text('Accounts'), findsNothing);
+  });
+
+  testWidgets('deep route keeps its drawer entry highlighted', (tester) async {
     await useTallSurface(tester);
     final container = ProviderContainer();
     addTearDown(container.dispose);
@@ -159,22 +199,22 @@ void main() {
       tokenStore: _FakeTokenStore(),
     );
 
-    await tester.pumpWidget(buildHarness(controller));
+    await tester.pumpWidget(
+      buildHarness(controller, selectedRoute: '/expenses/wallets/42/edit'),
+    );
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.text('Settings'), 200);
-    await tester.pumpAndSettle();
-
-    final settingsTopLeft = tester.getTopLeft(find.text('Settings'));
-    final signOutTopLeft = tester.getTopLeft(find.text('Sign Out'));
-    expect(settingsTopLeft.dy, lessThan(signOutTopLeft.dy));
-
-    await tester.tap(find.text('Sign Out'));
-    await tester.pumpAndSettle();
-
-    expect(controller.logoutCalled, isTrue);
-    expect(find.text('Upgrade'), findsNothing);
-    expect(find.text('Subscription required'), findsNothing);
-    expect(find.text('badge'), findsNothing);
+    // Group auto-expands and the Accounts child is the selected tile.
+    final accounts = tester.widget<ListTile>(
+      find.ancestor(of: find.text('Accounts'), matching: find.byType(ListTile)),
+    );
+    expect(accounts.selected, isTrue);
+    final transactions = tester.widget<ListTile>(
+      find.ancestor(
+        of: find.text('Transactions'),
+        matching: find.byType(ListTile),
+      ),
+    );
+    expect(transactions.selected, isFalse);
   });
 }

@@ -209,7 +209,15 @@ mixin _$LocationSummary {
   LocationRelationSummary? get parent => throw _privateConstructorUsedError;
   List<LocationRelationSummary> get children =>
       throw _privateConstructorUsedError;
+
+  /// Live (not trashed/archived) items stored directly here.
   int get itemCount => throw _privateConstructorUsedError;
+
+  /// [itemCount] plus the items in every sub-location.
+  int get itemCountRecursive => throw _privateConstructorUsedError;
+
+  /// Sum of the direct items' quantities.
+  int get totalQuantity => throw _privateConstructorUsedError;
   num? get totalPrice => throw _privateConstructorUsedError;
   List<String> get itemTypes => throw _privateConstructorUsedError;
   List<String> get assignedModules => throw _privateConstructorUsedError;
@@ -240,6 +248,8 @@ abstract class $LocationSummaryCopyWith<$Res> {
     LocationRelationSummary? parent,
     List<LocationRelationSummary> children,
     int itemCount,
+    int itemCountRecursive,
+    int totalQuantity,
     num? totalPrice,
     List<String> itemTypes,
     List<String> assignedModules,
@@ -271,6 +281,8 @@ class _$LocationSummaryCopyWithImpl<$Res, $Val extends LocationSummary>
     Object? parent = freezed,
     Object? children = null,
     Object? itemCount = null,
+    Object? itemCountRecursive = null,
+    Object? totalQuantity = null,
     Object? totalPrice = freezed,
     Object? itemTypes = null,
     Object? assignedModules = null,
@@ -308,6 +320,14 @@ class _$LocationSummaryCopyWithImpl<$Res, $Val extends LocationSummary>
             itemCount: null == itemCount
                 ? _value.itemCount
                 : itemCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            itemCountRecursive: null == itemCountRecursive
+                ? _value.itemCountRecursive
+                : itemCountRecursive // ignore: cast_nullable_to_non_nullable
+                      as int,
+            totalQuantity: null == totalQuantity
+                ? _value.totalQuantity
+                : totalQuantity // ignore: cast_nullable_to_non_nullable
                       as int,
             totalPrice: freezed == totalPrice
                 ? _value.totalPrice
@@ -359,6 +379,8 @@ abstract class _$$LocationSummaryImplCopyWith<$Res>
     LocationRelationSummary? parent,
     List<LocationRelationSummary> children,
     int itemCount,
+    int itemCountRecursive,
+    int totalQuantity,
     num? totalPrice,
     List<String> itemTypes,
     List<String> assignedModules,
@@ -390,6 +412,8 @@ class __$$LocationSummaryImplCopyWithImpl<$Res>
     Object? parent = freezed,
     Object? children = null,
     Object? itemCount = null,
+    Object? itemCountRecursive = null,
+    Object? totalQuantity = null,
     Object? totalPrice = freezed,
     Object? itemTypes = null,
     Object? assignedModules = null,
@@ -428,6 +452,14 @@ class __$$LocationSummaryImplCopyWithImpl<$Res>
             ? _value.itemCount
             : itemCount // ignore: cast_nullable_to_non_nullable
                   as int,
+        itemCountRecursive: null == itemCountRecursive
+            ? _value.itemCountRecursive
+            : itemCountRecursive // ignore: cast_nullable_to_non_nullable
+                  as int,
+        totalQuantity: null == totalQuantity
+            ? _value.totalQuantity
+            : totalQuantity // ignore: cast_nullable_to_non_nullable
+                  as int,
         totalPrice: freezed == totalPrice
             ? _value.totalPrice
             : totalPrice // ignore: cast_nullable_to_non_nullable
@@ -458,6 +490,8 @@ class _$LocationSummaryImpl implements _LocationSummary {
     final List<LocationRelationSummary> children =
         const <LocationRelationSummary>[],
     this.itemCount = 0,
+    this.itemCountRecursive = 0,
+    this.totalQuantity = 0,
     this.totalPrice,
     final List<String> itemTypes = const <String>[],
     final List<String> assignedModules = const <String>[],
@@ -489,9 +523,20 @@ class _$LocationSummaryImpl implements _LocationSummary {
     return EqualUnmodifiableListView(_children);
   }
 
+  /// Live (not trashed/archived) items stored directly here.
   @override
   @JsonKey()
   final int itemCount;
+
+  /// [itemCount] plus the items in every sub-location.
+  @override
+  @JsonKey()
+  final int itemCountRecursive;
+
+  /// Sum of the direct items' quantities.
+  @override
+  @JsonKey()
+  final int totalQuantity;
   @override
   final num? totalPrice;
   final List<String> _itemTypes;
@@ -514,7 +559,7 @@ class _$LocationSummaryImpl implements _LocationSummary {
 
   @override
   String toString() {
-    return 'LocationSummary(id: $id, name: $name, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, parent: $parent, children: $children, itemCount: $itemCount, totalPrice: $totalPrice, itemTypes: $itemTypes, assignedModules: $assignedModules)';
+    return 'LocationSummary(id: $id, name: $name, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, parent: $parent, children: $children, itemCount: $itemCount, itemCountRecursive: $itemCountRecursive, totalQuantity: $totalQuantity, totalPrice: $totalPrice, itemTypes: $itemTypes, assignedModules: $assignedModules)';
   }
 
   @override
@@ -534,6 +579,10 @@ class _$LocationSummaryImpl implements _LocationSummary {
             const DeepCollectionEquality().equals(other._children, _children) &&
             (identical(other.itemCount, itemCount) ||
                 other.itemCount == itemCount) &&
+            (identical(other.itemCountRecursive, itemCountRecursive) ||
+                other.itemCountRecursive == itemCountRecursive) &&
+            (identical(other.totalQuantity, totalQuantity) ||
+                other.totalQuantity == totalQuantity) &&
             (identical(other.totalPrice, totalPrice) ||
                 other.totalPrice == totalPrice) &&
             const DeepCollectionEquality().equals(
@@ -558,6 +607,8 @@ class _$LocationSummaryImpl implements _LocationSummary {
     parent,
     const DeepCollectionEquality().hash(_children),
     itemCount,
+    itemCountRecursive,
+    totalQuantity,
     totalPrice,
     const DeepCollectionEquality().hash(_itemTypes),
     const DeepCollectionEquality().hash(_assignedModules),
@@ -590,6 +641,8 @@ abstract class _LocationSummary implements LocationSummary {
     final LocationRelationSummary? parent,
     final List<LocationRelationSummary> children,
     final int itemCount,
+    final int itemCountRecursive,
+    final int totalQuantity,
     final num? totalPrice,
     final List<String> itemTypes,
     final List<String> assignedModules,
@@ -612,8 +665,18 @@ abstract class _LocationSummary implements LocationSummary {
   LocationRelationSummary? get parent;
   @override
   List<LocationRelationSummary> get children;
+
+  /// Live (not trashed/archived) items stored directly here.
   @override
   int get itemCount;
+
+  /// [itemCount] plus the items in every sub-location.
+  @override
+  int get itemCountRecursive;
+
+  /// Sum of the direct items' quantities.
+  @override
+  int get totalQuantity;
   @override
   num? get totalPrice;
   @override
@@ -1614,7 +1677,9 @@ LocationUpdateInput _$LocationUpdateInputFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$LocationUpdateInput {
   String get name => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
+
+  /// Null leaves the stored description untouched (the PUT omits it).
+  String? get description => throw _privateConstructorUsedError;
   String? get parentId => throw _privateConstructorUsedError;
   List<String> get itemTypes => throw _privateConstructorUsedError;
   List<String> get assignedModules => throw _privateConstructorUsedError;
@@ -1638,7 +1703,7 @@ abstract class $LocationUpdateInputCopyWith<$Res> {
   @useResult
   $Res call({
     String name,
-    String description,
+    String? description,
     String? parentId,
     List<String> itemTypes,
     List<String> assignedModules,
@@ -1661,7 +1726,7 @@ class _$LocationUpdateInputCopyWithImpl<$Res, $Val extends LocationUpdateInput>
   @override
   $Res call({
     Object? name = null,
-    Object? description = null,
+    Object? description = freezed,
     Object? parentId = freezed,
     Object? itemTypes = null,
     Object? assignedModules = null,
@@ -1672,10 +1737,10 @@ class _$LocationUpdateInputCopyWithImpl<$Res, $Val extends LocationUpdateInput>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            description: null == description
+            description: freezed == description
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             parentId: freezed == parentId
                 ? _value.parentId
                 : parentId // ignore: cast_nullable_to_non_nullable
@@ -1705,7 +1770,7 @@ abstract class _$$LocationUpdateInputImplCopyWith<$Res>
   @useResult
   $Res call({
     String name,
-    String description,
+    String? description,
     String? parentId,
     List<String> itemTypes,
     List<String> assignedModules,
@@ -1727,7 +1792,7 @@ class __$$LocationUpdateInputImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? name = null,
-    Object? description = null,
+    Object? description = freezed,
     Object? parentId = freezed,
     Object? itemTypes = null,
     Object? assignedModules = null,
@@ -1738,10 +1803,10 @@ class __$$LocationUpdateInputImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        description: null == description
+        description: freezed == description
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         parentId: freezed == parentId
             ? _value.parentId
             : parentId // ignore: cast_nullable_to_non_nullable
@@ -1764,7 +1829,7 @@ class __$$LocationUpdateInputImplCopyWithImpl<$Res>
 class _$LocationUpdateInputImpl implements _LocationUpdateInput {
   const _$LocationUpdateInputImpl({
     required this.name,
-    this.description = '',
+    this.description,
     this.parentId,
     final List<String> itemTypes = const <String>[],
     final List<String> assignedModules = const <String>[],
@@ -1776,9 +1841,10 @@ class _$LocationUpdateInputImpl implements _LocationUpdateInput {
 
   @override
   final String name;
+
+  /// Null leaves the stored description untouched (the PUT omits it).
   @override
-  @JsonKey()
-  final String description;
+  final String? description;
   @override
   final String? parentId;
   final List<String> _itemTypes;
@@ -1855,7 +1921,7 @@ class _$LocationUpdateInputImpl implements _LocationUpdateInput {
 abstract class _LocationUpdateInput implements LocationUpdateInput {
   const factory _LocationUpdateInput({
     required final String name,
-    final String description,
+    final String? description,
     final String? parentId,
     final List<String> itemTypes,
     final List<String> assignedModules,
@@ -1866,8 +1932,10 @@ abstract class _LocationUpdateInput implements LocationUpdateInput {
 
   @override
   String get name;
+
+  /// Null leaves the stored description untouched (the PUT omits it).
   @override
-  String get description;
+  String? get description;
   @override
   String? get parentId;
   @override
@@ -2867,7 +2935,8 @@ mixin _$FloorPlan {
       throw _privateConstructorUsedError; // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
   @JsonKey(name: 'imagePath')
   String? get imageUrl => throw _privateConstructorUsedError; // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-  // not a JSON array — custom decoder handles both shapes.
+  // not a JSON array — custom decoder handles both shapes and both
+  // clients' marker formats (see [_markerFromWire]).
   @JsonKey(fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers => throw _privateConstructorUsedError;
 
@@ -3020,10 +3089,12 @@ class _$FloorPlanImpl implements _FloorPlan {
   @JsonKey(name: 'imagePath')
   final String? imageUrl;
   // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-  // not a JSON array — custom decoder handles both shapes.
+  // not a JSON array — custom decoder handles both shapes and both
+  // clients' marker formats (see [_markerFromWire]).
   final List<FloorPlanMarker> _markers;
   // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-  // not a JSON array — custom decoder handles both shapes.
+  // not a JSON array — custom decoder handles both shapes and both
+  // clients' marker formats (see [_markerFromWire]).
   @override
   @JsonKey(fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers {
@@ -3092,7 +3163,8 @@ abstract class _FloorPlan implements FloorPlan {
   @override
   @JsonKey(name: 'imagePath')
   String? get imageUrl; // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-  // not a JSON array — custom decoder handles both shapes.
+  // not a JSON array — custom decoder handles both shapes and both
+  // clients' marker formats (see [_markerFromWire]).
   @override
   @JsonKey(fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers;

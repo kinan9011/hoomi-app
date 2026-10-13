@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/explorer_results_controller.dart';
 import '../data/explorers_list_controller.dart';
 import '../models/expenses_models.dart';
-import '../models/transaction_list_out.dart';
+import 'expenses_statistics_amounts.dart';
 
-/// Renders the transactions returned by `fetchExplorerResults` (a
-/// `TransactionListOut` — paginated rows + summary totals). Phase 109 — UI-12.
+/// Renders the `AmountsQueryRow[]` returned by `fetchExplorerResults`
+/// (income / expense / net per dimension). Phase 109 — UI-12.
 class ExpensesExplorerResultsScreen extends ConsumerWidget {
   const ExpensesExplorerResultsScreen({
     super.key,
@@ -33,6 +36,9 @@ class ExpensesExplorerResultsScreen extends ConsumerWidget {
     final explorer = explorerState.explorers
         .where((e) => e.id == explorerId)
         .firstOrNull;
+    final chartType = explorer?.decodedSettings.chartType;
+    void rerun() =>
+        ref.read(explorerResultsControllerProvider(explorerId).notifier).load();
 
     Widget body;
     switch (state.status) {
@@ -42,33 +48,63 @@ class ExpensesExplorerResultsScreen extends ConsumerWidget {
       case ExplorerResultsStatus.error:
         body = ErrorView(
           message: l10n.expensesExplorerResultsLoadError,
-          onRetry: () => ref
-              .read(explorerResultsControllerProvider(explorerId).notifier)
-              .load(),
+          onRetry: rerun,
         );
       case ExplorerResultsStatus.loaded:
-        final result = state.result;
-        if (result == null || result.transactions.isEmpty) {
-          body = const _ResultsEmptyState();
+        final rows = state.result ?? const <AmountsQueryRow>[];
+        if (rows.isNotEmpty) {
+          body = RefreshIndicator(
+            onRefresh: () => ref
+                .read(explorerResultsControllerProvider(explorerId).notifier)
+                .load(),
+            child: _ResultsList(rows: rows),
+          );
+        } else if (chartType == ExplorerChartType.trend ||
+            chartType == ExplorerChartType.heatmap) {
+          // The backend has no flat dimension list for time-based charts.
+          body = EmptyStateView(
+            icon: Icons.timeline_outlined,
+            iconColor: colors.inkMuted,
+            title: l10n.expensesExplorerResultsEmpty,
+            subtitle: l10n.expensesExplorerResultsTimeBased,
+            action: FilledButton(
+              onPressed: () => context.push(Routes.expensesStatistics_),
+              child: Text(l10n.expensesExplorerOpenStatistics),
+            ),
+          );
         } else {
-          body = _ResultsList(result: result);
+          body = EmptyStateView(
+            icon: Icons.analytics_outlined,
+            iconColor: colors.inkMuted,
+            title: l10n.expensesExplorerResultsEmpty,
+            subtitle: l10n.expensesExplorerResultsEmptyBody,
+          );
         }
     }
 
     return Scaffold(
       appBar: showAppBar
           ? AppBar(
-              title: Text(explorer?.name ?? l10n.expensesExplorerResultsTitle),
+              title: Text(
+                explorer?.name ?? l10n.expensesExplorerResultsTitle,
+                overflow: TextOverflow.ellipsis,
+              ),
               actions: [
                 IconButton(
                   tooltip: l10n.expensesExplorerResultsRerun,
                   icon: const Icon(Icons.refresh),
-                  onPressed: () => ref
-                      .read(
-                        explorerResultsControllerProvider(explorerId).notifier,
-                      )
-                      .load(),
+                  onPressed: state.status == ExplorerResultsStatus.loading
+                      ? null
+                      : rerun,
                 ),
+                if (explorer != null)
+                  IconButton(
+                    tooltip: l10n.expensesExplorerFormEditTitle,
+                    icon: const Icon(Icons.edit_outlined),
+                    onPressed: () => context.push(
+                      Routes.expensesExplorerEdit_(explorerId: explorerId),
+                    ),
+                  ),
               ],
             )
           : null,
@@ -77,33 +113,29 @@ class ExpensesExplorerResultsScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (explorer != null)
+            if (chartType != null)
               Padding(
                 padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.sm,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.accentSoft,
-                        borderRadius: BorderRadius.circular(HoomiSpacing.sm),
-                      ),
-                      child: Text(
-                        _chartTypeLabel(
-                          l10n,
-                          explorer.decodedSettings.chartType,
-                        ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: colors.accentInk,
-                        ),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.sm,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.accentSoft,
+                      borderRadius: BorderRadius.circular(HoomiSpacing.sm),
+                    ),
+                    child: Text(
+                      _chartTypeLabel(l10n, chartType),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: colors.accentInk,
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             Expanded(child: body),
@@ -129,113 +161,69 @@ class ExpensesExplorerResultsScreen extends ConsumerWidget {
   }
 }
 
-// ─── Empty State ──────────────────────────────────────────────────────────────
-
-class _ResultsEmptyState extends StatelessWidget {
-  const _ResultsEmptyState();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.analytics_outlined, size: 64, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              l10n.expensesExplorerResultsEmpty,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.expensesExplorerResultsEmptyBody,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 // ─── Results List ─────────────────────────────────────────────────────────────
 
-class _ResultsList extends StatelessWidget {
-  const _ResultsList({required this.result});
+/// Wire amounts are int64 cents; render in major units.
+double _major(String cents) => (double.tryParse(cents) ?? 0) / 100;
 
-  final TransactionListOut result;
+class _ResultsList extends StatelessWidget {
+  const _ResultsList({required this.rows});
+
+  final List<AmountsQueryRow> rows;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final locale = Localizations.localeOf(context).toString();
+    final fmt = NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: 2,
+    );
+    var income = 0.0;
+    var expense = 0.0;
+    var net = 0.0;
+    for (final r in rows) {
+      income += _major(r.totalIncome);
+      expense += _major(r.totalExpense);
+      net += _major(r.net);
+    }
+    final l10n = AppLocalizations.of(context)!;
+    return ListView(
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.lg),
       children: [
-        _SummaryStrip(result: result),
-        Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-            itemCount: result.transactions.length,
-            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
-            itemBuilder: (context, i) =>
-                _TransactionRow(tx: result.transactions[i], colors: colors),
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.md,
+            vertical: HoomiSpacing.sm,
+          ),
+          child: Row(
+            children: [
+              _SummaryChip(
+                label: l10n.expensesExplorerResultsColumnIncome,
+                value: fmt.format(income),
+                color: colors.success,
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              _SummaryChip(
+                label: l10n.expensesExplorerResultsColumnExpense,
+                value: fmt.format(expense),
+                color: colors.danger,
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              _SummaryChip(
+                label: l10n.expensesExplorerResultsColumnNet,
+                value: fmt.format(net),
+                color: net < 0 ? colors.danger : colors.ink,
+              ),
+            ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+          child: ExpensesAmountsChart(rows: rows),
+        ),
+        for (final r in rows) _DimensionRow(row: r, fmt: fmt, colors: colors),
       ],
-    );
-  }
-}
-
-class _SummaryStrip extends StatelessWidget {
-  const _SummaryStrip({required this.result});
-
-  final TransactionListOut result;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final fmt = NumberFormat.decimalPattern();
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
-      ),
-      child: Row(
-        children: [
-          _SummaryChip(
-            label: 'In',
-            value: fmt.format(double.tryParse(result.totalIncome) ?? 0),
-            color: colors.success,
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          _SummaryChip(
-            label: 'Out',
-            value: fmt.format(double.tryParse(result.totalExpense) ?? 0),
-            color: colors.danger,
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          _SummaryChip(
-            label: 'Net',
-            value: fmt.format(double.tryParse(result.totalNet) ?? 0),
-            color: colors.ink,
-          ),
-        ],
-      ),
     );
   }
 }
@@ -269,18 +257,24 @@ class _SummaryChip extends StatelessWidget {
           children: [
             Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
                 color: colors.inkMuted,
               ),
             ),
-            Text(
-              value,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: color,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                value,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: color,
+                ),
               ),
             ),
           ],
@@ -290,58 +284,42 @@ class _SummaryChip extends StatelessWidget {
   }
 }
 
-class _TransactionRow extends StatelessWidget {
-  const _TransactionRow({required this.tx, required this.colors});
+class _DimensionRow extends StatelessWidget {
+  const _DimensionRow({
+    required this.row,
+    required this.fmt,
+    required this.colors,
+  });
 
-  final TransactionOut tx;
+  final AmountsQueryRow row;
+  final NumberFormat fmt;
   final HoomiColors colors;
 
   @override
   Widget build(BuildContext context) {
-    final fmt = NumberFormat.decimalPattern();
-    final isExpense = tx.type == TransactionType.expense;
-    final amountColor = isExpense ? colors.danger : colors.success;
-    final dateFmt = DateFormat.yMMMd(
-      Localizations.localeOf(context).toString(),
-    );
-    final date = tx.date;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xs,
+    final l10n = AppLocalizations.of(context)!;
+    final net = _major(row.net);
+    return ListTile(
+      title: Text(
+        row.dimensionName,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontWeight: FontWeight.w600, color: colors.ink),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  tx.merchant.isNotEmpty ? tx.merchant : tx.comment,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                ),
-                if (date != null)
-                  Text(
-                    dateFmt.format(date),
-                    style: TextStyle(fontSize: 12, color: colors.inkMuted),
-                  ),
-              ],
-            ),
-          ),
-          Text(
-            fmt.format(double.tryParse(tx.amount) ?? 0),
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: amountColor,
-            ),
-          ),
-        ],
+      subtitle: Text(
+        '${l10n.expensesExplorerResultsColumnIncome} '
+        '${fmt.format(_major(row.totalIncome))} · '
+        '${l10n.expensesExplorerResultsColumnExpense} '
+        '${fmt.format(_major(row.totalExpense))} · '
+        '${l10n.expensesExplorerResultsColumnCount} ${row.transactionCount}',
+        style: TextStyle(fontSize: 12, color: colors.inkMuted),
+      ),
+      trailing: Text(
+        fmt.format(net),
+        style: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: net < 0 ? colors.danger : colors.success,
+        ),
       ),
     );
   }

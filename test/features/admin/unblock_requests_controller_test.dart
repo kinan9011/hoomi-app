@@ -10,115 +10,117 @@ import 'package:hoomi_app/features/admin/models/admin_models.dart';
 class MockAdminRepository extends Mock implements AdminRepository {}
 
 void main() {
-  late MockAdminRepository mockRepo;
+  late MockAdminRepository repo;
   late ProviderContainer container;
+  late int decided;
 
-  final tRequest = UnblockRequest(
+  final pending = UnblockRequest(
     id: 'r1',
-    userName: 'Bob',
-    userEmail: 'b@test.com',
-    reason: 'Please unblock',
+    userName: 'Alice',
+    userEmail: 'a@test.com',
+    message: 'Please unblock me',
     createdAt: DateTime(2026, 1, 1),
   );
 
+  UnblockRequestsController notifier() =>
+      container.read(unblockRequestsControllerProvider.notifier);
+  UnblockRequestsState state() =>
+      container.read(unblockRequestsControllerProvider);
+
   setUp(() {
-    mockRepo = MockAdminRepository();
+    decided = 0;
+    repo = MockAdminRepository();
+    when(
+      () => repo.fetchUnblockRequests(
+        status: any(named: 'status'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => [pending]);
     container = ProviderContainer(
       overrides: [
         unblockRequestsControllerProvider.overrideWith(
           (ref) => UnblockRequestsController(
-            repository: mockRepo,
+            repository: repo,
             cancelToken: CancelToken(),
+            onDecided: () => decided++,
           ),
         ),
       ],
     );
+    container.listen(unblockRequestsControllerProvider, (_, _) {});
   });
 
   tearDown(() => container.dispose());
 
-  group('UnblockRequestsController', () {
-    test(
-      'UBR-01: load() sets state.requests to AsyncData<List<UnblockRequest>>',
-      () async {
-        when(
-          () => mockRepo.fetchUnblockRequests(
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => [tRequest]);
+  test('load() asks for pending requests by default', () async {
+    await notifier().load();
+    expect(state().requests.value, [pending]);
+    verify(
+      () => repo.fetchUnblockRequests(
+        status: 'pending',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+  });
 
-        final notifier = container.read(
-          unblockRequestsControllerProvider.notifier,
-        );
-        await notifier.load();
+  test('the "all" filter sends no status', () async {
+    await notifier().setFilter(UnblockRequestFilter.all);
+    verify(
+      () => repo.fetchUnblockRequests(
+        status: null,
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+  });
 
-        final state = container.read(unblockRequestsControllerProvider);
-        expect(state.requests, isA<AsyncData<List<UnblockRequest>>>());
-        expect(
-          (state.requests as AsyncData<List<UnblockRequest>>).value.length,
-          1,
-        );
-      },
-    );
+  test('approve reloads and refreshes the pending badge', () async {
+    when(
+      () => repo.approveUnblockRequest(
+        'r1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
 
-    test(
-      'UBR-02: approveRequest(id) calls repo.approveUnblockRequest then load()',
-      () async {
-        when(
-          () => mockRepo.approveUnblockRequest(
-            'r1',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async {});
-        when(
-          () => mockRepo.fetchUnblockRequests(
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => [tRequest]);
+    expect(await notifier().approveRequest('r1'), isTrue);
+    expect(decided, 1);
+    expect(state().actionRequestId, isNull);
+  });
 
-        final notifier = container.read(
-          unblockRequestsControllerProvider.notifier,
-        );
-        await notifier.approveRequest('r1');
+  test('deny trims the reason', () async {
+    when(
+      () => repo.denyUnblockRequest(
+        'r1',
+        'spam',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
 
-        verify(
-          () => mockRepo.approveUnblockRequest(
-            'r1',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).called(1);
-      },
-    );
+    expect(await notifier().denyRequest('r1', '  spam '), isTrue);
+  });
 
-    test(
-      'UBR-03: denyRequest(id, reason) calls repo.denyUnblockRequest then load()',
-      () async {
-        when(
-          () => mockRepo.denyUnblockRequest(
-            'r1',
-            'spam',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async {});
-        when(
-          () => mockRepo.fetchUnblockRequests(
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => [tRequest]);
+  test('a failure returns false and leaves the badge alone', () async {
+    when(
+      () => repo.approveUnblockRequest(
+        'r1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenThrow(Exception('404'));
 
-        final notifier = container.read(
-          unblockRequestsControllerProvider.notifier,
-        );
-        await notifier.denyRequest('r1', 'spam');
+    expect(await notifier().approveRequest('r1'), isFalse);
+    expect(decided, 0);
+    expect(state().actionRequestId, isNull);
+  });
 
-        verify(
-          () => mockRepo.denyUnblockRequest(
-            'r1',
-            'spam',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).called(1);
-      },
-    );
+  test('a second decision while one runs is ignored', () async {
+    when(
+      () => repo.approveUnblockRequest(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) => Future.delayed(const Duration(milliseconds: 10)));
+
+    final first = notifier().approveRequest('r1');
+    expect(await notifier().approveRequest('r1'), isFalse);
+    expect(await first, isTrue);
   });
 }

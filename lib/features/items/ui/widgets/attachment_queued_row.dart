@@ -20,6 +20,7 @@ class AttachmentQueuedRow extends StatefulWidget {
     required this.onRename,
     this.isUploadFailed = false,
     this.onRetry,
+    this.categoryLabel,
   });
 
   final ItemMediaUploadDraft draft;
@@ -28,6 +29,9 @@ class AttachmentQueuedRow extends StatefulWidget {
   final VoidCallback onDelete;
   final void Function(String newTitle) onRename;
   final VoidCallback? onRetry;
+
+  /// Localized category name for the semantics label.
+  final String? categoryLabel;
 
   @override
   State<AttachmentQueuedRow> createState() => _AttachmentQueuedRowState();
@@ -97,11 +101,20 @@ class _AttachmentQueuedRowState extends State<AttachmentQueuedRow> {
     final theme = Theme.of(context);
     final isImage = _isImageMime(widget.draft.mimeType);
 
+    final status = widget.isUploading
+        ? l10n.itemFormUploadingAttachmentLabel(widget.draft.name)
+        : widget.isUploadFailed
+        ? l10n.attachmentUploadFailedHint
+        : l10n.attachmentPendingBadge;
     return Semantics(
-      label:
-          '${widget.draft.name}, ${widget.draft.type}, ${widget.isUploading ? l10n.attachmentPendingBadge : ''}',
-      child: SizedBox(
-        height: 72,
+      label: [
+        widget.draft.name,
+        if (widget.categoryLabel != null) widget.categoryLabel!,
+        status,
+      ].join(', '),
+      // Min height (not fixed): name + status chip grow with text scale.
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 72),
         child: Row(
           children: [
             const SizedBox(width: HoomiSpacing.sm),
@@ -156,7 +169,10 @@ class _AttachmentQueuedRowState extends State<AttachmentQueuedRow> {
                     GestureDetector(
                       onTap: _startRename,
                       child: Semantics(
-                        label: 'Rename attachment, ${widget.draft.name}',
+                        button: true,
+                        label: l10n.itemFormRenameAttachmentLabel(
+                          widget.draft.name,
+                        ),
                         child: Text(
                           widget.draft.name,
                           maxLines: 1,
@@ -167,9 +183,8 @@ class _AttachmentQueuedRowState extends State<AttachmentQueuedRow> {
                     ),
                   const SizedBox(height: 2),
                   if (widget.isUploading)
-                    Semantics(
-                      label: 'Uploading ${widget.draft.name}',
-                      child: const LinearProgressIndicator(minHeight: 4),
+                    const ExcludeSemantics(
+                      child: LinearProgressIndicator(minHeight: 4),
                     )
                   else if (widget.isUploadFailed)
                     Row(
@@ -186,7 +201,7 @@ class _AttachmentQueuedRowState extends State<AttachmentQueuedRow> {
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.error,
                             ),
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),

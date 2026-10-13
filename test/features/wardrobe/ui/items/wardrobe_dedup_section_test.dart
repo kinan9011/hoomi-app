@@ -84,10 +84,28 @@ void main() {
 
     await pumpSection(tester);
 
+    await tester.enterText(
+      find.byKey(const ValueKey('wardrobeDedupBarcode')),
+      ' 4006381333931 ',
+    );
     await tester.tap(find.text('Check duplicates'));
     await tester.pumpAndSettle();
 
+    final request =
+        verify(
+              () => repository.compare(
+                captureAny(),
+                cancelToken: any(named: 'cancelToken'),
+              ),
+            ).captured.single
+            as WardrobeDedupCompareRequest;
+    expect(request.itemId, 'item-1');
+    expect(request.barcode, '4006381333931');
+    expect(request.productCode, '');
+    expect(request.url, '');
+
     expect(find.textContaining('Silk Shirt Duplicate'), findsOneWidget);
+    expect(find.text('Exact match'), findsOneWidget);
     expect(find.text('Dismiss match'), findsOneWidget);
 
     await tester.tap(find.text('Dismiss match'));
@@ -105,10 +123,81 @@ void main() {
 
     await pumpSection(tester);
 
+    await tester.enterText(
+      find.byKey(const ValueKey('wardrobeDedupBarcode')),
+      '123',
+    );
     await tester.tap(find.text('Check duplicates'));
     await tester.pumpAndSettle();
 
     expect(find.text("Couldn't check for duplicates"), findsOneWidget);
     expect(find.text('No duplicate items found'), findsNothing);
+  });
+
+  testWidgets('checking with every field empty still calls compare, so the '
+      'backend uses the item\'s own keys (WR12)', (tester) async {
+    when(
+      () => repository.compare(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const []);
+    await pumpSection(tester);
+
+    await tester.tap(find.text('Check duplicates'));
+    await tester.pumpAndSettle();
+
+    final request =
+        verify(
+              () => repository.compare(
+                captureAny(),
+                cancelToken: any(named: 'cancelToken'),
+              ),
+            ).captured.single
+            as WardrobeDedupCompareRequest;
+    expect(request.barcode, isEmpty);
+    expect(request.productCode, isEmpty);
+    expect(request.url, isEmpty);
+    expect(find.text('No duplicate items found'), findsOneWidget);
+  });
+
+  testWidgets('a member sees neither the settings action nor dismiss', (
+    tester,
+  ) async {
+    when(
+      () => repository.compare(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => [
+        WardrobeDedupMatch(
+          candidateId: 'item-2',
+          candidateName: 'Twin',
+          detectedAt: DateTime.utc(2026, 5, 1),
+        ),
+      ],
+    );
+
+    await pumpSection(tester, isOwner: false);
+    expect(find.byTooltip('Duplicate detection settings'), findsNothing);
+
+    await tester.enterText(
+      find.byKey(const ValueKey('wardrobeDedupBarcode')),
+      '123',
+    );
+    await tester.tap(find.text('Check duplicates'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Twin'), findsOneWidget);
+    expect(find.text('Dismiss match'), findsNothing);
+  });
+
+  testWidgets('owners can open the duplicate detection settings', (
+    tester,
+  ) async {
+    when(
+      () => repository.fetchFlagStatus(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const WardrobeDedupFlagStatus());
+
+    await pumpSection(tester);
+    await tester.tap(find.byTooltip('Duplicate detection settings'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enable perceptual similarity matching'), findsOneWidget);
   });
 }

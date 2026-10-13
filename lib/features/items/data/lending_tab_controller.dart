@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -17,10 +18,8 @@ class LendingTabState {
     this.mutationError,
   });
 
-  // ignore: prefer_initializing_formals
-  const LendingTabState.initial(String itemId)
-    : itemId = itemId,
-      status = LendingTabStatus.initial,
+  const LendingTabState.initial(this.itemId)
+    : status = LendingTabStatus.initial,
       records = const <LendingRecord>[],
       isSubmitting = false,
       error = null,
@@ -58,6 +57,7 @@ class LendingTabState {
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
 final lendingTabControllerProvider = StateNotifierProvider.autoDispose
     .family<LendingTabController, LendingTabState, String>((ref, itemId) {
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return LendingTabController(
@@ -90,18 +90,21 @@ class LendingTabController extends StateNotifier<LendingTabState> {
         state.itemId,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
       state = state.copyWith(status: LendingTabStatus.loaded, records: records);
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[LendingTabController] load failed');
       state = state.copyWith(status: LendingTabStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[LendingTabController] load failed');
+      if (!mounted) return;
       state = state.copyWith(status: LendingTabStatus.failure, error: error);
     }
   }
 
-  Future<void> createRecord(LendingRecordCreate request) async {
+  /// Returns true when the server accepted the record.
+  Future<bool> createRecord(LendingRecordCreate request) async {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
@@ -110,13 +113,19 @@ class LendingTabController extends StateNotifier<LendingTabState> {
         request,
         cancelToken: _cancelToken,
       );
-      // D-10: always reload from API after mutation — no optimistic update
-      await load();
-      state = state.copyWith(isSubmitting: false);
     } catch (error) {
       printError(error, null, '[LendingTabController] createRecord failed');
-      state = state.copyWith(isSubmitting: false, mutationError: error);
+      if (mounted) {
+        state = state.copyWith(isSubmitting: false, mutationError: error);
+      }
+      return false;
     }
+    if (!mounted) return true;
+    // D-10: always reload from API after mutation — no optimistic update.
+    // A failed reload must not be reported as a failed save.
+    await load();
+    if (mounted) state = state.copyWith(isSubmitting: false);
+    return true;
   }
 
   // Optimistic mutation: updates state synchronously so Dismissible's
@@ -124,9 +133,11 @@ class LendingTabController extends StateNotifier<LendingTabState> {
   // the "dismissed Dismissible is still part of the tree" assertion.
   // See also CategoryListController.delete for the same pattern.
 
-  Future<void> markReturned(String recordId) async {
+  /// Returns false (and restores the record) when the server rejected it.
+  Future<bool> markReturned(String recordId) async {
     final index = state.records.indexWhere((r) => r.id == recordId);
-    if (index == -1) return;
+    if (index == -1) return false;
+    if (state.records[index].isReturned) return true;
     final original = state.records[index];
     final optimistic = List<LendingRecord>.from(state.records)
       ..[index] = original.copyWith(returnedDate: DateTime.now());
@@ -137,30 +148,45 @@ class LendingTabController extends StateNotifier<LendingTabState> {
     );
 
     try {
-      await _repository.markLendingReturned(
+      final saved = await _repository.markLendingReturned(
         recordId,
-        LendingReturnBody(),
+        const LendingReturnBody(),
         cancelToken: _cancelToken,
       );
-      // D-11: record stays in list with isReturned=true; no reload needed
-      state = state.copyWith(isSubmitting: false);
+      // D-11: record stays in list with isReturned=true; no reload needed.
+      // Prefer the server's returnedDate over the optimistic local clock.
+      if (mounted) {
+        state = state.copyWith(
+          isSubmitting: false,
+          records: [
+            for (final r in state.records)
+              r.id == recordId && saved.id == recordId && saved.isReturned
+                  ? saved
+                  : r,
+          ],
+        );
+      }
+      return true;
     } catch (error) {
       printError(error, null, '[LendingTabController] markReturned failed');
-      if (!_cancelToken.isCancelled) {
-        final reverted = List<LendingRecord>.from(state.records)
-          ..[index] = original;
+      if (mounted && !_cancelToken.isCancelled) {
+        final reverted = [
+          for (final r in state.records) r.id == recordId ? original : r,
+        ];
         state = state.copyWith(
           isSubmitting: false,
           records: reverted,
           mutationError: error,
         );
       }
+      return false;
     }
   }
 
-  Future<void> deleteRecord(String recordId) async {
+  /// Returns false (and restores the record) when the server rejected it.
+  Future<bool> deleteRecord(String recordId) async {
     final index = state.records.indexWhere((r) => r.id == recordId);
-    if (index == -1) return;
+    if (index == -1) return false;
     final removed = state.records[index];
     final optimistic = state.records
         .where((r) => r.id != recordId)
@@ -176,10 +202,11 @@ class LendingTabController extends StateNotifier<LendingTabState> {
         recordId,
         cancelToken: _cancelToken,
       );
-      state = state.copyWith(isSubmitting: false);
+      if (mounted) state = state.copyWith(isSubmitting: false);
+      return true;
     } catch (error) {
       printError(error, null, '[LendingTabController] deleteRecord failed');
-      if (!_cancelToken.isCancelled) {
+      if (mounted && !_cancelToken.isCancelled) {
         final restored = List<LendingRecord>.from(state.records);
         final insertAt = index.clamp(0, restored.length);
         restored.insert(insertAt, removed);
@@ -189,6 +216,7 @@ class LendingTabController extends StateNotifier<LendingTabState> {
           mutationError: error,
         );
       }
+      return false;
     }
   }
 }

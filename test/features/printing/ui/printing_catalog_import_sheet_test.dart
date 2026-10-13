@@ -75,7 +75,7 @@ void main() {
     expect(find.text('Maker'), findsAtLeastNWidgets(1));
     expect(find.text('PLA'), findsAtLeastNWidgets(1));
     expect(find.text('1.24'), findsAtLeastNWidgets(1));
-    expect(find.text('1.8'), findsAtLeastNWidgets(1));
+    expect(find.text('1.75'), findsAtLeastNWidgets(1));
   });
 
   testWidgets('shows duplicate validation banner and keeps sheet open', (
@@ -197,7 +197,7 @@ void main() {
       findsOneWidget,
     );
     // Diff rows appear (label appears twice — once in preview, once in diff).
-    expect(find.text('Diameter'), findsAtLeastNWidgets(1));
+    expect(find.text('Diameter (mm)'), findsAtLeastNWidgets(1));
     expect(find.textContaining('1.75'), findsWidgets);
     expect(find.textContaining('2.85'), findsWidgets);
 
@@ -277,5 +277,43 @@ void main() {
     // Sheet popped with the freshly imported filament.
     expect(repo.lastId, 'ext-1');
     expect(repo.lastRequest!.name, 'PLA Pro');
+  });
+
+  testWidgets('density override accepts decimal comma, junk blocks submit', (
+    tester,
+  ) async {
+    final repo = _Repo();
+    await tester.pumpWidget(_app(repo));
+
+    await tester.enterText(find.widgetWithText(TextField, '1.24'), 'abc');
+    await tester.ensureVisible(find.text('Import filament').last);
+    await tester.tap(find.text('Import filament').last);
+    await tester.pump();
+    expect(repo.lastRequest, isNull);
+    expect(find.text('Enter a valid number'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextField, 'abc'), '1,3');
+    await tester.tap(find.text('Import filament').last);
+    await tester.pumpAndSettle();
+    expect(repo.lastRequest?.density, 1.3);
+  });
+
+  testWidgets('generic failure is not reported as "already linked"', (
+    tester,
+  ) async {
+    final repo = _Repo()..error = const ServerException(message: 'boom');
+    await tester.pumpWidget(_app(repo));
+    await tester.ensureVisible(find.text('Import filament').last);
+    await tester.tap(find.text('Import filament').last);
+    await tester.pump();
+
+    expect(
+      find.text("Couldn't import this filament. Try again."),
+      findsOneWidget,
+    );
+    expect(
+      find.text('This catalog entry is already linked to a filament'),
+      findsNothing,
+    );
   });
 }

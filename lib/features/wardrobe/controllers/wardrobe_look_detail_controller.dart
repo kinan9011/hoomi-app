@@ -4,20 +4,20 @@
 // and item remove. List-level create/delete/clone lives in
 // wardrobe_looks_controller.dart.
 //
-// NOTE (looks.md blocker): `LookDetail` has no JSON tags, so its `Look`
-// field is PascalCase and its own nested shape was not independently
-// confirmed — kept as a raw JSON value in [WardrobeLookDetail.look]. This
-// controller extracts only the handful of meta fields it needs
-// defensively, the same tolerant approach as the looks list controller.
+// `GET /looks/{id}` returns `look` (snake_case `LookRow`) + `items`. Only the
+// meta fields this screen needs are extracted.
 //
-// `SwapLookItem`/`RemoveLookItem`/a generic "look not found" on `UpdateLook`
-// all surface as 422, not 404 — this controller does not attempt to
-// re-guess a 404 for these operations; it trusts whatever AppException
-// subtype the repository already mapped.
+// A meta-only `PUT /looks/{id}` omits `items`, which keeps the look's items
+// (WR23). Item add still sends the full list (there is no add endpoint).
+//
+// A deleted look, or an item no longer in it, is a 404 on update/swap/remove
+// (WR30/WR31): the controller then reloads, which lands on
+// [WardrobeLookDetailStatus.notFound] when the look itself is gone.
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../data/wardrobe_planning_repository.dart';
 import '../models/wardrobe_planning_models.dart';
@@ -58,13 +58,13 @@ class WardrobeLookMeta {
     }
 
     return WardrobeLookMeta(
-      name: readString(['name', 'Name']),
-      occasion: readString(['occasion', 'Occasion']),
-      season: readString(['season', 'Season']),
-      weather: readString(['weather', 'Weather']),
-      dressCode: readString(['dress_code', 'DressCode']),
-      notes: readString(['notes', 'Notes']),
-      rating: readInt(['rating', 'Rating']),
+      name: readString(['name']),
+      occasion: readString(['occasion']),
+      season: readString(['season']),
+      weather: readString(['weather']),
+      dressCode: readString(['dress_code']),
+      notes: readString(['notes']),
+      rating: readInt(['rating']),
     );
   }
 
@@ -90,6 +90,7 @@ class WardrobeLookDetailState {
     this.saveBlocks,
     required this.itemMutationStatus,
     this.itemMutationError,
+    this.lastWarnings = const <WardrobeRuleFinding>[],
   });
 
   WardrobeLookDetailState.initial(this.lookId)
@@ -102,7 +103,8 @@ class WardrobeLookDetailState {
       saveError = null,
       saveBlocks = null,
       itemMutationStatus = WardrobeMutationStatus.idle,
-      itemMutationError = null;
+      itemMutationError = null,
+      lastWarnings = const <WardrobeRuleFinding>[];
 
   final String lookId;
   final WardrobeLookDetailStatus status;
@@ -115,6 +117,10 @@ class WardrobeLookDetailState {
   final List<WardrobeRuleFinding>? saveBlocks;
   final WardrobeMutationStatus itemMutationStatus;
   final Object? itemMutationError;
+
+  /// Warning-severity rule findings from the most recent successful save
+  /// (never blocks). Empty when the save raised none.
+  final List<WardrobeRuleFinding> lastWarnings;
 
   WardrobeLookDetailState copyWith({
     WardrobeLookDetailStatus? status,
@@ -131,6 +137,7 @@ class WardrobeLookDetailState {
     WardrobeMutationStatus? itemMutationStatus,
     Object? itemMutationError,
     bool clearItemMutationError = false,
+    List<WardrobeRuleFinding>? lastWarnings,
   }) {
     return WardrobeLookDetailState(
       lookId: lookId,
@@ -146,6 +153,7 @@ class WardrobeLookDetailState {
       itemMutationError: clearItemMutationError
           ? null
           : (itemMutationError ?? this.itemMutationError),
+      lastWarnings: lastWarnings ?? this.lastWarnings,
     );
   }
 }
@@ -221,6 +229,12 @@ class WardrobeLookDetailController
         status: WardrobeLookDetailStatus.failure,
         error: e,
       );
+    } on NotFoundException catch (error) {
+      if (!mounted) return;
+      state = state.copyWith(
+        status: WardrobeLookDetailStatus.notFound,
+        error: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[WardrobeLookDetailController] load failed');
@@ -233,21 +247,38 @@ class WardrobeLookDetailController
 
   // ─── Meta update (name/occasion/season/weather/dress_code/notes/rating) ──
   //
-  // Callers MUST build [request] without an `items` field (leave it null).
-  // An omitted/null `items` leaves the existing item set untouched
-  // server-side (see looks.md), so meta edits never risk clobbering the
-  // item list — the edit form only ever presents meta fields, never items.
+  // The edit form only presents meta fields; `items` is left out so the
+  // server keeps the look's items (see the file doc comment).
 
   Future<bool> updateMeta(
     WardrobeLookWriteRequest request, {
     bool forceSave = false,
-  }) => _save(request.copyWith(forceSave: forceSave));
+  }) => _save(request.copyWith(items: null, forceSave: forceSave));
 
   // ─── Item add (full-replace — no dedicated "add" endpoint exists) ────────
 
-  Future<bool> addItem(WardrobeLookItemInput newItem) {
+  /// Appends [newItem] (placed after the last item when it has no explicit
+  /// position). Pass [forceSave] to override a `block` rule finding the
+  /// previous attempt reported in [WardrobeLookDetailState.saveBlocks].
+  Future<bool> addItem(
+    WardrobeLookItemInput newItem, {
+    bool forceSave = false,
+  }) {
+    final placed = newItem.position == null
+        ? newItem.copyWith(position: _nextPosition())
+        : newItem;
+    return _save(
+      _metaRequest().copyWith(
+        items: [..._currentItemInputs(), placed],
+        forceSave: forceSave,
+      ),
+    );
+  }
+
+  /// The meta fields as last loaded, as a write request (no items).
+  WardrobeLookWriteRequest _metaRequest() {
     final currentMeta = state.meta;
-    final request = WardrobeLookWriteRequest(
+    return WardrobeLookWriteRequest(
       name: currentMeta?.name ?? '',
       occasion: currentMeta?.occasion,
       season: currentMeta?.season,
@@ -255,20 +286,26 @@ class WardrobeLookDetailController
       dressCode: currentMeta?.dressCode,
       notes: currentMeta?.notes,
       rating: currentMeta?.rating,
-      items: [
-        ...state.items.map(
-          (item) => WardrobeLookItemInput(
-            itemId: item.itemId,
-            role: item.role,
-            slot: item.slot,
-            position: item.position,
-            isRequired: item.isRequired,
-          ),
-        ),
-        newItem,
-      ],
     );
-    return _save(request);
+  }
+
+  List<WardrobeLookItemInput> _currentItemInputs() => [
+    for (final item in state.items)
+      WardrobeLookItemInput(
+        itemId: item.itemId,
+        role: item.role,
+        slot: item.slot,
+        position: item.position,
+        isRequired: item.isRequired,
+      ),
+  ];
+
+  int _nextPosition() {
+    var next = 0;
+    for (final item in state.items) {
+      if (item.position >= next) next = item.position + 1;
+    }
+    return next;
   }
 
   Future<bool> _save(WardrobeLookWriteRequest request) async {
@@ -276,6 +313,7 @@ class WardrobeLookDetailController
       saveStatus: WardrobeMutationStatus.submitting,
       clearSaveError: true,
       clearSaveBlocks: true,
+      lastWarnings: const <WardrobeRuleFinding>[],
     );
     try {
       final result = await _repository.updateLook(
@@ -284,10 +322,22 @@ class WardrobeLookDetailController
         cancelToken: _cancelToken,
       );
       if (!mounted) return true;
+      final meta = WardrobeLookMeta.fromRaw(result.look);
       state = state.copyWith(
-        meta: WardrobeLookMeta.fromRaw(result.look),
+        // The ent row omits zero values; fall back to what was sent so an
+        // emptied note or a cleared rating do not resurrect stale values.
+        meta: WardrobeLookMeta(
+          name: meta.name ?? request.name,
+          occasion: meta.occasion ?? request.occasion,
+          season: meta.season ?? request.season,
+          weather: meta.weather ?? request.weather,
+          dressCode: meta.dressCode ?? request.dressCode,
+          notes: meta.notes ?? request.notes,
+          rating: meta.rating ?? request.rating,
+        ),
         items: result.items,
         saveStatus: WardrobeMutationStatus.success,
+        lastWarnings: result.warnings,
       );
       return true;
     } on WardrobeLookBlockedException catch (error) {
@@ -305,6 +355,7 @@ class WardrobeLookDetailController
         saveStatus: WardrobeMutationStatus.failure,
         saveError: error,
       );
+      await _reloadIfGone(error);
       return false;
     }
   }
@@ -314,6 +365,7 @@ class WardrobeLookDetailController
       saveStatus: WardrobeMutationStatus.idle,
       clearSaveError: true,
       clearSaveBlocks: true,
+      lastWarnings: const <WardrobeRuleFinding>[],
     );
   }
 
@@ -345,6 +397,7 @@ class WardrobeLookDetailController
         itemMutationStatus: WardrobeMutationStatus.failure,
         itemMutationError: error,
       );
+      await _reloadIfGone(error);
       return false;
     }
   }
@@ -379,8 +432,15 @@ class WardrobeLookDetailController
         itemMutationStatus: WardrobeMutationStatus.failure,
         itemMutationError: error,
       );
+      await _reloadIfGone(error);
       return false;
     }
+  }
+
+  /// A 404 on a write means the look was deleted or the item is no longer
+  /// in it: reload so the screen shows what is really there.
+  Future<void> _reloadIfGone(Object error) async {
+    if (error is NotFoundException && mounted) await _loadDetail();
   }
 
   void clearItemMutationFeedback() {

@@ -7,6 +7,7 @@ import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_detail_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_sse_service.dart';
+import 'package:hoomi_app/features/shopping/data/shopping_trip_groups.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:hoomi_app/features/shopping/ui/shopping_trip_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,7 +84,7 @@ void main() {
       expect(controller.groups, hasLength(2));
       expect(controller.groups.first.aisleName, 'Produce');
       expect(controller.groups.first.items.single.name, 'Apples');
-      expect(controller.groups.last.aisleName, 'Other items');
+      expect(controller.groups.last.kind, TripGroupKind.other);
       expect(controller.groups.last.items.single.name, 'Soap');
     },
   );

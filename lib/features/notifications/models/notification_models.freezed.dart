@@ -1065,7 +1065,10 @@ mixin _$NotificationChannelSettings {
   bool get emailDigestEnabled => throw _privateConstructorUsedError;
   String? get quietHoursStart =>
       throw _privateConstructorUsedError; // HH:MM format, nullable
-  String? get quietHoursEnd => throw _privateConstructorUsedError;
+  String? get quietHoursEnd =>
+      throw _privateConstructorUsedError; // HH:MM format, nullable
+  /// IANA zone quiet hours are evaluated in (SN16); null means UTC.
+  String? get timeZone => throw _privateConstructorUsedError;
 
   /// Serializes this NotificationChannelSettings to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1093,6 +1096,7 @@ abstract class $NotificationChannelSettingsCopyWith<$Res> {
     bool emailDigestEnabled,
     String? quietHoursStart,
     String? quietHoursEnd,
+    String? timeZone,
   });
 }
 
@@ -1118,6 +1122,7 @@ class _$NotificationChannelSettingsCopyWithImpl<
     Object? emailDigestEnabled = null,
     Object? quietHoursStart = freezed,
     Object? quietHoursEnd = freezed,
+    Object? timeZone = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -1136,6 +1141,10 @@ class _$NotificationChannelSettingsCopyWithImpl<
             quietHoursEnd: freezed == quietHoursEnd
                 ? _value.quietHoursEnd
                 : quietHoursEnd // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            timeZone: freezed == timeZone
+                ? _value.timeZone
+                : timeZone // ignore: cast_nullable_to_non_nullable
                       as String?,
           )
           as $Val,
@@ -1157,6 +1166,7 @@ abstract class _$$NotificationChannelSettingsImplCopyWith<$Res>
     bool emailDigestEnabled,
     String? quietHoursStart,
     String? quietHoursEnd,
+    String? timeZone,
   });
 }
 
@@ -1182,6 +1192,7 @@ class __$$NotificationChannelSettingsImplCopyWithImpl<$Res>
     Object? emailDigestEnabled = null,
     Object? quietHoursStart = freezed,
     Object? quietHoursEnd = freezed,
+    Object? timeZone = freezed,
   }) {
     return _then(
       _$NotificationChannelSettingsImpl(
@@ -1201,6 +1212,10 @@ class __$$NotificationChannelSettingsImplCopyWithImpl<$Res>
             ? _value.quietHoursEnd
             : quietHoursEnd // ignore: cast_nullable_to_non_nullable
                   as String?,
+        timeZone: freezed == timeZone
+            ? _value.timeZone
+            : timeZone // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -1215,6 +1230,7 @@ class _$NotificationChannelSettingsImpl
     this.emailDigestEnabled = false,
     this.quietHoursStart,
     this.quietHoursEnd,
+    this.timeZone,
   });
 
   factory _$NotificationChannelSettingsImpl.fromJson(
@@ -1232,10 +1248,14 @@ class _$NotificationChannelSettingsImpl
   // HH:MM format, nullable
   @override
   final String? quietHoursEnd;
+  // HH:MM format, nullable
+  /// IANA zone quiet hours are evaluated in (SN16); null means UTC.
+  @override
+  final String? timeZone;
 
   @override
   String toString() {
-    return 'NotificationChannelSettings(pushEnabled: $pushEnabled, emailDigestEnabled: $emailDigestEnabled, quietHoursStart: $quietHoursStart, quietHoursEnd: $quietHoursEnd)';
+    return 'NotificationChannelSettings(pushEnabled: $pushEnabled, emailDigestEnabled: $emailDigestEnabled, quietHoursStart: $quietHoursStart, quietHoursEnd: $quietHoursEnd, timeZone: $timeZone)';
   }
 
   @override
@@ -1250,7 +1270,9 @@ class _$NotificationChannelSettingsImpl
             (identical(other.quietHoursStart, quietHoursStart) ||
                 other.quietHoursStart == quietHoursStart) &&
             (identical(other.quietHoursEnd, quietHoursEnd) ||
-                other.quietHoursEnd == quietHoursEnd));
+                other.quietHoursEnd == quietHoursEnd) &&
+            (identical(other.timeZone, timeZone) ||
+                other.timeZone == timeZone));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1261,6 +1283,7 @@ class _$NotificationChannelSettingsImpl
     emailDigestEnabled,
     quietHoursStart,
     quietHoursEnd,
+    timeZone,
   );
 
   /// Create a copy of NotificationChannelSettings
@@ -1287,6 +1310,7 @@ abstract class _NotificationChannelSettings
     final bool emailDigestEnabled,
     final String? quietHoursStart,
     final String? quietHoursEnd,
+    final String? timeZone,
   }) = _$NotificationChannelSettingsImpl;
 
   factory _NotificationChannelSettings.fromJson(Map<String, dynamic> json) =
@@ -1299,7 +1323,10 @@ abstract class _NotificationChannelSettings
   @override
   String? get quietHoursStart; // HH:MM format, nullable
   @override
-  String? get quietHoursEnd;
+  String? get quietHoursEnd; // HH:MM format, nullable
+  /// IANA zone quiet hours are evaluated in (SN16); null means UTC.
+  @override
+  String? get timeZone;
 
   /// Create a copy of NotificationChannelSettings
   /// with the given fields replaced by the non-null parameter values.

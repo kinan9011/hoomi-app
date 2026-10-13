@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../data/wardrobe_resale_repository.dart';
 import '../models/wardrobe_secondary_models.dart';
@@ -277,6 +278,8 @@ class WardrobeResaleController extends StateNotifier<WardrobeResaleState> {
         createStatus: WardrobeMutationStatus.failure,
         createError: error,
       );
+      // 409: the item already has a listing (WR18) — show it.
+      if (error is ConflictException) await _fetch(showLoading: false);
       return false;
     }
   }
@@ -443,6 +446,10 @@ class WardrobeResaleController extends StateNotifier<WardrobeResaleState> {
     }
   }
 
+  /// Moves a draft or delisted listing to `listed` (WR19).
+  Future<bool> relist() =>
+      updateListing(const WardrobeResaleUpdateListingRequest(status: 'listed'));
+
   Future<String> fetchDescription(String shape) {
     return _repository.fetchDescription(
       itemId,
@@ -509,8 +516,15 @@ class WardrobeResaleController extends StateNotifier<WardrobeResaleState> {
     );
   }
 
+  /// A sale / unmark / delist flips the item's lifecycle status server-side.
+  /// The open detail screen is *refreshed* in place (invalidating it would
+  /// drop the loaded item and flash the whole screen back to a spinner);
+  /// list summaries are invalidated so they refetch when next shown.
   void _invalidateItemSources() {
-    _ref.invalidate(wardrobeItemDetailControllerProvider(itemId));
+    final detail = wardrobeItemDetailControllerProvider(itemId);
+    if (_ref.exists(detail)) {
+      _ref.read(detail.notifier).refresh();
+    }
     _ref.invalidate(wardrobeItemsControllerProvider);
     _ref.invalidate(wardrobeDashboardControllerProvider);
   }

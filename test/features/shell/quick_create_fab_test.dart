@@ -40,7 +40,7 @@ Widget _buildTestWidget({required List<Override> overrides}) {
 
 void main() {
   group('QuickCreateFab', () {
-    testWidgets('QC-01: FAB visible when user has items:write permission', (
+    testWidgets('QC-01: FAB visible when user has items:create permission', (
       tester,
     ) async {
       final container = ProviderContainer();
@@ -58,7 +58,7 @@ void main() {
             isBlocked: false,
             defaultGroupId: "group-1",
             isOwner: false,
-            permissions: ['items:write'],
+            permissions: ['items:create'],
           ),
         ),
       );

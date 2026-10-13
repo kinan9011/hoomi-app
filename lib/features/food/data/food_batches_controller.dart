@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../models/food_models.dart';
 import 'food_repository.dart';
+import 'food_sync.dart';
 
 enum FoodBatchesStatus { initial, loading, loaded, empty, failure }
 
@@ -65,12 +66,18 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
     required FoodRepository repository,
     required CancelToken cancelToken,
     required String itemId,
+    void Function()? onMutated,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onMutated = onMutated,
        super(FoodBatchesState.initial(itemId));
 
   final FoodRepository _repository;
   final CancelToken _cancelToken;
+
+  /// Reports a successful write so the item detail, list and stats reload
+  /// (item quantity/expiry/price are aggregates over the batches).
+  final void Function()? _onMutated;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -103,7 +110,19 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
     }
   }
 
+  /// Silent reload after a write made elsewhere; skipped while this
+  /// controller is writing (the write reloads on its own).
+  void reloadAfterExternalChange() {
+    if (!mounted ||
+        state.status == FoodBatchesStatus.initial ||
+        state.mutationStatus == FoodBatchesMutationStatus.submitting) {
+      return;
+    }
+    refresh();
+  }
+
   Future<void> refresh() async {
+    if (!mounted) return;
     state = state.copyWith(isRefreshing: true, clearError: true);
     try {
       final results = await _repository.fetchBatches(
@@ -120,6 +139,9 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
         clearError: true,
       );
     } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return;
+      }
       if (!mounted) return;
       printError(error, null, '[FoodBatchesController] refresh failed');
       state = state.copyWith(isRefreshing: false, error: error);
@@ -139,7 +161,9 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
       );
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodBatchesMutationStatus.success);
-      await load();
+      _onMutated?.call();
+      // Silent reload: keeps the list on screen instead of a spinner flash.
+      await refresh();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -172,7 +196,9 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
       );
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodBatchesMutationStatus.success);
-      await load();
+      _onMutated?.call();
+      // Silent reload: keeps the list on screen instead of a spinner flash.
+      await refresh();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -204,7 +230,9 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
       );
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodBatchesMutationStatus.success);
-      await load();
+      _onMutated?.call();
+      // Silent reload: keeps the list on screen instead of a spinner flash.
+      await refresh();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -235,9 +263,17 @@ final foodBatchesControllerProvider = StateNotifierProvider.autoDispose
     .family<FoodBatchesController, FoodBatchesState, String>((ref, itemId) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return FoodBatchesController(
+      late final FoodBatchesController controller;
+      controller = FoodBatchesController(
         repository: ref.read(foodRepositoryProvider),
         cancelToken: cancelToken,
         itemId: itemId,
+        onMutated: () => notifyFoodDataChanged(ref, source: controller),
       )..load();
+      watchFoodDataChanges(
+        ref,
+        onChange: controller.reloadAfterExternalChange,
+        owner: () => controller,
+      );
+      return controller;
     });

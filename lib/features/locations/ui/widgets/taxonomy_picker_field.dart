@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class TaxonomyPickerField extends StatelessWidget {
   const TaxonomyPickerField({
@@ -9,35 +10,43 @@ class TaxonomyPickerField extends StatelessWidget {
     required this.selectedItems,
     required this.onOpenPicker,
     required this.onRemove,
-    this.emptyLabel = 'No selection',
+    this.emptyLabel,
   });
 
   final String label;
   final List<TaxonomyPickerSelection> selectedItems;
   final VoidCallback onOpenPicker;
   final ValueChanged<String> onRemove;
-  final String emptyLabel;
+  final String? emptyLabel;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        // Wrap (not Row) so the button drops below the label instead of
+        // squeezing it to a letter per line at narrow widths / large text.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.xs,
           children: [
-            Expanded(
-              child: Text(label, style: Theme.of(context).textTheme.titleSmall),
-            ),
+            Text(label, style: Theme.of(context).textTheme.titleSmall),
             FilledButton.tonalIcon(
               onPressed: onOpenPicker,
               icon: const Icon(Icons.tune),
-              label: const Text('Select'),
+              label: Text(l10n.taxonomyPickerSelect),
             ),
           ],
         ),
         const SizedBox(height: HoomiSpacing.sm),
         if (selectedItems.isEmpty)
-          Text(emptyLabel, style: Theme.of(context).textTheme.bodyMedium)
+          Text(
+            emptyLabel ?? l10n.taxonomyPickerNone,
+            style: Theme.of(context).textTheme.bodyMedium,
+          )
         else
           Wrap(
             spacing: HoomiSpacing.sm,
@@ -46,7 +55,6 @@ class TaxonomyPickerField extends StatelessWidget {
               for (final item in selectedItems)
                 InputChip(
                   label: Text(item.label),
-                  tooltip: item.isStale ? 'stale fallback ${item.id}' : item.id,
                   onDeleted: () => onRemove(item.id),
                 ),
             ],

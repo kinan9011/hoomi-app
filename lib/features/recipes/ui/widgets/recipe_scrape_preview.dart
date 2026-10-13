@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../../../core/pantry/pantry_enums.dart';
+import '../../../../core/pantry/widgets/pantry_unit_dropdown.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/recipe_models.dart';
+import 'recipe_form_kit.dart';
 
 /// Editable preview of a scraped recipe before it is imported.
+///
+/// The fields carry validators, so place the preview inside a [Form] and
+/// validate it before importing. When given a bounded height (e.g. directly
+/// in a Scaffold body) the preview scrolls itself; inside a scroll view it
+/// lays out at its natural height.
 class RecipeScrapePreview extends StatefulWidget {
   const RecipeScrapePreview({
     super.key,
@@ -22,91 +31,74 @@ class RecipeScrapePreview extends StatefulWidget {
 }
 
 class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
-  static const _units = [
-    'pieces',
-    'grams',
-    'kg',
-    'ml',
-    'liters',
-    'oz',
-    'lbs',
-    'cup',
-    'tbsp',
-    'tsp',
-    'fl_oz',
-    'mg',
-    'pinch',
-    'dash',
-    'bunch',
-    'slice',
-    'clove',
-    'can',
-    'package',
-    'stick',
-    'handful',
-  ];
-
   late RecipeScrapeResponse _state;
+
+  /// Stable identities for the ingredient rows so editing or removing one
+  /// row never rebuilds (and refocuses) the others.
+  late List<int> _ingredientKeys;
+  int _nextKey = 0;
+
   final _newTagCtrl = TextEditingController();
+  final _newTagFocus = FocusNode();
 
   @override
   void initState() {
     super.initState();
-    _state = widget.scrapeResult;
+    _adopt(widget.scrapeResult);
   }
 
   @override
   void didUpdateWidget(covariant RecipeScrapePreview oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(oldWidget.scrapeResult, widget.scrapeResult)) {
-      _state = widget.scrapeResult;
+    if (!identical(oldWidget.scrapeResult, widget.scrapeResult) &&
+        !identical(widget.scrapeResult, _state)) {
+      _adopt(widget.scrapeResult);
     }
+  }
+
+  void _adopt(RecipeScrapeResponse value) {
+    _state = value;
+    _ingredientKeys = [
+      for (var i = 0; i < (value.recipe.ingredients?.length ?? 0); i++)
+        _nextKey++,
+    ];
   }
 
   @override
   void dispose() {
     _newTagCtrl.dispose();
+    _newTagFocus.dispose();
     super.dispose();
   }
 
-  void _emit() {
+  List<ScrapedIngredient> get _ingredients =>
+      _state.recipe.ingredients ?? const <ScrapedIngredient>[];
+
+  void _commit(RecipeScrapeResponse next, {bool rebuild = true}) {
+    if (rebuild) {
+      setState(() => _state = next);
+    } else {
+      _state = next;
+    }
     widget.onChanged?.call(_state);
   }
 
-  RecipeScrapeResponse _copyWith({
-    List<ScrapedIngredient>? ingredients,
-    List<String>? tags,
+  void _setIngredients(
+    List<ScrapedIngredient> ingredients, {
+    bool rebuild = true,
   }) {
-    return RecipeScrapeResponse(
-      recipe: ScrapedRecipeData(
-        name: _state.recipe.name,
-        description: _state.recipe.description,
-        servings: _state.recipe.servings,
-        prepTime: _state.recipe.prepTime,
-        cookTime: _state.recipe.cookTime,
-        instructions: _state.recipe.instructions,
-        categoryId: _state.recipe.categoryId,
-        notes: _state.recipe.notes,
-        cuisine: _state.recipe.cuisine,
-        calories: _state.recipe.calories,
-        nutrition: _state.recipe.nutrition,
-        sourceUrl: _state.recipe.sourceUrl,
-        sourceType: _state.recipe.sourceType,
-        ingredients: ingredients ?? _state.recipe.ingredients,
-        steps: _state.recipe.steps,
-      ),
-      imageUrl: _state.imageUrl,
-      partial: _state.partial,
-      tags: tags ?? _state.tags,
+    _commit(
+      _state.copyWith(recipe: _state.recipe.copyWith(ingredients: ingredients)),
+      rebuild: rebuild,
     );
   }
 
   void _addIngredient() {
-    final ingredients = List<ScrapedIngredient>.from(
-      _state.recipe.ingredients ?? const <ScrapedIngredient>[],
-    )..add(ScrapedIngredient(quantity: 1, unit: 'pieces', name: ''));
-    setState(() => _state = _copyWith(ingredients: ingredients));
-    _emit();
+    _ingredientKeys = [..._ingredientKeys, _nextKey++];
+    _setIngredients([
+      ..._ingredients,
+      ScrapedIngredient(quantity: 1, unit: PantryUnit.piece.toJson(), name: ''),
+    ]);
   }
 
   void _updateIngredient(
@@ -115,278 +107,351 @@ class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
     String? unit,
     String? name,
   }) {
-    final ingredients = List<ScrapedIngredient>.from(
-      _state.recipe.ingredients ?? const <ScrapedIngredient>[],
-    );
+    final ingredients = List<ScrapedIngredient>.of(_ingredients);
     final current = ingredients[index];
-    ingredients[index] = ScrapedIngredient(
+    ingredients[index] = current.copyWith(
       quantity: quantity ?? current.quantity,
       unit: unit ?? current.unit,
       name: name ?? current.name,
     );
-    _state = _copyWith(ingredients: ingredients);
-    _emit();
+    // Text edits must not rebuild the row being typed into.
+    _setIngredients(ingredients, rebuild: unit != null);
   }
 
   void _removeIngredient(int index) {
-    final ingredients = List<ScrapedIngredient>.from(
-      _state.recipe.ingredients ?? const <ScrapedIngredient>[],
-    )..removeAt(index);
-    setState(() => _state = _copyWith(ingredients: ingredients));
-    _emit();
+    _ingredientKeys = List<int>.of(_ingredientKeys)..removeAt(index);
+    _setIngredients(List<ScrapedIngredient>.of(_ingredients)..removeAt(index));
   }
 
   void _addTag(String value) {
     final tag = value.trim();
+    _newTagCtrl.clear();
+    _newTagFocus.requestFocus();
     if (tag.isEmpty) return;
-
-    final tags = List<String>.from(_state.tags ?? const <String>[]);
-    if (tags.contains(tag)) return;
-    tags.add(tag);
-    setState(() => _state = _copyWith(tags: tags));
-    _emit();
+    final tags = List<String>.of(_state.tags ?? const <String>[]);
+    if (tags.any((t) => t.toLowerCase() == tag.toLowerCase())) return;
+    _commit(_state.copyWith(tags: [...tags, tag]));
   }
 
   void _removeTag(int index) {
-    final tags = List<String>.from(_state.tags ?? const <String>[])
+    final tags = List<String>.of(_state.tags ?? const <String>[])
       ..removeAt(index);
-    setState(() => _state = _copyWith(tags: tags));
-    _emit();
-  }
-
-  String _normalizeDigits(String value) {
-    const arabicIndic = '٠١٢٣٤٥٦٧٨٩';
-    const easternArabic = '۰۱۲۳۴۵۶۷۸۹';
-    final buffer = StringBuffer();
-    for (final rune in value.runes) {
-      final character = String.fromCharCode(rune);
-      final arabicIndex = arabicIndic.indexOf(character);
-      if (arabicIndex >= 0) {
-        buffer.write(arabicIndex);
-        continue;
-      }
-      final easternIndex = easternArabic.indexOf(character);
-      if (easternIndex >= 0) {
-        buffer.write(easternIndex);
-        continue;
-      }
-      buffer.write(character);
-    }
-    return buffer.toString();
-  }
-
-  num? _parseQuantity(String raw) {
-    var normalized = _normalizeDigits(
-      raw.trim(),
-    ).replaceAll('٬', '').replaceAll('٫', '.').replaceAll(' ', '');
-    if (normalized.isEmpty) return null;
-
-    final languageCode = Localizations.localeOf(context).languageCode;
-    if (languageCode == 'de') {
-      normalized = normalized.replaceAll('.', '').replaceAll(',', '.');
-    } else if (languageCode == 'ar') {
-      normalized = normalized.replaceAll(',', '.');
-    } else {
-      normalized = normalized.replaceAll(',', '');
-    }
-    return num.tryParse(normalized);
-  }
-
-  String _localizedUnit(AppLocalizations l10n, String unit) {
-    final localizationKey = switch (unit) {
-      'pieces' => 'piece',
-      'grams' => 'gram',
-      'kg' => 'kilogram',
-      'ml' => 'milliliter',
-      'liters' => 'liter',
-      'oz' => 'ounce',
-      'lbs' => 'pound',
-      'tbsp' => 'tablespoon',
-      'tsp' => 'teaspoon',
-      'fl_oz' => 'fluidOunce',
-      'mg' => 'milligram',
-      _ => unit,
-    };
-    return l10n.foodUnitName(localizationKey);
+    _commit(_state.copyWith(tags: tags));
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-    final l10n = AppLocalizations.of(context)!;
-    final tags = _state.tags ?? const <String>[];
-    final ingredients =
-        _state.recipe.ingredients ?? const <ScrapedIngredient>[];
+    final content = _buildContent(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (!constraints.hasBoundedHeight) return content;
+        return SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: content,
+        );
+      },
+    );
+  }
 
-    return Container(
+  Widget _buildContent(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final textTheme = theme.textTheme;
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context);
+    final tags = _state.tags ?? const <String>[];
+    final ingredients = _ingredients;
+    final steps = (_state.recipe.steps ?? const <String>[])
+        .where((s) => s.trim().isNotEmpty)
+        .toList(growable: false);
+    final recipe = _state.recipe;
+
+    final meta = <Widget>[
+      if ((recipe.servings ?? 0) > 0)
+        _MetaChip(
+          icon: Icons.people_outline_rounded,
+          label: l10n.recipeScrapeServings(recipe.servings!),
+        ),
+      if ((recipe.prepTime ?? 0) > 0)
+        _MetaChip(
+          icon: Icons.timer_outlined,
+          label: l10n.recipeScrapePrepTime(recipe.prepTime!),
+        ),
+      if ((recipe.cookTime ?? 0) > 0)
+        _MetaChip(
+          icon: Icons.local_fire_department_outlined,
+          label: l10n.recipeScrapeCookTime(recipe.cookTime!),
+        ),
+    ];
+
+    return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border.all(color: colors.info.withValues(alpha: 0.35)),
+        color: colors.surface,
+        border: Border.all(color: colors.hairlineSoft),
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
       ),
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (_state.partial) ...[
-            Container(
-              padding: const EdgeInsets.all(HoomiSpacing.sm),
-              decoration: BoxDecoration(
-                color: colors.warning.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                border: Border.all(
-                  color: colors.warning.withValues(alpha: 0.32),
-                ),
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_state.partial) ...[
+              RecipeFormMessage(
+                icon: Icons.warning_amber_rounded,
+                color: colors.warning,
+                message:
+                    '${l10n.recipeCreatePreviewPartialWarning}\n${l10n.recipeCreatePreviewPartialBody}',
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.warning_amber_rounded,
-                    size: 20,
-                    color: colors.warning,
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.recipeCreatePreviewPartialWarning,
-                          style: textTheme.titleSmall?.copyWith(
-                            color: colors.warning,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.xs),
-                        Text(
-                          l10n.recipeCreatePreviewPartialBody,
-                          style: textTheme.bodySmall,
-                        ),
-                      ],
+              const SizedBox(height: HoomiSpacing.md),
+            ],
+            if (_state.imageUrl.isNotEmpty) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 220),
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: HoomiNetworkImage(
+                      url: _state.imageUrl,
+                      width: double.infinity,
+                      thumbWidth: 800,
                     ),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-          ],
-          if (_state.imageUrl.isNotEmpty) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              child: AspectRatio(
-                aspectRatio: 16 / 9,
-                child: HoomiNetworkImage(
-                  url: _state.imageUrl,
-                  width: double.infinity,
-                  thumbWidth: 800,
                 ),
               ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-          ],
-          Text(
-            _state.recipe.name,
-            style: textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (_state.recipe.description?.trim().isNotEmpty ?? false) ...[
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              _state.recipe.description!,
-              style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-            ),
-          ],
-          const SizedBox(height: HoomiSpacing.xl),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.recipeDetailIngredients,
-                  style: textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              const SizedBox(height: HoomiSpacing.md),
+            ],
+            TextFormField(
+              initialValue: recipe.name,
+              decoration: InputDecoration(
+                labelText: l10n.recipeScrapeNameLabel,
               ),
-              TextButton.icon(
+              style: textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.next,
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(recipeNameMaxLength),
+              ],
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              validator: (value) => (value?.trim().isEmpty ?? true)
+                  ? l10n.recipeCreateRequired
+                  : null,
+              onChanged: (value) => _commit(
+                _state.copyWith(
+                  recipe: _state.recipe.copyWith(name: value.trim()),
+                ),
+                rebuild: false,
+              ),
+            ),
+            if (recipe.description?.trim().isNotEmpty ?? false) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Text(
+                recipe.description!.trim(),
+                maxLines: 4,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+              ),
+            ],
+            if (meta.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Wrap(
+                spacing: HoomiSpacing.xs,
+                runSpacing: HoomiSpacing.xs,
+                children: meta,
+              ),
+            ],
+            const SizedBox(height: HoomiSpacing.lg),
+            _SectionTitle(
+              title: l10n.recipeDetailIngredients,
+              count: ingredients.length,
+              action: TextButton.icon(
                 icon: const Icon(Icons.add_rounded),
                 label: Text(l10n.recipeCreatePickIngredient),
                 onPressed: _addIngredient,
               ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          if (ingredients.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-              child: Text(
-                l10n.recipeDetailIngredientsEmpty,
-                style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
-              ),
-            )
-          else
-            for (var index = 0; index < ingredients.length; index++)
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            if (ingredients.isEmpty)
               Padding(
-                padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                child: _IngredientEditor(
-                  key: ValueKey(
-                    'ingredient-${ingredients.length}-$index-${ingredients[index].name}',
-                  ),
-                  ingredient: ingredients[index],
-                  units: _units,
-                  unitLabel: (unit) => _localizedUnit(l10n, unit),
-                  quantityLabel: l10n.recipeCreateIngredientQty,
-                  unitFieldLabel: l10n.recipeCreateIngredientUnit,
-                  nameLabel: l10n.recipeCreateIngredientName,
-                  quantityNumberError: l10n.recipeCreateValidationNumber,
-                  quantityNonNegativeError:
-                      l10n.recipeCreateValidationNonNegative,
-                  removeTooltip: l10n.recipeCreateRemoveIngredient,
-                  parseQuantity: _parseQuantity,
-                  onQuantityChanged: (value) =>
-                      _updateIngredient(index, quantity: value),
-                  onUnitChanged: (value) =>
-                      _updateIngredient(index, unit: value),
-                  onNameChanged: (value) =>
-                      _updateIngredient(index, name: value),
-                  onRemove: () => _removeIngredient(index),
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                child: Text(
+                  l10n.recipeDetailIngredientsEmpty,
+                  style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
                 ),
-              ),
-          const SizedBox(height: HoomiSpacing.lg),
-          Text(
-            l10n.recipeCreateTagChip,
-            style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              for (var index = 0; index < tags.length; index++)
-                InputChip(
-                  label: Text(tags[index]),
-                  onDeleted: () => _removeTag(index),
-                ),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 240),
-                child: TextField(
-                  controller: _newTagCtrl,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    hintText: l10n.recipeCreateTagAdd,
+              )
+            else
+              for (var index = 0; index < ingredients.length; index++)
+                Padding(
+                  key: ValueKey('scraped-ingredient-${_ingredientKeys[index]}'),
+                  padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                  child: _IngredientEditor(
+                    ingredient: ingredients[index],
+                    initialQuantityText: formatRecipeNumber(
+                      ingredients[index].quantity,
+                      locale,
+                    ),
+                    onQuantityChanged: (value) =>
+                        _updateIngredient(index, quantity: value),
+                    onUnitChanged: (value) =>
+                        _updateIngredient(index, unit: value),
+                    onNameChanged: (value) =>
+                        _updateIngredient(index, name: value),
+                    onRemove: () => _removeIngredient(index),
                   ),
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (value) {
-                    _addTag(value);
-                    _newTagCtrl.clear();
-                  },
+                ),
+            if (steps.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Theme(
+                data: theme.copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  childrenPadding: const EdgeInsets.only(
+                    bottom: HoomiSpacing.sm,
+                  ),
+                  title: _SectionTitle(
+                    title: l10n.recipeStepsTitle,
+                    count: steps.length,
+                  ),
+                  children: [
+                    for (var i = 0; i < steps.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 28,
+                              child: Text(
+                                '${i + 1}.',
+                                style: textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.inkSoft,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                steps[i].trim(),
+                                style: textTheme.bodyMedium,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],
-          ),
+            const SizedBox(height: HoomiSpacing.md),
+            _SectionTitle(title: l10n.recipeCreateTagChip),
+            const SizedBox(height: HoomiSpacing.sm),
+            if (tags.isNotEmpty) ...[
+              Wrap(
+                spacing: HoomiSpacing.xs,
+                runSpacing: HoomiSpacing.xs,
+                children: [
+                  for (var index = 0; index < tags.length; index++)
+                    InputChip(
+                      label: Text(tags[index]),
+                      onDeleted: () => _removeTag(index),
+                      deleteButtonTooltipMessage: l10n.recipeScrapeRemoveTag(
+                        tags[index],
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+            ],
+            TextField(
+              controller: _newTagCtrl,
+              focusNode: _newTagFocus,
+              decoration: InputDecoration(
+                hintText: l10n.recipeCreateTagAdd,
+                prefixIcon: const Icon(Icons.sell_outlined),
+                suffixIcon: IconButton(
+                  tooltip: l10n.recipeCreateTagAddAction,
+                  icon: const Icon(Icons.add_rounded),
+                  onPressed: () => _addTag(_newTagCtrl.text),
+                ),
+              ),
+              textInputAction: TextInputAction.done,
+              onSubmitted: _addTag,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.title, this.count, this.action});
+
+  final String title;
+  final int? count;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final heading = Text.rich(
+      TextSpan(
+        text: title,
+        style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+        children: [
+          if (count != null && count! > 0)
+            TextSpan(
+              text: '  ($count)',
+              style: textTheme.titleMedium?.copyWith(color: colors.inkMuted),
+            ),
         ],
+      ),
+    );
+    if (action == null) return heading;
+    // Wrap instead of Row so a long title or large text moves the action
+    // to the next line instead of overflowing.
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: HoomiSpacing.sm,
+      children: [heading, action!],
+    );
+  }
+}
+
+class _MetaChip extends StatelessWidget {
+  const _MetaChip({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.sm,
+          vertical: HoomiSpacing.xs,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: colors.inkSoft),
+            const SizedBox(width: HoomiSpacing.xs),
+            Flexible(
+              child: Text(label, style: Theme.of(context).textTheme.bodySmall),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -394,17 +459,8 @@ class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
 
 class _IngredientEditor extends StatelessWidget {
   const _IngredientEditor({
-    super.key,
     required this.ingredient,
-    required this.units,
-    required this.unitLabel,
-    required this.quantityLabel,
-    required this.unitFieldLabel,
-    required this.nameLabel,
-    required this.quantityNumberError,
-    required this.quantityNonNegativeError,
-    required this.removeTooltip,
-    required this.parseQuantity,
+    required this.initialQuantityText,
     required this.onQuantityChanged,
     required this.onUnitChanged,
     required this.onNameChanged,
@@ -412,15 +468,7 @@ class _IngredientEditor extends StatelessWidget {
   });
 
   final ScrapedIngredient ingredient;
-  final List<String> units;
-  final String Function(String unit) unitLabel;
-  final String quantityLabel;
-  final String unitFieldLabel;
-  final String nameLabel;
-  final String quantityNumberError;
-  final String quantityNonNegativeError;
-  final String removeTooltip;
-  final num? Function(String value) parseQuantity;
+  final String initialQuantityText;
   final ValueChanged<num> onQuantityChanged;
   final ValueChanged<String> onUnitChanged;
   final ValueChanged<String> onNameChanged;
@@ -429,106 +477,117 @@ class _IngredientEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final selectedUnit = units.contains(ingredient.unit)
-        ? ingredient.unit
-        : 'pieces';
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context);
 
-    return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
+    final quantityField = TextFormField(
+      initialValue: initialQuantityText,
+      decoration: InputDecoration(
+        labelText: l10n.recipeCreateIngredientQty,
+        isDense: true,
+      ),
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: recipeQuantityFormatters(),
+      textInputAction: TextInputAction.next,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      validator: (value) {
+        final parsed = parseRecipeNumber(value ?? '', locale);
+        if (parsed == null) return l10n.recipeCreateValidationNumber;
+        if (parsed < 0) return l10n.recipeCreateValidationNonNegative;
+        return null;
+      },
+      onChanged: (value) {
+        final parsed = parseRecipeNumber(value, locale);
+        if (parsed != null && parsed >= 0) onQuantityChanged(parsed);
+      },
+    );
+    final unitField = PantryUnitDropdown(
+      value: PantryUnit.fromJson(ingredient.unit),
+      decoration: InputDecoration(
+        labelText: l10n.recipeCreateIngredientUnit,
+        isDense: true,
+      ),
+      onChanged: (value) {
+        if (value != null) onUnitChanged(value.toJson());
+      },
+    );
+    final nameField = TextFormField(
+      initialValue: ingredient.name,
+      decoration: InputDecoration(
+        labelText: l10n.recipeCreateIngredientName,
+        isDense: true,
+      ),
+      textCapitalization: TextCapitalization.sentences,
+      textInputAction: TextInputAction.next,
+      inputFormatters: [LengthLimitingTextInputFormatter(recipeNameMaxLength)],
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      validator: (value) => (value?.trim().isEmpty ?? true)
+          ? l10n.recipeIngredientNameRequired
+          : null,
+      onChanged: (value) => onNameChanged(value.trim()),
+    );
+    final deleteButton = IconButton(
+      icon: Icon(Icons.delete_outline_rounded, color: colors.danger),
+      tooltip: l10n.recipeCreateRemoveIngredient,
+      onPressed: onRemove,
+    );
+
+    return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surfaceAlt,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.hairlineSoft),
       ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final compact = constraints.maxWidth < 520;
-          final quantityField = TextFormField(
-            initialValue: ingredient.quantity.toString(),
-            decoration: InputDecoration(
-              labelText: quantityLabel,
-              isDense: true,
-            ),
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            validator: (value) {
-              final parsed = parseQuantity(value ?? '');
-              if (parsed == null) return quantityNumberError;
-              if (parsed < 0) return quantityNonNegativeError;
-              return null;
-            },
-            onChanged: (value) {
-              final parsed = parseQuantity(value);
-              if (parsed != null && parsed >= 0) {
-                onQuantityChanged(parsed);
-              }
-            },
-          );
-          final unitField = DropdownButtonFormField<String>(
-            initialValue: selectedUnit,
-            decoration: InputDecoration(
-              labelText: unitFieldLabel,
-              isDense: true,
-            ),
-            items: [
-              for (final unit in units)
-                DropdownMenuItem(
-                  value: unit,
-                  child: Text(
-                    unitLabel(unit),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          HoomiSpacing.sm,
+          HoomiSpacing.sm,
+          0,
+          HoomiSpacing.sm,
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final textScale = MediaQuery.textScalerOf(context).scale(1);
+            final compact = constraints.maxWidth < 520 || textScale > 1.3;
+            if (compact) {
+              return Column(
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: nameField),
+                      deleteButton,
+                    ],
                   ),
-                ),
-            ],
-            onChanged: (value) {
-              if (value != null) onUnitChanged(value);
-            },
-          );
-          final nameField = TextFormField(
-            initialValue: ingredient.name,
-            decoration: InputDecoration(labelText: nameLabel, isDense: true),
-            textInputAction: TextInputAction.next,
-            onChanged: onNameChanged,
-          );
-          final deleteButton = IconButton(
-            icon: Icon(Icons.delete_outline_rounded, color: colors.danger),
-            tooltip: removeTooltip,
-            onPressed: onRemove,
-          );
-
-          if (compact) {
-            return Column(
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: HoomiSpacing.sm,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 2, child: quantityField),
+                        const SizedBox(width: HoomiSpacing.sm),
+                        Expanded(flex: 3, child: unitField),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(child: quantityField),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(child: unitField),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Row(
-                  children: [
-                    Expanded(child: nameField),
-                    deleteButton,
-                  ],
-                ),
+                Expanded(flex: 2, child: quantityField),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(flex: 3, child: unitField),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(flex: 5, child: nameField),
+                deleteButton,
               ],
             );
-          }
-
-          return Row(
-            children: [
-              Expanded(flex: 2, child: quantityField),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(flex: 3, child: unitField),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(flex: 5, child: nameField),
-              deleteButton,
-            ],
-          );
-        },
+          },
+        ),
       ),
     );
   }

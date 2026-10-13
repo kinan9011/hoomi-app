@@ -142,35 +142,62 @@ void main() {
       expect(q.toQueryParameters()['visibility'], 'hidden');
     });
 
-    test('all fields populated', () {
+    test('server filters and sort are sent', () {
       const q = SubscriptionListQuery(
-        search: 'netflix',
+        search: ' netflix ',
         category: 'media',
         tag: 'streaming',
         status: 'active',
-        due: '7d',
-        active: true,
+        due: 7,
         pausedOnly: false,
         risk: true,
         sortKey: 'amount',
         sortAsc: false,
-        visibility: SubscriptionVisibility.shared,
+        visibility: SubscriptionVisibility.hidden,
         limit: 50,
         offset: 0,
       );
       final p = q.toQueryParameters();
-      expect(p['search'], 'netflix');
-      expect(p['category'], 'media');
-      expect(p['tag'], 'streaming');
-      expect(p['status'], 'active');
-      expect(p['due'], '7d');
-      expect(p['active'], true);
-      expect(p['risk'], true);
-      expect(p['sortKey'], 'amount');
-      expect(p['sortAsc'], false);
-      expect(p['visibility'], 'shared');
-      expect(p['limit'], 50);
-      expect(p['offset'], 0);
+      expect(p, {
+        'search': 'netflix',
+        'category': 'media',
+        'tag': 'streaming',
+        'status': 'active',
+        'due': 7,
+        'risk': true,
+        'sortKey': 'amount',
+        'sortAsc': false,
+        'visibility': 'hidden',
+        'limit': 50,
+        'offset': 0,
+      });
+    });
+
+    test('status: pausedOnly wins, all is omitted, inactive is cancelled', () {
+      expect(
+        const SubscriptionListQuery(
+          status: 'cancelled',
+        ).toQueryParameters()['status'],
+        'cancelled',
+      );
+      expect(
+        const SubscriptionListQuery(status: 'all').toQueryParameters(),
+        isEmpty,
+      );
+      expect(
+        const SubscriptionListQuery(
+          status: 'active',
+          pausedOnly: true,
+        ).toQueryParameters()['status'],
+        'paused',
+      );
+      expect(
+        const SubscriptionListQuery(
+          status: 'inactive',
+        ).toQueryParameters()['status'],
+        'cancelled',
+      );
+      expect(const SubscriptionListQuery(due: 0).toQueryParameters(), isEmpty);
     });
   });
 
@@ -188,7 +215,7 @@ void main() {
         'nextBilling': '2026-08-01T00:00:00Z',
         'startedAt': '2026-01-01T00:00:00Z',
         'tags': ['streaming', 'media'],
-        'visibility': 'shared',
+        'visibility': 'shared', // not in the backend allow-list
         'autoRenew': true,
         'isPaused': false,
         'monthlyAmount': 12.99,
@@ -197,7 +224,7 @@ void main() {
       };
       final out = TrackedSubscriptionOut.fromJson(json);
       expect(out.tags, ['streaming', 'media']);
-      expect(out.visibility, SubscriptionVisibility.shared);
+      expect(out.visibility, SubscriptionVisibility.home);
     });
 
     test('metadata JSON string decoded', () {

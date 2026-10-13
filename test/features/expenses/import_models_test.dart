@@ -134,4 +134,45 @@ void main() {
       expect(out.id, 'r99');
     });
   });
+
+  group('Import — backend wire-shape tolerance (audit 2026-10-11)', () {
+    test('ParsedRowOut accepts the PascalCase keys the Go struct emits', () {
+      // importers.ParsedRow has no json tags → encoding/json uses field names.
+      final row = ParsedRowOut.fromJson(<String, dynamic>{
+        'Date': 1700000000000,
+        'Amount': -1250,
+        'Currency': 'EUR',
+        'Description': 'Groceries',
+        'Type': 'expense',
+        'Hash': 'h',
+        'Comment': '',
+        'CategoryName': '',
+      });
+      expect(row.date, 1700000000000);
+      expect(row.amount, -1250); // minor units
+      expect(row.currency, 'EUR');
+      expect(row.description, 'Groceries');
+    });
+
+    test('ImportBatchOut accepts a numeric importedAtMs', () {
+      final batch = ImportBatchOut.fromJson(<String, dynamic>{
+        'id': 'b1',
+        'filename': 'bank.ofx',
+        'format': 'ofx',
+        'rowCount': 3,
+        'importedAtMs': 1700000000000,
+        'notes': '',
+      });
+      expect(batch.importedAtMs, '1700000000000');
+      expect(batch.importedAt.millisecondsSinceEpoch, 1700000000000);
+    });
+
+    test('ImportBatchOut still accepts the Int64String form', () {
+      final batch = ImportBatchOut.fromJson(<String, dynamic>{
+        'id': 'b1',
+        'importedAtMs': '42',
+      });
+      expect(batch.importedAtMs, '42');
+    });
+  });
 }

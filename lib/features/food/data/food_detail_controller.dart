@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -5,6 +7,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../models/food_models.dart';
 import 'food_repository.dart';
+import 'food_sync.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -96,11 +99,19 @@ final foodDetailControllerProvider = StateNotifierProvider.autoDispose
     .family<FoodDetailController, FoodDetailState, String>((ref, itemId) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return FoodDetailController(
+      late final FoodDetailController controller;
+      controller = FoodDetailController(
         itemId: itemId,
         repository: ref.read(foodRepositoryProvider),
         cancelToken: cancelToken,
+        onMutated: () => notifyFoodDataChanged(ref, source: controller),
       )..load();
+      watchFoodDataChanges(
+        ref,
+        onChange: controller.reloadAfterExternalChange,
+        owner: () => controller,
+      );
+      return controller;
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
@@ -110,12 +121,31 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
     required String itemId,
     required FoodRepository repository,
     required CancelToken cancelToken,
+    void Function()? onMutated,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onMutated = onMutated,
        super(FoodDetailState.initial(itemId));
 
   final FoodRepository _repository;
   final CancelToken _cancelToken;
+
+  /// Reports a successful write so the list, stats, batches… reload.
+  final void Function()? _onMutated;
+
+  /// Silent reload after a write made elsewhere (another screen, another
+  /// device). Skipped before the first load and while this controller is
+  /// writing — the write reloads on its own.
+  void reloadAfterExternalChange() {
+    if (!mounted || state.detail == null) return;
+    if (state.deleteStatus == FoodMutationStatus.submitting ||
+        state.deleteStatus == FoodMutationStatus.success ||
+        state.batchStatus == FoodMutationStatus.submitting ||
+        state.consumeStatus == FoodMutationStatus.submitting) {
+      return;
+    }
+    unawaited(refresh());
+  }
 
   // ─── Load / Refresh / Retry ─────────────────────────────────────────────────
 
@@ -150,18 +180,21 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
     try {
       await _repository.deleteFoodItem(state.itemId, cancelToken: _cancelToken);
+      if (!mounted) return;
       state = state.copyWith(
         deleteStatus: FoodMutationStatus.success,
         clearDetail: true,
       );
+      _onMutated?.call();
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[FoodDetailController] deleteItem failed');
       state = state.copyWith(
         deleteStatus: FoodMutationStatus.failure,
         deleteError: e,
       );
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[FoodDetailController] deleteItem failed');
       state = state.copyWith(
         deleteStatus: FoodMutationStatus.failure,
@@ -186,21 +219,22 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
     );
 
     try {
-      await _repository.consumeFoodItem(
+      // The response is the updated item (FEFO across batches); a second
+      // GET is not needed, and a failed reload must not report a consume
+      // that already happened as failed (a retry would consume twice).
+      final updated = await _repository.consumeFoodItem(
         state.itemId,
         request,
         cancelToken: _cancelToken,
       );
-      final refreshed = await _loadDetail(refreshing: true);
       if (!mounted) return false;
-      if (!refreshed) {
-        state = state.copyWith(
-          consumeStatus: FoodMutationStatus.failure,
-          consumeError: state.error,
-        );
-        return false;
-      }
-      state = state.copyWith(consumeStatus: FoodMutationStatus.success);
+      state = state.copyWith(
+        status: FoodDetailStatus.loaded,
+        detail: updated,
+        consumeStatus: FoodMutationStatus.success,
+        clearError: true,
+      );
+      _onMutated?.call();
       return true;
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return false;
@@ -229,33 +263,64 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
     );
   }
 
-  // ─── Batch CRUD ───────────────────────────────────────────────────────────────
+  // ─── Update Item ─────────────────────────────────────────────────────────────
 
-  Future<void> addBatch(FoodItemBatchCreate request) => _runBatchMutation(
-    () => _repository.createBatch(
+  /// `PUT /food/items/{id}` — replaces every field (send the full form).
+  /// Updates [FoodDetailState.detail] with the server copy and notifies the
+  /// other food providers. Throws on failure; 409 = duplicate name.
+  Future<FoodItemOut> updateItem(FoodItemUpdate request) async {
+    final updated = await _repository.updateFoodItem(
       state.itemId,
       request,
       cancelToken: _cancelToken,
-    ),
-  );
+    );
+    if (mounted) {
+      state = state.copyWith(
+        status: FoodDetailStatus.loaded,
+        detail: updated,
+        clearError: true,
+      );
+    }
+    _onMutated?.call();
+    return updated;
+  }
+
+  // ─── Batch CRUD ───────────────────────────────────────────────────────────────
+
+  Future<void> addBatch(FoodItemBatchCreate request) =>
+      _runBatchMutation(() async {
+        final created = await _repository.createBatch(
+          state.itemId,
+          request,
+          cancelToken: _cancelToken,
+        );
+        return (List<FoodItemBatchOut> batches) => [...batches, created];
+      });
 
   Future<void> updateBatch(String batchId, FoodItemBatchUpdate request) =>
-      _runBatchMutation(
-        () => _repository.updateBatch(
+      _runBatchMutation(() async {
+        final updated = await _repository.updateBatch(
           state.itemId,
           batchId,
           request,
           cancelToken: _cancelToken,
-        ),
-      );
+        );
+        return (List<FoodItemBatchOut> batches) => [
+          for (final b in batches) b.id == batchId ? updated : b,
+        ];
+      });
 
-  Future<void> deleteBatch(String batchId) => _runBatchMutation(
-    () => _repository.deleteBatch(
+  Future<void> deleteBatch(String batchId) => _runBatchMutation(() async {
+    await _repository.deleteBatch(
       state.itemId,
       batchId,
       cancelToken: _cancelToken,
-    ),
-  );
+    );
+    return (List<FoodItemBatchOut> batches) => [
+      for (final b in batches)
+        if (b.id != batchId) b,
+    ];
+  });
 
   void clearBatchFeedback() {
     state = state.copyWith(
@@ -280,25 +345,10 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
         clearError: true,
       );
       return true;
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return false;
-      if (!mounted) return false;
-      printError(e, null, '[FoodDetailController] _loadDetail failed');
-      if (e is NotFoundException) {
-        state = state.copyWith(
-          status: FoodDetailStatus.notFound,
-          isRefreshing: false,
-          error: e,
-        );
+    } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return false;
       }
-      state = state.copyWith(
-        status: state.detail == null ? FoodDetailStatus.failure : state.status,
-        error: e,
-        isRefreshing: false,
-      );
-      return false;
-    } catch (error) {
       if (!mounted) return false;
       printError(error, null, '[FoodDetailController] _loadDetail failed');
       if (error is NotFoundException) {
@@ -318,24 +368,40 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
     }
   }
 
-  Future<void> _runBatchMutation(Future<void> Function() action) async {
+  /// Runs a batch write, then reloads the item (quantity, earliest expiry
+  /// and price are server aggregates over the batches). The write decides
+  /// success: if only the reload fails, the batch list is patched locally
+  /// and the aggregates recomputed the way the server does, so the user is
+  /// not told a saved batch failed (a retry would duplicate it).
+  Future<void> _runBatchMutation(
+    Future<List<FoodItemBatchOut> Function(List<FoodItemBatchOut>)> Function()
+    action,
+  ) async {
     state = state.copyWith(
       batchStatus: FoodMutationStatus.submitting,
       clearBatchError: true,
     );
 
     try {
-      await action();
+      final patch = await action();
+      if (!mounted) return;
       final refreshed = await _loadDetail(refreshing: true);
       if (!mounted) return;
+      final current = state.detail;
+      if (!refreshed && current != null) {
+        state = state.copyWith(
+          detail: foodItemWithBatches(current, patch(current.batches)),
+        );
+      }
       state = state.copyWith(
-        batchStatus: refreshed
-            ? FoodMutationStatus.success
-            : FoodMutationStatus.failure,
-        batchError: refreshed ? null : state.error,
-        clearBatchError: refreshed,
+        batchStatus: FoodMutationStatus.success,
+        clearBatchError: true,
       );
+      _onMutated?.call();
     } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return;
+      }
       if (!mounted) return;
       printError(
         error,
@@ -348,4 +414,32 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
       );
     }
   }
+}
+
+/// [item] with [batches] and the item-level aggregates the server derives
+/// from them: quantity = sum of active batches, expiryDate = earliest active
+/// expiry, price = newest batch's price, consumedAt set only when every
+/// batch is consumed.
+FoodItemOut foodItemWithBatches(
+  FoodItemOut item,
+  List<FoodItemBatchOut> batches,
+) {
+  final active = batches.where((b) => b.consumedAt == null).toList();
+  num quantity = 0;
+  DateTime? earliest;
+  for (final b in active) {
+    quantity += b.quantity;
+    final expiry = b.expiryDate;
+    if (expiry != null && (earliest == null || expiry.isBefore(earliest))) {
+      earliest = expiry;
+    }
+  }
+  final allConsumed = batches.isNotEmpty && active.isEmpty;
+  return item.copyWith(
+    batches: batches,
+    quantity: quantity,
+    expiryDate: earliest,
+    price: batches.isEmpty ? item.price : batches.last.price,
+    consumedAt: allConsumed ? batches.last.consumedAt : null,
+  );
 }

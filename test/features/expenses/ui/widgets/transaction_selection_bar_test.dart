@@ -5,24 +5,36 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
   Widget wrap(Widget child) => MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('en'),
-        home: Scaffold(body: child),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    locale: const Locale('en'),
+    home: Scaffold(body: child),
+  );
+
+  ButtonStyleButton deleteButton(WidgetTester tester) =>
+      tester.widget<ButtonStyleButton>(
+        find.ancestor(
+          of: find.byIcon(Icons.delete_outline),
+          matching: find.bySubtype<ButtonStyleButton>(),
+        ),
       );
 
   testWidgets('Delete is enabled when count > 0', (tester) async {
     var cleared = 0;
     var deleted = 0;
-    await tester.pumpWidget(wrap(TransactionSelectionBar(
-      selectedCount: 3,
-      onClear: () => cleared++,
-      onDelete: () => deleted++,
-    )));
-    final deleteBtn = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.delete));
-    expect(deleteBtn.onPressed, isNotNull);
+    await tester.pumpWidget(
+      wrap(
+        TransactionSelectionBar(
+          selectedCount: 3,
+          onClear: () => cleared++,
+          onDelete: () => deleted++,
+        ),
+      ),
+    );
+    expect(find.text('3 selected'), findsOneWidget);
+    expect(deleteButton(tester).onPressed, isNotNull);
 
-    await tester.tap(find.widgetWithIcon(IconButton, Icons.delete));
+    await tester.tap(find.byIcon(Icons.delete_outline));
     await tester.pump();
     expect(deleted, 1);
 
@@ -32,12 +44,15 @@ void main() {
   });
 
   testWidgets('Delete is disabled when count is 0', (tester) async {
-    await tester.pumpWidget(wrap(TransactionSelectionBar(
-      selectedCount: 0,
-      onClear: () {},
-      onDelete: () {},
-    )));
-    final deleteBtn = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.delete));
-    expect(deleteBtn.onPressed, isNull);
+    await tester.pumpWidget(
+      wrap(
+        TransactionSelectionBar(
+          selectedCount: 0,
+          onClear: () {},
+          onDelete: () {},
+        ),
+      ),
+    );
+    expect(deleteButton(tester).onPressed, isNull);
   });
 }

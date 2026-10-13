@@ -270,7 +270,12 @@ class SpoolCreate with _$SpoolCreate {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double price,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    // Go decodes into time.Time, which needs RFC 3339 — a bare
+    // `YYYY-MM-DD` is rejected (the web client appends `T00:00:00Z` too).
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? purchaseDate,
     String? lotNumber,
     @Default('') String notes,
@@ -319,7 +324,12 @@ class SpoolBatchCreate with _$SpoolBatchCreate {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double price,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    // Go decodes into time.Time, which needs RFC 3339 — a bare
+    // `YYYY-MM-DD` is rejected (the web client appends `T00:00:00Z` too).
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? purchaseDate,
     String? lotNumber,
     @Default('') String notes,
@@ -524,7 +534,9 @@ class PrintJobCreate with _$PrintJobCreate {
     required double weightUsed,
     @Default(0) int durationMins,
     @Default('completed') String status,
-    required DateTime printedAt,
+    // UTC with offset: a local `toIso8601String()` has no zone and Go's
+    // time.Time decoder rejects it.
+    @JsonKey(toJson: apiDateTime) required DateTime printedAt,
     @Default('') String printerName,
     @Default('') String notes,
     @Default('manual') String source,
@@ -540,6 +552,11 @@ class PrintJobCreate with _$PrintJobCreate {
 class PrintJobUpdate with _$PrintJobUpdate {
   const factory PrintJobUpdate({
     @JsonKey(includeIfNull: false) String? name,
+    // PRT2: correctable after creation; the backend moves the spool's used
+    // weight by the difference for completed jobs. A null printerId means
+    // "unchanged" (the backend can't clear it).
+    @JsonKey(includeIfNull: false) double? weightUsed,
+    @JsonKey(includeIfNull: false) String? printerId,
     @JsonKey(includeIfNull: false) int? durationMins,
     @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
@@ -895,6 +912,8 @@ class CatalogImportError with _$CatalogImportError {
   const factory CatalogImportError({
     required String externalId,
     required String error,
+    // PRT9: `validation_failed` | `invalid_filament` | `import_failed`.
+    @Default('') String code,
   }) = _CatalogImportError;
 
   factory CatalogImportError.fromJson(Map<String, dynamic> json) =>
@@ -1309,6 +1328,7 @@ class PrinterCreate with _$PrinterCreate {
     required String moonrakerUrl,
     @Default('') String apiKey,
     String? activeSpoolId,
+    @Default(true) bool enabled,
   }) = _PrinterCreate;
 
   factory PrinterCreate.fromJson(Map<String, dynamic> json) =>
@@ -1549,21 +1569,21 @@ Map<String, dynamic> manufacturerUpdateToJson(ManufacturerUpdate u) {
 /// - `weightTotal`, `price`, `purchaseDate`, `openedAt`, `archived`,
 ///   `lotNumber`, `notes`, `visibility`, `materialId`, `volumeTotal`,
 ///   `volumeUsed`, `emptySpoolWeight`: omit if null, emit if set.
-/// - `locationId`: backend treats `null LocationID` as "clear", so we
-///   must guard against accidental clears. The three-state
-///   [SpoolUpdate.clearLocationId] flag drives the behaviour:
-///   omit → don't emit `locationId` (the caller meant "don't touch" and
-///   set `clearLocationId: false` + `locationId: null`).
-///   set → emit the uuid.
-///   clear → emit `locationId: null` + `clearLocationId: true`.
+/// - `locationId` (PRT3): omitted key = unchanged, `null` = clear. The
+///   [SpoolUpdate.clearLocationId] flag drives it: omit → no key; set →
+///   the uuid; clear → `locationId: null`.
 /// - `extraFields`: triple-state via [SpoolUpdate.clearExtraFields].
 Map<String, dynamic> spoolUpdateToJson(SpoolUpdate u) {
   final json = <String, dynamic>{};
 
   if (u.weightTotal != null) json['weightTotal'] = u.weightTotal;
   if (u.price != null) json['price'] = u.price;
-  if (u.purchaseDate != null) json['purchaseDate'] = u.purchaseDate;
-  if (u.openedAt != null) json['openedAt'] = u.openedAt;
+  // Raw DateTime values are not JSON-encodable (Dio throws); Go wants
+  // RFC 3339, so the calendar date goes out as midnight UTC.
+  if (u.purchaseDate != null) {
+    json['purchaseDate'] = apiDateWithMidnightUTC(u.purchaseDate!);
+  }
+  if (u.openedAt != null) json['openedAt'] = apiDateTime(u.openedAt!);
   if (u.archived != null) json['archived'] = u.archived;
   if (u.lotNumber != null) json['lotNumber'] = u.lotNumber;
   if (u.notes != null) json['notes'] = u.notes;
@@ -1572,7 +1592,6 @@ Map<String, dynamic> spoolUpdateToJson(SpoolUpdate u) {
 
   if (u.clearLocationId) {
     json['locationId'] = null;
-    json['clearLocationId'] = true;
   } else if (u.locationId != null) {
     json['locationId'] = u.locationId;
   }
@@ -1581,8 +1600,10 @@ Map<String, dynamic> spoolUpdateToJson(SpoolUpdate u) {
   if (u.volumeUsed != null) json['volumeUsed'] = u.volumeUsed;
   if (u.emptySpoolWeight != null) json['emptySpoolWeight'] = u.emptySpoolWeight;
 
+  // Backend `*map` pointer: JSON null decodes to "don't touch", so a clear
+  // must send an empty map.
   if (u.clearExtraFields) {
-    json['extraFields'] = null;
+    json['extraFields'] = <String, dynamic>{};
   } else if (u.extraFields != null) {
     json['extraFields'] = u.extraFields;
   }
@@ -1603,6 +1624,8 @@ Map<String, dynamic> printerCreateToJson(PrinterCreate c) {
   };
   if (c.apiKey.isNotEmpty) json['apiKey'] = c.apiKey;
   if (c.activeSpoolId != null) json['activeSpoolId'] = c.activeSpoolId;
+  // PRT8: `false` creates the printer unmonitored; omitted = monitored.
+  if (!c.enabled) json['enabled'] = false;
   return json;
 }
 

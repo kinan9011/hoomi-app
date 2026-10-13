@@ -22,6 +22,9 @@ void main() {
       'https://10.0.0.5/x.json',
       'https://192.168.1.1/x.json',
       'https://169.254.169.254/x.json',
+      'https://[::1]/x.json',
+      'https://[fe80::1]/x.json',
+      'https://[fd00::1]/x.json',
       '',
     ];
     for (final c in cases) {
@@ -38,6 +41,10 @@ void main() {
       'https://example.com/a.json',
       'https://raw.githubusercontent.com/foo/bar/main/x.json',
       'https://1.1.1.1/x.json',
+      // Regression: hostnames starting with "fc"/"fd" are not IPv6 ULAs.
+      'https://fdcatalog.com/x.json',
+      'https://fcbarcelona.com/x.json',
+      'https://[2606:4700::1111]/x.json',
     ];
     for (final c in cases) {
       expect(
@@ -66,9 +73,7 @@ void main() {
     // Just verify the helper directly — full widget pump hits an
     // asset-loading issue unrelated to validation behaviour.
     expect(
-      validatePrintingCatalogJsonUrl(
-        'http://example.com/x.json',
-      ),
+      validatePrintingCatalogJsonUrl('http://example.com/x.json'),
       isA<PrintingCatalogUrlInvalid>(),
     );
     // No submit was attempted via the helper; the call counter stays at 0

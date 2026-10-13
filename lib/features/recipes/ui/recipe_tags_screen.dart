@@ -2,14 +2,19 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/adaptive_shell.dart';
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/recipe_list_controller.dart';
 import '../data/recipe_tags_controller.dart';
 import '../models/recipe_models.dart';
 
@@ -58,18 +63,45 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
     }
   }
 
+  /// Runs a tag mutation and reports whether it succeeded.
+  ///
+  /// The controller swallows errors and records them in `mutationStatus`
+  /// (not `status`, which tracks list loading), so success is read from there.
   Future<bool> _runMutation(FutureOr<void> Function() mutation) async {
     try {
       await Future<void>.sync(mutation);
       if (!mounted) return false;
-      final failedAfter =
-          ref.read(recipeTagsControllerProvider).status ==
-          RecipeTagsStatus.failure;
-      return !failedAfter;
+      return ref.read(recipeTagsControllerProvider).mutationStatus ==
+          RecipeTagMutationStatus.success;
     } catch (_) {
       return false;
     }
   }
+
+  /// Opens the recipe list filtered by [tag].
+  void _showRecipesWithTag(TagOut tag) {
+    unawaited(
+      ref
+          .read(recipeListControllerProvider.notifier)
+          .applyQuery(RecipeQuery(tag: [tag.name])),
+    );
+    context.go(Routes.recipesRoot_);
+  }
+
+  /// [fallback], or the duplicate-name text when the last create/rename
+  /// failed on a name clash (the server's 409 included).
+  String _failureMessage(String fallback) {
+    final error = ref.read(recipeTagsControllerProvider).mutationError;
+    return RecipeTagsController.isDuplicateName(error)
+        ? AppLocalizations.of(context)!.recipeTagsNameDuplicate
+        : fallback;
+  }
+
+  /// Lower-cased names of the other tags, for duplicate-name validation.
+  Set<String> _otherTagNames({String? exceptId}) => {
+    for (final tag in ref.read(recipeTagsControllerProvider).tags)
+      if (tag.id != exceptId) tag.name.trim().toLowerCase(),
+  };
 
   void _showMessage(String message, {bool isError = false}) {
     if (!mounted) return;
@@ -147,7 +179,8 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
       title: l10n.recipeTagsNewTitle,
       helper: l10n.recipeTagsNewHelper,
       actionLabel: l10n.recipeTagsCreateAction,
-      failureMessage: l10n.recipeTagsCreateError,
+      failureMessage: () => _failureMessage(l10n.recipeTagsCreateError),
+      takenNames: _otherTagNames(),
       onSubmit: _createTag,
     );
   }
@@ -158,8 +191,9 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
       title: l10n.recipeTagsEditTitle,
       helper: l10n.recipeTagsEditHelper,
       actionLabel: l10n.recipeTagsSaveAction,
-      failureMessage: l10n.recipeTagsRenameError,
+      failureMessage: () => _failureMessage(l10n.recipeTagsRenameError),
       initialName: tag.name,
+      takenNames: _otherTagNames(exceptId: tag.id),
       onSubmit: (name) => _renameTag(tag, name),
     );
   }
@@ -168,8 +202,9 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
     required String title,
     required String helper,
     required String actionLabel,
-    required String failureMessage,
+    required String Function() failureMessage,
     required Future<bool> Function(String name) onSubmit,
+    required Set<String> takenNames,
     String initialName = '',
   }) async {
     final useBottomSheet = MediaQuery.sizeOf(context).width < _mediumBreakpoint;
@@ -191,6 +226,7 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
           actionLabel: actionLabel,
           failureMessage: failureMessage,
           initialName: initialName,
+          takenNames: takenNames,
           showDragHandle: true,
           onSubmit: onSubmit,
         ),
@@ -210,6 +246,7 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
             actionLabel: actionLabel,
             failureMessage: failureMessage,
             initialName: initialName,
+            takenNames: takenNames,
             showDragHandle: false,
             onSubmit: onSubmit,
           ),
@@ -263,6 +300,8 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(recipeTagsControllerProvider);
     final l10n = AppLocalizations.of(context)!;
+    final tags = [...state.tags]
+      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
     final initialLoading =
         (state.status == RecipeTagsStatus.initial ||
@@ -287,7 +326,7 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
                   constraints.maxWidth - displayFeature.right;
               if (leadingPaneWidth >= 280 && trailingPaneWidth >= 360) {
                 return _buildHingedLayout(
-                  tags: state.tags,
+                  tags: tags,
                   status: state.status,
                   displayFeature: displayFeature,
                   canCreate: canCreate,
@@ -297,14 +336,14 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
 
             if (constraints.maxWidth >= _expandedBreakpoint) {
               return _buildExpandedLayout(
-                tags: state.tags,
+                tags: tags,
                 status: state.status,
                 canCreate: canCreate,
               );
             }
 
             return _buildSinglePaneLayout(
-              tags: state.tags,
+              tags: tags,
               status: state.status,
               canCreate: canCreate,
               compact: constraints.maxWidth < _mediumBreakpoint,
@@ -317,7 +356,12 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
   }
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(leading: const BackButton());
+    // Deeper page: the AppBar implies Back when it can pop; shellLeading
+    // falls back to the drawer button on a cold deep link.
+    return AppBar(
+      leading: shellLeading(context),
+      title: Text(AppLocalizations.of(context)!.recipesTagsTitle),
+    );
   }
 
   Widget _buildSinglePaneLayout({
@@ -479,7 +523,11 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
                   const SizedBox(height: HoomiSpacing.md),
                 ],
                 if (status == RecipeTagsStatus.failure && tags.isNotEmpty) ...[
-                  _InlineLoadFailure(onRetry: _reload),
+                  HoomiInlineErrorBanner(
+                    message: l10n.recipeTagsLoadError,
+                    retryLabel: l10n.commonRetry,
+                    onRetry: () => unawaited(_reload()),
+                  ),
                   const SizedBox(height: HoomiSpacing.lg),
                 ],
                 if (!initialLoading && !initialFailure && !empty) ...[
@@ -529,6 +577,16 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
                 icon: Icons.label_outline,
                 title: l10n.recipeTagsEmptyTitle,
                 subtitle: l10n.recipeTagsEmptyBody,
+                // The overview panel already offers "Add tag" above.
+                action: includeOverview
+                    ? null
+                    : FilledButton.icon(
+                        onPressed: canCreate
+                            ? () => unawaited(_showCreateTagEditor())
+                            : null,
+                        icon: const Icon(Icons.add),
+                        label: Text(l10n.recipeTagsAdd),
+                      ),
               ),
             )
           else
@@ -550,6 +608,9 @@ class _RecipeTagsScreenState extends ConsumerState<RecipeTagsScreen> {
                     busy: _busyTagIds.contains(tag.id),
                     onRename: () => unawaited(_showRenameTagEditor(tag)),
                     onDelete: () => unawaited(_showDeleteTag(tag)),
+                    onShowRecipes: tag.recipeCount > 0
+                        ? () => _showRecipesWithTag(tag)
+                        : null,
                   );
                 }, childCount: tags.length * 2 - 1),
               ),
@@ -656,73 +717,7 @@ class _OverviewPanel extends StatelessWidget {
   }
 }
 
-class _InlineLoadFailure extends StatelessWidget {
-  const _InlineLoadFailure({required this.onRetry});
-
-  final Future<void> Function() onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final l10n = AppLocalizations.of(context)!;
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final stacked =
-            constraints.maxWidth < 520 ||
-            MediaQuery.textScalerOf(context).scale(1) > 1.3;
-        final message = Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.error_outline, color: colors.danger),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(
-              child: Text(
-                l10n.recipeTagsLoadError,
-                style: theme.textTheme.bodyMedium,
-              ),
-            ),
-          ],
-        );
-        final retry = TextButton.icon(
-          onPressed: onRetry,
-          icon: const Icon(Icons.refresh),
-          label: Text(l10n.commonRetry),
-        );
-
-        return Material(
-          color: colors.danger.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: stacked
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      message,
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: retry,
-                      ),
-                    ],
-                  )
-                : Row(
-                    children: [
-                      Expanded(child: message),
-                      const SizedBox(width: HoomiSpacing.md),
-                      retry,
-                    ],
-                  ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-enum _TagAction { rename, delete }
+enum _TagAction { showRecipes, rename, delete }
 
 class _TagTile extends StatelessWidget {
   const _TagTile({
@@ -731,12 +726,16 @@ class _TagTile extends StatelessWidget {
     required this.busy,
     required this.onRename,
     required this.onDelete,
+    this.onShowRecipes,
   });
 
   final TagOut tag;
   final bool busy;
   final VoidCallback onRename;
   final VoidCallback onDelete;
+
+  /// Null when the tag is unused, which hides the action.
+  final VoidCallback? onShowRecipes;
 
   @override
   Widget build(BuildContext context) {
@@ -802,6 +801,9 @@ class _TagTile extends StatelessWidget {
                     icon: const Icon(Icons.more_vert),
                     onSelected: (action) {
                       switch (action) {
+                        case _TagAction.showRecipes:
+                          onShowRecipes?.call();
+                          break;
                         case _TagAction.rename:
                           onRename();
                           break;
@@ -811,6 +813,17 @@ class _TagTile extends StatelessWidget {
                       }
                     },
                     itemBuilder: (context) => [
+                      if (onShowRecipes != null)
+                        PopupMenuItem<_TagAction>(
+                          value: _TagAction.showRecipes,
+                          child: Row(
+                            children: [
+                              const Icon(Icons.menu_book_outlined),
+                              const SizedBox(width: HoomiSpacing.sm),
+                              Expanded(child: Text(l10n.recipeTagsViewRecipes)),
+                            ],
+                          ),
+                        ),
                       PopupMenuItem<_TagAction>(
                         value: _TagAction.rename,
                         child: Row(
@@ -852,6 +865,7 @@ class _TagNameEditor extends StatefulWidget {
     required this.actionLabel,
     required this.failureMessage,
     required this.initialName,
+    required this.takenNames,
     required this.showDragHandle,
     required this.onSubmit,
   });
@@ -859,8 +873,12 @@ class _TagNameEditor extends StatefulWidget {
   final String title;
   final String helper;
   final String actionLabel;
-  final String failureMessage;
+  /// Read after a failed submit, so it can name the server's reason.
+  final String Function() failureMessage;
   final String initialName;
+
+  /// Lower-cased names already used by other tags.
+  final Set<String> takenNames;
   final bool showDragHandle;
   final Future<bool> Function(String name) onSubmit;
 
@@ -990,15 +1008,22 @@ class _TagNameEditorState extends State<_TagNameEditor> {
                   enabled: !_submitting,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.done,
+                  // Matches the backend column limit (pantry_tags.name).
+                  maxLength: 100,
                   decoration: InputDecoration(
                     labelText: l10n.recipeTagsNameLabel,
                     hintText: l10n.recipeTagsNameHint,
                     filled: true,
                     fillColor: colors.surfaceAlt,
                   ),
-                  validator: (value) => value == null || value.trim().isEmpty
-                      ? l10n.recipeTagsNameRequired
-                      : null,
+                  validator: (value) {
+                    final name = value?.trim() ?? '';
+                    if (name.isEmpty) return l10n.recipeTagsNameRequired;
+                    if (widget.takenNames.contains(name.toLowerCase())) {
+                      return l10n.recipeTagsNameDuplicate;
+                    }
+                    return null;
+                  },
                   onChanged: (_) {
                     if (_showFailure) setState(() => _showFailure = false);
                   },
@@ -1021,7 +1046,7 @@ class _TagNameEditorState extends State<_TagNameEditor> {
                               const SizedBox(width: HoomiSpacing.xs),
                               Expanded(
                                 child: Text(
-                                  widget.failureMessage,
+                                  widget.failureMessage(),
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: colors.danger,
                                   ),

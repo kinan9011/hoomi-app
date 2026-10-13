@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/printing/data/printing_extra_field_defs_controller.dart';
@@ -14,6 +16,7 @@ class _FakeRepo implements PrintingRepository {
   int createCalls = 0;
   int updateCalls = 0;
   int deleteCalls = 0;
+  Completer<void>? spoolGate;
 
   @override
   Future<List<ExtraFieldDefOut>> fetchExtraFieldDefs({
@@ -22,6 +25,7 @@ class _FakeRepo implements PrintingRepository {
   }) async {
     fetchCalls += 1;
     if (error != null) throw error!;
+    if (entity == 'spool' && spoolGate != null) await spoolGate!.future;
     switch (entity) {
       case 'spool':
         return spoolResult;
@@ -98,6 +102,21 @@ ExtraFieldDefOut _def(String name, {String entityType = 'spool'}) {
 }
 
 void main() {
+  test('a late response for the previous entity is dropped', () async {
+    final repo = _FakeRepo()
+      ..spoolResult = [_def('Old')]
+      ..manufacturerResult = [_def('Country', entityType: 'manufacturer')]
+      ..spoolGate = Completer<void>();
+    final controller = _controller(repo);
+    final slow = controller.load(); // entity = spool, held
+    await controller.setEntityType('manufacturer');
+    repo.spoolGate!.complete();
+    await slow;
+
+    expect(controller.state.entityType, 'manufacturer');
+    expect(controller.state.defs.single.name, 'Country');
+  });
+
   test('load() reaches loaded status with list', () async {
     final repo = _FakeRepo()..spoolResult = [_def('Storage'), _def('Color')];
     final controller = _controller(repo);

@@ -282,24 +282,20 @@ void main() {
       );
     }
 
-    testWidgets(
-      'photo strip header shows + button when canWrite=true and photos exist',
-      (tester) async {
-        var captured = '';
-        await tester.pumpWidget(
-          harness(
-            attachments: [_makeAttachment(type: 'photo', id: 'p1')],
-            onAddAttachment: (c) => captured = c,
-          ),
-        );
-        // Photos tile sits below several other ExpansionTiles — scroll to it.
-        await tester.ensureVisible(find.byIcon(Icons.add_a_photo_outlined));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
-        await tester.pumpAndSettle();
-        expect(captured, 'photo');
-      },
-    );
+    // Photos are not part of ItemDetailSections: the add-photo affordance
+    // lives in ItemPhotoGallery (see item_detail_layout_test.dart).
+    testWidgets('sections render no photo strip / add-photo button', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(
+          attachments: [_makeAttachment(type: 'photo', id: 'p1')],
+          onAddAttachment: (_) {},
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.add_a_photo_outlined), findsNothing);
+    });
 
     testWidgets('non-photo category header shows + button for warranty', (
       tester,

@@ -1,10 +1,8 @@
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -120,9 +118,10 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog>
   }
 
   Future<void> _print() async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
     final bytes = await _activeBytes();
     if (bytes == null) return;
-    final l10n = AppLocalizations.of(context)!;
     try {
       await Printing.layoutPdf(
         name: widget.title,
@@ -141,25 +140,29 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog>
       );
     } catch (e) {
       printLog('[LabelMakerDialog] print failed: $e');
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.qrPrintError)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.qrPrintError)));
     }
   }
 
   Future<void> _download() async {
-    final bytes = await _activeBytes();
-    if (bytes == null) return;
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
+    final bytes = await _activeBytes();
+    if (bytes == null) return;
     try {
-      final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/label-${widget.title}.png');
-      await file.writeAsBytes(bytes, flush: true);
-      await Share.shareXFiles([
-        XFile(file.path, mimeType: 'image/png'),
+      // In-memory XFile: works on web too, and the item name never becomes
+      // part of a filesystem path (a "/" in it used to break the save).
+      final safeName = widget.title
+          .replaceAll(RegExp(r'[^\w\- ]+', unicode: true), '_')
+          .trim();
+      final result = await Share.shareXFiles([
+        XFile.fromData(
+          bytes,
+          mimeType: 'image/png',
+          name: 'label-${safeName.isEmpty ? 'item' : safeName}.png',
+        ),
       ], text: widget.title);
+      if (result.status == ShareResultStatus.dismissed) return;
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.labelMakerDownloadSuccess)),
       );
@@ -231,7 +234,11 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog>
             backgroundColor: Colors.white,
           ),
           const SizedBox(height: 8),
-          Text(widget.qrPayload, style: Theme.of(context).textTheme.labelSmall),
+          SelectableText(
+            widget.qrPayload,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
         ],
       ),
     );

@@ -14,6 +14,8 @@ class FoodExpiryStatsChip extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final stats = ref.watch(foodExpiryStatsProvider).valueOrNull;
+    // Hidden until loaded: "0 expired" while fetching would be misleading.
+    if (stats == null) return const SizedBox.shrink();
 
     return Wrap(
       spacing: HoomiSpacing.xs,
@@ -21,12 +23,12 @@ class FoodExpiryStatsChip extends ConsumerWidget {
       children: [
         _ExpiryCountChip(
           icon: Icons.event_busy_outlined,
-          label: l10n.foodExpiryStatsExpired(stats?.expiredCount ?? 0),
+          label: l10n.foodExpiryStatsExpired(stats.expiredCount),
           color: colors.danger,
         ),
         _ExpiryCountChip(
           icon: Icons.event_outlined,
-          label: l10n.foodExpiryStatsSoon(stats?.expiringSoonCount ?? 0),
+          label: l10n.foodExpiryStatsSoon(stats.expiringSoonCount),
           color: colors.warning,
         ),
       ],
@@ -52,32 +54,33 @@ class _ExpiryCountChip extends StatelessWidget {
         ? Color.lerp(color, colors.ink, 0.58)!
         : color;
 
-    return Semantics(
-      label: label,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.sm,
-          vertical: HoomiSpacing.xs,
-        ),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          border: Border.all(color: color.withValues(alpha: 0.28)),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: foreground),
-            const SizedBox(width: HoomiSpacing.xs),
-            Text(
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: HoomiSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        border: Border.all(color: color.withValues(alpha: 0.28)),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: foreground),
+          const SizedBox(width: HoomiSpacing.xs),
+          Flexible(
+            child: Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: foreground,
                 fontWeight: FontWeight.w700,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

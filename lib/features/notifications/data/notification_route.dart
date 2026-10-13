@@ -20,17 +20,27 @@ final _payloadRoutes = <String, String Function(String id)>{
 };
 
 /// Topic prefix → module root, used when the payload carries no known id.
+/// Checked in order, so a longer prefix must come before a shorter one that
+/// it starts with.
 const _topicRoots = <String, String>{
+  'inventory': Routes.items_,
   'item': Routes.items_,
+  'warranty': Routes.items_,
+  'low_stock': Routes.items_, // core item low stock (backend route.go)
   'maintenance': Routes.maintenance_,
+  'location': Routes.locations_,
   'pantry': Routes.pantryRoot_,
   'food': Routes.pantryRoot_,
+  'supplies': Routes.pantrySupplies_,
+  'supply': Routes.pantrySupplies_,
   'shopping': Routes.shoppingRoot_,
   'recipe': Routes.recipesRoot_,
   'subscription': Routes.subscriptionTrackerRoot_,
   'printing': Routes.printingRoot_,
   'utilities': Routes.utilitiesRoot_,
-  'expenses': Routes.expensesRoot_,
+  'utility': Routes.utilitiesRoot_,
+  'meter': Routes.utilitiesRoot_,
+  'expense': Routes.expensesRoot_,
   'wardrobe': Routes.wardrobeRoot_,
 };
 

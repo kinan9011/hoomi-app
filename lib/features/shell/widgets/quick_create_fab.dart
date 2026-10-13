@@ -28,21 +28,8 @@ class QuickCreateFab extends ConsumerWidget {
     return FloatingActionButton(
       heroTag: null,
       tooltip: AppLocalizations.of(context)!.quickCreateTitle,
-      onPressed: () => _showQuickCreate(context, flags),
+      onPressed: () => show(context, ref),
       child: const Icon(Icons.add),
-    );
-  }
-
-  void _showQuickCreate(BuildContext context, _CreateFlags flags) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => flags.toSheet(),
     );
   }
 
@@ -69,9 +56,9 @@ class QuickCreateFab extends ConsumerWidget {
 
   static _CreateFlags _resolvePermissions(AuthUser user, Set<String> usable) {
     return _CreateFlags(
-      canItems: user.can('items:write'),
-      canLocations: user.can('locations:write'),
-      canTags: user.can('tags:write'),
+      canItems: user.can('items:create'),
+      canLocations: user.can('locations:create'),
+      canTags: user.can('tags:create'),
       // No granular permission strings exist for pantry/supplies/shopping/recipes
       // write yet — backend enforces on the create endpoints themselves.
       // Ponytail: show affordances unconditionally (module-gated only);

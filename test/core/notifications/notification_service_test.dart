@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -49,6 +51,39 @@ void main() {
 
       expect(delivered, isEmpty);
       expect(NotificationService.instance.consumePendingRoute(), isNull);
+    });
+
+    test('ignores payloads that are not in-app paths', () {
+      final delivered = <String>[];
+      NotificationService.instance.onNotificationTap = delivered.add;
+
+      for (final payload in const [
+        'https://evil.example/x',
+        '//evil.example/x',
+        'items/1',
+      ]) {
+        NotificationService.instance.handleNotificationTap(payload);
+      }
+
+      expect(delivered, isEmpty);
+    });
+
+    test('reads the target route from FCM data', () {
+      expect(
+        NotificationService.routeFromPushData(const {'route': '/items/42'}),
+        '/items/42',
+      );
+      expect(NotificationService.routeFromPushData(const {}), isNull);
+      expect(
+        NotificationService.routeFromPushData(const {'route': 42}),
+        isNull,
+      );
+      expect(
+        NotificationService.routeFromPushData(const {
+          'route': 'https://evil.example',
+        }),
+        isNull,
+      );
     });
   });
 
@@ -110,9 +145,26 @@ void main() {
     test(
       'init() is idempotent — second call returns without re-initialising',
       () async {
+        // Local notifications must initialise independently of Firebase
+        // (unavailable here) so background-alert taps still route — and
+        // exactly once, even though the Firebase half keeps failing.
+        AndroidFlutterLocalNotificationsPlugin.registerWith();
+        final calls = <String>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+              const MethodChannel('dexterous.com/flutter/local_notifications'),
+              (call) async {
+                calls.add(call.method);
+                return call.method == 'initialize' ? true : null;
+              },
+            );
+
         // Both calls must complete without throwing even without Firebase.
         await expectLater(NotificationService.instance.init(), completes);
         await expectLater(NotificationService.instance.init(), completes);
+
+        expect(calls.where((m) => m == 'initialize'), hasLength(1));
+        expect(calls, contains('createNotificationChannel'));
       },
     );
   });

@@ -1,30 +1,44 @@
-// Photo list/upload/patch/delete + cutout save/discard (task 5). Built to
-// the full frozen contract (test/features/wardrobe/fixtures/contracts/
-// media.md) even though uploaded bytes are currently discarded server-side
-// — there is no display URL on WardrobePhoto, so this renders metadata
-// placeholders, never a fabricated image. Multipart mechanics copied from
-// RecipeGalleryManager / RecipesRepository.uploadPhoto.
+// Item photos: list/upload/patch/delete + cutout save/discard (media.md).
+// Photos are rendered from the host attachment endpoint
+// (`/api/v1/items/{itemId}/attachments/{attachmentId}`): the wardrobe
+// upload handler writes the bytes to the host attachment bucket and links
+// an Attachment row to the item (mediasvc.RegisterPhoto), so the same
+// authenticated image route the Items feature uses serves them.
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../../core/api/app_exception.dart';
+import '../../../../../core/api/dio_provider.dart';
+import '../../../../../core/api/items_api_paths.dart';
+import '../../../../../core/api/server_config_provider.dart';
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../../core/widgets/hoomi_network_image.dart';
+import '../../../../../core/widgets/image_viewer/image_viewer_entry.dart';
+import '../../../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_item_detail_controller.dart';
 import '../../../models/wardrobe_core_models.dart';
+import '../wardrobe_item_format.dart';
 
-const List<String> kWardrobePhotoTypes = <String>[
-  'front',
-  'back',
-  'side',
-  'detail',
-  'tag',
-  'other',
-];
+/// Absolute URL of a wardrobe photo's image bytes (host attachment route).
+String wardrobePhotoUrl(String baseUrl, String itemId, WardrobePhoto photo) =>
+    '$baseUrl${ItemsApiPaths.itemAttachment(itemId, photo.attachmentId)}';
+
+DioMediaType _mediaTypeFor(String filename) {
+  final lower = filename.toLowerCase();
+  if (lower.endsWith('.png')) return DioMediaType('image', 'png');
+  if (lower.endsWith('.webp')) return DioMediaType('image', 'webp');
+  if (lower.endsWith('.heic')) return DioMediaType('image', 'heic');
+  if (lower.endsWith('.gif')) return DioMediaType('image', 'gif');
+  return DioMediaType('image', 'jpeg');
+}
+
+enum _PhotoAction { setCover, settings, saveCutout, discardCutout, delete }
 
 class WardrobePhotoSection extends ConsumerStatefulWidget {
   const WardrobePhotoSection({
@@ -44,15 +58,30 @@ class WardrobePhotoSection extends ConsumerStatefulWidget {
 }
 
 class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
-  bool _uploading = false;
+  bool _busy = false;
 
   WardrobeItemDetailController get _controller =>
       ref.read(wardrobeItemDetailControllerProvider(widget.itemId).notifier);
 
-  Future<void> _chooseSourceAndUpload() async {
+  String _errorText(String fallback) {
+    final error = ref
+        .read(wardrobeItemDetailControllerProvider(widget.itemId))
+        .photoError;
+    return error == null ? fallback : userErrorMessage(error, fallback);
+  }
+
+  void _snack(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<ImageSource?> _chooseSource() {
     final l10n = AppLocalizations.of(context)!;
-    final source = await showModalBottomSheet<ImageSource>(
+    return showModalBottomSheet<ImageSource>(
       context: context,
+      constraints: const BoxConstraints(maxWidth: 560),
       builder: (sheetContext) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -71,63 +100,93 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
         ),
       ),
     );
-    if (source == null || !mounted) return;
-    await _pickAndUpload(source);
   }
 
-  Future<void> _pickAndUpload(ImageSource source) async {
+  Future<MultipartFile?> _pickFile() async {
+    final source = await _chooseSource();
+    if (source == null || !mounted) return null;
     final file = await ImagePicker().pickImage(
       source: source,
       imageQuality: 85,
+      maxWidth: 2400,
     );
-    if (file == null || !mounted) return;
+    if (file == null || !mounted) return null;
+    final bytes = await file.readAsBytes();
+    return MultipartFile.fromBytes(
+      bytes,
+      filename: file.name,
+      contentType: _mediaTypeFor(file.name),
+    );
+  }
 
-    setState(() => _uploading = true);
+  Future<void> _upload() async {
     final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
     try {
-      final bytes = await file.readAsBytes();
-      if (!mounted) return;
-      final formData = FormData.fromMap({
-        'file': MultipartFile.fromBytes(bytes, filename: file.name),
-      });
-      final ok = await _controller.uploadPhoto(formData);
-      if (!mounted) return;
-      messenger
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(
-              ok
-                  ? l10n.wardrobeDetailPhotoUploadSuccess
-                  : l10n.wardrobeDetailPhotoUploadError,
-            ),
-          ),
-        );
+      final file = await _pickFile();
+      if (file == null || !mounted) return;
+      setState(() => _busy = true);
+      final isFirst = widget.photos.isEmpty;
+      final ok = await _controller.uploadPhoto(
+        FormData.fromMap({
+          'file': file,
+          'photo_type': isFirst ? 'front' : 'detail',
+          if (isFirst) 'is_cover': 'true',
+        }),
+      );
+      _snack(
+        ok
+            ? l10n.wardrobeDetailPhotoUploadSuccess
+            : _errorText(l10n.wardrobeDetailPhotoUploadError),
+      );
     } catch (_) {
-      if (!mounted) return;
-      messenger
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.wardrobeDetailPhotoUploadError)),
-        );
+      _snack(l10n.wardrobeDetailPhotoUploadError);
     } finally {
-      if (mounted) setState(() => _uploading = false);
+      if (mounted) setState(() => _busy = false);
     }
   }
 
+  Future<void> _saveCutout(WardrobePhoto photo) async {
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      final file = await _pickFile();
+      if (file == null || !mounted) return;
+      setState(() => _busy = true);
+      final ok = await _controller.saveCutout(
+        photo.id,
+        FormData.fromMap({'file': file, 'method': 'manual'}),
+      );
+      _snack(
+        ok
+            ? l10n.wardrobeDetailPhotoCutoutSaveSuccess
+            : _errorText(l10n.wardrobeDetailPhotoCutoutSaveError),
+      );
+    } catch (_) {
+      _snack(l10n.wardrobeDetailPhotoCutoutSaveError);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _discardCutout(WardrobePhoto photo) async {
+    final l10n = AppLocalizations.of(context)!;
+    setState(() => _busy = true);
+    final ok = await _controller.discardCutout(photo.id);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    _snack(
+      ok
+          ? l10n.wardrobeDetailPhotoCutoutDiscardSuccess
+          : _errorText(l10n.wardrobeDetailPhotoCutoutDiscardError),
+    );
+  }
+
   Future<void> _setCover(WardrobePhoto photo) async {
+    final l10n = AppLocalizations.of(context)!;
     final ok = await _controller.patchPhoto(
       photo.id,
       const WardrobePhotoPatchRequest(cover: true),
     );
-    if (!mounted) return;
-    if (!ok) {
-      _showError(
-        context,
-        AppLocalizations.of(context)!.wardrobeDetailPhotoUpdateError,
-      );
-    }
+    if (!ok) _snack(_errorText(l10n.wardrobeDetailPhotoUpdateError));
   }
 
   Future<void> _editSettings(WardrobePhoto photo) async {
@@ -138,8 +197,7 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
     );
     if (result == null || !mounted) return;
     final ok = await _controller.patchPhoto(photo.id, result);
-    if (!mounted) return;
-    if (!ok) _showError(context, l10n.wardrobeDetailPhotoUpdateError);
+    if (!ok) _snack(_errorText(l10n.wardrobeDetailPhotoUpdateError));
   }
 
   Future<void> _deletePhoto(WardrobePhoto photo) async {
@@ -164,30 +222,18 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
     );
     if (confirmed != true || !mounted) return;
     final ok = await _controller.deletePhoto(photo.id);
-    if (!mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            ok
-                ? l10n.wardrobeDetailPhotoDeleteSuccess
-                : l10n.wardrobeDetailPhotoDeleteError,
-          ),
-        ),
-      );
+    _snack(
+      ok
+          ? l10n.wardrobeDetailPhotoDeleteSuccess
+          : _errorText(l10n.wardrobeDetailPhotoDeleteError),
+    );
   }
 
-  void _showError(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  void _showActions(WardrobePhoto photo) {
+  Future<void> _showActions(WardrobePhoto photo) async {
     final l10n = AppLocalizations.of(context)!;
-    showModalBottomSheet<void>(
+    final danger = Theme.of(context).extension<HoomiColors>()!.danger;
+    final hasActiveCutout = photo.hasCutout && !photo.cutoutDiscarded;
+    final action = await showModalBottomSheet<_PhotoAction>(
       context: context,
       isScrollControlled: true,
       constraints: const BoxConstraints(maxWidth: 560),
@@ -206,43 +252,74 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
                 ListTile(
                   leading: const Icon(Icons.star_outline_rounded),
                   title: Text(l10n.wardrobeDetailPhotoSetCover),
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    _setCover(photo);
-                  },
+                  onTap: () =>
+                      Navigator.pop(sheetContext, _PhotoAction.setCover),
                 ),
               ListTile(
                 leading: const Icon(Icons.tune_outlined),
-                title: Text(l10n.wardrobeDetailPhotoTypeLabel),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  _editSettings(photo);
-                },
+                title: Text(l10n.wardrobeDetailPhotoSettingsTitle),
+                onTap: () => Navigator.pop(sheetContext, _PhotoAction.settings),
               ),
               ListTile(
-                leading: Icon(
-                  Icons.delete_outline,
-                  color: Theme.of(
-                    sheetContext,
-                  ).extension<HoomiColors>()!.danger,
+                leading: const Icon(Icons.content_cut_outlined),
+                title: Text(l10n.wardrobeDetailPhotoCutoutSave),
+                onTap: () =>
+                    Navigator.pop(sheetContext, _PhotoAction.saveCutout),
+              ),
+              if (hasActiveCutout)
+                ListTile(
+                  leading: const Icon(Icons.layers_clear_outlined),
+                  title: Text(l10n.wardrobeDetailPhotoCutoutDiscard),
+                  onTap: () =>
+                      Navigator.pop(sheetContext, _PhotoAction.discardCutout),
                 ),
+              ListTile(
+                leading: Icon(Icons.delete_outline, color: danger),
                 title: Text(
                   l10n.wardrobeDetailPhotoDelete,
-                  style: TextStyle(
-                    color: Theme.of(
-                      sheetContext,
-                    ).extension<HoomiColors>()!.danger,
-                  ),
+                  style: TextStyle(color: danger),
                 ),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  _deletePhoto(photo);
-                },
+                onTap: () => Navigator.pop(sheetContext, _PhotoAction.delete),
               ),
             ],
           ),
         ),
       ),
+    );
+    if (action == null || !mounted) return;
+    switch (action) {
+      case _PhotoAction.setCover:
+        await _setCover(photo);
+      case _PhotoAction.settings:
+        await _editSettings(photo);
+      case _PhotoAction.saveCutout:
+        await _saveCutout(photo);
+      case _PhotoAction.discardCutout:
+        await _discardCutout(photo);
+      case _PhotoAction.delete:
+        await _deletePhoto(photo);
+    }
+  }
+
+  void _openViewer(int index) {
+    final baseUrl = ref.read(currentBaseUrlProvider);
+    final token = ref.read(activeAuthTokenProvider);
+    final opened = widget.photos[index];
+    final viewable = [
+      for (final photo in widget.photos)
+        if (!photo.private || widget.canManage) photo,
+    ];
+    ImageViewer.open(
+      context,
+      images: [
+        for (final photo in viewable)
+          ViewerImage.url(
+            wardrobePhotoUrl(baseUrl, widget.itemId, photo),
+            heroTag: 'wardrobe-photo-${photo.id}',
+            accessToken: token,
+          ),
+      ],
+      initialIndex: viewable.indexOf(opened),
     );
   }
 
@@ -250,37 +327,14 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final baseUrl = ref.watch(currentBaseUrlProvider);
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.wardrobeDetailPhotosStorageNotice,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-              ),
-            ),
-            if (widget.canManage)
-              IconButton(
-                tooltip: l10n.wardrobeDetailPhotosAddAction,
-                onPressed: _uploading ? null : _chooseSourceAndUpload,
-                icon: _uploading
-                    ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.add_a_photo_outlined),
-              ),
-          ],
-        ),
-        const SizedBox(height: HoomiSpacing.sm),
         if (widget.photos.isEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
             child: Text(
               l10n.wardrobeDetailPhotosEmpty,
               style: Theme.of(
@@ -309,13 +363,32 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
                   final photo = widget.photos[index];
                   return _PhotoTile(
                     photo: photo,
-                    canManage: widget.canManage,
-                    onTap: widget.canManage ? () => _showActions(photo) : null,
+                    imageUrl: wardrobePhotoUrl(baseUrl, widget.itemId, photo),
+                    canManage: widget.canManage && !_busy,
+                    locked: photo.private && !widget.canManage,
+                    onOpen: () => _openViewer(index),
+                    onActions: () => _showActions(photo),
                   );
                 },
               );
             },
           ),
+        if (widget.canManage) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: _busy ? null : _upload,
+              icon: _busy
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.add_a_photo_outlined),
+              label: Text(l10n.wardrobeDetailPhotosAddAction),
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -324,67 +397,104 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
 class _PhotoTile extends StatelessWidget {
   const _PhotoTile({
     required this.photo,
+    required this.imageUrl,
     required this.canManage,
-    required this.onTap,
+    required this.locked,
+    required this.onOpen,
+    required this.onActions,
   });
 
   final WardrobePhoto photo;
+
+  /// A private photo seen by a member: shown as a lock, never loaded.
+  final bool locked;
+  final String imageUrl;
   final bool canManage;
-  final VoidCallback? onTap;
+  final VoidCallback onOpen;
+  final VoidCallback onActions;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final typeLabel = wardrobePhotoTypeLabel(l10n, photo.photoType);
 
     return Semantics(
-      button: canManage,
-      label: photo.photoType,
+      button: true,
+      image: true,
+      label: typeLabel,
       child: Material(
         color: colors.surfaceAlt,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: onTap,
+          onTap: locked ? null : onOpen,
+          onLongPress: canManage ? onActions : null,
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Center(
-                child: Icon(
-                  Icons.image_outlined,
-                  size: 40,
-                  color: colors.inkMuted,
-                ),
-              ),
-              if (photo.isCover)
-                PositionedDirectional(
-                  top: HoomiSpacing.xs,
-                  start: HoomiSpacing.xs,
-                  child: _Badge(
-                    icon: Icons.star_rounded,
-                    tooltip: l10n.wardrobeDetailPhotoCover,
-                    color: colors.warning,
-                  ),
-                ),
-              if (photo.private)
-                PositionedDirectional(
-                  bottom: HoomiSpacing.xs,
-                  start: HoomiSpacing.xs,
-                  child: _Badge(
-                    icon: Icons.lock_outline,
-                    tooltip: l10n.wardrobeDetailPhotoPrivateLabel,
+              // Private photos are owner-only: the attachment route 403s for
+              // members (WR21), so never request one without manage rights.
+              if (locked)
+                Center(
+                  child: Icon(
+                    Icons.lock_outline,
+                    size: 40,
                     color: colors.inkMuted,
                   ),
+                )
+              else
+                HoomiNetworkImage(
+                  url: imageUrl,
+                  thumbWidth: 400,
+                  heroTag: 'wardrobe-photo-${photo.id}',
+                  errorWidget: Center(
+                    child: Icon(
+                      Icons.image_outlined,
+                      size: 40,
+                      color: colors.inkMuted,
+                    ),
+                  ),
                 ),
+              PositionedDirectional(
+                bottom: HoomiSpacing.xs,
+                start: HoomiSpacing.xs,
+                end: HoomiSpacing.xs,
+                child: Wrap(
+                  spacing: HoomiSpacing.xs,
+                  runSpacing: HoomiSpacing.xs,
+                  children: [
+                    if (photo.isCover)
+                      _Badge(
+                        icon: Icons.star_rounded,
+                        tooltip: l10n.wardrobeDetailPhotoCover,
+                        color: colors.warning,
+                      ),
+                    if (photo.private)
+                      _Badge(
+                        icon: Icons.lock_outline,
+                        tooltip: l10n.wardrobeDetailPhotoPrivateLabel,
+                        color: colors.inkMuted,
+                      ),
+                    if (photo.hasCutout && !photo.cutoutDiscarded)
+                      _Badge(
+                        icon: Icons.content_cut_outlined,
+                        tooltip: l10n.wardrobeDetailPhotoCutoutBadge,
+                        color: colors.accent,
+                      ),
+                  ],
+                ),
+              ),
               if (canManage)
                 PositionedDirectional(
                   top: 0,
                   end: 0,
                   child: IconButton(
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).moreButtonTooltip,
-                    onPressed: onTap,
+                    tooltip: l10n.wardrobeDetailPhotoOpenActions,
+                    style: IconButton.styleFrom(
+                      backgroundColor: colors.surface.withValues(alpha: 0.85),
+                    ),
+                    onPressed: onActions,
                     icon: const Icon(Icons.more_vert_rounded, size: 20),
                   ),
                 ),
@@ -453,9 +563,10 @@ class _PhotoSettingsDialogState extends State<_PhotoSettingsDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final types = <String>{...kWardrobePhotoTypes, _photoType};
 
     return AlertDialog(
-      title: Text(l10n.wardrobeDetailPhotoTypeLabel),
+      title: Text(l10n.wardrobeDetailPhotoSettingsTitle),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -463,12 +574,19 @@ class _PhotoSettingsDialogState extends State<_PhotoSettingsDialog> {
           children: [
             DropdownButtonFormField<String>(
               initialValue: _photoType,
+              isExpanded: true,
               decoration: InputDecoration(
                 labelText: l10n.wardrobeDetailPhotoTypeLabel,
               ),
               items: [
-                for (final type in kWardrobePhotoTypes)
-                  DropdownMenuItem(value: type, child: Text(type)),
+                for (final type in types)
+                  DropdownMenuItem(
+                    value: type,
+                    child: Text(
+                      wardrobePhotoTypeLabel(l10n, type),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
               ],
               onChanged: (value) =>
                   setState(() => _photoType = value ?? _photoType),
@@ -502,7 +620,9 @@ class _PhotoSettingsDialogState extends State<_PhotoSettingsDialog> {
         FilledButton(
           onPressed: () => Navigator.of(context).pop(
             WardrobePhotoPatchRequest(
-              photoType: _photoType,
+              photoType: _photoType == widget.photo.photoType
+                  ? null
+                  : _photoType,
               // Sent together: PATCH is all-or-nothing for this trio (see
               // media.md) — never send just one of the three.
               private: _private,

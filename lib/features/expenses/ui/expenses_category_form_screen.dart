@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,12 +14,8 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../data/category_form_controller.dart';
 import '../data/category_list_controller.dart';
 import '../models/expenses_models.dart';
+import 'widgets/category_tile.dart';
 import 'widgets/category_type_badge.dart';
-
-// Optional app bar integration placeholders per design system contract:
-// final bool showAppBar;
-// this.showAppBar = true,
-// appBar: widget.showAppBar ? _buildAppBar(context, l10n) : null,
 
 const List<String> kCategoryColors = [
   '#F44336', // Red
@@ -38,9 +36,21 @@ const List<String> kCategoryColors = [
   '#795548', // Brown
 ];
 
-const List<({String label, List<String> icons})> kIconCategories = [
+/// Icon picker groups. Labels are resolved through l10n at build time.
+enum _IconGroup {
+  food,
+  transport,
+  home,
+  health,
+  shopping,
+  entertainment,
+  finance,
+  general,
+}
+
+const List<({_IconGroup group, List<String> icons})> kIconCategories = [
   (
-    label: 'Food & Dining',
+    group: _IconGroup.food,
     icons: [
       'restaurant_outlined',
       'local_cafe_outlined',
@@ -50,7 +60,7 @@ const List<({String label, List<String> icons})> kIconCategories = [
     ],
   ),
   (
-    label: 'Transport & Travel',
+    group: _IconGroup.transport,
     icons: [
       'directions_car_outlined',
       'directions_bus_outlined',
@@ -60,7 +70,7 @@ const List<({String label, List<String> icons})> kIconCategories = [
     ],
   ),
   (
-    label: 'Home & Living',
+    group: _IconGroup.home,
     icons: [
       'home_outlined',
       'electrical_services_outlined',
@@ -70,7 +80,7 @@ const List<({String label, List<String> icons})> kIconCategories = [
     ],
   ),
   (
-    label: 'Health & Wellness',
+    group: _IconGroup.health,
     icons: [
       'medical_services_outlined',
       'fitness_center_outlined',
@@ -78,11 +88,11 @@ const List<({String label, List<String> icons})> kIconCategories = [
     ],
   ),
   (
-    label: 'Shopping',
+    group: _IconGroup.shopping,
     icons: ['shopping_bag_outlined', 'checkroom_outlined', 'devices_outlined'],
   ),
   (
-    label: 'Entertainment',
+    group: _IconGroup.entertainment,
     icons: [
       'movie_outlined',
       'music_note_outlined',
@@ -91,56 +101,30 @@ const List<({String label, List<String> icons})> kIconCategories = [
     ],
   ),
   (
-    label: 'Finance',
+    group: _IconGroup.finance,
     icons: [
       'account_balance_outlined',
       'credit_card_outlined',
       'savings_outlined',
     ],
   ),
-  (label: 'General', icons: ['category_outlined', 'more_horiz_outlined']),
+  (
+    group: _IconGroup.general,
+    icons: ['category_outlined', 'more_horiz_outlined'],
+  ),
 ];
 
-Color _hexToColor(String hex) {
-  final cleaned = hex.replaceFirst('#', '').padLeft(6, '0').substring(0, 6);
-  return Color(int.tryParse('FF$cleaned', radix: 16) ?? 0xFF9E9E9E);
-}
-
-IconData _materialIconFromName(String name) {
-  const map = <String, IconData>{
-    'restaurant_outlined': Icons.restaurant_outlined,
-    'local_cafe_outlined': Icons.local_cafe_outlined,
-    'local_grocery_store_outlined': Icons.local_grocery_store_outlined,
-    'fastfood_outlined': Icons.fastfood_outlined,
-    'liquor_outlined': Icons.liquor_outlined,
-    'directions_car_outlined': Icons.directions_car_outlined,
-    'directions_bus_outlined': Icons.directions_bus_outlined,
-    'local_taxi_outlined': Icons.local_taxi_outlined,
-    'flight_outlined': Icons.flight_outlined,
-    'train_outlined': Icons.train_outlined,
-    'home_outlined': Icons.home_outlined,
-    'electrical_services_outlined': Icons.electrical_services_outlined,
-    'water_drop_outlined': Icons.water_drop_outlined,
-    'wifi_outlined': Icons.wifi_outlined,
-    'weekend_outlined': Icons.weekend_outlined,
-    'medical_services_outlined': Icons.medical_services_outlined,
-    'fitness_center_outlined': Icons.fitness_center_outlined,
-    'local_pharmacy_outlined': Icons.local_pharmacy_outlined,
-    'shopping_bag_outlined': Icons.shopping_bag_outlined,
-    'checkroom_outlined': Icons.checkroom_outlined,
-    'devices_outlined': Icons.devices_outlined,
-    'movie_outlined': Icons.movie_outlined,
-    'music_note_outlined': Icons.music_note_outlined,
-    'sports_esports_outlined': Icons.sports_esports_outlined,
-    'book_outlined': Icons.book_outlined,
-    'account_balance_outlined': Icons.account_balance_outlined,
-    'credit_card_outlined': Icons.credit_card_outlined,
-    'savings_outlined': Icons.savings_outlined,
-    'category_outlined': Icons.category_outlined,
-    'more_horiz_outlined': Icons.more_horiz_outlined,
-  };
-  return map[name] ?? Icons.category_outlined;
-}
+String _iconGroupLabel(AppLocalizations l10n, _IconGroup group) =>
+    switch (group) {
+      _IconGroup.food => l10n.expensesCategoryIconGroupFood,
+      _IconGroup.transport => l10n.expensesCategoryIconGroupTransport,
+      _IconGroup.home => l10n.expensesCategoryIconGroupHome,
+      _IconGroup.health => l10n.expensesCategoryIconGroupHealth,
+      _IconGroup.shopping => l10n.expensesCategoryIconGroupShopping,
+      _IconGroup.entertainment => l10n.expensesCategoryIconGroupEntertainment,
+      _IconGroup.finance => l10n.expensesCategoryIconGroupFinance,
+      _IconGroup.general => l10n.expensesCategoryIconGroupGeneral,
+    };
 
 /// S5 — Category create/edit form redesigned with live preview, clean One UI form sections,
 /// category type selector, and structured icon/color customization.
@@ -165,10 +149,14 @@ class _ExpensesCategoryFormScreenState
 
   late final TextEditingController _nameController;
   String? _parentId;
+  String? _originalParentId;
   String _color = kCategoryColors[0];
   String _icon = 'category_outlined';
-  String? _categoryType; // null = both, 'income', 'expense'
+  // Backend `category_type` enum: expense | income | transfer (required).
+  String _categoryType = 'expense';
   bool _submitting = false;
+  bool _prefillScheduled = false;
+  bool _prefilled = false;
   String? _nameError;
 
   bool get _isEdit => widget.categoryId != null;
@@ -177,11 +165,6 @@ class _ExpensesCategoryFormScreenState
   void initState() {
     super.initState();
     _nameController = TextEditingController();
-    if (_isEdit) {
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => _loadExistingCategory(),
-      );
-    }
   }
 
   @override
@@ -190,41 +173,54 @@ class _ExpensesCategoryFormScreenState
     super.dispose();
   }
 
-  bool _validate(AppLocalizations l10n) {
+  bool _validate(AppLocalizations l10n, List<CategoryOut> all) {
     final name = _nameController.text.trim();
+    String? error;
     if (name.isEmpty) {
-      setState(() => _nameError = l10n.expensesCategoryNameRequired);
-      return false;
+      error = l10n.expensesCategoryNameRequired;
+    } else if (all.any(
+      (c) =>
+          c.id != widget.categoryId &&
+          c.parentId == _parentId &&
+          c.categoryType == _categoryType &&
+          c.name.trim().toLowerCase() == name.toLowerCase(),
+    )) {
+      error = l10n.expensesCategoryNameDuplicate;
     }
-    setState(() => _nameError = null);
-    return true;
+    setState(() => _nameError = error);
+    return error == null;
   }
 
-  Future<void> _loadExistingCategory() async {
-    if (!_isEdit) return;
-    final listState = ref.read(categoryListControllerProvider);
-    final c = listState.categories
-        .where((c) => c.id == widget.categoryId)
-        .firstOrNull;
-    if (c != null && mounted) {
+  /// Edit mode: fill the form once the category list has the record. Runs
+  /// from build so a deep link (list still loading) is prefilled as soon as
+  /// the list arrives instead of leaving an empty form.
+  void _maybePrefill(List<CategoryOut> categories) {
+    if (!_isEdit || _prefillScheduled) return;
+    final c = categories.where((c) => c.id == widget.categoryId).firstOrNull;
+    if (c == null) return;
+    _prefillScheduled = true;
+    // Mutating the text controller during build would notify listeners
+    // mid-build, so apply on the next frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       setState(() {
+        _prefilled = true;
         _nameController.text = c.name;
         _parentId = c.parentId;
+        _originalParentId = c.parentId;
         _color = c.color;
         _icon = c.icon;
-        _categoryType = c.categoryType;
+        _categoryType = c.categoryType ?? 'expense';
       });
-    }
+    });
   }
 
-  Future<void> _submit(AppLocalizations l10n) async {
-    if (!_validate(l10n)) return;
-    setState(() {
-      _submitting = true;
-      _nameError = null;
-    });
+  Future<void> _submit(AppLocalizations l10n, List<CategoryOut> all) async {
+    if (_submitting || !_validate(l10n, all)) return;
+    setState(() => _submitting = true);
 
     final name = _nameController.text.trim();
+    final messenger = ScaffoldMessenger.of(context);
     try {
       if (_isEdit) {
         await ref
@@ -252,17 +248,26 @@ class _ExpensesCategoryFormScreenState
               ),
             );
       }
-      if (mounted) {
-        setState(() => _submitting = false);
-        context.pop(true);
-      }
+      // Refresh the list the user returns to.
+      unawaited(ref.read(categoryListControllerProvider.notifier).load());
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            _isEdit
+                ? l10n.expensesCategoryUpdatedSuccess
+                : l10n.expensesCategorySavedSuccess,
+          ),
+        ),
+      );
+      context.pop(true);
     } catch (_) {
-      if (mounted) {
-        setState(() => _submitting = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.expensesCategorySaveError)));
-      }
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesCategorySaveError)),
+      );
     }
   }
 
@@ -271,17 +276,30 @@ class _ExpensesCategoryFormScreenState
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final listState = ref.watch(categoryListControllerProvider);
+    final all = listState.categories;
+    _maybePrefill(all);
 
-    final parentCandidates = listState.categories
-        .where((c) => c.parentId == null && c.id != widget.categoryId)
+    // Backend rules: max depth 2 (parent must be top-level) and a child must
+    // share its parent's type. A category that has subcategories cannot
+    // become a child itself.
+    final hasChildren =
+        _isEdit && all.any((c) => c.parentId == widget.categoryId);
+    final parentCandidates = all
+        .where(
+          (c) =>
+              c.parentId == null &&
+              c.id != widget.categoryId &&
+              c.categoryType == _categoryType,
+        )
         .toList();
+    final parentValue = parentCandidates.any((c) => c.id == _parentId)
+        ? _parentId
+        : null;
 
     final titleText = _isEdit
         ? l10n.expensesEditCategoryTitle
         : l10n.expensesAddCategoryTitle;
 
-    // When optional app bar support is enabled, hide page header so the title
-    // and navigation action remain single-source.
     return Scaffold(
       appBar: widget.showAppBar ? _buildAppBar(context, titleText) : null,
       bottomNavigationBar: HoomiOneUiSubmitBar(
@@ -289,9 +307,9 @@ class _ExpensesCategoryFormScreenState
         submitLabel: _isEdit
             ? l10n.expensesCategorySaveChanges
             : l10n.expensesCategorySave,
-        cancelLabel: l10n.expensesDeleteCategoryCancel,
+        cancelLabel: l10n.commonCancel,
         onCancel: () => Navigator.of(context).pop(),
-        onSubmit: _submitting ? null : () => _submit(l10n),
+        onSubmit: _submitting ? null : () => _submit(l10n, all),
       ),
       body: SafeArea(
         top: !widget.showAppBar,
@@ -319,48 +337,56 @@ class _ExpensesCategoryFormScreenState
                   child: TextFormField(
                     controller: _nameController,
                     autofocus: !_isEdit,
+                    maxLength: 64,
                     textCapitalization: TextCapitalization.sentences,
+                    textInputAction: TextInputAction.done,
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       labelText: l10n.expensesCategoryNameLabel,
                       hintText: l10n.expensesCategoryNameHint,
                       errorText: _nameError,
+                      counterText: '',
                     ),
                   ),
                 ),
                 const SizedBox(height: HoomiOneUi.sectionSpacing),
 
-                // Section 2: Category Type Selector (Income, Expense, Both)
+                // Section 2: Category Type Selector (Expense, Income, Transfer)
                 HoomiOneUiFormSection(
                   title: l10n.expensesCategoryTypeLabel,
                   description: '',
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SegmentedButton<String?>(
-                        segments: [
-                          ButtonSegment<String?>(
-                            value: null,
-                            label: Text(l10n.expensesCategoryTypeBoth),
-                            icon: const Icon(Icons.swap_vert_rounded),
-                          ),
-                          ButtonSegment<String?>(
-                            value: 'income',
-                            label: Text(l10n.expensesCategoryTypeIncome),
-                            icon: const Icon(Icons.arrow_downward_rounded),
-                          ),
-                          ButtonSegment<String?>(
-                            value: 'expense',
-                            label: Text(l10n.expensesCategoryTypeExpense),
-                            icon: const Icon(Icons.arrow_upward_rounded),
-                          ),
-                        ],
-                        selected: {_categoryType},
-                        onSelectionChanged: (selection) {
-                          setState(() => _categoryType = selection.first);
-                        },
+                  child: SegmentedButton<String>(
+                    segments: [
+                      ButtonSegment<String>(
+                        value: 'expense',
+                        label: Text(l10n.expensesCategoryTypeExpense),
+                        icon: const Icon(Icons.arrow_upward_rounded),
+                      ),
+                      ButtonSegment<String>(
+                        value: 'income',
+                        label: Text(l10n.expensesCategoryTypeIncome),
+                        icon: const Icon(Icons.arrow_downward_rounded),
+                      ),
+                      ButtonSegment<String>(
+                        value: 'transfer',
+                        label: Text(l10n.expensesTransactionTypeTransfer),
+                        icon: const Icon(Icons.swap_horiz_rounded),
                       ),
                     ],
+                    selected: {_categoryType},
+                    onSelectionChanged: (selection) {
+                      setState(() {
+                        _categoryType = selection.first;
+                        // A child must share its parent's type.
+                        final parent = all
+                            .where((c) => c.id == _parentId)
+                            .firstOrNull;
+                        if (parent != null &&
+                            parent.categoryType != _categoryType) {
+                          _parentId = null;
+                        }
+                      });
+                    },
                   ),
                 ),
                 const SizedBox(height: HoomiOneUi.sectionSpacing),
@@ -370,23 +396,35 @@ class _ExpensesCategoryFormScreenState
                   title: l10n.expensesCategoryParentLabel,
                   description: l10n.expensesCategoryNoParent,
                   child: DropdownButtonFormField<String?>(
-                    value: _parentId,
+                    key: ValueKey('parent-$_categoryType-$_prefilled'),
+                    initialValue: parentValue,
+                    isExpanded: true,
                     decoration: InputDecoration(
                       labelText: l10n.expensesCategoryParentLabel,
+                      helperText: hasChildren
+                          ? l10n.expensesCategoryParentLockedHasChildren
+                          : null,
+                      helperMaxLines: 2,
                     ),
                     items: [
                       DropdownMenuItem<String?>(
                         value: null,
+                        // The backend cannot clear a parent once set (a null
+                        // parentCategoryId means "unchanged"), so moving a
+                        // subcategory back to the top level is not offered.
+                        enabled: _originalParentId == null,
                         child: Text(l10n.expensesCategoryNoParent),
                       ),
                       ...parentCandidates.map(
                         (c) => DropdownMenuItem<String?>(
                           value: c.id,
-                          child: Text(c.name),
+                          child: Text(c.name, overflow: TextOverflow.ellipsis),
                         ),
                       ),
                     ],
-                    onChanged: (v) => setState(() => _parentId = v),
+                    onChanged: hasChildren
+                        ? null
+                        : (v) => setState(() => _parentId = v),
                   ),
                 ),
                 const SizedBox(height: HoomiOneUi.sectionSpacing),
@@ -408,7 +446,7 @@ class _ExpensesCategoryFormScreenState
                   description: '',
                   child: _CategorizedIconPicker(
                     selected: _icon,
-                    accentColor: _hexToColor(_color),
+                    accentColor: categoryColorFromHex(_color, colors.inkMuted),
                     onSelected: (name) => setState(() => _icon = name),
                   ),
                 ),
@@ -428,8 +466,8 @@ class _ExpensesCategoryFormScreenState
     required HoomiColors colors,
     required AppLocalizations l10n,
   }) {
-    final previewColor = _hexToColor(_color);
-    final previewIcon = _materialIconFromName(_icon);
+    final previewColor = categoryColorFromHex(_color, colors.inkMuted);
+    final previewIcon = categoryIconFromName(_icon);
     final nameText = _nameController.text.trim().isEmpty
         ? l10n.expensesCategoryNameHint
         : _nameController.text.trim();
@@ -493,6 +531,7 @@ class _CategorizedIconPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -503,7 +542,7 @@ class _CategorizedIconPicker extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                cat.label,
+                _iconGroupLabel(l10n, cat.group),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -544,7 +583,7 @@ class _CategorizedIconPicker extends StatelessWidget {
                           ),
                         ),
                         child: Icon(
-                          _materialIconFromName(iconName),
+                          categoryIconFromName(iconName),
                           color: isSelected ? accentColor : colors.inkSoft,
                           size: 24,
                         ),

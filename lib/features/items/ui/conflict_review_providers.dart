@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,6 +35,28 @@ class ConflictRecordSummary {
   final String? resolvedSnapshotJson;
   final DateTime resolvedAt;
   final String? outboxIdempotencyKey;
+
+  /// Best-effort display name from the newest snapshot that has one
+  /// (snapshots are the entity JSON). Null when none carries a name.
+  String? get entityName {
+    for (final raw in [
+      resolvedSnapshotJson,
+      serverSnapshotJson,
+      localSnapshotJson,
+    ]) {
+      if (raw == null || raw.isEmpty) continue;
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map && decoded['name'] is String) {
+          final name = (decoded['name'] as String).trim();
+          if (name.isNotEmpty) return name;
+        }
+      } on FormatException {
+        continue;
+      }
+    }
+    return null;
+  }
 
   factory ConflictRecordSummary.fromConflictRecord(ConflictRecordData r) {
     return ConflictRecordSummary(
@@ -101,4 +125,19 @@ Future<void> markConflictReviewed(WidgetRef ref, String id) async {
   await store.markReviewed(id: id, reviewedAt: DateTime.now());
   ref.invalidate(unreviewedConflictCountProvider);
   ref.invalidate(unreviewedConflictsForGroupProvider);
+  // The item-detail badge reads this family; without it the badge stayed up
+  // after the conflict was reviewed.
+  ref.invalidate(unreviewedConflictCountForEntityProvider);
+}
+
+/// Marks every id reviewed, then invalidates once.
+Future<void> markConflictsReviewed(WidgetRef ref, Iterable<String> ids) async {
+  final store = ref.read(conflictRecordStoreProvider);
+  final now = DateTime.now();
+  for (final id in ids) {
+    await store.markReviewed(id: id, reviewedAt: now);
+  }
+  ref.invalidate(unreviewedConflictCountProvider);
+  ref.invalidate(unreviewedConflictsForGroupProvider);
+  ref.invalidate(unreviewedConflictCountForEntityProvider);
 }

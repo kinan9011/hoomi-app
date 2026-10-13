@@ -56,6 +56,8 @@ _$WardrobeRuleFindingImpl _$$WardrobeRuleFindingImplFromJson(
   subjectSummary: json['subject_summary'] as String?,
   explanation: json['explanation'] as String?,
   forced: json['forced'] as bool? ?? false,
+  code: json['code'] as String?,
+  params: json['params'] as Map<String, dynamic>? ?? const <String, dynamic>{},
 );
 
 Map<String, dynamic> _$$WardrobeRuleFindingImplToJson(
@@ -66,6 +68,8 @@ Map<String, dynamic> _$$WardrobeRuleFindingImplToJson(
   'subject_summary': instance.subjectSummary,
   'explanation': instance.explanation,
   'forced': instance.forced,
+  'code': instance.code,
+  'params': instance.params,
 };
 
 _$WardrobeLookWriteRequestImpl _$$WardrobeLookWriteRequestImplFromJson(
@@ -96,7 +100,8 @@ Map<String, dynamic> _$$WardrobeLookWriteRequestImplToJson(
   'notes': instance.notes,
   'rating': instance.rating,
   'cover_photo_meta_id': instance.coverPhotoMetaId,
-  'items': instance.items?.map((e) => e.toJson()).toList(),
+  if (instance.items?.map((e) => e.toJson()).toList() case final value?)
+    'items': value,
   'force_save': instance.forceSave,
 };
 
@@ -153,9 +158,9 @@ Map<String, dynamic> _$$WardrobeLookBlockedBodyImplToJson(
 _$WardrobeLookDetailImpl _$$WardrobeLookDetailImplFromJson(
   Map<String, dynamic> json,
 ) => _$WardrobeLookDetailImpl(
-  look: json['Look'],
+  look: json['look'],
   items:
-      (json['Items'] as List<dynamic>?)
+      (json['items'] as List<dynamic>?)
           ?.map((e) => WardrobeLookItem.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <WardrobeLookItem>[],
@@ -164,8 +169,8 @@ _$WardrobeLookDetailImpl _$$WardrobeLookDetailImplFromJson(
 Map<String, dynamic> _$$WardrobeLookDetailImplToJson(
   _$WardrobeLookDetailImpl instance,
 ) => <String, dynamic>{
-  'Look': instance.look,
-  'Items': instance.items.map((e) => e.toJson()).toList(),
+  'look': instance.look,
+  'items': instance.items.map((e) => e.toJson()).toList(),
 };
 
 _$WardrobeLookListResponseImpl _$$WardrobeLookListResponseImplFromJson(
@@ -196,9 +201,9 @@ Map<String, dynamic> _$$WardrobeLookDeleteResponseImplToJson(
 _$WardrobeLookCloneResultImpl _$$WardrobeLookCloneResultImplFromJson(
   Map<String, dynamic> json,
 ) => _$WardrobeLookCloneResultImpl(
-  newLookId: json['NewLookID'] as String,
+  newLookId: json['new_look_id'] as String,
   items:
-      (json['Items'] as List<dynamic>?)
+      (json['items'] as List<dynamic>?)
           ?.map((e) => WardrobeLookItem.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <WardrobeLookItem>[],
@@ -207,8 +212,8 @@ _$WardrobeLookCloneResultImpl _$$WardrobeLookCloneResultImplFromJson(
 Map<String, dynamic> _$$WardrobeLookCloneResultImplToJson(
   _$WardrobeLookCloneResultImpl instance,
 ) => <String, dynamic>{
-  'NewLookID': instance.newLookId,
-  'Items': instance.items.map((e) => e.toJson()).toList(),
+  'new_look_id': instance.newLookId,
+  'items': instance.items.map((e) => e.toJson()).toList(),
 };
 
 _$WardrobeLookSwapResponseImpl _$$WardrobeLookSwapResponseImplFromJson(
@@ -248,15 +253,15 @@ Map<String, dynamic> _$$WardrobeLookRemoveItemResponseImplToJson(
 _$WardrobeRuleImpl _$$WardrobeRuleImplFromJson(Map<String, dynamic> json) =>
     _$WardrobeRuleImpl(
       id: json['id'] as String,
-      groupId: json['group_id'] as String,
+      groupId: json['group_id'] as String? ?? '',
       kind: json['kind'] as String,
       subjectKind: json['subject_kind'] as String,
       subjectValue: json['subject_value'] as String,
       targetKind: json['target_kind'] as String,
       targetValue: json['target_value'] as String,
       severity: json['severity'] as String,
-      reason: json['reason'] as String,
-      enabled: json['enabled'] as bool? ?? true,
+      reason: json['reason'] as String? ?? '',
+      enabled: json['enabled'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$WardrobeRuleImplToJson(_$WardrobeRuleImpl instance) =>
@@ -503,9 +508,10 @@ _$WardrobePlanUpdateRequestImpl _$$WardrobePlanUpdateRequestImplFromJson(
 Map<String, dynamic> _$$WardrobePlanUpdateRequestImplToJson(
   _$WardrobePlanUpdateRequestImpl instance,
 ) => <String, dynamic>{
-  'look_id': instance.lookId,
-  'planned_on': _dateOnlyToJson(instance.plannedOn),
-  'note': instance.note,
+  if (instance.lookId case final value?) 'look_id': value,
+  if (_dateOnlyToJson(instance.plannedOn) case final value?)
+    'planned_on': value,
+  if (instance.note case final value?) 'note': value,
 };
 
 _$WardrobePlanDeleteResponseImpl _$$WardrobePlanDeleteResponseImplFromJson(
@@ -530,6 +536,9 @@ _$WardrobeReportCandidateImpl _$$WardrobeReportCandidateImplFromJson(
   wears: (json['wears'] as num?)?.toInt() ?? 0,
   costPerWearMinor: (json['cost_per_wear_minor'] as num?)?.toInt(),
   sourceRuleId: json['source_rule_id'] as String?,
+  currency: json['currency'] as String?,
+  code: json['code'] as String?,
+  params: json['params'] as Map<String, dynamic>? ?? const <String, dynamic>{},
 );
 
 Map<String, dynamic> _$$WardrobeReportCandidateImplToJson(
@@ -543,6 +552,9 @@ Map<String, dynamic> _$$WardrobeReportCandidateImplToJson(
   'wears': instance.wears,
   'cost_per_wear_minor': instance.costPerWearMinor,
   'source_rule_id': instance.sourceRuleId,
+  'currency': instance.currency,
+  'code': instance.code,
+  'params': instance.params,
 };
 
 _$WardrobeReportImpl _$$WardrobeReportImplFromJson(Map<String, dynamic> json) =>

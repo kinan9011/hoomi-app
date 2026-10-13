@@ -157,4 +157,48 @@ void main() {
       },
     );
   });
+
+  group('WardrobeLendingDetail.dueBack', () {
+    WardrobeLendingDetail lending({DateTime? reminder, int? days}) =>
+        WardrobeLendingDetail(
+          id: 'l1',
+          createdAt: DateTime.utc(2026),
+          updatedAt: DateTime.utc(2026),
+          groupId: 'g',
+          itemId: 'i',
+          hostLendingRecordId: 'h',
+          nextReminderAt: reminder,
+          reminderDays: days,
+        );
+
+    test('is next_reminder_at + reminder_days (the backend stores the '
+        'reminder, not the due date)', () {
+      final detail = WardrobeLendingDetail.fromJson({
+        'id': 'l1',
+        'created_at': '2026-02-15T12:00:00Z',
+        'updated_at': '2026-02-15T12:00:00Z',
+        'group_id': 'g',
+        'item_id': 'i',
+        'host_lending_record_id': 'h',
+        'reminder_days': 5,
+        'next_reminder_at': '2026-02-22T23:00:00Z',
+      });
+      expect(detail.dueBack, DateTime.utc(2026, 2, 27, 23));
+    });
+
+    test('falls back to the server default of 3 days', () {
+      expect(
+        lending(reminder: DateTime.utc(2026, 3, 1)).dueBack,
+        DateTime.utc(2026, 3, 4),
+      );
+      expect(
+        lending(reminder: DateTime.utc(2026, 3, 1), days: 0).dueBack,
+        DateTime.utc(2026, 3, 4),
+      );
+    });
+
+    test('is null once returned (next_reminder_at cleared)', () {
+      expect(lending(days: 3).dueBack, isNull);
+    });
+  });
 }

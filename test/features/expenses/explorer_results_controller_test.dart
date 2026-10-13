@@ -3,27 +3,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/explorer_results_controller.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
-import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
 
 void main() {
-  TransactionListOut _result() {
-    return const TransactionListOut(
-      transactions: [
-        TransactionOut(
-          id: 't1',
-          type: TransactionType.expense,
-          accountId: 'a1',
-          amount: '100',
-          merchant: 'Food',
-        ),
-      ],
-      totalCount: 1,
-      totalIncome: '0',
-      totalExpense: '100',
-      totalNet: '-100',
-      page: 1,
-      pageSize: 50,
-    );
+  List<AmountsQueryRow> result() {
+    return const [
+      AmountsQueryRow(
+        dimensionId: 'c1',
+        dimensionName: 'Food',
+        totalIncome: '0',
+        totalExpense: '100',
+        net: '-100',
+        transactionCount: 1,
+      ),
+    ];
   }
 
   group('ExplorerResultsState', () {
@@ -54,7 +46,7 @@ void main() {
 
   group('ExplorerResultsController (family by id)', () {
     test('load populates result for given id', () async {
-      final fake = _FakeRepo(_result());
+      final fake = _FakeRepo(result());
       final controller = ExplorerResultsController(
         repository: fake,
         cancelToken: CancelToken(),
@@ -63,11 +55,8 @@ void main() {
       await controller.load();
       expect(fake.lastId, 'exp1');
       expect(controller.state.status, ExplorerResultsStatus.loaded);
-      expect(controller.state.result?.transactions, hasLength(1));
-      expect(
-        controller.state.result?.transactions.first.merchant,
-        'Food',
-      );
+      expect(controller.state.result, hasLength(1));
+      expect(controller.state.result?.first.dimensionName, 'Food');
     });
   });
 }
@@ -75,11 +64,11 @@ void main() {
 class _FakeRepo extends ExpensesRepository {
   _FakeRepo(this._seeded) : super(Dio());
 
-  final TransactionListOut _seeded;
+  final List<AmountsQueryRow> _seeded;
   String? lastId;
 
   @override
-  Future<TransactionListOut> fetchExplorerResults(
+  Future<List<AmountsQueryRow>> fetchExplorerResults(
     String id, {
     CancelToken? cancelToken,
   }) async {

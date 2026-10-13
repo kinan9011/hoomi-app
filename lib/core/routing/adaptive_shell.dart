@@ -6,8 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/auth_controller.dart';
-import '../../features/_shared/providers.dart';
 import '../../features/notifications/controllers/notifications_controller.dart';
 import '../../features/printing/data/printing_spool_event_listener.dart';
 import '../../features/search/ui/global_search_overlay.dart';
@@ -123,6 +121,22 @@ Widget? shellLeading(BuildContext context) {
   );
 }
 
+/// Back action for the shell's own AppBar.
+///
+/// The default BackButton pops the nearest Navigator — from the shell that is
+/// the root one, where the shell page is first, so it was a no-op. GoRouter
+/// pops the deepest (branch) navigator instead; a deep link with nothing
+/// beneath falls back to the branch root.
+@visibleForTesting
+void shellBack(BuildContext context, StatefulNavigationShell shell) {
+  final router = GoRouter.of(context);
+  if (router.canPop()) {
+    router.pop();
+  } else {
+    shell.goBranch(shell.currentIndex, initialLocation: true);
+  }
+}
+
 /// Title for the shell's own AppBar: the collection switcher on the bottom-nav
 /// home tabs, otherwise the nearest drawer/module label (e.g. "Expenses").
 Widget _shellTitle(String path, AppLocalizations l10n) {
@@ -233,7 +247,9 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         ],
       ),
       ChromeVariant.backButton => AppBar(
-        leading: const BackButton(),
+        leading: BackButton(
+          onPressed: () => shellBack(context, widget.navigationShell),
+        ),
         title: _shellTitle(currentRoute, l10n),
       ),
       ChromeVariant.none => null,
@@ -281,12 +297,15 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
             child: Row(
               children: [
                 NavigationRail(
+                  // Landscape phones land here with ~300dp of height.
+                  scrollable: true,
                   selectedIndex: isOnPrimaryDestination
                       ? widget.navigationShell.currentIndex
                       : null,
                   labelType: NavigationRailLabelType.all,
                   destinations: _primaryRailDestinations(l10n),
-                  onDestinationSelected: (index) => _goToBranch(index),
+                  onDestinationSelected: _goToBranch,
+                  trailing: const _ScanButton(),
                 ),
                 const VerticalDivider(width: 1),
                 Expanded(
@@ -314,9 +333,6 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
                       selectedIndex: widget.navigationShell.currentIndex,
                       onPrimarySelected: _goToBranch,
                       onNavigate: (route) => openModuleRoute(context, route),
-                      onSignOut: () {
-                        ref.read(authControllerProvider.notifier).logout();
-                      },
                       isDesktop: isDesktop,
                     ),
                   ),
@@ -412,13 +428,12 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   }
 }
 
-class _DesktopSidebar extends ConsumerWidget {
+class _DesktopSidebar extends StatelessWidget {
   const _DesktopSidebar({
     required this.currentRoute,
     required this.selectedIndex,
     required this.onPrimarySelected,
     required this.onNavigate,
-    required this.onSignOut,
     required this.isDesktop,
   });
 
@@ -426,67 +441,65 @@ class _DesktopSidebar extends ConsumerWidget {
   final int selectedIndex;
   final ValueChanged<int> onPrimarySelected;
   final ValueChanged<String> onNavigate;
-  final VoidCallback onSignOut;
   final bool isDesktop;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isSuperuser =
-        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
-    final enabledModules = ref.watch(enabledModulesProvider);
+    const tilePadding = EdgeInsets.symmetric(horizontal: HoomiSpacing.sm);
+    final tileShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+    );
 
-    return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+    // One scroll view for everything: short landscape windows scroll instead
+    // of overflowing the fixed header.
+    return ModuleNavigationTree(
+      selectedRoute: currentRoute,
+      onNavigate: onNavigate,
+      showHeader: false,
+      skipRoutes: {for (final d in bottomNavDestinations) d.route},
+      leading: [
+        const ListTile(
+          leading: Icon(Icons.home_work_outlined),
+          title: CollectionSwitcherTitle(),
+          contentPadding: tilePadding,
+        ),
+        Padding(
+          padding: tilePadding,
+          child: Row(
+            children: [
+              _SearchButton(isDesktop: isDesktop),
+              const _ScanButton(),
+              const Spacer(),
+              const NotificationBell(),
+            ],
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        for (final (index, destination) in bottomNavDestinations.indexed)
           ListTile(
-            leading: const Icon(Icons.home_work_outlined),
-            title: const CollectionSwitcherTitle(),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.sm,
-            ),
+            contentPadding: tilePadding,
+            shape: tileShape,
+            leading: Icon(destination.icon),
+            title: Text(destination.label(l10n)),
+            selected: selectedIndex == index,
+            onTap: () => onPrimarySelected(index),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-            child: Row(
-              children: [
-                _SearchButton(isDesktop: isDesktop),
-                const Spacer(),
-                const NotificationBell(),
-              ],
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          ...List.generate(bottomNavDestinations.length, (index) {
-            final destination = bottomNavDestinations[index];
-            return ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.sm,
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              ),
-              leading: Icon(destination.icon),
-              title: Text(destination.label(l10n)),
-              selected: selectedIndex == index,
-              onTap: () => onPrimarySelected(index),
-            );
-          }),
-          const SizedBox(height: HoomiSpacing.md),
-          Expanded(
-            child: ModuleNavigationTree(
-              selectedRoute: currentRoute,
-              onNavigate: onNavigate,
-              onSignOut: onSignOut,
-              showHeader: false,
-              isSuperuser: isSuperuser,
-              enabledModules: enabledModules,
-            ),
-          ),
-        ],
-      ),
+        const Divider(height: HoomiSpacing.lg),
+      ],
+    );
+  }
+}
+
+class _ScanButton extends StatelessWidget {
+  const _ScanButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      icon: const Icon(Icons.qr_code_scanner_outlined),
+      tooltip: AppLocalizations.of(context)!.scanTitle,
+      onPressed: () => context.push(Routes.scan_),
     );
   }
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_import
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,59 +8,66 @@ import '../models/admin_models.dart';
 class UserSubscriptionsState {
   const UserSubscriptionsState({
     required this.users,
-    required this.tiers,
-    required this.selectedUserIds,
-    required this.currentPage,
-    required this.hasMore,
-    required this.isLoadingMore,
-    this.sectionError,
+    this.selectedUserIds = const {},
+    this.searchQuery = '',
+    this.assigningUserId,
+    this.isBulkApplying = false,
   });
 
   const UserSubscriptionsState.initial()
     : users = const AsyncLoading(),
-      tiers = const [],
       selectedUserIds = const {},
-      currentPage = 1,
-      hasMore = true,
-      isLoadingMore = false,
-      sectionError = null;
+      searchQuery = '',
+      assigningUserId = null,
+      isBulkApplying = false;
 
   final AsyncValue<List<UserSubscription>> users;
-  final List<SubscriptionTier> tiers;
   final Set<String> selectedUserIds;
-  final int currentPage;
-  final bool hasMore;
-  final bool isLoadingMore;
-  final String? sectionError;
+  final String searchQuery;
+  final String? assigningUserId;
+  final bool isBulkApplying;
+
+  bool get isBusy => assigningUserId != null || isBulkApplying;
+
+  /// [users] matching [searchQuery] by name or email.
+  List<UserSubscription> get visibleUsers {
+    final all = users.valueOrNull ?? const <UserSubscription>[];
+    final q = searchQuery.trim().toLowerCase();
+    if (q.isEmpty) return all;
+    return all
+        .where(
+          (u) =>
+              u.userName.toLowerCase().contains(q) ||
+              u.userEmail.toLowerCase().contains(q),
+        )
+        .toList();
+  }
 
   UserSubscriptionsState copyWith({
     AsyncValue<List<UserSubscription>>? users,
-    List<SubscriptionTier>? tiers,
     Set<String>? selectedUserIds,
-    int? currentPage,
-    bool? hasMore,
-    bool? isLoadingMore,
-    String? sectionError,
-    bool clearSectionError = false,
+    String? searchQuery,
+    String? assigningUserId,
+    bool clearAssigningUserId = false,
+    bool? isBulkApplying,
   }) {
     return UserSubscriptionsState(
       users: users ?? this.users,
-      tiers: tiers ?? this.tiers,
       selectedUserIds: selectedUserIds ?? this.selectedUserIds,
-      currentPage: currentPage ?? this.currentPage,
-      hasMore: hasMore ?? this.hasMore,
-      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-      sectionError: clearSectionError
+      searchQuery: searchQuery ?? this.searchQuery,
+      assigningUserId: clearAssigningUserId
           ? null
-          : (sectionError ?? this.sectionError),
+          : (assigningUserId ?? this.assigningUserId),
+      isBulkApplying: isBulkApplying ?? this.isBulkApplying,
     );
   }
 }
 
 final userSubscriptionsControllerProvider =
-    StateNotifierProvider<UserSubscriptionsController, UserSubscriptionsState>((
-      ref,
-    ) {
+    StateNotifierProvider.autoDispose<
+      UserSubscriptionsController,
+      UserSubscriptionsState
+    >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return UserSubscriptionsController(
@@ -82,123 +87,118 @@ class UserSubscriptionsController
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
-  static const _pageSize = 20;
 
+  /// Loads every user with their subscription. A refresh keeps the current
+  /// list on screen.
   Future<void> load() async {
-    state = state.copyWith(
-      users: const AsyncLoading(),
-      currentPage: 1,
-      hasMore: true,
-    );
+    if (!state.users.hasValue) {
+      state = state.copyWith(users: const AsyncLoading());
+    }
     try {
-      final result = await _repository.fetchUserSubscriptions(
-        page: 1,
-        pageSize: _pageSize,
+      final users = await _repository.fetchUserSubscriptions(
         cancelToken: _cancelToken,
       );
-      final tiers = await _repository.fetchTiers(cancelToken: _cancelToken);
+      if (!mounted) return;
+      final ids = {for (final u in users) u.userId};
       state = state.copyWith(
-        users: AsyncData(result.items),
-        tiers: tiers,
-        currentPage: 1,
+        users: AsyncData(users),
+        selectedUserIds: state.selectedUserIds.intersection(ids),
       );
     } on DioException catch (e, st) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, st, '[UserSubscriptionsController] load failed');
-      state = state.copyWith(users: AsyncError(e, st));
+      if (mounted) state = state.copyWith(users: AsyncError(e, st));
     } catch (e, st) {
       printError(e, st, '[UserSubscriptionsController] load failed');
-      state = state.copyWith(users: AsyncError(e, st));
+      if (mounted) state = state.copyWith(users: AsyncError(e, st));
     }
   }
 
-  Future<void> loadMore() async {
-    if (state.isLoadingMore || !state.hasMore) return;
-    final existingData = state.users;
-    if (existingData is! AsyncData<List<UserSubscription>>) return;
-    final existingItems = existingData.value;
-    state = state.copyWith(isLoadingMore: true);
-    try {
-      final nextPage = state.currentPage + 1;
-      final result = await _repository.fetchUserSubscriptions(
-        page: nextPage,
-        pageSize: _pageSize,
-        cancelToken: _cancelToken,
-      );
-      state = state.copyWith(
-        users: AsyncData([...existingItems, ...result.items]),
-        currentPage: nextPage,
-        hasMore: (existingItems.length + result.items.length) < result.total,
-        isLoadingMore: false,
-      );
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[UserSubscriptionsController] loadMore failed');
-      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
-    } catch (e) {
-      printError(e, null, '[UserSubscriptionsController] loadMore failed');
-      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
-    }
+  void setSearchQuery(String query) {
+    state = state.copyWith(searchQuery: query);
   }
 
-  Future<void> assignTier(String userId, String tierId) async {
-    state = state.copyWith(clearSectionError: true);
+  /// Gives [userId] the tier. A null [expiresAt] never expires.
+  /// Returns true on success.
+  Future<bool> assignTier(
+    String userId,
+    String tierId, {
+    DateTime? expiresAt,
+    String? notes,
+  }) async {
+    if (state.isBusy) return false;
+    state = state.copyWith(assigningUserId: userId);
     try {
       await _repository.assignUserTier(
         userId,
         tierId,
+        expiresAt: expiresAt,
+        notes: notes,
         cancelToken: _cancelToken,
       );
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[UserSubscriptionsController] assignTier failed');
-      state = state.copyWith(sectionError: e.toString());
-    } catch (error) {
-      printError(
-        error,
-        null,
-        '[UserSubscriptionsController] assignTier failed',
-      );
-      state = state.copyWith(sectionError: error.toString());
+    } on DioException catch (e, st) {
+      if (e.type != DioExceptionType.cancel) {
+        printError(e, st, '[UserSubscriptionsController] assignTier failed');
+      }
+      if (mounted) state = state.copyWith(clearAssigningUserId: true);
+      return false;
+    } catch (e, st) {
+      printError(e, st, '[UserSubscriptionsController] assignTier failed');
+      if (mounted) state = state.copyWith(clearAssigningUserId: true);
+      return false;
     }
+    if (!mounted) return true;
+    state = state.copyWith(clearAssigningUserId: true);
+    await load();
+    return true;
   }
 
-  Future<void> bulkAssign(List<String> userIds, String tierId) async {
-    state = state.copyWith(clearSectionError: true);
+  /// Gives every selected user [tierId]. Returns how many failed; users that
+  /// succeeded leave the selection so a retry only hits the failures.
+  /// Returns null when nothing ran (busy or empty selection).
+  Future<int?> bulkAssign(String tierId) async {
+    final ids = state.selectedUserIds.toList();
+    if (state.isBusy || ids.isEmpty) return null;
+    state = state.copyWith(isBulkApplying: true);
+    List<String> failed;
     try {
-      await _repository.bulkAssignTier(
-        userIds,
+      failed = await _repository.bulkAssignTier(
+        ids,
         tierId,
         cancelToken: _cancelToken,
       );
-      state = state.copyWith(selectedUserIds: {});
-      await load();
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[UserSubscriptionsController] bulkAssign failed');
-      state = state.copyWith(sectionError: e.toString());
-    } catch (error) {
-      printError(
-        error,
-        null,
-        '[UserSubscriptionsController] bulkAssign failed',
-      );
-      state = state.copyWith(sectionError: error.toString());
+      if (e.type != DioExceptionType.cancel) rethrow;
+      return null;
+    } finally {
+      if (mounted) state = state.copyWith(isBulkApplying: false);
     }
+    if (!mounted) return failed.length;
+    state = state.copyWith(selectedUserIds: failed.toSet());
+    await load();
+    return failed.length;
   }
 
   void toggleSelect(String userId) {
     final updated = Set<String>.from(state.selectedUserIds);
-    if (updated.contains(userId)) {
-      updated.remove(userId);
-    } else {
-      updated.add(userId);
-    }
+    if (!updated.remove(userId)) updated.add(userId);
     state = state.copyWith(selectedUserIds: updated);
   }
 
+  /// Selects every user currently visible, or clears them when all are
+  /// already selected.
+  void toggleSelectVisible() {
+    final visible = {for (final u in state.visibleUsers) u.userId};
+    final allSelected =
+        visible.isNotEmpty && state.selectedUserIds.containsAll(visible);
+    state = state.copyWith(
+      selectedUserIds: allSelected
+          ? state.selectedUserIds.difference(visible)
+          : state.selectedUserIds.union(visible),
+    );
+  }
+
   void clearSelection() {
-    state = state.copyWith(selectedUserIds: {});
+    state = state.copyWith(selectedUserIds: const {});
   }
 }

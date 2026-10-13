@@ -167,9 +167,8 @@ class WardrobeLifecycleRepository {
     return WardrobeLendOutResponse.fromJson(response.data ?? const {});
   }
 
-  /// POST /items/{id}/lend/return. NOTE (lending.md blocker): a genuinely
-  /// nonexistent `lendingDetailId` surfaces as 422, not 404 — do not rely
-  /// on 404 semantics for this route. Also flips item status back to
+  /// POST /items/{id}/lend/return. Unknown lending → 404 (NotFoundException),
+  /// already returned → 409 (ConflictException). Also flips item status back to
   /// `owned, source=restore` — invalidate item status/timeline after this
   /// call too.
   Future<WardrobeLendingDetail> returnLent(
@@ -216,10 +215,7 @@ class WardrobeLifecycleRepository {
     return WardrobeBorrowingRecord.fromJson(response.data ?? const {});
   }
 
-  /// POST /borrowing/{id}/return. NOTE (lending.md blocker): idempotency is
-  /// NOT enforced — calling twice just overwrites `returnedAt` again with
-  /// no conflict signal. A genuinely nonexistent `id` surfaces as 422, not
-  /// 404 (same caveat as [returnLent]).
+  /// POST /borrowing/{id}/return — same 404/409 cases as [returnLent].
   Future<WardrobeBorrowingRecord> returnBorrowing(
     String id,
     WardrobeBorrowReturnRequest request, {

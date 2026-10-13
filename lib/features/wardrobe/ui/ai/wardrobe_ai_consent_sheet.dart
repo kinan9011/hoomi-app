@@ -20,6 +20,7 @@ Future<bool> showWardrobeAiConsentSheet(
   final result = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
+    showDragHandle: true,
     builder: (_) => _WardrobeAiConsentSheet(
       providerLabel: providerLabel,
       dataPoints: dataPoints,
@@ -41,10 +42,10 @@ class _WardrobeAiConsentSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
+      child: SingleChildScrollView(
+        padding: const EdgeInsetsDirectional.fromSTEB(
           HoomiSpacing.md,
-          HoomiSpacing.sm,
+          0,
           HoomiSpacing.md,
           HoomiSpacing.md,
         ),
@@ -68,27 +69,29 @@ class _WardrobeAiConsentSheet extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.arrow_right, size: 20),
+                    // Non-directional bullet: reads the same in RTL.
+                    const ExcludeSemantics(
+                      child: Icon(Icons.check_circle_outline, size: 20),
+                    ),
                     const SizedBox(width: HoomiSpacing.xs),
                     Expanded(child: Text(point)),
                   ],
                 ),
               ),
             const SizedBox(height: HoomiSpacing.md),
-            Row(
+            OverflowBar(
+              alignment: MainAxisAlignment.end,
+              spacing: HoomiSpacing.sm,
+              overflowSpacing: HoomiSpacing.sm,
+              overflowAlignment: OverflowBarAlignment.end,
               children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.of(context).pop(false),
-                    child: Text(l10n.cancel),
-                  ),
+                OutlinedButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: Text(l10n.cancel),
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () => Navigator.of(context).pop(true),
-                    child: Text(l10n.wardrobeAiConsentSend),
-                  ),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(true),
+                  child: Text(l10n.wardrobeAiConsentSend),
                 ),
               ],
             ),

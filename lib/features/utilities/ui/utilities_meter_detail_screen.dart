@@ -40,7 +40,11 @@ final meterStatsProvider = FutureProvider.autoDispose
             .read(utilitiesRepositoryProvider)
             .fetchMeterStats(
               id,
-              query: const StatsQuery(granularity: StatsGranularity.month),
+              query: const StatsQuery(
+                granularity: StatsGranularity.month,
+                // Fills `comparison` for the prior-period strip.
+                compare: 'prior_period',
+              ),
             );
       } catch (_) {
         return null;

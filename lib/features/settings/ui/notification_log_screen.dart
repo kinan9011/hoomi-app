@@ -2,95 +2,96 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../auth/ui/auth_error_banner.dart';
+import '../../auth/auth_controller.dart';
 import '../../notifications/data/notifications_repository.dart';
 import '../controllers/notification_log_controller.dart';
 import '../models/settings_models.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
+import 'widgets/settings_error_text.dart';
 
+enum _LogAction { export, retry, clear }
+
+/// Delivery history of the collection's webhook notifiers.
 class NotificationLogScreen extends ConsumerWidget {
-  const NotificationLogScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
-
-  static const _topics = <String?>[
-    null,
-    'item-created',
-    'item-updated',
-    'maintenance-alert',
-    'warranty-alert',
-    'lending-reminder',
-    'label-reminder',
-  ];
+  const NotificationLogScreen({super.key});
 
   static const _statuses = <String?>[null, 'sent', 'failed'];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(notificationLogControllerProvider);
     final l10n = AppLocalizations.of(context)!;
+    final canManage =
+        ref.watch(authControllerProvider).user?.can('notifications:manage') ??
+        false;
 
     return ResponsiveScaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
-      // When optional app bar support is enabled, keep this title and its
-      // top-level actions single-source.
       appBar: AppBar(
-        title: Text(
-          l10n.settingsMenuNotificationLog,
-          style: theme.textTheme.displayLarge,
-        ),
+        title: Text(l10n.settingsMenuNotificationLog),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.download_outlined),
-            tooltip: l10n.notificationLogExportCsv,
-            onPressed: state.isClearing
-                ? null
-                : () => _exportCsv(context, ref, state),
-          ),
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            tooltip: l10n.notificationLogRetryFailed,
-            onPressed: state.isClearing
-                ? null
-                : () => _retryFailed(context, ref),
-          ),
-          IconButton(
-            icon: const Icon(Icons.delete_sweep_outlined),
-            tooltip: l10n.notificationLogClearHistory,
-            color: colors.danger,
-            onPressed: state.isClearing
-                ? null
-                : () => _showClearDialog(context, ref),
+          PopupMenuButton<_LogAction>(
+            enabled: !state.isClearing,
+            onSelected: (action) => switch (action) {
+              _LogAction.export => _exportCsv(context, ref, state),
+              _LogAction.retry => _retryFailed(context, ref),
+              _LogAction.clear => _showClearDialog(context, ref),
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: _LogAction.export,
+                child: ListTile(
+                  leading: const Icon(Icons.download_outlined),
+                  title: Text(l10n.notificationLogExportCsv),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              if (canManage) ...[
+                PopupMenuItem(
+                  value: _LogAction.retry,
+                  child: ListTile(
+                    leading: const Icon(Icons.refresh),
+                    title: Text(l10n.notificationLogRetryFailed),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ),
+                PopupMenuItem(
+                  value: _LogAction.clear,
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.delete_sweep_outlined,
+                      color: colors.danger,
+                    ),
+                    title: Text(
+                      l10n.notificationLogClearHistory,
+                      style: TextStyle(color: colors.danger),
+                    ),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ),
+              ],
+            ],
           ),
         ],
       ),
       body: Column(
         children: [
-          _FilterBar(state: state, colors: colors, theme: theme, ref: ref),
-          Expanded(
-            child: _AsyncContent(
-              state: state,
-              colors: colors,
-              theme: theme,
-              ref: ref,
-            ),
-          ),
+          _FilterBar(state: state),
+          if (state.isClearing) const LinearProgressIndicator(),
+          Expanded(child: _AsyncContent(state: state)),
         ],
       ),
     );
@@ -98,6 +99,7 @@ class NotificationLogScreen extends ConsumerWidget {
 
   static void _showClearDialog(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -108,8 +110,22 @@ class NotificationLogScreen extends ConsumerWidget {
         description: l10n.notificationLogClearBody,
         destructiveLabel: l10n.notificationLogClearAll,
         keepLabel: l10n.cancel,
-        onConfirm: () =>
-            ref.read(notificationLogControllerProvider.notifier).clearLog(),
+        onConfirm: () async {
+          final ok = await ref
+              .read(notificationLogControllerProvider.notifier)
+              .clearLog();
+          if (ok) return;
+          messenger.showSnackBar(
+            SnackBar(
+              content: Text(
+                settingsErrorText(
+                  l10n,
+                  ref.read(notificationLogControllerProvider).actionError,
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -142,102 +158,92 @@ class NotificationLogScreen extends ConsumerWidget {
   }
 
   static Future<void> _retryFailed(BuildContext context, WidgetRef ref) async {
-    try {
-      final n = await ref
-          .read(notificationsRepositoryProvider)
-          .retryFailedNotifications();
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.notificationLogRetried(n),
-          ),
-        ),
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final controller = ref.read(notificationLogControllerProvider.notifier);
+    final result = await controller.retryFailed();
+    final String message;
+    if (result == null) {
+      message = settingsErrorText(
+        l10n,
+        ref.read(notificationLogControllerProvider).actionError,
+        fallback: l10n.notificationLogRetryError,
       );
-      await ref.read(notificationLogControllerProvider.notifier).load();
-    } catch (e) {
-      printLog('[NotificationLogScreen] retryFailed: $e');
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.notificationLogRetryError,
-          ),
-        ),
-      );
+    } else if (result.retried == 0) {
+      message = l10n.notificationLogRetried(0);
+    } else {
+      message = l10n.settingsLogRetryResult(result.succeeded, result.retried);
     }
+    messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 }
 
-class _FilterBar extends StatelessWidget {
-  const _FilterBar({
-    required this.state,
-    required this.colors,
-    required this.theme,
-    required this.ref,
-  });
+class _FilterBar extends ConsumerWidget {
+  const _FilterBar({required this.state});
 
   final NotificationLogState state;
-  final HoomiColors colors;
-  final ThemeData theme;
-  final WidgetRef ref;
-
-  String _topicLabel(String? topic, AppLocalizations l10n) =>
-      topic ?? l10n.notificationLogAllTopics;
-
-  String _statusLabel(String? status, AppLocalizations l10n) =>
-      switch (status) {
-        'sent' => l10n.notificationLogSent,
-        'failed' => l10n.notificationLogFailed,
-        _ => l10n.notificationLogAllStatuses,
-      };
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final topicFilter = DropdownButton<String?>(
-      value: state.topicFilter,
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final notifier = ref.read(notificationLogControllerProvider.notifier);
+    final topics = <String?>[
+      null,
+      ...state.topics,
+      if (state.topicFilter != null &&
+          !state.topics.contains(state.topicFilter))
+        state.topicFilter,
+    ];
+
+    final topicFilter = DropdownButtonFormField<String?>(
+      initialValue: state.topicFilter,
       isExpanded: true,
-      underline: const SizedBox.shrink(),
-      style: theme.textTheme.bodySmall,
-      items: NotificationLogScreen._topics
-          .map(
-            (topic) => DropdownMenuItem<String?>(
-              value: topic,
-              child: Text(_topicLabel(topic, l10n)),
+      decoration: InputDecoration(
+        labelText: l10n.notificationLogTopicLabel,
+        isDense: true,
+        border: const OutlineInputBorder(),
+      ),
+      items: [
+        for (final topic in topics)
+          DropdownMenuItem<String?>(
+            value: topic,
+            child: Text(
+              topic ?? l10n.notificationLogAllTopics,
+              overflow: TextOverflow.ellipsis,
             ),
-          )
-          .toList(),
-      onChanged: (value) => ref
-          .read(notificationLogControllerProvider.notifier)
-          .setTopicFilter(value),
+          ),
+      ],
+      onChanged: notifier.setTopicFilter,
     );
-    final statusFilter = DropdownButton<String?>(
-      value: state.statusFilter,
+    final statusFilter = DropdownButtonFormField<String?>(
+      initialValue: state.statusFilter,
       isExpanded: true,
-      underline: const SizedBox.shrink(),
-      style: theme.textTheme.bodySmall,
-      items: NotificationLogScreen._statuses
-          .map(
-            (status) => DropdownMenuItem<String?>(
-              value: status,
-              child: Text(_statusLabel(status, l10n)),
-            ),
-          )
-          .toList(),
-      onChanged: (value) => ref
-          .read(notificationLogControllerProvider.notifier)
-          .setStatusFilter(value),
+      decoration: InputDecoration(
+        labelText: l10n.notificationLogStatusLabel,
+        isDense: true,
+        border: const OutlineInputBorder(),
+      ),
+      items: [
+        for (final status in NotificationLogScreen._statuses)
+          DropdownMenuItem<String?>(
+            value: status,
+            child: Text(switch (status) {
+              'sent' => l10n.notificationLogSent,
+              'failed' => l10n.notificationLogFailed,
+              _ => l10n.notificationLogAllStatuses,
+            }, overflow: TextOverflow.ellipsis),
+          ),
+      ],
+      onChanged: notifier.setStatusFilter,
     );
     return Container(
       decoration: BoxDecoration(
         color: colors.surfaceAlt,
         border: Border(bottom: BorderSide(color: colors.hairline, width: 1)),
       ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
-      ),
+      padding: const EdgeInsets.all(HoomiSpacing.md),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final textScale = MediaQuery.textScalerOf(context).scale(1);
@@ -245,7 +251,7 @@ class _FilterBar extends StatelessWidget {
             return Column(
               children: [
                 topicFilter,
-                const SizedBox(height: HoomiSpacing.xs),
+                const SizedBox(height: HoomiSpacing.sm),
                 statusFilter,
               ],
             );
@@ -263,168 +269,137 @@ class _FilterBar extends StatelessWidget {
   }
 }
 
-class _AsyncContent extends StatelessWidget {
-  const _AsyncContent({
-    required this.state,
-    required this.colors,
-    required this.theme,
-    required this.ref,
-  });
+class _AsyncContent extends ConsumerWidget {
+  const _AsyncContent({required this.state});
 
   final NotificationLogState state;
-  final HoomiColors colors;
-  final ThemeData theme;
-  final WidgetRef ref;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    return state.entries.when(
-      loading: () => const LoadingView(),
-      error: (e, _) => Center(
-        child: AuthErrorBanner(message: l10n.notificationLogLoadError),
-      ),
-      data: (entries) {
-        if (entries.isEmpty) {
-          final hasFilter =
-              state.topicFilter != null || state.statusFilter != null;
-          if (hasFilter) {
-            return Center(
-              child: EmptyStateView(
-                icon: Icons.filter_list_off,
-                title: l10n.notificationLogNoMatches,
-                subtitle: l10n.notificationLogNoMatchesBody,
-              ),
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final notifier = ref.read(notificationLogControllerProvider.notifier);
+    return RefreshIndicator(
+      onRefresh: notifier.load,
+      child: state.entries.when(
+        loading: () => const LoadingView(),
+        error: (e, _) => ErrorView(
+          message: settingsErrorText(
+            l10n,
+            e,
+            fallback: l10n.notificationLogLoadError,
+          ),
+          onRetry: notifier.load,
+        ),
+        data: (entries) {
+          if (entries.isEmpty) {
+            final hasFilter =
+                state.topicFilter != null || state.statusFilter != null;
+            return EmptyStateView(
+              icon: hasFilter
+                  ? Icons.filter_list_off
+                  : Icons.notifications_none_outlined,
+              title: hasFilter
+                  ? l10n.notificationLogNoMatches
+                  : l10n.notificationLogEmpty,
+              subtitle: hasFilter
+                  ? l10n.notificationLogNoMatchesBody
+                  : l10n.notificationLogEmptyBody,
             );
           }
-          return Center(
-            child: EmptyStateView(
-              icon: Icons.notifications_none_outlined,
-              title: l10n.notificationLogEmpty,
-              subtitle: l10n.notificationLogEmptyBody,
-            ),
-          );
-        }
-        return RefreshIndicator(
-          onRefresh: () =>
-              ref.read(notificationLogControllerProvider.notifier).load(),
-          child: ListView.separated(
+          return ListView.separated(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsetsDirectional.only(bottom: 80),
-            itemCount: entries.length,
+            padding: const EdgeInsetsDirectional.only(bottom: HoomiSpacing.xl),
+            itemCount: entries.length + (state.hasMore ? 1 : 0),
             separatorBuilder: (context, index) =>
                 Divider(height: 1, color: colors.hairlineSoft),
-            itemBuilder: (_, i) => _NotificationLogTile(
+            itemBuilder: (_, i) => i == entries.length
+                ? Padding(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    child: Center(
+                      child: state.isLoadingMore
+                          ? const CircularProgressIndicator()
+                          : TextButton(
+                              onPressed: notifier.loadMore,
+                              child: Text(l10n.settingsLogLoadMore),
+                            ),
+                    ),
+                  )
+                : _NotificationLogTile(
               entry: entries[i],
-              colors: colors,
-              theme: theme,
+              // Without the notifier list (no access, or it failed) a
+              // missing name doesn't mean the notifier was deleted.
+              notifierName:
+                  state.notifierNames[entries[i].notifierId] ??
+                  (state.notifierNames.isEmpty
+                      ? l10n.notificationLogNotifier
+                      : l10n.notificationLogUnknownNotifier),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
 
 class _NotificationLogTile extends StatelessWidget {
-  const _NotificationLogTile({
-    required this.entry,
-    required this.colors,
-    required this.theme,
-  });
+  const _NotificationLogTile({required this.entry, required this.notifierName});
 
   final NotificationLogEntry entry;
-  final HoomiColors colors;
-  final ThemeData theme;
+  final String notifierName;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     final isSent = entry.status == 'sent';
     final statusColor = isSent ? colors.success : colors.danger;
-    final sentAt = DateTime.tryParse(entry.sentAt);
+    final sentAt = DateTime.tryParse(entry.sentAt)?.toLocal();
     final formattedDate = sentAt != null
-        ? DateFormat(
-            'MMM d, HH:mm',
-            Localizations.localeOf(context).toLanguageTag(),
-          ).format(sentAt)
+        ? DateFormat.MMMd(l10n.localeName).add_Hm().format(sentAt)
         : entry.sentAt;
-    final l10n = AppLocalizations.of(context)!;
     final statusLabel = isSent
         ? l10n.notificationLogSent
         : l10n.notificationLogFailed;
 
-    return Semantics(
-      label: statusLabel,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.sm,
+    return MergeSemantics(
+      child: ListTile(
+        leading: Tooltip(
+          message: statusLabel,
+          child: Icon(
+            isSent ? Icons.check_circle_outline : Icons.error_outline,
+            color: statusColor,
+            semanticLabel: statusLabel,
+          ),
         ),
-        child: Row(
+        title: Text(
+          entry.eventTopic,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(top: 4),
-              child: Icon(
-                isSent ? Icons.check_circle_outline : Icons.error_outline,
-                size: 18,
-                color: statusColor,
+            Text(
+              '$notifierName · $formattedDate',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.inkMuted,
               ),
             ),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      FilterChip(
-                        label: Text(
-                          entry.eventTopic,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: colors.accent,
-                          ),
-                        ),
-                        backgroundColor: colors.accentSoft,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.xs,
-                          vertical: 0,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            HoomiSpacing.radiusXs,
-                          ),
-                        ),
-                        onSelected: null,
-                      ),
-                      const Spacer(),
-                      Text(
-                        formattedDate,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    entry.notifierId,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colors.ink,
-                    ),
-                  ),
-                  if (entry.errorMessage != null)
-                    Text(
-                      l10n.notificationLogDeliveryFailed,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.danger,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                ],
+            if (!isSent)
+              Text(
+                l10n.notificationLogDeliveryFailed,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.danger,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
-            ),
           ],
         ),
       ),

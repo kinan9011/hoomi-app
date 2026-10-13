@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/events/local_mutation_event.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
@@ -17,16 +18,14 @@ import 'maintenance_repository.dart';
 /// Cache-aware decorator that wraps [MaintenanceRepository] with a Drift-backed
 /// per-group read cache + outbox-enqueued writes.
 ///
-/// Phase 163 (Tier 2 Write+Sync Rollout) replicates the items pilot pattern:
-/// - Read methods check the cache first; on hit, return immediately and
-///   schedule a non-blocking background refresh. On miss, fetch from the
-///   network and write through to the cache.
-/// - Write methods enqueue to the outbox and apply an optimistic local
-///   update. The actual network call still happens; the sync engine
-///   also owns the drain path and runs LWW + delete-vs-edit conflict
-///   resolution.
-/// - The decorator never blocks the caller on a network round-trip once
-///   a cache row exists.
+/// - Reads are network-first: the list is fetched from the server and written
+///   through; on a transport or 5xx failure the cached page is served. (The
+///   earlier cache-first read never refreshed, so the screen kept showing the
+///   first page it ever saw — no recurring follow-up entries, no edits made
+///   from the item sheet or other devices.)
+/// - Writes enqueue to the outbox, patch the cached entry and every cached
+///   list page optimistically (so an offline "mark complete" moves the entry
+///   out of the Scheduled page), then dispatch the network call.
 class CachedMaintenanceRepository implements MaintenanceRepository {
   CachedMaintenanceRepository({
     required MaintenanceRepository inner,
@@ -61,21 +60,41 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
 
   int? _groupId() => activeGroupId();
 
-  String _listKey(int groupId, String status, int page, int pageSize) {
-    return 'maintenance:list:$groupId:status=$status:page=$page:size=$pageSize';
+  /// Filters go last, sorted, as a query string (`:f=dueBefore=…&q=…`), so
+  /// unfiltered keys stay as they were.
+  String _listKey(
+    int groupId,
+    String status,
+    int page,
+    int pageSize,
+    Map<String, String> filters,
+  ) {
+    final key =
+        'maintenance:list:$groupId:status=$status:page=$page:size=$pageSize';
+    if (filters.isEmpty) return key;
+    final sorted = {
+      for (final k in filters.keys.toList()..sort()) k: filters[k]!,
+    };
+    return '$key:f=${Uri(queryParameters: sorted).query}';
   }
 
   String _cacheRowId(int groupId, String entityId) =>
       '$groupId:$_entityType:$entityId';
 
+  // The key itself is the entity id: `String.hashCode` is not guaranteed to
+  // be stable across app runs, so a hashed id could miss its own row.
   String _listCacheRowId(int groupId, String key) =>
-      '$groupId:$_listEntityType:${key.hashCode}';
+      '$groupId:$_listEntityType:$key';
+
+  static final _listKeyPattern = RegExp(
+    r'^maintenance:list:(\d+):status=(\w+):page=(\d+):size=(\d+)(?::f=(.*))?$',
+  );
 
   Future<MaintenancePage?> _readList(int groupId, String key) async {
     final query = db.select(db.cachedEntities)
       ..where((t) => t.groupId.equals(groupId))
       ..where((t) => t.entityType.equals(_listEntityType))
-      ..where((t) => t.entityId.equals('${key.hashCode}'));
+      ..where((t) => t.entityId.equals(key));
     final row = await query.getSingleOrNull();
     if (row == null) return null;
     try {
@@ -111,7 +130,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
             id: _listCacheRowId(groupId, key),
             groupId: groupId,
             entityType: _listEntityType,
-            entityId: '${key.hashCode}',
+            entityId: key,
             payloadJson: jsonEncode(page.toJson()),
             updatedAt: _clock().millisecondsSinceEpoch,
           ),
@@ -174,17 +193,17 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     final groupId = _groupId();
     if (groupId == null) return;
 
-    final match = RegExp(
-      r'^maintenance:list:(\d+):status=(\w+):page=(\d+):size=(\d+)$',
-    ).firstMatch(key);
+    final match = _listKeyPattern.firstMatch(key);
     if (match != null) {
       final status = match.group(2)!;
       final page = int.parse(match.group(3)!);
       final pageSize = int.parse(match.group(4)!);
+      final filters = match.group(5);
       final result = await _inner.fetchMaintenance(
         status: status,
         page: page,
         pageSize: pageSize,
+        filters: filters == null ? const {} : Uri.splitQueryString(filters),
       );
       await _writeList(groupId, key, result);
     }
@@ -219,6 +238,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     required String status,
     int page = 1,
     int pageSize = 25,
+    Map<String, String> filters = const {},
     CancelToken? cancelToken,
   }) async {
     final groupId = _groupId();
@@ -227,104 +247,71 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
         status: status,
         page: page,
         pageSize: pageSize,
+        filters: filters,
         cancelToken: cancelToken,
       );
     }
-    final key = _listKey(groupId, status, page, pageSize);
+    final key = _listKey(groupId, status, page, pageSize, filters);
     _track(key);
 
-    final hit = await _readList(groupId, key);
-    if (hit != null) {
-      return hit;
+    try {
+      final result = await _inner.fetchMaintenance(
+        status: status,
+        page: page,
+        pageSize: pageSize,
+        filters: filters,
+        cancelToken: cancelToken,
+      );
+      // A group switch mid-flight must not file this page under the new group.
+      if (_groupId() == groupId) {
+        try {
+          await _writeList(groupId, key, result);
+        } catch (e) {
+          printLog('[CachedMaintenanceRepository] cache write failed: $e');
+        }
+      }
+      return result;
+    } catch (error, stackTrace) {
+      // Only transport / server failures fall back to the cache: auth and
+      // permission errors must surface, and cancellation is not a failure.
+      if (error is! NetworkException && error is! ServerException) rethrow;
+      final hit = await _readList(groupId, key);
+      if (hit != null) {
+        printLog(
+          '[CachedMaintenanceRepository] network read failed, serving cache: '
+          '$error',
+        );
+        return hit;
+      }
+      Error.throwWithStackTrace(error, stackTrace);
     }
-
-    final result = await _inner.fetchMaintenance(
-      status: status,
-      page: page,
-      pageSize: pageSize,
-      cancelToken: cancelToken,
-    );
-    await _writeList(groupId, key, result);
-    return result;
   }
 
   // ─── Write methods (outbox + optimistic) ─────────────────────────────
 
   @override
-  Future<MaintenanceEntrySummary> markComplete(
-    String entryId, {
-    required String name,
+  Future<MaintenanceEntrySummary> updateEntry(
+    String entryId,
+    MaintenanceEntryUpdate request, {
     CancelToken? cancelToken,
   }) async {
     final outbox = _outbox;
-    final groupId = _groupId();
-    final now = _clock();
-
     if (outbox == null) {
-      return _inner.markComplete(entryId, name: name, cancelToken: cancelToken);
+      return _inner.updateEntry(entryId, request, cancelToken: cancelToken);
     }
-
-    // Optimistic update of the cache: copy the existing entry, set
-    // completedDate = now. If the entry is not in the cache, skip the
-    // optimistic write — the sync engine will write it through on drain.
-    if (groupId != null) {
-      final existing = await _readEntry(groupId, entryId);
-      if (existing != null) {
-        final updated = existing.copyWith(
-          completedDate: DateTime.utc(now.year, now.month, now.day),
-        );
-        await _writeEntry(groupId, updated);
-      }
-    }
-
-    final record = await outbox.enqueue(
-      entityType: _entityType,
-      entityId: entryId,
-      operation: OutboxOperation.update,
-      payload: {'id': entryId, 'kind': 'markComplete', 'name': name},
-    );
-    _pendingSyncRegistry?.markPending(entryId);
-    _fireLocalMutation(groupId, OutboxOperation.update, entryId);
-
-    final result = await outbox.dispatch(
-      record,
-      () => _inner.markComplete(entryId, name: name, cancelToken: cancelToken),
-    );
-    return result;
-  }
-
-  @override
-  Future<MaintenanceEntrySummary> snoozeEntry(
-    String entryId, {
-    required String name,
-    required DateTime newScheduledDate,
-    CancelToken? cancelToken,
-  }) async {
-    final outbox = _outbox;
     final groupId = _groupId();
-
-    if (outbox == null) {
-      return _inner.snoozeEntry(
-        entryId,
-        name: name,
-        newScheduledDate: newScheduledDate,
-        cancelToken: cancelToken,
-      );
-    }
-
-    if (groupId != null) {
-      final existing = await _readEntry(groupId, entryId);
-      if (existing != null) {
-        final updated = existing.copyWith(
-          scheduledDate: DateTime.utc(
-            newScheduledDate.year,
-            newScheduledDate.month,
-            newScheduledDate.day,
-          ),
-        );
-        await _writeEntry(groupId, updated);
-      }
-    }
+    await _applyOptimistic(
+      groupId,
+      entryId,
+      (existing) => existing.copyWith(
+        name: request.name,
+        scheduledDate: request.scheduledDate,
+        completedDate: request.completedDate,
+        cost: request.cost,
+        description: request.description,
+        recurringIntervalDays: request.recurringIntervalDays,
+      ),
+    );
 
     final record = await outbox.enqueue(
       entityType: _entityType,
@@ -332,24 +319,66 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
       operation: OutboxOperation.update,
       payload: {
         'id': entryId,
-        'kind': 'snooze',
-        'name': name,
-        'newScheduledDate': newScheduledDate.toIso8601String(),
+        'kind': 'put',
+        'name': request.name,
+        'request': request.toJson(),
       },
     );
     _pendingSyncRegistry?.markPending(entryId);
     _fireLocalMutation(groupId, OutboxOperation.update, entryId);
 
-    final result = await outbox.dispatch(
+    return outbox.dispatch(
       record,
-      () => _inner.snoozeEntry(
-        entryId,
-        name: name,
-        newScheduledDate: newScheduledDate,
-        cancelToken: cancelToken,
-      ),
+      () => _inner.updateEntry(entryId, request, cancelToken: cancelToken),
     );
-    return result;
+  }
+
+  @override
+  Future<void> patchEntry(
+    String entryId,
+    Map<String, Object?> fields, {
+    CancelToken? cancelToken,
+  }) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.patchEntry(entryId, fields, cancelToken: cancelToken);
+    }
+    final groupId = _groupId();
+    // The fields are JSON-shaped (`YYYY-MM-DD` dates), so merge on JSON.
+    await _applyOptimistic(
+      groupId,
+      entryId,
+      (existing) =>
+          MaintenanceEntrySummary.fromJson({...existing.toJson(), ...fields}),
+    );
+
+    final record = await outbox.enqueue(
+      entityType: _entityType,
+      entityId: entryId,
+      operation: OutboxOperation.update,
+      payload: {'id': entryId, 'kind': 'patch', 'request': fields},
+    );
+    _pendingSyncRegistry?.markPending(entryId);
+    _fireLocalMutation(groupId, OutboxOperation.update, entryId);
+
+    await outbox.dispatch(
+      record,
+      () => _inner.patchEntry(entryId, fields, cancelToken: cancelToken),
+    );
+  }
+
+  /// Patches the cached entry and every cached list page that holds it.
+  Future<void> _applyOptimistic(
+    int? groupId,
+    String entryId,
+    MaintenanceEntrySummary Function(MaintenanceEntrySummary existing) change,
+  ) async {
+    if (groupId == null) return;
+    final existing = await _readEntry(groupId, entryId);
+    if (existing == null) return;
+    final updated = change(existing);
+    await _writeEntry(groupId, updated);
+    await _patchCachedLists(groupId, entryId, updated);
   }
 
   @override
@@ -371,6 +400,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
 
     if (groupId != null) {
       await _deleteEntry(groupId, entryId);
+      await _patchCachedLists(groupId, entryId, null);
     }
     _pendingSyncRegistry?.clear(entryId);
     _fireLocalMutation(groupId, OutboxOperation.delete, entryId);
@@ -379,6 +409,55 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
       record,
       () => _inner.deleteEntry(entryId, cancelToken: cancelToken),
     );
+  }
+
+  /// Applies an optimistic change to every cached list page of [groupId]:
+  /// [updated] replaces the entry, or removes it when null (delete) or when
+  /// it no longer matches the page's status filter (completed / reopened).
+  Future<void> _patchCachedLists(
+    int groupId,
+    String entryId,
+    MaintenanceEntrySummary? updated,
+  ) async {
+    final rows =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.equals(_listEntityType)))
+            .get();
+    for (final row in rows) {
+      final status = _listKeyPattern.firstMatch(row.entityId)?.group(2);
+      final MaintenancePage page;
+      try {
+        final decoded = jsonDecode(row.payloadJson);
+        if (decoded is! Map<String, dynamic>) continue;
+        page = MaintenancePage.fromJson(decoded);
+      } catch (_) {
+        continue;
+      }
+      final index = page.items.indexWhere((e) => e.id == entryId);
+      if (index < 0) continue;
+      final keep =
+          updated != null &&
+          switch (status) {
+            'scheduled' => updated.completedDate == null,
+            'completed' => updated.completedDate != null,
+            _ => true,
+          };
+      final items = [...page.items];
+      if (keep) {
+        items[index] = updated;
+      } else {
+        items.removeAt(index);
+      }
+      await _writeList(
+        groupId,
+        row.entityId,
+        page.copyWith(
+          items: items,
+          total: keep ? page.total : (page.total - 1).clamp(0, page.total),
+        ),
+      );
+    }
   }
 
   void _fireLocalMutation(int? groupId, OutboxOperation op, String entityId) {

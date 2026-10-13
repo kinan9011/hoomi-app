@@ -19,6 +19,7 @@ class PrintingCatalogBulkResultDialog extends StatelessWidget {
     final imported = result.imported.length;
     final skipped = result.skipped.length;
     final errors = result.errors.length;
+    final conflicts = result.conflicts.length;
     return AlertDialog(
       title: Text(l10n.printingCatalogBulkResults),
       content: SingleChildScrollView(
@@ -26,8 +27,10 @@ class PrintingCatalogBulkResultDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Expanded cells: long German/Arabic labels must not push the
+            // three counters past the narrow dialog width.
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _Stat(
                   label: l10n.printingCatalogBulkResultImported,
@@ -36,7 +39,7 @@ class PrintingCatalogBulkResultDialog extends StatelessWidget {
                 ),
                 _Stat(
                   label: l10n.printingCatalogBulkResultSkipped,
-                  value: skipped,
+                  value: skipped + conflicts,
                   color: colors.inkMuted,
                 ),
                 _Stat(
@@ -51,21 +54,44 @@ class PrintingCatalogBulkResultDialog extends StatelessWidget {
               _DetailBlock(
                 title: l10n.printingCatalogBulkResultImported,
                 rows: result.imported
-                    .map((r) => '${r.externalId} → ${r.id}')
+                    .map((r) => r.externalId)
                     .toList(growable: false),
               ),
             if (skipped > 0)
               _DetailBlock(
                 title: l10n.printingCatalogBulkResultSkipped,
                 rows: result.skipped
-                    .map((r) => '${r.externalId} — ${r.reason}')
+                    .map(
+                      (r) =>
+                          '${r.externalId} — ${r.reason == 'already_imported' ? l10n.printingImportDuplicateProblem : r.reason}',
+                    )
+                    .toList(growable: false),
+              ),
+            // Name clashes are reported by the backend in their own bucket;
+            // they used to be dropped from the summary entirely.
+            if (conflicts > 0)
+              _DetailBlock(
+                title: l10n.printingCatalogBulkResultConflicts,
+                rows: result.conflicts
+                    .map(
+                      (c) =>
+                          l10n.printingImportNameConflictTitle(c.existing.name),
+                    )
                     .toList(growable: false),
               ),
             if (errors > 0)
               _DetailBlock(
                 title: l10n.printingCatalogBulkResultErrors,
                 rows: result.errors
-                    .map((r) => '${r.externalId} — ${r.error}')
+                    .map(
+                      (r) =>
+                          '${r.externalId} — ${switch (r.code) {
+                            'validation_failed' => l10n.printingCatalogImportErrorValidation,
+                            'invalid_filament' => l10n.printingCatalogImportErrorInvalid,
+                            'import_failed' => l10n.printingCatalogImportErrorFailed,
+                            _ => r.error,
+                          }}',
+                    )
                     .toList(growable: false),
               ),
           ],
@@ -88,18 +114,26 @@ class _Stat extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(
-        '$value',
-        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-          fontWeight: FontWeight.w700,
-          color: color,
+  Widget build(BuildContext context) => Expanded(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          '$value',
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: color,
+          ),
         ),
-      ),
-      Text(label, style: Theme.of(context).textTheme.bodySmall),
-    ],
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    ),
   );
 }
 

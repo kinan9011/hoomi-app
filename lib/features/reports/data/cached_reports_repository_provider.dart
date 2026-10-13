@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/dio_provider.dart';
-import '../../../core/network/connectivity_service.dart';
 import '../../../core/offline/group_id_hash.dart';
 import '../../../core/offline/offline_database_provider.dart';
 import '../../settings/controllers/active_group_notifier.dart';
@@ -10,11 +9,11 @@ import 'reports_repository.dart';
 
 /// Cache-aware `ReportsRepository` provider used in production.
 ///
-/// Phase 162 / OFFREAD-06 + ROLLOUT-04. Caches the last-generated report PDF /
-/// CSV so users can re-share offline. New reports can only be generated
-/// while online (the UI screen is wrapped in `OfflineGuard`).
+/// Phase 162 / OFFREAD-06 + ROLLOUT-04. Stores the last generated report PDF /
+/// CSV so it can be offered when a later request fails. New reports are only
+/// generated online (the screen is wrapped in `OfflineGuard`).
 final cachedReportsRepositoryProvider = Provider<ReportsRepository>((ref) {
-  final decorator = CachedReportsRepository(
+  return CachedReportsRepository(
     inner: ReportsRepository(ref.watch(dioProvider)),
     db: ref.watch(appDatabaseProvider),
     activeGroupId: () {
@@ -22,14 +21,4 @@ final cachedReportsRepositoryProvider = Provider<ReportsRepository>((ref) {
       return id == null ? null : groupIdHash(id);
     },
   );
-  ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
-    final wasOnline = prev?.valueOrNull ?? false;
-    final isOnline = next.valueOrNull ?? false;
-    if (isOnline && !wasOnline) {
-      // Reports decorator doesn't expose refreshTrackedKeys (no detail ids).
-      // The next user-initiated download will refresh the cache naturally.
-      return;
-    }
-  });
-  return decorator;
 });

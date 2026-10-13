@@ -14,7 +14,6 @@ void main() {
         name: 'test-$id',
         itemId: 'item-1',
         itemName: 'Test Item',
-        itemID: 'item-1',
         scheduledDate: scheduledDate,
         recurringIntervalDays: recurringIntervalDays,
       );
@@ -36,77 +35,85 @@ void main() {
       expect(result.first.date, DateTime.utc(2026, 7, 15));
     });
 
-    test('recurringIntervalDays=0 returns empty when scheduledDate out of range', () {
-      final e = entry(
-        id: 'm1',
-        scheduledDate: DateTime.utc(2026, 6, 15),
-        recurringIntervalDays: 0,
-      );
-      final result = expandMaintenanceOccurrences(
-        entry: e,
-        rangeStart: DateTime.utc(2026, 7, 1),
-        rangeEnd: DateTime.utc(2026, 7, 31),
-      );
-      expect(result, isEmpty);
-    });
+    test(
+      'recurringIntervalDays=0 returns empty when scheduledDate out of range',
+      () {
+        final e = entry(
+          id: 'm1',
+          scheduledDate: DateTime.utc(2026, 6, 15),
+          recurringIntervalDays: 0,
+        );
+        final result = expandMaintenanceOccurrences(
+          entry: e,
+          rangeStart: DateTime.utc(2026, 7, 1),
+          rangeEnd: DateTime.utc(2026, 7, 31),
+        );
+        expect(result, isEmpty);
+      },
+    );
 
-    test('recurringIntervalDays=30 with scheduledDate=2026-07-01 returns 2 occurrences in July (07-01, 07-31)', () {
-      final e = entry(
-        id: 'm1',
-        scheduledDate: DateTime.utc(2026, 7, 1),
-        recurringIntervalDays: 30,
-      );
-      final result = expandMaintenanceOccurrences(
-        entry: e,
-        rangeStart: DateTime.utc(2026, 7, 1),
-        rangeEnd: DateTime.utc(2026, 7, 31),
-      );
-      expect(result.map((o) => o.date).toList(), [
-        DateTime.utc(2026, 7, 1),
-        DateTime.utc(2026, 7, 31),
-      ]);
-    });
+    test(
+      'recurringIntervalDays=30 with scheduledDate=2026-07-01 returns 2 occurrences in July (07-01, 07-31)',
+      () {
+        final e = entry(
+          id: 'm1',
+          scheduledDate: DateTime.utc(2026, 7, 1),
+          recurringIntervalDays: 30,
+        );
+        final result = expandMaintenanceOccurrences(
+          entry: e,
+          rangeStart: DateTime.utc(2026, 7, 1),
+          rangeEnd: DateTime.utc(2026, 7, 31),
+        );
+        expect(result.map((o) => o.date).toList(), [
+          DateTime.utc(2026, 7, 1),
+          DateTime.utc(2026, 7, 31),
+        ]);
+      },
+    );
 
-    test('recurringIntervalDays=30 with scheduledDate=2026-07-15 returns only 07-15 in July', () {
-      final e = entry(
-        id: 'm1',
-        scheduledDate: DateTime.utc(2026, 7, 15),
-        recurringIntervalDays: 30,
-      );
-      final result = expandMaintenanceOccurrences(
-        entry: e,
-        rangeStart: DateTime.utc(2026, 7, 1),
-        rangeEnd: DateTime.utc(2026, 7, 31),
-      );
-      expect(result.map((o) => o.date).toList(), [DateTime.utc(2026, 7, 15)]);
-    });
+    test(
+      'recurringIntervalDays=30 with scheduledDate=2026-07-15 returns only 07-15 in July',
+      () {
+        final e = entry(
+          id: 'm1',
+          scheduledDate: DateTime.utc(2026, 7, 15),
+          recurringIntervalDays: 30,
+        );
+        final result = expandMaintenanceOccurrences(
+          entry: e,
+          rangeStart: DateTime.utc(2026, 7, 1),
+          rangeEnd: DateTime.utc(2026, 7, 31),
+        );
+        expect(result.map((o) => o.date).toList(), [DateTime.utc(2026, 7, 15)]);
+      },
+    );
 
-    test('recurringIntervalDays=7 returns 5 occurrences in July from 07-01', () {
-      final e = entry(
-        id: 'm1',
-        scheduledDate: DateTime.utc(2026, 7, 1),
-        recurringIntervalDays: 7,
-      );
-      final result = expandMaintenanceOccurrences(
-        entry: e,
-        rangeStart: DateTime.utc(2026, 7, 1),
-        rangeEnd: DateTime.utc(2026, 7, 31),
-      );
-      expect(result.map((o) => o.date).toList(), [
-        DateTime.utc(2026, 7, 1),
-        DateTime.utc(2026, 7, 8),
-        DateTime.utc(2026, 7, 15),
-        DateTime.utc(2026, 7, 22),
-        DateTime.utc(2026, 7, 29),
-      ]);
-    });
+    test(
+      'recurringIntervalDays=7 returns 5 occurrences in July from 07-01',
+      () {
+        final e = entry(
+          id: 'm1',
+          scheduledDate: DateTime.utc(2026, 7, 1),
+          recurringIntervalDays: 7,
+        );
+        final result = expandMaintenanceOccurrences(
+          entry: e,
+          rangeStart: DateTime.utc(2026, 7, 1),
+          rangeEnd: DateTime.utc(2026, 7, 31),
+        );
+        expect(result.map((o) => o.date).toList(), [
+          DateTime.utc(2026, 7, 1),
+          DateTime.utc(2026, 7, 8),
+          DateTime.utc(2026, 7, 15),
+          DateTime.utc(2026, 7, 22),
+          DateTime.utc(2026, 7, 29),
+        ]);
+      },
+    );
 
     test('null scheduledDate returns empty regardless of interval', () {
-      final e = entry(
-        id: 'm1',
-        scheduledDate: null,
-        recurringIntervalDays: 30,
-      );
+      final e = entry(id: 'm1', scheduledDate: null, recurringIntervalDays: 30);
       final result = expandMaintenanceOccurrences(
         entry: e,
         rangeStart: DateTime.utc(2026, 7, 1),
@@ -115,19 +122,22 @@ void main() {
       expect(result, isEmpty);
     });
 
-    test('recurringIntervalDays=90 with scheduledDate=2026-01-15 returns only 2026-07-14 in July', () {
-      final e = entry(
-        id: 'm1',
-        scheduledDate: DateTime.utc(2026, 1, 15),
-        recurringIntervalDays: 90,
-      );
-      final result = expandMaintenanceOccurrences(
-        entry: e,
-        rangeStart: DateTime.utc(2026, 7, 1),
-        rangeEnd: DateTime.utc(2026, 7, 31),
-      );
-      expect(result.map((o) => o.date).toList(), [DateTime.utc(2026, 7, 14)]);
-    });
+    test(
+      'recurringIntervalDays=90 with scheduledDate=2026-01-15 returns only 2026-07-14 in July',
+      () {
+        final e = entry(
+          id: 'm1',
+          scheduledDate: DateTime.utc(2026, 1, 15),
+          recurringIntervalDays: 90,
+        );
+        final result = expandMaintenanceOccurrences(
+          entry: e,
+          rangeStart: DateTime.utc(2026, 7, 1),
+          rangeEnd: DateTime.utc(2026, 7, 31),
+        );
+        expect(result.map((o) => o.date).toList(), [DateTime.utc(2026, 7, 14)]);
+      },
+    );
 
     test('all returned dates are normalized to UTC midnight', () {
       final e = entry(
@@ -181,28 +191,43 @@ void main() {
       expect(result.first.date, DateTime.utc(2026, 7, 10));
     });
 
-    test('rangeStart inclusive, rangeEnd inclusive (boundary dates included)', () {
-      final e = entry(
-        id: 'm1',
-        scheduledDate: DateTime.utc(2026, 7, 1),
-        recurringIntervalDays: 30,
-      );
-      final result = expandMaintenanceOccurrences(
-        entry: e,
-        rangeStart: DateTime.utc(2026, 7, 1),
-        rangeEnd: DateTime.utc(2026, 7, 31),
-      );
-      expect(result.first.date, DateTime.utc(2026, 7, 1));
-      expect(result.last.date, DateTime.utc(2026, 7, 31));
-    });
+    test(
+      'rangeStart inclusive, rangeEnd inclusive (boundary dates included)',
+      () {
+        final e = entry(
+          id: 'm1',
+          scheduledDate: DateTime.utc(2026, 7, 1),
+          recurringIntervalDays: 30,
+        );
+        final result = expandMaintenanceOccurrences(
+          entry: e,
+          rangeStart: DateTime.utc(2026, 7, 1),
+          rangeEnd: DateTime.utc(2026, 7, 31),
+        );
+        expect(result.first.date, DateTime.utc(2026, 7, 1));
+        expect(result.last.date, DateTime.utc(2026, 7, 31));
+      },
+    );
 
     test('never throws on any MaintenanceEntrySummary input', () {
       final cases = [
         entry(id: 'a', scheduledDate: null, recurringIntervalDays: 0),
         entry(id: 'b', scheduledDate: null, recurringIntervalDays: 30),
-        entry(id: 'c', scheduledDate: DateTime.utc(2026, 7, 1), recurringIntervalDays: 0),
-        entry(id: 'd', scheduledDate: DateTime.utc(2026, 7, 1), recurringIntervalDays: 1),
-        entry(id: 'e', scheduledDate: DateTime.utc(2026, 7, 1), recurringIntervalDays: 365),
+        entry(
+          id: 'c',
+          scheduledDate: DateTime.utc(2026, 7, 1),
+          recurringIntervalDays: 0,
+        ),
+        entry(
+          id: 'd',
+          scheduledDate: DateTime.utc(2026, 7, 1),
+          recurringIntervalDays: 1,
+        ),
+        entry(
+          id: 'e',
+          scheduledDate: DateTime.utc(2026, 7, 1),
+          recurringIntervalDays: 365,
+        ),
       ];
       for (final e in cases) {
         expect(
@@ -214,6 +239,52 @@ void main() {
           returnsNormally,
         );
       }
+    });
+    test('completed entry is one occurrence on its completedDate', () {
+      final result = expandMaintenanceOccurrences(
+        entry: MaintenanceEntrySummary(
+          id: 'm1',
+          itemId: 'item-1',
+          name: 'Done',
+          scheduledDate: DateTime.utc(2026, 7, 1),
+          completedDate: DateTime.utc(2026, 7, 4),
+          recurringIntervalDays: 7,
+        ),
+        rangeStart: DateTime.utc(2026, 7, 1),
+        rangeEnd: DateTime.utc(2026, 7, 31),
+      );
+      expect(result.map((o) => o.date), [DateTime.utc(2026, 7, 4)]);
+    });
+
+    test('completed entry without scheduledDate still shows', () {
+      final result = expandMaintenanceOccurrences(
+        entry: MaintenanceEntrySummary(
+          id: 'm1',
+          itemId: 'item-1',
+          name: 'Logged',
+          completedDate: DateTime(2026, 7, 9),
+        ),
+        rangeStart: DateTime.utc(2026, 7, 1),
+        rangeEnd: DateTime.utc(2026, 7, 31),
+      );
+      expect(result.map((o) => o.date), [DateTime.utc(2026, 7, 9)]);
+    });
+
+    test('daily entry scheduled years ago lands on every day of the month', () {
+      final result = expandMaintenanceOccurrences(
+        entry: MaintenanceEntrySummary(
+          id: 'm1',
+          itemId: 'item-1',
+          name: 'Daily',
+          scheduledDate: DateTime.utc(2001, 3, 3),
+          recurringIntervalDays: 1,
+        ),
+        rangeStart: DateTime.utc(2026, 2, 1),
+        rangeEnd: DateTime.utc(2026, 2, 28),
+      );
+      expect(result, hasLength(28));
+      expect(result.first.date, DateTime.utc(2026, 2, 1));
+      expect(result.last.date, DateTime.utc(2026, 2, 28));
     });
   });
 }

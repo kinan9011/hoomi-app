@@ -20,55 +20,81 @@ class AdminRepository {
 
   final Dio _dio;
 
-  /// Fetches a paginated list of users from GET /api/v1/admin/users.
-  Future<PaginatedUsers> fetchUsers({
-    int page = 1,
-    int pageSize = 20,
-    String query = '',
-    CancelToken? cancelToken,
-  }) async {
+  /// Fetches every user from GET /api/v1/admin/users.
+  ///
+  /// The backend returns one `MemberDetail` row per collection membership,
+  /// unpaginated and unfiltered, so rows are folded into one [AdminUser] per
+  /// `userId` here. Search, filter and sort happen client-side.
+  Future<List<AdminUser>> fetchUsers({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>(
-        AdminApiPaths.users,
-        queryParameters: {
-          'page': page,
-          'pageSize': pageSize,
-          if (query.isNotEmpty) 'q': query,
-        },
-        cancelToken: cancelToken,
-      ),
+      () => _dio.get<dynamic>(AdminApiPaths.users, cancelToken: cancelToken),
     );
     final data = r.data;
-    if (data is List) {
-      final items = data
-          .whereType<Map<String, dynamic>>()
-          .map(AdminUser.fromJson)
-          .toList();
-      return PaginatedUsers(
-        items: items,
-        total: items.length,
-        page: 1,
-        pageSize: items.length,
-      );
-    }
-    return PaginatedUsers.fromJson(data ?? {});
+    final rows = data is List
+        ? data
+        : (data is Map<String, dynamic> ? data['items'] as List? : null) ??
+              const [];
+    return foldAdminUsers(
+      rows.whereType<Map<String, dynamic>>().map(MemberDetail.fromJson),
+    );
   }
 
-  /// Blocks a user via PUT /api/v1/admin/users/{id}/block (204 No Content).
+  /// Groups membership rows by user, keeping the earliest join date and
+  /// first-seen order.
+  static List<AdminUser> foldAdminUsers(Iterable<MemberDetail> rows) {
+    final byId = <String, AdminUser>{};
+    for (final row in rows) {
+      final membership = AdminUserMembership(
+        groupId: row.groupId,
+        groupName: row.groupName,
+        roleId: row.roleId,
+        roleName: row.roleName,
+      );
+      final existing = byId[row.userId];
+      if (existing == null) {
+        byId[row.userId] = AdminUser(
+          id: row.userId,
+          name: row.userName,
+          email: row.userEmail,
+          isBlocked: row.isBlocked,
+          isSuperuser: row.isSuperuser,
+          has2fa: row.has2fa,
+          joinedAt: row.joinedAt,
+          memberships: [membership],
+        );
+        continue;
+      }
+      final joined = existing.joinedAt;
+      byId[row.userId] = existing.copyWith(
+        joinedAt: joined == null || row.joinedAt.isBefore(joined)
+            ? row.joinedAt
+            : joined,
+        memberships: [...existing.memberships, membership],
+      );
+    }
+    return byId.values.toList();
+  }
+
+  /// Blocks a user via PUT /api/v1/admin/users/{id}/block `{"blocked": true}`.
+  /// The body is required: the backend decodes it and an empty body never
+  /// blocked anyone.
   Future<void> blockUser(String userId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
         AdminApiPaths.userBlock(userId),
+        data: const {'blocked': true},
         cancelToken: cancelToken,
       ),
     );
   }
 
-  /// Unblocks a user via PUT /api/v1/admin/users/{id}/unblock (204 No Content).
+  /// Unblocks a user via the same PUT /api/v1/admin/users/{id}/block route
+  /// with `{"blocked": false}` (the backend has no /unblock route).
   Future<void> unblockUser(String userId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        AdminApiPaths.userUnblock(userId),
+        AdminApiPaths.userBlock(userId),
+        data: const {'blocked': false},
         cancelToken: cancelToken,
       ),
     );
@@ -84,40 +110,43 @@ class AdminRepository {
     );
   }
 
-  /// Assigns a role to a user via PUT /api/v1/admin/users/{id}/role.
-  Future<void> assignRole(
-    String userId,
-    String role, {
-    CancelToken? cancelToken,
-  }) async {
-    await _guard(
-      () => _dio.put<void>(
-        AdminApiPaths.userRole(userId),
-        data: {'role': role},
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  /// Fetches all unblock requests from GET /api/v1/admin/unblock-requests.
+  /// Fetches unblock requests from GET /api/v1/admin/unblock-requests,
+  /// newest first. [status] (`pending`, `approved`, `denied`) filters
+  /// server-side; null returns every request.
   /// Handles both List and {items:[...]} response shapes.
   Future<List<UnblockRequest>> fetchUnblockRequests({
+    String? status,
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
         AdminApiPaths.unblockRequests,
+        queryParameters: {'status': ?status},
         cancelToken: cancelToken,
       ),
     );
     final data = r.data;
     final items = data is List
         ? data
-        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+        : (data as Map<String, dynamic>?)?['items'] as List? ?? const [];
     return items
-        .cast<Map<String, dynamic>>()
+        .whereType<Map<String, dynamic>>()
         .map(UnblockRequest.fromJson)
         .toList();
+  }
+
+  /// Counts pending unblock requests via
+  /// GET /api/v1/admin/unblock-requests/count (`{"count": n}`).
+  Future<int> fetchPendingUnblockCount({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        '${AdminApiPaths.unblockRequests}/count',
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = r.data;
+    final count = data is Map<String, dynamic> ? data['count'] : null;
+    return count is num ? count.toInt() : 0;
   }
 
   /// Approves an unblock request via PUT /api/v1/admin/unblock-requests/{id}/approve.
@@ -149,20 +178,6 @@ class AdminRepository {
   }
 
   // --- Subscription: Admin Ops ---
-
-  /// Bulk-assigns a tier across users via POST /api/v1/admin/subscription/bulk-assign.
-  Future<void> bulkAssignSubscriptionsAdmin(
-    Map<String, dynamic> payload, {
-    CancelToken? cancelToken,
-  }) async {
-    await _guard(
-      () => _dio.post<void>(
-        SubscriptionsAdminApiPaths.bulkAssign,
-        data: payload,
-        cancelToken: cancelToken,
-      ),
-    );
-  }
 
   /// Fetches payment history for a user via
   /// GET /api/v1/admin/subscription/payments/{userId}.
@@ -212,9 +227,9 @@ class AdminRepository {
     final data = r.data;
     final items = data is List
         ? data
-        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+        : (data as Map<String, dynamic>?)?['items'] as List? ?? const [];
     return items
-        .cast<Map<String, dynamic>>()
+        .whereType<Map<String, dynamic>>()
         .map(AdminSubscriptionTier.fromJson)
         .toList();
   }
@@ -262,56 +277,76 @@ class AdminRepository {
 
   // --- User Subscriptions ---
 
-  /// Fetches paginated user subscriptions from GET /api/v1/admin/subscription/users.
-  Future<PaginatedUserSubscriptions> fetchUserSubscriptions({
-    int page = 1,
-    int pageSize = 20,
+  /// Fetches every user with their subscription (null when none) from
+  /// GET /api/v1/admin/subscription/users. The backend returns a plain,
+  /// unpaginated list.
+  Future<List<UserSubscription>> fetchUserSubscriptions({
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
         AdminApiPaths.subscriptionUsers,
-        queryParameters: {'page': page, 'pageSize': pageSize},
         cancelToken: cancelToken,
       ),
     );
     final data = r.data;
-    if (data == null || data is! Map<String, dynamic>) {
-      throw FormatException(
-        'Unexpected response shape for fetchUserSubscriptions: $data',
-      );
-    }
-    return PaginatedUserSubscriptions.fromJson(data);
+    final items = data is List
+        ? data
+        : (data is Map<String, dynamic> ? data['items'] as List? : null) ??
+              const [];
+    return items
+        .whereType<Map<String, dynamic>>()
+        .map(UserSubscription.fromJson)
+        .toList();
   }
 
-  /// Assigns a subscription tier to a user via PUT /api/v1/admin/subscription/users/{userId}.
+  /// Assigns a subscription tier to a user via
+  /// PUT /api/v1/admin/subscription/users/{userId}. The backend decodes
+  /// snake_case keys (`tier_id`, `expires_at`, `notes`). A null [expiresAt]
+  /// or [notes] leaves an existing subscription's value unchanged (a new one
+  /// gets none); an empty [notes] clears them.
   Future<void> assignUserTier(
     String userId,
     String tierId, {
+    DateTime? expiresAt,
+    String? notes,
     CancelToken? cancelToken,
   }) async {
     await _guard(
       () => _dio.put<void>(
         AdminApiPaths.subscriptionUser(userId),
-        data: {'tierId': tierId},
+        data: {
+          'tier_id': tierId,
+          'expires_at': expiresAt?.toUtc().toIso8601String(),
+          if (notes != null) 'notes': notes.trim(),
+        },
         cancelToken: cancelToken,
       ),
     );
   }
 
-  /// Bulk assigns a tier to multiple users via POST /api/v1/admin/subscription/users/bulk.
-  Future<void> bulkAssignTier(
+  /// Assigns [tierId] to each user in turn and returns the ids that failed.
+  /// The backend's only bulk route (`/admin/subscription/bulk-assign`)
+  /// ignores the body and gives every user the default tier, so it is not
+  /// used. A cancel stops the loop and is rethrown.
+  // ponytail: sequential per-user PUTs; fine for an admin selection.
+  Future<List<String>> bulkAssignTier(
     List<String> userIds,
     String tierId, {
     CancelToken? cancelToken,
   }) async {
-    await _guard(
-      () => _dio.post<void>(
-        AdminApiPaths.subscriptionBulkAssign,
-        data: {'userIds': userIds, 'tierId': tierId},
-        cancelToken: cancelToken,
-      ),
-    );
+    final failed = <String>[];
+    for (final userId in userIds) {
+      try {
+        await assignUserTier(userId, tierId, cancelToken: cancelToken);
+      } on DioException catch (e) {
+        if (e.type == DioExceptionType.cancel) rethrow;
+        failed.add(userId);
+      } catch (_) {
+        failed.add(userId);
+      }
+    }
+    return failed;
   }
 
   // --- Collections ---
@@ -329,9 +364,9 @@ class AdminRepository {
     final data = r.data;
     final items = data is List
         ? data
-        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+        : (data as Map<String, dynamic>?)?['items'] as List? ?? const [];
     return items
-        .cast<Map<String, dynamic>>()
+        .whereType<Map<String, dynamic>>()
         .map(AdminCollection.fromJson)
         .toList();
   }
@@ -365,9 +400,9 @@ class AdminRepository {
     final data = r.data;
     final items = data is List
         ? data
-        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+        : (data as Map<String, dynamic>?)?['items'] as List? ?? const [];
     return items
-        .cast<Map<String, dynamic>>()
+        .whereType<Map<String, dynamic>>()
         .map(MemberDetail.fromJson)
         .toList();
   }
@@ -388,17 +423,18 @@ class AdminRepository {
   }
 
   /// Updates a member's role in a collection via
-  /// PUT /api/v1/admin/collections/{id}/members/{userId}/role (204 No Content).
+  /// PUT /api/v1/admin/collections/{id}/members/{userId}/role.
+  /// The backend decodes `{"roleId": uuid}` (`AssignRoleBody`).
   Future<void> updateCollectionMemberRole(
     String collectionId,
     String userId,
-    String role, {
+    String roleId, {
     CancelToken? cancelToken,
   }) async {
     await _guard(
       () => _dio.put<void>(
         AdminCollectionsApiPaths.memberRole(collectionId, userId),
-        data: {'role': role},
+        data: {'roleId': roleId},
         cancelToken: cancelToken,
       ),
     );
@@ -420,8 +456,18 @@ class AdminRepository {
     final data = r.data;
     final items = data is List
         ? data
-        : (data as Map<String, dynamic>)['items'] as List? ?? [];
-    return items.cast<Map<String, dynamic>>().map(GroupRole.fromJson).toList();
+        : (data as Map<String, dynamic>?)?['items'] as List? ?? const [];
+    // Go encodes an empty permissions slice as null.
+    return items
+        .whereType<Map<String, dynamic>>()
+        .map(
+          (m) => GroupRole.fromJson({
+            ...m,
+            'description': m['description'] ?? '',
+            'permissions': m['permissions'] ?? const <String>[],
+          }),
+        )
+        .toList();
   }
 
   // --- Branding ---
@@ -437,39 +483,70 @@ class AdminRepository {
     return BrandingSettings.fromJson(r.data ?? {});
   }
 
-  /// Saves branding text fields via PUT /api/v1/branding.
-  Future<void> saveBranding(
+  /// Saves the app name via PUT /api/v1/branding (`{"appName": ...}`).
+  /// Returns the updated branding.
+  Future<BrandingSettings> saveBranding(
     BrandingInput input, {
     CancelToken? cancelToken,
   }) async {
-    await _guard(
-      () => _dio.put<void>(
+    final r = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
         AdminApiPaths.branding,
         data: input.toJson(),
         cancelToken: cancelToken,
       ),
     );
+    return BrandingSettings.fromJson(r.data ?? {});
   }
 
-  /// Uploads a logo via POST /api/v1/branding/logo (multipart).
-  Future<void> uploadLogo(String filePath, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.post<void>(
+  /// Uploads a logo via POST /api/v1/branding/logo (multipart field `file`).
+  /// Bytes keep this working on web, where picked files have no path. The
+  /// backend accepts PNG, JPEG or WebP with a matching extension.
+  Future<BrandingSettings> uploadLogo(
+    List<int> bytes,
+    String filename, {
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
         AdminApiPaths.brandingLogo,
-        data: FormData.fromMap({'file': MultipartFile.fromFileSync(filePath)}),
+        data: FormData.fromMap({
+          'file': MultipartFile.fromBytes(bytes, filename: filename),
+        }),
         cancelToken: cancelToken,
       ),
     );
+    return BrandingSettings.fromJson(r.data ?? {});
+  }
+
+  /// Fetches the custom logo bytes from GET /api/v1/branding/logo.
+  /// Returns null when no custom logo is set (404).
+  Future<List<int>?> fetchLogoBytes({CancelToken? cancelToken}) async {
+    try {
+      final r = await _guard(
+        () => _dio.get<List<int>>(
+          AdminApiPaths.brandingLogo,
+          options: Options(responseType: ResponseType.bytes),
+          cancelToken: cancelToken,
+        ),
+      );
+      return r.data;
+    } on DioException {
+      rethrow;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Deletes the logo via DELETE /api/v1/branding/logo.
-  Future<void> deleteLogo({CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.delete<void>(
+  Future<BrandingSettings> deleteLogo({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.delete<Map<String, dynamic>>(
         AdminApiPaths.brandingLogo,
         cancelToken: cancelToken,
       ),
     );
+    return BrandingSettings.fromJson(r.data ?? {});
   }
 
   // --- Landing Page ---
@@ -484,21 +561,34 @@ class AdminRepository {
         cancelToken: cancelToken,
       ),
     );
-    return LandingPageContent.fromJson(r.data ?? {});
+    final data = r.data ?? const <String, dynamic>{};
+    return LandingPageContent.fromJson(data).copyWith(source: data);
   }
 
   /// Saves landing page content via PUT /api/v1/admin/landing-page.
-  Future<void> saveLandingPage(
-    String content, {
+  ///
+  /// The backend replaces the whole document, so the hero / features /
+  /// testimonials / CTA blocks from the last GET ([LandingPageContent.source])
+  /// are sent back unchanged with the new `mode` and `customHtml`. The
+  /// response echoes the stored (sanitized) document.
+  Future<LandingPageContent> saveLandingPage(
+    LandingPageContent content, {
     CancelToken? cancelToken,
   }) async {
-    await _guard(
-      () => _dio.put<void>(
+    final body = <String, dynamic>{
+      ...content.source,
+      'mode': content.mode,
+      'customHtml': content.customHtml,
+    };
+    final r = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
         AdminApiPaths.landingPage,
-        data: {'mode': 'code', 'customHtml': content},
+        data: body,
         cancelToken: cancelToken,
       ),
     );
+    final data = r.data ?? body;
+    return LandingPageContent.fromJson(data).copyWith(source: data);
   }
 
   // --- Auth Providers ---
@@ -524,6 +614,7 @@ class AdminRepository {
   }
 
   /// Creates an auth provider via POST /api/v1/admin/auth/providers.
+  /// The response is wrapped: `{"item": AuthProviderOut}`.
   Future<AuthProvider> createAuthProvider(
     AuthProviderInput input, {
     CancelToken? cancelToken,
@@ -535,38 +626,52 @@ class AdminRepository {
         cancelToken: cancelToken,
       ),
     );
-    return AuthProvider.fromJson(r.data ?? {});
+    return AuthProvider.fromJson(_unwrapItem(r.data));
   }
 
-  /// Updates an auth provider via PUT /api/v1/admin/auth/providers/{id}.
+  /// Updates an auth provider via PUT /api/v1/admin/auth/providers/{slug}.
+  /// PUT replaces every field; an empty `clientSecret` keeps the stored one.
   Future<AuthProvider> updateAuthProvider(
-    String id,
+    String slug,
     AuthProviderInput input, {
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        AdminApiPaths.authProvider(id),
+        AdminApiPaths.authProvider(slug),
         data: input.toJson(),
         cancelToken: cancelToken,
       ),
     );
-    return AuthProvider.fromJson(r.data ?? {});
+    return AuthProvider.fromJson(_unwrapItem(r.data));
   }
 
-  /// Deletes an auth provider via DELETE /api/v1/admin/auth/providers/{id}.
-  Future<void> deleteAuthProvider(String id, {CancelToken? cancelToken}) async {
+  /// Deletes an auth provider via DELETE /api/v1/admin/auth/providers/{slug}.
+  /// The backend answers 409 while users are linked; [force] disables the
+  /// provider instead of deleting it.
+  Future<void> deleteAuthProvider(
+    String slug, {
+    bool force = false,
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.delete<void>(
-        AdminApiPaths.authProvider(id),
+        AdminApiPaths.authProvider(slug),
+        queryParameters: force ? const {'force': 'true'} : null,
         cancelToken: cancelToken,
       ),
     );
   }
 
+  static Map<String, dynamic> _unwrapItem(Map<String, dynamic>? data) {
+    final item = data?['item'];
+    if (item is Map<String, dynamic>) return item;
+    return data ?? const {};
+  }
+
   // --- AI / MCP Config ---
 
-  /// Fetches MCP configuration from GET /api/v1/admin/mcp/config.
+  /// Fetches the active group's MCP configuration from GET /api/v1/mcp/config.
   Future<McpConfig> fetchMcpConfig({CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.get<Map<String, dynamic>>(
@@ -577,23 +682,27 @@ class AdminRepository {
     return McpConfig.fromJson(r.data ?? {});
   }
 
-  /// Saves MCP configuration via PUT /api/v1/admin/mcp/config.
-  Future<void> saveMcpConfig(
+  /// Saves MCP configuration via PUT /api/v1/mcp/config (superuser + group
+  /// owner). Returns the stored config.
+  Future<McpConfig> saveMcpConfig(
     McpConfig config, {
     CancelToken? cancelToken,
   }) async {
-    await _guard(
-      () => _dio.put<void>(
+    final r = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
         AdminApiPaths.mcpConfig,
-        data: config.settings,
+        data: config.toJson(),
         cancelToken: cancelToken,
       ),
     );
+    final data = r.data;
+    return data == null ? config : McpConfig.fromJson(data);
   }
 
   // --- Backups ---
 
-  /// Fetches backup files from GET /api/v1/backups/files.
+  /// Fetches completed exports from GET /api/v1/backups/files
+  /// (a bare `repo.BackupJobOut` array).
   Future<List<BackupFile>> fetchBackups({CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.get<dynamic>(BackupsApiPaths.files, cancelToken: cancelToken),
@@ -601,22 +710,45 @@ class AdminRepository {
     final data = r.data;
     final items = data is List
         ? data
-        : (data as Map<String, dynamic>)['items'] as List? ?? [];
-    return items.cast<Map<String, dynamic>>().map(BackupFile.fromJson).toList();
+        : (data as Map<String, dynamic>?)?['items'] as List? ?? const [];
+    return items
+        .whereType<Map<String, dynamic>>()
+        .map(BackupFile.fromJson)
+        .toList();
   }
 
-  /// Fetches a single backup file metadata via GET /api/v1/backups/files/{id}.
-  Future<BackupFile> fetchBackupFile(
+  /// Streams the ZIP archive from GET /api/v1/backups/files/{id} into
+  /// [savePath]. The endpoint is authenticated, so the file is fetched
+  /// through Dio rather than handed to the OS as a URL.
+  Future<void> downloadBackup(
+    String id,
+    String savePath, {
+    ProgressCallback? onReceiveProgress,
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.download(
+        BackupsApiPaths.file(id),
+        savePath,
+        onReceiveProgress: onReceiveProgress,
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// Fetches the ZIP archive bytes (web, where there is no file system).
+  Future<List<int>> downloadBackupBytes(
     String id, {
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<List<int>>(
         BackupsApiPaths.file(id),
+        options: Options(responseType: ResponseType.bytes),
         cancelToken: cancelToken,
       ),
     );
-    return BackupFile.fromJson(r.data ?? {});
+    return r.data ?? const [];
   }
 
   /// Deletes a backup file via DELETE /api/v1/backups/files/{id}.
@@ -663,68 +795,100 @@ class AdminRepository {
     );
   }
 
-  /// Starts a backup export job via POST /api/v1/backups/export.
-  Future<BackupJob> startExport(
+  /// Starts an export via POST /api/v1/backups/export and returns the job id
+  /// (`{"job_id": ...}`). An empty [modules] list means a full backup — the
+  /// backend treats any non-empty list as a selective export. 409 while
+  /// another job is running.
+  Future<String> startExport(
     List<String> modules, {
+    bool includeAttachments = true,
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         BackupsApiPaths.export,
-        data: {'modules': modules},
+        data: {'modules': modules, 'include_attachments': includeAttachments},
         cancelToken: cancelToken,
       ),
     );
-    return BackupJob.fromJson(r.data ?? {});
+    return _jobId(r.data);
   }
 
-  /// Validates a backup payload before import via POST /api/v1/backups/validate.
-  Future<void> validateBackup(
-    String filePath, {
+  /// Validates an archive via POST /api/v1/backups/validate and returns its
+  /// manifest. Pass [bytes] on web, where picked files have no path.
+  Future<Map<String, dynamic>> validateBackup({
+    String? filePath,
+    List<int>? bytes,
+    required String filename,
     CancelToken? cancelToken,
   }) async {
-    final file = await MultipartFile.fromFile(filePath);
-    await _guard(
-      () => _dio.post<void>(
+    final file = await _backupPart(filePath, bytes, filename);
+    final r = await _guard(
+      () => _dio.post<dynamic>(
         BackupsApiPaths.validate,
         data: FormData.fromMap({'file': file}),
         cancelToken: cancelToken,
       ),
     );
+    final data = r.data;
+    return data is Map<String, dynamic> ? data : const {};
   }
 
-  /// Imports a backup via POST /api/v1/backups/import (multipart).
-  Future<void> importBackup(
-    String filePath,
-    String strategy, {
+  /// Starts a restore via POST /api/v1/backups/import (multipart) and returns
+  /// the job id. [strategy] is `merge` or `clean_restore` (destructive).
+  Future<String> importBackup({
+    String? filePath,
+    List<int>? bytes,
+    required String filename,
+    required String strategy,
     CancelToken? cancelToken,
   }) async {
-    final file = await MultipartFile.fromFile(filePath);
-    await _guard(
-      () => _dio.post<void>(
+    final file = await _backupPart(filePath, bytes, filename);
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
         BackupsApiPaths.import_,
         data: FormData.fromMap({'file': file, 'strategy': strategy}),
         cancelToken: cancelToken,
       ),
     );
+    return _jobId(r.data);
   }
 
-  /// Lists data modules available for backup via GET /api/v1/backups/modules.
-  Future<List<AppModule>> fetchBackupModules({CancelToken? cancelToken}) async {
+  /// Lists module ids that support backup via GET /api/v1/backups/modules
+  /// (a bare string array).
+  Future<List<String>> fetchBackupModules({CancelToken? cancelToken}) async {
     final r = await _guard(
       () =>
           _dio.get<dynamic>(BackupsApiPaths.modules, cancelToken: cancelToken),
     );
     final data = r.data;
-    final items = data is List
-        ? data
-        : (data as Map<String, dynamic>)['modules'] as List? ?? [];
-    return items.cast<Map<String, dynamic>>().map(AppModule.fromJson).toList();
+    return data is List ? data.whereType<String>().toList() : const [];
+  }
+
+  static Future<MultipartFile> _backupPart(
+    String? filePath,
+    List<int>? bytes,
+    String filename,
+  ) async {
+    if (bytes != null) {
+      return MultipartFile.fromBytes(bytes, filename: filename);
+    }
+    if (filePath != null) {
+      return MultipartFile.fromFile(filePath, filename: filename);
+    }
+    throw ArgumentError('filePath or bytes is required');
+  }
+
+  static String _jobId(Map<String, dynamic>? data) {
+    final id = data?['job_id'] ?? data?['id'];
+    if (id is String && id.isNotEmpty) return id;
+    throw const FormatException('Backup job response has no job_id');
   }
 
   // --- Backup Schedules ---
 
-  /// Fetches scheduled backups from GET /api/v1/backups/schedules.
+  /// Fetches scheduled backups from GET /api/v1/backups/schedules
+  /// (a bare `kernel.BackupScheduleOut` array).
   Future<List<BackupSchedule>> fetchSchedules({
     CancelToken? cancelToken,
   }) async {
@@ -737,7 +901,7 @@ class AdminRepository {
     final data = r.data;
     final items = data is List
         ? data
-        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+        : (data as Map<String, dynamic>?)?['items'] as List? ?? const [];
     return items
         .cast<Map<String, dynamic>>()
         .map(BackupSchedule.fromJson)
@@ -787,16 +951,19 @@ class AdminRepository {
 
   /// Tests destinations for a schedule via
   /// POST /api/v1/backups/schedules/{id}/test-destinations.
-  Future<void> testScheduleDestinations(
+  /// Returns one status string per destination label.
+  Future<Map<String, dynamic>> testScheduleDestinations(
     String id, {
     CancelToken? cancelToken,
   }) async {
-    await _guard(
-      () => _dio.post<void>(
+    final r = await _guard(
+      () => _dio.post<dynamic>(
         BackupsApiPaths.scheduleDestinations(id),
         cancelToken: cancelToken,
       ),
     );
+    final data = r.data;
+    return data is Map<String, dynamic> ? data : const {};
   }
 
   // --- Modules ---
@@ -830,14 +997,22 @@ class AdminRepository {
 
   // --- Support Links & Help Links ---
 
-  /// Updates support links via PUT /api/v1/branding/support-links.
-  /// Filters out entries with empty label or url before sending.
+  /// Replaces the support links via PUT /api/v1/branding/support-links.
+  /// Drops entries with an empty label or url and trims both: Go's
+  /// `url.Parse` rejects a leading space, which would 400 the whole list.
   Future<void> updateSupportLinks(
     List<SupportLink> links, {
     CancelToken? cancelToken,
   }) async {
     final filtered = links
-        .where((l) => l.label.trim().isNotEmpty && l.url.trim().isNotEmpty)
+        .map(
+          (l) => SupportLink(
+            label: l.label.trim(),
+            url: l.url.trim(),
+            icon: l.icon,
+          ),
+        )
+        .where((l) => l.label.isNotEmpty && l.url.isNotEmpty)
         .toList();
     await _guard(
       () => _dio.put<void>(
@@ -861,9 +1036,9 @@ class AdminRepository {
       () => _dio.put<void>(
         AdminApiPaths.brandingHelpLinks,
         data: {
-          'documentation': links.documentation,
-          'reportBug': links.reportBug,
-          'requestFeature': links.requestFeature,
+          'documentation': links.documentation.trim(),
+          'reportBug': links.reportBug.trim(),
+          'requestFeature': links.requestFeature.trim(),
         },
         cancelToken: cancelToken,
       ),

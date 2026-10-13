@@ -27,6 +27,8 @@ class PrintingFilamentPickerSheet extends ConsumerStatefulWidget {
 
 class _PrintingFilamentPickerSheetState
     extends ConsumerState<PrintingFilamentPickerSheet> {
+  String _query = '';
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -58,17 +60,47 @@ class _PrintingFilamentPickerSheetState
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => Navigator.of(context).pop(),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  splashRadius: 24,
                 ),
               ],
             ),
           ),
+          // Search only pays off once the list no longer fits at a glance.
+          if (state.filaments.length > 6)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                0,
+                HoomiSpacing.md,
+                HoomiSpacing.md,
+              ),
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: l10n.printingFilamentPickerSearchHint,
+                  prefixIcon: const Icon(Icons.search),
+                  isDense: true,
+                ),
+                onChanged: (v) =>
+                    setState(() => _query = v.trim().toLowerCase()),
+              ),
+            ),
           const Divider(height: 1),
           Flexible(
-            child: _buildFilamentList(state.filaments, colors, textTheme, l10n),
+            child: _buildFilamentList(
+              _query.isEmpty
+                  ? state.filaments
+                  : state.filaments
+                        .where(
+                          (f) =>
+                              f.name.toLowerCase().contains(_query) ||
+                              f.material.toLowerCase().contains(_query),
+                        )
+                        .toList(growable: false),
+              colors,
+              textTheme,
+              l10n,
+            ),
           ),
         ],
       ),
@@ -125,6 +157,8 @@ class _PrintingFilamentPickerSheetState
                     children: [
                       Text(
                         f.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: textTheme.bodyLarge?.copyWith(
                           fontWeight: isSelected
                               ? FontWeight.w600

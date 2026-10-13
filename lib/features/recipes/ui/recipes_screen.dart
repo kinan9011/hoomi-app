@@ -9,7 +9,8 @@ import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/empty_state_view.dart';
 import 'package:hoomi_app/core/widgets/error_view.dart';
-import 'package:hoomi_app/core/widgets/loading_view.dart';
+import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
+import 'package:hoomi_app/core/widgets/shimmer_box.dart';
 import 'package:hoomi_app/features/recipes/data/recipe_list_controller.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -19,7 +20,8 @@ import 'widgets/recipe_card.dart';
 import 'widgets/recipe_filter_sheet.dart';
 
 class RecipesScreen extends ConsumerStatefulWidget {
-  // Future optional app bar support:
+  /// When true the screen draws its own AppBar. The manifest route
+  /// (`recipesRoot`, `show_drawer: true`) lets the shell draw it instead.
   final bool showAppBar;
 
   const RecipesScreen({super.key, required this.showAppBar});
@@ -41,41 +43,43 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   String? _queuedSearch;
   bool _searchRequestInFlight = false;
   Completer<void>? _searchIdleCompleter;
+
+  /// Number of list queries started by this screen that have not finished.
+  /// The controller keeps showing the previous results while a query runs,
+  /// so this drives the inline progress bar.
+  int _pendingQueries = 0;
   String? _readinessFilter;
-  String _sort = 'recent';
+  String _sort = RecipeSort.name;
 
   @override
   void initState() {
     super.initState();
     _searchCtrl = TextEditingController();
-    _searchFocusNode = FocusNode()..addListener(_onSearchFocusChanged);
+    _searchFocusNode = FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await _loadViewMode();
       if (!mounted) return;
 
       final state = ref.read(recipeListControllerProvider);
+      final serverSort = RecipeSort.fromServer(state.query.sort);
+      if (serverSort != _sort) setState(() => _sort = serverSort);
       final initialSearch = state.query.q?.trim() ?? '';
       if (_searchCtrl.text != initialSearch) {
         _searchCtrl.value = TextEditingValue(
           text: initialSearch,
           selection: TextSelection.collapsed(offset: initialSearch.length),
         );
-        setState(() {});
       }
 
+      // The provider loads on creation. Re-fetch only when it settled empty
+      // (e.g. cached empty result from an earlier visit).
       if (state.recipes.isEmpty &&
           state.status != RecipeListStatus.loading &&
           state.status != RecipeListStatus.failure) {
-        await ref
-            .read(recipeListControllerProvider.notifier)
-            .applyQuery(state.query);
+        await _runQuery(state.query);
       }
     });
-  }
-
-  void _onSearchFocusChanged() {
-    if (mounted) setState(() {});
   }
 
   Future<void> _loadViewMode() async {
@@ -101,7 +105,6 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   @override
   void dispose() {
     _searchDebounce?.cancel();
-    _searchFocusNode.removeListener(_onSearchFocusChanged);
     _searchCtrl.dispose();
     _searchFocusNode.dispose();
     super.dispose();
@@ -110,7 +113,23 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(recipeListControllerProvider);
-    final controller = ref.read(recipeListControllerProvider.notifier);
+    // Keep the search box in sync when the query changes from elsewhere
+    // (e.g. "Show recipes" on the tags screen, or a provider rebuild), but
+    // never while the user's own search is pending.
+    ref.listen<String?>(recipeListControllerProvider.select((s) => s.query.q), (
+      _,
+      next,
+    ) {
+      if (_searchRequestInFlight || (_searchDebounce?.isActive ?? false)) {
+        return;
+      }
+      final text = next?.trim() ?? '';
+      if (_searchCtrl.text.trim() == text) return;
+      _searchCtrl.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
+    });
     final mediaQuery = MediaQuery.of(context);
     final l10n = AppLocalizations.of(context)!;
     final visibleRecipes = _prepareRecipes(state.recipes);
@@ -119,9 +138,18 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         null;
     final showCompactFab =
         mediaQuery.size.width < 600 && !hasVerticalObstruction;
+    final hasResults = state.recipes.isNotEmpty;
+    final showInlineProgress =
+        hasResults && _pendingQueries > 0 && !state.isRefreshing;
+    // The controller keeps the previous results (and status) when a reload
+    // fails, so a stale-results failure is signalled only by `error`.
+    final showStaleError =
+        hasResults && state.error != null && _pendingQueries == 0;
 
     return Scaffold(
-      appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      appBar: widget.showAppBar
+          ? AppBar(title: Text(l10n.recipeListTitle))
+          : null,
       floatingActionButton: showCompactFab ? _buildFab(context) : null,
       body: SafeArea(
         child: LayoutBuilder(
@@ -132,11 +160,12 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
               mediaQuery,
             );
             final textScale = mediaQuery.textScaler.scale(1);
-            final renderGrid = _isGridView;
 
             return RefreshIndicator(
               onRefresh: _refresh,
-              child: CustomScrollView(
+              child: NotificationListener<ScrollNotification>(
+                onNotification: _maybeLoadMore,
+                child: CustomScrollView(
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -157,8 +186,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       ),
                     ),
                   ),
-                  if (state.status == RecipeListStatus.loading &&
-                      state.recipes.isNotEmpty)
+                  if (showInlineProgress)
                     SliverPadding(
                       padding: EdgeInsetsDirectional.fromSTEB(
                         layout.startInset,
@@ -168,12 +196,12 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       ),
                       sliver: SliverToBoxAdapter(
                         child: LinearProgressIndicator(
+                          key: const ValueKey('recipe-list-progress'),
                           semanticsLabel: l10n.recipeListRefreshing,
                         ),
                       ),
                     ),
-                  if (state.status == RecipeListStatus.failure &&
-                      state.recipes.isNotEmpty)
+                  if (showStaleError)
                     SliverPadding(
                       padding: EdgeInsetsDirectional.fromSTEB(
                         layout.startInset,
@@ -182,10 +210,11 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                         0,
                       ),
                       sliver: SliverToBoxAdapter(
-                        child: _RefreshErrorBanner(
+                        child: HoomiInlineErrorBanner(
+                          key: const ValueKey('recipe-list-stale-error'),
                           message: l10n.recipeListRefreshFailed,
                           retryLabel: l10n.tryLoadingAgain,
-                          onRetry: controller.retry,
+                          onRetry: () => unawaited(_refresh()),
                         ),
                       ),
                     ),
@@ -201,23 +230,41 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       recipes: visibleRecipes,
                       availableWidth: layout.contentWidth,
                       adaptiveWidth: layout.contentWidth + HoomiSpacing.md * 2,
-                      renderGrid: renderGrid,
                       textScale: textScale,
                       l10n: l10n,
                     ),
                   ),
+                  if (state.hasMore && visibleRecipes.isNotEmpty)
+                    SliverToBoxAdapter(
+                      child: Center(
+                        child: state.isLoadingMore
+                            ? const Padding(
+                                padding: EdgeInsets.all(HoomiSpacing.md),
+                                child: CircularProgressIndicator(),
+                              )
+                            : TextButton(
+                                key: const ValueKey('recipe-list-load-more'),
+                                onPressed: () => unawaited(
+                                  ref
+                                      .read(
+                                        recipeListControllerProvider.notifier,
+                                      )
+                                      .loadMore(),
+                                ),
+                                child: Text(l10n.recipesListLoadMore),
+                              ),
+                      ),
+                    ),
+                  // Keeps the last card clear of the FAB.
                   const SliverToBoxAdapter(child: SizedBox(height: 96)),
                 ],
+                ),
               ),
             );
           },
         ),
       ),
     );
-  }
-
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(leading: const BackButton());
   }
 
   Widget _buildHeader(
@@ -233,11 +280,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     final titleBlock = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.recipeListTitle,
-          style: theme.textTheme.headlineLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-            height: 1.08,
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.recipeListTitle,
+            style: theme.textTheme.headlineLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+              height: 1.08,
+            ),
           ),
         ),
         const SizedBox(height: HoomiSpacing.xs),
@@ -248,10 +298,12 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       ],
     );
     final primaryAction = FilledButton.icon(
-      onPressed: () => context.push(Routes.recipesNew_),
+      onPressed: _openCreate,
       icon: const Icon(Icons.add),
       label: Text(l10n.recipeListEmptyCta),
     );
+    final initialLoading =
+        state.status == RecipeListStatus.loading && state.recipes.isEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,7 +343,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             final textScale = MediaQuery.textScalerOf(context).scale(1);
             final useSingleRow =
                 constraints.maxWidth >= 840 && textScale <= 1.3;
-            final search = _buildSearchField(context, colors, l10n);
+            final search = _buildSearchField(colors, l10n);
             final actions = _buildActionBar(context, state, l10n);
 
             if (useSingleRow) {
@@ -322,69 +374,71 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             );
           },
         ),
+        _ActiveFilters(
+          query: state.query,
+          readiness: _readinessFilter,
+          onEdit: _showFilterSheet,
+          onRemoveFavorites: () =>
+              _updateQuery(state.query, clearFavorites: true),
+          onRemoveCategory: () =>
+              _updateQuery(state.query, clearCategory: true),
+          onRemoveTag: (tag) => _updateQuery(
+            state.query,
+            tags: [...?state.query.tag]..remove(tag),
+          ),
+          onRemoveReadiness: () => setState(() => _readinessFilter = null),
+          onClearAll: _clearAllFilters,
+        ),
         const SizedBox(height: HoomiSpacing.sm),
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 180),
-          child:
-              state.status == RecipeListStatus.loading && state.recipes.isEmpty
-              ? Text(
-                  l10n.recipeListLoading,
-                  key: const ValueKey('recipe-loading-label'),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: colors.inkSoft,
-                  ),
-                )
-              : Text(
-                  l10n.recipeListResultsCount(visibleCount),
-                  key: ValueKey(visibleCount),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: colors.inkSoft,
-                  ),
-                ),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            initialLoading
+                ? l10n.recipeListLoading
+                : l10n.recipeListResultsCount(visibleCount),
+            key: const ValueKey('recipe-results-count'),
+            style: theme.textTheme.labelLarge?.copyWith(color: colors.inkSoft),
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildSearchField(
-    BuildContext context,
-    HoomiColors colors,
-    AppLocalizations l10n,
-  ) {
-    return TextField(
-      controller: _searchCtrl,
-      focusNode: _searchFocusNode,
-      textInputAction: TextInputAction.search,
-      decoration: InputDecoration(
-        hintText: l10n.recipeListSearchHint,
-        prefixIcon: const Icon(Icons.search_outlined),
-        suffixIcon: _searchCtrl.text.isEmpty
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.clear_rounded),
-                tooltip: l10n.recipeListClearSearch,
-                onPressed: _clearSearch,
-              ),
-        filled: true,
-        fillColor: colors.surfaceAlt,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-          borderSide: BorderSide.none,
+  Widget _buildSearchField(HoomiColors colors, AppLocalizations l10n) {
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: _searchCtrl,
+      builder: (context, value, _) => TextField(
+        controller: _searchCtrl,
+        focusNode: _searchFocusNode,
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          hintText: l10n.recipeListSearchHint,
+          prefixIcon: const Icon(Icons.search_outlined),
+          suffixIcon: value.text.isEmpty
+              ? null
+              : IconButton(
+                  icon: const Icon(Icons.clear_rounded),
+                  tooltip: l10n.recipeListClearSearch,
+                  onPressed: _clearSearch,
+                ),
+          filled: true,
+          fillColor: colors.surfaceAlt,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+            borderSide: BorderSide.none,
+          ),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-          borderSide: BorderSide.none,
-        ),
+        onTapOutside: (_) => _searchFocusNode.unfocus(),
+        onChanged: _scheduleSearch,
+        onSubmitted: (value) {
+          _searchDebounce?.cancel();
+          unawaited(_queueSearch(value));
+        },
       ),
-      onTapOutside: (_) => _searchFocusNode.unfocus(),
-      onChanged: (value) {
-        setState(() {});
-        _scheduleSearch(value);
-      },
-      onSubmitted: (value) {
-        _searchDebounce?.cancel();
-        _queueSearch(value);
-      },
     );
   }
 
@@ -435,7 +489,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       alignment: AlignmentDirectional.topEnd,
       child: IconButton(
         icon: const Icon(Icons.tune_outlined),
-        tooltip: l10n.recipeListFilterTooltip,
+        tooltip: count > 0
+            ? '${l10n.recipeListFilterTooltip} ($count)'
+            : l10n.recipeListFilterTooltip,
         onPressed: _showFilterSheet,
       ),
     );
@@ -446,21 +502,30 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     required List<RecipeOutSummary> recipes,
     required double availableWidth,
     required double adaptiveWidth,
-    required bool renderGrid,
     required double textScale,
     required AppLocalizations l10n,
   }) {
-    final controller = ref.read(recipeListControllerProvider.notifier);
     final hasActiveQuery = _hasActiveQuery(state);
+    final crossAxisCount = _isGridView
+        ? _gridColumnCount(adaptiveWidth, textScale)
+        : 1;
+    final totalSpacing = HoomiSpacing.md * (crossAxisCount - 1);
+    final tileWidth = (availableWidth - totalSpacing) / crossAxisCount;
+    final extraScale = textScale > 1 ? textScale - 1 : 0.0;
+    final tileExtent =
+        tileWidth * 9 / 16 +
+        kRecipeGridCardDetailsExtent +
+        extraScale * kRecipeGridCardDetailsScaleExtent;
 
-    if (state.status == RecipeListStatus.loading && state.recipes.isEmpty) {
+    if ((state.status == RecipeListStatus.loading ||
+            state.status == RecipeListStatus.initial) &&
+        state.recipes.isEmpty) {
       return SliverToBoxAdapter(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 320),
-          child: LoadingView(
-            message: l10n.recipeListLoading,
-            semanticsLabel: l10n.recipeListLoading,
-          ),
+        child: _RecipeListSkeleton(
+          label: l10n.recipeListLoading,
+          columns: crossAxisCount,
+          tileExtent: _isGridView ? tileExtent : 128,
+          maxWidth: _isGridView ? null : _maxListWidth,
         ),
       );
     }
@@ -472,7 +537,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           child: ErrorView(
             message: l10n.recipeListLoadFailed,
             retryLabel: l10n.tryLoadingAgain,
-            onRetry: controller.retry,
+            onRetry: () => unawaited(_runQuery(state.query)),
           ),
         ),
       );
@@ -494,12 +559,13 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                 ? l10n.recipeListFilteredEmptyBody
                 : l10n.recipeListEmptyBody,
             action: isFilteredEmpty
-                ? TextButton(
+                ? OutlinedButton.icon(
                     onPressed: _clearAllFilters,
-                    child: Text(l10n.recipeListFilteredEmptyCta),
+                    icon: const Icon(Icons.filter_alt_off_outlined),
+                    label: Text(l10n.recipeListFilteredEmptyCta),
                   )
                 : FilledButton.icon(
-                    onPressed: () => context.push(Routes.recipesNew_),
+                    onPressed: _openCreate,
                     icon: const Icon(Icons.add),
                     label: Text(l10n.recipeListEmptyCta),
                   ),
@@ -508,22 +574,21 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       );
     }
 
-    if (renderGrid) {
-      final crossAxisCount = _gridColumnCount(adaptiveWidth, textScale);
-      final totalSpacing = HoomiSpacing.md * (crossAxisCount - 1);
-      final tileWidth = (availableWidth - totalSpacing) / crossAxisCount;
-      final extraScale = textScale > 1 ? textScale - 1 : 0.0;
-      final detailsExtent = 122 + extraScale * 88;
-      final tileExtent = tileWidth * 9 / 16 + detailsExtent;
+    if (_isGridView) {
       return SliverGrid(
-        delegate: SliverChildBuilderDelegate((context, index) {
-          final recipe = recipes[index];
-          return RecipeCard(
-            key: ValueKey(recipe.id),
-            recipe: recipe,
-            onTap: () => context.push(Routes.recipesDetail_(id: recipe.id)),
-          );
-        }, childCount: recipes.length),
+        delegate: SliverChildBuilderDelegate(
+          (context, index) {
+            final recipe = recipes[index];
+            return RecipeCard(
+              key: ValueKey(recipe.id),
+              recipe: recipe,
+              onTap: () => _openDetail(recipe.id),
+            );
+          },
+          childCount: recipes.length,
+          findChildIndexCallback: (key) =>
+              _indexOfKey(recipes, key as ValueKey<String>),
+        ),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,
           crossAxisSpacing: HoomiSpacing.md,
@@ -534,43 +599,84 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     }
 
     return SliverList(
-      delegate: SliverChildBuilderDelegate((context, index) {
-        final recipe = recipes[index];
-        return Align(
-          alignment: AlignmentDirectional.center,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxListWidth),
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-              child: RecipeCard(
-                key: ValueKey(recipe.id),
-                recipe: recipe,
-                isListLayout: true,
-                onTap: () => context.push(Routes.recipesDetail_(id: recipe.id)),
+      delegate: SliverChildBuilderDelegate(
+        (context, index) {
+          final recipe = recipes[index];
+          return Align(
+            key: ValueKey(recipe.id),
+            alignment: AlignmentDirectional.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _maxListWidth),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  bottom: HoomiSpacing.sm,
+                ),
+                child: RecipeCard(
+                  recipe: recipe,
+                  isListLayout: true,
+                  onTap: () => _openDetail(recipe.id),
+                ),
               ),
             ),
-          ),
-        );
-      }, childCount: recipes.length),
+          );
+        },
+        childCount: recipes.length,
+        findChildIndexCallback: (key) =>
+            _indexOfKey(recipes, key as ValueKey<String>),
+      ),
     );
   }
 
+  /// Fetches the next page when the user scrolls near the end.
+  bool _maybeLoadMore(ScrollNotification notification) {
+    if (notification.metrics.axis == Axis.vertical &&
+        notification.metrics.extentAfter < 600) {
+      final state = ref.read(recipeListControllerProvider);
+      if (state.hasMore && !state.isLoadingMore) {
+        unawaited(ref.read(recipeListControllerProvider.notifier).loadMore());
+      }
+    }
+    return false;
+  }
+
+  int? _indexOfKey(List<RecipeOutSummary> recipes, ValueKey<String> key) {
+    final index = recipes.indexWhere((recipe) => recipe.id == key.value);
+    return index < 0 ? null : index;
+  }
+
+  void _openDetail(String id) => context.push(Routes.recipesDetail_(id: id));
+
+  void _openCreate() => context.push(Routes.recipesNew_);
+
   List<RecipeOutSummary> _prepareRecipes(List<RecipeOutSummary> recipes) {
     final filtered = _readinessFilter == null
-        ? List<RecipeOutSummary>.from(recipes)
+        ? List<RecipeOutSummary>.of(recipes)
         : recipes
               .where(
                 (recipe) =>
                     recipe.readiness?.status.toJson() == _readinessFilter,
               )
-              .toList(growable: true);
+              .toList();
 
-    if (_sort == 'stocked') {
-      filtered.sort(
-        (a, b) => (b.readiness?.coveragePercent ?? 0).compareTo(
-          a.readiness?.coveragePercent ?? 0,
-        ),
-      );
+    int byName(RecipeOutSummary a, RecipeOutSummary b) {
+      final cmp = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      return cmp != 0 ? cmp : a.id.compareTo(b.id);
+    }
+
+    // "Most recent" is the server's order (updatedAt, newest first).
+    if (_sort == RecipeSort.recent) return filtered;
+
+    // List.sort is not stable, so every comparator ends in a deterministic
+    // tie-breaker to keep cards from jumping between rebuilds.
+    if (_sort == RecipeSort.stocked) {
+      filtered.sort((a, b) {
+        final cmp = (b.readiness?.coveragePercent ?? -1).compareTo(
+          a.readiness?.coveragePercent ?? -1,
+        );
+        return cmp != 0 ? cmp : byName(a, b);
+      });
+    } else {
+      filtered.sort(byName);
     }
     return filtered;
   }
@@ -578,10 +684,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   bool _hasActiveQuery(RecipeListState state) {
     final query = state.query;
     return (query.q?.trim().isNotEmpty ?? false) ||
-        query.categoryId != null ||
-        (query.tag?.isNotEmpty ?? false) ||
-        query.favorites == true ||
-        _readinessFilter != null;
+        _activeFilterCount(state) > 0;
   }
 
   int _activeFilterCount(RecipeListState state) {
@@ -608,15 +711,48 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     unawaited(_saveViewMode(next));
   }
 
+  /// Runs [query] through the controller and tracks it for the progress bar.
+  Future<void> _runQuery(RecipeQuery query) async {
+    setState(() => _pendingQueries++);
+    try {
+      await ref.read(recipeListControllerProvider.notifier).applyQuery(query);
+    } finally {
+      if (mounted) setState(() => _pendingQueries--);
+    }
+  }
+
+  /// Re-runs the current query with one field changed.
+  void _updateQuery(
+    RecipeQuery current, {
+    bool clearCategory = false,
+    bool clearFavorites = false,
+    List<String>? tags,
+  }) {
+    final nextTags = tags ?? current.tag;
+    unawaited(
+      _runQuery(
+        RecipeQuery(
+          q: current.q,
+          categoryId: clearCategory ? null : current.categoryId,
+          tag: nextTags == null || nextTags.isEmpty ? null : nextTags,
+          favorites: clearFavorites ? null : current.favorites,
+          sort: current.sort,
+        ),
+      ),
+    );
+  }
+
   void _scheduleSearch(String value) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(_searchDebounceDuration, () => _queueSearch(value));
+    _searchDebounce = Timer(
+      _searchDebounceDuration,
+      () => unawaited(_queueSearch(value)),
+    );
   }
 
   Future<void> _clearSearch() async {
     _searchDebounce?.cancel();
     _searchCtrl.clear();
-    setState(() {});
     await _queueSearch('');
   }
 
@@ -640,21 +776,15 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         final normalizedNext = nextSearch.isEmpty ? null : nextSearch;
         if (normalizedCurrent == normalizedNext) continue;
 
-        final query = RecipeQuery(
-          q: normalizedNext,
-          categoryId: current.categoryId,
-          tag: current.tag,
-          favorites: current.favorites,
+        await _runQuery(
+          RecipeQuery(
+            q: normalizedNext,
+            categoryId: current.categoryId,
+            tag: current.tag,
+            favorites: current.favorites,
+            sort: current.sort,
+          ),
         );
-
-        try {
-          await ref
-              .read(recipeListControllerProvider.notifier)
-              .applyQuery(query);
-        } catch (_) {
-          if (!mounted) return;
-          _showQueryFailure();
-        }
       }
     } finally {
       _searchRequestInFlight = false;
@@ -671,48 +801,42 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   }
 
   Future<void> _refresh() async {
+    _searchDebounce?.cancel();
     await _waitForSearchIdle();
     if (!mounted) return;
+    final search = _searchCtrl.text.trim();
     final query = ref.read(recipeListControllerProvider).query;
-    try {
-      await ref.read(recipeListControllerProvider.notifier).applyQuery(query);
-    } catch (_) {
-      if (mounted) _showQueryFailure();
+    if ((query.q ?? '') != search) {
+      // A debounced search never ran; refresh with what the user typed.
+      await _queueSearch(search);
+      return;
     }
-  }
-
-  void _showQueryFailure() {
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(l10n.recipeListQueryFailed)));
+    await ref.read(recipeListControllerProvider.notifier).refresh();
   }
 
   void _clearAllFilters() {
     _searchDebounce?.cancel();
-    _queuedSearch = '';
+    _queuedSearch = null;
     _searchCtrl.clear();
     _searchFocusNode.unfocus();
     setState(() {
       _readinessFilter = null;
-      _sort = 'recent';
+      _sort = RecipeSort.name;
     });
-    ref.read(recipeListControllerProvider.notifier).clearFilters();
-    unawaited(_queueSearch(''));
+    unawaited(_runQuery(const RecipeQuery()));
   }
 
   Widget _buildFab(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return FloatingActionButton(
+    return FloatingActionButton.extended(
       heroTag: null,
-      tooltip: l10n.recipeListEmptyCta,
-      onPressed: () => context.push(Routes.recipesNew_),
-      child: const Icon(Icons.add),
+      onPressed: _openCreate,
+      icon: const Icon(Icons.add),
+      label: Text(l10n.recipeListEmptyCta),
     );
   }
 
   Future<void> _showFilterSheet() async {
-    final controller = ref.read(recipeListControllerProvider.notifier);
     final storedQuery = ref.read(recipeListControllerProvider).query;
     final search = _searchCtrl.text.trim();
     final currentQuery = RecipeQuery(
@@ -720,6 +844,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       categoryId: storedQuery.categoryId,
       tag: storedQuery.tag,
       favorites: storedQuery.favorites,
+      sort: storedQuery.sort,
     );
 
     await showModalBottomSheet<void>(
@@ -734,21 +859,36 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       ),
       builder: (_) => RecipeFilterSheet(
         currentQuery: currentQuery,
-        currentReadiness: _readinessFilter ?? 'all',
+        currentReadiness: _readinessFilter ?? RecipeReadinessFilter.all,
         currentSort: _sort,
         onApply: (query, readiness, sort) async {
           _searchDebounce?.cancel();
           await _waitForSearchIdle();
           if (!mounted) return;
-          await controller.applyQuery(query);
-          if (!mounted) return;
+          // Readiness and sort are client-side: apply them immediately.
           setState(() {
-            _readinessFilter = readiness == 'all' ? null : readiness;
+            _readinessFilter = readiness == RecipeReadinessFilter.all
+                ? null
+                : readiness;
             _sort = sort;
           });
+          final latest = ref.read(recipeListControllerProvider);
+          if (_sameQuery(latest.query, query) && latest.error == null) return;
+          await _runQuery(query);
         },
       ),
     );
+  }
+
+  static bool _sameQuery(RecipeQuery a, RecipeQuery b) {
+    String? norm(String? v) => v == null || v.trim().isEmpty ? null : v.trim();
+    final aTags = [...?a.tag]..sort();
+    final bTags = [...?b.tag]..sort();
+    return norm(a.q) == norm(b.q) &&
+        a.categoryId == b.categoryId &&
+        (a.favorites == true) == (b.favorites == true) &&
+        a.sort == b.sort &&
+        aTags.join('\u0000') == bTags.join('\u0000');
   }
 
   _ContentLayout _contentLayout(
@@ -824,61 +964,179 @@ class _ContentLayout {
   final double contentWidth;
 }
 
-class _RefreshErrorBanner extends StatelessWidget {
-  const _RefreshErrorBanner({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
+/// Removable chips for the server and client filters that are in effect, so
+/// users can see why the list is narrowed and undo one filter in one tap.
+class _ActiveFilters extends StatelessWidget {
+  const _ActiveFilters({
+    required this.query,
+    required this.readiness,
+    required this.onEdit,
+    required this.onRemoveFavorites,
+    required this.onRemoveCategory,
+    required this.onRemoveTag,
+    required this.onRemoveReadiness,
+    required this.onClearAll,
   });
 
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
+  final RecipeQuery query;
+  final String? readiness;
+
+  /// Tapping a chip body opens the filter sheet; its delete icon removes it.
+  final VoidCallback onEdit;
+  final VoidCallback onRemoveFavorites;
+  final VoidCallback onRemoveCategory;
+  final ValueChanged<String> onRemoveTag;
+  final VoidCallback onRemoveReadiness;
+  final VoidCallback onClearAll;
+
+  String _readinessLabel(AppLocalizations l10n, String value) {
+    return switch (value) {
+      'ready' => l10n.recipeReadinessReady,
+      'partial' => l10n.recipeReadinessPartial,
+      'missing' => l10n.recipeReadinessMissing,
+      'needs-linking' => l10n.recipeReadinessNeedsLinking,
+      _ => value,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final chips = <Widget>[
+      if (query.favorites == true)
+        _chip(
+          l10n,
+          key: 'favorites',
+          icon: Icons.favorite_outline,
+          label: l10n.recipeListFilterFavorites,
+          onDeleted: onRemoveFavorites,
+        ),
+      if (query.categoryId != null)
+        _chip(
+          l10n,
+          key: 'category',
+          icon: Icons.category_outlined,
+          label: l10n.recipeListFilterCategory,
+          onDeleted: onRemoveCategory,
+        ),
+      for (final tag in query.tag ?? const <String>[])
+        _chip(
+          l10n,
+          key: 'tag-$tag',
+          icon: Icons.sell_outlined,
+          label: tag,
+          onDeleted: () => onRemoveTag(tag),
+        ),
+      if (readiness != null)
+        _chip(
+          l10n,
+          key: 'readiness',
+          icon: Icons.inventory_2_outlined,
+          label: _readinessLabel(l10n, readiness!),
+          onDeleted: onRemoveReadiness,
+        ),
+    ];
+
+    if (chips.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: HoomiSpacing.sm),
+      child: Wrap(
+        spacing: HoomiSpacing.sm,
+        runSpacing: HoomiSpacing.xs,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          ...chips,
+          if (chips.length > 1)
+            TextButton(
+              key: const ValueKey('recipe-filter-clear-all'),
+              onPressed: onClearAll,
+              child: Text(l10n.recipesClearAllFilters),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _chip(
+    AppLocalizations l10n, {
+    required String key,
+    required IconData icon,
+    required String label,
+    required VoidCallback onDeleted,
+  }) {
+    return InputChip(
+      key: ValueKey('recipe-active-filter-$key'),
+      avatar: Icon(icon, size: 18),
+      label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      onDeleted: onDeleted,
+      onPressed: onEdit,
+      deleteButtonTooltipMessage: l10n.recipesRemoveFilter(label),
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+    );
+  }
+}
+
+/// Shimmering placeholders shaped like the real grid/list while the first
+/// page loads.
+class _RecipeListSkeleton extends StatelessWidget {
+  const _RecipeListSkeleton({
+    required this.label,
+    required this.columns,
+    required this.tileExtent,
+    this.maxWidth,
+  });
+
+  final String label;
+  final int columns;
+  final double tileExtent;
+  final double? maxWidth;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Material(
-      color: colors.danger.withValues(alpha: 0.10),
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.sm),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final stackAction =
-                constraints.maxWidth < 520 ||
-                MediaQuery.textScalerOf(context).scale(1) > 1.3;
-            final messageRow = Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.error_outline, color: colors.danger),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(child: Text(message)),
-              ],
-            );
-            if (stackAction) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  messageRow,
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton(
-                      onPressed: onRetry,
-                      child: Text(retryLabel),
-                    ),
-                  ),
-                ],
-              );
-            }
-            return Row(
-              children: [
-                Expanded(child: messageRow),
-                TextButton(onPressed: onRetry, child: Text(retryLabel)),
-              ],
-            );
-          },
+    final rows = columns == 1 ? 4 : 2;
+    Widget tile() => ShimmerBox(
+      baseColor: colors.surfaceAlt,
+      highlightColor: colors.surface,
+      child: Container(
+        height: tileExtent,
+        decoration: BoxDecoration(
+          color: colors.surfaceAlt,
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
+      ),
+    );
+
+    final grid = Column(
+      children: [
+        for (var r = 0; r < rows; r++) ...[
+          if (r > 0) const SizedBox(height: HoomiSpacing.md),
+          Row(
+            children: [
+              for (var c = 0; c < columns; c++) ...[
+                if (c > 0) const SizedBox(width: HoomiSpacing.md),
+                Expanded(child: tile()),
+              ],
+            ],
+          ),
+        ],
+      ],
+    );
+
+    return Semantics(
+      key: const ValueKey('recipe-list-skeleton'),
+      label: label,
+      liveRegion: true,
+      child: ExcludeSemantics(
+        child: maxWidth == null
+            ? grid
+            : Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: maxWidth!),
+                  child: grid,
+                ),
+              ),
       ),
     );
   }

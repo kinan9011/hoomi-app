@@ -15,25 +15,17 @@ final _privateConstructorUsedError = UnsupportedError(
   'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
 );
 
-AdminUser _$AdminUserFromJson(Map<String, dynamic> json) {
-  return _AdminUser.fromJson(json);
-}
-
 /// @nodoc
 mixin _$AdminUser {
-  @JsonKey(name: 'userId')
   String get id => throw _privateConstructorUsedError;
-  @JsonKey(name: 'userName')
   String get name => throw _privateConstructorUsedError;
-  @JsonKey(name: 'userEmail')
   String get email => throw _privateConstructorUsedError;
   bool get isBlocked => throw _privateConstructorUsedError;
   bool get isSuperuser => throw _privateConstructorUsedError;
-  @JsonKey(name: 'roleName')
-  String get role => throw _privateConstructorUsedError;
-
-  /// Serializes this AdminUser to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  bool get has2fa => throw _privateConstructorUsedError;
+  DateTime? get joinedAt => throw _privateConstructorUsedError;
+  List<AdminUserMembership> get memberships =>
+      throw _privateConstructorUsedError;
 
   /// Create a copy of AdminUser
   /// with the given fields replaced by the non-null parameter values.
@@ -48,12 +40,14 @@ abstract class $AdminUserCopyWith<$Res> {
       _$AdminUserCopyWithImpl<$Res, AdminUser>;
   @useResult
   $Res call({
-    @JsonKey(name: 'userId') String id,
-    @JsonKey(name: 'userName') String name,
-    @JsonKey(name: 'userEmail') String email,
+    String id,
+    String name,
+    String email,
     bool isBlocked,
     bool isSuperuser,
-    @JsonKey(name: 'roleName') String role,
+    bool has2fa,
+    DateTime? joinedAt,
+    List<AdminUserMembership> memberships,
   });
 }
 
@@ -77,7 +71,9 @@ class _$AdminUserCopyWithImpl<$Res, $Val extends AdminUser>
     Object? email = null,
     Object? isBlocked = null,
     Object? isSuperuser = null,
-    Object? role = null,
+    Object? has2fa = null,
+    Object? joinedAt = freezed,
+    Object? memberships = null,
   }) {
     return _then(
       _value.copyWith(
@@ -101,10 +97,18 @@ class _$AdminUserCopyWithImpl<$Res, $Val extends AdminUser>
                 ? _value.isSuperuser
                 : isSuperuser // ignore: cast_nullable_to_non_nullable
                       as bool,
-            role: null == role
-                ? _value.role
-                : role // ignore: cast_nullable_to_non_nullable
-                      as String,
+            has2fa: null == has2fa
+                ? _value.has2fa
+                : has2fa // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            joinedAt: freezed == joinedAt
+                ? _value.joinedAt
+                : joinedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            memberships: null == memberships
+                ? _value.memberships
+                : memberships // ignore: cast_nullable_to_non_nullable
+                      as List<AdminUserMembership>,
           )
           as $Val,
     );
@@ -121,12 +125,14 @@ abstract class _$$AdminUserImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'userId') String id,
-    @JsonKey(name: 'userName') String name,
-    @JsonKey(name: 'userEmail') String email,
+    String id,
+    String name,
+    String email,
     bool isBlocked,
     bool isSuperuser,
-    @JsonKey(name: 'roleName') String role,
+    bool has2fa,
+    DateTime? joinedAt,
+    List<AdminUserMembership> memberships,
   });
 }
 
@@ -149,7 +155,9 @@ class __$$AdminUserImplCopyWithImpl<$Res>
     Object? email = null,
     Object? isBlocked = null,
     Object? isSuperuser = null,
-    Object? role = null,
+    Object? has2fa = null,
+    Object? joinedAt = freezed,
+    Object? memberships = null,
   }) {
     return _then(
       _$AdminUserImpl(
@@ -173,50 +181,66 @@ class __$$AdminUserImplCopyWithImpl<$Res>
             ? _value.isSuperuser
             : isSuperuser // ignore: cast_nullable_to_non_nullable
                   as bool,
-        role: null == role
-            ? _value.role
-            : role // ignore: cast_nullable_to_non_nullable
-                  as String,
+        has2fa: null == has2fa
+            ? _value.has2fa
+            : has2fa // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        joinedAt: freezed == joinedAt
+            ? _value.joinedAt
+            : joinedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        memberships: null == memberships
+            ? _value._memberships
+            : memberships // ignore: cast_nullable_to_non_nullable
+                  as List<AdminUserMembership>,
       ),
     );
   }
 }
 
 /// @nodoc
-@JsonSerializable()
+
 class _$AdminUserImpl implements _AdminUser {
   const _$AdminUserImpl({
-    @JsonKey(name: 'userId') required this.id,
-    @JsonKey(name: 'userName') required this.name,
-    @JsonKey(name: 'userEmail') required this.email,
-    required this.isBlocked,
-    required this.isSuperuser,
-    @JsonKey(name: 'roleName') required this.role,
-  });
-
-  factory _$AdminUserImpl.fromJson(Map<String, dynamic> json) =>
-      _$$AdminUserImplFromJson(json);
+    required this.id,
+    required this.name,
+    required this.email,
+    this.isBlocked = false,
+    this.isSuperuser = false,
+    this.has2fa = false,
+    this.joinedAt,
+    final List<AdminUserMembership> memberships = const [],
+  }) : _memberships = memberships;
 
   @override
-  @JsonKey(name: 'userId')
   final String id;
   @override
-  @JsonKey(name: 'userName')
   final String name;
   @override
-  @JsonKey(name: 'userEmail')
   final String email;
   @override
+  @JsonKey()
   final bool isBlocked;
   @override
+  @JsonKey()
   final bool isSuperuser;
   @override
-  @JsonKey(name: 'roleName')
-  final String role;
+  @JsonKey()
+  final bool has2fa;
+  @override
+  final DateTime? joinedAt;
+  final List<AdminUserMembership> _memberships;
+  @override
+  @JsonKey()
+  List<AdminUserMembership> get memberships {
+    if (_memberships is EqualUnmodifiableListView) return _memberships;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_memberships);
+  }
 
   @override
   String toString() {
-    return 'AdminUser(id: $id, name: $name, email: $email, isBlocked: $isBlocked, isSuperuser: $isSuperuser, role: $role)';
+    return 'AdminUser(id: $id, name: $name, email: $email, isBlocked: $isBlocked, isSuperuser: $isSuperuser, has2fa: $has2fa, joinedAt: $joinedAt, memberships: $memberships)';
   }
 
   @override
@@ -231,13 +255,27 @@ class _$AdminUserImpl implements _AdminUser {
                 other.isBlocked == isBlocked) &&
             (identical(other.isSuperuser, isSuperuser) ||
                 other.isSuperuser == isSuperuser) &&
-            (identical(other.role, role) || other.role == role));
+            (identical(other.has2fa, has2fa) || other.has2fa == has2fa) &&
+            (identical(other.joinedAt, joinedAt) ||
+                other.joinedAt == joinedAt) &&
+            const DeepCollectionEquality().equals(
+              other._memberships,
+              _memberships,
+            ));
   }
 
-  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, name, email, isBlocked, isSuperuser, role);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    email,
+    isBlocked,
+    isSuperuser,
+    has2fa,
+    joinedAt,
+    const DeepCollectionEquality().hash(_memberships),
+  );
 
   /// Create a copy of AdminUser
   /// with the given fields replaced by the non-null parameter values.
@@ -246,42 +284,36 @@ class _$AdminUserImpl implements _AdminUser {
   @pragma('vm:prefer-inline')
   _$$AdminUserImplCopyWith<_$AdminUserImpl> get copyWith =>
       __$$AdminUserImplCopyWithImpl<_$AdminUserImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AdminUserImplToJson(this);
-  }
 }
 
 abstract class _AdminUser implements AdminUser {
   const factory _AdminUser({
-    @JsonKey(name: 'userId') required final String id,
-    @JsonKey(name: 'userName') required final String name,
-    @JsonKey(name: 'userEmail') required final String email,
-    required final bool isBlocked,
-    required final bool isSuperuser,
-    @JsonKey(name: 'roleName') required final String role,
+    required final String id,
+    required final String name,
+    required final String email,
+    final bool isBlocked,
+    final bool isSuperuser,
+    final bool has2fa,
+    final DateTime? joinedAt,
+    final List<AdminUserMembership> memberships,
   }) = _$AdminUserImpl;
 
-  factory _AdminUser.fromJson(Map<String, dynamic> json) =
-      _$AdminUserImpl.fromJson;
-
   @override
-  @JsonKey(name: 'userId')
   String get id;
   @override
-  @JsonKey(name: 'userName')
   String get name;
   @override
-  @JsonKey(name: 'userEmail')
   String get email;
   @override
   bool get isBlocked;
   @override
   bool get isSuperuser;
   @override
-  @JsonKey(name: 'roleName')
-  String get role;
+  bool get has2fa;
+  @override
+  DateTime? get joinedAt;
+  @override
+  List<AdminUserMembership> get memberships;
 
   /// Create a copy of AdminUser
   /// with the given fields replaced by the non-null parameter values.
@@ -291,75 +323,68 @@ abstract class _AdminUser implements AdminUser {
       throw _privateConstructorUsedError;
 }
 
-PaginatedUsers _$PaginatedUsersFromJson(Map<String, dynamic> json) {
-  return _PaginatedUsers.fromJson(json);
-}
-
 /// @nodoc
-mixin _$PaginatedUsers {
-  List<AdminUser> get items => throw _privateConstructorUsedError;
-  int get total => throw _privateConstructorUsedError;
-  int get page => throw _privateConstructorUsedError;
-  int get pageSize => throw _privateConstructorUsedError;
+mixin _$AdminUserMembership {
+  String get groupId => throw _privateConstructorUsedError;
+  String get groupName => throw _privateConstructorUsedError;
+  String get roleId => throw _privateConstructorUsedError;
+  String get roleName => throw _privateConstructorUsedError;
 
-  /// Serializes this PaginatedUsers to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of PaginatedUsers
+  /// Create a copy of AdminUserMembership
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $PaginatedUsersCopyWith<PaginatedUsers> get copyWith =>
+  $AdminUserMembershipCopyWith<AdminUserMembership> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $PaginatedUsersCopyWith<$Res> {
-  factory $PaginatedUsersCopyWith(
-    PaginatedUsers value,
-    $Res Function(PaginatedUsers) then,
-  ) = _$PaginatedUsersCopyWithImpl<$Res, PaginatedUsers>;
+abstract class $AdminUserMembershipCopyWith<$Res> {
+  factory $AdminUserMembershipCopyWith(
+    AdminUserMembership value,
+    $Res Function(AdminUserMembership) then,
+  ) = _$AdminUserMembershipCopyWithImpl<$Res, AdminUserMembership>;
   @useResult
-  $Res call({List<AdminUser> items, int total, int page, int pageSize});
+  $Res call({String groupId, String groupName, String roleId, String roleName});
 }
 
 /// @nodoc
-class _$PaginatedUsersCopyWithImpl<$Res, $Val extends PaginatedUsers>
-    implements $PaginatedUsersCopyWith<$Res> {
-  _$PaginatedUsersCopyWithImpl(this._value, this._then);
+class _$AdminUserMembershipCopyWithImpl<$Res, $Val extends AdminUserMembership>
+    implements $AdminUserMembershipCopyWith<$Res> {
+  _$AdminUserMembershipCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of PaginatedUsers
+  /// Create a copy of AdminUserMembership
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? items = null,
-    Object? total = null,
-    Object? page = null,
-    Object? pageSize = null,
+    Object? groupId = null,
+    Object? groupName = null,
+    Object? roleId = null,
+    Object? roleName = null,
   }) {
     return _then(
       _value.copyWith(
-            items: null == items
-                ? _value.items
-                : items // ignore: cast_nullable_to_non_nullable
-                      as List<AdminUser>,
-            total: null == total
-                ? _value.total
-                : total // ignore: cast_nullable_to_non_nullable
-                      as int,
-            page: null == page
-                ? _value.page
-                : page // ignore: cast_nullable_to_non_nullable
-                      as int,
-            pageSize: null == pageSize
-                ? _value.pageSize
-                : pageSize // ignore: cast_nullable_to_non_nullable
-                      as int,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            groupName: null == groupName
+                ? _value.groupName
+                : groupName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            roleId: null == roleId
+                ? _value.roleId
+                : roleId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            roleName: null == roleName
+                ? _value.roleName
+                : roleName // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -367,156 +392,134 @@ class _$PaginatedUsersCopyWithImpl<$Res, $Val extends PaginatedUsers>
 }
 
 /// @nodoc
-abstract class _$$PaginatedUsersImplCopyWith<$Res>
-    implements $PaginatedUsersCopyWith<$Res> {
-  factory _$$PaginatedUsersImplCopyWith(
-    _$PaginatedUsersImpl value,
-    $Res Function(_$PaginatedUsersImpl) then,
-  ) = __$$PaginatedUsersImplCopyWithImpl<$Res>;
+abstract class _$$AdminUserMembershipImplCopyWith<$Res>
+    implements $AdminUserMembershipCopyWith<$Res> {
+  factory _$$AdminUserMembershipImplCopyWith(
+    _$AdminUserMembershipImpl value,
+    $Res Function(_$AdminUserMembershipImpl) then,
+  ) = __$$AdminUserMembershipImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<AdminUser> items, int total, int page, int pageSize});
+  $Res call({String groupId, String groupName, String roleId, String roleName});
 }
 
 /// @nodoc
-class __$$PaginatedUsersImplCopyWithImpl<$Res>
-    extends _$PaginatedUsersCopyWithImpl<$Res, _$PaginatedUsersImpl>
-    implements _$$PaginatedUsersImplCopyWith<$Res> {
-  __$$PaginatedUsersImplCopyWithImpl(
-    _$PaginatedUsersImpl _value,
-    $Res Function(_$PaginatedUsersImpl) _then,
+class __$$AdminUserMembershipImplCopyWithImpl<$Res>
+    extends _$AdminUserMembershipCopyWithImpl<$Res, _$AdminUserMembershipImpl>
+    implements _$$AdminUserMembershipImplCopyWith<$Res> {
+  __$$AdminUserMembershipImplCopyWithImpl(
+    _$AdminUserMembershipImpl _value,
+    $Res Function(_$AdminUserMembershipImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of PaginatedUsers
+  /// Create a copy of AdminUserMembership
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? items = null,
-    Object? total = null,
-    Object? page = null,
-    Object? pageSize = null,
+    Object? groupId = null,
+    Object? groupName = null,
+    Object? roleId = null,
+    Object? roleName = null,
   }) {
     return _then(
-      _$PaginatedUsersImpl(
-        items: null == items
-            ? _value._items
-            : items // ignore: cast_nullable_to_non_nullable
-                  as List<AdminUser>,
-        total: null == total
-            ? _value.total
-            : total // ignore: cast_nullable_to_non_nullable
-                  as int,
-        page: null == page
-            ? _value.page
-            : page // ignore: cast_nullable_to_non_nullable
-                  as int,
-        pageSize: null == pageSize
-            ? _value.pageSize
-            : pageSize // ignore: cast_nullable_to_non_nullable
-                  as int,
+      _$AdminUserMembershipImpl(
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        groupName: null == groupName
+            ? _value.groupName
+            : groupName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        roleId: null == roleId
+            ? _value.roleId
+            : roleId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        roleName: null == roleName
+            ? _value.roleName
+            : roleName // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
 }
 
 /// @nodoc
-@JsonSerializable()
-class _$PaginatedUsersImpl implements _PaginatedUsers {
-  const _$PaginatedUsersImpl({
-    required final List<AdminUser> items,
-    required this.total,
-    required this.page,
-    required this.pageSize,
-  }) : _items = items;
 
-  factory _$PaginatedUsersImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PaginatedUsersImplFromJson(json);
-
-  final List<AdminUser> _items;
-  @override
-  List<AdminUser> get items {
-    if (_items is EqualUnmodifiableListView) return _items;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_items);
-  }
+class _$AdminUserMembershipImpl implements _AdminUserMembership {
+  const _$AdminUserMembershipImpl({
+    required this.groupId,
+    required this.groupName,
+    required this.roleId,
+    required this.roleName,
+  });
 
   @override
-  final int total;
+  final String groupId;
   @override
-  final int page;
+  final String groupName;
   @override
-  final int pageSize;
+  final String roleId;
+  @override
+  final String roleName;
 
   @override
   String toString() {
-    return 'PaginatedUsers(items: $items, total: $total, page: $page, pageSize: $pageSize)';
+    return 'AdminUserMembership(groupId: $groupId, groupName: $groupName, roleId: $roleId, roleName: $roleName)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$PaginatedUsersImpl &&
-            const DeepCollectionEquality().equals(other._items, _items) &&
-            (identical(other.total, total) || other.total == total) &&
-            (identical(other.page, page) || other.page == page) &&
-            (identical(other.pageSize, pageSize) ||
-                other.pageSize == pageSize));
+            other is _$AdminUserMembershipImpl &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
+            (identical(other.groupName, groupName) ||
+                other.groupName == groupName) &&
+            (identical(other.roleId, roleId) || other.roleId == roleId) &&
+            (identical(other.roleName, roleName) ||
+                other.roleName == roleName));
   }
 
-  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_items),
-    total,
-    page,
-    pageSize,
-  );
+  int get hashCode =>
+      Object.hash(runtimeType, groupId, groupName, roleId, roleName);
 
-  /// Create a copy of PaginatedUsers
+  /// Create a copy of AdminUserMembership
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$PaginatedUsersImplCopyWith<_$PaginatedUsersImpl> get copyWith =>
-      __$$PaginatedUsersImplCopyWithImpl<_$PaginatedUsersImpl>(
+  _$$AdminUserMembershipImplCopyWith<_$AdminUserMembershipImpl> get copyWith =>
+      __$$AdminUserMembershipImplCopyWithImpl<_$AdminUserMembershipImpl>(
         this,
         _$identity,
       );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PaginatedUsersImplToJson(this);
-  }
 }
 
-abstract class _PaginatedUsers implements PaginatedUsers {
-  const factory _PaginatedUsers({
-    required final List<AdminUser> items,
-    required final int total,
-    required final int page,
-    required final int pageSize,
-  }) = _$PaginatedUsersImpl;
-
-  factory _PaginatedUsers.fromJson(Map<String, dynamic> json) =
-      _$PaginatedUsersImpl.fromJson;
+abstract class _AdminUserMembership implements AdminUserMembership {
+  const factory _AdminUserMembership({
+    required final String groupId,
+    required final String groupName,
+    required final String roleId,
+    required final String roleName,
+  }) = _$AdminUserMembershipImpl;
 
   @override
-  List<AdminUser> get items;
+  String get groupId;
   @override
-  int get total;
+  String get groupName;
   @override
-  int get page;
+  String get roleId;
   @override
-  int get pageSize;
+  String get roleName;
 
-  /// Create a copy of PaginatedUsers
+  /// Create a copy of AdminUserMembership
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PaginatedUsersImplCopyWith<_$PaginatedUsersImpl> get copyWith =>
+  _$$AdminUserMembershipImplCopyWith<_$AdminUserMembershipImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -527,9 +530,12 @@ UnblockRequest _$UnblockRequestFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$UnblockRequest {
   String get id => throw _privateConstructorUsedError;
+  String get userId => throw _privateConstructorUsedError;
   String get userName => throw _privateConstructorUsedError;
   String get userEmail => throw _privateConstructorUsedError;
-  String get reason => throw _privateConstructorUsedError;
+  String get message => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  String? get adminReason => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this UnblockRequest to a JSON map.
@@ -551,9 +557,12 @@ abstract class $UnblockRequestCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
+    String userId,
     String userName,
     String userEmail,
-    String reason,
+    String message,
+    String status,
+    String? adminReason,
     DateTime createdAt,
   });
 }
@@ -574,9 +583,12 @@ class _$UnblockRequestCopyWithImpl<$Res, $Val extends UnblockRequest>
   @override
   $Res call({
     Object? id = null,
+    Object? userId = null,
     Object? userName = null,
     Object? userEmail = null,
-    Object? reason = null,
+    Object? message = null,
+    Object? status = null,
+    Object? adminReason = freezed,
     Object? createdAt = null,
   }) {
     return _then(
@@ -584,6 +596,10 @@ class _$UnblockRequestCopyWithImpl<$Res, $Val extends UnblockRequest>
             id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            userId: null == userId
+                ? _value.userId
+                : userId // ignore: cast_nullable_to_non_nullable
                       as String,
             userName: null == userName
                 ? _value.userName
@@ -593,10 +609,18 @@ class _$UnblockRequestCopyWithImpl<$Res, $Val extends UnblockRequest>
                 ? _value.userEmail
                 : userEmail // ignore: cast_nullable_to_non_nullable
                       as String,
-            reason: null == reason
-                ? _value.reason
-                : reason // ignore: cast_nullable_to_non_nullable
+            message: null == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
                       as String,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            adminReason: freezed == adminReason
+                ? _value.adminReason
+                : adminReason // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: null == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -618,9 +642,12 @@ abstract class _$$UnblockRequestImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
+    String userId,
     String userName,
     String userEmail,
-    String reason,
+    String message,
+    String status,
+    String? adminReason,
     DateTime createdAt,
   });
 }
@@ -640,9 +667,12 @@ class __$$UnblockRequestImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
+    Object? userId = null,
     Object? userName = null,
     Object? userEmail = null,
-    Object? reason = null,
+    Object? message = null,
+    Object? status = null,
+    Object? adminReason = freezed,
     Object? createdAt = null,
   }) {
     return _then(
@@ -650,6 +680,10 @@ class __$$UnblockRequestImplCopyWithImpl<$Res>
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userId: null == userId
+            ? _value.userId
+            : userId // ignore: cast_nullable_to_non_nullable
                   as String,
         userName: null == userName
             ? _value.userName
@@ -659,10 +693,18 @@ class __$$UnblockRequestImplCopyWithImpl<$Res>
             ? _value.userEmail
             : userEmail // ignore: cast_nullable_to_non_nullable
                   as String,
-        reason: null == reason
-            ? _value.reason
-            : reason // ignore: cast_nullable_to_non_nullable
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
                   as String,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        adminReason: freezed == adminReason
+            ? _value.adminReason
+            : adminReason // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: null == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -677,9 +719,12 @@ class __$$UnblockRequestImplCopyWithImpl<$Res>
 class _$UnblockRequestImpl implements _UnblockRequest {
   const _$UnblockRequestImpl({
     required this.id,
-    required this.userName,
-    required this.userEmail,
-    required this.reason,
+    this.userId = '',
+    this.userName = '',
+    this.userEmail = '',
+    this.message = '',
+    this.status = 'pending',
+    this.adminReason,
     required this.createdAt,
   });
 
@@ -689,17 +734,28 @@ class _$UnblockRequestImpl implements _UnblockRequest {
   @override
   final String id;
   @override
+  @JsonKey()
+  final String userId;
+  @override
+  @JsonKey()
   final String userName;
   @override
+  @JsonKey()
   final String userEmail;
   @override
-  final String reason;
+  @JsonKey()
+  final String message;
+  @override
+  @JsonKey()
+  final String status;
+  @override
+  final String? adminReason;
   @override
   final DateTime createdAt;
 
   @override
   String toString() {
-    return 'UnblockRequest(id: $id, userName: $userName, userEmail: $userEmail, reason: $reason, createdAt: $createdAt)';
+    return 'UnblockRequest(id: $id, userId: $userId, userName: $userName, userEmail: $userEmail, message: $message, status: $status, adminReason: $adminReason, createdAt: $createdAt)';
   }
 
   @override
@@ -708,19 +764,32 @@ class _$UnblockRequestImpl implements _UnblockRequest {
         (other.runtimeType == runtimeType &&
             other is _$UnblockRequestImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.userName, userName) ||
                 other.userName == userName) &&
             (identical(other.userEmail, userEmail) ||
                 other.userEmail == userEmail) &&
-            (identical(other.reason, reason) || other.reason == reason) &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.adminReason, adminReason) ||
+                other.adminReason == adminReason) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, userName, userEmail, reason, createdAt);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    userId,
+    userName,
+    userEmail,
+    message,
+    status,
+    adminReason,
+    createdAt,
+  );
 
   /// Create a copy of UnblockRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -742,9 +811,12 @@ class _$UnblockRequestImpl implements _UnblockRequest {
 abstract class _UnblockRequest implements UnblockRequest {
   const factory _UnblockRequest({
     required final String id,
-    required final String userName,
-    required final String userEmail,
-    required final String reason,
+    final String userId,
+    final String userName,
+    final String userEmail,
+    final String message,
+    final String status,
+    final String? adminReason,
     required final DateTime createdAt,
   }) = _$UnblockRequestImpl;
 
@@ -754,11 +826,17 @@ abstract class _UnblockRequest implements UnblockRequest {
   @override
   String get id;
   @override
+  String get userId;
+  @override
   String get userName;
   @override
   String get userEmail;
   @override
-  String get reason;
+  String get message;
+  @override
+  String get status;
+  @override
+  String? get adminReason;
   @override
   DateTime get createdAt;
 
@@ -780,9 +858,24 @@ AdminSubscriptionTier _$AdminSubscriptionTierFromJson(
 mixin _$AdminSubscriptionTier {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  Map<String, dynamic> get limits => throw _privateConstructorUsedError;
-  double get price => throw _privateConstructorUsedError;
-  String? get stripeLink => throw _privateConstructorUsedError;
+  String get slug => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  int get sortOrder => throw _privateConstructorUsedError;
+  bool get isDefault => throw _privateConstructorUsedError;
+  bool get isTrial => throw _privateConstructorUsedError;
+  bool get isActive => throw _privateConstructorUsedError;
+  int get maxCollections => throw _privateConstructorUsedError;
+  int get maxMembersPerCollection => throw _privateConstructorUsedError;
+  int get maxGuestsPerCollection => throw _privateConstructorUsedError;
+  int get storageLimitMb => throw _privateConstructorUsedError;
+  int get aiCallsPerMonth => throw _privateConstructorUsedError;
+  int get apiRequestsPerMinute => throw _privateConstructorUsedError;
+  int get apiRequestsPerHour => throw _privateConstructorUsedError;
+  int get trialDurationDays => throw _privateConstructorUsedError;
+  String get stripeLink => throw _privateConstructorUsedError;
+  String? get billingInterval => throw _privateConstructorUsedError;
+  int get priceCents => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
 
   /// Serializes this AdminSubscriptionTier to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -804,9 +897,24 @@ abstract class $AdminSubscriptionTierCopyWith<$Res> {
   $Res call({
     String id,
     String name,
-    Map<String, dynamic> limits,
-    double price,
-    String? stripeLink,
+    String slug,
+    String description,
+    int sortOrder,
+    bool isDefault,
+    bool isTrial,
+    bool isActive,
+    int maxCollections,
+    int maxMembersPerCollection,
+    int maxGuestsPerCollection,
+    int storageLimitMb,
+    int aiCallsPerMonth,
+    int apiRequestsPerMinute,
+    int apiRequestsPerHour,
+    int trialDurationDays,
+    String stripeLink,
+    String? billingInterval,
+    int priceCents,
+    String currency,
   });
 }
 
@@ -830,9 +938,24 @@ class _$AdminSubscriptionTierCopyWithImpl<
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? limits = null,
-    Object? price = null,
-    Object? stripeLink = freezed,
+    Object? slug = null,
+    Object? description = null,
+    Object? sortOrder = null,
+    Object? isDefault = null,
+    Object? isTrial = null,
+    Object? isActive = null,
+    Object? maxCollections = null,
+    Object? maxMembersPerCollection = null,
+    Object? maxGuestsPerCollection = null,
+    Object? storageLimitMb = null,
+    Object? aiCallsPerMonth = null,
+    Object? apiRequestsPerMinute = null,
+    Object? apiRequestsPerHour = null,
+    Object? trialDurationDays = null,
+    Object? stripeLink = null,
+    Object? billingInterval = freezed,
+    Object? priceCents = null,
+    Object? currency = null,
   }) {
     return _then(
       _value.copyWith(
@@ -844,18 +967,78 @@ class _$AdminSubscriptionTierCopyWithImpl<
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            limits: null == limits
-                ? _value.limits
-                : limits // ignore: cast_nullable_to_non_nullable
-                      as Map<String, dynamic>,
-            price: null == price
-                ? _value.price
-                : price // ignore: cast_nullable_to_non_nullable
-                      as double,
-            stripeLink: freezed == stripeLink
+            slug: null == slug
+                ? _value.slug
+                : slug // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            sortOrder: null == sortOrder
+                ? _value.sortOrder
+                : sortOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+            isDefault: null == isDefault
+                ? _value.isDefault
+                : isDefault // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isTrial: null == isTrial
+                ? _value.isTrial
+                : isTrial // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isActive: null == isActive
+                ? _value.isActive
+                : isActive // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            maxCollections: null == maxCollections
+                ? _value.maxCollections
+                : maxCollections // ignore: cast_nullable_to_non_nullable
+                      as int,
+            maxMembersPerCollection: null == maxMembersPerCollection
+                ? _value.maxMembersPerCollection
+                : maxMembersPerCollection // ignore: cast_nullable_to_non_nullable
+                      as int,
+            maxGuestsPerCollection: null == maxGuestsPerCollection
+                ? _value.maxGuestsPerCollection
+                : maxGuestsPerCollection // ignore: cast_nullable_to_non_nullable
+                      as int,
+            storageLimitMb: null == storageLimitMb
+                ? _value.storageLimitMb
+                : storageLimitMb // ignore: cast_nullable_to_non_nullable
+                      as int,
+            aiCallsPerMonth: null == aiCallsPerMonth
+                ? _value.aiCallsPerMonth
+                : aiCallsPerMonth // ignore: cast_nullable_to_non_nullable
+                      as int,
+            apiRequestsPerMinute: null == apiRequestsPerMinute
+                ? _value.apiRequestsPerMinute
+                : apiRequestsPerMinute // ignore: cast_nullable_to_non_nullable
+                      as int,
+            apiRequestsPerHour: null == apiRequestsPerHour
+                ? _value.apiRequestsPerHour
+                : apiRequestsPerHour // ignore: cast_nullable_to_non_nullable
+                      as int,
+            trialDurationDays: null == trialDurationDays
+                ? _value.trialDurationDays
+                : trialDurationDays // ignore: cast_nullable_to_non_nullable
+                      as int,
+            stripeLink: null == stripeLink
                 ? _value.stripeLink
                 : stripeLink // ignore: cast_nullable_to_non_nullable
+                      as String,
+            billingInterval: freezed == billingInterval
+                ? _value.billingInterval
+                : billingInterval // ignore: cast_nullable_to_non_nullable
                       as String?,
+            priceCents: null == priceCents
+                ? _value.priceCents
+                : priceCents // ignore: cast_nullable_to_non_nullable
+                      as int,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -874,9 +1057,24 @@ abstract class _$$AdminSubscriptionTierImplCopyWith<$Res>
   $Res call({
     String id,
     String name,
-    Map<String, dynamic> limits,
-    double price,
-    String? stripeLink,
+    String slug,
+    String description,
+    int sortOrder,
+    bool isDefault,
+    bool isTrial,
+    bool isActive,
+    int maxCollections,
+    int maxMembersPerCollection,
+    int maxGuestsPerCollection,
+    int storageLimitMb,
+    int aiCallsPerMonth,
+    int apiRequestsPerMinute,
+    int apiRequestsPerHour,
+    int trialDurationDays,
+    String stripeLink,
+    String? billingInterval,
+    int priceCents,
+    String currency,
   });
 }
 
@@ -897,9 +1095,24 @@ class __$$AdminSubscriptionTierImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? limits = null,
-    Object? price = null,
-    Object? stripeLink = freezed,
+    Object? slug = null,
+    Object? description = null,
+    Object? sortOrder = null,
+    Object? isDefault = null,
+    Object? isTrial = null,
+    Object? isActive = null,
+    Object? maxCollections = null,
+    Object? maxMembersPerCollection = null,
+    Object? maxGuestsPerCollection = null,
+    Object? storageLimitMb = null,
+    Object? aiCallsPerMonth = null,
+    Object? apiRequestsPerMinute = null,
+    Object? apiRequestsPerHour = null,
+    Object? trialDurationDays = null,
+    Object? stripeLink = null,
+    Object? billingInterval = freezed,
+    Object? priceCents = null,
+    Object? currency = null,
   }) {
     return _then(
       _$AdminSubscriptionTierImpl(
@@ -911,18 +1124,78 @@ class __$$AdminSubscriptionTierImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        limits: null == limits
-            ? _value._limits
-            : limits // ignore: cast_nullable_to_non_nullable
-                  as Map<String, dynamic>,
-        price: null == price
-            ? _value.price
-            : price // ignore: cast_nullable_to_non_nullable
-                  as double,
-        stripeLink: freezed == stripeLink
+        slug: null == slug
+            ? _value.slug
+            : slug // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        sortOrder: null == sortOrder
+            ? _value.sortOrder
+            : sortOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+        isDefault: null == isDefault
+            ? _value.isDefault
+            : isDefault // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isTrial: null == isTrial
+            ? _value.isTrial
+            : isTrial // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isActive: null == isActive
+            ? _value.isActive
+            : isActive // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        maxCollections: null == maxCollections
+            ? _value.maxCollections
+            : maxCollections // ignore: cast_nullable_to_non_nullable
+                  as int,
+        maxMembersPerCollection: null == maxMembersPerCollection
+            ? _value.maxMembersPerCollection
+            : maxMembersPerCollection // ignore: cast_nullable_to_non_nullable
+                  as int,
+        maxGuestsPerCollection: null == maxGuestsPerCollection
+            ? _value.maxGuestsPerCollection
+            : maxGuestsPerCollection // ignore: cast_nullable_to_non_nullable
+                  as int,
+        storageLimitMb: null == storageLimitMb
+            ? _value.storageLimitMb
+            : storageLimitMb // ignore: cast_nullable_to_non_nullable
+                  as int,
+        aiCallsPerMonth: null == aiCallsPerMonth
+            ? _value.aiCallsPerMonth
+            : aiCallsPerMonth // ignore: cast_nullable_to_non_nullable
+                  as int,
+        apiRequestsPerMinute: null == apiRequestsPerMinute
+            ? _value.apiRequestsPerMinute
+            : apiRequestsPerMinute // ignore: cast_nullable_to_non_nullable
+                  as int,
+        apiRequestsPerHour: null == apiRequestsPerHour
+            ? _value.apiRequestsPerHour
+            : apiRequestsPerHour // ignore: cast_nullable_to_non_nullable
+                  as int,
+        trialDurationDays: null == trialDurationDays
+            ? _value.trialDurationDays
+            : trialDurationDays // ignore: cast_nullable_to_non_nullable
+                  as int,
+        stripeLink: null == stripeLink
             ? _value.stripeLink
             : stripeLink // ignore: cast_nullable_to_non_nullable
+                  as String,
+        billingInterval: freezed == billingInterval
+            ? _value.billingInterval
+            : billingInterval // ignore: cast_nullable_to_non_nullable
                   as String?,
+        priceCents: null == priceCents
+            ? _value.priceCents
+            : priceCents // ignore: cast_nullable_to_non_nullable
+                  as int,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -934,10 +1207,25 @@ class _$AdminSubscriptionTierImpl implements _AdminSubscriptionTier {
   const _$AdminSubscriptionTierImpl({
     required this.id,
     required this.name,
-    final Map<String, dynamic> limits = const {},
-    required this.price,
-    this.stripeLink,
-  }) : _limits = limits;
+    this.slug = '',
+    this.description = '',
+    this.sortOrder = 0,
+    this.isDefault = false,
+    this.isTrial = false,
+    this.isActive = true,
+    this.maxCollections = 0,
+    this.maxMembersPerCollection = 0,
+    this.maxGuestsPerCollection = 0,
+    this.storageLimitMb = 0,
+    this.aiCallsPerMonth = 0,
+    this.apiRequestsPerMinute = 0,
+    this.apiRequestsPerHour = 0,
+    this.trialDurationDays = 0,
+    this.stripeLink = '',
+    this.billingInterval,
+    this.priceCents = 0,
+    this.currency = 'usd',
+  });
 
   factory _$AdminSubscriptionTierImpl.fromJson(Map<String, dynamic> json) =>
       _$$AdminSubscriptionTierImplFromJson(json);
@@ -946,23 +1234,63 @@ class _$AdminSubscriptionTierImpl implements _AdminSubscriptionTier {
   final String id;
   @override
   final String name;
-  final Map<String, dynamic> _limits;
   @override
   @JsonKey()
-  Map<String, dynamic> get limits {
-    if (_limits is EqualUnmodifiableMapView) return _limits;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_limits);
-  }
-
+  final String slug;
   @override
-  final double price;
+  @JsonKey()
+  final String description;
   @override
-  final String? stripeLink;
+  @JsonKey()
+  final int sortOrder;
+  @override
+  @JsonKey()
+  final bool isDefault;
+  @override
+  @JsonKey()
+  final bool isTrial;
+  @override
+  @JsonKey()
+  final bool isActive;
+  @override
+  @JsonKey()
+  final int maxCollections;
+  @override
+  @JsonKey()
+  final int maxMembersPerCollection;
+  @override
+  @JsonKey()
+  final int maxGuestsPerCollection;
+  @override
+  @JsonKey()
+  final int storageLimitMb;
+  @override
+  @JsonKey()
+  final int aiCallsPerMonth;
+  @override
+  @JsonKey()
+  final int apiRequestsPerMinute;
+  @override
+  @JsonKey()
+  final int apiRequestsPerHour;
+  @override
+  @JsonKey()
+  final int trialDurationDays;
+  @override
+  @JsonKey()
+  final String stripeLink;
+  @override
+  final String? billingInterval;
+  @override
+  @JsonKey()
+  final int priceCents;
+  @override
+  @JsonKey()
+  final String currency;
 
   @override
   String toString() {
-    return 'AdminSubscriptionTier(id: $id, name: $name, limits: $limits, price: $price, stripeLink: $stripeLink)';
+    return 'AdminSubscriptionTier(id: $id, name: $name, slug: $slug, description: $description, sortOrder: $sortOrder, isDefault: $isDefault, isTrial: $isTrial, isActive: $isActive, maxCollections: $maxCollections, maxMembersPerCollection: $maxMembersPerCollection, maxGuestsPerCollection: $maxGuestsPerCollection, storageLimitMb: $storageLimitMb, aiCallsPerMonth: $aiCallsPerMonth, apiRequestsPerMinute: $apiRequestsPerMinute, apiRequestsPerHour: $apiRequestsPerHour, trialDurationDays: $trialDurationDays, stripeLink: $stripeLink, billingInterval: $billingInterval, priceCents: $priceCents, currency: $currency)';
   }
 
   @override
@@ -972,22 +1300,70 @@ class _$AdminSubscriptionTierImpl implements _AdminSubscriptionTier {
             other is _$AdminSubscriptionTierImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            const DeepCollectionEquality().equals(other._limits, _limits) &&
-            (identical(other.price, price) || other.price == price) &&
+            (identical(other.slug, slug) || other.slug == slug) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.sortOrder, sortOrder) ||
+                other.sortOrder == sortOrder) &&
+            (identical(other.isDefault, isDefault) ||
+                other.isDefault == isDefault) &&
+            (identical(other.isTrial, isTrial) || other.isTrial == isTrial) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive) &&
+            (identical(other.maxCollections, maxCollections) ||
+                other.maxCollections == maxCollections) &&
+            (identical(
+                  other.maxMembersPerCollection,
+                  maxMembersPerCollection,
+                ) ||
+                other.maxMembersPerCollection == maxMembersPerCollection) &&
+            (identical(other.maxGuestsPerCollection, maxGuestsPerCollection) ||
+                other.maxGuestsPerCollection == maxGuestsPerCollection) &&
+            (identical(other.storageLimitMb, storageLimitMb) ||
+                other.storageLimitMb == storageLimitMb) &&
+            (identical(other.aiCallsPerMonth, aiCallsPerMonth) ||
+                other.aiCallsPerMonth == aiCallsPerMonth) &&
+            (identical(other.apiRequestsPerMinute, apiRequestsPerMinute) ||
+                other.apiRequestsPerMinute == apiRequestsPerMinute) &&
+            (identical(other.apiRequestsPerHour, apiRequestsPerHour) ||
+                other.apiRequestsPerHour == apiRequestsPerHour) &&
+            (identical(other.trialDurationDays, trialDurationDays) ||
+                other.trialDurationDays == trialDurationDays) &&
             (identical(other.stripeLink, stripeLink) ||
-                other.stripeLink == stripeLink));
+                other.stripeLink == stripeLink) &&
+            (identical(other.billingInterval, billingInterval) ||
+                other.billingInterval == billingInterval) &&
+            (identical(other.priceCents, priceCents) ||
+                other.priceCents == priceCents) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     id,
     name,
-    const DeepCollectionEquality().hash(_limits),
-    price,
+    slug,
+    description,
+    sortOrder,
+    isDefault,
+    isTrial,
+    isActive,
+    maxCollections,
+    maxMembersPerCollection,
+    maxGuestsPerCollection,
+    storageLimitMb,
+    aiCallsPerMonth,
+    apiRequestsPerMinute,
+    apiRequestsPerHour,
+    trialDurationDays,
     stripeLink,
-  );
+    billingInterval,
+    priceCents,
+    currency,
+  ]);
 
   /// Create a copy of AdminSubscriptionTier
   /// with the given fields replaced by the non-null parameter values.
@@ -1011,9 +1387,24 @@ abstract class _AdminSubscriptionTier implements AdminSubscriptionTier {
   const factory _AdminSubscriptionTier({
     required final String id,
     required final String name,
-    final Map<String, dynamic> limits,
-    required final double price,
-    final String? stripeLink,
+    final String slug,
+    final String description,
+    final int sortOrder,
+    final bool isDefault,
+    final bool isTrial,
+    final bool isActive,
+    final int maxCollections,
+    final int maxMembersPerCollection,
+    final int maxGuestsPerCollection,
+    final int storageLimitMb,
+    final int aiCallsPerMonth,
+    final int apiRequestsPerMinute,
+    final int apiRequestsPerHour,
+    final int trialDurationDays,
+    final String stripeLink,
+    final String? billingInterval,
+    final int priceCents,
+    final String currency,
   }) = _$AdminSubscriptionTierImpl;
 
   factory _AdminSubscriptionTier.fromJson(Map<String, dynamic> json) =
@@ -1024,11 +1415,41 @@ abstract class _AdminSubscriptionTier implements AdminSubscriptionTier {
   @override
   String get name;
   @override
-  Map<String, dynamic> get limits;
+  String get slug;
   @override
-  double get price;
+  String get description;
   @override
-  String? get stripeLink;
+  int get sortOrder;
+  @override
+  bool get isDefault;
+  @override
+  bool get isTrial;
+  @override
+  bool get isActive;
+  @override
+  int get maxCollections;
+  @override
+  int get maxMembersPerCollection;
+  @override
+  int get maxGuestsPerCollection;
+  @override
+  int get storageLimitMb;
+  @override
+  int get aiCallsPerMonth;
+  @override
+  int get apiRequestsPerMinute;
+  @override
+  int get apiRequestsPerHour;
+  @override
+  int get trialDurationDays;
+  @override
+  String get stripeLink;
+  @override
+  String? get billingInterval;
+  @override
+  int get priceCents;
+  @override
+  String get currency;
 
   /// Create a copy of AdminSubscriptionTier
   /// with the given fields replaced by the non-null parameter values.
@@ -1047,9 +1468,26 @@ AdminSubscriptionTierInput _$AdminSubscriptionTierInputFromJson(
 /// @nodoc
 mixin _$AdminSubscriptionTierInput {
   String get name => throw _privateConstructorUsedError;
-  Map<String, dynamic> get limits => throw _privateConstructorUsedError;
-  double get price => throw _privateConstructorUsedError;
-  String? get stripeLink => throw _privateConstructorUsedError;
+  String get slug => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  int get sortOrder => throw _privateConstructorUsedError;
+  bool get isDefault => throw _privateConstructorUsedError;
+  bool get isTrial => throw _privateConstructorUsedError;
+  bool get isActive => throw _privateConstructorUsedError;
+  int get maxCollections => throw _privateConstructorUsedError;
+  int get maxMembersPerCollection => throw _privateConstructorUsedError;
+  int get maxGuestsPerCollection => throw _privateConstructorUsedError;
+  int get storageLimitMb => throw _privateConstructorUsedError;
+  int get aiCallsPerMonth => throw _privateConstructorUsedError;
+  int get apiRequestsPerMinute => throw _privateConstructorUsedError;
+  int get apiRequestsPerHour => throw _privateConstructorUsedError;
+  int get trialDurationDays => throw _privateConstructorUsedError;
+  String get stripeLink =>
+      throw _privateConstructorUsedError; // null = no interval on create; the Go *pointer leaves it unchanged on
+  // update (the backend cannot clear it).
+  String? get billingInterval => throw _privateConstructorUsedError;
+  int get priceCents => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
 
   /// Serializes this AdminSubscriptionTierInput to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1074,9 +1512,24 @@ abstract class $AdminSubscriptionTierInputCopyWith<$Res> {
   @useResult
   $Res call({
     String name,
-    Map<String, dynamic> limits,
-    double price,
-    String? stripeLink,
+    String slug,
+    String description,
+    int sortOrder,
+    bool isDefault,
+    bool isTrial,
+    bool isActive,
+    int maxCollections,
+    int maxMembersPerCollection,
+    int maxGuestsPerCollection,
+    int storageLimitMb,
+    int aiCallsPerMonth,
+    int apiRequestsPerMinute,
+    int apiRequestsPerHour,
+    int trialDurationDays,
+    String stripeLink,
+    String? billingInterval,
+    int priceCents,
+    String currency,
   });
 }
 
@@ -1099,9 +1552,24 @@ class _$AdminSubscriptionTierInputCopyWithImpl<
   @override
   $Res call({
     Object? name = null,
-    Object? limits = null,
-    Object? price = null,
-    Object? stripeLink = freezed,
+    Object? slug = null,
+    Object? description = null,
+    Object? sortOrder = null,
+    Object? isDefault = null,
+    Object? isTrial = null,
+    Object? isActive = null,
+    Object? maxCollections = null,
+    Object? maxMembersPerCollection = null,
+    Object? maxGuestsPerCollection = null,
+    Object? storageLimitMb = null,
+    Object? aiCallsPerMonth = null,
+    Object? apiRequestsPerMinute = null,
+    Object? apiRequestsPerHour = null,
+    Object? trialDurationDays = null,
+    Object? stripeLink = null,
+    Object? billingInterval = freezed,
+    Object? priceCents = null,
+    Object? currency = null,
   }) {
     return _then(
       _value.copyWith(
@@ -1109,18 +1577,78 @@ class _$AdminSubscriptionTierInputCopyWithImpl<
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            limits: null == limits
-                ? _value.limits
-                : limits // ignore: cast_nullable_to_non_nullable
-                      as Map<String, dynamic>,
-            price: null == price
-                ? _value.price
-                : price // ignore: cast_nullable_to_non_nullable
-                      as double,
-            stripeLink: freezed == stripeLink
+            slug: null == slug
+                ? _value.slug
+                : slug // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            sortOrder: null == sortOrder
+                ? _value.sortOrder
+                : sortOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+            isDefault: null == isDefault
+                ? _value.isDefault
+                : isDefault // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isTrial: null == isTrial
+                ? _value.isTrial
+                : isTrial // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isActive: null == isActive
+                ? _value.isActive
+                : isActive // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            maxCollections: null == maxCollections
+                ? _value.maxCollections
+                : maxCollections // ignore: cast_nullable_to_non_nullable
+                      as int,
+            maxMembersPerCollection: null == maxMembersPerCollection
+                ? _value.maxMembersPerCollection
+                : maxMembersPerCollection // ignore: cast_nullable_to_non_nullable
+                      as int,
+            maxGuestsPerCollection: null == maxGuestsPerCollection
+                ? _value.maxGuestsPerCollection
+                : maxGuestsPerCollection // ignore: cast_nullable_to_non_nullable
+                      as int,
+            storageLimitMb: null == storageLimitMb
+                ? _value.storageLimitMb
+                : storageLimitMb // ignore: cast_nullable_to_non_nullable
+                      as int,
+            aiCallsPerMonth: null == aiCallsPerMonth
+                ? _value.aiCallsPerMonth
+                : aiCallsPerMonth // ignore: cast_nullable_to_non_nullable
+                      as int,
+            apiRequestsPerMinute: null == apiRequestsPerMinute
+                ? _value.apiRequestsPerMinute
+                : apiRequestsPerMinute // ignore: cast_nullable_to_non_nullable
+                      as int,
+            apiRequestsPerHour: null == apiRequestsPerHour
+                ? _value.apiRequestsPerHour
+                : apiRequestsPerHour // ignore: cast_nullable_to_non_nullable
+                      as int,
+            trialDurationDays: null == trialDurationDays
+                ? _value.trialDurationDays
+                : trialDurationDays // ignore: cast_nullable_to_non_nullable
+                      as int,
+            stripeLink: null == stripeLink
                 ? _value.stripeLink
                 : stripeLink // ignore: cast_nullable_to_non_nullable
+                      as String,
+            billingInterval: freezed == billingInterval
+                ? _value.billingInterval
+                : billingInterval // ignore: cast_nullable_to_non_nullable
                       as String?,
+            priceCents: null == priceCents
+                ? _value.priceCents
+                : priceCents // ignore: cast_nullable_to_non_nullable
+                      as int,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -1138,9 +1666,24 @@ abstract class _$$AdminSubscriptionTierInputImplCopyWith<$Res>
   @useResult
   $Res call({
     String name,
-    Map<String, dynamic> limits,
-    double price,
-    String? stripeLink,
+    String slug,
+    String description,
+    int sortOrder,
+    bool isDefault,
+    bool isTrial,
+    bool isActive,
+    int maxCollections,
+    int maxMembersPerCollection,
+    int maxGuestsPerCollection,
+    int storageLimitMb,
+    int aiCallsPerMonth,
+    int apiRequestsPerMinute,
+    int apiRequestsPerHour,
+    int trialDurationDays,
+    String stripeLink,
+    String? billingInterval,
+    int priceCents,
+    String currency,
   });
 }
 
@@ -1163,9 +1706,24 @@ class __$$AdminSubscriptionTierInputImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? name = null,
-    Object? limits = null,
-    Object? price = null,
-    Object? stripeLink = freezed,
+    Object? slug = null,
+    Object? description = null,
+    Object? sortOrder = null,
+    Object? isDefault = null,
+    Object? isTrial = null,
+    Object? isActive = null,
+    Object? maxCollections = null,
+    Object? maxMembersPerCollection = null,
+    Object? maxGuestsPerCollection = null,
+    Object? storageLimitMb = null,
+    Object? aiCallsPerMonth = null,
+    Object? apiRequestsPerMinute = null,
+    Object? apiRequestsPerHour = null,
+    Object? trialDurationDays = null,
+    Object? stripeLink = null,
+    Object? billingInterval = freezed,
+    Object? priceCents = null,
+    Object? currency = null,
   }) {
     return _then(
       _$AdminSubscriptionTierInputImpl(
@@ -1173,18 +1731,78 @@ class __$$AdminSubscriptionTierInputImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        limits: null == limits
-            ? _value._limits
-            : limits // ignore: cast_nullable_to_non_nullable
-                  as Map<String, dynamic>,
-        price: null == price
-            ? _value.price
-            : price // ignore: cast_nullable_to_non_nullable
-                  as double,
-        stripeLink: freezed == stripeLink
+        slug: null == slug
+            ? _value.slug
+            : slug // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        sortOrder: null == sortOrder
+            ? _value.sortOrder
+            : sortOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+        isDefault: null == isDefault
+            ? _value.isDefault
+            : isDefault // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isTrial: null == isTrial
+            ? _value.isTrial
+            : isTrial // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isActive: null == isActive
+            ? _value.isActive
+            : isActive // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        maxCollections: null == maxCollections
+            ? _value.maxCollections
+            : maxCollections // ignore: cast_nullable_to_non_nullable
+                  as int,
+        maxMembersPerCollection: null == maxMembersPerCollection
+            ? _value.maxMembersPerCollection
+            : maxMembersPerCollection // ignore: cast_nullable_to_non_nullable
+                  as int,
+        maxGuestsPerCollection: null == maxGuestsPerCollection
+            ? _value.maxGuestsPerCollection
+            : maxGuestsPerCollection // ignore: cast_nullable_to_non_nullable
+                  as int,
+        storageLimitMb: null == storageLimitMb
+            ? _value.storageLimitMb
+            : storageLimitMb // ignore: cast_nullable_to_non_nullable
+                  as int,
+        aiCallsPerMonth: null == aiCallsPerMonth
+            ? _value.aiCallsPerMonth
+            : aiCallsPerMonth // ignore: cast_nullable_to_non_nullable
+                  as int,
+        apiRequestsPerMinute: null == apiRequestsPerMinute
+            ? _value.apiRequestsPerMinute
+            : apiRequestsPerMinute // ignore: cast_nullable_to_non_nullable
+                  as int,
+        apiRequestsPerHour: null == apiRequestsPerHour
+            ? _value.apiRequestsPerHour
+            : apiRequestsPerHour // ignore: cast_nullable_to_non_nullable
+                  as int,
+        trialDurationDays: null == trialDurationDays
+            ? _value.trialDurationDays
+            : trialDurationDays // ignore: cast_nullable_to_non_nullable
+                  as int,
+        stripeLink: null == stripeLink
             ? _value.stripeLink
             : stripeLink // ignore: cast_nullable_to_non_nullable
+                  as String,
+        billingInterval: freezed == billingInterval
+            ? _value.billingInterval
+            : billingInterval // ignore: cast_nullable_to_non_nullable
                   as String?,
+        priceCents: null == priceCents
+            ? _value.priceCents
+            : priceCents // ignore: cast_nullable_to_non_nullable
+                  as int,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -1195,10 +1813,25 @@ class __$$AdminSubscriptionTierInputImplCopyWithImpl<$Res>
 class _$AdminSubscriptionTierInputImpl implements _AdminSubscriptionTierInput {
   const _$AdminSubscriptionTierInputImpl({
     required this.name,
-    final Map<String, dynamic> limits = const {},
-    required this.price,
-    this.stripeLink,
-  }) : _limits = limits;
+    required this.slug,
+    this.description = '',
+    this.sortOrder = 0,
+    this.isDefault = false,
+    this.isTrial = false,
+    this.isActive = true,
+    this.maxCollections = 0,
+    this.maxMembersPerCollection = 0,
+    this.maxGuestsPerCollection = 0,
+    this.storageLimitMb = 0,
+    this.aiCallsPerMonth = 0,
+    this.apiRequestsPerMinute = 0,
+    this.apiRequestsPerHour = 0,
+    this.trialDurationDays = 0,
+    this.stripeLink = '',
+    this.billingInterval,
+    this.priceCents = 0,
+    this.currency = 'usd',
+  });
 
   factory _$AdminSubscriptionTierInputImpl.fromJson(
     Map<String, dynamic> json,
@@ -1206,23 +1839,64 @@ class _$AdminSubscriptionTierInputImpl implements _AdminSubscriptionTierInput {
 
   @override
   final String name;
-  final Map<String, dynamic> _limits;
+  @override
+  final String slug;
   @override
   @JsonKey()
-  Map<String, dynamic> get limits {
-    if (_limits is EqualUnmodifiableMapView) return _limits;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_limits);
-  }
-
+  final String description;
   @override
-  final double price;
+  @JsonKey()
+  final int sortOrder;
   @override
-  final String? stripeLink;
+  @JsonKey()
+  final bool isDefault;
+  @override
+  @JsonKey()
+  final bool isTrial;
+  @override
+  @JsonKey()
+  final bool isActive;
+  @override
+  @JsonKey()
+  final int maxCollections;
+  @override
+  @JsonKey()
+  final int maxMembersPerCollection;
+  @override
+  @JsonKey()
+  final int maxGuestsPerCollection;
+  @override
+  @JsonKey()
+  final int storageLimitMb;
+  @override
+  @JsonKey()
+  final int aiCallsPerMonth;
+  @override
+  @JsonKey()
+  final int apiRequestsPerMinute;
+  @override
+  @JsonKey()
+  final int apiRequestsPerHour;
+  @override
+  @JsonKey()
+  final int trialDurationDays;
+  @override
+  @JsonKey()
+  final String stripeLink;
+  // null = no interval on create; the Go *pointer leaves it unchanged on
+  // update (the backend cannot clear it).
+  @override
+  final String? billingInterval;
+  @override
+  @JsonKey()
+  final int priceCents;
+  @override
+  @JsonKey()
+  final String currency;
 
   @override
   String toString() {
-    return 'AdminSubscriptionTierInput(name: $name, limits: $limits, price: $price, stripeLink: $stripeLink)';
+    return 'AdminSubscriptionTierInput(name: $name, slug: $slug, description: $description, sortOrder: $sortOrder, isDefault: $isDefault, isTrial: $isTrial, isActive: $isActive, maxCollections: $maxCollections, maxMembersPerCollection: $maxMembersPerCollection, maxGuestsPerCollection: $maxGuestsPerCollection, storageLimitMb: $storageLimitMb, aiCallsPerMonth: $aiCallsPerMonth, apiRequestsPerMinute: $apiRequestsPerMinute, apiRequestsPerHour: $apiRequestsPerHour, trialDurationDays: $trialDurationDays, stripeLink: $stripeLink, billingInterval: $billingInterval, priceCents: $priceCents, currency: $currency)';
   }
 
   @override
@@ -1231,21 +1905,69 @@ class _$AdminSubscriptionTierInputImpl implements _AdminSubscriptionTierInput {
         (other.runtimeType == runtimeType &&
             other is _$AdminSubscriptionTierInputImpl &&
             (identical(other.name, name) || other.name == name) &&
-            const DeepCollectionEquality().equals(other._limits, _limits) &&
-            (identical(other.price, price) || other.price == price) &&
+            (identical(other.slug, slug) || other.slug == slug) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.sortOrder, sortOrder) ||
+                other.sortOrder == sortOrder) &&
+            (identical(other.isDefault, isDefault) ||
+                other.isDefault == isDefault) &&
+            (identical(other.isTrial, isTrial) || other.isTrial == isTrial) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive) &&
+            (identical(other.maxCollections, maxCollections) ||
+                other.maxCollections == maxCollections) &&
+            (identical(
+                  other.maxMembersPerCollection,
+                  maxMembersPerCollection,
+                ) ||
+                other.maxMembersPerCollection == maxMembersPerCollection) &&
+            (identical(other.maxGuestsPerCollection, maxGuestsPerCollection) ||
+                other.maxGuestsPerCollection == maxGuestsPerCollection) &&
+            (identical(other.storageLimitMb, storageLimitMb) ||
+                other.storageLimitMb == storageLimitMb) &&
+            (identical(other.aiCallsPerMonth, aiCallsPerMonth) ||
+                other.aiCallsPerMonth == aiCallsPerMonth) &&
+            (identical(other.apiRequestsPerMinute, apiRequestsPerMinute) ||
+                other.apiRequestsPerMinute == apiRequestsPerMinute) &&
+            (identical(other.apiRequestsPerHour, apiRequestsPerHour) ||
+                other.apiRequestsPerHour == apiRequestsPerHour) &&
+            (identical(other.trialDurationDays, trialDurationDays) ||
+                other.trialDurationDays == trialDurationDays) &&
             (identical(other.stripeLink, stripeLink) ||
-                other.stripeLink == stripeLink));
+                other.stripeLink == stripeLink) &&
+            (identical(other.billingInterval, billingInterval) ||
+                other.billingInterval == billingInterval) &&
+            (identical(other.priceCents, priceCents) ||
+                other.priceCents == priceCents) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     name,
-    const DeepCollectionEquality().hash(_limits),
-    price,
+    slug,
+    description,
+    sortOrder,
+    isDefault,
+    isTrial,
+    isActive,
+    maxCollections,
+    maxMembersPerCollection,
+    maxGuestsPerCollection,
+    storageLimitMb,
+    aiCallsPerMonth,
+    apiRequestsPerMinute,
+    apiRequestsPerHour,
+    trialDurationDays,
     stripeLink,
-  );
+    billingInterval,
+    priceCents,
+    currency,
+  ]);
 
   /// Create a copy of AdminSubscriptionTierInput
   /// with the given fields replaced by the non-null parameter values.
@@ -1268,9 +1990,24 @@ abstract class _AdminSubscriptionTierInput
     implements AdminSubscriptionTierInput {
   const factory _AdminSubscriptionTierInput({
     required final String name,
-    final Map<String, dynamic> limits,
-    required final double price,
-    final String? stripeLink,
+    required final String slug,
+    final String description,
+    final int sortOrder,
+    final bool isDefault,
+    final bool isTrial,
+    final bool isActive,
+    final int maxCollections,
+    final int maxMembersPerCollection,
+    final int maxGuestsPerCollection,
+    final int storageLimitMb,
+    final int aiCallsPerMonth,
+    final int apiRequestsPerMinute,
+    final int apiRequestsPerHour,
+    final int trialDurationDays,
+    final String stripeLink,
+    final String? billingInterval,
+    final int priceCents,
+    final String currency,
   }) = _$AdminSubscriptionTierInputImpl;
 
   factory _AdminSubscriptionTierInput.fromJson(Map<String, dynamic> json) =
@@ -1279,271 +2016,48 @@ abstract class _AdminSubscriptionTierInput
   @override
   String get name;
   @override
-  Map<String, dynamic> get limits;
+  String get slug;
   @override
-  double get price;
+  String get description;
   @override
-  String? get stripeLink;
+  int get sortOrder;
+  @override
+  bool get isDefault;
+  @override
+  bool get isTrial;
+  @override
+  bool get isActive;
+  @override
+  int get maxCollections;
+  @override
+  int get maxMembersPerCollection;
+  @override
+  int get maxGuestsPerCollection;
+  @override
+  int get storageLimitMb;
+  @override
+  int get aiCallsPerMonth;
+  @override
+  int get apiRequestsPerMinute;
+  @override
+  int get apiRequestsPerHour;
+  @override
+  int get trialDurationDays;
+  @override
+  String get stripeLink; // null = no interval on create; the Go *pointer leaves it unchanged on
+  // update (the backend cannot clear it).
+  @override
+  String? get billingInterval;
+  @override
+  int get priceCents;
+  @override
+  String get currency;
 
   /// Create a copy of AdminSubscriptionTierInput
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$AdminSubscriptionTierInputImplCopyWith<_$AdminSubscriptionTierInputImpl>
-  get copyWith => throw _privateConstructorUsedError;
-}
-
-PaginatedSubscriptionTiers _$PaginatedSubscriptionTiersFromJson(
-  Map<String, dynamic> json,
-) {
-  return _PaginatedSubscriptionTiers.fromJson(json);
-}
-
-/// @nodoc
-mixin _$PaginatedSubscriptionTiers {
-  List<AdminSubscriptionTier> get items => throw _privateConstructorUsedError;
-  int get total => throw _privateConstructorUsedError;
-  int get page => throw _privateConstructorUsedError;
-  int get pageSize => throw _privateConstructorUsedError;
-
-  /// Serializes this PaginatedSubscriptionTiers to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of PaginatedSubscriptionTiers
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PaginatedSubscriptionTiersCopyWith<PaginatedSubscriptionTiers>
-  get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $PaginatedSubscriptionTiersCopyWith<$Res> {
-  factory $PaginatedSubscriptionTiersCopyWith(
-    PaginatedSubscriptionTiers value,
-    $Res Function(PaginatedSubscriptionTiers) then,
-  ) =
-      _$PaginatedSubscriptionTiersCopyWithImpl<
-        $Res,
-        PaginatedSubscriptionTiers
-      >;
-  @useResult
-  $Res call({
-    List<AdminSubscriptionTier> items,
-    int total,
-    int page,
-    int pageSize,
-  });
-}
-
-/// @nodoc
-class _$PaginatedSubscriptionTiersCopyWithImpl<
-  $Res,
-  $Val extends PaginatedSubscriptionTiers
->
-    implements $PaginatedSubscriptionTiersCopyWith<$Res> {
-  _$PaginatedSubscriptionTiersCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of PaginatedSubscriptionTiers
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? items = null,
-    Object? total = null,
-    Object? page = null,
-    Object? pageSize = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            items: null == items
-                ? _value.items
-                : items // ignore: cast_nullable_to_non_nullable
-                      as List<AdminSubscriptionTier>,
-            total: null == total
-                ? _value.total
-                : total // ignore: cast_nullable_to_non_nullable
-                      as int,
-            page: null == page
-                ? _value.page
-                : page // ignore: cast_nullable_to_non_nullable
-                      as int,
-            pageSize: null == pageSize
-                ? _value.pageSize
-                : pageSize // ignore: cast_nullable_to_non_nullable
-                      as int,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$PaginatedSubscriptionTiersImplCopyWith<$Res>
-    implements $PaginatedSubscriptionTiersCopyWith<$Res> {
-  factory _$$PaginatedSubscriptionTiersImplCopyWith(
-    _$PaginatedSubscriptionTiersImpl value,
-    $Res Function(_$PaginatedSubscriptionTiersImpl) then,
-  ) = __$$PaginatedSubscriptionTiersImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    List<AdminSubscriptionTier> items,
-    int total,
-    int page,
-    int pageSize,
-  });
-}
-
-/// @nodoc
-class __$$PaginatedSubscriptionTiersImplCopyWithImpl<$Res>
-    extends
-        _$PaginatedSubscriptionTiersCopyWithImpl<
-          $Res,
-          _$PaginatedSubscriptionTiersImpl
-        >
-    implements _$$PaginatedSubscriptionTiersImplCopyWith<$Res> {
-  __$$PaginatedSubscriptionTiersImplCopyWithImpl(
-    _$PaginatedSubscriptionTiersImpl _value,
-    $Res Function(_$PaginatedSubscriptionTiersImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of PaginatedSubscriptionTiers
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? items = null,
-    Object? total = null,
-    Object? page = null,
-    Object? pageSize = null,
-  }) {
-    return _then(
-      _$PaginatedSubscriptionTiersImpl(
-        items: null == items
-            ? _value._items
-            : items // ignore: cast_nullable_to_non_nullable
-                  as List<AdminSubscriptionTier>,
-        total: null == total
-            ? _value.total
-            : total // ignore: cast_nullable_to_non_nullable
-                  as int,
-        page: null == page
-            ? _value.page
-            : page // ignore: cast_nullable_to_non_nullable
-                  as int,
-        pageSize: null == pageSize
-            ? _value.pageSize
-            : pageSize // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$PaginatedSubscriptionTiersImpl implements _PaginatedSubscriptionTiers {
-  const _$PaginatedSubscriptionTiersImpl({
-    required final List<AdminSubscriptionTier> items,
-    required this.total,
-    required this.page,
-    required this.pageSize,
-  }) : _items = items;
-
-  factory _$PaginatedSubscriptionTiersImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$PaginatedSubscriptionTiersImplFromJson(json);
-
-  final List<AdminSubscriptionTier> _items;
-  @override
-  List<AdminSubscriptionTier> get items {
-    if (_items is EqualUnmodifiableListView) return _items;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_items);
-  }
-
-  @override
-  final int total;
-  @override
-  final int page;
-  @override
-  final int pageSize;
-
-  @override
-  String toString() {
-    return 'PaginatedSubscriptionTiers(items: $items, total: $total, page: $page, pageSize: $pageSize)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PaginatedSubscriptionTiersImpl &&
-            const DeepCollectionEquality().equals(other._items, _items) &&
-            (identical(other.total, total) || other.total == total) &&
-            (identical(other.page, page) || other.page == page) &&
-            (identical(other.pageSize, pageSize) ||
-                other.pageSize == pageSize));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_items),
-    total,
-    page,
-    pageSize,
-  );
-
-  /// Create a copy of PaginatedSubscriptionTiers
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PaginatedSubscriptionTiersImplCopyWith<_$PaginatedSubscriptionTiersImpl>
-  get copyWith =>
-      __$$PaginatedSubscriptionTiersImplCopyWithImpl<
-        _$PaginatedSubscriptionTiersImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PaginatedSubscriptionTiersImplToJson(this);
-  }
-}
-
-abstract class _PaginatedSubscriptionTiers
-    implements PaginatedSubscriptionTiers {
-  const factory _PaginatedSubscriptionTiers({
-    required final List<AdminSubscriptionTier> items,
-    required final int total,
-    required final int page,
-    required final int pageSize,
-  }) = _$PaginatedSubscriptionTiersImpl;
-
-  factory _PaginatedSubscriptionTiers.fromJson(Map<String, dynamic> json) =
-      _$PaginatedSubscriptionTiersImpl.fromJson;
-
-  @override
-  List<AdminSubscriptionTier> get items;
-  @override
-  int get total;
-  @override
-  int get page;
-  @override
-  int get pageSize;
-
-  /// Create a copy of PaginatedSubscriptionTiers
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PaginatedSubscriptionTiersImplCopyWith<_$PaginatedSubscriptionTiersImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
 
@@ -1554,9 +2068,10 @@ UserSubscription _$UserSubscriptionFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$UserSubscription {
   String get userId => throw _privateConstructorUsedError;
+  String get userName => throw _privateConstructorUsedError;
   String get userEmail => throw _privateConstructorUsedError;
-  String get tierId => throw _privateConstructorUsedError;
-  String get tierName => throw _privateConstructorUsedError;
+  AdminUserSubscriptionDetail? get subscription =>
+      throw _privateConstructorUsedError;
 
   /// Serializes this UserSubscription to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1575,7 +2090,14 @@ abstract class $UserSubscriptionCopyWith<$Res> {
     $Res Function(UserSubscription) then,
   ) = _$UserSubscriptionCopyWithImpl<$Res, UserSubscription>;
   @useResult
-  $Res call({String userId, String userEmail, String tierId, String tierName});
+  $Res call({
+    String userId,
+    String userName,
+    String userEmail,
+    AdminUserSubscriptionDetail? subscription,
+  });
+
+  $AdminUserSubscriptionDetailCopyWith<$Res>? get subscription;
 }
 
 /// @nodoc
@@ -1594,9 +2116,9 @@ class _$UserSubscriptionCopyWithImpl<$Res, $Val extends UserSubscription>
   @override
   $Res call({
     Object? userId = null,
+    Object? userName = null,
     Object? userEmail = null,
-    Object? tierId = null,
-    Object? tierName = null,
+    Object? subscription = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -1604,21 +2126,37 @@ class _$UserSubscriptionCopyWithImpl<$Res, $Val extends UserSubscription>
                 ? _value.userId
                 : userId // ignore: cast_nullable_to_non_nullable
                       as String,
+            userName: null == userName
+                ? _value.userName
+                : userName // ignore: cast_nullable_to_non_nullable
+                      as String,
             userEmail: null == userEmail
                 ? _value.userEmail
                 : userEmail // ignore: cast_nullable_to_non_nullable
                       as String,
-            tierId: null == tierId
-                ? _value.tierId
-                : tierId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            tierName: null == tierName
-                ? _value.tierName
-                : tierName // ignore: cast_nullable_to_non_nullable
-                      as String,
+            subscription: freezed == subscription
+                ? _value.subscription
+                : subscription // ignore: cast_nullable_to_non_nullable
+                      as AdminUserSubscriptionDetail?,
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of UserSubscription
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $AdminUserSubscriptionDetailCopyWith<$Res>? get subscription {
+    if (_value.subscription == null) {
+      return null;
+    }
+
+    return $AdminUserSubscriptionDetailCopyWith<$Res>(_value.subscription!, (
+      value,
+    ) {
+      return _then(_value.copyWith(subscription: value) as $Val);
+    });
   }
 }
 
@@ -1631,7 +2169,15 @@ abstract class _$$UserSubscriptionImplCopyWith<$Res>
   ) = __$$UserSubscriptionImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String userId, String userEmail, String tierId, String tierName});
+  $Res call({
+    String userId,
+    String userName,
+    String userEmail,
+    AdminUserSubscriptionDetail? subscription,
+  });
+
+  @override
+  $AdminUserSubscriptionDetailCopyWith<$Res>? get subscription;
 }
 
 /// @nodoc
@@ -1649,9 +2195,9 @@ class __$$UserSubscriptionImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? userId = null,
+    Object? userName = null,
     Object? userEmail = null,
-    Object? tierId = null,
-    Object? tierName = null,
+    Object? subscription = freezed,
   }) {
     return _then(
       _$UserSubscriptionImpl(
@@ -1659,18 +2205,18 @@ class __$$UserSubscriptionImplCopyWithImpl<$Res>
             ? _value.userId
             : userId // ignore: cast_nullable_to_non_nullable
                   as String,
+        userName: null == userName
+            ? _value.userName
+            : userName // ignore: cast_nullable_to_non_nullable
+                  as String,
         userEmail: null == userEmail
             ? _value.userEmail
             : userEmail // ignore: cast_nullable_to_non_nullable
                   as String,
-        tierId: null == tierId
-            ? _value.tierId
-            : tierId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        tierName: null == tierName
-            ? _value.tierName
-            : tierName // ignore: cast_nullable_to_non_nullable
-                  as String,
+        subscription: freezed == subscription
+            ? _value.subscription
+            : subscription // ignore: cast_nullable_to_non_nullable
+                  as AdminUserSubscriptionDetail?,
       ),
     );
   }
@@ -1678,13 +2224,13 @@ class __$$UserSubscriptionImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$UserSubscriptionImpl implements _UserSubscription {
+class _$UserSubscriptionImpl extends _UserSubscription {
   const _$UserSubscriptionImpl({
     required this.userId,
-    required this.userEmail,
-    required this.tierId,
-    required this.tierName,
-  });
+    this.userName = '',
+    this.userEmail = '',
+    this.subscription,
+  }) : super._();
 
   factory _$UserSubscriptionImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserSubscriptionImplFromJson(json);
@@ -1692,15 +2238,17 @@ class _$UserSubscriptionImpl implements _UserSubscription {
   @override
   final String userId;
   @override
+  @JsonKey()
+  final String userName;
+  @override
+  @JsonKey()
   final String userEmail;
   @override
-  final String tierId;
-  @override
-  final String tierName;
+  final AdminUserSubscriptionDetail? subscription;
 
   @override
   String toString() {
-    return 'UserSubscription(userId: $userId, userEmail: $userEmail, tierId: $tierId, tierName: $tierName)';
+    return 'UserSubscription(userId: $userId, userName: $userName, userEmail: $userEmail, subscription: $subscription)';
   }
 
   @override
@@ -1709,17 +2257,18 @@ class _$UserSubscriptionImpl implements _UserSubscription {
         (other.runtimeType == runtimeType &&
             other is _$UserSubscriptionImpl &&
             (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.userName, userName) ||
+                other.userName == userName) &&
             (identical(other.userEmail, userEmail) ||
                 other.userEmail == userEmail) &&
-            (identical(other.tierId, tierId) || other.tierId == tierId) &&
-            (identical(other.tierName, tierName) ||
-                other.tierName == tierName));
+            (identical(other.subscription, subscription) ||
+                other.subscription == subscription));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, userId, userEmail, tierId, tierName);
+      Object.hash(runtimeType, userId, userName, userEmail, subscription);
 
   /// Create a copy of UserSubscription
   /// with the given fields replaced by the non-null parameter values.
@@ -1738,13 +2287,14 @@ class _$UserSubscriptionImpl implements _UserSubscription {
   }
 }
 
-abstract class _UserSubscription implements UserSubscription {
+abstract class _UserSubscription extends UserSubscription {
   const factory _UserSubscription({
     required final String userId,
-    required final String userEmail,
-    required final String tierId,
-    required final String tierName,
+    final String userName,
+    final String userEmail,
+    final AdminUserSubscriptionDetail? subscription,
   }) = _$UserSubscriptionImpl;
+  const _UserSubscription._() : super._();
 
   factory _UserSubscription.fromJson(Map<String, dynamic> json) =
       _$UserSubscriptionImpl.fromJson;
@@ -1752,11 +2302,11 @@ abstract class _UserSubscription implements UserSubscription {
   @override
   String get userId;
   @override
+  String get userName;
+  @override
   String get userEmail;
   @override
-  String get tierId;
-  @override
-  String get tierName;
+  AdminUserSubscriptionDetail? get subscription;
 
   /// Create a copy of UserSubscription
   /// with the given fields replaced by the non-null parameter values.
@@ -1766,143 +2316,198 @@ abstract class _UserSubscription implements UserSubscription {
       throw _privateConstructorUsedError;
 }
 
-PaginatedUserSubscriptions _$PaginatedUserSubscriptionsFromJson(
+AdminUserSubscriptionDetail _$AdminUserSubscriptionDetailFromJson(
   Map<String, dynamic> json,
 ) {
-  return _PaginatedUserSubscriptions.fromJson(json);
+  return _AdminUserSubscriptionDetail.fromJson(json);
 }
 
 /// @nodoc
-mixin _$PaginatedUserSubscriptions {
-  List<UserSubscription> get items => throw _privateConstructorUsedError;
-  int get total => throw _privateConstructorUsedError;
-  int get page => throw _privateConstructorUsedError;
-  int get pageSize => throw _privateConstructorUsedError;
+mixin _$AdminUserSubscriptionDetail {
+  String get tierId => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  DateTime? get expiresAt => throw _privateConstructorUsedError;
+  String get assignedBy => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+  AdminSubscriptionTier? get tier => throw _privateConstructorUsedError;
 
-  /// Serializes this PaginatedUserSubscriptions to a JSON map.
+  /// Serializes this AdminUserSubscriptionDetail to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of PaginatedUserSubscriptions
+  /// Create a copy of AdminUserSubscriptionDetail
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $PaginatedUserSubscriptionsCopyWith<PaginatedUserSubscriptions>
+  $AdminUserSubscriptionDetailCopyWith<AdminUserSubscriptionDetail>
   get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $PaginatedUserSubscriptionsCopyWith<$Res> {
-  factory $PaginatedUserSubscriptionsCopyWith(
-    PaginatedUserSubscriptions value,
-    $Res Function(PaginatedUserSubscriptions) then,
+abstract class $AdminUserSubscriptionDetailCopyWith<$Res> {
+  factory $AdminUserSubscriptionDetailCopyWith(
+    AdminUserSubscriptionDetail value,
+    $Res Function(AdminUserSubscriptionDetail) then,
   ) =
-      _$PaginatedUserSubscriptionsCopyWithImpl<
+      _$AdminUserSubscriptionDetailCopyWithImpl<
         $Res,
-        PaginatedUserSubscriptions
+        AdminUserSubscriptionDetail
       >;
   @useResult
-  $Res call({List<UserSubscription> items, int total, int page, int pageSize});
+  $Res call({
+    String tierId,
+    String status,
+    DateTime? expiresAt,
+    String assignedBy,
+    String? notes,
+    AdminSubscriptionTier? tier,
+  });
+
+  $AdminSubscriptionTierCopyWith<$Res>? get tier;
 }
 
 /// @nodoc
-class _$PaginatedUserSubscriptionsCopyWithImpl<
+class _$AdminUserSubscriptionDetailCopyWithImpl<
   $Res,
-  $Val extends PaginatedUserSubscriptions
+  $Val extends AdminUserSubscriptionDetail
 >
-    implements $PaginatedUserSubscriptionsCopyWith<$Res> {
-  _$PaginatedUserSubscriptionsCopyWithImpl(this._value, this._then);
+    implements $AdminUserSubscriptionDetailCopyWith<$Res> {
+  _$AdminUserSubscriptionDetailCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of PaginatedUserSubscriptions
+  /// Create a copy of AdminUserSubscriptionDetail
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? items = null,
-    Object? total = null,
-    Object? page = null,
-    Object? pageSize = null,
+    Object? tierId = null,
+    Object? status = null,
+    Object? expiresAt = freezed,
+    Object? assignedBy = null,
+    Object? notes = freezed,
+    Object? tier = freezed,
   }) {
     return _then(
       _value.copyWith(
-            items: null == items
-                ? _value.items
-                : items // ignore: cast_nullable_to_non_nullable
-                      as List<UserSubscription>,
-            total: null == total
-                ? _value.total
-                : total // ignore: cast_nullable_to_non_nullable
-                      as int,
-            page: null == page
-                ? _value.page
-                : page // ignore: cast_nullable_to_non_nullable
-                      as int,
-            pageSize: null == pageSize
-                ? _value.pageSize
-                : pageSize // ignore: cast_nullable_to_non_nullable
-                      as int,
+            tierId: null == tierId
+                ? _value.tierId
+                : tierId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            expiresAt: freezed == expiresAt
+                ? _value.expiresAt
+                : expiresAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            assignedBy: null == assignedBy
+                ? _value.assignedBy
+                : assignedBy // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            tier: freezed == tier
+                ? _value.tier
+                : tier // ignore: cast_nullable_to_non_nullable
+                      as AdminSubscriptionTier?,
           )
           as $Val,
     );
   }
+
+  /// Create a copy of AdminUserSubscriptionDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $AdminSubscriptionTierCopyWith<$Res>? get tier {
+    if (_value.tier == null) {
+      return null;
+    }
+
+    return $AdminSubscriptionTierCopyWith<$Res>(_value.tier!, (value) {
+      return _then(_value.copyWith(tier: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
-abstract class _$$PaginatedUserSubscriptionsImplCopyWith<$Res>
-    implements $PaginatedUserSubscriptionsCopyWith<$Res> {
-  factory _$$PaginatedUserSubscriptionsImplCopyWith(
-    _$PaginatedUserSubscriptionsImpl value,
-    $Res Function(_$PaginatedUserSubscriptionsImpl) then,
-  ) = __$$PaginatedUserSubscriptionsImplCopyWithImpl<$Res>;
+abstract class _$$AdminUserSubscriptionDetailImplCopyWith<$Res>
+    implements $AdminUserSubscriptionDetailCopyWith<$Res> {
+  factory _$$AdminUserSubscriptionDetailImplCopyWith(
+    _$AdminUserSubscriptionDetailImpl value,
+    $Res Function(_$AdminUserSubscriptionDetailImpl) then,
+  ) = __$$AdminUserSubscriptionDetailImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<UserSubscription> items, int total, int page, int pageSize});
+  $Res call({
+    String tierId,
+    String status,
+    DateTime? expiresAt,
+    String assignedBy,
+    String? notes,
+    AdminSubscriptionTier? tier,
+  });
+
+  @override
+  $AdminSubscriptionTierCopyWith<$Res>? get tier;
 }
 
 /// @nodoc
-class __$$PaginatedUserSubscriptionsImplCopyWithImpl<$Res>
+class __$$AdminUserSubscriptionDetailImplCopyWithImpl<$Res>
     extends
-        _$PaginatedUserSubscriptionsCopyWithImpl<
+        _$AdminUserSubscriptionDetailCopyWithImpl<
           $Res,
-          _$PaginatedUserSubscriptionsImpl
+          _$AdminUserSubscriptionDetailImpl
         >
-    implements _$$PaginatedUserSubscriptionsImplCopyWith<$Res> {
-  __$$PaginatedUserSubscriptionsImplCopyWithImpl(
-    _$PaginatedUserSubscriptionsImpl _value,
-    $Res Function(_$PaginatedUserSubscriptionsImpl) _then,
+    implements _$$AdminUserSubscriptionDetailImplCopyWith<$Res> {
+  __$$AdminUserSubscriptionDetailImplCopyWithImpl(
+    _$AdminUserSubscriptionDetailImpl _value,
+    $Res Function(_$AdminUserSubscriptionDetailImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of PaginatedUserSubscriptions
+  /// Create a copy of AdminUserSubscriptionDetail
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? items = null,
-    Object? total = null,
-    Object? page = null,
-    Object? pageSize = null,
+    Object? tierId = null,
+    Object? status = null,
+    Object? expiresAt = freezed,
+    Object? assignedBy = null,
+    Object? notes = freezed,
+    Object? tier = freezed,
   }) {
     return _then(
-      _$PaginatedUserSubscriptionsImpl(
-        items: null == items
-            ? _value._items
-            : items // ignore: cast_nullable_to_non_nullable
-                  as List<UserSubscription>,
-        total: null == total
-            ? _value.total
-            : total // ignore: cast_nullable_to_non_nullable
-                  as int,
-        page: null == page
-            ? _value.page
-            : page // ignore: cast_nullable_to_non_nullable
-                  as int,
-        pageSize: null == pageSize
-            ? _value.pageSize
-            : pageSize // ignore: cast_nullable_to_non_nullable
-                  as int,
+      _$AdminUserSubscriptionDetailImpl(
+        tierId: null == tierId
+            ? _value.tierId
+            : tierId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        expiresAt: freezed == expiresAt
+            ? _value.expiresAt
+            : expiresAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        assignedBy: null == assignedBy
+            ? _value.assignedBy
+            : assignedBy // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        tier: freezed == tier
+            ? _value.tier
+            : tier // ignore: cast_nullable_to_non_nullable
+                  as AdminSubscriptionTier?,
       ),
     );
   }
@@ -1910,103 +2515,117 @@ class __$$PaginatedUserSubscriptionsImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$PaginatedUserSubscriptionsImpl implements _PaginatedUserSubscriptions {
-  const _$PaginatedUserSubscriptionsImpl({
-    required final List<UserSubscription> items,
-    required this.total,
-    required this.page,
-    required this.pageSize,
-  }) : _items = items;
+class _$AdminUserSubscriptionDetailImpl
+    implements _AdminUserSubscriptionDetail {
+  const _$AdminUserSubscriptionDetailImpl({
+    required this.tierId,
+    this.status = '',
+    this.expiresAt,
+    this.assignedBy = '',
+    this.notes,
+    this.tier,
+  });
 
-  factory _$PaginatedUserSubscriptionsImpl.fromJson(
+  factory _$AdminUserSubscriptionDetailImpl.fromJson(
     Map<String, dynamic> json,
-  ) => _$$PaginatedUserSubscriptionsImplFromJson(json);
-
-  final List<UserSubscription> _items;
-  @override
-  List<UserSubscription> get items {
-    if (_items is EqualUnmodifiableListView) return _items;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_items);
-  }
+  ) => _$$AdminUserSubscriptionDetailImplFromJson(json);
 
   @override
-  final int total;
+  final String tierId;
   @override
-  final int page;
+  @JsonKey()
+  final String status;
   @override
-  final int pageSize;
+  final DateTime? expiresAt;
+  @override
+  @JsonKey()
+  final String assignedBy;
+  @override
+  final String? notes;
+  @override
+  final AdminSubscriptionTier? tier;
 
   @override
   String toString() {
-    return 'PaginatedUserSubscriptions(items: $items, total: $total, page: $page, pageSize: $pageSize)';
+    return 'AdminUserSubscriptionDetail(tierId: $tierId, status: $status, expiresAt: $expiresAt, assignedBy: $assignedBy, notes: $notes, tier: $tier)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$PaginatedUserSubscriptionsImpl &&
-            const DeepCollectionEquality().equals(other._items, _items) &&
-            (identical(other.total, total) || other.total == total) &&
-            (identical(other.page, page) || other.page == page) &&
-            (identical(other.pageSize, pageSize) ||
-                other.pageSize == pageSize));
+            other is _$AdminUserSubscriptionDetailImpl &&
+            (identical(other.tierId, tierId) || other.tierId == tierId) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.expiresAt, expiresAt) ||
+                other.expiresAt == expiresAt) &&
+            (identical(other.assignedBy, assignedBy) ||
+                other.assignedBy == assignedBy) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.tier, tier) || other.tier == tier));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    const DeepCollectionEquality().hash(_items),
-    total,
-    page,
-    pageSize,
+    tierId,
+    status,
+    expiresAt,
+    assignedBy,
+    notes,
+    tier,
   );
 
-  /// Create a copy of PaginatedUserSubscriptions
+  /// Create a copy of AdminUserSubscriptionDetail
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$PaginatedUserSubscriptionsImplCopyWith<_$PaginatedUserSubscriptionsImpl>
+  _$$AdminUserSubscriptionDetailImplCopyWith<_$AdminUserSubscriptionDetailImpl>
   get copyWith =>
-      __$$PaginatedUserSubscriptionsImplCopyWithImpl<
-        _$PaginatedUserSubscriptionsImpl
+      __$$AdminUserSubscriptionDetailImplCopyWithImpl<
+        _$AdminUserSubscriptionDetailImpl
       >(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PaginatedUserSubscriptionsImplToJson(this);
+    return _$$AdminUserSubscriptionDetailImplToJson(this);
   }
 }
 
-abstract class _PaginatedUserSubscriptions
-    implements PaginatedUserSubscriptions {
-  const factory _PaginatedUserSubscriptions({
-    required final List<UserSubscription> items,
-    required final int total,
-    required final int page,
-    required final int pageSize,
-  }) = _$PaginatedUserSubscriptionsImpl;
+abstract class _AdminUserSubscriptionDetail
+    implements AdminUserSubscriptionDetail {
+  const factory _AdminUserSubscriptionDetail({
+    required final String tierId,
+    final String status,
+    final DateTime? expiresAt,
+    final String assignedBy,
+    final String? notes,
+    final AdminSubscriptionTier? tier,
+  }) = _$AdminUserSubscriptionDetailImpl;
 
-  factory _PaginatedUserSubscriptions.fromJson(Map<String, dynamic> json) =
-      _$PaginatedUserSubscriptionsImpl.fromJson;
+  factory _AdminUserSubscriptionDetail.fromJson(Map<String, dynamic> json) =
+      _$AdminUserSubscriptionDetailImpl.fromJson;
 
   @override
-  List<UserSubscription> get items;
+  String get tierId;
   @override
-  int get total;
+  String get status;
   @override
-  int get page;
+  DateTime? get expiresAt;
   @override
-  int get pageSize;
+  String get assignedBy;
+  @override
+  String? get notes;
+  @override
+  AdminSubscriptionTier? get tier;
 
-  /// Create a copy of PaginatedUserSubscriptions
+  /// Create a copy of AdminUserSubscriptionDetail
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PaginatedUserSubscriptionsImplCopyWith<_$PaginatedUserSubscriptionsImpl>
+  _$$AdminUserSubscriptionDetailImplCopyWith<_$AdminUserSubscriptionDetailImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
 
@@ -2020,6 +2639,7 @@ mixin _$AdminCollection {
   String get name => throw _privateConstructorUsedError;
   List<String> get owners => throw _privateConstructorUsedError;
   int get memberCount => throw _privateConstructorUsedError;
+  bool get require2fa => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this AdminCollection to a JSON map.
@@ -2044,6 +2664,7 @@ abstract class $AdminCollectionCopyWith<$Res> {
     String name,
     List<String> owners,
     int memberCount,
+    bool require2fa,
     DateTime createdAt,
   });
 }
@@ -2067,6 +2688,7 @@ class _$AdminCollectionCopyWithImpl<$Res, $Val extends AdminCollection>
     Object? name = null,
     Object? owners = null,
     Object? memberCount = null,
+    Object? require2fa = null,
     Object? createdAt = null,
   }) {
     return _then(
@@ -2087,6 +2709,10 @@ class _$AdminCollectionCopyWithImpl<$Res, $Val extends AdminCollection>
                 ? _value.memberCount
                 : memberCount // ignore: cast_nullable_to_non_nullable
                       as int,
+            require2fa: null == require2fa
+                ? _value.require2fa
+                : require2fa // ignore: cast_nullable_to_non_nullable
+                      as bool,
             createdAt: null == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -2111,6 +2737,7 @@ abstract class _$$AdminCollectionImplCopyWith<$Res>
     String name,
     List<String> owners,
     int memberCount,
+    bool require2fa,
     DateTime createdAt,
   });
 }
@@ -2133,6 +2760,7 @@ class __$$AdminCollectionImplCopyWithImpl<$Res>
     Object? name = null,
     Object? owners = null,
     Object? memberCount = null,
+    Object? require2fa = null,
     Object? createdAt = null,
   }) {
     return _then(
@@ -2153,6 +2781,10 @@ class __$$AdminCollectionImplCopyWithImpl<$Res>
             ? _value.memberCount
             : memberCount // ignore: cast_nullable_to_non_nullable
                   as int,
+        require2fa: null == require2fa
+            ? _value.require2fa
+            : require2fa // ignore: cast_nullable_to_non_nullable
+                  as bool,
         createdAt: null == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -2170,6 +2802,7 @@ class _$AdminCollectionImpl implements _AdminCollection {
     required this.name,
     final List<String> owners = const [],
     this.memberCount = 0,
+    this.require2fa = false,
     required this.createdAt,
   }) : _owners = owners;
 
@@ -2193,11 +2826,14 @@ class _$AdminCollectionImpl implements _AdminCollection {
   @JsonKey()
   final int memberCount;
   @override
+  @JsonKey()
+  final bool require2fa;
+  @override
   final DateTime createdAt;
 
   @override
   String toString() {
-    return 'AdminCollection(id: $id, name: $name, owners: $owners, memberCount: $memberCount, createdAt: $createdAt)';
+    return 'AdminCollection(id: $id, name: $name, owners: $owners, memberCount: $memberCount, require2fa: $require2fa, createdAt: $createdAt)';
   }
 
   @override
@@ -2210,6 +2846,8 @@ class _$AdminCollectionImpl implements _AdminCollection {
             const DeepCollectionEquality().equals(other._owners, _owners) &&
             (identical(other.memberCount, memberCount) ||
                 other.memberCount == memberCount) &&
+            (identical(other.require2fa, require2fa) ||
+                other.require2fa == require2fa) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt));
   }
@@ -2222,6 +2860,7 @@ class _$AdminCollectionImpl implements _AdminCollection {
     name,
     const DeepCollectionEquality().hash(_owners),
     memberCount,
+    require2fa,
     createdAt,
   );
 
@@ -2248,6 +2887,7 @@ abstract class _AdminCollection implements AdminCollection {
     required final String name,
     final List<String> owners,
     final int memberCount,
+    final bool require2fa,
     required final DateTime createdAt,
   }) = _$AdminCollectionImpl;
 
@@ -2262,6 +2902,8 @@ abstract class _AdminCollection implements AdminCollection {
   List<String> get owners;
   @override
   int get memberCount;
+  @override
+  bool get require2fa;
   @override
   DateTime get createdAt;
 
@@ -2280,9 +2922,8 @@ BrandingSettings _$BrandingSettingsFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$BrandingSettings {
   String get appName => throw _privateConstructorUsedError;
-  String get supportUrl => throw _privateConstructorUsedError;
-  String get privacyUrl => throw _privateConstructorUsedError;
   String? get logoUrl => throw _privateConstructorUsedError;
+  bool get hasCustomLogo => throw _privateConstructorUsedError;
   List<SupportLink> get supportLinks => throw _privateConstructorUsedError;
   HelpLinks? get helpLinks => throw _privateConstructorUsedError;
 
@@ -2305,9 +2946,8 @@ abstract class $BrandingSettingsCopyWith<$Res> {
   @useResult
   $Res call({
     String appName,
-    String supportUrl,
-    String privacyUrl,
     String? logoUrl,
+    bool hasCustomLogo,
     List<SupportLink> supportLinks,
     HelpLinks? helpLinks,
   });
@@ -2331,9 +2971,8 @@ class _$BrandingSettingsCopyWithImpl<$Res, $Val extends BrandingSettings>
   @override
   $Res call({
     Object? appName = null,
-    Object? supportUrl = null,
-    Object? privacyUrl = null,
     Object? logoUrl = freezed,
+    Object? hasCustomLogo = null,
     Object? supportLinks = null,
     Object? helpLinks = freezed,
   }) {
@@ -2343,18 +2982,14 @@ class _$BrandingSettingsCopyWithImpl<$Res, $Val extends BrandingSettings>
                 ? _value.appName
                 : appName // ignore: cast_nullable_to_non_nullable
                       as String,
-            supportUrl: null == supportUrl
-                ? _value.supportUrl
-                : supportUrl // ignore: cast_nullable_to_non_nullable
-                      as String,
-            privacyUrl: null == privacyUrl
-                ? _value.privacyUrl
-                : privacyUrl // ignore: cast_nullable_to_non_nullable
-                      as String,
             logoUrl: freezed == logoUrl
                 ? _value.logoUrl
                 : logoUrl // ignore: cast_nullable_to_non_nullable
                       as String?,
+            hasCustomLogo: null == hasCustomLogo
+                ? _value.hasCustomLogo
+                : hasCustomLogo // ignore: cast_nullable_to_non_nullable
+                      as bool,
             supportLinks: null == supportLinks
                 ? _value.supportLinks
                 : supportLinks // ignore: cast_nullable_to_non_nullable
@@ -2394,9 +3029,8 @@ abstract class _$$BrandingSettingsImplCopyWith<$Res>
   @useResult
   $Res call({
     String appName,
-    String supportUrl,
-    String privacyUrl,
     String? logoUrl,
+    bool hasCustomLogo,
     List<SupportLink> supportLinks,
     HelpLinks? helpLinks,
   });
@@ -2420,9 +3054,8 @@ class __$$BrandingSettingsImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? appName = null,
-    Object? supportUrl = null,
-    Object? privacyUrl = null,
     Object? logoUrl = freezed,
+    Object? hasCustomLogo = null,
     Object? supportLinks = null,
     Object? helpLinks = freezed,
   }) {
@@ -2432,18 +3065,14 @@ class __$$BrandingSettingsImplCopyWithImpl<$Res>
             ? _value.appName
             : appName // ignore: cast_nullable_to_non_nullable
                   as String,
-        supportUrl: null == supportUrl
-            ? _value.supportUrl
-            : supportUrl // ignore: cast_nullable_to_non_nullable
-                  as String,
-        privacyUrl: null == privacyUrl
-            ? _value.privacyUrl
-            : privacyUrl // ignore: cast_nullable_to_non_nullable
-                  as String,
         logoUrl: freezed == logoUrl
             ? _value.logoUrl
             : logoUrl // ignore: cast_nullable_to_non_nullable
                   as String?,
+        hasCustomLogo: null == hasCustomLogo
+            ? _value.hasCustomLogo
+            : hasCustomLogo // ignore: cast_nullable_to_non_nullable
+                  as bool,
         supportLinks: null == supportLinks
             ? _value._supportLinks
             : supportLinks // ignore: cast_nullable_to_non_nullable
@@ -2461,10 +3090,9 @@ class __$$BrandingSettingsImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$BrandingSettingsImpl implements _BrandingSettings {
   const _$BrandingSettingsImpl({
-    required this.appName,
-    this.supportUrl = '',
-    this.privacyUrl = '',
+    this.appName = '',
     this.logoUrl,
+    this.hasCustomLogo = false,
     final List<SupportLink> supportLinks = const [],
     this.helpLinks,
   }) : _supportLinks = supportLinks;
@@ -2473,15 +3101,13 @@ class _$BrandingSettingsImpl implements _BrandingSettings {
       _$$BrandingSettingsImplFromJson(json);
 
   @override
+  @JsonKey()
   final String appName;
   @override
-  @JsonKey()
-  final String supportUrl;
-  @override
-  @JsonKey()
-  final String privacyUrl;
-  @override
   final String? logoUrl;
+  @override
+  @JsonKey()
+  final bool hasCustomLogo;
   final List<SupportLink> _supportLinks;
   @override
   @JsonKey()
@@ -2496,7 +3122,7 @@ class _$BrandingSettingsImpl implements _BrandingSettings {
 
   @override
   String toString() {
-    return 'BrandingSettings(appName: $appName, supportUrl: $supportUrl, privacyUrl: $privacyUrl, logoUrl: $logoUrl, supportLinks: $supportLinks, helpLinks: $helpLinks)';
+    return 'BrandingSettings(appName: $appName, logoUrl: $logoUrl, hasCustomLogo: $hasCustomLogo, supportLinks: $supportLinks, helpLinks: $helpLinks)';
   }
 
   @override
@@ -2505,11 +3131,9 @@ class _$BrandingSettingsImpl implements _BrandingSettings {
         (other.runtimeType == runtimeType &&
             other is _$BrandingSettingsImpl &&
             (identical(other.appName, appName) || other.appName == appName) &&
-            (identical(other.supportUrl, supportUrl) ||
-                other.supportUrl == supportUrl) &&
-            (identical(other.privacyUrl, privacyUrl) ||
-                other.privacyUrl == privacyUrl) &&
             (identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl) &&
+            (identical(other.hasCustomLogo, hasCustomLogo) ||
+                other.hasCustomLogo == hasCustomLogo) &&
             const DeepCollectionEquality().equals(
               other._supportLinks,
               _supportLinks,
@@ -2523,9 +3147,8 @@ class _$BrandingSettingsImpl implements _BrandingSettings {
   int get hashCode => Object.hash(
     runtimeType,
     appName,
-    supportUrl,
-    privacyUrl,
     logoUrl,
+    hasCustomLogo,
     const DeepCollectionEquality().hash(_supportLinks),
     helpLinks,
   );
@@ -2549,10 +3172,9 @@ class _$BrandingSettingsImpl implements _BrandingSettings {
 
 abstract class _BrandingSettings implements BrandingSettings {
   const factory _BrandingSettings({
-    required final String appName,
-    final String supportUrl,
-    final String privacyUrl,
+    final String appName,
     final String? logoUrl,
+    final bool hasCustomLogo,
     final List<SupportLink> supportLinks,
     final HelpLinks? helpLinks,
   }) = _$BrandingSettingsImpl;
@@ -2563,11 +3185,9 @@ abstract class _BrandingSettings implements BrandingSettings {
   @override
   String get appName;
   @override
-  String get supportUrl;
-  @override
-  String get privacyUrl;
-  @override
   String? get logoUrl;
+  @override
+  bool get hasCustomLogo;
   @override
   List<SupportLink> get supportLinks;
   @override
@@ -2976,8 +3596,6 @@ BrandingInput _$BrandingInputFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$BrandingInput {
   String get appName => throw _privateConstructorUsedError;
-  String get supportUrl => throw _privateConstructorUsedError;
-  String get privacyUrl => throw _privateConstructorUsedError;
 
   /// Serializes this BrandingInput to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2996,7 +3614,7 @@ abstract class $BrandingInputCopyWith<$Res> {
     $Res Function(BrandingInput) then,
   ) = _$BrandingInputCopyWithImpl<$Res, BrandingInput>;
   @useResult
-  $Res call({String appName, String supportUrl, String privacyUrl});
+  $Res call({String appName});
 }
 
 /// @nodoc
@@ -3013,24 +3631,12 @@ class _$BrandingInputCopyWithImpl<$Res, $Val extends BrandingInput>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? appName = null,
-    Object? supportUrl = null,
-    Object? privacyUrl = null,
-  }) {
+  $Res call({Object? appName = null}) {
     return _then(
       _value.copyWith(
             appName: null == appName
                 ? _value.appName
                 : appName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            supportUrl: null == supportUrl
-                ? _value.supportUrl
-                : supportUrl // ignore: cast_nullable_to_non_nullable
-                      as String,
-            privacyUrl: null == privacyUrl
-                ? _value.privacyUrl
-                : privacyUrl // ignore: cast_nullable_to_non_nullable
                       as String,
           )
           as $Val,
@@ -3047,7 +3653,7 @@ abstract class _$$BrandingInputImplCopyWith<$Res>
   ) = __$$BrandingInputImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String appName, String supportUrl, String privacyUrl});
+  $Res call({String appName});
 }
 
 /// @nodoc
@@ -3063,24 +3669,12 @@ class __$$BrandingInputImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? appName = null,
-    Object? supportUrl = null,
-    Object? privacyUrl = null,
-  }) {
+  $Res call({Object? appName = null}) {
     return _then(
       _$BrandingInputImpl(
         appName: null == appName
             ? _value.appName
             : appName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        supportUrl: null == supportUrl
-            ? _value.supportUrl
-            : supportUrl // ignore: cast_nullable_to_non_nullable
-                  as String,
-        privacyUrl: null == privacyUrl
-            ? _value.privacyUrl
-            : privacyUrl // ignore: cast_nullable_to_non_nullable
                   as String,
       ),
     );
@@ -3090,25 +3684,17 @@ class __$$BrandingInputImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$BrandingInputImpl implements _BrandingInput {
-  const _$BrandingInputImpl({
-    required this.appName,
-    required this.supportUrl,
-    required this.privacyUrl,
-  });
+  const _$BrandingInputImpl({required this.appName});
 
   factory _$BrandingInputImpl.fromJson(Map<String, dynamic> json) =>
       _$$BrandingInputImplFromJson(json);
 
   @override
   final String appName;
-  @override
-  final String supportUrl;
-  @override
-  final String privacyUrl;
 
   @override
   String toString() {
-    return 'BrandingInput(appName: $appName, supportUrl: $supportUrl, privacyUrl: $privacyUrl)';
+    return 'BrandingInput(appName: $appName)';
   }
 
   @override
@@ -3116,16 +3702,12 @@ class _$BrandingInputImpl implements _BrandingInput {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$BrandingInputImpl &&
-            (identical(other.appName, appName) || other.appName == appName) &&
-            (identical(other.supportUrl, supportUrl) ||
-                other.supportUrl == supportUrl) &&
-            (identical(other.privacyUrl, privacyUrl) ||
-                other.privacyUrl == privacyUrl));
+            (identical(other.appName, appName) || other.appName == appName));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, appName, supportUrl, privacyUrl);
+  int get hashCode => Object.hash(runtimeType, appName);
 
   /// Create a copy of BrandingInput
   /// with the given fields replaced by the non-null parameter values.
@@ -3142,21 +3724,14 @@ class _$BrandingInputImpl implements _BrandingInput {
 }
 
 abstract class _BrandingInput implements BrandingInput {
-  const factory _BrandingInput({
-    required final String appName,
-    required final String supportUrl,
-    required final String privacyUrl,
-  }) = _$BrandingInputImpl;
+  const factory _BrandingInput({required final String appName}) =
+      _$BrandingInputImpl;
 
   factory _BrandingInput.fromJson(Map<String, dynamic> json) =
       _$BrandingInputImpl.fromJson;
 
   @override
   String get appName;
-  @override
-  String get supportUrl;
-  @override
-  String get privacyUrl;
 
   /// Create a copy of BrandingInput
   /// with the given fields replaced by the non-null parameter values.
@@ -3174,6 +3749,8 @@ LandingPageContent _$LandingPageContentFromJson(Map<String, dynamic> json) {
 mixin _$LandingPageContent {
   String get mode => throw _privateConstructorUsedError;
   String get customHtml => throw _privateConstructorUsedError;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  Map<String, dynamic> get source => throw _privateConstructorUsedError;
 
   /// Serializes this LandingPageContent to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3192,7 +3769,12 @@ abstract class $LandingPageContentCopyWith<$Res> {
     $Res Function(LandingPageContent) then,
   ) = _$LandingPageContentCopyWithImpl<$Res, LandingPageContent>;
   @useResult
-  $Res call({String mode, String customHtml});
+  $Res call({
+    String mode,
+    String customHtml,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    Map<String, dynamic> source,
+  });
 }
 
 /// @nodoc
@@ -3209,7 +3791,11 @@ class _$LandingPageContentCopyWithImpl<$Res, $Val extends LandingPageContent>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? mode = null, Object? customHtml = null}) {
+  $Res call({
+    Object? mode = null,
+    Object? customHtml = null,
+    Object? source = null,
+  }) {
     return _then(
       _value.copyWith(
             mode: null == mode
@@ -3220,6 +3806,10 @@ class _$LandingPageContentCopyWithImpl<$Res, $Val extends LandingPageContent>
                 ? _value.customHtml
                 : customHtml // ignore: cast_nullable_to_non_nullable
                       as String,
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
           )
           as $Val,
     );
@@ -3235,7 +3825,12 @@ abstract class _$$LandingPageContentImplCopyWith<$Res>
   ) = __$$LandingPageContentImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String mode, String customHtml});
+  $Res call({
+    String mode,
+    String customHtml,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    Map<String, dynamic> source,
+  });
 }
 
 /// @nodoc
@@ -3251,7 +3846,11 @@ class __$$LandingPageContentImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? mode = null, Object? customHtml = null}) {
+  $Res call({
+    Object? mode = null,
+    Object? customHtml = null,
+    Object? source = null,
+  }) {
     return _then(
       _$LandingPageContentImpl(
         mode: null == mode
@@ -3262,6 +3861,10 @@ class __$$LandingPageContentImplCopyWithImpl<$Res>
             ? _value.customHtml
             : customHtml // ignore: cast_nullable_to_non_nullable
                   as String,
+        source: null == source
+            ? _value._source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
       ),
     );
   }
@@ -3270,7 +3873,12 @@ class __$$LandingPageContentImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$LandingPageContentImpl implements _LandingPageContent {
-  const _$LandingPageContentImpl({this.mode = 'visual', this.customHtml = ''});
+  const _$LandingPageContentImpl({
+    this.mode = 'visual',
+    this.customHtml = '',
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final Map<String, dynamic> source = const {},
+  }) : _source = source;
 
   factory _$LandingPageContentImpl.fromJson(Map<String, dynamic> json) =>
       _$$LandingPageContentImplFromJson(json);
@@ -3281,10 +3889,18 @@ class _$LandingPageContentImpl implements _LandingPageContent {
   @override
   @JsonKey()
   final String customHtml;
+  final Map<String, dynamic> _source;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  Map<String, dynamic> get source {
+    if (_source is EqualUnmodifiableMapView) return _source;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_source);
+  }
 
   @override
   String toString() {
-    return 'LandingPageContent(mode: $mode, customHtml: $customHtml)';
+    return 'LandingPageContent(mode: $mode, customHtml: $customHtml, source: $source)';
   }
 
   @override
@@ -3294,12 +3910,18 @@ class _$LandingPageContentImpl implements _LandingPageContent {
             other is _$LandingPageContentImpl &&
             (identical(other.mode, mode) || other.mode == mode) &&
             (identical(other.customHtml, customHtml) ||
-                other.customHtml == customHtml));
+                other.customHtml == customHtml) &&
+            const DeepCollectionEquality().equals(other._source, _source));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, mode, customHtml);
+  int get hashCode => Object.hash(
+    runtimeType,
+    mode,
+    customHtml,
+    const DeepCollectionEquality().hash(_source),
+  );
 
   /// Create a copy of LandingPageContent
   /// with the given fields replaced by the non-null parameter values.
@@ -3322,6 +3944,8 @@ abstract class _LandingPageContent implements LandingPageContent {
   const factory _LandingPageContent({
     final String mode,
     final String customHtml,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final Map<String, dynamic> source,
   }) = _$LandingPageContentImpl;
 
   factory _LandingPageContent.fromJson(Map<String, dynamic> json) =
@@ -3331,6 +3955,9 @@ abstract class _LandingPageContent implements LandingPageContent {
   String get mode;
   @override
   String get customHtml;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  Map<String, dynamic> get source;
 
   /// Create a copy of LandingPageContent
   /// with the given fields replaced by the non-null parameter values.
@@ -3347,11 +3974,25 @@ AuthProvider _$AuthProviderFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$AuthProvider {
   String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get clientId => throw _privateConstructorUsedError;
-  String? get clientSecret => throw _privateConstructorUsedError;
-  String? get callbackUrl => throw _privateConstructorUsedError;
+  String get slug => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  String? get preset => throw _privateConstructorUsedError;
   bool get enabled => throw _privateConstructorUsedError;
+  String get displayName => throw _privateConstructorUsedError;
+  String get clientId => throw _privateConstructorUsedError;
+  String? get issuerUrl => throw _privateConstructorUsedError;
+  String? get authUrl => throw _privateConstructorUsedError;
+  String? get tokenUrl => throw _privateConstructorUsedError;
+  String? get userinfoUrl => throw _privateConstructorUsedError;
+  List<String> get scopes => throw _privateConstructorUsedError;
+  bool get autoRegister => throw _privateConstructorUsedError;
+  bool get autoRedirect => throw _privateConstructorUsedError;
+  List<String> get allowedDomains => throw _privateConstructorUsedError;
+  List<String> get allowedGroups => throw _privateConstructorUsedError;
+  String? get groupClaim => throw _privateConstructorUsedError;
+  String get emailClaim => throw _privateConstructorUsedError;
+  String get nameClaim => throw _privateConstructorUsedError;
+  String? get buttonText => throw _privateConstructorUsedError;
 
   /// Serializes this AuthProvider to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3372,11 +4013,25 @@ abstract class $AuthProviderCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    String name,
-    String clientId,
-    String? clientSecret,
-    String? callbackUrl,
+    String slug,
+    String type,
+    String? preset,
     bool enabled,
+    String displayName,
+    String clientId,
+    String? issuerUrl,
+    String? authUrl,
+    String? tokenUrl,
+    String? userinfoUrl,
+    List<String> scopes,
+    bool autoRegister,
+    bool autoRedirect,
+    List<String> allowedDomains,
+    List<String> allowedGroups,
+    String? groupClaim,
+    String emailClaim,
+    String nameClaim,
+    String? buttonText,
   });
 }
 
@@ -3396,11 +4051,25 @@ class _$AuthProviderCopyWithImpl<$Res, $Val extends AuthProvider>
   @override
   $Res call({
     Object? id = null,
-    Object? name = null,
-    Object? clientId = null,
-    Object? clientSecret = freezed,
-    Object? callbackUrl = freezed,
+    Object? slug = null,
+    Object? type = null,
+    Object? preset = freezed,
     Object? enabled = null,
+    Object? displayName = null,
+    Object? clientId = null,
+    Object? issuerUrl = freezed,
+    Object? authUrl = freezed,
+    Object? tokenUrl = freezed,
+    Object? userinfoUrl = freezed,
+    Object? scopes = null,
+    Object? autoRegister = null,
+    Object? autoRedirect = null,
+    Object? allowedDomains = null,
+    Object? allowedGroups = null,
+    Object? groupClaim = freezed,
+    Object? emailClaim = null,
+    Object? nameClaim = null,
+    Object? buttonText = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3408,26 +4077,82 @@ class _$AuthProviderCopyWithImpl<$Res, $Val extends AuthProvider>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
+            slug: null == slug
+                ? _value.slug
+                : slug // ignore: cast_nullable_to_non_nullable
                       as String,
-            clientId: null == clientId
-                ? _value.clientId
-                : clientId // ignore: cast_nullable_to_non_nullable
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
                       as String,
-            clientSecret: freezed == clientSecret
-                ? _value.clientSecret
-                : clientSecret // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            callbackUrl: freezed == callbackUrl
-                ? _value.callbackUrl
-                : callbackUrl // ignore: cast_nullable_to_non_nullable
+            preset: freezed == preset
+                ? _value.preset
+                : preset // ignore: cast_nullable_to_non_nullable
                       as String?,
             enabled: null == enabled
                 ? _value.enabled
                 : enabled // ignore: cast_nullable_to_non_nullable
                       as bool,
+            displayName: null == displayName
+                ? _value.displayName
+                : displayName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            clientId: null == clientId
+                ? _value.clientId
+                : clientId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            issuerUrl: freezed == issuerUrl
+                ? _value.issuerUrl
+                : issuerUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            authUrl: freezed == authUrl
+                ? _value.authUrl
+                : authUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            tokenUrl: freezed == tokenUrl
+                ? _value.tokenUrl
+                : tokenUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            userinfoUrl: freezed == userinfoUrl
+                ? _value.userinfoUrl
+                : userinfoUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            scopes: null == scopes
+                ? _value.scopes
+                : scopes // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            autoRegister: null == autoRegister
+                ? _value.autoRegister
+                : autoRegister // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            autoRedirect: null == autoRedirect
+                ? _value.autoRedirect
+                : autoRedirect // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            allowedDomains: null == allowedDomains
+                ? _value.allowedDomains
+                : allowedDomains // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            allowedGroups: null == allowedGroups
+                ? _value.allowedGroups
+                : allowedGroups // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            groupClaim: freezed == groupClaim
+                ? _value.groupClaim
+                : groupClaim // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            emailClaim: null == emailClaim
+                ? _value.emailClaim
+                : emailClaim // ignore: cast_nullable_to_non_nullable
+                      as String,
+            nameClaim: null == nameClaim
+                ? _value.nameClaim
+                : nameClaim // ignore: cast_nullable_to_non_nullable
+                      as String,
+            buttonText: freezed == buttonText
+                ? _value.buttonText
+                : buttonText // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3445,11 +4170,25 @@ abstract class _$$AuthProviderImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    String name,
-    String clientId,
-    String? clientSecret,
-    String? callbackUrl,
+    String slug,
+    String type,
+    String? preset,
     bool enabled,
+    String displayName,
+    String clientId,
+    String? issuerUrl,
+    String? authUrl,
+    String? tokenUrl,
+    String? userinfoUrl,
+    List<String> scopes,
+    bool autoRegister,
+    bool autoRedirect,
+    List<String> allowedDomains,
+    List<String> allowedGroups,
+    String? groupClaim,
+    String emailClaim,
+    String nameClaim,
+    String? buttonText,
   });
 }
 
@@ -3468,11 +4207,25 @@ class __$$AuthProviderImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? name = null,
-    Object? clientId = null,
-    Object? clientSecret = freezed,
-    Object? callbackUrl = freezed,
+    Object? slug = null,
+    Object? type = null,
+    Object? preset = freezed,
     Object? enabled = null,
+    Object? displayName = null,
+    Object? clientId = null,
+    Object? issuerUrl = freezed,
+    Object? authUrl = freezed,
+    Object? tokenUrl = freezed,
+    Object? userinfoUrl = freezed,
+    Object? scopes = null,
+    Object? autoRegister = null,
+    Object? autoRedirect = null,
+    Object? allowedDomains = null,
+    Object? allowedGroups = null,
+    Object? groupClaim = freezed,
+    Object? emailClaim = null,
+    Object? nameClaim = null,
+    Object? buttonText = freezed,
   }) {
     return _then(
       _$AuthProviderImpl(
@@ -3480,26 +4233,82 @@ class __$$AuthProviderImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
+        slug: null == slug
+            ? _value.slug
+            : slug // ignore: cast_nullable_to_non_nullable
                   as String,
-        clientId: null == clientId
-            ? _value.clientId
-            : clientId // ignore: cast_nullable_to_non_nullable
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
                   as String,
-        clientSecret: freezed == clientSecret
-            ? _value.clientSecret
-            : clientSecret // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        callbackUrl: freezed == callbackUrl
-            ? _value.callbackUrl
-            : callbackUrl // ignore: cast_nullable_to_non_nullable
+        preset: freezed == preset
+            ? _value.preset
+            : preset // ignore: cast_nullable_to_non_nullable
                   as String?,
         enabled: null == enabled
             ? _value.enabled
             : enabled // ignore: cast_nullable_to_non_nullable
                   as bool,
+        displayName: null == displayName
+            ? _value.displayName
+            : displayName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        clientId: null == clientId
+            ? _value.clientId
+            : clientId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        issuerUrl: freezed == issuerUrl
+            ? _value.issuerUrl
+            : issuerUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        authUrl: freezed == authUrl
+            ? _value.authUrl
+            : authUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        tokenUrl: freezed == tokenUrl
+            ? _value.tokenUrl
+            : tokenUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        userinfoUrl: freezed == userinfoUrl
+            ? _value.userinfoUrl
+            : userinfoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        scopes: null == scopes
+            ? _value._scopes
+            : scopes // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        autoRegister: null == autoRegister
+            ? _value.autoRegister
+            : autoRegister // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        autoRedirect: null == autoRedirect
+            ? _value.autoRedirect
+            : autoRedirect // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        allowedDomains: null == allowedDomains
+            ? _value._allowedDomains
+            : allowedDomains // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        allowedGroups: null == allowedGroups
+            ? _value._allowedGroups
+            : allowedGroups // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        groupClaim: freezed == groupClaim
+            ? _value.groupClaim
+            : groupClaim // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        emailClaim: null == emailClaim
+            ? _value.emailClaim
+            : emailClaim // ignore: cast_nullable_to_non_nullable
+                  as String,
+        nameClaim: null == nameClaim
+            ? _value.nameClaim
+            : nameClaim // ignore: cast_nullable_to_non_nullable
+                  as String,
+        buttonText: freezed == buttonText
+            ? _value.buttonText
+            : buttonText // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -3509,34 +4318,107 @@ class __$$AuthProviderImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AuthProviderImpl implements _AuthProvider {
   const _$AuthProviderImpl({
-    required this.id,
-    required this.name,
-    required this.clientId,
-    this.clientSecret,
-    this.callbackUrl,
+    this.id = '',
+    required this.slug,
+    this.type = 'oidc',
+    this.preset,
     this.enabled = false,
-  });
+    this.displayName = '',
+    this.clientId = '',
+    this.issuerUrl,
+    this.authUrl,
+    this.tokenUrl,
+    this.userinfoUrl,
+    final List<String> scopes = const [],
+    this.autoRegister = false,
+    this.autoRedirect = false,
+    final List<String> allowedDomains = const [],
+    final List<String> allowedGroups = const [],
+    this.groupClaim,
+    this.emailClaim = 'email',
+    this.nameClaim = 'name',
+    this.buttonText,
+  }) : _scopes = scopes,
+       _allowedDomains = allowedDomains,
+       _allowedGroups = allowedGroups;
 
   factory _$AuthProviderImpl.fromJson(Map<String, dynamic> json) =>
       _$$AuthProviderImplFromJson(json);
 
   @override
+  @JsonKey()
   final String id;
   @override
-  final String name;
+  final String slug;
   @override
-  final String clientId;
+  @JsonKey()
+  final String type;
   @override
-  final String? clientSecret;
-  @override
-  final String? callbackUrl;
+  final String? preset;
   @override
   @JsonKey()
   final bool enabled;
+  @override
+  @JsonKey()
+  final String displayName;
+  @override
+  @JsonKey()
+  final String clientId;
+  @override
+  final String? issuerUrl;
+  @override
+  final String? authUrl;
+  @override
+  final String? tokenUrl;
+  @override
+  final String? userinfoUrl;
+  final List<String> _scopes;
+  @override
+  @JsonKey()
+  List<String> get scopes {
+    if (_scopes is EqualUnmodifiableListView) return _scopes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_scopes);
+  }
+
+  @override
+  @JsonKey()
+  final bool autoRegister;
+  @override
+  @JsonKey()
+  final bool autoRedirect;
+  final List<String> _allowedDomains;
+  @override
+  @JsonKey()
+  List<String> get allowedDomains {
+    if (_allowedDomains is EqualUnmodifiableListView) return _allowedDomains;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_allowedDomains);
+  }
+
+  final List<String> _allowedGroups;
+  @override
+  @JsonKey()
+  List<String> get allowedGroups {
+    if (_allowedGroups is EqualUnmodifiableListView) return _allowedGroups;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_allowedGroups);
+  }
+
+  @override
+  final String? groupClaim;
+  @override
+  @JsonKey()
+  final String emailClaim;
+  @override
+  @JsonKey()
+  final String nameClaim;
+  @override
+  final String? buttonText;
 
   @override
   String toString() {
-    return 'AuthProvider(id: $id, name: $name, clientId: $clientId, clientSecret: $clientSecret, callbackUrl: $callbackUrl, enabled: $enabled)';
+    return 'AuthProvider(id: $id, slug: $slug, type: $type, preset: $preset, enabled: $enabled, displayName: $displayName, clientId: $clientId, issuerUrl: $issuerUrl, authUrl: $authUrl, tokenUrl: $tokenUrl, userinfoUrl: $userinfoUrl, scopes: $scopes, autoRegister: $autoRegister, autoRedirect: $autoRedirect, allowedDomains: $allowedDomains, allowedGroups: $allowedGroups, groupClaim: $groupClaim, emailClaim: $emailClaim, nameClaim: $nameClaim, buttonText: $buttonText)';
   }
 
   @override
@@ -3545,27 +4427,69 @@ class _$AuthProviderImpl implements _AuthProvider {
         (other.runtimeType == runtimeType &&
             other is _$AuthProviderImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
+            (identical(other.slug, slug) || other.slug == slug) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.preset, preset) || other.preset == preset) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.displayName, displayName) ||
+                other.displayName == displayName) &&
             (identical(other.clientId, clientId) ||
                 other.clientId == clientId) &&
-            (identical(other.clientSecret, clientSecret) ||
-                other.clientSecret == clientSecret) &&
-            (identical(other.callbackUrl, callbackUrl) ||
-                other.callbackUrl == callbackUrl) &&
-            (identical(other.enabled, enabled) || other.enabled == enabled));
+            (identical(other.issuerUrl, issuerUrl) ||
+                other.issuerUrl == issuerUrl) &&
+            (identical(other.authUrl, authUrl) || other.authUrl == authUrl) &&
+            (identical(other.tokenUrl, tokenUrl) ||
+                other.tokenUrl == tokenUrl) &&
+            (identical(other.userinfoUrl, userinfoUrl) ||
+                other.userinfoUrl == userinfoUrl) &&
+            const DeepCollectionEquality().equals(other._scopes, _scopes) &&
+            (identical(other.autoRegister, autoRegister) ||
+                other.autoRegister == autoRegister) &&
+            (identical(other.autoRedirect, autoRedirect) ||
+                other.autoRedirect == autoRedirect) &&
+            const DeepCollectionEquality().equals(
+              other._allowedDomains,
+              _allowedDomains,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._allowedGroups,
+              _allowedGroups,
+            ) &&
+            (identical(other.groupClaim, groupClaim) ||
+                other.groupClaim == groupClaim) &&
+            (identical(other.emailClaim, emailClaim) ||
+                other.emailClaim == emailClaim) &&
+            (identical(other.nameClaim, nameClaim) ||
+                other.nameClaim == nameClaim) &&
+            (identical(other.buttonText, buttonText) ||
+                other.buttonText == buttonText));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     id,
-    name,
-    clientId,
-    clientSecret,
-    callbackUrl,
+    slug,
+    type,
+    preset,
     enabled,
-  );
+    displayName,
+    clientId,
+    issuerUrl,
+    authUrl,
+    tokenUrl,
+    userinfoUrl,
+    const DeepCollectionEquality().hash(_scopes),
+    autoRegister,
+    autoRedirect,
+    const DeepCollectionEquality().hash(_allowedDomains),
+    const DeepCollectionEquality().hash(_allowedGroups),
+    groupClaim,
+    emailClaim,
+    nameClaim,
+    buttonText,
+  ]);
 
   /// Create a copy of AuthProvider
   /// with the given fields replaced by the non-null parameter values.
@@ -3583,12 +4507,26 @@ class _$AuthProviderImpl implements _AuthProvider {
 
 abstract class _AuthProvider implements AuthProvider {
   const factory _AuthProvider({
-    required final String id,
-    required final String name,
-    required final String clientId,
-    final String? clientSecret,
-    final String? callbackUrl,
+    final String id,
+    required final String slug,
+    final String type,
+    final String? preset,
     final bool enabled,
+    final String displayName,
+    final String clientId,
+    final String? issuerUrl,
+    final String? authUrl,
+    final String? tokenUrl,
+    final String? userinfoUrl,
+    final List<String> scopes,
+    final bool autoRegister,
+    final bool autoRedirect,
+    final List<String> allowedDomains,
+    final List<String> allowedGroups,
+    final String? groupClaim,
+    final String emailClaim,
+    final String nameClaim,
+    final String? buttonText,
   }) = _$AuthProviderImpl;
 
   factory _AuthProvider.fromJson(Map<String, dynamic> json) =
@@ -3597,15 +4535,43 @@ abstract class _AuthProvider implements AuthProvider {
   @override
   String get id;
   @override
-  String get name;
+  String get slug;
+  @override
+  String get type;
+  @override
+  String? get preset;
+  @override
+  bool get enabled;
+  @override
+  String get displayName;
   @override
   String get clientId;
   @override
-  String? get clientSecret;
+  String? get issuerUrl;
   @override
-  String? get callbackUrl;
+  String? get authUrl;
   @override
-  bool get enabled;
+  String? get tokenUrl;
+  @override
+  String? get userinfoUrl;
+  @override
+  List<String> get scopes;
+  @override
+  bool get autoRegister;
+  @override
+  bool get autoRedirect;
+  @override
+  List<String> get allowedDomains;
+  @override
+  List<String> get allowedGroups;
+  @override
+  String? get groupClaim;
+  @override
+  String get emailClaim;
+  @override
+  String get nameClaim;
+  @override
+  String? get buttonText;
 
   /// Create a copy of AuthProvider
   /// with the given fields replaced by the non-null parameter values.
@@ -3621,11 +4587,26 @@ AuthProviderInput _$AuthProviderInputFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AuthProviderInput {
-  String get name => throw _privateConstructorUsedError;
+  String get slug => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  String? get preset => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+  String get displayName => throw _privateConstructorUsedError;
   String get clientId => throw _privateConstructorUsedError;
   String get clientSecret => throw _privateConstructorUsedError;
-  String? get callbackUrl => throw _privateConstructorUsedError;
-  bool get enabled => throw _privateConstructorUsedError;
+  String? get issuerUrl => throw _privateConstructorUsedError;
+  String? get authUrl => throw _privateConstructorUsedError;
+  String? get tokenUrl => throw _privateConstructorUsedError;
+  String? get userinfoUrl => throw _privateConstructorUsedError;
+  List<String> get scopes => throw _privateConstructorUsedError;
+  bool get autoRegister => throw _privateConstructorUsedError;
+  bool get autoRedirect => throw _privateConstructorUsedError;
+  List<String> get allowedDomains => throw _privateConstructorUsedError;
+  List<String> get allowedGroups => throw _privateConstructorUsedError;
+  String? get groupClaim => throw _privateConstructorUsedError;
+  String get emailClaim => throw _privateConstructorUsedError;
+  String get nameClaim => throw _privateConstructorUsedError;
+  String? get buttonText => throw _privateConstructorUsedError;
 
   /// Serializes this AuthProviderInput to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3645,11 +4626,26 @@ abstract class $AuthProviderInputCopyWith<$Res> {
   ) = _$AuthProviderInputCopyWithImpl<$Res, AuthProviderInput>;
   @useResult
   $Res call({
-    String name,
+    String slug,
+    String type,
+    String? preset,
+    bool enabled,
+    String displayName,
     String clientId,
     String clientSecret,
-    String? callbackUrl,
-    bool enabled,
+    String? issuerUrl,
+    String? authUrl,
+    String? tokenUrl,
+    String? userinfoUrl,
+    List<String> scopes,
+    bool autoRegister,
+    bool autoRedirect,
+    List<String> allowedDomains,
+    List<String> allowedGroups,
+    String? groupClaim,
+    String emailClaim,
+    String nameClaim,
+    String? buttonText,
   });
 }
 
@@ -3668,17 +4664,48 @@ class _$AuthProviderInputCopyWithImpl<$Res, $Val extends AuthProviderInput>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? name = null,
+    Object? slug = null,
+    Object? type = null,
+    Object? preset = freezed,
+    Object? enabled = null,
+    Object? displayName = null,
     Object? clientId = null,
     Object? clientSecret = null,
-    Object? callbackUrl = freezed,
-    Object? enabled = null,
+    Object? issuerUrl = freezed,
+    Object? authUrl = freezed,
+    Object? tokenUrl = freezed,
+    Object? userinfoUrl = freezed,
+    Object? scopes = null,
+    Object? autoRegister = null,
+    Object? autoRedirect = null,
+    Object? allowedDomains = null,
+    Object? allowedGroups = null,
+    Object? groupClaim = freezed,
+    Object? emailClaim = null,
+    Object? nameClaim = null,
+    Object? buttonText = freezed,
   }) {
     return _then(
       _value.copyWith(
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
+            slug: null == slug
+                ? _value.slug
+                : slug // ignore: cast_nullable_to_non_nullable
+                      as String,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            preset: freezed == preset
+                ? _value.preset
+                : preset // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            displayName: null == displayName
+                ? _value.displayName
+                : displayName // ignore: cast_nullable_to_non_nullable
                       as String,
             clientId: null == clientId
                 ? _value.clientId
@@ -3688,14 +4715,58 @@ class _$AuthProviderInputCopyWithImpl<$Res, $Val extends AuthProviderInput>
                 ? _value.clientSecret
                 : clientSecret // ignore: cast_nullable_to_non_nullable
                       as String,
-            callbackUrl: freezed == callbackUrl
-                ? _value.callbackUrl
-                : callbackUrl // ignore: cast_nullable_to_non_nullable
+            issuerUrl: freezed == issuerUrl
+                ? _value.issuerUrl
+                : issuerUrl // ignore: cast_nullable_to_non_nullable
                       as String?,
-            enabled: null == enabled
-                ? _value.enabled
-                : enabled // ignore: cast_nullable_to_non_nullable
+            authUrl: freezed == authUrl
+                ? _value.authUrl
+                : authUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            tokenUrl: freezed == tokenUrl
+                ? _value.tokenUrl
+                : tokenUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            userinfoUrl: freezed == userinfoUrl
+                ? _value.userinfoUrl
+                : userinfoUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            scopes: null == scopes
+                ? _value.scopes
+                : scopes // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            autoRegister: null == autoRegister
+                ? _value.autoRegister
+                : autoRegister // ignore: cast_nullable_to_non_nullable
                       as bool,
+            autoRedirect: null == autoRedirect
+                ? _value.autoRedirect
+                : autoRedirect // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            allowedDomains: null == allowedDomains
+                ? _value.allowedDomains
+                : allowedDomains // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            allowedGroups: null == allowedGroups
+                ? _value.allowedGroups
+                : allowedGroups // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            groupClaim: freezed == groupClaim
+                ? _value.groupClaim
+                : groupClaim // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            emailClaim: null == emailClaim
+                ? _value.emailClaim
+                : emailClaim // ignore: cast_nullable_to_non_nullable
+                      as String,
+            nameClaim: null == nameClaim
+                ? _value.nameClaim
+                : nameClaim // ignore: cast_nullable_to_non_nullable
+                      as String,
+            buttonText: freezed == buttonText
+                ? _value.buttonText
+                : buttonText // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3712,11 +4783,26 @@ abstract class _$$AuthProviderInputImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String name,
+    String slug,
+    String type,
+    String? preset,
+    bool enabled,
+    String displayName,
     String clientId,
     String clientSecret,
-    String? callbackUrl,
-    bool enabled,
+    String? issuerUrl,
+    String? authUrl,
+    String? tokenUrl,
+    String? userinfoUrl,
+    List<String> scopes,
+    bool autoRegister,
+    bool autoRedirect,
+    List<String> allowedDomains,
+    List<String> allowedGroups,
+    String? groupClaim,
+    String emailClaim,
+    String nameClaim,
+    String? buttonText,
   });
 }
 
@@ -3734,17 +4820,48 @@ class __$$AuthProviderInputImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? name = null,
+    Object? slug = null,
+    Object? type = null,
+    Object? preset = freezed,
+    Object? enabled = null,
+    Object? displayName = null,
     Object? clientId = null,
     Object? clientSecret = null,
-    Object? callbackUrl = freezed,
-    Object? enabled = null,
+    Object? issuerUrl = freezed,
+    Object? authUrl = freezed,
+    Object? tokenUrl = freezed,
+    Object? userinfoUrl = freezed,
+    Object? scopes = null,
+    Object? autoRegister = null,
+    Object? autoRedirect = null,
+    Object? allowedDomains = null,
+    Object? allowedGroups = null,
+    Object? groupClaim = freezed,
+    Object? emailClaim = null,
+    Object? nameClaim = null,
+    Object? buttonText = freezed,
   }) {
     return _then(
       _$AuthProviderInputImpl(
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
+        slug: null == slug
+            ? _value.slug
+            : slug // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        preset: freezed == preset
+            ? _value.preset
+            : preset // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        displayName: null == displayName
+            ? _value.displayName
+            : displayName // ignore: cast_nullable_to_non_nullable
                   as String,
         clientId: null == clientId
             ? _value.clientId
@@ -3754,14 +4871,58 @@ class __$$AuthProviderInputImplCopyWithImpl<$Res>
             ? _value.clientSecret
             : clientSecret // ignore: cast_nullable_to_non_nullable
                   as String,
-        callbackUrl: freezed == callbackUrl
-            ? _value.callbackUrl
-            : callbackUrl // ignore: cast_nullable_to_non_nullable
+        issuerUrl: freezed == issuerUrl
+            ? _value.issuerUrl
+            : issuerUrl // ignore: cast_nullable_to_non_nullable
                   as String?,
-        enabled: null == enabled
-            ? _value.enabled
-            : enabled // ignore: cast_nullable_to_non_nullable
+        authUrl: freezed == authUrl
+            ? _value.authUrl
+            : authUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        tokenUrl: freezed == tokenUrl
+            ? _value.tokenUrl
+            : tokenUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        userinfoUrl: freezed == userinfoUrl
+            ? _value.userinfoUrl
+            : userinfoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        scopes: null == scopes
+            ? _value._scopes
+            : scopes // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        autoRegister: null == autoRegister
+            ? _value.autoRegister
+            : autoRegister // ignore: cast_nullable_to_non_nullable
                   as bool,
+        autoRedirect: null == autoRedirect
+            ? _value.autoRedirect
+            : autoRedirect // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        allowedDomains: null == allowedDomains
+            ? _value._allowedDomains
+            : allowedDomains // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        allowedGroups: null == allowedGroups
+            ? _value._allowedGroups
+            : allowedGroups // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        groupClaim: freezed == groupClaim
+            ? _value.groupClaim
+            : groupClaim // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        emailClaim: null == emailClaim
+            ? _value.emailClaim
+            : emailClaim // ignore: cast_nullable_to_non_nullable
+                  as String,
+        nameClaim: null == nameClaim
+            ? _value.nameClaim
+            : nameClaim // ignore: cast_nullable_to_non_nullable
+                  as String,
+        buttonText: freezed == buttonText
+            ? _value.buttonText
+            : buttonText // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -3771,31 +4932,105 @@ class __$$AuthProviderInputImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AuthProviderInputImpl implements _AuthProviderInput {
   const _$AuthProviderInputImpl({
-    required this.name,
-    required this.clientId,
-    required this.clientSecret,
-    this.callbackUrl,
+    required this.slug,
+    this.type = 'oidc',
+    this.preset,
     this.enabled = true,
-  });
+    required this.displayName,
+    required this.clientId,
+    this.clientSecret = '',
+    this.issuerUrl,
+    this.authUrl,
+    this.tokenUrl,
+    this.userinfoUrl,
+    final List<String> scopes = const [],
+    this.autoRegister = false,
+    this.autoRedirect = false,
+    final List<String> allowedDomains = const [],
+    final List<String> allowedGroups = const [],
+    this.groupClaim,
+    this.emailClaim = 'email',
+    this.nameClaim = 'name',
+    this.buttonText,
+  }) : _scopes = scopes,
+       _allowedDomains = allowedDomains,
+       _allowedGroups = allowedGroups;
 
   factory _$AuthProviderInputImpl.fromJson(Map<String, dynamic> json) =>
       _$$AuthProviderInputImplFromJson(json);
 
   @override
-  final String name;
+  final String slug;
   @override
-  final String clientId;
+  @JsonKey()
+  final String type;
   @override
-  final String clientSecret;
-  @override
-  final String? callbackUrl;
+  final String? preset;
   @override
   @JsonKey()
   final bool enabled;
+  @override
+  final String displayName;
+  @override
+  final String clientId;
+  @override
+  @JsonKey()
+  final String clientSecret;
+  @override
+  final String? issuerUrl;
+  @override
+  final String? authUrl;
+  @override
+  final String? tokenUrl;
+  @override
+  final String? userinfoUrl;
+  final List<String> _scopes;
+  @override
+  @JsonKey()
+  List<String> get scopes {
+    if (_scopes is EqualUnmodifiableListView) return _scopes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_scopes);
+  }
+
+  @override
+  @JsonKey()
+  final bool autoRegister;
+  @override
+  @JsonKey()
+  final bool autoRedirect;
+  final List<String> _allowedDomains;
+  @override
+  @JsonKey()
+  List<String> get allowedDomains {
+    if (_allowedDomains is EqualUnmodifiableListView) return _allowedDomains;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_allowedDomains);
+  }
+
+  final List<String> _allowedGroups;
+  @override
+  @JsonKey()
+  List<String> get allowedGroups {
+    if (_allowedGroups is EqualUnmodifiableListView) return _allowedGroups;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_allowedGroups);
+  }
+
+  @override
+  final String? groupClaim;
+  @override
+  @JsonKey()
+  final String emailClaim;
+  @override
+  @JsonKey()
+  final String nameClaim;
+  @override
+  final String? buttonText;
 
   @override
   String toString() {
-    return 'AuthProviderInput(name: $name, clientId: $clientId, clientSecret: $clientSecret, callbackUrl: $callbackUrl, enabled: $enabled)';
+    return 'AuthProviderInput(slug: $slug, type: $type, preset: $preset, enabled: $enabled, displayName: $displayName, clientId: $clientId, clientSecret: $clientSecret, issuerUrl: $issuerUrl, authUrl: $authUrl, tokenUrl: $tokenUrl, userinfoUrl: $userinfoUrl, scopes: $scopes, autoRegister: $autoRegister, autoRedirect: $autoRedirect, allowedDomains: $allowedDomains, allowedGroups: $allowedGroups, groupClaim: $groupClaim, emailClaim: $emailClaim, nameClaim: $nameClaim, buttonText: $buttonText)';
   }
 
   @override
@@ -3803,26 +5038,71 @@ class _$AuthProviderInputImpl implements _AuthProviderInput {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$AuthProviderInputImpl &&
-            (identical(other.name, name) || other.name == name) &&
+            (identical(other.slug, slug) || other.slug == slug) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.preset, preset) || other.preset == preset) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.displayName, displayName) ||
+                other.displayName == displayName) &&
             (identical(other.clientId, clientId) ||
                 other.clientId == clientId) &&
             (identical(other.clientSecret, clientSecret) ||
                 other.clientSecret == clientSecret) &&
-            (identical(other.callbackUrl, callbackUrl) ||
-                other.callbackUrl == callbackUrl) &&
-            (identical(other.enabled, enabled) || other.enabled == enabled));
+            (identical(other.issuerUrl, issuerUrl) ||
+                other.issuerUrl == issuerUrl) &&
+            (identical(other.authUrl, authUrl) || other.authUrl == authUrl) &&
+            (identical(other.tokenUrl, tokenUrl) ||
+                other.tokenUrl == tokenUrl) &&
+            (identical(other.userinfoUrl, userinfoUrl) ||
+                other.userinfoUrl == userinfoUrl) &&
+            const DeepCollectionEquality().equals(other._scopes, _scopes) &&
+            (identical(other.autoRegister, autoRegister) ||
+                other.autoRegister == autoRegister) &&
+            (identical(other.autoRedirect, autoRedirect) ||
+                other.autoRedirect == autoRedirect) &&
+            const DeepCollectionEquality().equals(
+              other._allowedDomains,
+              _allowedDomains,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._allowedGroups,
+              _allowedGroups,
+            ) &&
+            (identical(other.groupClaim, groupClaim) ||
+                other.groupClaim == groupClaim) &&
+            (identical(other.emailClaim, emailClaim) ||
+                other.emailClaim == emailClaim) &&
+            (identical(other.nameClaim, nameClaim) ||
+                other.nameClaim == nameClaim) &&
+            (identical(other.buttonText, buttonText) ||
+                other.buttonText == buttonText));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
-    name,
+    slug,
+    type,
+    preset,
+    enabled,
+    displayName,
     clientId,
     clientSecret,
-    callbackUrl,
-    enabled,
-  );
+    issuerUrl,
+    authUrl,
+    tokenUrl,
+    userinfoUrl,
+    const DeepCollectionEquality().hash(_scopes),
+    autoRegister,
+    autoRedirect,
+    const DeepCollectionEquality().hash(_allowedDomains),
+    const DeepCollectionEquality().hash(_allowedGroups),
+    groupClaim,
+    emailClaim,
+    nameClaim,
+    buttonText,
+  ]);
 
   /// Create a copy of AuthProviderInput
   /// with the given fields replaced by the non-null parameter values.
@@ -3843,26 +5123,71 @@ class _$AuthProviderInputImpl implements _AuthProviderInput {
 
 abstract class _AuthProviderInput implements AuthProviderInput {
   const factory _AuthProviderInput({
-    required final String name,
-    required final String clientId,
-    required final String clientSecret,
-    final String? callbackUrl,
+    required final String slug,
+    final String type,
+    final String? preset,
     final bool enabled,
+    required final String displayName,
+    required final String clientId,
+    final String clientSecret,
+    final String? issuerUrl,
+    final String? authUrl,
+    final String? tokenUrl,
+    final String? userinfoUrl,
+    final List<String> scopes,
+    final bool autoRegister,
+    final bool autoRedirect,
+    final List<String> allowedDomains,
+    final List<String> allowedGroups,
+    final String? groupClaim,
+    final String emailClaim,
+    final String nameClaim,
+    final String? buttonText,
   }) = _$AuthProviderInputImpl;
 
   factory _AuthProviderInput.fromJson(Map<String, dynamic> json) =
       _$AuthProviderInputImpl.fromJson;
 
   @override
-  String get name;
+  String get slug;
+  @override
+  String get type;
+  @override
+  String? get preset;
+  @override
+  bool get enabled;
+  @override
+  String get displayName;
   @override
   String get clientId;
   @override
   String get clientSecret;
   @override
-  String? get callbackUrl;
+  String? get issuerUrl;
   @override
-  bool get enabled;
+  String? get authUrl;
+  @override
+  String? get tokenUrl;
+  @override
+  String? get userinfoUrl;
+  @override
+  List<String> get scopes;
+  @override
+  bool get autoRegister;
+  @override
+  bool get autoRedirect;
+  @override
+  List<String> get allowedDomains;
+  @override
+  List<String> get allowedGroups;
+  @override
+  String? get groupClaim;
+  @override
+  String get emailClaim;
+  @override
+  String get nameClaim;
+  @override
+  String? get buttonText;
 
   /// Create a copy of AuthProviderInput
   /// with the given fields replaced by the non-null parameter values.
@@ -3878,7 +5203,13 @@ McpConfig _$McpConfigFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$McpConfig {
-  Map<String, dynamic> get settings => throw _privateConstructorUsedError;
+  int get version => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+  @JsonKey(name: 'access_level')
+  String get accessLevel => throw _privateConstructorUsedError;
+  Map<String, dynamic> get modules => throw _privateConstructorUsedError;
+  @JsonKey(name: 'admin_operations')
+  bool get adminOperations => throw _privateConstructorUsedError;
 
   /// Serializes this McpConfig to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3895,7 +5226,13 @@ abstract class $McpConfigCopyWith<$Res> {
   factory $McpConfigCopyWith(McpConfig value, $Res Function(McpConfig) then) =
       _$McpConfigCopyWithImpl<$Res, McpConfig>;
   @useResult
-  $Res call({Map<String, dynamic> settings});
+  $Res call({
+    int version,
+    bool enabled,
+    @JsonKey(name: 'access_level') String accessLevel,
+    Map<String, dynamic> modules,
+    @JsonKey(name: 'admin_operations') bool adminOperations,
+  });
 }
 
 /// @nodoc
@@ -3912,13 +5249,35 @@ class _$McpConfigCopyWithImpl<$Res, $Val extends McpConfig>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? settings = null}) {
+  $Res call({
+    Object? version = null,
+    Object? enabled = null,
+    Object? accessLevel = null,
+    Object? modules = null,
+    Object? adminOperations = null,
+  }) {
     return _then(
       _value.copyWith(
-            settings: null == settings
-                ? _value.settings
-                : settings // ignore: cast_nullable_to_non_nullable
+            version: null == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            accessLevel: null == accessLevel
+                ? _value.accessLevel
+                : accessLevel // ignore: cast_nullable_to_non_nullable
+                      as String,
+            modules: null == modules
+                ? _value.modules
+                : modules // ignore: cast_nullable_to_non_nullable
                       as Map<String, dynamic>,
+            adminOperations: null == adminOperations
+                ? _value.adminOperations
+                : adminOperations // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -3934,7 +5293,13 @@ abstract class _$$McpConfigImplCopyWith<$Res>
   ) = __$$McpConfigImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({Map<String, dynamic> settings});
+  $Res call({
+    int version,
+    bool enabled,
+    @JsonKey(name: 'access_level') String accessLevel,
+    Map<String, dynamic> modules,
+    @JsonKey(name: 'admin_operations') bool adminOperations,
+  });
 }
 
 /// @nodoc
@@ -3950,13 +5315,35 @@ class __$$McpConfigImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? settings = null}) {
+  $Res call({
+    Object? version = null,
+    Object? enabled = null,
+    Object? accessLevel = null,
+    Object? modules = null,
+    Object? adminOperations = null,
+  }) {
     return _then(
       _$McpConfigImpl(
-        settings: null == settings
-            ? _value._settings
-            : settings // ignore: cast_nullable_to_non_nullable
+        version: null == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        accessLevel: null == accessLevel
+            ? _value.accessLevel
+            : accessLevel // ignore: cast_nullable_to_non_nullable
+                  as String,
+        modules: null == modules
+            ? _value._modules
+            : modules // ignore: cast_nullable_to_non_nullable
                   as Map<String, dynamic>,
+        adminOperations: null == adminOperations
+            ? _value.adminOperations
+            : adminOperations // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -3965,24 +5352,42 @@ class __$$McpConfigImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$McpConfigImpl implements _McpConfig {
-  const _$McpConfigImpl({final Map<String, dynamic> settings = const {}})
-    : _settings = settings;
+  const _$McpConfigImpl({
+    this.version = 1,
+    this.enabled = false,
+    @JsonKey(name: 'access_level') this.accessLevel = 'read_only',
+    final Map<String, dynamic> modules = const {},
+    @JsonKey(name: 'admin_operations') this.adminOperations = false,
+  }) : _modules = modules;
 
   factory _$McpConfigImpl.fromJson(Map<String, dynamic> json) =>
       _$$McpConfigImplFromJson(json);
 
-  final Map<String, dynamic> _settings;
   @override
   @JsonKey()
-  Map<String, dynamic> get settings {
-    if (_settings is EqualUnmodifiableMapView) return _settings;
+  final int version;
+  @override
+  @JsonKey()
+  final bool enabled;
+  @override
+  @JsonKey(name: 'access_level')
+  final String accessLevel;
+  final Map<String, dynamic> _modules;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get modules {
+    if (_modules is EqualUnmodifiableMapView) return _modules;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_settings);
+    return EqualUnmodifiableMapView(_modules);
   }
 
   @override
+  @JsonKey(name: 'admin_operations')
+  final bool adminOperations;
+
+  @override
   String toString() {
-    return 'McpConfig(settings: $settings)';
+    return 'McpConfig(version: $version, enabled: $enabled, accessLevel: $accessLevel, modules: $modules, adminOperations: $adminOperations)';
   }
 
   @override
@@ -3990,13 +5395,25 @@ class _$McpConfigImpl implements _McpConfig {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$McpConfigImpl &&
-            const DeepCollectionEquality().equals(other._settings, _settings));
+            (identical(other.version, version) || other.version == version) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.accessLevel, accessLevel) ||
+                other.accessLevel == accessLevel) &&
+            const DeepCollectionEquality().equals(other._modules, _modules) &&
+            (identical(other.adminOperations, adminOperations) ||
+                other.adminOperations == adminOperations));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_settings));
+  int get hashCode => Object.hash(
+    runtimeType,
+    version,
+    enabled,
+    accessLevel,
+    const DeepCollectionEquality().hash(_modules),
+    adminOperations,
+  );
 
   /// Create a copy of McpConfig
   /// with the given fields replaced by the non-null parameter values.
@@ -4013,14 +5430,29 @@ class _$McpConfigImpl implements _McpConfig {
 }
 
 abstract class _McpConfig implements McpConfig {
-  const factory _McpConfig({final Map<String, dynamic> settings}) =
-      _$McpConfigImpl;
+  const factory _McpConfig({
+    final int version,
+    final bool enabled,
+    @JsonKey(name: 'access_level') final String accessLevel,
+    final Map<String, dynamic> modules,
+    @JsonKey(name: 'admin_operations') final bool adminOperations,
+  }) = _$McpConfigImpl;
 
   factory _McpConfig.fromJson(Map<String, dynamic> json) =
       _$McpConfigImpl.fromJson;
 
   @override
-  Map<String, dynamic> get settings;
+  int get version;
+  @override
+  bool get enabled;
+  @override
+  @JsonKey(name: 'access_level')
+  String get accessLevel;
+  @override
+  Map<String, dynamic> get modules;
+  @override
+  @JsonKey(name: 'admin_operations')
+  bool get adminOperations;
 
   /// Create a copy of McpConfig
   /// with the given fields replaced by the non-null parameter values.
@@ -4037,10 +5469,17 @@ BackupFile _$BackupFileFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$BackupFile {
   String get id => throw _privateConstructorUsedError;
-  String get filename => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  String get mode => throw _privateConstructorUsedError;
+  List<String> get modules => throw _privateConstructorUsedError;
+  @JsonKey(name: 'file_size')
   int get size => throw _privateConstructorUsedError;
+  String get source => throw _privateConstructorUsedError;
+  String? get error => throw _privateConstructorUsedError;
+  @JsonKey(name: 'created_at')
   DateTime get createdAt => throw _privateConstructorUsedError;
-  String get downloadUrl => throw _privateConstructorUsedError;
+  @JsonKey(name: 'completed_at')
+  DateTime? get completedAt => throw _privateConstructorUsedError;
 
   /// Serializes this BackupFile to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -4061,10 +5500,14 @@ abstract class $BackupFileCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    String filename,
-    int size,
-    DateTime createdAt,
-    String downloadUrl,
+    String status,
+    String mode,
+    List<String> modules,
+    @JsonKey(name: 'file_size') int size,
+    String source,
+    String? error,
+    @JsonKey(name: 'created_at') DateTime createdAt,
+    @JsonKey(name: 'completed_at') DateTime? completedAt,
   });
 }
 
@@ -4084,10 +5527,14 @@ class _$BackupFileCopyWithImpl<$Res, $Val extends BackupFile>
   @override
   $Res call({
     Object? id = null,
-    Object? filename = null,
+    Object? status = null,
+    Object? mode = null,
+    Object? modules = null,
     Object? size = null,
+    Object? source = null,
+    Object? error = freezed,
     Object? createdAt = null,
-    Object? downloadUrl = null,
+    Object? completedAt = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -4095,22 +5542,38 @@ class _$BackupFileCopyWithImpl<$Res, $Val extends BackupFile>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            filename: null == filename
-                ? _value.filename
-                : filename // ignore: cast_nullable_to_non_nullable
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
                       as String,
+            mode: null == mode
+                ? _value.mode
+                : mode // ignore: cast_nullable_to_non_nullable
+                      as String,
+            modules: null == modules
+                ? _value.modules
+                : modules // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
             size: null == size
                 ? _value.size
                 : size // ignore: cast_nullable_to_non_nullable
                       as int,
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as String,
+            error: freezed == error
+                ? _value.error
+                : error // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: null == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
                       as DateTime,
-            downloadUrl: null == downloadUrl
-                ? _value.downloadUrl
-                : downloadUrl // ignore: cast_nullable_to_non_nullable
-                      as String,
+            completedAt: freezed == completedAt
+                ? _value.completedAt
+                : completedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
           )
           as $Val,
     );
@@ -4128,10 +5591,14 @@ abstract class _$$BackupFileImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    String filename,
-    int size,
-    DateTime createdAt,
-    String downloadUrl,
+    String status,
+    String mode,
+    List<String> modules,
+    @JsonKey(name: 'file_size') int size,
+    String source,
+    String? error,
+    @JsonKey(name: 'created_at') DateTime createdAt,
+    @JsonKey(name: 'completed_at') DateTime? completedAt,
   });
 }
 
@@ -4150,10 +5617,14 @@ class __$$BackupFileImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? filename = null,
+    Object? status = null,
+    Object? mode = null,
+    Object? modules = null,
     Object? size = null,
+    Object? source = null,
+    Object? error = freezed,
     Object? createdAt = null,
-    Object? downloadUrl = null,
+    Object? completedAt = freezed,
   }) {
     return _then(
       _$BackupFileImpl(
@@ -4161,22 +5632,38 @@ class __$$BackupFileImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        filename: null == filename
-            ? _value.filename
-            : filename // ignore: cast_nullable_to_non_nullable
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
                   as String,
+        mode: null == mode
+            ? _value.mode
+            : mode // ignore: cast_nullable_to_non_nullable
+                  as String,
+        modules: null == modules
+            ? _value._modules
+            : modules // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
         size: null == size
             ? _value.size
             : size // ignore: cast_nullable_to_non_nullable
                   as int,
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as String,
+        error: freezed == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: null == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
                   as DateTime,
-        downloadUrl: null == downloadUrl
-            ? _value.downloadUrl
-            : downloadUrl // ignore: cast_nullable_to_non_nullable
-                  as String,
+        completedAt: freezed == completedAt
+            ? _value.completedAt
+            : completedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
       ),
     );
   }
@@ -4184,14 +5671,19 @@ class __$$BackupFileImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$BackupFileImpl implements _BackupFile {
+class _$BackupFileImpl extends _BackupFile {
   const _$BackupFileImpl({
     required this.id,
-    required this.filename,
-    required this.size,
-    required this.createdAt,
-    required this.downloadUrl,
-  });
+    this.status = 'completed',
+    this.mode = 'full',
+    final List<String> modules = const [],
+    @JsonKey(name: 'file_size') this.size = 0,
+    this.source = 'manual',
+    this.error,
+    @JsonKey(name: 'created_at') required this.createdAt,
+    @JsonKey(name: 'completed_at') this.completedAt,
+  }) : _modules = modules,
+       super._();
 
   factory _$BackupFileImpl.fromJson(Map<String, dynamic> json) =>
       _$$BackupFileImplFromJson(json);
@@ -4199,17 +5691,38 @@ class _$BackupFileImpl implements _BackupFile {
   @override
   final String id;
   @override
-  final String filename;
+  @JsonKey()
+  final String status;
   @override
+  @JsonKey()
+  final String mode;
+  final List<String> _modules;
+  @override
+  @JsonKey()
+  List<String> get modules {
+    if (_modules is EqualUnmodifiableListView) return _modules;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_modules);
+  }
+
+  @override
+  @JsonKey(name: 'file_size')
   final int size;
   @override
+  @JsonKey()
+  final String source;
+  @override
+  final String? error;
+  @override
+  @JsonKey(name: 'created_at')
   final DateTime createdAt;
   @override
-  final String downloadUrl;
+  @JsonKey(name: 'completed_at')
+  final DateTime? completedAt;
 
   @override
   String toString() {
-    return 'BackupFile(id: $id, filename: $filename, size: $size, createdAt: $createdAt, downloadUrl: $downloadUrl)';
+    return 'BackupFile(id: $id, status: $status, mode: $mode, modules: $modules, size: $size, source: $source, error: $error, createdAt: $createdAt, completedAt: $completedAt)';
   }
 
   @override
@@ -4218,19 +5731,32 @@ class _$BackupFileImpl implements _BackupFile {
         (other.runtimeType == runtimeType &&
             other is _$BackupFileImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.filename, filename) ||
-                other.filename == filename) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.mode, mode) || other.mode == mode) &&
+            const DeepCollectionEquality().equals(other._modules, _modules) &&
             (identical(other.size, size) || other.size == size) &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.error, error) || other.error == error) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
-            (identical(other.downloadUrl, downloadUrl) ||
-                other.downloadUrl == downloadUrl));
+            (identical(other.completedAt, completedAt) ||
+                other.completedAt == completedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, filename, size, createdAt, downloadUrl);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    status,
+    mode,
+    const DeepCollectionEquality().hash(_modules),
+    size,
+    source,
+    error,
+    createdAt,
+    completedAt,
+  );
 
   /// Create a copy of BackupFile
   /// with the given fields replaced by the non-null parameter values.
@@ -4246,14 +5772,19 @@ class _$BackupFileImpl implements _BackupFile {
   }
 }
 
-abstract class _BackupFile implements BackupFile {
+abstract class _BackupFile extends BackupFile {
   const factory _BackupFile({
     required final String id,
-    required final String filename,
-    required final int size,
-    required final DateTime createdAt,
-    required final String downloadUrl,
+    final String status,
+    final String mode,
+    final List<String> modules,
+    @JsonKey(name: 'file_size') final int size,
+    final String source,
+    final String? error,
+    @JsonKey(name: 'created_at') required final DateTime createdAt,
+    @JsonKey(name: 'completed_at') final DateTime? completedAt,
   }) = _$BackupFileImpl;
+  const _BackupFile._() : super._();
 
   factory _BackupFile.fromJson(Map<String, dynamic> json) =
       _$BackupFileImpl.fromJson;
@@ -4261,13 +5792,24 @@ abstract class _BackupFile implements BackupFile {
   @override
   String get id;
   @override
-  String get filename;
+  String get status;
   @override
+  String get mode;
+  @override
+  List<String> get modules;
+  @override
+  @JsonKey(name: 'file_size')
   int get size;
   @override
+  String get source;
+  @override
+  String? get error;
+  @override
+  @JsonKey(name: 'created_at')
   DateTime get createdAt;
   @override
-  String get downloadUrl;
+  @JsonKey(name: 'completed_at')
+  DateTime? get completedAt;
 
   /// Create a copy of BackupFile
   /// with the given fields replaced by the non-null parameter values.
@@ -4284,8 +5826,10 @@ BackupJob _$BackupJobFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$BackupJob {
   String get id => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
-  double get progress => throw _privateConstructorUsedError;
+  Map<String, dynamic>? get progress => throw _privateConstructorUsedError;
+  String? get error => throw _privateConstructorUsedError;
 
   /// Serializes this BackupJob to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -4302,7 +5846,13 @@ abstract class $BackupJobCopyWith<$Res> {
   factory $BackupJobCopyWith(BackupJob value, $Res Function(BackupJob) then) =
       _$BackupJobCopyWithImpl<$Res, BackupJob>;
   @useResult
-  $Res call({String id, String status, double progress});
+  $Res call({
+    String id,
+    String type,
+    String status,
+    Map<String, dynamic>? progress,
+    String? error,
+  });
 }
 
 /// @nodoc
@@ -4321,8 +5871,10 @@ class _$BackupJobCopyWithImpl<$Res, $Val extends BackupJob>
   @override
   $Res call({
     Object? id = null,
+    Object? type = null,
     Object? status = null,
-    Object? progress = null,
+    Object? progress = freezed,
+    Object? error = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -4330,14 +5882,22 @@ class _$BackupJobCopyWithImpl<$Res, $Val extends BackupJob>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
             status: null == status
                 ? _value.status
                 : status // ignore: cast_nullable_to_non_nullable
                       as String,
-            progress: null == progress
+            progress: freezed == progress
                 ? _value.progress
                 : progress // ignore: cast_nullable_to_non_nullable
-                      as double,
+                      as Map<String, dynamic>?,
+            error: freezed == error
+                ? _value.error
+                : error // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -4353,7 +5913,13 @@ abstract class _$$BackupJobImplCopyWith<$Res>
   ) = __$$BackupJobImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String status, double progress});
+  $Res call({
+    String id,
+    String type,
+    String status,
+    Map<String, dynamic>? progress,
+    String? error,
+  });
 }
 
 /// @nodoc
@@ -4371,8 +5937,10 @@ class __$$BackupJobImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
+    Object? type = null,
     Object? status = null,
-    Object? progress = null,
+    Object? progress = freezed,
+    Object? error = freezed,
   }) {
     return _then(
       _$BackupJobImpl(
@@ -4380,14 +5948,22 @@ class __$$BackupJobImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
         status: null == status
             ? _value.status
             : status // ignore: cast_nullable_to_non_nullable
                   as String,
-        progress: null == progress
-            ? _value.progress
+        progress: freezed == progress
+            ? _value._progress
             : progress // ignore: cast_nullable_to_non_nullable
-                  as double,
+                  as Map<String, dynamic>?,
+        error: freezed == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -4395,12 +5971,15 @@ class __$$BackupJobImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$BackupJobImpl implements _BackupJob {
+class _$BackupJobImpl extends _BackupJob {
   const _$BackupJobImpl({
     required this.id,
-    required this.status,
-    this.progress = 0.0,
-  });
+    this.type = 'export',
+    this.status = 'pending',
+    final Map<String, dynamic>? progress,
+    this.error,
+  }) : _progress = progress,
+       super._();
 
   factory _$BackupJobImpl.fromJson(Map<String, dynamic> json) =>
       _$$BackupJobImplFromJson(json);
@@ -4408,14 +5987,27 @@ class _$BackupJobImpl implements _BackupJob {
   @override
   final String id;
   @override
-  final String status;
+  @JsonKey()
+  final String type;
   @override
   @JsonKey()
-  final double progress;
+  final String status;
+  final Map<String, dynamic>? _progress;
+  @override
+  Map<String, dynamic>? get progress {
+    final value = _progress;
+    if (value == null) return null;
+    if (_progress is EqualUnmodifiableMapView) return _progress;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  @override
+  final String? error;
 
   @override
   String toString() {
-    return 'BackupJob(id: $id, status: $status, progress: $progress)';
+    return 'BackupJob(id: $id, type: $type, status: $status, progress: $progress, error: $error)';
   }
 
   @override
@@ -4424,14 +6016,22 @@ class _$BackupJobImpl implements _BackupJob {
         (other.runtimeType == runtimeType &&
             other is _$BackupJobImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.type, type) || other.type == type) &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.progress, progress) ||
-                other.progress == progress));
+            const DeepCollectionEquality().equals(other._progress, _progress) &&
+            (identical(other.error, error) || other.error == error));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, status, progress);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    type,
+    status,
+    const DeepCollectionEquality().hash(_progress),
+    error,
+  );
 
   /// Create a copy of BackupJob
   /// with the given fields replaced by the non-null parameter values.
@@ -4447,12 +6047,15 @@ class _$BackupJobImpl implements _BackupJob {
   }
 }
 
-abstract class _BackupJob implements BackupJob {
+abstract class _BackupJob extends BackupJob {
   const factory _BackupJob({
     required final String id,
-    required final String status,
-    final double progress,
+    final String type,
+    final String status,
+    final Map<String, dynamic>? progress,
+    final String? error,
   }) = _$BackupJobImpl;
+  const _BackupJob._() : super._();
 
   factory _BackupJob.fromJson(Map<String, dynamic> json) =
       _$BackupJobImpl.fromJson;
@@ -4460,178 +6063,19 @@ abstract class _BackupJob implements BackupJob {
   @override
   String get id;
   @override
+  String get type;
+  @override
   String get status;
   @override
-  double get progress;
+  Map<String, dynamic>? get progress;
+  @override
+  String? get error;
 
   /// Create a copy of BackupJob
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$BackupJobImplCopyWith<_$BackupJobImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-BackupExportRequest _$BackupExportRequestFromJson(Map<String, dynamic> json) {
-  return _BackupExportRequest.fromJson(json);
-}
-
-/// @nodoc
-mixin _$BackupExportRequest {
-  List<String> get modules => throw _privateConstructorUsedError;
-
-  /// Serializes this BackupExportRequest to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of BackupExportRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $BackupExportRequestCopyWith<BackupExportRequest> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $BackupExportRequestCopyWith<$Res> {
-  factory $BackupExportRequestCopyWith(
-    BackupExportRequest value,
-    $Res Function(BackupExportRequest) then,
-  ) = _$BackupExportRequestCopyWithImpl<$Res, BackupExportRequest>;
-  @useResult
-  $Res call({List<String> modules});
-}
-
-/// @nodoc
-class _$BackupExportRequestCopyWithImpl<$Res, $Val extends BackupExportRequest>
-    implements $BackupExportRequestCopyWith<$Res> {
-  _$BackupExportRequestCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of BackupExportRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? modules = null}) {
-    return _then(
-      _value.copyWith(
-            modules: null == modules
-                ? _value.modules
-                : modules // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$BackupExportRequestImplCopyWith<$Res>
-    implements $BackupExportRequestCopyWith<$Res> {
-  factory _$$BackupExportRequestImplCopyWith(
-    _$BackupExportRequestImpl value,
-    $Res Function(_$BackupExportRequestImpl) then,
-  ) = __$$BackupExportRequestImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({List<String> modules});
-}
-
-/// @nodoc
-class __$$BackupExportRequestImplCopyWithImpl<$Res>
-    extends _$BackupExportRequestCopyWithImpl<$Res, _$BackupExportRequestImpl>
-    implements _$$BackupExportRequestImplCopyWith<$Res> {
-  __$$BackupExportRequestImplCopyWithImpl(
-    _$BackupExportRequestImpl _value,
-    $Res Function(_$BackupExportRequestImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of BackupExportRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? modules = null}) {
-    return _then(
-      _$BackupExportRequestImpl(
-        modules: null == modules
-            ? _value._modules
-            : modules // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$BackupExportRequestImpl implements _BackupExportRequest {
-  const _$BackupExportRequestImpl({final List<String> modules = const []})
-    : _modules = modules;
-
-  factory _$BackupExportRequestImpl.fromJson(Map<String, dynamic> json) =>
-      _$$BackupExportRequestImplFromJson(json);
-
-  final List<String> _modules;
-  @override
-  @JsonKey()
-  List<String> get modules {
-    if (_modules is EqualUnmodifiableListView) return _modules;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_modules);
-  }
-
-  @override
-  String toString() {
-    return 'BackupExportRequest(modules: $modules)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$BackupExportRequestImpl &&
-            const DeepCollectionEquality().equals(other._modules, _modules));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_modules));
-
-  /// Create a copy of BackupExportRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$BackupExportRequestImplCopyWith<_$BackupExportRequestImpl> get copyWith =>
-      __$$BackupExportRequestImplCopyWithImpl<_$BackupExportRequestImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$BackupExportRequestImplToJson(this);
-  }
-}
-
-abstract class _BackupExportRequest implements BackupExportRequest {
-  const factory _BackupExportRequest({final List<String> modules}) =
-      _$BackupExportRequestImpl;
-
-  factory _BackupExportRequest.fromJson(Map<String, dynamic> json) =
-      _$BackupExportRequestImpl.fromJson;
-
-  @override
-  List<String> get modules;
-
-  /// Create a copy of BackupExportRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$BackupExportRequestImplCopyWith<_$BackupExportRequestImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -4642,9 +6086,26 @@ BackupSchedule _$BackupScheduleFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$BackupSchedule {
   String get id => throw _privateConstructorUsedError;
-  String get label => throw _privateConstructorUsedError;
-  String get cron => throw _privateConstructorUsedError;
-  DateTime? get nextRun => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+  String get frequency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'time_of_day')
+  String get timeOfDay => throw _privateConstructorUsedError;
+  @JsonKey(name: 'day_of_week')
+  int? get dayOfWeek => throw _privateConstructorUsedError;
+  @JsonKey(name: 'day_of_month')
+  int? get dayOfMonth => throw _privateConstructorUsedError;
+  List<String> get modules => throw _privateConstructorUsedError;
+  @JsonKey(name: 'include_attachments')
+  bool get includeAttachments => throw _privateConstructorUsedError;
+  @JsonKey(name: 'retention_count')
+  int get retentionCount => throw _privateConstructorUsedError;
+  List<Map<String, dynamic>> get destinations =>
+      throw _privateConstructorUsedError;
+  @JsonKey(name: 'last_run_at')
+  DateTime? get lastRunAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'last_run_status')
+  String? get lastRunStatus => throw _privateConstructorUsedError;
 
   /// Serializes this BackupSchedule to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -4663,7 +6124,21 @@ abstract class $BackupScheduleCopyWith<$Res> {
     $Res Function(BackupSchedule) then,
   ) = _$BackupScheduleCopyWithImpl<$Res, BackupSchedule>;
   @useResult
-  $Res call({String id, String label, String cron, DateTime? nextRun});
+  $Res call({
+    String id,
+    String name,
+    bool enabled,
+    String frequency,
+    @JsonKey(name: 'time_of_day') String timeOfDay,
+    @JsonKey(name: 'day_of_week') int? dayOfWeek,
+    @JsonKey(name: 'day_of_month') int? dayOfMonth,
+    List<String> modules,
+    @JsonKey(name: 'include_attachments') bool includeAttachments,
+    @JsonKey(name: 'retention_count') int retentionCount,
+    List<Map<String, dynamic>> destinations,
+    @JsonKey(name: 'last_run_at') DateTime? lastRunAt,
+    @JsonKey(name: 'last_run_status') String? lastRunStatus,
+  });
 }
 
 /// @nodoc
@@ -4682,9 +6157,18 @@ class _$BackupScheduleCopyWithImpl<$Res, $Val extends BackupSchedule>
   @override
   $Res call({
     Object? id = null,
-    Object? label = null,
-    Object? cron = null,
-    Object? nextRun = freezed,
+    Object? name = null,
+    Object? enabled = null,
+    Object? frequency = null,
+    Object? timeOfDay = null,
+    Object? dayOfWeek = freezed,
+    Object? dayOfMonth = freezed,
+    Object? modules = null,
+    Object? includeAttachments = null,
+    Object? retentionCount = null,
+    Object? destinations = null,
+    Object? lastRunAt = freezed,
+    Object? lastRunStatus = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -4692,18 +6176,54 @@ class _$BackupScheduleCopyWithImpl<$Res, $Val extends BackupSchedule>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            label: null == label
-                ? _value.label
-                : label // ignore: cast_nullable_to_non_nullable
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            cron: null == cron
-                ? _value.cron
-                : cron // ignore: cast_nullable_to_non_nullable
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            frequency: null == frequency
+                ? _value.frequency
+                : frequency // ignore: cast_nullable_to_non_nullable
                       as String,
-            nextRun: freezed == nextRun
-                ? _value.nextRun
-                : nextRun // ignore: cast_nullable_to_non_nullable
+            timeOfDay: null == timeOfDay
+                ? _value.timeOfDay
+                : timeOfDay // ignore: cast_nullable_to_non_nullable
+                      as String,
+            dayOfWeek: freezed == dayOfWeek
+                ? _value.dayOfWeek
+                : dayOfWeek // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            dayOfMonth: freezed == dayOfMonth
+                ? _value.dayOfMonth
+                : dayOfMonth // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            modules: null == modules
+                ? _value.modules
+                : modules // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            includeAttachments: null == includeAttachments
+                ? _value.includeAttachments
+                : includeAttachments // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            retentionCount: null == retentionCount
+                ? _value.retentionCount
+                : retentionCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            destinations: null == destinations
+                ? _value.destinations
+                : destinations // ignore: cast_nullable_to_non_nullable
+                      as List<Map<String, dynamic>>,
+            lastRunAt: freezed == lastRunAt
+                ? _value.lastRunAt
+                : lastRunAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            lastRunStatus: freezed == lastRunStatus
+                ? _value.lastRunStatus
+                : lastRunStatus // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -4719,7 +6239,21 @@ abstract class _$$BackupScheduleImplCopyWith<$Res>
   ) = __$$BackupScheduleImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String label, String cron, DateTime? nextRun});
+  $Res call({
+    String id,
+    String name,
+    bool enabled,
+    String frequency,
+    @JsonKey(name: 'time_of_day') String timeOfDay,
+    @JsonKey(name: 'day_of_week') int? dayOfWeek,
+    @JsonKey(name: 'day_of_month') int? dayOfMonth,
+    List<String> modules,
+    @JsonKey(name: 'include_attachments') bool includeAttachments,
+    @JsonKey(name: 'retention_count') int retentionCount,
+    List<Map<String, dynamic>> destinations,
+    @JsonKey(name: 'last_run_at') DateTime? lastRunAt,
+    @JsonKey(name: 'last_run_status') String? lastRunStatus,
+  });
 }
 
 /// @nodoc
@@ -4737,9 +6271,18 @@ class __$$BackupScheduleImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? label = null,
-    Object? cron = null,
-    Object? nextRun = freezed,
+    Object? name = null,
+    Object? enabled = null,
+    Object? frequency = null,
+    Object? timeOfDay = null,
+    Object? dayOfWeek = freezed,
+    Object? dayOfMonth = freezed,
+    Object? modules = null,
+    Object? includeAttachments = null,
+    Object? retentionCount = null,
+    Object? destinations = null,
+    Object? lastRunAt = freezed,
+    Object? lastRunStatus = freezed,
   }) {
     return _then(
       _$BackupScheduleImpl(
@@ -4747,18 +6290,54 @@ class __$$BackupScheduleImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        label: null == label
-            ? _value.label
-            : label // ignore: cast_nullable_to_non_nullable
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        cron: null == cron
-            ? _value.cron
-            : cron // ignore: cast_nullable_to_non_nullable
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        frequency: null == frequency
+            ? _value.frequency
+            : frequency // ignore: cast_nullable_to_non_nullable
                   as String,
-        nextRun: freezed == nextRun
-            ? _value.nextRun
-            : nextRun // ignore: cast_nullable_to_non_nullable
+        timeOfDay: null == timeOfDay
+            ? _value.timeOfDay
+            : timeOfDay // ignore: cast_nullable_to_non_nullable
+                  as String,
+        dayOfWeek: freezed == dayOfWeek
+            ? _value.dayOfWeek
+            : dayOfWeek // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        dayOfMonth: freezed == dayOfMonth
+            ? _value.dayOfMonth
+            : dayOfMonth // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        modules: null == modules
+            ? _value._modules
+            : modules // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        includeAttachments: null == includeAttachments
+            ? _value.includeAttachments
+            : includeAttachments // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        retentionCount: null == retentionCount
+            ? _value.retentionCount
+            : retentionCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        destinations: null == destinations
+            ? _value._destinations
+            : destinations // ignore: cast_nullable_to_non_nullable
+                  as List<Map<String, dynamic>>,
+        lastRunAt: freezed == lastRunAt
+            ? _value.lastRunAt
+            : lastRunAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        lastRunStatus: freezed == lastRunStatus
+            ? _value.lastRunStatus
+            : lastRunStatus // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -4769,10 +6348,20 @@ class __$$BackupScheduleImplCopyWithImpl<$Res>
 class _$BackupScheduleImpl implements _BackupSchedule {
   const _$BackupScheduleImpl({
     required this.id,
-    required this.label,
-    required this.cron,
-    this.nextRun,
-  });
+    required this.name,
+    this.enabled = false,
+    this.frequency = 'daily',
+    @JsonKey(name: 'time_of_day') this.timeOfDay = '02:00',
+    @JsonKey(name: 'day_of_week') this.dayOfWeek,
+    @JsonKey(name: 'day_of_month') this.dayOfMonth,
+    final List<String> modules = const [],
+    @JsonKey(name: 'include_attachments') this.includeAttachments = true,
+    @JsonKey(name: 'retention_count') this.retentionCount = 5,
+    final List<Map<String, dynamic>> destinations = const [],
+    @JsonKey(name: 'last_run_at') this.lastRunAt,
+    @JsonKey(name: 'last_run_status') this.lastRunStatus,
+  }) : _modules = modules,
+       _destinations = destinations;
 
   factory _$BackupScheduleImpl.fromJson(Map<String, dynamic> json) =>
       _$$BackupScheduleImplFromJson(json);
@@ -4780,15 +6369,56 @@ class _$BackupScheduleImpl implements _BackupSchedule {
   @override
   final String id;
   @override
-  final String label;
+  final String name;
   @override
-  final String cron;
+  @JsonKey()
+  final bool enabled;
   @override
-  final DateTime? nextRun;
+  @JsonKey()
+  final String frequency;
+  @override
+  @JsonKey(name: 'time_of_day')
+  final String timeOfDay;
+  @override
+  @JsonKey(name: 'day_of_week')
+  final int? dayOfWeek;
+  @override
+  @JsonKey(name: 'day_of_month')
+  final int? dayOfMonth;
+  final List<String> _modules;
+  @override
+  @JsonKey()
+  List<String> get modules {
+    if (_modules is EqualUnmodifiableListView) return _modules;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_modules);
+  }
+
+  @override
+  @JsonKey(name: 'include_attachments')
+  final bool includeAttachments;
+  @override
+  @JsonKey(name: 'retention_count')
+  final int retentionCount;
+  final List<Map<String, dynamic>> _destinations;
+  @override
+  @JsonKey()
+  List<Map<String, dynamic>> get destinations {
+    if (_destinations is EqualUnmodifiableListView) return _destinations;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_destinations);
+  }
+
+  @override
+  @JsonKey(name: 'last_run_at')
+  final DateTime? lastRunAt;
+  @override
+  @JsonKey(name: 'last_run_status')
+  final String? lastRunStatus;
 
   @override
   String toString() {
-    return 'BackupSchedule(id: $id, label: $label, cron: $cron, nextRun: $nextRun)';
+    return 'BackupSchedule(id: $id, name: $name, enabled: $enabled, frequency: $frequency, timeOfDay: $timeOfDay, dayOfWeek: $dayOfWeek, dayOfMonth: $dayOfMonth, modules: $modules, includeAttachments: $includeAttachments, retentionCount: $retentionCount, destinations: $destinations, lastRunAt: $lastRunAt, lastRunStatus: $lastRunStatus)';
   }
 
   @override
@@ -4797,14 +6427,49 @@ class _$BackupScheduleImpl implements _BackupSchedule {
         (other.runtimeType == runtimeType &&
             other is _$BackupScheduleImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.label, label) || other.label == label) &&
-            (identical(other.cron, cron) || other.cron == cron) &&
-            (identical(other.nextRun, nextRun) || other.nextRun == nextRun));
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.frequency, frequency) ||
+                other.frequency == frequency) &&
+            (identical(other.timeOfDay, timeOfDay) ||
+                other.timeOfDay == timeOfDay) &&
+            (identical(other.dayOfWeek, dayOfWeek) ||
+                other.dayOfWeek == dayOfWeek) &&
+            (identical(other.dayOfMonth, dayOfMonth) ||
+                other.dayOfMonth == dayOfMonth) &&
+            const DeepCollectionEquality().equals(other._modules, _modules) &&
+            (identical(other.includeAttachments, includeAttachments) ||
+                other.includeAttachments == includeAttachments) &&
+            (identical(other.retentionCount, retentionCount) ||
+                other.retentionCount == retentionCount) &&
+            const DeepCollectionEquality().equals(
+              other._destinations,
+              _destinations,
+            ) &&
+            (identical(other.lastRunAt, lastRunAt) ||
+                other.lastRunAt == lastRunAt) &&
+            (identical(other.lastRunStatus, lastRunStatus) ||
+                other.lastRunStatus == lastRunStatus));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, label, cron, nextRun);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    enabled,
+    frequency,
+    timeOfDay,
+    dayOfWeek,
+    dayOfMonth,
+    const DeepCollectionEquality().hash(_modules),
+    includeAttachments,
+    retentionCount,
+    const DeepCollectionEquality().hash(_destinations),
+    lastRunAt,
+    lastRunStatus,
+  );
 
   /// Create a copy of BackupSchedule
   /// with the given fields replaced by the non-null parameter values.
@@ -4826,9 +6491,18 @@ class _$BackupScheduleImpl implements _BackupSchedule {
 abstract class _BackupSchedule implements BackupSchedule {
   const factory _BackupSchedule({
     required final String id,
-    required final String label,
-    required final String cron,
-    final DateTime? nextRun,
+    required final String name,
+    final bool enabled,
+    final String frequency,
+    @JsonKey(name: 'time_of_day') final String timeOfDay,
+    @JsonKey(name: 'day_of_week') final int? dayOfWeek,
+    @JsonKey(name: 'day_of_month') final int? dayOfMonth,
+    final List<String> modules,
+    @JsonKey(name: 'include_attachments') final bool includeAttachments,
+    @JsonKey(name: 'retention_count') final int retentionCount,
+    final List<Map<String, dynamic>> destinations,
+    @JsonKey(name: 'last_run_at') final DateTime? lastRunAt,
+    @JsonKey(name: 'last_run_status') final String? lastRunStatus,
   }) = _$BackupScheduleImpl;
 
   factory _BackupSchedule.fromJson(Map<String, dynamic> json) =
@@ -4837,11 +6511,36 @@ abstract class _BackupSchedule implements BackupSchedule {
   @override
   String get id;
   @override
-  String get label;
+  String get name;
   @override
-  String get cron;
+  bool get enabled;
   @override
-  DateTime? get nextRun;
+  String get frequency;
+  @override
+  @JsonKey(name: 'time_of_day')
+  String get timeOfDay;
+  @override
+  @JsonKey(name: 'day_of_week')
+  int? get dayOfWeek;
+  @override
+  @JsonKey(name: 'day_of_month')
+  int? get dayOfMonth;
+  @override
+  List<String> get modules;
+  @override
+  @JsonKey(name: 'include_attachments')
+  bool get includeAttachments;
+  @override
+  @JsonKey(name: 'retention_count')
+  int get retentionCount;
+  @override
+  List<Map<String, dynamic>> get destinations;
+  @override
+  @JsonKey(name: 'last_run_at')
+  DateTime? get lastRunAt;
+  @override
+  @JsonKey(name: 'last_run_status')
+  String? get lastRunStatus;
 
   /// Create a copy of BackupSchedule
   /// with the given fields replaced by the non-null parameter values.
@@ -4857,8 +6556,22 @@ BackupScheduleInput _$BackupScheduleInputFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$BackupScheduleInput {
-  String get label => throw _privateConstructorUsedError;
-  String get cron => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+  String get frequency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'time_of_day')
+  String get timeOfDay => throw _privateConstructorUsedError;
+  @JsonKey(name: 'day_of_week')
+  int? get dayOfWeek => throw _privateConstructorUsedError;
+  @JsonKey(name: 'day_of_month')
+  int? get dayOfMonth => throw _privateConstructorUsedError;
+  List<String> get modules => throw _privateConstructorUsedError;
+  @JsonKey(name: 'include_attachments')
+  bool get includeAttachments => throw _privateConstructorUsedError;
+  @JsonKey(name: 'retention_count')
+  int get retentionCount => throw _privateConstructorUsedError;
+  List<Map<String, dynamic>> get destinations =>
+      throw _privateConstructorUsedError;
 
   /// Serializes this BackupScheduleInput to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -4877,7 +6590,18 @@ abstract class $BackupScheduleInputCopyWith<$Res> {
     $Res Function(BackupScheduleInput) then,
   ) = _$BackupScheduleInputCopyWithImpl<$Res, BackupScheduleInput>;
   @useResult
-  $Res call({String label, String cron});
+  $Res call({
+    String name,
+    bool enabled,
+    String frequency,
+    @JsonKey(name: 'time_of_day') String timeOfDay,
+    @JsonKey(name: 'day_of_week') int? dayOfWeek,
+    @JsonKey(name: 'day_of_month') int? dayOfMonth,
+    List<String> modules,
+    @JsonKey(name: 'include_attachments') bool includeAttachments,
+    @JsonKey(name: 'retention_count') int retentionCount,
+    List<Map<String, dynamic>> destinations,
+  });
 }
 
 /// @nodoc
@@ -4894,17 +6618,60 @@ class _$BackupScheduleInputCopyWithImpl<$Res, $Val extends BackupScheduleInput>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? label = null, Object? cron = null}) {
+  $Res call({
+    Object? name = null,
+    Object? enabled = null,
+    Object? frequency = null,
+    Object? timeOfDay = null,
+    Object? dayOfWeek = freezed,
+    Object? dayOfMonth = freezed,
+    Object? modules = null,
+    Object? includeAttachments = null,
+    Object? retentionCount = null,
+    Object? destinations = null,
+  }) {
     return _then(
       _value.copyWith(
-            label: null == label
-                ? _value.label
-                : label // ignore: cast_nullable_to_non_nullable
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            cron: null == cron
-                ? _value.cron
-                : cron // ignore: cast_nullable_to_non_nullable
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            frequency: null == frequency
+                ? _value.frequency
+                : frequency // ignore: cast_nullable_to_non_nullable
                       as String,
+            timeOfDay: null == timeOfDay
+                ? _value.timeOfDay
+                : timeOfDay // ignore: cast_nullable_to_non_nullable
+                      as String,
+            dayOfWeek: freezed == dayOfWeek
+                ? _value.dayOfWeek
+                : dayOfWeek // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            dayOfMonth: freezed == dayOfMonth
+                ? _value.dayOfMonth
+                : dayOfMonth // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            modules: null == modules
+                ? _value.modules
+                : modules // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            includeAttachments: null == includeAttachments
+                ? _value.includeAttachments
+                : includeAttachments // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            retentionCount: null == retentionCount
+                ? _value.retentionCount
+                : retentionCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            destinations: null == destinations
+                ? _value.destinations
+                : destinations // ignore: cast_nullable_to_non_nullable
+                      as List<Map<String, dynamic>>,
           )
           as $Val,
     );
@@ -4920,7 +6687,18 @@ abstract class _$$BackupScheduleInputImplCopyWith<$Res>
   ) = __$$BackupScheduleInputImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String label, String cron});
+  $Res call({
+    String name,
+    bool enabled,
+    String frequency,
+    @JsonKey(name: 'time_of_day') String timeOfDay,
+    @JsonKey(name: 'day_of_week') int? dayOfWeek,
+    @JsonKey(name: 'day_of_month') int? dayOfMonth,
+    List<String> modules,
+    @JsonKey(name: 'include_attachments') bool includeAttachments,
+    @JsonKey(name: 'retention_count') int retentionCount,
+    List<Map<String, dynamic>> destinations,
+  });
 }
 
 /// @nodoc
@@ -4936,17 +6714,60 @@ class __$$BackupScheduleInputImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? label = null, Object? cron = null}) {
+  $Res call({
+    Object? name = null,
+    Object? enabled = null,
+    Object? frequency = null,
+    Object? timeOfDay = null,
+    Object? dayOfWeek = freezed,
+    Object? dayOfMonth = freezed,
+    Object? modules = null,
+    Object? includeAttachments = null,
+    Object? retentionCount = null,
+    Object? destinations = null,
+  }) {
     return _then(
       _$BackupScheduleInputImpl(
-        label: null == label
-            ? _value.label
-            : label // ignore: cast_nullable_to_non_nullable
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        cron: null == cron
-            ? _value.cron
-            : cron // ignore: cast_nullable_to_non_nullable
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        frequency: null == frequency
+            ? _value.frequency
+            : frequency // ignore: cast_nullable_to_non_nullable
                   as String,
+        timeOfDay: null == timeOfDay
+            ? _value.timeOfDay
+            : timeOfDay // ignore: cast_nullable_to_non_nullable
+                  as String,
+        dayOfWeek: freezed == dayOfWeek
+            ? _value.dayOfWeek
+            : dayOfWeek // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        dayOfMonth: freezed == dayOfMonth
+            ? _value.dayOfMonth
+            : dayOfMonth // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        modules: null == modules
+            ? _value._modules
+            : modules // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        includeAttachments: null == includeAttachments
+            ? _value.includeAttachments
+            : includeAttachments // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        retentionCount: null == retentionCount
+            ? _value.retentionCount
+            : retentionCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        destinations: null == destinations
+            ? _value._destinations
+            : destinations // ignore: cast_nullable_to_non_nullable
+                  as List<Map<String, dynamic>>,
       ),
     );
   }
@@ -4955,19 +6776,67 @@ class __$$BackupScheduleInputImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$BackupScheduleInputImpl implements _BackupScheduleInput {
-  const _$BackupScheduleInputImpl({required this.label, required this.cron});
+  const _$BackupScheduleInputImpl({
+    required this.name,
+    this.enabled = true,
+    this.frequency = 'daily',
+    @JsonKey(name: 'time_of_day') this.timeOfDay = '02:00',
+    @JsonKey(name: 'day_of_week') this.dayOfWeek,
+    @JsonKey(name: 'day_of_month') this.dayOfMonth,
+    final List<String> modules = const [],
+    @JsonKey(name: 'include_attachments') this.includeAttachments = true,
+    @JsonKey(name: 'retention_count') this.retentionCount = 5,
+    final List<Map<String, dynamic>> destinations = const [],
+  }) : _modules = modules,
+       _destinations = destinations;
 
   factory _$BackupScheduleInputImpl.fromJson(Map<String, dynamic> json) =>
       _$$BackupScheduleInputImplFromJson(json);
 
   @override
-  final String label;
+  final String name;
   @override
-  final String cron;
+  @JsonKey()
+  final bool enabled;
+  @override
+  @JsonKey()
+  final String frequency;
+  @override
+  @JsonKey(name: 'time_of_day')
+  final String timeOfDay;
+  @override
+  @JsonKey(name: 'day_of_week')
+  final int? dayOfWeek;
+  @override
+  @JsonKey(name: 'day_of_month')
+  final int? dayOfMonth;
+  final List<String> _modules;
+  @override
+  @JsonKey()
+  List<String> get modules {
+    if (_modules is EqualUnmodifiableListView) return _modules;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_modules);
+  }
+
+  @override
+  @JsonKey(name: 'include_attachments')
+  final bool includeAttachments;
+  @override
+  @JsonKey(name: 'retention_count')
+  final int retentionCount;
+  final List<Map<String, dynamic>> _destinations;
+  @override
+  @JsonKey()
+  List<Map<String, dynamic>> get destinations {
+    if (_destinations is EqualUnmodifiableListView) return _destinations;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_destinations);
+  }
 
   @override
   String toString() {
-    return 'BackupScheduleInput(label: $label, cron: $cron)';
+    return 'BackupScheduleInput(name: $name, enabled: $enabled, frequency: $frequency, timeOfDay: $timeOfDay, dayOfWeek: $dayOfWeek, dayOfMonth: $dayOfMonth, modules: $modules, includeAttachments: $includeAttachments, retentionCount: $retentionCount, destinations: $destinations)';
   }
 
   @override
@@ -4975,13 +6844,42 @@ class _$BackupScheduleInputImpl implements _BackupScheduleInput {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$BackupScheduleInputImpl &&
-            (identical(other.label, label) || other.label == label) &&
-            (identical(other.cron, cron) || other.cron == cron));
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.frequency, frequency) ||
+                other.frequency == frequency) &&
+            (identical(other.timeOfDay, timeOfDay) ||
+                other.timeOfDay == timeOfDay) &&
+            (identical(other.dayOfWeek, dayOfWeek) ||
+                other.dayOfWeek == dayOfWeek) &&
+            (identical(other.dayOfMonth, dayOfMonth) ||
+                other.dayOfMonth == dayOfMonth) &&
+            const DeepCollectionEquality().equals(other._modules, _modules) &&
+            (identical(other.includeAttachments, includeAttachments) ||
+                other.includeAttachments == includeAttachments) &&
+            (identical(other.retentionCount, retentionCount) ||
+                other.retentionCount == retentionCount) &&
+            const DeepCollectionEquality().equals(
+              other._destinations,
+              _destinations,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, label, cron);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    enabled,
+    frequency,
+    timeOfDay,
+    dayOfWeek,
+    dayOfMonth,
+    const DeepCollectionEquality().hash(_modules),
+    includeAttachments,
+    retentionCount,
+    const DeepCollectionEquality().hash(_destinations),
+  );
 
   /// Create a copy of BackupScheduleInput
   /// with the given fields replaced by the non-null parameter values.
@@ -5002,17 +6900,46 @@ class _$BackupScheduleInputImpl implements _BackupScheduleInput {
 
 abstract class _BackupScheduleInput implements BackupScheduleInput {
   const factory _BackupScheduleInput({
-    required final String label,
-    required final String cron,
+    required final String name,
+    final bool enabled,
+    final String frequency,
+    @JsonKey(name: 'time_of_day') final String timeOfDay,
+    @JsonKey(name: 'day_of_week') final int? dayOfWeek,
+    @JsonKey(name: 'day_of_month') final int? dayOfMonth,
+    final List<String> modules,
+    @JsonKey(name: 'include_attachments') final bool includeAttachments,
+    @JsonKey(name: 'retention_count') final int retentionCount,
+    final List<Map<String, dynamic>> destinations,
   }) = _$BackupScheduleInputImpl;
 
   factory _BackupScheduleInput.fromJson(Map<String, dynamic> json) =
       _$BackupScheduleInputImpl.fromJson;
 
   @override
-  String get label;
+  String get name;
   @override
-  String get cron;
+  bool get enabled;
+  @override
+  String get frequency;
+  @override
+  @JsonKey(name: 'time_of_day')
+  String get timeOfDay;
+  @override
+  @JsonKey(name: 'day_of_week')
+  int? get dayOfWeek;
+  @override
+  @JsonKey(name: 'day_of_month')
+  int? get dayOfMonth;
+  @override
+  List<String> get modules;
+  @override
+  @JsonKey(name: 'include_attachments')
+  bool get includeAttachments;
+  @override
+  @JsonKey(name: 'retention_count')
+  int get retentionCount;
+  @override
+  List<Map<String, dynamic>> get destinations;
 
   /// Create a copy of BackupScheduleInput
   /// with the given fields replaced by the non-null parameter values.
@@ -5031,7 +6958,12 @@ mixin _$AppModule {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
+  String get icon => throw _privateConstructorUsedError;
+  String get version => throw _privateConstructorUsedError;
+  bool get critical => throw _privateConstructorUsedError;
   bool get enabled => throw _privateConstructorUsedError;
+  bool get allowed => throw _privateConstructorUsedError;
+  bool get warning => throw _privateConstructorUsedError;
 
   /// Serializes this AppModule to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -5048,7 +6980,17 @@ abstract class $AppModuleCopyWith<$Res> {
   factory $AppModuleCopyWith(AppModule value, $Res Function(AppModule) then) =
       _$AppModuleCopyWithImpl<$Res, AppModule>;
   @useResult
-  $Res call({String id, String name, String description, bool enabled});
+  $Res call({
+    String id,
+    String name,
+    String description,
+    String icon,
+    String version,
+    bool critical,
+    bool enabled,
+    bool allowed,
+    bool warning,
+  });
 }
 
 /// @nodoc
@@ -5069,7 +7011,12 @@ class _$AppModuleCopyWithImpl<$Res, $Val extends AppModule>
     Object? id = null,
     Object? name = null,
     Object? description = null,
+    Object? icon = null,
+    Object? version = null,
+    Object? critical = null,
     Object? enabled = null,
+    Object? allowed = null,
+    Object? warning = null,
   }) {
     return _then(
       _value.copyWith(
@@ -5085,9 +7032,29 @@ class _$AppModuleCopyWithImpl<$Res, $Val extends AppModule>
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
                       as String,
+            icon: null == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String,
+            version: null == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as String,
+            critical: null == critical
+                ? _value.critical
+                : critical // ignore: cast_nullable_to_non_nullable
+                      as bool,
             enabled: null == enabled
                 ? _value.enabled
                 : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            allowed: null == allowed
+                ? _value.allowed
+                : allowed // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            warning: null == warning
+                ? _value.warning
+                : warning // ignore: cast_nullable_to_non_nullable
                       as bool,
           )
           as $Val,
@@ -5104,7 +7071,17 @@ abstract class _$$AppModuleImplCopyWith<$Res>
   ) = __$$AppModuleImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String name, String description, bool enabled});
+  $Res call({
+    String id,
+    String name,
+    String description,
+    String icon,
+    String version,
+    bool critical,
+    bool enabled,
+    bool allowed,
+    bool warning,
+  });
 }
 
 /// @nodoc
@@ -5124,7 +7101,12 @@ class __$$AppModuleImplCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? description = null,
+    Object? icon = null,
+    Object? version = null,
+    Object? critical = null,
     Object? enabled = null,
+    Object? allowed = null,
+    Object? warning = null,
   }) {
     return _then(
       _$AppModuleImpl(
@@ -5140,9 +7122,29 @@ class __$$AppModuleImplCopyWithImpl<$Res>
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
                   as String,
+        icon: null == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String,
+        version: null == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as String,
+        critical: null == critical
+            ? _value.critical
+            : critical // ignore: cast_nullable_to_non_nullable
+                  as bool,
         enabled: null == enabled
             ? _value.enabled
             : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        allowed: null == allowed
+            ? _value.allowed
+            : allowed // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        warning: null == warning
+            ? _value.warning
+            : warning // ignore: cast_nullable_to_non_nullable
                   as bool,
       ),
     );
@@ -5155,8 +7157,13 @@ class _$AppModuleImpl implements _AppModule {
   const _$AppModuleImpl({
     required this.id,
     required this.name,
-    required this.description,
+    this.description = '',
+    this.icon = '',
+    this.version = '',
+    this.critical = false,
     this.enabled = false,
+    this.allowed = true,
+    this.warning = false,
   });
 
   factory _$AppModuleImpl.fromJson(Map<String, dynamic> json) =>
@@ -5167,14 +7174,30 @@ class _$AppModuleImpl implements _AppModule {
   @override
   final String name;
   @override
+  @JsonKey()
   final String description;
   @override
   @JsonKey()
+  final String icon;
+  @override
+  @JsonKey()
+  final String version;
+  @override
+  @JsonKey()
+  final bool critical;
+  @override
+  @JsonKey()
   final bool enabled;
+  @override
+  @JsonKey()
+  final bool allowed;
+  @override
+  @JsonKey()
+  final bool warning;
 
   @override
   String toString() {
-    return 'AppModule(id: $id, name: $name, description: $description, enabled: $enabled)';
+    return 'AppModule(id: $id, name: $name, description: $description, icon: $icon, version: $version, critical: $critical, enabled: $enabled, allowed: $allowed, warning: $warning)';
   }
 
   @override
@@ -5186,12 +7209,29 @@ class _$AppModuleImpl implements _AppModule {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.description, description) ||
                 other.description == description) &&
-            (identical(other.enabled, enabled) || other.enabled == enabled));
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.version, version) || other.version == version) &&
+            (identical(other.critical, critical) ||
+                other.critical == critical) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.allowed, allowed) || other.allowed == allowed) &&
+            (identical(other.warning, warning) || other.warning == warning));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, description, enabled);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    description,
+    icon,
+    version,
+    critical,
+    enabled,
+    allowed,
+    warning,
+  );
 
   /// Create a copy of AppModule
   /// with the given fields replaced by the non-null parameter values.
@@ -5211,8 +7251,13 @@ abstract class _AppModule implements AppModule {
   const factory _AppModule({
     required final String id,
     required final String name,
-    required final String description,
+    final String description,
+    final String icon,
+    final String version,
+    final bool critical,
     final bool enabled,
+    final bool allowed,
+    final bool warning,
   }) = _$AppModuleImpl;
 
   factory _AppModule.fromJson(Map<String, dynamic> json) =
@@ -5225,7 +7270,17 @@ abstract class _AppModule implements AppModule {
   @override
   String get description;
   @override
+  String get icon;
+  @override
+  String get version;
+  @override
+  bool get critical;
+  @override
   bool get enabled;
+  @override
+  bool get allowed;
+  @override
+  bool get warning;
 
   /// Create a copy of AppModule
   /// with the given fields replaced by the non-null parameter values.

@@ -25,6 +25,7 @@ const _entry = MaintenanceEntrySummary(
 /// Creates a mock repository that returns a single non-empty page from
 /// `fetchMaintenance` and no-ops on mutations, so real content renders.
 List<Override> _loadedOverrides() {
+  registerFallbackValue(const MaintenanceEntryUpdate(name: ''));
   final repo = _MockMaintenanceRepository();
   when(
     () => repo.fetchMaintenance(
@@ -37,11 +38,8 @@ List<Override> _loadedOverrides() {
     (_) async => const MaintenancePage(items: [_entry], total: 1, page: 1),
   );
   when(
-    () => repo.markComplete(
-      any(),
-      name: any(named: 'name'),
-      cancelToken: any(named: 'cancelToken'),
-    ),
+    () =>
+        repo.updateEntry(any(), any(), cancelToken: any(named: 'cancelToken')),
   ).thenAnswer(
     (_) async => const MaintenanceEntrySummary(
       id: 'maint-1',

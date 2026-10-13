@@ -1,28 +1,65 @@
-// Wardrobe resale section widget (Phase 5).
-//
-// Embedded into WardrobeItemDetailScreen to manage resale listings,
-// price reductions, marketplace formatted descriptions, and mark sold with
-// below-floor confirmation handling.
+// Resale section on the item detail screen (resale.md, verified against
+// resalesvc): create a listing, reduce the price, mark sold (with the
+// below-floor confirmation), reverse a sale, delist, copy a marketplace
+// description and export a listing package. All money is integer minor
+// units on the wire and entered/displayed with the locale's number format
+// and the listing's own currency.
 
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../core/api/app_exception.dart';
+import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
-import '../../../../../core/widgets/hoomi_card.dart';
+import '../../../../../core/widgets/inline_error_banner.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_resale_controller.dart';
 import '../../../models/wardrobe_core_models.dart';
 import '../../../models/wardrobe_secondary_models.dart';
+import '../../items/wardrobe_item_format.dart';
+import '../../items/widgets/wardrobe_section_card.dart';
 
-/// Resale export "shapes" the backend supports — also the export ZIP's
-/// filename shape segment (`GET .../resale/export?shape=...`).
-const List<String> kWardrobeResaleShapes = ['kleinanzeigen', 'vinted', 'ebay'];
+/// Resale export "shapes" / listing platforms the backend supports (the
+/// listing `platform` enum and the export `shape` query share one set).
+const List<String> kWardrobeResaleShapes = WardrobeResaleShape.values;
+
+/// Marketplace names are brands — shown as-is in every language.
+String wardrobeResalePlatformLabel(String value) => switch (value) {
+  WardrobeResaleShape.kleinanzeigen => 'Kleinanzeigen',
+  WardrobeResaleShape.vinted => 'Vinted',
+  WardrobeResaleShape.ebay => 'eBay',
+  _ => formatWardrobeEnumValue(value),
+};
+
+String wardrobeResaleStatusLabel(AppLocalizations l10n, String status) =>
+    switch (status) {
+      WardrobeResaleStatus.draft => l10n.wardrobeResaleStatusDraft,
+      WardrobeResaleStatus.listed => l10n.wardrobeResaleStatusListed,
+      WardrobeResaleStatus.sold => l10n.wardrobeResaleStatusSold,
+      WardrobeResaleStatus.delisted => l10n.wardrobeResaleStatusDelisted,
+      'offer_pending' => l10n.wardrobeResaleStatusOfferPending,
+      'expired' => l10n.wardrobeResaleStatusExpired,
+      _ => formatWardrobeEnumValue(status),
+    };
+
+void _snack(BuildContext context, String message) {
+  ScaffoldMessenger.of(context)
+    ..clearSnackBars()
+    ..showSnackBar(SnackBar(content: Text(message)));
+}
+
+String _localeOf(BuildContext context) =>
+    Localizations.localeOf(context).toString();
+
+String _money(BuildContext context, int minor, String currency) =>
+    formatWardrobeMoney(minor, currency, _localeOf(context)) ??
+    (minor / 100).toStringAsFixed(2);
 
 class WardrobeResaleSection extends ConsumerWidget {
   const WardrobeResaleSection({
@@ -39,164 +76,87 @@ class WardrobeResaleSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
     final state = ref.watch(wardrobeResaleControllerProvider(itemId));
     final controller = ref.read(
       wardrobeResaleControllerProvider(itemId).notifier,
     );
-
     final listing = state.listing;
 
-    return HoomiCard(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.sell_outlined, size: 20),
-                const SizedBox(width: HoomiSpacing.xs),
-                Text(
-                  l10n.wardrobeResaleHeading,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const Spacer(),
-                if (listing != null)
-                  Chip(
-                    label: Text(listing.status.toUpperCase()),
-                    visualDensity: VisualDensity.compact,
-                  ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            if (listing == null) ...[
-              Text(
-                'Not listed for resale yet.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              if (isOwner) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                FilledButton.icon(
-                  icon: const Icon(Icons.add, size: 16),
-                  label: Text(l10n.wardrobeResaleCreateAction),
-                  onPressed: () =>
-                      _showCreateListingDialog(context, controller),
-                ),
-              ],
-            ] else ...[
-              _ListingInfo(listing: listing),
-              const SizedBox(height: HoomiSpacing.sm),
-              if (isOwner)
-                _ResaleActions(
-                  itemId: itemId,
-                  listing: listing,
-                  state: state,
-                  controller: controller,
-                  photos: photos,
-                ),
-            ],
-          ],
+    final Widget body;
+    if (listing == null &&
+        (state.status == WardrobeResaleControllerStatus.loading ||
+            state.status == WardrobeResaleControllerStatus.initial)) {
+      body = const Padding(
+        padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+        child: Center(
+          child: SizedBox.square(
+            dimension: 24,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
         ),
-      ),
+      );
+    } else if (listing == null &&
+        state.status == WardrobeResaleControllerStatus.failure) {
+      body = HoomiInlineErrorBanner(
+        message: l10n.wardrobeResaleLoadError,
+        retryLabel: l10n.retry,
+        onRetry: controller.retry,
+      );
+    } else if (listing == null) {
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.wardrobeResaleNotListed,
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+          ),
+          if (isOwner) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            FilledButton.tonalIcon(
+              icon: const Icon(Icons.add, size: 18),
+              label: Text(l10n.wardrobeResaleCreateAction),
+              onPressed: () => _create(context, ref),
+            ),
+          ],
+        ],
+      );
+    } else {
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _ListingInfo(listing: listing),
+          if (isOwner) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            _ResaleActions(itemId: itemId, listing: listing, photos: photos),
+          ],
+        ],
+      );
+    }
+
+    return WardrobeSectionCard(
+      title: l10n.wardrobeResaleHeading,
+      icon: Icons.sell_outlined,
+      trailing: listing == null
+          ? null
+          : Chip(
+              label: Text(wardrobeResaleStatusLabel(l10n, listing.status)),
+              visualDensity: VisualDensity.compact,
+            ),
+      child: body,
     );
   }
 
-  void _showCreateListingDialog(
-    BuildContext context,
-    WardrobeResaleController controller,
-  ) {
+  Future<void> _create(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    final titleCtrl = TextEditingController();
-    final priceCtrl = TextEditingController();
-    final minPriceCtrl = TextEditingController();
-    final platformCtrl = TextEditingController(text: 'kleinanzeigen');
-    final descCtrl = TextEditingController();
-
-    showDialog<void>(
+    final created = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.wardrobeResaleCreateAction),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: titleCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResaleTitleLabel,
-                  hintText: 'e.g. Vintage Leather Jacket',
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextField(
-                controller: priceCtrl,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResaleAskingPriceLabel,
-                  hintText: '50.00',
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextField(
-                controller: minPriceCtrl,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResaleMinPriceLabel,
-                  hintText: '35.00',
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextField(
-                controller: platformCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResalePlatformLabel,
-                  hintText: 'kleinanzeigen, vinted, ebay...',
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextField(
-                controller: descCtrl,
-                maxLines: 2,
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResaleDescriptionLabel,
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              final askingVal = double.tryParse(priceCtrl.text.trim()) ?? 0.0;
-              final minVal = double.tryParse(minPriceCtrl.text.trim());
-              controller.createListing(
-                WardrobeResaleCreateListingRequest(
-                  title: titleCtrl.text.trim().isEmpty
-                      ? 'Listing'
-                      : titleCtrl.text.trim(),
-                  initialAskingPriceMinor: (askingVal * 100).round(),
-                  minPriceMinor: minVal != null ? (minVal * 100).round() : null,
-                  platform: platformCtrl.text.trim(),
-                  customDescription: descCtrl.text.trim(),
-                ),
-              );
-              Navigator.of(ctx).pop();
-            },
-            child: Text(l10n.save),
-          ),
-        ],
-      ),
+      builder: (_) => _CreateListingDialog(itemId: itemId),
     );
+    if (created == true && context.mounted) {
+      _snack(context, l10n.wardrobeResaleCreateSuccess);
+    }
   }
 }
 
@@ -207,164 +167,699 @@ class _ListingInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final askingStr = (listing.currentAskingPriceMinor / 100).toStringAsFixed(
-      2,
-    );
-    final minStr = listing.minPriceMinor != null
-        ? (listing.minPriceMinor! / 100).toStringAsFixed(2)
-        : null;
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final currency = listing.currency;
+    final locale = _localeOf(context);
+    String money(int minor) => _money(context, minor, currency);
+
+    final platform = listing.platform;
+    final condition = listing.condition;
+    final suggested = listing.suggestedPriceMinor;
+    final isSold = listing.status == WardrobeResaleStatus.sold;
+    final buyer = listing.buyer?.trim() ?? '';
+
+    final rows = <(String, String)>[
+      (
+        l10n.wardrobeResaleAskingPriceLabel,
+        money(listing.currentAskingPriceMinor),
+      ),
+      if (listing.minPriceMinor != null)
+        (l10n.wardrobeResaleMinPriceLabel, money(listing.minPriceMinor!)),
+      (
+        l10n.wardrobeResalePlatformLabel,
+        (platform == null || platform.isEmpty)
+            ? l10n.wardrobeResaleNoPlatform
+            : wardrobeResalePlatformLabel(platform),
+      ),
+      if (condition != null && condition.isNotEmpty)
+        (
+          l10n.wardrobeResaleConditionLabel,
+          wardrobeConditionLabel(l10n, condition),
+        ),
+      if (isSold && listing.salePriceMinor != null)
+        (l10n.wardrobeResaleSalePriceLabel, money(listing.salePriceMinor!)),
+      if (isSold && listing.netProceedsMinor != null)
+        (l10n.wardrobeResaleNetProceedsLabel, money(listing.netProceedsMinor!)),
+      if (isSold && listing.profitLossMinor != null)
+        (l10n.wardrobeResaleProfitLossLabel, money(listing.profitLossMinor!)),
+      if (isSold && buyer.isNotEmpty) (l10n.wardrobeResaleBuyerLabel, buyer),
+      if (isSold && listing.soldAt != null)
+        (
+          l10n.wardrobeResaleSoldOnLabel,
+          DateFormat.yMMMd(locale).format(listing.soldAt!.toLocal()),
+        ),
+    ];
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (listing.title != null && listing.title!.isNotEmpty)
+        if (listing.title != null && listing.title!.isNotEmpty) ...[
           Text(
             listing.title!,
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
-          ),
-        const SizedBox(height: 2),
-        Text(
-          'Asking price: $askingStr ${listing.currency}${minStr != null ? " · Floor: $minStr ${listing.currency}" : ""}',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        if (listing.platform != null && listing.platform!.isNotEmpty)
-          Text(
-            'Platform: ${listing.platform}',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
             ),
           ),
+          const SizedBox(height: HoomiSpacing.xs),
+        ],
+        WardrobeDetailRows(rows: rows),
+        if (!isSold && suggested != null && suggested > 0) ...[
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            l10n.wardrobeResaleSuggestedPrice(
+              _money(
+                context,
+                suggested,
+                (listing.suggestedCurrency?.isNotEmpty ?? false)
+                    ? listing.suggestedCurrency!
+                    : currency,
+              ),
+            ),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
       ],
     );
   }
 }
 
-class _ResaleActions extends StatefulWidget {
+class _ResaleActions extends ConsumerStatefulWidget {
   const _ResaleActions({
     required this.itemId,
     required this.listing,
-    required this.state,
-    required this.controller,
     required this.photos,
   });
 
   final String itemId;
   final WardrobeResaleListing listing;
-  final WardrobeResaleState state;
-  final WardrobeResaleController controller;
   final List<WardrobePhoto> photos;
 
   @override
-  State<_ResaleActions> createState() => _ResaleActionsState();
+  ConsumerState<_ResaleActions> createState() => _ResaleActionsState();
 }
 
-class _ResaleActionsState extends State<_ResaleActions> {
-  String _shape = kWardrobeResaleShapes.first;
+class _ResaleActionsState extends ConsumerState<_ResaleActions> {
+  late String _shape = kWardrobeResaleShapes.contains(widget.listing.platform)
+      ? widget.listing.platform!
+      : kWardrobeResaleShapes.first;
+  bool _busy = false;
 
-  @override
-  Widget build(BuildContext context) {
+  WardrobeResaleController get _controller =>
+      ref.read(wardrobeResaleControllerProvider(widget.itemId).notifier);
+
+  WardrobeResaleState get _state =>
+      ref.read(wardrobeResaleControllerProvider(widget.itemId));
+
+  Future<void> _run(
+    Future<bool> Function() action, {
+    required String success,
+    required Object? Function(WardrobeResaleState state) errorOf,
+  }) async {
     final l10n = AppLocalizations.of(context)!;
-    final listing = widget.listing;
-    final controller = widget.controller;
-    final isSold = listing.status == WardrobeResaleStatus.sold;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SegmentedButton<String>(
-          segments: [
-            for (final shape in kWardrobeResaleShapes)
-              ButtonSegment(value: shape, label: Text(shape)),
-          ],
-          selected: {_shape},
-          onSelectionChanged: (selection) =>
-              setState(() => _shape = selection.first),
-        ),
-        const SizedBox(height: HoomiSpacing.sm),
-        Wrap(
-          spacing: HoomiSpacing.xs,
-          runSpacing: HoomiSpacing.xs,
-          children: [
-            if (!isSold) ...[
-              OutlinedButton(
-                onPressed: () => _showReducePriceDialog(context),
-                child: Text(l10n.wardrobeResaleReducePriceAction),
-              ),
-              OutlinedButton(
-                onPressed: () => _showMarkSoldDialog(context),
-                child: Text(l10n.wardrobeResaleMarkSoldAction),
-              ),
-              OutlinedButton(
-                onPressed: controller.delist,
-                child: Text(l10n.wardrobeResaleDelistAction),
-              ),
-            ] else
-              OutlinedButton(
-                onPressed: controller.unmarkSold,
-                child: Text(l10n.wardrobeResaleUnmarkSoldAction),
-              ),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.copy, size: 16),
-              label: Text(l10n.wardrobeResaleCopyDescriptionAction),
-              onPressed: () => _copyDescription(context),
-            ),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.ios_share, size: 16),
-              label: Text(l10n.wardrobeResaleExportAction),
-              onPressed: () => _showExportSheet(context),
-            ),
-          ],
-        ),
-      ],
+    setState(() => _busy = true);
+    final ok = await action();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    final error = errorOf(_state);
+    _snack(
+      context,
+      ok
+          ? success
+          : (error == null
+                ? l10n.wardrobeResaleActionError
+                : userErrorMessage(error, l10n.wardrobeResaleActionError)),
     );
   }
 
-  Future<void> _copyDescription(BuildContext context) async {
+  Future<bool> _confirm(String title, String body, String action) async {
     final l10n = AppLocalizations.of(context)!;
-    final text = await widget.controller.fetchDescription(_shape);
-    await Clipboard.setData(ClipboardData(text: text));
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.wardrobeResaleCopiedSnackbar)),
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(action),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
+  Future<void> _delist() async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await _confirm(
+      l10n.wardrobeResaleDelistConfirmTitle,
+      l10n.wardrobeResaleDelistConfirmBody,
+      l10n.wardrobeResaleDelistAction,
+    );
+    if (!ok || !mounted) return;
+    await _run(
+      _controller.delist,
+      success: l10n.wardrobeResaleDelistSuccess,
+      errorOf: (s) => s.delistError,
+    );
+  }
+
+  Future<void> _relist() => _run(
+    _controller.relist,
+    success: AppLocalizations.of(context)!.wardrobeResaleRelistSuccess,
+    errorOf: (s) => s.updateError,
+  );
+
+  Future<void> _unmark() async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await _confirm(
+      l10n.wardrobeResaleUnmarkConfirmTitle,
+      l10n.wardrobeResaleUnmarkConfirmBody,
+      l10n.wardrobeResaleUnmarkSoldAction,
+    );
+    if (!ok || !mounted) return;
+    await _run(
+      _controller.unmarkSold,
+      success: l10n.wardrobeResaleUnmarkSuccess,
+      errorOf: (s) => s.unmarkSoldError,
+    );
+  }
+
+  Future<void> _reducePrice() async {
+    final l10n = AppLocalizations.of(context)!;
+    final result = await showDialog<(int, String)>(
+      context: context,
+      builder: (_) => _ReducePriceDialog(listing: widget.listing),
+    );
+    if (result == null || !mounted) return;
+    await _run(
+      () => _controller.reducePrice(result.$1, result.$2),
+      success: l10n.wardrobeResaleReduceSuccess,
+      errorOf: (s) => s.reducePriceError,
+    );
+  }
+
+  Future<void> _markSold() async {
+    final l10n = AppLocalizations.of(context)!;
+    final request = await showDialog<WardrobeResaleMarkSoldRequest>(
+      context: context,
+      builder: (_) => _MarkSoldDialog(listing: widget.listing),
+    );
+    if (request == null || !mounted) return;
+    setState(() => _busy = true);
+    var ok = await _controller.markSold(request);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    // A below-floor sale comes back as a warning (HTTP 200), not an error:
+    // read it from the controller's *current* state — the widget's own
+    // snapshot is a frame behind.
+    final warning = _state.pendingWarning;
+    if (!ok && warning != null) {
+      final currency = widget.listing.currency;
+      final detail = (warning.netMinor != null && warning.minMinor != null)
+          ? l10n.wardrobeResaleBelowFloorDetail(
+              _money(context, warning.netMinor!, currency),
+              _money(context, warning.minMinor!, currency),
+            )
+          : l10n.wardrobeResaleBelowFloorWarningBody;
+      final force = await _confirm(
+        l10n.wardrobeResaleBelowFloorWarningTitle,
+        '$detail\n\n${l10n.wardrobeResaleBelowFloorWarningBody}',
+        l10n.wardrobeResaleForceSellAction,
       );
+      if (!mounted) return;
+      if (!force) {
+        _controller.clearMarkSoldFeedback();
+        return;
+      }
+      await _run(
+        () => _controller.markSold(request.copyWith(forceSell: true)),
+        success: l10n.wardrobeResaleSoldSuccess,
+        errorOf: (s) => s.markSoldError,
+      );
+      return;
+    }
+    final error = _state.markSoldError;
+    _snack(
+      context,
+      ok
+          ? l10n.wardrobeResaleSoldSuccess
+          : (error == null
+                ? l10n.wardrobeResaleActionError
+                : userErrorMessage(error, l10n.wardrobeResaleActionError)),
+    );
+  }
+
+  Future<void> _copyDescription() async {
+    final l10n = AppLocalizations.of(context)!;
+    setState(() => _busy = true);
+    try {
+      final text = await _controller.fetchDescription(_shape);
+      await Clipboard.setData(ClipboardData(text: text));
+      if (mounted) _snack(context, l10n.wardrobeResaleCopiedSnackbar);
+    } catch (error) {
+      if (mounted) {
+        _snack(
+          context,
+          userErrorMessage(error, l10n.wardrobeResaleActionError),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  void _showExportSheet(BuildContext context) {
+  void _showExportSheet() {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
+      constraints: const BoxConstraints(maxWidth: 600),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
       builder: (_) => _ExportSheet(
-        controller: widget.controller,
+        controller: _controller,
         photos: widget.photos,
         initialShape: _shape,
       ),
     );
   }
 
-  void _showReducePriceDialog(BuildContext context) {
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final priceCtrl = TextEditingController();
-    final reasonCtrl = TextEditingController(text: 'Price drop');
+    final listing = widget.listing;
+    final isSold = listing.status == WardrobeResaleStatus.sold;
+    final isDelisted = listing.status == WardrobeResaleStatus.delisted;
+    final isDraft = listing.status == WardrobeResaleStatus.draft;
+    final enabled = !_busy;
 
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.wardrobeResaleReducePriceAction),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: HoomiSpacing.xs,
+          runSpacing: HoomiSpacing.xs,
           children: [
-            TextField(
-              controller: priceCtrl,
+            if (!isSold) ...[
+              OutlinedButton.icon(
+                icon: const Icon(Icons.trending_down, size: 18),
+                label: Text(l10n.wardrobeResaleReducePriceAction),
+                onPressed: enabled ? _reducePrice : null,
+              ),
+              FilledButton.tonalIcon(
+                icon: const Icon(Icons.check_circle_outline, size: 18),
+                label: Text(l10n.wardrobeResaleMarkSoldAction),
+                onPressed: enabled ? _markSold : null,
+              ),
+              if (isDelisted || isDraft)
+                OutlinedButton.icon(
+                  key: const ValueKey('wardrobeResaleRelist'),
+                  icon: const Icon(Icons.storefront_outlined, size: 18),
+                  label: Text(l10n.wardrobeResaleRelistAction),
+                  onPressed: enabled ? _relist : null,
+                ),
+              if (!isDelisted)
+                OutlinedButton.icon(
+                  icon: const Icon(
+                    Icons.remove_shopping_cart_outlined,
+                    size: 18,
+                  ),
+                  label: Text(l10n.wardrobeResaleDelistAction),
+                  onPressed: enabled ? _delist : null,
+                ),
+            ] else
+              OutlinedButton.icon(
+                icon: const Icon(Icons.undo, size: 18),
+                label: Text(l10n.wardrobeResaleUnmarkSoldAction),
+                onPressed: enabled ? _unmark : null,
+              ),
+          ],
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        Text(
+          l10n.wardrobeResaleMarketplaceLabel,
+          style: Theme.of(context).textTheme.labelLarge,
+        ),
+        const SizedBox(height: HoomiSpacing.xs),
+        _ShapeChips(
+          value: _shape,
+          onChanged: (shape) => setState(() => _shape = shape),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Wrap(
+          spacing: HoomiSpacing.xs,
+          runSpacing: HoomiSpacing.xs,
+          children: [
+            OutlinedButton.icon(
+              icon: const Icon(Icons.copy, size: 18),
+              label: Text(l10n.wardrobeResaleCopyDescriptionAction),
+              onPressed: enabled ? _copyDescription : null,
+            ),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.ios_share, size: 18),
+              label: Text(l10n.wardrobeResaleExportAction),
+              onPressed: enabled ? _showExportSheet : null,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Marketplace picker as wrapping choice chips — a 3-way SegmentedButton
+/// squeezes "Kleinanzeigen" into a sliver on phones.
+class _ShapeChips extends StatelessWidget {
+  const _ShapeChips({required this.value, required this.onChanged});
+
+  final String value;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: HoomiSpacing.xs,
+      runSpacing: HoomiSpacing.xs,
+      children: [
+        for (final shape in kWardrobeResaleShapes)
+          ChoiceChip(
+            label: Text(wardrobeResalePlatformLabel(shape)),
+            selected: value == shape,
+            onSelected: (_) => onChanged(shape),
+          ),
+      ],
+    );
+  }
+}
+
+class _CreateListingDialog extends ConsumerStatefulWidget {
+  const _CreateListingDialog({required this.itemId});
+
+  final String itemId;
+
+  @override
+  ConsumerState<_CreateListingDialog> createState() =>
+      _CreateListingDialogState();
+}
+
+class _CreateListingDialogState extends ConsumerState<_CreateListingDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _titleCtrl = TextEditingController();
+  final _priceCtrl = TextEditingController();
+  final _minPriceCtrl = TextEditingController();
+  final _descCtrl = TextEditingController();
+  String? _platform;
+  String? _condition;
+  bool _submitting = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _titleCtrl.dispose();
+    _priceCtrl.dispose();
+    _minPriceCtrl.dispose();
+    _descCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context)!;
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    final locale = _localeOf(context);
+    final asking = parseWardrobeMoneyMinor(_priceCtrl.text, locale)!;
+    final min = parseWardrobeMoneyMinor(_minPriceCtrl.text, locale);
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
+    final controller = ref.read(
+      wardrobeResaleControllerProvider(widget.itemId).notifier,
+    );
+    final ok = await controller.createListing(
+      WardrobeResaleCreateListingRequest(
+        title: _titleCtrl.text.trim(),
+        initialAskingPriceMinor: asking,
+        minPriceMinor: min,
+        platform: _platform ?? '',
+        customDescription: _descCtrl.text.trim(),
+        condition: _condition,
+      ),
+    );
+    if (!mounted) return;
+    if (ok) {
+      Navigator.of(context).pop(true);
+      return;
+    }
+    final error = ref
+        .read(wardrobeResaleControllerProvider(widget.itemId))
+        .createError;
+    setState(() {
+      _submitting = false;
+      _error = switch (error) {
+        null => l10n.wardrobeResaleActionError,
+        // 409: a listing already exists (WR18); the section reloads it.
+        ConflictException() => l10n.wardrobeResaleAlreadyListed,
+        _ => userErrorMessage(error, l10n.wardrobeResaleActionError),
+      };
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = _localeOf(context);
+    final moneyFormatters = [
+      FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+    ];
+
+    return AlertDialog(
+      title: Text(l10n.wardrobeResaleCreateAction),
+      scrollable: true,
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              key: const ValueKey('wardrobeResaleTitle'),
+              controller: _titleCtrl,
+              maxLength: 200,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleTitleLabel,
+                counterText: '',
+              ),
+              validator: (v) => (v == null || v.trim().isEmpty)
+                  ? l10n.wardrobeResaleTitleRequired
+                  : null,
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextFormField(
+              key: const ValueKey('wardrobeResaleAskingPrice'),
+              controller: _priceCtrl,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
+              inputFormatters: moneyFormatters,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleAskingPriceLabel,
+              ),
+              validator: (v) {
+                final minor = parseWardrobeMoneyMinor(v ?? '', locale);
+                return (minor == null || minor <= 0)
+                    ? l10n.wardrobeResalePricePositive
+                    : null;
+              },
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextFormField(
+              key: const ValueKey('wardrobeResaleMinPrice'),
+              controller: _minPriceCtrl,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: moneyFormatters,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleMinPriceLabel,
+              ),
+              validator: (v) {
+                if (v == null || v.trim().isEmpty) return null;
+                final minor = parseWardrobeMoneyMinor(v, locale);
+                if (minor == null) return l10n.wardrobeFormPriceInvalid;
+                final asking = parseWardrobeMoneyMinor(_priceCtrl.text, locale);
+                if (asking != null && minor > asking) {
+                  return l10n.wardrobeResaleFloorAboveAsking;
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            DropdownButtonFormField<String?>(
+              initialValue: _platform,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResalePlatformLabel,
+              ),
+              items: [
+                DropdownMenuItem<String?>(
+                  value: null,
+                  child: Text(
+                    l10n.wardrobeResaleNoPlatform,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                for (final shape in kWardrobeResaleShapes)
+                  DropdownMenuItem<String?>(
+                    value: shape,
+                    child: Text(wardrobeResalePlatformLabel(shape)),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _platform = v),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            DropdownButtonFormField<String?>(
+              initialValue: _condition,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleConditionLabel,
+              ),
+              items: [
+                DropdownMenuItem<String?>(
+                  value: null,
+                  child: Text(l10n.wardrobeResaleConditionNotStated),
+                ),
+                for (final condition in kWardrobeResaleConditions)
+                  DropdownMenuItem<String?>(
+                    value: condition,
+                    child: Text(
+                      wardrobeConditionLabel(l10n, condition),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _condition = v),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextFormField(
+              controller: _descCtrl,
+              minLines: 2,
+              maxLines: 4,
+              maxLength: 4000,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleDescriptionLabel,
+                counterText: '',
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _submitting ? null : () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          // Disabled while submitting; a second create is a 409 (WR18).
+          onPressed: _submitting ? null : _submit,
+          child: _submitting
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(l10n.save),
+        ),
+      ],
+    );
+  }
+}
+
+class _ReducePriceDialog extends StatefulWidget {
+  const _ReducePriceDialog({required this.listing});
+
+  final WardrobeResaleListing listing;
+
+  @override
+  State<_ReducePriceDialog> createState() => _ReducePriceDialogState();
+}
+
+class _ReducePriceDialogState extends State<_ReducePriceDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _priceCtrl = TextEditingController();
+  TextEditingController? _reasonCtrl;
+
+  @override
+  void dispose() {
+    _priceCtrl.dispose();
+    _reasonCtrl?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = _localeOf(context);
+    final reasonCtrl = _reasonCtrl ??= TextEditingController(
+      text: l10n.wardrobeResaleReduceReasonDefault,
+    );
+    final current = widget.listing.currentAskingPriceMinor;
+
+    return AlertDialog(
+      title: Text(l10n.wardrobeResaleReducePriceAction),
+      scrollable: true,
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              key: const ValueKey('wardrobeResaleNewPrice'),
+              controller: _priceCtrl,
+              autofocus: true,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+              ],
               decoration: InputDecoration(
                 labelText: l10n.wardrobeResaleNewPriceLabel,
-                hintText: '40.00',
+                helperText: l10n.wardrobeResaleReduceTooHigh(
+                  _money(context, current, widget.listing.currency),
+                ),
               ),
+              validator: (v) {
+                final minor = parseWardrobeMoneyMinor(v ?? '', locale);
+                if (minor == null || minor <= 0) {
+                  return l10n.wardrobeResalePricePositive;
+                }
+                // The backend rejects a "reduction" above the current price.
+                if (minor > current) {
+                  return l10n.wardrobeResaleReduceTooHigh(
+                    _money(context, current, widget.listing.currency),
+                  );
+                }
+                return null;
+              },
             ),
             const SizedBox(height: HoomiSpacing.sm),
             TextField(
@@ -375,143 +870,160 @@ class _ResaleActionsState extends State<_ResaleActions> {
             ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              final val = double.tryParse(priceCtrl.text.trim()) ?? 0.0;
-              final minor = (val * 100).round();
-              if (minor > 0) {
-                widget.controller.reducePrice(minor, reasonCtrl.text.trim());
-                Navigator.of(ctx).pop();
-              }
-            },
-            child: Text(l10n.save),
-          ),
-        ],
       ),
-    );
-  }
-
-  void _showMarkSoldDialog(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final salePriceCtrl = TextEditingController();
-    final feesCtrl = TextEditingController(text: '0');
-    final shippingCtrl = TextEditingController(text: '0');
-    final buyerCtrl = TextEditingController();
-
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.wardrobeResaleMarkSoldAction),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: salePriceCtrl,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResaleSalePriceLabel,
-                  hintText: '45.00',
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextField(
-                controller: feesCtrl,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResaleFeesLabel,
-                  hintText: '2.50',
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextField(
-                controller: shippingCtrl,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResaleShippingLabel,
-                  hintText: '4.99',
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextField(
-                controller: buyerCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.wardrobeResaleBuyerLabel,
-                ),
-              ),
-            ],
-          ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () async {
-              final saleVal = double.tryParse(salePriceCtrl.text.trim()) ?? 0.0;
-              final feesVal = double.tryParse(feesCtrl.text.trim()) ?? 0.0;
-              final shipVal = double.tryParse(shippingCtrl.text.trim()) ?? 0.0;
-
-              final req = WardrobeResaleMarkSoldRequest(
-                salePriceMinor: (saleVal * 100).round(),
-                feesMinor: (feesVal * 100).round(),
-                shippingMinor: (shipVal * 100).round(),
-                buyer: buyerCtrl.text.trim(),
-                forceSell: false,
-              );
-
-              final success = await widget.controller.markSold(req);
-              if (!ctx.mounted) return;
-              Navigator.of(ctx).pop();
-
-              if (!success && widget.state.pendingWarning != null) {
-                // Show below-floor confirmation dialog
-                _showBelowFloorWarningDialog(context, req);
-              }
-            },
-            child: Text(l10n.wardrobeResaleMarkSoldAction),
-          ),
-        ],
-      ),
+        FilledButton(
+          onPressed: () {
+            if (!(_formKey.currentState?.validate() ?? false)) return;
+            Navigator.of(context).pop((
+              parseWardrobeMoneyMinor(_priceCtrl.text, locale)!,
+              reasonCtrl.text.trim(),
+            ));
+          },
+          child: Text(l10n.save),
+        ),
+      ],
     );
   }
+}
 
-  void _showBelowFloorWarningDialog(
-    BuildContext context,
-    WardrobeResaleMarkSoldRequest originalReq,
-  ) {
+class _MarkSoldDialog extends StatefulWidget {
+  const _MarkSoldDialog({required this.listing});
+
+  final WardrobeResaleListing listing;
+
+  @override
+  State<_MarkSoldDialog> createState() => _MarkSoldDialogState();
+}
+
+class _MarkSoldDialogState extends State<_MarkSoldDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _salePriceCtrl = TextEditingController();
+  final _feesCtrl = TextEditingController();
+  final _shippingCtrl = TextEditingController();
+  final _buyerCtrl = TextEditingController();
+  final _trackingCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _salePriceCtrl.dispose();
+    _feesCtrl.dispose();
+    _shippingCtrl.dispose();
+    _buyerCtrl.dispose();
+    _trackingCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.wardrobeResaleBelowFloorWarningTitle),
-        content: Text(l10n.wardrobeResaleBelowFloorWarningBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              widget.controller.markSold(originalReq.copyWith(forceSell: true));
-              Navigator.of(ctx).pop();
-            },
-            child: Text(l10n.wardrobeResaleForceSellAction),
-          ),
-        ],
+    final locale = _localeOf(context);
+    final formatters = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))];
+    String? optionalMoney(String? v) {
+      if (v == null || v.trim().isEmpty) return null;
+      return parseWardrobeMoneyMinor(v, locale) == null
+          ? l10n.wardrobeFormPriceInvalid
+          : null;
+    }
+
+    return AlertDialog(
+      title: Text(l10n.wardrobeResaleMarkSoldAction),
+      scrollable: true,
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              key: const ValueKey('wardrobeResaleSalePrice'),
+              controller: _salePriceCtrl,
+              autofocus: true,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: formatters,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleSalePriceLabel,
+              ),
+              validator: (v) => parseWardrobeMoneyMinor(v ?? '', locale) == null
+                  ? l10n.wardrobeFormPriceInvalid
+                  : null,
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextFormField(
+              controller: _feesCtrl,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: formatters,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleFeesLabel,
+              ),
+              validator: optionalMoney,
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextFormField(
+              controller: _shippingCtrl,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: formatters,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleShippingLabel,
+              ),
+              validator: optionalMoney,
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextFormField(
+              controller: _buyerCtrl,
+              maxLength: 200,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleBuyerLabel,
+                counterText: '',
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextFormField(
+              controller: _trackingCtrl,
+              maxLength: 200,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeResaleTrackingLabel,
+                counterText: '',
+              ),
+            ),
+          ],
+        ),
       ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (!(_formKey.currentState?.validate() ?? false)) return;
+            Navigator.of(context).pop(
+              WardrobeResaleMarkSoldRequest(
+                salePriceMinor: parseWardrobeMoneyMinor(
+                  _salePriceCtrl.text,
+                  locale,
+                )!,
+                feesMinor: parseWardrobeMoneyMinor(_feesCtrl.text, locale) ?? 0,
+                shippingMinor:
+                    parseWardrobeMoneyMinor(_shippingCtrl.text, locale) ?? 0,
+                buyer: _buyerCtrl.text.trim(),
+                tracking: _trackingCtrl.text.trim(),
+              ),
+            );
+          },
+          child: Text(l10n.wardrobeResaleMarkSoldAction),
+        ),
+      ],
     );
   }
 }
@@ -556,73 +1068,74 @@ class _ExportSheetState extends State<_ExportSheet> {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.only(
-          left: HoomiSpacing.lg,
-          right: HoomiSpacing.lg,
+        padding: EdgeInsetsDirectional.only(
+          start: HoomiSpacing.lg,
+          end: HoomiSpacing.lg,
           top: HoomiSpacing.lg,
           bottom: HoomiSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.wardrobeResaleExportAction,
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            SegmentedButton<String>(
-              segments: [
-                for (final shape in kWardrobeResaleShapes)
-                  ButtonSegment(value: shape, label: Text(shape)),
-              ],
-              selected: {_shape},
-              onSelectionChanged: (selection) =>
-                  setState(() => _shape = selection.first),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            if (eligible.isEmpty)
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               Text(
-                l10n.wardrobeResaleExportNoPhotos,
-                style: Theme.of(context).textTheme.bodySmall,
-              )
-            else
-              Wrap(
-                spacing: HoomiSpacing.xs,
-                runSpacing: HoomiSpacing.xs,
-                children: [
-                  for (final photo in eligible)
-                    FilterChip(
-                      label: Text(photo.photoType),
-                      selected: _selected.contains(photo.id),
-                      onSelected: _busy
-                          ? null
-                          : (value) => setState(() {
-                              if (value) {
-                                _selected.add(photo.id);
-                              } else {
-                                _selected.remove(photo.id);
-                              }
-                            }),
-                    ),
-                ],
+                l10n.wardrobeResaleExportAction,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
               ),
-            const SizedBox(height: HoomiSpacing.lg),
-            FilledButton(
-              onPressed: (_busy || _selected.isEmpty) ? null : _export,
-              child: _busy
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                l10n.wardrobeResaleMarketplaceLabel,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: HoomiSpacing.xs),
+              _ShapeChips(
+                value: _shape,
+                onChanged: (shape) => setState(() => _shape = shape),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              if (eligible.isEmpty)
+                Text(
+                  l10n.wardrobeResaleExportNoPhotos,
+                  style: Theme.of(context).textTheme.bodySmall,
+                )
+              else
+                Wrap(
+                  spacing: HoomiSpacing.xs,
+                  runSpacing: HoomiSpacing.xs,
+                  children: [
+                    for (final photo in eligible)
+                      FilterChip(
+                        label: Text(
+                          wardrobePhotoTypeLabel(l10n, photo.photoType),
+                        ),
+                        selected: _selected.contains(photo.id),
+                        onSelected: _busy
+                            ? null
+                            : (value) => setState(() {
+                                if (value) {
+                                  _selected.add(photo.id);
+                                } else {
+                                  _selected.remove(photo.id);
+                                }
+                              }),
                       ),
-                    )
-                  : Text(l10n.wardrobeResaleExportAction),
-            ),
-          ],
+                  ],
+                ),
+              const SizedBox(height: HoomiSpacing.lg),
+              FilledButton(
+                onPressed: (_busy || _selected.isEmpty) ? null : _export,
+                child: _busy
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.wardrobeResaleExportAction),
+              ),
+            ],
+          ),
         ),
       ),
     );

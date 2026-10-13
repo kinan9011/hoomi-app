@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 enum PrintingLabelPresetsStatus {
   initial,
@@ -77,39 +78,48 @@ class PrintingLabelPresetsController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      state = state.copyWith(
-        status: PrintingLabelPresetsStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: _failureStatus(), error: e);
     } catch (e) {
       if (!mounted) return;
-      state = state.copyWith(
-        status: PrintingLabelPresetsStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: _failureStatus(), error: e);
     }
   }
 
+  /// A failed refresh keeps showing the presets already on screen.
+  PrintingLabelPresetsStatus _failureStatus() => state.presets.isEmpty
+      ? PrintingLabelPresetsStatus.failure
+      : PrintingLabelPresetsStatus.loaded;
+
+  /// Local edits must move the status off `empty` (first preset) and back
+  /// onto it (last preset deleted), or the screen shows the wrong view.
+  void _setPresets(List<LabelPreset> presets) {
+    state = state.copyWith(
+      presets: presets,
+      status: presets.isEmpty
+          ? PrintingLabelPresetsStatus.empty
+          : PrintingLabelPresetsStatus.loaded,
+    );
+  }
+
   Future<void> applyCreated(LabelPreset preset) async {
-    state = state.copyWith(presets: [...state.presets, preset]);
+    _setPresets([...state.presets, preset]);
   }
 
   Future<void> applyUpdated(LabelPreset preset) async {
-    state = state.copyWith(
-      presets: [for (final p in state.presets) p.id == preset.id ? preset : p],
-    );
+    _setPresets([
+      for (final p in state.presets) p.id == preset.id ? preset : p,
+    ]);
   }
 
   Future<void> applyDeleted(String id) async {
-    state = state.copyWith(
-      presets: state.presets.where((p) => p.id != id).toList(),
-    );
+    _setPresets(state.presets.where((p) => p.id != id).toList());
   }
 
   /// Full delete flow: repo call then local-state mutation. Surfaces the
   /// repository exception to the caller so the UI can show a snackbar.
   Future<void> deletePreset(String id) async {
-    await _repository.deleteLabelPreset(id, cancelToken: _cancelToken);
+    // Not the refresh token: a refresh would cancel the delete mid-flight.
+    await _repository.deleteLabelPreset(id);
     await applyDeleted(id);
   }
 
@@ -125,6 +135,7 @@ final printingLabelPresetsControllerProvider =
       PrintingLabelPresetsController,
       PrintingLabelPresetsState
     >((ref) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final repo = ref.watch(printingRepositoryProvider);
       return PrintingLabelPresetsController(repo);
     });

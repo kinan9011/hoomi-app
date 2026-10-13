@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'manual_lookup_form.dart';
 
-class DesktopScannerFallback extends StatefulWidget {
-  const DesktopScannerFallback({super.key, required this.onLookup});
+/// Manual-entry scanner body for platforms without camera scanning
+/// (desktop, web). Also reused under the permission / camera-error headers.
+class DesktopScannerFallback extends StatelessWidget {
+  const DesktopScannerFallback({
+    super.key,
+    required this.onLookup,
+    this.header,
+    this.hintText,
+    this.submitLabel,
+    this.busy = false,
+  });
 
   final Future<void> Function(String value) onLookup;
 
-  @override
-  State<DesktopScannerFallback> createState() => _DesktopScannerFallbackState();
-}
-
-class _DesktopScannerFallbackState extends State<DesktopScannerFallback> {
-  final _controller = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  /// Replaces the default "camera scanning is available on mobile" header.
+  final Widget? header;
+  final String? hintText;
+  final String? submitLabel;
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -31,47 +31,27 @@ class _DesktopScannerFallbackState extends State<DesktopScannerFallback> {
 
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(HoomiSpacing.xl),
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              EmptyStateView(
-                icon: Icons.qr_code_scanner_outlined,
-                title: l10n.desktopScannerTitle,
-                subtitle: l10n.desktopScannerBody,
-              ),
+              header ??
+                  EmptyStateView(
+                    icon: Icons.qr_code_scanner_outlined,
+                    title: l10n.desktopScannerTitle,
+                    subtitle: l10n.desktopScannerBody,
+                    padding: EdgeInsets.zero,
+                  ),
               const SizedBox(height: HoomiSpacing.lg),
-              Form(
-                key: _formKey,
-                child: Column(
-                  children: [
-                    TextFormField(
-                      controller: _controller,
-                      validator: (value) =>
-                          value == null || value.trim().isEmpty
-                          ? l10n.desktopLookupEmptyValidation
-                          : null,
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    FilledButton(
-                      onPressed: () async {
-                        if (!_formKey.currentState!.validate()) {
-                          return;
-                        }
-                        await widget.onLookup(_controller.text.trim());
-                      },
-                      child: Text(l10n.desktopLookupButton),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    OutlinedButton.icon(
-                      onPressed: () =>
-                          context.push(Routes.printingScanPrinting_),
-                      icon: const Icon(Icons.qr_code_scanner),
-                      label: Text(l10n.printingScanSpoolFallbackAction),
-                    ),
-                  ],
-                ),
+              ManualLookupForm(
+                onLookup: onLookup,
+                hintText: hintText,
+                submitLabel: submitLabel,
+                busy: busy,
               ),
             ],
           ),

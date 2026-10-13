@@ -53,10 +53,13 @@ class ExchangeRatesListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
+// autoDispose: refetch on every visit (rates change daily, and a kept-alive
+// list would also survive a household switch).
 final exchangeRatesListControllerProvider =
-    StateNotifierProvider<ExchangeRatesListController, ExchangeRatesListState>((
-      ref,
-    ) {
+    StateNotifierProvider.autoDispose<
+      ExchangeRatesListController,
+      ExchangeRatesListState
+    >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ExchangeRatesListController(

@@ -73,11 +73,16 @@ enum PantryUnit {
     }
   }
 
+  /// Tolerant: an unknown wire value (a unit added server-side before the
+  /// app ships it) maps to [piece] instead of throwing — the throw aborted
+  /// parsing of the whole food/supplies list. Enum names (`gram`) and
+  /// case differences are accepted too.
   static PantryUnit fromJson(String value) {
+    final v = value.trim().toLowerCase();
     for (final unit in PantryUnit.values) {
-      if (unit.toJson() == value) return unit;
+      if (unit.toJson() == v || unit.name.toLowerCase() == v) return unit;
     }
-    throw ArgumentError('Unknown PantryUnit value: $value');
+    return PantryUnit.piece;
   }
 }
 

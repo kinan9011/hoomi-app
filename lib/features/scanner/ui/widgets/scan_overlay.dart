@@ -1,9 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 
+/// Camera preview with a dimmed scrim and a centred viewfinder.
+///
+/// The scan window is also passed to [MobileScanner] so only codes inside the
+/// frame are detected (avoids picking up a neighbouring label).
 class ScanOverlay extends StatelessWidget {
   const ScanOverlay({
     super.key,
@@ -14,15 +20,23 @@ class ScanOverlay extends StatelessWidget {
   final MobileScannerController controller;
   final void Function(BarcodeCapture) onDetect;
 
+  /// Viewfinder edge for the available [size]: 70% of the shortest side,
+  /// clamped to 200–320dp so it fits small phones and is not huge on tablets.
+  static double scanSizeFor(Size size) =>
+      (size.shortestSide * 0.7).clamp(200.0, 320.0).toDouble();
+
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final accent =
+        Theme.of(context).extension<HoomiColors>()?.accent ??
+        Theme.of(context).colorScheme.primary;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final shortestSide = constraints.biggest.shortestSide;
-        final scanSize = shortestSide >= 600 ? 320.0 : 280.0;
+        final size = constraints.biggest;
+        final scanSize = math.min(scanSizeFor(size), size.shortestSide);
         final scanWindow = Rect.fromCenter(
-          center: constraints.biggest.center(Offset.zero),
+          // Slightly above centre so the bottom controls do not cover it.
+          center: Offset(size.width / 2, size.height * 0.45),
           width: scanSize,
           height: scanSize,
         );
@@ -43,10 +57,12 @@ class ScanOverlay extends StatelessWidget {
                   return const SizedBox.shrink();
                 }
 
-                return CustomPaint(
-                  painter: _ScannerOverlayPainter(
-                    scanWindow: scanWindow,
-                    accentColor: colors.accent,
+                return IgnorePointer(
+                  child: CustomPaint(
+                    painter: _ScannerOverlayPainter(
+                      scanWindow: scanWindow,
+                      accentColor: accent,
+                    ),
                   ),
                 );
               },
@@ -74,21 +90,51 @@ class _ScannerOverlayPainter extends CustomPainter {
       scanWindow,
       const Radius.circular(HoomiSpacing.radiusLg),
     );
-    final cutoutPath = Path()..addRRect(cutout);
     final overlay = Path.combine(
       PathOperation.difference,
       backgroundPath,
-      cutoutPath,
+      Path()..addRRect(cutout),
     );
 
-    canvas.drawPath(overlay, Paint()..color = const Color(0xAA000000));
+    canvas.drawPath(overlay, Paint()..color = const Color(0x99000000));
     canvas.drawRRect(
       cutout,
       Paint()
         ..color = accentColor
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3,
+        ..strokeWidth = 2,
     );
+
+    // White corner brackets: readable on any camera image and with any
+    // accent palette (some accents are too dark against the scrim).
+    final corner = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+    final len = scanWindow.width * 0.14;
+    final r = scanWindow;
+    final paths = [
+      Path()
+        ..moveTo(r.left, r.top + len)
+        ..lineTo(r.left, r.top)
+        ..lineTo(r.left + len, r.top),
+      Path()
+        ..moveTo(r.right - len, r.top)
+        ..lineTo(r.right, r.top)
+        ..lineTo(r.right, r.top + len),
+      Path()
+        ..moveTo(r.left, r.bottom - len)
+        ..lineTo(r.left, r.bottom)
+        ..lineTo(r.left + len, r.bottom),
+      Path()
+        ..moveTo(r.right - len, r.bottom)
+        ..lineTo(r.right, r.bottom)
+        ..lineTo(r.right, r.bottom - len),
+    ];
+    for (final p in paths) {
+      canvas.drawPath(p, corner);
+    }
   }
 
   @override

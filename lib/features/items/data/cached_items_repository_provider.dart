@@ -15,13 +15,11 @@ import 'items_repository.dart';
 /// Cache-aware repository that should be used in production.
 ///
 /// Swaps in place of the raw `itemsRepositoryProvider` via the
-/// `ProviderScope` override in `lib/main.dart`. The decorator caches
-/// list / detail / path / lending / condition / maintenance / asset /
-/// trash / active-lending reads and writes them through to the
-/// `CachedEntities` table keyed by `group_id` (hashed from the active
-/// string group id). Mutations (Phase 159) enqueue to the outbox and
-/// block QR / print / deep-link operations against client- ids via
-/// the [PendingSyncGuard].
+/// `ProviderScope` override in `lib/main.dart`. Reads are network-first and
+/// written through to the `CachedEntities` table keyed by `group_id`
+/// (hashed from the active string group id); the cache answers while
+/// offline. Mutations enqueue to the outbox and block QR / print /
+/// deep-link operations against client- ids via the [PendingSyncGuard].
 final cachedItemsRepositoryProvider = Provider<ItemsRepository>((ref) {
   final decorator = CachedItemsRepository(
     inner: ItemsRepository(ref.watch(dioProvider)),
@@ -34,6 +32,7 @@ final cachedItemsRepositoryProvider = Provider<ItemsRepository>((ref) {
     localMutationBus: ref.watch(localMutationEventBusProvider),
     pendingSyncRegistry: ref.watch(pendingSyncRegistryProvider),
     pendingSyncGuard: ref.watch(pendingSyncGuardProvider),
+    isOnline: () => ref.read(onlineStatusProvider).valueOrNull ?? true,
   );
 
   // Background refresh on offline → online transitions.

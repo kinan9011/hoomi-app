@@ -24,9 +24,17 @@ mixin _$WardrobeTrip {
   String get id => throw _privateConstructorUsedError;
   String get groupId => throw _privateConstructorUsedError;
   String get destination => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(
+    readValue: _readStartDay,
+    fromJson: _tripDayFromJson,
+    toJson: _tripDayToJson,
+  )
   DateTime get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(
+    readValue: _readEndDay,
+    fromJson: _tripDayFromJson,
+    toJson: _tripDayToJson,
+  )
   DateTime get endDate => throw _privateConstructorUsedError;
   String? get weatherSnapshot => throw _privateConstructorUsedError;
   String? get activitiesJson => throw _privateConstructorUsedError;
@@ -39,7 +47,10 @@ mixin _$WardrobeTrip {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-  DateTime get updatedAt => throw _privateConstructorUsedError;
+  DateTime get updatedAt => throw _privateConstructorUsedError; // WR36: time of the latest warnings run (clean runs included); null
+  // until the first run.
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get lastEvaluatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeTrip to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -62,9 +73,17 @@ abstract class $WardrobeTripCopyWith<$Res> {
     String id,
     String groupId,
     String destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readStartDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     DateTime startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readEndDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     DateTime endDate,
     String? weatherSnapshot,
     String? activitiesJson,
@@ -78,6 +97,11 @@ abstract class $WardrobeTripCopyWith<$Res> {
     DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime updatedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastEvaluatedAt,
   });
 }
 
@@ -111,6 +135,7 @@ class _$WardrobeTripCopyWithImpl<$Res, $Val extends WardrobeTrip>
     Object? returnedCount = null,
     Object? createdAt = null,
     Object? updatedAt = null,
+    Object? lastEvaluatedAt = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -174,6 +199,10 @@ class _$WardrobeTripCopyWithImpl<$Res, $Val extends WardrobeTrip>
                 ? _value.updatedAt
                 : updatedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime,
+            lastEvaluatedAt: freezed == lastEvaluatedAt
+                ? _value.lastEvaluatedAt
+                : lastEvaluatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
           )
           as $Val,
     );
@@ -193,9 +222,17 @@ abstract class _$$WardrobeTripImplCopyWith<$Res>
     String id,
     String groupId,
     String destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readStartDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     DateTime startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readEndDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     DateTime endDate,
     String? weatherSnapshot,
     String? activitiesJson,
@@ -209,6 +246,11 @@ abstract class _$$WardrobeTripImplCopyWith<$Res>
     DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime updatedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastEvaluatedAt,
   });
 }
 
@@ -241,6 +283,7 @@ class __$$WardrobeTripImplCopyWithImpl<$Res>
     Object? returnedCount = null,
     Object? createdAt = null,
     Object? updatedAt = null,
+    Object? lastEvaluatedAt = freezed,
   }) {
     return _then(
       _$WardrobeTripImpl(
@@ -304,6 +347,10 @@ class __$$WardrobeTripImplCopyWithImpl<$Res>
             ? _value.updatedAt
             : updatedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime,
+        lastEvaluatedAt: freezed == lastEvaluatedAt
+            ? _value.lastEvaluatedAt
+            : lastEvaluatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
       ),
     );
   }
@@ -317,9 +364,17 @@ class _$WardrobeTripImpl implements _WardrobeTrip {
     required this.id,
     required this.groupId,
     required this.destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readStartDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     required this.startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readEndDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     required this.endDate,
     this.weatherSnapshot,
     this.activitiesJson,
@@ -333,6 +388,11 @@ class _$WardrobeTripImpl implements _WardrobeTrip {
     required this.createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.updatedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.lastEvaluatedAt,
   });
 
   factory _$WardrobeTripImpl.fromJson(Map<String, dynamic> json) =>
@@ -345,10 +405,18 @@ class _$WardrobeTripImpl implements _WardrobeTrip {
   @override
   final String destination;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(
+    readValue: _readStartDay,
+    fromJson: _tripDayFromJson,
+    toJson: _tripDayToJson,
+  )
   final DateTime startDate;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(
+    readValue: _readEndDay,
+    fromJson: _tripDayFromJson,
+    toJson: _tripDayToJson,
+  )
   final DateTime endDate;
   @override
   final String? weatherSnapshot;
@@ -377,10 +445,15 @@ class _$WardrobeTripImpl implements _WardrobeTrip {
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime updatedAt;
+  // WR36: time of the latest warnings run (clean runs included); null
+  // until the first run.
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? lastEvaluatedAt;
 
   @override
   String toString() {
-    return 'WardrobeTrip(id: $id, groupId: $groupId, destination: $destination, startDate: $startDate, endDate: $endDate, weatherSnapshot: $weatherSnapshot, activitiesJson: $activitiesJson, luggageCapacity: $luggageCapacity, laundryAvailable: $laundryAvailable, notes: $notes, packedCount: $packedCount, missingCount: $missingCount, returnedCount: $returnedCount, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'WardrobeTrip(id: $id, groupId: $groupId, destination: $destination, startDate: $startDate, endDate: $endDate, weatherSnapshot: $weatherSnapshot, activitiesJson: $activitiesJson, luggageCapacity: $luggageCapacity, laundryAvailable: $laundryAvailable, notes: $notes, packedCount: $packedCount, missingCount: $missingCount, returnedCount: $returnedCount, createdAt: $createdAt, updatedAt: $updatedAt, lastEvaluatedAt: $lastEvaluatedAt)';
   }
 
   @override
@@ -413,7 +486,9 @@ class _$WardrobeTripImpl implements _WardrobeTrip {
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt));
+                other.updatedAt == updatedAt) &&
+            (identical(other.lastEvaluatedAt, lastEvaluatedAt) ||
+                other.lastEvaluatedAt == lastEvaluatedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -435,6 +510,7 @@ class _$WardrobeTripImpl implements _WardrobeTrip {
     returnedCount,
     createdAt,
     updatedAt,
+    lastEvaluatedAt,
   );
 
   /// Create a copy of WardrobeTrip
@@ -456,9 +532,17 @@ abstract class _WardrobeTrip implements WardrobeTrip {
     required final String id,
     required final String groupId,
     required final String destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readStartDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     required final DateTime startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(
+      readValue: _readEndDay,
+      fromJson: _tripDayFromJson,
+      toJson: _tripDayToJson,
+    )
     required final DateTime endDate,
     final String? weatherSnapshot,
     final String? activitiesJson,
@@ -472,6 +556,11 @@ abstract class _WardrobeTrip implements WardrobeTrip {
     required final DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime updatedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? lastEvaluatedAt,
   }) = _$WardrobeTripImpl;
 
   factory _WardrobeTrip.fromJson(Map<String, dynamic> json) =
@@ -484,10 +573,18 @@ abstract class _WardrobeTrip implements WardrobeTrip {
   @override
   String get destination;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(
+    readValue: _readStartDay,
+    fromJson: _tripDayFromJson,
+    toJson: _tripDayToJson,
+  )
   DateTime get startDate;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(
+    readValue: _readEndDay,
+    fromJson: _tripDayFromJson,
+    toJson: _tripDayToJson,
+  )
   DateTime get endDate;
   @override
   String? get weatherSnapshot;
@@ -510,7 +607,11 @@ abstract class _WardrobeTrip implements WardrobeTrip {
   DateTime get createdAt;
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-  DateTime get updatedAt;
+  DateTime get updatedAt; // WR36: time of the latest warnings run (clean runs included); null
+  // until the first run.
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get lastEvaluatedAt;
 
   /// Create a copy of WardrobeTrip
   /// with the given fields replaced by the non-null parameter values.
@@ -529,9 +630,9 @@ WardrobeTripWriteRequest _$WardrobeTripWriteRequestFromJson(
 /// @nodoc
 mixin _$WardrobeTripWriteRequest {
   String get destination => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
   DateTime get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
   DateTime get endDate => throw _privateConstructorUsedError;
   String? get weatherSnapshot => throw _privateConstructorUsedError;
   String? get activitiesJson => throw _privateConstructorUsedError;
@@ -558,9 +659,9 @@ abstract class $WardrobeTripWriteRequestCopyWith<$Res> {
   @useResult
   $Res call({
     String destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     DateTime startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     DateTime endDate,
     String? weatherSnapshot,
     String? activitiesJson,
@@ -648,9 +749,9 @@ abstract class _$$WardrobeTripWriteRequestImplCopyWith<$Res>
   @useResult
   $Res call({
     String destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     DateTime startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     DateTime endDate,
     String? weatherSnapshot,
     String? activitiesJson,
@@ -732,9 +833,9 @@ class __$$WardrobeTripWriteRequestImplCopyWithImpl<$Res>
 class _$WardrobeTripWriteRequestImpl implements _WardrobeTripWriteRequest {
   const _$WardrobeTripWriteRequestImpl({
     required this.destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     required this.startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     required this.endDate,
     this.weatherSnapshot,
     this.activitiesJson,
@@ -749,10 +850,10 @@ class _$WardrobeTripWriteRequestImpl implements _WardrobeTripWriteRequest {
   @override
   final String destination;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
   final DateTime startDate;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
   final DateTime endDate;
   @override
   final String? weatherSnapshot;
@@ -827,9 +928,9 @@ class _$WardrobeTripWriteRequestImpl implements _WardrobeTripWriteRequest {
 abstract class _WardrobeTripWriteRequest implements WardrobeTripWriteRequest {
   const factory _WardrobeTripWriteRequest({
     required final String destination,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     required final DateTime startDate,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
     required final DateTime endDate,
     final String? weatherSnapshot,
     final String? activitiesJson,
@@ -844,10 +945,10 @@ abstract class _WardrobeTripWriteRequest implements WardrobeTripWriteRequest {
   @override
   String get destination;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
   DateTime get startDate;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  @JsonKey(fromJson: _tripDayFromJson, toJson: _tripDayToJson)
   DateTime get endDate;
   @override
   String? get weatherSnapshot;
@@ -865,376 +966,6 @@ abstract class _WardrobeTripWriteRequest implements WardrobeTripWriteRequest {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$WardrobeTripWriteRequestImplCopyWith<_$WardrobeTripWriteRequestImpl>
-  get copyWith => throw _privateConstructorUsedError;
-}
-
-WardrobeTripUpdateRequest _$WardrobeTripUpdateRequestFromJson(
-  Map<String, dynamic> json,
-) {
-  return _WardrobeTripUpdateRequest.fromJson(json);
-}
-
-/// @nodoc
-mixin _$WardrobeTripUpdateRequest {
-  String? get destination => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate => throw _privateConstructorUsedError;
-  String? get weatherSnapshot => throw _privateConstructorUsedError;
-  String? get activitiesJson => throw _privateConstructorUsedError;
-  String? get luggageCapacity => throw _privateConstructorUsedError;
-  bool? get laundryAvailable => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
-
-  /// Serializes this WardrobeTripUpdateRequest to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of WardrobeTripUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $WardrobeTripUpdateRequestCopyWith<WardrobeTripUpdateRequest> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $WardrobeTripUpdateRequestCopyWith<$Res> {
-  factory $WardrobeTripUpdateRequestCopyWith(
-    WardrobeTripUpdateRequest value,
-    $Res Function(WardrobeTripUpdateRequest) then,
-  ) = _$WardrobeTripUpdateRequestCopyWithImpl<$Res, WardrobeTripUpdateRequest>;
-  @useResult
-  $Res call({
-    String? destination,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-    String? weatherSnapshot,
-    String? activitiesJson,
-    String? luggageCapacity,
-    bool? laundryAvailable,
-    String? notes,
-  });
-}
-
-/// @nodoc
-class _$WardrobeTripUpdateRequestCopyWithImpl<
-  $Res,
-  $Val extends WardrobeTripUpdateRequest
->
-    implements $WardrobeTripUpdateRequestCopyWith<$Res> {
-  _$WardrobeTripUpdateRequestCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of WardrobeTripUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? destination = freezed,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
-    Object? weatherSnapshot = freezed,
-    Object? activitiesJson = freezed,
-    Object? luggageCapacity = freezed,
-    Object? laundryAvailable = freezed,
-    Object? notes = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            destination: freezed == destination
-                ? _value.destination
-                : destination // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            weatherSnapshot: freezed == weatherSnapshot
-                ? _value.weatherSnapshot
-                : weatherSnapshot // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            activitiesJson: freezed == activitiesJson
-                ? _value.activitiesJson
-                : activitiesJson // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            luggageCapacity: freezed == luggageCapacity
-                ? _value.luggageCapacity
-                : luggageCapacity // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            laundryAvailable: freezed == laundryAvailable
-                ? _value.laundryAvailable
-                : laundryAvailable // ignore: cast_nullable_to_non_nullable
-                      as bool?,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$WardrobeTripUpdateRequestImplCopyWith<$Res>
-    implements $WardrobeTripUpdateRequestCopyWith<$Res> {
-  factory _$$WardrobeTripUpdateRequestImplCopyWith(
-    _$WardrobeTripUpdateRequestImpl value,
-    $Res Function(_$WardrobeTripUpdateRequestImpl) then,
-  ) = __$$WardrobeTripUpdateRequestImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String? destination,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-    String? weatherSnapshot,
-    String? activitiesJson,
-    String? luggageCapacity,
-    bool? laundryAvailable,
-    String? notes,
-  });
-}
-
-/// @nodoc
-class __$$WardrobeTripUpdateRequestImplCopyWithImpl<$Res>
-    extends
-        _$WardrobeTripUpdateRequestCopyWithImpl<
-          $Res,
-          _$WardrobeTripUpdateRequestImpl
-        >
-    implements _$$WardrobeTripUpdateRequestImplCopyWith<$Res> {
-  __$$WardrobeTripUpdateRequestImplCopyWithImpl(
-    _$WardrobeTripUpdateRequestImpl _value,
-    $Res Function(_$WardrobeTripUpdateRequestImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of WardrobeTripUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? destination = freezed,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
-    Object? weatherSnapshot = freezed,
-    Object? activitiesJson = freezed,
-    Object? luggageCapacity = freezed,
-    Object? laundryAvailable = freezed,
-    Object? notes = freezed,
-  }) {
-    return _then(
-      _$WardrobeTripUpdateRequestImpl(
-        destination: freezed == destination
-            ? _value.destination
-            : destination // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        weatherSnapshot: freezed == weatherSnapshot
-            ? _value.weatherSnapshot
-            : weatherSnapshot // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        activitiesJson: freezed == activitiesJson
-            ? _value.activitiesJson
-            : activitiesJson // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        luggageCapacity: freezed == luggageCapacity
-            ? _value.luggageCapacity
-            : luggageCapacity // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        laundryAvailable: freezed == laundryAvailable
-            ? _value.laundryAvailable
-            : laundryAvailable // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-
-@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-class _$WardrobeTripUpdateRequestImpl implements _WardrobeTripUpdateRequest {
-  const _$WardrobeTripUpdateRequestImpl({
-    this.destination,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
-    this.weatherSnapshot,
-    this.activitiesJson,
-    this.luggageCapacity,
-    this.laundryAvailable,
-    this.notes,
-  });
-
-  factory _$WardrobeTripUpdateRequestImpl.fromJson(Map<String, dynamic> json) =>
-      _$$WardrobeTripUpdateRequestImplFromJson(json);
-
-  @override
-  final String? destination;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? startDate;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? endDate;
-  @override
-  final String? weatherSnapshot;
-  @override
-  final String? activitiesJson;
-  @override
-  final String? luggageCapacity;
-  @override
-  final bool? laundryAvailable;
-  @override
-  final String? notes;
-
-  @override
-  String toString() {
-    return 'WardrobeTripUpdateRequest(destination: $destination, startDate: $startDate, endDate: $endDate, weatherSnapshot: $weatherSnapshot, activitiesJson: $activitiesJson, luggageCapacity: $luggageCapacity, laundryAvailable: $laundryAvailable, notes: $notes)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$WardrobeTripUpdateRequestImpl &&
-            (identical(other.destination, destination) ||
-                other.destination == destination) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate) &&
-            (identical(other.weatherSnapshot, weatherSnapshot) ||
-                other.weatherSnapshot == weatherSnapshot) &&
-            (identical(other.activitiesJson, activitiesJson) ||
-                other.activitiesJson == activitiesJson) &&
-            (identical(other.luggageCapacity, luggageCapacity) ||
-                other.luggageCapacity == luggageCapacity) &&
-            (identical(other.laundryAvailable, laundryAvailable) ||
-                other.laundryAvailable == laundryAvailable) &&
-            (identical(other.notes, notes) || other.notes == notes));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    destination,
-    startDate,
-    endDate,
-    weatherSnapshot,
-    activitiesJson,
-    luggageCapacity,
-    laundryAvailable,
-    notes,
-  );
-
-  /// Create a copy of WardrobeTripUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$WardrobeTripUpdateRequestImplCopyWith<_$WardrobeTripUpdateRequestImpl>
-  get copyWith =>
-      __$$WardrobeTripUpdateRequestImplCopyWithImpl<
-        _$WardrobeTripUpdateRequestImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$WardrobeTripUpdateRequestImplToJson(this);
-  }
-}
-
-abstract class _WardrobeTripUpdateRequest implements WardrobeTripUpdateRequest {
-  const factory _WardrobeTripUpdateRequest({
-    final String? destination,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
-    final String? weatherSnapshot,
-    final String? activitiesJson,
-    final String? luggageCapacity,
-    final bool? laundryAvailable,
-    final String? notes,
-  }) = _$WardrobeTripUpdateRequestImpl;
-
-  factory _WardrobeTripUpdateRequest.fromJson(Map<String, dynamic> json) =
-      _$WardrobeTripUpdateRequestImpl.fromJson;
-
-  @override
-  String? get destination;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate;
-  @override
-  String? get weatherSnapshot;
-  @override
-  String? get activitiesJson;
-  @override
-  String? get luggageCapacity;
-  @override
-  bool? get laundryAvailable;
-  @override
-  String? get notes;
-
-  /// Create a copy of WardrobeTripUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WardrobeTripUpdateRequestImplCopyWith<_$WardrobeTripUpdateRequestImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
 
@@ -2281,7 +2012,13 @@ mixin _$WardrobePackingFinding {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get dismissedAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-  DateTime get evaluatedAt => throw _privateConstructorUsedError;
+  DateTime get evaluatedAt => throw _privateConstructorUsedError; // WR36/WR37: stable identity across runs (dismissals share it), the
+  // machine-readable reason, and whether the row is a current warning
+  // (latest run, not dismissed).
+  String? get key => throw _privateConstructorUsedError;
+  String? get code => throw _privateConstructorUsedError;
+  Map<String, dynamic> get params => throw _privateConstructorUsedError;
+  bool get current => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobePackingFinding to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2316,6 +2053,10 @@ abstract class $WardrobePackingFindingCopyWith<$Res> {
     DateTime? dismissedAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime evaluatedAt,
+    String? key,
+    String? code,
+    Map<String, dynamic> params,
+    bool current,
   });
 }
 
@@ -2347,6 +2088,10 @@ class _$WardrobePackingFindingCopyWithImpl<
     Object? dismissed = null,
     Object? dismissedAt = freezed,
     Object? evaluatedAt = null,
+    Object? key = freezed,
+    Object? code = freezed,
+    Object? params = null,
+    Object? current = null,
   }) {
     return _then(
       _value.copyWith(
@@ -2390,6 +2135,22 @@ class _$WardrobePackingFindingCopyWithImpl<
                 ? _value.evaluatedAt
                 : evaluatedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime,
+            key: freezed == key
+                ? _value.key
+                : key // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            code: freezed == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            params: null == params
+                ? _value.params
+                : params // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+            current: null == current
+                ? _value.current
+                : current // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -2421,6 +2182,10 @@ abstract class _$$WardrobePackingFindingImplCopyWith<$Res>
     DateTime? dismissedAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime evaluatedAt,
+    String? key,
+    String? code,
+    Map<String, dynamic> params,
+    bool current,
   });
 }
 
@@ -2449,6 +2214,10 @@ class __$$WardrobePackingFindingImplCopyWithImpl<$Res>
     Object? dismissed = null,
     Object? dismissedAt = freezed,
     Object? evaluatedAt = null,
+    Object? key = freezed,
+    Object? code = freezed,
+    Object? params = null,
+    Object? current = null,
   }) {
     return _then(
       _$WardrobePackingFindingImpl(
@@ -2492,6 +2261,22 @@ class __$$WardrobePackingFindingImplCopyWithImpl<$Res>
             ? _value.evaluatedAt
             : evaluatedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime,
+        key: freezed == key
+            ? _value.key
+            : key // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        code: freezed == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        params: null == params
+            ? _value._params
+            : params // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+        current: null == current
+            ? _value.current
+            : current // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -2517,7 +2302,11 @@ class _$WardrobePackingFindingImpl implements _WardrobePackingFinding {
     this.dismissedAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.evaluatedAt,
-  });
+    this.key,
+    this.code,
+    final Map<String, dynamic> params = const <String, dynamic>{},
+    this.current = false,
+  }) : _params = params;
 
   factory _$WardrobePackingFindingImpl.fromJson(Map<String, dynamic> json) =>
       _$$WardrobePackingFindingImplFromJson(json);
@@ -2545,10 +2334,29 @@ class _$WardrobePackingFindingImpl implements _WardrobePackingFinding {
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime evaluatedAt;
+  // WR36/WR37: stable identity across runs (dismissals share it), the
+  // machine-readable reason, and whether the row is a current warning
+  // (latest run, not dismissed).
+  @override
+  final String? key;
+  @override
+  final String? code;
+  final Map<String, dynamic> _params;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get params {
+    if (_params is EqualUnmodifiableMapView) return _params;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_params);
+  }
+
+  @override
+  @JsonKey()
+  final bool current;
 
   @override
   String toString() {
-    return 'WardrobePackingFinding(id: $id, tripId: $tripId, itemId: $itemId, source: $source, severity: $severity, subjectSummary: $subjectSummary, explanation: $explanation, dismissed: $dismissed, dismissedAt: $dismissedAt, evaluatedAt: $evaluatedAt)';
+    return 'WardrobePackingFinding(id: $id, tripId: $tripId, itemId: $itemId, source: $source, severity: $severity, subjectSummary: $subjectSummary, explanation: $explanation, dismissed: $dismissed, dismissedAt: $dismissedAt, evaluatedAt: $evaluatedAt, key: $key, code: $code, params: $params, current: $current)';
   }
 
   @override
@@ -2571,7 +2379,11 @@ class _$WardrobePackingFindingImpl implements _WardrobePackingFinding {
             (identical(other.dismissedAt, dismissedAt) ||
                 other.dismissedAt == dismissedAt) &&
             (identical(other.evaluatedAt, evaluatedAt) ||
-                other.evaluatedAt == evaluatedAt));
+                other.evaluatedAt == evaluatedAt) &&
+            (identical(other.key, key) || other.key == key) &&
+            (identical(other.code, code) || other.code == code) &&
+            const DeepCollectionEquality().equals(other._params, _params) &&
+            (identical(other.current, current) || other.current == current));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2588,6 +2400,10 @@ class _$WardrobePackingFindingImpl implements _WardrobePackingFinding {
     dismissed,
     dismissedAt,
     evaluatedAt,
+    key,
+    code,
+    const DeepCollectionEquality().hash(_params),
+    current,
   );
 
   /// Create a copy of WardrobePackingFinding
@@ -2625,6 +2441,10 @@ abstract class _WardrobePackingFinding implements WardrobePackingFinding {
     final DateTime? dismissedAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime evaluatedAt,
+    final String? key,
+    final String? code,
+    final Map<String, dynamic> params,
+    final bool current,
   }) = _$WardrobePackingFindingImpl;
 
   factory _WardrobePackingFinding.fromJson(Map<String, dynamic> json) =
@@ -2651,7 +2471,17 @@ abstract class _WardrobePackingFinding implements WardrobePackingFinding {
   DateTime? get dismissedAt;
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
-  DateTime get evaluatedAt;
+  DateTime get evaluatedAt; // WR36/WR37: stable identity across runs (dismissals share it), the
+  // machine-readable reason, and whether the row is a current warning
+  // (latest run, not dismissed).
+  @override
+  String? get key;
+  @override
+  String? get code;
+  @override
+  Map<String, dynamic> get params;
+  @override
+  bool get current;
 
   /// Create a copy of WardrobePackingFinding
   /// with the given fields replaced by the non-null parameter values.
@@ -2672,6 +2502,8 @@ mixin _$WardrobeTripDetailResponse {
   WardrobeTrip get trip => throw _privateConstructorUsedError;
   List<WardrobePackListItem> get items => throw _privateConstructorUsedError;
   List<WardrobePackingFinding> get findings =>
+      throw _privateConstructorUsedError; // WR36: the latest run minus dismissed findings, computed server-side.
+  List<WardrobePackingFinding> get currentFindings =>
       throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeTripDetailResponse to a JSON map.
@@ -2699,6 +2531,7 @@ abstract class $WardrobeTripDetailResponseCopyWith<$Res> {
     WardrobeTrip trip,
     List<WardrobePackListItem> items,
     List<WardrobePackingFinding> findings,
+    List<WardrobePackingFinding> currentFindings,
   });
 
   $WardrobeTripCopyWith<$Res> get trip;
@@ -2725,6 +2558,7 @@ class _$WardrobeTripDetailResponseCopyWithImpl<
     Object? trip = null,
     Object? items = null,
     Object? findings = null,
+    Object? currentFindings = null,
   }) {
     return _then(
       _value.copyWith(
@@ -2739,6 +2573,10 @@ class _$WardrobeTripDetailResponseCopyWithImpl<
             findings: null == findings
                 ? _value.findings
                 : findings // ignore: cast_nullable_to_non_nullable
+                      as List<WardrobePackingFinding>,
+            currentFindings: null == currentFindings
+                ? _value.currentFindings
+                : currentFindings // ignore: cast_nullable_to_non_nullable
                       as List<WardrobePackingFinding>,
           )
           as $Val,
@@ -2769,6 +2607,7 @@ abstract class _$$WardrobeTripDetailResponseImplCopyWith<$Res>
     WardrobeTrip trip,
     List<WardrobePackListItem> items,
     List<WardrobePackingFinding> findings,
+    List<WardrobePackingFinding> currentFindings,
   });
 
   @override
@@ -2796,6 +2635,7 @@ class __$$WardrobeTripDetailResponseImplCopyWithImpl<$Res>
     Object? trip = null,
     Object? items = null,
     Object? findings = null,
+    Object? currentFindings = null,
   }) {
     return _then(
       _$WardrobeTripDetailResponseImpl(
@@ -2811,6 +2651,10 @@ class __$$WardrobeTripDetailResponseImplCopyWithImpl<$Res>
             ? _value._findings
             : findings // ignore: cast_nullable_to_non_nullable
                   as List<WardrobePackingFinding>,
+        currentFindings: null == currentFindings
+            ? _value._currentFindings
+            : currentFindings // ignore: cast_nullable_to_non_nullable
+                  as List<WardrobePackingFinding>,
       ),
     );
   }
@@ -2825,8 +2669,11 @@ class _$WardrobeTripDetailResponseImpl implements _WardrobeTripDetailResponse {
     final List<WardrobePackListItem> items = const <WardrobePackListItem>[],
     final List<WardrobePackingFinding> findings =
         const <WardrobePackingFinding>[],
+    final List<WardrobePackingFinding> currentFindings =
+        const <WardrobePackingFinding>[],
   }) : _items = items,
-       _findings = findings;
+       _findings = findings,
+       _currentFindings = currentFindings;
 
   factory _$WardrobeTripDetailResponseImpl.fromJson(
     Map<String, dynamic> json,
@@ -2852,9 +2699,20 @@ class _$WardrobeTripDetailResponseImpl implements _WardrobeTripDetailResponse {
     return EqualUnmodifiableListView(_findings);
   }
 
+  // WR36: the latest run minus dismissed findings, computed server-side.
+  final List<WardrobePackingFinding> _currentFindings;
+  // WR36: the latest run minus dismissed findings, computed server-side.
+  @override
+  @JsonKey()
+  List<WardrobePackingFinding> get currentFindings {
+    if (_currentFindings is EqualUnmodifiableListView) return _currentFindings;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_currentFindings);
+  }
+
   @override
   String toString() {
-    return 'WardrobeTripDetailResponse(trip: $trip, items: $items, findings: $findings)';
+    return 'WardrobeTripDetailResponse(trip: $trip, items: $items, findings: $findings, currentFindings: $currentFindings)';
   }
 
   @override
@@ -2864,7 +2722,11 @@ class _$WardrobeTripDetailResponseImpl implements _WardrobeTripDetailResponse {
             other is _$WardrobeTripDetailResponseImpl &&
             (identical(other.trip, trip) || other.trip == trip) &&
             const DeepCollectionEquality().equals(other._items, _items) &&
-            const DeepCollectionEquality().equals(other._findings, _findings));
+            const DeepCollectionEquality().equals(other._findings, _findings) &&
+            const DeepCollectionEquality().equals(
+              other._currentFindings,
+              _currentFindings,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2874,6 +2736,7 @@ class _$WardrobeTripDetailResponseImpl implements _WardrobeTripDetailResponse {
     trip,
     const DeepCollectionEquality().hash(_items),
     const DeepCollectionEquality().hash(_findings),
+    const DeepCollectionEquality().hash(_currentFindings),
   );
 
   /// Create a copy of WardrobeTripDetailResponse
@@ -2899,6 +2762,7 @@ abstract class _WardrobeTripDetailResponse
     required final WardrobeTrip trip,
     final List<WardrobePackListItem> items,
     final List<WardrobePackingFinding> findings,
+    final List<WardrobePackingFinding> currentFindings,
   }) = _$WardrobeTripDetailResponseImpl;
 
   factory _WardrobeTripDetailResponse.fromJson(Map<String, dynamic> json) =
@@ -2909,7 +2773,9 @@ abstract class _WardrobeTripDetailResponse
   @override
   List<WardrobePackListItem> get items;
   @override
-  List<WardrobePackingFinding> get findings;
+  List<WardrobePackingFinding> get findings; // WR36: the latest run minus dismissed findings, computed server-side.
+  @override
+  List<WardrobePackingFinding> get currentFindings;
 
   /// Create a copy of WardrobeTripDetailResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -2927,7 +2793,9 @@ WardrobeTripsListResponse _$WardrobeTripsListResponseFromJson(
 
 /// @nodoc
 mixin _$WardrobeTripsListResponse {
-  List<WardrobeTrip> get trips => throw _privateConstructorUsedError;
+  List<WardrobeTrip> get trips =>
+      throw _privateConstructorUsedError; // WR45: `GET /trips?limit=&offset=` pages; true when more rows follow.
+  bool get hasMore => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeTripsListResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2946,7 +2814,7 @@ abstract class $WardrobeTripsListResponseCopyWith<$Res> {
     $Res Function(WardrobeTripsListResponse) then,
   ) = _$WardrobeTripsListResponseCopyWithImpl<$Res, WardrobeTripsListResponse>;
   @useResult
-  $Res call({List<WardrobeTrip> trips});
+  $Res call({List<WardrobeTrip> trips, bool hasMore});
 }
 
 /// @nodoc
@@ -2966,13 +2834,17 @@ class _$WardrobeTripsListResponseCopyWithImpl<
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? trips = null}) {
+  $Res call({Object? trips = null, Object? hasMore = null}) {
     return _then(
       _value.copyWith(
             trips: null == trips
                 ? _value.trips
                 : trips // ignore: cast_nullable_to_non_nullable
                       as List<WardrobeTrip>,
+            hasMore: null == hasMore
+                ? _value.hasMore
+                : hasMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -2988,7 +2860,7 @@ abstract class _$$WardrobeTripsListResponseImplCopyWith<$Res>
   ) = __$$WardrobeTripsListResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<WardrobeTrip> trips});
+  $Res call({List<WardrobeTrip> trips, bool hasMore});
 }
 
 /// @nodoc
@@ -3008,13 +2880,17 @@ class __$$WardrobeTripsListResponseImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? trips = null}) {
+  $Res call({Object? trips = null, Object? hasMore = null}) {
     return _then(
       _$WardrobeTripsListResponseImpl(
         trips: null == trips
             ? _value._trips
             : trips // ignore: cast_nullable_to_non_nullable
                   as List<WardrobeTrip>,
+        hasMore: null == hasMore
+            ? _value.hasMore
+            : hasMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -3026,6 +2902,7 @@ class __$$WardrobeTripsListResponseImplCopyWithImpl<$Res>
 class _$WardrobeTripsListResponseImpl implements _WardrobeTripsListResponse {
   const _$WardrobeTripsListResponseImpl({
     final List<WardrobeTrip> trips = const <WardrobeTrip>[],
+    this.hasMore = false,
   }) : _trips = trips;
 
   factory _$WardrobeTripsListResponseImpl.fromJson(Map<String, dynamic> json) =>
@@ -3040,9 +2917,14 @@ class _$WardrobeTripsListResponseImpl implements _WardrobeTripsListResponse {
     return EqualUnmodifiableListView(_trips);
   }
 
+  // WR45: `GET /trips?limit=&offset=` pages; true when more rows follow.
+  @override
+  @JsonKey()
+  final bool hasMore;
+
   @override
   String toString() {
-    return 'WardrobeTripsListResponse(trips: $trips)';
+    return 'WardrobeTripsListResponse(trips: $trips, hasMore: $hasMore)';
   }
 
   @override
@@ -3050,13 +2932,17 @@ class _$WardrobeTripsListResponseImpl implements _WardrobeTripsListResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$WardrobeTripsListResponseImpl &&
-            const DeepCollectionEquality().equals(other._trips, _trips));
+            const DeepCollectionEquality().equals(other._trips, _trips) &&
+            (identical(other.hasMore, hasMore) || other.hasMore == hasMore));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_trips));
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_trips),
+    hasMore,
+  );
 
   /// Create a copy of WardrobeTripsListResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -3076,14 +2962,18 @@ class _$WardrobeTripsListResponseImpl implements _WardrobeTripsListResponse {
 }
 
 abstract class _WardrobeTripsListResponse implements WardrobeTripsListResponse {
-  const factory _WardrobeTripsListResponse({final List<WardrobeTrip> trips}) =
-      _$WardrobeTripsListResponseImpl;
+  const factory _WardrobeTripsListResponse({
+    final List<WardrobeTrip> trips,
+    final bool hasMore,
+  }) = _$WardrobeTripsListResponseImpl;
 
   factory _WardrobeTripsListResponse.fromJson(Map<String, dynamic> json) =
       _$WardrobeTripsListResponseImpl.fromJson;
 
   @override
-  List<WardrobeTrip> get trips;
+  List<WardrobeTrip> get trips; // WR45: `GET /trips?limit=&offset=` pages; true when more rows follow.
+  @override
+  bool get hasMore;
 
   /// Create a copy of WardrobeTripsListResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -5081,455 +4971,6 @@ abstract class _WardrobeWishlistWriteRequest
   get copyWith => throw _privateConstructorUsedError;
 }
 
-WardrobeWishlistUpdateRequest _$WardrobeWishlistUpdateRequestFromJson(
-  Map<String, dynamic> json,
-) {
-  return _WardrobeWishlistUpdateRequest.fromJson(json);
-}
-
-/// @nodoc
-mixin _$WardrobeWishlistUpdateRequest {
-  String? get product => throw _privateConstructorUsedError;
-  String? get url => throw _privateConstructorUsedError;
-  String? get desiredSize => throw _privateConstructorUsedError;
-  String? get desiredColour => throw _privateConstructorUsedError;
-  String? get fabricNote => throw _privateConstructorUsedError;
-  int? get targetPriceMinor => throw _privateConstructorUsedError;
-  String? get currency => throw _privateConstructorUsedError;
-  String? get priority => throw _privateConstructorUsedError;
-  String? get reason => throw _privateConstructorUsedError;
-  int? get expectedOutfitCount => throw _privateConstructorUsedError;
-  String? get availability => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get purchaseDeadline => throw _privateConstructorUsedError;
-
-  /// Serializes this WardrobeWishlistUpdateRequest to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of WardrobeWishlistUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $WardrobeWishlistUpdateRequestCopyWith<WardrobeWishlistUpdateRequest>
-  get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $WardrobeWishlistUpdateRequestCopyWith<$Res> {
-  factory $WardrobeWishlistUpdateRequestCopyWith(
-    WardrobeWishlistUpdateRequest value,
-    $Res Function(WardrobeWishlistUpdateRequest) then,
-  ) =
-      _$WardrobeWishlistUpdateRequestCopyWithImpl<
-        $Res,
-        WardrobeWishlistUpdateRequest
-      >;
-  @useResult
-  $Res call({
-    String? product,
-    String? url,
-    String? desiredSize,
-    String? desiredColour,
-    String? fabricNote,
-    int? targetPriceMinor,
-    String? currency,
-    String? priority,
-    String? reason,
-    int? expectedOutfitCount,
-    String? availability,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? purchaseDeadline,
-  });
-}
-
-/// @nodoc
-class _$WardrobeWishlistUpdateRequestCopyWithImpl<
-  $Res,
-  $Val extends WardrobeWishlistUpdateRequest
->
-    implements $WardrobeWishlistUpdateRequestCopyWith<$Res> {
-  _$WardrobeWishlistUpdateRequestCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of WardrobeWishlistUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? product = freezed,
-    Object? url = freezed,
-    Object? desiredSize = freezed,
-    Object? desiredColour = freezed,
-    Object? fabricNote = freezed,
-    Object? targetPriceMinor = freezed,
-    Object? currency = freezed,
-    Object? priority = freezed,
-    Object? reason = freezed,
-    Object? expectedOutfitCount = freezed,
-    Object? availability = freezed,
-    Object? purchaseDeadline = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            product: freezed == product
-                ? _value.product
-                : product // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            url: freezed == url
-                ? _value.url
-                : url // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            desiredSize: freezed == desiredSize
-                ? _value.desiredSize
-                : desiredSize // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            desiredColour: freezed == desiredColour
-                ? _value.desiredColour
-                : desiredColour // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            fabricNote: freezed == fabricNote
-                ? _value.fabricNote
-                : fabricNote // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            targetPriceMinor: freezed == targetPriceMinor
-                ? _value.targetPriceMinor
-                : targetPriceMinor // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            currency: freezed == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            priority: freezed == priority
-                ? _value.priority
-                : priority // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            reason: freezed == reason
-                ? _value.reason
-                : reason // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            expectedOutfitCount: freezed == expectedOutfitCount
-                ? _value.expectedOutfitCount
-                : expectedOutfitCount // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            availability: freezed == availability
-                ? _value.availability
-                : availability // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            purchaseDeadline: freezed == purchaseDeadline
-                ? _value.purchaseDeadline
-                : purchaseDeadline // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$WardrobeWishlistUpdateRequestImplCopyWith<$Res>
-    implements $WardrobeWishlistUpdateRequestCopyWith<$Res> {
-  factory _$$WardrobeWishlistUpdateRequestImplCopyWith(
-    _$WardrobeWishlistUpdateRequestImpl value,
-    $Res Function(_$WardrobeWishlistUpdateRequestImpl) then,
-  ) = __$$WardrobeWishlistUpdateRequestImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String? product,
-    String? url,
-    String? desiredSize,
-    String? desiredColour,
-    String? fabricNote,
-    int? targetPriceMinor,
-    String? currency,
-    String? priority,
-    String? reason,
-    int? expectedOutfitCount,
-    String? availability,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? purchaseDeadline,
-  });
-}
-
-/// @nodoc
-class __$$WardrobeWishlistUpdateRequestImplCopyWithImpl<$Res>
-    extends
-        _$WardrobeWishlistUpdateRequestCopyWithImpl<
-          $Res,
-          _$WardrobeWishlistUpdateRequestImpl
-        >
-    implements _$$WardrobeWishlistUpdateRequestImplCopyWith<$Res> {
-  __$$WardrobeWishlistUpdateRequestImplCopyWithImpl(
-    _$WardrobeWishlistUpdateRequestImpl _value,
-    $Res Function(_$WardrobeWishlistUpdateRequestImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of WardrobeWishlistUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? product = freezed,
-    Object? url = freezed,
-    Object? desiredSize = freezed,
-    Object? desiredColour = freezed,
-    Object? fabricNote = freezed,
-    Object? targetPriceMinor = freezed,
-    Object? currency = freezed,
-    Object? priority = freezed,
-    Object? reason = freezed,
-    Object? expectedOutfitCount = freezed,
-    Object? availability = freezed,
-    Object? purchaseDeadline = freezed,
-  }) {
-    return _then(
-      _$WardrobeWishlistUpdateRequestImpl(
-        product: freezed == product
-            ? _value.product
-            : product // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        url: freezed == url
-            ? _value.url
-            : url // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        desiredSize: freezed == desiredSize
-            ? _value.desiredSize
-            : desiredSize // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        desiredColour: freezed == desiredColour
-            ? _value.desiredColour
-            : desiredColour // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        fabricNote: freezed == fabricNote
-            ? _value.fabricNote
-            : fabricNote // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        targetPriceMinor: freezed == targetPriceMinor
-            ? _value.targetPriceMinor
-            : targetPriceMinor // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        currency: freezed == currency
-            ? _value.currency
-            : currency // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        priority: freezed == priority
-            ? _value.priority
-            : priority // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        reason: freezed == reason
-            ? _value.reason
-            : reason // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        expectedOutfitCount: freezed == expectedOutfitCount
-            ? _value.expectedOutfitCount
-            : expectedOutfitCount // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        availability: freezed == availability
-            ? _value.availability
-            : availability // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        purchaseDeadline: freezed == purchaseDeadline
-            ? _value.purchaseDeadline
-            : purchaseDeadline // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-
-@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-class _$WardrobeWishlistUpdateRequestImpl
-    implements _WardrobeWishlistUpdateRequest {
-  const _$WardrobeWishlistUpdateRequestImpl({
-    this.product,
-    this.url,
-    this.desiredSize,
-    this.desiredColour,
-    this.fabricNote,
-    this.targetPriceMinor,
-    this.currency,
-    this.priority,
-    this.reason,
-    this.expectedOutfitCount,
-    this.availability,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.purchaseDeadline,
-  });
-
-  factory _$WardrobeWishlistUpdateRequestImpl.fromJson(
-    Map<String, dynamic> json,
-  ) => _$$WardrobeWishlistUpdateRequestImplFromJson(json);
-
-  @override
-  final String? product;
-  @override
-  final String? url;
-  @override
-  final String? desiredSize;
-  @override
-  final String? desiredColour;
-  @override
-  final String? fabricNote;
-  @override
-  final int? targetPriceMinor;
-  @override
-  final String? currency;
-  @override
-  final String? priority;
-  @override
-  final String? reason;
-  @override
-  final int? expectedOutfitCount;
-  @override
-  final String? availability;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? purchaseDeadline;
-
-  @override
-  String toString() {
-    return 'WardrobeWishlistUpdateRequest(product: $product, url: $url, desiredSize: $desiredSize, desiredColour: $desiredColour, fabricNote: $fabricNote, targetPriceMinor: $targetPriceMinor, currency: $currency, priority: $priority, reason: $reason, expectedOutfitCount: $expectedOutfitCount, availability: $availability, purchaseDeadline: $purchaseDeadline)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$WardrobeWishlistUpdateRequestImpl &&
-            (identical(other.product, product) || other.product == product) &&
-            (identical(other.url, url) || other.url == url) &&
-            (identical(other.desiredSize, desiredSize) ||
-                other.desiredSize == desiredSize) &&
-            (identical(other.desiredColour, desiredColour) ||
-                other.desiredColour == desiredColour) &&
-            (identical(other.fabricNote, fabricNote) ||
-                other.fabricNote == fabricNote) &&
-            (identical(other.targetPriceMinor, targetPriceMinor) ||
-                other.targetPriceMinor == targetPriceMinor) &&
-            (identical(other.currency, currency) ||
-                other.currency == currency) &&
-            (identical(other.priority, priority) ||
-                other.priority == priority) &&
-            (identical(other.reason, reason) || other.reason == reason) &&
-            (identical(other.expectedOutfitCount, expectedOutfitCount) ||
-                other.expectedOutfitCount == expectedOutfitCount) &&
-            (identical(other.availability, availability) ||
-                other.availability == availability) &&
-            (identical(other.purchaseDeadline, purchaseDeadline) ||
-                other.purchaseDeadline == purchaseDeadline));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    product,
-    url,
-    desiredSize,
-    desiredColour,
-    fabricNote,
-    targetPriceMinor,
-    currency,
-    priority,
-    reason,
-    expectedOutfitCount,
-    availability,
-    purchaseDeadline,
-  );
-
-  /// Create a copy of WardrobeWishlistUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$WardrobeWishlistUpdateRequestImplCopyWith<
-    _$WardrobeWishlistUpdateRequestImpl
-  >
-  get copyWith =>
-      __$$WardrobeWishlistUpdateRequestImplCopyWithImpl<
-        _$WardrobeWishlistUpdateRequestImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$WardrobeWishlistUpdateRequestImplToJson(this);
-  }
-}
-
-abstract class _WardrobeWishlistUpdateRequest
-    implements WardrobeWishlistUpdateRequest {
-  const factory _WardrobeWishlistUpdateRequest({
-    final String? product,
-    final String? url,
-    final String? desiredSize,
-    final String? desiredColour,
-    final String? fabricNote,
-    final int? targetPriceMinor,
-    final String? currency,
-    final String? priority,
-    final String? reason,
-    final int? expectedOutfitCount,
-    final String? availability,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? purchaseDeadline,
-  }) = _$WardrobeWishlistUpdateRequestImpl;
-
-  factory _WardrobeWishlistUpdateRequest.fromJson(Map<String, dynamic> json) =
-      _$WardrobeWishlistUpdateRequestImpl.fromJson;
-
-  @override
-  String? get product;
-  @override
-  String? get url;
-  @override
-  String? get desiredSize;
-  @override
-  String? get desiredColour;
-  @override
-  String? get fabricNote;
-  @override
-  int? get targetPriceMinor;
-  @override
-  String? get currency;
-  @override
-  String? get priority;
-  @override
-  String? get reason;
-  @override
-  int? get expectedOutfitCount;
-  @override
-  String? get availability;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get purchaseDeadline;
-
-  /// Create a copy of WardrobeWishlistUpdateRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WardrobeWishlistUpdateRequestImplCopyWith<
-    _$WardrobeWishlistUpdateRequestImpl
-  >
-  get copyWith => throw _privateConstructorUsedError;
-}
-
 WardrobePriceEvent _$WardrobePriceEventFromJson(Map<String, dynamic> json) {
   return _WardrobePriceEvent.fromJson(json);
 }
@@ -6355,7 +5796,9 @@ WardrobeWishlistListResponse _$WardrobeWishlistListResponseFromJson(
 
 /// @nodoc
 mixin _$WardrobeWishlistListResponse {
-  List<WardrobeWishlistItem> get items => throw _privateConstructorUsedError;
+  List<WardrobeWishlistItem> get items =>
+      throw _privateConstructorUsedError; // WR45: `GET /wishlist?limit=&offset=` pages; true when more rows follow.
+  bool get hasMore => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeWishlistListResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -6378,7 +5821,7 @@ abstract class $WardrobeWishlistListResponseCopyWith<$Res> {
         WardrobeWishlistListResponse
       >;
   @useResult
-  $Res call({List<WardrobeWishlistItem> items});
+  $Res call({List<WardrobeWishlistItem> items, bool hasMore});
 }
 
 /// @nodoc
@@ -6398,13 +5841,17 @@ class _$WardrobeWishlistListResponseCopyWithImpl<
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? items = null}) {
+  $Res call({Object? items = null, Object? hasMore = null}) {
     return _then(
       _value.copyWith(
             items: null == items
                 ? _value.items
                 : items // ignore: cast_nullable_to_non_nullable
                       as List<WardrobeWishlistItem>,
+            hasMore: null == hasMore
+                ? _value.hasMore
+                : hasMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -6420,7 +5867,7 @@ abstract class _$$WardrobeWishlistListResponseImplCopyWith<$Res>
   ) = __$$WardrobeWishlistListResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<WardrobeWishlistItem> items});
+  $Res call({List<WardrobeWishlistItem> items, bool hasMore});
 }
 
 /// @nodoc
@@ -6440,13 +5887,17 @@ class __$$WardrobeWishlistListResponseImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? items = null}) {
+  $Res call({Object? items = null, Object? hasMore = null}) {
     return _then(
       _$WardrobeWishlistListResponseImpl(
         items: null == items
             ? _value._items
             : items // ignore: cast_nullable_to_non_nullable
                   as List<WardrobeWishlistItem>,
+        hasMore: null == hasMore
+            ? _value.hasMore
+            : hasMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -6459,6 +5910,7 @@ class _$WardrobeWishlistListResponseImpl
     implements _WardrobeWishlistListResponse {
   const _$WardrobeWishlistListResponseImpl({
     final List<WardrobeWishlistItem> items = const <WardrobeWishlistItem>[],
+    this.hasMore = false,
   }) : _items = items;
 
   factory _$WardrobeWishlistListResponseImpl.fromJson(
@@ -6474,9 +5926,14 @@ class _$WardrobeWishlistListResponseImpl
     return EqualUnmodifiableListView(_items);
   }
 
+  // WR45: `GET /wishlist?limit=&offset=` pages; true when more rows follow.
+  @override
+  @JsonKey()
+  final bool hasMore;
+
   @override
   String toString() {
-    return 'WardrobeWishlistListResponse(items: $items)';
+    return 'WardrobeWishlistListResponse(items: $items, hasMore: $hasMore)';
   }
 
   @override
@@ -6484,13 +5941,17 @@ class _$WardrobeWishlistListResponseImpl
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$WardrobeWishlistListResponseImpl &&
-            const DeepCollectionEquality().equals(other._items, _items));
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.hasMore, hasMore) || other.hasMore == hasMore));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_items));
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    hasMore,
+  );
 
   /// Create a copy of WardrobeWishlistListResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -6515,13 +5976,16 @@ abstract class _WardrobeWishlistListResponse
     implements WardrobeWishlistListResponse {
   const factory _WardrobeWishlistListResponse({
     final List<WardrobeWishlistItem> items,
+    final bool hasMore,
   }) = _$WardrobeWishlistListResponseImpl;
 
   factory _WardrobeWishlistListResponse.fromJson(Map<String, dynamic> json) =
       _$WardrobeWishlistListResponseImpl.fromJson;
 
   @override
-  List<WardrobeWishlistItem> get items;
+  List<WardrobeWishlistItem> get items; // WR45: `GET /wishlist?limit=&offset=` pages; true when more rows follow.
+  @override
+  bool get hasMore;
 
   /// Create a copy of WardrobeWishlistListResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -7323,7 +6787,12 @@ mixin _$WardrobeResaleListing {
   DateTime? get soldAt => throw _privateConstructorUsedError;
   bool get forced => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get delistedAt => throw _privateConstructorUsedError;
+  DateTime? get delistedAt => throw _privateConstructorUsedError; // Seller-declared condition ("" / null = not stated) and the backend's
+  // suggested asking price (null when no purchase price is recorded).
+  String? get condition => throw _privateConstructorUsedError;
+  String? get suggestedCondition => throw _privateConstructorUsedError;
+  int? get suggestedPriceMinor => throw _privateConstructorUsedError;
+  String? get suggestedCurrency => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -7386,6 +6855,10 @@ abstract class $WardrobeResaleListingCopyWith<$Res> {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? delistedAt,
+    String? condition,
+    String? suggestedCondition,
+    int? suggestedPriceMinor,
+    String? suggestedCurrency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -7438,6 +6911,10 @@ class _$WardrobeResaleListingCopyWithImpl<
     Object? soldAt = freezed,
     Object? forced = null,
     Object? delistedAt = freezed,
+    Object? condition = freezed,
+    Object? suggestedCondition = freezed,
+    Object? suggestedPriceMinor = freezed,
+    Object? suggestedCurrency = freezed,
     Object? createdAt = null,
     Object? updatedAt = null,
   }) {
@@ -7551,6 +7028,22 @@ class _$WardrobeResaleListingCopyWithImpl<
                 ? _value.delistedAt
                 : delistedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            condition: freezed == condition
+                ? _value.condition
+                : condition // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            suggestedCondition: freezed == suggestedCondition
+                ? _value.suggestedCondition
+                : suggestedCondition // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            suggestedPriceMinor: freezed == suggestedPriceMinor
+                ? _value.suggestedPriceMinor
+                : suggestedPriceMinor // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            suggestedCurrency: freezed == suggestedCurrency
+                ? _value.suggestedCurrency
+                : suggestedCurrency // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: null == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -7614,6 +7107,10 @@ abstract class _$$WardrobeResaleListingImplCopyWith<$Res>
       toJson: _nullableDateTimeToJson,
     )
     DateTime? delistedAt,
+    String? condition,
+    String? suggestedCondition,
+    int? suggestedPriceMinor,
+    String? suggestedCurrency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -7663,6 +7160,10 @@ class __$$WardrobeResaleListingImplCopyWithImpl<$Res>
     Object? soldAt = freezed,
     Object? forced = null,
     Object? delistedAt = freezed,
+    Object? condition = freezed,
+    Object? suggestedCondition = freezed,
+    Object? suggestedPriceMinor = freezed,
+    Object? suggestedCurrency = freezed,
     Object? createdAt = null,
     Object? updatedAt = null,
   }) {
@@ -7776,6 +7277,22 @@ class __$$WardrobeResaleListingImplCopyWithImpl<$Res>
             ? _value.delistedAt
             : delistedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        condition: freezed == condition
+            ? _value.condition
+            : condition // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        suggestedCondition: freezed == suggestedCondition
+            ? _value.suggestedCondition
+            : suggestedCondition // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        suggestedPriceMinor: freezed == suggestedPriceMinor
+            ? _value.suggestedPriceMinor
+            : suggestedPriceMinor // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        suggestedCurrency: freezed == suggestedCurrency
+            ? _value.suggestedCurrency
+            : suggestedCurrency // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: null == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -7833,6 +7350,10 @@ class _$WardrobeResaleListingImpl implements _WardrobeResaleListing {
       toJson: _nullableDateTimeToJson,
     )
     this.delistedAt,
+    this.condition,
+    this.suggestedCondition,
+    this.suggestedPriceMinor,
+    this.suggestedCurrency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -7905,6 +7426,16 @@ class _$WardrobeResaleListingImpl implements _WardrobeResaleListing {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? delistedAt;
+  // Seller-declared condition ("" / null = not stated) and the backend's
+  // suggested asking price (null when no purchase price is recorded).
+  @override
+  final String? condition;
+  @override
+  final String? suggestedCondition;
+  @override
+  final int? suggestedPriceMinor;
+  @override
+  final String? suggestedCurrency;
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime createdAt;
@@ -7914,7 +7445,7 @@ class _$WardrobeResaleListingImpl implements _WardrobeResaleListing {
 
   @override
   String toString() {
-    return 'WardrobeResaleListing(id: $id, itemId: $itemId, groupId: $groupId, status: $status, title: $title, description: $description, customDescription: $customDescription, platform: $platform, listingUrl: $listingUrl, listingDate: $listingDate, initialAskingPriceMinor: $initialAskingPriceMinor, currentAskingPriceMinor: $currentAskingPriceMinor, minPriceMinor: $minPriceMinor, currency: $currency, salePriceMinor: $salePriceMinor, feesMinor: $feesMinor, shippingMinor: $shippingMinor, netProceedsMinor: $netProceedsMinor, profitLossMinor: $profitLossMinor, hasPurchase: $hasPurchase, originalPurchasePriceMinor: $originalPurchasePriceMinor, buyer: $buyer, tracking: $tracking, paymentStatus: $paymentStatus, soldAt: $soldAt, forced: $forced, delistedAt: $delistedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'WardrobeResaleListing(id: $id, itemId: $itemId, groupId: $groupId, status: $status, title: $title, description: $description, customDescription: $customDescription, platform: $platform, listingUrl: $listingUrl, listingDate: $listingDate, initialAskingPriceMinor: $initialAskingPriceMinor, currentAskingPriceMinor: $currentAskingPriceMinor, minPriceMinor: $minPriceMinor, currency: $currency, salePriceMinor: $salePriceMinor, feesMinor: $feesMinor, shippingMinor: $shippingMinor, netProceedsMinor: $netProceedsMinor, profitLossMinor: $profitLossMinor, hasPurchase: $hasPurchase, originalPurchasePriceMinor: $originalPurchasePriceMinor, buyer: $buyer, tracking: $tracking, paymentStatus: $paymentStatus, soldAt: $soldAt, forced: $forced, delistedAt: $delistedAt, condition: $condition, suggestedCondition: $suggestedCondition, suggestedPriceMinor: $suggestedPriceMinor, suggestedCurrency: $suggestedCurrency, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -7978,6 +7509,14 @@ class _$WardrobeResaleListingImpl implements _WardrobeResaleListing {
             (identical(other.forced, forced) || other.forced == forced) &&
             (identical(other.delistedAt, delistedAt) ||
                 other.delistedAt == delistedAt) &&
+            (identical(other.condition, condition) ||
+                other.condition == condition) &&
+            (identical(other.suggestedCondition, suggestedCondition) ||
+                other.suggestedCondition == suggestedCondition) &&
+            (identical(other.suggestedPriceMinor, suggestedPriceMinor) ||
+                other.suggestedPriceMinor == suggestedPriceMinor) &&
+            (identical(other.suggestedCurrency, suggestedCurrency) ||
+                other.suggestedCurrency == suggestedCurrency) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -8015,6 +7554,10 @@ class _$WardrobeResaleListingImpl implements _WardrobeResaleListing {
     soldAt,
     forced,
     delistedAt,
+    condition,
+    suggestedCondition,
+    suggestedPriceMinor,
+    suggestedCurrency,
     createdAt,
     updatedAt,
   ]);
@@ -8078,6 +7621,10 @@ abstract class _WardrobeResaleListing implements WardrobeResaleListing {
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? delistedAt,
+    final String? condition,
+    final String? suggestedCondition,
+    final int? suggestedPriceMinor,
+    final String? suggestedCurrency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime createdAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -8143,7 +7690,16 @@ abstract class _WardrobeResaleListing implements WardrobeResaleListing {
   bool get forced;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get delistedAt;
+  DateTime? get delistedAt; // Seller-declared condition ("" / null = not stated) and the backend's
+  // suggested asking price (null when no purchase price is recorded).
+  @override
+  String? get condition;
+  @override
+  String? get suggestedCondition;
+  @override
+  int? get suggestedPriceMinor;
+  @override
+  String? get suggestedCurrency;
   @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get createdAt;
@@ -8684,6 +8240,7 @@ mixin _$WardrobeResaleCreateListingRequest {
   String get listingUrl => throw _privateConstructorUsedError;
   int get initialAskingPriceMinor => throw _privateConstructorUsedError;
   int? get minPriceMinor => throw _privateConstructorUsedError;
+  String? get condition => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeResaleCreateListingRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -8717,6 +8274,7 @@ abstract class $WardrobeResaleCreateListingRequestCopyWith<$Res> {
     String listingUrl,
     int initialAskingPriceMinor,
     int? minPriceMinor,
+    String? condition,
   });
 }
 
@@ -8746,6 +8304,7 @@ class _$WardrobeResaleCreateListingRequestCopyWithImpl<
     Object? listingUrl = null,
     Object? initialAskingPriceMinor = null,
     Object? minPriceMinor = freezed,
+    Object? condition = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -8781,6 +8340,10 @@ class _$WardrobeResaleCreateListingRequestCopyWithImpl<
                 ? _value.minPriceMinor
                 : minPriceMinor // ignore: cast_nullable_to_non_nullable
                       as int?,
+            condition: freezed == condition
+                ? _value.condition
+                : condition // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -8805,6 +8368,7 @@ abstract class _$$WardrobeResaleCreateListingRequestImplCopyWith<$Res>
     String listingUrl,
     int initialAskingPriceMinor,
     int? minPriceMinor,
+    String? condition,
   });
 }
 
@@ -8834,6 +8398,7 @@ class __$$WardrobeResaleCreateListingRequestImplCopyWithImpl<$Res>
     Object? listingUrl = null,
     Object? initialAskingPriceMinor = null,
     Object? minPriceMinor = freezed,
+    Object? condition = freezed,
   }) {
     return _then(
       _$WardrobeResaleCreateListingRequestImpl(
@@ -8869,6 +8434,10 @@ class __$$WardrobeResaleCreateListingRequestImplCopyWithImpl<$Res>
             ? _value.minPriceMinor
             : minPriceMinor // ignore: cast_nullable_to_non_nullable
                   as int?,
+        condition: freezed == condition
+            ? _value.condition
+            : condition // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -8888,6 +8457,7 @@ class _$WardrobeResaleCreateListingRequestImpl
     this.listingUrl = '',
     required this.initialAskingPriceMinor,
     this.minPriceMinor,
+    this.condition,
   });
 
   factory _$WardrobeResaleCreateListingRequestImpl.fromJson(
@@ -8914,10 +8484,12 @@ class _$WardrobeResaleCreateListingRequestImpl
   final int initialAskingPriceMinor;
   @override
   final int? minPriceMinor;
+  @override
+  final String? condition;
 
   @override
   String toString() {
-    return 'WardrobeResaleCreateListingRequest(itemId: $itemId, title: $title, description: $description, customDescription: $customDescription, platform: $platform, listingUrl: $listingUrl, initialAskingPriceMinor: $initialAskingPriceMinor, minPriceMinor: $minPriceMinor)';
+    return 'WardrobeResaleCreateListingRequest(itemId: $itemId, title: $title, description: $description, customDescription: $customDescription, platform: $platform, listingUrl: $listingUrl, initialAskingPriceMinor: $initialAskingPriceMinor, minPriceMinor: $minPriceMinor, condition: $condition)';
   }
 
   @override
@@ -8941,7 +8513,9 @@ class _$WardrobeResaleCreateListingRequestImpl
                 ) ||
                 other.initialAskingPriceMinor == initialAskingPriceMinor) &&
             (identical(other.minPriceMinor, minPriceMinor) ||
-                other.minPriceMinor == minPriceMinor));
+                other.minPriceMinor == minPriceMinor) &&
+            (identical(other.condition, condition) ||
+                other.condition == condition));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -8956,6 +8530,7 @@ class _$WardrobeResaleCreateListingRequestImpl
     listingUrl,
     initialAskingPriceMinor,
     minPriceMinor,
+    condition,
   );
 
   /// Create a copy of WardrobeResaleCreateListingRequest
@@ -8988,6 +8563,7 @@ abstract class _WardrobeResaleCreateListingRequest
     final String listingUrl,
     required final int initialAskingPriceMinor,
     final int? minPriceMinor,
+    final String? condition,
   }) = _$WardrobeResaleCreateListingRequestImpl;
 
   factory _WardrobeResaleCreateListingRequest.fromJson(
@@ -9010,6 +8586,8 @@ abstract class _WardrobeResaleCreateListingRequest
   int get initialAskingPriceMinor;
   @override
   int? get minPriceMinor;
+  @override
+  String? get condition;
 
   /// Create a copy of WardrobeResaleCreateListingRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -9037,6 +8615,12 @@ mixin _$WardrobeResaleUpdateListingRequest {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get listingDate => throw _privateConstructorUsedError;
   int? get minPriceMinor => throw _privateConstructorUsedError;
+  String? get condition => throw _privateConstructorUsedError;
+
+  /// Only `listed` is accepted: moves a draft or delisted listing to listed
+  /// (WR19). A draft also becomes listed when [platform] is set.
+  @JsonKey(includeIfNull: false)
+  String? get status => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeResaleUpdateListingRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -9073,6 +8657,8 @@ abstract class $WardrobeResaleUpdateListingRequestCopyWith<$Res> {
     )
     DateTime? listingDate,
     int? minPriceMinor,
+    String? condition,
+    @JsonKey(includeIfNull: false) String? status,
   });
 }
 
@@ -9101,6 +8687,8 @@ class _$WardrobeResaleUpdateListingRequestCopyWithImpl<
     Object? listingUrl = freezed,
     Object? listingDate = freezed,
     Object? minPriceMinor = freezed,
+    Object? condition = freezed,
+    Object? status = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -9132,6 +8720,14 @@ class _$WardrobeResaleUpdateListingRequestCopyWithImpl<
                 ? _value.minPriceMinor
                 : minPriceMinor // ignore: cast_nullable_to_non_nullable
                       as int?,
+            condition: freezed == condition
+                ? _value.condition
+                : condition // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -9159,6 +8755,8 @@ abstract class _$$WardrobeResaleUpdateListingRequestImplCopyWith<$Res>
     )
     DateTime? listingDate,
     int? minPriceMinor,
+    String? condition,
+    @JsonKey(includeIfNull: false) String? status,
   });
 }
 
@@ -9187,6 +8785,8 @@ class __$$WardrobeResaleUpdateListingRequestImplCopyWithImpl<$Res>
     Object? listingUrl = freezed,
     Object? listingDate = freezed,
     Object? minPriceMinor = freezed,
+    Object? condition = freezed,
+    Object? status = freezed,
   }) {
     return _then(
       _$WardrobeResaleUpdateListingRequestImpl(
@@ -9218,6 +8818,14 @@ class __$$WardrobeResaleUpdateListingRequestImplCopyWithImpl<$Res>
             ? _value.minPriceMinor
             : minPriceMinor // ignore: cast_nullable_to_non_nullable
                   as int?,
+        condition: freezed == condition
+            ? _value.condition
+            : condition // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -9240,6 +8848,8 @@ class _$WardrobeResaleUpdateListingRequestImpl
     )
     this.listingDate,
     this.minPriceMinor,
+    this.condition,
+    @JsonKey(includeIfNull: false) this.status,
   });
 
   factory _$WardrobeResaleUpdateListingRequestImpl.fromJson(
@@ -9261,10 +8871,18 @@ class _$WardrobeResaleUpdateListingRequestImpl
   final DateTime? listingDate;
   @override
   final int? minPriceMinor;
+  @override
+  final String? condition;
+
+  /// Only `listed` is accepted: moves a draft or delisted listing to listed
+  /// (WR19). A draft also becomes listed when [platform] is set.
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? status;
 
   @override
   String toString() {
-    return 'WardrobeResaleUpdateListingRequest(title: $title, description: $description, customDescription: $customDescription, platform: $platform, listingUrl: $listingUrl, listingDate: $listingDate, minPriceMinor: $minPriceMinor)';
+    return 'WardrobeResaleUpdateListingRequest(title: $title, description: $description, customDescription: $customDescription, platform: $platform, listingUrl: $listingUrl, listingDate: $listingDate, minPriceMinor: $minPriceMinor, condition: $condition, status: $status)';
   }
 
   @override
@@ -9284,7 +8902,10 @@ class _$WardrobeResaleUpdateListingRequestImpl
             (identical(other.listingDate, listingDate) ||
                 other.listingDate == listingDate) &&
             (identical(other.minPriceMinor, minPriceMinor) ||
-                other.minPriceMinor == minPriceMinor));
+                other.minPriceMinor == minPriceMinor) &&
+            (identical(other.condition, condition) ||
+                other.condition == condition) &&
+            (identical(other.status, status) || other.status == status));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -9298,6 +8919,8 @@ class _$WardrobeResaleUpdateListingRequestImpl
     listingUrl,
     listingDate,
     minPriceMinor,
+    condition,
+    status,
   );
 
   /// Create a copy of WardrobeResaleUpdateListingRequest
@@ -9333,6 +8956,8 @@ abstract class _WardrobeResaleUpdateListingRequest
     )
     final DateTime? listingDate,
     final int? minPriceMinor,
+    final String? condition,
+    @JsonKey(includeIfNull: false) final String? status,
   }) = _$WardrobeResaleUpdateListingRequestImpl;
 
   factory _WardrobeResaleUpdateListingRequest.fromJson(
@@ -9354,6 +8979,14 @@ abstract class _WardrobeResaleUpdateListingRequest
   DateTime? get listingDate;
   @override
   int? get minPriceMinor;
+  @override
+  String? get condition;
+
+  /// Only `listed` is accepted: moves a draft or delisted listing to listed
+  /// (WR19). A draft also becomes listed when [platform] is set.
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get status;
 
   /// Create a copy of WardrobeResaleUpdateListingRequest
   /// with the given fields replaced by the non-null parameter values.

@@ -38,14 +38,17 @@ class ImportRulesListState {
 }
 
 final importRulesListControllerProvider =
-    StateNotifierProvider<ImportRulesListController, ImportRulesListState>((
-      ref,
-    ) {
+    StateNotifierProvider.autoDispose<
+      ImportRulesListController,
+      ImportRulesListState
+    >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ImportRulesListController(
         repository: ref.read(expensesRepositoryProvider),
-        cancelToken: CancelToken(),
+        // Same token the onDispose above cancels (was a fresh, never-cancelled
+        // token, so in-flight requests outlived the provider).
+        cancelToken: cancelToken,
       )..load();
     });
 
@@ -109,8 +112,11 @@ class ImportRulesListController extends StateNotifier<ImportRulesListState> {
           priority: request.priority,
         ),
       ];
+      final createdRule = next.last;
+      // Keep the backend order (priority ascending) after local inserts.
+      next.sort((a, b) => a.priority.compareTo(b.priority));
       state = state.copyWith(rules: next);
-      return next.last;
+      return createdRule;
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
@@ -140,18 +146,20 @@ class ImportRulesListController extends StateNotifier<ImportRulesListState> {
           priority: request.priority,
         );
       }
-      final next = state.rules
-          .map(
-            (r) => r.id == id
-                ? ImportRuleOut(
-                    id: id,
-                    payeePattern: request.payeePattern,
-                    categoryId: request.categoryId,
-                    priority: request.priority,
-                  )
-                : r,
-          )
-          .toList(growable: false);
+      final next =
+          state.rules
+              .map(
+                (r) => r.id == id
+                    ? ImportRuleOut(
+                        id: id,
+                        payeePattern: request.payeePattern,
+                        categoryId: request.categoryId,
+                        priority: request.priority,
+                      )
+                    : r,
+              )
+              .toList(growable: false)
+            ..sort((a, b) => a.priority.compareTo(b.priority));
       state = state.copyWith(rules: next);
       return next.firstWhere((r) => r.id == id);
     } on DioException catch (error) {

@@ -1,5 +1,5 @@
 // Contract tests for the standalone unauthenticated public share viewer
-// repository (Wave 6). Critical assertion: no Authorization/X-Group-Id
+// repository (Wave 6). Critical assertion: no Authorization/X-Tenant
 // header is ever sent — see shares.md.
 
 import 'dart:convert';
@@ -68,7 +68,7 @@ void main() {
   });
 
   test(
-    'load() sends no Authorization or X-Group-Id header on either call',
+    'load() sends no Authorization or X-Tenant header on either call',
     () async {
       adapter.responseJson = {
         'id': 'share-1',
@@ -90,7 +90,7 @@ void main() {
       expect(adapter.requests.length, 2, reason: 'resolve + items, one each');
       for (final request in adapter.requests) {
         expect(request.headers.containsKey('Authorization'), isFalse);
-        expect(request.headers.containsKey('X-Group-Id'), isFalse);
+        expect(request.headers.containsKey('X-Tenant'), isFalse);
       }
     },
   );

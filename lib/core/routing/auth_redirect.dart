@@ -31,7 +31,10 @@ String? authRedirect(Ref ref, GoRouterState state) {
 
   if (auth.status == AuthStatus.twoFactorRequired &&
       currentLocation != Routes.verifyTwoFactor_) {
-    return Routes.verifyTwoFactor_;
+    // Keep the deep-link target so it survives the 2FA step.
+    return redirectTarget == null
+        ? Routes.verifyTwoFactor_
+        : '${Routes.verifyTwoFactor_}?from=${Uri.encodeComponent(redirectTarget)}';
   }
 
   if (auth.status == AuthStatus.blocked && currentLocation != Routes.blocked_) {
@@ -39,15 +42,27 @@ String? authRedirect(Ref ref, GoRouterState state) {
   }
 
   if (auth.status == AuthStatus.authenticated) {
+    // Backups are collection-scoped (backups:* RBAC), not superuser-only.
     if (currentLocation.startsWith('/admin') &&
-        auth.user?.isSuperuser != true) {
+        auth.user?.isSuperuser != true &&
+        !(currentLocation == Routes.adminBackup_ &&
+            (auth.user?.permissions.contains('backups:view') ?? false))) {
       return Routes.dashboard_;
     }
     // Currencies gate: bounce to bootstrap until the list lands.
     final currencies = ref.read(currenciesControllerProvider);
     final onBootstrap = currentLocation == Routes.currenciesBootstrap_;
     if (currencies.isEmpty && !onBootstrap) {
-      return Routes.currenciesBootstrap_;
+      // Carry the deep link through the gate; the bootstrap screen resumes it.
+      final target =
+          redirectTarget ??
+          (_authOnlyPaths.contains(currentLocation) ||
+                  currentLocation == Routes.loading_
+              ? null
+              : _sanitizeRestoreTarget(state.uri.path));
+      return target == null
+          ? Routes.currenciesBootstrap_
+          : '${Routes.currenciesBootstrap_}?from=${Uri.encodeComponent(target)}';
     }
     if (onBootstrap) {
       // Bootstrap finished loading and routed us forward; the guard above
@@ -82,6 +97,13 @@ String? authRedirect(Ref ref, GoRouterState state) {
       return Routes.login_;
     }
 
+    // 2FA and blocked are only meaningful mid-session; after a cancelled 2FA
+    // or a sign-out from the blocked screen they would strand the user.
+    if (currentLocation == Routes.verifyTwoFactor_ ||
+        currentLocation == Routes.blocked_) {
+      return Routes.login_;
+    }
+
     if (currentLocation == Routes.loading_ && redirectTarget != null) {
       final from = Uri.encodeComponent(redirectTarget);
       return '${Routes.login_}?from=$from';
@@ -111,90 +133,18 @@ const _authOnlyPaths = <String>{
   Routes.currenciesBootstrap_,
 };
 
-const _protectedPaths = <String>{
-  Routes.dashboard_,
-  Routes.items_,
-  Routes.locations_,
-  Routes.scan_,
-  Routes.profileRoot_,
-  Routes.profileSecurity_,
-  Routes.settings_,
-  Routes.settingsEditProfile_,
-  Routes.settingsChangePassword_,
-  Routes.settingsAbout_,
-  Routes.settingsCollection_,
-  Routes.settingsMembers_,
-  Routes.settingsInvites_,
-  Routes.pantryRoot_,
-  Routes.pantryFood_,
-  Routes.pantryFoodNew_,
-  Routes.pantryLocations_,
-  Routes.pantryFoodCategories_,
-  Routes.pantrySupplies_,
-  Routes.pantrySuppliesNew_,
-  Routes.pantrySuppliesCategories_,
-  Routes.shoppingRoot_,
-  Routes.shoppingNew_,
-  Routes.shoppingStores_,
-  Routes.shoppingStoreNew_,
-  Routes.shoppingAnalytics_,
-  Routes.recipesRoot_,
-  Routes.recipesNew_,
-  Routes.recipesTags_,
-  Routes.recipesMealPlan_,
-  Routes.printingRoot_,
-  Routes.printingPrinters_,
-  Routes.expensesWallets_,
-  Routes.expensesWalletCreate_,
-  Routes.expensesCategories_,
-  Routes.expensesCategoryCreate_,
-  Routes.expensesTags_,
-  Routes.expensesTagGroups_,
-  '/expenses/templates',
-  Routes.expensesExchangeRates_,
-  Routes.expensesImport_,
-  Routes.expensesStatistics_,
-  Routes.expensesExplorers_,
-  Routes.utilitiesRoot_,
-  Routes.metersCreate_,
-  '/utilities/meters',
-  Routes.subscriptionTrackerRoot_,
-  Routes.subscriptionTrackerAll_,
-  Routes.subscriptionTrackerCreate_,
-  Routes.subscriptionTrackerExpenses_,
-  Routes.subscriptionTrackerBudgets_,
-  Routes.subscriptionTrackerImport_,
-  Routes.subscriptionsLegacy_,
-  Routes.subscriptionsAllLegacy_,
-  Routes.subscriptionsExpensesLegacy_,
-  Routes.billingRoot_,
-  Routes.billingSelfHostPurchase_,
-  Routes.expensesTransactionsList_,
-  Routes.printingInventory_,
-  Routes.printingLocations_,
-  Routes.notifications_,
-  Routes.maintenance_,
-  Routes.templatesRoot_,
-  Routes.calendar_,
-  Routes.reports_,
-  Routes.admin_,
-  Routes.adminUsers_,
-  Routes.adminUnblockRequests_,
-  Routes.adminSubscriptions_,
-  Routes.adminCollections_,
-  Routes.adminBranding_,
-  Routes.adminLandingPage_,
-  Routes.adminAuth_,
-  Routes.adminAi_,
-  Routes.adminBackup_,
-  Routes.adminModules_,
-  Routes.adminSupportLinks_,
-  Routes.adminInstanceSettings_,
-  Routes.adminMcpConfig_,
-  Routes.apiKeys_,
-  Routes.more_,
-  Routes.appearance_,
-  Routes.wardrobeRoot_,
+/// Routes usable without a session. Every other app path needs one — an
+/// allowlist of protected paths silently left new modules (e.g. all of
+/// `/expenses/*`) reachable after logout and dropped them as deep-link
+/// restore targets.
+const _publicPaths = <String>{
+  Routes.loading_,
+  Routes.login_,
+  Routes.register_,
+  Routes.verifyTwoFactor_,
+  Routes.forgotPassword_,
+  Routes.blocked_,
+  Routes.onboarding_,
 };
 
 String? _sanitizeRestoreTarget(String? value) {
@@ -211,22 +161,10 @@ String? _sanitizeRestoreTarget(String? value) {
   return null;
 }
 
-bool _isProtectedPath(String path) {
-  return _protectedPaths.contains(path) ||
-      path.startsWith('${Routes.items_}/') ||
-      path.startsWith('${Routes.locations_}/') ||
-      path.startsWith('${Routes.tags_}/') ||
-      path.startsWith('${Routes.settings_}/') ||
-      path.startsWith('${Routes.templatesRoot_}/') ||
-      path.startsWith('${Routes.profileRoot_}/') ||
-      path.startsWith('${Routes.admin_}/') ||
-      path.startsWith('${Routes.pantryRoot_}/') ||
-      path.startsWith('${Routes.shoppingRoot_}/') ||
-      path.startsWith('${Routes.recipesRoot_}/') ||
-      path.startsWith('${Routes.printingRoot_}/') ||
-      path.startsWith('${Routes.subscriptionTrackerRoot_}/') ||
-      path.startsWith('${Routes.wardrobeRoot_}/');
-}
+bool _isProtectedPath(String path) =>
+    path.startsWith('/') &&
+    !_publicPaths.contains(path) &&
+    !path.startsWith(Routes.sharedView_);
 
 String? _moduleRedirect(Ref ref, String path) {
   // ponytail: enabledModulesProvider is now device-local. Wait for its async
@@ -293,8 +231,8 @@ String? resolvePathModule(String path) {
 
 /// True if a manifest module string is allowed through for the given enabled
 /// set. Modules that aren't tracked per-user (core app sections, admin,
-/// standalone subroutes, footer) are always allowed.
-@visibleForTesting
+/// standalone subroutes, footer) are always allowed. Shared by the route
+/// guard and the module drawer so both agree on what a user can open.
 bool isManifestModuleAllowed(String manifestModule, Set<String> enabled) {
   switch (manifestModule) {
     case 'dashboard':

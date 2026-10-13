@@ -10,7 +10,7 @@ import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
-enum _ItemCardAction { saveAsTemplate, duplicate }
+enum _ItemCardAction { select, saveAsTemplate, duplicate }
 
 enum ItemCardLayout { list, grid }
 
@@ -42,6 +42,7 @@ class ItemCard extends ConsumerWidget {
     this.onTap,
     this.onSaveAsTemplate,
     this.onDuplicate,
+    this.onSelect,
   });
 
   final ItemSummary item;
@@ -52,6 +53,10 @@ class ItemCard extends ConsumerWidget {
   final VoidCallback? onTap;
   final VoidCallback? onSaveAsTemplate;
   final VoidCallback? onDuplicate;
+
+  /// Menu entry that starts multi-select — the long-press alternative for
+  /// mouse, keyboard and screen-reader users.
+  final VoidCallback? onSelect;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -75,19 +80,25 @@ class ItemCard extends ConsumerWidget {
       ),
     );
 
+    final l10n = AppLocalizations.of(context)!;
     final String semanticsLabel = [
       item.name,
-      if (item.quantity > 1) 'Quantity ${item.quantity}',
-      if (item.location != null) 'Location ${item.location!.name}',
+      if (item.quantity > 1) l10n.itemsListQuantitySemantics(item.quantity),
+      if (item.location != null)
+        l10n.itemsListLocationSemantics(item.location!.name),
       if (value != null) currencyFormat.format(value),
     ].join(', ');
 
     Widget? popupMenu;
-    if (!isSelectionMode && (onSaveAsTemplate != null || onDuplicate != null)) {
+    if (!isSelectionMode &&
+        (onSaveAsTemplate != null || onDuplicate != null || onSelect != null)) {
       popupMenu = PopupMenuButton<_ItemCardAction>(
         icon: const Icon(Icons.more_vert, size: 20),
+        tooltip: l10n.commonMore,
         onSelected: (action) {
           switch (action) {
+            case _ItemCardAction.select:
+              onSelect?.call();
             case _ItemCardAction.saveAsTemplate:
               onSaveAsTemplate?.call();
             case _ItemCardAction.duplicate:
@@ -95,6 +106,11 @@ class ItemCard extends ConsumerWidget {
           }
         },
         itemBuilder: (ctx) => [
+          if (onSelect != null)
+            PopupMenuItem(
+              value: _ItemCardAction.select,
+              child: Text(AppLocalizations.of(ctx)!.itemsListSelectItem),
+            ),
           if (onSaveAsTemplate != null)
             PopupMenuItem(
               value: _ItemCardAction.saveAsTemplate,
@@ -109,8 +125,12 @@ class ItemCard extends ConsumerWidget {
       );
     }
 
+    // In selection mode every card shows its state, not just selected ones,
+    // so it is obvious that tapping toggles instead of opening.
     final selectionIcon = isSelected
         ? Icon(Icons.check_circle, color: colors.accent)
+        : isSelectionMode
+        ? Icon(Icons.radio_button_unchecked, color: colors.inkMuted)
         : null;
 
     Widget content;
@@ -140,7 +160,7 @@ class ItemCard extends ConsumerWidget {
             const SizedBox(width: HoomiSpacing.sm),
             selectionIcon,
           ],
-          if (popupMenu != null) popupMenu,
+          ?popupMenu,
         ],
       );
     } else {
@@ -167,9 +187,9 @@ class ItemCard extends ConsumerWidget {
                       : imageFallback,
                 ),
                 if (popupMenu != null)
-                  Positioned(
+                  PositionedDirectional(
                     top: 4,
-                    right: 4,
+                    end: 4,
                     child: Container(
                       decoration: BoxDecoration(
                         color: colors.surface.withAlpha(220),
@@ -179,9 +199,9 @@ class ItemCard extends ConsumerWidget {
                     ),
                   ),
                 if (selectionIcon != null)
-                  Positioned(
+                  PositionedDirectional(
                     top: 12,
-                    left: 12,
+                    start: 12,
                     child: Container(
                       decoration: BoxDecoration(
                         color: colors.surface,
@@ -271,7 +291,9 @@ class ItemCard extends ConsumerWidget {
             if (item.location != null)
               Flexible(
                 child: Container(
-                  margin: const EdgeInsets.only(right: HoomiSpacing.sm),
+                  margin: const EdgeInsetsDirectional.only(
+                    end: HoomiSpacing.sm,
+                  ),
                   padding: const EdgeInsets.symmetric(
                     horizontal: HoomiSpacing.sm,
                     vertical: 2,

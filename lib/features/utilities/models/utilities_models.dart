@@ -645,6 +645,10 @@ class AnomalyOut with _$AnomalyOut {
 class MeterStatsOut with _$MeterStatsOut {
   const factory MeterStatsOut({
     required String meterId,
+
+    /// ISO code the money fields are in: the contract's currency, else the
+    /// household's (D9). Null/empty from older servers.
+    String? currency,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)

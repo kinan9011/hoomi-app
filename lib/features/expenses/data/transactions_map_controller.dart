@@ -71,6 +71,9 @@ class TransactionsMapController extends StateNotifier<TransactionsMapState> {
       );
     } catch (error, st) {
       if (!mounted) return;
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return;
+      }
       printError(error, st, '[TransactionsMapController] load failed');
       state = state.copyWith(status: TransactionsMapStatus.error, error: error);
     }
@@ -88,12 +91,12 @@ class TransactionsMapController extends StateNotifier<TransactionsMapState> {
   }
 }
 
-final transactionsMapControllerProvider =
-    StateNotifierProvider.family<
-      TransactionsMapController,
-      TransactionsMapState,
-      String
-    >((ref, queryKey) {
+// autoDispose: revisiting the map must show transactions added meanwhile.
+final transactionsMapControllerProvider = StateNotifierProvider.autoDispose
+    .family<TransactionsMapController, TransactionsMapState, String>((
+      ref,
+      queryKey,
+    ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       final query = _decodeQueryKey(queryKey);

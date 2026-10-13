@@ -68,10 +68,15 @@ class ShoppingRepository {
     ShoppingListUpdate request, {
     CancelToken? cancelToken,
   }) async {
+    // The backend PUT replaces every field; fill omitted ones from the server
+    // copy so a partial update doesn't zero the budget or wipe the description.
+    final body = request.isComplete
+        ? request
+        : request.filledFrom(await fetchList(id, cancelToken: cancelToken));
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.shoppingList(id),
-        data: request.toJson(),
+        data: body.toJson(),
         cancelToken: cancelToken,
       ),
     );
@@ -109,6 +114,19 @@ class ShoppingRepository {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingListArchive(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ShoppingListOut.fromJson(response.data ?? const {});
+  }
+
+  Future<ShoppingListOut> unarchiveList(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        PantryApiPaths.shoppingListUnarchive(id),
         cancelToken: cancelToken,
       ),
     );
@@ -197,10 +215,13 @@ class ShoppingRepository {
     ShoppingItemUpdate request, {
     CancelToken? cancelToken,
   }) async {
+    // The backend PUT replaces every field: without the server copy an edit
+    // would reset actualPrice to 0 and drop actualQuantity / inventory links.
+    final current = await fetchItem(listId, itemId, cancelToken: cancelToken);
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.shoppingListItem(listId, itemId),
-        data: request.toJson(),
+        data: request.filledFrom(current).toJson(),
         cancelToken: cancelToken,
       ),
     );
@@ -220,9 +241,12 @@ class ShoppingRepository {
     );
   }
 
+  /// Flips the item, or sets [checked] explicitly (idempotent, D7) so a
+  /// client acting on stale data can't flip it the wrong way.
   Future<ShoppingItemOut> toggleItem(
     String listId,
     String itemId, {
+    bool? checked,
     int? actualQuantity,
     int? actualPrice,
     CancelToken? cancelToken,
@@ -234,9 +258,9 @@ class ShoppingRepository {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingListItemToggle(listId, itemId),
-        data: (actualQuantity == null && actualPrice == null)
+        data: (checked == null && actualQuantity == null && actualPrice == null)
             ? null
-            : request.toJson(),
+            : {...request.toJson(), 'checked': ?checked},
         cancelToken: cancelToken,
       ),
     );
@@ -337,18 +361,19 @@ class ShoppingRepository {
         .toList(growable: false);
   }
 
-  Future<void> syncItems(
+  Future<SyncItemsResult> syncItems(
     String listId,
     List<String> itemIds, {
     CancelToken? cancelToken,
   }) async {
-    await _guard(
-      () => _dio.patch<void>(
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingListSyncItems(listId),
         data: SyncItemsRequest(itemIds: itemIds).toJson(),
         cancelToken: cancelToken,
       ),
     );
+    return SyncItemsResult.fromJson(response.data ?? const {});
   }
 
   // ─── Price history ────────────────────────────────────────────────────────────

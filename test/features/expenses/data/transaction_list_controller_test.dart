@@ -12,11 +12,11 @@ import 'package:mocktail/mocktail.dart';
 class _MockRepo extends Mock implements ExpensesRepository {}
 
 TransactionOut _tx(String id) => TransactionOut(
-      id: id,
-      type: TransactionType.expense,
-      accountId: 'a1',
-      amount: '10',
-    );
+  id: id,
+  type: TransactionType.expense,
+  accountId: 'a1',
+  amount: '10',
+);
 
 void main() {
   late _MockRepo repo;
@@ -29,9 +29,7 @@ void main() {
 
   ProviderContainer makeContainer({String? accountId}) {
     final container = ProviderContainer(
-      overrides: [
-        expensesRepositoryProvider.overrideWithValue(repo),
-      ],
+      overrides: [expensesRepositoryProvider.overrideWithValue(repo)],
     );
     addTearDown(container.dispose);
     container.listen<TransactionListState>(
@@ -42,10 +40,10 @@ void main() {
   }
 
   test('initial load emits loading then ready with totals', () async {
-    when(() => repo.fetchTransactions(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        )).thenAnswer(
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
       (_) async => TransactionListOut(
         transactions: [_tx('tx1')],
         totalCount: 1,
@@ -68,13 +66,15 @@ void main() {
   });
 
   test('setQuery resets page to 1 unless key is page', () async {
-    when(() => repo.fetchTransactions(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const TransactionListOut());
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const TransactionListOut());
     final container = makeContainer();
     addTearDown(container.dispose);
-    final notifier =
-        container.read(transactionListControllerProvider(null).notifier);
+    final notifier = container.read(
+      transactionListControllerProvider(null).notifier,
+    );
 
     notifier.setQuery(TransactionQuery.empty().copyWith(page: 3));
     notifier.setQuery(
@@ -88,59 +88,71 @@ void main() {
   });
 
   test('selection cleared on query change', () async {
-    when(() => repo.fetchTransactions(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => TransactionListOut(transactions: [_tx('tx1')]));
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => TransactionListOut(transactions: [_tx('tx1')]));
     final container = makeContainer();
     addTearDown(container.dispose);
-    final notifier =
-        container.read(transactionListControllerProvider(null).notifier);
-    await Future<void>.delayed(Duration.zero);
-    notifier.toggleSelection('tx1');
-    expect((container.read(transactionListControllerProvider(null))
-            as TransactionListReady)
-        .selectedIds,
-        contains('tx1'));
-    notifier.setQuery(
-      TransactionQuery.empty().copyWith(categoryId: 'c1'),
+    final notifier = container.read(
+      transactionListControllerProvider(null).notifier,
     );
     await Future<void>.delayed(Duration.zero);
-    final ready = container.read(transactionListControllerProvider(null))
-        as TransactionListReady;
+    notifier.toggleSelection('tx1');
+    expect(
+      (container.read(transactionListControllerProvider(null))
+              as TransactionListReady)
+          .selectedIds,
+      contains('tx1'),
+    );
+    notifier.setQuery(TransactionQuery.empty().copyWith(categoryId: 'c1'));
+    await Future<void>.delayed(Duration.zero);
+    final ready =
+        container.read(transactionListControllerProvider(null))
+            as TransactionListReady;
     expect(ready.selectedIds, isEmpty);
   });
 
   test('toggleSelectAll toggles all on current page', () async {
-    when(() => repo.fetchTransactions(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => TransactionListOut(
-              transactions: [_tx('tx1'), _tx('tx2')],
-              totalCount: 2,
-            ));
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => TransactionListOut(
+        transactions: [_tx('tx1'), _tx('tx2')],
+        totalCount: 2,
+      ),
+    );
     final container = makeContainer();
     addTearDown(container.dispose);
-    final notifier =
-        container.read(transactionListControllerProvider(null).notifier);
+    final notifier = container.read(
+      transactionListControllerProvider(null).notifier,
+    );
     await Future<void>.delayed(Duration.zero);
     notifier.toggleSelectAll();
-    final ready = container.read(transactionListControllerProvider(null))
-        as TransactionListReady;
+    final ready =
+        container.read(transactionListControllerProvider(null))
+            as TransactionListReady;
     expect(ready.selectedIds, {'tx1', 'tx2'});
     notifier.toggleSelectAll();
-    expect((container.read(transactionListControllerProvider(null))
-            as TransactionListReady)
-        .selectedIds,
-        isEmpty);
+    expect(
+      (container.read(transactionListControllerProvider(null))
+              as TransactionListReady)
+          .selectedIds,
+      isEmpty,
+    );
   });
 
   test('debounced keyword coalesces within 300ms', () async {
-    when(() => repo.fetchTransactions(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const TransactionListOut());
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const TransactionListOut());
     final container = makeContainer();
     addTearDown(container.dispose);
-    final notifier =
-        container.read(transactionListControllerProvider(null).notifier);
+    final notifier = container.read(
+      transactionListControllerProvider(null).notifier,
+    );
     notifier.setQuery(TransactionQuery.empty().copyWith(keyword: 'a'));
     notifier.setQuery(TransactionQuery.empty().copyWith(keyword: 'ab'));
     notifier.setQuery(TransactionQuery.empty().copyWith(keyword: 'abc'));
@@ -156,27 +168,38 @@ void main() {
   });
 
   test('deleteSelected calls batch delete and refreshes', () async {
-    when(() => repo.fetchTransactions(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => TransactionListOut(
-              transactions: [_tx('tx1'), _tx('tx2')],
-              totalCount: 2,
-            ));
-    when(() => repo.batchDeleteTransactions(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async {});
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => TransactionListOut(
+        transactions: [_tx('tx1'), _tx('tx2')],
+        totalCount: 2,
+      ),
+    );
+    when(
+      () => repo.batchDeleteTransactions(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
     final container = makeContainer();
     addTearDown(container.dispose);
-    final notifier =
-        container.read(transactionListControllerProvider(null).notifier);
+    final notifier = container.read(
+      transactionListControllerProvider(null).notifier,
+    );
     await Future<void>.delayed(Duration.zero);
     notifier.toggleSelection('tx1');
     notifier.toggleSelection('tx2');
     await notifier.deleteSelected();
-    final captured = verify(() => repo.batchDeleteTransactions(
-          captureAny(),
-          cancelToken: any(named: 'cancelToken'),
-        )).captured.single as BatchDeleteRequest;
+    final captured =
+        verify(
+              () => repo.batchDeleteTransactions(
+                captureAny(),
+                cancelToken: any(named: 'cancelToken'),
+              ),
+            ).captured.single
+            as BatchDeleteRequest;
     expect(captured.ids, ['tx1', 'tx2']);
     expect(notifier.state, isA<TransactionListReady>());
   });
@@ -185,15 +208,18 @@ void main() {
     final completer1 = Completer<TransactionListOut>();
     final completer2 = Completer<TransactionListOut>();
     var calls = 0;
-    when(() => repo.fetchTransactions(any(),
-            cancelToken: any(named: 'cancelToken'))).thenAnswer((_) {
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) {
       calls += 1;
       return calls == 1 ? completer1.future : completer2.future;
     });
     final container = makeContainer();
     addTearDown(container.dispose);
-    final notifier =
-        container.read(transactionListControllerProvider(null).notifier);
+    final notifier = container.read(
+      transactionListControllerProvider(null).notifier,
+    );
     await Future<void>.delayed(Duration.zero);
     notifier.setQuery(TransactionQuery.empty().copyWith(keyword: 'a'));
     notifier.setQuery(TransactionQuery.empty().copyWith(keyword: 'ab'));
@@ -201,8 +227,9 @@ void main() {
     completer1.complete(TransactionListOut(transactions: [_tx('stale')]));
     completer2.complete(TransactionListOut(transactions: [_tx('fresh')]));
     await Future<void>.delayed(Duration.zero);
-    final ready = container.read(transactionListControllerProvider(null))
-        as TransactionListReady;
+    final ready =
+        container.read(transactionListControllerProvider(null))
+            as TransactionListReady;
     expect(ready.data.transactions.first.id, 'fresh');
   });
 }

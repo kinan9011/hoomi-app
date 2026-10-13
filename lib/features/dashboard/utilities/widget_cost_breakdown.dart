@@ -5,55 +5,53 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/hoomi_card.dart';
-import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../utilities/data/utilities_repository.dart';
+import '../../shopping/ui/widgets/shopping_ui_helpers.dart';
 import '../../utilities/models/utilities_models.dart';
+import '../ui/widgets/dashboard_module_card.dart';
+import 'utilities_dashboard_data.dart';
+import 'utilities_dashboard_states.dart';
 
-class WidgetCostBreakdown extends ConsumerStatefulWidget {
+class WidgetCostBreakdown extends StatefulWidget {
   const WidgetCostBreakdown({super.key});
 
   @override
-  ConsumerState<WidgetCostBreakdown> createState() =>
-      _WidgetCostBreakdownState();
+  State<WidgetCostBreakdown> createState() => _WidgetCostBreakdownState();
 }
 
-class _WidgetCostBreakdownState extends ConsumerState<WidgetCostBreakdown> {
+class _WidgetCostBreakdownState extends State<WidgetCostBreakdown> {
   String? _selectedMeterId;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final async = ref.watch(_costBreakdownProvider);
-    return _BreakdownCard(
+    return DashboardModuleCard(
+      icon: Icons.donut_large_outlined,
       title: l10n.utilitiesWidgetBreakdownTitle,
-      child: async.when(
-        loading: () => const SizedBox(height: 180, child: LoadingView()),
-        error: (error, _) => ErrorView(
-          message: l10n.utilitiesErrorState,
-          onRetry: () => ref.invalidate(_costBreakdownProvider),
-          retryLabel: l10n.retry,
-        ),
-        data: (rows) {
-          if (rows.isEmpty) return Text(l10n.utilitiesEmptyHeading);
-          final selectedId = rows.any((row) => row.meter.id == _selectedMeterId)
-              ? _selectedMeterId!
-              : rows.first.meter.id;
-          final selected = rows.firstWhere((row) => row.meter.id == selectedId);
+      child: UtilitiesDashboardAsync(
+        loadingHeight: 180,
+        builder: (rows) {
+          final selected = rows.firstWhere(
+            (row) => row.meter.id == _selectedMeterId,
+            orElse: () => rows.first,
+          );
           return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (rows.length > 1) ...[
                 DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     isExpanded: true,
-                    value: selectedId,
+                    value: selected.meter.id,
                     items: [
                       for (final row in rows)
                         DropdownMenuItem(
                           value: row.meter.id,
-                          child: Text(row.meter.name),
+                          child: Text(
+                            row.meter.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                     ],
                     onChanged: (value) =>
@@ -71,79 +69,19 @@ class _WidgetCostBreakdownState extends ConsumerState<WidgetCostBreakdown> {
   }
 }
 
-final _costBreakdownProvider =
-    FutureProvider.autoDispose<List<_BreakdownRowData>>((ref) async {
-      final repo = ref.watch(utilitiesRepositoryProvider);
-      final meters = await repo.fetchMeters();
-      final rows = await Future.wait(
-        meters.map((meter) async {
-          MeterStatsOut? stats;
-          try {
-            stats = await repo.fetchMeterStats(
-              meter.id,
-              query: const StatsQuery(granularity: StatsGranularity.month),
-            );
-          } catch (_) {}
-          return _BreakdownRowData(meter: meter, stats: stats);
-        }),
-      );
-      return rows;
-    });
-
-class _BreakdownRowData {
-  const _BreakdownRowData({required this.meter, required this.stats});
-
-  final MeterOut meter;
-  final MeterStatsOut? stats;
-}
-
-class _BreakdownCard extends StatelessWidget {
-  const _BreakdownCard({required this.title, required this.child});
-
-  final String title;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final theme = Theme.of(context);
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.donut_large_outlined, color: colors.accent, size: 20),
-              const SizedBox(width: HoomiSpacing.xs),
-              Expanded(
-                child: Text(
-                  title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
-class _BreakdownChart extends StatelessWidget {
+class _BreakdownChart extends ConsumerWidget {
   const _BreakdownChart({required this.row});
 
-  final _BreakdownRowData row;
+  final DashboardMeterRow row;
+
+  static const _centerRadius = 52.0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final theme = Theme.of(context);
-    final locale = Localizations.localeOf(context).toString();
+    final colors = theme.extension<HoomiColors>()!;
+    final currency = row.currencyOr(ref.watch(shoppingCurrencyProvider));
     final cost = row.stats?.costToDate ?? const CostResult();
     final segments = [
       _Segment(l10n.utilitiesCostBreakdownBase, cost.baseCost, colors.accent),
@@ -158,15 +96,14 @@ class _BreakdownChart extends StatelessWidget {
         colors.info,
       ),
     ].where((segment) => segment.value > 0).toList(growable: false);
-    final total = segments.fold<double>(
-      0,
-      (sum, segment) => sum + segment.value,
-    );
-    final formatter = NumberFormat.simpleCurrency(name: 'EUR', locale: locale);
+    final sum = segments.fold<double>(0, (acc, s) => acc + s.value);
+    // The server total is the rounded sum; prefer it so this card agrees
+    // with the meter summary to the cent.
+    final total = cost.total > 0 ? cost.total : sum;
 
     if (total <= 0) {
       return SizedBox(
-        height: 160,
+        height: 120,
         child: Center(
           child: Text(
             l10n.utilitiesWidgetNoData,
@@ -176,79 +113,102 @@ class _BreakdownChart extends StatelessWidget {
       );
     }
 
+    String money(double value) => formatUtilityCost(context, currency, value);
+    final percent = NumberFormat.percentPattern(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 180,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              PieChart(
-                PieChartData(
-                  sections: [
-                    for (final segment in segments)
-                      PieChartSectionData(
-                        value: segment.value,
-                        color: segment.color,
-                        radius: 54,
-                        title: '',
-                      ),
-                  ],
-                  centerSpaceRadius: 52,
-                  sectionsSpace: 2,
-                  startDegreeOffset: -90,
-                  pieTouchData: PieTouchData(enabled: false),
+        Semantics(
+          label: '${l10n.utilitiesCostBreakdownTotal}: ${money(total)}',
+          excludeSemantics: true,
+          child: SizedBox(
+            height: 180,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                PieChart(
+                  PieChartData(
+                    sections: [
+                      for (final segment in segments)
+                        PieChartSectionData(
+                          value: segment.value,
+                          color: segment.color,
+                          radius: 30,
+                          title: '',
+                        ),
+                    ],
+                    centerSpaceRadius: _centerRadius,
+                    sectionsSpace: 2,
+                    startDegreeOffset: -90,
+                    pieTouchData: PieTouchData(enabled: false),
+                  ),
                 ),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    l10n.utilitiesCostBreakdownTotal,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
+                // Scale the total down to fit the hole instead of letting a
+                // large amount (or 200% text) spill over the ring.
+                SizedBox(
+                  width: _centerRadius * 2 - HoomiSpacing.md,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.utilitiesCostBreakdownTotal,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.inkMuted,
+                          ),
+                        ),
+                        Text(
+                          money(total),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  Text(
-                    formatter.format(total),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
-        Column(
-          children: [
-            for (final segment in segments)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 10,
-                      height: 10,
-                      decoration: BoxDecoration(
-                        color: segment.color,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(child: Text(segment.label)),
-                    Text(
-                      formatter.format(segment.value),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                      ),
-                    ),
-                  ],
+        for (final segment in segments)
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(vertical: 2),
+            child: Row(
+              children: [
+                Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: segment.color,
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
-          ],
-        ),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(
+                  child: Text(
+                    '${segment.label} · ${percent.format(segment.value / sum)}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.sm),
+                Text(
+                  money(segment.value),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.inkMuted,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }

@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/dio_provider.dart';
@@ -158,7 +157,7 @@ void main() {
       await tester.tap(pickerFinder, warnIfMissed: false);
       await tester.pumpAndSettle(const Duration(milliseconds: 800));
       expect(
-        find.text('Select Material'),
+        find.text('Select Filament'),
         findsOneWidget,
         reason: 'picker modal should be visible',
       );

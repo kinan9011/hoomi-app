@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -182,6 +183,7 @@ class SyncDiagnosticsController extends ChangeNotifier {
   SyncDiagnosticsState _state;
   bool _disposed = false;
   Future<void>? _refreshInFlight;
+  bool _refreshAgain = false;
 
   SyncDiagnosticsState get state => _state;
 
@@ -195,13 +197,31 @@ class SyncDiagnosticsController extends ChangeNotifier {
 
   Future<void> refresh() {
     final existing = _refreshInFlight;
-    if (existing != null) return existing;
+    if (existing != null) {
+      // The in-flight build may already have read the old rows; run once
+      // more after it so this change is not lost until the next event.
+      _refreshAgain = true;
+      return existing;
+    }
 
     final future = () async {
-      final next = await _buildState();
-      if (_disposed) return;
-      _state = next;
-      notifyListeners();
+      do {
+        _refreshAgain = false;
+        try {
+          final next = await _buildState();
+          if (_disposed) return;
+          _state = next;
+          notifyListeners();
+        } catch (error, stackTrace) {
+          // Listener-driven and unawaited: never let a DB read error
+          // escape as an unhandled async error. Keep the last snapshot.
+          developer.log(
+            'sync diagnostics refresh failed',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
+      } while (_refreshAgain && !_disposed);
     }();
     _refreshInFlight = future.whenComplete(() {
       if (identical(_refreshInFlight, future)) _refreshInFlight = null;

@@ -96,6 +96,7 @@ _$NotificationChannelSettingsImpl _$$NotificationChannelSettingsImplFromJson(
   emailDigestEnabled: json['emailDigestEnabled'] as bool? ?? false,
   quietHoursStart: json['quietHoursStart'] as String?,
   quietHoursEnd: json['quietHoursEnd'] as String?,
+  timeZone: json['timeZone'] as String?,
 );
 
 Map<String, dynamic> _$$NotificationChannelSettingsImplToJson(
@@ -105,4 +106,5 @@ Map<String, dynamic> _$$NotificationChannelSettingsImplToJson(
   'emailDigestEnabled': instance.emailDigestEnabled,
   'quietHoursStart': instance.quietHoursStart,
   'quietHoursEnd': instance.quietHoursEnd,
+  'timeZone': instance.timeZone,
 };

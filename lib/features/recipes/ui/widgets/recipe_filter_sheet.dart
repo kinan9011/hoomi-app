@@ -8,6 +8,36 @@ import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
+/// Sort keys understood by [RecipeFilterSheet] and the recipe list screen.
+///
+/// `name` and `recent` are server sorts (`sort=name|updated`); `stocked`
+/// re-sorts the loaded rows client-side by pantry coverage.
+abstract final class RecipeSort {
+  static const name = 'name';
+  static const recent = 'recent';
+  static const stocked = 'stocked';
+  static const values = [name, recent, stocked];
+
+  /// Maps unknown values to [name].
+  static String normalize(String? value) =>
+      values.contains(value) ? value! : name;
+
+  /// The `GET /recipes` `sort` param for [value] (`null` = server default).
+  static String? server(String value) =>
+      value == recent ? RecipeQuery.sortUpdated : null;
+
+  /// The UI sort a server sort came from ([stocked] can not be told apart
+  /// from [name]).
+  static String fromServer(String? sort) =>
+      sort == RecipeQuery.sortUpdated ? recent : name;
+}
+
+/// Readiness filter keys; `all` disables the filter.
+abstract final class RecipeReadinessFilter {
+  static const all = 'all';
+  static const values = [all, 'ready', 'partial', 'missing', 'needs-linking'];
+}
+
 class RecipeFilterSheet extends ConsumerStatefulWidget {
   const RecipeFilterSheet({
     super.key,
@@ -28,7 +58,9 @@ class RecipeFilterSheet extends ConsumerStatefulWidget {
 
 class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
   String? _categoryId;
-  late List<String> _selectedTagIds;
+
+  /// Selected tag NAMES. The backend filters `tag` by name, not by id.
+  late List<String> _selectedTagNames;
   late String _readiness;
   late String _sort;
   late bool _favoritesOnly;
@@ -43,10 +75,12 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
   void initState() {
     super.initState();
     _categoryId = widget.currentQuery.categoryId;
-    _selectedTagIds = List<String>.from(widget.currentQuery.tag ?? []);
+    _selectedTagNames = List<String>.from(widget.currentQuery.tag ?? []);
     _favoritesOnly = widget.currentQuery.favorites == true;
-    _readiness = widget.currentReadiness;
-    _sort = widget.currentSort;
+    _readiness = RecipeReadinessFilter.values.contains(widget.currentReadiness)
+        ? widget.currentReadiness
+        : RecipeReadinessFilter.all;
+    _sort = RecipeSort.normalize(widget.currentSort);
     _loadCategories();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -88,9 +122,9 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
   void _reset() {
     setState(() {
       _categoryId = null;
-      _selectedTagIds = [];
-      _readiness = 'all';
-      _sort = 'recent';
+      _selectedTagNames = [];
+      _readiness = RecipeReadinessFilter.all;
+      _sort = RecipeSort.name;
       _favoritesOnly = false;
       _applyFailed = false;
     });
@@ -107,8 +141,11 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
     final query = RecipeQuery(
       q: search == null || search.isEmpty ? null : search,
       categoryId: _categoryId,
-      tag: _selectedTagIds.isEmpty ? null : List<String>.from(_selectedTagIds),
+      tag: _selectedTagNames.isEmpty
+          ? null
+          : List<String>.from(_selectedTagNames),
       favorites: _favoritesOnly ? true : null,
+      sort: RecipeSort.server(_sort),
     );
 
     try {
@@ -171,13 +208,7 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
                     const SizedBox(height: HoomiSpacing.sm),
                     _ChoiceWrap(
                       enabled: !_applying,
-                      values: const [
-                        'all',
-                        'ready',
-                        'partial',
-                        'missing',
-                        'needs-linking',
-                      ],
+                      values: RecipeReadinessFilter.values,
                       current: _readiness,
                       labelFor: (value) {
                         switch (value) {
@@ -204,11 +235,13 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
                     const SizedBox(height: HoomiSpacing.sm),
                     _ChoiceWrap(
                       enabled: !_applying,
-                      values: const ['recent', 'stocked'],
+                      values: RecipeSort.values,
                       current: _sort,
-                      labelFor: (value) => value == 'recent'
-                          ? l10n.recipeListFilterSortRecent
-                          : l10n.recipeListFilterSortStocked,
+                      labelFor: (value) => switch (value) {
+                        RecipeSort.stocked => l10n.recipeListFilterSortStocked,
+                        RecipeSort.recent => l10n.recipeListFilterSortRecent,
+                        _ => l10n.recipesSortName,
+                      },
                       onChanged: (value) => setState(() => _sort = value),
                     ),
                     const SizedBox(height: HoomiSpacing.lg),
@@ -345,22 +378,25 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
       );
     }
 
+    final tags = [...tagsState.tags]
+      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
     return Wrap(
       spacing: HoomiSpacing.sm,
       runSpacing: HoomiSpacing.sm,
       children: [
-        for (final tag in tagsState.tags)
+        for (final tag in tags)
           FilterChip(
+            key: ValueKey('recipe-filter-tag-${tag.id}'),
             label: Text(tag.name),
-            selected: _selectedTagIds.contains(tag.id),
+            selected: _selectedTagNames.contains(tag.name),
             onSelected: _applying
                 ? null
                 : (selected) {
                     setState(() {
                       if (selected) {
-                        _selectedTagIds.add(tag.id);
+                        _selectedTagNames.add(tag.name);
                       } else {
-                        _selectedTagIds.remove(tag.id);
+                        _selectedTagNames.remove(tag.name);
                       }
                     });
                   },

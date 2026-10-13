@@ -1,23 +1,24 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
-import '../../../core/logging/logs.dart';
-import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/subscription_tiers_controller.dart';
 import '../controllers/user_subscriptions_controller.dart';
 import '../models/admin_models.dart';
+import 'widgets/admin_feedback.dart';
+import 'widgets/admin_search_field.dart';
+import 'widgets/admin_section_body.dart';
+import 'widgets/manage_subscription_dialog.dart';
+import 'widgets/tier_form_dialog.dart';
 import 'widgets/tier_list_tile.dart';
 import 'widgets/user_tier_list_tile.dart';
+
+enum _SubscriptionsView { tiers, users }
 
 class AdminSubscriptionsScreen extends ConsumerStatefulWidget {
   const AdminSubscriptionsScreen({
@@ -33,534 +34,378 @@ class AdminSubscriptionsScreen extends ConsumerStatefulWidget {
 }
 
 class _AdminSubscriptionsScreenState
-    extends ConsumerState<AdminSubscriptionsScreen>
-    with TickerProviderStateMixin {
-  late TabController _tabController;
-  late ScrollController _usersScrollController;
-  String? _bulkTierId;
-  bool _isBulkApplying = false;
+    extends ConsumerState<AdminSubscriptionsScreen> {
+  _SubscriptionsView _view = _SubscriptionsView.tiers;
 
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 2, vsync: this);
-    _tabController.addListener(() {
-      if (mounted) setState(() {});
-    });
-    _usersScrollController = ScrollController()..addListener(_onUsersScroll);
-  }
+  Future<void> _refresh() => Future.wait([
+    ref.read(subscriptionTiersControllerProvider.notifier).load(),
+    ref.read(userSubscriptionsControllerProvider.notifier).load(),
+  ]);
 
-  @override
-  void dispose() {
-    _tabController.dispose();
-    _usersScrollController.dispose();
-    super.dispose();
-  }
-
-  void _onUsersScroll() {
-    if (_usersScrollController.position.extentAfter < 200) {
-      ref.read(userSubscriptionsControllerProvider.notifier).loadMore();
-    }
-  }
-
-  Future<void> _openTierDialog(
-    BuildContext context,
-    AdminSubscriptionTier? existing,
-  ) async {
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => _TierDialog(existing: existing),
+  Future<void> _openTierForm(AdminSubscriptionTier? existing) async {
+    final l10n = AppLocalizations.of(context)!;
+    final saved = await showAdminTierForm(context, existing: existing);
+    if (!saved || !mounted) return;
+    showAdminSnackBar(
+      context,
+      existing == null ? l10n.adminTierCreated : l10n.adminTierSaved,
     );
+    // Tier names and active flags show on the users tab too.
+    ref.read(userSubscriptionsControllerProvider.notifier).load();
   }
 
-  Future<void> _applyBulk() async {
-    final tierId = _bulkTierId;
-    if (tierId == null || _isBulkApplying) return;
-    final selectedIds = ref
-        .read(userSubscriptionsControllerProvider)
-        .selectedUserIds;
-    setState(() => _isBulkApplying = true);
-    try {
-      await ref
-          .read(userSubscriptionsControllerProvider.notifier)
-          .bulkAssign(selectedIds.toList(), tierId);
-    } finally {
-      if (mounted) setState(() => _isBulkApplying = false);
+  Future<void> _manage(UserSubscription user) async {
+    final l10n = AppLocalizations.of(context)!;
+    final saved = await showManageSubscriptionDialog(
+      context,
+      user: user,
+      assignableTiers: ref
+          .read(subscriptionTiersControllerProvider)
+          .assignableTiers,
+    );
+    if (saved && mounted) {
+      showAdminSnackBar(context, l10n.adminSubscriptionUpdated);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final tiersState = ref.watch(subscriptionTiersControllerProvider);
+    final usersState = ref.watch(userSubscriptionsControllerProvider);
+    final showBulkBar =
+        _view == _SubscriptionsView.users &&
+        usersState.selectedUserIds.isNotEmpty;
 
     return Scaffold(
       // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      // AdminShell owns the title and navigation. Keep the tab control below
-      // single-source if optional app bar support is enabled.
-      body: SafeArea(
-        top: false,
-        child: HoomiOneUiResponsiveContent(
-          child: Column(
-            children: [
-              HoomiOneUiViewingHeader(
-                title: l10n.adminSubscriptionsTitle,
-                subtitle: l10n.adminSubscriptionsSubtitle,
-              ),
-              TabBar(
-                controller: _tabController,
-                tabs: [
-                  Tab(text: l10n.adminTiersTab),
-                  Tab(text: l10n.adminUsersTab),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
-                  controller: _tabController,
-                  children: [_buildTiersTab(context), _buildUsersTab(context)],
+      // AdminShell owns the title and navigation.
+      body: AdminSectionBody(
+        title: l10n.adminSubscriptionsTitle,
+        subtitle: l10n.adminSubscriptionsSubtitle,
+        maxWidth: kAdminListMaxWidth,
+        onRefresh: _refresh,
+        slivers: [
+          // The add button sits beside the view switch rather than in the
+          // header: next to the large title it squeezes it on phones.
+          SliverToBoxAdapter(
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: HoomiSpacing.sm,
+              runSpacing: HoomiSpacing.sm,
+              children: [
+                SegmentedButton<_SubscriptionsView>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(
+                      value: _SubscriptionsView.tiers,
+                      icon: const Icon(Icons.layers_outlined),
+                      label: Text(l10n.adminTiersTab),
+                    ),
+                    ButtonSegment(
+                      value: _SubscriptionsView.users,
+                      icon: const Icon(Icons.people_outline),
+                      label: Text(l10n.adminUsersTab),
+                    ),
+                  ],
+                  selected: {_view},
+                  onSelectionChanged: (selection) =>
+                      setState(() => _view = selection.first),
                 ),
-              ),
-            ],
+                if (_view == _SubscriptionsView.tiers)
+                  FilledButton.icon(
+                    onPressed: () => _openTierForm(null),
+                    icon: const Icon(Icons.add),
+                    label: Text(l10n.adminAddTier),
+                  ),
+              ],
+            ),
           ),
-        ),
+          const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.md)),
+          ...switch (_view) {
+            _SubscriptionsView.tiers => _tierSlivers(l10n, tiersState),
+            _SubscriptionsView.users => _userSlivers(
+              l10n,
+              usersState,
+              tiersState,
+            ),
+          },
+        ],
       ),
-      floatingActionButton: _tabController.index == 0
-          ? FloatingActionButton(
-              onPressed: () => _openTierDialog(context, null),
-              child: const Icon(Icons.add),
+      bottomNavigationBar: showBulkBar
+          ? _BulkAssignBar(
+              selectedCount: usersState.selectedUserIds.length,
+              tiers: tiersState.assignableTiers,
+              busy: usersState.isBusy,
             )
           : null,
     );
   }
 
-  Widget _buildTiersTab(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(subscriptionTiersControllerProvider);
-
-    return Column(
-      children: [
-        if (state.sectionError != null)
-          HoomiInlineErrorBanner(
-            message: l10n.adminTierActionError,
+  List<Widget> _tierSlivers(
+    AppLocalizations l10n,
+    SubscriptionTiersState state,
+  ) {
+    final notifier = ref.read(subscriptionTiersControllerProvider.notifier);
+    return state.tiers.when(
+      loading: () => const [
+        SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
+      ],
+      error: (_, _) => [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: ErrorView(
+            message: l10n.adminTiersLoadError,
             retryLabel: l10n.retry,
-            onRetry: () =>
-                ref.read(subscriptionTiersControllerProvider.notifier).load(),
-          ),
-        Expanded(
-          child: RefreshIndicator(
-            onRefresh: () async =>
-                ref.read(subscriptionTiersControllerProvider.notifier).load(),
-            child: state.tiers.when(
-              loading: () => const LoadingView(),
-              error: (_, _) => ErrorView(
-                message: l10n.adminTiersLoadError,
-                retryLabel: l10n.retry,
-                onRetry: () => ref
-                    .read(subscriptionTiersControllerProvider.notifier)
-                    .load(),
-              ),
-              data: (tiers) {
-                if (tiers.isEmpty) {
-                  return EmptyStateView(
-                    icon: Icons.layers_outlined,
-                    title: l10n.adminTiersEmptyHeading,
-                    subtitle: l10n.adminTiersEmptyBody,
-                  );
-                }
-                return ListView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: tiers.length,
-                  itemBuilder: (_, i) => TierListTile(
-                    tier: tiers[i],
-                    onEdit: () => _openTierDialog(context, tiers[i]),
-                  ),
-                );
-              },
-            ),
+            onRetry: notifier.load,
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildUsersTab(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(userSubscriptionsControllerProvider);
-    final hoomiColors = Theme.of(context).extension<HoomiColors>();
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final surfaceVariantColor =
-        hoomiColors?.surfaceVariant ?? colorScheme.surfaceContainerHighest;
-    final outlineVariantColor =
-        hoomiColors?.outlineVariant ?? colorScheme.outlineVariant;
-
-    return Stack(
-      children: [
-        Column(
-          children: [
-            if (state.sectionError != null)
-              HoomiInlineErrorBanner(
-                message: l10n.adminUserSubscriptionActionError,
-                retryLabel: l10n.retry,
-                onRetry: () => ref
-                    .read(userSubscriptionsControllerProvider.notifier)
-                    .load(),
-              ),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async => ref
-                    .read(userSubscriptionsControllerProvider.notifier)
-                    .load(),
-                child: state.users.when(
-                  loading: () => const LoadingView(),
-                  error: (_, _) => ErrorView(
-                    message: l10n.adminUserSubscriptionsLoadError,
-                    retryLabel: l10n.retry,
-                    onRetry: () => ref
-                        .read(userSubscriptionsControllerProvider.notifier)
-                        .load(),
-                  ),
-                  data: (users) {
-                    if (users.isEmpty) {
-                      return EmptyStateView(
-                        icon: Icons.people_outline,
-                        title: l10n.adminUsersTabEmptyHeading,
-                        subtitle: l10n.adminUsersTabEmptyBody,
-                      );
-                    }
-                    return ListView.builder(
-                      controller: _usersScrollController,
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: EdgeInsets.only(
-                        bottom: state.selectedUserIds.isNotEmpty ? 200 : 24,
-                      ),
-                      itemCount: users.length + (state.isLoadingMore ? 1 : 0),
-                      itemBuilder: (_, i) {
-                        if (i == users.length) {
-                          return const SizedBox(
-                            height: 56,
-                            child: Center(child: CircularProgressIndicator()),
-                          );
-                        }
-                        return UserTierListTile(
-                          userSub: users[i],
-                          tiers: state.tiers,
-                        );
-                      },
-                    );
-                  },
+      data: (tiers) => tiers.isEmpty
+          ? [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: EmptyStateView(
+                  icon: Icons.layers_outlined,
+                  title: l10n.adminTiersEmptyHeading,
+                  subtitle: l10n.adminTiersEmptyBody,
                 ),
               ),
-            ),
-          ],
-        ),
-        // Bulk action bar
-        Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: AnimatedSize(
-            duration: HoomiOneUi.motionDuration(
-              context,
-              const Duration(milliseconds: 200),
-            ),
-            child: state.selectedUserIds.isEmpty
-                ? const SizedBox.shrink()
-                : Material(
-                    color: surfaceVariantColor,
-                    shape: Border(top: BorderSide(color: outlineVariantColor)),
-                    child: SafeArea(
-                      top: false,
-                      child: _buildBulkBar(context, l10n, state, colorScheme),
-                    ),
-                  ),
-          ),
-        ),
-      ],
+            ]
+          : [
+              SliverList.separated(
+                itemCount: tiers.length,
+                itemBuilder: (_, i) => TierListTile(
+                  key: ValueKey(tiers[i].id),
+                  tier: tiers[i],
+                  onEdit: () => _openTierForm(tiers[i]),
+                ),
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: HoomiSpacing.sm),
+              ),
+            ],
     );
   }
 
-  Widget _buildBulkBar(
-    BuildContext context,
+  List<Widget> _userSlivers(
     AppLocalizations l10n,
     UserSubscriptionsState state,
-    ColorScheme colorScheme,
+    SubscriptionTiersState tiersState,
   ) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final stack =
-            constraints.maxWidth < 720 || HoomiOneUi.isLargeText(context);
-        final selection = Row(
-          children: [
-            IconButton(
-              tooltip: l10n.cancel,
-              icon: const Icon(Icons.close),
-              onPressed: _isBulkApplying
-                  ? null
-                  : () => ref
-                        .read(userSubscriptionsControllerProvider.notifier)
-                        .clearSelection(),
-            ),
-            Expanded(
-              child: Text(
-                l10n.adminUsersSelected(state.selectedUserIds.length),
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            ),
-          ],
-        );
-        final tierPicker = DropdownButtonFormField<String>(
-          initialValue:
-              _bulkTierId != null &&
-                  state.tiers.any((tier) => tier.id == _bulkTierId)
-              ? _bulkTierId
-              : null,
-          decoration: InputDecoration(labelText: l10n.adminAssignTier),
-          items: state.tiers
-              .map(
-                (tier) =>
-                    DropdownMenuItem(value: tier.id, child: Text(tier.name)),
-              )
-              .toList(),
-          onChanged: _isBulkApplying
-              ? null
-              : (value) => setState(() => _bulkTierId = value),
-        );
-        final apply = FilledButton(
-          onPressed: _bulkTierId != null && !_isBulkApplying
-              ? _applyBulk
-              : null,
-          child: _isBulkApplying
-              ? const SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(l10n.adminApply),
-        );
+    final notifier = ref.read(userSubscriptionsControllerProvider.notifier);
+    final tiers = tiersState.tiers.valueOrNull ?? const [];
+    final visible = state.visibleUsers;
+    final allVisibleSelected =
+        visible.isNotEmpty &&
+        visible.every((u) => state.selectedUserIds.contains(u.userId));
 
-        return Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.sm),
-          child: stack
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    selection,
-                    const SizedBox(height: HoomiSpacing.sm),
-                    tierPicker,
-                    const SizedBox(height: HoomiSpacing.sm),
-                    apply,
-                  ],
-                )
-              : Row(
-                  children: [
-                    Expanded(child: selection),
-                    SizedBox(width: 240, child: tierPicker),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    apply,
-                  ],
+    return [
+      SliverToBoxAdapter(
+        child: AdminSearchField(
+          hintText: l10n.adminUsersSearch,
+          initialValue: state.searchQuery,
+          onChanged: notifier.setSearchQuery,
+        ),
+      ),
+      const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.sm)),
+      ...state.users.when(
+        loading: () => const [
+          SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
+        ],
+        error: (_, _) => [
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: ErrorView(
+              message: l10n.adminUserSubscriptionsLoadError,
+              retryLabel: l10n.retry,
+              onRetry: notifier.load,
+            ),
+          ),
+        ],
+        data: (users) => visible.isEmpty
+            ? [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: EmptyStateView(
+                    icon: Icons.people_outline,
+                    title: users.isEmpty
+                        ? l10n.adminUsersTabEmptyHeading
+                        : l10n.adminNoMatchesHeading,
+                    subtitle: users.isEmpty
+                        ? l10n.adminUsersTabEmptyBody
+                        : l10n.adminUsersEmptyBody,
+                  ),
                 ),
-        );
-      },
-    );
+              ]
+            : [
+                SliverToBoxAdapter(
+                  child: CheckboxListTile(
+                    value: allVisibleSelected,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    contentPadding: EdgeInsets.zero,
+                    onChanged: state.isBusy
+                        ? null
+                        : (_) => notifier.toggleSelectVisible(),
+                    title: Text(l10n.adminSelectAllVisible),
+                    subtitle: Text(
+                      l10n.adminUsersCount(visible.length),
+                      style: HoomiOneUi.subList(context),
+                    ),
+                  ),
+                ),
+                const SliverToBoxAdapter(child: Divider(height: 1)),
+                SliverList.separated(
+                  itemCount: visible.length,
+                  itemBuilder: (_, i) => UserTierListTile(
+                    key: ValueKey(visible[i].userId),
+                    userSub: visible[i],
+                    tiers: tiers,
+                    onManage: () => _manage(visible[i]),
+                  ),
+                  separatorBuilder: (_, _) => const Divider(height: 1),
+                ),
+              ],
+      ),
+    ];
   }
 }
 
-// ---------------------------------------------------------------------------
-// Private dialog: Add / Edit tier
-// ---------------------------------------------------------------------------
+/// Bottom bar for giving every selected user one tier. Stacks vertically on
+/// narrow windows and at large text sizes.
+class _BulkAssignBar extends ConsumerStatefulWidget {
+  const _BulkAssignBar({
+    required this.selectedCount,
+    required this.tiers,
+    required this.busy,
+  });
 
-class _TierDialog extends ConsumerStatefulWidget {
-  const _TierDialog({this.existing});
-
-  final AdminSubscriptionTier? existing;
+  final int selectedCount;
+  final List<AdminSubscriptionTier> tiers;
+  final bool busy;
 
   @override
-  ConsumerState<_TierDialog> createState() => _TierDialogState();
+  ConsumerState<_BulkAssignBar> createState() => _BulkAssignBarState();
 }
 
-class _TierDialogState extends ConsumerState<_TierDialog> {
-  final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _nameCtrl;
-  late final TextEditingController _limitsCtrl;
-  late final TextEditingController _priceCtrl;
-  late final TextEditingController _stripeLinkCtrl;
-  String? _limitsError;
+class _BulkAssignBarState extends ConsumerState<_BulkAssignBar> {
+  String? _tierId;
 
-  @override
-  void initState() {
-    super.initState();
-    final t = widget.existing;
-    _nameCtrl = TextEditingController(text: t?.name ?? '');
-    _limitsCtrl = TextEditingController(
-      text: t != null && t.limits.isNotEmpty ? jsonEncode(t.limits) : '',
-    );
-    _priceCtrl = TextEditingController(
-      text: t != null ? t.price.toStringAsFixed(2) : '',
-    );
-    _stripeLinkCtrl = TextEditingController(text: t?.stripeLink ?? '');
-  }
-
-  @override
-  void dispose() {
-    _nameCtrl.dispose();
-    _limitsCtrl.dispose();
-    _priceCtrl.dispose();
-    _stripeLinkCtrl.dispose();
-    super.dispose();
-  }
-
-  Future<void> _save(BuildContext context) async {
+  Future<void> _apply() async {
     final l10n = AppLocalizations.of(context)!;
-    setState(() => _limitsError = null);
-
-    // Parse limits JSON (T-27-06-01 mitigation)
-    Map<String, dynamic> limits = {};
-    final limitsText = _limitsCtrl.text.trim();
-    if (limitsText.isNotEmpty) {
-      try {
-        final decoded = jsonDecode(limitsText);
-        if (decoded is Map<String, dynamic>) {
-          limits = decoded;
-        } else {
-          setState(() => _limitsError = l10n.adminTierLimitsObjectError);
-          return;
-        }
-      } catch (e) {
-        printLog('[AdminSubscriptionsScreen] _save limits JSON: $e');
-        setState(() => _limitsError = l10n.adminTierLimitsJsonError);
-        return;
-      }
-    }
-
-    if (!_formKey.currentState!.validate()) return;
-
-    final price = NumberFormat.decimalPattern(
-      l10n.localeName,
-    ).parse(_priceCtrl.text.trim()).toDouble();
-    final stripeLink = _stripeLinkCtrl.text.trim();
-
-    final input = SubscriptionTierInput(
-      name: _nameCtrl.text.trim(),
-      limits: limits,
-      price: price,
-      stripeLink: stripeLink.isEmpty ? null : stripeLink,
+    final tier = widget.tiers.where((t) => t.id == _tierId).firstOrNull;
+    if (tier == null || widget.busy) return;
+    final count = widget.selectedCount;
+    final confirmed = await confirmAdminAction(
+      context,
+      title: l10n.adminBulkAssignTitle(tier.name),
+      body: l10n.adminBulkAssignBody(count),
+      confirmLabel: l10n.adminApply,
     );
-
-    final notifier = ref.read(subscriptionTiersControllerProvider.notifier);
-    if (widget.existing != null) {
-      await notifier.updateTier(widget.existing!.id, input);
-    } else {
-      await notifier.createTier(input);
-    }
-
-    if (!context.mounted) return;
-    final error = ref.read(subscriptionTiersControllerProvider).sectionError;
-    if (error == null) {
-      Navigator.pop(context);
-    }
+    if (!confirmed || !mounted) return;
+    final failed = await ref
+        .read(userSubscriptionsControllerProvider.notifier)
+        .bulkAssign(tier.id);
+    if (!mounted || failed == null) return;
+    showAdminSnackBar(
+      context,
+      failed == 0
+          ? l10n.adminBulkAssignDone(count)
+          : l10n.adminBulkAssignPartial(failed),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(subscriptionTiersControllerProvider);
-    final isSubmitting = state.isSubmitting;
-    final isEdit = widget.existing != null;
+    final colorScheme = Theme.of(context).colorScheme;
+    final tierId = widget.tiers.any((t) => t.id == _tierId) ? _tierId : null;
+    final busy = widget.busy;
 
-    return AlertDialog(
-      title: Text(isEdit ? l10n.adminEditTier : l10n.adminAddTier),
-      content: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.sizeOf(context).width - 48 < 480
-              ? MediaQuery.sizeOf(context).width - 48
-              : 480,
+    final selection = Row(
+      children: [
+        IconButton(
+          tooltip: l10n.adminClearSelection,
+          icon: const Icon(Icons.close),
+          onPressed: busy
+              ? null
+              : () => ref
+                    .read(userSubscriptionsControllerProvider.notifier)
+                    .clearSelection(),
         ),
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: _nameCtrl,
-                  decoration: InputDecoration(labelText: l10n.adminTierName),
-                  validator: (v) => (v == null || v.trim().isEmpty)
-                      ? l10n.requiredFieldError
-                      : null,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _limitsCtrl,
-                  decoration: InputDecoration(
-                    labelText: l10n.adminTierLimits,
-                    hintText: l10n.adminTierLimitsHint,
-                    errorText: _limitsError,
-                  ),
-                  maxLines: 4,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _priceCtrl,
-                  decoration: InputDecoration(labelText: l10n.adminTierPrice),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  validator: (v) {
-                    num? value;
-                    try {
-                      value = NumberFormat.decimalPattern(
-                        l10n.localeName,
-                      ).parse(v?.trim() ?? '');
-                    } on FormatException {
-                      value = null;
-                    }
-                    if (value == null || value < 0) {
-                      return l10n.nonNegativeNumberError;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _stripeLinkCtrl,
-                  decoration: InputDecoration(
-                    labelText: l10n.adminTierStripeLink,
-                  ),
-                  keyboardType: TextInputType.url,
-                  textInputAction: TextInputAction.done,
-                  validator: (value) {
-                    final normalized = value?.trim() ?? '';
-                    if (normalized.isEmpty) return null;
-                    final uri = Uri.tryParse(normalized);
-                    if (uri == null ||
-                        uri.host.isEmpty ||
-                        !uri.isScheme('https')) {
-                      return l10n.validHttpsUrlError;
-                    }
-                    return null;
-                  },
-                  onFieldSubmitted: (_) => isSubmitting ? null : _save(context),
-                ),
-              ],
+        Expanded(
+          child: Text(
+            l10n.adminUsersSelected(widget.selectedCount),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+        ),
+      ],
+    );
+    final picker = DropdownButtonFormField<String>(
+      initialValue: tierId,
+      isExpanded: true,
+      decoration: InputDecoration(labelText: l10n.adminAssignTier),
+      items: [
+        for (final tier in widget.tiers)
+          DropdownMenuItem(
+            value: tier.id,
+            child: Text(tier.name, overflow: TextOverflow.ellipsis),
+          ),
+      ],
+      onChanged: busy ? null : (value) => setState(() => _tierId = value),
+    );
+    final apply = FilledButton(
+      onPressed: tierId != null && !busy ? _apply : null,
+      child: busy
+          ? const SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Text(l10n.adminApply),
+    );
+
+    return Material(
+      color: colorScheme.surfaceContainerHigh,
+      shape: Border(top: BorderSide(color: colorScheme.outlineVariant)),
+      child: SafeArea(
+        top: false,
+        child: HoomiOneUiResponsiveContent(
+          maxWidth: kAdminListMaxWidth,
+          shrinkWrapHeight: true,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final stack =
+                    constraints.maxWidth < 640 ||
+                    HoomiOneUi.isLargeText(context);
+                if (stack) {
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      selection,
+                      const SizedBox(height: HoomiSpacing.sm),
+                      picker,
+                      const SizedBox(height: HoomiSpacing.sm),
+                      apply,
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: selection),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    SizedBox(width: 240, child: picker),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    apply,
+                  ],
+                );
+              },
             ),
           ),
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: isSubmitting ? null : () => Navigator.pop(context),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: isSubmitting ? null : () => _save(context),
-          child: isSubmitting
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(l10n.adminSaveChanges),
-        ),
-      ],
     );
   }
 }

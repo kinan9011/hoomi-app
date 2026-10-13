@@ -74,8 +74,11 @@ class CategoryListController extends StateNotifier<CategoryListState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
+    // Refreshes keep the current list on screen instead of flashing a spinner.
     state = state.copyWith(
-      status: CategoryListStatus.loading,
+      status: state.categories.isEmpty
+          ? CategoryListStatus.loading
+          : CategoryListStatus.loaded,
       clearError: true,
     );
     try {
@@ -100,43 +103,32 @@ class CategoryListController extends StateNotifier<CategoryListState> {
     }
   }
 
-  /// Optimistic delete: removes category from state immediately, re-inserts on error.
+  /// Optimistic delete: removes the category (and its direct subcategories,
+  /// which the backend deletes alongside it) immediately; restores the
+  /// previous list on error.
   Future<void> delete(String id) async {
-    final removed = state.categories.where((c) => c.id == id).toList();
-    final removedIndex = state.categories.indexWhere((c) => c.id == id);
-    final updated = state.categories
-        .where((c) => c.id != id)
-        .toList(growable: false);
-    state = state.copyWith(categories: updated);
+    final previous = state.categories;
+    state = state.copyWith(
+      categories: previous
+          .where((c) => c.id != id && c.parentId != id)
+          .toList(growable: false),
+    );
 
     try {
       await _repository.deleteCategory(id, cancelToken: _cancelToken);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
-      printError(error, null, '[CategoryListController] delete failed');
-      // Reinsert the removed category at original position
-      if (removed.isNotEmpty) {
-        final restored = List<CategoryOut>.from(state.categories);
-        final insertAt = removedIndex.clamp(0, restored.length);
-        restored.insert(insertAt, removed.first);
-        state = state.copyWith(categories: restored, error: error);
-      } else {
-        state = state.copyWith(error: error);
-      }
+      _restore(previous, error);
       rethrow;
     } catch (error) {
-      if (!mounted) return;
-      printError(error, null, '[CategoryListController] delete failed');
-      if (removed.isNotEmpty) {
-        final restored = List<CategoryOut>.from(state.categories);
-        final insertAt = removedIndex.clamp(0, restored.length);
-        restored.insert(insertAt, removed.first);
-        state = state.copyWith(categories: restored, error: error);
-      } else {
-        state = state.copyWith(error: error);
-      }
+      _restore(previous, error);
       rethrow;
     }
+  }
+
+  void _restore(List<CategoryOut> previous, Object error) {
+    if (!mounted) return;
+    printError(error, null, '[CategoryListController] delete failed');
+    state = state.copyWith(categories: previous, error: error);
   }
 }

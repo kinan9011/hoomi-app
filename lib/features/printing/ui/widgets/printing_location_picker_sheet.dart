@@ -11,9 +11,12 @@ import '../../../locations/models/location_models.dart';
 
 /// Modal bottom sheet that lets the user pick a host location for a spool.
 ///
-/// The sheet returns the picked `String?` via `Navigator.pop(value)` — a
-/// non-null id when the user picked a row, `null` when the user picked
-/// Clear. Callers convert that to a `setState(() => _selectedLocationId = id)`.
+/// The sheet returns via `Navigator.pop(value)`: a location id when the user
+/// picked a row, [kPrintingLocationCleared] when the user picked Clear, and
+/// `null` when the sheet was dismissed (keep the current selection).
+/// Pop value meaning "the user chose Clear location".
+const String kPrintingLocationCleared = '';
+
 class PrintingLocationPickerSheet extends ConsumerStatefulWidget {
   const PrintingLocationPickerSheet({
     super.key,
@@ -88,10 +91,10 @@ class _PrintingLocationPickerSheetState
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  // Closing without picking must keep the current location;
+                  // `pop()` with no value is the "unchanged" signal.
                   onPressed: () => Navigator.of(context).pop(),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  splashRadius: 24,
                 ),
               ],
             ),
@@ -194,7 +197,7 @@ class _PrintingLocationPickerSheetState
             selected: widget.selectedLocationId == null,
             colors: colors,
             textTheme: textTheme,
-            onTap: () => Navigator.of(context).pop(null),
+            onTap: () => Navigator.of(context).pop(kPrintingLocationCleared),
           ),
         for (final node in renderList)
           _LocationNodeRow(
@@ -225,6 +228,9 @@ class _PrintingLocationPickerSheetState
     );
   }
 }
+
+/// Width of the expand/collapse button (Material min tap target).
+const double _kExpanderWidth = kMinInteractiveDimension;
 
 class _RenderNode {
   final LocationTreeNode location;
@@ -269,7 +275,7 @@ class _ClearTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const SizedBox(width: 24 + HoomiSpacing.sm),
+            const SizedBox(width: _kExpanderWidth + HoomiSpacing.sm),
             Icon(
               selected ? Icons.radio_button_checked : Icons.radio_button_off,
               color: selected ? colors.primary : colors.inkMuted,
@@ -319,29 +325,30 @@ class _LocationNodeRow extends StatelessWidget {
         color: selected
             ? colors.primary.withValues(alpha: 0.1)
             : Colors.transparent,
-        padding: EdgeInsets.only(
-          left: HoomiSpacing.md + (node.depth * 24.0),
-          right: HoomiSpacing.md,
-          top: HoomiSpacing.sm,
-          bottom: HoomiSpacing.sm,
+        padding: EdgeInsetsDirectional.only(
+          start: HoomiSpacing.md + (node.depth * 24.0),
+          end: HoomiSpacing.md,
+          top: HoomiSpacing.xs,
+          bottom: HoomiSpacing.xs,
         ),
         child: Row(
           children: [
             if (node.hasChildren)
               IconButton(
                 icon: Icon(
+                  // chevron_right mirrors in RTL; keyboard_arrow_right doesn't.
                   node.isExpanded
                       ? Icons.keyboard_arrow_down
-                      : Icons.keyboard_arrow_right,
+                      : Icons.chevron_right,
                   color: colors.inkMuted,
                 ),
+                tooltip: node.isExpanded
+                    ? MaterialLocalizations.of(context).expandedIconTapHint
+                    : MaterialLocalizations.of(context).collapsedIconTapHint,
                 onPressed: onToggleExpand,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-                splashRadius: 20,
               )
             else
-              const SizedBox(width: 24),
+              const SizedBox(width: _kExpanderWidth),
             const SizedBox(width: HoomiSpacing.sm),
             Icon(
               selected ? Icons.radio_button_checked : Icons.radio_button_off,

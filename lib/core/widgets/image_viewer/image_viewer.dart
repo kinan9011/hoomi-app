@@ -47,6 +47,18 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
   late final PageController _controller;
   late int _index;
 
+  /// True while an edit / set-primary flow runs. Blocks re-entry so a double
+  /// tap can't open two croppers or pop the viewer twice.
+  bool _busy = false;
+
+  /// Bumped after an edit so the image widgets remount and re-resolve —
+  /// [Image] keeps the old frame for an unchanged provider key otherwise.
+  int _generation = 0;
+
+  /// Pages with more images than this show a "2 / 30" counter instead of
+  /// dots, which would overflow a phone-width bar.
+  static const int _maxDots = 10;
+
   @override
   void initState() {
     super.initState();
@@ -57,10 +69,9 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
 
   @override
   void dispose() {
-    SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.manual,
-      overlays: SystemUiOverlay.values,
-    );
+    // main() runs the app edge-to-edge; restore that rather than `manual`,
+    // which would stop the app drawing behind the system bars.
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     _controller.dispose();
     super.dispose();
   }
@@ -68,36 +79,65 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
   ViewerImage get _current => widget.images[_index];
 
   Future<void> _onEdit() async {
-    final result = await editImageCropRotate(context, image: _current);
-    if (result == null || !mounted) return;
-    bool ok = true;
+    if (_busy) return;
+    setState(() => _busy = true);
+    // Pin the image: the user may swipe while the upload is in flight.
+    final image = _current;
     try {
-      ok = await (widget.onEdit?.call(result) ?? Future.value(true));
-    } catch (e, st) {
-      printError(e, st, '[ImageViewer] onEdit threw');
-      ok = false;
-    }
-    try {
-      if (ok) {
-        await result.apply();
-        if (_current.isNetwork) {
-          await DefaultCacheManager().removeFile(resolveNetworkUrl(_current));
-        }
-      } else {
-        await result.revert();
+      final result = await editImageCropRotate(context, image: image);
+      if (result == null || !mounted) return;
+      bool ok = true;
+      try {
+        ok = await (widget.onEdit?.call(result) ?? Future.value(true));
+      } catch (e, st) {
+        printError(e, st, '[ImageViewer] onEdit threw');
+        ok = false;
       }
+      try {
+        if (ok) {
+          await result.apply();
+          if (image.isNetwork) {
+            final url = resolveNetworkUrl(image);
+            await DefaultCacheManager().removeFile(url);
+            await NetworkImage(url).evict();
+          } else {
+            await FileImage(File(image.filePath!)).evict();
+          }
+        } else {
+          await result.revert();
+        }
+      } finally {
+        await result.dispose();
+      }
+      if (mounted) setState(() => _generation++);
     } finally {
-      await result.dispose();
+      if (mounted) setState(() => _busy = false);
     }
-    if (mounted) setState(() {});
   }
 
   Future<void> _onDownload() => saveImageToGallery(context, image: _current);
 
   Future<void> _onSetPrimary() async {
     final cb = widget.onSetPrimary;
-    if (cb == null) return;
-    await cb();
+    if (cb == null || _busy) return;
+    setState(() => _busy = true);
+    try {
+      await cb();
+    } catch (e, st) {
+      printError(e, st, '[ImageViewer] onSetPrimary threw');
+      if (!mounted) return;
+      setState(() => _busy = false);
+      final l10n = AppLocalizations.of(context);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            l10n?.imageViewerSetPrimaryFailed ??
+                "Couldn't update the main photo",
+          ),
+        ),
+      );
+      return;
+    }
     if (!mounted) return;
     Navigator.of(context).pop();
   }
@@ -128,12 +168,12 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
                 _current.isPrimary ? Icons.star : Icons.star_border,
                 color: Colors.amber,
               ),
-              onPressed: _onSetPrimary,
+              onPressed: _busy ? null : _onSetPrimary,
             ),
           IconButton(
             tooltip: l10n.imageViewerEditTooltip,
             icon: const Icon(Icons.crop_rotate),
-            onPressed: _onEdit,
+            onPressed: _busy ? null : _onEdit,
           ),
           IconButton(
             tooltip: l10n.imageViewerDownloadTooltip,
@@ -156,7 +196,11 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
                 : null,
             minScale: PhotoViewComputedScale.contained,
             maxScale: PhotoViewComputedScale.covered * 4,
-            child: _ViewerImageView(image: image),
+            child: _ViewerImageView(
+              key: ValueKey(_generation),
+              image: image,
+              errorLabel: l10n.imageViewerLoadFailed,
+            ),
           );
         },
       ),
@@ -169,21 +213,28 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
                     _index + 1,
                     widget.images.length,
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(widget.images.length, (i) {
-                      final selected = i == _index;
-                      return Container(
-                        width: 8,
-                        height: 8,
-                        margin: const EdgeInsets.symmetric(horizontal: 3),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: selected ? Colors.white : Colors.white38,
+                  excludeSemantics: true,
+                  child: widget.images.length > _maxDots
+                      ? Text(
+                          '${_index + 1} / ${widget.images.length}',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.white),
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(widget.images.length, (i) {
+                            final selected = i == _index;
+                            return Container(
+                              width: 8,
+                              height: 8,
+                              margin: const EdgeInsets.symmetric(horizontal: 3),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: selected ? Colors.white : Colors.white38,
+                              ),
+                            );
+                          }),
                         ),
-                      );
-                    }),
-                  ),
                 ),
               ),
             )
@@ -199,14 +250,33 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
 /// `resolveLocalFile`. Edits write to that same path, so this view picks up
 /// new bytes on rebuild without any extra plumbing.
 class _ViewerImageView extends StatelessWidget {
-  const _ViewerImageView({required this.image});
+  const _ViewerImageView({
+    super.key,
+    required this.image,
+    required this.errorLabel,
+  });
 
   final ViewerImage image;
+  final String errorLabel;
+
+  Widget _error(BuildContext context, Object error, StackTrace? stack) =>
+      Center(
+        child: Icon(
+          Icons.broken_image_outlined,
+          color: Colors.white54,
+          size: 48,
+          semanticLabel: errorLabel,
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
     if (image.isLocal) {
-      return Image.file(File(image.filePath!), fit: BoxFit.contain);
+      return Image.file(
+        File(image.filePath!),
+        fit: BoxFit.contain,
+        errorBuilder: _error,
+      );
     }
     // Network: hand PhotoView the resolved network URL with the access_token
     // query string so the backend lets the request through. Same URL builder
@@ -220,13 +290,7 @@ class _ViewerImageView extends StatelessWidget {
           child: CircularProgressIndicator(color: Colors.white70),
         );
       },
-      errorBuilder: (context, error, stack) => const Center(
-        child: Icon(
-          Icons.broken_image_outlined,
-          color: Colors.white54,
-          size: 48,
-        ),
-      ),
+      errorBuilder: _error,
     );
   }
 }

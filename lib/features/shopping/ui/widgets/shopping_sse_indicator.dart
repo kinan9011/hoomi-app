@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 
+/// "Live" chip while the list's SSE stream is connected; the server
+/// broadcasts every list and item change on it, so edits by other household
+/// members show up without a refresh. Adds "· N online" when others have the
+/// list open. With the stream down it renders nothing.
 class ShoppingSSEIndicator extends StatelessWidget {
   const ShoppingSSEIndicator({
     super.key,
@@ -16,64 +18,36 @@ class ShoppingSSEIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!isSseConnected) return const SizedBox.shrink();
+
     final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final statusLabel = isSseConnected
-        ? l10n.shoppingSseLive
-        : l10n.shoppingSseConnecting;
-    final semanticsLabel = isSseConnected
-        ? l10n.shoppingSseStatusLive
-        : l10n.shoppingSseStatusConnecting;
+    final others = connectedUsers > 1;
+    final label = others
+        ? '${l10n.shoppingSseLive} · ${l10n.shoppingSseOnline(connectedUsers)}'
+        : l10n.shoppingSseLive;
+    final semantics = others
+        ? '${l10n.shoppingSseStatusLive}, ${l10n.shoppingSseOnline(connectedUsers)}'
+        : l10n.shoppingSseStatusLive;
 
     return Semantics(
       container: true,
-      label: semanticsLabel,
+      label: semantics,
       child: ExcludeSemantics(
-        child: Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: HoomiSpacing.xs,
-          runSpacing: HoomiSpacing.xs,
-          children: [
-            if (isSseConnected && connectedUsers > 1)
-              Tooltip(
-                message: l10n.shoppingSseOnline(connectedUsers),
-                child: Chip(
-                  avatar: Icon(
-                    Icons.group_outlined,
-                    size: 16,
-                    color: theme.colorScheme.primary,
-                  ),
-                  label: Text(l10n.shoppingSseOnline(connectedUsers)),
-                  backgroundColor: theme.colorScheme.primaryContainer,
-                  labelStyle: theme.textTheme.labelMedium?.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  visualDensity: VisualDensity.compact,
-                ),
-              ),
-            Tooltip(
-              message: semanticsLabel,
-              child: Chip(
-                avatar: Container(
-                  width: 9,
-                  height: 9,
-                  decoration: BoxDecoration(
-                    color: isSseConnected ? colors.success : colors.inkMuted,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                label: Text(statusLabel),
-                backgroundColor: theme.colorScheme.surfaceContainerHigh,
-                labelStyle: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w600,
-                ),
-                visualDensity: VisualDensity.compact,
-              ),
-            ),
-          ],
+        child: Chip(
+          avatar: Icon(
+            others ? Icons.group_outlined : Icons.sensors,
+            size: 16,
+            color: theme.colorScheme.onPrimaryContainer,
+          ),
+          label: Text(label),
+          backgroundColor: theme.colorScheme.primaryContainer,
+          side: BorderSide.none,
+          labelStyle: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onPrimaryContainer,
+            fontWeight: FontWeight.w700,
+          ),
+          visualDensity: VisualDensity.compact,
         ),
       ),
     );

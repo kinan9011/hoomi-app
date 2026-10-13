@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import '../../helpers/test_database.dart';
 import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
@@ -197,6 +198,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            ...await hoomiAppTestOverrides(),
             authControllerProvider.overrideWith((ref) => authController),
             dashboardControllerProvider.overrideWith(
               (ref) => _StubDashboardController(),
@@ -266,6 +268,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              ...await hoomiAppTestOverrides(),
               authControllerProvider.overrideWith((ref) => authController),
               dashboardControllerProvider.overrideWith(
                 (ref) => _StubDashboardController(),
@@ -336,6 +339,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            ...await hoomiAppTestOverrides(),
             authControllerProvider.overrideWith((ref) => authController),
             dashboardControllerProvider.overrideWith(
               (ref) => _StubDashboardController(),

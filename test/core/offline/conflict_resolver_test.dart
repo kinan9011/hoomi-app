@@ -47,7 +47,10 @@ void main() {
       expect(r, isA<ConvergedSync>());
     });
 
-    test('equal timestamps with differing content: server fallback (D-04)', () {
+    // Regression: this used to resolve to LwwServerNewer, silently
+    // discarding every offline edit of an item nobody else touched.
+    test('server unchanged since baseline, differing content: ordinary sync '
+        'replays the local edit without a trace (D-05)', () {
       final r = resolver.resolveItemUpdate(
         baselineUpdatedAt: DateTime.utc(2026, 7, 1, 12, 0, 0),
         localMutationAt: DateTime.utc(2026, 7, 1, 12, 0, 0),
@@ -55,7 +58,9 @@ void main() {
         serverSnapshotJson: '{"name":"Server"}',
         localSnapshotJson: '{"name":"Local"}',
       );
-      expect(r, isA<LwwServerNewer>());
+      expect(r, isA<OrdinarySync>());
+      expect(r.replayLocal, isTrue);
+      expect(r.kind, isNull);
     });
 
     test('null baselineUpdatedAt with differing content: server fallback', () {
@@ -127,8 +132,7 @@ void main() {
       expect(r, isA<LwwServerNewer>());
     });
 
-    test(
-        'baseline == serverUpdatedAt and content matches: convergedSync even '
+    test('baseline == serverUpdatedAt and content matches: convergedSync even '
         'when local is newer', () {
       final r = resolver.resolveItemUpdate(
         baselineUpdatedAt: DateTime.utc(2026, 7, 1, 12, 0, 0),
@@ -232,8 +236,7 @@ void main() {
       expect(merge.idempotencyKey, 'idem-abc');
     });
 
-    test('negative and positive deltas both honor merged = server + delta',
-        () {
+    test('negative and positive deltas both honor merged = server + delta', () {
       final cases = [
         (server: 50.0, local: 30.0, baseline: 40.0, expected: 40.0),
         (server: 50.0, local: 60.0, baseline: 50.0, expected: 60.0),
@@ -247,20 +250,26 @@ void main() {
           baselineValue: c.baseline,
         );
         final merge = r as AdditiveMerge;
-        expect(merge.mergedValue, closeTo(c.expected, 1e-9),
-            reason: 'server=${c.server} local=${c.local} baseline=${c.baseline}');
+        expect(
+          merge.mergedValue,
+          closeTo(c.expected, 1e-9),
+          reason: 'server=${c.server} local=${c.local} baseline=${c.baseline}',
+        );
       }
     });
 
-    test('naive sum != merged (D-12 guard against absolute-cumulative sum)', () {
-      final naive = 80.0 + 100.0;
-      final r = resolver.resolvePhysicalCounter(
-        currentServerValue: 100,
-        localValue: 80,
-        baselineValue: 95,
-      );
-      final merged = (r as AdditiveMerge).mergedValue;
-      expect(merged, isNot(closeTo(naive, 1e-9)));
-    });
+    test(
+      'naive sum != merged (D-12 guard against absolute-cumulative sum)',
+      () {
+        final naive = 80.0 + 100.0;
+        final r = resolver.resolvePhysicalCounter(
+          currentServerValue: 100,
+          localValue: 80,
+          baselineValue: 95,
+        );
+        final merged = (r as AdditiveMerge).mergedValue;
+        expect(merged, isNot(closeTo(naive, 1e-9)));
+      },
+    );
   });
 }

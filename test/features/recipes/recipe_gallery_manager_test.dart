@@ -9,6 +9,7 @@ import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/recipes/ui/widgets/recipe_gallery_manager.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:hoomi_app/l10n/app_localizations_en.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockRecipesRepository extends Mock implements RecipesRepository {}
@@ -111,7 +112,74 @@ void main() {
       _wrap(RecipeGalleryManager(recipeId: 'r1', photos: photos), repo),
     );
     await tester.pump();
+    // First photo can only move later, the last only earlier. The icons
+    // mirror automatically in RTL (matchTextDirection).
     expect(find.byIcon(Icons.chevron_left), findsOneWidget);
     expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+  });
+
+  testWidgets('single photo has no move arrows', (tester) async {
+    await tester.pumpWidget(
+      _wrap(RecipeGalleryManager(recipeId: 'r1', photos: [_photo()]), repo),
+    );
+    await tester.pump();
+    expect(find.byIcon(Icons.chevron_left), findsNothing);
+    expect(find.byIcon(Icons.chevron_right), findsNothing);
+  });
+
+  testWidgets('move arrow reorders photos', (tester) async {
+    when(
+      () => repo.reorderPhotos(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
+    final photos = [
+      _photo(id: 'p1', position: 0),
+      _photo(id: 'p2', position: 1),
+    ];
+    await tester.pumpWidget(
+      _wrap(RecipeGalleryManager(recipeId: 'r1', photos: photos), repo),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byIcon(Icons.chevron_right));
+    // Network image placeholders animate forever; no pumpAndSettle.
+    await tester.pump(const Duration(milliseconds: 100));
+
+    verify(
+      () => repo.reorderPhotos('r1', [
+        'p2',
+        'p1',
+      ], cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+  });
+
+  testWidgets('delete failure is reported, not swallowed', (tester) async {
+    when(
+      () => repo.deletePhoto(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenThrow(Exception('500'));
+    final l10n = AppLocalizationsEn();
+    await tester.pumpWidget(
+      _wrap(RecipeGalleryManager(recipeId: 'r1', photos: [_photo()]), repo),
+    );
+    await tester.pump();
+
+    Future<void> settleSheet() async {
+      // Network image placeholders animate forever; no pumpAndSettle.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+    }
+
+    await tester.tap(find.byTooltip(l10n.recipeGalleryPhotoActions));
+    await settleSheet();
+    await tester.tap(find.text(l10n.recipeGalleryDelete));
+    await settleSheet();
+    // Confirm in the delete sheet.
+    await tester.tap(find.text(l10n.recipeGalleryDelete).last);
+    await settleSheet();
+
+    expect(find.text(l10n.recipeGalleryDeleteFailed), findsOneWidget);
   });
 }

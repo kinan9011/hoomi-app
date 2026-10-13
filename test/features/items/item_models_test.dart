@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 
 void main() {
@@ -387,7 +388,23 @@ void main() {
   });
 
   group('ConditionEntry', () {
-    test('fromJson with snake_case keys sets itemId and createdAt', () {
+    test('fromJson reads backend camelCase itemId/createdAt/userName', () {
+      // Shape of repo.ConditionEntryOut.
+      final entry = ConditionEntry.fromJson({
+        'id': 'x',
+        'itemId': 'y',
+        'condition': 'good',
+        'notes': '',
+        'createdAt': '2024-01-01T10:00:00Z',
+        'userId': null,
+        'userName': 'Kinan',
+      });
+      expect(entry.itemId, 'y');
+      expect(entry.createdAt, DateTime.utc(2024, 1, 1, 10));
+      expect(entry.userName, 'Kinan');
+    });
+
+    test('fromJson still reads snake_case keys of older cache rows', () {
       final entry = ConditionEntry.fromJson({
         'id': 'x',
         'item_id': 'y',
@@ -398,13 +415,213 @@ void main() {
       expect(entry.createdAt, isNotNull);
     });
 
-    test('fromJson with camelCase itemId (wrong key) returns itemId null', () {
-      final entry = ConditionEntry.fromJson({
-        'id': 'x',
-        'itemId': 'y',
-        'condition': 'good',
+    test('toJson round-trips through fromJson (cache rows)', () {
+      final entry = ConditionEntry(
+        id: 'x',
+        itemId: 'y',
+        condition: 'fair',
+        createdAt: DateTime.utc(2024, 3, 4, 5),
+      );
+      expect(ConditionEntry.fromJson(entry.toJson()), entry);
+    });
+  });
+
+  group('contract robustness', () {
+    test('zero, empty and malformed timestamps parse as null', () {
+      for (final value in [
+        '0001-01-01T00:00:00Z',
+        '0001-01-01T00:00:00.000000Z',
+        '0001-01-01T00:00:00+00:00',
+        '0001-01-01',
+        '',
+        'not-a-date',
+      ]) {
+        final record = LendingRecord.fromJson({
+          'id': 'r',
+          'itemId': 'i',
+          'borrowerName': 'A',
+          'lentDate': value,
+          'returnedDate': value,
+        });
+        expect(record.lentDate, isNull, reason: value);
+        expect(record.returnedDate, isNull, reason: value);
+      }
+    });
+
+    test('calendar dates parse to local midnight of the same day', () {
+      final detail = ItemDetail.fromJson({
+        'id': 'i',
+        'assetId': '000-001',
+        'name': 'Lamp',
+        'quantity': 1,
+        'createdAt': '2026-05-01T08:30:00Z',
+        'updatedAt': '2026-05-01T08:30:00Z',
+        // types.Date and time.Time-at-midnight-UTC shapes.
+        'warrantyExpires': '2027-01-31',
+        'purchaseTime': '2026-04-21T00:00:00Z',
       });
-      expect(entry.itemId, isNull);
+      expect(detail.warrantyExpires, DateTime(2027, 1, 31));
+      expect(detail.purchaseTime, DateTime(2026, 4, 21));
+      expect(detail.purchaseTime!.isUtc, isFalse);
+    });
+
+    test('page envelopes tolerate missing keys and null items', () {
+      final page = ItemsPage.fromJson({'items': null});
+      expect(page.items, isEmpty);
+      expect(page.total, 0);
+      expect(ActivityLogPage.fromJson(const {}).items, isEmpty);
+    });
+
+    test('attachment thumbnail reads the raw ent.Attachment shape', () {
+      final attachment = ItemAttachment.fromJson({
+        'id': 'att-1',
+        'createdAt': '2026-05-01T08:30:00Z',
+        'updatedAt': '2026-05-01T08:30:00Z',
+        'type': 'photo',
+        'primary': true,
+        'path': 'items/photo.jpg',
+        'title': 'photo.jpg',
+        // ent.Attachment: snake_case keys, omitempty (no path here).
+        'thumbnail': {
+          'id': 'thumb-1',
+          'mime_type': 'image/webp',
+          'created_at': '2026-05-01T08:30:00Z',
+        },
+      });
+      expect(attachment.thumbnail?.id, 'thumb-1');
+      expect(attachment.thumbnail?.path, '');
+      expect(attachment.thumbnail?.mimeType, 'image/webp');
+    });
+
+    test('OCR result reads the numeric `price` key as text', () {
+      final result = OcrReceiptResult.fromJson({
+        'price': 12.5,
+        'vendor': 'Hardware Store',
+        'purchaseDate': '2026-04-21T00:00:00Z',
+        'rawText': '...',
+      });
+      expect(result.purchasePrice, '12.5');
+      expect(result.vendor, 'Hardware Store');
+      expect(result.purchaseDate, DateTime(2026, 4, 21));
+      expect(OcrReceiptResult.fromJson(const {}).purchasePrice, isNull);
+    });
+
+    test('lending create sends YYYY-MM-DD dates (types.Date, IT10)', () {
+      final json = LendingRecordCreate(
+        borrowerName: 'Alice',
+        lentDate: DateTime(2026, 5, 1, 15, 30),
+        expectedReturnDate: DateTime(2026, 5, 10),
+      ).toJson();
+      expect(json['lentDate'], '2026-05-01');
+      expect(json['expectedReturnDate'], '2026-05-10');
+
+      final defaults = const LendingRecordCreate(borrowerName: 'Bob').toJson();
+      final today = DateTime.now();
+      expect(
+        defaults['lentDate'],
+        '${today.year.toString().padLeft(4, '0')}-'
+        '${today.month.toString().padLeft(2, '0')}-'
+        '${today.day.toString().padLeft(2, '0')}',
+      );
+      expect(defaults.containsKey('expectedReturnDate'), isFalse);
+      expect(defaults.containsKey('notes'), isFalse);
+    });
+
+    test(
+      'PUT keeps the duplicate check on (server runs it only on a rename)',
+      () {
+        final json = const ItemUpdateRequest(
+          name: 'Box 1',
+          locationId: 'loc-1',
+        ).toJson();
+        expect(json['skipDuplicateCheck'], isFalse);
+        expect(
+          const ItemCreateRequest(
+            name: 'Box 1',
+            locationId: 'loc-1',
+          ).toJson()['skipDuplicateCheck'],
+          isFalse,
+        );
+      },
+    );
+
+    test('prices are nullable: null = unknown, 0 = a real zero (IT15)', () {
+      final unknown = ItemSummary.fromJson({
+        'id': 'i',
+        'assetId': '000-001',
+        'name': 'n',
+        'quantity': 1,
+        'purchasePrice': null,
+        'insuranceValue': null,
+        'createdAt': '2026-05-01T08:30:00Z',
+        'updatedAt': '2026-05-01T08:30:00Z',
+      });
+      expect(unknown.purchasePrice, isNull);
+      expect(unknown.insuranceValue, isNull);
+
+      final detail = ItemDetail.fromJson({
+        'id': 'i',
+        'assetId': '000-001',
+        'name': 'n',
+        'quantity': 1,
+        'purchasePrice': 0,
+        'soldPrice': null,
+        'createdAt': '2026-05-01T08:30:00Z',
+        'updatedAt': '2026-05-01T08:30:00Z',
+      });
+      expect(detail.purchasePrice, 0);
+      expect(detail.soldPrice, isNull);
+
+      final put = const ItemUpdateRequest(
+        name: 'n',
+        locationId: 'l',
+        purchasePrice: 0,
+      ).toJson();
+      expect(put['purchasePrice'], 0);
+      // Omitted on PUT clears the stored price.
+      expect(put.containsKey('soldPrice'), isFalse);
+      expect(put.containsKey('insuranceValue'), isFalse);
+    });
+
+    test('duplicate request sends copyPrefix', () {
+      final json = const ItemDuplicateRequest(
+        copyPrefix: 'Kopie von ',
+      ).toJson();
+      expect(json['copyPrefix'], 'Kopie von ');
+      expect(
+        const ItemDuplicateRequest().toJson().containsKey('copyPrefix'),
+        isFalse,
+      );
+    });
+
+    test('ItemDuplicateMatch.fromError reads 409 {matches}', () {
+      const conflict = ConflictException(
+        message: 'conflict',
+        details: {
+          'matches': [
+            {'id': 'item-9', 'name': 'Box 2', 'quantity': 0},
+            {
+              'id': '00000000-0000-0000-0000-000000000000',
+              'name': 'Item with serial number SN-1 already exists',
+            },
+          ],
+        },
+      );
+      final matches = ItemDuplicateMatch.fromError(conflict);
+      expect(matches, hasLength(2));
+      expect(matches!.first.name, 'Box 2');
+      expect(matches.first.isItem, isTrue);
+      expect(matches.last.isItem, isFalse);
+      expect(
+        ItemDuplicateMatch.fromError(const ServerException(message: 'x')),
+        isNull,
+      );
+      expect(
+        ItemDuplicateMatch.fromError(
+          const ConflictException(message: 'x', details: {'error': 'y'}),
+        ),
+        isNull,
+      );
     });
   });
 

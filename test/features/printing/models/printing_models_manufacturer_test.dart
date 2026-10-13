@@ -70,12 +70,15 @@ void main() {
       expect(json['externalId'], 'ext-1');
     });
 
-    test('manufacturerUpdateToJson emits null externalId when null (clear)', () {
-      final u = ManufacturerUpdate(name: 'Brand');
-      final json = manufacturerUpdateToJson(u);
-      expect(json.containsKey('externalId'), isTrue);
-      expect(json['externalId'], isNull);
-    });
+    test(
+      'manufacturerUpdateToJson emits null externalId when null (clear)',
+      () {
+        final u = ManufacturerUpdate(name: 'Brand');
+        final json = manufacturerUpdateToJson(u);
+        expect(json.containsKey('externalId'), isTrue);
+        expect(json['externalId'], isNull);
+      },
+    );
 
     test('ManufacturerOut round-trips externalId', () {
       final json = {'id': '1', 'name': 'B', 'externalId': 'ext-xyz'};

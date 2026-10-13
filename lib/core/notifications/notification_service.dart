@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../env.dart';
 import '../logging/logs.dart';
 
 /// Top-level background message handler.
@@ -38,6 +40,8 @@ class NotificationService {
   static final NotificationService instance = NotificationService._();
 
   bool _initialized = false;
+  bool _localInitialized = false;
+  StreamSubscription<RemoteMessage>? _onMessageSub;
 
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
@@ -55,7 +59,8 @@ class NotificationService {
   /// gated behind Firebase, which isn't available in `flutter_test` (same
   /// gap noted for `_checkPantryExpiry` et al. in background_tasks.dart).
   void handleNotificationTap(String? payload) {
-    if (payload == null || payload.isEmpty) return;
+    // Only in-app paths: a payload is pushed straight onto the router.
+    if (payload == null || !isAppRoute(payload)) return;
     final handler = onNotificationTap;
     if (handler != null) {
       handler(payload);
@@ -63,6 +68,23 @@ class NotificationService {
       _pendingRoute = payload;
     }
   }
+
+  /// Called for every foreground push so the in-app inbox and unread badge
+  /// can refresh. Set by `_HoomiAppState`.
+  void Function()? onPushReceived;
+
+  /// True for an in-app location such as `/items/42`; false for an empty
+  /// string, a protocol-relative `//host` or a full URL.
+  static bool isAppRoute(String route) =>
+      route.startsWith('/') && !route.startsWith('//');
+
+  /// Target route carried by an FCM data message (`data.route`), if valid.
+  static String? routeFromPushData(Map<String, dynamic> data) {
+    final route = data['route'];
+    return route is String && isAppRoute(route) ? route : null;
+  }
+
+  StreamSubscription<RemoteMessage>? _onOpenedSub;
 
   /// Consumes and clears the route buffered by a notification tap that
   /// happened before [onNotificationTap] was wired up (cold launch).
@@ -87,54 +109,73 @@ class NotificationService {
   Future<void> init() async {
     if (_initialized) return;
 
+    // Local notifications do not depend on Firebase: background-task alerts
+    // (pantry expiry, billing, wardrobe lending) and their tap routing must
+    // work even when Firebase is absent (dev builds) or its init throws.
+    if (!_localInitialized) {
+      try {
+        const androidSettings = AndroidInitializationSettings(
+          '@mipmap/ic_launcher',
+        );
+        const darwinSettings = DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        );
+        const initSettings = InitializationSettings(
+          android: androidSettings,
+          iOS: darwinSettings,
+        );
+        await _localNotifications.initialize(
+          settings: initSettings,
+          onDidReceiveNotificationResponse: (response) =>
+              handleNotificationTap(response.payload),
+        );
+
+        // App launched by tapping a local notification (cold start) — the
+        // response callback above isn't invoked for this case.
+        final launchDetails = await _localNotifications
+            .getNotificationAppLaunchDetails();
+        if (launchDetails?.didNotificationLaunchApp == true) {
+          handleNotificationTap(launchDetails?.notificationResponse?.payload);
+        }
+
+        // Create Android notification channel.
+        await _localNotifications
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.createNotificationChannel(_channel);
+        _localInitialized = true;
+      } catch (e) {
+        printLog('[NotificationService] local notifications init failed: $e');
+      }
+    }
+
     try {
       // Register background handler.
       FirebaseMessaging.onBackgroundMessage(
         _firebaseMessagingBackgroundHandler,
       );
 
-      // Initialise flutter_local_notifications.
-      const androidSettings = AndroidInitializationSettings(
-        '@mipmap/ic_launcher',
-      );
-      const darwinSettings = DarwinInitializationSettings(
-        requestAlertPermission: false,
-        requestBadgePermission: false,
-        requestSoundPermission: false,
-      );
-      const initSettings = InitializationSettings(
-        android: androidSettings,
-        iOS: darwinSettings,
-      );
-      await _localNotifications.initialize(
-        settings: initSettings,
-        onDidReceiveNotificationResponse: (response) =>
-            handleNotificationTap(response.payload),
-      );
-
-      // App launched by tapping a local notification (cold start) — the
-      // response callback above isn't invoked for this case.
-      final launchDetails = await _localNotifications
-          .getNotificationAppLaunchDetails();
-      if (launchDetails?.didNotificationLaunchApp == true) {
-        handleNotificationTap(launchDetails?.notificationResponse?.payload);
-      }
-
-      // Create Android notification channel.
-      await _localNotifications
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.createNotificationChannel(_channel);
-
-      // Listen to foreground FCM messages.
-      FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      // Listen to foreground FCM messages. Guarded so a retried init()
+      // (after a later Firebase failure) cannot stack a second listener and
+      // show every push twice.
+      _onMessageSub ??= FirebaseMessaging.onMessage.listen((
+        RemoteMessage message,
+      ) async {
+        onPushReceived?.call();
         final notification = message.notification;
         if (notification == null) return;
-        _localNotifications.show(
+        // Settings › "In-app alerts" switch (NotificationToggleTile). Only
+        // the in-app banner can be muted; the OS shows background pushes.
+        final prefs = await SharedPreferences.getInstance();
+        if (prefs.getString(Env.keyNotificationsEnabled) == 'false') return;
+        await _localNotifications.show(
           id: notification.hashCode,
           title: notification.title,
           body: notification.body,
+          payload: routeFromPushData(message.data),
           notificationDetails: NotificationDetails(
             android: AndroidNotificationDetails(
               _channel.id,
@@ -148,21 +189,23 @@ class NotificationService {
         );
       });
 
-      // Handle terminated state: app opened via notification tap.
+      // App in background, user taps the system notification.
+      _onOpenedSub ??= FirebaseMessaging.onMessageOpenedApp.listen(
+        (message) => handleNotificationTap(routeFromPushData(message.data)),
+      );
+
+      // Terminated state: app launched by tapping the notification. The
+      // route is buffered until the router exists.
       final initialMessage = await FirebaseMessaging.instance
           .getInitialMessage();
       if (initialMessage != null) {
-        // Deep-link routing is deferred to a future phase (RESEARCH.md).
-        printLog(
-          '[NotificationService] App opened from terminated via notification: '
-          '${initialMessage.messageId}',
-        );
+        handleNotificationTap(routeFromPushData(initialMessage.data));
       }
 
       _initialized = true;
     } catch (e) {
       // Firebase not configured (e.g. Env.enableAnalytics=false in dev).
-      // Log and continue — notifications simply won't work in this build.
+      // Log and continue — push notifications simply won't work in this build.
       printLog(
         '[NotificationService] init() skipped — Firebase unavailable: $e',
       );
@@ -226,17 +269,36 @@ class NotificationService {
         return;
       }
 
-      final platform = Platform.isIOS ? 'ios' : 'android';
-      await dio.post<void>(
-        '/api/v1/devices/register',
-        data: {'fcm_token': token, 'platform': platform},
-      );
-
-      printLog('[NotificationService] FCM token registered successfully');
+      await _postToken(dio, token);
+      // FCM rotates tokens; re-register so pushes keep arriving (SN13).
+      _registerDio = dio;
+      _tokenRefreshSub ??= FirebaseMessaging.instance.onTokenRefresh.listen((
+        fresh,
+      ) async {
+        final current = _registerDio;
+        if (current == null) return;
+        try {
+          await _postToken(current, fresh);
+        } catch (e) {
+          printLog('[NotificationService] token refresh register: $e');
+        }
+      });
     } catch (e) {
       // Token registration failure must NOT block login flow.
       printLog('[NotificationService] registerFcmToken failed (non-fatal): $e');
     }
+  }
+
+  Dio? _registerDio;
+  StreamSubscription<String>? _tokenRefreshSub;
+
+  Future<void> _postToken(Dio dio, String token) async {
+    final platform = Platform.isIOS ? 'ios' : 'android';
+    await dio.post<void>(
+      '/api/v1/devices/register',
+      data: {'fcm_token': token, 'platform': platform},
+    );
+    printLog('[NotificationService] FCM token registered successfully');
   }
 
   /// Deregister the FCM token with the backend and clear any locally cached
@@ -246,6 +308,9 @@ class NotificationService {
   /// Fire-and-forget: failure is logged but never rethrown so the logout
   /// flow can complete even if the backend is unreachable.
   Future<void> unregisterFcmToken(Dio? dio) async {
+    _registerDio = null;
+    await _tokenRefreshSub?.cancel();
+    _tokenRefreshSub = null;
     try {
       final token = await FirebaseMessaging.instance.getToken();
       if (token == null) {

@@ -1,90 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/hoomi_card.dart';
-import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../utilities/data/utilities_repository.dart';
 import '../../utilities/models/utilities_models.dart';
+import '../ui/widgets/dashboard_module_card.dart';
+import 'utilities_dashboard_states.dart';
 
-class WidgetIngestionHealth extends ConsumerWidget {
+class WidgetIngestionHealth extends StatelessWidget {
   const WidgetIngestionHealth({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final async = ref.watch(_ingestionMetersProvider);
-    return _HealthCard(
-      title: l10n.utilitiesWidgetHealthTitle,
-      child: async.when(
-        loading: () => const SizedBox(height: 120, child: LoadingView()),
-        error: (error, _) => ErrorView(
-          message: l10n.utilitiesErrorState,
-          onRetry: () => ref.invalidate(_ingestionMetersProvider),
-          retryLabel: l10n.retry,
-        ),
-        data: (meters) => meters.isEmpty
-            ? Text(l10n.utilitiesEmptyHeading)
-            : Column(
-                children: [
-                  for (var i = 0; i < meters.length; i++) ...[
-                    _HealthRow(meter: meters[i]),
-                    if (i != meters.length - 1)
-                      const SizedBox(height: HoomiSpacing.xs),
-                  ],
-                ],
-              ),
-      ),
-    );
-  }
-}
-
-final _ingestionMetersProvider = FutureProvider.autoDispose<List<MeterOut>>((
-  ref,
-) async {
-  final repo = ref.watch(utilitiesRepositoryProvider);
-  return repo.fetchMeters();
-});
-
-class _HealthCard extends StatelessWidget {
-  const _HealthCard({required this.title, required this.child});
-
-  final String title;
-  final Widget child;
-
-  @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final theme = Theme.of(context);
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.health_and_safety_outlined,
-                color: colors.accent,
-                size: 20,
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Expanded(
-                child: Text(
-                  title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+    final l10n = AppLocalizations.of(context)!;
+    return DashboardModuleCard(
+      icon: Icons.health_and_safety_outlined,
+      title: l10n.utilitiesWidgetHealthTitle,
+      child: UtilitiesDashboardAsync(
+        builder: (rows) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < rows.length; i++) ...[
+              if (i > 0) const SizedBox(height: HoomiSpacing.xs),
+              _HealthRow(meter: rows[i].meter),
             ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          child,
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -98,51 +42,57 @@ class _HealthRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
     final lastReadingAt = meter.lastReadingAt;
     final stale =
         lastReadingAt == null ||
         DateTime.now().difference(lastReadingAt) > const Duration(hours: 24);
-    final color = stale ? colors.warning : colors.success;
-    final label = stale ? l10n.utilitiesWidgetStale : l10n.utilitiesWidgetFresh;
     final formatted = lastReadingAt == null
         ? l10n.utilitiesNever
         : DateFormat.yMMMd(
-            Localizations.localeOf(context).toString(),
+            Localizations.localeOf(context).toLanguageTag(),
           ).add_jm().format(lastReadingAt.toLocal());
 
-    return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
+    return Material(
+      color: colors.surfaceAlt,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.hairlineSoft),
+        side: BorderSide(color: colors.hairlineSoft),
       ),
-      child: Row(
-        children: [
-          Expanded(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        // A stale meter is fixed from its detail screen (add a reading).
+        onTap: () => context.push(Routes.meterDetail_(id: meter.id)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.all(HoomiSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   meter.name,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                Row(
+                const SizedBox(height: HoomiSpacing.xs),
+                Wrap(
+                  spacing: HoomiSpacing.sm,
+                  runSpacing: HoomiSpacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Text(
-                      l10n.utilitiesWidgetLastReading,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                      ),
+                    UtilitiesStatusChip(
+                      label: stale
+                          ? l10n.utilitiesWidgetStale
+                          : l10n.utilitiesWidgetFresh,
+                      color: stale ? colors.warning : colors.success,
                     ),
                     Text(
-                      ': $formatted',
+                      l10n.dashboardUtilitiesLastReading(formatted),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colors.inkMuted,
                       ),
@@ -152,26 +102,7 @@ class _HealthRow extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.xs,
-              vertical: 3,
-            ),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-            ),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: color,
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

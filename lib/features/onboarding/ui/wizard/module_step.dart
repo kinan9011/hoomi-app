@@ -20,7 +20,6 @@ class ModuleStep extends ConsumerWidget {
     final flowCtl = ref.read(onboardingFlowProvider.notifier);
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final picked = flow.inProgress.enabledModules.toSet();
-    final width = MediaQuery.of(context).size.width;
 
     final optional = HoomiModule.values.where((m) => !m.isCore).toList();
     final optionalPicked = optional.where((m) => picked.contains(m.id)).length;
@@ -68,27 +67,12 @@ class ModuleStep extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final cols = width > 1200
-                  ? 6
-                  : width > 800
-                  ? 5
-                  : 3;
-              // A fixed aspect ratio clips the description line added in
-              // Wave 3 at large text scales — size the tile height off the
-              // text scale instead so it grows with the text.
-              final textScale = MediaQuery.textScalerOf(context).scale(1.0);
-              final tileHeight = (128 * textScale).clamp(128.0, 260.0);
+          Builder(
+            builder: (context) {
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: cols,
-                  mainAxisSpacing: HoomiSpacing.sm,
-                  crossAxisSpacing: HoomiSpacing.sm,
-                  mainAxisExtent: tileHeight,
-                ),
+                gridDelegate: moduleGridDelegate(context),
                 itemCount: HoomiModule.values.length,
                 itemBuilder: (context, i) {
                   final m = HoomiModule.values[i];

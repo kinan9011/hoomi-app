@@ -109,7 +109,9 @@ class WardrobeAiModelOption with _$WardrobeAiModelOption {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeAiModelOption({
     required String id,
-    required String displayName,
+
+    /// `omitempty` server-side — fall back to [id] when blank.
+    @Default('') String displayName,
   }) = _WardrobeAiModelOption;
 
   factory WardrobeAiModelOption.fromJson(Map<String, dynamic> json) =>
@@ -209,9 +211,8 @@ class WardrobeFeatureFlagUpdate with _$WardrobeFeatureFlagUpdate {
 
 /// `POST /perception/proposals` request. `RawProposal` on the backend has
 /// **no `json:` tags at all** — the wire format is the capitalized Go
-/// field names, not snake_case (ai.md blocker). Submit always 503s on the
-/// installed host regardless; this exists so the typed request round-trips
-/// if a future host ever wires the runner.
+/// field names, not snake_case. The app has no on-device perception that
+/// produces proposals yet, so nothing submits these today.
 @freezed
 class WardrobeRawProposal with _$WardrobeRawProposal {
   const factory WardrobeRawProposal({
@@ -269,12 +270,15 @@ class WardrobePerceptionProposal with _$WardrobePerceptionProposal {
     /// | `vision_gen`.
     required String source,
     required String fieldKey,
-    required Object value,
+
+    /// Raw JSON (`interface{}` server-side): a string, number, list or
+    /// object — never assume a type when rendering.
+    Object? value,
     required double confidence,
     String? rationale,
-    required String provider,
-    required String modelVersion,
-    required bool aiShareableUsed,
+    @Default('') String provider,
+    @Default('') String modelVersion,
+    @Default(false) bool aiShareableUsed,
 
     /// `pending` | `accepted` | `rejected` | `suppressed` | `failed`.
     required String status,
@@ -368,23 +372,28 @@ class WardrobeSuggestion with _$WardrobeSuggestion {
     required String id,
     required String groupId,
     required String kind,
-    required Map<String, dynamic> payload,
-    required String reasoning,
+
+    /// A nil Go map marshals as `null` (every `pending-runner` row) —
+    /// defaulted so one such row never breaks the whole list decode.
+    @Default(<String, dynamic>{}) Map<String, dynamic> payload,
+
+    /// `pending-runner` while the host has no usable LLM client.
+    @Default('') String reasoning,
 
     /// `create_look` | `add_pack_items` | `update_resale_listing` |
     /// `add_wishlist_items` | `create_capsule_look`.
-    required String applyKind,
+    @Default('') String applyKind,
     String? applyTargetId,
     Map<String, dynamic>? applyDiff,
 
     /// `pending` | `accepted` | `rejected` | `failed`.
     required String status,
-    required String provider,
-    required String modelVersion,
-    required String manifestVersion,
+    @Default('') String provider,
+    @Default('') String modelVersion,
+    @Default('') String manifestVersion,
     String? promptHash,
     String? responseHash,
-    required String correlationId,
+    @Default('') String correlationId,
     required DateTime createdAt,
     DateTime? decidedAt,
     String? decidedBy,
@@ -402,9 +411,9 @@ class WardrobeSuggestionAuditEntry with _$WardrobeSuggestionAuditEntry {
     required String kind,
     required String provider,
     required String modelVersion,
-    required String promptHash,
+    @Default('') String promptHash,
     String? responseHash,
-    required int inputBytes,
+    @Default(0) int inputBytes,
     int? outputBytes,
     required int durationMs,
     required String status,

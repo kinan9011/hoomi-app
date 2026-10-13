@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/import_job_status_controller.dart';
@@ -55,8 +56,7 @@ void main() {
     expect(controller.state.iterations, greaterThanOrEqualTo(1));
   });
 
-  test('completed status flips state to completed and stops polling',
-      () async {
+  test('completed status flips state to completed and stops polling', () async {
     repo.script = [
       _job(status: 'processing', updatedAtMs: 100),
       _job(status: 'completed', updatedAtMs: 200),
@@ -71,11 +71,7 @@ void main() {
   test('failed status flips state to failed and stops polling', () async {
     repo.script = [
       _job(status: 'processing', updatedAtMs: 100),
-      _job(
-        status: 'failed',
-        updatedAtMs: 200,
-        errorMessage: 'bad CSV header',
-      ),
+      _job(status: 'failed', updatedAtMs: 200, errorMessage: 'bad CSV header'),
     ];
     controller.start('job-3');
     await _pump();
@@ -84,19 +80,21 @@ void main() {
     expect(controller.state.job?.errorMessage, 'bad CSV header');
   });
 
-  test('stall: no updatedAtMs advance for >= stallThreshold flips to stalled',
-      () async {
-    repo.script = List.generate(
-      10,
-      (_) => _job(status: 'processing', updatedAtMs: 100),
-    );
-    controller.start('job-4');
-    for (var i = 0; i < 6; i++) {
-      await _pump();
-    }
-    expect(controller.state.status, ImportJobPollStatus.stalled);
-    expect(controller.state.noProgressCount, greaterThanOrEqualTo(3));
-  });
+  test(
+    'stall: no updatedAtMs advance for >= stallThreshold flips to stalled',
+    () async {
+      repo.script = List.generate(
+        10,
+        (_) => _job(status: 'processing', updatedAtMs: 100),
+      );
+      controller.start('job-4');
+      for (var i = 0; i < 6; i++) {
+        await _pump();
+      }
+      expect(controller.state.status, ImportJobPollStatus.stalled);
+      expect(controller.state.noProgressCount, greaterThanOrEqualTo(3));
+    },
+  );
 
   test('cancel() flips state to cancelled and stops polling', () async {
     repo.script = List.generate(
@@ -109,20 +107,79 @@ void main() {
     expect(controller.state.status, ImportJobPollStatus.cancelled);
   });
 
-  test('retry() calls repository.retryImportJob and remounts polling',
-      () async {
-    repo.script = [
-      _job(status: 'failed', updatedAtMs: 100, errorMessage: 'x'),
-      _job(status: 'pending', updatedAtMs: 200),
-    ];
-    controller.start('job-6');
+  test(
+    'retry() calls repository.retryImportJob and remounts polling',
+    () async {
+      repo.script = [
+        _job(status: 'failed', updatedAtMs: 100, errorMessage: 'x'),
+        _job(status: 'pending', updatedAtMs: 200),
+      ];
+      controller.start('job-6');
+      await _pump();
+      expect(controller.state.status, ImportJobPollStatus.failed);
+      await controller.retry();
+      await _pump();
+      expect(controller.state.status, ImportJobPollStatus.polling);
+      expect(controller.state.job?.status, 'pending');
+      expect(repo.retryCalls, 1);
+    },
+  );
+
+  test('persistent poll errors stop as stalled instead of spinning', () async {
+    // Empty script → every fetch throws (think 404 / offline). Without the
+    // consecutive-error cap the success-path stall guard never fires.
+    repo.script = const [];
+    controller.start('job-err');
+    for (var i = 0; i < 12; i++) {
+      await _pump();
+    }
+    expect(controller.state.status, ImportJobPollStatus.stalled);
+    expect(controller.state.lastError, isNotNull);
+  });
+
+  test('server-side cancelled status is terminal', () async {
+    repo.script = [_job(status: 'cancelled', updatedAtMs: 100)];
+    controller.start('job-c');
     await _pump();
-    expect(controller.state.status, ImportJobPollStatus.failed);
-    await controller.retry();
-    await _pump();
-    expect(controller.state.status, ImportJobPollStatus.polling);
-    expect(controller.state.job?.status, 'pending');
-    expect(repo.retryCalls, 1);
+    expect(controller.state.status, ImportJobPollStatus.cancelled);
+  });
+
+  test(
+    'resume() restarts polling after a stall without a server retry',
+    () async {
+      repo.script = List.generate(
+        10,
+        (_) => _job(status: 'processing', updatedAtMs: 100),
+      );
+      controller.start('job-r');
+      for (var i = 0; i < 6; i++) {
+        await _pump();
+      }
+      expect(controller.state.status, ImportJobPollStatus.stalled);
+      repo.script = [_job(status: 'completed', updatedAtMs: 500)];
+      controller.resume();
+      expect(controller.state.status, ImportJobPollStatus.polling);
+      await _pump();
+      expect(controller.state.status, ImportJobPollStatus.completed);
+      expect(repo.retryCalls, 0);
+    },
+  );
+
+  test('provider disposal does not double-dispose the controller', () async {
+    final providerRepo = FakeRepo()
+      ..script = [_job(status: 'processing', updatedAtMs: 1)];
+    final container = ProviderContainer(
+      overrides: [expensesRepositoryProvider.overrideWithValue(providerRepo)],
+    );
+    final sub = container.listen(
+      importJobStatusControllerProvider('job-p'),
+      (_, _) {},
+    );
+    expect(sub.read().status, ImportJobPollStatus.polling);
+    sub.close();
+    // Pre-fix, ref.onDispose(controller.dispose) + the provider's own
+    // dispose tripped StateNotifier's "already disposed" assertion here.
+    expect(container.dispose, returnsNormally);
   });
 
   test('nextBackoff stays within bounds and never exceeds max', () {
@@ -130,16 +187,10 @@ void main() {
     final dur20 = controller.nextBackoff(20);
     expect(
       dur0.inMilliseconds,
-      inInclusiveRange(
-        backoffMin.inMilliseconds,
-        backoffMax.inMilliseconds,
-      ),
+      inInclusiveRange(backoffMin.inMilliseconds, backoffMax.inMilliseconds),
     );
     // The cap kicks in at iteration 12 (1 << 12 = 4096ms with 1ms base).
-    expect(
-      dur20.inMilliseconds,
-      lessThanOrEqualTo(backoffMax.inMilliseconds),
-    );
+    expect(dur20.inMilliseconds, lessThanOrEqualTo(backoffMax.inMilliseconds));
   });
 }
 

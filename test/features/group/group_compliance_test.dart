@@ -84,12 +84,14 @@ void main() {
 
   group('SettingsRepository', () {
     test(
-      'fetchMembers calls GET /api/v1/groups/members (not /details)',
+      'fetchMembers reads /groups/members + /members/roles (not /details)',
       () async {
         final adapter = _CapturingAdapter({'items': []});
         final repo = SettingsRepository(_makeDio(adapter));
         await repo.fetchMembers();
-        expect(adapter.lastPath, '/api/v1/groups/members');
+        // Requests run in parallel; the role lookup is the group-scoped
+        // /members/roles, never the superuser-wide /details.
+        expect(adapter.lastPath, startsWith('/api/v1/groups/members'));
         expect(adapter.lastPath, isNot(contains('/details')));
       },
     );

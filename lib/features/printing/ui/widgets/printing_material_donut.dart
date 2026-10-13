@@ -6,6 +6,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
+import 'printing_time_by_printer_chart.dart';
 
 /// Renders a donut PieChart + legend for material usage by type.
 ///
@@ -19,7 +20,7 @@ class PrintingMaterialDonut extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // PITFALL-03: guard empty list before PieChartData sections assertion
-    if (data.isEmpty) return const SizedBox.shrink();
+    if (data.isEmpty) return const PrintingChartEmptyBody();
 
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;

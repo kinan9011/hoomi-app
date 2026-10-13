@@ -17,12 +17,7 @@ import '../../../l10n/app_localizations.dart';
 /// local sync state — never raw payload JSON, auth data, or secrets
 /// (OFFUX-03, D-08, D-09).
 class SyncDiagnosticsScreen extends ConsumerStatefulWidget {
-  const SyncDiagnosticsScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const SyncDiagnosticsScreen({super.key});
 
   @override
   ConsumerState<SyncDiagnosticsScreen> createState() =>
@@ -45,9 +40,6 @@ class _SyncDiagnosticsScreenState extends ConsumerState<SyncDiagnosticsScreen> {
     final controller = ref.watch(syncDiagnosticsControllerProvider);
     final state = controller.state;
     return ResponsiveScaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      // When optional app bar support is enabled, keep this title and refresh
-      // action single-source.
       appBar: AppBar(
         title: Text(l10n.syncDiagnosticsTitle),
         actions: [
@@ -706,7 +698,7 @@ class _ConflictRow extends StatelessWidget {
         side: BorderSide(color: colors.hairlineSoft),
       ),
       child: ListTile(
-        leading: const Icon(Icons.compare_arrows_outlined, color: Colors.amber),
+        leading: Icon(Icons.compare_arrows_outlined, color: colors.warning),
         title: Text(
           entityLabel,
           maxLines: 2,

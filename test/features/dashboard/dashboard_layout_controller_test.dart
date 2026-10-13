@@ -114,4 +114,46 @@ void main() {
       true,
     );
   });
+
+  test('a saved order with duplicates and unknown ids is normalised', () async {
+    SharedPreferences.setMockInitialValues({
+      Env.keyDashboardSectionOrder: [
+        'expenses',
+        'removedSection',
+        'expenses',
+        'upcoming',
+      ],
+      Env.keyDashboardHiddenSections: ['maintenance', 'gone'],
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final controller = DashboardLayoutController(prefs);
+
+    final order = controller.state.order;
+    expect(order.toSet(), hasLength(order.length), reason: 'no duplicates');
+    expect(order, hasLength(DashboardSectionId.values.length));
+    expect(order.take(2), [
+      DashboardSectionId.expenses,
+      DashboardSectionId.upcoming,
+    ]);
+    expect(controller.state.hidden, {DashboardSectionId.maintenance});
+  });
+
+  test('setOrder drops duplicates in the given list', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final controller = DashboardLayoutController(prefs);
+
+    controller.setOrder([
+      DashboardSectionId.pantry,
+      DashboardSectionId.pantry,
+      DashboardSectionId.inventory,
+    ]);
+
+    final order = controller.state.order;
+    expect(order, hasLength(DashboardSectionId.values.length));
+    expect(order.take(2), [
+      DashboardSectionId.pantry,
+      DashboardSectionId.inventory,
+    ]);
+  });
 }

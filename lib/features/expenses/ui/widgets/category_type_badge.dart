@@ -4,7 +4,8 @@ import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
-/// A chip/badge displaying the category type: Income, Expense, or Both.
+/// A chip/badge displaying the category type: Income, Expense or Transfer
+/// (the backend `category_type` enum).
 class CategoryTypeBadge extends StatelessWidget {
   const CategoryTypeBadge({
     super.key,
@@ -12,7 +13,8 @@ class CategoryTypeBadge extends StatelessWidget {
     this.compact = false,
   });
 
-  /// Category type: 'income', 'expense', or null/'both'
+  /// Category type: 'income', 'expense' or 'transfer'. Null / unknown values
+  /// render nothing.
   final String? categoryType;
 
   /// If true, renders a smaller badge suitable for dense list rows.
@@ -23,7 +25,7 @@ class CategoryTypeBadge extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    final (String label, Color color, IconData icon) = switch (categoryType) {
+    final (String, Color, IconData)? spec = switch (categoryType) {
       'income' => (
         l10n.expensesCategoryTypeIncome,
         colors.success,
@@ -34,12 +36,15 @@ class CategoryTypeBadge extends StatelessWidget {
         colors.danger,
         Icons.arrow_upward_rounded,
       ),
-      _ => (
-        l10n.expensesCategoryTypeBoth,
+      'transfer' => (
+        l10n.expensesTransactionTypeTransfer,
         colors.accent,
-        Icons.swap_vert_rounded,
+        Icons.swap_horiz_rounded,
       ),
+      _ => null,
     };
+    if (spec == null) return const SizedBox.shrink();
+    final (label, color, icon) = spec;
 
     return Container(
       padding: EdgeInsets.symmetric(

@@ -8,10 +8,7 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockRepo extends Mock implements PrintingRepository {}
 
-LabelPreset _preset({
-  String id = 'p1',
-  String name = 'Drawer Labels',
-}) =>
+LabelPreset _preset({String id = 'p1', String name = 'Drawer Labels'}) =>
     LabelPreset(
       id: id,
       name: name,
@@ -32,8 +29,11 @@ void main() {
 
   group('PrintingLabelPresetsController', () {
     test('initial refresh loads list and transitions to loaded', () async {
-      when(() => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [_preset(), _preset(id: 'p2', name: 'A4 Sheet')]);
+      when(
+        () => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => [_preset(), _preset(id: 'p2', name: 'A4 Sheet')],
+      );
 
       final controller = PrintingLabelPresetsController(repo);
       // Pump microtasks so the constructor's refresh() can complete.
@@ -46,8 +46,9 @@ void main() {
     });
 
     test('empty list transitions to empty status', () async {
-      when(() => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const <LabelPreset>[]);
+      when(
+        () => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const <LabelPreset>[]);
 
       final controller = PrintingLabelPresetsController(repo);
       await Future<void>.delayed(Duration.zero);
@@ -57,12 +58,30 @@ void main() {
       expect(controller.state.presets, isEmpty);
     });
 
+    test('applyCreated on an empty list leaves the empty state', () async {
+      when(
+        () => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const <LabelPreset>[]);
+      final controller = PrintingLabelPresetsController(repo);
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+
+      await controller.applyCreated(_preset());
+      expect(controller.state.status, PrintingLabelPresetsStatus.loaded);
+
+      await controller.applyDeleted('p1');
+      expect(controller.state.status, PrintingLabelPresetsStatus.empty);
+    });
+
     test('repo throws → status failure with error preserved', () async {
-      when(() => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')))
-          .thenThrow(DioException(
-        requestOptions: RequestOptions(path: ''),
-        type: DioExceptionType.connectionError,
-      ));
+      when(
+        () => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: ''),
+          type: DioExceptionType.connectionError,
+        ),
+      );
 
       final controller = PrintingLabelPresetsController(repo);
       await Future<void>.delayed(Duration.zero);
@@ -73,8 +92,9 @@ void main() {
     });
 
     test('applyCreated appends to list', () async {
-      when(() => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [_preset()]);
+      when(
+        () => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [_preset()]);
       final controller = PrintingLabelPresetsController(repo);
       await Future<void>.delayed(Duration.zero);
       await Future<void>.delayed(Duration.zero);
@@ -87,8 +107,11 @@ void main() {
     });
 
     test('applyUpdated replaces matching id in place', () async {
-      when(() => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [_preset(id: 'p1'), _preset(id: 'p2', name: 'A4')]);
+      when(
+        () => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => [_preset(id: 'p1'), _preset(id: 'p2', name: 'A4')],
+      );
       final controller = PrintingLabelPresetsController(repo);
       await Future<void>.delayed(Duration.zero);
       await Future<void>.delayed(Duration.zero);
@@ -101,8 +124,9 @@ void main() {
     });
 
     test('applyDeleted removes by id', () async {
-      when(() => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [_preset(id: 'p1'), _preset(id: 'p2')]);
+      when(
+        () => repo.fetchLabelPresets(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [_preset(id: 'p1'), _preset(id: 'p2')]);
       final controller = PrintingLabelPresetsController(repo);
       await Future<void>.delayed(Duration.zero);
       await Future<void>.delayed(Duration.zero);

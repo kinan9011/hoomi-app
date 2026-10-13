@@ -8,6 +8,7 @@ import '../../../locations/models/location_models.dart';
 import '../../data/food_categories_controller.dart';
 import '../../data/food_controller.dart';
 import '../../models/food_models.dart';
+import 'food_item_visuals.dart';
 
 class FoodFilterSheet extends ConsumerStatefulWidget {
   const FoodFilterSheet({
@@ -45,7 +46,13 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
     super.initState();
     _categoryId = widget.initialQuery.categoryId;
     _expired = widget.initialQuery.expired;
-    _expiringSoon = widget.initialQuery.expiringSoon;
+    // The list filters "expiring" by expiresWithinDays (older code paths
+    // may still carry expiringSoon); either selects the chip.
+    _expiringSoon =
+        widget.initialQuery.expiringSoon == true ||
+            widget.initialQuery.expiresWithinDays != null
+        ? true
+        : null;
     _lowStock = widget.initialQuery.lowStock;
     _locationId = widget.initialQuery.locationId;
     _locationsFuture = _fetchLocations();
@@ -60,7 +67,8 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final categories = ref.watch(foodCategoriesControllerProvider).categories;
+    final categoriesState = ref.watch(foodCategoriesControllerProvider);
+    final categories = categoriesState.categories;
     final foodState = ref.watch(foodControllerProvider);
 
     return SafeArea(
@@ -90,7 +98,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              Text(
+                              FoodHeading(
                                 l10n.foodFilterTitle,
                                 style: theme.textTheme.headlineSmall?.copyWith(
                                   fontWeight: FontWeight.w800,
@@ -123,10 +131,32 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                       icon: Icons.category_outlined,
                       title: l10n.foodFilterCategory,
                       child: categories.isEmpty
-                          ? _InlineMessage(
-                              icon: Icons.category_outlined,
-                              message: l10n.foodFilterNoCategories,
-                            )
+                          ? switch (categoriesState.status) {
+                              FoodCategoriesStatus.initial ||
+                              FoodCategoriesStatus.loading => _InlineMessage(
+                                icon: Icons.hourglass_top_outlined,
+                                message: l10n.foodCategoriesLoading,
+                                showProgress: true,
+                              ),
+                              FoodCategoriesStatus.failure => _InlineMessage(
+                                icon: Icons.error_outline,
+                                message: l10n.foodCategoriesError,
+                                action: IconButton(
+                                  tooltip: l10n.retry,
+                                  onPressed: ref
+                                      .read(
+                                        foodCategoriesControllerProvider
+                                            .notifier,
+                                      )
+                                      .retry,
+                                  icon: const Icon(Icons.refresh_outlined),
+                                ),
+                              ),
+                              _ => _InlineMessage(
+                                icon: Icons.category_outlined,
+                                message: l10n.foodFilterNoCategories,
+                              ),
+                            }
                           : Wrap(
                               spacing: HoomiSpacing.sm,
                               runSpacing: HoomiSpacing.sm,
@@ -241,6 +271,15 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                                 onSelected: _isSubmitting
                                     ? null
                                     : (_) => setState(() => _locationId = null),
+                              ),
+                              FilterChip(
+                                label: Text(l10n.foodByLocationNoLocation),
+                                selected: _locationId == kFoodNoLocationId,
+                                onSelected: _isSubmitting
+                                    ? null
+                                    : (_) => setState(
+                                        () => _locationId = kFoodNoLocationId,
+                                      ),
                               ),
                               for (final location in locations)
                                 FilterChip(
@@ -416,10 +455,12 @@ class _FilterSection extends StatelessWidget {
               children: <Widget>[
                 Icon(icon, size: 20, color: colorScheme.primary),
                 const SizedBox(width: HoomiSpacing.sm),
-                Text(
-                  title,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
+                Expanded(
+                  child: Text(
+                    title,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ],
@@ -467,7 +508,7 @@ class _InlineMessage extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(color: color),
           ),
         ),
-        if (action != null) action!,
+        ?action,
       ],
     );
   }

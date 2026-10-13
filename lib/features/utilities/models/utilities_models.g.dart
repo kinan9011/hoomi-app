@@ -753,6 +753,7 @@ Map<String, dynamic> _$$AnomalyOutImplToJson(_$AnomalyOutImpl instance) =>
 _$MeterStatsOutImpl _$$MeterStatsOutImplFromJson(Map<String, dynamic> json) =>
     _$MeterStatsOutImpl(
       meterId: json['meterId'] as String,
+      currency: json['currency'] as String?,
       periodStart: _dateTimeFromJson(json['periodStart']),
       periodEnd: _dateTimeFromJson(json['periodEnd']),
       consumed: (json['consumed'] as num?)?.toDouble() ?? 0.0,
@@ -789,6 +790,7 @@ _$MeterStatsOutImpl _$$MeterStatsOutImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$MeterStatsOutImplToJson(_$MeterStatsOutImpl instance) =>
     <String, dynamic>{
       'meterId': instance.meterId,
+      'currency': instance.currency,
       'periodStart': apiDateWithMidnightUTC(instance.periodStart),
       'periodEnd': apiDateWithMidnightUTC(instance.periodEnd),
       'consumed': instance.consumed,

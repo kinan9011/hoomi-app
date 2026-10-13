@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/websocket/websocket_event.dart';
 import '../../../core/websocket/websocket_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../settings/data/locale_notifier.dart';
 import 'printing_filaments_controller.dart';
 import 'printing_label_presets_controller.dart';
 import 'printing_manufacturers_controller.dart';
@@ -20,9 +23,8 @@ import 'printing_spools_controller.dart';
 /// The provider is side-effecting: as long as something watches it
 /// (the adaptive shell does), it subscribes to the WS event stream and
 /// shows a local notification for each spool event. Notification copy
-/// uses the server-supplied `filamentName` + `percentRemaining`; titles
-/// are short English labels because the listener has no BuildContext
-/// to resolve localized strings from. The server's `filamentName` is
+/// uses the server-supplied `filamentName` + `percentRemaining`, localized
+/// via the user's chosen language (no BuildContext here). The server's `filamentName` is
 /// the spool's display name as the user entered it (divergences.md:
 /// computed once per event, stable for the spool's lifetime).
 ///
@@ -123,10 +125,8 @@ class PrintingSpoolEventListener
           _ref.invalidate(printingManufacturersControllerProvider),
       printingManufacturerDeleted: (_) =>
           _ref.invalidate(printingManufacturersControllerProvider),
-      printingSpoolCreated: (_) =>
-          _ref.invalidate(printingSpoolsControllerProvider),
-      printingSpoolDeleted: (_) =>
-          _ref.invalidate(printingSpoolsControllerProvider),
+      printingSpoolCreated: (_) => _reloadSpools(),
+      printingSpoolDeleted: (_) => _reloadSpools(),
       printingSpoolBatch: _onSpoolBatch,
       printingPrinterCreated: (_) =>
           _ref.invalidate(printingPrintersControllerProvider),
@@ -150,33 +150,63 @@ class PrintingSpoolEventListener
   /// action field is server-tagged for traceability; the local cache diff
   /// is reconstructed on next read by the controller's auto-load.
   void _onSpoolBatch(WsEventPrintingSpoolBatch e) {
-    _ref.invalidate(printingSpoolsControllerProvider);
+    _reloadSpools();
     for (final id in e.ids) {
       _ref.invalidate(printingSpoolDetailControllerProvider(id));
     }
   }
 
+  /// The user's chosen language, else the device language, else English.
+  AppLocalizations get _l10n {
+    final code =
+        (_ref.read(localeNotifierProvider) ??
+                PlatformDispatcher.instance.locale)
+            .languageCode;
+    final supported = AppLocalizations.supportedLocales.any(
+      (l) => l.languageCode == code,
+    );
+    return lookupAppLocalizations(Locale(supported ? code : 'en'));
+  }
+
   Future<void> _onSpoolLow(WsEventPrintingSpoolLow e) async {
-    final pct = e.percentRemaining.toStringAsFixed(0);
+    final l10n = _l10n;
     await _show(
       id: _idFor(e.spoolId, kind: 0),
-      title: 'Spool low',
-      body: '${e.filamentName}: $pct% remaining',
+      title: l10n.printingNotifSpoolLowTitle,
+      body: l10n.printingNotifSpoolLowBody(
+        e.filamentName,
+        e.percentRemaining.toStringAsFixed(0),
+      ),
     );
   }
 
   Future<void> _onSpoolEmpty(WsEventPrintingSpoolEmpty e) async {
+    final l10n = _l10n;
     await _show(
       id: _idFor(e.spoolId, kind: 1),
-      title: 'Spool empty',
-      body: '${e.filamentName} is empty',
+      title: l10n.printingNotifSpoolEmptyTitle,
+      body: l10n.printingNotifSpoolEmptyBody(e.filamentName),
     );
+  }
+
+  /// Reloads the spool list in place. Invalidating it would rebuild the
+  /// controller and drop the user's search, archived and type filters.
+  void _reloadSpools() {
+    if (_ref.exists(printingSpoolsControllerProvider)) {
+      unawaited(_ref.read(printingSpoolsControllerProvider.notifier).load());
+    }
   }
 
   /// Phase 151: detect auto-archive transition and forward to the snackbar
   /// handler if one is registered. Fires only when:
   ///   previousAutoArchived=false AND autoArchived=true AND autoArchiveEmpty=true
+  ///
+  /// Also refreshes the list and an open detail screen: this is the event
+  /// for weight changes made elsewhere (printer auto-tracking, other users).
   void _onSpoolUpdated(WsEventPrintingSpoolUpdated e) {
+    _reloadSpools();
+    final detail = printingSpoolDetailControllerProvider(e.spoolId);
+    if (_ref.exists(detail)) unawaited(_ref.read(detail.notifier).refresh());
     if (e.previousAutoArchived || !e.autoArchived || !e.autoArchiveEmpty) {
       return;
     }

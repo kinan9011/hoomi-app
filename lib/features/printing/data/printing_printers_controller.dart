@@ -5,6 +5,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -55,6 +56,7 @@ final printingPrintersControllerProvider =
     StateNotifierProvider<PrintingPrintersController, PrintingPrintersState>((
       ref,
     ) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingPrintersController(

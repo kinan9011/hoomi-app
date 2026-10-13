@@ -80,7 +80,9 @@ class WardrobeItemAttributes with _$WardrobeItemAttributes {
     String? fit,
     String? fitOther,
     String? usageFrequency,
-    String? usageFrequencyOther,
+    // Backend wire key is `usage_other` (itemsvc Attributes), not the
+    // snake-cased `usage_frequency_other`.
+    @JsonKey(name: 'usage_other') String? usageFrequencyOther,
     @Default(<String>[]) List<String> seasons,
     @Default(<String>[]) List<String> occasions,
     @Default(<String>[]) List<String> styleTags,
@@ -110,7 +112,8 @@ class WardrobeItemAttributesInput with _$WardrobeItemAttributesInput {
     String? fit,
     String? fitOther,
     String? usageFrequency,
-    String? usageFrequencyOther,
+    // Backend wire key is `usage_other` (handler attributesBody).
+    @JsonKey(name: 'usage_other') String? usageFrequencyOther,
     List<String>? seasons,
     List<String>? occasions,
     List<String>? styleTags,
@@ -181,8 +184,9 @@ class WardrobeItemPurchaseInput with _$WardrobeItemPurchaseInput {
       _$WardrobeItemPurchaseInputFromJson(json);
 }
 
-/// Read response for GET /items and GET /items/{id}. No top-level
-/// `created_at`/`updated_at` exists on this DTO at all.
+/// Read response for GET /items (ordered by name, then id) and
+/// GET /items/{id}. `updatedAt` covers the item, its wardrobe profile and its
+/// purchase record.
 @freezed
 class WardrobeItem with _$WardrobeItem {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
@@ -194,6 +198,16 @@ class WardrobeItem with _$WardrobeItem {
     required WardrobeItemAttributes attributes,
     @Default(<String, dynamic>{}) Map<String, dynamic> longTail,
     WardrobeItemPurchase? purchase,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
   }) = _WardrobeItem;
 
   factory WardrobeItem.fromJson(Map<String, dynamic> json) =>
@@ -213,7 +227,13 @@ class WardrobeItemWriteRequest with _$WardrobeItemWriteRequest {
     required String wardrobeType,
     WardrobeItemAttributesInput? attributes,
     Map<String, dynamic>? longTail,
+
+    /// PUT: a sent `purchase` fully replaces the stored one (null amounts and
+    /// dates clear them); omitted leaves it unchanged.
     WardrobeItemPurchaseInput? purchase,
+
+    /// PUT only: `true` deletes the purchase record (WR15).
+    @JsonKey(includeIfNull: false) bool? clearPurchase,
   }) = _WardrobeItemWriteRequest;
 
   factory WardrobeItemWriteRequest.fromJson(Map<String, dynamic> json) =>
@@ -321,12 +341,29 @@ class WardrobeMoveRequest with _$WardrobeMoveRequest {
       _$WardrobeMoveRequestFromJson(json);
 }
 
-/// `GET /locations/unknown` — bare `wardrobe_profile_id` list, no card
-/// hydration; resolving to item names/photos needs a separate lookup.
+/// One card-ready row of `GET /locations/unknown`, ordered by name.
+@freezed
+class WardrobeUnknownLocationItem with _$WardrobeUnknownLocationItem {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeUnknownLocationItem({
+    required String itemId,
+    String? profileId,
+    required String name,
+    String? wardrobeType,
+  }) = _WardrobeUnknownLocationItem;
+
+  factory WardrobeUnknownLocationItem.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeUnknownLocationItemFromJson(json);
+}
+
+/// `GET /locations/unknown` — `{items, item_ids, profile_ids}`.
 @freezed
 class WardrobeUnknownLocationsResponse with _$WardrobeUnknownLocationsResponse {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeUnknownLocationsResponse({
+    @Default(<WardrobeUnknownLocationItem>[])
+    List<WardrobeUnknownLocationItem> items,
+    @Default(<String>[]) List<String> itemIds,
     @Default(<String>[]) List<String> profileIds,
   }) = _WardrobeUnknownLocationsResponse;
 
@@ -479,9 +516,8 @@ class WardrobeSearchResponse with _$WardrobeSearchResponse {
 }
 
 /// A saved view row. `filterSpec` is an opaque server-owned blob — round
-/// trip it, never construct it field-by-field. NOTE (search.md blocker):
-/// saved views are scoped by `user_id` only, not `group_id` — switching
-/// active groups does not change which saved views a user sees.
+/// trip it, never construct it field-by-field. Views are scoped per user AND
+/// per collection (group), so they must be reloaded on a group switch.
 @freezed
 class WardrobeSavedView with _$WardrobeSavedView {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
@@ -723,8 +759,9 @@ class WardrobeTodayCountResponse with _$WardrobeTodayCountResponse {
       _$WardrobeTodayCountResponseFromJson(json);
 }
 
-/// One row of `GET /wear/today` — `timesWorn` here is scoped to *today*,
-/// not the lifetime total tracked by [WardrobeProfileStats.timesWorn].
+/// One row of `GET /wear/today?tz=` — every active item (the daily
+/// check-off list). `timesWorn` is the lifetime total; `wornTodayCount` is
+/// the number of wears logged on the requested time zone's calendar day.
 @freezed
 class WardrobeTodayItem with _$WardrobeTodayItem {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
@@ -738,6 +775,7 @@ class WardrobeTodayItem with _$WardrobeTodayItem {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? lastWorn,
+    @Default(0) int wornTodayCount,
   }) = _WardrobeTodayItem;
 
   factory WardrobeTodayItem.fromJson(Map<String, dynamic> json) =>
@@ -749,6 +787,10 @@ class WardrobeTodayResponse with _$WardrobeTodayResponse {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeTodayResponse({
     @Default(<WardrobeTodayItem>[]) List<WardrobeTodayItem> items,
+    int? itemsTotal,
+
+    /// Items with at least one wear today (server-computed).
+    int? wornToday,
   }) = _WardrobeTodayResponse;
 
   factory WardrobeTodayResponse.fromJson(Map<String, dynamic> json) =>
@@ -914,4 +956,27 @@ class WardrobeStyleProfileResponse with _$WardrobeStyleProfileResponse {
 
   factory WardrobeStyleProfileResponse.fromJson(Map<String, dynamic> json) =>
       _$WardrobeStyleProfileResponseFromJson(json);
+}
+
+// ─── Derived helpers (no codegen) ────────────────────────────────────────────
+
+extension WardrobeTodayItemWornToday on WardrobeTodayItem {
+  bool get isWornToday => wornTodayCount > 0;
+
+  /// Local fallback for when `?tz=` could not be sent (see
+  /// `wardrobeTzParam`): `last_worn` on [now]'s local calendar day.
+  bool wornOnDayOf(DateTime now) {
+    final worn = lastWorn?.toLocal();
+    if (worn == null) return false;
+    final local = now.toLocal();
+    return worn.year == local.year &&
+        worn.month == local.month &&
+        worn.day == local.day;
+  }
+}
+
+extension WardrobeTodayResponseCounts on WardrobeTodayResponse {
+  /// Number of items worn at least once today.
+  int get wornTodayTotal =>
+      wornToday ?? items.where((item) => item.isWornToday).length;
 }

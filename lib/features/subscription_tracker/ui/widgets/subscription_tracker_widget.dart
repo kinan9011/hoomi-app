@@ -7,12 +7,11 @@ import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
-import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_tracker_stats_provider.dart';
-import '../../models/subscription_tracker_models.dart';
+import 'subscription_list_enums.dart';
 
-/// Dashboard home card for the subscription tracker module.
+/// Home-dashboard card for the subscription tracker module.
 ///
 /// Intended to be wrapped in [SubscriptionGuard] by the dashboard screen.
 class SubscriptionTrackerWidget extends ConsumerWidget {
@@ -22,35 +21,88 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final theme = Theme.of(context);
     final statsAsync = ref.watch(subscriptionTrackerStatsProvider);
     final upcomingAsync = ref.watch(subscriptionTrackerUpcomingProvider);
+    final stats = statsAsync.asData?.value;
+    void open() => context.go(Routes.subscriptionTrackerRoot_);
 
-    // Loading state
-    if (statsAsync.isLoading) {
-      return HoomiCard(
-        child: const SizedBox(height: 120, child: LoadingView()),
-      );
-    }
+    final header = Row(
+      children: [
+        Icon(Icons.subscriptions_outlined, color: colors.accent, size: 20),
+        const SizedBox(width: HoomiSpacing.sm),
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              l10n.subTrackerWidgetTitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+        IconButton(
+          tooltip: l10n.subTrackerOpenTooltip,
+          icon: const Icon(Icons.arrow_forward_rounded, size: 20),
+          onPressed: open,
+        ),
+      ],
+    );
 
-    // Error state
-    if (statsAsync.hasError) {
+    if (stats == null) {
       return HoomiCard(
-        child: Text(
-          '—',
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            header,
+            const SizedBox(height: HoomiSpacing.sm),
+            if (statsAsync.hasError)
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.subTrackerErrorList,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.inkMuted,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.subscriptionsRefresh,
+                    icon: const Icon(Icons.refresh_rounded),
+                    onPressed: () =>
+                        ref.invalidate(subscriptionTrackerStatsProvider),
+                  ),
+                ],
+              )
+            else
+              Semantics(
+                label: l10n.subTrackerLoadingSubscriptions,
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+                  child: LinearProgressIndicator(),
+                ),
+              ),
+          ],
         ),
       );
     }
 
-    final stats = statsAsync.requireValue;
-    final upcoming = upcomingAsync.valueOrNull;
+    final upcoming = upcomingAsync.asData?.value;
     final nextPayment = upcoming != null && upcoming.isNotEmpty
         ? upcoming.first
         : stats.nextPayment;
+    final currency = stats.primaryCurrency;
+    String money(double value) => currency == null
+        ? formatSubscriptionNumber(context, value)
+        : formatSubscriptionMoney(context, value, currency);
 
-    // Trend computation (lastMonthTotal exists on model)
+    // Both totals are the primary currency's, so the trend holds even when
+    // other currencies are in use.
     double? trendPercent;
     if (stats.lastMonthTotal > 0) {
       trendPercent =
@@ -59,112 +111,75 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
           100;
     }
 
+    final muted = theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted);
+
     return HoomiCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Header row
-          Row(
-            children: [
-              Icon(
-                Icons.subscriptions_outlined,
-                color: colors.accent,
-                size: 20,
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Text(
-                l10n.subTrackerWidgetTitle,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const Spacer(),
-              Tooltip(
-                message: l10n.subTrackerOpenTooltip,
-                child: IconButton(
-                  icon: const Icon(Icons.arrow_forward_ios, size: 16),
-                  onPressed: () => context.go(Routes.subscriptionTrackerRoot_),
-                  visualDensity: VisualDensity.compact,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          // Monthly total + trend chip row
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+          header,
+          const SizedBox(height: HoomiSpacing.xs),
+          // Wrap so the amount, "/ month" and the trend chip flow onto new
+          // lines instead of overflowing at large text.
+          Wrap(
+            spacing: HoomiSpacing.xs,
+            runSpacing: HoomiSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                _formatCurrency(stats.monthlyTotal, stats),
-                style: const TextStyle(
-                  fontSize: 22,
+                money(stats.monthlyTotal),
+                style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Text(
-                l10n.subTrackerPerMonthFull,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-              ),
-              if (trendPercent != null) ...[
-                const SizedBox(width: HoomiSpacing.sm),
+              Text(l10n.subTrackerPerMonthFull, style: muted),
+              if (trendPercent != null && trendPercent.abs() >= 0.5)
                 _TrendChip(percent: trendPercent, colors: colors),
-              ],
             ],
           ),
           const SizedBox(height: HoomiSpacing.xs),
-          // Annual projection
-          Row(
-            children: [
-              Text(
-                l10n.subTrackerAnnualProjection,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Text(
-                _formatCurrency(stats.yearlyTotal, stats),
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-              ),
-            ],
+          Text(
+            '${l10n.subTrackerAnnualProjection} ${money(stats.yearlyTotal)}',
+            style: muted,
           ),
-          // Next payment section
+          if (stats.hasMultipleCurrencies)
+            Text(
+              l10n.stListMoreCurrencies(stats.byCurrency.length - 1),
+              style: muted,
+            ),
           if (nextPayment != null) ...[
             const SizedBox(height: HoomiSpacing.sm),
             const Divider(height: 1),
             const SizedBox(height: HoomiSpacing.sm),
             Row(
               children: [
-                Text(
-                  l10n.subTrackerNextPaymentLabel,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                Flexible(
+                  child: Text(
+                    l10n.subTrackerNextPaymentLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: muted,
+                  ),
                 ),
                 const SizedBox(width: HoomiSpacing.xs),
                 Expanded(
+                  flex: 3,
                   child: Text(
                     nextPayment.name,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
+                const SizedBox(width: HoomiSpacing.xs),
                 Text(
-                  DateFormat('MMM d').format(nextPayment.nextBilling),
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                  DateFormat.MMMd(
+                    subscriptionIntlLocale(context),
+                  ).format(nextPayment.nextBilling),
+                  style: muted,
                 ),
               ],
             ),
@@ -173,22 +188,7 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
       ),
     );
   }
-
-  String _formatCurrency(double amount, SubscriptionTrackerStats stats) {
-    // Use first byCurrency entry for currency code, fallback to USD
-    final currencyCode = stats.byCurrency.isNotEmpty
-        ? stats.byCurrency.first.currency.toUpperCase()
-        : 'USD';
-    try {
-      final fmt = NumberFormat.simpleCurrency(name: currencyCode);
-      return fmt.format(amount);
-    } catch (_) {
-      return '\$${amount.toStringAsFixed(2)}';
-    }
-  }
 }
-
-// ─── Trend chip ───────────────────────────────────────────────────────────────
 
 class _TrendChip extends StatelessWidget {
   const _TrendChip({required this.percent, required this.colors});
@@ -199,8 +199,12 @@ class _TrendChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isUp = percent > 0;
-    final bgColor = isUp ? colors.warning : colors.info;
-    final label = '${isUp ? '+' : ''}${percent.toStringAsFixed(0)}%';
+    final tint = isUp ? colors.warning : colors.success;
+    final formatted = NumberFormat.decimalPercentPattern(
+      locale: subscriptionIntlLocale(context),
+      decimalDigits: 0,
+    ).format(percent / 100);
+    final label = isUp ? '+$formatted' : formatted;
 
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -208,7 +212,7 @@ class _TrendChip extends StatelessWidget {
         vertical: 2,
       ),
       decoration: BoxDecoration(
-        color: bgColor.withValues(alpha: 0.15),
+        color: tint.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
       ),
       child: Row(
@@ -216,16 +220,15 @@ class _TrendChip extends StatelessWidget {
         children: [
           Icon(
             isUp ? Icons.trending_up : Icons.trending_down,
-            size: 12,
-            color: bgColor,
+            size: 14,
+            color: tint,
           ),
           const SizedBox(width: 2),
           Text(
             label,
-            style: TextStyle(
-              fontSize: 11,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
               fontWeight: FontWeight.w600,
-              color: bgColor,
+              color: colors.ink,
             ),
           ),
         ],

@@ -1,15 +1,14 @@
-import 'dart:io';
+import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter/foundation.dart' show kReleaseMode, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../env.dart';
 import '../logging/logs.dart';
-import 'app_exception.dart';
 import 'auth_api_paths.dart';
 import 'auth_token_store.dart';
 import 'interceptors/auth_interceptor.dart';
@@ -47,40 +46,54 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
       tokenStore: tokenStore,
       readActiveToken: () async => ref.read(activeAuthTokenProvider),
       refreshToken: () async {
-        try {
-          // Use a bare Dio with no AuthInterceptor to avoid a QueuedInterceptor
-          // deadlock: AuthInterceptor.onError holds the queue lock, so any
-          // request through the same Dio instance queues indefinitely.
-          final currentToken =
-              ref.read(activeAuthTokenProvider) ?? await tokenStore.readToken();
-          if (currentToken == null || currentToken.isEmpty) return null;
+        // A bare Dio (no AuthInterceptor) so a 401 from the refresh endpoint
+        // cannot recurse into another refresh.
+        final currentToken =
+            ref.read(activeAuthTokenProvider) ?? await tokenStore.readToken();
+        if (currentToken == null || currentToken.isEmpty) return null;
 
-          final refreshDio = Dio(
-            BaseOptions(
-              baseUrl: baseUrl,
-              connectTimeout: timeout,
-              receiveTimeout: timeout,
-              headers: const {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-              },
-            ),
-          );
+        final refreshDio = Dio(
+          BaseOptions(
+            baseUrl: baseUrl,
+            connectTimeout: timeout,
+            sendTimeout: timeout,
+            receiveTimeout: timeout,
+            headers: const {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json',
+            },
+          ),
+        );
+        _applyCertificatePinning(refreshDio);
+        try {
           final response = await refreshDio.post<Map<String, dynamic>>(
             AuthApiPaths.refresh,
             options: Options(headers: {'Authorization': currentToken}),
           );
-          final newToken = response.data?['token'] as String?;
-          if (newToken == null || newToken.isEmpty) return null;
+          final newToken = parseRefreshedToken(response.data);
+          if (newToken == null) return null;
           ref.read(activeAuthTokenProvider.notifier).state = newToken;
           await tokenStore.writeToken(newToken);
           return newToken;
-        } catch (_) {
-          return null;
+        } on DioException catch (e) {
+          // Only a definitive 4xx rejection ends the session (null → logout).
+          // Offline, timeouts, 408/429 and 5xx are rethrown as transient so
+          // the user is not logged out by a network blip.
+          final status = e.response?.statusCode;
+          if (status != null &&
+              status >= 400 &&
+              status < 500 &&
+              status != 408 &&
+              status != 429) {
+            return null;
+          }
+          rethrow;
+        } finally {
+          refreshDio.close();
         }
       },
       onLogout: () async {
-        // forceLocalLogout() — no network call, no QueuedInterceptor deadlock.
+        // forceLocalLogout() — no network call.
         // Token is already invalid when this fires (refresh failed), so the
         // backend POST /logout call is pointless.
         await ref.read(authControllerProvider.notifier).forceLocalLogout();
@@ -93,9 +106,9 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(LoggingInterceptor());
   dio.interceptors.add(ErrorInterceptor());
 
-  // DioCacheInterceptor MUST be added LAST so auth headers are already present
-  // in the request when cache keys are computed, preventing cross-user cache
-  // key collisions (threat T-75-04-01).
+  // DioCacheInterceptor MUST be added LAST so the auth and group headers are
+  // already present when [apiCacheKey] computes the key, preventing cross-user
+  // and cross-group cache hits (threat T-75-04-01).
   final cacheStore = MemCacheStore(
     maxSize: 10485760, // 10 MB total
     maxEntrySize: 1048576, // 1 MB per entry
@@ -104,35 +117,69 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
     store: cacheStore,
     hitCacheOnNetworkFailure: true,
     policy: CachePolicy.request,
+    keyBuilder: apiCacheKey,
   );
   dio.interceptors.add(DioCacheInterceptor(options: cacheOptions));
 
-  const pinnedFingerprint = Env.pinnedCertSha256;
-  final shouldPin =
-      kReleaseMode &&
-      pinnedFingerprint.isNotEmpty &&
-      pinnedFingerprint != 'REPLACE_WITH_PRODUCTION_CERT_SHA256';
-
-  if (shouldPin) {
-    dio.httpClientAdapter = IOHttpClientAdapter(
-      createHttpClient: () {
-        final client = HttpClient();
-        client.badCertificateCallback = (cert, host, port) {
-          final digest = _sha256Hex(cert.der);
-          if (digest == pinnedFingerprint.toLowerCase()) {
-            return false; // fingerprint matches — allow
-          }
-          throw NetworkException(
-            code: 'certificate_pinning_failed',
-            message: 'Certificate fingerprint mismatch for $host:$port',
-          );
-        };
-        return client;
-      },
-    );
-  }
+  _applyCertificatePinning(dio);
 
   return dio;
 });
 
-String _sha256Hex(List<int> bytes) => sha256.convert(bytes).toString();
+/// Extracts the new session token from a `/users/refresh` response body.
+///
+/// Unlike login (`{"token": "Bearer <raw>"}`), refresh returns the backend's
+/// `UserAuthTokenDetail`: the bare token under `raw`. It is normalised to the
+/// same `Bearer <raw>` form the rest of the app stores and sends verbatim.
+@visibleForTesting
+String? parseRefreshedToken(Map<String, dynamic>? body) {
+  final raw = body?['token'] ?? body?['raw'];
+  if (raw is! String || raw.isEmpty) return null;
+  return raw.startsWith('Bearer ') ? raw : 'Bearer $raw';
+}
+
+/// Cache key for [DioCacheInterceptor]. The package default keys on the URL
+/// only, so with `hitCacheOnNetworkFailure` an offline request could be
+/// answered with another account's or another group's cached response.
+/// Scoping the key by the `Authorization` and `X-Tenant` headers prevents
+/// that.
+@visibleForTesting
+String apiCacheKey({
+  required Uri url,
+  Map<String, String>? headers,
+  Object? body,
+}) {
+  String? header(String name) {
+    for (final entry in (headers ?? const <String, String>{}).entries) {
+      if (entry.key.toLowerCase() == name) return entry.value;
+    }
+    return null;
+  }
+
+  final scope =
+      '${header('authorization') ?? ''}|${header('x-tenant') ?? ''}';
+  return sha256.convert(utf8.encode('$url|$scope')).toString();
+}
+
+/// Pins the leaf certificate of the default backend host in release builds.
+///
+/// Uses [IOHttpClientAdapter.validateCertificate], which runs on every
+/// connection. `badCertificateCallback` only fires for certificates the OS
+/// already rejected, so it cannot pin a CA-valid certificate. Self-hosted
+/// servers (any other host) keep normal CA validation only.
+void _applyCertificatePinning(Dio dio) {
+  const pinned = Env.pinnedCertSha256;
+  if (!kReleaseMode ||
+      pinned.isEmpty ||
+      pinned == 'REPLACE_WITH_PRODUCTION_CERT_SHA256') {
+    return;
+  }
+  final pinnedHost = Uri.parse(Env.defaultBaseUrl).host;
+  final expected = pinned.replaceAll(':', '').toLowerCase();
+  dio.httpClientAdapter = IOHttpClientAdapter(
+    validateCertificate: (cert, host, port) {
+      if (host != pinnedHost) return true;
+      return cert != null && sha256.convert(cert.der).toString() == expected;
+    },
+  );
+}

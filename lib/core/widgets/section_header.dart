@@ -30,6 +30,7 @@ class SectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               label.toUpperCase(),
+              semanticsLabel: label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -41,13 +42,27 @@ class SectionHeader extends StatelessWidget {
           ),
           if (actionLabel != null) ...[
             const SizedBox(width: HoomiSpacing.sm),
-            GestureDetector(
-              onTap: onAction,
-              child: Text(
-                actionLabel!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: colors.accent,
+            // TextButton (not a bare GestureDetector) gives the link a 48dp
+            // hit area, ink feedback, and button semantics.
+            // Flexible so a long label at large text scales ellipsizes
+            // instead of overflowing the row.
+            Flexible(
+              child: TextButton(
+                onPressed: onAction,
+                style: TextButton.styleFrom(
+                  foregroundColor: colors.accent,
+                  minimumSize: const Size(48, 48),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.sm,
+                  ),
+                  textStyle: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
+                ),
+                child: Text(
+                  actionLabel!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),

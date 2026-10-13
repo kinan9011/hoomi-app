@@ -24,7 +24,10 @@ mixin _$LoginRequest {
   @JsonKey(name: 'username')
   String get email => throw _privateConstructorUsedError;
   String get password => throw _privateConstructorUsedError;
-  bool get stayLoggedIn => throw _privateConstructorUsedError;
+  bool get stayLoggedIn =>
+      throw _privateConstructorUsedError; // Shown in the sessions list (PR4); omitted when unknown.
+  @JsonKey(includeIfNull: false)
+  String? get deviceLabel => throw _privateConstructorUsedError;
 
   /// Serializes this LoginRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -47,6 +50,7 @@ abstract class $LoginRequestCopyWith<$Res> {
     @JsonKey(name: 'username') String email,
     String password,
     bool stayLoggedIn,
+    @JsonKey(includeIfNull: false) String? deviceLabel,
   });
 }
 
@@ -68,6 +72,7 @@ class _$LoginRequestCopyWithImpl<$Res, $Val extends LoginRequest>
     Object? email = null,
     Object? password = null,
     Object? stayLoggedIn = null,
+    Object? deviceLabel = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -83,6 +88,10 @@ class _$LoginRequestCopyWithImpl<$Res, $Val extends LoginRequest>
                 ? _value.stayLoggedIn
                 : stayLoggedIn // ignore: cast_nullable_to_non_nullable
                       as bool,
+            deviceLabel: freezed == deviceLabel
+                ? _value.deviceLabel
+                : deviceLabel // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -102,6 +111,7 @@ abstract class _$$LoginRequestImplCopyWith<$Res>
     @JsonKey(name: 'username') String email,
     String password,
     bool stayLoggedIn,
+    @JsonKey(includeIfNull: false) String? deviceLabel,
   });
 }
 
@@ -122,6 +132,7 @@ class __$$LoginRequestImplCopyWithImpl<$Res>
     Object? email = null,
     Object? password = null,
     Object? stayLoggedIn = null,
+    Object? deviceLabel = freezed,
   }) {
     return _then(
       _$LoginRequestImpl(
@@ -137,6 +148,10 @@ class __$$LoginRequestImplCopyWithImpl<$Res>
             ? _value.stayLoggedIn
             : stayLoggedIn // ignore: cast_nullable_to_non_nullable
                   as bool,
+        deviceLabel: freezed == deviceLabel
+            ? _value.deviceLabel
+            : deviceLabel // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -149,6 +164,7 @@ class _$LoginRequestImpl implements _LoginRequest {
     @JsonKey(name: 'username') required this.email,
     required this.password,
     required this.stayLoggedIn,
+    @JsonKey(includeIfNull: false) this.deviceLabel,
   });
 
   factory _$LoginRequestImpl.fromJson(Map<String, dynamic> json) =>
@@ -161,10 +177,14 @@ class _$LoginRequestImpl implements _LoginRequest {
   final String password;
   @override
   final bool stayLoggedIn;
+  // Shown in the sessions list (PR4); omitted when unknown.
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? deviceLabel;
 
   @override
   String toString() {
-    return 'LoginRequest(email: $email, password: $password, stayLoggedIn: $stayLoggedIn)';
+    return 'LoginRequest(email: $email, password: $password, stayLoggedIn: $stayLoggedIn, deviceLabel: $deviceLabel)';
   }
 
   @override
@@ -176,12 +196,15 @@ class _$LoginRequestImpl implements _LoginRequest {
             (identical(other.password, password) ||
                 other.password == password) &&
             (identical(other.stayLoggedIn, stayLoggedIn) ||
-                other.stayLoggedIn == stayLoggedIn));
+                other.stayLoggedIn == stayLoggedIn) &&
+            (identical(other.deviceLabel, deviceLabel) ||
+                other.deviceLabel == deviceLabel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, email, password, stayLoggedIn);
+  int get hashCode =>
+      Object.hash(runtimeType, email, password, stayLoggedIn, deviceLabel);
 
   /// Create a copy of LoginRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -202,6 +225,7 @@ abstract class _LoginRequest implements LoginRequest {
     @JsonKey(name: 'username') required final String email,
     required final String password,
     required final bool stayLoggedIn,
+    @JsonKey(includeIfNull: false) final String? deviceLabel,
   }) = _$LoginRequestImpl;
 
   factory _LoginRequest.fromJson(Map<String, dynamic> json) =
@@ -213,7 +237,10 @@ abstract class _LoginRequest implements LoginRequest {
   @override
   String get password;
   @override
-  bool get stayLoggedIn;
+  bool get stayLoggedIn; // Shown in the sessions list (PR4); omitted when unknown.
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get deviceLabel;
 
   /// Create a copy of LoginRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -691,7 +718,9 @@ mixin _$AuthUser {
   String? get oidcIssuer => throw _privateConstructorUsedError;
   String? get oidcSubject => throw _privateConstructorUsedError;
   List<String> get permissions => throw _privateConstructorUsedError;
-  String get groupRole => throw _privateConstructorUsedError;
+  String get groupRole =>
+      throw _privateConstructorUsedError; // Holds the Owner role in the current collection (GET /users/self only).
+  bool get isCollectionOwner => throw _privateConstructorUsedError;
 
   /// Serializes this AuthUser to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -721,6 +750,7 @@ abstract class $AuthUserCopyWith<$Res> {
     String? oidcSubject,
     List<String> permissions,
     String groupRole,
+    bool isCollectionOwner,
   });
 }
 
@@ -751,6 +781,7 @@ class _$AuthUserCopyWithImpl<$Res, $Val extends AuthUser>
     Object? oidcSubject = freezed,
     Object? permissions = null,
     Object? groupRole = null,
+    Object? isCollectionOwner = null,
   }) {
     return _then(
       _value.copyWith(
@@ -802,6 +833,10 @@ class _$AuthUserCopyWithImpl<$Res, $Val extends AuthUser>
                 ? _value.groupRole
                 : groupRole // ignore: cast_nullable_to_non_nullable
                       as String,
+            isCollectionOwner: null == isCollectionOwner
+                ? _value.isCollectionOwner
+                : isCollectionOwner // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -830,6 +865,7 @@ abstract class _$$AuthUserImplCopyWith<$Res>
     String? oidcSubject,
     List<String> permissions,
     String groupRole,
+    bool isCollectionOwner,
   });
 }
 
@@ -859,6 +895,7 @@ class __$$AuthUserImplCopyWithImpl<$Res>
     Object? oidcSubject = freezed,
     Object? permissions = null,
     Object? groupRole = null,
+    Object? isCollectionOwner = null,
   }) {
     return _then(
       _$AuthUserImpl(
@@ -910,6 +947,10 @@ class __$$AuthUserImplCopyWithImpl<$Res>
             ? _value.groupRole
             : groupRole // ignore: cast_nullable_to_non_nullable
                   as String,
+        isCollectionOwner: null == isCollectionOwner
+            ? _value.isCollectionOwner
+            : isCollectionOwner // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -931,6 +972,7 @@ class _$AuthUserImpl implements _AuthUser {
     this.oidcSubject,
     final List<String> permissions = const <String>[],
     this.groupRole = '',
+    this.isCollectionOwner = false,
   }) : _groupIds = groupIds,
        _permissions = permissions;
 
@@ -977,10 +1019,14 @@ class _$AuthUserImpl implements _AuthUser {
   @override
   @JsonKey()
   final String groupRole;
+  // Holds the Owner role in the current collection (GET /users/self only).
+  @override
+  @JsonKey()
+  final bool isCollectionOwner;
 
   @override
   String toString() {
-    return 'AuthUser(id: $id, name: $name, email: $email, isSuperuser: $isSuperuser, isBlocked: $isBlocked, defaultGroupId: $defaultGroupId, groupIds: $groupIds, isOwner: $isOwner, oidcIssuer: $oidcIssuer, oidcSubject: $oidcSubject, permissions: $permissions, groupRole: $groupRole)';
+    return 'AuthUser(id: $id, name: $name, email: $email, isSuperuser: $isSuperuser, isBlocked: $isBlocked, defaultGroupId: $defaultGroupId, groupIds: $groupIds, isOwner: $isOwner, oidcIssuer: $oidcIssuer, oidcSubject: $oidcSubject, permissions: $permissions, groupRole: $groupRole, isCollectionOwner: $isCollectionOwner)';
   }
 
   @override
@@ -1008,7 +1054,9 @@ class _$AuthUserImpl implements _AuthUser {
               _permissions,
             ) &&
             (identical(other.groupRole, groupRole) ||
-                other.groupRole == groupRole));
+                other.groupRole == groupRole) &&
+            (identical(other.isCollectionOwner, isCollectionOwner) ||
+                other.isCollectionOwner == isCollectionOwner));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1027,6 +1075,7 @@ class _$AuthUserImpl implements _AuthUser {
     oidcSubject,
     const DeepCollectionEquality().hash(_permissions),
     groupRole,
+    isCollectionOwner,
   );
 
   /// Create a copy of AuthUser
@@ -1057,6 +1106,7 @@ abstract class _AuthUser implements AuthUser {
     final String? oidcSubject,
     final List<String> permissions,
     final String groupRole,
+    final bool isCollectionOwner,
   }) = _$AuthUserImpl;
 
   factory _AuthUser.fromJson(Map<String, dynamic> json) =
@@ -1085,7 +1135,9 @@ abstract class _AuthUser implements AuthUser {
   @override
   List<String> get permissions;
   @override
-  String get groupRole;
+  String get groupRole; // Holds the Owner role in the current collection (GET /users/self only).
+  @override
+  bool get isCollectionOwner;
 
   /// Create a copy of AuthUser
   /// with the given fields replaced by the non-null parameter values.
@@ -1275,6 +1327,8 @@ TwoFactorVerifyRequest _$TwoFactorVerifyRequestFromJson(
 mixin _$TwoFactorVerifyRequest {
   String get method => throw _privateConstructorUsedError;
   String get code => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get deviceLabel => throw _privateConstructorUsedError;
 
   /// Serializes this TwoFactorVerifyRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1293,7 +1347,11 @@ abstract class $TwoFactorVerifyRequestCopyWith<$Res> {
     $Res Function(TwoFactorVerifyRequest) then,
   ) = _$TwoFactorVerifyRequestCopyWithImpl<$Res, TwoFactorVerifyRequest>;
   @useResult
-  $Res call({String method, String code});
+  $Res call({
+    String method,
+    String code,
+    @JsonKey(includeIfNull: false) String? deviceLabel,
+  });
 }
 
 /// @nodoc
@@ -1313,7 +1371,11 @@ class _$TwoFactorVerifyRequestCopyWithImpl<
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? method = null, Object? code = null}) {
+  $Res call({
+    Object? method = null,
+    Object? code = null,
+    Object? deviceLabel = freezed,
+  }) {
     return _then(
       _value.copyWith(
             method: null == method
@@ -1324,6 +1386,10 @@ class _$TwoFactorVerifyRequestCopyWithImpl<
                 ? _value.code
                 : code // ignore: cast_nullable_to_non_nullable
                       as String,
+            deviceLabel: freezed == deviceLabel
+                ? _value.deviceLabel
+                : deviceLabel // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -1339,7 +1405,11 @@ abstract class _$$TwoFactorVerifyRequestImplCopyWith<$Res>
   ) = __$$TwoFactorVerifyRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String method, String code});
+  $Res call({
+    String method,
+    String code,
+    @JsonKey(includeIfNull: false) String? deviceLabel,
+  });
 }
 
 /// @nodoc
@@ -1356,7 +1426,11 @@ class __$$TwoFactorVerifyRequestImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? method = null, Object? code = null}) {
+  $Res call({
+    Object? method = null,
+    Object? code = null,
+    Object? deviceLabel = freezed,
+  }) {
     return _then(
       _$TwoFactorVerifyRequestImpl(
         method: null == method
@@ -1367,6 +1441,10 @@ class __$$TwoFactorVerifyRequestImplCopyWithImpl<$Res>
             ? _value.code
             : code // ignore: cast_nullable_to_non_nullable
                   as String,
+        deviceLabel: freezed == deviceLabel
+            ? _value.deviceLabel
+            : deviceLabel // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -1378,6 +1456,7 @@ class _$TwoFactorVerifyRequestImpl implements _TwoFactorVerifyRequest {
   const _$TwoFactorVerifyRequestImpl({
     required this.method,
     required this.code,
+    @JsonKey(includeIfNull: false) this.deviceLabel,
   });
 
   factory _$TwoFactorVerifyRequestImpl.fromJson(Map<String, dynamic> json) =>
@@ -1387,10 +1466,13 @@ class _$TwoFactorVerifyRequestImpl implements _TwoFactorVerifyRequest {
   final String method;
   @override
   final String code;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? deviceLabel;
 
   @override
   String toString() {
-    return 'TwoFactorVerifyRequest(method: $method, code: $code)';
+    return 'TwoFactorVerifyRequest(method: $method, code: $code, deviceLabel: $deviceLabel)';
   }
 
   @override
@@ -1399,12 +1481,14 @@ class _$TwoFactorVerifyRequestImpl implements _TwoFactorVerifyRequest {
         (other.runtimeType == runtimeType &&
             other is _$TwoFactorVerifyRequestImpl &&
             (identical(other.method, method) || other.method == method) &&
-            (identical(other.code, code) || other.code == code));
+            (identical(other.code, code) || other.code == code) &&
+            (identical(other.deviceLabel, deviceLabel) ||
+                other.deviceLabel == deviceLabel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, method, code);
+  int get hashCode => Object.hash(runtimeType, method, code, deviceLabel);
 
   /// Create a copy of TwoFactorVerifyRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -1428,6 +1512,7 @@ abstract class _TwoFactorVerifyRequest implements TwoFactorVerifyRequest {
   const factory _TwoFactorVerifyRequest({
     required final String method,
     required final String code,
+    @JsonKey(includeIfNull: false) final String? deviceLabel,
   }) = _$TwoFactorVerifyRequestImpl;
 
   factory _TwoFactorVerifyRequest.fromJson(Map<String, dynamic> json) =
@@ -1437,6 +1522,9 @@ abstract class _TwoFactorVerifyRequest implements TwoFactorVerifyRequest {
   String get method;
   @override
   String get code;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get deviceLabel;
 
   /// Create a copy of TwoFactorVerifyRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -1446,74 +1534,69 @@ abstract class _TwoFactorVerifyRequest implements TwoFactorVerifyRequest {
   get copyWith => throw _privateConstructorUsedError;
 }
 
-OidcProvider _$OidcProviderFromJson(Map<String, dynamic> json) {
-  return _OidcProvider.fromJson(json);
+AuthProviderInfo _$AuthProviderInfoFromJson(Map<String, dynamic> json) {
+  return _AuthProviderInfo.fromJson(json);
 }
 
 /// @nodoc
-mixin _$OidcProvider {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  @JsonKey(name: 'redirect_url')
-  String get redirectUrl => throw _privateConstructorUsedError;
+mixin _$AuthProviderInfo {
+  String get slug => throw _privateConstructorUsedError;
+  String get displayName => throw _privateConstructorUsedError;
+  String? get buttonText => throw _privateConstructorUsedError;
 
-  /// Serializes this OidcProvider to a JSON map.
+  /// Serializes this AuthProviderInfo to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of OidcProvider
+  /// Create a copy of AuthProviderInfo
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $OidcProviderCopyWith<OidcProvider> get copyWith =>
+  $AuthProviderInfoCopyWith<AuthProviderInfo> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $OidcProviderCopyWith<$Res> {
-  factory $OidcProviderCopyWith(
-    OidcProvider value,
-    $Res Function(OidcProvider) then,
-  ) = _$OidcProviderCopyWithImpl<$Res, OidcProvider>;
+abstract class $AuthProviderInfoCopyWith<$Res> {
+  factory $AuthProviderInfoCopyWith(
+    AuthProviderInfo value,
+    $Res Function(AuthProviderInfo) then,
+  ) = _$AuthProviderInfoCopyWithImpl<$Res, AuthProviderInfo>;
   @useResult
-  $Res call({
-    String id,
-    String name,
-    @JsonKey(name: 'redirect_url') String redirectUrl,
-  });
+  $Res call({String slug, String displayName, String? buttonText});
 }
 
 /// @nodoc
-class _$OidcProviderCopyWithImpl<$Res, $Val extends OidcProvider>
-    implements $OidcProviderCopyWith<$Res> {
-  _$OidcProviderCopyWithImpl(this._value, this._then);
+class _$AuthProviderInfoCopyWithImpl<$Res, $Val extends AuthProviderInfo>
+    implements $AuthProviderInfoCopyWith<$Res> {
+  _$AuthProviderInfoCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of OidcProvider
+  /// Create a copy of AuthProviderInfo
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? redirectUrl = null,
+    Object? slug = null,
+    Object? displayName = null,
+    Object? buttonText = freezed,
   }) {
     return _then(
       _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
+            slug: null == slug
+                ? _value.slug
+                : slug // ignore: cast_nullable_to_non_nullable
                       as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
+            displayName: null == displayName
+                ? _value.displayName
+                : displayName // ignore: cast_nullable_to_non_nullable
                       as String,
-            redirectUrl: null == redirectUrl
-                ? _value.redirectUrl
-                : redirectUrl // ignore: cast_nullable_to_non_nullable
-                      as String,
+            buttonText: freezed == buttonText
+                ? _value.buttonText
+                : buttonText // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -1521,53 +1604,49 @@ class _$OidcProviderCopyWithImpl<$Res, $Val extends OidcProvider>
 }
 
 /// @nodoc
-abstract class _$$OidcProviderImplCopyWith<$Res>
-    implements $OidcProviderCopyWith<$Res> {
-  factory _$$OidcProviderImplCopyWith(
-    _$OidcProviderImpl value,
-    $Res Function(_$OidcProviderImpl) then,
-  ) = __$$OidcProviderImplCopyWithImpl<$Res>;
+abstract class _$$AuthProviderInfoImplCopyWith<$Res>
+    implements $AuthProviderInfoCopyWith<$Res> {
+  factory _$$AuthProviderInfoImplCopyWith(
+    _$AuthProviderInfoImpl value,
+    $Res Function(_$AuthProviderInfoImpl) then,
+  ) = __$$AuthProviderInfoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String id,
-    String name,
-    @JsonKey(name: 'redirect_url') String redirectUrl,
-  });
+  $Res call({String slug, String displayName, String? buttonText});
 }
 
 /// @nodoc
-class __$$OidcProviderImplCopyWithImpl<$Res>
-    extends _$OidcProviderCopyWithImpl<$Res, _$OidcProviderImpl>
-    implements _$$OidcProviderImplCopyWith<$Res> {
-  __$$OidcProviderImplCopyWithImpl(
-    _$OidcProviderImpl _value,
-    $Res Function(_$OidcProviderImpl) _then,
+class __$$AuthProviderInfoImplCopyWithImpl<$Res>
+    extends _$AuthProviderInfoCopyWithImpl<$Res, _$AuthProviderInfoImpl>
+    implements _$$AuthProviderInfoImplCopyWith<$Res> {
+  __$$AuthProviderInfoImplCopyWithImpl(
+    _$AuthProviderInfoImpl _value,
+    $Res Function(_$AuthProviderInfoImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of OidcProvider
+  /// Create a copy of AuthProviderInfo
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? redirectUrl = null,
+    Object? slug = null,
+    Object? displayName = null,
+    Object? buttonText = freezed,
   }) {
     return _then(
-      _$OidcProviderImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
+      _$AuthProviderInfoImpl(
+        slug: null == slug
+            ? _value.slug
+            : slug // ignore: cast_nullable_to_non_nullable
                   as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
+        displayName: null == displayName
+            ? _value.displayName
+            : displayName // ignore: cast_nullable_to_non_nullable
                   as String,
-        redirectUrl: null == redirectUrl
-            ? _value.redirectUrl
-            : redirectUrl // ignore: cast_nullable_to_non_nullable
-                  as String,
+        buttonText: freezed == buttonText
+            ? _value.buttonText
+            : buttonText // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -1575,81 +1654,84 @@ class __$$OidcProviderImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$OidcProviderImpl implements _OidcProvider {
-  const _$OidcProviderImpl({
-    required this.id,
-    required this.name,
-    @JsonKey(name: 'redirect_url') required this.redirectUrl,
+class _$AuthProviderInfoImpl implements _AuthProviderInfo {
+  const _$AuthProviderInfoImpl({
+    required this.slug,
+    this.displayName = '',
+    this.buttonText,
   });
 
-  factory _$OidcProviderImpl.fromJson(Map<String, dynamic> json) =>
-      _$$OidcProviderImplFromJson(json);
+  factory _$AuthProviderInfoImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AuthProviderInfoImplFromJson(json);
 
   @override
-  final String id;
+  final String slug;
   @override
-  final String name;
+  @JsonKey()
+  final String displayName;
   @override
-  @JsonKey(name: 'redirect_url')
-  final String redirectUrl;
+  final String? buttonText;
 
   @override
   String toString() {
-    return 'OidcProvider(id: $id, name: $name, redirectUrl: $redirectUrl)';
+    return 'AuthProviderInfo(slug: $slug, displayName: $displayName, buttonText: $buttonText)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$OidcProviderImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.redirectUrl, redirectUrl) ||
-                other.redirectUrl == redirectUrl));
+            other is _$AuthProviderInfoImpl &&
+            (identical(other.slug, slug) || other.slug == slug) &&
+            (identical(other.displayName, displayName) ||
+                other.displayName == displayName) &&
+            (identical(other.buttonText, buttonText) ||
+                other.buttonText == buttonText));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, redirectUrl);
+  int get hashCode => Object.hash(runtimeType, slug, displayName, buttonText);
 
-  /// Create a copy of OidcProvider
+  /// Create a copy of AuthProviderInfo
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$OidcProviderImplCopyWith<_$OidcProviderImpl> get copyWith =>
-      __$$OidcProviderImplCopyWithImpl<_$OidcProviderImpl>(this, _$identity);
+  _$$AuthProviderInfoImplCopyWith<_$AuthProviderInfoImpl> get copyWith =>
+      __$$AuthProviderInfoImplCopyWithImpl<_$AuthProviderInfoImpl>(
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$OidcProviderImplToJson(this);
+    return _$$AuthProviderInfoImplToJson(this);
   }
 }
 
-abstract class _OidcProvider implements OidcProvider {
-  const factory _OidcProvider({
-    required final String id,
-    required final String name,
-    @JsonKey(name: 'redirect_url') required final String redirectUrl,
-  }) = _$OidcProviderImpl;
+abstract class _AuthProviderInfo implements AuthProviderInfo {
+  const factory _AuthProviderInfo({
+    required final String slug,
+    final String displayName,
+    final String? buttonText,
+  }) = _$AuthProviderInfoImpl;
 
-  factory _OidcProvider.fromJson(Map<String, dynamic> json) =
-      _$OidcProviderImpl.fromJson;
+  factory _AuthProviderInfo.fromJson(Map<String, dynamic> json) =
+      _$AuthProviderInfoImpl.fromJson;
 
   @override
-  String get id;
+  String get slug;
   @override
-  String get name;
+  String get displayName;
   @override
-  @JsonKey(name: 'redirect_url')
-  String get redirectUrl;
+  String? get buttonText;
 
-  /// Create a copy of OidcProvider
+  /// Create a copy of AuthProviderInfo
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$OidcProviderImplCopyWith<_$OidcProviderImpl> get copyWith =>
+  _$$AuthProviderInfoImplCopyWith<_$AuthProviderInfoImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -1660,6 +1742,8 @@ UnblockRequest _$UnblockRequestFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$UnblockRequest {
   UnblockStatus get status => throw _privateConstructorUsedError;
+  String get message => throw _privateConstructorUsedError;
+  @JsonKey(name: 'adminReason')
   String? get reason => throw _privateConstructorUsedError;
 
   /// Serializes this UnblockRequest to a JSON map.
@@ -1679,7 +1763,11 @@ abstract class $UnblockRequestCopyWith<$Res> {
     $Res Function(UnblockRequest) then,
   ) = _$UnblockRequestCopyWithImpl<$Res, UnblockRequest>;
   @useResult
-  $Res call({UnblockStatus status, String? reason});
+  $Res call({
+    UnblockStatus status,
+    String message,
+    @JsonKey(name: 'adminReason') String? reason,
+  });
 }
 
 /// @nodoc
@@ -1696,13 +1784,21 @@ class _$UnblockRequestCopyWithImpl<$Res, $Val extends UnblockRequest>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? status = null, Object? reason = freezed}) {
+  $Res call({
+    Object? status = null,
+    Object? message = null,
+    Object? reason = freezed,
+  }) {
     return _then(
       _value.copyWith(
             status: null == status
                 ? _value.status
                 : status // ignore: cast_nullable_to_non_nullable
                       as UnblockStatus,
+            message: null == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
+                      as String,
             reason: freezed == reason
                 ? _value.reason
                 : reason // ignore: cast_nullable_to_non_nullable
@@ -1722,7 +1818,11 @@ abstract class _$$UnblockRequestImplCopyWith<$Res>
   ) = __$$UnblockRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({UnblockStatus status, String? reason});
+  $Res call({
+    UnblockStatus status,
+    String message,
+    @JsonKey(name: 'adminReason') String? reason,
+  });
 }
 
 /// @nodoc
@@ -1738,13 +1838,21 @@ class __$$UnblockRequestImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? status = null, Object? reason = freezed}) {
+  $Res call({
+    Object? status = null,
+    Object? message = null,
+    Object? reason = freezed,
+  }) {
     return _then(
       _$UnblockRequestImpl(
         status: null == status
             ? _value.status
             : status // ignore: cast_nullable_to_non_nullable
                   as UnblockStatus,
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
         reason: freezed == reason
             ? _value.reason
             : reason // ignore: cast_nullable_to_non_nullable
@@ -1757,7 +1865,11 @@ class __$$UnblockRequestImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$UnblockRequestImpl implements _UnblockRequest {
-  const _$UnblockRequestImpl({required this.status, this.reason});
+  const _$UnblockRequestImpl({
+    required this.status,
+    this.message = '',
+    @JsonKey(name: 'adminReason') this.reason,
+  });
 
   factory _$UnblockRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$UnblockRequestImplFromJson(json);
@@ -1765,11 +1877,15 @@ class _$UnblockRequestImpl implements _UnblockRequest {
   @override
   final UnblockStatus status;
   @override
+  @JsonKey()
+  final String message;
+  @override
+  @JsonKey(name: 'adminReason')
   final String? reason;
 
   @override
   String toString() {
-    return 'UnblockRequest(status: $status, reason: $reason)';
+    return 'UnblockRequest(status: $status, message: $message, reason: $reason)';
   }
 
   @override
@@ -1778,12 +1894,13 @@ class _$UnblockRequestImpl implements _UnblockRequest {
         (other.runtimeType == runtimeType &&
             other is _$UnblockRequestImpl &&
             (identical(other.status, status) || other.status == status) &&
+            (identical(other.message, message) || other.message == message) &&
             (identical(other.reason, reason) || other.reason == reason));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, status, reason);
+  int get hashCode => Object.hash(runtimeType, status, message, reason);
 
   /// Create a copy of UnblockRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -1805,7 +1922,8 @@ class _$UnblockRequestImpl implements _UnblockRequest {
 abstract class _UnblockRequest implements UnblockRequest {
   const factory _UnblockRequest({
     required final UnblockStatus status,
-    final String? reason,
+    final String message,
+    @JsonKey(name: 'adminReason') final String? reason,
   }) = _$UnblockRequestImpl;
 
   factory _UnblockRequest.fromJson(Map<String, dynamic> json) =
@@ -1814,6 +1932,9 @@ abstract class _UnblockRequest implements UnblockRequest {
   @override
   UnblockStatus get status;
   @override
+  String get message;
+  @override
+  @JsonKey(name: 'adminReason')
   String? get reason;
 
   /// Create a copy of UnblockRequest
@@ -1821,263 +1942,5 @@ abstract class _UnblockRequest implements UnblockRequest {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$UnblockRequestImplCopyWith<_$UnblockRequestImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-PublicTier _$PublicTierFromJson(Map<String, dynamic> json) {
-  return _PublicTier.fromJson(json);
-}
-
-/// @nodoc
-mixin _$PublicTier {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String? get description => throw _privateConstructorUsedError;
-  double get price => throw _privateConstructorUsedError;
-  List<String> get features => throw _privateConstructorUsedError;
-
-  /// Serializes this PublicTier to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of PublicTier
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PublicTierCopyWith<PublicTier> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $PublicTierCopyWith<$Res> {
-  factory $PublicTierCopyWith(
-    PublicTier value,
-    $Res Function(PublicTier) then,
-  ) = _$PublicTierCopyWithImpl<$Res, PublicTier>;
-  @useResult
-  $Res call({
-    String id,
-    String name,
-    String? description,
-    double price,
-    List<String> features,
-  });
-}
-
-/// @nodoc
-class _$PublicTierCopyWithImpl<$Res, $Val extends PublicTier>
-    implements $PublicTierCopyWith<$Res> {
-  _$PublicTierCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of PublicTier
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = freezed,
-    Object? price = null,
-    Object? features = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            description: freezed == description
-                ? _value.description
-                : description // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            price: null == price
-                ? _value.price
-                : price // ignore: cast_nullable_to_non_nullable
-                      as double,
-            features: null == features
-                ? _value.features
-                : features // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$PublicTierImplCopyWith<$Res>
-    implements $PublicTierCopyWith<$Res> {
-  factory _$$PublicTierImplCopyWith(
-    _$PublicTierImpl value,
-    $Res Function(_$PublicTierImpl) then,
-  ) = __$$PublicTierImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    String name,
-    String? description,
-    double price,
-    List<String> features,
-  });
-}
-
-/// @nodoc
-class __$$PublicTierImplCopyWithImpl<$Res>
-    extends _$PublicTierCopyWithImpl<$Res, _$PublicTierImpl>
-    implements _$$PublicTierImplCopyWith<$Res> {
-  __$$PublicTierImplCopyWithImpl(
-    _$PublicTierImpl _value,
-    $Res Function(_$PublicTierImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of PublicTier
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = freezed,
-    Object? price = null,
-    Object? features = null,
-  }) {
-    return _then(
-      _$PublicTierImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        description: freezed == description
-            ? _value.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        price: null == price
-            ? _value.price
-            : price // ignore: cast_nullable_to_non_nullable
-                  as double,
-        features: null == features
-            ? _value._features
-            : features // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$PublicTierImpl implements _PublicTier {
-  const _$PublicTierImpl({
-    required this.id,
-    required this.name,
-    this.description,
-    this.price = 0.0,
-    final List<String> features = const [],
-  }) : _features = features;
-
-  factory _$PublicTierImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PublicTierImplFromJson(json);
-
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  final String? description;
-  @override
-  @JsonKey()
-  final double price;
-  final List<String> _features;
-  @override
-  @JsonKey()
-  List<String> get features {
-    if (_features is EqualUnmodifiableListView) return _features;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_features);
-  }
-
-  @override
-  String toString() {
-    return 'PublicTier(id: $id, name: $name, description: $description, price: $price, features: $features)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PublicTierImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.price, price) || other.price == price) &&
-            const DeepCollectionEquality().equals(other._features, _features));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    name,
-    description,
-    price,
-    const DeepCollectionEquality().hash(_features),
-  );
-
-  /// Create a copy of PublicTier
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PublicTierImplCopyWith<_$PublicTierImpl> get copyWith =>
-      __$$PublicTierImplCopyWithImpl<_$PublicTierImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PublicTierImplToJson(this);
-  }
-}
-
-abstract class _PublicTier implements PublicTier {
-  const factory _PublicTier({
-    required final String id,
-    required final String name,
-    final String? description,
-    final double price,
-    final List<String> features,
-  }) = _$PublicTierImpl;
-
-  factory _PublicTier.fromJson(Map<String, dynamic> json) =
-      _$PublicTierImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  String? get description;
-  @override
-  double get price;
-  @override
-  List<String> get features;
-
-  /// Create a copy of PublicTier
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PublicTierImplCopyWith<_$PublicTierImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

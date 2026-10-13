@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/confirm_delete_sheet.dart';
@@ -113,7 +114,11 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
   ) {
     return AppBar(
       leading: const BackButton(),
-      title: Text(l10n.foodCategoriesTitle),
+      title: Text(
+        l10n.foodCategoriesTitle,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 
@@ -278,8 +283,7 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
             .createCategory(
               FoodCategoryCreate(name: name, description: description),
             );
-        final latestState = ref.read(foodCategoriesControllerProvider);
-        return latestState.mutationStatus != FoodCategoryMutationStatus.failure;
+        return _takeMutationError(l10n);
       },
     );
 
@@ -296,6 +300,7 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
     final saved = await _showCategoryForm(
       context: context,
       title: l10n.foodCategoryEdit,
+      exceptId: category.id,
       initialName: category.name,
       initialDescription: category.description,
       onSubmit: (name, description) async {
@@ -305,8 +310,7 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
               category.id,
               FoodCategoryUpdate(name: name, description: description),
             );
-        final latestState = ref.read(foodCategoriesControllerProvider);
-        return latestState.mutationStatus != FoodCategoryMutationStatus.failure;
+        return _takeMutationError(l10n);
       },
     );
 
@@ -315,16 +319,41 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
     }
   }
 
+  /// Null on success, otherwise the message to show inside the form.
+  String? _takeMutationError(AppLocalizations l10n) {
+    final latest = ref.read(foodCategoriesControllerProvider);
+    if (latest.mutationStatus != FoodCategoryMutationStatus.failure) {
+      return null;
+    }
+    final error = latest.mutationError;
+    if (error is ConflictException) return l10n.foodCategoryNameDuplicate;
+    if (error is ValidationException && error.code == 'empty_name') {
+      return l10n.foodCategoryNameRequired;
+    }
+    return error is AppException && error.message.trim().isNotEmpty
+        ? error.message
+        : l10n.foodCategorySaveError;
+  }
+
   Future<bool?> _showCategoryForm({
     required BuildContext context,
     required String title,
-    required Future<bool> Function(String name, String description) onSubmit,
+    required Future<String?> Function(String name, String description) onSubmit,
     String initialName = '',
     String initialDescription = '',
+    String? exceptId,
   }) {
     final isWide = MediaQuery.sizeOf(context).width >= _desktopBreakpoint;
+    final l10n = AppLocalizations.of(context)!;
     final form = _CategoryForm(
       title: title,
+      // Caught here first; a server 409 maps to the same message.
+      nameValidator: (name) =>
+          ref
+              .read(foodCategoriesControllerProvider)
+              .isDuplicateName(name, exceptId: exceptId)
+          ? l10n.foodCategoryNameDuplicate
+          : null,
       initialName: initialName,
       initialDescription: initialDescription,
       isDialog: isWide,
@@ -375,7 +404,10 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
       builder: (sheetContext) => ConfirmDeleteSheet(
         icon: Icons.category_outlined,
         title: l10n.foodCategoryDeleteTitle,
-        description: l10n.foodCategoryDeleteDescription(category.name),
+        description: category.itemCount > 0
+            ? '${l10n.foodCategoryDeleteDescription(category.name)}\n\n'
+                  '${l10n.foodCategoryDeleteInUse(category.itemCount)}'
+            : l10n.foodCategoryDeleteDescription(category.name),
         destructiveLabel: l10n.delete,
         keepLabel: l10n.foodCategoryDeleteCancel,
         onConfirm: () async {
@@ -441,8 +473,9 @@ class _CategoriesToolbar extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isCompact = constraints.maxWidth < 760;
-        final showExpandedControls = constraints.maxWidth >= 1040;
+        final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+        final isCompact = constraints.maxWidth < 760 * scale;
+        final showExpandedControls = constraints.maxWidth >= 1040 * scale;
 
         return Padding(
           padding: const EdgeInsets.fromLTRB(
@@ -947,9 +980,11 @@ class _CategoryGridView extends StatelessWidget {
           HoomiSpacing.md,
           HoomiSpacing.lg,
         ),
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        // Fixed-height cards must grow with the text or they overflow.
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 360,
-          mainAxisExtent: 184,
+          mainAxisExtent:
+              184 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
           mainAxisSpacing: HoomiSpacing.md,
           crossAxisSpacing: HoomiSpacing.md,
         ),
@@ -1333,6 +1368,7 @@ class _CategoryForm extends StatefulWidget {
     required this.title,
     required this.onSubmit,
     required this.isDialog,
+    this.nameValidator,
     this.initialName = '',
     this.initialDescription = '',
   });
@@ -1341,7 +1377,10 @@ class _CategoryForm extends StatefulWidget {
   final String initialName;
   final String initialDescription;
   final bool isDialog;
-  final Future<bool> Function(String name, String description) onSubmit;
+  final String? Function(String name)? nameValidator;
+
+  /// Returns null on success, otherwise an error shown inside the form.
+  final Future<String?> Function(String name, String description) onSubmit;
 
   @override
   State<_CategoryForm> createState() => _CategoryFormState();
@@ -1352,6 +1391,7 @@ class _CategoryFormState extends State<_CategoryForm> {
   late final TextEditingController _nameController;
   late final TextEditingController _descriptionController;
   bool _isSubmitting = false;
+  String? _submitError;
 
   @override
   void initState() {
@@ -1374,30 +1414,31 @@ class _CategoryFormState extends State<_CategoryForm> {
     if (formState == null || !formState.validate()) return;
 
     FocusScope.of(context).unfocus();
-    setState(() => _isSubmitting = true);
+    setState(() {
+      _isSubmitting = true;
+      _submitError = null;
+    });
 
-    var saved = false;
+    String? error;
     try {
-      saved = await widget.onSubmit(
+      error = await widget.onSubmit(
         _nameController.text.trim(),
         _descriptionController.text.trim(),
       );
     } catch (_) {
-      saved = false;
+      if (mounted) error = AppLocalizations.of(context)!.foodCategorySaveError;
     }
 
     if (!mounted) return;
-    setState(() => _isSubmitting = false);
-
-    if (saved) {
+    if (error == null) {
       Navigator.of(context).pop(true);
       return;
     }
-
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(l10n.foodCategorySaveError)));
+    // Inline: a snackbar would be hidden behind this sheet/dialog.
+    setState(() {
+      _isSubmitting = false;
+      _submitError = error;
+    });
   }
 
   @override
@@ -1456,7 +1497,7 @@ class _CategoryFormState extends State<_CategoryForm> {
                 ),
                 validator: (value) => value == null || value.trim().isEmpty
                     ? l10n.foodCategoryNameRequired
-                    : null,
+                    : widget.nameValidator?.call(value.trim()),
                 onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
               ),
               const SizedBox(height: HoomiSpacing.md),
@@ -1475,10 +1516,27 @@ class _CategoryFormState extends State<_CategoryForm> {
                   ),
                 ),
               ),
+              if (_submitError != null) ...[
+                const SizedBox(height: HoomiSpacing.md),
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _submitError!,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: HoomiSpacing.lg),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final stackButtons = constraints.maxWidth < 380;
+                  final stackButtons =
+                      constraints.maxWidth <
+                      380 *
+                          MediaQuery.textScalerOf(
+                            context,
+                          ).scale(1).clamp(1.0, 2.0);
                   final cancelButton = OutlinedButton(
                     onPressed: _isSubmitting
                         ? null

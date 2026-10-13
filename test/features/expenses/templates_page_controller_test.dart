@@ -517,6 +517,23 @@ void main() {
       );
     });
 
+    test('comma decimal amount is valid (de/ar keyboards)', () {
+      expect(
+        validateTemplateForm(
+          const TemplateForm(
+            name: 'A',
+            transactionType: TransactionType.expense,
+            amount: '12,50',
+            accountId: 'a',
+            scheduleType: ScheduleType.monthly,
+            scheduleInterval: 1,
+            scheduleNextTime: '1700000000000',
+          ),
+        ),
+        isNot(contains('amountNumeric')),
+      );
+    });
+
     test('amount must be non-negative', () {
       expect(
         validateTemplateForm(
@@ -635,6 +652,8 @@ void main() {
       );
       final body = form.toCreateBody(isScheduled: false);
       expect(body.templateType, 'normal');
+      // Form edits major units; the wire is minor units (cents).
+      expect(body.amount, '500');
       expect(body.scheduleInterval, 0);
       expect(body.scheduleType, ScheduleType.daily);
       expect(body.scheduleNextTime, '0');
@@ -653,6 +672,7 @@ void main() {
       );
       final body = form.toCreateBody(isScheduled: true);
       expect(body.templateType, 'scheduled');
+      expect(body.amount, '120000');
       expect(body.scheduleInterval, 1);
       expect(body.scheduleType, ScheduleType.monthly);
       expect(body.scheduleNextTime, '1700000000000');
@@ -672,7 +692,8 @@ void main() {
       );
       final body = form.toCreateBody(isScheduled: false);
       expect(body.relatedAccountId, 'a2');
-      expect(body.relatedAccountAmount, '95');
+      expect(body.amount, '10000');
+      expect(body.relatedAccountAmount, '9500');
     });
   });
 
@@ -1022,7 +1043,9 @@ void main() {
       await c.load();
       final result = await c.importFromJson('not json');
       expect(result.failed, greaterThanOrEqualTo(1));
-      expect(c.state.mutationError, isNotNull);
+      expect(result.error, isNotNull);
+      // The import dialog reports the failure; no second generic snackbar.
+      expect(c.state.importResult?.error, isNotNull);
     });
 
     test('exportToJson serializes current templates', () async {
@@ -1163,5 +1186,132 @@ void main() {
       // Only 'Tea' should be created.
       expect(created, 1);
     });
+  });
+
+  group('audit regressions', () {
+    test('amount helpers convert between major and minor units', () {
+      expect(templateAmountToMinor('12.5'), '1250');
+      expect(templateAmountToMinor('12,50'), '1250');
+      expect(templateAmountToMinor('1.234,56'), '123456');
+      expect(templateAmountToMinor('0.1'), '10');
+      expect(templateAmountToMinor(''), '0');
+      expect(templateAmountFromMinor('1250'), '12.50');
+      expect(templateAmountFromMinor('1200'), '12');
+      expect(templateAmountFromMinor('0'), '');
+      expect(templateAmountMajor('-1999'), closeTo(-19.99, 1e-9));
+    });
+
+    test('scheduled templates require an account (backend cannot post)', () {
+      const form = TemplateForm(
+        name: 'Rent',
+        transactionType: TransactionType.expense,
+        amount: '10',
+        scheduleType: ScheduleType.monthly,
+        scheduleInterval: 1,
+        scheduleNextTime: '1700000000000',
+      );
+      expect(validateTemplateForm(form), contains('scheduleAccount'));
+      expect(validateTemplateForm(form, isScheduled: false), isNull);
+    });
+
+    test('end date before start date is rejected', () {
+      const form = TemplateForm(
+        name: 'Rent',
+        transactionType: TransactionType.expense,
+        amount: '10',
+        accountId: 'a',
+        scheduleType: ScheduleType.monthly,
+        scheduleInterval: 1,
+        scheduleNextTime: '1700000000000',
+        scheduleStartDate: 2000,
+        scheduleEndDate: 1000,
+      );
+      expect(validateTemplateForm(form), contains('scheduleEndBeforeStart'));
+    });
+
+    test('setActive sends a partial update with only isActive', () async {
+      TemplateUpdate? sent;
+      when(
+        () => repo.updateTemplate(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async {
+        sent = inv.positionalArguments[1] as TemplateUpdate;
+        return _tpl(id: '1', name: 'A').copyWith(isActive: false);
+      });
+      final c = make();
+      c.state = c.state.copyWith(
+        templates: [
+          _tpl(id: '1', name: 'A', tagIds: const ['t1']),
+        ],
+      );
+      final ok = await c.setActive('1', false);
+      expect(ok, isTrue);
+      expect(sent!.toJson()['isActive'], false);
+      expect(sent!.amount, isNull);
+      expect(sent!.scheduleInterval, isNull);
+      expect(c.state.templates.single.isActive, isFalse);
+      // Tags survive (update responses do not include tagIds).
+      expect(c.state.templates.single.tagIds, ['t1']);
+    });
+
+    test(
+      'delete reports success even when the follow-up refresh fails',
+      () async {
+        when(
+          () => repo.deleteTemplate(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async {});
+        when(
+          () => repo.fetchTemplates(cancelToken: any(named: 'cancelToken')),
+        ).thenThrow(Exception('offline'));
+        final c = make();
+        c.state = c.state.copyWith(
+          templates: [_tpl(id: '1', name: 'A')],
+        );
+        expect(await c.delete('1'), isTrue);
+        expect(c.state.templates, isEmpty);
+        expect(c.state.mutationError, isNull);
+      },
+    );
+
+    test(
+      'import rejects scheduled rows with interval 0 (scheduler hang)',
+      () async {
+        when(
+          () => repo.fetchTemplates(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => const <TemplateOut>[]);
+        when(
+          () => repo.createTemplate(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => _tpl(id: 'n', name: 'n'));
+        final c = make();
+        final result = await c.importFromJson('''
+        [
+          {"name":"Bad","templateType":"scheduled","scheduleType":"daily","scheduleInterval":0,"scheduleNextTime":"1700000000000"},
+          {"name":"Plain","templateType":"normal","amount":1250}
+        ]
+      ''');
+        expect(result.imported, 1);
+        expect(result.failed, 1);
+        final body =
+            verify(
+                  () => repo.createTemplate(
+                    captureAny(),
+                    cancelToken: any(named: 'cancelToken'),
+                  ),
+                ).captured.single
+                as TemplateCreate;
+        expect(body.name, 'Plain');
+        expect(body.amount, '1250');
+        expect(body.scheduleInterval, 0);
+      },
+    );
   });
 }

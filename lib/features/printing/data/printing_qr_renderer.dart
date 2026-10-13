@@ -48,5 +48,6 @@ String _spoolUrl(String spoolId, String? baseUrl) {
   final normalized = baseUrl.endsWith('/')
       ? baseUrl.substring(0, baseUrl.length - 1)
       : baseUrl;
-  return '$normalized/printing/spools/$spoolId';
+  // Same form as server-printed labels and the web detail route (PRT4).
+  return '$normalized/printing/$spoolId';
 }

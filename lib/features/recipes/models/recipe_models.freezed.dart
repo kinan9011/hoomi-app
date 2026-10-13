@@ -6715,6 +6715,208 @@ abstract class _AddToListRequest implements AddToListRequest {
       throw _privateConstructorUsedError;
 }
 
+AddToListSkipped _$AddToListSkippedFromJson(Map<String, dynamic> json) {
+  return _AddToListSkipped.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AddToListSkipped {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+
+  /// `not-selected`, `excluded`, `available`, `unsupported-unit` or
+  /// `zero-quantity`.
+  String get reason => throw _privateConstructorUsedError;
+
+  /// Serializes this AddToListSkipped to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AddToListSkipped
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AddToListSkippedCopyWith<AddToListSkipped> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AddToListSkippedCopyWith<$Res> {
+  factory $AddToListSkippedCopyWith(
+    AddToListSkipped value,
+    $Res Function(AddToListSkipped) then,
+  ) = _$AddToListSkippedCopyWithImpl<$Res, AddToListSkipped>;
+  @useResult
+  $Res call({String id, String name, String reason});
+}
+
+/// @nodoc
+class _$AddToListSkippedCopyWithImpl<$Res, $Val extends AddToListSkipped>
+    implements $AddToListSkippedCopyWith<$Res> {
+  _$AddToListSkippedCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AddToListSkipped
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? name = null, Object? reason = null}) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            reason: null == reason
+                ? _value.reason
+                : reason // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AddToListSkippedImplCopyWith<$Res>
+    implements $AddToListSkippedCopyWith<$Res> {
+  factory _$$AddToListSkippedImplCopyWith(
+    _$AddToListSkippedImpl value,
+    $Res Function(_$AddToListSkippedImpl) then,
+  ) = __$$AddToListSkippedImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String name, String reason});
+}
+
+/// @nodoc
+class __$$AddToListSkippedImplCopyWithImpl<$Res>
+    extends _$AddToListSkippedCopyWithImpl<$Res, _$AddToListSkippedImpl>
+    implements _$$AddToListSkippedImplCopyWith<$Res> {
+  __$$AddToListSkippedImplCopyWithImpl(
+    _$AddToListSkippedImpl _value,
+    $Res Function(_$AddToListSkippedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AddToListSkipped
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? name = null, Object? reason = null}) {
+    return _then(
+      _$AddToListSkippedImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        reason: null == reason
+            ? _value.reason
+            : reason // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AddToListSkippedImpl implements _AddToListSkipped {
+  const _$AddToListSkippedImpl({
+    this.id = '',
+    this.name = '',
+    this.reason = '',
+  });
+
+  factory _$AddToListSkippedImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AddToListSkippedImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String id;
+  @override
+  @JsonKey()
+  final String name;
+
+  /// `not-selected`, `excluded`, `available`, `unsupported-unit` or
+  /// `zero-quantity`.
+  @override
+  @JsonKey()
+  final String reason;
+
+  @override
+  String toString() {
+    return 'AddToListSkipped(id: $id, name: $name, reason: $reason)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddToListSkippedImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.reason, reason) || other.reason == reason));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, name, reason);
+
+  /// Create a copy of AddToListSkipped
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddToListSkippedImplCopyWith<_$AddToListSkippedImpl> get copyWith =>
+      __$$AddToListSkippedImplCopyWithImpl<_$AddToListSkippedImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AddToListSkippedImplToJson(this);
+  }
+}
+
+abstract class _AddToListSkipped implements AddToListSkipped {
+  const factory _AddToListSkipped({
+    final String id,
+    final String name,
+    final String reason,
+  }) = _$AddToListSkippedImpl;
+
+  factory _AddToListSkipped.fromJson(Map<String, dynamic> json) =
+      _$AddToListSkippedImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+
+  /// `not-selected`, `excluded`, `available`, `unsupported-unit` or
+  /// `zero-quantity`.
+  @override
+  String get reason;
+
+  /// Create a copy of AddToListSkipped
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AddToListSkippedImplCopyWith<_$AddToListSkippedImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 AddToListResponse _$AddToListResponseFromJson(Map<String, dynamic> json) {
   return _AddToListResponse.fromJson(json);
 }
@@ -6722,7 +6924,7 @@ AddToListResponse _$AddToListResponseFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$AddToListResponse {
   List<ShoppingItemOut> get created => throw _privateConstructorUsedError;
-  List<RecipeIngredientOut> get skipped => throw _privateConstructorUsedError;
+  List<AddToListSkipped> get skipped => throw _privateConstructorUsedError;
 
   /// Serializes this AddToListResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -6741,7 +6943,7 @@ abstract class $AddToListResponseCopyWith<$Res> {
     $Res Function(AddToListResponse) then,
   ) = _$AddToListResponseCopyWithImpl<$Res, AddToListResponse>;
   @useResult
-  $Res call({List<ShoppingItemOut> created, List<RecipeIngredientOut> skipped});
+  $Res call({List<ShoppingItemOut> created, List<AddToListSkipped> skipped});
 }
 
 /// @nodoc
@@ -6768,7 +6970,7 @@ class _$AddToListResponseCopyWithImpl<$Res, $Val extends AddToListResponse>
             skipped: null == skipped
                 ? _value.skipped
                 : skipped // ignore: cast_nullable_to_non_nullable
-                      as List<RecipeIngredientOut>,
+                      as List<AddToListSkipped>,
           )
           as $Val,
     );
@@ -6784,7 +6986,7 @@ abstract class _$$AddToListResponseImplCopyWith<$Res>
   ) = __$$AddToListResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<ShoppingItemOut> created, List<RecipeIngredientOut> skipped});
+  $Res call({List<ShoppingItemOut> created, List<AddToListSkipped> skipped});
 }
 
 /// @nodoc
@@ -6810,7 +7012,7 @@ class __$$AddToListResponseImplCopyWithImpl<$Res>
         skipped: null == skipped
             ? _value._skipped
             : skipped // ignore: cast_nullable_to_non_nullable
-                  as List<RecipeIngredientOut>,
+                  as List<AddToListSkipped>,
       ),
     );
   }
@@ -6819,12 +7021,13 @@ class __$$AddToListResponseImplCopyWithImpl<$Res>
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$AddToListResponseImpl implements _AddToListResponse {
+class _$AddToListResponseImpl extends _AddToListResponse {
   const _$AddToListResponseImpl({
     final List<ShoppingItemOut> created = const <ShoppingItemOut>[],
-    final List<RecipeIngredientOut> skipped = const <RecipeIngredientOut>[],
+    final List<AddToListSkipped> skipped = const <AddToListSkipped>[],
   }) : _created = created,
-       _skipped = skipped;
+       _skipped = skipped,
+       super._();
 
   factory _$AddToListResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$AddToListResponseImplFromJson(json);
@@ -6838,10 +7041,10 @@ class _$AddToListResponseImpl implements _AddToListResponse {
     return EqualUnmodifiableListView(_created);
   }
 
-  final List<RecipeIngredientOut> _skipped;
+  final List<AddToListSkipped> _skipped;
   @override
   @JsonKey()
-  List<RecipeIngredientOut> get skipped {
+  List<AddToListSkipped> get skipped {
     if (_skipped is EqualUnmodifiableListView) return _skipped;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_skipped);
@@ -6886,11 +7089,12 @@ class _$AddToListResponseImpl implements _AddToListResponse {
   }
 }
 
-abstract class _AddToListResponse implements AddToListResponse {
+abstract class _AddToListResponse extends AddToListResponse {
   const factory _AddToListResponse({
     final List<ShoppingItemOut> created,
-    final List<RecipeIngredientOut> skipped,
+    final List<AddToListSkipped> skipped,
   }) = _$AddToListResponseImpl;
+  const _AddToListResponse._() : super._();
 
   factory _AddToListResponse.fromJson(Map<String, dynamic> json) =
       _$AddToListResponseImpl.fromJson;
@@ -6898,7 +7102,7 @@ abstract class _AddToListResponse implements AddToListResponse {
   @override
   List<ShoppingItemOut> get created;
   @override
-  List<RecipeIngredientOut> get skipped;
+  List<AddToListSkipped> get skipped;
 
   /// Create a copy of AddToListResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -8269,6 +8473,9 @@ mixin _$MealPlanCreate {
   MealSlot get mealSlot => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
 
+  /// Overrides the recipe's servings for this entry (`null` = default).
+  int? get servings => throw _privateConstructorUsedError;
+
   /// Serializes this MealPlanCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -8292,6 +8499,7 @@ abstract class $MealPlanCreateCopyWith<$Res> {
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     MealSlot mealSlot,
     String? notes,
+    int? servings,
   });
 }
 
@@ -8314,6 +8522,7 @@ class _$MealPlanCreateCopyWithImpl<$Res, $Val extends MealPlanCreate>
     Object? plannedDate = null,
     Object? mealSlot = null,
     Object? notes = freezed,
+    Object? servings = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -8333,6 +8542,10 @@ class _$MealPlanCreateCopyWithImpl<$Res, $Val extends MealPlanCreate>
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
                       as String?,
+            servings: freezed == servings
+                ? _value.servings
+                : servings // ignore: cast_nullable_to_non_nullable
+                      as int?,
           )
           as $Val,
     );
@@ -8354,6 +8567,7 @@ abstract class _$$MealPlanCreateImplCopyWith<$Res>
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     MealSlot mealSlot,
     String? notes,
+    int? servings,
   });
 }
 
@@ -8375,6 +8589,7 @@ class __$$MealPlanCreateImplCopyWithImpl<$Res>
     Object? plannedDate = null,
     Object? mealSlot = null,
     Object? notes = freezed,
+    Object? servings = freezed,
   }) {
     return _then(
       _$MealPlanCreateImpl(
@@ -8394,6 +8609,10 @@ class __$$MealPlanCreateImplCopyWithImpl<$Res>
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
                   as String?,
+        servings: freezed == servings
+            ? _value.servings
+            : servings // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }
@@ -8408,6 +8627,7 @@ class _$MealPlanCreateImpl implements _MealPlanCreate {
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     required this.mealSlot,
     this.notes,
+    this.servings,
   });
 
   factory _$MealPlanCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -8423,9 +8643,13 @@ class _$MealPlanCreateImpl implements _MealPlanCreate {
   @override
   final String? notes;
 
+  /// Overrides the recipe's servings for this entry (`null` = default).
+  @override
+  final int? servings;
+
   @override
   String toString() {
-    return 'MealPlanCreate(recipeId: $recipeId, plannedDate: $plannedDate, mealSlot: $mealSlot, notes: $notes)';
+    return 'MealPlanCreate(recipeId: $recipeId, plannedDate: $plannedDate, mealSlot: $mealSlot, notes: $notes, servings: $servings)';
   }
 
   @override
@@ -8439,13 +8663,21 @@ class _$MealPlanCreateImpl implements _MealPlanCreate {
                 other.plannedDate == plannedDate) &&
             (identical(other.mealSlot, mealSlot) ||
                 other.mealSlot == mealSlot) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.servings, servings) ||
+                other.servings == servings));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, recipeId, plannedDate, mealSlot, notes);
+  int get hashCode => Object.hash(
+    runtimeType,
+    recipeId,
+    plannedDate,
+    mealSlot,
+    notes,
+    servings,
+  );
 
   /// Create a copy of MealPlanCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -8471,6 +8703,7 @@ abstract class _MealPlanCreate implements MealPlanCreate {
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     required final MealSlot mealSlot,
     final String? notes,
+    final int? servings,
   }) = _$MealPlanCreateImpl;
 
   factory _MealPlanCreate.fromJson(Map<String, dynamic> json) =
@@ -8486,11 +8719,252 @@ abstract class _MealPlanCreate implements MealPlanCreate {
   @override
   String? get notes;
 
+  /// Overrides the recipe's servings for this entry (`null` = default).
+  @override
+  int? get servings;
+
   /// Create a copy of MealPlanCreate
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$MealPlanCreateImplCopyWith<_$MealPlanCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MealPlanUpdate _$MealPlanUpdateFromJson(Map<String, dynamic> json) {
+  return _MealPlanUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MealPlanUpdate {
+  String get plannedDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
+  MealSlot get mealSlot => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+  int? get servings => throw _privateConstructorUsedError;
+
+  /// Serializes this MealPlanUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MealPlanUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MealPlanUpdateCopyWith<MealPlanUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MealPlanUpdateCopyWith<$Res> {
+  factory $MealPlanUpdateCopyWith(
+    MealPlanUpdate value,
+    $Res Function(MealPlanUpdate) then,
+  ) = _$MealPlanUpdateCopyWithImpl<$Res, MealPlanUpdate>;
+  @useResult
+  $Res call({
+    String plannedDate,
+    @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
+    MealSlot mealSlot,
+    String? notes,
+    int? servings,
+  });
+}
+
+/// @nodoc
+class _$MealPlanUpdateCopyWithImpl<$Res, $Val extends MealPlanUpdate>
+    implements $MealPlanUpdateCopyWith<$Res> {
+  _$MealPlanUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MealPlanUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? plannedDate = null,
+    Object? mealSlot = null,
+    Object? notes = freezed,
+    Object? servings = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            plannedDate: null == plannedDate
+                ? _value.plannedDate
+                : plannedDate // ignore: cast_nullable_to_non_nullable
+                      as String,
+            mealSlot: null == mealSlot
+                ? _value.mealSlot
+                : mealSlot // ignore: cast_nullable_to_non_nullable
+                      as MealSlot,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            servings: freezed == servings
+                ? _value.servings
+                : servings // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MealPlanUpdateImplCopyWith<$Res>
+    implements $MealPlanUpdateCopyWith<$Res> {
+  factory _$$MealPlanUpdateImplCopyWith(
+    _$MealPlanUpdateImpl value,
+    $Res Function(_$MealPlanUpdateImpl) then,
+  ) = __$$MealPlanUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String plannedDate,
+    @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
+    MealSlot mealSlot,
+    String? notes,
+    int? servings,
+  });
+}
+
+/// @nodoc
+class __$$MealPlanUpdateImplCopyWithImpl<$Res>
+    extends _$MealPlanUpdateCopyWithImpl<$Res, _$MealPlanUpdateImpl>
+    implements _$$MealPlanUpdateImplCopyWith<$Res> {
+  __$$MealPlanUpdateImplCopyWithImpl(
+    _$MealPlanUpdateImpl _value,
+    $Res Function(_$MealPlanUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MealPlanUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? plannedDate = null,
+    Object? mealSlot = null,
+    Object? notes = freezed,
+    Object? servings = freezed,
+  }) {
+    return _then(
+      _$MealPlanUpdateImpl(
+        plannedDate: null == plannedDate
+            ? _value.plannedDate
+            : plannedDate // ignore: cast_nullable_to_non_nullable
+                  as String,
+        mealSlot: null == mealSlot
+            ? _value.mealSlot
+            : mealSlot // ignore: cast_nullable_to_non_nullable
+                  as MealSlot,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        servings: freezed == servings
+            ? _value.servings
+            : servings // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MealPlanUpdateImpl implements _MealPlanUpdate {
+  const _$MealPlanUpdateImpl({
+    required this.plannedDate,
+    @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
+    required this.mealSlot,
+    this.notes,
+    this.servings,
+  });
+
+  factory _$MealPlanUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MealPlanUpdateImplFromJson(json);
+
+  @override
+  final String plannedDate;
+  @override
+  @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
+  final MealSlot mealSlot;
+  @override
+  final String? notes;
+  @override
+  final int? servings;
+
+  @override
+  String toString() {
+    return 'MealPlanUpdate(plannedDate: $plannedDate, mealSlot: $mealSlot, notes: $notes, servings: $servings)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MealPlanUpdateImpl &&
+            (identical(other.plannedDate, plannedDate) ||
+                other.plannedDate == plannedDate) &&
+            (identical(other.mealSlot, mealSlot) ||
+                other.mealSlot == mealSlot) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.servings, servings) ||
+                other.servings == servings));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, plannedDate, mealSlot, notes, servings);
+
+  /// Create a copy of MealPlanUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MealPlanUpdateImplCopyWith<_$MealPlanUpdateImpl> get copyWith =>
+      __$$MealPlanUpdateImplCopyWithImpl<_$MealPlanUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MealPlanUpdateImplToJson(this);
+  }
+}
+
+abstract class _MealPlanUpdate implements MealPlanUpdate {
+  const factory _MealPlanUpdate({
+    required final String plannedDate,
+    @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
+    required final MealSlot mealSlot,
+    final String? notes,
+    final int? servings,
+  }) = _$MealPlanUpdateImpl;
+
+  factory _MealPlanUpdate.fromJson(Map<String, dynamic> json) =
+      _$MealPlanUpdateImpl.fromJson;
+
+  @override
+  String get plannedDate;
+  @override
+  @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
+  MealSlot get mealSlot;
+  @override
+  String? get notes;
+  @override
+  int? get servings;
+
+  /// Create a copy of MealPlanUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MealPlanUpdateImplCopyWith<_$MealPlanUpdateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -8508,6 +8982,12 @@ mixin _$MealPlanOut {
   @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
   MealSlot get mealSlot => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
+
+  /// Entry-specific servings; `null` means [recipeServings].
+  int? get servings => throw _privateConstructorUsedError;
+
+  /// The recipe's default servings (0 from servers that predate it).
+  int get recipeServings => throw _privateConstructorUsedError;
 
   /// Serializes this MealPlanOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -8535,6 +9015,8 @@ abstract class $MealPlanOutCopyWith<$Res> {
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     MealSlot mealSlot,
     String? notes,
+    int? servings,
+    int recipeServings,
   });
 }
 
@@ -8560,6 +9042,8 @@ class _$MealPlanOutCopyWithImpl<$Res, $Val extends MealPlanOut>
     Object? plannedDate = null,
     Object? mealSlot = null,
     Object? notes = freezed,
+    Object? servings = freezed,
+    Object? recipeServings = null,
   }) {
     return _then(
       _value.copyWith(
@@ -8591,6 +9075,14 @@ class _$MealPlanOutCopyWithImpl<$Res, $Val extends MealPlanOut>
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
                       as String?,
+            servings: freezed == servings
+                ? _value.servings
+                : servings // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            recipeServings: null == recipeServings
+                ? _value.recipeServings
+                : recipeServings // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -8615,6 +9107,8 @@ abstract class _$$MealPlanOutImplCopyWith<$Res>
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     MealSlot mealSlot,
     String? notes,
+    int? servings,
+    int recipeServings,
   });
 }
 
@@ -8639,6 +9133,8 @@ class __$$MealPlanOutImplCopyWithImpl<$Res>
     Object? plannedDate = null,
     Object? mealSlot = null,
     Object? notes = freezed,
+    Object? servings = freezed,
+    Object? recipeServings = null,
   }) {
     return _then(
       _$MealPlanOutImpl(
@@ -8670,6 +9166,14 @@ class __$$MealPlanOutImplCopyWithImpl<$Res>
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
                   as String?,
+        servings: freezed == servings
+            ? _value.servings
+            : servings // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        recipeServings: null == recipeServings
+            ? _value.recipeServings
+            : recipeServings // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -8687,6 +9191,8 @@ class _$MealPlanOutImpl implements _MealPlanOut {
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     required this.mealSlot,
     this.notes,
+    this.servings,
+    this.recipeServings = 0,
   });
 
   factory _$MealPlanOutImpl.fromJson(Map<String, dynamic> json) =>
@@ -8708,9 +9214,18 @@ class _$MealPlanOutImpl implements _MealPlanOut {
   @override
   final String? notes;
 
+  /// Entry-specific servings; `null` means [recipeServings].
+  @override
+  final int? servings;
+
+  /// The recipe's default servings (0 from servers that predate it).
+  @override
+  @JsonKey()
+  final int recipeServings;
+
   @override
   String toString() {
-    return 'MealPlanOut(id: $id, recipeId: $recipeId, recipeName: $recipeName, coverUrl: $coverUrl, plannedDate: $plannedDate, mealSlot: $mealSlot, notes: $notes)';
+    return 'MealPlanOut(id: $id, recipeId: $recipeId, recipeName: $recipeName, coverUrl: $coverUrl, plannedDate: $plannedDate, mealSlot: $mealSlot, notes: $notes, servings: $servings, recipeServings: $recipeServings)';
   }
 
   @override
@@ -8729,7 +9244,11 @@ class _$MealPlanOutImpl implements _MealPlanOut {
                 other.plannedDate == plannedDate) &&
             (identical(other.mealSlot, mealSlot) ||
                 other.mealSlot == mealSlot) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.servings, servings) ||
+                other.servings == servings) &&
+            (identical(other.recipeServings, recipeServings) ||
+                other.recipeServings == recipeServings));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -8743,6 +9262,8 @@ class _$MealPlanOutImpl implements _MealPlanOut {
     plannedDate,
     mealSlot,
     notes,
+    servings,
+    recipeServings,
   );
 
   /// Create a copy of MealPlanOut
@@ -8769,6 +9290,8 @@ abstract class _MealPlanOut implements MealPlanOut {
     @JsonKey(fromJson: MealSlot.fromJson, toJson: _mealSlotToJson)
     required final MealSlot mealSlot,
     final String? notes,
+    final int? servings,
+    final int recipeServings,
   }) = _$MealPlanOutImpl;
 
   factory _MealPlanOut.fromJson(Map<String, dynamic> json) =
@@ -8789,6 +9312,14 @@ abstract class _MealPlanOut implements MealPlanOut {
   MealSlot get mealSlot;
   @override
   String? get notes;
+
+  /// Entry-specific servings; `null` means [recipeServings].
+  @override
+  int? get servings;
+
+  /// The recipe's default servings (0 from servers that predate it).
+  @override
+  int get recipeServings;
 
   /// Create a copy of MealPlanOut
   /// with the given fields replaced by the non-null parameter values.

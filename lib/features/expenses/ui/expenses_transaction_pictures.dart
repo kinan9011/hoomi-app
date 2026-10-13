@@ -33,9 +33,12 @@ class TransactionPicturesGallery extends ConsumerWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              l10n.expensesPicturesTitle,
-              style: HoomiOneUi.title(context)?.copyWith(color: colors.ink),
+            Flexible(
+              child: Text(
+                l10n.expensesPicturesTitle,
+                overflow: TextOverflow.ellipsis,
+                style: HoomiOneUi.title(context)?.copyWith(color: colors.ink),
+              ),
             ),
             Row(
               children: [
@@ -76,7 +79,15 @@ class TransactionPicturesGallery extends ConsumerWidget {
         if (state.status == TransactionPicturesStatus.loading)
           const LoadingView()
         else if (state.status == TransactionPicturesStatus.error)
-          ErrorView(message: l10n.expensesPicturesLoadError)
+          ErrorView(
+            message: l10n.expensesPicturesLoadError,
+            onRetry: ref
+                .read(
+                  transactionPicturesControllerProvider(transactionId).notifier,
+                )
+                .load,
+            retryLabel: l10n.commonRetry,
+          )
         else if (state.pictures.isEmpty)
           EmptyStateView(
             icon: Icons.image_outlined,

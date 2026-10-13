@@ -104,26 +104,68 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
   final UtilitiesRepository _repository;
   final CancelToken _cancelToken;
 
-  /// Load page 1.
+  /// True when the server pages oldest-first. The readings list endpoint
+  /// returns ASC with a fixed page size and ignores `order`, so the newest
+  /// readings sit on the last page; paging then walks backwards.
+  bool _serverAscending = false;
+
+  static List<MeterReadingOut> _newestFirst(Iterable<MeterReadingOut> items) {
+    final byId = <String, MeterReadingOut>{for (final r in items) r.id: r};
+    return byId.values.toList()
+      ..sort((a, b) => b.readingAt.compareTo(a.readingAt));
+  }
+
+  /// Load the newest page.
   Future<void> load() async {
     state = state.copyWith(
       status: ReadingHistoryStatus.loading,
       clearError: true,
     );
     try {
-      final page = await _repository.fetchReadings(
+      final first = await _repository.fetchReadings(
         state.meterId,
         page: 1,
         limit: state.pageSize,
         cancelToken: _cancelToken,
       );
+      final items = first.items;
+      _serverAscending =
+          items.length > 1 &&
+          items.first.readingAt.isBefore(items.last.readingAt);
+      var readings = items;
+      var currentPage = 1;
+      if (_serverAscending && first.total > items.length && items.isNotEmpty) {
+        final size = items.length;
+        currentPage = (first.total + size - 1) ~/ size;
+        final last = await _repository.fetchReadings(
+          state.meterId,
+          page: currentPage,
+          limit: state.pageSize,
+          cancelToken: _cancelToken,
+        );
+        readings = last.items;
+        // A short last page: also pull the one before it so the screen has a
+        // full page of recent readings.
+        if (last.items.length < size && currentPage > 1) {
+          currentPage -= 1;
+          final prev = currentPage == 1
+              ? items
+              : (await _repository.fetchReadings(
+                  state.meterId,
+                  page: currentPage,
+                  limit: state.pageSize,
+                  cancelToken: _cancelToken,
+                )).items;
+          readings = [...readings, ...prev];
+        }
+      }
       state = state.copyWith(
-        status: page.items.isEmpty
+        status: readings.isEmpty
             ? ReadingHistoryStatus.empty
             : ReadingHistoryStatus.loaded,
-        readings: page.items,
-        currentPage: 1,
-        totalCount: page.total,
+        readings: _newestFirst(readings),
+        currentPage: currentPage,
+        totalCount: first.total,
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -138,13 +180,16 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
     }
   }
 
-  /// Append the next page to the existing list.
+  /// Append the next (older) page to the existing list.
   Future<void> loadMore() async {
     if (!state.hasMore || state.isLoadingMore) return;
+    final nextPage = _serverAscending
+        ? state.currentPage - 1
+        : state.currentPage + 1;
+    if (nextPage < 1) return;
 
     state = state.copyWith(isLoadingMore: true);
     try {
-      final nextPage = state.currentPage + 1;
       final page = await _repository.fetchReadings(
         state.meterId,
         page: nextPage,
@@ -152,7 +197,7 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
         cancelToken: _cancelToken,
       );
       state = state.copyWith(
-        readings: [...state.readings, ...page.items],
+        readings: _newestFirst([...state.readings, ...page.items]),
         currentPage: nextPage,
         totalCount: page.total,
         isLoadingMore: false,

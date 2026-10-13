@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/expenses/data/budget_list_controller.dart';
 import 'package:hoomi_app/features/expenses/data/budget_progress_controller.dart';
+import 'package:hoomi_app/features/expenses/data/category_list_controller.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/ui/expenses_budget_detail_screen.dart';
@@ -30,10 +31,11 @@ BudgetOut _budget(String id, {RepeatCycle cycle = RepeatCycle.monthly}) {
 
 BudgetProgressOut _progress({double percent = 50}) {
   return BudgetProgressOut(
-    spent: '${percent * 250 ~/ 100}',
+    // Minor units (cents), as GetBudgetProgress sends them.
+    spent: '${percent * 25000 ~/ 100}',
     limit: '25000',
     percent: percent,
-    remaining: '${(100 - percent) * 250 ~/ 100}',
+    remaining: '${(100 - percent) * 25000 ~/ 100}',
     currency: 'EUR',
     periodStart: '1704067200000',
     periodEnd: '1706745600000',
@@ -42,7 +44,13 @@ BudgetProgressOut _progress({double percent = 50}) {
 
 Widget _wrap(Widget child, List<Override> overrides) {
   return ProviderScope(
-    overrides: overrides,
+    overrides: [
+      // The header resolves the budget's category name.
+      categoryListControllerProvider.overrideWith(
+        (ref) => _StubCategoryListController(),
+      ),
+      ...overrides,
+    ],
     child: MaterialApp(
       theme: ThemeData(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -81,6 +89,12 @@ void main() {
     expect(find.text('Groceries'), findsWidgets);
     // Progress numeric row shows "40" percent.
     expect(find.textContaining('40'), findsWidgets);
+    // Minor units on the wire (limit '25000') render as major units.
+    expect(find.textContaining('250.00'), findsWidgets);
+    expect(find.textContaining('100.00'), findsWidgets); // spent
+    expect(find.textContaining('150.00 left'), findsOneWidget);
+    expect(find.textContaining('25,000'), findsNothing);
+    expect(find.textContaining('Food'), findsOneWidget);
   });
 
   testWidgets(
@@ -127,4 +141,14 @@ class _StubBudgetProgressController extends BudgetProgressController {
 
 class _UnusedRepo extends ExpensesRepository {
   _UnusedRepo() : super(Dio());
+}
+
+class _StubCategoryListController extends CategoryListController {
+  _StubCategoryListController()
+    : super(repository: _UnusedRepo(), cancelToken: CancelToken()) {
+    state = const CategoryListState(
+      status: CategoryListStatus.loaded,
+      categories: [CategoryOut(id: 'cat-1', name: 'Food')],
+    );
+  }
 }

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
 
@@ -54,6 +55,7 @@ final printingFilamentsControllerProvider =
     StateNotifierProvider<PrintingFilamentsController, PrintingFilamentsState>((
       ref,
     ) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingFilamentsController(
@@ -211,6 +213,7 @@ class PrintingFilamentsController
     }
   }
 
+  /// Rethrows on failure, like [PrintingManufacturersController]'s delete.
   Future<void> deleteFilament(String id) async {
     state = state.copyWith(
       mutationStatus: PrintingFilamentMutationStatus.submitting,
@@ -225,8 +228,8 @@ class PrintingFilamentsController
         );
       }
     } on DioException catch (error) {
-      if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
       printError(
         error,
         null,
@@ -236,8 +239,9 @@ class PrintingFilamentsController
         mutationStatus: PrintingFilamentMutationStatus.failure,
         error: error,
       );
+      rethrow;
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted) rethrow;
       printError(
         error,
         null,
@@ -247,6 +251,7 @@ class PrintingFilamentsController
         mutationStatus: PrintingFilamentMutationStatus.failure,
         error: error,
       );
+      rethrow;
     }
   }
 

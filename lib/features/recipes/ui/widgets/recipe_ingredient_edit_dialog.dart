@@ -1,9 +1,8 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/pantry/widgets/pantry_unit_dropdown.dart';
@@ -17,17 +16,33 @@ import '../../../../features/supplies/data/supplies_repository.dart';
 import '../../../../features/supplies/models/supplies_models.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/recipe_models.dart';
+import 'recipe_form_kit.dart';
 
 enum _LinkKind { none, food, supplies }
 
+/// Add/edit form for a single recipe ingredient.
+///
+/// * Add mode with [onCreate]: performs the mutation itself, keeps the modal
+///   open with an inline error on failure, and offers "Save & add another".
+/// * Edit mode with [onUpdate]: same, for updates.
+/// * Without a callback the modal pops with a [RecipeIngredientCreate] or
+///   [RecipeIngredientUpdate] for the caller to persist.
 class RecipeIngredientEditDialog extends ConsumerStatefulWidget {
-  const RecipeIngredientEditDialog({super.key, this.initial, this.onCreate});
+  const RecipeIngredientEditDialog({
+    super.key,
+    this.initial,
+    this.onCreate,
+    this.onUpdate,
+  });
 
   final RecipeIngredientOut? initial;
 
   /// Called when the user saves in add mode. The callback performs the
   /// mutation and returns `true` only when it succeeds.
   final Future<bool> Function(RecipeIngredientCreate payload)? onCreate;
+
+  /// Called when the user saves in edit mode. Returns `true` on success.
+  final Future<bool> Function(RecipeIngredientUpdate payload)? onUpdate;
 
   @override
   ConsumerState<RecipeIngredientEditDialog> createState() =>
@@ -42,13 +57,24 @@ class _RecipeIngredientEditDialogState
 
   late final TextEditingController _nameController;
   late final TextEditingController _quantityController;
-  PantryUnit? _selectedUnit;
+  late PantryUnit _selectedUnit;
   late bool _optional;
   late _LinkKind _linkKind;
   String? _linkedId;
   String? _linkedName;
   bool _submitting = false;
   bool _mutationFailed = false;
+  bool _quantityInitialized = false;
+
+  /// Bumped on "Save & add another" so the unit dropdown (which only reads
+  /// its initial value once) is rebuilt with the reset value.
+  int _resetGeneration = 0;
+
+  late String _initialName;
+  String _initialQuantityText = '';
+  late PantryUnit _initialUnit;
+  late bool _initialOptional;
+  String? _initialLinkedId;
 
   bool get _isEdit => widget.initial != null;
   bool get _canAddMore => !_isEdit && widget.onCreate != null;
@@ -57,13 +83,12 @@ class _RecipeIngredientEditDialogState
   void initState() {
     super.initState();
     final initial = widget.initial;
-    _nameController = TextEditingController(text: initial?.name ?? '');
-    _quantityController = TextEditingController(
-      text: initial != null && initial.quantity >= 0
-          ? initial.quantity.toString()
-          : '1',
-    );
-    _selectedUnit = _parseUnit(initial?.unit);
+    _nameController = TextEditingController(text: initial?.name ?? '')
+      ..addListener(_onFieldChanged);
+    _quantityController = TextEditingController()..addListener(_onFieldChanged);
+    _selectedUnit = initial == null
+        ? PantryUnit.piece
+        : PantryUnit.fromJson(initial.unit);
     _optional = initial?.optional ?? false;
 
     if (initial?.foodItem != null) {
@@ -77,6 +102,28 @@ class _RecipeIngredientEditDialogState
     } else {
       _linkKind = _LinkKind.none;
     }
+
+    _initialName = _nameController.text;
+    _initialUnit = _selectedUnit;
+    _initialOptional = _optional;
+    _initialLinkedId = _linkedId;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_quantityInitialized) return;
+    _quantityInitialized = true;
+    // Format with the locale's decimal separator: a German user editing
+    // "0.5" would otherwise see "0.5" and the dot could be misread.
+    final initial = widget.initial;
+    _quantityController.text = initial == null
+        ? '1'
+        : formatRecipeNumber(
+            initial.quantity < 0 ? 0 : initial.quantity,
+            Localizations.localeOf(context),
+          );
+    _initialQuantityText = _quantityController.text;
   }
 
   @override
@@ -88,31 +135,39 @@ class _RecipeIngredientEditDialogState
     super.dispose();
   }
 
+  bool get _isDirty =>
+      _nameController.text != _initialName ||
+      _quantityController.text != _initialQuantityText ||
+      _selectedUnit != _initialUnit ||
+      _optional != _initialOptional ||
+      _linkedId != _initialLinkedId;
+
+  bool _lastDirty = false;
+
+  void _onFieldChanged() {
+    if (!_quantityInitialized) return;
+    final dirty = _isDirty;
+    if (dirty != _lastDirty && mounted) {
+      setState(() => _lastDirty = dirty);
+    }
+  }
+
   String? get _foodItemId => _linkKind == _LinkKind.food ? _linkedId : null;
   String? get _suppliesItemId =>
       _linkKind == _LinkKind.supplies ? _linkedId : null;
 
-  PantryUnit? _parseUnit(String? raw) {
-    final value = raw?.trim();
-    if (value == null || value.isEmpty) return null;
-    for (final unit in PantryUnit.values) {
-      if (unit.toJson() == value || unit.name == value) return unit;
-    }
-    return null;
-  }
-
-  num? _parseQuantity() {
-    return _tryParseLocalizedNumber(
-      _quantityController.text,
-      Localizations.localeOf(context),
-    );
-  }
+  num _parseQuantity() =>
+      parseRecipeNumber(
+        _quantityController.text,
+        Localizations.localeOf(context),
+      ) ??
+      0;
 
   RecipeIngredientCreate _buildCreate() {
     return RecipeIngredientCreate(
       name: _nameController.text.trim(),
-      quantity: _parseQuantity()!,
-      unit: _selectedUnit?.toJson() ?? '',
+      quantity: _parseQuantity(),
+      unit: _selectedUnit.toJson(),
       optional: _optional,
       foodItemId: _foodItemId,
       suppliesItemId: _suppliesItemId,
@@ -122,8 +177,8 @@ class _RecipeIngredientEditDialogState
   RecipeIngredientUpdate _buildUpdate() {
     return RecipeIngredientUpdate(
       name: _nameController.text.trim(),
-      quantity: _parseQuantity()!,
-      unit: _selectedUnit?.toJson() ?? '',
+      quantity: _parseQuantity(),
+      unit: _selectedUnit.toJson(),
       optional: _optional,
       foodItemId: _foodItemId,
       suppliesItemId: _suppliesItemId,
@@ -134,12 +189,19 @@ class _RecipeIngredientEditDialogState
     _nameController.clear();
     _quantityController.text = '1';
     setState(() {
-      _selectedUnit = null;
+      _selectedUnit = PantryUnit.piece;
       _optional = false;
       _linkKind = _LinkKind.none;
       _linkedId = null;
       _linkedName = null;
       _mutationFailed = false;
+      _resetGeneration++;
+      _initialName = '';
+      _initialQuantityText = '1';
+      _initialUnit = PantryUnit.piece;
+      _initialOptional = false;
+      _initialLinkedId = null;
+      _lastDirty = false;
     });
     _nameFocus.requestFocus();
   }
@@ -148,6 +210,7 @@ class _RecipeIngredientEditDialogState
     final result = await showModalBottomSheet<_LinkPickResult>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       constraints: const BoxConstraints(maxWidth: 640),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
@@ -165,68 +228,60 @@ class _RecipeIngredientEditDialogState
       _linkedId = result.id;
       _linkedName = result.name;
     });
+    _onFieldChanged();
   }
 
   bool _validate() => _formKey.currentState?.validate() ?? false;
 
-  Future<void> _save() async {
+  Future<void> _save({bool addAnother = false}) async {
     if (_submitting || !_validate()) return;
 
+    final Future<bool> Function()? mutation;
     if (_isEdit) {
-      Navigator.pop(context, _buildUpdate());
-      return;
-    }
-
-    final onCreate = widget.onCreate;
-    if (onCreate == null) {
-      Navigator.pop(context, _buildCreate());
-      return;
+      final onUpdate = widget.onUpdate;
+      if (onUpdate == null) {
+        Navigator.pop(context, _buildUpdate());
+        return;
+      }
+      final payload = _buildUpdate();
+      mutation = () => onUpdate(payload);
+    } else {
+      final onCreate = widget.onCreate;
+      if (onCreate == null) {
+        Navigator.pop(context, _buildCreate());
+        return;
+      }
+      final payload = _buildCreate();
+      mutation = () => onCreate(payload);
     }
 
     setState(() {
       _submitting = true;
       _mutationFailed = false;
     });
+    var succeeded = false;
     try {
-      final succeeded = await onCreate(_buildCreate());
-      if (!mounted) return;
-      setState(() {
-        _submitting = false;
-        _mutationFailed = !succeeded;
-      });
-      if (succeeded) Navigator.pop(context, true);
+      succeeded = await mutation();
     } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _submitting = false;
-        _mutationFailed = true;
-      });
+      succeeded = false;
+    }
+    if (!mounted) return;
+    setState(() {
+      _submitting = false;
+      _mutationFailed = !succeeded;
+    });
+    if (!succeeded) return;
+    if (addAnother) {
+      _resetForNext();
+    } else {
+      Navigator.pop(context, true);
     }
   }
 
-  Future<void> _saveAndAddMore() async {
-    final onCreate = widget.onCreate;
-    if (onCreate == null || _submitting || !_validate()) return;
-
-    setState(() {
-      _submitting = true;
-      _mutationFailed = false;
-    });
-    try {
-      final succeeded = await onCreate(_buildCreate());
-      if (!mounted) return;
-      setState(() {
-        _submitting = false;
-        _mutationFailed = !succeeded;
-      });
-      if (succeeded) _resetForNext();
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _submitting = false;
-        _mutationFailed = true;
-      });
-    }
+  Future<void> _onPopInvoked(bool didPop, Object? result) async {
+    if (didPop || _submitting) return;
+    final navigator = Navigator.of(context);
+    if (await confirmRecipeDiscard(context) && mounted) navigator.pop();
   }
 
   @override
@@ -234,250 +289,240 @@ class _RecipeIngredientEditDialogState
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
-    final maxHeight = MediaQuery.sizeOf(context).height * 0.9;
-    // AlertDialog measures its content intrinsically before laying it out.
-    // LayoutBuilder cannot participate in that measurement, so base this
-    // responsive choice on the available view width instead.
-    final stackQuantityAndUnitFields = MediaQuery.sizeOf(context).width < 480;
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    // Modal content is measured intrinsically, so decide on the view width
+    // rather than with a LayoutBuilder.
+    final stackQuantityAndUnit =
+        MediaQuery.sizeOf(context).width < 400 || textScale > 1.3;
 
-    return AlertDialog(
-      title: Text(
-        _isEdit
-            ? l10n.recipeIngredientEditTitle
-            : l10n.recipeIngredientAddTitle,
-        style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+    final quantityField = TextFormField(
+      controller: _quantityController,
+      focusNode: _quantityFocus,
+      enabled: !_submitting,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: recipeQuantityFormatters(),
+      textInputAction: TextInputAction.done,
+      decoration: InputDecoration(
+        labelText: l10n.recipeIngredientQuantityLabel,
+        hintText: l10n.recipeFormQuantityHint,
       ),
-      contentPadding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.sm,
-      ),
-      content: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: 620, maxHeight: maxHeight),
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TextFormField(
-                  controller: _nameController,
-                  focusNode: _nameFocus,
-                  autofocus: true,
-                  enabled: !_submitting,
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                    labelText: l10n.recipeIngredientNameLabel,
-                  ),
-                  validator: (value) => value?.trim().isEmpty ?? true
-                      ? l10n.recipeIngredientNameRequired
-                      : null,
-                  onFieldSubmitted: (_) => _quantityFocus.requestFocus(),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                Builder(
-                  builder: (context) {
-                    final quantityField = TextFormField(
-                      controller: _quantityController,
-                      focusNode: _quantityFocus,
-                      enabled: !_submitting,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      textInputAction: TextInputAction.done,
-                      decoration: InputDecoration(
-                        labelText: l10n.recipeIngredientQuantityLabel,
-                      ),
-                      validator: (value) {
-                        final parsed = _tryParseLocalizedNumber(
-                          value ?? '',
-                          Localizations.localeOf(context),
-                        );
-                        if (parsed == null || parsed < 0) {
-                          return l10n.recipeIngredientQuantityInvalid;
-                        }
-                        return null;
-                      },
-                      onFieldSubmitted: (_) => _save(),
-                    );
-                    final unitField = PantryUnitDropdown(
-                      value: _selectedUnit,
-                      onChanged: _submitting
-                          ? (_) {}
-                          : (value) => setState(() => _selectedUnit = value),
-                      decoration: InputDecoration(
-                        labelText: l10n.recipeIngredientUnitLabel,
-                      ),
-                    );
+      validator: (value) {
+        final parsed = parseRecipeNumber(
+          value ?? '',
+          Localizations.localeOf(context),
+        );
+        if (parsed == null || parsed < 0) {
+          return l10n.recipeIngredientQuantityInvalid;
+        }
+        return null;
+      },
+      onFieldSubmitted: (_) => _save(),
+    );
+    final unitField = PantryUnitDropdown(
+      key: ValueKey('recipe-ingredient-unit-$_resetGeneration'),
+      value: _selectedUnit,
+      onChanged: (value) {
+        if (_submitting || value == null) return;
+        setState(() => _selectedUnit = value);
+        _onFieldChanged();
+      },
+      decoration: InputDecoration(labelText: l10n.recipeIngredientUnitLabel),
+    );
 
-                    if (stackQuantityAndUnitFields) {
-                      return Column(
-                        children: [
-                          quantityField,
-                          const SizedBox(height: HoomiSpacing.md),
-                          unitField,
-                        ],
-                      );
-                    }
-
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: quantityField),
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Expanded(child: unitField),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                CheckboxListTile(
-                  value: _optional,
-                  enabled: !_submitting,
-                  onChanged: (value) {
-                    setState(() => _optional = value ?? false);
-                  },
-                  title: Text(l10n.recipeIngredientEditOptional),
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                ),
-                const Divider(),
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  l10n.recipeIngredientLinkTitle,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Wrap(
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.sm,
-                  children: [
-                    _LinkKindChip(
-                      kind: _LinkKind.none,
-                      selected: _linkKind == _LinkKind.none,
-                      label: l10n.recipeIngredientEditNone,
-                      icon: Icons.link_off_rounded,
-                      enabled: !_submitting,
-                      onSelected: _selectLinkKind,
-                    ),
-                    _LinkKindChip(
-                      kind: _LinkKind.food,
-                      selected: _linkKind == _LinkKind.food,
-                      label: l10n.recipeIngredientEditFood,
-                      icon: Icons.restaurant_outlined,
-                      enabled: !_submitting,
-                      onSelected: _selectLinkKind,
-                    ),
-                    _LinkKindChip(
-                      kind: _LinkKind.supplies,
-                      selected: _linkKind == _LinkKind.supplies,
-                      label: l10n.recipeIngredientEditSupplies,
-                      icon: Icons.inventory_2_outlined,
-                      enabled: !_submitting,
-                      onSelected: _selectLinkKind,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                if (_linkKind == _LinkKind.none)
-                  _InfoMessage(
-                    icon: Icons.info_outline_rounded,
-                    message: l10n.recipeIngredientUnlinkedHelp,
-                    color: colors.inkMuted,
-                  )
-                else
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: colors.surfaceAlt,
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusMd,
-                      ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        HoomiSpacing.md,
-                        HoomiSpacing.sm,
-                        HoomiSpacing.xs,
-                        HoomiSpacing.sm,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              _linkedName ?? l10n.recipeIngredientNoLinkedItem,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          TextButton.icon(
-                            onPressed: _submitting
-                                ? null
-                                : () => _pickLink(_linkKind),
-                            icon: const Icon(Icons.swap_horiz_rounded),
-                            label: Text(
-                              _linkedId == null
-                                  ? l10n.recipeIngredientPickLink
-                                  : l10n.recipeIngredientChangeLink,
-                            ),
-                          ),
-                          if (_linkedId != null)
-                            IconButton(
-                              tooltip: l10n.recipeIngredientEditUnlink,
-                              onPressed: _submitting
-                                  ? null
-                                  : () {
-                                      setState(() {
-                                        _linkedId = null;
-                                        _linkedName = null;
-                                      });
-                                    },
-                              icon: const Icon(Icons.close_rounded),
-                            ),
-                        ],
-                      ),
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: HoomiSpacing.xs),
+        TextFormField(
+          controller: _nameController,
+          focusNode: _nameFocus,
+          autofocus: !_isEdit,
+          enabled: !_submitting,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
+          inputFormatters: [
+            LengthLimitingTextInputFormatter(recipeNameMaxLength),
+          ],
+          decoration: InputDecoration(
+            labelText: l10n.recipeIngredientNameLabel,
+            hintText: l10n.recipeFormIngredientNameHint,
+          ),
+          validator: (value) => value?.trim().isEmpty ?? true
+              ? l10n.recipeIngredientNameRequired
+              : null,
+          onFieldSubmitted: (_) => _quantityFocus.requestFocus(),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        if (stackQuantityAndUnit) ...[
+          quantityField,
+          const SizedBox(height: HoomiSpacing.md),
+          unitField,
+        ] else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: quantityField),
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(child: unitField),
+            ],
+          ),
+        const SizedBox(height: HoomiSpacing.xs),
+        CheckboxListTile(
+          value: _optional,
+          enabled: !_submitting,
+          onChanged: (value) {
+            setState(() => _optional = value ?? false);
+            _onFieldChanged();
+          },
+          title: Text(l10n.recipeIngredientEditOptional),
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+        ),
+        Divider(color: colors.hairlineSoft),
+        const SizedBox(height: HoomiSpacing.sm),
+        Text(
+          l10n.recipeIngredientLinkTitle,
+          style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.sm,
+          children: [
+            _LinkKindChip(
+              kind: _LinkKind.none,
+              selected: _linkKind == _LinkKind.none,
+              label: l10n.recipeIngredientEditNone,
+              icon: Icons.link_off_rounded,
+              enabled: !_submitting,
+              onSelected: _selectLinkKind,
+            ),
+            _LinkKindChip(
+              kind: _LinkKind.food,
+              selected: _linkKind == _LinkKind.food,
+              label: l10n.recipeIngredientEditFood,
+              icon: Icons.restaurant_outlined,
+              enabled: !_submitting,
+              onSelected: _selectLinkKind,
+            ),
+            _LinkKindChip(
+              kind: _LinkKind.supplies,
+              selected: _linkKind == _LinkKind.supplies,
+              label: l10n.recipeIngredientEditSupplies,
+              icon: Icons.inventory_2_outlined,
+              enabled: !_submitting,
+              onSelected: _selectLinkKind,
+            ),
+          ],
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        if (_linkKind == _LinkKind.none)
+          RecipeFormMessage(
+            icon: Icons.info_outline_rounded,
+            message: l10n.recipeIngredientUnlinkedHelp,
+            color: colors.inkMuted,
+          )
+        else
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.surfaceAlt,
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            ),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                HoomiSpacing.md,
+                HoomiSpacing.xs,
+                HoomiSpacing.xs,
+                HoomiSpacing.xs,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _linkedName ?? l10n.recipeIngredientNoLinkedItem,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                if (_mutationFailed) ...[
-                  const SizedBox(height: HoomiSpacing.md),
-                  _InfoMessage(
-                    icon: Icons.error_outline_rounded,
-                    message: l10n.recipeIngredientSaveFailed,
-                    color: colors.danger,
+                  TextButton.icon(
+                    onPressed: _submitting ? null : () => _pickLink(_linkKind),
+                    icon: const Icon(Icons.search_rounded),
+                    label: Text(
+                      _linkedId == null
+                          ? l10n.recipeIngredientPickLink
+                          : l10n.recipeIngredientChangeLink,
+                    ),
                   ),
+                  if (_linkedId != null)
+                    IconButton(
+                      tooltip: l10n.recipeIngredientEditUnlink,
+                      onPressed: _submitting
+                          ? null
+                          : () {
+                              setState(() {
+                                _linkedId = null;
+                                _linkedName = null;
+                              });
+                              _onFieldChanged();
+                            },
+                      icon: const Icon(Icons.close_rounded),
+                    ),
                 ],
-              ],
+              ),
             ),
           ),
+        if (_mutationFailed) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          RecipeFormMessage(
+            icon: Icons.error_outline_rounded,
+            message: l10n.recipeIngredientSaveFailed,
+            color: colors.danger,
+          ),
+        ],
+        const SizedBox(height: HoomiSpacing.sm),
+      ],
+    );
+
+    return PopScope(
+      canPop: !_submitting && !_lastDirty,
+      onPopInvokedWithResult: _onPopInvoked,
+      child: Form(
+        key: _formKey,
+        child: RecipeFormModalFrame(
+          title: _isEdit
+              ? l10n.recipeIngredientEditTitle
+              : l10n.recipeIngredientAddTitle,
+          content: content,
+          actions: [
+            TextButton(
+              onPressed: _submitting ? null : () => Navigator.maybePop(context),
+              child: Text(l10n.recipeIngredientEditCancel),
+            ),
+            if (_canAddMore)
+              TextButton(
+                onPressed: _submitting ? null : () => _save(addAnother: true),
+                child: Text(l10n.recipeIngredientEditSaveAndAddAnother),
+              ),
+            FilledButton(
+              onPressed: _submitting ? null : _save,
+              child: _submitting
+                  ? SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        semanticsLabel: l10n.recipeCreateSaving,
+                      ),
+                    )
+                  : Text(
+                      _isEdit
+                          ? l10n.recipeIngredientSave
+                          : l10n.recipeIngredientAdd,
+                    ),
+            ),
+          ],
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: _submitting ? null : () => Navigator.pop(context),
-          child: Text(l10n.recipeIngredientEditCancel),
-        ),
-        if (_canAddMore)
-          TextButton(
-            onPressed: _submitting ? null : _saveAndAddMore,
-            child: Text(l10n.recipeIngredientEditSaveAndAddAnother),
-          ),
-        FilledButton(
-          onPressed: _submitting ? null : _save,
-          child: _submitting
-              ? const SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(
-                  _isEdit
-                      ? l10n.recipeIngredientSave
-                      : l10n.recipeIngredientAdd,
-                ),
-        ),
-      ],
     );
   }
 
@@ -489,6 +534,12 @@ class _RecipeIngredientEditDialogState
       }
       _linkKind = kind;
     });
+    _onFieldChanged();
+    if (kind != _LinkKind.none && _linkedId == null) {
+      // Choosing a pantry type is only useful with an item: open the
+      // search right away instead of making the user find the button.
+      _pickLink(kind);
+    }
   }
 }
 
@@ -515,6 +566,7 @@ class _LinkKindChip extends StatelessWidget {
       avatar: Icon(icon, size: 18),
       label: Text(label),
       selected: selected,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       onSelected: enabled
           ? (value) {
               if (value) onSelected(kind);
@@ -640,8 +692,8 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    final sheetHeight = math
-        .min(MediaQuery.sizeOf(context).height * 0.86, 720.0)
+    final sheetHeight = (MediaQuery.sizeOf(context).height * 0.86)
+        .clamp(0.0, 720.0)
         .toDouble();
     final title = widget.kind == _LinkKind.food
         ? l10n.recipeIngredientLinkFoodTitle
@@ -710,7 +762,7 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
                 ),
                 if (_errorMessage != null) ...[
                   const SizedBox(height: HoomiSpacing.sm),
-                  _InfoMessage(
+                  RecipeFormMessage(
                     icon: Icons.error_outline_rounded,
                     message: _errorMessage!,
                     color: colors.danger,
@@ -772,60 +824,20 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
   }
 }
 
-class _InfoMessage extends StatelessWidget {
-  const _InfoMessage({
-    required this.icon,
-    required this.message,
-    required this.color,
-    this.action,
-  });
-
-  final IconData icon;
-  final String message;
-  final Color color;
-  final Widget? action;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.sm),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: color),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(child: Text(message)),
-            if (action != null) action!,
-          ],
-        ),
-      ),
-    );
-  }
-}
-
+/// Opens the ingredient form as a bottom sheet on phones or a dialog on
+/// wider screens. See [RecipeIngredientEditDialog] for the result contract.
 Future<Object?> showRecipeIngredientEditDialog(
   BuildContext context, {
   RecipeIngredientOut? initial,
   Future<bool> Function(RecipeIngredientCreate payload)? onCreate,
+  Future<bool> Function(RecipeIngredientUpdate payload)? onUpdate,
 }) {
-  return showDialog<Object?>(
+  return showRecipeFormModal<Object?>(
     context: context,
-    builder: (_) =>
-        RecipeIngredientEditDialog(initial: initial, onCreate: onCreate),
+    builder: (_) => RecipeIngredientEditDialog(
+      initial: initial,
+      onCreate: onCreate,
+      onUpdate: onUpdate,
+    ),
   );
-}
-
-num? _tryParseLocalizedNumber(String raw, Locale locale) {
-  final value = raw.trim();
-  if (value.isEmpty) return null;
-  try {
-    return NumberFormat.decimalPattern(locale.toLanguageTag()).parse(value);
-  } on FormatException {
-    return num.tryParse(value);
-  }
 }

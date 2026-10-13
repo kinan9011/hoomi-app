@@ -23,44 +23,10 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
   });
 
-  testWidgets('renders 8 dropdown items', (tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          locationDetailControllerProvider.overrideWith(
-            (ref, id) => _StubController(),
-          ),
-          taxonomyControllerProvider.overrideWith((ref) => _StubTaxonomy()),
-        ],
-        child: MaterialApp(
-          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: LocationBulkActionSheet(
-              locationId: 'loc-1',
-              selectedCount: 3,
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('bulkActionDropdown')));
-    await tester.pumpAndSettle();
-    expect(find.text('Move'), findsWidgets);
-    expect(find.text('Add tags'), findsWidgets);
-    expect(find.text('Remove tags'), findsWidgets);
-    expect(find.text('Set field'), findsWidgets);
-    expect(find.text('Create maintenance'), findsWidgets);
-    expect(find.text('Duplicate'), findsWidgets);
-    expect(find.text('Delete'), findsWidgets);
-    expect(find.text('Export'), findsWidgets);
-  });
-
-  testWidgets('Move: tapping the picker field opens LocationSingleSelectPicker', (
-    tester,
-  ) async {
+  Future<_StubController> pumpSheet(
+    WidgetTester tester, {
+    VoidCallback? onExport,
+  }) async {
     final stub = _StubController();
     await tester.pumpWidget(
       ProviderScope(
@@ -72,28 +38,132 @@ void main() {
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          // Hosted in a real modal sheet so pops and snackbars behave as in
+          // the app.
           home: Scaffold(
-            body: LocationBulkActionSheet(
-              locationId: 'loc-1',
-              selectedCount: 2,
+            // Keeps the autoDispose controller alive like the detail screen.
+            body: Consumer(
+              builder: (context, ref, _) {
+                ref.watch(locationDetailControllerProvider('loc-1'));
+                return Center(
+                  child: TextButton(
+                    onPressed: () => showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      builder: (_) => LocationBulkActionSheet(
+                        locationId: 'loc-1',
+                        selectedCount: 2,
+                        onExport: onExport,
+                      ),
+                    ),
+                    child: const Text('open'),
+                  ),
+                );
+              },
             ),
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    return stub;
+  }
 
-    // Default action is Move — picker field shows "Select" label.
-    // Tap the field's open-picker affordance (FilledButton.tonalIcon with tune icon).
-    final openPicker = find.byIcon(Icons.tune);
-    expect(openPicker, findsOneWidget);
-    await tester.tap(openPicker);
+  testWidgets('lists every action as a one-tap tile', (tester) async {
+    await pumpSheet(tester);
+    expect(find.text('Export selected'), findsNothing);
+    for (final label in [
+      'Move to location',
+      'Add Tags to Items',
+      'Remove Tags from Items',
+      'Set quantity',
+      'Add maintenance entry',
+      'Duplicate',
+      'Delete',
+    ]) {
+      expect(find.text(label), findsOneWidget, reason: label);
+    }
+  });
+
+  testWidgets('export is offered when a handler is given', (tester) async {
+    await pumpSheet(tester, onExport: () {});
+    expect(find.text('Export selected'), findsOneWidget);
+  });
+
+  testWidgets('Move opens LocationSingleSelectPicker and applies the choice', (
+    tester,
+  ) async {
+    final stub = await pumpSheet(tester);
+
+    await tester.tap(find.text('Move to location'));
+    await tester.pumpAndSettle();
+    // The picker opens straight away; the seeded "Garage" is listed.
+    expect(find.text('Garage'), findsOneWidget);
+    await tester.tap(find.text('Garage'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Apply Bulk Edit').last);
     await tester.pumpAndSettle();
 
-    // The single-select picker sheet opened — proves onOpenPicker is wired
-    // (would fail before this fix because onOpenPicker was a no-op).
-    // The seeded "Garage" location is in the tree and should be visible.
-    expect(find.text('Garage'), findsOneWidget);
+    // Back on the input step with Garage chosen.
+    await tester.tap(find.byKey(const Key('bulkApplyButton')));
+    await tester.pumpAndSettle();
+    expect(stub.lastBulkSetLocationId, 'loc-garage');
+    expect(find.text('2 items processed'), findsOneWidget);
+  });
+
+  testWidgets('Set quantity validates whole numbers', (tester) async {
+    final stub = await pumpSheet(tester);
+
+    await tester.tap(find.text('Set quantity'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('bulkQuantityField')), '-3');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('bulkApplyButton')));
+    await tester.pump();
+    expect(find.text('Enter a whole number of 0 or more.'), findsOneWidget);
+    expect(stub.lastQuantity, isNull);
+
+    await tester.enterText(find.byKey(const Key('bulkQuantityField')), '4');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('bulkApplyButton')));
+    await tester.pumpAndSettle();
+    expect(stub.lastQuantity, '4');
+  });
+
+  testWidgets('Delete asks for confirmation before deleting', (tester) async {
+    final stub = await pumpSheet(tester);
+
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete 2 items?'), findsOneWidget);
+    await tester.tap(find.text('Keep'));
+    await tester.pumpAndSettle();
+    expect(stub.deleteCalls, 0);
+
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Delete'));
+    await tester.pumpAndSettle();
+    expect(stub.deleteCalls, 1);
+  });
+
+  testWidgets('a failed bulk edit keeps the sheet open and says so', (
+    tester,
+  ) async {
+    final stub = await pumpSheet(tester);
+    stub.failEdits = true;
+
+    await tester.tap(find.text('Set quantity'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('bulkQuantityField')), '1');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('bulkApplyButton')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Bulk action could not be completed.'), findsOneWidget);
+    expect(find.byKey(const Key('bulkQuantityField')), findsOneWidget);
   });
 }
 
@@ -107,10 +177,30 @@ class _StubController extends LocationDetailController {
       );
 
   String? lastBulkSetLocationId;
+  String? lastQuantity;
+  int deleteCalls = 0;
+  bool failEdits = false;
+
+  BulkOutcome get _editOutcome => failEdits
+      ? const BulkOutcome(succeeded: 0, failed: 2)
+      : const BulkOutcome(succeeded: 2, failed: 0);
 
   @override
-  Future<void> bulkSetLocation(String locationId) async {
+  Future<BulkOutcome> bulkSetLocation(String locationId) async {
     lastBulkSetLocationId = locationId;
+    return _editOutcome;
+  }
+
+  @override
+  Future<BulkOutcome> bulkSetField(String quantityValue) async {
+    lastQuantity = quantityValue;
+    return _editOutcome;
+  }
+
+  @override
+  Future<BulkOutcome> bulkDelete() async {
+    deleteCalls++;
+    return const BulkOutcome(succeeded: 2, failed: 0);
   }
 }
 

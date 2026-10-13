@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -37,6 +38,8 @@ void main() {
         () => mockDio.post<Map<String, dynamic>>(
           any<String>(),
           options: any(named: 'options'),
+
+          cancelToken: any(named: 'cancelToken'),
           data: any(named: 'data'),
         ),
       ).thenAnswer((invocation) async {
@@ -55,6 +58,8 @@ void main() {
           any<String>(),
           queryParameters: any(named: 'queryParameters'),
           options: any(named: 'options'),
+
+          cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((invocation) async {
         capturedPaths.add(invocation.positionalArguments.first as String);
@@ -101,6 +106,8 @@ void main() {
           () => mockDio.post<Map<String, dynamic>>(
             '/api/v1/sse/token',
             options: any(named: 'options'),
+
+            cancelToken: any(named: 'cancelToken'),
           ),
         ).called(1);
 
@@ -152,7 +159,8 @@ void main() {
     );
 
     test(
-      'both POST and GET requests are tagged with __sseStream extra',
+      'only the stream GET is tagged __sseStream; the token POST is a normal '
+      'session request so an expired JWT gets refreshed',
       () async {
         final service = ShoppingSSEService(
           dio: mockDio,
@@ -162,19 +170,142 @@ void main() {
         service.connect();
         await Future<void>.delayed(const Duration(milliseconds: 10));
 
-        // Verify POST carried the extra.
         final captured = verify(
           () => mockDio.post<Map<String, dynamic>>(
             '/api/v1/sse/token',
             options: captureAny(named: 'options'),
+
+            cancelToken: any(named: 'cancelToken'),
           ),
         ).captured;
-        expect(captured.single.extra?['__sseStream'], isTrue);
+        expect((captured.single as Options?)?.extra?['__sseStream'], isNull);
 
-        // Verify GET carried the extra.
         expect(capturedOptions.single.extra?['__sseStream'], isTrue);
 
         tearDownHelper(service);
+      },
+    );
+
+    test(
+      'stream GET outlives the 30s server ping (receive timeout > 30s)',
+      () async {
+        final service = ShoppingSSEService(
+          dio: mockDio,
+          listId: 'list-abc',
+          readActiveToken: () async => 'Bearer valid-jwt',
+        );
+        service.connect();
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+
+        expect(
+          capturedOptions.single.receiveTimeout,
+          greaterThan(const Duration(seconds: 30)),
+        );
+
+        tearDownHelper(service);
+      },
+    );
+
+    test('every connect fetches a fresh single-use token', () async {
+      final service = ShoppingSSEService(
+        dio: mockDio,
+        listId: 'list-abc',
+        readActiveToken: () async => 'Bearer valid-jwt',
+      );
+      service.connect();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      service.connect();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      verify(
+        () => mockDio.post<Map<String, dynamic>>(
+          '/api/v1/sse/token',
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(2);
+
+      tearDownHelper(service);
+    });
+
+    test('decodes a UTF-8 character split across two chunks', () async {
+      final chunks = StreamController<Uint8List>();
+      when(
+        () => mockDio.get<ResponseBody>(
+          any<String>(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (invocation) async => Response<ResponseBody>(
+          requestOptions: RequestOptions(path: '/sse'),
+          statusCode: 200,
+          data: ResponseBody(chunks.stream, 200),
+        ),
+      );
+
+      final service = ShoppingSSEService(
+        dio: mockDio,
+        listId: 'list-abc',
+        readActiveToken: () async => null,
+      );
+      final events = <ShoppingSSEEvent>[];
+      final sub = service.events.listen(events.add);
+      service.connect();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      final bytes = utf8.encode(
+        'data: {"type":"item_added","userId":"Zoë"}\n\n',
+      );
+      final split = bytes.indexOf(0xC3) + 1; // inside the 2-byte "ë"
+      chunks.add(Uint8List.fromList(bytes.sublist(0, split)));
+      chunks.add(Uint8List.fromList(bytes.sublist(split)));
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      final added = events.where(
+        (e) => e.type == ShoppingSSEEventType.itemAdded,
+      );
+      expect(added.single.userId, 'Zoë');
+
+      await sub.cancel();
+      tearDownHelper(service);
+      await chunks.close();
+    });
+
+    test(
+      'dispose during the handshake emits nothing and does not throw',
+      () async {
+        final gate = Completer<void>();
+        when(
+          () => mockDio.post<Map<String, dynamic>>(
+            any<String>(),
+            options: any(named: 'options'),
+            data: any(named: 'data'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async {
+          await gate.future;
+          return Response<Map<String, dynamic>>(
+            requestOptions: RequestOptions(path: '/api/v1/sse/token'),
+            statusCode: 200,
+            data: const {'token': _stubHexToken, 'expiresIn': 300},
+          );
+        });
+
+        final service = ShoppingSSEService(
+          dio: mockDio,
+          listId: 'list-abc',
+          readActiveToken: () async => null,
+        );
+        service.connect();
+        service.dispose();
+        gate.complete();
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+
+        // The stale attempt must not open the stream after dispose.
+        expect(capturedPaths, isEmpty);
+        expect(service.isConnected, isFalse);
       },
     );
 
@@ -186,6 +317,8 @@ void main() {
           () => mockDio.post<Map<String, dynamic>>(
             any<String>(),
             options: any(named: 'options'),
+
+            cancelToken: any(named: 'cancelToken'),
             data: any(named: 'data'),
           ),
         ).thenThrow(

@@ -10,8 +10,8 @@ import 'locations_repository.dart';
 
 /// Cache-aware `LocationsRepository` provider used in production.
 ///
-/// Phase 162 / OFFREAD-05. Decorator only caches the read path; mutations
-/// still hit the network synchronously.
+/// Phase 162 / OFFREAD-05. Reads are network-first with a per-group cache
+/// fallback when offline; mutations hit the network and update the cache.
 final cachedLocationsRepositoryProvider = Provider<LocationsRepository>((ref) {
   final decorator = CachedLocationsRepository(
     inner: LocationsRepository(ref.watch(dioProvider)),
@@ -20,6 +20,7 @@ final cachedLocationsRepositoryProvider = Provider<LocationsRepository>((ref) {
       final id = ref.read(activeGroupIdProvider);
       return id == null ? null : groupIdHash(id);
     },
+    isOnline: () => ref.read(onlineStatusProvider).valueOrNull ?? true,
   );
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
     final wasOnline = prev?.valueOrNull ?? false;

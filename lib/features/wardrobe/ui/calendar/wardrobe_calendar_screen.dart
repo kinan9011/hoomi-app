@@ -68,31 +68,25 @@ class _WardrobeCalendarScreenState
     });
   }
 
-  Future<void> _openDay(WardrobeCalendarDay? day, DateTime date) {
+  Future<void> _openDay(DateTime date) {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
+      showDragHandle: true,
       constraints: const BoxConstraints(maxWidth: 720),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      builder: (_) =>
-          WardrobeCalendarDaySheet(date: date, day: day, monthKey: _monthKey),
+      builder: (_) => WardrobeCalendarDaySheet(date: date, monthKey: _monthKey),
     );
   }
 
-  WardrobeCalendarDay? _dayFor(WardrobeCalendarState state, DateTime date) {
-    for (final day in state.days) {
-      if (day.date.year == date.year &&
-          day.date.month == date.month &&
-          day.date.day == date.day) {
-        return day;
-      }
-    }
-    return null;
+  void _goToToday() {
+    final today = DateUtils.dateOnly(DateTime.now());
+    _setFocusedMonth(today);
   }
 
   @override
@@ -114,139 +108,175 @@ class _WardrobeCalendarScreenState
         : Icons.chevron_right_rounded;
     final monthLabel = materialLocalizations.formatMonthYear(_focusedDay);
     final startingDayOfWeek = wardrobeStartingDayOfWeek(context);
+    final now = DateTime.now();
+    final showingCurrentMonth =
+        _focusedDay.year == now.year && _focusedDay.month == now.month;
+    final failed =
+        state.status == WardrobeCalendarLoadStatus.failure &&
+        state.response == null;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeCalendarAction)),
+      appBar: AppBar(
+        title: Text(l10n.wardrobeCalendarAction),
+        actions: [
+          if (!showingCurrentMonth)
+            IconButton(
+              tooltip: l10n.wardrobeCalendarTodayAction,
+              icon: const Icon(Icons.today_outlined),
+              onPressed: _goToToday,
+            ),
+        ],
+      ),
       body: RefreshIndicator(
         onRefresh: controller.refresh,
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          children: [
-            if (state.status == WardrobeCalendarLoadStatus.failure &&
-                state.response == null)
-              ErrorView(
-                message: l10n.wardrobeCalendarLoadError,
-                retryLabel: l10n.retry,
-                onRetry: controller.retry,
-              )
-            else ...[
-              Row(
-                children: [
-                  IconButton(
-                    icon: Icon(previousIcon),
-                    tooltip: l10n.wardrobeCalendarPreviousMonth,
-                    onPressed: () => _setFocusedMonth(
-                      DateTime(_focusedDay.year, _focusedDay.month - 1),
+        child: Align(
+          alignment: AlignmentDirectional.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              children: [
+                // The month switcher stays visible when a month fails to load,
+                // so the user can still move to another month.
+                Row(
+                  children: [
+                    IconButton(
+                      icon: Icon(previousIcon),
+                      tooltip: l10n.wardrobeCalendarPreviousMonth,
+                      onPressed: () => _setFocusedMonth(
+                        DateTime(_focusedDay.year, _focusedDay.month - 1),
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        monthLabel,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          monthLabel,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ),
+                    IconButton(
+                      icon: Icon(nextIcon),
+                      tooltip: l10n.wardrobeCalendarNextMonth,
+                      onPressed: () => _setFocusedMonth(
+                        DateTime(_focusedDay.year, _focusedDay.month + 1),
+                      ),
+                    ),
+                  ],
+                ),
+                if (state.status == WardrobeCalendarLoadStatus.loading)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+                    child: LinearProgressIndicator(minHeight: 2),
                   ),
-                  IconButton(
-                    icon: Icon(nextIcon),
-                    tooltip: l10n.wardrobeCalendarNextMonth,
-                    onPressed: () => _setFocusedMonth(
-                      DateTime(_focusedDay.year, _focusedDay.month + 1),
+                if (failed)
+                  ErrorView(
+                    message: l10n.wardrobeCalendarLoadError,
+                    retryLabel: l10n.retry,
+                    onRetry: controller.retry,
+                  )
+                else
+                  TableCalendar<WardrobeCalendarDay>(
+                    firstDay: _firstAvailableDay,
+                    lastDay: _lastAvailableDay,
+                    focusedDay: _focusedDay,
+                    headerVisible: false,
+                    calendarFormat: CalendarFormat.month,
+                    startingDayOfWeek: startingDayOfWeek,
+                    locale: Localizations.localeOf(context).toString(),
+                    rowHeight: 52,
+                    daysOfWeekHeight: 32,
+                    selectedDayPredicate: (day) =>
+                        _selectedDay != null && isSameDay(_selectedDay, day),
+                    onDaySelected: (selected, focused) {
+                      setState(() {
+                        _selectedDay = DateUtils.dateOnly(selected);
+                        _focusedDay = focused;
+                      });
+                      _openDay(_selectedDay!);
+                    },
+                    onPageChanged: _setFocusedMonth,
+                    eventLoader: (day) {
+                      final match = WardrobeCalendarDaySheet.dayFor(
+                        state,
+                        DateUtils.dateOnly(day),
+                      );
+                      return match == null ? const [] : [match];
+                    },
+                    calendarBuilders: CalendarBuilders<WardrobeCalendarDay>(
+                      markerBuilder: (context, date, events) {
+                        if (events.isEmpty) return null;
+                        final day = events.first;
+                        final hasPlan = day.plans.isNotEmpty;
+                        final hasActual = day.actuals.isNotEmpty;
+                        if (!hasPlan && !hasActual) return null;
+                        return PositionedDirectional(
+                          bottom: 3,
+                          start: 0,
+                          end: 0,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (hasPlan)
+                                Container(
+                                  width: 6,
+                                  height: 6,
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 1,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colors.accent,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              if (hasActual)
+                                Container(
+                                  width: 6,
+                                  height: 6,
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 1,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colors.success,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                    calendarStyle: CalendarStyle(
+                      outsideDaysVisible: false,
+                      cellMargin: const EdgeInsets.all(4),
+                      todayDecoration: BoxDecoration(
+                        color: colors.accent,
+                        shape: BoxShape.circle,
+                      ),
+                      selectedDecoration: BoxDecoration(
+                        color: colors.accentDeep,
+                        shape: BoxShape.circle,
+                      ),
                     ),
                   ),
-                ],
-              ),
-              if (state.status == WardrobeCalendarLoadStatus.loading)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-                  child: LinearProgressIndicator(minHeight: 2),
-                ),
-              TableCalendar<WardrobeCalendarDay>(
-                firstDay: _firstAvailableDay,
-                lastDay: _lastAvailableDay,
-                focusedDay: _focusedDay,
-                headerVisible: false,
-                calendarFormat: CalendarFormat.month,
-                startingDayOfWeek: startingDayOfWeek,
-                locale: Localizations.localeOf(context).toString(),
-                rowHeight: 52,
-                daysOfWeekHeight: 32,
-                selectedDayPredicate: (day) =>
-                    _selectedDay != null && isSameDay(_selectedDay, day),
-                onDaySelected: (selected, focused) {
-                  setState(() {
-                    _selectedDay = DateUtils.dateOnly(selected);
-                    _focusedDay = focused;
-                  });
-                  _openDay(_dayFor(state, _selectedDay!), _selectedDay!);
-                },
-                onPageChanged: _setFocusedMonth,
-                eventLoader: (day) {
-                  final match = _dayFor(state, DateUtils.dateOnly(day));
-                  return match == null ? const [] : [match];
-                },
-                calendarBuilders: CalendarBuilders<WardrobeCalendarDay>(
-                  markerBuilder: (context, date, events) {
-                    if (events.isEmpty) return null;
-                    final day = events.first;
-                    final hasPlan = day.plans.isNotEmpty;
-                    final hasActual = day.actuals.isNotEmpty;
-                    if (!hasPlan && !hasActual) return null;
-                    return PositionedDirectional(
-                      bottom: 3,
-                      start: 0,
-                      end: 0,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (hasPlan)
-                            Container(
-                              width: 6,
-                              height: 6,
-                              margin: const EdgeInsets.symmetric(horizontal: 1),
-                              decoration: BoxDecoration(
-                                color: colors.accent,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          if (hasActual)
-                            Container(
-                              width: 6,
-                              height: 6,
-                              margin: const EdgeInsets.symmetric(horizontal: 1),
-                              decoration: BoxDecoration(
-                                color: colors.success,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-                calendarStyle: CalendarStyle(
-                  outsideDaysVisible: false,
-                  cellMargin: const EdgeInsets.all(4),
-                  todayDecoration: BoxDecoration(
-                    color: colors.accent,
-                    shape: BoxShape.circle,
-                  ),
-                  selectedDecoration: BoxDecoration(
-                    color: colors.accentDeep,
-                    shape: BoxShape.circle,
+                const SizedBox(height: HoomiSpacing.md),
+                _Legend(colors: colors),
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  l10n.wardrobeCalendarHint,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.inkSoft,
                   ),
                 ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              _Legend(colors: colors),
-            ],
-          ],
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -307,7 +337,12 @@ class _LegendItem extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: HoomiSpacing.xs),
-        Text(label, style: textTheme.labelMedium?.copyWith(color: textColor)),
+        Flexible(
+          child: Text(
+            label,
+            style: textTheme.labelMedium?.copyWith(color: textColor),
+          ),
+        ),
       ],
     );
   }

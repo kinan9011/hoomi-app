@@ -7,11 +7,14 @@ import '../../../core/api/dio_provider.dart';
 import '../../../core/api/settings_api_paths.dart';
 import '../../../core/api/group_api_paths.dart';
 import '../../../core/logging/logs.dart';
+import '../../auth/data/social_login.dart';
 import '../models/security_models.dart';
 
 final securityRepositoryProvider = Provider<SecurityRepository>((ref) {
   return SecurityRepository(ref.watch(dioProvider));
 });
+
+const securityEventsPageSize = 20;
 
 class SecurityRepository {
   const SecurityRepository(this._dio);
@@ -56,68 +59,79 @@ class SecurityRepository {
     return (r.data?['recoveryCodes'] as List? ?? []).cast<String>();
   }
 
-  /// DELETE /api/v1/users/self/totp → 204 No Content
-  Future<void> disableTotp({CancelToken? cancelToken}) async {
+  /// DELETE /api/v1/users/self/totp → 204. Needs [reauth] (403
+  /// `reauth_required` without it).
+  Future<void> disableTotp({
+    ReauthCredentials? reauth,
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
-      () =>
-          _dio.delete<void>(AuthApiPaths.totpDisable, cancelToken: cancelToken),
+      () => _dio.delete<void>(
+        AuthApiPaths.totpDisable,
+        data: reauth?.toJson(),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   /// POST /api/v1/users/self/2fa/recovery-codes/regenerate → codes list
   /// [CRITICAL: key is 'codes' — different from verifyTotp which uses 'recoveryCodes']
+  /// Needs [reauth] (403 `reauth_required` without it).
   Future<List<String>> regenerateRecoveryCodes({
+    ReauthCredentials? reauth,
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         AuthApiPaths.twoFaRecovery,
+        data: reauth?.toJson(),
         cancelToken: cancelToken,
       ),
     );
     return (r.data?['codes'] as List? ?? []).cast<String>();
   }
 
-  /// POST /api/v1/users/self/webauthn/register/begin
-  /// Returns credential creation options. Client passes these to the platform
-  /// authenticator (future platform channel integration).
-  Future<WebAuthnRegisterOptions> beginWebAuthnRegistration({
+  /// GET /api/v1/users/self/webauthn → `{items: [...]}`
+  Future<List<WebAuthnCredential>> fetchPasskeys({
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        AuthApiPaths.webauthnBegin,
+      () => _dio.get<Map<String, dynamic>>(
+        AuthApiPaths.webauthnList,
         cancelToken: cancelToken,
       ),
     );
-    // Backend returns the full options object — wrap it.
-    return WebAuthnRegisterOptions(options: r.data ?? const {});
+    return [
+      for (final e in r.data?['items'] as List? ?? const [])
+        WebAuthnCredential.fromJson(e as Map<String, dynamic>),
+    ];
   }
 
-  /// POST /api/v1/users/self/webauthn/register/finish
-  /// Sends the attestation response from the platform authenticator to the backend.
-  Future<void> finishWebAuthnRegistration(
-    WebAuthnAttestationRequest request, {
+  /// PATCH /api/v1/users/self/webauthn/{id} {name}
+  Future<void> renamePasskey(
+    String id,
+    String name, {
     CancelToken? cancelToken,
   }) async {
     await _guard(
-      () => _dio.post<void>(
-        AuthApiPaths.webauthnFinish,
-        data: request.toJson(),
+      () => _dio.patch<void>(
+        '${AuthApiPaths.webauthnDelete}$id',
+        data: {'name': name},
         cancelToken: cancelToken,
       ),
     );
   }
 
-  /// DELETE /api/v1/users/self/webauthn/{id}
-  /// Removes a registered WebAuthn credential by its ID.
-  Future<void> deleteWebAuthnCredential(
-    String credentialId, {
+  /// DELETE /api/v1/users/self/webauthn/{id} {password|code} → 204.
+  Future<void> deletePasskey(
+    String id, {
+    ReauthCredentials? reauth,
     CancelToken? cancelToken,
   }) async {
     await _guard(
       () => _dio.delete<void>(
-        '${AuthApiPaths.webauthnDelete}$credentialId',
+        '${AuthApiPaths.webauthnDelete}$id',
+        data: reauth?.toJson(),
         cancelToken: cancelToken,
       ),
     );
@@ -148,27 +162,66 @@ class SecurityRepository {
     );
   }
 
-  /// POST /api/v1/users/self/auth-links/{slug} → 302 redirect to OAuth provider
-  /// [CRITICAL: uses followRedirects: false — captures Location header for url_launcher]
-  /// Returns the redirect URL string, or null if no Location header.
-  Future<String?> initiateAuthLink(
-    String slug, {
+  /// GET /api/v1/users/self/auth-links/available → providers not linked yet.
+  Future<List<AvailableAuthProvider>> fetchAvailableAuthProviders({
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
-      () => _dio.post<void>(
-        '${GroupApiPaths.userAuthLinks}/$slug',
-        options: Options(
-          followRedirects: false,
-          validateStatus: (s) => s != null && s < 400,
-        ),
+      () => _dio.get<dynamic>(
+        AuthApiPaths.authLinksAvailable,
         cancelToken: cancelToken,
       ),
     );
-    return r.headers.value('location');
+    final data = r.data;
+    final items = data is Map ? data['items'] as List? : data as List?;
+    return [
+      for (final e in items ?? const [])
+        AvailableAuthProvider.fromJson(e as Map<String, dynamic>),
+    ];
   }
 
-  /// GET /api/v1/users/self/sessions → List<UserSession>
+  /// POST /api/v1/users/self/auth-links/{slug}?redirect_uri=hoomi://auth/linked
+  /// &code_challenge=…&code_challenge_method=S256 → `{authorizeUrl}` to open
+  /// in the external browser (PR6).
+  Future<String> initiateAuthLink(
+    String slug, {
+    required String codeChallenge,
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '${GroupApiPaths.userAuthLinks}/${Uri.encodeComponent(slug)}',
+        queryParameters: {
+          'redirect_uri': authLinkRedirectUri,
+          'code_challenge': codeChallenge,
+          'code_challenge_method': 'S256',
+        },
+        cancelToken: cancelToken,
+      ),
+    );
+    final url = r.data?['authorizeUrl'];
+    if (url is! String || url.isEmpty) {
+      throw const FormatException('auth link: no authorizeUrl');
+    }
+    return url;
+  }
+
+  /// POST /api/v1/users/self/auth-links/complete {code, code_verifier}.
+  Future<void> completeAuthLink({
+    required String code,
+    required String codeVerifier,
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.post<void>(
+        AuthApiPaths.authLinksComplete,
+        data: {'code': code, 'code_verifier': codeVerifier},
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// GET /api/v1/users/self/sessions → `List<UserSession>`
   Future<List<UserSession>> fetchSessions({CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
@@ -194,13 +247,32 @@ class SecurityRepository {
     );
   }
 
-  /// GET /api/v1/users/self/security-events → List<SecurityEvent>
+  /// DELETE /api/v1/users/self/sessions → `{revoked}`: signs out every
+  /// session except this one.
+  Future<int> revokeOtherSessions({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.delete<Map<String, dynamic>>(
+        GroupApiPaths.userSessions,
+        cancelToken: cancelToken,
+      ),
+    );
+    return (r.data?['revoked'] as num?)?.toInt() ?? 0;
+  }
+
+  /// GET /api/v1/users/self/security-events?limit=&before= → newest first.
+  /// [before] pages back from the last event's `createdAt`.
   Future<List<SecurityEvent>> fetchSecurityEvents({
+    int limit = securityEventsPageSize,
+    DateTime? before,
     CancelToken? cancelToken,
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
         GroupApiPaths.userSecurityEvents,
+        queryParameters: {
+          'limit': limit,
+          if (before != null) 'before': before.toUtc().toIso8601String(),
+        },
         cancelToken: cancelToken,
       ),
     );
@@ -212,13 +284,17 @@ class SecurityRepository {
         .toList();
   }
 
-  /// DELETE /api/v1/users/self → 204 No Content
+  /// DELETE /api/v1/users/self → 204. Needs [reauth] (403 `reauth_required`).
   /// After success, caller must invoke authController.logout() to clear tokens
   /// and trigger GoRouter redirect to /login (see RESEARCH.md Pitfall 7).
-  Future<void> deleteSelf({CancelToken? cancelToken}) async {
+  Future<void> deleteSelf({
+    ReauthCredentials? reauth,
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.delete<void>(
         SettingsApiPaths.usersSelf,
+        data: reauth?.toJson(),
         cancelToken: cancelToken,
       ),
     );

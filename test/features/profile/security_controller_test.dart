@@ -111,7 +111,7 @@ void main() {
 
   // SEC-03: TOTP verify stores recovery codes and transitions to enabled
   test(
-    'SEC-03: verifyTotp() sets recoveryCodes and totpStep=enabled',
+    'SEC-03: verifyTotp() returns recovery codes and leaves setup',
     () async {
       when(
         () => mockRepo.fetch2FAStatus(cancelToken: any(named: 'cancelToken')),
@@ -131,13 +131,15 @@ void main() {
       ).thenAnswer((_) async => ['code1', 'code2']);
 
       await triggerLoad();
-      await container
+      final codes = await container
           .read(securityControllerProvider.notifier)
           .verifyTotp('123456');
 
       final state = container.read(securityControllerProvider);
-      expect(state.totpStep, TotpStep.enabled);
-      expect(state.recoveryCodes, ['code1', 'code2']);
+      expect(codes, ['code1', 'code2']);
+      expect(state.totpStep, TotpStep.idle);
+      expect(state.pendingSetup, isNull);
+      expect(state.status.value!.totpEnabled, isTrue);
     },
   );
 
@@ -164,7 +166,7 @@ void main() {
 
     final state = container.read(securityControllerProvider);
     expect(state.totpStep, TotpStep.idle);
-    expect(state.recoveryCodes, isNull);
+    expect(state.pendingSetup, isNull);
   });
 
   // SEC-05: Auth links load and decode Results wrapper
@@ -270,34 +272,163 @@ void main() {
   );
 
   // SEC-08: Recovery codes regenerate uses 'codes' key
+  test('SEC-08: regenerateRecoveryCodes() returns the new codes', () async {
+    when(
+      () => mockRepo.fetch2FAStatus(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => const TwoFactorStatus(
+        totpEnabled: false,
+        webauthnCount: 0,
+        recoveryCodesRemaining: 8,
+      ),
+    );
+    when(
+      () => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => []);
+    when(
+      () => mockRepo.regenerateRecoveryCodes(
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => ['rcode1', 'rcode2', 'rcode3']);
+
+    await triggerLoad();
+    final codes = await container
+        .read(securityControllerProvider.notifier)
+        .regenerateRecoveryCodes();
+
+    expect(codes, ['rcode1', 'rcode2', 'rcode3']);
+  });
+
+  void stubBaseLoad() {
+    when(
+      () => mockRepo.fetch2FAStatus(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => const TwoFactorStatus(
+        totpEnabled: false,
+        webauthnCount: 0,
+        recoveryCodesRemaining: 0,
+      ),
+    );
+    when(
+      () => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => []);
+  }
+
   test(
-    'SEC-08: regenerateRecoveryCodes() stores codes in state.recoveryCodes',
+    'SEC-09: wrong TOTP code returns null and keeps the setup open',
     () async {
+      stubBaseLoad();
       when(
-        () => mockRepo.fetch2FAStatus(cancelToken: any(named: 'cancelToken')),
+        () => mockRepo.setupTotp(cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
-        (_) async => const TwoFactorStatus(
-          totpEnabled: false,
-          webauthnCount: 0,
-          recoveryCodesRemaining: 8,
-        ),
+        (_) async =>
+            const TotpSetupResponse(secret: 'ABC', qrCodeURI: 'otpauth://x'),
       );
       when(
-        () => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => []);
-      when(
-        () => mockRepo.regenerateRecoveryCodes(
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => ['rcode1', 'rcode2', 'rcode3']);
+        () =>
+            mockRepo.verifyTotp(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(Exception('invalid code'));
 
       await triggerLoad();
-      await container
-          .read(securityControllerProvider.notifier)
-          .regenerateRecoveryCodes();
+      final notifier = container.read(securityControllerProvider.notifier);
+      await notifier.setupTotp();
+      final codes = await notifier.verifyTotp('000000');
 
       final state = container.read(securityControllerProvider);
-      expect(state.recoveryCodes, ['rcode1', 'rcode2', 'rcode3']);
+      expect(codes, isNull);
+      expect(state.totpStep, TotpStep.setup);
+      expect(state.pendingSetup, isNotNull);
     },
   );
+
+  test(
+    'SEC-10: cancelTotpSetup() returns to idle and drops the secret',
+    () async {
+      stubBaseLoad();
+      when(
+        () => mockRepo.setupTotp(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async =>
+            const TotpSetupResponse(secret: 'ABC', qrCodeURI: 'otpauth://x'),
+      );
+
+      await triggerLoad();
+      final notifier = container.read(securityControllerProvider.notifier);
+      await notifier.setupTotp();
+      notifier.cancelTotpSetup();
+
+      final state = container.read(securityControllerProvider);
+      expect(state.totpStep, TotpStep.idle);
+      expect(state.pendingSetup, isNull);
+    },
+  );
+
+  test('SEC-11: failed actions report false and keep state', () async {
+    stubBaseLoad();
+    when(
+      () =>
+          mockRepo.revokeSession(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenThrow(Exception('boom'));
+    when(
+      () => mockRepo.deleteSelf(cancelToken: any(named: 'cancelToken')),
+    ).thenThrow(Exception('boom'));
+
+    await triggerLoad();
+    final notifier = container.read(securityControllerProvider.notifier);
+
+    expect(await notifier.revokeSession('s1'), isFalse);
+    expect(await notifier.deleteAccount(), isFalse);
+    expect(container.read(securityControllerProvider).isDeleting, isFalse);
+    verifyNever(() => mockAuth.logout());
+  });
+
+  test('SEC-12: revokeSession() removes the session from the list', () async {
+    stubBaseLoad();
+    final now = DateTime(2026);
+    when(
+      () => mockRepo.fetchSessions(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => [
+        UserSession(id: 's1', createdAt: now, isCurrent: true),
+        UserSession(id: 's2', createdAt: now),
+      ],
+    );
+    when(
+      () =>
+          mockRepo.revokeSession('s2', cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {});
+
+    await triggerLoad();
+    final notifier = container.read(securityControllerProvider.notifier);
+    await notifier.loadSessions();
+
+    expect(await notifier.revokeSession('s2'), isTrue);
+    final sessions = container.read(securityControllerProvider).sessions.value!;
+    expect(sessions.map((s) => s.id), ['s1']);
+    // Revoking reuses the cached list instead of re-fetching.
+    verify(
+      () => mockRepo.fetchSessions(cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+  });
+
+  test('SEC-13: pull-to-refresh reloads sections the user opened', () async {
+    stubBaseLoad();
+    when(
+      () => mockRepo.fetchSessions(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => []);
+
+    await triggerLoad();
+    final notifier = container.read(securityControllerProvider.notifier);
+    await notifier.loadSessions();
+    await notifier.load();
+
+    verify(
+      () => mockRepo.fetchSessions(cancelToken: any(named: 'cancelToken')),
+    ).called(2);
+    // Events were never opened, so refresh must not fetch them.
+    verifyNever(
+      () =>
+          mockRepo.fetchSecurityEvents(cancelToken: any(named: 'cancelToken')),
+    );
+  });
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -9,145 +9,127 @@ import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
+import '../../auth/models/auth_models.dart';
+import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/api_keys_controller.dart';
 import '../models/settings_models.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
+import 'widgets/settings_choice_chips.dart';
+import 'widgets/settings_error_text.dart';
 
-class ApiKeysScreen extends ConsumerStatefulWidget {
-  const ApiKeysScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+class ApiKeysScreen extends ConsumerWidget {
+  const ApiKeysScreen({super.key});
 
   @override
-  ConsumerState<ApiKeysScreen> createState() => _ApiKeysScreenState();
-}
-
-class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(apiKeysControllerProvider);
+    final notifier = ref.read(apiKeysControllerProvider.notifier);
     final user = ref.watch(authControllerProvider).user;
-    final canWrite = user?.can('api-keys:write') ?? false;
+    // A key can only grant what its creator holds; inventory read is the
+    // least a useful key needs.
+    // Revoking a key needs api_keys:create too (PUT/DELETE /api-keys).
+    final canManage = user?.can('api_keys:create') ?? false;
+    final canCreate = canManage && (user?.can('items:view') ?? false);
 
     return ResponsiveScaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      // When optional app bar support is enabled, keep this page title and
-      // create action single-source.
       appBar: AppBar(title: Text(l10n.apiKeyScreenTitle)),
-      floatingActionButton: canWrite
+      floatingActionButton: canCreate
           ? FloatingActionButton.extended(
               label: Text(l10n.apiKeyCreate),
               icon: state.isSubmitting
-                  ? const SizedBox(
-                      width: 24,
-                      height: 24,
+                  ? const SizedBox.square(
+                      dimension: 24,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.add),
               onPressed: state.isSubmitting
                   ? null
-                  : () => _showCreateDialog(context),
+                  : () => _create(context, ref, user!),
             )
           : null,
-      body: state.apiKeys.when(
-        loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(
-          message: l10n.apiKeyLoadError,
-          onRetry: () => ref.read(apiKeysControllerProvider.notifier).load(),
-          retryLabel: l10n.retry,
-        ),
-        data: (keys) => keys.isEmpty
-            ? EmptyStateView(
-                icon: Icons.key_off_outlined,
-                title: l10n.apiKeyEmptyTitle,
-                subtitle: l10n.apiKeyEmptyBody,
-                action: canWrite
-                    ? FilledButton.icon(
-                        onPressed: state.isSubmitting
-                            ? null
-                            : () => _showCreateDialog(context),
-                        icon: const Icon(Icons.add),
-                        label: Text(l10n.apiKeyCreate),
-                      )
-                    : null,
-              )
-            : ListView.builder(
-                itemCount: keys.length,
-                itemBuilder: (context, i) => _ApiKeyTile(
-                  apiKey: keys[i],
-                  isDeleting: state.deletingId == keys[i].id,
-                  onDelete: canWrite
-                      ? () => _confirmDelete(context, keys[i])
-                      : null,
-                ),
+      body: Column(
+        children: [
+          if (state.sectionError != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                HoomiSpacing.sm,
+                HoomiSpacing.md,
+                0,
               ),
-      ),
-    );
-  }
-
-  Future<void> _showCreateDialog(BuildContext context) async {
-    final l10n = AppLocalizations.of(context)!;
-    final nameController = TextEditingController();
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.apiKeyCreateTitle),
-        content: TextField(
-          controller: nameController,
-          decoration: InputDecoration(
-            labelText: l10n.apiKeyNameLabel,
-            hintText: l10n.apiKeyNameHint,
-          ),
-          autofocus: true,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => Navigator.of(ctx).pop(true),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(l10n.apiKeyCreate),
+              child: AuthErrorBanner(
+                message: settingsErrorText(l10n, state.sectionError),
+              ),
+            ),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: notifier.load,
+              child: state.apiKeys.when(
+                loading: () => const LoadingView(),
+                error: (e, _) => ErrorView(
+                  message: settingsErrorText(
+                    l10n,
+                    e,
+                    fallback: l10n.apiKeyLoadError,
+                  ),
+                  onRetry: notifier.load,
+                ),
+                data: (keys) => keys.isEmpty
+                    ? EmptyStateView(
+                        icon: Icons.key_off_outlined,
+                        title: l10n.apiKeyEmptyTitle,
+                        subtitle: l10n.apiKeyEmptyBody,
+                      )
+                    : ListView.builder(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.only(bottom: 96),
+                        itemCount: keys.length,
+                        itemBuilder: (context, i) => _ApiKeyTile(
+                          apiKey: keys[i],
+                          isDeleting: state.deletingId == keys[i].id,
+                          onDelete: canManage
+                              ? () => _confirmDelete(context, ref, keys[i])
+                              : null,
+                        ),
+                      ),
+              ),
+            ),
           ),
         ],
       ),
     );
+  }
 
-    final name = nameController.text.trim();
-    nameController.dispose();
-    if (confirmed != true || !context.mounted) return;
-    if (name.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.apiKeyNameRequired)));
-      return;
-    }
+  Future<void> _create(
+    BuildContext context,
+    WidgetRef ref,
+    AuthUser user,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final request = await showModalBottomSheet<_KeyRequest>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => _CreateKeySheet(user: user),
+    );
+    if (request == null || !context.mounted) return;
 
     final newKey = await ref
         .read(apiKeysControllerProvider.notifier)
-        .createKey(name);
+        .createKey(
+          request.name,
+          permissions: request.permissions,
+          expiresAt: request.expiresAt,
+        );
+    if (!context.mounted || newKey == null) return;
+    final secret = newKey.value;
+    if (secret == null || secret.isEmpty) return;
 
-    if (!context.mounted) return;
-
-    if (newKey == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.apiKeyCreateError)));
-      return;
-    }
-
-    if (newKey.value == null) return;
-
-    // Show key value ONCE -- barrierDismissible: false
+    // Shown once: the server never returns the secret again.
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -155,7 +137,7 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
         title: Text(l10n.apiKeyCreatedTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l10n.apiKeyCreatedBody),
             const SizedBox(height: HoomiSpacing.sm),
@@ -165,34 +147,41 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
                 color: Theme.of(ctx).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
               ),
-              child: SelectableText(
-                newKey.value!,
-                style: Theme.of(
-                  ctx,
-                ).textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: SelectableText(
+                  secret,
+                  style: Theme.of(
+                    ctx,
+                  ).textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
+                ),
               ),
             ),
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: newKey.value!));
-              Navigator.of(ctx).pop();
-              if (context.mounted) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(l10n.apiKeyCopiedHint)));
-              }
+          FilledButton.icon(
+            icon: const Icon(Icons.copy_outlined),
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              await Clipboard.setData(ClipboardData(text: secret));
+              if (ctx.mounted) Navigator.of(ctx).pop();
+              messenger.showSnackBar(
+                SnackBar(content: Text(l10n.apiKeyCopiedHint)),
+              );
             },
-            child: Text(l10n.apiKeyCopyAndClose),
+            label: Text(l10n.apiKeyCopyAndClose),
           ),
         ],
       ),
     );
   }
 
-  Future<void> _confirmDelete(BuildContext context, ApiKey key) async {
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    ApiKey key,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     await showModalBottomSheet<void>(
       context: context,
@@ -206,6 +195,160 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
         keepLabel: l10n.cancel,
         onConfirm: () =>
             ref.read(apiKeysControllerProvider.notifier).deleteKey(key.id),
+      ),
+    );
+  }
+}
+
+class _KeyRequest {
+  const _KeyRequest(this.name, this.permissions, this.expiresAt);
+  final String name;
+  final Map<String, String> permissions;
+  final DateTime? expiresAt;
+}
+
+/// Name, module access and expiry for a new key. Only access levels the
+/// user holds are offered (the backend refuses anything more).
+class _CreateKeySheet extends StatefulWidget {
+  const _CreateKeySheet({required this.user});
+
+  final AuthUser user;
+
+  @override
+  State<_CreateKeySheet> createState() => _CreateKeySheetState();
+}
+
+class _CreateKeySheetState extends State<_CreateKeySheet> {
+  static const _none = '';
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  String _inventory = 'read_only';
+  String _notifications = _none;
+  int _days = 0; // 0 = never
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  List<(String, String)> _levels(
+    AppLocalizations l10n, {
+    required String read,
+    required String write,
+    bool allowNone = false,
+  }) => [
+    if (allowNone) (_none, l10n.apiKeyAccessNone),
+    if (widget.user.can(read)) ('read_only', l10n.apiKeyAccessRead),
+    if (widget.user.can(read) && widget.user.can(write))
+      ('read_write', l10n.apiKeyAccessReadWrite),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final notificationLevels = _levels(
+      l10n,
+      read: 'notifications:view',
+      write: 'notifications:manage',
+      allowNone: true,
+    );
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          HoomiSpacing.md,
+          0,
+          HoomiSpacing.md,
+          HoomiSpacing.lg + MediaQuery.viewPaddingOf(context).bottom,
+        ),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.apiKeyCreateTitle,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _name,
+                autofocus: true,
+                maxLength: 64,
+                decoration: InputDecoration(
+                  labelText: l10n.apiKeyNameLabel,
+                  hintText: l10n.apiKeyNameHint,
+                ),
+                textInputAction: TextInputAction.done,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? l10n.apiKeyNameRequired
+                    : null,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              Text(
+                l10n.apiKeyAccessInventory,
+                style: theme.textTheme.labelLarge,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              SettingsChoiceChips<String>(
+                options: _levels(l10n, read: 'items:view', write: 'items:edit'),
+                selected: _inventory,
+                onSelected: (v) => setState(() => _inventory = v),
+              ),
+              if (notificationLevels.length > 1) ...[
+                const SizedBox(height: HoomiSpacing.md),
+                Text(
+                  l10n.apiKeyAccessNotifications,
+                  style: theme.textTheme.labelLarge,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                SettingsChoiceChips<String>(
+                  options: notificationLevels,
+                  selected: _notifications,
+                  onSelected: (v) => setState(() => _notifications = v),
+                ),
+              ],
+              const SizedBox(height: HoomiSpacing.md),
+              Text(l10n.apiKeyExpiryLabel, style: theme.textTheme.labelLarge),
+              const SizedBox(height: HoomiSpacing.sm),
+              SettingsChoiceChips<int>(
+                options: [
+                  (0, l10n.apiKeyExpiryNever),
+                  for (final d in const [30, 90, 365])
+                    (d, l10n.inviteValidDays(d)),
+                ],
+                selected: _days,
+                onSelected: (v) => setState(() => _days = v),
+              ),
+              const SizedBox(height: HoomiSpacing.lg),
+              FilledButton(
+                onPressed: () {
+                  if (!(_formKey.currentState?.validate() ?? false)) return;
+                  Navigator.of(context).pop(
+                    _KeyRequest(
+                      _name.text.trim(),
+                      {
+                        'inventory': _inventory,
+                        if (_notifications != _none)
+                          'notifications': _notifications,
+                      },
+                      _days == 0
+                          ? null
+                          : DateTime.now().add(Duration(days: _days)),
+                    ),
+                  );
+                },
+                child: Text(l10n.apiKeyCreate),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -225,31 +368,63 @@ class _ApiKeyTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
-
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final format = DateFormat.yMMMd(l10n.localeName);
     final lastUsedText = apiKey.lastUsedAt != null
-        ? l10n.apiKeyLastUsed(_formatDate(context, apiKey.lastUsedAt!))
+        ? l10n.apiKeyLastUsed(format.format(apiKey.lastUsedAt!.toLocal()))
         : l10n.apiKeyLastUsedNever;
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: colorScheme.onSurfaceVariant,
+    );
 
     return ListTile(
-      leading: Icon(Icons.key_outlined, color: colorScheme.onSurfaceVariant),
-      title: Text(apiKey.name, style: textTheme.bodyLarge),
-      subtitle: Text(
-        l10n.apiKeyCreatedMetadata(
-          _formatDate(context, apiKey.createdAt),
-          lastUsedText,
-        ),
-        style: textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-        ),
+      leading: Icon(
+        apiKey.isExpired ? Icons.key_off_outlined : Icons.key_outlined,
+        color: apiKey.isExpired
+            ? colorScheme.error
+            : colorScheme.onSurfaceVariant,
+      ),
+      title: Text(apiKey.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (apiKey.keyPrefix.isNotEmpty)
+            Text(
+              '${apiKey.keyPrefix}…',
+              textDirection: TextDirection.ltr,
+              style: muted?.copyWith(fontFamily: 'monospace'),
+            ),
+          Text(
+            l10n.apiKeyCreatedMetadata(
+              format.format(apiKey.createdAt.toLocal()),
+              lastUsedText,
+            ),
+            style: muted,
+          ),
+          if (apiKey.expiresAt != null)
+            Text(
+              apiKey.isExpired
+                  ? l10n.apiKeyExpired
+                  : l10n.shareExpiresOn(
+                      format.format(apiKey.expiresAt!.toLocal()),
+                    ),
+              style: apiKey.isExpired
+                  ? theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.error,
+                    )
+                  : muted,
+            ),
+        ],
       ),
       trailing: isDeleting
-          ? const SizedBox(
-              width: 24,
-              height: 24,
+          ? const SizedBox.square(
+              dimension: 24,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
+          : onDelete == null
+          ? null
           : IconButton(
               icon: const Icon(Icons.delete_outline),
               color: colorScheme.error,
@@ -258,8 +433,4 @@ class _ApiKeyTile extends StatelessWidget {
             ),
     );
   }
-
-  String _formatDate(BuildContext context, DateTime date) => DateFormat.yMMMd(
-    Localizations.localeOf(context).toLanguageTag(),
-  ).format(date);
 }

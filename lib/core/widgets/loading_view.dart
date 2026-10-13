@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../theme/hoomi_spacing.dart';
 
 class LoadingView extends StatelessWidget {
@@ -11,10 +12,19 @@ class LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    // Without a label TalkBack/VoiceOver announce nothing for the spinner, so
+    // fall back to the localized "Loading…".
+    final label =
+        semanticsLabel ??
+        message ??
+        AppLocalizations.of(context)?.commonLoading ??
+        'Loading...';
 
     return Center(
       child: Semantics(
-        label: semanticsLabel ?? message,
+        label: label,
+        liveRegion: true,
+        excludeSemantics: true,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

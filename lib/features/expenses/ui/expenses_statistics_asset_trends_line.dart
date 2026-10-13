@@ -7,144 +7,199 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
 
-/// Line chart: one line per account. Empty when no points.
+/// Line chart: one line per account over a shared date axis. Empty when no
+/// points. [accountNames] (id → name) feeds the legend; unknown ids fall back
+/// to a short id.
 class ExpensesAssetTrendsLineChart extends StatelessWidget {
-  const ExpensesAssetTrendsLineChart({super.key, required this.rows});
+  const ExpensesAssetTrendsLineChart({
+    super.key,
+    required this.rows,
+    this.accountNames = const {},
+  });
 
   final List<AssetTrendPoint> rows;
+  final Map<String, String> accountNames;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
 
-    if (rows.isEmpty) {
+    // The backend only emits a point on days an account changed, so accounts
+    // have different date sets. Plot every line against the union of dates
+    // (not per-account indexes) or the lines drift apart.
+    final dates = <String>{
+      for (final r in rows)
+        if (_parseDate(r.date) != null) r.date,
+    }.toList()..sort();
+    if (dates.isEmpty) {
       return EmptyStateView(
         icon: Icons.show_chart,
         title: l10n.expensesStatisticsAssetTrendsEmpty,
       );
     }
+    final xOf = <String, int>{
+      for (var i = 0; i < dates.length; i++) dates[i]: i,
+    };
 
-    final palette = _accountPalette(rows.map((r) => r.accountId).toSet());
     final byAccount = <String, List<AssetTrendPoint>>{};
     for (final r in rows) {
+      if (!xOf.containsKey(r.date)) continue;
       byAccount.putIfAbsent(r.accountId, () => []).add(r);
     }
+    final palette = _accountPalette(byAccount.keys.toSet());
     final lines = <LineChartBarData>[];
+    double minY = double.infinity;
+    double maxY = -double.infinity;
     for (final entry in byAccount.entries) {
-      final points = entry.value..sort((a, b) => a.date.compareTo(b.date));
-      final spots = <FlSpot>[];
-      for (var i = 0; i < points.length; i++) {
-        spots.add(FlSpot(i.toDouble(), points[i].displayBalance));
+      final points = [...entry.value]..sort((a, b) => a.date.compareTo(b.date));
+      final spots = <FlSpot>[
+        for (final p in points)
+          // Wire balances are int64 cents — chart in major units.
+          FlSpot(xOf[p.date]!.toDouble(), p.displayBalance / 100),
+      ];
+      for (final s in spots) {
+        if (s.y < minY) minY = s.y;
+        if (s.y > maxY) maxY = s.y;
       }
-      if (spots.isEmpty) continue;
       lines.add(
         LineChartBarData(
           spots: spots,
           isCurved: false,
           color: palette[entry.key]!,
           barWidth: 2,
-          dotData: const FlDotData(show: false),
+          // A lone point has no line segment — draw its dot so it's visible.
+          dotData: FlDotData(show: spots.length == 1),
         ),
       );
     }
-    if (lines.isEmpty) {
-      return EmptyStateView(
-        icon: Icons.show_chart,
-        title: l10n.expensesStatisticsAssetTrendsEmpty,
-      );
-    }
-    double minY = double.infinity;
-    double maxY = -double.infinity;
-    for (final l in lines) {
-      for (final s in l.spots) {
-        if (s.y < minY) minY = s.y;
-        if (s.y > maxY) maxY = s.y;
-      }
-    }
-    final pad = ((maxY - minY).abs() * 0.1).clamp(1.0, double.infinity);
-    final maxX = lines
-        .map((l) => l.spots.length)
-        .fold<int>(0, (a, b) => a > b ? a : b);
 
-    return SizedBox(
-      height: 220,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-        child: LineChart(
-          LineChartData(
-            minY: minY - pad,
-            maxY: maxY + pad,
-            minX: 0,
-            maxX: (maxX - 1).toDouble().clamp(0.0, double.infinity),
-            lineBarsData: lines,
-            titlesData: FlTitlesData(
-              bottomTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  reservedSize: 24,
-                  getTitlesWidget: (value, meta) {
-                    final anyAccount = byAccount.values.first;
-                    final i = value.round();
-                    if (i < 0 || i >= anyAccount.length) {
-                      return const SizedBox.shrink();
-                    }
-                    final date = _parseDate(anyAccount[i].date);
-                    return SideTitleWidget(
-                      meta: meta,
-                      child: Text(
-                        DateFormat('MM/dd').format(date),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    );
-                  },
-                ),
-              ),
-              leftTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  reservedSize: 48,
-                  getTitlesWidget: (value, meta) => SideTitleWidget(
-                    meta: meta,
-                    child: Text(
-                      NumberFormat.compact(
-                        locale: Localizations.localeOf(context).toString(),
-                      ).format(value),
-                      style: theme.textTheme.bodySmall,
+    final pad = ((maxY - minY).abs() * 0.1).clamp(1.0, double.infinity);
+    final lastX = (dates.length - 1).toDouble();
+    // A single date would give minX == maxX (zero-width axis); widen it.
+    final minX = dates.length == 1 ? -1.0 : 0.0;
+    final maxX = dates.length == 1 ? 1.0 : lastX;
+    final labelInterval = dates.length <= 6
+        ? 1.0
+        : (dates.length / 5).ceilToDouble();
+    final dateFmt = DateFormat.Md(locale);
+    final amountFmt = NumberFormat.compact(locale: locale);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 220,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            child: LineChart(
+              LineChartData(
+                minY: minY - pad,
+                maxY: maxY + pad,
+                minX: minX,
+                maxX: maxX,
+                lineBarsData: lines,
+                titlesData: FlTitlesData(
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 24,
+                      interval: labelInterval,
+                      getTitlesWidget: (value, meta) {
+                        final i = value.round();
+                        if (value != i.toDouble() ||
+                            i < 0 ||
+                            i >= dates.length) {
+                          return const SizedBox.shrink();
+                        }
+                        return SideTitleWidget(
+                          meta: meta,
+                          child: Text(
+                            dateFmt.format(_parseDate(dates[i])!),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        );
+                      },
                     ),
                   ),
+                  leftTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 48,
+                      getTitlesWidget: (value, meta) => SideTitleWidget(
+                        meta: meta,
+                        child: Text(
+                          amountFmt.format(value),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                    ),
+                  ),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                 ),
-              ),
-              topTitles: const AxisTitles(
-                sideTitles: SideTitles(showTitles: false),
-              ),
-              rightTitles: const AxisTitles(
-                sideTitles: SideTitles(showTitles: false),
-              ),
-            ),
-            gridData: FlGridData(
-              show: true,
-              drawHorizontalLine: true,
-              drawVerticalLine: false,
-              getDrawingHorizontalLine: (_) => FlLine(
-                color: theme.colorScheme.outlineVariant,
-                strokeWidth: 1,
+                gridData: FlGridData(
+                  show: true,
+                  drawHorizontalLine: true,
+                  drawVerticalLine: false,
+                  getDrawingHorizontalLine: (_) => FlLine(
+                    color: theme.colorScheme.outlineVariant,
+                    strokeWidth: 1,
+                  ),
+                ),
+                borderData: FlBorderData(show: false),
               ),
             ),
-            borderData: FlBorderData(show: false),
           ),
         ),
-      ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: HoomiSpacing.md,
+          runSpacing: HoomiSpacing.xs,
+          children: [
+            for (final id in byAccount.keys)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: palette[id],
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      accountNames[id] ??
+                          (id.length > 8 ? id.substring(0, 8) : id),
+                      style: theme.textTheme.bodySmall,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-DateTime _parseDate(String s) {
+DateTime? _parseDate(String s) {
   final parts = s.split('-');
-  if (parts.length != 3) return DateTime.fromMillisecondsSinceEpoch(0);
-  final y = int.tryParse(parts[0]) ?? 1970;
-  final m = int.tryParse(parts[1]) ?? 1;
-  final d = int.tryParse(parts[2]) ?? 1;
+  if (parts.length != 3) return null;
+  final y = int.tryParse(parts[0]);
+  final m = int.tryParse(parts[1]);
+  final d = int.tryParse(parts[2]);
+  if (y == null || m == null || d == null) return null;
   return DateTime(y, m, d);
 }
 

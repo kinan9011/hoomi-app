@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 
@@ -77,11 +79,12 @@ void main() {
       expect(json.containsKey('extraFields'), isFalse);
     });
 
-    test('clearLocationId emits null + clearLocationId flag', () {
+    test('clearLocationId emits locationId: null (PRT3)', () {
       final su = SpoolUpdate(clearLocationId: true);
       final json = spoolUpdateToJson(su);
+      expect(json.containsKey('locationId'), isTrue);
       expect(json['locationId'], isNull);
-      expect(json['clearLocationId'], true);
+      expect(json.containsKey('clearLocationId'), isFalse);
     });
 
     test('locationId set emits only the id (no clear flag)', () {
@@ -91,10 +94,34 @@ void main() {
       expect(json.containsKey('clearLocationId'), isFalse);
     });
 
-    test('clearExtraFields emits null in body', () {
+    test('clearExtraFields emits an empty map (null is a backend no-op)', () {
       final su = SpoolUpdate(clearExtraFields: true);
       final json = spoolUpdateToJson(su);
-      expect(json['extraFields'], isNull);
+      expect(json['extraFields'], <String, dynamic>{});
+    });
+
+    test('purchaseDate / openedAt are RFC 3339 strings (Go time.Time)', () {
+      final su = SpoolUpdate(
+        purchaseDate: DateTime(2026, 3, 9),
+        openedAt: DateTime.utc(2026, 3, 10, 8, 30),
+      );
+      final json = spoolUpdateToJson(su);
+      expect(json['purchaseDate'], '2026-03-09T00:00:00Z');
+      expect(json['openedAt'], '2026-03-10T08:30:00.000Z');
+      // The body must survive JSON encoding (raw DateTime used to throw).
+      expect(() => jsonEncode(json), returnsNormally);
+    });
+
+    test('SpoolCreate / batch purchaseDate is midnight UTC', () {
+      final create = SpoolCreate(
+        materialId: 'm-1',
+        purchaseDate: DateTime(2026, 3, 9),
+      );
+      expect(create.toJson()['purchaseDate'], '2026-03-09T00:00:00Z');
+      expect(
+        create.withCount(2).toJson()['purchaseDate'],
+        '2026-03-09T00:00:00Z',
+      );
     });
 
     test('extraFields set emits the map', () {

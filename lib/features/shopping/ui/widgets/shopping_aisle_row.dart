@@ -40,12 +40,16 @@ class ShoppingAisleRow extends StatelessWidget {
               ReorderableDragStartListener(
                 index: index,
                 enabled: reorderEnabled,
-                child: SizedBox(
-                  width: 48,
-                  height: 48,
-                  child: Icon(
-                    Icons.drag_indicator,
-                    color: reorderEnabled ? colors.inkMuted : colors.inkSoft,
+                child: Semantics(
+                  label: l10n.shoppingAisleReorderHandle(aisle.name),
+                  enabled: reorderEnabled,
+                  child: SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: Icon(
+                      Icons.drag_indicator,
+                      color: reorderEnabled ? colors.inkMuted : colors.inkSoft,
+                    ),
                   ),
                 ),
               ),
@@ -76,7 +80,10 @@ class ShoppingAisleRow extends StatelessWidget {
                 ),
               ),
               IconButton(
-                icon: Icon(Icons.delete_outline, color: colors.danger),
+                icon: Icon(
+                  Icons.delete_outline,
+                  color: deleteEnabled ? colors.danger : colors.inkSoft,
+                ),
                 tooltip: l10n.shoppingDelete,
                 onPressed: deleteEnabled ? onDelete : null,
               ),

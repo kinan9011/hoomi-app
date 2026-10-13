@@ -27,6 +27,13 @@ const double _largeSpacing = 24;
 const double _microSpacing = 4;
 const double _maximumKanbanColumnWidth = 360;
 
+/// Same cut-off as the inventory list's "low stock" filter.
+const double _lowStockFraction = 0.10;
+
+/// Backend `percentRemaining` is 0–100; the UI works in 0–1.
+double _remainingFraction(SpoolOut item) =>
+    (item.percentRemaining / 100).clamp(0.0, 1.0).toDouble();
+
 const Map<String, IconData> _availableIcons = <String, IconData>{
   'location_on': Icons.location_on_outlined,
   'inventory': Icons.inventory_2_outlined,
@@ -218,7 +225,6 @@ class _PrintingLocationsScreenState
                       visibleLocationCount: filteredColumns.length,
                       visibleItemCount: visibleItemCount,
                       hasStructuredFilters: _hasStructuredFilters,
-                      onBack: context.canPop() ? () => context.pop() : null,
                       onSearchChanged: (_) => setState(() {}),
                       onClearSearch: _clearSearch,
                       onRefresh: controller.refresh,
@@ -310,7 +316,7 @@ class _PrintingLocationsScreenState
 
   bool _matchesStockFilter(SpoolOut item) {
     if (_filterStock == PrintingStockFilter.low) {
-      return item.percentRemaining <= 0.10;
+      return _remainingFraction(item) < _lowStockFraction;
     }
     return true;
   }
@@ -394,7 +400,18 @@ class _PrintingLocationsScreenState
                   density: density,
                   onRefresh: controller.refresh,
                   onReorder: controller.reorderColumns,
-                  onMoveItem: controller.moveItem,
+                  onMoveItem:
+                      (String itemId, String sourceId, String targetId) async {
+                        final bool moved = await controller.moveItem(
+                          itemId,
+                          sourceId,
+                          targetId,
+                        );
+                        if (moved || !mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l10n.printingSpoolMoveFailed)),
+                        );
+                      },
                   onEditLocation: (PrintingLocationColumn column) {
                     _showCustomizationDialog(context, column, controller);
                   },
@@ -439,7 +456,6 @@ class _LocationsHeader extends StatelessWidget {
     required this.visibleLocationCount,
     required this.visibleItemCount,
     required this.hasStructuredFilters,
-    required this.onBack,
     required this.onSearchChanged,
     required this.onClearSearch,
     required this.onRefresh,
@@ -456,7 +472,6 @@ class _LocationsHeader extends StatelessWidget {
   final int visibleLocationCount;
   final int visibleItemCount;
   final bool hasStructuredFilters;
-  final VoidCallback? onBack;
   final ValueChanged<String> onSearchChanged;
   final VoidCallback onClearSearch;
   final Future<void> Function() onRefresh;
@@ -548,15 +563,9 @@ class _LocationsHeader extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    IconButton(
-                      tooltip: l10n.printingLocationsBack,
-                      onPressed: onBack,
-                      icon: const Icon(
-                        Icons.arrow_back,
-                        // matchTextDirection: true,
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
+                    // No back button here: the shell AppBar
+                    // (show_back_button) already provides one.
+                    const SizedBox(width: HoomiSpacing.sm),
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(top: HoomiSpacing.xs),
@@ -565,6 +574,8 @@ class _LocationsHeader extends StatelessWidget {
                           children: <Widget>[
                             Text(
                               l10n.printingLocationsTitle,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: textTheme.headlineMedium?.copyWith(
                                 color: colorScheme.onSurface,
                                 fontWeight: FontWeight.w800,
@@ -967,12 +978,13 @@ class _LocationsBoard extends StatelessWidget {
         final Widget horizontalBoard = canReorder
             ? ReorderableListView.builder(
                 scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.fromLTRB(
+                // ReorderableListView only takes EdgeInsets; resolve for RTL.
+                padding: const EdgeInsetsDirectional.fromSTEB(
                   HoomiSpacing.md,
                   HoomiSpacing.sm,
                   0,
                   HoomiSpacing.md,
-                ),
+                ).resolve(Directionality.of(context)),
                 buildDefaultDragHandles: false,
                 itemCount: columns.length,
                 onReorder: onReorder,
@@ -1152,78 +1164,97 @@ class _LocationHeader extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final AppLocalizations l10n = AppLocalizations.of(context)!;
 
-    return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
-      child: Row(
-        children: <Widget>[
-          if (isReorderable) ...<Widget>[
-            Tooltip(
-              message: l10n.printingLocationReorderTooltip(name),
-              child: ReorderableDragStartListener(
-                index: index,
-                child: MouseRegion(
-                  cursor: SystemMouseCursors.grab,
-                  child: SizedBox.square(
-                    dimension: 48,
-                    child: Icon(
-                      Icons.drag_indicator,
+    // In a narrow kanban column (≥280 px) drag handle + icon tile + count +
+    // edit left the name ~70 px, wrapping German names letter by letter.
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final bool showIconTile =
+            constraints.maxWidth >= 340 &&
+            MediaQuery.textScalerOf(context).scale(16) <= 20;
+        return Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.sm),
+          child: Row(
+            children: <Widget>[
+              if (isReorderable) ...<Widget>[
+                Tooltip(
+                  message: l10n.printingLocationReorderTooltip(name),
+                  child: ReorderableDragStartListener(
+                    index: index,
+                    child: MouseRegion(
+                      cursor: SystemMouseCursors.grab,
+                      child: SizedBox.square(
+                        dimension: 48,
+                        child: Icon(
+                          Icons.drag_indicator,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: _microSpacing),
+              ],
+              if (showIconTile) ...<Widget>[
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(icon, color: color),
+                ),
+                const SizedBox(width: HoomiSpacing.sm),
+              ] else ...<Widget>[
+                Icon(icon, color: color, size: 20),
+                const SizedBox(width: HoomiSpacing.xs),
+              ],
+              Expanded(
+                child: Text(
+                  name,
+                  style: textTheme.titleMedium?.copyWith(
+                    color: colorScheme.onSurface,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: HoomiSpacing.xs),
+              Semantics(
+                label: l10n.printingLocationItemCount(itemCount),
+                child: Container(
+                  constraints: const BoxConstraints(
+                    minWidth: 34,
+                    minHeight: 30,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.xs,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '$itemCount',
+                    style: textTheme.labelLarge?.copyWith(
                       color: colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: _microSpacing),
-          ],
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            ),
-            alignment: Alignment.center,
-            child: Icon(icon, color: color),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              name,
-              style: textTheme.titleMedium?.copyWith(
-                color: colorScheme.onSurface,
-                fontWeight: FontWeight.w800,
+              IconButton(
+                tooltip: l10n.printingLocationEditTooltip(name),
+                onPressed: onEdit,
+                icon: const Icon(Icons.edit_outlined),
               ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+            ],
           ),
-          const SizedBox(width: HoomiSpacing.xs),
-          Semantics(
-            label: l10n.printingLocationItemCount(itemCount),
-            child: Container(
-              constraints: const BoxConstraints(minWidth: 34, minHeight: 30),
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs),
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                '$itemCount',
-                style: textTheme.labelLarge?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: l10n.printingLocationEditTooltip(name),
-            onPressed: onEdit,
-            icon: const Icon(Icons.edit_outlined),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -1448,9 +1479,9 @@ class _ItemCard extends StatelessWidget {
     final String typeName = item.filament?.type == 'bottle'
         ? l10n.printingItemTypeBottle
         : l10n.printingItemTypeFilament;
-    final double remaining = item.percentRemaining.clamp(0.0, 1.0).toDouble();
+    final double remaining = _remainingFraction(item);
     final int remainingPercent = (remaining * 100).round();
-    final bool isLowStock = remainingPercent < 20;
+    final bool isLowStock = remaining < _lowStockFraction;
     final String? filamentColorHex = item.filament?.colors.isNotEmpty == true
         ? item.filament!.colors.first
         : null;
@@ -1555,17 +1586,21 @@ class _ItemCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          Row(
+          // Wrap: the low-stock chip drops below the label in narrow
+          // kanban columns instead of overflowing.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: HoomiSpacing.xs,
+            runSpacing: _microSpacing,
             children: <Widget>[
-              Expanded(
-                child: Text(
-                  l10n.printingRemaining(remainingPercent.toString()),
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: isLowStock
-                        ? colorScheme.error
-                        : colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w700,
-                  ),
+              Text(
+                l10n.printingRemaining(remainingPercent.toString()),
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: isLowStock
+                      ? colorScheme.error
+                      : colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               if (isLowStock)

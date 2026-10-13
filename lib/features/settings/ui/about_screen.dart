@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/env.dart';
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../core/widgets/settings_card.dart';
@@ -9,12 +11,7 @@ import '../../../core/widgets/settings_tile.dart';
 import '../../../l10n/app_localizations.dart';
 
 class AboutScreen extends StatefulWidget {
-  const AboutScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const AboutScreen({super.key});
 
   @override
   State<AboutScreen> createState() => _AboutScreenState();
@@ -30,11 +27,33 @@ class _AboutScreenState extends State<AboutScreen> {
   }
 
   Future<void> _loadVersion() async {
-    final info = await PackageInfo.fromPlatform();
-    if (mounted) {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (!mounted) return;
       setState(() {
-        _appVersion = info.version;
+        _appVersion = info.buildNumber.isEmpty
+            ? info.version
+            : '${info.version} (${info.buildNumber})';
       });
+    } catch (e) {
+      printLog('[AboutScreen] _loadVersion: $e');
+    }
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(Env.privacyPolicyUrl),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (e) {
+      printLog('[AboutScreen] _openPrivacyPolicy: $e');
+    }
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.aboutLinkError)),
+      );
     }
   }
 
@@ -44,9 +63,6 @@ class _AboutScreenState extends State<AboutScreen> {
     final theme = Theme.of(context);
 
     return ResponsiveScaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      // When optional app bar support is enabled, keep this title and
-      // navigation action single-source.
       appBar: AppBar(title: Text(l10n.aboutTitle)),
       body: ListView(
         padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -57,7 +73,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 title: l10n.appVersionLabel,
                 icon: Icons.info_outline,
                 trailing: Text(
-                  _appVersion.isEmpty ? '...' : _appVersion,
+                  _appVersion.isEmpty ? '…' : _appVersion,
                   style: theme.textTheme.bodyMedium,
                 ),
               ),
@@ -70,21 +86,13 @@ class _AboutScreenState extends State<AboutScreen> {
                   applicationVersion: _appVersion,
                 ),
               ),
+              // ponytail: no terms-of-service URL exists yet; add a tile
+              // here once Env carries one.
               SettingsTile(
                 title: l10n.privacyPolicyLabel,
                 icon: Icons.privacy_tip_outlined,
                 trailing: const Icon(Icons.open_in_new, size: 20),
-                onTap: () {
-                  // Phase 8 stub — url_launcher integration deferred; no-op for now
-                },
-              ),
-              SettingsTile(
-                title: l10n.termsOfServiceLabel,
-                icon: Icons.gavel_outlined,
-                trailing: const Icon(Icons.open_in_new, size: 20),
-                onTap: () {
-                  // stub
-                },
+                onTap: _openPrivacyPolicy,
               ),
             ],
           ),

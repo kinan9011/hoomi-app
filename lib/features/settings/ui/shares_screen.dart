@@ -2,73 +2,84 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/shares_controller.dart';
+import 'widgets/link_sheet.dart';
+import 'widgets/settings_error_text.dart';
 import 'widgets/share_list_tile.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
 
 class SharesScreen extends ConsumerWidget {
-  const SharesScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
-
-  // final bool showAppBar;
+  const SharesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final state = ref.watch(sharesControllerProvider);
     final notifier = ref.read(sharesControllerProvider.notifier);
+    final user = ref.watch(authControllerProvider).user;
+    final canCreate = user?.can('shares:create') ?? false;
+    final canDelete = user?.can('shares:delete') ?? false;
 
     return ResponsiveScaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
-      // When optional app bar support is enabled, keep this title and create
-      // action single-source.
       appBar: AppBar(title: Text(l10n.sharesTitle)),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _createShare(context, ref),
-        tooltip: l10n.shareCreate,
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: canCreate
+          ? FloatingActionButton.extended(
+              onPressed: state.isCreating
+                  ? null
+                  : () => _createShare(context, ref),
+              icon: const Icon(Icons.add_link),
+              label: Text(l10n.shareCreate),
+            )
+          : null,
       body: Column(
         children: [
           if (state.sectionError != null)
-            AuthErrorBanner(message: l10n.settingsActionError),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                HoomiSpacing.sm,
+                HoomiSpacing.md,
+                0,
+              ),
+              child: AuthErrorBanner(
+                message: settingsErrorText(l10n, state.sectionError),
+              ),
+            ),
           Expanded(
             child: RefreshIndicator(
-              onRefresh: () async => notifier.load(),
+              onRefresh: notifier.load,
               child: state.shares.when(
                 loading: () => const LoadingView(),
-                error: (e, _) => Center(
-                  child: AuthErrorBanner(message: l10n.sharesLoadError),
+                error: (error, _) => ErrorView(
+                  message: settingsErrorText(
+                    l10n,
+                    error,
+                    fallback: l10n.sharesLoadError,
+                  ),
+                  onRetry: notifier.load,
                 ),
                 data: (shares) {
                   if (shares.isEmpty) {
                     return EmptyStateView(
                       icon: Icons.link_off_outlined,
                       title: l10n.sharesEmpty,
-                      subtitle: l10n.sharesEmptyHint,
-                      action: FilledButton.icon(
-                        onPressed: () => _createShare(context, ref),
-                        icon: const Icon(Icons.add),
-                        label: Text(l10n.shareCreate),
-                      ),
+                      subtitle: canCreate ? l10n.sharesEmptyHint : null,
                     );
                   }
                   return ListView.builder(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsetsDirectional.only(bottom: 80),
+                    padding: const EdgeInsetsDirectional.only(bottom: 96),
                     itemCount: shares.length,
-                    itemBuilder: (_, i) => ShareListTile(share: shares[i]),
+                    itemBuilder: (_, i) =>
+                        ShareListTile(share: shares[i], canDelete: canDelete),
                   );
                 },
               ),
@@ -80,26 +91,37 @@ class SharesScreen extends ConsumerWidget {
   }
 
   Future<void> _createShare(BuildContext context, WidgetRef ref) async {
-    await showModalBottomSheet<void>(
+    final l10n = AppLocalizations.of(context)!;
+    final expiry = await showModalBottomSheet<_Expiry>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _CreateShareSheet(
-        onConfirm: (expiresAt) async {
-          Navigator.of(context).pop();
-          await ref
-              .read(sharesControllerProvider.notifier)
-              .createShare(expiresAt: expiresAt);
-        },
-      ),
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => const _CreateShareSheet(),
+    );
+    if (expiry == null || !context.mounted) return;
+    final share = await ref
+        .read(sharesControllerProvider.notifier)
+        .createShare(expiresAt: expiry.date);
+    if (share == null || !context.mounted) return;
+    await showLinkSheet(
+      context,
+      title: l10n.shareCreatedTitle,
+      body: l10n.shareCreateScopeHint,
+      link: serverLink(ref, 'shared/${share.shareToken}'),
+      copiedMessage: l10n.shareLinkCopied,
     );
   }
 }
 
-class _CreateShareSheet extends StatefulWidget {
-  const _CreateShareSheet({required this.onConfirm});
+/// The sheet's result: [date] null = never expires.
+class _Expiry {
+  const _Expiry(this.date);
+  final DateTime? date;
+}
 
-  final Future<void> Function(DateTime? expiresAt) onConfirm;
+class _CreateShareSheet extends StatefulWidget {
+  const _CreateShareSheet();
 
   @override
   State<_CreateShareSheet> createState() => _CreateShareSheetState();
@@ -107,63 +129,60 @@ class _CreateShareSheet extends StatefulWidget {
 
 class _CreateShareSheetState extends State<_CreateShareSheet> {
   DateTime? _expiresAt;
-  bool _isSubmitting = false;
 
   Future<void> _pickExpiry() async {
+    final now = DateTime.now();
     final picked = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().add(const Duration(days: 30)),
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+      initialDate: _expiresAt ?? now.add(const Duration(days: 30)),
+      firstDate: now.add(const Duration(days: 1)),
+      lastDate: now.add(const Duration(days: 365 * 5)),
     );
-    if (picked != null) setState(() => _expiresAt = picked);
+    // End of the picked day, so "expires on the 12th" covers the 12th.
+    if (picked != null) {
+      setState(
+        () => _expiresAt = DateTime(
+          picked.year,
+          picked.month,
+          picked.day,
+          23,
+          59,
+        ),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final textTheme = theme.textTheme;
     final l10n = AppLocalizations.of(context)!;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      padding: EdgeInsetsDirectional.fromSTEB(
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(
         HoomiSpacing.md,
-        HoomiSpacing.sm,
+        0,
         HoomiSpacing.md,
-        MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
+        HoomiSpacing.lg + MediaQuery.viewPaddingOf(context).bottom,
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Drag handle
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              margin: const EdgeInsetsDirectional.only(bottom: HoomiSpacing.md),
-              decoration: BoxDecoration(
-                color: colorScheme.outlineVariant,
-                borderRadius: BorderRadius.circular(2),
-              ),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.shareCreateTitle,
+              style: theme.textTheme.titleMedium,
             ),
           ),
+          const SizedBox(height: HoomiSpacing.xs),
           Text(
-            l10n.shareCreateTitle,
-            style: textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: colorScheme.onSurface,
+            l10n.shareCreateScopeHint,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: HoomiSpacing.md),
-          // Expiry picker tile
+          const SizedBox(height: HoomiSpacing.sm),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: Icon(
@@ -176,41 +195,22 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
                   : l10n.shareExpiresOn(
                       DateFormat.yMMMd(l10n.localeName).format(_expiresAt!),
                     ),
-              style: textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurface,
-              ),
             ),
             subtitle: Text(l10n.shareExpiryHint),
             trailing: _expiresAt != null
                 ? IconButton(
-                    icon: Icon(
-                      Icons.close,
-                      size: 18,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    icon: const Icon(Icons.close),
+                    tooltip: l10n.shareClearExpiry,
                     onPressed: () => setState(() => _expiresAt = null),
                   )
-                : null,
-            onTap: _isSubmitting ? null : _pickExpiry,
+                : const Icon(Icons.chevron_right),
+            onTap: _pickExpiry,
           ),
           const SizedBox(height: HoomiSpacing.md),
-          FilledButton(
-            onPressed: _isSubmitting
-                ? null
-                : () async {
-                    setState(() => _isSubmitting = true);
-                    await widget.onConfirm(_expiresAt);
-                  },
-            child: _isSubmitting
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
-                : Text(l10n.shareCreate),
+          FilledButton.icon(
+            onPressed: () => Navigator.of(context).pop(_Expiry(_expiresAt)),
+            icon: const Icon(Icons.add_link),
+            label: Text(l10n.shareCreate),
           ),
         ],
       ),

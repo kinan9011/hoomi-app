@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'food_list_enums.dart';
+import 'food_item_visuals.dart';
 
 class FoodSortSheet extends StatefulWidget {
   const FoodSortSheet({
@@ -34,6 +35,9 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
+    // Decorative icons cost ~40dp per row; drop them at large text so the
+    // labels keep a full word per line.
+    final showIcons = MediaQuery.textScalerOf(context).scale(1) < 1.5;
 
     return SafeArea(
       top: false,
@@ -55,7 +59,7 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Text(
+                    child: FoodHeading(
                       l10n.foodSortTitle,
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.w800,
@@ -72,23 +76,27 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
             ),
             Divider(height: 1, color: colorScheme.outlineVariant),
             Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-                children: <Widget>[
-                  for (final key in FoodSortKey.values)
-                    RadioListTile<FoodSortKey>(
-                      value: key,
-                      groupValue: _selected,
-                      onChanged: (value) {
-                        if (value != null) {
-                          setState(() => _selected = value);
-                        }
-                      },
-                      secondary: Icon(_iconFor(key)),
-                      title: Text(_labelFor(l10n, key)),
-                    ),
-                ],
+              child: RadioGroup<FoodSortKey>(
+                groupValue: _selected,
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() => _selected = value);
+                  }
+                },
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  children: <Widget>[
+                    for (final key in FoodSortKey.values)
+                      RadioListTile<FoodSortKey>(
+                        value: key,
+                        secondary: showIcons ? Icon(key.icon) : null,
+                        title: Text(key.label(l10n)),
+                      ),
+                  ],
+                ),
               ),
             ),
             Divider(height: 1, color: colorScheme.outlineVariant),
@@ -102,12 +110,20 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
                       ButtonSegment<bool>(
                         value: true,
                         icon: const Icon(Icons.arrow_upward),
-                        label: Text(l10n.foodSortAscending),
+                        label: Text(
+                          l10n.foodSortAscending,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       ButtonSegment<bool>(
                         value: false,
                         icon: const Icon(Icons.arrow_downward),
-                        label: Text(l10n.foodSortDescending),
+                        label: Text(
+                          l10n.foodSortDescending,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                     selected: <bool>{_ascending},
@@ -131,27 +147,5 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
         ),
       ),
     );
-  }
-
-  String _labelFor(AppLocalizations l10n, FoodSortKey key) {
-    return switch (key) {
-      FoodSortKey.name => l10n.name,
-      FoodSortKey.category => l10n.category,
-      FoodSortKey.quantity => l10n.quantity,
-      FoodSortKey.price => l10n.price,
-      FoodSortKey.expiry => l10n.expiry,
-      FoodSortKey.location => l10n.location,
-    };
-  }
-
-  IconData _iconFor(FoodSortKey key) {
-    return switch (key) {
-      FoodSortKey.name => Icons.sort_by_alpha,
-      FoodSortKey.category => Icons.category_outlined,
-      FoodSortKey.quantity => Icons.inventory_2_outlined,
-      FoodSortKey.price => Icons.payments_outlined,
-      FoodSortKey.expiry => Icons.event_outlined,
-      FoodSortKey.location => Icons.place_outlined,
-    };
   }
 }

@@ -60,6 +60,17 @@ class AccountListState {
     return account.displayBalance;
   }
 
+  /// Sum of active-account balances grouped by upper-cased currency code.
+  /// Wallets in different currencies must never be added together.
+  Map<String, double> get activeTotalsByCurrency {
+    final totals = <String, double>{};
+    for (final account in activeAccounts) {
+      final code = account.currency.toUpperCase();
+      totals[code] = (totals[code] ?? 0) + balanceOf(account);
+    }
+    return totals;
+  }
+
   AccountListState copyWith({
     AccountListStatus? status,
     List<AccountOut>? accounts,
@@ -168,6 +179,8 @@ class AccountListController extends StateNotifier<AccountListState> {
     state = state.copyWith(liveBalances: next);
   }
 
+  // Mutations rethrow on failure so the calling screen can show an error
+  // instead of a false "archived"/"deleted" confirmation.
   Future<void> archive(String id) async {
     try {
       await _repository.updateAccount(
@@ -184,13 +197,11 @@ class AccountListController extends StateNotifier<AccountListState> {
       state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
       printError(error, null, '[AccountListController] archive failed');
-      state = state.copyWith(error: error);
+      rethrow;
     } catch (error) {
-      if (!mounted) return;
       printError(error, null, '[AccountListController] archive failed');
-      state = state.copyWith(error: error);
+      rethrow;
     }
   }
 
@@ -210,13 +221,11 @@ class AccountListController extends StateNotifier<AccountListState> {
       state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
       printError(error, null, '[AccountListController] unarchive failed');
-      state = state.copyWith(error: error);
+      rethrow;
     } catch (error) {
-      if (!mounted) return;
       printError(error, null, '[AccountListController] unarchive failed');
-      state = state.copyWith(error: error);
+      rethrow;
     }
   }
 
@@ -230,13 +239,11 @@ class AccountListController extends StateNotifier<AccountListState> {
       state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
       printError(error, null, '[AccountListController] delete failed');
-      state = state.copyWith(error: error);
+      rethrow;
     } catch (error) {
-      if (!mounted) return;
       printError(error, null, '[AccountListController] delete failed');
-      state = state.copyWith(error: error);
+      rethrow;
     }
   }
 }

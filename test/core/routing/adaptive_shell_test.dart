@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import '../../helpers/test_database.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/app.dart';
+import 'package:hoomi_app/core/env.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
@@ -221,16 +222,22 @@ void main() {
   setUp(() async {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
-    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    SharedPreferences.setMockInitialValues({
+      'onboarding_complete': true,
+      // Enabled modules are device-local; turn the optional ones on so the
+      // drawer/sidebar assertions cover them.
+      Env.keyEnabledModules: <String>['expenses', 'food', 'utilities'],
+    });
     prefs = await SharedPreferences.getInstance();
   });
 
   Future<void> pumpShellApp(
     WidgetTester tester, {
     required double width,
+    double height = 2400,
     String initialLocation = Routes.dashboard_,
   }) async {
-    tester.view.physicalSize = Size(width, 2400);
+    tester.view.physicalSize = Size(width, height);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -247,6 +254,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...await hoomiAppTestOverrides(),
           authControllerProvider.overrideWith((ref) => controller),
           dashboardControllerProvider.overrideWith(
             (ref) => dashboardController,
@@ -279,9 +287,16 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  String currentLocation(WidgetTester tester, Finder finder) {
-    final context = tester.element(finder);
-    return GoRouter.of(context).routeInformationProvider.value.uri.path;
+  String routerLocation(WidgetTester tester) {
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HoomiApp)),
+    );
+    return container
+        .read(goRouterProvider)
+        .routeInformationProvider
+        .value
+        .uri
+        .path;
   }
 
   testWidgets('390 width renders bottom bar and module drawer button', (
@@ -317,12 +332,40 @@ void main() {
   ) async {
     await pumpShellApp(tester, width: 1200);
 
-    expect(find.text('Dashboard'), findsOneWidget);
+    // Primary destinations once (the drawer's own Dashboard entry is not
+    // repeated), then the module tree, plus the scan action the bottom bar
+    // would otherwise carry.
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Dashboard'), findsNothing);
     expect(find.text('Items'), findsOneWidget);
-    expect(find.text('Pantry'), findsOneWidget);
-    expect(find.text('Settings'), findsOneWidget);
-    expect(find.text('Sign Out'), findsOneWidget);
+    expect(find.text('More'), findsOneWidget);
+    expect(find.text('Expenses'), findsOneWidget);
+    expect(find.byTooltip('Scan'), findsOneWidget);
     expect(find.byTooltip('Open Module Drawer'), findsNothing);
+  });
+
+  testWidgets('landscape phone (800x360) rail scrolls instead of overflowing', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 800, height: 360);
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byTooltip('Scan'), findsOneWidget);
+  });
+
+  testWidgets('short desktop window (1000x420) sidebar scrolls', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 1000, height: 420);
+
+    expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(
+      find.text('Expenses'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Expenses'), findsOneWidget);
   });
 
   testWidgets('tapping primary destinations switches route content', (
@@ -333,15 +376,12 @@ void main() {
     await tester.tap(find.text('Items'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Inventory'), findsOneWidget);
-    expect(currentLocation(tester, find.text('Inventory')), '/items');
+    expect(routerLocation(tester), Routes.items_);
 
-    await tester.tap(find.text('Profile'));
+    await tester.tap(find.text('More'));
     await tester.pumpAndSettle();
 
-    final profileTitle = find.widgetWithText(AppBar, 'Profile');
-    expect(profileTitle, findsOneWidget);
-    expect(currentLocation(tester, profileTitle), '/profile');
+    expect(routerLocation(tester), Routes.more_);
   });
 
   testWidgets('compact /dashboard renders shell AppBar + bottom bar', (
@@ -362,7 +402,7 @@ void main() {
     // button must render so the screen's own AppBar can call openDrawer().
     expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
     expect(find.text('Scan'), findsOneWidget);
-    expect(find.text('Inventory'), findsOneWidget);
+    expect(routerLocation(tester), Routes.items_);
   });
 
   testWidgets('compact /settings shows drawer button (no bottom bar)', (
@@ -406,6 +446,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...await hoomiAppTestOverrides(),
           authControllerProvider.overrideWith((ref) => controller),
           dashboardControllerProvider.overrideWith(
             (ref) => _ShellDashboardController(),

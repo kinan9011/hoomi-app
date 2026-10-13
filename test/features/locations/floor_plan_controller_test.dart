@@ -21,6 +21,7 @@ class _FakeLocationsRepository extends LocationsRepository {
   Future<FloorPlan> uploadFloorPlan(
     String locationId,
     String filePath, {
+    String? filename,
     CancelToken? cancelToken,
   }) async {
     return floorPlanToReturn!;
@@ -45,7 +46,7 @@ class _FakeLocationsRepository extends LocationsRepository {
 }
 
 FloorPlanController _makeController(
-  _FakeLocationsRepository repo, {
+  LocationsRepository repo, {
   String locationId = 'loc-1',
 }) {
   return FloorPlanController(
@@ -178,4 +179,78 @@ void main() {
       expect(controller.state.loadStatus, FloorPlanLoadStatus.empty);
     });
   });
+
+  group('marker saves', () {
+    const m1 = FloorPlanMarker(id: 'a', x: 0.1, y: 0.1, itemId: 'i1');
+    const plan = FloorPlan(id: 'fp-1', locationId: 'loc-1', markers: [m1]);
+
+    test('moveMarker clamps and saves the new position', () async {
+      final repo = _ScriptedMarkers(plan);
+      final c = _makeController(repo);
+      await c.load();
+      expect(await c.moveMarker('a', const Offset(1.4, 0.5)), isTrue);
+      final saved = repo.puts.single.single;
+      expect(saved.x, 1.0);
+      expect(saved.y, 0.5);
+      expect(c.state.floorPlan!.markers.single.x, 1.0);
+    });
+
+    test('a failed save rolls the marker list back', () async {
+      final repo = _ScriptedMarkers(plan)..fail = true;
+      final c = _makeController(repo);
+      await c.load();
+      expect(await c.deleteMarker('a'), isFalse);
+      expect(c.state.floorPlan!.markers.single.id, 'a');
+      expect(c.state.mutationStatus, FloorPlanMutationStatus.failure);
+      expect(c.state.mutationKind, FloorPlanMutationKind.markers);
+    });
+
+    test('saves reach the server in order, each with the full list', () async {
+      final repo = _ScriptedMarkers(plan)..delay = true;
+      final c = _makeController(repo);
+      await c.load();
+      final first = c.addMarker(const Offset(0.5, 0.5), 'i2', 'Two');
+      final second = c.deleteMarker('a');
+      await Future.wait([first, second]);
+      expect(repo.puts, hasLength(2));
+      expect(repo.puts[0].map((m) => m.itemId), ['i1', 'i2']);
+      expect(repo.puts[1].map((m) => m.itemId), ['i2']);
+      expect(c.state.floorPlan!.markers.map((m) => m.itemId), ['i2']);
+    });
+
+    test('no state writes after dispose', () async {
+      final repo = _ScriptedMarkers(plan)..delay = true;
+      final c = _makeController(repo);
+      await c.load();
+      final pending = c.addMarker(const Offset(0.5, 0.5), 'i2', null);
+      c.dispose();
+      await pending; // must not throw "used after dispose"
+    });
+  });
+}
+
+class _ScriptedMarkers extends LocationsRepository {
+  _ScriptedMarkers(this.plan) : super(Dio());
+
+  final FloorPlan plan;
+  bool fail = false;
+  bool delay = false;
+  final List<List<FloorPlanMarker>> puts = [];
+
+  @override
+  Future<FloorPlan?> fetchFloorPlan(
+    String locationId, {
+    CancelToken? cancelToken,
+  }) async => plan;
+
+  @override
+  Future<void> updateFloorPlanMarkers(
+    String locationId,
+    List<FloorPlanMarker> markers, {
+    CancelToken? cancelToken,
+  }) async {
+    if (delay) await Future<void>.delayed(const Duration(milliseconds: 5));
+    puts.add(markers);
+    if (fail) throw DioException(requestOptions: RequestOptions(path: '/'));
+  }
 }

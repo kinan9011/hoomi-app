@@ -1,6 +1,6 @@
-// Status/timeline section (task 4/8). `validNextStatuses` from the backend
-// drives the only selectable options in the change-status dialog — never a
-// hardcoded status list (see status_timeline.md).
+// Status/timeline section. `validNextStatuses` from the backend drives the
+// only selectable options in the change-status dialog — never a hardcoded
+// status list (see status_timeline.md). Every status shown is localized.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -30,8 +30,7 @@ class WardrobeStatusTimelineSection extends StatelessWidget {
 
     final result = await showDialog<(String, String?)>(
       context: context,
-      builder: (dialogContext) =>
-          _ChangeStatusDialog(options: options, l10n: l10n),
+      builder: (dialogContext) => _ChangeStatusDialog(options: options),
     );
     if (result == null || !context.mounted) return;
 
@@ -58,23 +57,38 @@ class WardrobeStatusTimelineSection extends StatelessWidget {
     final currentStatus = timeline?.currentStatus;
     final events = timeline?.events ?? const <WardrobeStatusEvent>[];
     final locale = Localizations.localeOf(context).toString();
+    final dateFormat = DateFormat.yMMMd(locale).add_Hm();
+    final canChange =
+        canManage && (timeline?.validNextStatuses.isNotEmpty ?? false);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            if (currentStatus != null)
-              Chip(label: Text(formatWardrobeEnumValue(currentStatus))),
-            const Spacer(),
-            if (canManage && (timeline?.validNextStatuses.isNotEmpty ?? false))
-              TextButton.icon(
-                onPressed: () => _openChangeStatusDialog(context),
-                icon: const Icon(Icons.sync_alt_outlined),
-                label: Text(l10n.wardrobeDetailChangeStatusAction),
-              ),
-          ],
-        ),
+        if (currentStatus != null || canChange)
+          Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (currentStatus != null)
+                Chip(
+                  avatar: Icon(
+                    Icons.radio_button_checked,
+                    size: 16,
+                    color: colors.accent,
+                  ),
+                  label: Text(
+                    wardrobeLifecycleStatusLabel(l10n, currentStatus),
+                  ),
+                ),
+              if (canChange)
+                TextButton.icon(
+                  onPressed: () => _openChangeStatusDialog(context),
+                  icon: const Icon(Icons.sync_alt_outlined),
+                  label: Text(l10n.wardrobeDetailChangeStatusAction),
+                ),
+            ],
+          ),
         const SizedBox(height: HoomiSpacing.sm),
         if (events.isEmpty)
           Text(
@@ -82,54 +96,54 @@ class WardrobeStatusTimelineSection extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
           )
         else
-          Column(
-            children: [
-              for (final event in events)
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: HoomiSpacing.xs,
+          for (final event in events)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 6),
+                    child: Icon(Icons.circle, size: 8, color: colors.accent),
                   ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(Icons.circle, size: 8, color: colors.accent),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              formatWardrobeEnumValue(event.status),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            Text(
-                              DateFormat.yMMMd(
-                                locale,
-                              ).add_Hm().format(event.transitionedAt.toLocal()),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: colors.inkSoft,
-                              ),
-                            ),
-                          ],
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          wardrobeLifecycleStatusLabel(l10n, event.status),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
-                    ],
+                        if (event.reason != null &&
+                            event.reason!.trim().isNotEmpty)
+                          Text(
+                            event.reason!.trim(),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        Text(
+                          dateFormat.format(event.transitionedAt.toLocal()),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.inkSoft,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-            ],
-          ),
+                ],
+              ),
+            ),
       ],
     );
   }
 }
 
 class _ChangeStatusDialog extends StatefulWidget {
-  const _ChangeStatusDialog({required this.options, required this.l10n});
+  const _ChangeStatusDialog({required this.options});
 
   final List<String> options;
-  final AppLocalizations l10n;
 
   @override
   State<_ChangeStatusDialog> createState() => _ChangeStatusDialogState();
@@ -153,33 +167,44 @@ class _ChangeStatusDialogState extends State<_ChangeStatusDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = widget.l10n;
+    final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
       title: Text(l10n.wardrobeDetailChangeStatusAction),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          DropdownButtonFormField<String>(
-            initialValue: _selected,
-            items: [
-              for (final option in widget.options)
-                DropdownMenuItem(
-                  value: option,
-                  child: Text(formatWardrobeEnumValue(option)),
-                ),
-            ],
-            onChanged: (value) =>
-                setState(() => _selected = value ?? _selected),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          TextField(
-            controller: _reasonController,
-            decoration: InputDecoration(
-              labelText: l10n.wardrobeDetailLocationNote,
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DropdownButtonFormField<String>(
+              initialValue: _selected,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeDetailStatusNewLabel,
+              ),
+              items: [
+                for (final option in widget.options)
+                  DropdownMenuItem(
+                    value: option,
+                    child: Text(
+                      wardrobeLifecycleStatusLabel(l10n, option),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+              onChanged: (value) =>
+                  setState(() => _selected = value ?? _selected),
             ),
-          ),
-        ],
+            const SizedBox(height: HoomiSpacing.sm),
+            TextField(
+              controller: _reasonController,
+              maxLength: 500,
+              decoration: InputDecoration(
+                labelText: l10n.wardrobeDetailStatusReasonLabel,
+                counterText: '',
+              ),
+            ),
+          ],
+        ),
       ),
       actions: [
         TextButton(

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
 
@@ -105,6 +106,8 @@ enum LowStockSource { local, endpoint }
 
 final printingSpoolsControllerProvider =
     StateNotifierProvider<PrintingSpoolsController, PrintingSpoolsState>((ref) {
+      // Rebuild for the new collection after a group switch.
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingSpoolsController(
@@ -127,6 +130,10 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
   final CancelToken _cancelToken;
   Timer? _searchDebounce;
 
+  /// Bumped per [load]; an older response (e.g. the previous archived
+  /// filter) must not overwrite a newer one.
+  int _loadSeq = 0;
+
   @override
   void dispose() {
     _searchDebounce?.cancel();
@@ -134,6 +141,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
   }
 
   Future<void> load() async {
+    final seq = ++_loadSeq;
     state = state.copyWith(
       status: state.allSpools.isEmpty
           ? PrintingSpoolsStatus.loading
@@ -146,7 +154,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
         archived: state.archivedFilter,
         cancelToken: _cancelToken,
       );
-      if (!mounted) return;
+      if (!mounted || seq != _loadSeq) return;
       state = state.copyWith(
         status: spools.isEmpty
             ? PrintingSpoolsStatus.empty
@@ -160,7 +168,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
       unawaited(refreshLowStock());
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (!mounted || seq != _loadSeq) return;
       printError(error, null, '[PrintingSpoolsController] load failed');
       state = state.copyWith(
         status: state.allSpools.isEmpty
@@ -169,7 +177,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
         error: error,
       );
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || seq != _loadSeq) return;
       printError(error, null, '[PrintingSpoolsController] load failed');
       state = state.copyWith(
         status: state.allSpools.isEmpty
@@ -337,6 +345,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
             final fields = <String>[
               if (filament != null) filament.name,
               if (filament != null) filament.material,
+              if (filament != null) filament.colorName,
               spool.notes,
               if (spool.lotNumber != null) spool.lotNumber!,
             ];

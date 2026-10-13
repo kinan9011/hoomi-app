@@ -5,6 +5,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../data/printing_manufacturers_controller.dart';
 import '../../models/printing_models.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'printing_number_input.dart';
 
 /// AlertDialog for creating or editing a manufacturer.
 class PrintingManufacturerFormDialog extends ConsumerStatefulWidget {
@@ -65,13 +66,13 @@ class _PrintingManufacturerFormDialogState
     }
 
     setState(() => _submitting = true);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
 
     final name = _nameCtrl.text.trim();
     final comment = _commentCtrl.text;
-    final weightText = _emptySpoolWeightCtrl.text.trim();
-    final emptySpoolWeight = weightText.isEmpty
-        ? null
-        : double.tryParse(weightText);
+    // Validator guarantees a number (dot or comma decimal) or empty.
+    final emptySpoolWeight = parsePrintingDecimal(_emptySpoolWeightCtrl.text);
 
     try {
       final notifier = ref.read(
@@ -101,35 +102,22 @@ class _PrintingManufacturerFormDialogState
           ),
         );
       }
+      // The controller rethrows on failure, so reaching here means success.
       if (!mounted) return;
-      final state = ref.read(printingManufacturersControllerProvider);
-      if (state.mutationStatus == PrintingManufacturersMutationStatus.failure) {
-        setState(() => _submitting = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              _isEditing
-                  ? l10n.printingManufacturersDialogUpdateError
-                  : l10n.printingManufacturersDialogCreateError,
-            ),
+      navigator.pop();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            _isEditing
+                ? l10n.printingManufacturersDialogUpdateSuccess
+                : l10n.printingManufacturersDialogCreateSuccess,
           ),
-        );
-      } else {
-        Navigator.of(context).pop();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              _isEditing
-                  ? l10n.printingManufacturersDialogUpdateSuccess
-                  : l10n.printingManufacturersDialogCreateSuccess,
-            ),
-          ),
-        );
-      }
+        ),
+      );
     } catch (_) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(
           content: Text(
             _isEditing
@@ -165,6 +153,7 @@ class _PrintingManufacturerFormDialogState
                 TextFormField(
                   key: const ValueKey('manufacturerName'),
                   controller: _nameCtrl,
+                  textInputAction: TextInputAction.next,
                   decoration: InputDecoration(
                     labelText: l10n.printingManufacturersDialogNameLabel,
                   ),
@@ -190,6 +179,13 @@ class _PrintingManufacturerFormDialogState
                   decoration: InputDecoration(
                     labelText: l10n.printingManufacturersDialogWeightLabel,
                   ),
+                  validator: (v) {
+                    if ((v ?? '').trim().isEmpty) return null;
+                    final n = parsePrintingDecimal(v!);
+                    return n == null || n < 0
+                        ? l10n.printingFilamentFormNumberInvalid
+                        : null;
+                  },
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
@@ -209,7 +205,7 @@ class _PrintingManufacturerFormDialogState
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: _submitting ? null : () => Navigator.of(context).pop(),
           child: Text(l10n.printingManufacturersDialogDismiss),
         ),
         FilledButton(

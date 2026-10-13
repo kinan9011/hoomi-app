@@ -117,13 +117,13 @@ class _HistoryRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: HoomiSpacing.sm,
                   children: [
                     Text(
                       _sourceLabel(l10n, entry.source),
                       style: textTheme.bodyMedium,
                     ),
-                    const SizedBox(width: HoomiSpacing.sm),
                     Text(
                       deltaText,
                       style: textTheme.bodyMedium?.copyWith(
@@ -135,7 +135,7 @@ class _HistoryRow extends StatelessWidget {
                 ),
                 if (entry.printJobId != null && entry.printJobId!.isNotEmpty)
                   Text(
-                    'Job ${entry.printJobId}',
+                    l10n.printingWeightHistoryJobRef(entry.printJobId!),
                     style: textTheme.bodySmall?.copyWith(
                       color: colors.inkMuted,
                     ),
@@ -144,7 +144,9 @@ class _HistoryRow extends StatelessWidget {
                   ),
                 if (entry.createdAt != null)
                   Text(
-                    DateFormat('MMM d, y HH:mm').format(entry.createdAt!),
+                    DateFormat.yMMMd(
+                      Localizations.localeOf(context).toString(),
+                    ).add_Hm().format(entry.createdAt!),
                     style: textTheme.bodySmall?.copyWith(
                       color: colors.inkMuted,
                     ),

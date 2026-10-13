@@ -80,8 +80,11 @@ class TagGroupsListController extends StateNotifier<TagGroupsListState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
+    // Refreshes keep the current list on screen instead of flashing a spinner.
     state = state.copyWith(
-      status: TagGroupsListStatus.loading,
+      status: state.groups.isEmpty
+          ? TagGroupsListStatus.loading
+          : TagGroupsListStatus.loaded,
       clearError: true,
     );
     try {
@@ -145,45 +148,76 @@ class TagGroupsListController extends StateNotifier<TagGroupsListState> {
         cancelToken: _cancelToken,
       );
       if (!mounted) return;
-      state = state.copyWith(groups: [...state.groups, created]);
+      state = state.copyWith(
+        groups: [...state.groups, created],
+        clearError: true,
+      );
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, null, '[TagGroupsListController] create failed');
-      state = state.copyWith(error: error);
       rethrow;
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[TagGroupsListController] create failed');
-      state = state.copyWith(error: error);
       rethrow;
     }
   }
 
+  /// True when another group already uses [name] (trimmed, case-insensitive).
+  bool isNameTaken(String name, {String? exceptId}) {
+    final needle = name.trim().toLowerCase();
+    return state.groups.any(
+      (g) => g.id != exceptId && g.name.trim().toLowerCase() == needle,
+    );
+  }
+
+  /// PUT /tag-groups/{id} — rename a group.
+  Future<void> rename(String id, String name) async {
+    try {
+      final updated = await _repository.updateTagGroup(
+        id,
+        TagGroupUpdate(name: name),
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        groups: [for (final g in state.groups) g.id == id ? updated : g],
+        clearError: true,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (mounted) {
+        printError(error, null, '[TagGroupsListController] rename failed');
+      }
+      rethrow;
+    } catch (error) {
+      if (mounted) {
+        printError(error, null, '[TagGroupsListController] rename failed');
+      }
+      rethrow;
+    }
+  }
+
+  /// Optimistic delete; restores the group at its original position on error.
   Future<void> delete(String id) async {
-    final removed = state.groups.where((g) => g.id == id).toList();
-    final updated = state.groups
-        .where((g) => g.id != id)
-        .toList(growable: false);
-    state = state.copyWith(groups: updated);
+    final previous = state.groups;
+    state = state.copyWith(
+      groups: previous.where((g) => g.id != id).toList(growable: false),
+    );
     try {
       await _repository.deleteTagGroup(id, cancelToken: _cancelToken);
+      if (mounted) state = state.copyWith(clearError: true);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, null, '[TagGroupsListController] delete failed');
-      if (removed.isNotEmpty) {
-        state = state.copyWith(groups: [...state.groups, ...removed]);
-      }
-      state = state.copyWith(error: error);
+      state = state.copyWith(groups: previous);
       rethrow;
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[TagGroupsListController] delete failed');
-      if (removed.isNotEmpty) {
-        state = state.copyWith(groups: [...state.groups, ...removed]);
-      }
-      state = state.copyWith(error: error);
+      state = state.copyWith(groups: previous);
       rethrow;
     }
   }

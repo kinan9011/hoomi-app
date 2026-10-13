@@ -21,6 +21,9 @@ final cachedDashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
       final id = ref.read(activeGroupIdProvider);
       return id == null ? null : groupIdHash(id);
     },
+    // Unknown connectivity (still loading / errored) counts as online so the
+    // first read goes to the network rather than a possibly stale cache.
+    isOnline: () => ref.read(onlineStatusProvider).valueOrNull ?? true,
   );
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
     final wasOnline = prev?.valueOrNull ?? false;

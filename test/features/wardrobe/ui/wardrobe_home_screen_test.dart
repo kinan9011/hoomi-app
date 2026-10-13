@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/quick_action_card.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_dashboard_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_items_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status.dart';
@@ -103,6 +104,10 @@ class _ScreenItemsController extends WardrobeItemsController {
   @override
   Future<void> loadSavedViews() async {}
 
+  // initState refreshes an already-loaded list quietly.
+  @override
+  void scheduleQuietReload({Duration delay = Duration.zero}) {}
+
   WardrobeBulkResult? Function(String op, List<String> itemIds)? onBulkApply;
 
   @override
@@ -164,6 +169,7 @@ void main() {
     WardrobeBulkResult? Function(String op, List<String> itemIds)? onBulkApply,
     WardrobeRebuildStatsResponse Function()? onRebuildStats,
     _FakeWardrobeTransferRepository? transferRepository,
+    bool settle = true,
   }) async {
     // The home screen is a single long CustomScrollView (status card, quick
     // actions, unknown-location banner, search/filter toolbar, item list,
@@ -219,7 +225,11 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump();
+    }
   }
 
   WardrobeItemsState loadedItemsState() => const WardrobeItemsState(
@@ -471,7 +481,7 @@ void main() {
       itemsState: loadedItemsState().copyWith(savedViews: [pinnedView]),
     );
 
-    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.tap(find.byTooltip('Wardrobe tools'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Saved views').last);
     await tester.pumpAndSettle();
@@ -497,7 +507,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.tap(find.byTooltip('Wardrobe tools'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Saved views').last);
     await tester.pumpAndSettle();
@@ -639,7 +649,7 @@ void main() {
       },
     );
 
-    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.tap(find.byTooltip('Wardrobe tools'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Rebuild stats').last);
     await tester.pumpAndSettle();
@@ -655,7 +665,7 @@ void main() {
   testWidgets('an owner sees the import menu item', (tester) async {
     await pumpHome(tester, itemsState: loadedItemsState());
 
-    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.tap(find.byTooltip('Wardrobe tools'));
     await tester.pumpAndSettle();
 
     expect(find.text('Import'), findsOneWidget);
@@ -671,9 +681,13 @@ void main() {
         transferRepository: transferRepository,
       );
 
-      await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+      await tester.tap(find.byTooltip('Wardrobe tools'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Export CSV'));
+      // getTemporaryDirectory/File work completes on the real event loop.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
       await tester.pumpAndSettle();
 
       expect(transferRepository.lastExportPath, endsWith('.csv'));
@@ -698,15 +712,191 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.tap(find.byTooltip('Wardrobe tools'));
     await tester.pumpAndSettle();
 
     expect(find.text('Import'), findsNothing);
     expect(find.text('Export CSV'), findsNothing);
     expect(
       find.text('Shared links'),
-      findsOneWidget,
-      reason: 'list is readable by any member',
+      findsNothing,
+      reason: 'WR52: the share list is owner-only',
     );
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(QuickActionCard),
+        matching: find.text('AI'),
+      ),
+      findsNothing,
+      reason: 'WR52: the AI area is owner-only',
+    );
+  });
+
+  // ─── Audit 2026-10-13 ──────────────────────────────────────────────────────
+
+  testWidgets('the initial load shows a loading message, not the load error', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(
+        status: WardrobeItemsStatus.loading,
+        items: const [],
+      ),
+      // The spinner never settles.
+      settle: false,
+    );
+
+    expect(find.text('Loading your wardrobe…'), findsOneWidget);
+    expect(find.text("Couldn't load your items"), findsNothing);
+  });
+
+  testWidgets('quick actions link every Wardrobe destination exactly once', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState(),
+      capabilities: const WardrobeCapabilities(
+        canRead: true,
+        canManageItems: true,
+        canManageLifecycle: true,
+        canManagePlanning: true,
+        canManageSharing: true,
+        canManageAI: true,
+      ),
+    );
+
+    for (final label in [
+      'Today',
+      'Looks',
+      'Calendar',
+      'Lending',
+      'Trips',
+      'Wishlist',
+      'Reports',
+      'AI',
+    ]) {
+      expect(
+        find.descendant(
+          of: find.byType(QuickActionCard),
+          matching: find.text(label),
+        ),
+        findsOneWidget,
+        reason: label,
+      );
+    }
+    // The old duplicated "Browse Wardrobe" list is gone.
+    expect(find.text('Browse Wardrobe'), findsNothing);
+  });
+
+  testWidgets('the overview counts items from the live item list', (
+    tester,
+  ) async {
+    const shoes = WardrobeItem(
+      id: 'item-2',
+      groupId: 'g',
+      name: 'Running shoes',
+      attributes: WardrobeItemAttributes(wardrobeType: 'shoes'),
+    );
+    // The dashboard fixture says 1 item; the list has 2 (e.g. one created
+    // since the dashboard loaded).
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(items: const [_blazer, shoes]),
+    );
+
+    expect(find.text('2 items'), findsOneWidget);
+    expect(find.text('0 worn today'), findsOneWidget);
+  });
+
+  testWidgets('the sort menu reorders the list', (tester) async {
+    const alpine = WardrobeItem(
+      id: 'item-0',
+      groupId: 'g',
+      name: 'Alpine coat',
+      attributes: WardrobeItemAttributes(wardrobeType: 'clothing'),
+    );
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(items: const [_blazer, alpine]),
+    );
+
+    double top(String name) => tester.getTopLeft(find.text(name)).dy;
+    expect(top('Alpine coat'), lessThan(top('Navy blazer')));
+
+    await tester.tap(find.byTooltip('Sort items'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Name (Z–A)'));
+    await tester.pumpAndSettle();
+
+    expect(top('Navy blazer'), lessThan(top('Alpine coat')));
+  });
+
+  testWidgets('an applied saved view that is not pinned shows a clearable '
+      'chip', (tester) async {
+    const unpinned = WardrobeSavedView(
+      id: 'view-2',
+      userId: 'u',
+      groupId: 'g',
+      name: 'Summer',
+    );
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(
+        savedViews: const [unpinned],
+        appliedSavedViewId: 'view-2',
+        searchStatus: WardrobeSearchStatus.loaded,
+        searchHits: const [
+          WardrobeSearchHit(
+            itemId: 'item-1',
+            name: 'Navy blazer',
+            wardrobeType: 'clothing',
+          ),
+        ],
+      ),
+    );
+
+    expect(find.text('Saved view: Summer'), findsOneWidget);
+    expect(find.byTooltip('Clear this saved view'), findsOneWidget);
+  });
+
+  testWidgets('grid view at 320 px, Arabic, 200% text has no overflow', (
+    tester,
+  ) async {
+    final many = [
+      for (var i = 0; i < 6; i++)
+        WardrobeItem(
+          id: 'item-$i',
+          groupId: 'g',
+          name: 'A rather long wardrobe item name number $i',
+          attributes: const WardrobeItemAttributes(
+            wardrobeType: 'accessory',
+            category: 'outerwear',
+          ),
+        ),
+    ];
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(items: many),
+      size: const Size(320, 1600),
+      locale: const Locale('ar'),
+      textScale: 2,
+    );
+
+    // Switch to the grid (tooltip is localized).
+    final l10n = await AppLocalizations.delegate.load(const Locale('ar'));
+    await tester.ensureVisible(find.byTooltip(l10n.wardrobeViewGrid));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(l10n.wardrobeViewGrid));
+    await tester.pumpAndSettle();
+    expect(find.byType(WardrobeItemGridCard), findsWidgets);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -6000));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../models/supplies_models.dart';
 import 'supplies_repository.dart';
+import 'supplies_sync.dart';
 
 enum SuppliesCategoriesStatus { initial, loading, loaded, empty, failure }
 
@@ -90,10 +91,19 @@ final suppliesCategoriesControllerProvider =
     >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return SuppliesCategoriesController(
+      late final SuppliesCategoriesController controller;
+      controller = SuppliesCategoriesController(
         repository: ref.read(suppliesRepositoryProvider),
         cancelToken: cancelToken,
+        onWrite: () => notifySuppliesDataChanged(ref, source: controller),
       )..load();
+      // Item writes change item counts; category writes change item labels.
+      watchSuppliesDataChanges(
+        ref,
+        onChange: controller.reloadSilently,
+        owner: () => controller,
+      );
+      return controller;
     });
 
 class SuppliesCategoriesController
@@ -101,12 +111,29 @@ class SuppliesCategoriesController
   SuppliesCategoriesController({
     required SuppliesRepository repository,
     required CancelToken cancelToken,
+    void Function()? onWrite,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _onWrite = onWrite,
        super(const SuppliesCategoriesState.initial());
 
   final SuppliesRepository _repository;
   final CancelToken _cancelToken;
+
+  /// Reports a successful write so item screens show renamed/removed
+  /// categories.
+  final void Function()? _onWrite;
+
+  /// True when another category already uses [name] (case-insensitive).
+  /// The form checks first; the server's unique index answers 409.
+  bool isNameTaken(String name, {String? exceptId}) {
+    final wanted = name.trim().toLowerCase();
+    return state.categories.any(
+      (c) => c.id != exceptId && c.name.trim().toLowerCase() == wanted,
+    );
+  }
+
+  Future<void> reloadSilently() => _reload();
 
   Future<void> load() async {
     state = state.copyWith(
@@ -152,6 +179,7 @@ class SuppliesCategoriesController
     );
     try {
       await _repository.createCategory(request, cancelToken: _cancelToken);
+      _onWrite?.call();
       await _reload();
       if (!mounted) return;
       state = state.copyWith(
@@ -190,6 +218,7 @@ class SuppliesCategoriesController
     );
     try {
       await _repository.updateCategory(id, request, cancelToken: _cancelToken);
+      _onWrite?.call();
       await _reload();
       if (!mounted) return;
       state = state.copyWith(
@@ -228,6 +257,7 @@ class SuppliesCategoriesController
     );
     try {
       await _repository.deleteCategory(id, cancelToken: _cancelToken);
+      _onWrite?.call();
       await _reload();
       if (!mounted) return;
       state = state.copyWith(

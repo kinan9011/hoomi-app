@@ -271,8 +271,8 @@ void main() {
       );
       await controller.refresh();
 
-      final ok = await controller.evaluateWarnings();
-      expect(ok, isTrue);
+      final count = await controller.evaluateWarnings();
+      expect(count, 1);
     });
   });
 

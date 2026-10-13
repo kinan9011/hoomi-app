@@ -90,7 +90,8 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
               (item) => _LinkCandidate(
                 id: item.id,
                 name: item.name,
-                subtitle: '${item.quantity} ${item.unit.toJson()}'.trim(),
+                quantity: item.quantity,
+                unitName: item.unit.name,
                 isFoodItem: true,
               ),
             )
@@ -104,7 +105,8 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
               (item) => _LinkCandidate(
                 id: item.id,
                 name: item.name,
-                subtitle: '${item.quantity} ${item.unit.toJson()}'.trim(),
+                quantity: item.quantity,
+                unitName: item.unit.name,
                 isFoodItem: false,
               ),
             )
@@ -246,12 +248,18 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
       children: [
         ListView.separated(
           itemCount: _results.length,
-          separatorBuilder: (_, __) => const Divider(height: 1),
+          separatorBuilder: (_, _) => const Divider(height: 1),
           itemBuilder: (context, index) {
             final item = _results[index];
             return ListTile(
-              title: Text(item.name),
-              subtitle: item.subtitle.isEmpty ? null : Text(item.subtitle),
+              title: Text(
+                item.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              subtitle: Text(
+                '${item.quantity} ${l10n.foodUnitName(item.unitName)}',
+              ),
               trailing: Icon(shoppingForwardIcon(context)),
               onTap: () => Navigator.of(context).pop(
                 ShoppingItemLinkResult(
@@ -277,12 +285,16 @@ class _LinkCandidate {
   const _LinkCandidate({
     required this.id,
     required this.name,
-    required this.subtitle,
+    required this.quantity,
+    required this.unitName,
     required this.isFoodItem,
   });
 
   final String id;
   final String name;
-  final String subtitle;
+  final num quantity;
+
+  /// `PantryUnit.name`, localized at build time.
+  final String unitName;
   final bool isFoodItem;
 }

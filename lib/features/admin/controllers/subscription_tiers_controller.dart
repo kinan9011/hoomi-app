@@ -1,5 +1,3 @@
-// ignore_for_file: unused_import
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,35 +8,34 @@ import '../models/admin_models.dart';
 class SubscriptionTiersState {
   const SubscriptionTiersState({
     required this.tiers,
-    this.sectionError,
     this.isSubmitting = false,
     this.deletingId,
   });
 
   const SubscriptionTiersState.initial()
     : tiers = const AsyncLoading(),
-      sectionError = null,
       isSubmitting = false,
       deletingId = null;
 
   final AsyncValue<List<SubscriptionTier>> tiers;
-  final String? sectionError;
   final bool isSubmitting;
   final String? deletingId;
 
+  /// Tiers a user can be given. The backend answers 422 for inactive
+  /// (soft-deleted) tiers.
+  List<SubscriptionTier> get assignableTiers => [
+    for (final tier in tiers.valueOrNull ?? const <SubscriptionTier>[])
+      if (tier.isActive) tier,
+  ];
+
   SubscriptionTiersState copyWith({
     AsyncValue<List<SubscriptionTier>>? tiers,
-    String? sectionError,
-    bool clearSectionError = false,
     bool? isSubmitting,
     String? deletingId,
     bool clearDeletingId = false,
   }) {
     return SubscriptionTiersState(
       tiers: tiers ?? this.tiers,
-      sectionError: clearSectionError
-          ? null
-          : (sectionError ?? this.sectionError),
       isSubmitting: isSubmitting ?? this.isSubmitting,
       deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
     );
@@ -46,9 +43,10 @@ class SubscriptionTiersState {
 }
 
 final subscriptionTiersControllerProvider =
-    StateNotifierProvider<SubscriptionTiersController, SubscriptionTiersState>((
-      ref,
-    ) {
+    StateNotifierProvider.autoDispose<
+      SubscriptionTiersController,
+      SubscriptionTiersState
+    >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return SubscriptionTiersController(
@@ -69,94 +67,74 @@ class SubscriptionTiersController
   final AdminRepository _repository;
   final CancelToken _cancelToken;
 
+  /// Loads every tier, inactive ones included. A refresh keeps the current
+  /// list on screen.
   Future<void> load() async {
-    state = state.copyWith(tiers: const AsyncLoading());
+    if (!state.tiers.hasValue) {
+      state = state.copyWith(tiers: const AsyncLoading());
+    }
     try {
       final data = await _repository.fetchTiers(cancelToken: _cancelToken);
-      state = state.copyWith(tiers: AsyncData(data));
+      if (mounted) state = state.copyWith(tiers: AsyncData(data));
     } on DioException catch (e, stack) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, stack, '[SubscriptionTiersController] load failed');
-      state = state.copyWith(tiers: AsyncError(e, stack));
+      if (mounted) state = state.copyWith(tiers: AsyncError(e, stack));
     } catch (error, stack) {
       printError(error, stack, '[SubscriptionTiersController] load failed');
-      state = state.copyWith(tiers: AsyncError(error, stack));
+      if (mounted) state = state.copyWith(tiers: AsyncError(error, stack));
     }
   }
 
-  Future<void> createTier(SubscriptionTierInput input) async {
-    state = state.copyWith(isSubmitting: true, clearSectionError: true);
-    try {
-      await _repository.createTier(input, cancelToken: _cancelToken);
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[SubscriptionTiersController] createTier failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
-      return;
-    } catch (error) {
-      printError(
-        error,
-        null,
-        '[SubscriptionTiersController] createTier failed',
-      );
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
-      return;
-    }
+  /// Returns true when the tier was created.
+  Future<bool> createTier(SubscriptionTierInput input) => _submit(
+    'createTier',
+    () => _repository.createTier(input, cancelToken: _cancelToken),
+  );
+
+  /// Returns true when the tier was saved.
+  Future<bool> updateTier(String id, SubscriptionTierInput input) => _submit(
+    'updateTier',
+    () => _repository.updateTier(id, input, cancelToken: _cancelToken),
+  );
+
+  Future<bool> _submit(String name, Future<void> Function() request) async {
+    if (state.isSubmitting) return false;
+    state = state.copyWith(isSubmitting: true);
+    final ok = await _run(name, request);
+    if (!mounted) return ok;
     state = state.copyWith(isSubmitting: false);
+    if (ok) await load();
+    return ok;
   }
 
-  Future<void> updateTier(String id, SubscriptionTierInput input) async {
-    state = state.copyWith(isSubmitting: true, clearSectionError: true);
-    try {
-      await _repository.updateTier(id, input, cancelToken: _cancelToken);
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[SubscriptionTiersController] updateTier failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
-      return;
-    } catch (error) {
-      printError(
-        error,
-        null,
-        '[SubscriptionTiersController] updateTier failed',
-      );
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
-      return;
-    }
-    state = state.copyWith(isSubmitting: false);
-  }
-
-  Future<void> deleteTier(String id) async {
-    if (state.deletingId == id) return;
-    state = state.copyWith(deletingId: id, clearSectionError: true);
-    try {
-      await _repository.deleteTier(id, cancelToken: _cancelToken);
-      await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[SubscriptionTiersController] deleteTier failed');
-      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
-      return;
-    } catch (error) {
-      printError(
-        error,
-        null,
-        '[SubscriptionTiersController] deleteTier failed',
-      );
-      state = state.copyWith(
-        clearDeletingId: true,
-        sectionError: error.toString(),
-      );
-      return;
-    }
+  /// Soft-deletes a tier: the backend marks it inactive, existing
+  /// subscribers keep it. Returns true on success.
+  Future<bool> deleteTier(String id) async {
+    if (state.deletingId != null) return false;
+    state = state.copyWith(deletingId: id);
+    final ok = await _run(
+      'deleteTier',
+      () => _repository.deleteTier(id, cancelToken: _cancelToken),
+    );
+    if (!mounted) return ok;
     state = state.copyWith(clearDeletingId: true);
+    if (ok) await load();
+    return ok;
+  }
+
+  Future<bool> _run(String name, Future<void> Function() request) async {
+    try {
+      await request();
+      return true;
+    } on DioException catch (e, st) {
+      if (e.type != DioExceptionType.cancel) {
+        printError(e, st, '[SubscriptionTiersController] $name failed');
+      }
+      return false;
+    } catch (e, st) {
+      printError(e, st, '[SubscriptionTiersController] $name failed');
+      return false;
+    }
   }
 }

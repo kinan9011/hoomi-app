@@ -1,244 +1,420 @@
-import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:hoomi_app/features/admin/controllers/landing_page_controller.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
+import 'package:hoomi_app/features/admin/controllers/ai_config_controller.dart';
 import 'package:hoomi_app/features/admin/controllers/auth_providers_controller.dart';
 import 'package:hoomi_app/features/admin/controllers/backup_controller.dart';
+import 'package:hoomi_app/features/admin/controllers/landing_page_controller.dart';
 import 'package:hoomi_app/features/admin/controllers/modules_controller.dart';
 import 'package:hoomi_app/features/admin/data/admin_repository.dart';
 import 'package:hoomi_app/features/admin/models/admin_models.dart';
 
 class MockAdminRepository extends Mock implements AdminRepository {}
 
+const _google = AuthProvider(
+  slug: 'google',
+  type: 'oauth2',
+  preset: 'google',
+  enabled: true,
+  displayName: 'Google',
+  clientId: 'cid',
+  scopes: ['openid'],
+  allowedDomains: ['example.com'],
+);
+
 void main() {
-  late MockAdminRepository mockRepo;
+  late MockAdminRepository repo;
 
   setUpAll(() {
     registerFallbackValue(
-      const AuthProviderInput(
-        name: '',
-        clientId: '',
-        clientSecret: '',
-        callbackUrl: null,
-        enabled: false,
-      ),
+      const AuthProviderInput(slug: '', displayName: '', clientId: ''),
     );
+    registerFallbackValue(const McpConfig());
+    registerFallbackValue(const LandingPageContent());
+    registerFallbackValue(const BackupScheduleInput(name: ''));
   });
 
-  setUp(() {
-    mockRepo = MockAdminRepository();
-  });
+  setUp(() => repo = MockAdminRepository());
 
-  // CTR28-01: LandingPageController.load()
+  ProviderContainer containerWith(List<Override> overrides) {
+    final container = ProviderContainer(overrides: overrides);
+    addTearDown(container.dispose);
+    return container;
+  }
+
   group('LandingPageController', () {
-    test(
-      'CTR28-01: load() sets state.content to AsyncData<LandingPageContent>',
-      () async {
-        when(
-          () =>
-              mockRepo.fetchLandingPage(cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer(
-          (_) async => const LandingPageContent(customHtml: '<html></html>'),
-        );
+    test('save merges mode/html into the loaded document', () async {
+      const loaded = LandingPageContent(
+        mode: 'visual',
+        source: {
+          'mode': 'visual',
+          'hero': {'title': 'Hi'},
+        },
+      );
+      when(
+        () => repo.fetchLandingPage(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => loaded);
+      when(
+        () =>
+            repo.saveLandingPage(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (inv) async => inv.positionalArguments.first as LandingPageContent,
+      );
+      final container = containerWith([
+        landingPageControllerProvider.overrideWith(
+          (ref) => LandingPageController(
+            repository: repo,
+            cancelToken: CancelToken(),
+          ),
+        ),
+      ]);
+      final notifier = container.read(landingPageControllerProvider.notifier);
+      await notifier.load();
 
-        final container = ProviderContainer(
-          overrides: [
-            landingPageControllerProvider.overrideWith(
-              (ref) => LandingPageController(
-                repository: mockRepo,
-                cancelToken: CancelToken(),
-              ),
-            ),
-          ],
-        );
-        addTearDown(container.dispose);
+      final saved = await notifier.save(mode: 'code', customHtml: '<p>x</p>');
 
-        final notifier = container.read(landingPageControllerProvider.notifier);
-        await notifier.load();
-
-        final state = container.read(landingPageControllerProvider);
-        expect(state.content, isA<AsyncData<LandingPageContent>>());
-      },
-    );
+      expect(saved?.mode, 'code');
+      final sent =
+          verify(
+                () => repo.saveLandingPage(
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as LandingPageContent;
+      expect(sent.source['hero'], {'title': 'Hi'});
+      expect(sent.customHtml, '<p>x</p>');
+    });
   });
 
-  // CTR28-02: AuthProvidersController.createProvider()
   group('AuthProvidersController', () {
-    test(
-      'CTR28-02: createProvider(input) re-triggers load (state.providers updated)',
-      () async {
-        final input = AuthProviderInput(
-          name: 'Google',
-          clientId: 'cid',
-          clientSecret: 'secret',
-          callbackUrl: null,
-          enabled: true,
-        );
-        final provider = AuthProvider(
-          id: 'p1',
-          name: 'Google',
-          clientId: 'cid',
-          clientSecret: null,
-          callbackUrl: null,
-          enabled: true,
-        );
+    AuthProvidersController build(ProviderContainer c) =>
+        c.read(authProvidersControllerProvider.notifier);
 
-        when(
-          () => mockRepo.fetchAuthProviders(
-            cancelToken: any(named: 'cancelToken'),
+    late ProviderContainer container;
+
+    setUp(() {
+      when(
+        () => repo.fetchAuthProviders(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [_google]);
+      container = containerWith([
+        authProvidersControllerProvider.overrideWith(
+          (ref) => AuthProvidersController(
+            repository: repo,
+            cancelToken: CancelToken(),
           ),
-        ).thenAnswer((_) async => [provider]);
+        ),
+      ]);
+    });
 
-        when(
-          () => mockRepo.createAuthProvider(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
+    test('setEnabled sends the full provider with an empty secret', () async {
+      when(
+        () => repo.updateAuthProvider(
+          'google',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _google.copyWith(enabled: false));
+      await build(container).load();
+
+      expect(await build(container).setEnabled(_google, false), isTrue);
+
+      final input =
+          verify(
+                () => repo.updateAuthProvider(
+                  'google',
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as AuthProviderInput;
+      expect(input.enabled, isFalse);
+      expect(input.clientSecret, isEmpty);
+      expect(input.scopes, ['openid']);
+      expect(input.allowedDomains, ['example.com']);
+      expect(
+        container
+            .read(authProvidersControllerProvider)
+            .providers
+            .value!
+            .single
+            .enabled,
+        isFalse,
+      );
+    });
+
+    test('a 409 delete reports linked users instead of an error', () async {
+      when(
+        () => repo.deleteAuthProvider(
+          'google',
+          force: false,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const ConflictException(message: 'linked'));
+      await build(container).load();
+
+      final result = await build(container).deleteProvider('google');
+
+      expect(result, AuthProviderDeleteResult.hasLinkedUsers);
+      final state = container.read(authProvidersControllerProvider);
+      expect(state.sectionError, isNull);
+      expect(state.deletingSlug, isNull);
+    });
+
+    test('create appends the returned provider without reloading', () async {
+      const github = AuthProvider(slug: 'github', displayName: 'GitHub');
+      when(
+        () => repo.createAuthProvider(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => github);
+      await build(container).load();
+
+      expect(
+        await build(container).createProvider(
+          const AuthProviderInput(
+            slug: 'github',
+            displayName: 'GitHub',
+            clientId: 'x',
+            clientSecret: 'y',
           ),
-        ).thenAnswer((_) async => provider);
+        ),
+        isTrue,
+      );
 
-        final container = ProviderContainer(
-          overrides: [
-            authProvidersControllerProvider.overrideWith(
-              (ref) => AuthProvidersController(
-                repository: mockRepo,
-                cancelToken: CancelToken(),
-              ),
-            ),
-          ],
-        );
-        addTearDown(container.dispose);
-
-        final notifier = container.read(
-          authProvidersControllerProvider.notifier,
-        );
-        await notifier.createProvider(input);
-
-        final state = container.read(authProvidersControllerProvider);
-        expect(state.providers, isA<AsyncData<List<AuthProvider>>>());
-      },
-    );
+      expect(
+        container
+            .read(authProvidersControllerProvider)
+            .providers
+            .value!
+            .map((p) => p.slug),
+        ['google', 'github'],
+      );
+      verify(
+        () => repo.fetchAuthProviders(cancelToken: any(named: 'cancelToken')),
+      ).called(1);
+    });
   });
 
-  // CTR28-03: BackupController.startExport()
+  group('AiConfigController', () {
+    test('only a changed draft is dirty and saved', () async {
+      const stored = McpConfig(enabled: true);
+      when(
+        () => repo.fetchMcpConfig(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => stored);
+      when(
+        () => repo.saveMcpConfig(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((inv) async => inv.positionalArguments.first as McpConfig);
+      final container = containerWith([
+        aiConfigControllerProvider.overrideWith(
+          (ref) =>
+              AiConfigController(repository: repo, cancelToken: CancelToken()),
+        ),
+      ]);
+      final notifier = container.read(aiConfigControllerProvider.notifier);
+      await notifier.load();
+
+      notifier.update((c) => c.copyWith(accessLevel: 'full'));
+      expect(container.read(aiConfigControllerProvider).isDirty, isTrue);
+      notifier.update((c) => c.copyWith(accessLevel: 'read_only'));
+      expect(container.read(aiConfigControllerProvider).isDirty, isFalse);
+
+      notifier.update((c) => c.copyWith(adminOperations: true));
+      expect(await notifier.save(), isTrue);
+      final state = container.read(aiConfigControllerProvider);
+      expect(state.isDirty, isFalse);
+      expect(state.config.value?.adminOperations, isTrue);
+    });
+  });
+
   group('BackupController', () {
-    test(
-      'CTR28-03: startExport sets state.isExporting to true while job running',
-      () async {
-        // Use a Completer to pause startExport so we can check isExporting=true
-        // before the async repository call completes.
-        final completer = Completer<BackupJob>();
+    late ProviderContainer container;
+    BackupController notifier() =>
+        container.read(backupControllerProvider.notifier);
 
-        when(
-          () => mockRepo.startExport(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
+    setUp(() {
+      when(
+        () => repo.fetchBackups(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => <BackupFile>[]);
+      when(
+        () => repo.fetchSchedules(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => <BackupSchedule>[]);
+      when(
+        () => repo.fetchBackupJobs(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => <BackupJob>[]);
+      container = containerWith([
+        backupControllerProvider.overrideWith(
+          (ref) => BackupController(
+            repository: repo,
+            cancelToken: CancelToken(),
+            pollInterval: const Duration(milliseconds: 5),
           ),
-        ).thenAnswer((_) => completer.future);
+        ),
+      ]);
+    });
 
-        // fetchBackupJob called during polling — returns completed job
-        when(
-          () => mockRepo.fetchBackupJob(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer(
-          (_) async =>
-              BackupJob(id: 'job1', status: 'completed', progress: 1.0),
-        );
+    test('export polls the job until it completes, then reloads', () async {
+      when(
+        () => repo.startExport(
+          const [],
+          includeAttachments: true,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => 'job-1');
+      var polls = 0;
+      when(
+        () => repo.fetchBackupJob(
+          'job-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => BackupJob(
+          id: 'job-1',
+          status: ++polls < 2 ? 'running' : 'completed',
+        ),
+      );
 
-        // fetchBackups called by loadBackups() after timer completes
-        when(
-          () => mockRepo.fetchBackups(cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) async => <BackupFile>[]);
+      expect(await notifier().startExport(), isTrue);
+      expect(container.read(backupControllerProvider).isJobRunning, isTrue);
+      // A second export while one runs is refused locally.
+      expect(await notifier().startExport(), isFalse);
 
-        final container = ProviderContainer(
-          overrides: [
-            backupControllerProvider.overrideWith(
-              (ref) => BackupController(
-                repository: mockRepo,
-                cancelToken: CancelToken(),
-              ),
-            ),
-          ],
-        );
-        addTearDown(container.dispose);
+      await Future<void>.delayed(const Duration(milliseconds: 60));
 
-        final notifier = container.read(backupControllerProvider.notifier);
+      final state = container.read(backupControllerProvider);
+      expect(state.activeJob, isNull);
+      expect(state.finishedJob?.status, 'completed');
+      verify(
+        () => repo.fetchBackups(cancelToken: any(named: 'cancelToken')),
+      ).called(greaterThanOrEqualTo(1));
+    });
 
-        // Before startExport: isExporting should be false
-        expect(container.read(backupControllerProvider).isExporting, isFalse);
+    test('an invalid archive is reported before any import starts', () async {
+      when(
+        () => repo.validateBackup(
+          filePath: any(named: 'filePath'),
+          bytes: any(named: 'bytes'),
+          filename: 'x.zip',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const ValidationException(message: 'invalid ZIP archive'));
 
-        // Start export (do not await) — isExporting=true set synchronously
-        // before the first await inside startExport
-        unawaited(notifier.startExport(['all']));
+      final started = await notifier().importBackup(
+        filePath: '/tmp/x.zip',
+        filename: 'x.zip',
+        strategy: BackupStrategy.cleanRestore,
+      );
 
-        // Yield to let synchronous state update propagate
-        await Future.microtask(() {});
+      expect(started, isFalse);
+      expect(
+        container.read(backupControllerProvider).sectionError,
+        isA<InvalidBackupArchiveException>(),
+      );
+      verifyNever(
+        () => repo.importBackup(
+          filePath: any(named: 'filePath'),
+          bytes: any(named: 'bytes'),
+          filename: any(named: 'filename'),
+          strategy: any(named: 'strategy'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    });
 
-        // isExporting must be true while the job is still in-flight
-        expect(container.read(backupControllerProvider).isExporting, isTrue);
+    test('toggling a schedule keeps its other fields', () async {
+      const schedule = BackupSchedule(
+        id: 's1',
+        name: 'Nightly',
+        frequency: 'weekly',
+        dayOfWeek: 3,
+        retentionCount: 9,
+        destinations: [
+          {'type': 's3', 'label': 'S3'},
+        ],
+      );
+      when(
+        () => repo.fetchSchedules(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [schedule]);
+      when(
+        () => repo.updateSchedule(
+          's1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => schedule.copyWith(enabled: true));
+      await notifier().loadSchedules();
 
-        // Unblock the repository call to allow clean teardown
-        completer.complete(
-          BackupJob(id: 'job1', status: 'pending', progress: 0.0),
-        );
-      },
-    );
+      expect(await notifier().setScheduleEnabled(schedule, true), isTrue);
+
+      final input =
+          verify(
+                () => repo.updateSchedule(
+                  's1',
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as BackupScheduleInput;
+      expect(input.enabled, isTrue);
+      expect(input.dayOfWeek, 3);
+      expect(input.retentionCount, 9);
+      expect(input.destinations, schedule.destinations);
+    });
   });
 
-  // CTR28-04: ModulesController.toggleModule()
   group('ModulesController', () {
     test(
-      'CTR28-04: toggleModule(id, true) sets state.actionId == id during call',
+      'toggle patches the list in place and refuses critical modules',
       () async {
         when(
-          () => mockRepo.fetchModules(cancelToken: any(named: 'cancelToken')),
+          () => repo.fetchModules(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer(
-          (_) async => [
+          (_) async => const [
             AppModule(
-              id: 'm1',
-              name: 'Maintenance',
-              description: 'Maintenance module',
+              id: 'items',
+              name: 'Items',
+              critical: true,
               enabled: true,
             ),
+            AppModule(id: 'pantry', name: 'Pantry'),
           ],
         );
-
         when(
-          () => mockRepo.toggleModule(
+          () => repo.toggleModule(
             any(),
             any(),
             cancelToken: any(named: 'cancelToken'),
           ),
         ).thenAnswer((_) async {});
-
-        final container = ProviderContainer(
-          overrides: [
-            modulesControllerProvider.overrideWith(
-              (ref) => ModulesController(
-                repository: mockRepo,
-                cancelToken: CancelToken(),
-              ),
-            ),
-          ],
-        );
-        addTearDown(container.dispose);
-
+        final container = containerWith([
+          modulesControllerProvider.overrideWith(
+            (ref) =>
+                ModulesController(repository: repo, cancelToken: CancelToken()),
+          ),
+        ]);
         final notifier = container.read(modulesControllerProvider.notifier);
+        await notifier.load();
 
-        // Before toggle: actionId is null
-        expect(container.read(modulesControllerProvider).actionId, isNull);
-
-        // After toggleModule completes: actionId cleared, modules loaded
-        await notifier.toggleModule('m1', true);
+        expect(await notifier.toggleModule('items', false), isFalse);
+        expect(await notifier.toggleModule('pantry', true), isTrue);
 
         final state = container.read(modulesControllerProvider);
         expect(state.actionId, isNull);
-        expect(state.modules, isA<AsyncData<List<AppModule>>>());
+        expect(state.modules.value!.last.enabled, isTrue);
+        verify(
+          () => repo.fetchModules(cancelToken: any(named: 'cancelToken')),
+        ).called(1);
+        verifyNever(
+          () => repo.toggleModule(
+            'items',
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        );
       },
     );
   });

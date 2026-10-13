@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
+import 'active_group_notifier.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -25,7 +27,7 @@ class NotifiersState {
   final bool isSubmitting;
   final String? testingId;
   final String? deletingId;
-  final String? sectionError;
+  final Object? sectionError;
 
   NotifiersState copyWith({
     AsyncValue<List<GroupNotifier>>? notifiers,
@@ -34,7 +36,7 @@ class NotifiersState {
     bool clearTestingId = false,
     String? deletingId,
     bool clearDeletingId = false,
-    String? sectionError,
+    Object? sectionError,
     bool clearSectionError = false,
   }) {
     return NotifiersState(
@@ -51,6 +53,10 @@ class NotifiersState {
 
 final notifiersControllerProvider =
     StateNotifierProvider<NotifiersController, NotifiersState>((ref) {
+      // Rebuild (and reload) on login/logout and collection switch, so a
+      // switch never shows the previous collection's data.
+      ref.watch(activeAuthTokenProvider);
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return NotifiersController(
@@ -71,13 +77,17 @@ class NotifiersController extends StateNotifier<NotifiersState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(notifiers: const AsyncLoading());
+    state = state.copyWith(
+      notifiers: const AsyncLoading(),
+      clearSectionError: true,
+    );
     try {
       final data = await _repository.fetchNotifiers(cancelToken: _cancelToken);
       state = state.copyWith(notifiers: AsyncData(data));
     } catch (error, stack) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, stack, '[NotifiersController] load failed');
       state = state.copyWith(notifiers: AsyncError(error, stack));
     }
@@ -98,13 +108,11 @@ class NotifiersController extends StateNotifier<NotifiersState> {
         isSubmitting: false,
       );
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[NotifiersController] createNotifier failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: error);
     }
   }
 
@@ -126,7 +134,9 @@ class NotifiersController extends StateNotifier<NotifiersState> {
       final current = state.notifiers.valueOrNull ?? [];
       final updated = current
           .map(
-            (n) => n.id == id ? n.copyWith(name: name, isActive: isActive) : n,
+            (n) => n.id == id
+                ? n.copyWith(name: name, url: url ?? n.url, isActive: isActive)
+                : n,
           )
           .toList();
       state = state.copyWith(
@@ -134,19 +144,18 @@ class NotifiersController extends StateNotifier<NotifiersState> {
         isSubmitting: false,
       );
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[NotifiersController] updateNotifier failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: error);
     }
   }
 
   Future<void> toggleActive(String id, bool isActive) async {
     final current = state.notifiers.valueOrNull ?? [];
-    final notifier = current.firstWhere((n) => n.id == id);
+    final notifier = current.where((n) => n.id == id).firstOrNull;
+    if (notifier == null) return;
     // Optimistic update
     state = state.copyWith(
       notifiers: AsyncData(
@@ -163,13 +172,14 @@ class NotifiersController extends StateNotifier<NotifiersState> {
         cancelToken: _cancelToken,
       );
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[NotifiersController] toggleActive failed');
       // Roll back
       state = state.copyWith(
         notifiers: AsyncData(current),
-        sectionError: error.toString(),
+        sectionError: error,
       );
     }
   }
@@ -184,29 +194,34 @@ class NotifiersController extends StateNotifier<NotifiersState> {
         clearDeletingId: true,
       );
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[NotifiersController] deleteNotifier failed');
-      state = state.copyWith(
-        clearDeletingId: true,
-        sectionError: error.toString(),
-      );
+      state = state.copyWith(clearDeletingId: true, sectionError: error);
     }
   }
 
-  Future<void> testNotifier(String id) async {
-    state = state.copyWith(testingId: id);
+  /// Sends a test message through notifier [id]. Returns true when the
+  /// server delivered it. The backend tests a URL, so this sends the saved
+  /// notifier's URL.
+  Future<bool> testNotifier(String id) async {
+    final notifier = (state.notifiers.valueOrNull ?? [])
+        .where((n) => n.id == id)
+        .firstOrNull;
+    if (notifier == null || state.testingId != null) return false;
+    state = state.copyWith(testingId: id, clearSectionError: true);
     try {
-      await _repository.testNotifier(id, cancelToken: _cancelToken);
+      await _repository.testNotifier(notifier.url, cancelToken: _cancelToken);
       state = state.copyWith(clearTestingId: true);
+      return true;
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
-        return;
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return false;
+      }
       printError(error, null, '[NotifiersController] testNotifier failed');
-      state = state.copyWith(
-        clearTestingId: true,
-        sectionError: error.toString(),
-      );
+      state = state.copyWith(clearTestingId: true, sectionError: error);
+      return false;
     }
   }
 }

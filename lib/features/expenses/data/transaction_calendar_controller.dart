@@ -60,8 +60,13 @@ class TransactionCalendarController
   final ExpensesRepository _repository;
   final CancelToken _cancelToken;
   final String? _accountId;
+  int _requestId = 0;
+
+  /// Re-fetches the month currently shown (after a mutation or an error).
+  Future<void> reload() => loadMonth(state.year, state.month);
 
   Future<void> loadMonth(int year, int month) async {
+    final id = ++_requestId;
     state = state.copyWith(
       year: year,
       month: month,
@@ -77,22 +82,26 @@ class TransactionCalendarController
         },
         cancelToken: _cancelToken,
       );
+      // A newer month was requested while this one was in flight.
+      if (!mounted || id != _requestId) return;
       final days = <DateTime, List<TransactionOut>>{};
       out.days.forEach((key, list) {
         final parts = key.split('-');
         if (parts.length != 3) return;
-        final d = DateTime(
-          int.parse(parts[0]),
-          int.parse(parts[1]),
-          int.parse(parts[2]),
-        );
-        days[d] = list;
+        final y = int.tryParse(parts[0]);
+        final m = int.tryParse(parts[1]);
+        final d = int.tryParse(parts[2]);
+        if (y == null || m == null || d == null) return;
+        days[DateTime(y, m, d)] = list;
       });
       if (!mounted) return;
       state = state.copyWith(days: days, loading: false);
     } catch (error, st) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return;
+      }
       printError(error, st, '[TransactionCalendarController] loadMonth failed');
-      if (!mounted) return;
+      if (!mounted || id != _requestId) return;
       state = state.copyWith(loading: false, error: error);
     }
   }

@@ -12,7 +12,8 @@ final recentSearchesStoreProvider = Provider<RecentSearchesStore>(
 
 /// Persists a short list of the user's most recent search queries in
 /// [SharedPreferences] so they can be shown as suggestions in the global
-/// search overlay.
+/// search overlay. Wiped on logout (`AuthController._clearSession`) so the
+/// next user of a shared device never sees them.
 class RecentSearchesStore {
   /// Maximum number of recent searches to retain.
   static const _maxRecent = 5;
@@ -24,16 +25,25 @@ class RecentSearchesStore {
   Future<List<String>> load() async {
     final raw = await _prefs.getString(Env.keyRecentSearches);
     if (raw == null || raw.isEmpty) return <String>[];
-    final decoded = jsonDecode(raw);
-    return (decoded as List<dynamic>).cast<String>();
+    try {
+      return (jsonDecode(raw) as List<dynamic>).whereType<String>().toList();
+    } on FormatException {
+      return <String>[]; // corrupt entry — start fresh rather than throw
+    } on TypeError {
+      return <String>[];
+    }
   }
 
-  /// Adds [query] to the front of the recent list, deduplicating and
-  /// truncating to [_maxRecent] entries, then persists the result.
+  /// Adds [query] to the front of the recent list, deduplicating
+  /// case-insensitively ("Milk" replaces "milk") and truncating to
+  /// [_maxRecent] entries, then persists the result.
   Future<void> add(String query) async {
-    final current = await load();
-    current.remove(query);
-    current.insert(0, query);
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return;
+    final lower = trimmed.toLowerCase();
+    final current = await load()
+      ..removeWhere((q) => q.toLowerCase() == lower)
+      ..insert(0, trimmed);
     if (current.length > _maxRecent) {
       current.removeRange(_maxRecent, current.length);
     }

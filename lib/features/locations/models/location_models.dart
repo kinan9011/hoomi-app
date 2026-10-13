@@ -1,6 +1,8 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'dart:convert';
+import 'dart:math' as math;
+import 'dart:ui' show Size;
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -29,7 +31,15 @@ class LocationSummary with _$LocationSummary {
     LocationRelationSummary? parent,
     @Default(<LocationRelationSummary>[])
     List<LocationRelationSummary> children,
+
+    /// Live (not trashed/archived) items stored directly here.
     @Default(0) int itemCount,
+
+    /// [itemCount] plus the items in every sub-location.
+    @Default(0) int itemCountRecursive,
+
+    /// Sum of the direct items' quantities.
+    @Default(0) int totalQuantity,
     num? totalPrice,
     @Default(<String>[]) List<String> itemTypes,
     @Default(<String>[]) List<String> assignedModules,
@@ -91,7 +101,9 @@ class LocationCreateInput with _$LocationCreateInput {
 class LocationUpdateInput with _$LocationUpdateInput {
   const factory LocationUpdateInput({
     required String name,
-    @Default('') String description,
+
+    /// Null leaves the stored description untouched (the PUT omits it).
+    String? description,
     String? parentId,
     @Default(<String>[]) List<String> itemTypes,
     @Default(<String>[]) List<String> assignedModules,
@@ -166,7 +178,8 @@ class FloorPlan with _$FloorPlan {
     // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
     @JsonKey(name: 'imagePath') String? imageUrl,
     // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-    // not a JSON array — custom decoder handles both shapes.
+    // not a JSON array — custom decoder handles both shapes and both
+    // clients' marker formats (see [_markerFromWire]).
     @JsonKey(fromJson: _markersFromJson)
     @Default(<FloorPlanMarker>[])
     List<FloorPlanMarker> markers,
@@ -176,14 +189,99 @@ class FloorPlan with _$FloorPlan {
       _$FloorPlanFromJson(json);
 }
 
+/// The web editor (`FloorPlanEditor.vue`) stores marker `x`/`y` in stage
+/// pixels as `{itemId, x, y, label}`. The app keeps them in memory as
+/// pixels / 800×600; the canvas maps that onto the image through
+/// [floorPlanStageSize], since the web stage is the image scaled to fit.
+const floorPlanStageWidth = 800.0;
+const floorPlanStageHeight = 600.0;
+
+/// The web stage for an image: fitted inside 800×600, never upscaled.
+Size floorPlanStageSize(Size image) {
+  if (image.isEmpty) {
+    return const Size(floorPlanStageWidth, floorPlanStageHeight);
+  }
+  final ratio = math.min(
+    1.0,
+    math.min(
+      floorPlanStageWidth / image.width,
+      floorPlanStageHeight / image.height,
+    ),
+  );
+  return Size(
+    (image.width * ratio).roundToDouble(),
+    (image.height * ratio).roundToDouble(),
+  );
+}
+
+extension FloorPlanMarkerApiX on FloorPlanMarker {
+  /// Wire shape shared with the web client (stage pixels + `label`). `id`
+  /// and `itemName` ride along so app-created markers keep a stable id.
+  Map<String, dynamic> toApiJson() => <String, dynamic>{
+    'id': id,
+    'itemId': itemId,
+    'x': x * floorPlanStageWidth,
+    'y': y * floorPlanStageHeight,
+    'label': _markerLabel(itemName),
+    'itemName': itemName,
+  };
+}
+
+/// The backend rejects labels over 255 bytes (422); item names may be
+/// longer once UTF-8 encoded.
+String _markerLabel(String? name) {
+  var label = name ?? '';
+  while (utf8.encode(label).length > 255) {
+    label = String.fromCharCodes(label.runes.take(label.runes.length - 1));
+  }
+  return label;
+}
+
 List<FloorPlanMarker> _markersFromJson(dynamic raw) {
   if (raw == null) return const <FloorPlanMarker>[];
-  final decoded = raw is String ? json.decode(raw) : raw;
+  Object? decoded = raw;
+  if (raw is String) {
+    if (raw.trim().isEmpty) return const <FloorPlanMarker>[];
+    try {
+      decoded = json.decode(raw);
+    } on FormatException {
+      return const <FloorPlanMarker>[];
+    }
+  }
   if (decoded is! List) return const <FloorPlanMarker>[];
-  return decoded
-      .whereType<Map<String, dynamic>>()
-      .map(FloorPlanMarker.fromJson)
-      .toList(growable: false);
+  final markers = <FloorPlanMarker>[];
+  for (var i = 0; i < decoded.length; i++) {
+    final marker = _markerFromWire(decoded[i], i);
+    if (marker != null) markers.add(marker);
+  }
+  return List.unmodifiable(markers);
+}
+
+/// Parses one marker written by either client. Skips entries without an
+/// item or coordinates instead of failing the whole floor plan.
+FloorPlanMarker? _markerFromWire(Object? raw, int index) {
+  if (raw is FloorPlanMarker) return raw;
+  if (raw is! Map) return null;
+  final itemId = raw['itemId'];
+  final x = raw['x'];
+  final y = raw['y'];
+  if (itemId is! String || itemId.isEmpty || x is! num || y is! num) {
+    return null;
+  }
+  // Values within 0..1 on both axes are normalised (app cache, older app
+  // builds); anything larger is a web stage-pixel position.
+  final normalised = x <= 1 && y <= 1 && x >= 0 && y >= 0;
+  final nx = normalised ? x.toDouble() : x / floorPlanStageWidth;
+  final ny = normalised ? y.toDouble() : y / floorPlanStageHeight;
+  final rawId = raw['id'];
+  final name = raw['itemName'] ?? raw['label'];
+  return FloorPlanMarker(
+    id: rawId is String && rawId.isNotEmpty ? rawId : '$itemId#$index',
+    x: nx.clamp(0.0, 1.0),
+    y: ny.clamp(0.0, 1.0),
+    itemId: itemId,
+    itemName: name is String && name.isNotEmpty ? name : null,
+  );
 }
 
 List<LocationTreeNode> normalizeLocationTree(List<LocationTreeApiNode> nodes) {

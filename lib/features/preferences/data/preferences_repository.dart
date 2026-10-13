@@ -1,3 +1,7 @@
+import 'package:dio/dio.dart';
+
+import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../models/user_preferences.dart';
 import 'preferences_api.dart';
 
@@ -9,9 +13,37 @@ class PreferencesRepository {
     return UserPreferences.fromJson(_unwrap(await _api.get()));
   }
 
+  /// A module id the server doesn't know (422 `unknown_module`, e.g. a newer
+  /// app against an older server) would fail the whole PATCH forever, so the
+  /// rest is saved without `enabled_modules`; modules also live on the device
+  /// (`EnabledModulesStore`).
   Future<UserPreferences> patch(UserPreferences prefs) async {
-    return UserPreferences.fromJson(_unwrap(await _api.patch(prefs.toJson())));
+    final body = patchBody(prefs);
+    try {
+      return UserPreferences.fromJson(_unwrap(await _api.patch(body)));
+    } on DioException catch (e) {
+      if (_errorCode(e) != 'unknown_module') rethrow;
+      return UserPreferences.fromJson(
+        _unwrap(await _api.patch({...body}..remove('enabled_modules'))),
+      );
+    }
   }
+
+  static String? _errorCode(DioException e) => switch (e.error) {
+    final AppException mapped => mapped.code,
+    _ => ApiErrorMapper.map(e).code,
+  };
+
+  /// Backend PATCH is partial: omitted fields keep their saved value. Drop
+  /// unset fields so a blank locale/currency doesn't 422 (`unknown_locale`)
+  /// and an untouched empty layout doesn't wipe the saved dashboard layout.
+  static Map<String, dynamic> patchBody(UserPreferences prefs) => {
+    if (prefs.locale.isNotEmpty) 'locale': prefs.locale,
+    if (prefs.currency.isNotEmpty) 'currency': prefs.currency,
+    'enabled_modules': prefs.enabledModules,
+    if (prefs.dashboardLayout.isNotEmpty)
+      'dashboard_layout': prefs.dashboardLayout,
+  };
 
   // ponytail: backend wraps preferences payloads in `{item: ...}` — see
   // integration_test/onboarding_modules_e2e_test.dart for the wire contract.

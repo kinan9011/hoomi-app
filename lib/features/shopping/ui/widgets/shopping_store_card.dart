@@ -2,9 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_ui_helpers.dart';
+
+/// Store accent color; [fallback] when the store has none (the backend
+/// default is an empty string).
+Color shoppingStoreColor(StoreOut store, Color fallback) =>
+    store.color.trim().isEmpty ? fallback : hexStringToColor(store.color);
 
 class ShoppingStoreCard extends StatelessWidget {
   const ShoppingStoreCard({super.key, required this.store, this.onTap});
@@ -12,23 +18,12 @@ class ShoppingStoreCard extends StatelessWidget {
   final StoreOut store;
   final VoidCallback? onTap;
 
-  Color _parseHex(String hex, Color fallback) {
-    final cleaned = hex.replaceAll('#', '');
-    if (cleaned.length == 6 || cleaned.length == 8) {
-      final value = int.tryParse(cleaned, radix: 16);
-      if (value != null) {
-        return Color(cleaned.length == 6 ? value + 0xFF000000 : value);
-      }
-    }
-    return fallback;
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final baseColor = _parseHex(store.color, theme.colorScheme.primary);
+    final baseColor = shoppingStoreColor(store, colors.accent);
 
     return Semantics(
       button: onTap != null,
@@ -98,19 +93,23 @@ class ShoppingStoreCard extends StatelessWidget {
                             ],
                           ),
                         ],
+                        // Below the name, not trailing: a trailing label
+                        // squeezed the name to nothing at large text scales.
+                        const SizedBox(height: HoomiSpacing.xs),
+                        Text(
+                          l10n.shoppingStoreAislesCount(store.aisles.length),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: colors.inkMuted,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Text(
-                    l10n.shoppingStoreAislesCount(store.aisles.length),
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: colors.inkMuted,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.xs),
-                  Icon(shoppingForwardIcon(context), color: colors.inkMuted),
+                  if (onTap != null) ...[
+                    const SizedBox(width: HoomiSpacing.xs),
+                    Icon(shoppingForwardIcon(context), color: colors.inkMuted),
+                  ],
                 ],
               ),
             ),

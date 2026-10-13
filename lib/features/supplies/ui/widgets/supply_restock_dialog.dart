@@ -116,9 +116,8 @@ class _SupplyRestockDialogState extends State<SupplyRestockDialog> {
                 controller: _controller,
                 autofocus: true,
                 textInputAction: TextInputAction.done,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
+                // Supplies quantities are whole numbers on the backend.
+                keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   labelText: l10n.pantryBatchQtyLabel,
                 ),
@@ -126,6 +125,9 @@ class _SupplyRestockDialogState extends State<SupplyRestockDialog> {
                   final quantity = parseSupplyQuantity(context, value ?? '');
                   if (quantity == null || quantity <= 0 || !quantity.isFinite) {
                     return l10n.pantryBatchQtyMustBePositive;
+                  }
+                  if (quantity != quantity.truncate()) {
+                    return l10n.foodQuantityWholeNumber;
                   }
                   return null;
                 },

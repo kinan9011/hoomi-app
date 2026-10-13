@@ -4,6 +4,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
+import 'shopping_store_card.dart' show shoppingStoreColor;
 
 class ShoppingStoreHeaderCard extends StatelessWidget {
   const ShoppingStoreHeaderCard({
@@ -17,20 +18,12 @@ class ShoppingStoreHeaderCard extends StatelessWidget {
   final int? aisleCount;
   final bool showTitle;
 
-  Color _parseHex(String value, Color fallback) {
-    final cleaned = value.replaceAll('#', '');
-    if (cleaned.length != 6 && cleaned.length != 8) return fallback;
-    final parsed = int.tryParse(cleaned, radix: 16);
-    if (parsed == null) return fallback;
-    return Color(cleaned.length == 6 ? parsed + 0xFF000000 : parsed);
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final count = aisleCount ?? store.aisles.length;
-    final storeColor = _parseHex(store.color, colors.accent);
+    final storeColor = shoppingStoreColor(store, colors.accent);
 
     return Semantics(
       header: true,

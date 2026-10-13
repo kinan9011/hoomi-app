@@ -49,11 +49,12 @@ class FoodStatsGrid extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columnCount = constraints.maxWidth < 340
-            ? 1
-            : constraints.maxWidth >= 900
-            ? 4
-            : 2;
+        // Each card needs ~170dp per text-scale step, so labels such as
+        // "Artikel insgesamt" never get squeezed below a word's width.
+        final textScale = MediaQuery.textScalerOf(context).scale(1);
+        final columnCount = (constraints.maxWidth / (170 * textScale))
+            .floor()
+            .clamp(1, 4);
         final totalSpacing = density.gap * (columnCount - 1);
         final itemWidth = (constraints.maxWidth - totalSpacing) / columnCount;
 

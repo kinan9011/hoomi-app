@@ -2,10 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/logging/logs.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/maintenance_tab_controller.dart';
 import '../../models/item_models.dart';
+import 'item_date_field.dart';
+
+/// Parses a user-typed, non-negative amount in either decimal convention:
+/// `12.50`, `12,50`, `1.234,50`, `1,234.50`, `1 234,5`. When both `.` and
+/// `,` appear the last one is the decimal point; a single kind of separator
+/// is a decimal point when it appears once and grouping when repeated.
+/// Empty input is 0; anything else unparseable returns null.
+num? parseMaintenanceCost(String raw) {
+  var text = raw.replaceAll(RegExp(r'[\s\u00A0\u202F]'), '');
+  if (text.isEmpty) return 0;
+  final seps = RegExp(r'[.,]').allMatches(text).toList();
+  if (seps.isNotEmpty) {
+    final last = seps.last.start;
+    final mixed = text.contains('.') && text.contains(',');
+    final decimalAt = mixed || seps.length == 1 ? last : -1;
+    final buffer = StringBuffer();
+    for (var i = 0; i < text.length; i++) {
+      final ch = text[i];
+      if (ch == '.' || ch == ',') {
+        if (i == decimalAt) buffer.write('.');
+      } else {
+        buffer.write(ch);
+      }
+    }
+    text = buffer.toString();
+  }
+  final value = num.tryParse(text);
+  if (value == null || value < 0 || !value.isFinite) return null;
+  return value;
+}
 
 class MaintenanceFormSheet extends ConsumerStatefulWidget {
   const MaintenanceFormSheet({super.key, required this.itemId, this.existing});
@@ -23,9 +52,14 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
   late final TextEditingController _costController;
   late final TextEditingController _notesController;
   DateTime? _scheduledDate;
-  bool _isCompleted = false;
+  DateTime? _completedDate;
   bool _isSubmitting = false;
   String? _nameError;
+  String? _costError;
+  String? _dateError;
+  String? _submitError;
+
+  bool get _isCompleted => _completedDate != null;
 
   @override
   void initState() {
@@ -39,7 +73,7 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
     );
     _notesController = TextEditingController(text: existing?.description ?? '');
     _scheduledDate = existing?.scheduledDate;
-    _isCompleted = existing?.completedDate != null;
+    _completedDate = existing?.completedDate;
   }
 
   @override
@@ -53,8 +87,9 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final dateFormat = DateFormat.yMMMd(locale);
+    final dateFormat = DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
     final isCreate = widget.existing == null;
 
     return Padding(
@@ -66,7 +101,6 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Header
               Row(
                 children: [
                   Expanded(
@@ -79,60 +113,63 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.close),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
-
-              // Name field
               TextField(
                 controller: _nameController,
+                enabled: !_isSubmitting,
+                autofocus: isCreate,
                 decoration: InputDecoration(
                   labelText: l10n.maintenanceNameLabel,
                   errorText: _nameError,
                   border: const OutlineInputBorder(),
                 ),
                 textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.next,
                 onChanged: (_) {
-                  if (_nameError != null) {
-                    setState(() => _nameError = null);
-                  }
+                  if (_nameError != null) setState(() => _nameError = null);
                 },
               ),
               const SizedBox(height: 12),
-
-              // Scheduled date
-              OutlinedButton.icon(
-                onPressed: () => _pickScheduledDate(context),
-                icon: const Icon(Icons.calendar_today_outlined),
-                label: Text(
-                  _scheduledDate != null
-                      ? '${l10n.maintenanceScheduledDateLabel}: ${dateFormat.format(_scheduledDate!)}'
-                      : l10n.maintenanceScheduledDateLabel,
-                ),
-                style: OutlinedButton.styleFrom(
-                  alignment: Alignment.centerLeft,
-                ),
+              ItemDateField(
+                key: const Key('maintenanceScheduledDate'),
+                icon: Icons.event_outlined,
+                label: l10n.maintenanceScheduledDateLabel,
+                value: _scheduledDate == null
+                    ? null
+                    : dateFormat.format(_scheduledDate!),
+                errorText: _dateError,
+                onTap: _isSubmitting ? null : _pickScheduledDate,
+                onClear: _scheduledDate == null || _isSubmitting
+                    ? null
+                    : () => setState(() => _scheduledDate = null),
               ),
               const SizedBox(height: 12),
-
-              // Cost field
               TextField(
                 controller: _costController,
+                enabled: !_isSubmitting,
                 decoration: InputDecoration(
                   labelText: l10n.maintenanceCostLabel,
+                  errorText: _costError,
                   border: const OutlineInputBorder(),
                 ),
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
+                onChanged: (_) {
+                  if (_costError != null) setState(() => _costError = null);
+                },
               ),
               const SizedBox(height: 12),
-
-              // Notes field
               TextField(
                 controller: _notesController,
+                enabled: !_isSubmitting,
                 decoration: InputDecoration(
                   labelText: l10n.maintenanceNotesLabel,
                   border: const OutlineInputBorder(),
@@ -140,19 +177,39 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
                 maxLines: 3,
               ),
               const SizedBox(height: 8),
-
-              // Completed toggle
               SwitchListTile(
                 title: Text(l10n.maintenanceCompletedToggleLabel),
                 value: _isCompleted,
-                onChanged: (v) => setState(() => _isCompleted = v),
+                onChanged: _isSubmitting
+                    ? null
+                    : (v) => setState(() {
+                        // Keep an existing completion date when toggled back
+                        // on; default to today otherwise.
+                        _completedDate = v
+                            ? (widget.existing?.completedDate ?? _today())
+                            : null;
+                        _dateError = null;
+                      }),
                 contentPadding: EdgeInsets.zero,
               ),
+              if (_isCompleted)
+                ItemDateField(
+                  key: const Key('maintenanceCompletedDate'),
+                  icon: Icons.done_all,
+                  label: l10n.itemDetailMaintenanceCompletedOn,
+                  value: dateFormat.format(_completedDate!),
+                  onTap: _isSubmitting ? null : _pickCompletedDate,
+                ),
+              if (_submitError != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  _submitError!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
               const SizedBox(height: 16),
-
-              // Save button
               FilledButton.icon(
-                onPressed: _isSubmitting ? null : () => _submit(context),
+                onPressed: _isSubmitting ? null : _submit,
                 icon: _isSubmitting
                     ? const SizedBox(
                         width: 16,
@@ -169,91 +226,89 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
     );
   }
 
-  Future<void> _pickScheduledDate(BuildContext context) async {
+  static DateTime _today() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  Future<void> _pickScheduledDate() async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: _scheduledDate ?? DateTime.now(),
+      initialDate: _scheduledDate ?? _today(),
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
     );
-    if (picked != null) {
-      setState(() => _scheduledDate = picked);
-    }
+    if (picked == null || !mounted) return;
+    setState(() {
+      _scheduledDate = picked;
+      _dateError = null;
+    });
   }
 
-  Future<void> _submit(BuildContext context) async {
+  Future<void> _pickCompletedDate() async {
+    final today = _today();
+    final current = _completedDate ?? today;
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: current.isAfter(today) ? today : current,
+      firstDate: DateTime(2000),
+      lastDate: today,
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _completedDate = picked);
+  }
+
+  Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context)!;
     final name = _nameController.text.trim();
-    if (name.isEmpty) {
-      setState(
-        () =>
-            _nameError = AppLocalizations.of(context)!.maintenanceNameRequired,
-      );
-      return;
-    }
+    final cost = parseMaintenanceCost(_costController.text);
+    // The server rejects entries with neither date set.
+    final missingDate = _scheduledDate == null && _completedDate == null;
+    setState(() {
+      _nameError = name.isEmpty ? l10n.maintenanceNameRequired : null;
+      _costError = cost == null ? l10n.itemDetailMaintenanceCostInvalid : null;
+      _dateError = missingDate ? l10n.itemDetailMaintenanceDateRequired : null;
+      _submitError = null;
+    });
+    if (name.isEmpty || cost == null || missingDate) return;
 
     setState(() => _isSubmitting = true);
-
-    try {
-      final notifier = ref.read(
-        maintenanceTabControllerProvider(widget.itemId).notifier,
-      );
-
-      final existing = widget.existing;
-      final costRaw = _costController.text.trim();
-      final costValue = costRaw.isEmpty ? 0 : (num.tryParse(costRaw) ?? 0);
-
-      if (existing == null) {
-        await notifier.createEntry(
-          MaintenanceEntryCreate(
-            name: name,
-            scheduledDate: _scheduledDate,
-            completedDate: _isCompleted ? DateTime.now() : null,
-            cost: costValue,
-            description: _notesController.text.trim().isEmpty
-                ? null
-                : _notesController.text.trim(),
-          ),
-        );
-      } else {
-        await notifier.updateEntry(
-          existing.id,
-          MaintenanceEntryUpdate(
-            name: name,
-            scheduledDate: _scheduledDate,
-            completedDate: _isCompleted ? DateTime.now() : null,
-            cost: costValue,
-            description: _notesController.text.trim().isEmpty
-                ? null
-                : _notesController.text.trim(),
-          ),
-        );
-      }
-
-      if (!mounted) return;
-
-      // Check if there was a mutation error
-      final state = ref.read(maintenanceTabControllerProvider(widget.itemId));
-      if (state.mutationError != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.maintenanceSaveError),
-          ),
-        );
-        return;
-      }
-
-      if (!mounted) return;
-      Navigator.of(context).pop();
-    } catch (e) {
-      printLog('[MaintenanceFormSheet] _submit: $e');
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.maintenanceSaveError),
-        ),
-      );
-    } finally {
-      if (mounted) setState(() => _isSubmitting = false);
+    final notifier = ref.read(
+      maintenanceTabControllerProvider(widget.itemId).notifier,
+    );
+    final notes = _notesController.text.trim();
+    final existing = widget.existing;
+    final ok = existing == null
+        ? await notifier.createEntry(
+            MaintenanceEntryCreate(
+              name: name,
+              scheduledDate: _scheduledDate,
+              completedDate: _completedDate,
+              cost: cost,
+              description: notes.isEmpty ? null : notes,
+            ),
+          )
+        : await notifier.updateEntry(
+            existing.id,
+            MaintenanceEntryUpdate(
+              name: name,
+              scheduledDate: _scheduledDate,
+              completedDate: _completedDate,
+              cost: cost,
+              description: notes.isEmpty ? null : notes,
+              // PUT replaces all fields; the form doesn't edit this one.
+              recurringIntervalDays: existing.recurringIntervalDays,
+            ),
+          );
+    if (!mounted) return;
+    if (!ok) {
+      // Inline: a snackbar would render underneath this sheet.
+      setState(() {
+        _isSubmitting = false;
+        _submitError = l10n.maintenanceSaveError;
+      });
+      return;
     }
+    Navigator.of(context).pop();
   }
 }

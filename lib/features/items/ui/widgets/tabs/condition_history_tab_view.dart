@@ -50,13 +50,15 @@ class _ConditionHistoryTabViewState
     final l10n = AppLocalizations.of(context)!;
 
     // Full-screen loading on first load.
-    if (state.status == ConditionHistoryTabStatus.loading &&
+    if ((state.status == ConditionHistoryTabStatus.loading ||
+            state.status == ConditionHistoryTabStatus.initial) &&
         state.entries.isEmpty) {
       return const LoadingView();
     }
 
     // Error state.
-    if (state.status == ConditionHistoryTabStatus.failure) {
+    if (state.status == ConditionHistoryTabStatus.failure &&
+        state.entries.isEmpty) {
       return Center(
         child: ErrorView(
           message: l10n.conditionHistoryLoadError,
@@ -67,24 +69,38 @@ class _ConditionHistoryTabViewState
     }
 
     // Empty state after successful load.
-    if (state.entries.isEmpty &&
-        state.status == ConditionHistoryTabStatus.loaded) {
-      return Center(
-        child: EmptyStateView(
-          icon: Icons.timeline_outlined,
-          title: l10n.conditionHistoryEmptyTitle,
-          subtitle: l10n.conditionHistoryEmptyBody,
+    if (state.entries.isEmpty) {
+      return RefreshIndicator(
+        onRefresh: controller.load,
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Center(
+                child: EmptyStateView(
+                  icon: Icons.timeline_outlined,
+                  title: l10n.conditionHistoryEmptyTitle,
+                  subtitle: l10n.conditionHistoryEmptyBody,
+                ),
+              ),
+            ),
+          ),
         ),
       );
     }
 
     // Read-only timeline — no FAB, no swipe actions, no edit/delete affordances.
-    return ListView.separated(
-      itemCount: state.entries.length,
-      separatorBuilder: (context, _) => const Divider(height: 1),
-      itemBuilder: (context, index) {
-        return ConditionEntryTile(entry: state.entries[index]);
-      },
+    return RefreshIndicator(
+      onRefresh: controller.load,
+      child: ListView.separated(
+        physics: const AlwaysScrollableScrollPhysics(),
+        itemCount: state.entries.length,
+        separatorBuilder: (context, _) => const Divider(height: 1),
+        itemBuilder: (context, index) {
+          return ConditionEntryTile(entry: state.entries[index]);
+        },
+      ),
     );
   }
 }

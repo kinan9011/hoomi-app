@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -15,9 +16,8 @@ class ConditionHistoryTabState {
     this.error,
   });
 
-  const ConditionHistoryTabState.initial(String itemId)
-    : itemId = itemId,
-      status = ConditionHistoryTabStatus.initial,
+  const ConditionHistoryTabState.initial(this.itemId)
+    : status = ConditionHistoryTabStatus.initial,
       entries = const [],
       error = null;
 
@@ -48,6 +48,7 @@ final conditionHistoryTabControllerProvider = StateNotifierProvider.autoDispose
       ref,
       itemId,
     ) {
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ConditionHistoryTabController(
@@ -73,7 +74,9 @@ class ConditionHistoryTabController
 
   Future<void> load() async {
     state = state.copyWith(
-      status: ConditionHistoryTabStatus.loading,
+      status: state.entries.isEmpty
+          ? ConditionHistoryTabStatus.loading
+          : state.status,
       clearError: true,
     );
     try {
@@ -81,12 +84,20 @@ class ConditionHistoryTabController
         state.itemId,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
+      // Newest first regardless of server order.
+      final sorted = [...entries]
+        ..sort((a, b) {
+          final ad = a.createdAt, bd = b.createdAt;
+          if (ad == null || bd == null) return 0;
+          return bd.compareTo(ad);
+        });
       state = state.copyWith(
         status: ConditionHistoryTabStatus.loaded,
-        entries: entries,
+        entries: sorted,
       );
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel || !mounted) return;
       printError(e, null, '[ConditionHistoryTabController] load failed');
       state = state.copyWith(
         status: ConditionHistoryTabStatus.failure,
@@ -94,6 +105,7 @@ class ConditionHistoryTabController
       );
     } catch (error) {
       printError(error, null, '[ConditionHistoryTabController] load failed');
+      if (!mounted) return;
       state = state.copyWith(
         status: ConditionHistoryTabStatus.failure,
         error: error,

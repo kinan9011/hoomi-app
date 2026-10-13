@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/one_ui.dart';
 
+/// Readable width for list-style admin destinations on large screens.
+const double kAdminListMaxWidth = 960;
+
 /// Shared composition for first-depth destinations inside [AdminShell].
 ///
 /// The shell owns global navigation. This body owns each destination's

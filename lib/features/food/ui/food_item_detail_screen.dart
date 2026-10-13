@@ -1,13 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/utils/calendar_days.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -21,6 +25,7 @@ import '../../shopping/ui/widgets/add_to_shopping_list_sheet.dart';
 import '../data/food_detail_controller.dart';
 import '../models/food_models.dart';
 import 'widgets/food_batch_row.dart';
+import 'widgets/food_number_input.dart';
 import 'widgets/food_price_history_section.dart';
 import 'widgets/food_warning_banner.dart';
 
@@ -69,13 +74,26 @@ class FoodItemDetailScreen extends ConsumerWidget {
         if (!context.mounted) return;
         _showSnackBar(context, l10n.foodConsumeSuccess);
       } else if (next == FoodMutationStatus.failure) {
+        // 422 = more than the stock left (e.g. consumed on another device).
+        final overConsumed =
+            ref.read(provider).consumeError is ValidationException;
         controller.clearConsumeFeedback();
         if (!context.mounted) return;
-        _showSnackBar(context, l10n.foodConsumeError);
+        _showSnackBar(
+          context,
+          overConsumed
+              ? l10n.foodDetailQuantityTooLarge
+              : l10n.foodConsumeError,
+        );
       }
     });
 
-    if (state.status == FoodDetailStatus.loading && state.detail == null) {
+    final item = state.detail;
+    if (item == null &&
+        state.status != FoodDetailStatus.notFound &&
+        state.status != FoodDetailStatus.failure) {
+      // Also covers the frames after a successful delete, which clears the
+      // detail before the pop finishes (used to crash on `detail!`).
       return Scaffold(
         appBar: AppBar(),
         body: SafeArea(
@@ -106,7 +124,7 @@ class FoodItemDetailScreen extends ConsumerWidget {
       );
     }
 
-    if (state.status == FoodDetailStatus.failure && state.detail == null) {
+    if (item == null) {
       return Scaffold(
         appBar: AppBar(),
         body: SafeArea(
@@ -120,15 +138,22 @@ class FoodItemDetailScreen extends ConsumerWidget {
       );
     }
 
-    final item = state.detail!;
     final compactActions = MediaQuery.sizeOf(context).width < 600;
+    final deleting = state.deleteStatus == FoodMutationStatus.submitting;
     final canAddToShoppingList = ref
         .watch(usableModulesProvider)
         .contains(HoomiModule.shopping.id);
 
     return Scaffold(
       appBar: showAppBar
-          ? _buildAppBar(context, compactActions, l10n, item.name, ref)
+          ? _buildAppBar(
+              context,
+              compactActions,
+              l10n,
+              item.name,
+              ref,
+              deleting: deleting,
+            )
           : null,
       body: SafeArea(
         // top: false,
@@ -153,6 +178,8 @@ class FoodItemDetailScreen extends ConsumerWidget {
                     _showDeleteBatchSheet(context, ref, batch),
                 onAddToShoppingList: () =>
                     _showAddToShoppingListSheet(context, item),
+                onManageBatches: () =>
+                    context.push(Routes.pantryFoodBatches_(id: itemId)),
               ),
             ),
           ),
@@ -166,13 +193,22 @@ class FoodItemDetailScreen extends ConsumerWidget {
     bool compactActions,
     AppLocalizations l10n,
     String title,
-    WidgetRef ref,
-  ) {
+    WidgetRef ref, {
+    required bool deleting,
+  }) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     return AppBar(
       leading: const BackButton(),
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-      actions: compactActions
+      bottom: deleting
+          ? const PreferredSize(
+              preferredSize: Size.fromHeight(2),
+              child: LinearProgressIndicator(minHeight: 2),
+            )
+          : null,
+      actions: deleting
+          ? const []
+          : compactActions
           ? [
               IconButton(
                 icon: const Icon(Icons.edit_outlined),
@@ -243,10 +279,9 @@ class FoodItemDetailScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _editItem(BuildContext context, WidgetRef ref) async {
-    await context.push(Routes.pantryFoodEdit_(id: itemId));
-    if (!context.mounted) return;
-    await _refresh(context, ref);
+  /// The edit screen refreshes this item's detail after a save itself.
+  void _editItem(BuildContext context, WidgetRef ref) {
+    context.push(Routes.pantryFoodEdit_(id: itemId));
   }
 
   Future<void> _refresh(BuildContext context, WidgetRef ref) async {
@@ -396,11 +431,13 @@ class _Body extends StatelessWidget {
     required this.onEditBatch,
     required this.onDeleteBatch,
     required this.onAddToShoppingList,
+    required this.onManageBatches,
   });
 
   final FoodItemOut item;
   final FoodDetailState state;
   final bool canAddToShoppingList;
+  final VoidCallback onManageBatches;
   final VoidCallback onRefreshWarnings;
   final Future<bool> Function(num quantity) onConsume;
   final Future<bool> Function(num quantity) onAddBatch;
@@ -458,6 +495,7 @@ class _Body extends StatelessWidget {
               _BatchesHeader(
                 count: item.batches.length,
                 onAdd: () => onAddBatch(1),
+                onManage: item.batches.isEmpty ? null : onManageBatches,
               ),
               const SizedBox(height: HoomiSpacing.sm),
             ],
@@ -488,7 +526,10 @@ class _Body extends StatelessWidget {
             HoomiSpacing.xl2,
           ),
           sliver: SliverToBoxAdapter(
-            child: FoodPriceHistorySection(batches: item.batches),
+            child: FoodPriceHistorySection(
+              itemId: item.id,
+              batches: item.batches,
+            ),
           ),
         ),
       ],
@@ -506,7 +547,7 @@ class _OverviewLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final useColumns = constraints.maxWidth >= 760;
+        final useColumns = constraints.maxWidth >= 760 * _textScale(context);
         final overview = _ItemOverviewCard(item: item);
         final stock = _StockSnapshotCard(item: item, unitName: unitName);
 
@@ -856,9 +897,7 @@ class _ExpiryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final today = DateUtils.dateOnly(DateTime.now());
-    final expiry = DateUtils.dateOnly(expiryDate);
-    final days = expiry.difference(today).inDays;
+    final days = daysUntilExpiry(expiryDate, DateTime.now());
     final locale = Localizations.localeOf(context).toString();
     final label = switch (days) {
       < 0 => l10n.foodBatchExpired,
@@ -901,8 +940,11 @@ class _StockActionsCard extends StatelessWidget {
   bool get _needsRestock {
     final lowStock =
         item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
+    // On the expiry day it already needs restocking (calendar days, not
+    // instants, so DST and UTC-midnight values cannot shift it).
     final expired =
-        item.expiryDate != null && item.expiryDate!.isBefore(DateTime.now());
+        item.expiryDate != null &&
+        daysUntilExpiry(item.expiryDate!, DateTime.now()) <= 0;
     return lowStock || expired;
   }
 
@@ -924,7 +966,8 @@ class _StockActionsCard extends StatelessWidget {
           const SizedBox(height: HoomiSpacing.md),
           LayoutBuilder(
             builder: (context, constraints) {
-              final useColumns = constraints.maxWidth >= 720;
+              final useColumns =
+                  constraints.maxWidth >= 720 * _textScale(context);
               final add = _ActionSurface(
                 child: _Stepper(
                   mode: _StepperMode.restock,
@@ -1001,21 +1044,10 @@ class _ActionSurface extends StatelessWidget {
   }
 }
 
-num? _parseLocalizedNumber(BuildContext context, String raw) {
-  final value = raw.trim();
-  if (value.isEmpty) return null;
-  try {
-    final parsed = NumberFormat.decimalPattern(
-      Localizations.localeOf(context).toString(),
-    ).parse(value);
-    return parsed == parsed.truncateToDouble() ? parsed.toInt() : parsed;
-  } on FormatException {
-    final parsed = num.tryParse(value);
-    return parsed == null || parsed != parsed.truncateToDouble()
-        ? parsed
-        : parsed.toInt();
-  }
-}
+/// Layout breakpoints grow with the text size so 2x text stacks instead of
+/// squeezing labels into a letter-wide column.
+double _textScale(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
 
 Color _semanticTone(BuildContext context, Color tone) {
   final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -1058,19 +1090,13 @@ class _StepperState extends State<_Stepper> {
 
   bool get _isConsume => widget.mode == _StepperMode.consume;
 
-  num get _stepQuantity =>
-      _isConsume && widget.available > 0 && widget.available < 1
-      ? widget.available < 0.1
-            ? widget.available
-            : 0.1
+  // Food quantities are fractional: +/- step by one unit, any positive
+  // amount can be typed. Consume starts at 1, or the whole stock when less.
+  num get _initialQuantity => _isConsume && widget.available > 0
+      ? math.min<num>(1, widget.available)
       : 1;
 
-  num get _minimumQuantity => _stepQuantity;
-
-  num get _initialQuantity =>
-      _isConsume && widget.available > 0 && widget.available < 1
-      ? widget.available
-      : 1;
+  num get _maximumQuantity => widget.available;
 
   @override
   void initState() {
@@ -1105,15 +1131,17 @@ class _StepperState extends State<_Stepper> {
     super.dispose();
   }
 
+  String get _localeName => Localizations.localeOf(context).toString();
+
   num? _parseQuantity() {
-    final quantity = _parseLocalizedNumber(context, _quantityController.text);
-    if (quantity == null || quantity <= 0 || !quantity.isFinite) return null;
+    final quantity = parseFoodNumber(_quantityController.text, _localeName);
+    if (quantity == null || quantity <= 0) return null;
     return quantity;
   }
 
   void _setQuantity(num quantity) {
     _quantityController.text = NumberFormat.decimalPattern(
-      Localizations.localeOf(context).toString(),
+      _localeName,
     ).format(quantity);
     _quantityController.selection = TextSelection.fromPosition(
       TextPosition(offset: _quantityController.text.length),
@@ -1121,12 +1149,12 @@ class _StepperState extends State<_Stepper> {
   }
 
   void _bump(int direction) {
-    final current = _parseQuantity() ?? _minimumQuantity;
-    final candidate = current + direction * _stepQuantity;
-    final next = _isConsume
-        ? candidate.clamp(_minimumQuantity, widget.available)
-        : candidate.clamp(_minimumQuantity, double.infinity);
-    _setQuantity(next);
+    final current = _parseQuantity() ?? _initialQuantity;
+    final candidate = current + direction;
+    if (candidate <= 0) return;
+    _setQuantity(
+      _isConsume ? math.min<num>(candidate, _maximumQuantity) : candidate,
+    );
     setState(() => _error = null);
   }
 
@@ -1165,11 +1193,11 @@ class _StepperState extends State<_Stepper> {
     final textTheme = Theme.of(context).textTheme;
     final consume = widget.mode == _StepperMode.consume;
     final disabled = widget.isSubmitting || _submitting;
-    final empty = consume && widget.available <= 0;
+    final empty = consume && _maximumQuantity <= 0;
     final current = _parseQuantity();
-    final minimum = (current ?? _minimumQuantity) <= _minimumQuantity;
+    final minimum = (current ?? _initialQuantity) <= 1;
     final maximum =
-        consume && (current ?? widget.available) >= widget.available;
+        consume && (current ?? _maximumQuantity) >= _maximumQuantity;
     final fieldLabel = consume
         ? l10n.foodDetailConsumeQuantityLabel
         : l10n.foodDetailAddQuantityLabel;
@@ -1229,6 +1257,7 @@ class _StepperState extends State<_Stepper> {
             controller: _quantityController,
             textAlign: TextAlign.center,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: const [FoodNumberInputFormatter()],
             textInputAction: TextInputAction.done,
             enabled: !disabled && !empty,
             autocorrect: false,
@@ -1260,7 +1289,7 @@ class _StepperState extends State<_Stepper> {
       label: fieldLabel,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          if (constraints.maxWidth < 430) {
+          if (constraints.maxWidth < 430 * _textScale(context)) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -1315,10 +1344,18 @@ class _NoStockMessage extends StatelessWidget {
 }
 
 class _BatchesHeader extends StatelessWidget {
-  const _BatchesHeader({required this.count, required this.onAdd});
+  const _BatchesHeader({
+    required this.count,
+    required this.onAdd,
+    required this.onManage,
+  });
 
   final int count;
   final VoidCallback onAdd;
+
+  /// Opens the full batches screen (search, filters, table); null when
+  /// there is nothing to manage.
+  final VoidCallback? onManage;
 
   @override
   Widget build(BuildContext context) {
@@ -1326,46 +1363,55 @@ class _BatchesHeader extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final title = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.foodDetailBatchesSection,
-              style: textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              l10n.foodDetailTotalBatches(count),
-              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-            ),
-          ],
-        );
-        final button = FilledButton.tonalIcon(
+    final title = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.foodDetailBatchesSection,
+          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          l10n.foodDetailTotalBatches(count),
+          style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+        ),
+      ],
+    );
+    final actions = Wrap(
+      spacing: HoomiSpacing.sm,
+      runSpacing: HoomiSpacing.sm,
+      children: [
+        if (onManage != null)
+          OutlinedButton.icon(
+            onPressed: onManage,
+            icon: const Icon(Icons.tune_outlined),
+            label: Text(l10n.foodDetailManageBatches),
+          ),
+        FilledButton.tonalIcon(
           onPressed: onAdd,
           icon: const Icon(Icons.add),
           label: Text(l10n.foodDetailAddBatch),
-        );
+        ),
+      ],
+    );
 
-        if (constraints.maxWidth < 420) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 600 * _textScale(context)) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               title,
               const SizedBox(height: HoomiSpacing.md),
-              button,
+              actions,
             ],
           );
         }
-
         return Row(
           children: [
             Expanded(child: title),
             const SizedBox(width: HoomiSpacing.md),
-            button,
+            actions,
           ],
         );
       },
@@ -1463,7 +1509,7 @@ class _EmptyBatchesCard extends StatelessWidget {
             icon: const Icon(Icons.add),
             label: Text(l10n.foodDetailAddBatch),
           );
-          if (constraints.maxWidth < 500) {
+          if (constraints.maxWidth < 500 * _textScale(context)) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -1534,11 +1580,10 @@ class _FoodBatchFormSheet extends ConsumerWidget {
         final success = state.batchStatus == FoodMutationStatus.success;
         controller.clearBatchFeedback();
         if (!success) {
-          FoodItemDetailScreen._showSnackBar(
-            context,
-            l10n.foodDetailBatchSaveError,
-          );
-          return;
+          // A snackbar would sit behind the sheet; the sheet shows thrown
+          // errors inline (409 = duplicate batch number) and re-enables its
+          // buttons.
+          throw state.batchError ?? StateError(l10n.foodDetailBatchSaveError);
         }
         final messenger = ScaffoldMessenger.of(context);
         Navigator.of(context).pop(true);

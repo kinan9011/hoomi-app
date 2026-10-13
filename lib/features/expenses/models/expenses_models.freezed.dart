@@ -2186,11 +2186,11 @@ CategoryCreate _$CategoryCreateFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$CategoryCreate {
   String get name => throw _privateConstructorUsedError;
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   String? get parentId => throw _privateConstructorUsedError;
   String get color => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   String? get categoryType => throw _privateConstructorUsedError;
 
   /// Serializes this CategoryCreate to a JSON map.
@@ -2212,10 +2212,10 @@ abstract class $CategoryCreateCopyWith<$Res> {
   @useResult
   $Res call({
     String name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     String color,
     String icon,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'categoryType') String? categoryType,
   });
 }
 
@@ -2279,10 +2279,10 @@ abstract class _$$CategoryCreateImplCopyWith<$Res>
   @useResult
   $Res call({
     String name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     String color,
     String icon,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'categoryType') String? categoryType,
   });
 }
 
@@ -2338,10 +2338,10 @@ class __$$CategoryCreateImplCopyWithImpl<$Res>
 class _$CategoryCreateImpl implements _CategoryCreate {
   const _$CategoryCreateImpl({
     required this.name,
-    @JsonKey(name: 'parent_id') this.parentId,
+    @JsonKey(name: 'parentCategoryId') this.parentId,
     this.color = '#F44336',
     this.icon = 'category_outlined',
-    @JsonKey(name: 'category_type') this.categoryType,
+    @JsonKey(name: 'categoryType') this.categoryType,
   });
 
   factory _$CategoryCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -2350,7 +2350,7 @@ class _$CategoryCreateImpl implements _CategoryCreate {
   @override
   final String name;
   @override
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   final String? parentId;
   @override
   @JsonKey()
@@ -2359,7 +2359,7 @@ class _$CategoryCreateImpl implements _CategoryCreate {
   @JsonKey()
   final String icon;
   @override
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   final String? categoryType;
 
   @override
@@ -2406,10 +2406,10 @@ class _$CategoryCreateImpl implements _CategoryCreate {
 abstract class _CategoryCreate implements CategoryCreate {
   const factory _CategoryCreate({
     required final String name,
-    @JsonKey(name: 'parent_id') final String? parentId,
+    @JsonKey(name: 'parentCategoryId') final String? parentId,
     final String color,
     final String icon,
-    @JsonKey(name: 'category_type') final String? categoryType,
+    @JsonKey(name: 'categoryType') final String? categoryType,
   }) = _$CategoryCreateImpl;
 
   factory _CategoryCreate.fromJson(Map<String, dynamic> json) =
@@ -2418,14 +2418,14 @@ abstract class _CategoryCreate implements CategoryCreate {
   @override
   String get name;
   @override
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   String? get parentId;
   @override
   String get color;
   @override
   String get icon;
   @override
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   String? get categoryType;
 
   /// Create a copy of CategoryCreate
@@ -2443,11 +2443,11 @@ CategoryUpdate _$CategoryUpdateFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$CategoryUpdate {
   String? get name => throw _privateConstructorUsedError;
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   String? get parentId => throw _privateConstructorUsedError;
   String? get color => throw _privateConstructorUsedError;
   String? get icon => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   String? get categoryType => throw _privateConstructorUsedError;
 
   /// Serializes this CategoryUpdate to a JSON map.
@@ -2469,10 +2469,10 @@ abstract class $CategoryUpdateCopyWith<$Res> {
   @useResult
   $Res call({
     String? name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     String? color,
     String? icon,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'categoryType') String? categoryType,
   });
 }
 
@@ -2536,10 +2536,10 @@ abstract class _$$CategoryUpdateImplCopyWith<$Res>
   @useResult
   $Res call({
     String? name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     String? color,
     String? icon,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'categoryType') String? categoryType,
   });
 }
 
@@ -2595,10 +2595,10 @@ class __$$CategoryUpdateImplCopyWithImpl<$Res>
 class _$CategoryUpdateImpl implements _CategoryUpdate {
   const _$CategoryUpdateImpl({
     this.name,
-    @JsonKey(name: 'parent_id') this.parentId,
+    @JsonKey(name: 'parentCategoryId') this.parentId,
     this.color,
     this.icon,
-    @JsonKey(name: 'category_type') this.categoryType,
+    @JsonKey(name: 'categoryType') this.categoryType,
   });
 
   factory _$CategoryUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -2607,14 +2607,14 @@ class _$CategoryUpdateImpl implements _CategoryUpdate {
   @override
   final String? name;
   @override
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   final String? parentId;
   @override
   final String? color;
   @override
   final String? icon;
   @override
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   final String? categoryType;
 
   @override
@@ -2661,10 +2661,10 @@ class _$CategoryUpdateImpl implements _CategoryUpdate {
 abstract class _CategoryUpdate implements CategoryUpdate {
   const factory _CategoryUpdate({
     final String? name,
-    @JsonKey(name: 'parent_id') final String? parentId,
+    @JsonKey(name: 'parentCategoryId') final String? parentId,
     final String? color,
     final String? icon,
-    @JsonKey(name: 'category_type') final String? categoryType,
+    @JsonKey(name: 'categoryType') final String? categoryType,
   }) = _$CategoryUpdateImpl;
 
   factory _CategoryUpdate.fromJson(Map<String, dynamic> json) =
@@ -2673,14 +2673,14 @@ abstract class _CategoryUpdate implements CategoryUpdate {
   @override
   String? get name;
   @override
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   String? get parentId;
   @override
   String? get color;
   @override
   String? get icon;
   @override
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   String? get categoryType;
 
   /// Create a copy of CategoryUpdate
@@ -2699,13 +2699,13 @@ CategoryOut _$CategoryOutFromJson(Map<String, dynamic> json) {
 mixin _$CategoryOut {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   String? get parentId => throw _privateConstructorUsedError;
   String get color => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
-  @JsonKey(name: 'transaction_count')
+  @JsonKey(name: 'transactionCount')
   int get transactionCount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   String? get categoryType => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
@@ -2732,11 +2732,11 @@ abstract class $CategoryOutCopyWith<$Res> {
   $Res call({
     String id,
     String name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     String color,
     String icon,
-    @JsonKey(name: 'transaction_count') int transactionCount,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'transactionCount') int transactionCount,
+    @JsonKey(name: 'categoryType') String? categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2825,11 +2825,11 @@ abstract class _$$CategoryOutImplCopyWith<$Res>
   $Res call({
     String id,
     String name,
-    @JsonKey(name: 'parent_id') String? parentId,
+    @JsonKey(name: 'parentCategoryId') String? parentId,
     String color,
     String icon,
-    @JsonKey(name: 'transaction_count') int transactionCount,
-    @JsonKey(name: 'category_type') String? categoryType,
+    @JsonKey(name: 'transactionCount') int transactionCount,
+    @JsonKey(name: 'categoryType') String? categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2910,11 +2910,11 @@ class _$CategoryOutImpl implements _CategoryOut {
   const _$CategoryOutImpl({
     required this.id,
     required this.name,
-    @JsonKey(name: 'parent_id') this.parentId,
+    @JsonKey(name: 'parentCategoryId') this.parentId,
     this.color = '#F44336',
     this.icon = 'category_outlined',
-    @JsonKey(name: 'transaction_count') this.transactionCount = 0,
-    @JsonKey(name: 'category_type') this.categoryType,
+    @JsonKey(name: 'transactionCount') this.transactionCount = 0,
+    @JsonKey(name: 'categoryType') this.categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2929,7 +2929,7 @@ class _$CategoryOutImpl implements _CategoryOut {
   @override
   final String name;
   @override
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   final String? parentId;
   @override
   @JsonKey()
@@ -2938,10 +2938,10 @@ class _$CategoryOutImpl implements _CategoryOut {
   @JsonKey()
   final String icon;
   @override
-  @JsonKey(name: 'transaction_count')
+  @JsonKey(name: 'transactionCount')
   final int transactionCount;
   @override
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   final String? categoryType;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -3009,11 +3009,11 @@ abstract class _CategoryOut implements CategoryOut {
   const factory _CategoryOut({
     required final String id,
     required final String name,
-    @JsonKey(name: 'parent_id') final String? parentId,
+    @JsonKey(name: 'parentCategoryId') final String? parentId,
     final String color,
     final String icon,
-    @JsonKey(name: 'transaction_count') final int transactionCount,
-    @JsonKey(name: 'category_type') final String? categoryType,
+    @JsonKey(name: 'transactionCount') final int transactionCount,
+    @JsonKey(name: 'categoryType') final String? categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -3028,17 +3028,17 @@ abstract class _CategoryOut implements CategoryOut {
   @override
   String get name;
   @override
-  @JsonKey(name: 'parent_id')
+  @JsonKey(name: 'parentCategoryId')
   String? get parentId;
   @override
   String get color;
   @override
   String get icon;
   @override
-  @JsonKey(name: 'transaction_count')
+  @JsonKey(name: 'transactionCount')
   int get transactionCount;
   @override
-  @JsonKey(name: 'category_type')
+  @JsonKey(name: 'categoryType')
   String? get categoryType;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -14125,10 +14125,11 @@ RateHistoryOut _$RateHistoryOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$RateHistoryOut {
   String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _flexibleIntFromJson)
   int get rate => throw _privateConstructorUsedError;
   @JsonKey(name: 'sourceName')
   String get sourceName => throw _privateConstructorUsedError;
-  @JsonKey(name: 'fetchedAtMs')
+  @JsonKey(name: 'fetchedAtMs', fromJson: _flexibleIntFromJson)
   int get fetchedAtMs => throw _privateConstructorUsedError;
   @JsonKey(name: 'deltaPct')
   double get deltaPct => throw _privateConstructorUsedError;
@@ -14152,9 +14153,10 @@ abstract class $RateHistoryOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    int rate,
+    @JsonKey(fromJson: _flexibleIntFromJson) int rate,
     @JsonKey(name: 'sourceName') String sourceName,
-    @JsonKey(name: 'fetchedAtMs') int fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs', fromJson: _flexibleIntFromJson)
+    int fetchedAtMs,
     @JsonKey(name: 'deltaPct') double deltaPct,
   });
 }
@@ -14219,9 +14221,10 @@ abstract class _$$RateHistoryOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    int rate,
+    @JsonKey(fromJson: _flexibleIntFromJson) int rate,
     @JsonKey(name: 'sourceName') String sourceName,
-    @JsonKey(name: 'fetchedAtMs') int fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs', fromJson: _flexibleIntFromJson)
+    int fetchedAtMs,
     @JsonKey(name: 'deltaPct') double deltaPct,
   });
 }
@@ -14278,9 +14281,10 @@ class __$$RateHistoryOutImplCopyWithImpl<$Res>
 class _$RateHistoryOutImpl implements _RateHistoryOut {
   const _$RateHistoryOutImpl({
     required this.id,
-    required this.rate,
+    @JsonKey(fromJson: _flexibleIntFromJson) required this.rate,
     @JsonKey(name: 'sourceName') required this.sourceName,
-    @JsonKey(name: 'fetchedAtMs') required this.fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs', fromJson: _flexibleIntFromJson)
+    required this.fetchedAtMs,
     @JsonKey(name: 'deltaPct') required this.deltaPct,
   });
 
@@ -14290,12 +14294,13 @@ class _$RateHistoryOutImpl implements _RateHistoryOut {
   @override
   final String id;
   @override
+  @JsonKey(fromJson: _flexibleIntFromJson)
   final int rate;
   @override
   @JsonKey(name: 'sourceName')
   final String sourceName;
   @override
-  @JsonKey(name: 'fetchedAtMs')
+  @JsonKey(name: 'fetchedAtMs', fromJson: _flexibleIntFromJson)
   final int fetchedAtMs;
   @override
   @JsonKey(name: 'deltaPct')
@@ -14346,9 +14351,10 @@ class _$RateHistoryOutImpl implements _RateHistoryOut {
 abstract class _RateHistoryOut implements RateHistoryOut {
   const factory _RateHistoryOut({
     required final String id,
-    required final int rate,
+    @JsonKey(fromJson: _flexibleIntFromJson) required final int rate,
     @JsonKey(name: 'sourceName') required final String sourceName,
-    @JsonKey(name: 'fetchedAtMs') required final int fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs', fromJson: _flexibleIntFromJson)
+    required final int fetchedAtMs,
     @JsonKey(name: 'deltaPct') required final double deltaPct,
   }) = _$RateHistoryOutImpl;
 
@@ -14358,12 +14364,13 @@ abstract class _RateHistoryOut implements RateHistoryOut {
   @override
   String get id;
   @override
+  @JsonKey(fromJson: _flexibleIntFromJson)
   int get rate;
   @override
   @JsonKey(name: 'sourceName')
   String get sourceName;
   @override
-  @JsonKey(name: 'fetchedAtMs')
+  @JsonKey(name: 'fetchedAtMs', fromJson: _flexibleIntFromJson)
   int get fetchedAtMs;
   @override
   @JsonKey(name: 'deltaPct')
@@ -14383,13 +14390,21 @@ ParsedRowOut _$ParsedRowOutFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ParsedRowOut {
+  @JsonKey(readValue: _parsedRowValue)
   int get date => throw _privateConstructorUsedError;
+  @JsonKey(readValue: _parsedRowValue)
   double get amount => throw _privateConstructorUsedError;
+  @JsonKey(readValue: _parsedRowValue)
   String get currency => throw _privateConstructorUsedError;
+  @JsonKey(readValue: _parsedRowValue)
   String get description => throw _privateConstructorUsedError;
+  @JsonKey(readValue: _parsedRowValue)
   String get type => throw _privateConstructorUsedError;
+  @JsonKey(readValue: _parsedRowValue)
   String get hash => throw _privateConstructorUsedError;
+  @JsonKey(readValue: _parsedRowValue)
   String get comment => throw _privateConstructorUsedError;
+  @JsonKey(readValue: _parsedRowValue)
   String get categoryName => throw _privateConstructorUsedError;
 
   /// Serializes this ParsedRowOut to a JSON map.
@@ -14410,14 +14425,14 @@ abstract class $ParsedRowOutCopyWith<$Res> {
   ) = _$ParsedRowOutCopyWithImpl<$Res, ParsedRowOut>;
   @useResult
   $Res call({
-    int date,
-    double amount,
-    String currency,
-    String description,
-    String type,
-    String hash,
-    String comment,
-    String categoryName,
+    @JsonKey(readValue: _parsedRowValue) int date,
+    @JsonKey(readValue: _parsedRowValue) double amount,
+    @JsonKey(readValue: _parsedRowValue) String currency,
+    @JsonKey(readValue: _parsedRowValue) String description,
+    @JsonKey(readValue: _parsedRowValue) String type,
+    @JsonKey(readValue: _parsedRowValue) String hash,
+    @JsonKey(readValue: _parsedRowValue) String comment,
+    @JsonKey(readValue: _parsedRowValue) String categoryName,
   });
 }
 
@@ -14495,14 +14510,14 @@ abstract class _$$ParsedRowOutImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    int date,
-    double amount,
-    String currency,
-    String description,
-    String type,
-    String hash,
-    String comment,
-    String categoryName,
+    @JsonKey(readValue: _parsedRowValue) int date,
+    @JsonKey(readValue: _parsedRowValue) double amount,
+    @JsonKey(readValue: _parsedRowValue) String currency,
+    @JsonKey(readValue: _parsedRowValue) String description,
+    @JsonKey(readValue: _parsedRowValue) String type,
+    @JsonKey(readValue: _parsedRowValue) String hash,
+    @JsonKey(readValue: _parsedRowValue) String comment,
+    @JsonKey(readValue: _parsedRowValue) String categoryName,
   });
 }
 
@@ -14572,36 +14587,42 @@ class __$$ParsedRowOutImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ParsedRowOutImpl implements _ParsedRowOut {
   const _$ParsedRowOutImpl({
-    required this.date,
-    required this.amount,
-    required this.currency,
-    required this.description,
-    required this.type,
-    required this.hash,
-    this.comment = '',
-    this.categoryName = '',
+    @JsonKey(readValue: _parsedRowValue) required this.date,
+    @JsonKey(readValue: _parsedRowValue) required this.amount,
+    @JsonKey(readValue: _parsedRowValue) this.currency = '',
+    @JsonKey(readValue: _parsedRowValue) this.description = '',
+    @JsonKey(readValue: _parsedRowValue) this.type = '',
+    @JsonKey(readValue: _parsedRowValue) this.hash = '',
+    @JsonKey(readValue: _parsedRowValue) this.comment = '',
+    @JsonKey(readValue: _parsedRowValue) this.categoryName = '',
   });
 
   factory _$ParsedRowOutImpl.fromJson(Map<String, dynamic> json) =>
       _$$ParsedRowOutImplFromJson(json);
 
   @override
+  @JsonKey(readValue: _parsedRowValue)
   final int date;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   final double amount;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   final String currency;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   final String description;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   final String type;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   final String hash;
   @override
-  @JsonKey()
+  @JsonKey(readValue: _parsedRowValue)
   final String comment;
   @override
-  @JsonKey()
+  @JsonKey(readValue: _parsedRowValue)
   final String categoryName;
 
   @override
@@ -14657,34 +14678,42 @@ class _$ParsedRowOutImpl implements _ParsedRowOut {
 
 abstract class _ParsedRowOut implements ParsedRowOut {
   const factory _ParsedRowOut({
-    required final int date,
-    required final double amount,
-    required final String currency,
-    required final String description,
-    required final String type,
-    required final String hash,
-    final String comment,
-    final String categoryName,
+    @JsonKey(readValue: _parsedRowValue) required final int date,
+    @JsonKey(readValue: _parsedRowValue) required final double amount,
+    @JsonKey(readValue: _parsedRowValue) final String currency,
+    @JsonKey(readValue: _parsedRowValue) final String description,
+    @JsonKey(readValue: _parsedRowValue) final String type,
+    @JsonKey(readValue: _parsedRowValue) final String hash,
+    @JsonKey(readValue: _parsedRowValue) final String comment,
+    @JsonKey(readValue: _parsedRowValue) final String categoryName,
   }) = _$ParsedRowOutImpl;
 
   factory _ParsedRowOut.fromJson(Map<String, dynamic> json) =
       _$ParsedRowOutImpl.fromJson;
 
   @override
+  @JsonKey(readValue: _parsedRowValue)
   int get date;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   double get amount;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   String get currency;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   String get description;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   String get type;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   String get hash;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   String get comment;
   @override
+  @JsonKey(readValue: _parsedRowValue)
   String get categoryName;
 
   /// Create a copy of ParsedRowOut
@@ -15107,8 +15136,9 @@ mixin _$ImportBatchOut {
   @JsonKey(name: 'format')
   String get format => throw _privateConstructorUsedError;
   @JsonKey(name: 'rowCount')
-  int get rowCount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'importedAtMs')
+  int get rowCount => throw _privateConstructorUsedError; // Backend sends a JSON number (int64 without `,string`); OpenAPI says
+  // Int64String. Accept both.
+  @JsonKey(name: 'importedAtMs', fromJson: _int64StringFromJson)
   String get importedAtMs => throw _privateConstructorUsedError;
   @JsonKey(name: 'notes')
   String get notes => throw _privateConstructorUsedError;
@@ -15135,7 +15165,8 @@ abstract class $ImportBatchOutCopyWith<$Res> {
     @JsonKey(name: 'filename') String filename,
     @JsonKey(name: 'format') String format,
     @JsonKey(name: 'rowCount') int rowCount,
-    @JsonKey(name: 'importedAtMs') String importedAtMs,
+    @JsonKey(name: 'importedAtMs', fromJson: _int64StringFromJson)
+    String importedAtMs,
     @JsonKey(name: 'notes') String notes,
   });
 }
@@ -15208,7 +15239,8 @@ abstract class _$$ImportBatchOutImplCopyWith<$Res>
     @JsonKey(name: 'filename') String filename,
     @JsonKey(name: 'format') String format,
     @JsonKey(name: 'rowCount') int rowCount,
-    @JsonKey(name: 'importedAtMs') String importedAtMs,
+    @JsonKey(name: 'importedAtMs', fromJson: _int64StringFromJson)
+    String importedAtMs,
     @JsonKey(name: 'notes') String notes,
   });
 }
@@ -15273,7 +15305,8 @@ class _$ImportBatchOutImpl implements _ImportBatchOut {
     @JsonKey(name: 'filename') this.filename = '',
     @JsonKey(name: 'format') this.format = '',
     @JsonKey(name: 'rowCount') this.rowCount = 0,
-    @JsonKey(name: 'importedAtMs') this.importedAtMs = '0',
+    @JsonKey(name: 'importedAtMs', fromJson: _int64StringFromJson)
+    this.importedAtMs = '0',
     @JsonKey(name: 'notes') this.notes = '',
   });
 
@@ -15291,8 +15324,10 @@ class _$ImportBatchOutImpl implements _ImportBatchOut {
   @override
   @JsonKey(name: 'rowCount')
   final int rowCount;
+  // Backend sends a JSON number (int64 without `,string`); OpenAPI says
+  // Int64String. Accept both.
   @override
-  @JsonKey(name: 'importedAtMs')
+  @JsonKey(name: 'importedAtMs', fromJson: _int64StringFromJson)
   final String importedAtMs;
   @override
   @JsonKey(name: 'notes')
@@ -15354,7 +15389,8 @@ abstract class _ImportBatchOut implements ImportBatchOut {
     @JsonKey(name: 'filename') final String filename,
     @JsonKey(name: 'format') final String format,
     @JsonKey(name: 'rowCount') final int rowCount,
-    @JsonKey(name: 'importedAtMs') final String importedAtMs,
+    @JsonKey(name: 'importedAtMs', fromJson: _int64StringFromJson)
+    final String importedAtMs,
     @JsonKey(name: 'notes') final String notes,
   }) = _$ImportBatchOutImpl;
 
@@ -15371,9 +15407,10 @@ abstract class _ImportBatchOut implements ImportBatchOut {
   String get format;
   @override
   @JsonKey(name: 'rowCount')
-  int get rowCount;
+  int get rowCount; // Backend sends a JSON number (int64 without `,string`); OpenAPI says
+  // Int64String. Accept both.
   @override
-  @JsonKey(name: 'importedAtMs')
+  @JsonKey(name: 'importedAtMs', fromJson: _int64StringFromJson)
   String get importedAtMs;
   @override
   @JsonKey(name: 'notes')

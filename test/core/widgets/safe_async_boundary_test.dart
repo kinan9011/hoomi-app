@@ -15,13 +15,13 @@ void main() {
         home: Scaffold(
           body: SafeAsyncBoundary<String>(
             snapshot: snapshot,
-            builder: (_, __) => const Text('DATA'),
+            builder: (_, _) => const Text('DATA'),
           ),
         ),
       ),
     );
 
-    expect(find.textContaining('pull to retry'), findsOneWidget);
+    expect(find.textContaining('load this section'), findsOneWidget);
     expect(find.text('DATA'), findsNothing);
   });
 
@@ -33,7 +33,7 @@ void main() {
         home: Scaffold(
           body: SafeAsyncBoundary<int>(
             snapshot: snapshot,
-            builder: (_, __) => const Text('42'),
+            builder: (_, _) => const Text('42'),
           ),
         ),
       ),
@@ -95,7 +95,7 @@ void main() {
         home: Scaffold(
           body: SafeAsyncBoundary<String>(
             snapshot: snapshot,
-            builder: (_, __) => const Text('DATA'),
+            builder: (_, _) => const Text('DATA'),
             onError: (e, s) {
               captured = e;
             },

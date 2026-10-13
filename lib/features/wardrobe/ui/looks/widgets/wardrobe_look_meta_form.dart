@@ -4,53 +4,11 @@
 // this form — see wardrobe_look_detail_screen.dart for swap/remove/add.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
-import '../../items/wardrobe_item_format.dart';
-
-const List<String> kWardrobeLookOccasions = [
-  'any',
-  'casual',
-  'work',
-  'formal',
-  'athletic',
-  'loungewear',
-  'outdoor',
-  'wedding',
-  'funeral',
-  'date',
-  'party',
-  'travel',
-];
-const List<String> kWardrobeLookSeasons = [
-  'all_season',
-  'spring',
-  'summer',
-  'autumn',
-  'winter',
-];
-const List<String> kWardrobeLookWeathers = [
-  'any',
-  'hot',
-  'warm',
-  'mild',
-  'cool',
-  'cold',
-  'rainy',
-  'snowy',
-];
-const List<String> kWardrobeLookDressCodes = [
-  'none',
-  'business',
-  'business_casual',
-  'smart_casual',
-  'casual',
-  'black_tie',
-  'cocktail',
-  'costume',
-  'activewear',
-];
+import '../wardrobe_planning_labels.dart';
 
 class WardrobeLookMetaFormController {
   WardrobeLookMetaFormController({
@@ -91,9 +49,17 @@ class WardrobeLookMetaFormController {
 }
 
 class WardrobeLookMetaForm extends StatelessWidget {
-  const WardrobeLookMetaForm({super.key, required this.controller});
+  const WardrobeLookMetaForm({
+    super.key,
+    required this.controller,
+    this.autofocusName = false,
+  });
 
   final WardrobeLookMetaFormController controller;
+
+  /// Only the create sheet focuses the name field; on the edit screen the
+  /// keyboard would otherwise cover the form the moment it opens.
+  final bool autofocusName;
 
   @override
   Widget build(BuildContext context) {
@@ -103,14 +69,23 @@ class WardrobeLookMetaForm extends StatelessWidget {
       children: [
         TextField(
           controller: controller.nameController,
-          autofocus: true,
-          decoration: InputDecoration(labelText: l10n.wardrobeLookNameLabel),
+          autofocus: autofocusName,
+          textCapitalization: TextCapitalization.sentences,
+          maxLength: 120,
+          maxLengthEnforcement: MaxLengthEnforcement.enforced,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeLookNameLabel,
+            counterText: '',
+          ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
         ValueListenableBuilder<String?>(
           valueListenable: controller.occasion,
           builder: (context, value, _) => DropdownButtonFormField<String>(
-            initialValue: value ?? 'any',
+            isExpanded: true,
+            initialValue: kWardrobeLookOccasions.contains(value)
+                ? value
+                : 'any',
             decoration: InputDecoration(
               labelText: l10n.wardrobeLookOccasionLabel,
             ),
@@ -118,7 +93,10 @@ class WardrobeLookMetaForm extends StatelessWidget {
               for (final option in kWardrobeLookOccasions)
                 DropdownMenuItem(
                   value: option,
-                  child: Text(formatWardrobeEnumValue(option)),
+                  child: Text(
+                    wardrobeOccasionLabel(l10n, option),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
             ],
             onChanged: (v) => controller.occasion.value = v,
@@ -128,7 +106,10 @@ class WardrobeLookMetaForm extends StatelessWidget {
         ValueListenableBuilder<String?>(
           valueListenable: controller.season,
           builder: (context, value, _) => DropdownButtonFormField<String>(
-            initialValue: value ?? 'all_season',
+            isExpanded: true,
+            initialValue: kWardrobeLookSeasons.contains(value)
+                ? value
+                : 'all_season',
             decoration: InputDecoration(
               labelText: l10n.wardrobeLookSeasonLabel,
             ),
@@ -136,7 +117,10 @@ class WardrobeLookMetaForm extends StatelessWidget {
               for (final option in kWardrobeLookSeasons)
                 DropdownMenuItem(
                   value: option,
-                  child: Text(formatWardrobeEnumValue(option)),
+                  child: Text(
+                    wardrobeSeasonLabel(l10n, option),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
             ],
             onChanged: (v) => controller.season.value = v,
@@ -146,7 +130,8 @@ class WardrobeLookMetaForm extends StatelessWidget {
         ValueListenableBuilder<String?>(
           valueListenable: controller.weather,
           builder: (context, value, _) => DropdownButtonFormField<String>(
-            initialValue: value ?? 'any',
+            isExpanded: true,
+            initialValue: kWardrobeLookWeathers.contains(value) ? value : 'any',
             decoration: InputDecoration(
               labelText: l10n.wardrobeLookWeatherLabel,
             ),
@@ -154,7 +139,10 @@ class WardrobeLookMetaForm extends StatelessWidget {
               for (final option in kWardrobeLookWeathers)
                 DropdownMenuItem(
                   value: option,
-                  child: Text(formatWardrobeEnumValue(option)),
+                  child: Text(
+                    wardrobeWeatherLabel(l10n, option),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
             ],
             onChanged: (v) => controller.weather.value = v,
@@ -164,7 +152,10 @@ class WardrobeLookMetaForm extends StatelessWidget {
         ValueListenableBuilder<String?>(
           valueListenable: controller.dressCode,
           builder: (context, value, _) => DropdownButtonFormField<String>(
-            initialValue: value ?? 'none',
+            isExpanded: true,
+            initialValue: kWardrobeLookDressCodes.contains(value)
+                ? value
+                : 'none',
             decoration: InputDecoration(
               labelText: l10n.wardrobeLookDressCodeLabel,
             ),
@@ -172,7 +163,10 @@ class WardrobeLookMetaForm extends StatelessWidget {
               for (final option in kWardrobeLookDressCodes)
                 DropdownMenuItem(
                   value: option,
-                  child: Text(formatWardrobeEnumValue(option)),
+                  child: Text(
+                    wardrobeDressCodeLabel(l10n, option),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
             ],
             onChanged: (v) => controller.dressCode.value = v,
@@ -182,22 +176,41 @@ class WardrobeLookMetaForm extends StatelessWidget {
         TextField(
           controller: controller.notesController,
           minLines: 1,
-          maxLines: 3,
+          maxLines: 4,
+          textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(labelText: l10n.wardrobeLookNotesLabel),
         ),
         const SizedBox(height: HoomiSpacing.sm),
         ValueListenableBuilder<int>(
           valueListenable: controller.rating,
-          builder: (context, value, _) => Row(
+          // Label above the stars (not beside them): at 320 px and large
+          // text the label would otherwise be squeezed to one letter a line.
+          builder: (context, value, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(l10n.wardrobeLookRatingLabel)),
-              for (var star = 1; star <= 5; star++)
-                IconButton(
-                  onPressed: () =>
-                      controller.rating.value = value == star ? 0 : star,
-                  icon: Icon(star <= value ? Icons.star : Icons.star_border),
-                  visualDensity: VisualDensity.compact,
-                ),
+              Text(
+                l10n.wardrobeLookRatingLabel,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              Wrap(
+                children: [
+                  for (var star = 1; star <= 5; star++)
+                    IconButton(
+                      tooltip: l10n.wardrobeLookRatingStars(star),
+                      isSelected: star <= value,
+                      onPressed: () =>
+                          controller.rating.value = value == star ? 0 : star,
+                      icon: Icon(
+                        star <= value
+                            ? Icons.star_rounded
+                            : Icons.star_border_rounded,
+                        color: star <= value
+                            ? Theme.of(context).colorScheme.primary
+                            : null,
+                      ),
+                    ),
+                ],
+              ),
             ],
           ),
         ),

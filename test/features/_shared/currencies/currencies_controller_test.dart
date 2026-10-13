@@ -118,41 +118,45 @@ void main() {
     expect(ctl.state, isEmpty);
   });
 
-  test(
-    'refresh returns false when setString returns false (state preserved)',
-    () async {
-      final mockPrefs = _MockPrefs();
-      when(() => mockPrefs.getString(any())).thenReturn(null);
-      when(
-        () => mockPrefs.setString(any(), any()),
-      ).thenAnswer((_) async => false);
-      when(() => repo.fetchCurrencies()).thenAnswer((_) async => [usd()]);
+  // A failed cache write used to return false, which kept the bootstrap gate
+  // closed forever even though the list was already fetched.
+  test('refresh succeeds when setString returns false', () async {
+    final mockPrefs = _MockPrefs();
+    when(() => mockPrefs.getString(any())).thenReturn(null);
+    when(
+      () => mockPrefs.setString(any(), any()),
+    ).thenAnswer((_) async => false);
+    when(() => repo.fetchCurrencies()).thenAnswer((_) async => [usd()]);
 
-      final ctl = CurrenciesController(repository: repo, prefs: mockPrefs);
-      final ok = await ctl.refresh();
+    final ctl = CurrenciesController(repository: repo, prefs: mockPrefs);
+    final ok = await ctl.refresh();
 
-      expect(ok, isFalse);
-      expect(ctl.state, isEmpty);
-      verify(() => mockPrefs.setString('currencies_cache_v1', any())).called(1);
-    },
-  );
+    expect(ok, isTrue);
+    expect(ctl.state, [usd()]);
+    verify(() => mockPrefs.setString('currencies_cache_v1', any())).called(1);
+  });
 
-  test(
-    'refresh returns false when setString throws (state preserved)',
-    () async {
-      silenceLogger();
-      final mockPrefs = _MockPrefs();
-      when(() => mockPrefs.getString(any())).thenReturn(null);
-      when(
-        () => mockPrefs.setString(any(), any()),
-      ).thenThrow(Exception('disk full'));
-      when(() => repo.fetchCurrencies()).thenAnswer((_) async => [usd()]);
+  test('refresh succeeds when setString throws', () async {
+    silenceLogger();
+    final mockPrefs = _MockPrefs();
+    when(() => mockPrefs.getString(any())).thenReturn(null);
+    when(
+      () => mockPrefs.setString(any(), any()),
+    ).thenThrow(Exception('disk full'));
+    when(() => repo.fetchCurrencies()).thenAnswer((_) async => [usd()]);
 
-      final ctl = CurrenciesController(repository: repo, prefs: mockPrefs);
-      final ok = await ctl.refresh();
+    final ctl = CurrenciesController(repository: repo, prefs: mockPrefs);
+    final ok = await ctl.refresh();
 
-      expect(ok, isFalse);
-      expect(ctl.state, isEmpty);
-    },
-  );
+    expect(ok, isTrue);
+    expect(ctl.state, [usd()]);
+  });
+
+  test('refresh treats an empty list as failure (gate would loop)', () async {
+    when(() => repo.fetchCurrencies()).thenAnswer((_) async => const []);
+    final ctl = CurrenciesController(repository: repo, prefs: prefs);
+
+    expect(await ctl.refresh(), isFalse);
+    expect(prefs.getString('currencies_cache_v1'), isNull);
+  });
 }

@@ -1,14 +1,16 @@
 // Wardrobe owner-shares controller (Wave 6) — list/create/revoke.
 //
-// Create is owner-only server-side; list is readable by any member
-// (shares.md). The backend has no default-deny on the create policy, so
-// [createShare] always sends [WardrobeSharePolicy.strict] except for the
-// one user-facing toggle (`redact_exact_timestamps`, "show date added").
+// List, create and revoke are owner-only (the list 403s for members,
+// WR52). [createShare] sends [WardrobeSharePolicy.strict] except for the
+// two user-facing toggles: `redact_exact_timestamps` ("show date added")
+// and `redact_internal_notes` ("show description", WR54).
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_transfer_repository.dart';
 import '../models/wardrobe_transfer_models.dart';
 
@@ -52,6 +54,8 @@ final wardrobeSharesControllerProvider =
       WardrobeSharesController,
       WardrobeSharesState
     >((ref) {
+      // Shares are per group — never show another collection's links.
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return WardrobeSharesController(
@@ -85,11 +89,13 @@ class WardrobeSharesController extends StateNotifier<WardrobeSharesState> {
   }
 
   /// Returns the created share's token on success, or `null` on failure.
+  /// [expiresAt] is a local time; it is sent as UTC RFC 3339.
   Future<String?> createShare({
     required List<String> itemIds,
     required String recipientLabel,
     DateTime? expiresAt,
     bool showDateAdded = false,
+    bool showDescription = false,
   }) async {
     state = state.copyWith(creating: true, clearError: true);
     try {
@@ -97,9 +103,11 @@ class WardrobeSharesController extends StateNotifier<WardrobeSharesState> {
         WardrobeShareCreateRequest(
           itemIds: itemIds,
           recipientLabel: recipientLabel,
-          policy: WardrobeSharePolicy.strict(
-            viewerLabel: recipientLabel,
-          ).copyWith(redactExactTimestamps: !showDateAdded),
+          policy: WardrobeSharePolicy.strict(viewerLabel: recipientLabel)
+              .copyWith(
+                redactExactTimestamps: !showDateAdded,
+                redactInternalNotes: !showDescription,
+              ),
           expiresAt: expiresAt?.toUtc().toIso8601String(),
         ),
         cancelToken: _cancelToken,
@@ -114,11 +122,15 @@ class WardrobeSharesController extends StateNotifier<WardrobeSharesState> {
     } on Object catch (error, stackTrace) {
       if (!mounted) return null;
       printError(error, stackTrace, '[WardrobeSharesController] createShare');
-      state = state.copyWith(creating: false, error: error);
+      // The sheet reports the failure; the list itself is still valid.
+      state = state.copyWith(creating: false);
       return null;
     }
   }
 
+  /// Returns `true` on success. A failure never replaces the loaded list
+  /// with an error state — the caller shows a snackbar instead. A 404 means
+  /// the share is already gone (another device), so the list is reloaded.
   Future<bool> revokeShare(String id) async {
     try {
       await _repository.revokeShare(id, cancelToken: _cancelToken);
@@ -133,13 +145,12 @@ class WardrobeSharesController extends StateNotifier<WardrobeSharesState> {
             else
               share,
         ],
-        clearError: true,
       );
       return true;
     } on Object catch (error, stackTrace) {
       if (!mounted) return false;
       printError(error, stackTrace, '[WardrobeSharesController] revokeShare');
-      state = state.copyWith(error: error);
+      if (error is NotFoundException) await load();
       return false;
     }
   }

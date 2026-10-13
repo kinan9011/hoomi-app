@@ -17,7 +17,7 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final locale = Localizations.localeOf(context).toString();
+    final locale = Localizations.localeOf(context).toLanguageTag();
     final l10n = AppLocalizations.of(context)!;
 
     if (history.isEmpty) {
@@ -45,6 +45,17 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
     final maxY = spots.map((s) => s.y).reduce((a, b) => a > b ? a : b);
     final span = (maxY - minY).abs();
     final pad = span < 1e-9 ? maxY.abs() * 0.01 : span * 0.1;
+    // Hour labels for intraday ranges, locale day labels otherwise; ~4 ticks
+    // so labels never overlap on a phone.
+    final xSpan = spots.last.x - spots.first.x;
+    final xLabel = xSpan <= const Duration(hours: 36).inMilliseconds
+        ? DateFormat.Hm(locale)
+        : DateFormat.MMMd(locale);
+    final xInterval = xSpan > 0 ? xSpan / 3 : null;
+    final yFormat = NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: maxY.abs() >= 100 ? 0 : (maxY.abs() >= 1 ? 2 : 4),
+    );
 
     return SizedBox(
       height: 200,
@@ -79,6 +90,7 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
                 sideTitles: SideTitles(
                   showTitles: true,
                   reservedSize: 26,
+                  interval: xInterval,
                   getTitlesWidget: (value, meta) {
                     final date = DateTime.fromMillisecondsSinceEpoch(
                       value.toInt(),
@@ -86,7 +98,7 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
                     return SideTitleWidget(
                       meta: meta,
                       child: Text(
-                        DateFormat('MMM d').format(date),
+                        xLabel.format(date),
                         style: theme.textTheme.bodySmall,
                       ),
                     );
@@ -100,7 +112,7 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
                   getTitlesWidget: (value, meta) => SideTitleWidget(
                     meta: meta,
                     child: Text(
-                      NumberFormat.compact(locale: locale).format(value),
+                      yFormat.format(value),
                       style: theme.textTheme.bodySmall,
                     ),
                   ),

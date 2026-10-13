@@ -22,33 +22,60 @@ class WardrobeSavedViewsBar extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final controller = ref.read(wardrobeItemsControllerProvider.notifier);
 
+    // No fixed height: chips grow with the text scale.
     return Padding(
       padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      child: SizedBox(
-        height: 40,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemCount: pinned.length,
-          separatorBuilder: (_, _) => const SizedBox(width: HoomiSpacing.sm),
-          itemBuilder: (context, index) {
-            final view = pinned[index];
-            final active = state.appliedSavedViewId == view.id;
-            return ChoiceChip(
-              avatar: active ? const Icon(Icons.close, size: 18) : null,
-              label: Text(view.name),
-              selected: active,
-              onSelected: (_) {
-                if (active) {
-                  controller.clearAppliedSavedView();
-                } else {
-                  controller.applySavedView(view.id);
-                }
-              },
-              tooltip: active ? l10n.wardrobeSavedViewClearTooltip : null,
-            );
-          },
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            for (final (index, view) in pinned.indexed) ...[
+              if (index > 0) const SizedBox(width: HoomiSpacing.sm),
+              _PinnedViewChip(
+                label: view.name,
+                active: state.appliedSavedViewId == view.id,
+                clearTooltip: l10n.wardrobeSavedViewClearTooltip,
+                onSelected: () {
+                  if (state.appliedSavedViewId == view.id) {
+                    controller.clearAppliedSavedView();
+                  } else {
+                    controller.applySavedView(view.id);
+                  }
+                },
+              ),
+            ],
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _PinnedViewChip extends StatelessWidget {
+  const _PinnedViewChip({
+    required this.label,
+    required this.active,
+    required this.clearTooltip,
+    required this.onSelected,
+  });
+
+  final String label;
+  final bool active;
+  final String clearTooltip;
+  final VoidCallback onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return ChoiceChip(
+      avatar: Icon(active ? Icons.close : Icons.bookmark_outline, size: 18),
+      label: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 220),
+        child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+      selected: active,
+      showCheckmark: false,
+      onSelected: (_) => onSelected(),
+      tooltip: active ? clearTooltip : null,
     );
   }
 }

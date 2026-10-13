@@ -10,6 +10,7 @@ import 'package:hoomi_app/features/settings/models/settings_models.dart';
 class MockSettingsRepository extends Mock implements SettingsRepository {}
 
 void main() {
+  setUpAll(() => registerFallbackValue(Duration.zero));
   late MockSettingsRepository mockRepo;
   late CancelToken cancelToken;
   late ProviderContainer container;
@@ -68,14 +69,26 @@ void main() {
       ).thenAnswer((_) async => [invite1]);
       when(
         () => mockRepo.createInvitation(
-          role: any(named: 'role'),
+          uses: any(named: 'uses'),
+          validFor: any(named: 'validFor'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((_) async => invite2);
 
       final notifier = container.read(invitesControllerProvider.notifier);
       await notifier.load();
-      await notifier.createInvitation(role: 'editor');
+      final created = await notifier.createInvitation(
+        uses: 5,
+        validFor: const Duration(days: 30),
+      );
+      expect(created?.id, invite2.id);
+      verify(
+        () => mockRepo.createInvitation(
+          uses: 5,
+          validFor: const Duration(days: 30),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
 
       final state = container.read(invitesControllerProvider);
       final list =

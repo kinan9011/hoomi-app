@@ -41,6 +41,8 @@ class AuthLink with _$AuthLink {
     required String userId,
     required String providerSlug,
     required String providerEmail,
+    // The provider's configured name; the server falls back to the slug.
+    @Default('') String displayName,
     required DateTime createdAt,
     required DateTime updatedAt,
   }) = _AuthLink;
@@ -49,51 +51,50 @@ class AuthLink with _$AuthLink {
       _$AuthLinkFromJson(json);
 }
 
-/// Server response from POST /api/v1/users/self/webauthn/register/begin.
-/// Contains credential creation options (standard WebAuthn PublicKeyCredentialCreationOptions).
-/// Flutter does not process these options directly — they are forwarded to the
-/// platform authenticator via a future platform channel or plugin integration.
-@freezed
-class WebAuthnRegisterOptions with _$WebAuthnRegisterOptions {
-  const factory WebAuthnRegisterOptions({
-    /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
-    /// Stored as-is for future platform channel consumption.
-    @Default({}) Map<String, dynamic> options,
-  }) = _WebAuthnRegisterOptions;
-
-  factory WebAuthnRegisterOptions.fromJson(Map<String, dynamic> json) =>
-      _$WebAuthnRegisterOptionsFromJson(json);
-}
-
-/// Request body for POST /api/v1/users/self/webauthn/register/finish.
-/// Client sends the attestation response from the platform authenticator.
-@freezed
-class WebAuthnAttestationRequest with _$WebAuthnAttestationRequest {
-  const factory WebAuthnAttestationRequest({
-    required Map<String, dynamic> credential,
-  }) = _WebAuthnAttestationRequest;
-
-  factory WebAuthnAttestationRequest.fromJson(Map<String, dynamic> json) =>
-      _$WebAuthnAttestationRequestFromJson(json);
-}
-
-/// WebAuthn credential model.
-/// [VERIFIED: backend data/repo/repo_webauthn.go WebAuthnCredentialOut — binary fields have json:"-"]
-/// NOTE: No GET list endpoint exists in Phase 22; model is defined for Phase 29 use.
-/// webauthnCount from TwoFactorStatus is the only Phase 22 runtime usage.
+/// A registered passkey from GET /api/v1/users/self/webauthn (`items`).
+/// Backend: repo.WebAuthnCredentialOut. Registering one needs the platform
+/// WebAuthn ceremony, which the app can't run yet (no passkey plugin).
 @freezed
 class WebAuthnCredential with _$WebAuthnCredential {
   const factory WebAuthnCredential({
     required String id,
-    required String attestationType,
-    required int signCount,
-    required String name,
-    DateTime? lastUsedAt,
+    @Default('') String name,
     required DateTime createdAt,
+    DateTime? lastUsedAt,
+    @Default(<String>[]) List<String> transports,
+    @Default(false) bool backupEligible,
   }) = _WebAuthnCredential;
 
   factory WebAuthnCredential.fromJson(Map<String, dynamic> json) =>
       _$WebAuthnCredentialFromJson(json);
+}
+
+/// A provider the user can still link (GET /users/self/auth-links/available).
+@freezed
+class AvailableAuthProvider with _$AvailableAuthProvider {
+  const factory AvailableAuthProvider({
+    required String slug,
+    @Default('') String displayName,
+  }) = _AvailableAuthProvider;
+
+  factory AvailableAuthProvider.fromJson(Map<String, dynamic> json) =>
+      _$AvailableAuthProviderFromJson(json);
+}
+
+/// Proof of presence for sensitive actions (PR2): the account password or a
+/// current TOTP / unused recovery code. The server answers 403
+/// `reauth_required` when it is missing or wrong.
+class ReauthCredentials {
+  const ReauthCredentials.password(String this.password) : code = null;
+  const ReauthCredentials.code(String this.code) : password = null;
+
+  final String? password;
+  final String? code;
+
+  Map<String, String> toJson() => {
+    'password': ?password,
+    'code': ?code,
+  };
 }
 
 /// An active user session — returned by GET /api/v1/users/self/sessions.

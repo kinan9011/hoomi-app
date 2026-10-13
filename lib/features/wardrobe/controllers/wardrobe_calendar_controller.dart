@@ -5,21 +5,21 @@
 // single richer month payload instead of Recipes' flat date-range list —
 // composition reference only, not a copy (see the Phase 4 brief).
 //
-// NOTE (calendar.md blocker): `PUT /plans/{id}`'s `note` field update NEVER
-// actually takes effect server-side (`NoteSet` is unsettable from the
-// wire). This controller does not pretend otherwise: after an update, it
-// compares the server's returned `note` against what was submitted and
-// exposes [WardrobeCalendarState.lastNoteNotPersisted] as an honest,
-// one-shot signal the screen can surface as an inline warning — without
-// blocking the edit or inventing client-side persistence.
+// `PUT /plans/{id}` patches `look_id` and `note` (WR24). The month fetch
+// sends the device's local day so past/future plan states flip at local
+// midnight (WR32).
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_planning_repository.dart';
 import '../models/wardrobe_planning_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeCalendarLoadStatus { initial, loading, loaded, failure }
 
@@ -32,7 +32,6 @@ class WardrobeCalendarState {
     required this.isRefreshing,
     required this.planMutationStatus,
     this.planMutationError,
-    required this.lastNoteNotPersisted,
   });
 
   WardrobeCalendarState.initial(this.month)
@@ -41,8 +40,7 @@ class WardrobeCalendarState {
       error = null,
       isRefreshing = false,
       planMutationStatus = WardrobeMutationStatus.idle,
-      planMutationError = null,
-      lastNoteNotPersisted = false;
+      planMutationError = null;
 
   final String month;
   final WardrobeCalendarLoadStatus status;
@@ -51,7 +49,6 @@ class WardrobeCalendarState {
   final bool isRefreshing;
   final WardrobeMutationStatus planMutationStatus;
   final Object? planMutationError;
-  final bool lastNoteNotPersisted;
 
   List<WardrobeCalendarDay> get days => response?.days ?? const [];
 
@@ -64,7 +61,6 @@ class WardrobeCalendarState {
     WardrobeMutationStatus? planMutationStatus,
     Object? planMutationError,
     bool clearPlanMutationError = false,
-    bool? lastNoteNotPersisted,
   }) {
     return WardrobeCalendarState(
       month: month,
@@ -76,7 +72,6 @@ class WardrobeCalendarState {
       planMutationError: clearPlanMutationError
           ? null
           : (planMutationError ?? this.planMutationError),
-      lastNoteNotPersisted: lastNoteNotPersisted ?? false,
     );
   }
 }
@@ -86,13 +81,20 @@ final wardrobeCalendarControllerProvider = StateNotifierProvider.autoDispose
       ref,
       month,
     ) {
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeCalendarController(
+      final controller = WardrobeCalendarController(
         month: month,
         repository: ref.watch(wardrobePlanningRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => e is WsEventWardrobePlanMutation,
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeCalendarController extends StateNotifier<WardrobeCalendarState> {
@@ -185,36 +187,39 @@ class WardrobeCalendarController extends StateNotifier<WardrobeCalendarState> {
     }
   }
 
-  /// See the file doc comment: a submitted `note` may be silently ignored
-  /// server-side. [lastNoteNotPersisted] is set (one-shot) when the
-  /// returned entry's note does not match what was submitted.
-  Future<bool> updatePlan(String id, WardrobePlanUpdateRequest request) async {
+  /// Saves an edited plan: one `PUT` with only the changed fields. An empty
+  /// note is sent as `""`, which clears it.
+  Future<bool> editPlan(
+    WardrobePlanEntry plan, {
+    required String lookId,
+    String? note,
+  }) async {
+    final newNote = note?.trim() ?? '';
+    final oldNote = plan.note?.trim() ?? '';
+    if (newNote == oldNote && lookId == plan.lookId) return true;
     state = state.copyWith(
       planMutationStatus: WardrobeMutationStatus.submitting,
       clearPlanMutationError: true,
     );
     try {
-      final updated = await _repository.updatePlan(
-        id,
-        request,
+      await _repository.updatePlan(
+        plan.id,
+        WardrobePlanUpdateRequest(
+          lookId: lookId == plan.lookId ? null : lookId,
+          note: newNote == oldNote ? null : newNote,
+        ),
         cancelToken: _cancelToken,
       );
       if (!mounted) return true;
-      final noteSubmitted = request.note;
-      final noteNotPersisted =
-          noteSubmitted != null &&
-          noteSubmitted.isNotEmpty &&
-          updated.note != noteSubmitted;
       await _fetch();
       if (!mounted) return true;
       state = state.copyWith(
         planMutationStatus: WardrobeMutationStatus.success,
-        lastNoteNotPersisted: noteNotPersisted,
       );
       return true;
     } catch (error) {
       if (!mounted) return false;
-      printError(error, null, '[WardrobeCalendarController] updatePlan failed');
+      printError(error, null, '[WardrobeCalendarController] editPlan failed');
       state = state.copyWith(
         planMutationStatus: WardrobeMutationStatus.failure,
         planMutationError: error,
@@ -229,7 +234,11 @@ class WardrobeCalendarController extends StateNotifier<WardrobeCalendarState> {
       clearPlanMutationError: true,
     );
     try {
-      await _repository.deletePlan(id, cancelToken: _cancelToken);
+      try {
+        await _repository.deletePlan(id, cancelToken: _cancelToken);
+      } on NotFoundException {
+        // Already deleted elsewhere — same outcome; the refetch drops it.
+      }
       if (!mounted) return true;
       await _fetch();
       if (!mounted) return true;
@@ -252,7 +261,6 @@ class WardrobeCalendarController extends StateNotifier<WardrobeCalendarState> {
     state = state.copyWith(
       planMutationStatus: WardrobeMutationStatus.idle,
       clearPlanMutationError: true,
-      lastNoteNotPersisted: false,
     );
   }
 }

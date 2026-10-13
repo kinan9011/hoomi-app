@@ -160,8 +160,10 @@ class AttachmentUploadWorker {
       final retryable = _isTransient(error);
       final retryAfter = retryable
           ? Duration(
+              // Clamped: `computeBackoff`'s `pow(2, n).toInt()` overflows
+              // past ~62 retries into a 0/negative delay — a hot loop.
               seconds: computeBackoff(
-                record.retryCount,
+                min(record.retryCount, 10),
                 maxDelaySeconds: 30,
                 random: _random,
               ),

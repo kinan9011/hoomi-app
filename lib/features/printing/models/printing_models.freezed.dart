@@ -3487,8 +3487,12 @@ mixin _$SpoolCreate {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get weightUsed => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-  double get price => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  double get price => throw _privateConstructorUsedError; // Go decodes into time.Time, which needs RFC 3339 — a bare
+  // `YYYY-MM-DD` is rejected (the web client appends `T00:00:00Z` too).
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String? get lotNumber => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -3524,7 +3528,10 @@ abstract class $SpoolCreateCopyWith<$Res> {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? purchaseDate,
     String? lotNumber,
     String notes,
@@ -3638,7 +3645,10 @@ abstract class _$$SpoolCreateImplCopyWith<$Res>
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? purchaseDate,
     String? lotNumber,
     String notes,
@@ -3744,7 +3754,10 @@ class _$SpoolCreateImpl extends _SpoolCreate {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.weightUsed = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.purchaseDate,
     this.lotNumber,
     this.notes = '',
@@ -3771,8 +3784,13 @@ class _$SpoolCreateImpl extends _SpoolCreate {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double price;
+  // Go decodes into time.Time, which needs RFC 3339 — a bare
+  // `YYYY-MM-DD` is rejected (the web client appends `T00:00:00Z` too).
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? purchaseDate;
   @override
   final String? lotNumber;
@@ -3877,7 +3895,10 @@ abstract class _SpoolCreate extends SpoolCreate {
     final double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double price,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? purchaseDate,
     final String? lotNumber,
     final String notes,
@@ -3903,9 +3924,13 @@ abstract class _SpoolCreate extends SpoolCreate {
   double get weightUsed;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-  double get price;
+  double get price; // Go decodes into time.Time, which needs RFC 3339 — a bare
+  // `YYYY-MM-DD` is rejected (the web client appends `T00:00:00Z` too).
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get purchaseDate;
   @override
   String? get lotNumber;
@@ -3945,8 +3970,12 @@ mixin _$SpoolBatchCreate {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get weightUsed => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-  double get price => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  double get price => throw _privateConstructorUsedError; // Go decodes into time.Time, which needs RFC 3339 — a bare
+  // `YYYY-MM-DD` is rejected (the web client appends `T00:00:00Z` too).
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String? get lotNumber => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -3986,7 +4015,10 @@ abstract class $SpoolBatchCreateCopyWith<$Res> {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? purchaseDate,
     String? lotNumber,
     String notes,
@@ -4106,7 +4138,10 @@ abstract class _$$SpoolBatchCreateImplCopyWith<$Res>
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? purchaseDate,
     String? lotNumber,
     String notes,
@@ -4218,7 +4253,10 @@ class _$SpoolBatchCreateImpl implements _SpoolBatchCreate {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.weightUsed = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.purchaseDate,
     this.lotNumber,
     this.notes = '',
@@ -4245,8 +4283,13 @@ class _$SpoolBatchCreateImpl implements _SpoolBatchCreate {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double price;
+  // Go decodes into time.Time, which needs RFC 3339 — a bare
+  // `YYYY-MM-DD` is rejected (the web client appends `T00:00:00Z` too).
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? purchaseDate;
   @override
   final String? lotNumber;
@@ -4362,7 +4405,10 @@ abstract class _SpoolBatchCreate implements SpoolBatchCreate {
     final double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double price,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? purchaseDate,
     final String? lotNumber,
     final String notes,
@@ -4388,9 +4434,13 @@ abstract class _SpoolBatchCreate implements SpoolBatchCreate {
   double get weightUsed;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-  double get price;
+  double get price; // Go decodes into time.Time, which needs RFC 3339 — a bare
+  // `YYYY-MM-DD` is rejected (the web client appends `T00:00:00Z` too).
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get purchaseDate;
   @override
   String? get lotNumber;
@@ -6609,7 +6659,10 @@ mixin _$PrintJobCreate {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get weightUsed => throw _privateConstructorUsedError;
   int get durationMins => throw _privateConstructorUsedError;
-  String get status => throw _privateConstructorUsedError;
+  String get status =>
+      throw _privateConstructorUsedError; // UTC with offset: a local `toIso8601String()` has no zone and Go's
+  // time.Time decoder rejects it.
+  @JsonKey(toJson: apiDateTime)
   DateTime get printedAt => throw _privateConstructorUsedError;
   String get printerName => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -6642,7 +6695,7 @@ abstract class $PrintJobCreateCopyWith<$Res> {
     double weightUsed,
     int durationMins,
     String status,
-    DateTime printedAt,
+    @JsonKey(toJson: apiDateTime) DateTime printedAt,
     String printerName,
     String notes,
     String source,
@@ -6740,7 +6793,7 @@ abstract class _$$PrintJobCreateImplCopyWith<$Res>
     double weightUsed,
     int durationMins,
     String status,
-    DateTime printedAt,
+    @JsonKey(toJson: apiDateTime) DateTime printedAt,
     String printerName,
     String notes,
     String source,
@@ -6830,7 +6883,7 @@ class _$PrintJobCreateImpl implements _PrintJobCreate {
     required this.weightUsed,
     this.durationMins = 0,
     this.status = 'completed',
-    required this.printedAt,
+    @JsonKey(toJson: apiDateTime) required this.printedAt,
     this.printerName = '',
     this.notes = '',
     this.source = 'manual',
@@ -6852,7 +6905,10 @@ class _$PrintJobCreateImpl implements _PrintJobCreate {
   @override
   @JsonKey()
   final String status;
+  // UTC with offset: a local `toIso8601String()` has no zone and Go's
+  // time.Time decoder rejects it.
   @override
+  @JsonKey(toJson: apiDateTime)
   final DateTime printedAt;
   @override
   @JsonKey()
@@ -6938,7 +6994,7 @@ abstract class _PrintJobCreate implements PrintJobCreate {
     required final double weightUsed,
     final int durationMins,
     final String status,
-    required final DateTime printedAt,
+    @JsonKey(toJson: apiDateTime) required final DateTime printedAt,
     final String printerName,
     final String notes,
     final String source,
@@ -6957,8 +7013,10 @@ abstract class _PrintJobCreate implements PrintJobCreate {
   @override
   int get durationMins;
   @override
-  String get status;
+  String get status; // UTC with offset: a local `toIso8601String()` has no zone and Go's
+  // time.Time decoder rejects it.
   @override
+  @JsonKey(toJson: apiDateTime)
   DateTime get printedAt;
   @override
   String get printerName;
@@ -6988,7 +7046,13 @@ PrintJobUpdate _$PrintJobUpdateFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$PrintJobUpdate {
   @JsonKey(includeIfNull: false)
-  String? get name => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError; // PRT2: correctable after creation; the backend moves the spool's used
+  // weight by the difference for completed jobs. A null printerId means
+  // "unchanged" (the backend can't clear it).
+  @JsonKey(includeIfNull: false)
+  double? get weightUsed => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get printerId => throw _privateConstructorUsedError;
   @JsonKey(includeIfNull: false)
   int? get durationMins => throw _privateConstructorUsedError;
   @JsonKey(includeIfNull: false)
@@ -7023,6 +7087,8 @@ abstract class $PrintJobUpdateCopyWith<$Res> {
   @useResult
   $Res call({
     @JsonKey(includeIfNull: false) String? name,
+    @JsonKey(includeIfNull: false) double? weightUsed,
+    @JsonKey(includeIfNull: false) String? printerId,
     @JsonKey(includeIfNull: false) int? durationMins,
     @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
@@ -7052,6 +7118,8 @@ class _$PrintJobUpdateCopyWithImpl<$Res, $Val extends PrintJobUpdate>
   @override
   $Res call({
     Object? name = freezed,
+    Object? weightUsed = freezed,
+    Object? printerId = freezed,
     Object? durationMins = freezed,
     Object? status = freezed,
     Object? printedAt = freezed,
@@ -7063,6 +7131,14 @@ class _$PrintJobUpdateCopyWithImpl<$Res, $Val extends PrintJobUpdate>
             name: freezed == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            weightUsed: freezed == weightUsed
+                ? _value.weightUsed
+                : weightUsed // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            printerId: freezed == printerId
+                ? _value.printerId
+                : printerId // ignore: cast_nullable_to_non_nullable
                       as String?,
             durationMins: freezed == durationMins
                 ? _value.durationMins
@@ -7101,6 +7177,8 @@ abstract class _$$PrintJobUpdateImplCopyWith<$Res>
   @useResult
   $Res call({
     @JsonKey(includeIfNull: false) String? name,
+    @JsonKey(includeIfNull: false) double? weightUsed,
+    @JsonKey(includeIfNull: false) String? printerId,
     @JsonKey(includeIfNull: false) int? durationMins,
     @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
@@ -7129,6 +7207,8 @@ class __$$PrintJobUpdateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? name = freezed,
+    Object? weightUsed = freezed,
+    Object? printerId = freezed,
     Object? durationMins = freezed,
     Object? status = freezed,
     Object? printedAt = freezed,
@@ -7140,6 +7220,14 @@ class __$$PrintJobUpdateImplCopyWithImpl<$Res>
         name: freezed == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        weightUsed: freezed == weightUsed
+            ? _value.weightUsed
+            : weightUsed // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        printerId: freezed == printerId
+            ? _value.printerId
+            : printerId // ignore: cast_nullable_to_non_nullable
                   as String?,
         durationMins: freezed == durationMins
             ? _value.durationMins
@@ -7171,6 +7259,8 @@ class __$$PrintJobUpdateImplCopyWithImpl<$Res>
 class _$PrintJobUpdateImpl implements _PrintJobUpdate {
   const _$PrintJobUpdateImpl({
     @JsonKey(includeIfNull: false) this.name,
+    @JsonKey(includeIfNull: false) this.weightUsed,
+    @JsonKey(includeIfNull: false) this.printerId,
     @JsonKey(includeIfNull: false) this.durationMins,
     @JsonKey(includeIfNull: false) this.status,
     @JsonKey(
@@ -7189,6 +7279,15 @@ class _$PrintJobUpdateImpl implements _PrintJobUpdate {
   @override
   @JsonKey(includeIfNull: false)
   final String? name;
+  // PRT2: correctable after creation; the backend moves the spool's used
+  // weight by the difference for completed jobs. A null printerId means
+  // "unchanged" (the backend can't clear it).
+  @override
+  @JsonKey(includeIfNull: false)
+  final double? weightUsed;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? printerId;
   @override
   @JsonKey(includeIfNull: false)
   final int? durationMins;
@@ -7211,7 +7310,7 @@ class _$PrintJobUpdateImpl implements _PrintJobUpdate {
 
   @override
   String toString() {
-    return 'PrintJobUpdate(name: $name, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes)';
+    return 'PrintJobUpdate(name: $name, weightUsed: $weightUsed, printerId: $printerId, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes)';
   }
 
   @override
@@ -7220,6 +7319,10 @@ class _$PrintJobUpdateImpl implements _PrintJobUpdate {
         (other.runtimeType == runtimeType &&
             other is _$PrintJobUpdateImpl &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.weightUsed, weightUsed) ||
+                other.weightUsed == weightUsed) &&
+            (identical(other.printerId, printerId) ||
+                other.printerId == printerId) &&
             (identical(other.durationMins, durationMins) ||
                 other.durationMins == durationMins) &&
             (identical(other.status, status) || other.status == status) &&
@@ -7235,6 +7338,8 @@ class _$PrintJobUpdateImpl implements _PrintJobUpdate {
   int get hashCode => Object.hash(
     runtimeType,
     name,
+    weightUsed,
+    printerId,
     durationMins,
     status,
     printedAt,
@@ -7262,6 +7367,8 @@ class _$PrintJobUpdateImpl implements _PrintJobUpdate {
 abstract class _PrintJobUpdate implements PrintJobUpdate {
   const factory _PrintJobUpdate({
     @JsonKey(includeIfNull: false) final String? name,
+    @JsonKey(includeIfNull: false) final double? weightUsed,
+    @JsonKey(includeIfNull: false) final String? printerId,
     @JsonKey(includeIfNull: false) final int? durationMins,
     @JsonKey(includeIfNull: false) final String? status,
     @JsonKey(
@@ -7279,7 +7386,15 @@ abstract class _PrintJobUpdate implements PrintJobUpdate {
 
   @override
   @JsonKey(includeIfNull: false)
-  String? get name;
+  String? get name; // PRT2: correctable after creation; the backend moves the spool's used
+  // weight by the difference for completed jobs. A null printerId means
+  // "unchanged" (the backend can't clear it).
+  @override
+  @JsonKey(includeIfNull: false)
+  double? get weightUsed;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get printerId;
   @override
   @JsonKey(includeIfNull: false)
   int? get durationMins;
@@ -12666,7 +12781,9 @@ CatalogImportError _$CatalogImportErrorFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$CatalogImportError {
   String get externalId => throw _privateConstructorUsedError;
-  String get error => throw _privateConstructorUsedError;
+  String get error =>
+      throw _privateConstructorUsedError; // PRT9: `validation_failed` | `invalid_filament` | `import_failed`.
+  String get code => throw _privateConstructorUsedError;
 
   /// Serializes this CatalogImportError to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -12685,7 +12802,7 @@ abstract class $CatalogImportErrorCopyWith<$Res> {
     $Res Function(CatalogImportError) then,
   ) = _$CatalogImportErrorCopyWithImpl<$Res, CatalogImportError>;
   @useResult
-  $Res call({String externalId, String error});
+  $Res call({String externalId, String error, String code});
 }
 
 /// @nodoc
@@ -12702,7 +12819,11 @@ class _$CatalogImportErrorCopyWithImpl<$Res, $Val extends CatalogImportError>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? externalId = null, Object? error = null}) {
+  $Res call({
+    Object? externalId = null,
+    Object? error = null,
+    Object? code = null,
+  }) {
     return _then(
       _value.copyWith(
             externalId: null == externalId
@@ -12712,6 +12833,10 @@ class _$CatalogImportErrorCopyWithImpl<$Res, $Val extends CatalogImportError>
             error: null == error
                 ? _value.error
                 : error // ignore: cast_nullable_to_non_nullable
+                      as String,
+            code: null == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
                       as String,
           )
           as $Val,
@@ -12728,7 +12853,7 @@ abstract class _$$CatalogImportErrorImplCopyWith<$Res>
   ) = __$$CatalogImportErrorImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String externalId, String error});
+  $Res call({String externalId, String error, String code});
 }
 
 /// @nodoc
@@ -12744,7 +12869,11 @@ class __$$CatalogImportErrorImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? externalId = null, Object? error = null}) {
+  $Res call({
+    Object? externalId = null,
+    Object? error = null,
+    Object? code = null,
+  }) {
     return _then(
       _$CatalogImportErrorImpl(
         externalId: null == externalId
@@ -12754,6 +12883,10 @@ class __$$CatalogImportErrorImplCopyWithImpl<$Res>
         error: null == error
             ? _value.error
             : error // ignore: cast_nullable_to_non_nullable
+                  as String,
+        code: null == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
                   as String,
       ),
     );
@@ -12766,6 +12899,7 @@ class _$CatalogImportErrorImpl implements _CatalogImportError {
   const _$CatalogImportErrorImpl({
     required this.externalId,
     required this.error,
+    this.code = '',
   });
 
   factory _$CatalogImportErrorImpl.fromJson(Map<String, dynamic> json) =>
@@ -12775,10 +12909,14 @@ class _$CatalogImportErrorImpl implements _CatalogImportError {
   final String externalId;
   @override
   final String error;
+  // PRT9: `validation_failed` | `invalid_filament` | `import_failed`.
+  @override
+  @JsonKey()
+  final String code;
 
   @override
   String toString() {
-    return 'CatalogImportError(externalId: $externalId, error: $error)';
+    return 'CatalogImportError(externalId: $externalId, error: $error, code: $code)';
   }
 
   @override
@@ -12788,12 +12926,13 @@ class _$CatalogImportErrorImpl implements _CatalogImportError {
             other is _$CatalogImportErrorImpl &&
             (identical(other.externalId, externalId) ||
                 other.externalId == externalId) &&
-            (identical(other.error, error) || other.error == error));
+            (identical(other.error, error) || other.error == error) &&
+            (identical(other.code, code) || other.code == code));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, externalId, error);
+  int get hashCode => Object.hash(runtimeType, externalId, error, code);
 
   /// Create a copy of CatalogImportError
   /// with the given fields replaced by the non-null parameter values.
@@ -12816,6 +12955,7 @@ abstract class _CatalogImportError implements CatalogImportError {
   const factory _CatalogImportError({
     required final String externalId,
     required final String error,
+    final String code,
   }) = _$CatalogImportErrorImpl;
 
   factory _CatalogImportError.fromJson(Map<String, dynamic> json) =
@@ -12824,7 +12964,9 @@ abstract class _CatalogImportError implements CatalogImportError {
   @override
   String get externalId;
   @override
-  String get error;
+  String get error; // PRT9: `validation_failed` | `invalid_filament` | `import_failed`.
+  @override
+  String get code;
 
   /// Create a copy of CatalogImportError
   /// with the given fields replaced by the non-null parameter values.
@@ -18486,6 +18628,7 @@ mixin _$PrinterCreate {
   String get moonrakerUrl => throw _privateConstructorUsedError;
   String get apiKey => throw _privateConstructorUsedError;
   String? get activeSpoolId => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
 
   /// Serializes this PrinterCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -18509,6 +18652,7 @@ abstract class $PrinterCreateCopyWith<$Res> {
     String moonrakerUrl,
     String apiKey,
     String? activeSpoolId,
+    bool enabled,
   });
 }
 
@@ -18531,6 +18675,7 @@ class _$PrinterCreateCopyWithImpl<$Res, $Val extends PrinterCreate>
     Object? moonrakerUrl = null,
     Object? apiKey = null,
     Object? activeSpoolId = freezed,
+    Object? enabled = null,
   }) {
     return _then(
       _value.copyWith(
@@ -18550,6 +18695,10 @@ class _$PrinterCreateCopyWithImpl<$Res, $Val extends PrinterCreate>
                 ? _value.activeSpoolId
                 : activeSpoolId // ignore: cast_nullable_to_non_nullable
                       as String?,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -18570,6 +18719,7 @@ abstract class _$$PrinterCreateImplCopyWith<$Res>
     String moonrakerUrl,
     String apiKey,
     String? activeSpoolId,
+    bool enabled,
   });
 }
 
@@ -18591,6 +18741,7 @@ class __$$PrinterCreateImplCopyWithImpl<$Res>
     Object? moonrakerUrl = null,
     Object? apiKey = null,
     Object? activeSpoolId = freezed,
+    Object? enabled = null,
   }) {
     return _then(
       _$PrinterCreateImpl(
@@ -18610,6 +18761,10 @@ class __$$PrinterCreateImplCopyWithImpl<$Res>
             ? _value.activeSpoolId
             : activeSpoolId // ignore: cast_nullable_to_non_nullable
                   as String?,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -18623,6 +18778,7 @@ class _$PrinterCreateImpl implements _PrinterCreate {
     required this.moonrakerUrl,
     this.apiKey = '',
     this.activeSpoolId,
+    this.enabled = true,
   });
 
   factory _$PrinterCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -18637,10 +18793,13 @@ class _$PrinterCreateImpl implements _PrinterCreate {
   final String apiKey;
   @override
   final String? activeSpoolId;
+  @override
+  @JsonKey()
+  final bool enabled;
 
   @override
   String toString() {
-    return 'PrinterCreate(name: $name, moonrakerUrl: $moonrakerUrl, apiKey: $apiKey, activeSpoolId: $activeSpoolId)';
+    return 'PrinterCreate(name: $name, moonrakerUrl: $moonrakerUrl, apiKey: $apiKey, activeSpoolId: $activeSpoolId, enabled: $enabled)';
   }
 
   @override
@@ -18653,13 +18812,20 @@ class _$PrinterCreateImpl implements _PrinterCreate {
                 other.moonrakerUrl == moonrakerUrl) &&
             (identical(other.apiKey, apiKey) || other.apiKey == apiKey) &&
             (identical(other.activeSpoolId, activeSpoolId) ||
-                other.activeSpoolId == activeSpoolId));
+                other.activeSpoolId == activeSpoolId) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, moonrakerUrl, apiKey, activeSpoolId);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    moonrakerUrl,
+    apiKey,
+    activeSpoolId,
+    enabled,
+  );
 
   /// Create a copy of PrinterCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -18681,6 +18847,7 @@ abstract class _PrinterCreate implements PrinterCreate {
     required final String moonrakerUrl,
     final String apiKey,
     final String? activeSpoolId,
+    final bool enabled,
   }) = _$PrinterCreateImpl;
 
   factory _PrinterCreate.fromJson(Map<String, dynamic> json) =
@@ -18694,6 +18861,8 @@ abstract class _PrinterCreate implements PrinterCreate {
   String get apiKey;
   @override
   String? get activeSpoolId;
+  @override
+  bool get enabled;
 
   /// Create a copy of PrinterCreate
   /// with the given fields replaced by the non-null parameter values.

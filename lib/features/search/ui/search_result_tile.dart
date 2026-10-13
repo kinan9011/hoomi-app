@@ -1,96 +1,101 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
-import '../../items/models/item_models.dart';
 
-/// A [ListTile] that displays a single search result for an [ItemSummary].
+/// One row in the global search results, used by every result section so
+/// items, pantry, recipes, screens and the rest share one visual language.
 ///
-/// Highlights the matching substring of [query] within the item name using
-/// a bold primary-colored span.
+/// Highlights the first case-insensitive match of [query] within [title].
+/// Pass [titleWidget] to replace the text title (e.g. a hidden amount).
 class SearchResultTile extends StatelessWidget {
   const SearchResultTile({
     super.key,
-    required this.item,
+    required this.icon,
+    required this.title,
     required this.query,
     required this.onTap,
+    this.subtitle,
+    this.titleWidget,
   });
 
-  final ItemSummary item;
+  final IconData icon;
+  final String title;
   final String query;
   final VoidCallback onTap;
+  final String? subtitle;
+  final Widget? titleWidget;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final colors = theme.extension<HoomiColors>()!;
+    final sub = subtitle?.trim();
 
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 64),
-      child: ListTile(
-        leading: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: colors.accentSoft,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            Icons.inventory_2_outlined,
-            color: colors.accent,
-            size: 24,
-          ),
+    return ListTile(
+      minVerticalPadding: 8,
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: colors.accentSoft,
+          shape: BoxShape.circle,
         ),
-        title: _buildHighlightedName(context, colors),
-        subtitle: item.location != null
-            ? Text(
-                item.location!.name,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colors.inkSoft,
-                ),
-              )
-            : null,
-        trailing: Icon(
-          Icons.chevron_right,
-          size: 20,
-          color: colorScheme.onSurfaceVariant,
-        ),
-        onTap: onTap,
+        child: Icon(icon, color: colors.accent, size: 22),
       ),
+      title: titleWidget ?? _highlightedTitle(theme, colors),
+      subtitle: sub == null || sub.isEmpty
+          ? null
+          : Text(
+              sub,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.inkSoft,
+              ),
+            ),
+      trailing: Icon(
+        Icons.chevron_right,
+        size: 20,
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+      onTap: onTap,
     );
   }
 
-  Widget _buildHighlightedName(BuildContext context, HoomiColors colors) {
-    final name = item.name;
-    final lowerName = name.toLowerCase();
-    final lowerQuery = query.toLowerCase();
-    final matchIndex = lowerName.indexOf(lowerQuery);
-    final baseStyle =
-        Theme.of(
-          context,
-        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700) ??
-        const TextStyle(fontWeight: FontWeight.w700);
+  Widget _highlightedTitle(ThemeData theme, HoomiColors colors) {
+    final baseStyle = (theme.textTheme.titleMedium ?? const TextStyle())
+        .copyWith(color: colors.ink, fontWeight: FontWeight.w500);
+    final lowerTitle = title.toLowerCase();
+    final needle = query.trim().toLowerCase();
+    final matchIndex = needle.isEmpty ? -1 : lowerTitle.indexOf(needle);
 
-    if (matchIndex < 0 || query.isEmpty) {
-      return Text(name, style: baseStyle.copyWith(color: colors.ink));
+    // Case-folding can change length (e.g. 'İ'), which would misalign the
+    // match offsets below — fall back to the plain title then.
+    if (matchIndex < 0 || lowerTitle.length != title.length) {
+      return Text(
+        title,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: baseStyle,
+      );
     }
 
-    final before = name.substring(0, matchIndex);
-    final match = name.substring(matchIndex, matchIndex + query.length);
-    final after = name.substring(matchIndex + query.length);
-
-    return RichText(
-      text: TextSpan(
-        style: baseStyle.copyWith(color: colors.ink),
+    final end = matchIndex + needle.length;
+    // Text.rich (not RichText) so the title follows the system text scale.
+    return Text.rich(
+      TextSpan(
+        style: baseStyle,
         children: [
-          if (before.isNotEmpty) TextSpan(text: before),
+          if (matchIndex > 0) TextSpan(text: title.substring(0, matchIndex)),
           TextSpan(
-            text: match,
+            text: title.substring(matchIndex, end),
             style: TextStyle(fontWeight: FontWeight.w700, color: colors.accent),
           ),
-          if (after.isNotEmpty) TextSpan(text: after),
+          if (end < title.length) TextSpan(text: title.substring(end)),
         ],
       ),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }

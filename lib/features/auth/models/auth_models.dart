@@ -11,6 +11,8 @@ class LoginRequest with _$LoginRequest {
     @JsonKey(name: 'username') required String email,
     required String password,
     required bool stayLoggedIn,
+    // Shown in the sessions list (PR4); omitted when unknown.
+    @JsonKey(includeIfNull: false) String? deviceLabel,
   }) = _LoginRequest;
 
   factory LoginRequest.fromJson(Map<String, dynamic> json) =>
@@ -59,6 +61,8 @@ class AuthUser with _$AuthUser {
     String? oidcSubject,
     @Default(<String>[]) List<String> permissions,
     @Default('') String groupRole,
+    // Holds the Owner role in the current collection (GET /users/self only).
+    @Default(false) bool isCollectionOwner,
   }) = _AuthUser;
 
   factory AuthUser.fromJson(Map<String, dynamic> json) =>
@@ -78,54 +82,48 @@ class TwoFactorVerifyRequest with _$TwoFactorVerifyRequest {
   const factory TwoFactorVerifyRequest({
     required String method,
     required String code,
+    @JsonKey(includeIfNull: false) String? deviceLabel,
   }) = _TwoFactorVerifyRequest;
 
   factory TwoFactorVerifyRequest.fromJson(Map<String, dynamic> json) =>
       _$TwoFactorVerifyRequestFromJson(json);
 }
 
+/// A sign-in provider the login screen can offer (A1). Built from `GET /status`:
+/// each `authProviders` entry, plus the instance OIDC provider (slug `oidc`)
+/// when `oidc.enabled`.
 @freezed
-class OidcProvider with _$OidcProvider {
-  const factory OidcProvider({
-    required String id,
-    required String name,
-    @JsonKey(name: 'redirect_url') required String redirectUrl,
-  }) = _OidcProvider;
+class AuthProviderInfo with _$AuthProviderInfo {
+  const factory AuthProviderInfo({
+    required String slug,
+    @Default('') String displayName,
+    String? buttonText,
+  }) = _AuthProviderInfo;
 
-  factory OidcProvider.fromJson(Map<String, dynamic> json) =>
-      _$OidcProviderFromJson(json);
+  factory AuthProviderInfo.fromJson(Map<String, dynamic> json) =>
+      _$AuthProviderInfoFromJson(json);
 }
 
 enum UnblockStatus {
   @JsonValue('pending')
   pending,
+  @JsonValue('approved')
+  approved,
   @JsonValue('denied')
   denied,
 }
 
+/// The caller's latest unblock request — backend `repo.UnblockRequestOut`.
+/// `reason` is the administrator's note on a decision (`adminReason`), not
+/// the user's own message.
 @freezed
 class UnblockRequest with _$UnblockRequest {
   const factory UnblockRequest({
     required UnblockStatus status,
-    String? reason,
+    @Default('') String message,
+    @JsonKey(name: 'adminReason') String? reason,
   }) = _UnblockRequest;
 
   factory UnblockRequest.fromJson(Map<String, dynamic> json) =>
       _$UnblockRequestFromJson(json);
-}
-
-/// Public subscription tier — returned by GET /api/v1/tiers (no auth required).
-/// Backend schema: SubscriptionTierOut {id, name, description, price, features[]}.
-@freezed
-class PublicTier with _$PublicTier {
-  const factory PublicTier({
-    required String id,
-    required String name,
-    String? description,
-    @Default(0.0) double price,
-    @Default([]) List<String> features,
-  }) = _PublicTier;
-
-  factory PublicTier.fromJson(Map<String, dynamic> json) =>
-      _$PublicTierFromJson(json);
 }

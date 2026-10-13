@@ -26,6 +26,11 @@ class ShoppingStorePicker extends ConsumerWidget {
     final isLoading =
         state.status == ShoppingStoresStatus.initial ||
         state.status == ShoppingStoresStatus.loading;
+    final stores = filterAndSortStores(
+      state.stores,
+      query: '',
+      sort: ShoppingStoresSort.name,
+    );
 
     if (isLoading && state.stores.isEmpty) {
       return LoadingView(semanticsLabel: l10n.shoppingLoadingStores);
@@ -116,13 +121,13 @@ class ShoppingStorePicker extends ConsumerWidget {
                   if (index.isOdd) {
                     return const SizedBox(height: HoomiSpacing.sm);
                   }
-                  final store = state.stores[index ~/ 2];
+                  final store = stores[index ~/ 2];
                   return ShoppingStoreCard(
                     key: ValueKey(store.id),
                     store: store,
                     onTap: isSelecting ? null : () => onSelected(store.id),
                   );
-                }, childCount: state.stores.length * 2 - 1),
+                }, childCount: stores.length * 2 - 1),
               ),
             ),
           ],

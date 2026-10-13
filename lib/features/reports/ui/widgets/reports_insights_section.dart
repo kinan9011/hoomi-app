@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/models/item_models.dart' show ItemSummary;
+import '../../../settings/controllers/collection_controller.dart';
 import '../../../dashboard/data/analytics_controller.dart';
 import '../../../dashboard/models/analytics_models.dart';
 import '../../../dashboard/ui/widgets/analytics_bar_card.dart';
@@ -25,6 +26,13 @@ class ReportsInsightsSection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(analyticsControllerProvider);
     final controller = ref.read(analyticsControllerProvider.notifier);
+    // Item values carry no currency of their own: show the household's.
+    final currency = ref.watch(
+      collectionControllerProvider.select(
+        (s) => s.groupInfo.valueOrNull?.currency.trim().toUpperCase(),
+      ),
+    );
+    final currencyCode = currency == null || currency.isEmpty ? null : currency;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,12 +46,14 @@ class ReportsInsightsSection extends ConsumerWidget {
             period: state.period,
             onChanged: controller.setPeriod,
           ),
-          builder: (data) => AnalyticsLineCard(data: data),
+          builder: (data) =>
+              AnalyticsLineCard(data: data, currencyCode: currencyCode),
         ),
         const SizedBox(height: HoomiSpacing.md),
         AnalyticsLentCard(
           section: state.activeLending,
           title: l10n.analyticsLentItemsTitle,
+          onRetry: controller.reloadActiveLending,
         ),
         const SizedBox(height: HoomiSpacing.md),
         AnalyticsSectionShell<List<TagStat>>(
@@ -52,6 +62,8 @@ class ReportsInsightsSection extends ConsumerWidget {
           onRetry: controller.reloadTagStats,
           emptyMessage: l10n.analyticsCategoryEmpty,
           builder: (data) => AnalyticsDonutCard(
+            currencyCode: currencyCode,
+            title: l10n.analyticsCategoryValueTitle,
             stats: [for (final t in data) (name: t.name, total: t.total)],
           ),
         ),
@@ -62,6 +74,8 @@ class ReportsInsightsSection extends ConsumerWidget {
           onRetry: controller.reloadLocationStats,
           emptyMessage: l10n.analyticsLocationEmpty,
           builder: (data) => AnalyticsDonutCard(
+            currencyCode: currencyCode,
+            title: l10n.analyticsLocationValueTitle,
             stats: [for (final t in data) (name: t.name, total: t.total)],
           ),
         ),
@@ -71,7 +85,8 @@ class ReportsInsightsSection extends ConsumerWidget {
           section: state.mostExpensive,
           onRetry: controller.reloadMostExpensive,
           emptyMessage: l10n.analyticsTopItemsEmpty,
-          builder: (data) => AnalyticsListCard(items: data),
+          builder: (data) =>
+              AnalyticsListCard(items: data, currencyCode: currencyCode),
         ),
         const SizedBox(height: HoomiSpacing.md),
         AnalyticsSectionShell<List<ItemSummary>>(
@@ -81,6 +96,7 @@ class ReportsInsightsSection extends ConsumerWidget {
           onRetry: controller.reloadWarrantyExpiring,
           emptyMessage: l10n.analyticsWarrantyExpiringEmpty,
           builder: (data) => AnalyticsListCard(
+            currencyCode: currencyCode,
             items: data,
             showRank: false,
             warrantyMode: true,
@@ -92,7 +108,8 @@ class ReportsInsightsSection extends ConsumerWidget {
           section: state.maintenanceCosts,
           onRetry: controller.reloadMaintenanceCosts,
           emptyMessage: l10n.analyticsMaintenanceCostsEmpty,
-          builder: (data) => AnalyticsBarCard(costs: data),
+          builder: (data) =>
+              AnalyticsBarCard(costs: data, currencyCode: currencyCode),
         ),
       ],
     );

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
@@ -9,7 +10,7 @@ class SubscriptionState {
   const SubscriptionState({
     required this.subscriptionData,
     required this.usageData,
-    required this.paymentsData,
+    this.billingData = const AsyncData([]),
     this.isSubmitting = false,
     this.sectionError,
   });
@@ -17,28 +18,31 @@ class SubscriptionState {
   const SubscriptionState.initial()
     : subscriptionData = const AsyncLoading(),
       usageData = const AsyncLoading(),
-      paymentsData = const AsyncLoading(),
+      billingData = const AsyncLoading(),
       isSubmitting = false,
       sectionError = null;
 
-  final AsyncValue<UserSubscriptionDetail> subscriptionData;
+  /// Null data = the user has no subscription (free).
+  final AsyncValue<UserSubscriptionDetail?> subscriptionData;
   final AsyncValue<UserUsage> usageData;
-  final AsyncValue<List<PaymentEntry>> paymentsData;
+
+  /// Billing history, newest first (GET /users/self/payments).
+  final AsyncValue<List<BillingEntry>> billingData;
   final bool isSubmitting;
-  final String? sectionError;
+  final Object? sectionError;
 
   SubscriptionState copyWith({
-    AsyncValue<UserSubscriptionDetail>? subscriptionData,
+    AsyncValue<UserSubscriptionDetail?>? subscriptionData,
     AsyncValue<UserUsage>? usageData,
-    AsyncValue<List<PaymentEntry>>? paymentsData,
+    AsyncValue<List<BillingEntry>>? billingData,
     bool? isSubmitting,
-    String? sectionError,
+    Object? sectionError,
     bool clearSectionError = false,
   }) {
     return SubscriptionState(
       subscriptionData: subscriptionData ?? this.subscriptionData,
       usageData: usageData ?? this.usageData,
-      paymentsData: paymentsData ?? this.paymentsData,
+      billingData: billingData ?? this.billingData,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       sectionError: clearSectionError
           ? null
@@ -49,6 +53,8 @@ class SubscriptionState {
 
 final subscriptionControllerProvider =
     StateNotifierProvider<SubscriptionController, SubscriptionState>((ref) {
+      // User-scoped: rebuild on login/logout only.
+      ref.watch(activeAuthTokenProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return SubscriptionController(
@@ -68,64 +74,55 @@ class SubscriptionController extends StateNotifier<SubscriptionState> {
   final SettingsRepository _repository;
   final CancelToken _cancelToken;
 
+  /// Loads the plan, the usage and the billing history independently, so
+  /// one failing still shows the others.
   Future<void> load() async {
     state = state.copyWith(
       subscriptionData: const AsyncLoading(),
       usageData: const AsyncLoading(),
-      paymentsData: const AsyncLoading(),
+      billingData: const AsyncLoading(),
       clearSectionError: true,
     );
-    try {
-      final results = await Future.wait([
-        _repository.fetchSubscriptionDetail(cancelToken: _cancelToken),
-        _repository.fetchUsage(cancelToken: _cancelToken),
-        _repository.fetchPayments(cancelToken: _cancelToken),
-      ]);
-      state = state.copyWith(
-        subscriptionData: AsyncData(results[0] as UserSubscriptionDetail),
-        usageData: AsyncData(results[1] as UserUsage),
-        paymentsData: AsyncData(results[2] as List<PaymentEntry>),
-      );
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[SubscriptionController] load failed');
-      state = state.copyWith(
-        subscriptionData: AsyncError(e, StackTrace.current),
-        usageData: AsyncError(e, StackTrace.current),
-        paymentsData: AsyncError(e, StackTrace.current),
-        sectionError: e.toString(),
-      );
-    } catch (error, stack) {
-      printError(error, stack, '[SubscriptionController] load failed');
-      state = state.copyWith(
-        subscriptionData: AsyncError(error, stack),
-        usageData: AsyncError(error, stack),
-        paymentsData: AsyncError(error, stack),
-        sectionError: error.toString(),
-      );
+    final results = await Future.wait([
+      AsyncValue.guard(
+        () => _repository.fetchSubscriptionDetail(cancelToken: _cancelToken),
+      ),
+      AsyncValue.guard(() => _repository.fetchUsage(cancelToken: _cancelToken)),
+      AsyncValue.guard(
+        () => _repository.fetchBillingHistory(cancelToken: _cancelToken),
+      ),
+    ]);
+    if (!mounted || results.any(_isCancelled)) return;
+    for (final r in results.where((r) => r.hasError)) {
+      printError(r.error!, r.stackTrace, '[SubscriptionController] load');
     }
+    state = state.copyWith(
+      subscriptionData: results[0] as AsyncValue<UserSubscriptionDetail?>,
+      usageData: results[1] as AsyncValue<UserUsage>,
+      billingData: results[2] as AsyncValue<List<BillingEntry>>,
+    );
   }
 
-  Future<void> cancelSubscription() async {
+  static bool _isCancelled(AsyncValue<Object?> r) =>
+      r.error is DioException &&
+      (r.error! as DioException).type == DioExceptionType.cancel;
+
+  /// Cancels the plan. Returns true on success.
+  Future<bool> cancelSubscription() async {
+    if (state.isSubmitting) return false;
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
       await _repository.cancelSubscription(cancelToken: _cancelToken);
       state = state.copyWith(isSubmitting: false);
       await load();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[SubscriptionController] cancelSubscription failed');
-      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
+      return true;
     } catch (error) {
-      printError(
-        error,
-        null,
-        '[SubscriptionController] cancelSubscription failed',
-      );
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: error.toString(),
-      );
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return false;
+      }
+      printError(error, null, '[SubscriptionController] cancel failed');
+      state = state.copyWith(isSubmitting: false, sectionError: error);
+      return false;
     }
   }
 }

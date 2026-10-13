@@ -13,10 +13,7 @@ import 'package:hoomi_app/features/shell/widgets/hoomi_bottom_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 Widget _wrap(Widget child, AppearanceState state) {
-  final theme = AppTheme.buildTheme(
-    state: state,
-    brightness: Brightness.light,
-  );
+  final theme = AppTheme.buildTheme(state: state, brightness: Brightness.light);
 
   return MaterialApp(
     localizationsDelegates: const [
@@ -27,11 +24,7 @@ Widget _wrap(Widget child, AppearanceState state) {
     ],
     supportedLocales: AppLocalizations.supportedLocales,
     theme: theme,
-    home: Builder(
-      builder: (context) => Scaffold(
-        bottomNavigationBar: child,
-      ),
-    ),
+    home: Builder(builder: (context) => Scaffold(bottomNavigationBar: child)),
   );
 }
 
@@ -60,10 +53,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(
-      find.byType(InkWell),
-      findsNWidgets(bottomNavDestinations.length),
-    );
+    expect(find.byType(InkWell), findsNWidgets(bottomNavDestinations.length));
     expect(
       find.byWidgetPredicate(
         (widget) => widget is CustomPaint && widget.painter != null,

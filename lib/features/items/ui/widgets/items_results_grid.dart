@@ -18,7 +18,13 @@ class ItemsResultsGrid extends ConsumerWidget {
     required this.onLongPressItem,
     required this.onTapSelectedItem,
     required this.onOpenItem,
+    this.sliver = false,
   });
+
+  /// Renders as a lazily-built [SliverList]/[SliverGrid] for use directly in
+  /// a [CustomScrollView]. The default box mode (shrink-wrapped) builds every
+  /// card up front, which is fine for short embedded lists only.
+  final bool sliver;
 
   final List<ItemSummary> items;
   final Set<String> selectedItemIds;
@@ -27,8 +33,37 @@ class ItemsResultsGrid extends ConsumerWidget {
   final ValueChanged<String> onTapSelectedItem;
   final ValueChanged<String> onOpenItem;
 
+  static const _gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(
+    maxCrossAxisExtent: 320,
+    mainAxisSpacing: HoomiSpacing.md,
+    crossAxisSpacing: HoomiSpacing.md,
+    childAspectRatio: 1.08,
+  );
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (sliver) {
+      return SliverLayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.crossAxisExtent < HoomiBreakpoints.compact) {
+            return SliverList.separated(
+              itemCount: items.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: HoomiSpacing.md),
+              itemBuilder: (context, i) =>
+                  _buildCard(context, ref, items[i], isGrid: false),
+            );
+          }
+          return SliverGrid.builder(
+            gridDelegate: _gridDelegate,
+            itemCount: items.length,
+            itemBuilder: (context, i) =>
+                _buildCard(context, ref, items[i], isGrid: true),
+          );
+        },
+      );
+    }
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final breakpoint = constraints.breakpoint;
@@ -40,8 +75,7 @@ class ItemsResultsGrid extends ConsumerWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: items.length,
-            separatorBuilder: (_, __) =>
-                const SizedBox(height: HoomiSpacing.md),
+            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.md),
             itemBuilder: (_, i) =>
                 _buildCard(context, ref, items[i], isGrid: false),
           );
@@ -51,12 +85,7 @@ class ItemsResultsGrid extends ConsumerWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: items.length,
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 320,
-            mainAxisSpacing: HoomiSpacing.md,
-            crossAxisSpacing: HoomiSpacing.md,
-            childAspectRatio: 1.08,
-          ),
+          gridDelegate: _gridDelegate,
           itemBuilder: (context, index) =>
               _buildCard(context, ref, items[index], isGrid: true),
         );
@@ -76,6 +105,7 @@ class ItemsResultsGrid extends ConsumerWidget {
       isSelectionMode: isSelectionMode,
       layout: isGrid ? ItemCardLayout.grid : ItemCardLayout.list,
       onLongPress: () => onLongPressItem(item.id),
+      onSelect: () => onLongPressItem(item.id),
       onTap: isSelectionMode
           ? () => onTapSelectedItem(item.id)
           : () => onOpenItem(item.id),
@@ -99,8 +129,8 @@ class ItemsResultsGrid extends ConsumerWidget {
           context: context,
           builder: (_) => DuplicateItemDialog(
             itemId: item.id,
-            onSuccess: () {
-              controller.refresh();
+            onSuccess: (_) {
+              controller.refreshAfterItemMutation();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(

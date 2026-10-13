@@ -14,14 +14,14 @@ Response<T> _resp<T>(T data, {int status = 200}) =>
     Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 DioException _dioError(int status, Map<String, dynamic> body) => DioException(
-      requestOptions: _options(),
-      response: Response<dynamic>(
-        requestOptions: _options(),
-        statusCode: status,
-        data: body,
-      ),
-      type: DioExceptionType.badResponse,
-    );
+  requestOptions: _options(),
+  response: Response<dynamic>(
+    requestOptions: _options(),
+    statusCode: status,
+    data: body,
+  ),
+  type: DioExceptionType.badResponse,
+);
 
 Map<String, dynamic> _presetJson({
   String id = 'preset-1',
@@ -40,25 +40,24 @@ Map<String, dynamic> _presetJson({
   String qrDisplayMode = 'both',
   String createdAt = '2026-07-18T10:00:00.000Z',
   String updatedAt = '2026-07-18T10:00:00.000Z',
-}) =>
-    {
-      'id': id,
-      'name': name,
-      'paperSize': paperSize,
-      'widthMm': widthMm,
-      'heightMm': heightMm,
-      'columns': columns,
-      'rows': rows,
-      'marginTopMm': marginTopMm,
-      'marginRightMm': marginRightMm,
-      'marginBottomMm': marginBottomMm,
-      'marginLeftMm': marginLeftMm,
-      'perItemCopies': perItemCopies,
-      'template': template,
-      'qrDisplayMode': qrDisplayMode,
-      'createdAt': createdAt,
-      'updatedAt': updatedAt,
-    };
+}) => {
+  'id': id,
+  'name': name,
+  'paperSize': paperSize,
+  'widthMm': widthMm,
+  'heightMm': heightMm,
+  'columns': columns,
+  'rows': rows,
+  'marginTopMm': marginTopMm,
+  'marginRightMm': marginRightMm,
+  'marginBottomMm': marginBottomMm,
+  'marginLeftMm': marginLeftMm,
+  'perItemCopies': perItemCopies,
+  'template': template,
+  'qrDisplayMode': qrDisplayMode,
+  'createdAt': createdAt,
+  'updatedAt': updatedAt,
+};
 
 void main() {
   late _MockDio dio;
@@ -136,9 +135,12 @@ void main() {
 
   group('fetchLabelPreset(id)', () {
     test('returns parsed single preset', () async {
-      when(() => dio.get<Map<String, dynamic>>(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => _resp<Map<String, dynamic>>(_presetJson()));
+      when(
+        () => dio.get<Map<String, dynamic>>(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _resp<Map<String, dynamic>>(_presetJson()));
 
       final result = await repo.fetchLabelPreset('preset-1');
       expect(result.id, 'preset-1');
@@ -146,9 +148,12 @@ void main() {
     });
 
     test('throws NotFoundException on 404', () async {
-      when(() => dio.get<Map<String, dynamic>>(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(_dioError(404, {'error': 'not found'}));
+      when(
+        () => dio.get<Map<String, dynamic>>(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_dioError(404, {'error': 'not found'}));
 
       await expectLater(
         repo.fetchLabelPreset('missing'),
@@ -158,64 +163,82 @@ void main() {
   });
 
   group('createLabelPreset', () {
-    test('parses 201 response into LabelPreset with id and timestamps', () async {
-      Map<String, dynamic>? captured;
-      when(() => dio.post<Map<String, dynamic>>(any(),
-              data: any(named: 'data'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((invocation) async {
-        captured = invocation.namedArguments[#data] as Map<String, dynamic>;
-        return _resp<Map<String, dynamic>>(
-          _presetJson(id: 'new-id'),
-          status: 201,
-        );
-      });
-
-      final result = await repo.createLabelPreset(
-        const LabelPresetCreate(
-          name: 'Drawer Labels',
-          paperSize: PaperSize.custom,
-          widthMm: 70.0,
-          heightMm: 50.0,
-        ),
-      );
-      expect(result.id, 'new-id');
-      expect(captured!['name'], 'Drawer Labels');
-      expect(captured!['paperSize'], 'custom');
-      expect(captured!['widthMm'], 70.0);
-      expect(captured!['heightMm'], 50.0);
-    });
-
-    test('throws ValidationException with backend message on 422 custom-missing-dims',
-        () async {
-      when(() => dio.post<Map<String, dynamic>>(any(),
-              data: any(named: 'data'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(_dioError(422, {
-        'error': 'paperSize custom requires widthMm and heightMm',
-      }));
-
-      await expectLater(
-        repo.createLabelPreset(
-          const LabelPresetCreate(name: 'X', paperSize: PaperSize.custom),
-        ),
-        throwsA(
-          isA<ValidationException>().having(
-            (e) => e.message,
-            'message',
-            contains('widthMm'),
+    test(
+      'parses 201 response into LabelPreset with id and timestamps',
+      () async {
+        Map<String, dynamic>? captured;
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            cancelToken: any(named: 'cancelToken'),
           ),
-        ),
-      );
-    });
+        ).thenAnswer((invocation) async {
+          captured = invocation.namedArguments[#data] as Map<String, dynamic>;
+          return _resp<Map<String, dynamic>>(
+            _presetJson(id: 'new-id'),
+            status: 201,
+          );
+        });
+
+        final result = await repo.createLabelPreset(
+          const LabelPresetCreate(
+            name: 'Drawer Labels',
+            paperSize: PaperSize.custom,
+            widthMm: 70.0,
+            heightMm: 50.0,
+          ),
+        );
+        expect(result.id, 'new-id');
+        expect(captured!['name'], 'Drawer Labels');
+        expect(captured!['paperSize'], 'custom');
+        expect(captured!['widthMm'], 70.0);
+        expect(captured!['heightMm'], 50.0);
+      },
+    );
+
+    test(
+      'throws ValidationException with backend message on 422 custom-missing-dims',
+      () async {
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(
+          _dioError(422, {
+            'error': 'paperSize custom requires widthMm and heightMm',
+          }),
+        );
+
+        await expectLater(
+          repo.createLabelPreset(
+            const LabelPresetCreate(name: 'X', paperSize: PaperSize.custom),
+          ),
+          throwsA(
+            isA<ValidationException>().having(
+              (e) => e.message,
+              'message',
+              contains('widthMm'),
+            ),
+          ),
+        );
+      },
+    );
 
     test('throws ValidationException on 422 duplicate name', () async {
-      when(() => dio.post<Map<String, dynamic>>(any(),
-              data: any(named: 'data'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(_dioError(422, {
-        'error': 'label preset name already exists in this group',
-      }));
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        _dioError(422, {
+          'error': 'label preset name already exists in this group',
+        }),
+      );
 
       await expectLater(
         repo.createLabelPreset(
@@ -234,28 +257,33 @@ void main() {
 
   group('updateLabelPreset', () {
     test('parses 200 response', () async {
-      when(() => dio.put<Map<String, dynamic>>(any(),
-              data: any(named: 'data'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => _resp<Map<String, dynamic>>(
-                _presetJson(id: 'preset-1', name: 'Updated'),
-              ));
+      when(
+        () => dio.put<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => _resp<Map<String, dynamic>>(
+          _presetJson(id: 'preset-1', name: 'Updated'),
+        ),
+      );
 
       final result = await repo.updateLabelPreset(
         'preset-1',
-        const LabelPresetUpdate(
-          name: 'Updated',
-          paperSize: PaperSize.a4,
-        ),
+        const LabelPresetUpdate(name: 'Updated', paperSize: PaperSize.a4),
       );
       expect(result.name, 'Updated');
     });
 
     test('throws NotFoundException on 404', () async {
-      when(() => dio.put<Map<String, dynamic>>(any(),
-              data: any(named: 'data'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(_dioError(404, {'error': 'not found'}));
+      when(
+        () => dio.put<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_dioError(404, {'error': 'not found'}));
 
       await expectLater(
         repo.updateLabelPreset(
@@ -267,10 +295,13 @@ void main() {
     });
 
     test('throws ValidationException on 422', () async {
-      when(() => dio.put<Map<String, dynamic>>(any(),
-              data: any(named: 'data'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(_dioError(422, {'error': 'invalid'}));
+      when(
+        () => dio.put<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_dioError(422, {'error': 'invalid'}));
       await expectLater(
         repo.updateLabelPreset(
           'preset-1',
@@ -283,17 +314,17 @@ void main() {
 
   group('deleteLabelPreset', () {
     test('completes on 204', () async {
-      when(() => dio.delete<void>(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => _resp<void>(null, status: 204));
+      when(
+        () => dio.delete<void>(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => _resp<void>(null, status: 204));
 
       await repo.deleteLabelPreset('preset-1');
     });
 
     test('throws NotFoundException on 404', () async {
-      when(() => dio.delete<void>(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(_dioError(404, {'error': 'not found'}));
+      when(
+        () => dio.delete<void>(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(_dioError(404, {'error': 'not found'}));
 
       await expectLater(
         repo.deleteLabelPreset('missing'),

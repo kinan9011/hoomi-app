@@ -92,7 +92,7 @@ void main() {
 
     expect(find.text('Streaming'), findsOneWidget);
     expect(find.text('Pausiert'), findsOneWidget);
-    expect(find.textContaining('EUR'), findsOneWidget);
+    expect(find.textContaining('€'), findsOneWidget);
   });
 
   testWidgets('billing badge exposes localized semantics', (tester) async {

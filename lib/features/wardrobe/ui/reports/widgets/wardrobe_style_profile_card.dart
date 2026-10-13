@@ -1,6 +1,6 @@
 // Style profile card (Wave 5) — owner-only deterministic wardrobe
-// aggregation (`GET/POST /style-profile(/recompute)`), shown above the
-// Reports tabs. `profile` is a raw map (its shape was never contract-frozen
+// aggregation (`GET/POST /style-profile(/recompute)`), shown at the top of
+// each Reports tab (inside the scroll view, so it never squeezes the list). `profile` is a raw map (its shape was never contract-frozen
 // beyond `counts.by_category`/`by_color`, `unused_30d`/`90d`), so every read
 // here is defensive.
 
@@ -16,7 +16,35 @@ import '../../../data/wardrobe_items_repository.dart';
 import '../../../models/wardrobe_core_models.dart';
 import '../../items/wardrobe_item_format.dart';
 
-enum _StyleProfileStatus { loading, loaded, failure }
+/// The owner's style profile, shared by every Reports tab (the card is
+/// shown at the top of each tab, so it must not refetch per tab).
+final wardrobeStyleProfileProvider =
+    AsyncNotifierProvider.autoDispose<
+      WardrobeStyleProfileNotifier,
+      WardrobeStyleProfileResponse
+    >(WardrobeStyleProfileNotifier.new);
+
+class WardrobeStyleProfileNotifier
+    extends AutoDisposeAsyncNotifier<WardrobeStyleProfileResponse> {
+  @override
+  Future<WardrobeStyleProfileResponse> build() =>
+      ref.watch(wardrobeItemsRepositoryProvider).fetchStyleProfile();
+
+  /// Rebuilds the profile on the server. Returns false on failure; the
+  /// current profile then stays on screen. The backend has a 30s cooldown
+  /// that just returns the cached profile with a plain 200.
+  Future<bool> recompute() async {
+    try {
+      final response = await ref
+          .read(wardrobeItemsRepositoryProvider)
+          .recomputeStyleProfile();
+      state = AsyncData(response);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+}
 
 class WardrobeStyleProfileCard extends ConsumerStatefulWidget {
   const WardrobeStyleProfileCard({super.key});
@@ -28,50 +56,23 @@ class WardrobeStyleProfileCard extends ConsumerStatefulWidget {
 
 class _WardrobeStyleProfileCardState
     extends ConsumerState<WardrobeStyleProfileCard> {
-  _StyleProfileStatus _status = _StyleProfileStatus.loading;
-  WardrobeStyleProfileResponse? _profile;
   bool _recomputing = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() => _status = _StyleProfileStatus.loading);
-    try {
-      final response = await ref
-          .read(wardrobeItemsRepositoryProvider)
-          .fetchStyleProfile();
-      if (!mounted) return;
-      setState(() {
-        _profile = response;
-        _status = _StyleProfileStatus.loaded;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _status = _StyleProfileStatus.failure);
-    }
-  }
 
   Future<void> _recompute() async {
     setState(() => _recomputing = true);
-    try {
-      // The backend has a 30s cooldown that just returns the cached
-      // profile with a plain 200 — no special handling needed here.
-      final response = await ref
-          .read(wardrobeItemsRepositoryProvider)
-          .recomputeStyleProfile();
-      if (!mounted) return;
-      setState(() {
-        _profile = response;
-        _status = _StyleProfileStatus.loaded;
-      });
-    } catch (_) {
-      // Non-fatal — the existing profile (if any) stays on screen.
-    } finally {
-      if (mounted) setState(() => _recomputing = false);
+    final ok = await ref
+        .read(wardrobeStyleProfileProvider.notifier)
+        .recompute();
+    if (!mounted) return;
+    setState(() => _recomputing = false);
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.wardrobeStyleProfileRecomputeError,
+          ),
+        ),
+      );
     }
   }
 
@@ -98,51 +99,70 @@ class _WardrobeStyleProfileCardState
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
+    final profile = ref.watch(wardrobeStyleProfileProvider);
 
     return HoomiCard(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.auto_awesome_outlined, size: 20),
-                const SizedBox(width: HoomiSpacing.xs),
-                Expanded(
-                  child: Text(
-                    l10n.wardrobeStyleProfileHeading,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.auto_awesome_outlined, size: 20),
+              const SizedBox(width: HoomiSpacing.xs),
+              Expanded(
+                child: Text(
+                  l10n.wardrobeStyleProfileHeading,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                if (_status == _StyleProfileStatus.loaded)
-                  TextButton(
+              ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          profile.when(
+            skipLoadingOnRefresh: true,
+            skipLoadingOnReload: true,
+            loading: () => const Padding(
+              padding: EdgeInsets.all(HoomiSpacing.md),
+              child: LoadingView(),
+            ),
+            error: (_, _) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.wardrobeStyleProfileLoadError,
+                  style: TextStyle(color: colors.danger),
+                ),
+                TextButton.icon(
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: Text(l10n.retry),
+                  onPressed: () => ref.invalidate(wardrobeStyleProfileProvider),
+                ),
+              ],
+            ),
+            data: (data) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildLoaded(context, l10n, colors, data),
+                const SizedBox(height: HoomiSpacing.xs),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
                     onPressed: _recomputing ? null : _recompute,
-                    child: _recomputing
+                    icon: _recomputing
                         ? const SizedBox.square(
                             dimension: 16,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : Text(l10n.wardrobeStyleProfileRecomputeAction),
+                        : const Icon(Icons.refresh, size: 18),
+                    label: Text(l10n.wardrobeStyleProfileRecomputeAction),
                   ),
+                ),
               ],
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            switch (_status) {
-              _StyleProfileStatus.loading => const Padding(
-                padding: EdgeInsets.all(HoomiSpacing.md),
-                child: LoadingView(),
-              ),
-              _StyleProfileStatus.failure => Text(
-                l10n.wardrobeStyleProfileLoadError,
-                style: TextStyle(color: colors.danger),
-              ),
-              _StyleProfileStatus.loaded => _buildLoaded(context, l10n, colors),
-            },
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -151,8 +171,8 @@ class _WardrobeStyleProfileCardState
     BuildContext context,
     AppLocalizations l10n,
     HoomiColors colors,
+    WardrobeStyleProfileResponse profile,
   ) {
-    final profile = _profile!;
     if (profile.empty) {
       return Text(l10n.wardrobeStyleProfileEmpty);
     }

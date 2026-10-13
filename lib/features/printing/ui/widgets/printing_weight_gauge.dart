@@ -36,11 +36,17 @@ class PrintingWeightGauge extends StatelessWidget {
         remaining.toStringAsFixed(0),
         initial.toStringAsFixed(0),
       ),
+      excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // Wrap instead of Row: at large text scales on narrow cards the
+          // amount badge drops below the label instead of overflowing.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.xs,
             children: [
               Text(
                 l10n.printingWeightRemaining,
@@ -68,42 +74,12 @@ class PrintingWeightGauge extends StatelessWidget {
             ],
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          Stack(
-            children: [
-              Container(
-                height: 12,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt,
-                  borderRadius: BorderRadius.circular(6),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 2,
-                      offset: const Offset(0, 1),
-                      spreadRadius: 0,
-                    ),
-                  ],
-                ),
-              ),
-              FractionallySizedBox(
-                widthFactor: ratio,
-                child: Container(
-                  height: 12,
-                  decoration: BoxDecoration(
-                    color: gaugeColor,
-                    borderRadius: BorderRadius.circular(6),
-                    boxShadow: [
-                      BoxShadow(
-                        color: gaugeColor.withValues(alpha: 0.4),
-                        blurRadius: 6,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+          LinearProgressIndicator(
+            value: ratio,
+            minHeight: 12,
+            borderRadius: BorderRadius.circular(6),
+            backgroundColor: colors.surfaceAlt,
+            valueColor: AlwaysStoppedAnimation<Color>(gaugeColor),
           ),
         ],
       ),

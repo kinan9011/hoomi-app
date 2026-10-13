@@ -26,6 +26,11 @@ mixin _$TransactionListOut {
   String get totalIncome => throw _privateConstructorUsedError;
   String get totalExpense => throw _privateConstructorUsedError;
   String get totalNet => throw _privateConstructorUsedError;
+
+  /// Income/expense/net per account currency (D5), minor units as strings.
+  /// The legacy `total*` fields are filled only when this has one entry.
+  List<TransactionCurrencyTotal> get totals =>
+      throw _privateConstructorUsedError;
   int get page => throw _privateConstructorUsedError;
   int get pageSize => throw _privateConstructorUsedError;
 
@@ -52,6 +57,7 @@ abstract class $TransactionListOutCopyWith<$Res> {
     String totalIncome,
     String totalExpense,
     String totalNet,
+    List<TransactionCurrencyTotal> totals,
     int page,
     int pageSize,
   });
@@ -77,6 +83,7 @@ class _$TransactionListOutCopyWithImpl<$Res, $Val extends TransactionListOut>
     Object? totalIncome = null,
     Object? totalExpense = null,
     Object? totalNet = null,
+    Object? totals = null,
     Object? page = null,
     Object? pageSize = null,
   }) {
@@ -102,6 +109,10 @@ class _$TransactionListOutCopyWithImpl<$Res, $Val extends TransactionListOut>
                 ? _value.totalNet
                 : totalNet // ignore: cast_nullable_to_non_nullable
                       as String,
+            totals: null == totals
+                ? _value.totals
+                : totals // ignore: cast_nullable_to_non_nullable
+                      as List<TransactionCurrencyTotal>,
             page: null == page
                 ? _value.page
                 : page // ignore: cast_nullable_to_non_nullable
@@ -131,6 +142,7 @@ abstract class _$$TransactionListOutImplCopyWith<$Res>
     String totalIncome,
     String totalExpense,
     String totalNet,
+    List<TransactionCurrencyTotal> totals,
     int page,
     int pageSize,
   });
@@ -155,6 +167,7 @@ class __$$TransactionListOutImplCopyWithImpl<$Res>
     Object? totalIncome = null,
     Object? totalExpense = null,
     Object? totalNet = null,
+    Object? totals = null,
     Object? page = null,
     Object? pageSize = null,
   }) {
@@ -180,6 +193,10 @@ class __$$TransactionListOutImplCopyWithImpl<$Res>
             ? _value.totalNet
             : totalNet // ignore: cast_nullable_to_non_nullable
                   as String,
+        totals: null == totals
+            ? _value._totals
+            : totals // ignore: cast_nullable_to_non_nullable
+                  as List<TransactionCurrencyTotal>,
         page: null == page
             ? _value.page
             : page // ignore: cast_nullable_to_non_nullable
@@ -202,9 +219,12 @@ class _$TransactionListOutImpl implements _TransactionListOut {
     this.totalIncome = '0',
     this.totalExpense = '0',
     this.totalNet = '0',
+    final List<TransactionCurrencyTotal> totals =
+        const <TransactionCurrencyTotal>[],
     this.page = 1,
     this.pageSize = 25,
-  }) : _transactions = transactions;
+  }) : _transactions = transactions,
+       _totals = totals;
 
   factory _$TransactionListOutImpl.fromJson(Map<String, dynamic> json) =>
       _$$TransactionListOutImplFromJson(json);
@@ -230,6 +250,21 @@ class _$TransactionListOutImpl implements _TransactionListOut {
   @override
   @JsonKey()
   final String totalNet;
+
+  /// Income/expense/net per account currency (D5), minor units as strings.
+  /// The legacy `total*` fields are filled only when this has one entry.
+  final List<TransactionCurrencyTotal> _totals;
+
+  /// Income/expense/net per account currency (D5), minor units as strings.
+  /// The legacy `total*` fields are filled only when this has one entry.
+  @override
+  @JsonKey()
+  List<TransactionCurrencyTotal> get totals {
+    if (_totals is EqualUnmodifiableListView) return _totals;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_totals);
+  }
+
   @override
   @JsonKey()
   final int page;
@@ -239,7 +274,7 @@ class _$TransactionListOutImpl implements _TransactionListOut {
 
   @override
   String toString() {
-    return 'TransactionListOut(transactions: $transactions, totalCount: $totalCount, totalIncome: $totalIncome, totalExpense: $totalExpense, totalNet: $totalNet, page: $page, pageSize: $pageSize)';
+    return 'TransactionListOut(transactions: $transactions, totalCount: $totalCount, totalIncome: $totalIncome, totalExpense: $totalExpense, totalNet: $totalNet, totals: $totals, page: $page, pageSize: $pageSize)';
   }
 
   @override
@@ -259,6 +294,7 @@ class _$TransactionListOutImpl implements _TransactionListOut {
                 other.totalExpense == totalExpense) &&
             (identical(other.totalNet, totalNet) ||
                 other.totalNet == totalNet) &&
+            const DeepCollectionEquality().equals(other._totals, _totals) &&
             (identical(other.page, page) || other.page == page) &&
             (identical(other.pageSize, pageSize) ||
                 other.pageSize == pageSize));
@@ -273,6 +309,7 @@ class _$TransactionListOutImpl implements _TransactionListOut {
     totalIncome,
     totalExpense,
     totalNet,
+    const DeepCollectionEquality().hash(_totals),
     page,
     pageSize,
   );
@@ -301,6 +338,7 @@ abstract class _TransactionListOut implements TransactionListOut {
     final String totalIncome,
     final String totalExpense,
     final String totalNet,
+    final List<TransactionCurrencyTotal> totals,
     final int page,
     final int pageSize,
   }) = _$TransactionListOutImpl;
@@ -318,6 +356,11 @@ abstract class _TransactionListOut implements TransactionListOut {
   String get totalExpense;
   @override
   String get totalNet;
+
+  /// Income/expense/net per account currency (D5), minor units as strings.
+  /// The legacy `total*` fields are filled only when this has one entry.
+  @override
+  List<TransactionCurrencyTotal> get totals;
   @override
   int get page;
   @override
@@ -329,4 +372,234 @@ abstract class _TransactionListOut implements TransactionListOut {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$TransactionListOutImplCopyWith<_$TransactionListOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+TransactionCurrencyTotal _$TransactionCurrencyTotalFromJson(
+  Map<String, dynamic> json,
+) {
+  return _TransactionCurrencyTotal.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TransactionCurrencyTotal {
+  String get currency => throw _privateConstructorUsedError;
+  String get income => throw _privateConstructorUsedError;
+  String get expense => throw _privateConstructorUsedError;
+  String get net => throw _privateConstructorUsedError;
+
+  /// Serializes this TransactionCurrencyTotal to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TransactionCurrencyTotal
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TransactionCurrencyTotalCopyWith<TransactionCurrencyTotal> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TransactionCurrencyTotalCopyWith<$Res> {
+  factory $TransactionCurrencyTotalCopyWith(
+    TransactionCurrencyTotal value,
+    $Res Function(TransactionCurrencyTotal) then,
+  ) = _$TransactionCurrencyTotalCopyWithImpl<$Res, TransactionCurrencyTotal>;
+  @useResult
+  $Res call({String currency, String income, String expense, String net});
+}
+
+/// @nodoc
+class _$TransactionCurrencyTotalCopyWithImpl<
+  $Res,
+  $Val extends TransactionCurrencyTotal
+>
+    implements $TransactionCurrencyTotalCopyWith<$Res> {
+  _$TransactionCurrencyTotalCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TransactionCurrencyTotal
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? currency = null,
+    Object? income = null,
+    Object? expense = null,
+    Object? net = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            income: null == income
+                ? _value.income
+                : income // ignore: cast_nullable_to_non_nullable
+                      as String,
+            expense: null == expense
+                ? _value.expense
+                : expense // ignore: cast_nullable_to_non_nullable
+                      as String,
+            net: null == net
+                ? _value.net
+                : net // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TransactionCurrencyTotalImplCopyWith<$Res>
+    implements $TransactionCurrencyTotalCopyWith<$Res> {
+  factory _$$TransactionCurrencyTotalImplCopyWith(
+    _$TransactionCurrencyTotalImpl value,
+    $Res Function(_$TransactionCurrencyTotalImpl) then,
+  ) = __$$TransactionCurrencyTotalImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String currency, String income, String expense, String net});
+}
+
+/// @nodoc
+class __$$TransactionCurrencyTotalImplCopyWithImpl<$Res>
+    extends
+        _$TransactionCurrencyTotalCopyWithImpl<
+          $Res,
+          _$TransactionCurrencyTotalImpl
+        >
+    implements _$$TransactionCurrencyTotalImplCopyWith<$Res> {
+  __$$TransactionCurrencyTotalImplCopyWithImpl(
+    _$TransactionCurrencyTotalImpl _value,
+    $Res Function(_$TransactionCurrencyTotalImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TransactionCurrencyTotal
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? currency = null,
+    Object? income = null,
+    Object? expense = null,
+    Object? net = null,
+  }) {
+    return _then(
+      _$TransactionCurrencyTotalImpl(
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        income: null == income
+            ? _value.income
+            : income // ignore: cast_nullable_to_non_nullable
+                  as String,
+        expense: null == expense
+            ? _value.expense
+            : expense // ignore: cast_nullable_to_non_nullable
+                  as String,
+        net: null == net
+            ? _value.net
+            : net // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TransactionCurrencyTotalImpl implements _TransactionCurrencyTotal {
+  const _$TransactionCurrencyTotalImpl({
+    this.currency = '',
+    this.income = '0',
+    this.expense = '0',
+    this.net = '0',
+  });
+
+  factory _$TransactionCurrencyTotalImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TransactionCurrencyTotalImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String currency;
+  @override
+  @JsonKey()
+  final String income;
+  @override
+  @JsonKey()
+  final String expense;
+  @override
+  @JsonKey()
+  final String net;
+
+  @override
+  String toString() {
+    return 'TransactionCurrencyTotal(currency: $currency, income: $income, expense: $expense, net: $net)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TransactionCurrencyTotalImpl &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.income, income) || other.income == income) &&
+            (identical(other.expense, expense) || other.expense == expense) &&
+            (identical(other.net, net) || other.net == net));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, currency, income, expense, net);
+
+  /// Create a copy of TransactionCurrencyTotal
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TransactionCurrencyTotalImplCopyWith<_$TransactionCurrencyTotalImpl>
+  get copyWith =>
+      __$$TransactionCurrencyTotalImplCopyWithImpl<
+        _$TransactionCurrencyTotalImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TransactionCurrencyTotalImplToJson(this);
+  }
+}
+
+abstract class _TransactionCurrencyTotal implements TransactionCurrencyTotal {
+  const factory _TransactionCurrencyTotal({
+    final String currency,
+    final String income,
+    final String expense,
+    final String net,
+  }) = _$TransactionCurrencyTotalImpl;
+
+  factory _TransactionCurrencyTotal.fromJson(Map<String, dynamic> json) =
+      _$TransactionCurrencyTotalImpl.fromJson;
+
+  @override
+  String get currency;
+  @override
+  String get income;
+  @override
+  String get expense;
+  @override
+  String get net;
+
+  /// Create a copy of TransactionCurrencyTotal
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TransactionCurrencyTotalImplCopyWith<_$TransactionCurrencyTotalImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }

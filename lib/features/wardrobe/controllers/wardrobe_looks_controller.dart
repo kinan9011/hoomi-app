@@ -13,7 +13,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_planning_repository.dart';
 import '../models/wardrobe_planning_models.dart';
 import 'wardrobe_mutation_status.dart';
@@ -27,6 +29,7 @@ class WardrobeLookSummary {
     this.name,
     this.occasion,
     this.season,
+    this.dressCode,
   });
 
   factory WardrobeLookSummary.fromRawRow(WardrobeRawRow row) {
@@ -43,6 +46,7 @@ class WardrobeLookSummary {
       name: readString(['name', 'Name']),
       occasion: readString(['occasion', 'Occasion']),
       season: readString(['season', 'Season']),
+      dressCode: readString(['dress_code', 'DressCode']),
     );
   }
 
@@ -50,6 +54,7 @@ class WardrobeLookSummary {
   final String? name;
   final String? occasion;
   final String? season;
+  final String? dressCode;
 }
 
 enum WardrobeLooksListStatus { initial, loading, loaded, empty, failure }
@@ -140,6 +145,9 @@ class WardrobeLooksState {
 
 final wardrobeLooksControllerProvider =
     StateNotifierProvider<WardrobeLooksController, WardrobeLooksState>((ref) {
+      // Keep-alive list: rebuild (and refetch) when the active collection
+      // changes, otherwise the previous collection's looks stay on screen.
+      ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return WardrobeLooksController(
@@ -258,10 +266,20 @@ class WardrobeLooksController extends StateNotifier<WardrobeLooksState> {
       clearDeleteError: true,
     );
     try {
-      await _repository.deleteLook(id, cancelToken: _cancelToken);
+      try {
+        await _repository.deleteLook(id, cancelToken: _cancelToken);
+      } on NotFoundException {
+        // Already deleted (WR31: a second delete is a 404) — same outcome.
+      }
       if (!mounted) return true;
+      final remaining = state.looks
+          .where((l) => l.id != id)
+          .toList(growable: false);
       state = state.copyWith(
-        looks: state.looks.where((l) => l.id != id).toList(growable: false),
+        looks: remaining,
+        status: remaining.isEmpty
+            ? WardrobeLooksListStatus.empty
+            : state.status,
         pendingDeleteIds: {...state.pendingDeleteIds}..remove(id),
       );
       return true;

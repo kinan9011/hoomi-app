@@ -10,211 +10,133 @@ import 'package:hoomi_app/features/admin/models/admin_models.dart';
 class MockAdminRepository extends Mock implements AdminRepository {}
 
 void main() {
-  late MockAdminRepository mockRepo;
+  late MockAdminRepository repo;
   late ProviderContainer container;
 
-  final tTier = SubscriptionTier(
-    id: 't1',
-    name: 'Pro',
-    limits: {'itemLimit': 100},
-    price: 9.99,
-    stripeLink: null,
-  );
-
-  final tUserSub = UserSubscription(
+  const alice = UserSubscription(
     userId: 'u1',
+    userName: 'Alice',
     userEmail: 'a@test.com',
-    tierId: 't1',
-    tierName: 'Pro',
+    subscription: AdminUserSubscriptionDetail(tierId: 't1', status: 'active'),
+  );
+  const bob = UserSubscription(
+    userId: 'u2',
+    userName: 'Bob',
+    userEmail: 'b@test.com',
   );
 
-  final tPage = PaginatedUserSubscriptions(
-    items: [tUserSub],
-    total: 1,
-    page: 1,
-    pageSize: 20,
-  );
-
-  final tPage2 = PaginatedUserSubscriptions(
-    items: [
-      UserSubscription(
-        userId: 'u2',
-        userEmail: 'b@test.com',
-        tierId: 't1',
-        tierName: 'Pro',
-      ),
-    ],
-    total: 2,
-    page: 2,
-    pageSize: 20,
-  );
+  UserSubscriptionsController notifier() =>
+      container.read(userSubscriptionsControllerProvider.notifier);
+  UserSubscriptionsState state() =>
+      container.read(userSubscriptionsControllerProvider);
 
   setUp(() {
-    mockRepo = MockAdminRepository();
+    repo = MockAdminRepository();
+    when(
+      () => repo.fetchUserSubscriptions(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => [alice, bob]);
     container = ProviderContainer(
       overrides: [
         userSubscriptionsControllerProvider.overrideWith(
           (ref) => UserSubscriptionsController(
-            repository: mockRepo,
+            repository: repo,
             cancelToken: CancelToken(),
           ),
         ),
       ],
     );
+    container.listen(userSubscriptionsControllerProvider, (_, _) {});
   });
 
   tearDown(() => container.dispose());
 
-  group('UserSubscriptionsController', () {
-    test(
-      'USR-SUB-01: load() sets state.users to AsyncData and loads tiers',
-      () async {
-        when(
-          () => mockRepo.fetchUserSubscriptions(
-            page: 1,
-            pageSize: 20,
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
-        when(
-          () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) async => [tTier]);
+  test('load() lists every user, with or without a subscription', () async {
+    await notifier().load();
+    expect(state().users.value, [alice, bob]);
+    expect(state().users.value!.last.tierId, isNull);
+  });
 
-        final notifier = container.read(
-          userSubscriptionsControllerProvider.notifier,
-        );
-        await notifier.load();
+  test('search filters by name or email', () async {
+    await notifier().load();
+    notifier().setSearchQuery('b@');
+    expect(state().visibleUsers, [bob]);
+  });
 
-        final state = container.read(userSubscriptionsControllerProvider);
-        expect(state.users, isA<AsyncData<List<UserSubscription>>>());
-        expect(state.tiers, isNotEmpty);
-        expect(state.tiers.first.id, 't1');
-      },
+  test('toggleSelectVisible selects then clears the visible users', () async {
+    await notifier().load();
+    notifier().toggleSelectVisible();
+    expect(state().selectedUserIds, {'u1', 'u2'});
+    notifier().toggleSelectVisible();
+    expect(state().selectedUserIds, isEmpty);
+  });
+
+  test('assignTier forwards expiry and notes, then reloads', () async {
+    final expiry = DateTime.utc(2027, 1, 31);
+    when(
+      () => repo.assignUserTier(
+        'u2',
+        't1',
+        expiresAt: expiry,
+        notes: 'comp',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
+
+    final ok = await notifier().assignTier(
+      'u2',
+      't1',
+      expiresAt: expiry,
+      notes: 'comp',
     );
 
-    test(
-      'USR-SUB-02: loadMore() appends page 2 items without replacing page 1',
-      () async {
-        when(
-          () => mockRepo.fetchUserSubscriptions(
-            page: 1,
-            pageSize: 20,
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
-        when(
-          () => mockRepo.fetchUserSubscriptions(
-            page: 2,
-            pageSize: 20,
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage2);
-        when(
-          () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) async => [tTier]);
+    expect(ok, isTrue);
+    expect(state().assigningUserId, isNull);
+    verify(
+      () => repo.fetchUserSubscriptions(cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+  });
 
-        final notifier = container.read(
-          userSubscriptionsControllerProvider.notifier,
-        );
-        await notifier.load();
-        await notifier.loadMore();
+  test('a failed assign returns false and clears the busy flag', () async {
+    when(
+      () => repo.assignUserTier(
+        any(),
+        any(),
+        expiresAt: any(named: 'expiresAt'),
+        notes: any(named: 'notes'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenThrow(Exception('422 tier is not active'));
 
-        final state = container.read(userSubscriptionsControllerProvider);
-        final items = (state.users as AsyncData<List<UserSubscription>>).value;
-        expect(items.length, 2);
-        expect(items[0].userId, 'u1');
-        expect(items[1].userId, 'u2');
-      },
-    );
+    expect(await notifier().assignTier('u1', 't9'), isFalse);
+    expect(state().isBusy, isFalse);
+  });
 
-    test(
-      'USR-SUB-03: assignTier(userId, tierId) calls repo.assignUserTier then load()',
-      () async {
-        when(
-          () => mockRepo.assignUserTier(
-            'u1',
-            't1',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async {});
-        when(
-          () => mockRepo.fetchUserSubscriptions(
-            page: 1,
-            pageSize: 20,
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
-        when(
-          () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) async => [tTier]);
+  test('bulkAssign keeps only the failed users selected', () async {
+    await notifier().load();
+    notifier()
+      ..toggleSelect('u1')
+      ..toggleSelect('u2');
+    when(
+      () => repo.bulkAssignTier(
+        any(),
+        't1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => ['u2']);
 
-        final notifier = container.read(
-          userSubscriptionsControllerProvider.notifier,
-        );
-        await notifier.assignTier('u1', 't1');
+    expect(await notifier().bulkAssign('t1'), 1);
+    expect(state().selectedUserIds, {'u2'});
+    expect(state().isBulkApplying, isFalse);
+  });
 
-        verify(
-          () => mockRepo.assignUserTier(
-            'u1',
-            't1',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).called(1);
-      },
-    );
-
-    test(
-      'USR-SUB-04: bulkAssign clears selectedUserIds after success',
-      () async {
-        when(
-          () => mockRepo.bulkAssignTier(
-            ['u1', 'u2'],
-            't1',
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async {});
-        when(
-          () => mockRepo.fetchUserSubscriptions(
-            page: 1,
-            pageSize: 20,
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer((_) async => tPage);
-        when(
-          () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) async => [tTier]);
-
-        final notifier = container.read(
-          userSubscriptionsControllerProvider.notifier,
-        );
-        notifier.toggleSelect('u1');
-        notifier.toggleSelect('u2');
-        await notifier.bulkAssign(['u1', 'u2'], 't1');
-
-        final state = container.read(userSubscriptionsControllerProvider);
-        expect(state.selectedUserIds, isEmpty);
-      },
-    );
-
-    test(
-      'USR-SUB-05: toggleSelect adds and removes userId from selectedUserIds',
-      () async {
-        final notifier = container.read(
-          userSubscriptionsControllerProvider.notifier,
-        );
-
-        notifier.toggleSelect('u1');
-        expect(
-          container.read(userSubscriptionsControllerProvider).selectedUserIds,
-          contains('u1'),
-        );
-
-        notifier.toggleSelect('u1');
-        expect(
-          container.read(userSubscriptionsControllerProvider).selectedUserIds,
-          isNot(contains('u1')),
-        );
-      },
+  test('bulkAssign with nothing selected does nothing', () async {
+    expect(await notifier().bulkAssign('t1'), isNull);
+    verifyNever(
+      () => repo.bulkAssignTier(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     );
   });
 }

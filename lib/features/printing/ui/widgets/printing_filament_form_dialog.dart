@@ -9,11 +9,11 @@ import '../../data/printing_filaments_controller.dart';
 import '../../data/printing_manufacturers_controller.dart';
 import '../../models/printing_models.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'printing_number_input.dart';
 
 /// AlertDialog for creating or editing a filament/material entry.
 /// Includes a [SegmentedButton] to toggle between filament and resin types.
-/// Sectioned: Basics / Color / Filament temps (if filament) / Resin (if resin)
-/// / Costs / Notes.
+/// Sectioned: Basics / Color / Metadata / Filament or Resin / Costs & notes.
 class PrintingFilamentFormDialog extends ConsumerStatefulWidget {
   const PrintingFilamentFormDialog({super.key, this.existing});
 
@@ -26,6 +26,8 @@ class PrintingFilamentFormDialog extends ConsumerStatefulWidget {
 
 class _PrintingFilamentFormDialogState
     extends ConsumerState<PrintingFilamentFormDialog> {
+  static const _maxColors = 5;
+
   final _formKey = GlobalKey<FormState>();
 
   // Basics
@@ -79,6 +81,7 @@ class _PrintingFilamentFormDialogState
   void initState() {
     super.initState();
     final e = widget.existing;
+    String text(Object? v) => v?.toString() ?? '';
     _nameCtrl = TextEditingController(text: e?.name ?? '');
     _materialCtrl = TextEditingController(text: e?.material ?? '');
     _densityCtrl = TextEditingController(
@@ -90,42 +93,28 @@ class _PrintingFilamentFormDialogState
     _colorNameCtrl = TextEditingController(text: e?.colorName ?? '');
     _colors = List.of(e?.colors ?? const <String>[]);
 
+    // Defaults only for new entries — editing must not silently fill in a
+    // value the user never set.
     _diameterCtrl = TextEditingController(
-      text: e?.diameter?.toString() ?? '1.75',
+      text: e == null ? '1.75' : text(e.diameter),
     );
-    _printTempMinCtrl = TextEditingController(
-      text: e?.printTempMin?.toString() ?? '',
-    );
-    _printTempMaxCtrl = TextEditingController(
-      text: e?.printTempMax?.toString() ?? '',
-    );
-    _bedTempMinCtrl = TextEditingController(
-      text: e?.bedTempMin?.toString() ?? '',
-    );
-    _bedTempMaxCtrl = TextEditingController(
-      text: e?.bedTempMax?.toString() ?? '',
-    );
+    _printTempMinCtrl = TextEditingController(text: text(e?.printTempMin));
+    _printTempMaxCtrl = TextEditingController(text: text(e?.printTempMax));
+    _bedTempMinCtrl = TextEditingController(text: text(e?.bedTempMin));
+    _bedTempMaxCtrl = TextEditingController(text: text(e?.bedTempMax));
 
     _wavelengthCtrl = TextEditingController(
-      text: e?.wavelength?.toString() ?? '405',
+      text: e == null ? '405' : text(e.wavelength),
     );
-    _exposureTimeCtrl = TextEditingController(
-      text: e?.exposureTime?.toString() ?? '',
-    );
+    _exposureTimeCtrl = TextEditingController(text: text(e?.exposureTime));
     _bottomExposureCtrl = TextEditingController(
-      text: e?.bottomExposureTime?.toString() ?? '',
+      text: text(e?.bottomExposureTime),
     );
-    _viscosityCtrl = TextEditingController(
-      text: e?.viscosity?.toString() ?? '',
-    );
+    _viscosityCtrl = TextEditingController(text: text(e?.viscosity));
 
-    _priceCtrl = TextEditingController(text: e?.price?.toString() ?? '');
-    _netWeightCtrl = TextEditingController(
-      text: e?.netWeight?.toString() ?? '',
-    );
-    _spoolWeightCtrl = TextEditingController(
-      text: e?.spoolWeight?.toString() ?? '',
-    );
+    _priceCtrl = TextEditingController(text: text(e?.price));
+    _netWeightCtrl = TextEditingController(text: text(e?.netWeight));
+    _spoolWeightCtrl = TextEditingController(text: text(e?.spoolWeight));
     _articleNumberCtrl = TextEditingController(text: e?.articleNumber ?? '');
     _commentCtrl = TextEditingController(text: e?.comment ?? '');
 
@@ -179,16 +168,27 @@ class _PrintingFilamentFormDialogState
     super.dispose();
   }
 
-  double? _parseOptional(TextEditingController c) {
-    final t = c.text.trim();
+  // Accepts "1.75" and "1,75"; validators guarantee the text is a number.
+  double? _num(TextEditingController c) => parsePrintingDecimal(c.text);
+  int? _int(TextEditingController c) => _num(c)?.round();
+
+  String? _numError(String? v, {bool integer = false}) {
+    final t = (v ?? '').trim();
     if (t.isEmpty) return null;
-    return double.tryParse(t);
+    final n = parsePrintingDecimal(t);
+    if (n == null || n < 0 || (integer && n != n.roundToDouble())) {
+      return AppLocalizations.of(context)!.printingFilamentFormNumberInvalid;
+    }
+    return null;
   }
 
-  int? _parseOptionalInt(TextEditingController c) {
-    final t = c.text.trim();
-    if (t.isEmpty) return null;
-    return int.tryParse(t);
+  String? _rangeError(TextEditingController min, TextEditingController max) {
+    final lo = _num(min);
+    final hi = _num(max);
+    if (lo != null && hi != null && hi < lo) {
+      return AppLocalizations.of(context)!.printingFilamentFormTempRangeInvalid;
+    }
+    return null;
   }
 
   void _onColorsChanged(List<String> newColors) {
@@ -200,37 +200,51 @@ class _PrintingFilamentFormDialogState
 
   void _addColor(String hex) {
     final clean = hex.trim();
-    if (clean.isEmpty) return;
-    if (_colors.length >= 5) return;
+    // The picker re-emits its initial color on Cancel, so ignore duplicates.
+    if (clean.isEmpty || _colors.contains(clean)) return;
+    if (_colors.length >= _maxColors) return;
     _onColorsChanged([..._colors, clean]);
   }
 
   Future<void> _doSubmit() async {
     if (!_formKey.currentState!.validate()) return;
+    final l10n = AppLocalizations.of(context)!;
 
     // externalId normalization (Decision 2 from CONTEXT.md)
     final rawExternalId = _externalIdController.text.trim();
     final externalId = rawExternalId.isEmpty ? null : rawExternalId;
     if (externalId != null && externalId.length > 255) {
-      setState(
-        () => _externalIdError = AppLocalizations.of(
-          context,
-        )!.printingExternalIdTooLong,
-      );
+      setState(() => _externalIdError = l10n.printingExternalIdTooLong);
       return;
     }
 
     setState(() => _submitting = true);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
 
     final name = _nameCtrl.text.trim();
     final material = _materialCtrl.text.trim().isEmpty
         ? (_isResin ? 'resin' : 'filament')
         : _materialCtrl.text.trim();
-    final density = double.tryParse(_densityCtrl.text.trim()) ?? 1.24;
+    final density = _num(_densityCtrl) ?? 1.24;
     final colors = _colors.toList(growable: false);
     final colorName = _colorNameCtrl.text.trim();
     final type = _isResin ? 'resin' : 'filament';
     final comment = _commentCtrl.text;
+    final articleNumber = _articleNumberCtrl.text.trim().isEmpty
+        ? null
+        : _articleNumberCtrl.text.trim();
+    // Type-specific fields are only sent for the selected type; the hidden
+    // section's defaults (1.75 mm / 405 nm) must not leak into the record.
+    final diameter = _isResin ? null : _num(_diameterCtrl);
+    final printTempMin = _isResin ? null : _int(_printTempMinCtrl);
+    final printTempMax = _isResin ? null : _int(_printTempMaxCtrl);
+    final bedTempMin = _isResin ? null : _int(_bedTempMinCtrl);
+    final bedTempMax = _isResin ? null : _int(_bedTempMaxCtrl);
+    final wavelength = _isResin ? _int(_wavelengthCtrl) : null;
+    final exposureTime = _isResin ? _num(_exposureTimeCtrl) : null;
+    final bottomExposureTime = _isResin ? _num(_bottomExposureCtrl) : null;
+    final viscosity = _isResin ? _num(_viscosityCtrl) : null;
 
     try {
       final notifier = ref.read(printingFilamentsControllerProvider.notifier);
@@ -244,23 +258,21 @@ class _PrintingFilamentFormDialogState
             manufacturerId: _manufacturerId,
             colorName: colorName,
             colors: colors,
-            diameter: _parseOptional(_diameterCtrl),
-            printTempMin: _parseOptionalInt(_printTempMinCtrl),
-            printTempMax: _parseOptionalInt(_printTempMaxCtrl),
-            bedTempMin: _parseOptionalInt(_bedTempMinCtrl),
-            bedTempMax: _parseOptionalInt(_bedTempMaxCtrl),
+            diameter: diameter,
+            printTempMin: printTempMin,
+            printTempMax: printTempMax,
+            bedTempMin: bedTempMin,
+            bedTempMax: bedTempMax,
             density: density,
             type: type,
-            wavelength: _parseOptionalInt(_wavelengthCtrl),
-            exposureTime: _parseOptional(_exposureTimeCtrl),
-            bottomExposureTime: _parseOptional(_bottomExposureCtrl),
-            viscosity: _parseOptional(_viscosityCtrl),
-            price: _parseOptional(_priceCtrl),
-            netWeight: _parseOptional(_netWeightCtrl),
-            spoolWeight: _parseOptional(_spoolWeightCtrl),
-            articleNumber: _articleNumberCtrl.text.trim().isEmpty
-                ? null
-                : _articleNumberCtrl.text.trim(),
+            wavelength: wavelength,
+            exposureTime: exposureTime,
+            bottomExposureTime: bottomExposureTime,
+            viscosity: viscosity,
+            price: _num(_priceCtrl),
+            netWeight: _num(_netWeightCtrl),
+            spoolWeight: _num(_spoolWeightCtrl),
+            articleNumber: articleNumber,
             comment: comment,
             multiColorDirection: _multiColorDirection,
             finish: _finish,
@@ -278,23 +290,21 @@ class _PrintingFilamentFormDialogState
             manufacturerId: _manufacturerId,
             colorName: colorName,
             colors: colors,
-            diameter: _parseOptional(_diameterCtrl),
-            printTempMin: _parseOptionalInt(_printTempMinCtrl),
-            printTempMax: _parseOptionalInt(_printTempMaxCtrl),
-            bedTempMin: _parseOptionalInt(_bedTempMinCtrl),
-            bedTempMax: _parseOptionalInt(_bedTempMaxCtrl),
+            diameter: diameter,
+            printTempMin: printTempMin,
+            printTempMax: printTempMax,
+            bedTempMin: bedTempMin,
+            bedTempMax: bedTempMax,
             density: density,
             type: type,
-            wavelength: _parseOptionalInt(_wavelengthCtrl),
-            exposureTime: _parseOptional(_exposureTimeCtrl),
-            bottomExposureTime: _parseOptional(_bottomExposureCtrl),
-            viscosity: _parseOptional(_viscosityCtrl),
-            price: _parseOptional(_priceCtrl),
-            netWeight: _parseOptional(_netWeightCtrl),
-            spoolWeight: _parseOptional(_spoolWeightCtrl),
-            articleNumber: _articleNumberCtrl.text.trim().isEmpty
-                ? null
-                : _articleNumberCtrl.text.trim(),
+            wavelength: wavelength,
+            exposureTime: exposureTime,
+            bottomExposureTime: bottomExposureTime,
+            viscosity: viscosity,
+            price: _num(_priceCtrl),
+            netWeight: _num(_netWeightCtrl),
+            spoolWeight: _num(_spoolWeightCtrl),
+            articleNumber: articleNumber,
             comment: comment,
             multiColorDirection: _multiColorDirection,
             finish: _finish,
@@ -307,40 +317,21 @@ class _PrintingFilamentFormDialogState
       }
 
       if (!mounted) return;
-      setState(() => _submitting = false);
-
-      final state = ref.read(printingFilamentsControllerProvider);
-      if (state.mutationStatus == PrintingFilamentMutationStatus.failure) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              _isEditing
-                  ? 'Failed to update material. Try again.'
-                  : 'Failed to create material. Try again.',
-            ),
-          ),
-        );
-      } else {
-        Navigator.of(context).pop();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              _isEditing ? 'Material updated.' : 'Material created.',
-            ),
-          ),
-        );
-      }
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _submitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
+      navigator.pop();
+      messenger.showSnackBar(
         SnackBar(
           content: Text(
             _isEditing
-                ? 'Failed to update material. Try again.'
-                : 'Failed to create material. Try again.',
+                ? l10n.printingFilamentFormSuccessEdit
+                : l10n.printingFilamentFormSuccessCreate,
           ),
         ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.printingFilamentFormError)),
       );
     }
   }
@@ -361,15 +352,35 @@ class _PrintingFilamentFormDialogState
         _manufacturerId == null ||
         manufacturers.any((m) => m.id == _manufacturerId);
     final mfrItems = <DropdownMenuItem<String?>>[
-      const DropdownMenuItem<String?>(value: null, child: Text('None')),
+      DropdownMenuItem<String?>(
+        value: null,
+        child: Text(l10n.printingFilamentFormManufacturerNone),
+      ),
       ...manufacturers.map(
-        (m) => DropdownMenuItem<String?>(value: m.id, child: Text(m.name)),
+        (m) => DropdownMenuItem<String?>(
+          value: m.id,
+          child: Text(m.name, overflow: TextOverflow.ellipsis),
+        ),
       ),
       if (!hasIdInList && _manufacturerId != null)
         DropdownMenuItem<String?>(
           value: _manufacturerId,
-          child: const Text('Loading…'),
+          child: Text(l10n.commonLoading),
         ),
+    ];
+    final triStateItems = <DropdownMenuItem<bool?>>[
+      DropdownMenuItem<bool?>(
+        value: null,
+        child: Text(l10n.printingTriStateNotSet),
+      ),
+      DropdownMenuItem<bool?>(
+        value: false,
+        child: Text(l10n.printingTriStateNo),
+      ),
+      DropdownMenuItem<bool?>(
+        value: true,
+        child: Text(l10n.printingTriStateYes),
+      ),
     ];
 
     return AlertDialog(
@@ -377,7 +388,9 @@ class _PrintingFilamentFormDialogState
         borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
       ),
       title: Text(
-        _isEditing ? 'Edit Material' : 'Create Material',
+        _isEditing
+            ? l10n.printingFilamentFormTitleEdit
+            : l10n.printingFilamentFormTitleCreate,
         style: textTheme.titleLarge?.copyWith(
           fontSize: 20,
           fontWeight: FontWeight.w600,
@@ -395,14 +408,14 @@ class _PrintingFilamentFormDialogState
                 const SizedBox(height: HoomiSpacing.sm),
                 Center(
                   child: SegmentedButton<String>(
-                    segments: const [
+                    segments: [
                       ButtonSegment<String>(
                         value: 'filament',
-                        label: Text('Filament'),
+                        label: Text(l10n.printingFilamentFormTypeFilament),
                       ),
                       ButtonSegment<String>(
                         value: 'resin',
-                        label: Text('Resin'),
+                        label: Text(l10n.printingFilamentFormTypeResin),
                       ),
                     ],
                     selected: {_type},
@@ -414,49 +427,55 @@ class _PrintingFilamentFormDialogState
                 const SizedBox(height: HoomiSpacing.md),
                 if (!_isEditing)
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       icon: const Icon(Icons.download_outlined),
                       label: Text(l10n.printingImportFromCatalog),
                       onPressed: () {
+                        final router = GoRouter.of(context);
                         Navigator.of(context).pop();
                         // Catalog route owns review/import lifecycle.
                         // Parent materials screen remains the return target.
-                        GoRouter.of(context).push(Routes.printingCatalog_);
+                        router.push(Routes.printingCatalog_);
                       },
                     ),
                   ),
-                _section('Basics'),
+                _section(l10n.printingFilamentFormSectionBasics),
                 TextFormField(
                   controller: _nameCtrl,
-                  decoration: const InputDecoration(labelText: 'Material name'),
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return 'Name is required';
-                    }
-                    return null;
-                  },
+                  textInputAction: TextInputAction.next,
+                  decoration: InputDecoration(
+                    labelText: l10n.printingFilamentName,
+                  ),
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? l10n.requiredFieldError
+                      : null,
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
                   controller: _materialCtrl,
+                  textInputAction: TextInputAction.next,
                   decoration: InputDecoration(
                     labelText: _isResin
-                        ? 'Resin type (optional)'
-                        : 'Material type',
+                        ? l10n.printingFilamentFormResinTypeLabel
+                        : l10n.printingFilamentMaterial,
                     hintText: _isResin
-                        ? 'e.g. Standard, ABS-like'
-                        : 'e.g. PLA, PETG',
+                        ? l10n.printingFilamentFormResinTypeHint
+                        : l10n.printingFilamentFormMaterialHint,
                   ),
-                  validator: (v) => (v == null || v.trim().isEmpty)
-                      ? 'Material is required'
+                  // Resin type is optional (submit falls back to 'resin').
+                  validator: (v) => !_isResin && (v == null || v.trim().isEmpty)
+                      ? l10n.requiredFieldError
                       : null,
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 DropdownButtonFormField<String?>(
                   key: const ValueKey('manufacturerPicker'),
                   initialValue: _manufacturerId,
-                  decoration: const InputDecoration(labelText: 'Manufacturer'),
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: l10n.printingFilamentFormManufacturerLabel,
+                  ),
                   items: mfrItems,
                   onChanged: (v) => setState(() => _manufacturerId = v),
                 ),
@@ -466,32 +485,62 @@ class _PrintingFilamentFormDialogState
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(labelText: 'Density'),
+                  decoration: InputDecoration(
+                    labelText: l10n.printingFilamentDensity,
+                  ),
                   validator: (v) {
-                    final n = double.tryParse((v ?? '').trim());
+                    final n = parsePrintingDecimal(v ?? '');
                     if (n == null || n <= 0) {
-                      return 'Density must be > 0';
+                      return l10n.printingFilamentFormDensityInvalid;
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                _section('Color'),
+                _section(l10n.printingFilamentColor),
                 TextFormField(
                   controller: _colorNameCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Color name (optional)',
+                  decoration: InputDecoration(
+                    labelText: l10n.printingFilamentFormColorNameLabel,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
-                HoomiColorPickerField(
-                  value: _colors.isNotEmpty ? _colors.last : '#000000',
-                  onChanged: _addColor,
+                Text(
+                  l10n.printingFilamentFormColorsLabel(_colors.length),
+                  style: textTheme.bodyMedium,
                 ),
-                if (_colors.length >= 5)
+                if (_colors.isNotEmpty) ...[
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Wrap(
+                    spacing: HoomiSpacing.xs,
+                    runSpacing: HoomiSpacing.xs,
+                    children: [
+                      for (final c in _colors)
+                        InputChip(
+                          avatar: CircleAvatar(
+                            backgroundColor: hexStringToColor(c),
+                          ),
+                          label: Text(c, textDirection: TextDirection.ltr),
+                          deleteButtonTooltipMessage: l10n
+                              .printingFilamentFormRemoveColor(c),
+                          onDeleted: () =>
+                              _onColorsChanged([..._colors]..remove(c)),
+                        ),
+                    ],
+                  ),
+                ],
+                if (_colors.length < _maxColors)
+                  HoomiColorPickerField(
+                    value: _colors.isNotEmpty ? _colors.last : '#000000',
+                    onChanged: _addColor,
+                  )
+                else
                   Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text('Maximum 5 colors', style: textTheme.bodySmall),
+                    padding: const EdgeInsets.only(top: HoomiSpacing.xs),
+                    child: Text(
+                      l10n.printingFilamentFormMaxColors,
+                      style: textTheme.bodySmall,
+                    ),
                   ),
                 const SizedBox(height: HoomiSpacing.md),
 
@@ -507,148 +556,59 @@ class _PrintingFilamentFormDialogState
                     ignoring: _colors.length < 2,
                     child: Opacity(
                       opacity: _colors.length < 2 ? 0.5 : 1.0,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.printingMultiColorDirection,
-                            style: textTheme.bodyMedium,
-                          ),
-                          const SizedBox(height: 4),
-                          SegmentedButton<MultiColorDirection?>(
-                            segments: [
-                              ButtonSegment(
-                                value: MultiColorDirection.coaxial,
-                                label: Text(
-                                  l10n.printingMultiColorDirectionCoaxial,
-                                ),
-                              ),
-                              ButtonSegment(
-                                value: MultiColorDirection.longitudinal,
-                                label: Text(
-                                  l10n.printingMultiColorDirectionLongitudinal,
-                                ),
-                              ),
-                            ],
-                            selected: {_multiColorDirection},
-                            emptySelectionAllowed: true,
-                            onSelectionChanged: (s) => setState(
-                              () => _multiColorDirection = s.isEmpty
-                                  ? null
-                                  : s.first,
-                            ),
-                          ),
-                        ],
+                      child: _segmentedField<MultiColorDirection>(
+                        l10n.printingMultiColorDirection,
+                        {
+                          MultiColorDirection.coaxial:
+                              l10n.printingMultiColorDirectionCoaxial,
+                          MultiColorDirection.longitudinal:
+                              l10n.printingMultiColorDirectionLongitudinal,
+                        },
+                        _multiColorDirection,
+                        (v) => _multiColorDirection = v,
                       ),
                     ),
                   ),
                 ),
-
                 const SizedBox(height: HoomiSpacing.sm),
-
-                // finish
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.printingFinish, style: textTheme.bodyMedium),
-                    const SizedBox(height: 4),
-                    SegmentedButton<Finish?>(
-                      segments: [
-                        ButtonSegment(
-                          value: Finish.matte,
-                          label: Text(l10n.printingFinishMatte),
-                        ),
-                        ButtonSegment(
-                          value: Finish.glossy,
-                          label: Text(l10n.printingFinishGlossy),
-                        ),
-                      ],
-                      selected: {_finish},
-                      emptySelectionAllowed: true,
-                      onSelectionChanged: (s) =>
-                          setState(() => _finish = s.isEmpty ? null : s.first),
-                    ),
-                  ],
+                _segmentedField<Finish>(
+                  l10n.printingFinish,
+                  {
+                    Finish.matte: l10n.printingFinishMatte,
+                    Finish.glossy: l10n.printingFinishGlossy,
+                  },
+                  _finish,
+                  (v) => _finish = v,
                 ),
-
                 const SizedBox(height: HoomiSpacing.sm),
-
-                // pattern
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.printingPattern, style: textTheme.bodyMedium),
-                    const SizedBox(height: 4),
-                    SegmentedButton<Pattern?>(
-                      segments: [
-                        ButtonSegment(
-                          value: Pattern.marble,
-                          label: Text(l10n.printingPatternMarble),
-                        ),
-                        ButtonSegment(
-                          value: Pattern.sparkle,
-                          label: Text(l10n.printingPatternSparkle),
-                        ),
-                      ],
-                      selected: {_pattern},
-                      emptySelectionAllowed: true,
-                      onSelectionChanged: (s) =>
-                          setState(() => _pattern = s.isEmpty ? null : s.first),
-                    ),
-                  ],
+                _segmentedField<Pattern>(
+                  l10n.printingPattern,
+                  {
+                    Pattern.marble: l10n.printingPatternMarble,
+                    Pattern.sparkle: l10n.printingPatternSparkle,
+                  },
+                  _pattern,
+                  (v) => _pattern = v,
                 ),
-
                 const SizedBox(height: HoomiSpacing.sm),
-
-                // translucent (tri-state dropdown)
                 DropdownButtonFormField<bool?>(
                   decoration: InputDecoration(
                     labelText: l10n.printingTranslucent,
                   ),
-                  value: _translucent,
-                  items: [
-                    DropdownMenuItem<bool?>(
-                      value: null,
-                      child: Text(l10n.printingTriStateNotSet),
-                    ),
-                    DropdownMenuItem<bool?>(
-                      value: false,
-                      child: const Text('No'),
-                    ),
-                    DropdownMenuItem<bool?>(
-                      value: true,
-                      child: const Text('Yes'),
-                    ),
-                  ],
+                  initialValue: _translucent,
+                  isExpanded: true,
+                  items: triStateItems,
                   onChanged: (v) => setState(() => _translucent = v),
                 ),
-
                 const SizedBox(height: HoomiSpacing.sm),
-
-                // glow (tri-state dropdown)
                 DropdownButtonFormField<bool?>(
                   decoration: InputDecoration(labelText: l10n.printingGlow),
-                  value: _glow,
-                  items: [
-                    DropdownMenuItem<bool?>(
-                      value: null,
-                      child: Text(l10n.printingTriStateNotSet),
-                    ),
-                    DropdownMenuItem<bool?>(
-                      value: false,
-                      child: const Text('No'),
-                    ),
-                    DropdownMenuItem<bool?>(
-                      value: true,
-                      child: const Text('Yes'),
-                    ),
-                  ],
+                  initialValue: _glow,
+                  isExpanded: true,
+                  items: triStateItems,
                   onChanged: (v) => setState(() => _glow = v),
                 ),
-
                 const SizedBox(height: HoomiSpacing.sm),
-
-                // externalId text field
                 TextFormField(
                   controller: _externalIdController,
                   decoration: InputDecoration(
@@ -658,162 +618,83 @@ class _PrintingFilamentFormDialogState
                   ),
                   onChanged: (_) => setState(() => _externalIdError = null),
                 ),
-
                 const SizedBox(height: HoomiSpacing.md),
 
                 if (!_isResin) ...[
-                  _section('Filament temperatures'),
-                  TextFormField(
-                    controller: _diameterCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
+                  _section(l10n.printingFilamentFormSectionFilament),
+                  _numField(_diameterCtrl, l10n.printingFilamentDiameter),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  _pair(
+                    _numField(
+                      _printTempMinCtrl,
+                      l10n.printingPrintTempMin,
+                      integer: true,
                     ),
-                    decoration: const InputDecoration(
-                      labelText: 'Diameter (mm)',
+                    _numField(
+                      _printTempMaxCtrl,
+                      l10n.printingPrintTempMax,
+                      integer: true,
+                      extra: () =>
+                          _rangeError(_printTempMinCtrl, _printTempMaxCtrl),
                     ),
                   ),
                   const SizedBox(height: HoomiSpacing.sm),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: _printTempMinCtrl,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Print temp min (°C)',
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _printTempMaxCtrl,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Print temp max (°C)',
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: _bedTempMinCtrl,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Bed temp min (°C)',
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _bedTempMaxCtrl,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Bed temp max (°C)',
-                          ),
-                        ),
-                      ),
-                    ],
+                  _pair(
+                    _numField(
+                      _bedTempMinCtrl,
+                      l10n.printingBedTempMin,
+                      integer: true,
+                    ),
+                    _numField(
+                      _bedTempMaxCtrl,
+                      l10n.printingBedTempMax,
+                      integer: true,
+                      extra: () =>
+                          _rangeError(_bedTempMinCtrl, _bedTempMaxCtrl),
+                    ),
                   ),
                 ] else ...[
-                  _section('Resin fields'),
-                  TextFormField(
-                    controller: _wavelengthCtrl,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Wavelength',
-                      hintText: '405 / 395 nm',
-                    ),
+                  _section(l10n.printingFilamentFormSectionResin),
+                  _numField(
+                    _wavelengthCtrl,
+                    l10n.printingWavelength,
+                    integer: true,
+                    hint: '405 / 395',
                   ),
                   const SizedBox(height: HoomiSpacing.sm),
-                  TextFormField(
-                    controller: _exposureTimeCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: const InputDecoration(
-                      labelText: 'Exposure time (s)',
-                    ),
+                  _numField(_exposureTimeCtrl, l10n.printingExposureTime),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  _numField(
+                    _bottomExposureCtrl,
+                    l10n.printingBottomExposureTime,
                   ),
                   const SizedBox(height: HoomiSpacing.sm),
-                  TextFormField(
-                    controller: _bottomExposureCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: const InputDecoration(
-                      labelText: 'Bottom exposure time (s)',
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  TextFormField(
-                    controller: _viscosityCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: const InputDecoration(
-                      labelText: 'Viscosity (cP)',
-                    ),
-                  ),
+                  _numField(_viscosityCtrl, l10n.printingViscosity),
                 ],
                 const SizedBox(height: HoomiSpacing.md),
-                _section('Costs / Misc'),
-                TextFormField(
-                  controller: _priceCtrl,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: const InputDecoration(
-                    labelText: 'Price (optional)',
-                  ),
-                ),
+                _section(l10n.printingFilamentFormSectionCosts),
+                _numField(_priceCtrl, l10n.printingPriceFieldLabel),
                 const SizedBox(height: HoomiSpacing.sm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        controller: _netWeightCtrl,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: const InputDecoration(
-                          labelText: 'Net weight (g)',
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: TextFormField(
-                        controller: _spoolWeightCtrl,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: const InputDecoration(
-                          labelText: 'Spool weight (g)',
-                        ),
-                      ),
-                    ),
-                  ],
+                _pair(
+                  _numField(_netWeightCtrl, l10n.printingFilamentFormNetWeight),
+                  _numField(
+                    _spoolWeightCtrl,
+                    l10n.printingFilamentFormSpoolWeight,
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
                   controller: _articleNumberCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Article number (optional)',
+                  decoration: InputDecoration(
+                    labelText: l10n.printingFilamentFormArticleNumber,
                   ),
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                _section('Notes'),
+                const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
                   controller: _commentCtrl,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: 'Comment (optional)',
+                  decoration: InputDecoration(
+                    labelText: l10n.printingFilamentFormNotesLabel,
                   ),
                 ),
               ],
@@ -823,8 +704,8 @@ class _PrintingFilamentFormDialogState
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Dismiss'),
+          onPressed: _submitting ? null : () => Navigator.of(context).pop(),
+          child: Text(l10n.printingFilamentFormCancel),
         ),
         FilledButton(
           onPressed: _submitting ? null : _doSubmit,
@@ -834,14 +715,75 @@ class _PrintingFilamentFormDialogState
                   height: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : Text(_isEditing ? 'Save Material' : 'Create Material'),
+              : Text(
+                  _isEditing
+                      ? l10n.printingFilamentFormCtaEdit
+                      : l10n.printingFilamentFormCtaCreate,
+                ),
         ),
       ],
     );
   }
 
+  Widget _numField(
+    TextEditingController controller,
+    String label, {
+    bool integer = false,
+    String? hint,
+    String? Function()? extra,
+  }) => TextFormField(
+    controller: controller,
+    keyboardType: TextInputType.numberWithOptions(decimal: !integer),
+    decoration: InputDecoration(labelText: label, hintText: hint),
+    validator: (v) => _numError(v, integer: integer) ?? extra?.call(),
+  );
+
+  /// Side by side when there is room, stacked on narrow dialogs so the
+  /// labels don't get truncated to a few letters.
+  Widget _pair(Widget a, Widget b) => LayoutBuilder(
+    builder: (context, constraints) => constraints.maxWidth >= 400
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: a),
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(child: b),
+            ],
+          )
+        : Column(
+            children: [
+              a,
+              const SizedBox(height: HoomiSpacing.sm),
+              b,
+            ],
+          ),
+  );
+
+  Widget _segmentedField<T>(
+    String label,
+    Map<T, String> options,
+    T? selected,
+    void Function(T? value) onChanged,
+  ) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(label, style: Theme.of(context).textTheme.bodyMedium),
+      const SizedBox(height: HoomiSpacing.xs),
+      SegmentedButton<T?>(
+        segments: [
+          for (final e in options.entries)
+            ButtonSegment<T?>(value: e.key, label: Text(e.value)),
+        ],
+        selected: {selected},
+        emptySelectionAllowed: true,
+        onSelectionChanged: (s) =>
+            setState(() => onChanged(s.isEmpty ? null : s.first)),
+      ),
+    ],
+  );
+
   Widget _section(String title) => Padding(
-    padding: const EdgeInsets.only(bottom: 4),
+    padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
     child: Text(
       title,
       style: Theme.of(

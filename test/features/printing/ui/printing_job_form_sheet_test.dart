@@ -18,6 +18,7 @@ Widget _wrap({
   required PrintingSpoolDetailController spoolController,
   required PrintingPrintersController printersController,
   String spoolId = 'spool-1',
+  PrintJobOut? existingJob,
 }) {
   return ProviderScope(
     overrides: [
@@ -33,7 +34,9 @@ Widget _wrap({
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: PrintingJobFormSheet(spoolId: spoolId)),
+      home: Scaffold(
+        body: PrintingJobFormSheet(spoolId: spoolId, existingJob: existingJob),
+      ),
     ),
   );
 }
@@ -72,10 +75,10 @@ class _StubSpoolController extends PrintingSpoolDetailController {
 
 class _StubPrintersController extends PrintingPrintersController {
   _StubPrintersController({
-    required PrintingRepository repository,
-    required CancelToken cancelToken,
+    required super.repository,
+    required super.cancelToken,
     List<PrinterOut> printers = const [],
-  }) : super(repository: repository, cancelToken: cancelToken) {
+  }) {
     state = PrintingPrintersState(
       status: PrintingPrintersStatus.loaded,
       printers: printers,
@@ -126,7 +129,7 @@ Future<void> _tapCreate(WidgetTester tester) async {
   // Dismiss the soft keyboard so the FilledButton isn't obscured.
   await tester.testTextInput.receiveAction(TextInputAction.done);
   await tester.pumpAndSettle();
-  final btn = find.widgetWithText(FilledButton, 'Create job');
+  final btn = find.widgetWithText(FilledButton, 'Add job');
   await tester.ensureVisible(btn);
   await tester.pumpAndSettle();
   await tester.tap(btn);
@@ -149,9 +152,9 @@ void main() {
       await tester.tap(find.byType(DropdownButtonFormField<String>).first);
       await tester.pumpAndSettle();
 
-      expect(find.text('completed').evaluate().length, greaterThanOrEqualTo(1));
-      expect(find.text('failed'), findsOneWidget);
-      expect(find.text('cancelled'), findsOneWidget);
+      expect(find.text('Completed').evaluate().length, greaterThanOrEqualTo(1));
+      expect(find.text('Failed'), findsOneWidget);
+      expect(find.text('Cancelled'), findsOneWidget);
       expect(find.text('pending'), findsNothing);
       expect(find.text('in_progress'), findsNothing);
     });
@@ -167,13 +170,13 @@ void main() {
 
         await _fillRequired(tester);
         await tester.enterText(
-          find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
+          find.widgetWithText(TextFormField, 'Weight used (g)'),
           '900',
         );
         await tester.pumpAndSettle();
 
         final saveButton = tester.widget<FilledButton>(
-          find.widgetWithText(FilledButton, 'Create job'),
+          find.widgetWithText(FilledButton, 'Add job'),
         );
         expect(saveButton.onPressed, isNull);
         expect(find.textContaining('exceed'), findsOneWidget);
@@ -194,17 +197,17 @@ void main() {
       final statusDropdown = find.byType(DropdownButtonFormField<String>).first;
       await tester.tap(statusDropdown);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('failed').last);
+      await tester.tap(find.text('Failed').last);
       await tester.pumpAndSettle();
 
       await tester.enterText(
-        find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
+        find.widgetWithText(TextFormField, 'Weight used (g)'),
         '900',
       );
       await tester.pumpAndSettle();
 
       final saveButton = tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, 'Create job'),
+        find.widgetWithText(FilledButton, 'Add job'),
       );
       expect(saveButton.onPressed, isNotNull);
     });
@@ -220,11 +223,11 @@ void main() {
 
       await _fillRequired(tester);
       await tester.enterText(
-        find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
+        find.widgetWithText(TextFormField, 'Weight used (g)'),
         '50',
       );
       await tester.enterText(
-        find.widgetWithText(TextFormField, 'Duration (min, optional)'),
+        find.widgetWithText(TextFormField, 'Duration (minutes)'),
         '120',
       );
       await tester.pumpAndSettle();
@@ -259,10 +262,107 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Voron'), findsOneWidget);
         expect(find.text('Bambu'), findsOneWidget);
-        // 'None' shows in both the dropdown's selected value display and the
-        // menu, hence ≥1.
-        expect(find.text('None'), findsAtLeastNWidgets(1));
+        // 'No printer' shows in both the dropdown's selected value display
+        // and the menu, hence ≥1.
+        expect(find.text('No printer'), findsAtLeastNWidgets(1));
       },
     );
+
+    testWidgets('decimal comma in weight is accepted and parsed', (
+      tester,
+    ) async {
+      final spool = _stubSpool(weightTotal: 1000, weightUsed: 0);
+      await tester.pumpWidget(
+        _wrap(spoolController: spool, printersController: _stubPrinters()),
+      );
+      await tester.pumpAndSettle();
+
+      await _fillRequired(tester);
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Weight used (g)'),
+        '12,5',
+      );
+      await tester.pumpAndSettle();
+      await _tapCreate(tester);
+
+      expect(spool.lastCreate, isNotNull);
+      expect(spool.lastCreate!.weightUsed, 12.5);
+    });
+
+    testWidgets(
+      'editing an already-completed job is not blocked by the fit-check',
+      (tester) async {
+        // 300 g job, only 100 g left: the job's weight is already deducted,
+        // so renaming it must still be allowed.
+        final spool = _stubSpool(weightTotal: 1000, weightUsed: 900);
+        await tester.pumpWidget(
+          _wrap(
+            spoolController: spool,
+            printersController: _stubPrinters(),
+            existingJob: const PrintJobOut(
+              id: 'job-1',
+              name: 'Benchy',
+              weightUsed: 300,
+              status: 'completed',
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('exceed'), findsNothing);
+        // PRT2: the weight is correctable after create.
+        final weightField = tester.widget<TextField>(
+          find.descendant(
+            of: find.widgetWithText(TextFormField, 'Weight used (g)'),
+            matching: find.byType(TextField),
+          ),
+        );
+        expect(weightField.enabled, isNot(false));
+
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Job name'),
+          'Benchy v2',
+        );
+        await tester.pumpAndSettle();
+        final save = find.widgetWithText(FilledButton, 'Save job');
+        expect(tester.widget<FilledButton>(save).onPressed, isNotNull);
+        await tester.ensureVisible(save);
+        await tester.tap(save);
+        await tester.pumpAndSettle();
+        expect(spool.lastUpdate?.name, 'Benchy v2');
+        // Untouched weight is not re-sent (no second deduction).
+        expect(spool.lastUpdate?.weightUsed, isNull);
+      },
+    );
+
+    testWidgets('correcting a completed job sends the new weight (PRT2)', (
+      tester,
+    ) async {
+      final spool = _stubSpool(weightTotal: 1000, weightUsed: 300);
+      await tester.pumpWidget(
+        _wrap(
+          spoolController: spool,
+          printersController: _stubPrinters(),
+          existingJob: const PrintJobOut(
+            id: 'job-1',
+            name: 'Benchy',
+            weightUsed: 12.4,
+            status: 'completed',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Weight used (g)'),
+        '20',
+      );
+      await tester.pumpAndSettle();
+      final save = find.widgetWithText(FilledButton, 'Save job');
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(spool.lastUpdate?.weightUsed, 20);
+    });
   });
 }

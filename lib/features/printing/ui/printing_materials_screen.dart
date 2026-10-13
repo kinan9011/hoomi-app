@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
@@ -125,14 +126,12 @@ class _PrintingMaterialsScreenState
     );
   }
 
-  Future<void> _showDeleteConfirm(
-    BuildContext context,
-    WidgetRef ref,
-    AppLocalizations l10n,
-    PrintingFilamentsController notifier,
-    FilamentOut filament,
-  ) async {
+  // Uses the State's context: the tapped card's context is gone once the
+  // deleted row leaves the list, which used to swallow the snackbar.
+  Future<void> _showDeleteConfirm(FilamentOut filament) async {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final messenger = ScaffoldMessenger.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -152,14 +151,20 @@ class _PrintingMaterialsScreenState
       ),
     );
 
-    if (confirmed == true) {
-      await notifier.deleteFilament(filament.id);
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.printingFilamentDeletedSnackbar)),
-        );
-      }
+    if (confirmed != true || !mounted) return;
+    String message;
+    try {
+      await ref
+          .read(printingFilamentsControllerProvider.notifier)
+          .deleteFilament(filament.id);
+      message = l10n.printingFilamentDeletedSnackbar;
+    } catch (error) {
+      message = error is FilamentHasSpoolsException
+          ? l10n.printingFilamentDeleteHasSpools
+          : l10n.printingFilamentDeleteFailed;
     }
+    if (!mounted) return;
+    messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _showFilterSheet(
@@ -338,42 +343,20 @@ class _PrintingMaterialsScreenState
                 _searchFocusNode.requestFocus();
               },
             ),
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.tune_outlined),
-                  tooltip: l10n.printingMaterialsFilterTitle,
-                  onPressed: () => _showFilterSheet(
-                    context,
-                    uniqueMaterials,
-                    uniqueManufacturers,
-                  ),
-                ),
-                if (_activeFilterCount > 0)
-                  Positioned(
-                    top: 4,
-                    right: 4,
-                    child: Container(
-                      width: 16,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: colors.accent,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Center(
-                        child: Text(
-                          '$_activeFilterCount',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            color: colors.accentInk,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
+            IconButton(
+              icon: Badge(
+                isLabelVisible: _activeFilterCount > 0,
+                label: Text('$_activeFilterCount'),
+                backgroundColor: colors.accent,
+                textColor: colors.accentInk,
+                child: const Icon(Icons.tune_outlined),
+              ),
+              tooltip: l10n.printingMaterialsFilterTitle,
+              onPressed: () => _showFilterSheet(
+                context,
+                uniqueMaterials,
+                uniqueManufacturers,
+              ),
             ),
             IconButton(
               icon: Icon(
@@ -457,6 +440,7 @@ class _PrintingMaterialsScreenState
           ] else
             IconButton(
               icon: const Icon(Icons.close),
+              tooltip: l10n.clearSearch,
               onPressed: () {
                 _searchController.clear();
                 setState(() => _isSearchExpanded = false);
@@ -508,7 +492,7 @@ class _PrintingMaterialsScreenState
       chips.add(
         Chip(
           label: Text(
-            '${l10n.printingMaterialsFilterType}: ${_selectedType == 'filament' ? l10n.printingFilamentTypeFilament : l10n.printingFilamentTypeResin}',
+            '${l10n.printingMaterialsFilterType}: ${filamentTypeLabel(context, _selectedType!)}',
           ),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () => setState(() => _selectedType = null),
@@ -531,8 +515,7 @@ class _PrintingMaterialsScreenState
     if (_selectedManufacturerId != null) {
       final mfg = uniqueManufacturers.firstWhere(
         (m) => m.id == _selectedManufacturerId,
-        orElse: () =>
-            ManufacturerOut(id: _selectedManufacturerId!, name: 'Unknown'),
+        orElse: () => ManufacturerOut(id: _selectedManufacturerId!, name: '—'),
       );
       chips.add(
         Chip(
@@ -555,7 +538,7 @@ class _PrintingMaterialsScreenState
         children: chips
             .map(
               (c) => Padding(
-                padding: const EdgeInsets.only(right: HoomiSpacing.xs),
+                padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.xs),
                 child: c,
               ),
             )
@@ -636,11 +619,13 @@ class _PrintingMaterialsScreenState
       separatorBuilder: (context, index) => SizedBox(height: density.gap),
       itemBuilder: (context, index) {
         final filament = filaments[index];
-        return _FilamentCardWithMenu(
+        return PrintingFilamentCard(
           filament: filament,
-          onEdit: () => _showEditDialog(context, filament),
-          onDelete: () =>
-              _showDeleteConfirm(context, ref, l10n, notifier, filament),
+          onTap: () => _showEditDialog(context, filament),
+          trailing: _FilamentActionsMenu(
+            onEdit: () => _showEditDialog(context, filament),
+            onDelete: () => _showDeleteConfirm(filament),
+          ),
         );
       },
     );
@@ -666,7 +651,8 @@ class _PrintingMaterialsScreenState
             crossAxisCount: crossAxisCount,
             crossAxisSpacing: density.gap,
             mainAxisSpacing: density.gap,
-            childAspectRatio: 1.15,
+            // Height follows text scale so large fonts don't overflow.
+            mainAxisExtent: 64 + MediaQuery.textScalerOf(context).scale(136),
           ),
           itemCount: filaments.length,
           itemBuilder: (context, index) {
@@ -674,8 +660,7 @@ class _PrintingMaterialsScreenState
             return _FilamentGridCard(
               filament: filament,
               onEdit: () => _showEditDialog(context, filament),
-              onDelete: () =>
-                  _showDeleteConfirm(context, ref, l10n, notifier, filament),
+              onDelete: () => _showDeleteConfirm(filament),
             );
           },
         );
@@ -684,16 +669,11 @@ class _PrintingMaterialsScreenState
   }
 }
 
-// ─── Private card wrapper with popup menu ────────────────────────────────────
+// ─── Card wrappers with actions menu ─────────────────────────────────────────
 
-class _FilamentCardWithMenu extends StatelessWidget {
-  const _FilamentCardWithMenu({
-    required this.filament,
-    required this.onEdit,
-    required this.onDelete,
-  });
+class _FilamentActionsMenu extends StatelessWidget {
+  const _FilamentActionsMenu({required this.onEdit, required this.onDelete});
 
-  final FilamentOut filament;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
@@ -701,42 +681,37 @@ class _FilamentCardWithMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Stack(
-      children: [
-        PrintingFilamentCard(filament: filament, onTap: onEdit),
-        Positioned(
-          top: 4,
-          right: 4,
-          child: PopupMenuButton<_CardAction>(
-            icon: const Icon(Icons.more_vert),
-            onSelected: (action) {
-              switch (action) {
-                case _CardAction.edit:
-                  onEdit();
-                case _CardAction.delete:
-                  onDelete();
-              }
-            },
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: _CardAction.edit,
-                child: Row(
-                  children: [
-                    const Icon(Icons.edit_outlined),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Text(l10n.edit),
-                  ],
-                ),
-              ),
-              PopupMenuItem(
-                value: _CardAction.delete,
-                child: Row(
-                  children: [
-                    Icon(Icons.delete_outline, color: colors.danger),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Text(l10n.delete, style: TextStyle(color: colors.danger)),
-                  ],
+    return PopupMenuButton<_CardAction>(
+      icon: const Icon(Icons.more_vert),
+      onSelected: (action) {
+        switch (action) {
+          case _CardAction.edit:
+            onEdit();
+          case _CardAction.delete:
+            onDelete();
+        }
+      },
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: _CardAction.edit,
+          child: Row(
+            children: [
+              const Icon(Icons.edit_outlined),
+              const SizedBox(width: HoomiSpacing.sm),
+              Flexible(child: Text(l10n.edit)),
+            ],
+          ),
+        ),
+        PopupMenuItem(
+          value: _CardAction.delete,
+          child: Row(
+            children: [
+              Icon(Icons.delete_outline, color: colors.danger),
+              const SizedBox(width: HoomiSpacing.sm),
+              Flexible(
+                child: Text(
+                  l10n.delete,
+                  style: TextStyle(color: colors.danger),
                 ),
               ),
             ],
@@ -762,189 +737,87 @@ class _FilamentGridCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
-    final l10n = AppLocalizations.of(context)!;
-
     final manufacturerName = filament.manufacturer?.name ?? '';
-    final hasManufacturer = manufacturerName.isNotEmpty;
+    final specPills = filamentSpecBadges(context, filament, colors);
 
-    final specPills = <Widget>[];
-    if (filament.diameter != null) {
-      specPills.add(_specBadge('${filament.diameter} mm', colors));
-    }
-    if (filament.wavelength != null) {
-      specPills.add(_specBadge('${filament.wavelength} nm', colors));
-    }
-    if (filament.printTempMin != null || filament.printTempMax != null) {
-      final minT = filament.printTempMin ?? 0;
-      final maxT = filament.printTempMax ?? 0;
-      if (minT > 0 && maxT > 0) {
-        specPills.add(_specBadge('$minT-$maxT°C', colors));
-      }
-    }
-
-    return HoomiCard(
-      onTap: onEdit,
-      padding: EdgeInsets.zero,
-      child: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    return Semantics(
+      label: '${filament.name}, ${filamentTypeLabel(context, filament.type)}',
+      child: HoomiCard(
+        onTap: onEdit,
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          HoomiSpacing.md,
+          HoomiSpacing.xs,
+          HoomiSpacing.xs,
+          HoomiSpacing.sm,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    FilamentColorSwatch(
-                      colors: filament.colors,
-                      infoColor: colors.info,
-                      borderColor: colors.hairline,
-                      size: 32.0,
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    _typeBadgeGrid(filament.type, colors),
-                  ],
+                FilamentColorSwatch(
+                  colors: filament.colors,
+                  infoColor: colors.info,
+                  borderColor: colors.hairline,
+                  size: 32.0,
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                Text(
-                  filament.name,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Row(
+                const Spacer(),
+                _FilamentActionsMenu(onEdit: onEdit, onDelete: onDelete),
+              ],
+            ),
+            // Fixed-extent grid cell: clip instead of overflowing when large
+            // text scales push the content past the cell height.
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.sm),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.sm,
-                        vertical: HoomiSpacing.xs,
+                    Text(
+                      filament.name,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
                       ),
-                      decoration: BoxDecoration(
-                        color: colors.accentSoft.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusXs,
-                        ),
-                      ),
-                      child: Text(
-                        filament.material.toUpperCase(),
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          color: colors.accentDeep,
-                        ),
-                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    if (hasManufacturer) ...[
-                      const SizedBox(width: HoomiSpacing.xs),
-                      Expanded(
-                        child: Text(
-                          manufacturerName,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colors.inkMuted,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Wrap(
+                      spacing: HoomiSpacing.xs,
+                      runSpacing: HoomiSpacing.xs,
+                      children: [
+                        FilamentTypeBadge(type: filament.type),
+                        if (filament.material.isNotEmpty)
+                          FilamentMaterialBadge(filament.material),
+                      ],
+                    ),
+                    if (manufacturerName.isNotEmpty) ...[
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Text(
+                        manufacturerName,
+                        style: TextStyle(fontSize: 12, color: colors.inkMuted),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                    if (specPills.isNotEmpty) ...[
+                      const SizedBox(height: HoomiSpacing.sm),
+                      Wrap(
+                        spacing: HoomiSpacing.xs,
+                        runSpacing: HoomiSpacing.xs,
+                        children: specPills,
                       ),
                     ],
                   ],
                 ),
-                if (specPills.isNotEmpty) ...[
-                  const Spacer(),
-                  Wrap(
-                    spacing: HoomiSpacing.xs,
-                    runSpacing: HoomiSpacing.xs,
-                    children: specPills,
-                  ),
-                ],
-              ],
+              ),
             ),
-          ),
-          Positioned(
-            top: 4,
-            right: 4,
-            child: PopupMenuButton<_CardAction>(
-              icon: const Icon(Icons.more_vert),
-              onSelected: (action) {
-                switch (action) {
-                  case _CardAction.edit:
-                    onEdit();
-                  case _CardAction.delete:
-                    onDelete();
-                }
-              },
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: _CardAction.edit,
-                  child: Row(
-                    children: [
-                      const Icon(Icons.edit_outlined),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Text(l10n.edit),
-                    ],
-                  ),
-                ),
-                PopupMenuItem(
-                  value: _CardAction.delete,
-                  child: Row(
-                    children: [
-                      Icon(Icons.delete_outline, color: colors.danger),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Text(l10n.delete, style: TextStyle(color: colors.danger)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
-}
-
-Widget _typeBadgeGrid(String type, HoomiColors colors) {
-  final isResin = type.toLowerCase() == 'resin';
-  return Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: HoomiSpacing.sm,
-      vertical: HoomiSpacing.xs,
-    ),
-    decoration: BoxDecoration(
-      color: isResin ? colors.info.withValues(alpha: 0.12) : colors.surfaceAlt,
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-    ),
-    child: Text(
-      isResin ? 'Resin' : 'Filament',
-      style: TextStyle(
-        fontSize: 10,
-        fontWeight: FontWeight.w600,
-        color: isResin ? colors.info : colors.inkSoft,
-      ),
-    ),
-  );
-}
-
-Widget _specBadge(String text, HoomiColors colors) {
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(4),
-      border: Border.all(color: colors.hairlineSoft, width: 1),
-      color: colors.surfaceAlt,
-    ),
-    child: Text(
-      text,
-      style: TextStyle(
-        fontSize: 11,
-        fontWeight: FontWeight.w500,
-        color: colors.inkSoft,
-      ),
-    ),
-  );
 }
 
 enum _CardAction { edit, delete }
@@ -991,7 +864,7 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Container(
+    return SingleChildScrollView(
       padding: EdgeInsets.only(
         left: HoomiSpacing.md,
         right: HoomiSpacing.md,
@@ -1003,13 +876,14 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                l10n.printingMaterialsFilterTitle,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              Expanded(
+                child: Text(
+                  l10n.printingMaterialsFilterTitle,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                ),
               ),
               TextButton(
                 onPressed: () {
@@ -1082,7 +956,9 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
                   const SizedBox(width: HoomiSpacing.xs),
                   ...widget.uniqueMaterials.map((mat) {
                     return Padding(
-                      padding: const EdgeInsets.only(right: HoomiSpacing.xs),
+                      padding: const EdgeInsetsDirectional.only(
+                        end: HoomiSpacing.xs,
+                      ),
                       child: ChoiceChip(
                         label: Text(mat.toUpperCase()),
                         selected:
@@ -1129,7 +1005,9 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
                   const SizedBox(width: HoomiSpacing.xs),
                   ...widget.uniqueManufacturers.map((mfg) {
                     return Padding(
-                      padding: const EdgeInsets.only(right: HoomiSpacing.xs),
+                      padding: const EdgeInsetsDirectional.only(
+                        end: HoomiSpacing.xs,
+                      ),
                       child: ChoiceChip(
                         label: Text(mfg.name),
                         selected: _selectedManufacturerId == mfg.id,

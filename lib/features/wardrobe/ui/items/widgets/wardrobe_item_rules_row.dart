@@ -40,8 +40,10 @@ class WardrobeItemRulesRow extends StatelessWidget {
               ),
               label: Text(
                 l10n.wardrobeItemRuleChipLabel(
-                  formatWardrobeEnumValue(rule.kind),
+                  wardrobeRuleKindLabel(l10n, rule.kind),
                 ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ),

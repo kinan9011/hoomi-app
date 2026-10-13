@@ -52,11 +52,13 @@ class _AttachmentCategorySheetContent extends StatelessWidget {
       ('receipt', l10n.attachmentCategoryReceipt),
     ];
 
-    return Padding(
+    // A list (not a 2-column grid of fixed-height tiles) so long labels
+    // and large text sizes wrap instead of being cut or squeezed.
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.lg,
+        0,
         HoomiSpacing.sm,
-        HoomiSpacing.lg,
+        0,
         MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
       ),
       child: Column(
@@ -75,80 +77,23 @@ class _AttachmentCategorySheetContent extends StatelessWidget {
               ),
             ),
           ),
-          Text(
-            l10n.attachmentCategorySheetTitle,
-            style: theme.textTheme.titleLarge,
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: HoomiSpacing.sm,
-            crossAxisSpacing: HoomiSpacing.sm,
-            childAspectRatio: 2.5,
-            children: categories
-                .map(
-                  (entry) => _CategoryTile(
-                    icon:
-                        _categoryIcons[entry.$1] ?? Icons.attach_file_outlined,
-                    label: entry.$2,
-                    onTap: () => onCategorySelected(entry.$1),
-                  ),
-                )
-                .toList(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.lg),
+            child: Text(
+              l10n.attachmentCategorySheetTitle,
+              style: theme.textTheme.titleLarge,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-        ],
-      ),
-    );
-  }
-}
-
-class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Semantics(
-      button: true,
-      label: label,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.sm,
-            vertical: HoomiSpacing.xs,
-          ),
-          decoration: BoxDecoration(
-            border: Border.all(color: theme.colorScheme.outlineVariant),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 24, color: theme.colorScheme.onSurfaceVariant),
-              const SizedBox(width: HoomiSpacing.xs),
-              Flexible(
-                child: Text(
-                  label,
-                  style: theme.textTheme.labelLarge,
-                  overflow: TextOverflow.ellipsis,
-                ),
+          for (final (category, label) in categories)
+            ListTile(
+              leading: Icon(
+                _categoryIcons[category] ?? Icons.attach_file_outlined,
               ),
-            ],
-          ),
-        ),
+              title: Text(label),
+              onTap: () => onCategorySelected(category),
+            ),
+        ],
       ),
     );
   }

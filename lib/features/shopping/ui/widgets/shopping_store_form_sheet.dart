@@ -1,17 +1,23 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/fold_aware_pane.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_color_picker.dart';
-import '../../../../core/widgets/fold_aware_pane.dart';
+
+// Backend column limits (DetailsMixin name/description, store.address).
+const _nameMaxLength = 255;
+const _addressMaxLength = 500;
+const _notesMaxLength = 1000;
 
 class ShoppingStoreFormSheet extends ConsumerStatefulWidget {
   const ShoppingStoreFormSheet.create({super.key}) : store = null;
@@ -35,6 +41,9 @@ class _ShoppingStoreFormSheetState
   late final TextEditingController _notesController;
   late String _color;
   late List<StoreAisle> _aisles;
+  late Map<String, List<String>> _categoryMap;
+  late final String _initialColor;
+  late final List<StoreAisle> _initialAisles;
   bool _submitting = false;
 
   @override
@@ -47,7 +56,14 @@ class _ShoppingStoreFormSheetState
     _color = store == null || store.color.isEmpty
         ? ShoppingColorPicker.swatches.first
         : store.color;
-    _aisles = List<StoreAisle>.of(store?.aisles ?? const <StoreAisle>[]);
+    final normalized = normalizeStoreAisles(
+      store?.aisles ?? const <StoreAisle>[],
+      store?.aisleCategoryMap ?? const <String, List<String>>{},
+    );
+    _aisles = normalized.aisles;
+    _categoryMap = normalized.categoryMap;
+    _initialColor = _color;
+    _initialAisles = _aisles;
   }
 
   @override
@@ -58,12 +74,43 @@ class _ShoppingStoreFormSheetState
     super.dispose();
   }
 
+  bool get _isDirty {
+    final store = widget.store;
+    return _nameController.text != (store?.name ?? '') ||
+        _addressController.text != (store?.address ?? '') ||
+        _notesController.text != (store?.description ?? '') ||
+        _color != _initialColor ||
+        !listEquals(_aisles, _initialAisles);
+  }
+
+  Future<void> _confirmDiscard() async {
+    final l10n = AppLocalizations.of(context)!;
+    final navigator = Navigator.of(context);
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.shoppingDiscardChangesTitle),
+        content: Text(l10n.shoppingDiscardChangesBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.shoppingKeepEditing),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.shoppingDiscard),
+          ),
+        ],
+      ),
+    );
+    if (discard == true && mounted) navigator.pop();
+  }
+
   void _addAisle() {
-    final id = DateTime.now().microsecondsSinceEpoch.toString();
     setState(() {
       _aisles = <StoreAisle>[
         ..._aisles,
-        StoreAisle(id: id, name: '', position: _aisles.length),
+        StoreAisle(id: newStoreAisleId(), name: '', position: _aisles.length),
       ];
     });
   }
@@ -116,16 +163,12 @@ class _ShoppingStoreFormSheetState
     ];
   }
 
-  Map<String, List<String>> _filteredCategoryMap(
-    StoreOut store,
-    List<StoreAisle> aisles,
-  ) {
-    final validAisleKeys = aisles
-        .map((aisle) => aisle.id ?? aisle.name)
-        .toSet();
+  /// Drops mappings of aisles removed in this edit.
+  Map<String, List<String>> _filteredCategoryMap(List<StoreAisle> aisles) {
+    final validIds = {for (final aisle in aisles) aisle.id};
     return <String, List<String>>{
-      for (final entry in store.aisleCategoryMap.entries)
-        if (validAisleKeys.contains(entry.key))
+      for (final entry in _categoryMap.entries)
+        if (validIds.contains(entry.key))
           entry.key: List<String>.of(entry.value),
     };
   }
@@ -140,40 +183,33 @@ class _ShoppingStoreFormSheetState
 
     setState(() => _submitting = true);
 
-    var succeeded = false;
-    try {
-      final notifier = ref.read(shoppingStoresControllerProvider.notifier);
-      final store = widget.store;
-      if (store == null) {
-        await notifier.createStore(
-          StoreCreate(
-            name: _nameController.text.trim(),
-            address: _addressController.text.trim(),
-            description: _notesController.text.trim(),
-            color: _color,
-            aisles: aisles,
-          ),
-        );
-      } else {
-        await notifier.updateStore(
-          store.id,
-          StoreUpdate(
-            name: _nameController.text.trim(),
-            address: _addressController.text.trim(),
-            description: _notesController.text.trim(),
-            color: _color,
-            aisles: aisles,
-            aisleCategoryMap: _filteredCategoryMap(store, aisles),
-          ),
-        );
-      }
-
-      if (!mounted) return;
+    final notifier = ref.read(shoppingStoresControllerProvider.notifier);
+    final store = widget.store;
+    final bool succeeded;
+    if (store == null) {
       succeeded =
-          ref.read(shoppingStoresControllerProvider).mutationStatus ==
-          ShoppingMutationStatus.success;
-    } catch (_) {
-      succeeded = false;
+          await notifier.createStore(
+            StoreCreate(
+              name: _nameController.text.trim(),
+              address: _addressController.text.trim(),
+              description: _notesController.text.trim(),
+              color: _color,
+              aisles: aisles,
+            ),
+          ) !=
+          null;
+    } else {
+      succeeded = await notifier.updateStore(
+        store.id,
+        StoreUpdate(
+          name: _nameController.text.trim(),
+          address: _addressController.text.trim(),
+          description: _notesController.text.trim(),
+          color: _color,
+          aisles: aisles,
+          aisleCategoryMap: _filteredCategoryMap(aisles),
+        ),
+      );
     }
 
     if (!mounted) return;
@@ -220,85 +256,115 @@ class _ShoppingStoreFormSheetState
       ),
     );
 
-    return HoomiFoldAwarePane(
-      child: Padding(
-        padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
-        child: SafeArea(
-          top: false,
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: 680,
-                maxHeight: availableHeight,
-              ),
-              child: Material(
-                color: theme.scaffoldBackgroundColor,
-                clipBehavior: Clip.antiAlias,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(HoomiSpacing.lg),
-                  ),
+    // Text edits don't rebuild the sheet, so re-check dirtiness on each one.
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        _nameController,
+        _addressController,
+        _notesController,
+      ]),
+      builder: (context, child) {
+        final dirty = _isDirty;
+        return PopScope(
+          canPop: !dirty,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) _confirmDiscard();
+          },
+          // The sheet's drag-to-close pops without asking PopScope, so a
+          // dirty form claims the drag and asks instead.
+          child: GestureDetector(
+            onVerticalDragEnd: dirty
+                ? (details) {
+                    if ((details.primaryVelocity ?? 0) > 0) {
+                      Navigator.of(context).maybePop();
+                    }
+                  }
+                : null,
+            child: child,
+          ),
+        );
+      },
+      child: HoomiFoldAwarePane(
+        child: Padding(
+          padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
+          child: SafeArea(
+            top: false,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: 680,
+                  maxHeight: availableHeight,
                 ),
-                child: Form(
-                  key: _formKey,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  child: Column(
-                    children: [
-                      _SheetHeader(
-                        title: widget.isEditing
-                            ? l10n.shoppingEditStoreTitle
-                            : l10n.shoppingStoreNew,
-                        closeLabel: l10n.shoppingDismiss,
-                        onClose: _submitting
-                            ? null
-                            : () => Navigator.of(context).pop(),
-                      ),
-                      Divider(height: 1, color: colors.hairlineSoft),
-                      Expanded(
-                        child: ReorderableListView.builder(
-                          buildDefaultDragHandles: false,
-                          padding: const EdgeInsets.fromLTRB(
-                            HoomiSpacing.md,
-                            HoomiSpacing.md,
-                            HoomiSpacing.md,
-                            HoomiSpacing.lg,
-                          ),
-                          header: _StoreFields(
-                            nameController: _nameController,
-                            addressController: _addressController,
-                            notesController: _notesController,
-                            color: _color,
-                            onColorChanged: (value) {
-                              setState(() => _color = value);
-                            },
-                            onAddAisle: _submitting ? null : _addAisle,
-                            hasAisles: _aisles.isNotEmpty,
-                          ),
-                          itemCount: _aisles.length,
-                          onReorder: _submitting ? (_, _) {} : _reorderAisle,
-                          itemBuilder: (context, index) {
-                            final aisle = _aisles[index];
-                            return _EditableAisleRow(
-                              key: ValueKey(aisle.id ?? 'aisle-$index'),
-                              aisle: aisle,
-                              index: index,
-                              enabled: !_submitting,
-                              onChanged: (value) => _renameAisle(index, value),
-                              onDelete: () => _removeAisle(index),
-                            );
-                          },
+                child: Material(
+                  color: theme.scaffoldBackgroundColor,
+                  clipBehavior: Clip.antiAlias,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(HoomiSpacing.lg),
+                    ),
+                  ),
+                  child: Form(
+                    key: _formKey,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    child: Column(
+                      children: [
+                        _SheetHeader(
+                          title: widget.isEditing
+                              ? l10n.shoppingEditStoreTitle
+                              : l10n.shoppingStoreNew,
+                          closeLabel: l10n.shoppingDismiss,
+                          onClose: _submitting
+                              ? null
+                              : () => Navigator.of(context).maybePop(),
                         ),
-                      ),
-                      Divider(height: 1, color: colors.hairlineSoft),
-                      _SheetActions(
-                        cancelLabel: l10n.shoppingStoreDismiss,
-                        saveLabel: l10n.shoppingStoreSave,
-                        isSubmitting: _submitting,
-                        onCancel: () => Navigator.of(context).pop(),
-                        onSave: _submit,
-                      ),
-                    ],
+                        Divider(height: 1, color: colors.hairlineSoft),
+                        Expanded(
+                          child: ReorderableListView.builder(
+                            buildDefaultDragHandles: false,
+                            padding: const EdgeInsets.fromLTRB(
+                              HoomiSpacing.md,
+                              HoomiSpacing.md,
+                              HoomiSpacing.md,
+                              HoomiSpacing.lg,
+                            ),
+                            header: _StoreFields(
+                              nameController: _nameController,
+                              addressController: _addressController,
+                              notesController: _notesController,
+                              color: _color,
+                              onColorChanged: (value) {
+                                setState(() => _color = value);
+                              },
+                              onAddAisle: _submitting ? null : _addAisle,
+                              hasAisles: _aisles.isNotEmpty,
+                            ),
+                            itemCount: _aisles.length,
+                            onReorder: _submitting ? (_, _) {} : _reorderAisle,
+                            itemBuilder: (context, index) {
+                              final aisle = _aisles[index];
+                              return _EditableAisleRow(
+                                key: ValueKey(aisle.id),
+                                aisle: aisle,
+                                index: index,
+                                enabled: !_submitting,
+                                onChanged: (value) =>
+                                    _renameAisle(index, value),
+                                onDelete: () => _removeAisle(index),
+                              );
+                            },
+                          ),
+                        ),
+                        Divider(height: 1, color: colors.hairlineSoft),
+                        _SheetActions(
+                          cancelLabel: l10n.shoppingStoreDismiss,
+                          saveLabel: l10n.shoppingStoreSave,
+                          isSubmitting: _submitting,
+                          onCancel: () => Navigator.of(context).maybePop(),
+                          onSave: _submit,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -403,22 +469,25 @@ class _StoreFields extends StatelessWidget {
           ),
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
+          inputFormatters: [LengthLimitingTextInputFormatter(_nameMaxLength)],
           validator: (value) => value == null || value.trim().isEmpty
               ? l10n.shoppingStoreRequired
               : null,
         ),
         const SizedBox(height: HoomiSpacing.sm),
+        // Optional: the backend accepts an empty address and many stores
+        // (online shops, the corner market) do not need one.
         TextFormField(
           controller: addressController,
           decoration: InputDecoration(
-            labelText: l10n.shoppingStoreAddress,
+            labelText: l10n.shoppingStoreAddressOptional,
             hintText: l10n.shoppingStoreAddressHint,
           ),
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
-          validator: (value) => value == null || value.trim().isEmpty
-              ? l10n.shoppingStoreRequired
-              : null,
+          inputFormatters: [
+            LengthLimitingTextInputFormatter(_addressMaxLength),
+          ],
         ),
         const SizedBox(height: HoomiSpacing.sm),
         TextFormField(
@@ -429,6 +498,7 @@ class _StoreFields extends StatelessWidget {
           ),
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.newline,
+          inputFormatters: [LengthLimitingTextInputFormatter(_notesMaxLength)],
           minLines: 2,
           maxLines: 4,
         ),
@@ -516,7 +586,7 @@ class _EditableAisleRow extends StatelessWidget {
               ),
               Expanded(
                 child: TextFormField(
-                  key: ValueKey('aisle-field-${aisle.id ?? index}'),
+                  key: ValueKey('aisle-field-${aisle.id}'),
                   initialValue: aisle.name,
                   enabled: enabled,
                   decoration: InputDecoration(

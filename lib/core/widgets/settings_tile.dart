@@ -26,7 +26,8 @@ class SettingsTile extends StatelessWidget {
 
     final iconColor = isDestructive ? colors.danger : colors.accent;
     final iconBgColor = isDestructive
-        ? colors.danger.withValues(alpha: 0.5)
+        // 0.5 made the danger icon sit on a half-danger fill (~1.5:1).
+        ? colors.danger.withValues(alpha: 0.12)
         : colors.accentSoft;
     final textColor = isDestructive ? colors.danger : colors.ink;
 
@@ -35,14 +36,16 @@ class SettingsTile extends StatelessWidget {
         horizontal: HoomiSpacing.md,
         vertical: HoomiSpacing.xs,
       ),
-      leading: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: iconBgColor,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      leading: ExcludeSemantics(
+        child: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: iconBgColor,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+          child: Icon(icon, color: iconColor, size: 20),
         ),
-        child: Icon(icon, color: iconColor, size: 20),
       ),
       title: Text(
         title,

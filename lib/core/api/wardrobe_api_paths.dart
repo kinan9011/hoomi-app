@@ -334,7 +334,7 @@ abstract final class WardrobeApiPaths {
   static String share(String id) => '$_base/shares/$id';
 
   /// GET a public share's metadata by token — unauthenticated, no
-  /// Authorization/X-Group-Id header; use a standalone Dio.
+  /// Authorization/X-Tenant header; use a standalone Dio.
   static String publicShare(String token) => '$_base/shares/$token';
 
   /// GET the redacted item list for a public share token — unauthenticated.

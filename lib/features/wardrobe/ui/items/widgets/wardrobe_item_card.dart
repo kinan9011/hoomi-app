@@ -67,10 +67,10 @@ class WardrobeItemCard extends StatelessWidget {
         children: [
           if (selectionMode)
             Padding(
-              padding: const EdgeInsets.only(right: HoomiSpacing.sm),
+              padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.sm),
               child: Icon(
                 selected ? Icons.check_circle : Icons.circle_outlined,
-                color: selected ? colors.accentDeep : colors.hairline,
+                color: selected ? colors.accentDeep : colors.inkMuted,
               ),
             ),
           _TypeAvatar(wardrobeType: data.wardrobeType),
@@ -100,7 +100,7 @@ class WardrobeItemCard extends StatelessWidget {
                     if (data.category != null && data.category!.isNotEmpty)
                       HoomiMetaChip(
                         icon: Icons.category_outlined,
-                        label: formatWardrobeEnumValue(data.category!),
+                        label: wardrobeCategoryLabel(l10n, data.category!),
                       ),
                     if (data.primaryColor != null &&
                         data.primaryColor!.isNotEmpty)
@@ -168,8 +168,8 @@ class WardrobeItemGridCard extends StatelessWidget {
               if (selectionMode)
                 Icon(
                   selected ? Icons.check_circle : Icons.circle_outlined,
-                  color: selected ? colors.accentDeep : colors.hairline,
-                  size: 20,
+                  color: selected ? colors.accentDeep : colors.inkMuted,
+                  size: 24,
                 )
               else
                 _TypeAvatar(wardrobeType: data.wardrobeType, size: 40),
@@ -188,7 +188,6 @@ class WardrobeItemGridCard extends StatelessWidget {
                     size: 20,
                   ),
                   onPressed: onDelete,
-                  visualDensity: VisualDensity.compact,
                 ),
             ],
           ),
@@ -202,21 +201,17 @@ class WardrobeItemGridCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: HoomiSpacing.xs),
-          Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
-            children: [
+          // One line only: grid cells have a fixed height.
+          Text(
+            [
               if (data.wardrobeType != null)
-                HoomiMetaChip(
-                  icon: Icons.checkroom_outlined,
-                  label: wardrobeTypeLabel(l10n, data.wardrobeType!),
-                ),
+                wardrobeTypeLabel(l10n, data.wardrobeType!),
               if (data.category != null && data.category!.isNotEmpty)
-                HoomiMetaChip(
-                  icon: Icons.category_outlined,
-                  label: formatWardrobeEnumValue(data.category!),
-                ),
-            ],
+                wardrobeCategoryLabel(l10n, data.category!),
+            ].join(' · '),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkSoft),
           ),
         ],
       ),

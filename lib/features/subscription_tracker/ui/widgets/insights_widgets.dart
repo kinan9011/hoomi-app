@@ -5,6 +5,8 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/subscription_tracker_models.dart';
+import 'billing_cycle_badge.dart';
+import 'subscription_list_enums.dart';
 
 class RenewalForecastHeader extends StatelessWidget {
   const RenewalForecastHeader({super.key, required this.forecast});
@@ -15,9 +17,10 @@ class RenewalForecastHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final money = NumberFormat.simpleCurrency(
-      name: 'USD',
-    ).format(forecast.monthlyAmount);
+    final currency = forecast.currency;
+    final money = currency == null || currency.isEmpty
+        ? formatSubscriptionNumber(context, forecast.monthlyAmount)
+        : formatSubscriptionMoney(context, forecast.monthlyAmount, currency);
     return Padding(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       child: Row(
@@ -29,7 +32,7 @@ class RenewalForecastHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.subTrackerRenewalInDays(forecast.daysUntil),
+                  l10n.stListRenewalInDays(forecast.daysUntil),
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 2),
@@ -46,6 +49,7 @@ class RenewalForecastHeader extends StatelessWidget {
   }
 }
 
+/// Backend `paymentHealth`: ok | paused | cancelled | missing_payment_method.
 class PaymentHealthPill extends StatelessWidget {
   const PaymentHealthPill({super.key, required this.health});
 
@@ -54,10 +58,17 @@ class PaymentHealthPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final color = switch (health.toLowerCase()) {
-      'good' || 'healthy' => colors.success,
-      'risk' || 'attention' => colors.warning,
-      _ => colors.inkMuted,
+    final l10n = AppLocalizations.of(context)!;
+    final (label, color) = switch (health.toLowerCase()) {
+      'ok' || 'good' || 'healthy' => (l10n.stListHealthOk, colors.success),
+      'missing_payment_method' => (
+        l10n.stListHealthMissingPayment,
+        colors.warning,
+      ),
+      'paused' => (l10n.subTrackerStatusPaused, colors.warning),
+      'cancelled' => (l10n.subTrackerStatusCancelled, colors.inkMuted),
+      '' => ('—', colors.inkMuted),
+      _ => (health, colors.inkMuted),
     };
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -69,11 +80,27 @@ class PaymentHealthPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
       ),
       child: Text(
-        health.isEmpty ? '—' : health,
-        style: TextStyle(color: color, fontWeight: FontWeight.w600),
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(color: colors.ink, fontWeight: FontWeight.w600),
       ),
     );
   }
+}
+
+/// Localized label for a backend activity `eventType`.
+String subscriptionActivityLabel(AppLocalizations l10n, String eventType) {
+  return switch (eventType) {
+    'created' => l10n.stListActivityCreated,
+    'updated' => l10n.stListActivityUpdated,
+    'paused' => l10n.stListActivityPaused,
+    'resumed' => l10n.stListActivityResumed,
+    'cancelled' => l10n.stListActivityCancelled,
+    'reactivated' => l10n.stListActivityReactivated,
+    'bulk_reminded' => l10n.stListActivityReminded,
+    _ => eventType,
+  };
 }
 
 class ActivityTimeline extends StatelessWidget {
@@ -84,7 +111,8 @@ class ActivityTimeline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final fmt = DateFormat.yMMMd().add_jm();
+    final l10n = AppLocalizations.of(context)!;
+    final fmt = DateFormat.yMMMd(subscriptionIntlLocale(context)).add_jm();
     if (events.isEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(
@@ -92,7 +120,7 @@ class ActivityTimeline extends StatelessWidget {
           vertical: HoomiSpacing.sm,
         ),
         child: Text(
-          AppLocalizations.of(context)!.subTrackerActivityEmpty,
+          l10n.subTrackerActivityEmpty,
           style: TextStyle(color: colors.inkMuted),
         ),
       );
@@ -111,7 +139,10 @@ class ActivityTimeline extends StatelessWidget {
                   Container(
                     width: 8,
                     height: 8,
-                    margin: const EdgeInsets.only(top: 6, right: 8),
+                    margin: const EdgeInsetsDirectional.only(
+                      top: 6,
+                      end: HoomiSpacing.sm,
+                    ),
                     decoration: BoxDecoration(
                       color: colors.primary,
                       shape: BoxShape.circle,
@@ -122,7 +153,7 @@ class ActivityTimeline extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          e.eventType,
+                          subscriptionActivityLabel(l10n, e.eventType),
                           style: Theme.of(context).textTheme.labelLarge,
                         ),
                         if (e.message.isNotEmpty)
@@ -130,12 +161,11 @@ class ActivityTimeline extends StatelessWidget {
                             e.message,
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
-                        Text(
-                          e.createdAt != null
-                              ? fmt.format(e.createdAt!.toLocal())
-                              : '',
-                          style: TextStyle(color: colors.inkMuted),
-                        ),
+                        if (e.createdAt != null)
+                          Text(
+                            fmt.format(e.createdAt!.toLocal()),
+                            style: TextStyle(color: colors.inkMuted),
+                          ),
                       ],
                     ),
                   ),
@@ -155,24 +185,29 @@ class PriceHistoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fmt = DateFormat.yMMMd();
-    final money = NumberFormat.simpleCurrency(name: 'USD');
     if (events.isEmpty) {
       return const SizedBox.shrink();
     }
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       children: events
           .map(
             (e) => ListTile(
               dense: true,
-              title: Text(money.format(e.amount)),
-              subtitle: Text(
-                AppLocalizations.of(
-                  context,
-                )!.subTrackerPriceHistoryCurrency(e.billingCycle, e.currency),
+              title: Text(
+                formatSubscriptionMoney(context, e.amount, e.currency),
               ),
-              trailing: Text(
-                e.createdAt != null ? fmt.format(e.createdAt!) : '',
+              // Date on its own subtitle line: as a trailing widget it ate
+              // the whole tile width at 320dp / 200% text and threw.
+              subtitle: Text(
+                [
+                  l10n.subTrackerPriceHistoryCurrency(
+                    subscriptionCycleLabel(l10n, e.billingCycle),
+                    e.currency.toUpperCase(),
+                  ),
+                  if (e.createdAt != null)
+                    formatSubscriptionDate(context, e.createdAt!.toLocal()),
+                ].join('\n'),
               ),
             ),
           )
@@ -198,7 +233,13 @@ class DocumentsSummaryTile extends StatelessWidget {
     return ListTile(
       leading: Icon(Icons.description_outlined, color: colors.primary),
       title: Text(l10n.subTrackerDocumentsCount(summary.count)),
-      subtitle: summary.latest != null ? Text(summary.latest!.title) : null,
+      subtitle: summary.latest != null
+          ? Text(
+              summary.latest!.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            )
+          : null,
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     );
@@ -214,7 +255,6 @@ class CancelReminderBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     if (deadline == null) return const SizedBox.shrink();
-    final fmt = DateFormat.yMMMd();
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(
@@ -232,9 +272,9 @@ class CancelReminderBanner extends StatelessWidget {
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
             child: Text(
-              AppLocalizations.of(
-                context,
-              )!.subTrackerCancelReminder(fmt.format(deadline!)),
+              AppLocalizations.of(context)!.subTrackerCancelReminder(
+                formatSubscriptionDate(context, deadline!),
+              ),
             ),
           ),
         ],
@@ -258,7 +298,14 @@ class TagsChipRow extends StatelessWidget {
       ),
       child: Wrap(
         spacing: HoomiSpacing.xs,
-        children: tags.map((t) => Chip(label: Text(t))).toList(),
+        runSpacing: HoomiSpacing.xs,
+        children: tags
+            .map(
+              (t) => Chip(
+                label: Text(t, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+            )
+            .toList(),
       ),
     );
   }

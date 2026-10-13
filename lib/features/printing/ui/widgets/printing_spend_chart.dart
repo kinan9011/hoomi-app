@@ -6,15 +6,21 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
+import 'printing_time_by_printer_chart.dart';
 
 enum SpendFilter {
-  oneYear('1Y', 4),
-  twoYears('2Y', 8),
-  allTime('All', -1);
+  oneYear(4),
+  twoYears(8),
+  allTime(-1);
 
-  final String label;
   final int quarters;
-  const SpendFilter(this.label, this.quarters);
+  const SpendFilter(this.quarters);
+
+  String label(AppLocalizations l10n) => switch (this) {
+    SpendFilter.oneYear => l10n.printingSpendFilterOneYear,
+    SpendFilter.twoYears => l10n.printingSpendFilterTwoYears,
+    SpendFilter.allTime => l10n.printingSpendFilterAll,
+  };
 }
 
 /// Renders a LineChart with area fill for quarterly spending.
@@ -43,7 +49,7 @@ class _PrintingSpendChartState extends State<PrintingSpendChart> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.data.isEmpty) return const SizedBox.shrink();
+    if (widget.data.isEmpty) return const PrintingChartEmptyBody();
 
     final filteredData = _getFilteredData();
     if (filteredData.isEmpty) return const SizedBox.shrink();
@@ -80,7 +86,10 @@ class _PrintingSpendChartState extends State<PrintingSpendChart> {
             children: [
               SegmentedButton<SpendFilter>(
                 segments: SpendFilter.values
-                    .map((f) => ButtonSegment(value: f, label: Text(f.label)))
+                    .map(
+                      (f) =>
+                          ButtonSegment(value: f, label: Text(f.label(l10n))),
+                    )
                     .toList(),
                 selected: {_filter},
                 onSelectionChanged: (set) {
@@ -118,8 +127,9 @@ class _PrintingSpendChartState extends State<PrintingSpendChart> {
                         return touchedSpots.map((touchedSpot) {
                           final amount = touchedSpot.y;
                           final index = touchedSpot.x.toInt();
-                          if (index < 0 || index >= filteredData.length)
+                          if (index < 0 || index >= filteredData.length) {
                             return null;
+                          }
                           final quarter = filteredData[index].quarter;
                           return LineTooltipItem(
                             '$quarter\n',

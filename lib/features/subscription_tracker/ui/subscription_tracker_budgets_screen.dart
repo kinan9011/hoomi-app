@@ -2,84 +2,108 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/api/app_exception.dart';
+import '../../../core/auth/is_owner_provider.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/currencies/currency_picker_field.dart';
 import '../data/subscription_tracker_repository.dart';
+import '../data/subscription_tracker_sync.dart';
 import '../models/subscription_tracker_models.dart';
+import 'widgets/subscription_form_utils.dart';
+import 'widgets/subscription_list_enums.dart';
 
 final subscriptionTrackerBudgetsProvider =
     FutureProvider.autoDispose<BudgetsStatusOut>((ref) {
-      return ref.read(subscriptionTrackerRepositoryProvider).fetchBudgets();
+      watchSubscriptionTrackerChanges(ref);
+      return ref.watch(subscriptionTrackerRepositoryProvider).fetchBudgets();
     });
 
-class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
-  const SubscriptionTrackerBudgetsScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
+/// What the edit sheet asks for: save [input], or remove the budget.
+class _BudgetSheetResult {
+  const _BudgetSheetResult.save(BudgetSetInput this.input) : remove = false;
+  const _BudgetSheetResult.remove() : input = null, remove = true;
 
-  // final bool showAppBar;
+  final BudgetSetInput? input;
+  final bool remove;
+}
+
+class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
+  const SubscriptionTrackerBudgetsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final async = ref.watch(subscriptionTrackerBudgetsProvider);
+    // Budgets are owner-only writes on the backend (RBAC-01).
+    final isOwner = ref.watch(isOwnerProvider).valueOrNull ?? false;
+    final budgets = async.valueOrNull?.budgets ?? const <BudgetStatusOut>[];
 
     return Scaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: Text(
           l10n.subTrackerBudgetsTitle,
-          style: const TextStyle(fontWeight: FontWeight.w600),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.delete_outline),
-            tooltip: l10n
-                .subTrackerDelete, // Wait, maybe use a better tooltip or just use existing
-            onPressed: async.valueOrNull?.budgets.isNotEmpty ?? false
-                ? () => _confirmClear(context, ref)
-                : null,
-          ),
+          if (isOwner && budgets.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.delete_sweep_outlined),
+              tooltip: l10n.stFormBudgetClearAll,
+              onPressed: () => _confirmClear(context, ref),
+            ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _editBudget(context, ref, null),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.subTrackerBudgetAdd), // 'Add Budget'
-        backgroundColor: theme.colorScheme.primaryContainer,
-        foregroundColor: theme.colorScheme.onPrimaryContainer,
-      ),
+      floatingActionButton: isOwner && budgets.isNotEmpty
+          ? FloatingActionButton.extended(
+              onPressed: () => _editBudget(context, ref, null),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.subTrackerBudgetAdd),
+            )
+          : null,
       body: HoomiFoldAwarePane(
         child: SafeArea(
           child: async.when(
             data: (status) {
               if (status.budgets.isEmpty) {
-                return EmptyStateView(
-                  icon: Icons.account_balance_wallet_outlined,
-                  title: l10n.subTrackerBudgetsEmpty,
-                  subtitle: l10n.subTrackerBudgetEmptyBody,
-                  action: FilledButton.icon(
-                    onPressed: () => _editBudget(context, ref, null),
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.subTrackerBudgetAdd),
+                return Center(
+                  child: SingleChildScrollView(
+                    child: EmptyStateView(
+                      icon: Icons.account_balance_wallet_outlined,
+                      title: l10n.subTrackerBudgetsEmpty,
+                      subtitle: l10n.subTrackerBudgetEmptyBody,
+                      action: isOwner
+                          ? FilledButton.icon(
+                              onPressed: () => _editBudget(context, ref, null),
+                              icon: const Icon(Icons.add),
+                              label: Text(l10n.subTrackerBudgetAdd),
+                            )
+                          : null,
+                    ),
                   ),
                 );
               }
+              final budgetCurrencies = {
+                for (final b in status.budgets) b.currency.toUpperCase(),
+              };
               return RefreshIndicator(
                 onRefresh: () async {
                   ref.invalidate(subscriptionTrackerBudgetsProvider);
-                  await ref.read(subscriptionTrackerBudgetsProvider.future);
+                  try {
+                    await ref.read(subscriptionTrackerBudgetsProvider.future);
+                  } catch (_) {
+                    // The error state renders its own retry.
+                  }
                 },
                 child: HoomiOneUiResponsiveContent(
                   maxWidth: HoomiOneUi.detailMaxContentWidth,
@@ -87,16 +111,24 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.only(
                       top: HoomiSpacing.md,
-                      bottom: 100,
+                      bottom: 96,
                     ),
                     itemCount: status.budgets.length,
-                    separatorBuilder: (context, index) =>
+                    separatorBuilder: (_, _) =>
                         const SizedBox(height: HoomiSpacing.sm),
                     itemBuilder: (_, i) {
                       final budget = status.budgets[i];
                       return _BudgetCard(
                         budget: budget,
-                        onTap: () => _editBudget(context, ref, budget),
+                        uncounted: budget.excludedCurrencies
+                            .where(
+                              (c) =>
+                                  !budgetCurrencies.contains(c.toUpperCase()),
+                            )
+                            .toList(),
+                        onTap: isOwner
+                            ? () => _editBudget(context, ref, budget)
+                            : null,
                       );
                     },
                   ),
@@ -115,48 +147,68 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
     );
   }
 
+  void _snack(BuildContext context, String message) {
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  String _errorText(AppLocalizations l10n, Object error) =>
+      error is ForbiddenException
+      ? l10n.stFormNoPermission
+      : l10n.subTrackerSaveError;
+
+  /// The endpoint replaces every budget, so read the current set, change one
+  /// entry and write the whole list back.
+  Future<void> _write(
+    BuildContext context,
+    WidgetRef ref,
+    List<BudgetSetInput> Function(List<BudgetStatusOut> current) next,
+    String success,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final repo = ref.read(subscriptionTrackerRepositoryProvider);
+    try {
+      final current = (await repo.fetchBudgets()).budgets;
+      await repo.saveBudgets(next(current));
+      ref.invalidate(subscriptionTrackerBudgetsProvider);
+      ref.read(subscriptionTrackerDataRevisionProvider.notifier).bump();
+      if (context.mounted) _snack(context, success);
+    } catch (error) {
+      if (context.mounted) _snack(context, _errorText(l10n, error));
+    }
+  }
+
   Future<void> _editBudget(
     BuildContext context,
     WidgetRef ref,
     BudgetStatusOut? existing,
   ) async {
-    final result = await showModalBottomSheet<BudgetSetInput>(
+    final l10n = AppLocalizations.of(context)!;
+    final result = await showModalBottomSheet<_BudgetSheetResult>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => _EditBudgetSheet(existing: existing),
+      useSafeArea: true,
+      builder: (_) => _EditBudgetSheet(existing: existing),
     );
+    if (result == null || !context.mounted) return;
 
-    if (result == null) return;
+    bool same(String a, String? b) =>
+        b != null && a.toUpperCase() == b.toUpperCase();
+    final replaced = result.input?.currency ?? existing?.currency;
 
-    final repo = ref.read(subscriptionTrackerRepositoryProvider);
-    try {
-      final current = (await repo.fetchBudgets()).budgets;
-      final next = <BudgetSetInput>[
-        ...current
-            .where(
-              (budget) =>
-                  budget.currency != result.currency &&
-                  budget.currency != existing?.currency,
-            )
-            .map(
-              (budget) => BudgetSetInput(
-                monthlyLimit: budget.limit,
-                currency: budget.currency,
-              ),
-            ),
-        result,
-      ];
-      await repo.saveBudgets(next);
-      ref.invalidate(subscriptionTrackerBudgetsProvider);
-    } catch (_) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.subTrackerSaveError),
-        ),
-      );
-    }
+    await _write(
+      context,
+      ref,
+      (current) => [
+        for (final b in current)
+          if (!same(b.currency, existing?.currency) &&
+              !same(b.currency, replaced))
+            BudgetSetInput(monthlyLimit: b.limit, currency: b.currency),
+        if (!result.remove) result.input!,
+      ],
+      result.remove ? l10n.stFormBudgetRemoved : l10n.stFormBudgetSaved,
+    );
   }
 
   Future<void> _confirmClear(BuildContext context, WidgetRef ref) async {
@@ -164,54 +216,50 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
     var confirmed = false;
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.transparent,
+      useSafeArea: true,
+      isScrollControlled: true,
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.delete_sweep_outlined,
         title: l10n.subTrackerBudgetClearConfirm,
-        description: l10n.subTrackerConfirmDelete, // this is ok for now
-        destructiveLabel: l10n.subTrackerDelete,
+        description: l10n.stFormBudgetClearBody,
+        destructiveLabel: l10n.stFormBudgetClearAll,
         keepLabel: l10n.subTrackerDismiss,
         onConfirm: () => confirmed = true,
       ),
     );
-    if (!confirmed) return;
-    try {
-      await ref
-          .read(subscriptionTrackerRepositoryProvider)
-          .saveBudgets(const []);
-      ref.invalidate(subscriptionTrackerBudgetsProvider);
-    } catch (_) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.subTrackerSaveError)));
-    }
+    if (!confirmed || !context.mounted) return;
+    await _write(context, ref, (_) => const [], l10n.stFormBudgetRemoved);
   }
 }
 
 class _EditBudgetSheet extends StatefulWidget {
-  final BudgetStatusOut? existing;
-
   const _EditBudgetSheet({this.existing});
+
+  final BudgetStatusOut? existing;
 
   @override
   State<_EditBudgetSheet> createState() => _EditBudgetSheetState();
 }
 
 class _EditBudgetSheetState extends State<_EditBudgetSheet> {
-  late final TextEditingController _moneyCtl;
-  String? _selectedCurrency;
+  final _moneyCtl = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  String? _currency;
+  bool _initialized = false;
 
   @override
-  void initState() {
-    super.initState();
-    _moneyCtl = TextEditingController(
-      text: widget.existing != null
-          ? widget.existing!.limit.toStringAsFixed(2)
-          : '',
-    );
-    _selectedCurrency = widget.existing?.currency ?? 'USD';
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    final existing = widget.existing;
+    _currency = existing?.currency.toUpperCase();
+    if (existing != null) {
+      _moneyCtl.text = formatEditableAmount(
+        existing.limit,
+        Localizations.localeOf(context).toString(),
+      );
+    }
   }
 
   @override
@@ -220,32 +268,53 @@ class _EditBudgetSheetState extends State<_EditBudgetSheet> {
     super.dispose();
   }
 
-  void _save(BuildContext context) {
-    if (!_formKey.currentState!.validate()) return;
-    final limit = double.tryParse(_moneyCtl.text.trim());
-    if (limit == null || limit <= 0 || _selectedCurrency == null) return;
+  String get _locale => Localizations.localeOf(context).toString();
 
-    Navigator.of(
-      context,
-    ).pop(BudgetSetInput(monthlyLimit: limit, currency: _selectedCurrency!));
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
+    final limit = parseLocalizedAmount(_moneyCtl.text, locale: _locale);
+    if (limit == null || limit <= 0 || _currency == null) return;
+    Navigator.of(context).pop(
+      _BudgetSheetResult.save(
+        BudgetSetInput(monthlyLimit: limit, currency: _currency!),
+      ),
+    );
+  }
+
+  Future<void> _remove() async {
+    final l10n = AppLocalizations.of(context)!;
+    var confirmed = false;
+    await showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: l10n.stFormBudgetRemoveTitle(widget.existing!.currency),
+        description: l10n.stFormBudgetClearBody,
+        destructiveLabel: l10n.stFormBudgetDelete,
+        keepLabel: l10n.subTrackerDismiss,
+        onConfirm: () => confirmed = true,
+      ),
+    );
+    if (confirmed && mounted) {
+      Navigator.of(context).pop(const _BudgetSheetResult.remove());
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final existing = widget.existing;
 
-    return SingleChildScrollView(
+    return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Container(
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        ),
+      child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.only(
           start: HoomiOneUi.minimumSideMargin,
           end: HoomiOneUi.minimumSideMargin,
-          top: HoomiSpacing.md,
+          top: HoomiSpacing.lg,
           bottom: HoomiSpacing.lg,
         ),
         child: Form(
@@ -254,103 +323,69 @@ class _EditBudgetSheetState extends State<_EditBudgetSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.onSurfaceVariant.withValues(
-                      alpha: 0.4,
-                    ),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
+              Text(
+                existing == null
+                    ? l10n.subTrackerBudgetAdd
+                    : l10n.stFormBudgetEdit(existing.currency),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: HoomiSpacing.lg),
-              Text(
-                widget.existing == null
-                    ? l10n.subTrackerBudgetAdd
-                    : l10n.subTrackerBudgetSet,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.xl),
-
               CurrencyPickerField(
-                value: _selectedCurrency,
+                value: _currency,
                 onChanged: (val) {
-                  if (val != null) {
-                    setState(() => _selectedCurrency = val);
-                  }
+                  if (val != null) setState(() => _currency = val);
                 },
-                decoration: InputDecoration(
-                  labelText: l10n.subTrackerCurrency,
-                  filled: true,
-                  fillColor: theme.colorScheme.surfaceContainerHighest
-                      .withValues(alpha: 0.5),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+                decoration: InputDecoration(labelText: l10n.subTrackerCurrency),
                 validator: (val) => val == null || val.isEmpty
                     ? l10n.subTrackerErrorRequired
                     : null,
               ),
-
               const SizedBox(height: HoomiSpacing.md),
-
               TextFormField(
                 controller: _moneyCtl,
+                autofocus: existing == null,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
                 textInputAction: TextInputAction.done,
-                onFieldSubmitted: (_) => _save(context),
+                onFieldSubmitted: (_) => _save(),
                 decoration: InputDecoration(
                   labelText: l10n.subTrackerBudgetMonthlyLimit,
-                  filled: true,
-                  fillColor: theme.colorScheme.surfaceContainerHighest
-                      .withValues(alpha: 0.5),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                  prefixIcon: const Icon(Icons.attach_money),
+                  prefixIcon: const Icon(Icons.payments_outlined),
+                  suffixText: _currency,
+                  errorMaxLines: 2,
                 ),
                 validator: (val) {
                   if (val == null || val.trim().isEmpty) {
                     return l10n.subTrackerErrorRequired;
                   }
-                  final parsed = double.tryParse(val.trim());
-                  if (parsed == null || !parsed.isFinite || parsed <= 0) {
-                    return l10n.subTrackerErrorInvalidNumber;
+                  final parsed = parseLocalizedAmount(val, locale: _locale);
+                  if (parsed == null || parsed <= 0) {
+                    return l10n.stFormAmountInvalid;
                   }
                   return null;
                 },
               ),
-
               const SizedBox(height: HoomiSpacing.xl),
               FilledButton(
-                onPressed: () => _save(context),
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: HoomiSpacing.md,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: Text(
-                  l10n.save,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
+                style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
+                onPressed: _save,
+                child: Text(l10n.save),
               ),
+              if (existing != null) ...[
+                const SizedBox(height: HoomiSpacing.sm),
+                TextButton.icon(
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(64, 48),
+                    foregroundColor: theme.colorScheme.error,
+                  ),
+                  onPressed: _remove,
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(l10n.stFormBudgetDelete),
+                ),
+              ],
             ],
           ),
         ),
@@ -360,43 +395,49 @@ class _EditBudgetSheetState extends State<_EditBudgetSheet> {
 }
 
 class _BudgetCard extends StatelessWidget {
-  const _BudgetCard({required this.budget, required this.onTap});
+  const _BudgetCard({
+    required this.budget,
+    required this.uncounted,
+    required this.onTap,
+  });
 
   final BudgetStatusOut budget;
-  final VoidCallback onTap;
+
+  /// Currencies with active subscriptions and no budget of their own.
+  final List<String> uncounted;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final colors = theme.extension<HoomiColors>()!;
+    final locale = subscriptionIntlLocale(context);
 
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final money = NumberFormat.currency(
-      locale: locale,
-      name: budget.currency,
-      symbol: budget.currency.toUpperCase(),
+    final pct = budget.limit <= 0 ? 0.0 : budget.spent / budget.limit;
+    final progressColor = pct < 0.5
+        ? theme.colorScheme.primary
+        : pct < 0.85
+        ? colors.warning
+        : theme.colorScheme.error;
+    final percentText = NumberFormat.percentPattern(locale).format(pct);
+    final spent = formatSubscriptionMoney(
+      context,
+      budget.spent,
+      budget.currency,
     );
-    final double pct = budget.limit == 0
-        ? 0
-        : (budget.spent / budget.limit.toDouble());
-
-    final clampedPct = pct.clamp(0.0, 1.0);
-
-    Color progressColor;
-    if (pct < 0.5) {
-      progressColor = theme.colorScheme.primary;
-    } else if (pct < 0.85) {
-      progressColor = colors.warning;
-    } else {
-      progressColor = theme.colorScheme.error;
-    }
+    final limit = formatSubscriptionMoney(
+      context,
+      budget.limit,
+      budget.currency,
+    );
 
     return Card(
       elevation: 0,
+      margin: EdgeInsets.zero,
       color: theme.colorScheme.surfaceContainerLow,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
         side: BorderSide(
           color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
         ),
@@ -404,72 +445,69 @@ class _BudgetCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(HoomiSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          budget.currency,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.onPrimaryContainer,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.sm,
+                      vertical: HoomiSpacing.xs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
                       ),
-                    ],
+                    ),
+                    child: Text(
+                      budget.currency,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: theme.colorScheme.onPrimaryContainer,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                  Icon(Icons.edit_outlined, color: colors.inkMuted, size: 20),
+                  const Spacer(),
+                  if (onTap != null)
+                    Icon(
+                      Icons.edit_outlined,
+                      color: colors.inkMuted,
+                      size: 20,
+                      semanticLabel: l10n.stFormBudgetEdit(budget.currency),
+                    ),
                 ],
               ),
-              const SizedBox(height: HoomiSpacing.lg),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                spent,
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: pct >= 1
+                      ? theme.colorScheme.error
+                      : theme.colorScheme.onSurface,
+                ),
+              ),
+              const SizedBox(height: 2),
+              // Wrap: "of €50.00" and "64 % used" drop to a second line instead
+              // of squeezing each other at 320dp / large text.
+              Wrap(
+                spacing: HoomiSpacing.md,
+                runSpacing: 2,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          money.format(budget.spent),
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: pct >= 1.0
-                                ? theme.colorScheme.error
-                                : theme.colorScheme.onSurface,
-                          ),
-                        ),
-                        Text(
-                          l10n.subTrackerBudgetSpentOf(
-                            money.format(budget.spent),
-                            money.format(budget.limit),
-                          ),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: colors.inkMuted,
-                          ),
-                        ),
-                      ],
+                  Text(
+                    '${l10n.subTrackerBudgetLimit}: $limit',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.inkMuted,
                     ),
                   ),
                   Text(
-                    '${(pct * 100).toStringAsFixed(0)}%',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                    l10n.stFormBudgetPercentUsed(percentText),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
                       color: progressColor,
                     ),
                   ),
@@ -479,15 +517,17 @@ class _BudgetCard extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(
-                  value: clampedPct,
+                  value: pct.clamp(0.0, 1.0),
                   minHeight: 8,
                   backgroundColor: theme.colorScheme.surfaceContainerHighest,
                   valueColor: AlwaysStoppedAnimation<Color>(progressColor),
+                  semanticsLabel: l10n.subTrackerBudgetSpentOf(spent, limit),
                 ),
               ),
-              if (pct >= 1.0) ...[
+              if (pct >= 1) ...[
                 const SizedBox(height: HoomiSpacing.sm),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Icon(
                       Icons.warning_amber_rounded,
@@ -495,14 +535,25 @@ class _BudgetCard extends StatelessWidget {
                       size: 16,
                     ),
                     const SizedBox(width: HoomiSpacing.xs),
-                    Text(
-                      l10n.subTrackerBudgetExceeded,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.error,
-                        fontWeight: FontWeight.w600,
+                    Flexible(
+                      child: Text(
+                        l10n.subTrackerBudgetExceeded,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.error,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
+                ),
+              ],
+              if (uncounted.isNotEmpty) ...[
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  l10n.stFormBudgetExcluded(uncounted.join(', ')),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.inkMuted,
+                  ),
                 ),
               ],
             ],

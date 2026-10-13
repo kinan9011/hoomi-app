@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../l10n/app_localizations.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
 import '../../../core/theme/appearance_notifier.dart';
@@ -129,7 +130,7 @@ class _PrintingManufacturersScreenState
       );
     } catch (error) {
       if (!mounted) return;
-      final message = error.toString().contains('linked')
+      final message = error is ManufacturerHasFilamentsException
           ? l10n.printingManufacturersDeleteErrorLinked
           : l10n.printingManufacturersDeleteErrorGeneric;
       ScaffoldMessenger.of(
@@ -162,7 +163,7 @@ class _PrintingManufacturersScreenState
         body: SafeArea(
           child: ErrorView(
             message: l10n.printingManufacturersLoadError,
-            retryLabel: 'Retry',
+            retryLabel: l10n.retry,
             onRetry: notifier.load,
           ),
         ),
@@ -224,6 +225,7 @@ class _PrintingManufacturersScreenState
           if (!_isSearchExpanded) ...[
             IconButton(
               icon: const Icon(Icons.search),
+              tooltip: l10n.search,
               onPressed: () {
                 setState(() => _isSearchExpanded = true);
                 _searchFocusNode.requestFocus();
@@ -249,16 +251,12 @@ class _PrintingManufacturersScreenState
           ] else
             IconButton(
               icon: const Icon(Icons.close),
+              tooltip: l10n.clearSearch,
               onPressed: () {
                 _searchController.clear();
                 setState(() => _isSearchExpanded = false);
               },
             ),
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: l10n.printingManufacturersAddTooltip,
-            onPressed: _showCreate,
-          ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -374,7 +372,8 @@ class _PrintingManufacturersScreenState
             crossAxisCount: crossAxisCount,
             crossAxisSpacing: density.gap,
             mainAxisSpacing: density.gap,
-            childAspectRatio: isDesktop ? 1.5 : 1.2,
+            // Height follows text scale so large fonts don't overflow.
+            mainAxisExtent: 100 + MediaQuery.textScalerOf(context).scale(76),
           ),
           itemCount: manufacturers.length,
           itemBuilder: (context, index) {
@@ -417,6 +416,8 @@ class _ManufacturerListRow extends StatelessWidget {
         title: Text(
           manufacturer.name.isEmpty ? '—' : manufacturer.name,
           style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         subtitle: manufacturer.comment.isEmpty
             ? null
@@ -483,7 +484,7 @@ class _ManufacturerGridCard extends StatelessWidget {
                   child: Text(
                     manufacturer.comment,
                     style: textTheme.bodyMedium?.copyWith(
-                      color: colors.ink.withValues(alpha: 0.7),
+                      color: colors.inkMuted,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -526,7 +527,7 @@ class _ManufacturerPopupMenu extends StatelessWidget {
             children: [
               const Icon(Icons.edit_outlined),
               const SizedBox(width: HoomiSpacing.sm),
-              Text(l10n.printingManufacturersEdit),
+              Flexible(child: Text(l10n.printingManufacturersEdit)),
             ],
           ),
         ),
@@ -536,9 +537,11 @@ class _ManufacturerPopupMenu extends StatelessWidget {
             children: [
               Icon(Icons.delete_outline, color: colors.danger),
               const SizedBox(width: HoomiSpacing.sm),
-              Text(
-                l10n.printingManufacturersDelete,
-                style: TextStyle(color: colors.danger),
+              Flexible(
+                child: Text(
+                  l10n.printingManufacturersDelete,
+                  style: TextStyle(color: colors.danger),
+                ),
               ),
             ],
           ),

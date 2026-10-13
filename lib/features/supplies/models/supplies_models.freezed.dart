@@ -673,10 +673,18 @@ SupplyItemBatchCreate _$SupplyItemBatchCreateFromJson(
 
 /// @nodoc
 mixin _$SupplyItemBatchCreate {
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateOnlyOrNull,
+    includeIfNull: false,
+  )
+  DateTime? get expiryDate => throw _privateConstructorUsedError;
   String get batchNumber => throw _privateConstructorUsedError;
   String get lotNumber => throw _privateConstructorUsedError;
   String get manufacturer => throw _privateConstructorUsedError;
@@ -706,9 +714,14 @@ abstract class $SupplyItemBatchCreateCopyWith<$Res> {
   ) = _$SupplyItemBatchCreateCopyWithImpl<$Res, SupplyItemBatchCreate>;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateOnlyOrNull,
+      includeIfNull: false,
+    )
+    DateTime? expiryDate,
     String batchNumber,
     String lotNumber,
     String manufacturer,
@@ -742,6 +755,7 @@ class _$SupplyItemBatchCreateCopyWithImpl<
   $Res call({
     Object? quantity = null,
     Object? price = freezed,
+    Object? expiryDate = freezed,
     Object? batchNumber = null,
     Object? lotNumber = null,
     Object? manufacturer = null,
@@ -758,6 +772,10 @@ class _$SupplyItemBatchCreateCopyWithImpl<
                 ? _value.price
                 : price // ignore: cast_nullable_to_non_nullable
                       as num?,
+            expiryDate: freezed == expiryDate
+                ? _value.expiryDate
+                : expiryDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
             batchNumber: null == batchNumber
                 ? _value.batchNumber
                 : batchNumber // ignore: cast_nullable_to_non_nullable
@@ -794,9 +812,14 @@ abstract class _$$SupplyItemBatchCreateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateOnlyOrNull,
+      includeIfNull: false,
+    )
+    DateTime? expiryDate,
     String batchNumber,
     String lotNumber,
     String manufacturer,
@@ -827,6 +850,7 @@ class __$$SupplyItemBatchCreateImplCopyWithImpl<$Res>
   $Res call({
     Object? quantity = null,
     Object? price = freezed,
+    Object? expiryDate = freezed,
     Object? batchNumber = null,
     Object? lotNumber = null,
     Object? manufacturer = null,
@@ -843,6 +867,10 @@ class __$$SupplyItemBatchCreateImplCopyWithImpl<$Res>
             ? _value.price
             : price // ignore: cast_nullable_to_non_nullable
                   as num?,
+        expiryDate: freezed == expiryDate
+            ? _value.expiryDate
+            : expiryDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
         batchNumber: null == batchNumber
             ? _value.batchNumber
             : batchNumber // ignore: cast_nullable_to_non_nullable
@@ -873,9 +901,15 @@ class __$$SupplyItemBatchCreateImplCopyWithImpl<$Res>
 @JsonSerializable(explicitToJson: true)
 class _$SupplyItemBatchCreateImpl implements _SupplyItemBatchCreate {
   const _$SupplyItemBatchCreateImpl({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    this.price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required this.quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) this.price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateOnlyOrNull,
+      includeIfNull: false,
+    )
+    this.expiryDate,
     required this.batchNumber,
     required this.lotNumber,
     required this.manufacturer,
@@ -892,11 +926,20 @@ class _$SupplyItemBatchCreateImpl implements _SupplyItemBatchCreate {
       _$$SupplyItemBatchCreateImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   final num quantity;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   final num? price;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateOnlyOrNull,
+    includeIfNull: false,
+  )
+  final DateTime? expiryDate;
   @override
   final String batchNumber;
   @override
@@ -915,7 +958,7 @@ class _$SupplyItemBatchCreateImpl implements _SupplyItemBatchCreate {
 
   @override
   String toString() {
-    return 'SupplyItemBatchCreate(quantity: $quantity, price: $price, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes)';
+    return 'SupplyItemBatchCreate(quantity: $quantity, price: $price, expiryDate: $expiryDate, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes)';
   }
 
   @override
@@ -926,6 +969,8 @@ class _$SupplyItemBatchCreateImpl implements _SupplyItemBatchCreate {
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity) &&
             (identical(other.price, price) || other.price == price) &&
+            (identical(other.expiryDate, expiryDate) ||
+                other.expiryDate == expiryDate) &&
             (identical(other.batchNumber, batchNumber) ||
                 other.batchNumber == batchNumber) &&
             (identical(other.lotNumber, lotNumber) ||
@@ -943,6 +988,7 @@ class _$SupplyItemBatchCreateImpl implements _SupplyItemBatchCreate {
     runtimeType,
     quantity,
     price,
+    expiryDate,
     batchNumber,
     lotNumber,
     manufacturer,
@@ -970,10 +1016,15 @@ class _$SupplyItemBatchCreateImpl implements _SupplyItemBatchCreate {
 
 abstract class _SupplyItemBatchCreate implements SupplyItemBatchCreate {
   const factory _SupplyItemBatchCreate({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
     required final num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    final num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) final num? price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateOnlyOrNull,
+      includeIfNull: false,
+    )
+    final DateTime? expiryDate,
     required final String batchNumber,
     required final String lotNumber,
     required final String manufacturer,
@@ -990,11 +1041,20 @@ abstract class _SupplyItemBatchCreate implements SupplyItemBatchCreate {
       _$SupplyItemBatchCreateImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateOnlyOrNull,
+    includeIfNull: false,
+  )
+  DateTime? get expiryDate;
   @override
   String get batchNumber;
   @override
@@ -1027,18 +1087,19 @@ SupplyItemBatchUpdate _$SupplyItemBatchUpdateFromJson(
 
 /// @nodoc
 mixin _$SupplyItemBatchUpdate {
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents;
+  /// null goes out as 0 (no price), since an omitted price is "unchanged".
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson)
   num? get price => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
+  DateTime? get expiryDate => throw _privateConstructorUsedError;
   String get batchNumber => throw _privateConstructorUsedError;
   String get lotNumber => throw _privateConstructorUsedError;
   String get manufacturer => throw _privateConstructorUsedError;
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
 
@@ -1060,17 +1121,14 @@ abstract class $SupplyItemBatchUpdateCopyWith<$Res> {
   ) = _$SupplyItemBatchUpdateCopyWithImpl<$Res, SupplyItemBatchUpdate>;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson) num? price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
+    DateTime? expiryDate,
     String batchNumber,
     String lotNumber,
     String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? purchaseDate,
     String notes,
   });
@@ -1096,6 +1154,7 @@ class _$SupplyItemBatchUpdateCopyWithImpl<
   $Res call({
     Object? quantity = null,
     Object? price = freezed,
+    Object? expiryDate = freezed,
     Object? batchNumber = null,
     Object? lotNumber = null,
     Object? manufacturer = null,
@@ -1112,6 +1171,10 @@ class _$SupplyItemBatchUpdateCopyWithImpl<
                 ? _value.price
                 : price // ignore: cast_nullable_to_non_nullable
                       as num?,
+            expiryDate: freezed == expiryDate
+                ? _value.expiryDate
+                : expiryDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
             batchNumber: null == batchNumber
                 ? _value.batchNumber
                 : batchNumber // ignore: cast_nullable_to_non_nullable
@@ -1148,17 +1211,14 @@ abstract class _$$SupplyItemBatchUpdateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson) num? price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
+    DateTime? expiryDate,
     String batchNumber,
     String lotNumber,
     String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     DateTime? purchaseDate,
     String notes,
   });
@@ -1181,6 +1241,7 @@ class __$$SupplyItemBatchUpdateImplCopyWithImpl<$Res>
   $Res call({
     Object? quantity = null,
     Object? price = freezed,
+    Object? expiryDate = freezed,
     Object? batchNumber = null,
     Object? lotNumber = null,
     Object? manufacturer = null,
@@ -1197,6 +1258,10 @@ class __$$SupplyItemBatchUpdateImplCopyWithImpl<$Res>
             ? _value.price
             : price // ignore: cast_nullable_to_non_nullable
                   as num?,
+        expiryDate: freezed == expiryDate
+            ? _value.expiryDate
+            : expiryDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
         batchNumber: null == batchNumber
             ? _value.batchNumber
             : batchNumber // ignore: cast_nullable_to_non_nullable
@@ -1227,17 +1292,15 @@ class __$$SupplyItemBatchUpdateImplCopyWithImpl<$Res>
 @JsonSerializable(explicitToJson: true)
 class _$SupplyItemBatchUpdateImpl implements _SupplyItemBatchUpdate {
   const _$SupplyItemBatchUpdateImpl({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    this.price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required this.quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson) this.price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
+    this.expiryDate,
     required this.batchNumber,
     required this.lotNumber,
     required this.manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     this.purchaseDate,
     required this.notes,
   });
@@ -1246,11 +1309,17 @@ class _$SupplyItemBatchUpdateImpl implements _SupplyItemBatchUpdate {
       _$$SupplyItemBatchUpdateImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   final num quantity;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents;
+  /// null goes out as 0 (no price), since an omitted price is "unchanged".
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson)
   final num? price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
+  final DateTime? expiryDate;
   @override
   final String batchNumber;
   @override
@@ -1258,18 +1327,14 @@ class _$SupplyItemBatchUpdateImpl implements _SupplyItemBatchUpdate {
   @override
   final String manufacturer;
   @override
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   final DateTime? purchaseDate;
   @override
   final String notes;
 
   @override
   String toString() {
-    return 'SupplyItemBatchUpdate(quantity: $quantity, price: $price, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes)';
+    return 'SupplyItemBatchUpdate(quantity: $quantity, price: $price, expiryDate: $expiryDate, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes)';
   }
 
   @override
@@ -1280,6 +1345,8 @@ class _$SupplyItemBatchUpdateImpl implements _SupplyItemBatchUpdate {
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity) &&
             (identical(other.price, price) || other.price == price) &&
+            (identical(other.expiryDate, expiryDate) ||
+                other.expiryDate == expiryDate) &&
             (identical(other.batchNumber, batchNumber) ||
                 other.batchNumber == batchNumber) &&
             (identical(other.lotNumber, lotNumber) ||
@@ -1297,6 +1364,7 @@ class _$SupplyItemBatchUpdateImpl implements _SupplyItemBatchUpdate {
     runtimeType,
     quantity,
     price,
+    expiryDate,
     batchNumber,
     lotNumber,
     manufacturer,
@@ -1324,18 +1392,16 @@ class _$SupplyItemBatchUpdateImpl implements _SupplyItemBatchUpdate {
 
 abstract class _SupplyItemBatchUpdate implements SupplyItemBatchUpdate {
   const factory _SupplyItemBatchUpdate({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
     required final num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson)
     final num? price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
+    final DateTime? expiryDate,
     required final String batchNumber,
     required final String lotNumber,
     required final String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
     final DateTime? purchaseDate,
     required final String notes,
   }) = _$SupplyItemBatchUpdateImpl;
@@ -1344,11 +1410,17 @@ abstract class _SupplyItemBatchUpdate implements SupplyItemBatchUpdate {
       _$SupplyItemBatchUpdateImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents;
+  /// null goes out as 0 (no price), since an omitted price is "unchanged".
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsOrClearToJson)
   num? get price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
+  DateTime? get expiryDate;
   @override
   String get batchNumber;
   @override
@@ -1356,11 +1428,7 @@ abstract class _SupplyItemBatchUpdate implements SupplyItemBatchUpdate {
   @override
   String get manufacturer;
   @override
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _dateOrClearToJson)
   DateTime? get purchaseDate;
   @override
   String get notes;
@@ -1380,16 +1448,22 @@ SupplyItemBatchOut _$SupplyItemBatchOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$SupplyItemBatchOut {
   String get id => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  DateTime? get expiryDate => throw _privateConstructorUsedError;
   String get batchNumber => throw _privateConstructorUsedError;
   String get lotNumber => throw _privateConstructorUsedError;
   String get manufacturer => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get consumedAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -1414,15 +1488,18 @@ abstract class $SupplyItemBatchOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    DateTime? expiryDate,
     String batchNumber,
     String lotNumber,
     String manufacturer,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String notes,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -1448,11 +1525,13 @@ class _$SupplyItemBatchOutCopyWithImpl<$Res, $Val extends SupplyItemBatchOut>
     Object? id = null,
     Object? quantity = null,
     Object? price = freezed,
+    Object? expiryDate = freezed,
     Object? batchNumber = null,
     Object? lotNumber = null,
     Object? manufacturer = null,
     Object? purchaseDate = freezed,
     Object? notes = null,
+    Object? consumedAt = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -1470,6 +1549,10 @@ class _$SupplyItemBatchOutCopyWithImpl<$Res, $Val extends SupplyItemBatchOut>
                 ? _value.price
                 : price // ignore: cast_nullable_to_non_nullable
                       as num?,
+            expiryDate: freezed == expiryDate
+                ? _value.expiryDate
+                : expiryDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
             batchNumber: null == batchNumber
                 ? _value.batchNumber
                 : batchNumber // ignore: cast_nullable_to_non_nullable
@@ -1490,6 +1573,10 @@ class _$SupplyItemBatchOutCopyWithImpl<$Res, $Val extends SupplyItemBatchOut>
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
                       as String,
+            consumedAt: freezed == consumedAt
+                ? _value.consumedAt
+                : consumedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -1515,15 +1602,18 @@ abstract class _$$SupplyItemBatchOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    DateTime? expiryDate,
     String batchNumber,
     String lotNumber,
     String manufacturer,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String notes,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -1548,11 +1638,13 @@ class __$$SupplyItemBatchOutImplCopyWithImpl<$Res>
     Object? id = null,
     Object? quantity = null,
     Object? price = freezed,
+    Object? expiryDate = freezed,
     Object? batchNumber = null,
     Object? lotNumber = null,
     Object? manufacturer = null,
     Object? purchaseDate = freezed,
     Object? notes = null,
+    Object? consumedAt = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -1570,6 +1662,10 @@ class __$$SupplyItemBatchOutImplCopyWithImpl<$Res>
             ? _value.price
             : price // ignore: cast_nullable_to_non_nullable
                   as num?,
+        expiryDate: freezed == expiryDate
+            ? _value.expiryDate
+            : expiryDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
         batchNumber: null == batchNumber
             ? _value.batchNumber
             : batchNumber // ignore: cast_nullable_to_non_nullable
@@ -1590,6 +1686,10 @@ class __$$SupplyItemBatchOutImplCopyWithImpl<$Res>
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
                   as String,
+        consumedAt: freezed == consumedAt
+            ? _value.consumedAt
+            : consumedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -1608,15 +1708,19 @@ class __$$SupplyItemBatchOutImplCopyWithImpl<$Res>
 class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
   const _$SupplyItemBatchOutImpl({
     required this.id,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    this.price,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required this.quantity,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) this.price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    this.expiryDate,
     required this.batchNumber,
     required this.lotNumber,
     required this.manufacturer,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.purchaseDate,
     required this.notes,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -1629,11 +1733,16 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
   @override
   final String id;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   final num quantity;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   final num? price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  final DateTime? expiryDate;
   @override
   final String batchNumber;
   @override
@@ -1647,6 +1756,9 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
   final String notes;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? consumedAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -1654,7 +1766,7 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
 
   @override
   String toString() {
-    return 'SupplyItemBatchOut(id: $id, quantity: $quantity, price: $price, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'SupplyItemBatchOut(id: $id, quantity: $quantity, price: $price, expiryDate: $expiryDate, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes, consumedAt: $consumedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -1666,6 +1778,8 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity) &&
             (identical(other.price, price) || other.price == price) &&
+            (identical(other.expiryDate, expiryDate) ||
+                other.expiryDate == expiryDate) &&
             (identical(other.batchNumber, batchNumber) ||
                 other.batchNumber == batchNumber) &&
             (identical(other.lotNumber, lotNumber) ||
@@ -1675,6 +1789,8 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
             (identical(other.purchaseDate, purchaseDate) ||
                 other.purchaseDate == purchaseDate) &&
             (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.consumedAt, consumedAt) ||
+                other.consumedAt == consumedAt) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -1688,11 +1804,13 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
     id,
     quantity,
     price,
+    expiryDate,
     batchNumber,
     lotNumber,
     manufacturer,
     purchaseDate,
     notes,
+    consumedAt,
     createdAt,
     updatedAt,
   );
@@ -1717,16 +1835,19 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
 abstract class _SupplyItemBatchOut implements SupplyItemBatchOut {
   const factory _SupplyItemBatchOut({
     required final String id,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
     required final num quantity,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    final num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) final num? price,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    final DateTime? expiryDate,
     required final String batchNumber,
     required final String lotNumber,
     required final String manufacturer,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? purchaseDate,
     required final String notes,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -1739,11 +1860,16 @@ abstract class _SupplyItemBatchOut implements SupplyItemBatchOut {
   @override
   String get id;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  DateTime? get expiryDate;
   @override
   String get batchNumber;
   @override
@@ -1755,6 +1881,9 @@ abstract class _SupplyItemBatchOut implements SupplyItemBatchOut {
   DateTime? get purchaseDate;
   @override
   String get notes;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get consumedAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
@@ -1783,8 +1912,14 @@ mixin _$SupplyItemCreate {
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   PantryUnit get unit => throw _privateConstructorUsedError;
   int get lowStockThreshold => throw _privateConstructorUsedError;
+  String get barcode => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
+
+  /// Opening stock, created atomically with the item. Omitted (no batch)
+  /// when null.
+  @JsonKey(includeIfNull: false)
+  SupplyItemBatchCreate? get firstBatch => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyItemCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1811,9 +1946,13 @@ abstract class $SupplyItemCreateCopyWith<$Res> {
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
     int lowStockThreshold,
+    String barcode,
     String notes,
     String icon,
+    @JsonKey(includeIfNull: false) SupplyItemBatchCreate? firstBatch,
   });
+
+  $SupplyItemBatchCreateCopyWith<$Res>? get firstBatch;
 }
 
 /// @nodoc
@@ -1837,8 +1976,10 @@ class _$SupplyItemCreateCopyWithImpl<$Res, $Val extends SupplyItemCreate>
     Object? locationId = freezed,
     Object? unit = null,
     Object? lowStockThreshold = null,
+    Object? barcode = null,
     Object? notes = null,
     Object? icon = null,
+    Object? firstBatch = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -1866,6 +2007,10 @@ class _$SupplyItemCreateCopyWithImpl<$Res, $Val extends SupplyItemCreate>
                 ? _value.lowStockThreshold
                 : lowStockThreshold // ignore: cast_nullable_to_non_nullable
                       as int,
+            barcode: null == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String,
             notes: null == notes
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
@@ -1874,9 +2019,27 @@ class _$SupplyItemCreateCopyWithImpl<$Res, $Val extends SupplyItemCreate>
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
                       as String,
+            firstBatch: freezed == firstBatch
+                ? _value.firstBatch
+                : firstBatch // ignore: cast_nullable_to_non_nullable
+                      as SupplyItemBatchCreate?,
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of SupplyItemCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $SupplyItemBatchCreateCopyWith<$Res>? get firstBatch {
+    if (_value.firstBatch == null) {
+      return null;
+    }
+
+    return $SupplyItemBatchCreateCopyWith<$Res>(_value.firstBatch!, (value) {
+      return _then(_value.copyWith(firstBatch: value) as $Val);
+    });
   }
 }
 
@@ -1897,9 +2060,14 @@ abstract class _$$SupplyItemCreateImplCopyWith<$Res>
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
     int lowStockThreshold,
+    String barcode,
     String notes,
     String icon,
+    @JsonKey(includeIfNull: false) SupplyItemBatchCreate? firstBatch,
   });
+
+  @override
+  $SupplyItemBatchCreateCopyWith<$Res>? get firstBatch;
 }
 
 /// @nodoc
@@ -1922,8 +2090,10 @@ class __$$SupplyItemCreateImplCopyWithImpl<$Res>
     Object? locationId = freezed,
     Object? unit = null,
     Object? lowStockThreshold = null,
+    Object? barcode = null,
     Object? notes = null,
     Object? icon = null,
+    Object? firstBatch = freezed,
   }) {
     return _then(
       _$SupplyItemCreateImpl(
@@ -1951,6 +2121,10 @@ class __$$SupplyItemCreateImplCopyWithImpl<$Res>
             ? _value.lowStockThreshold
             : lowStockThreshold // ignore: cast_nullable_to_non_nullable
                   as int,
+        barcode: null == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String,
         notes: null == notes
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
@@ -1959,6 +2133,10 @@ class __$$SupplyItemCreateImplCopyWithImpl<$Res>
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
                   as String,
+        firstBatch: freezed == firstBatch
+            ? _value.firstBatch
+            : firstBatch // ignore: cast_nullable_to_non_nullable
+                  as SupplyItemBatchCreate?,
       ),
     );
   }
@@ -1976,8 +2154,10 @@ class _$SupplyItemCreateImpl implements _SupplyItemCreate {
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required this.unit,
     required this.lowStockThreshold,
+    this.barcode = '',
     required this.notes,
     required this.icon,
+    @JsonKey(includeIfNull: false) this.firstBatch,
   });
 
   factory _$SupplyItemCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -1997,13 +2177,22 @@ class _$SupplyItemCreateImpl implements _SupplyItemCreate {
   @override
   final int lowStockThreshold;
   @override
+  @JsonKey()
+  final String barcode;
+  @override
   final String notes;
   @override
   final String icon;
 
+  /// Opening stock, created atomically with the item. Omitted (no batch)
+  /// when null.
+  @override
+  @JsonKey(includeIfNull: false)
+  final SupplyItemBatchCreate? firstBatch;
+
   @override
   String toString() {
-    return 'SupplyItemCreate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, notes: $notes, icon: $icon)';
+    return 'SupplyItemCreate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, barcode: $barcode, notes: $notes, icon: $icon, firstBatch: $firstBatch)';
   }
 
   @override
@@ -2021,8 +2210,11 @@ class _$SupplyItemCreateImpl implements _SupplyItemCreate {
             (identical(other.unit, unit) || other.unit == unit) &&
             (identical(other.lowStockThreshold, lowStockThreshold) ||
                 other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode) &&
             (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.icon, icon) || other.icon == icon));
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.firstBatch, firstBatch) ||
+                other.firstBatch == firstBatch));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2035,8 +2227,10 @@ class _$SupplyItemCreateImpl implements _SupplyItemCreate {
     locationId,
     unit,
     lowStockThreshold,
+    barcode,
     notes,
     icon,
+    firstBatch,
   );
 
   /// Create a copy of SupplyItemCreate
@@ -2065,8 +2259,10 @@ abstract class _SupplyItemCreate implements SupplyItemCreate {
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required final PantryUnit unit,
     required final int lowStockThreshold,
+    final String barcode,
     required final String notes,
     required final String icon,
+    @JsonKey(includeIfNull: false) final SupplyItemBatchCreate? firstBatch,
   }) = _$SupplyItemCreateImpl;
 
   factory _SupplyItemCreate.fromJson(Map<String, dynamic> json) =
@@ -2086,9 +2282,17 @@ abstract class _SupplyItemCreate implements SupplyItemCreate {
   @override
   int get lowStockThreshold;
   @override
+  String get barcode;
+  @override
   String get notes;
   @override
   String get icon;
+
+  /// Opening stock, created atomically with the item. Omitted (no batch)
+  /// when null.
+  @override
+  @JsonKey(includeIfNull: false)
+  SupplyItemBatchCreate? get firstBatch;
 
   /// Create a copy of SupplyItemCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -2111,6 +2315,10 @@ mixin _$SupplyItemUpdate {
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   PantryUnit get unit => throw _privateConstructorUsedError;
   int get lowStockThreshold => throw _privateConstructorUsedError;
+
+  /// The PUT replaces every field: send the stored barcode back or it is
+  /// wiped.
+  String get barcode => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
 
@@ -2139,6 +2347,7 @@ abstract class $SupplyItemUpdateCopyWith<$Res> {
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
     int lowStockThreshold,
+    String barcode,
     String notes,
     String icon,
   });
@@ -2165,6 +2374,7 @@ class _$SupplyItemUpdateCopyWithImpl<$Res, $Val extends SupplyItemUpdate>
     Object? locationId = freezed,
     Object? unit = null,
     Object? lowStockThreshold = null,
+    Object? barcode = null,
     Object? notes = null,
     Object? icon = null,
   }) {
@@ -2194,6 +2404,10 @@ class _$SupplyItemUpdateCopyWithImpl<$Res, $Val extends SupplyItemUpdate>
                 ? _value.lowStockThreshold
                 : lowStockThreshold // ignore: cast_nullable_to_non_nullable
                       as int,
+            barcode: null == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String,
             notes: null == notes
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
@@ -2225,6 +2439,7 @@ abstract class _$$SupplyItemUpdateImplCopyWith<$Res>
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
     int lowStockThreshold,
+    String barcode,
     String notes,
     String icon,
   });
@@ -2250,6 +2465,7 @@ class __$$SupplyItemUpdateImplCopyWithImpl<$Res>
     Object? locationId = freezed,
     Object? unit = null,
     Object? lowStockThreshold = null,
+    Object? barcode = null,
     Object? notes = null,
     Object? icon = null,
   }) {
@@ -2279,6 +2495,10 @@ class __$$SupplyItemUpdateImplCopyWithImpl<$Res>
             ? _value.lowStockThreshold
             : lowStockThreshold // ignore: cast_nullable_to_non_nullable
                   as int,
+        barcode: null == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String,
         notes: null == notes
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
@@ -2304,6 +2524,7 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required this.unit,
     required this.lowStockThreshold,
+    this.barcode = '',
     required this.notes,
     required this.icon,
   });
@@ -2324,6 +2545,12 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
   final PantryUnit unit;
   @override
   final int lowStockThreshold;
+
+  /// The PUT replaces every field: send the stored barcode back or it is
+  /// wiped.
+  @override
+  @JsonKey()
+  final String barcode;
   @override
   final String notes;
   @override
@@ -2331,7 +2558,7 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
 
   @override
   String toString() {
-    return 'SupplyItemUpdate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, notes: $notes, icon: $icon)';
+    return 'SupplyItemUpdate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, barcode: $barcode, notes: $notes, icon: $icon)';
   }
 
   @override
@@ -2349,6 +2576,7 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
             (identical(other.unit, unit) || other.unit == unit) &&
             (identical(other.lowStockThreshold, lowStockThreshold) ||
                 other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode) &&
             (identical(other.notes, notes) || other.notes == notes) &&
             (identical(other.icon, icon) || other.icon == icon));
   }
@@ -2363,6 +2591,7 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
     locationId,
     unit,
     lowStockThreshold,
+    barcode,
     notes,
     icon,
   );
@@ -2393,6 +2622,7 @@ abstract class _SupplyItemUpdate implements SupplyItemUpdate {
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required final PantryUnit unit,
     required final int lowStockThreshold,
+    final String barcode,
     required final String notes,
     required final String icon,
   }) = _$SupplyItemUpdateImpl;
@@ -2413,6 +2643,11 @@ abstract class _SupplyItemUpdate implements SupplyItemUpdate {
   PantryUnit get unit;
   @override
   int get lowStockThreshold;
+
+  /// The PUT replaces every field: send the stored barcode back or it is
+  /// wiped.
+  @override
+  String get barcode;
   @override
   String get notes;
   @override
@@ -2435,14 +2670,16 @@ mixin _$SupplyItemOut {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity => throw _privateConstructorUsedError;
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   PantryUnit get unit => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableExpiryFromJson)
   String? get expiryDate => throw _privateConstructorUsedError;
   int get lowStockThreshold => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price => throw _privateConstructorUsedError;
   String get barcode => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -2479,13 +2716,12 @@ abstract class $SupplyItemOutCopyWith<$Res> {
     String id,
     String name,
     String description,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
     @JsonKey(fromJson: _nullableExpiryFromJson) String? expiryDate,
     int lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     String barcode,
     String notes,
     String icon,
@@ -2660,13 +2896,12 @@ abstract class _$$SupplyItemOutImplCopyWith<$Res>
     String id,
     String name,
     String description,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
     @JsonKey(fromJson: _nullableExpiryFromJson) String? expiryDate,
     int lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) num? price,
     String barcode,
     String notes,
     String icon,
@@ -2807,13 +3042,12 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
     required this.id,
     required this.name,
     required this.description,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.quantity = 0,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) this.quantity = 0,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required this.unit,
     @JsonKey(fromJson: _nullableExpiryFromJson) this.expiryDate,
     required this.lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    this.price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) this.price,
     required this.barcode,
     required this.notes,
     required this.icon,
@@ -2839,7 +3073,7 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
   @override
   final String description;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   final num quantity;
   @override
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
@@ -2849,8 +3083,10 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
   final String? expiryDate;
   @override
   final int lowStockThreshold;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   final num? price;
   @override
   final String barcode;
@@ -2965,13 +3201,13 @@ abstract class _SupplyItemOut implements SupplyItemOut {
     required final String id,
     required final String name,
     required final String description,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    final num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required final PantryUnit unit,
     @JsonKey(fromJson: _nullableExpiryFromJson) final String? expiryDate,
     required final int lowStockThreshold,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    final num? price,
+    @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson) final num? price,
     required final String barcode,
     required final String notes,
     required final String icon,
@@ -2997,7 +3233,7 @@ abstract class _SupplyItemOut implements SupplyItemOut {
   @override
   String get description;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity;
   @override
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
@@ -3007,8 +3243,10 @@ abstract class _SupplyItemOut implements SupplyItemOut {
   String? get expiryDate;
   @override
   int get lowStockThreshold;
+
+  /// Major currency units (e.g. 2.49). The wire value is integer cents.
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(fromJson: _centsFromJson, toJson: _centsToJson)
   num? get price;
   @override
   String get barcode;
@@ -3326,6 +3564,11 @@ mixin _$SupplyItemQuery {
   int? get page => throw _privateConstructorUsedError;
   int? get pageSize => throw _privateConstructorUsedError;
 
+  /// Server-side sort: name (default), quantity, expiry, price, category
+  /// or location; [order] is `asc` or `desc`.
+  String? get sort => throw _privateConstructorUsedError;
+  String? get order => throw _privateConstructorUsedError;
+
   /// Serializes this SupplyItemQuery to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -3350,6 +3593,8 @@ abstract class $SupplyItemQueryCopyWith<$Res> {
     bool? lowStock,
     int? page,
     int? pageSize,
+    String? sort,
+    String? order,
   });
 }
 
@@ -3374,6 +3619,8 @@ class _$SupplyItemQueryCopyWithImpl<$Res, $Val extends SupplyItemQuery>
     Object? lowStock = freezed,
     Object? page = freezed,
     Object? pageSize = freezed,
+    Object? sort = freezed,
+    Object? order = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3401,6 +3648,14 @@ class _$SupplyItemQueryCopyWithImpl<$Res, $Val extends SupplyItemQuery>
                 ? _value.pageSize
                 : pageSize // ignore: cast_nullable_to_non_nullable
                       as int?,
+            sort: freezed == sort
+                ? _value.sort
+                : sort // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            order: freezed == order
+                ? _value.order
+                : order // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3423,6 +3678,8 @@ abstract class _$$SupplyItemQueryImplCopyWith<$Res>
     bool? lowStock,
     int? page,
     int? pageSize,
+    String? sort,
+    String? order,
   });
 }
 
@@ -3446,6 +3703,8 @@ class __$$SupplyItemQueryImplCopyWithImpl<$Res>
     Object? lowStock = freezed,
     Object? page = freezed,
     Object? pageSize = freezed,
+    Object? sort = freezed,
+    Object? order = freezed,
   }) {
     return _then(
       _$SupplyItemQueryImpl(
@@ -3473,6 +3732,14 @@ class __$$SupplyItemQueryImplCopyWithImpl<$Res>
             ? _value.pageSize
             : pageSize // ignore: cast_nullable_to_non_nullable
                   as int?,
+        sort: freezed == sort
+            ? _value.sort
+            : sort // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        order: freezed == order
+            ? _value.order
+            : order // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -3488,6 +3755,8 @@ class _$SupplyItemQueryImpl extends _SupplyItemQuery {
     this.lowStock,
     this.page,
     this.pageSize,
+    this.sort,
+    this.order,
   }) : super._();
 
   factory _$SupplyItemQueryImpl.fromJson(Map<String, dynamic> json) =>
@@ -3506,9 +3775,16 @@ class _$SupplyItemQueryImpl extends _SupplyItemQuery {
   @override
   final int? pageSize;
 
+  /// Server-side sort: name (default), quantity, expiry, price, category
+  /// or location; [order] is `asc` or `desc`.
+  @override
+  final String? sort;
+  @override
+  final String? order;
+
   @override
   String toString() {
-    return 'SupplyItemQuery(categoryId: $categoryId, locationId: $locationId, search: $search, lowStock: $lowStock, page: $page, pageSize: $pageSize)';
+    return 'SupplyItemQuery(categoryId: $categoryId, locationId: $locationId, search: $search, lowStock: $lowStock, page: $page, pageSize: $pageSize, sort: $sort, order: $order)';
   }
 
   @override
@@ -3525,7 +3801,9 @@ class _$SupplyItemQueryImpl extends _SupplyItemQuery {
                 other.lowStock == lowStock) &&
             (identical(other.page, page) || other.page == page) &&
             (identical(other.pageSize, pageSize) ||
-                other.pageSize == pageSize));
+                other.pageSize == pageSize) &&
+            (identical(other.sort, sort) || other.sort == sort) &&
+            (identical(other.order, order) || other.order == order));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3538,6 +3816,8 @@ class _$SupplyItemQueryImpl extends _SupplyItemQuery {
     lowStock,
     page,
     pageSize,
+    sort,
+    order,
   );
 
   /// Create a copy of SupplyItemQuery
@@ -3565,6 +3845,8 @@ abstract class _SupplyItemQuery extends SupplyItemQuery {
     final bool? lowStock,
     final int? page,
     final int? pageSize,
+    final String? sort,
+    final String? order,
   }) = _$SupplyItemQueryImpl;
   const _SupplyItemQuery._() : super._();
 
@@ -3583,6 +3865,13 @@ abstract class _SupplyItemQuery extends SupplyItemQuery {
   int? get page;
   @override
   int? get pageSize;
+
+  /// Server-side sort: name (default), quantity, expiry, price, category
+  /// or location; [order] is `asc` or `desc`.
+  @override
+  String? get sort;
+  @override
+  String? get order;
 
   /// Create a copy of SupplyItemQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -3791,15 +4080,8 @@ SupplyRestockRequest _$SupplyRestockRequestFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SupplyRestockRequest {
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
-  DateTime? get purchaseDate => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyRestockRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3819,14 +4101,7 @@ abstract class $SupplyRestockRequestCopyWith<$Res> {
   ) = _$SupplyRestockRequestCopyWithImpl<$Res, SupplyRestockRequest>;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
-    DateTime? purchaseDate,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
   });
 }
 
@@ -3847,25 +4122,13 @@ class _$SupplyRestockRequestCopyWithImpl<
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? quantity = null,
-    Object? notes = null,
-    Object? purchaseDate = freezed,
-  }) {
+  $Res call({Object? quantity = null}) {
     return _then(
       _value.copyWith(
             quantity: null == quantity
                 ? _value.quantity
                 : quantity // ignore: cast_nullable_to_non_nullable
                       as num,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
-            purchaseDate: freezed == purchaseDate
-                ? _value.purchaseDate
-                : purchaseDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
           )
           as $Val,
     );
@@ -3882,14 +4145,7 @@ abstract class _$$SupplyRestockRequestImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
-    DateTime? purchaseDate,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
   });
 }
 
@@ -3906,25 +4162,13 @@ class __$$SupplyRestockRequestImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? quantity = null,
-    Object? notes = null,
-    Object? purchaseDate = freezed,
-  }) {
+  $Res call({Object? quantity = null}) {
     return _then(
       _$SupplyRestockRequestImpl(
         quantity: null == quantity
             ? _value.quantity
             : quantity // ignore: cast_nullable_to_non_nullable
                   as num,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
-        purchaseDate: freezed == purchaseDate
-            ? _value.purchaseDate
-            : purchaseDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
       ),
     );
   }
@@ -3934,35 +4178,20 @@ class __$$SupplyRestockRequestImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SupplyRestockRequestImpl implements _SupplyRestockRequest {
   const _$SupplyRestockRequestImpl({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
-    required this.notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
-    this.purchaseDate,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required this.quantity,
   });
 
   factory _$SupplyRestockRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$SupplyRestockRequestImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   final num quantity;
-  @override
-  final String notes;
-  @override
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
-  final DateTime? purchaseDate;
 
   @override
   String toString() {
-    return 'SupplyRestockRequest(quantity: $quantity, notes: $notes, purchaseDate: $purchaseDate)';
+    return 'SupplyRestockRequest(quantity: $quantity)';
   }
 
   @override
@@ -3971,15 +4200,12 @@ class _$SupplyRestockRequestImpl implements _SupplyRestockRequest {
         (other.runtimeType == runtimeType &&
             other is _$SupplyRestockRequestImpl &&
             (identical(other.quantity, quantity) ||
-                other.quantity == quantity) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.purchaseDate, purchaseDate) ||
-                other.purchaseDate == purchaseDate));
+                other.quantity == quantity));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, quantity, notes, purchaseDate);
+  int get hashCode => Object.hash(runtimeType, quantity);
 
   /// Create a copy of SupplyRestockRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -4001,32 +4227,16 @@ class _$SupplyRestockRequestImpl implements _SupplyRestockRequest {
 
 abstract class _SupplyRestockRequest implements SupplyRestockRequest {
   const factory _SupplyRestockRequest({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
     required final num quantity,
-    required final String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-      includeIfNull: false,
-    )
-    final DateTime? purchaseDate,
   }) = _$SupplyRestockRequestImpl;
 
   factory _SupplyRestockRequest.fromJson(Map<String, dynamic> json) =
       _$SupplyRestockRequestImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity;
-  @override
-  String get notes;
-  @override
-  @JsonKey(
-    fromJson: _nullableDateTimeFromJson,
-    toJson: apiDateOnlyOrNull,
-    includeIfNull: false,
-  )
-  DateTime? get purchaseDate;
 
   /// Create a copy of SupplyRestockRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -4042,10 +4252,8 @@ SupplyConsumeRequest _$SupplyConsumeRequestFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SupplyConsumeRequest {
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity => throw _privateConstructorUsedError;
-  @JsonKey(includeIfNull: false)
-  String? get notes => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyConsumeRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -4065,8 +4273,7 @@ abstract class $SupplyConsumeRequestCopyWith<$Res> {
   ) = _$SupplyConsumeRequestCopyWithImpl<$Res, SupplyConsumeRequest>;
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(includeIfNull: false) String? notes,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
   });
 }
 
@@ -4087,17 +4294,13 @@ class _$SupplyConsumeRequestCopyWithImpl<
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? quantity = null, Object? notes = freezed}) {
+  $Res call({Object? quantity = null}) {
     return _then(
       _value.copyWith(
             quantity: null == quantity
                 ? _value.quantity
                 : quantity // ignore: cast_nullable_to_non_nullable
                       as num,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String?,
           )
           as $Val,
     );
@@ -4114,8 +4317,7 @@ abstract class _$$SupplyConsumeRequestImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(includeIfNull: false) String? notes,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson) num quantity,
   });
 }
 
@@ -4132,17 +4334,13 @@ class __$$SupplyConsumeRequestImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? quantity = null, Object? notes = freezed}) {
+  $Res call({Object? quantity = null}) {
     return _then(
       _$SupplyConsumeRequestImpl(
         quantity: null == quantity
             ? _value.quantity
             : quantity // ignore: cast_nullable_to_non_nullable
                   as num,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String?,
       ),
     );
   }
@@ -4152,23 +4350,20 @@ class __$$SupplyConsumeRequestImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SupplyConsumeRequestImpl implements _SupplyConsumeRequest {
   const _$SupplyConsumeRequestImpl({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
-    @JsonKey(includeIfNull: false) this.notes,
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
+    required this.quantity,
   });
 
   factory _$SupplyConsumeRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$SupplyConsumeRequestImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   final num quantity;
-  @override
-  @JsonKey(includeIfNull: false)
-  final String? notes;
 
   @override
   String toString() {
-    return 'SupplyConsumeRequest(quantity: $quantity, notes: $notes)';
+    return 'SupplyConsumeRequest(quantity: $quantity)';
   }
 
   @override
@@ -4177,13 +4372,12 @@ class _$SupplyConsumeRequestImpl implements _SupplyConsumeRequest {
         (other.runtimeType == runtimeType &&
             other is _$SupplyConsumeRequestImpl &&
             (identical(other.quantity, quantity) ||
-                other.quantity == quantity) &&
-            (identical(other.notes, notes) || other.notes == notes));
+                other.quantity == quantity));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, quantity, notes);
+  int get hashCode => Object.hash(runtimeType, quantity);
 
   /// Create a copy of SupplyConsumeRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -4205,20 +4399,16 @@ class _$SupplyConsumeRequestImpl implements _SupplyConsumeRequest {
 
 abstract class _SupplyConsumeRequest implements SupplyConsumeRequest {
   const factory _SupplyConsumeRequest({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
     required final num quantity,
-    @JsonKey(includeIfNull: false) final String? notes,
   }) = _$SupplyConsumeRequestImpl;
 
   factory _SupplyConsumeRequest.fromJson(Map<String, dynamic> json) =
       _$SupplyConsumeRequestImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _quantityToJson)
   num get quantity;
-  @override
-  @JsonKey(includeIfNull: false)
-  String? get notes;
 
   /// Create a copy of SupplyConsumeRequest
   /// with the given fields replaced by the non-null parameter values.

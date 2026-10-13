@@ -2,18 +2,23 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 
-/// A reusable multi-select widget that shows selected items as dismissible
-/// [FilterChip]s and provides a trailing ActionChip to open a dialog for
-/// selecting additional items.
+/// Filter picker: selected items as removable chips plus an "Add" chip that
+/// opens a checkbox dialog. With nothing selected it shows [emptyLabel]
+/// (e.g. "All locations") so it's clear the filter is off.
 class MultiSelectChipField extends StatelessWidget {
   const MultiSelectChipField({
     super.key,
+    required this.label,
     required this.items,
     required this.selectedIds,
-    required this.onToggle,
-    required this.onAddTap,
+    required this.onChanged,
     required this.addLabel,
+    required this.emptyLabel,
+    this.noItemsLabel,
   });
+
+  /// Field label, also the dialog title.
+  final String label;
 
   /// All available items (id + display name).
   final List<({String id, String name})> items;
@@ -21,88 +26,136 @@ class MultiSelectChipField extends StatelessWidget {
   /// IDs of currently-selected items.
   final List<String> selectedIds;
 
-  /// Called with the item ID when a chip is added or removed.
-  final void Function(String id) onToggle;
+  /// Called with the full new selection.
+  final ValueChanged<List<String>> onChanged;
 
-  /// Called when the trailing "+ Add" ActionChip is tapped.
-  /// Typically opens a dialog; the default [showAddDialog] can be used.
-  final VoidCallback onAddTap;
-
-  /// Label for the trailing ActionChip (e.g. "+ Add").
   final String addLabel;
+  final String emptyLabel;
+
+  /// Shown instead of the Add chip when there is nothing to choose from.
+  final String? noItemsLabel;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final selectedItems = items
-        .where((item) => selectedIds.contains(item.id))
-        .toList();
+    final selected = items.where((i) => selectedIds.contains(i.id)).toList();
 
-    return Wrap(
-      spacing: HoomiSpacing.sm,
-      runSpacing: HoomiSpacing.xs,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final item in selectedItems)
-          FilterChip(
-            label: Text(item.name),
-            selected: true,
-            onSelected: (_) => onToggle(item.id),
-            onDeleted: () => onToggle(item.id),
-            selectedColor: theme.colorScheme.primaryContainer,
-            checkmarkColor: theme.colorScheme.primary,
-            side: BorderSide(color: theme.colorScheme.primary),
+        Text(
+          label,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
           ),
-        ActionChip(label: Text(addLabel), onPressed: onAddTap),
+        ),
+        const SizedBox(height: HoomiSpacing.xs),
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.xs,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (selected.isEmpty)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.xs),
+                child: Text(
+                  items.isEmpty && noItemsLabel != null
+                      ? noItemsLabel!
+                      : emptyLabel,
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ),
+            for (final item in selected)
+              InputChip(
+                label: Text(item.name, overflow: TextOverflow.ellipsis),
+                onDeleted: () => onChanged([
+                  for (final id in selectedIds)
+                    if (id != item.id) id,
+                ]),
+              ),
+            if (items.isNotEmpty)
+              ActionChip(
+                avatar: const Icon(Icons.add, size: 18),
+                label: Text(addLabel),
+                onPressed: () => _pick(context),
+              ),
+          ],
+        ),
       ],
     );
   }
 
-  /// Helper to show a standard selection dialog.
-  ///
-  /// Call this from [onAddTap] to display the available (non-selected) items
-  /// as a tappable list. Selecting an item calls [onToggle] and closes the
-  /// dialog.
-  static Future<void> showAddDialog({
-    required BuildContext context,
-    required List<({String id, String name})> items,
-    required List<String> selectedIds,
-    required void Function(String id) onToggle,
-    String title = 'Select items',
-  }) async {
-    final available = items
-        .where((item) => !selectedIds.contains(item.id))
-        .toList();
-
-    if (available.isEmpty) return;
-
-    await showDialog<void>(
+  Future<void> _pick(BuildContext context) async {
+    final result = await showDialog<List<String>>(
       context: context,
-      builder: (dialogCtx) => AlertDialog(
-        title: Text(title),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: available.length,
-            itemBuilder: (_, index) {
-              final item = available[index];
-              return ListTile(
-                title: Text(item.name),
-                onTap: () {
-                  onToggle(item.id);
-                  Navigator.of(dialogCtx).pop();
-                },
-              );
-            },
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogCtx).pop(),
-            child: const Text('Close'),
-          ),
-        ],
+      builder: (_) => _PickerDialog(
+        title: label,
+        items: items,
+        initial: selectedIds.toSet(),
       ),
+    );
+    if (result != null) onChanged(result);
+  }
+}
+
+class _PickerDialog extends StatefulWidget {
+  const _PickerDialog({
+    required this.title,
+    required this.items,
+    required this.initial,
+  });
+
+  final String title;
+  final List<({String id, String name})> items;
+  final Set<String> initial;
+
+  @override
+  State<_PickerDialog> createState() => _PickerDialogState();
+}
+
+class _PickerDialogState extends State<_PickerDialog> {
+  late final Set<String> _selected = {...widget.initial};
+
+  @override
+  Widget build(BuildContext context) {
+    final material = MaterialLocalizations.of(context);
+    return AlertDialog(
+      title: Text(widget.title),
+      contentPadding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+      content: SizedBox(
+        width: 400,
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: widget.items.length,
+          itemBuilder: (_, index) {
+            final item = widget.items[index];
+            return CheckboxListTile(
+              value: _selected.contains(item.id),
+              title: Text(item.name),
+              controlAffinity: ListTileControlAffinity.leading,
+              onChanged: (checked) => setState(() {
+                checked == true
+                    ? _selected.add(item.id)
+                    : _selected.remove(item.id);
+              }),
+            );
+          },
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(material.cancelButtonLabel),
+        ),
+        FilledButton(
+          // Keep the original order of the item list.
+          onPressed: () => Navigator.of(context).pop([
+            for (final item in widget.items)
+              if (_selected.contains(item.id)) item.id,
+          ]),
+          child: Text(material.okButtonLabel),
+        ),
+      ],
     );
   }
 }

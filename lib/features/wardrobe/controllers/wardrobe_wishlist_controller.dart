@@ -1,14 +1,20 @@
 // Wardrobe wishlist controller (Phase 5) — `/wardrobe/wishlist`.
 //
 // Manages wishlist items list, filtering fulfilled items, and creation/deletion.
+// Rebuilt on a collection switch. The detail screen pushes edits, fulfilment
+// and deletion back through [WardrobeWishlistController.upsertItem] /
+// [WardrobeWishlistController.removeLocally] instead of refetching.
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_wishlist_repository.dart';
 import '../models/wardrobe_secondary_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeWishlistStatus { initial, loading, loaded, empty, failure }
 
@@ -24,6 +30,8 @@ class WardrobeWishlistState {
     this.lastCreatedId,
     required this.pendingDeleteIds,
     this.deleteError,
+    this.hasMore = false,
+    this.isLoadingMore = false,
   });
 
   const WardrobeWishlistState.initial()
@@ -36,7 +44,9 @@ class WardrobeWishlistState {
       createError = null,
       lastCreatedId = null,
       pendingDeleteIds = const <String>{},
-      deleteError = null;
+      deleteError = null,
+      hasMore = false,
+      isLoadingMore = false;
 
   final WardrobeWishlistStatus status;
   final List<WardrobeWishlistItem> items;
@@ -48,6 +58,10 @@ class WardrobeWishlistState {
   final String? lastCreatedId;
   final Set<String> pendingDeleteIds;
   final Object? deleteError;
+
+  /// WR45: the server pages `GET /wishlist`; true while another page follows.
+  final bool hasMore;
+  final bool isLoadingMore;
 
   WardrobeWishlistState copyWith({
     WardrobeWishlistStatus? status,
@@ -64,6 +78,8 @@ class WardrobeWishlistState {
     Set<String>? pendingDeleteIds,
     Object? deleteError,
     bool clearDeleteError = false,
+    bool? hasMore,
+    bool? isLoadingMore,
   }) {
     return WardrobeWishlistState(
       status: status ?? this.status,
@@ -78,6 +94,8 @@ class WardrobeWishlistState {
           : (lastCreatedId ?? this.lastCreatedId),
       pendingDeleteIds: pendingDeleteIds ?? this.pendingDeleteIds,
       deleteError: clearDeleteError ? null : (deleteError ?? this.deleteError),
+      hasMore: hasMore ?? this.hasMore,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     );
   }
 }
@@ -86,12 +104,20 @@ final wardrobeWishlistControllerProvider =
     StateNotifierProvider<WardrobeWishlistController, WardrobeWishlistState>((
       ref,
     ) {
+      // A collection switch must not keep showing the old collection's list.
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeWishlistController(
+      final controller = WardrobeWishlistController(
         repository: ref.watch(wardrobeWishlistRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => e is WsEventWardrobeWishlistMutation,
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeWishlistController extends StateNotifier<WardrobeWishlistState> {
@@ -144,21 +170,66 @@ class WardrobeWishlistController extends StateNotifier<WardrobeWishlistState> {
             ? WardrobeWishlistStatus.empty
             : WardrobeWishlistStatus.loaded,
         items: response.items,
+        hasMore: response.hasMore,
         clearError: true,
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[WardrobeWishlistController] load failed');
-      state = state.copyWith(status: WardrobeWishlistStatus.failure, error: e);
+      _fail(e, showLoading: showLoading);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[WardrobeWishlistController] load failed');
-      state = state.copyWith(
-        status: WardrobeWishlistStatus.failure,
-        error: error,
-      );
+      _fail(error, showLoading: showLoading);
     }
+  }
+
+  /// Appends the next page (WR45). A failure keeps the loaded rows and is
+  /// reported through [WardrobeWishlistState.error].
+  Future<void> loadMore() async {
+    if (!state.hasMore || state.isLoadingMore) return;
+    final includeFulfilled = state.includeFulfilled;
+    state = state.copyWith(isLoadingMore: true, clearError: true);
+    try {
+      final response = await _repository.fetchWishlist(
+        includeFulfilled: includeFulfilled,
+        offset: state.items.length,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      // The filter changed mid-flight: the first-page reload wins.
+      if (state.includeFulfilled != includeFulfilled) {
+        state = state.copyWith(isLoadingMore: false);
+        return;
+      }
+      final known = {for (final i in state.items) i.id};
+      state = state.copyWith(
+        items: [
+          ...state.items,
+          ...response.items.where((i) => !known.contains(i.id)),
+        ],
+        hasMore: response.hasMore,
+        isLoadingMore: false,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel || !mounted) return;
+      printError(e, null, '[WardrobeWishlistController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, error: e);
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[WardrobeWishlistController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, error: error);
+    }
+  }
+
+  /// A failed background refresh keeps the items already on screen.
+  void _fail(Object error, {required bool showLoading}) {
+    final keepList = !showLoading && state.items.isNotEmpty;
+    state = state.copyWith(
+      status: keepList ? state.status : WardrobeWishlistStatus.failure,
+      error: error,
+    );
   }
 
   Future<String?> createWishlistItem(
@@ -213,8 +284,8 @@ class WardrobeWishlistController extends StateNotifier<WardrobeWishlistState> {
     try {
       await _repository.deleteWishlistItem(id, cancelToken: _cancelToken);
       if (!mounted) return true;
+      removeLocally(id);
       state = state.copyWith(
-        items: state.items.where((it) => it.id != id).toList(growable: false),
         pendingDeleteIds: {...state.pendingDeleteIds}..remove(id),
       );
       return true;
@@ -235,5 +306,41 @@ class WardrobeWishlistController extends StateNotifier<WardrobeWishlistState> {
 
   void clearDeleteFeedback() {
     state = state.copyWith(clearDeleteError: true);
+  }
+
+  /// Replaces [item] in the list after an edit or fulfilment elsewhere. A
+  /// fulfilled item leaves the list unless fulfilled items are shown.
+  void upsertItem(WardrobeWishlistItem item) {
+    if (item.fulfilledAt != null && !state.includeFulfilled) {
+      removeLocally(item.id);
+      return;
+    }
+    final exists = state.items.any((it) => it.id == item.id);
+    _setItems(
+      exists
+          ? state.items
+                .map((it) => it.id == item.id ? item : it)
+                .toList(growable: false)
+          : [item, ...state.items],
+    );
+  }
+
+  /// Drops [id] from the list (deleted elsewhere, or no longer visible).
+  void removeLocally(String id) {
+    _setItems(state.items.where((it) => it.id != id).toList(growable: false));
+  }
+
+  void _setItems(List<WardrobeWishlistItem> items) {
+    final settled =
+        state.status == WardrobeWishlistStatus.loaded ||
+        state.status == WardrobeWishlistStatus.empty;
+    state = state.copyWith(
+      items: items,
+      status: settled
+          ? (items.isEmpty
+                ? WardrobeWishlistStatus.empty
+                : WardrobeWishlistStatus.loaded)
+          : state.status,
+    );
   }
 }

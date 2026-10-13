@@ -20,7 +20,7 @@ class PrintingPrinterCard extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
-    final statusColor = _statusColor(printer.status, colors);
+    final statusColor = printerStatusColor(printer.status, colors);
     final statusLabel = localizedPrinterStatus(printer.status, l10n);
 
     return HoomiCard(
@@ -53,20 +53,24 @@ class PrintingPrinterCard extends StatelessWidget {
           const SizedBox(height: HoomiSpacing.sm),
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.sm,
-                  vertical: HoomiSpacing.xs - 2,
-                ),
-                decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-                ),
-                child: Text(
-                  statusLabel,
-                  style: textTheme.labelSmall?.copyWith(
-                    color: statusColor,
-                    fontWeight: FontWeight.w700,
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.sm,
+                    vertical: HoomiSpacing.xs - 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: statusColor.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                  ),
+                  child: Text(
+                    statusLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.labelSmall?.copyWith(
+                      color: statusColor,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
@@ -77,6 +81,9 @@ class PrintingPrinterCard extends StatelessWidget {
                     : Icons.toggle_off_outlined,
                 size: 18,
                 color: printer.enabled ? colors.success : colors.inkMuted,
+                semanticLabel: printer.enabled
+                    ? l10n.printingPrinterToggleMonitoring
+                    : null,
               ),
             ],
           ),
@@ -90,22 +97,5 @@ class PrintingPrinterCard extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-Color _statusColor(String status, HoomiColors colors) {
-  switch (status) {
-    case 'ready':
-      return colors.success;
-    case 'connecting':
-    case 'paused':
-      return colors.warning;
-    case 'printing':
-      return colors.accent;
-    case 'error':
-      return colors.danger;
-    case 'disconnected':
-    default:
-      return colors.inkMuted;
   }
 }

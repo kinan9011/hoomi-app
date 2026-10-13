@@ -18,6 +18,8 @@ Widget _wrap({
   required PrintingPrintersController printers,
   required PrintingSpoolsController spools,
   PrintingRepository? repository,
+  PrinterOut? existing,
+  Locale? locale,
 }) {
   final overrides = <Override>[
     dioProvider.overrideWithValue(_MockDio()),
@@ -31,9 +33,10 @@ Widget _wrap({
     overrides: overrides,
     child: MaterialApp(
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+      locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const Scaffold(body: PrintingPrinterFormSheet()),
+      home: Scaffold(body: PrintingPrinterFormSheet(existing: existing)),
     ),
   );
 }
@@ -185,5 +188,98 @@ void main() {
 
       expect(recording.probeCalls, isEmpty);
     });
+  });
+
+  group('printer form sheet — validation + narrow layout', () {
+    testWidgets('scheme-only URL is rejected before probing', (tester) async {
+      final recording = _RecordingRepository(_MockDio());
+      await tester.pumpWidget(
+        _wrap(printers: _printers(), spools: _spools(), repository: recording),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField).at(1), 'http://');
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Test connection'));
+      await tester.pumpAndSettle();
+
+      expect(recording.probeCalls, isEmpty);
+      expect(
+        find.text(
+          'Enter a valid URL starting with http://, https://, ws:// or wss://',
+        ),
+        findsOne,
+      );
+    });
+
+    testWidgets('loopback rejection message is localized', (tester) async {
+      final recording = _RecordingRepository(_MockDio());
+      await tester.pumpWidget(
+        _wrap(
+          printers: _printers(),
+          spools: _spools(),
+          repository: recording,
+          locale: const Locale('de'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextFormField).at(1),
+        'http://127.0.0.1:7125',
+      );
+      final l10n = lookupAppLocalizations(const Locale('de'));
+      await tester.tap(
+        find.widgetWithText(
+          OutlinedButton,
+          l10n.printingPrinterTestConnectionButton,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(recording.probeCalls, isEmpty);
+      expect(find.text(l10n.printingPrinterTestLoopbackRejected), findsOne);
+    });
+
+    testWidgets('create mode offers the monitoring toggle (PRT8)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_wrap(printers: _printers(), spools: _spools()));
+      await tester.pumpAndSettle();
+      expect(find.byType(SwitchListTile), findsOneWidget);
+    });
+
+    for (final locale in const [Locale('de'), Locale('ar')]) {
+      testWidgets(
+        'edit mode fits a 320px phone at 1.5x text (${locale.languageCode})',
+        (tester) async {
+          tester.view.physicalSize = const Size(320, 900);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          await tester.pumpWidget(
+            MediaQuery(
+              data: const MediaQueryData(
+                size: Size(320, 900),
+                textScaler: TextScaler.linear(1.5),
+              ),
+              child: _wrap(
+                printers: _printers(),
+                spools: _spools(),
+                locale: locale,
+                existing: const PrinterOut(
+                  id: 'p-1',
+                  name: 'Voron',
+                  moonrakerUrl: 'http://voron.local:7125',
+                  hasApiKey: true,
+                  activeSpoolId: 's-1',
+                  activeSpoolName: 'PLA Black',
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          final l10n = lookupAppLocalizations(locale);
+          expect(find.text(l10n.printingPrinterApiKeyKeep), findsOne);
+          expect(find.byType(SwitchListTile), findsOne);
+        },
+      );
+    }
   });
 }

@@ -17,6 +17,36 @@ void main() {
       expect(source, isNot(contains('message: state.sectionError!')));
     });
 
+    test('every string the settings UI uses is translated', () {
+      final en = _readArb('lib/l10n/app_en.arb');
+      final de = _readArb('lib/l10n/app_de.arb');
+      final ar = _readArb('lib/l10n/app_ar.arb');
+      final used = RegExp(r'l10n\.([a-zA-Z0-9_]+)')
+          .allMatches(
+            Directory('lib/features/settings')
+                .listSync(recursive: true)
+                .whereType<File>()
+                .where((f) => f.path.endsWith('.dart'))
+                .map((f) => f.readAsStringSync())
+                .join('\n'),
+          )
+          .map((m) => m.group(1)!)
+          .where((k) => k != 'localeName')
+          .toSet();
+
+      expect(used, isNotEmpty);
+      for (final key in used) {
+        expect(en[key], isA<String>(), reason: 'Missing English $key');
+        expect(de[key], isA<String>(), reason: 'Missing German $key');
+        expect(ar[key], isA<String>(), reason: 'Missing Arabic $key');
+        expect(
+          de[key],
+          isNot(startsWith('[de]')),
+          reason: 'German $key still uses a placeholder translation',
+        );
+      }
+    });
+
     test('new settings messages have German and Arabic translations', () {
       final en = _readArb('lib/l10n/app_en.arb');
       final de = _readArb('lib/l10n/app_de.arb');

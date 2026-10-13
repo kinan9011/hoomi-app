@@ -53,6 +53,10 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
   @override
   void initState() {
     super.initState();
+    _load();
+  }
+
+  void _load() {
     _fetchFuture = ref
         .read(printingRepositoryProvider)
         .fetchSpoolLabel(widget.spoolId);
@@ -87,7 +91,10 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
                   if (snap.hasError ||
                       snap.data == null ||
                       snap.data!.isEmpty) {
-                    return ErrorView(message: l10n.printingSpoolLabelLoadError);
+                    return ErrorView(
+                      message: l10n.printingSpoolLabelLoadError,
+                      onRetry: () => setState(_load),
+                    );
                   }
                   return InteractiveViewer(
                     minScale: 0.5,
@@ -114,10 +121,7 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
                         ? const SizedBox(
                             width: 16,
                             height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.print_outlined),
                     label: Text(l10n.printingSpoolLabelPrint),
@@ -133,9 +137,13 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
   }
 
   Future<Uint8List?> _bytes() async {
-    final snap = await _fetchFuture;
-    if (snap == null || snap.isEmpty) return null;
-    return snap;
+    try {
+      final snap = await _fetchFuture;
+      if (snap == null || snap.isEmpty) return null;
+      return snap;
+    } catch (_) {
+      return null; // the preview already shows the load error + retry
+    }
   }
 
   Future<void> _onSave() async {

@@ -4,7 +4,6 @@ abstract final class GroupApiPaths {
   // ── Group ────────────────────────────────────────────────────────────────────
   static const String group = '/api/v1/groups';
   static const String groupInfo = '/api/v1/groups';
-  static const String groupSettings = '/api/v1/groups/settings';
   static const String groupAll = '/api/v1/groups/all';
   static const String groupMembers = '/api/v1/groups/members'; // GET + POST
   static const String groupMemberId =
@@ -14,7 +13,6 @@ abstract final class GroupApiPaths {
   static const String groupMemberRole =
       '/api/v1/groups/members/'; // + {id}/role  PUT
   static const String groupInvitations = '/api/v1/groups/invitations';
-  static const String groupInviteAccept = '/api/v1/groups/invitations/accept';
   static const String groupInviteDelete =
       '/api/v1/groups/invitations/'; // + {id}
   static const String groupInvitationId =
@@ -27,7 +25,6 @@ abstract final class GroupApiPaths {
 
   // ── User (self) ───────────────────────────────────────────────────────────
   static const String userSelf = '/api/v1/users/self';
-  static const String userChangePassword = '/api/v1/users/change-password';
   static const String userAuthLinks = '/api/v1/users/self/auth-links';
   static const String userAuthLinkDelete =
       '/api/v1/users/self/auth-links/'; // + {id}

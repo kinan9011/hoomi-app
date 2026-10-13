@@ -1,20 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/notifiers_controller.dart';
 import '../../models/settings_models.dart';
+import 'settings_error_text.dart';
 
+enum _NotifierAction { test, edit, delete }
+
+/// One webhook notifier: name, service and state, an on/off switch and an
+/// overflow menu. Before, a switch and two icon buttons squeezed the name
+/// into a few letters per line on a phone.
 class NotifierListTile extends ConsumerWidget {
   const NotifierListTile({
     super.key,
     required this.notifier,
     required this.onEdit,
+    this.canManage = false,
   });
 
   final GroupNotifier notifier;
   final VoidCallback onEdit;
+  final bool canManage;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,117 +31,148 @@ class NotifierListTile extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final state = ref.watch(notifiersControllerProvider);
     final controller = ref.read(notifiersControllerProvider.notifier);
-    final isTesting = state.testingId == notifier.id;
-    final isDeleting = state.deletingId == notifier.id;
-
-    final urlPreview = _labelForUrl(notifier.url);
+    final busy =
+        state.testingId == notifier.id || state.deletingId == notifier.id;
+    final service = _serviceLabel(l10n, notifier.url);
+    final status = notifier.isActive
+        ? l10n.notifierIsActive
+        : l10n.notifierIsInactive;
 
     return ListTile(
       leading: Icon(_iconForUrl(notifier.url), color: colorScheme.secondary),
-      title: Text(notifier.name, style: theme.textTheme.bodyMedium),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            urlPreview,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-            overflow: TextOverflow.ellipsis,
-            maxLines: 1,
-          ),
-          Row(
-            children: [
-              Icon(
-                notifier.isActive ? Icons.circle : Icons.circle_outlined,
-                size: 8,
-                color: notifier.isActive
-                    ? colorScheme.primary
-                    : colorScheme.onSurfaceVariant,
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Text(
-                notifier.isActive
-                    ? l10n.notifierIsActive
-                    : l10n.notifierIsInactive,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: notifier.isActive
-                      ? colorScheme.primary
-                      : colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-        ],
+      title: Text(notifier.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(
+        '$service · $status',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: notifier.isActive
+              ? colorScheme.primary
+              : colorScheme.onSurfaceVariant,
+        ),
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Switch(
-            value: notifier.isActive,
-            onChanged: (v) => controller.toggleActive(notifier.id, v),
-          ),
-          isTesting
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : IconButton(
-                  icon: Icon(Icons.send_outlined, color: colorScheme.secondary),
-                  tooltip: l10n.notifierTestAction,
-                  onPressed: () => _testNotifier(context, ref),
+      onTap: canManage ? onEdit : null,
+      trailing: !canManage
+          ? null
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Switch(
+                  value: notifier.isActive,
+                  onChanged: (v) => controller.toggleActive(notifier.id, v),
                 ),
-          isDeleting
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : IconButton(
-                  icon: Icon(Icons.delete_outline, color: colorScheme.error),
-                  tooltip: l10n.notifierDelete,
-                  onPressed: () => controller.deleteNotifier(notifier.id),
+                if (busy)
+                  const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: SizedBox.square(
+                      dimension: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
+                else
+                  PopupMenuButton<_NotifierAction>(
+                    tooltip: l10n.settingsActionsFor(notifier.name),
+                    onSelected: (action) => switch (action) {
+                      _NotifierAction.test => _test(context, ref),
+                      _NotifierAction.edit => onEdit(),
+                      _NotifierAction.delete => _confirmDelete(context, ref),
+                    },
+                    itemBuilder: (_) => [
+                      PopupMenuItem(
+                        value: _NotifierAction.test,
+                        child: ListTile(
+                          leading: const Icon(Icons.send_outlined),
+                          title: Text(l10n.notifierTestAction),
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: _NotifierAction.edit,
+                        child: ListTile(
+                          leading: const Icon(Icons.edit_outlined),
+                          title: Text(l10n.notifierEditTitle),
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: _NotifierAction.delete,
+                        child: ListTile(
+                          leading: Icon(
+                            Icons.delete_outline,
+                            color: colorScheme.error,
+                          ),
+                          title: Text(
+                            l10n.notifierDelete,
+                            style: TextStyle(color: colorScheme.error),
+                          ),
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+    );
+  }
+
+  Future<void> _test(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await ref
+        .read(notifiersControllerProvider.notifier)
+        .testNotifier(notifier.id);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? l10n.notifierTestSuccess
+              : settingsErrorText(
+                  l10n,
+                  ref.read(notifiersControllerProvider).sectionError,
+                  fallback: l10n.notifierTestFailed,
                 ),
-        ],
+        ),
       ),
     );
   }
 
-  Future<void> _testNotifier(BuildContext context, WidgetRef ref) async {
-    await ref
-        .read(notifiersControllerProvider.notifier)
-        .testNotifier(notifier.id);
-    if (context.mounted) {
-      final l10n = AppLocalizations.of(context)!;
-      final hasError =
-          ref.read(notifiersControllerProvider).sectionError != null;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            hasError ? l10n.notifierTestFailed : l10n.notifierTestSuccess,
-          ),
-        ),
-      );
-    }
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.webhook_outlined,
+        title: l10n.notifierDeleteTitle(notifier.name),
+        description: l10n.notifierDeleteBody,
+        destructiveLabel: l10n.notifierDelete,
+        keepLabel: l10n.cancel,
+        onConfirm: () => ref
+            .read(notifiersControllerProvider.notifier)
+            .deleteNotifier(notifier.id),
+      ),
+    );
   }
 }
 
-/// Icon lookup from URL scheme prefix.
 IconData _iconForUrl(String url) {
   if (url.startsWith('telegram://')) return Icons.telegram;
   if (url.startsWith('discord://')) return Icons.forum_outlined;
-  if (url.startsWith('slack://')) return Icons.tag_outlined;
+  if (url.startsWith('slack://') || url.contains('hooks.slack.com')) {
+    return Icons.tag_outlined;
+  }
   if (url.startsWith('gotify://')) return Icons.notifications_active_outlined;
-  return Icons.webhook_outlined; // generic
+  return Icons.webhook_outlined;
 }
 
-/// Display label from URL scheme prefix.
-String _labelForUrl(String url) {
-  if (url.startsWith('telegram://')) return 'Telegram Bot';
-  if (url.startsWith('discord://')) return 'Discord';
-  if (url.startsWith('slack://')) return 'Slack';
-  if (url.startsWith('gotify://')) return 'Gotify';
-  return url.length > 40 ? '${url.substring(0, 40)}...' : url;
+/// Service name; the URL itself can hold a token, so it is never shown.
+String _serviceLabel(AppLocalizations l10n, String url) {
+  if (url.startsWith('telegram://')) return l10n.notifierTypeTelegram;
+  if (url.startsWith('discord://')) return l10n.notifierTypeDiscord;
+  if (url.startsWith('slack://') || url.contains('hooks.slack.com')) {
+    return l10n.notifierTypeSlack;
+  }
+  if (url.startsWith('gotify://')) return l10n.notifierTypeGotify;
+  return l10n.notifierTypeGeneric;
 }

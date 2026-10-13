@@ -89,4 +89,20 @@ void main() {
     expect(find.text('—'), findsWidgets);
     expect(find.byIcon(Icons.chevron_right), findsOneWidget);
   });
+
+  testWidgets('D9: money is shown in the stats currency', (tester) async {
+    await tester.pumpWidget(
+      _host(
+        UtilitiesMeterCard(
+          meter: _meter(),
+          stats: _stats().copyWith(currency: 'gbp'),
+          onTap: () {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('+£12.34'), findsOneWidget);
+    expect(find.textContaining('£25.50'), findsOneWidget);
+  });
 }

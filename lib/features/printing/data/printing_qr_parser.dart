@@ -16,9 +16,11 @@ final RegExp _webPlusHoomi = RegExp(
 
 /// Case-insensitive match for the HTTPS fallback URL. Trailing slash is
 /// tolerated; the host is intentionally not allow-listed (D-15 — the parser
-/// must never trust arbitrary scanned hosts).
+/// must never trust arbitrary scanned hosts). Accepts both the app's
+/// `/printing/spools/{uuid}` and the server label's `/printing/{uuid}`
+/// (`GET /labelmaker/spool/{id}` encodes the web detail route).
 final RegExp _httpsSpool = RegExp(
-  r'^https?://[^/]+/printing/spools/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/?\s*$',
+  r'^https?://[^/]+/printing/(?:spools/)?([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/?\s*$',
   caseSensitive: false,
 );
 
