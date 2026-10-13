@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/pantry/pantry_quantity_format.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/utils/calendar_days.dart';
@@ -317,12 +318,8 @@ bool foodCardShouldStack(BuildContext context, double titleWidth) {
 }
 
 /// Localized "2.5 L" style quantity.
-String foodQuantityLabel(BuildContext context, FoodItemOut item) {
-  final l10n = AppLocalizations.of(context)!;
-  final locale = Localizations.localeOf(context).toString();
-  return '${NumberFormat.decimalPattern(locale).format(item.quantity)} '
-      '${l10n.foodUnitName(item.unit.name)}';
-}
+String foodQuantityLabel(BuildContext context, FoodItemOut item) =>
+    formatPantryAmount(context, item.quantity, item.unit);
 
 /// Screen-reader summary for an item card/row.
 String foodItemSemanticsLabel(BuildContext context, FoodItemOut item) {

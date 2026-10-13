@@ -18,11 +18,11 @@ class RecipesRepository {
 
   final Dio _dio;
 
-  /// Servings used when a create omits them. The backend's `servings`
-  /// column defaults to 4, but a JSON `null` decodes to Go's `0` and is
-  /// written as-is, which later makes add-to-list fail with 422 ("recipe
-  /// has invalid servings value").
-  static const int defaultServings = 4;
+  /// Servings used when a create omits them; 2, like the web app. The
+  /// backend's `servings` column defaults to 4, but a JSON `null` decodes to
+  /// Go's `0` and is written as-is, which later makes add-to-list fail with
+  /// 422 ("recipe has invalid servings value").
+  static const int defaultServings = 2;
 
   /// `uuid.Nil`: the only way to *clear* an ingredient's food/supplies link.
   /// The backend leaves the link untouched when the field is `null`.
@@ -311,6 +311,22 @@ class RecipesRepository {
     await _guard(
       () => _dio.delete<void>(
         PantryApiPaths.recipeStep(stepId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// PUT /recipes/{id}/ingredients/reorder with every ingredient id in the
+  /// new order (422 when the list doesn't match the recipe's ingredients).
+  Future<void> reorderIngredients(
+    String recipeId,
+    List<String> ingredientIds, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        PantryApiPaths.recipeIngredientsReorder(recipeId),
+        data: <String, dynamic>{'ingredientIds': ingredientIds},
         cancelToken: cancelToken,
       ),
     );
@@ -634,7 +650,8 @@ class RecipesRepository {
   /// enum values (an unknown or empty unit becomes `pieces`, the schema
   /// default). An invalid unit otherwise fails the whole write, and for an
   /// import rolls back the entire recipe.
-  static String normalizeUnit(String unit) => PantryUnit.fromJson(unit).toJson();
+  static String normalizeUnit(String unit) =>
+      PantryUnit.fromJson(unit).toJson();
 
   /// Makes an add-to-list body acceptable to the backend, which rejects with
   /// 400: an empty or duplicated ingredientId, a negative quantity, and a

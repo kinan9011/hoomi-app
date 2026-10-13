@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../settings/controllers/active_group_notifier.dart';
 import '../models/item_models.dart';
@@ -18,6 +19,7 @@ class MaintenanceTabState {
     required this.isSubmitting,
     this.error,
     this.mutationError,
+    this.queuedOffline = false,
   });
 
   const MaintenanceTabState.initial(this.itemId)
@@ -25,7 +27,8 @@ class MaintenanceTabState {
       entries = const <MaintenanceEntrySummary>[],
       isSubmitting = false,
       error = null,
-      mutationError = null;
+      mutationError = null,
+      queuedOffline = false;
 
   final String itemId;
   final MaintenanceTabStatus status;
@@ -33,6 +36,9 @@ class MaintenanceTabState {
   final bool isSubmitting;
   final Object? error;
   final Object? mutationError;
+
+  /// The last save or delete is waiting in the offline outbox.
+  final bool queuedOffline;
 
   MaintenanceTabState copyWith({
     MaintenanceTabStatus? status,
@@ -42,6 +48,7 @@ class MaintenanceTabState {
     bool clearError = false,
     Object? mutationError,
     bool clearMutationError = false,
+    bool? queuedOffline,
   }) {
     return MaintenanceTabState(
       itemId: itemId,
@@ -52,6 +59,7 @@ class MaintenanceTabState {
       mutationError: clearMutationError
           ? null
           : (mutationError ?? this.mutationError),
+      queuedOffline: queuedOffline ?? this.queuedOffline,
     );
   }
 }
@@ -83,6 +91,9 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
 
   final ItemsRepository _repository;
   final CancelToken _cancelToken;
+
+  /// The last save or delete is waiting in the offline outbox.
+  bool get lastSaveQueued => state.queuedOffline;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -116,7 +127,8 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     }
   }
 
-  /// Returns true when the server accepted the entry.
+  /// Returns true when the server accepted the entry, or it was saved
+  /// offline ([MaintenanceTabState.queuedOffline]).
   Future<bool> createEntry(MaintenanceEntryCreate request) {
     return _mutateThenReload(
       'createEntry',
@@ -128,7 +140,8 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     );
   }
 
-  /// Returns true when the server accepted the update.
+  /// Returns true when the server accepted the update, or it was saved
+  /// offline ([MaintenanceTabState.queuedOffline]).
   Future<bool> updateEntry(String entryId, MaintenanceEntryUpdate request) {
     return _mutateThenReload(
       'updateEntry',
@@ -144,9 +157,15 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     String label,
     Future<Object?> Function() mutation,
   ) async {
-    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+    state = state.copyWith(
+      isSubmitting: true,
+      clearMutationError: true,
+      queuedOffline: false,
+    );
     try {
       await mutation();
+    } on QueuedOfflineException {
+      if (mounted) state = state.copyWith(queuedOffline: true);
     } catch (error) {
       printError(error, null, '[MaintenanceTabController] $label failed');
       if (mounted) {
@@ -175,6 +194,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     state = state.copyWith(
       isSubmitting: true,
       clearMutationError: true,
+      queuedOffline: false,
       entries: optimistic,
     );
 
@@ -184,6 +204,11 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
         cancelToken: _cancelToken,
       );
       if (mounted) state = state.copyWith(isSubmitting: false);
+      return true;
+    } on QueuedOfflineException {
+      if (mounted) {
+        state = state.copyWith(isSubmitting: false, queuedOffline: true);
+      }
       return true;
     } catch (error) {
       printError(error, null, '[MaintenanceTabController] deleteEntry failed');

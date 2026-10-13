@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../items/data/items_repository.dart';
+import '../../items/models/item_collection_match.dart';
 import '../../items/models/item_models.dart';
 import '../models/scan_result.dart';
 import 'scan_payload.dart';
@@ -19,8 +20,10 @@ final scannerControllerProvider = Provider<ScannerController>((ref) {
 /// Resolves a scanned/typed value to something the app can open.
 ///
 /// Every lookup is scoped to the active collection by the X-Tenant header the
-/// Dio interceptors attach, so a label from another collection resolves to
-/// [ScanResultType.unavailable] rather than leaking data.
+/// Dio interceptors attach. When an item/asset label misses there, the
+/// server's locate endpoint says which of the user's OWN viewable collections
+/// hold it ([ScanResultType.otherCollection]); otherwise it is
+/// [ScanResultType.unavailable].
 class ScannerController {
   const ScannerController(this._repository, this._cancelToken);
 
@@ -39,24 +42,44 @@ class ScannerController {
       case ScanPayloadKind.location:
         return ScanResult.locationMatch(payload.value);
       case ScanPayloadKind.item:
-        return _guard(raw, onMissing: ScanResult.unavailable(raw), () async {
-          final item = await _repository.fetchItem(
-            payload.value,
-            cancelToken: _cancelToken,
-          );
-          return ScanResult.hoomiMatch(item.id);
-        });
+        final elsewhere = _elsewhere(
+          raw,
+          () =>
+              _repository.locateItem(payload.value, cancelToken: _cancelToken),
+        );
+        final result = await _guard(
+          raw,
+          onMissing: ScanResult.unavailable(raw),
+          () async {
+            final item = await _repository.fetchItem(
+              payload.value,
+              cancelToken: _cancelToken,
+            );
+            return ScanResult.hoomiMatch(item.id);
+          },
+        );
+        return result.type == ScanResultType.unavailable ? elsewhere() : result;
       case ScanPayloadKind.assetId:
-        return _guard(raw, onMissing: ScanResult.unavailable(raw), () async {
-          // GET /api/v1/assets/{id} — tenant-scoped, 200 + empty list when
-          // nothing in this collection carries the asset ID.
-          final page = await _repository.fetchItemsByAssetId(
-            payload.value,
-            cancelToken: _cancelToken,
-          );
-          if (page.items.isEmpty) return ScanResult.unavailable(raw);
-          return ScanResult.hoomiMatch(page.items.first.id);
-        });
+        final elsewhere = _elsewhere(
+          raw,
+          () =>
+              _repository.locateAsset(payload.value, cancelToken: _cancelToken),
+        );
+        final result = await _guard(
+          raw,
+          onMissing: ScanResult.unavailable(raw),
+          () async {
+            // GET /api/v1/assets/{id} — tenant-scoped, 200 + empty list when
+            // nothing in this collection carries the asset ID.
+            final page = await _repository.fetchItemsByAssetId(
+              payload.value,
+              cancelToken: _cancelToken,
+            );
+            if (page.items.isEmpty) return ScanResult.unavailable(raw);
+            return ScanResult.hoomiMatch(page.items.first.id);
+          },
+        );
+        return result.type == ScanResultType.unavailable ? elsewhere() : result;
       case ScanPayloadKind.barcode:
         return _guard(raw, onMissing: ScanResult.notFound(raw), () async {
           final page = await _repository.fetchItems(
@@ -74,6 +97,26 @@ class ScannerController {
         });
     }
   }
+
+  /// Asks the server which of the user's collections hold the label. Any
+  /// failure (offline, older server without the endpoint) keeps the plain
+  /// "unavailable" answer.
+  Future<ScanResult> Function() _elsewhere(
+    String raw,
+    Future<List<ItemCollectionMatch>> Function() locate,
+  ) => () async {
+    try {
+      final matches = await locate();
+      return matches.isEmpty
+          ? ScanResult.unavailable(raw)
+          : ScanResult.otherCollection(matches, raw);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) rethrow;
+      return ScanResult.unavailable(raw);
+    } catch (_) {
+      return ScanResult.unavailable(raw);
+    }
+  };
 
   Future<ScanResult> _guard(
     String raw,

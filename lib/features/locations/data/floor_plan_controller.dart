@@ -1,11 +1,14 @@
 import 'dart:async';
-import 'dart:typed_data';
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/locations_api_paths.dart';
 import '../../../core/logging/logs.dart';
@@ -254,6 +257,14 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
           );
         }
         completer.complete(true);
+      } on QueuedOfflineException {
+        // Saved offline; the outbox sends it when the connection is back.
+        if (version == _markersVersion) {
+          _update(
+            (s) => s.copyWith(mutationStatus: FloorPlanMutationStatus.success),
+          );
+        }
+        completer.complete(true);
       } catch (error) {
         // Roll back only if no newer edit replaced our optimistic list.
         if (version == _markersVersion) {
@@ -380,26 +391,44 @@ class FloorPlanImage {
   final Size size;
 }
 
+/// Where downloaded floor plan images are kept for offline viewing. Null
+/// turns the cache off (web).
+final floorPlanImageCacheDirProvider = FutureProvider<Directory?>((ref) async {
+  if (kIsWeb) return null;
+  final base = await getApplicationSupportDirectory();
+  return Directory('${base.path}/floor_plans').create(recursive: true);
+});
+
 /// Loads the floor plan image through the authenticated Dio client.
 ///
 /// The image endpoint resolves the plan by the request's tenant; loading it
 /// with a plain image widget sent neither the `X-Tenant` header nor a fresh
 /// token, so a plan in a non-default collection came back 404. Keyed by
 /// `(locationId, floorPlanId)` so a replaced plan re-downloads.
+///
+/// Each download is kept on disk; without a connection the last copy of
+/// this plan is shown instead.
 final floorPlanImageProvider = FutureProvider.autoDispose
     .family<FloorPlanImage, (String, String?)>((ref, key) async {
-      final (locationId, _) = key;
+      final (locationId, planId) = key;
       ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      final response = await ref
-          .watch(dioProvider)
-          .get<List<int>>(
-            LocationsApiPaths.floorPlanImage(locationId),
-            cancelToken: cancelToken,
-            options: Options(responseType: ResponseType.bytes),
-          );
-      final bytes = Uint8List.fromList(response.data ?? const <int>[]);
+      final bytes = await floorPlanBytesWithCache(
+        download: () async {
+          final response = await ref
+              .watch(dioProvider)
+              .get<List<int>>(
+                LocationsApiPaths.floorPlanImage(locationId),
+                cancelToken: cancelToken,
+                options: Options(responseType: ResponseType.bytes),
+              );
+          return Uint8List.fromList(response.data ?? const <int>[]);
+        },
+        cacheDir: ref.read(floorPlanImageCacheDirProvider.future),
+        locationId: locationId,
+        fileName: '${locationId}_${planId ?? 'plan'}',
+      );
       final codec = await ui.instantiateImageCodec(bytes);
       final frame = await codec.getNextFrame();
       final size = Size(
@@ -410,3 +439,48 @@ final floorPlanImageProvider = FutureProvider.autoDispose
       codec.dispose();
       return FloorPlanImage(bytes: bytes, size: size);
     });
+
+/// Downloads the image and keeps it as the location's only cached copy (a
+/// replaced plan's old file is removed). With no connection, returns the
+/// cached copy instead; any answer from the server is rethrown.
+@visibleForTesting
+Future<Uint8List> floorPlanBytesWithCache({
+  required Future<Uint8List> Function() download,
+  required Future<Directory?> cacheDir,
+  required String locationId,
+  required String fileName,
+}) async {
+  try {
+    final bytes = await download();
+    unawaited(_storeFloorPlanImage(cacheDir, locationId, fileName, bytes));
+    return bytes;
+  } on DioException catch (e) {
+    if (e.type == DioExceptionType.cancel || e.response != null) rethrow;
+    final dir = await cacheDir;
+    final file = dir == null ? null : File('${dir.path}/$fileName');
+    if (file == null || !file.existsSync()) rethrow;
+    return file.readAsBytes();
+  }
+}
+
+Future<void> _storeFloorPlanImage(
+  Future<Directory?> cacheDir,
+  String locationId,
+  String fileName,
+  Uint8List bytes,
+) async {
+  try {
+    final dir = await cacheDir;
+    if (dir == null) return;
+    for (final old in dir.listSync().whereType<File>()) {
+      final name = old.uri.pathSegments.last;
+      if (name.startsWith('${locationId}_') && name != fileName) {
+        old.deleteSync();
+      }
+    }
+    await File('${dir.path}/$fileName').writeAsBytes(bytes, flush: true);
+  } catch (e) {
+    // Best effort: the image is already on screen.
+    printLog('[floorPlanImage] cache write failed: $e');
+  }
+}

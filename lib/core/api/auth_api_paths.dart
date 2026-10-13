@@ -16,6 +16,10 @@ abstract final class AuthApiPaths {
       '/api/v1/users/login/'; // + {slug}/callback
   // Mobile social login (A1): one-time code + PKCE verifier → TokenResponse.
   static const String loginExchange = '/api/v1/users/login/exchange';
+  // Passkey sign-in: begin → platform assertion → finish → TokenResponse.
+  static const String webauthnLoginBegin = '/api/v1/users/login/webauthn/begin';
+  static const String webauthnLoginFinish =
+      '/api/v1/users/login/webauthn/finish';
 
   // ── 2FA ───────────────────────────────────────────────────────────────────
   static const String twoFaStatus = '/api/v1/users/self/2fa/status';

@@ -5,6 +5,7 @@ import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/scanner/data/scanner_controller.dart';
 import 'package:hoomi_app/features/scanner/models/scan_result.dart';
+import 'package:hoomi_app/features/items/models/item_collection_match.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockItemsRepository extends Mock implements ItemsRepository {}
@@ -84,6 +85,44 @@ void main() {
       },
     );
 
+    test('an item in another of my collections offers a switch', () async {
+      stubFetchItem(
+        () async => throw const NotFoundException(message: 'not found'),
+      );
+      when(
+        () =>
+            repository.locateItem(uuid, cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => const [
+          ItemCollectionMatch(
+            groupId: 'g2',
+            groupName: 'Cabin',
+            itemId: 'i9',
+            itemName: 'Drill',
+          ),
+        ],
+      );
+
+      final result = await controller.processRawValue(uuid);
+
+      expect(result.type, ScanResultType.otherCollection);
+      expect(result.matches.single.groupName, 'Cabin');
+    });
+
+    test('nothing found anywhere stays unavailable', () async {
+      stubFetchItem(
+        () async => throw const NotFoundException(message: 'not found'),
+      );
+      when(
+        () =>
+            repository.locateItem(uuid, cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const []);
+
+      final result = await controller.processRawValue(uuid);
+
+      expect(result.type, ScanResultType.unavailable);
+    });
+
     test('offline is a retryable lookup failure, not "not found"', () async {
       stubFetchItem(
         () async => throw const NetworkException(message: 'offline'),
@@ -135,6 +174,36 @@ void main() {
           cancelToken: any(named: 'cancelToken'),
         ),
       ).called(1);
+    });
+
+    test('an asset id in another collection offers a switch', () async {
+      when(
+        () => repository.fetchItemsByAssetId(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const ItemsPage(page: 1, pageSize: 1, total: 0, items: []),
+      );
+      when(
+        () => repository.locateAsset(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const [
+          ItemCollectionMatch(
+            groupId: 'g2',
+            groupName: 'Cabin',
+            itemId: 'i9',
+            itemName: 'Drill',
+          ),
+        ],
+      );
+
+      final result = await controller.processRawValue('42');
+
+      expect(result.type, ScanResultType.otherCollection);
     });
 
     test('empty page is unavailable', () async {

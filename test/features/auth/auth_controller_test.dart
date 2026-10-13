@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/core/auth/passkeys.dart';
 import 'package:hoomi_app/core/offline/offline_database_provider.dart';
 import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
@@ -15,10 +16,24 @@ import 'package:hoomi_app/features/preferences/data/preferences_controller.dart'
 import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
 import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:passkeys/types.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}
 
 class _MockAuthTokenStore extends Mock implements AuthTokenStore {}
+
+class _FakePasskeyAuthenticator extends Fake
+    implements PasskeyAuthenticatorInterface {
+  _FakePasskeyAuthenticator(this.onAuthenticate);
+
+  final Future<AuthenticateResponseType> Function(AuthenticateRequestType)
+  onAuthenticate;
+
+  @override
+  Future<AuthenticateResponseType> authenticate(
+    AuthenticateRequestType request,
+  ) => onAuthenticate(request);
+}
 
 class _MockPreferencesRepository extends Mock
     implements PreferencesRepository {}
@@ -48,6 +63,8 @@ void main() {
   late ProviderContainer container;
   late _MockAuthRepository repository;
   late _MockAuthTokenStore tokenStore;
+  late Future<AuthenticateResponseType> Function(AuthenticateRequestType)
+  onPasskey;
 
   const user = AuthUser(
     id: 'user-1',
@@ -81,6 +98,9 @@ void main() {
     container = ProviderContainer(
       overrides: [
         authRepositoryProvider.overrideWithValue(repository),
+        passkeyAuthenticatorProvider.overrideWith(
+          (_) => _FakePasskeyAuthenticator((r) => onPasskey(r)),
+        ),
         preferencesControllerProvider.overrideWith(
           (_) => _StubPreferencesController(),
         ),
@@ -632,6 +652,121 @@ void main() {
 
       expect(controller.state.status, AuthStatus.failure);
       expect(controller.state.errorKind, AuthErrorKind.socialLoginFailed);
+    });
+  });
+
+  group('passkey sign-in', () {
+    final assertion = AuthenticateResponseType(
+      id: 'cred',
+      rawId: 'cred',
+      clientDataJSON: 'cdj',
+      authenticatorData: 'ad',
+      signature: 'sig',
+      userHandle: 'uh',
+    );
+
+    void stubBegin() {
+      when(
+        () => repository.beginPasskeyLogin(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => {
+          'publicKey': {
+            'challenge': 'Y2hhbGxlbmdl',
+            'rpId': 'hoomi.test',
+            'userVerification': 'required',
+          },
+        },
+      );
+    }
+
+    test('signs the server challenge and opens a session', () async {
+      stubBegin();
+      AuthenticateRequestType? sent;
+      onPasskey = (request) async {
+        sent = request;
+        return assertion;
+      };
+      when(
+        () => repository.finishPasskeyLogin(
+          credential: any(named: 'credential'),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => TokenResponse(
+          token: 'Bearer passkey',
+          expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
+        ),
+      );
+      when(
+        () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => user);
+      when(() => tokenStore.writeToken(any())).thenAnswer((_) async {});
+
+      final controller = createController();
+      await controller.loginWithPasskey(keepSignedIn: true);
+
+      expect(sent?.challenge, 'Y2hhbGxlbmdl');
+      expect(sent?.relyingPartyId, 'hoomi.test');
+      final credential =
+          verify(
+                () => repository.finishPasskeyLogin(
+                  credential: captureAny(named: 'credential'),
+                  stayLoggedIn: true,
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as Map<String, dynamic>;
+      expect(credential['id'], 'cred');
+      expect((credential['response'] as Map)['signature'], 'sig');
+      expect(controller.state.status, AuthStatus.authenticated);
+      verify(() => tokenStore.writeToken('Bearer passkey')).called(1);
+    });
+
+    test('closing the passkey sheet returns to the form quietly', () async {
+      stubBegin();
+      onPasskey = (_) async => throw PasskeyAuthCancelledException();
+
+      final controller = createController();
+      await controller.loginWithPasskey(keepSignedIn: false);
+
+      expect(controller.state.status, AuthStatus.unauthenticated);
+      expect(controller.state.errorKind, isNull);
+    });
+
+    test('a server without passkeys reports them unavailable', () async {
+      when(
+        () => repository.beginPasskeyLogin(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        const ServerException(message: '', code: 'webauthn_not_configured'),
+      );
+
+      final controller = createController();
+      await controller.loginWithPasskey(keepSignedIn: false);
+
+      expect(controller.state.status, AuthStatus.failure);
+      expect(controller.state.errorKind, AuthErrorKind.passkeyUnavailable);
+    });
+
+    test('a rejected assertion is a passkey failure', () async {
+      stubBegin();
+      onPasskey = (_) async => assertion;
+      when(
+        () => repository.finishPasskeyLogin(
+          credential: any(named: 'credential'),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const SessionExpiredException(message: ''));
+
+      final controller = createController();
+      await controller.loginWithPasskey(keepSignedIn: false);
+
+      expect(controller.state.errorKind, AuthErrorKind.passkeyFailed);
     });
   });
 }

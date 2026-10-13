@@ -9,6 +9,7 @@ import '../../../core/api/auth_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/items_api_paths.dart';
 import '../../../core/logging/logs.dart';
+import '../models/item_collection_match.dart';
 import '../models/item_models.dart';
 
 final itemsRepositoryProvider = Provider<ItemsRepository>((ref) {
@@ -382,6 +383,33 @@ class ItemsRepository {
       ),
     );
     return ItemsPage.fromJson(response.data ?? const {});
+  }
+
+  /// Collections of this user that hold item [id] (empty when none, or the
+  /// item is unknown). For a scan that missed in the active collection.
+  Future<List<ItemCollectionMatch>> locateItem(
+    String id, {
+    CancelToken? cancelToken,
+  }) => _locate(ItemsApiPaths.itemLocate(id), cancelToken);
+
+  /// Collections of this user with an item carrying [assetId] (asset ids are
+  /// per collection, so several can match).
+  Future<List<ItemCollectionMatch>> locateAsset(
+    String assetId, {
+    CancelToken? cancelToken,
+  }) => _locate(ItemsApiPaths.assetLocate(assetId), cancelToken);
+
+  Future<List<ItemCollectionMatch>> _locate(
+    String path,
+    CancelToken? cancelToken,
+  ) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(path, cancelToken: cancelToken),
+    );
+    return [
+      for (final e in response.data ?? const [])
+        if (e is Map<String, dynamic>) ItemCollectionMatch.fromJson(e),
+    ];
   }
 
   // Phase 11: Lending

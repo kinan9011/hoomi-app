@@ -362,13 +362,18 @@ class HoomiOneUiViewingHeader extends StatelessWidget {
                       ).clamp(maxScaleFactor: 1.3),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    subtitle,
-                    style: HoomiOneUi.body(
-                      context,
-                    )?.copyWith(color: colorScheme.onSurfaceVariant),
-                  ),
+                  // The tagline is decoration. At large text on a phone it
+                  // filled the first screen (8 lines at 2x on 320dp), so the
+                  // content started below the fold; the title stays.
+                  if (!(largeText && compactPortrait)) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      subtitle,
+                      style: HoomiOneUi.body(
+                        context,
+                      )?.copyWith(color: colorScheme.onSurfaceVariant),
+                    ),
+                  ],
                 ],
               );
               if (action == null) return heading;

@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
+import 'package:hoomi_app/core/offline/outbox_controller.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/features/supplies/data/cached_supplies_repository.dart';
 import 'package:hoomi_app/features/supplies/data/supplies_repository.dart';
@@ -18,6 +19,17 @@ void main() {
       const SupplyItemCreate(
         name: 'fb',
         description: 'd',
+        unit: PantryUnit.piece,
+        lowStockThreshold: 0,
+        notes: '',
+        icon: '',
+      ),
+    );
+    registerFallbackValue(const SupplyConsumeRequest(quantity: 1));
+    registerFallbackValue(
+      const SupplyItemUpdate(
+        name: 'fb',
+        description: '',
         unit: PantryUnit.piece,
         lowStockThreshold: 0,
         notes: '',
@@ -223,6 +235,114 @@ void main() {
         ),
       );
       expect(result.id, 'new');
+    });
+  });
+
+  group('offline writes (outbox)', () {
+    late CachedSuppliesRepository offline;
+
+    final offlineError = DioException.connectionError(
+      requestOptions: RequestOptions(path: '/supplies'),
+      reason: 'offline',
+    );
+
+    setUp(() async {
+      offline = CachedSuppliesRepository(
+        inner: inner,
+        db: db,
+        activeGroupId: () => activeGroupId,
+        outbox: OutboxController(
+          db: db,
+          activeGroupId: () => activeGroupId,
+          sessionIdProvider: () => 's',
+        ),
+      );
+      when(
+        () => inner.fetchSupplyItem(
+          'sup-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleItem().copyWith(quantity: 5));
+      await offline.fetchSupplyItem('sup-1');
+      when(
+        () => inner.fetchSupplyItem(
+          'sup-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+    });
+
+    test('consume offline is queued and lowers the cached stock', () async {
+      when(
+        () => inner.consumeSupplyItem(
+          'sup-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+
+      await expectLater(
+        offline.consumeSupplyItem(
+          'sup-1',
+          const SupplyConsumeRequest(quantity: 2),
+        ),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+
+      final row = (await db.select(db.outboxEntries).get()).single;
+      expect(row.entityType, CachedSuppliesRepository.outboxStockType);
+      expect(row.status, 'pending');
+      expect((await offline.fetchSupplyItem('sup-1')).quantity, 3);
+    });
+
+    test('an offline edit is queued and shown from the cache', () async {
+      when(
+        () => inner.updateSupplyItem(
+          'sup-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+
+      await expectLater(
+        offline.updateSupplyItem(
+          'sup-1',
+          const SupplyItemUpdate(
+            name: 'AAA batteries',
+            description: '',
+            unit: PantryUnit.piece,
+            lowStockThreshold: 4,
+            notes: '',
+            icon: '',
+          ),
+        ),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+      final cached = await offline.fetchSupplyItem('sup-1');
+      expect(cached.name, 'AAA batteries');
+      expect(cached.lowStockThreshold, 4);
+    });
+
+    test('a timeout is not queued for a stock move (no double apply)', () {
+      when(
+        () => inner.consumeSupplyItem(
+          'sup-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: '/supplies'),
+          type: DioExceptionType.receiveTimeout,
+        ),
+      );
+      expect(
+        offline.consumeSupplyItem(
+          'sup-1',
+          const SupplyConsumeRequest(quantity: 1),
+        ),
+        throwsA(isA<DioException>()),
+      );
     });
   });
 }

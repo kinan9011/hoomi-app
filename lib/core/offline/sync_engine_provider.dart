@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/items/data/items_repository.dart';
+import '../../features/locations/data/locations_repository.dart';
 import '../../features/maintenance/data/maintenance_repository.dart';
 import '../../features/recipes/data/recipes_repository.dart';
+import '../../features/supplies/data/supplies_repository.dart';
 import '../../features/templates/data/templates_repository.dart';
 import '../../features/wardrobe/data/wardrobe_items_repository.dart';
 import '../api/dio_provider.dart';
@@ -47,6 +49,8 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
     // Wave 7: raw (never cached) repository, so replaying an outbox entry
     // can never re-trigger another outbox enqueue.
     wardrobeItemsRepository: WardrobeItemsRepository(ref.watch(dioProvider)),
+    locationsRepository: LocationsRepository(ref.watch(dioProvider)),
+    suppliesRepository: SuppliesRepository(ref.watch(dioProvider)),
   );
 
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {

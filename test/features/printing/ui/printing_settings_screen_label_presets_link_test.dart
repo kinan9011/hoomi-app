@@ -7,13 +7,14 @@ void main() {
     expect(Routes.printingLabelPresets_, '/3d-printing/label-presets');
   });
 
-  test('label presets RouteSpec is generated with back-button chrome', () {
+  // The screen draws its own AppBar, so the shell adds no chrome.
+  test('label presets RouteSpec is generated without shell chrome', () {
     final spec = routeManifest.firstWhere(
       (r) => r.id == 'printingLabelPresets',
       orElse: () => throw StateError('missing'),
     );
     expect(spec.path, '/3d-printing/label-presets');
-    expect(spec.showBackButton, isTrue);
+    expect(spec.showBackButton, isFalse);
     expect(spec.showDrawer, isFalse);
     expect(spec.parent, 'printingRoot');
   });

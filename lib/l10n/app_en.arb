@@ -3903,8 +3903,8 @@
   "itemsSortNewest": "Newest Items",
   "itemsSortTooltip": "Sort Inventory Results",
   "itemsSortUpdated": "Recently Updated",
-  "itemsSortValueHigh": "Value: High to Low",
-  "itemsSortValueLow": "Value: Low to High",
+  "itemsSortValueHigh": "Price: High to Low",
+  "itemsSortValueLow": "Price: Low to High",
   "itemsTableColCategory": "Category",
   "@itemsTableColCategory": {
     "description": "Table column header: item category."
@@ -3921,7 +3921,7 @@
   "@itemsTableColName": {
     "description": "Table column header: item name."
   },
-  "itemsTableColValue": "Value",
+  "itemsTableColValue": "Price",
   "@itemsTableColValue": {
     "description": "Table column header: item monetary value."
   },
@@ -18044,5 +18044,23 @@
   "itemsTabNoPermission": "You don't have permission to see this in this collection.",
   "tagsNameTaken": "A tag with this name already exists. Choose another name.",
   "tagsNoLongerExists": "This tag no longer exists. It may have been deleted on another device.",
-  "templatesStaleReference": "The chosen location or a tag no longer exists. Pick another one and try again."
+  "templatesStaleReference": "The chosen location or a tag no longer exists. Pick another one and try again.",
+  "authPasskeySignIn": "Sign in with a passkey",
+  "authPasskeyFailed": "That passkey didn't work. Try again, or sign in with your password.",
+  "authPasskeyUnavailable": "Passkeys aren't available on this server or device. Sign in with your password.",
+  "profilePasskeyAdd": "Add a passkey",
+  "profilePasskeyAdded": "Passkey added",
+  "profilePasskeyNone": "Sign in with your fingerprint, face or screen lock instead of a password.",
+  "profilePasskeyAddFailed": "The passkey wasn't added. Try again.",
+  "profilePasskeyAlreadyAdded": "This device already has a passkey for your account.",
+  "recipeCreateReorderIngredientTooltip": "Drag to reorder ingredient",
+  "recipeFormReorderIngredientsFailed": "Could not reorder the ingredients. Try again.",
+  "pantrySuppliesDiscardChangesTitle": "Discard changes?",
+  "pantrySuppliesDiscardChangesBody": "Your unsaved changes to this supply will be lost.",
+  "pantrySuppliesDiscardAction": "Discard",
+  "pantrySuppliesKeepEditing": "Keep editing",
+  "scannerOtherCollectionTitle": "In another collection",
+  "scannerOtherCollectionBody": "This item isn't in the collection you're viewing. Switch collections to open it.",
+  "scannerOtherCollectionOpen": "Switch and open",
+  "scannerOtherCollectionSwitchFailed": "Couldn't switch collections. Try again."
 }

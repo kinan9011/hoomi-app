@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/time/device_time_zone.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/notifications_api_paths.dart';
@@ -15,11 +16,13 @@ final notificationsRepositoryProvider = Provider<NotificationsRepository>((
   return NotificationsRepository(ref.watch(dioProvider));
 });
 
-/// The quiet-hours zone (SN16) for a device at UTC [offset]. The app has no
-/// time-zone plugin, so the device's IANA name is unknown; a whole-hour
-/// offset maps to `Etc/GMT∓N` (IANA inverts the sign). Null for other
-/// offsets. It follows DST changes the next time the settings are saved.
+/// The quiet-hours zone (SN16) for this device: its IANA name
+/// ([DeviceTimeZone]) when known. Otherwise a whole-hour UTC [offset] maps to
+/// `Etc/GMT∓N` (IANA inverts the sign), which does not follow DST; null for
+/// other offsets.
 String? deviceQuietHoursTimeZone(Duration offset) {
+  final device = DeviceTimeZone.name;
+  if (device != null) return device;
   if (offset.inMinutes % 60 != 0) return null;
   final hours = offset.inHours;
   if (hours == 0) return 'Etc/UTC';
@@ -237,14 +240,18 @@ class NotificationsRepository {
   /// PUT /api/v1/users/self/notification-channels.
   ///
   /// A `null` quiet-hours time clears it (SN15). [NotificationChannelSettings.timeZone]
-  /// is refreshed from the device unless it holds a real IANA zone set
-  /// elsewhere (see [deviceQuietHoursTimeZone]). [now] is for tests.
+  /// is set to the device's IANA zone when known; without it, an `Etc/`
+  /// offset zone is refreshed from the device and a real IANA zone set
+  /// elsewhere is kept (see [deviceQuietHoursTimeZone]). [now] is for tests.
   Future<NotificationChannelSettings> updateChannelSettings(
     NotificationChannelSettings settings, {
     DateTime? now,
   }) async {
     final stored = settings.timeZone;
-    final timeZone = (stored == null || stored.startsWith('Etc/'))
+    final timeZone =
+        (DeviceTimeZone.name != null ||
+            stored == null ||
+            stored.startsWith('Etc/'))
         ? deviceQuietHoursTimeZone((now ?? DateTime.now()).timeZoneOffset) ??
               stored
         : stored;

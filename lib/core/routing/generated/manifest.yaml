@@ -554,7 +554,7 @@ routes:
     screen: PrintingLabelPresetsScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingSpoolDetail
     path: /3d-printing/:id
     module: threeDPrinting

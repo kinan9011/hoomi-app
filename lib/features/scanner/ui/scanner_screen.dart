@@ -8,9 +8,13 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/analytics/analytics_service.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../items/models/item_collection_match.dart';
+import '../../settings/controllers/active_group_notifier.dart';
+import '../../settings/data/settings_repository.dart';
 import '../data/scanner_controller.dart';
 import '../models/scan_result.dart';
 import 'widgets/scan_not_found_sheet.dart';
+import 'widgets/scan_other_collection_sheet.dart';
 import 'widgets/scanner_camera_view.dart';
 
 /// General-purpose scanner (bottom-bar scan button, `/scan`).
@@ -84,12 +88,44 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
           rawValue: result.rawValue ?? rawValue,
           unavailable: true,
         );
+      case ScanResultType.otherCollection:
+        final match = await showScanOtherCollectionSheet(
+          context,
+          matches: result.matches,
+        );
+        if (match == null || !mounted) return;
+        if (await _switchTo(match)) {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.groupSwitchedSuccess(match.groupName))),
+          );
+          await router.push<void>(Routes.itemsDetail_(id: match.itemId));
+        } else {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.scannerOtherCollectionSwitchFailed)),
+          );
+        }
       case ScanResultType.lookupFailed:
         messenger.showSnackBar(
           SnackBar(content: Text(l10n.scannerLookupFailed)),
         );
       case ScanResultType.unknown:
         messenger.showSnackBar(SnackBar(content: Text(l10n.scanUnknownCode)));
+    }
+  }
+
+  /// Makes [match]'s collection the active one. The membership list gives
+  /// the full collection record the switcher needs.
+  Future<bool> _switchTo(ItemCollectionMatch match) async {
+    try {
+      final groups = await ref
+          .read(settingsRepositoryProvider)
+          .fetchAllGroups();
+      final group = groups.where((g) => g.id == match.groupId).firstOrNull;
+      if (group == null) return false;
+      await ref.read(activeGroupNotifierProvider.notifier).setGroup(group);
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 }

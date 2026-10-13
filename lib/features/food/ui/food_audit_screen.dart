@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/pantry/pantry_quantity_format.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -1246,10 +1247,8 @@ class _AuditEntryViewData {
   ].join(' ').toLowerCase();
 }
 
-String _formatQuantity(BuildContext context, _AuditEntryViewData entry) {
-  final locale = Localizations.localeOf(context).toString();
-  return '${NumberFormat.decimalPattern(locale).format(entry.quantity)} ${entry.unitName}';
-}
+String _formatQuantity(BuildContext context, _AuditEntryViewData entry) =>
+    formatPantryQuantityWithUnit(context, entry.quantity, entry.unitName);
 
 String _formatAuditDate(BuildContext context, DateTime? value) {
   if (value == null) {

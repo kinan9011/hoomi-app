@@ -2,24 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/auth/passkeys.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../auth/data/social_login.dart';
 import '../../data/security_controller.dart';
 import '../../models/security_models.dart';
 import 'reauth_dialog.dart';
 import 'security_method_card.dart';
+import 'security_totp_section.dart';
 
-/// Registered passkeys: rename and remove (PR5). Adding one needs the
-/// platform WebAuthn ceremony, which the app can't run (no passkey plugin),
-/// so the card only appears when the account already has passkeys.
+/// Passkeys: add (platform WebAuthn ceremony), rename and remove (PR5).
 /// Loading/error states are shown once by the authenticator section.
-class SecurityWebAuthnSection extends ConsumerWidget {
+class SecurityWebAuthnSection extends ConsumerStatefulWidget {
   const SecurityWebAuthnSection({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SecurityWebAuthnSection> createState() =>
+      _SecurityWebAuthnSectionState();
+}
+
+class _SecurityWebAuthnSectionState
+    extends ConsumerState<SecurityWebAuthnSection> {
+  bool _adding = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final loaded = ref.watch(
+      securityControllerProvider.select((state) => state.status.hasValue),
+    );
     final count = ref.watch(
       securityControllerProvider.select(
         (state) => state.status.valueOrNull?.webauthnCount ?? 0,
@@ -28,23 +41,70 @@ class SecurityWebAuthnSection extends ConsumerWidget {
     final passkeys = ref.watch(
       securityControllerProvider.select((state) => state.passkeys),
     );
-    if (count == 0 && passkeys.isEmpty) return const SizedBox.shrink();
+    final canAdd = passkeysSupportedPlatform;
+    if (!loaded || (count == 0 && passkeys.isEmpty && !canAdd)) {
+      return const SizedBox.shrink();
+    }
 
     return SecurityMethodCard(
       icon: Icons.fingerprint,
       title: l10n.securityPasskeyTitle,
       children: [
         SecurityMethodBody(
-          l10n.securityPasskeysRegistered(
-            passkeys.isEmpty ? count : passkeys.length,
-          ),
+          count == 0 && passkeys.isEmpty
+              ? l10n.profilePasskeyNone
+              : l10n.securityPasskeysRegistered(
+                  passkeys.isEmpty ? count : passkeys.length,
+                ),
         ),
         for (final passkey in passkeys)
           _PasskeyTile(key: ValueKey(passkey.id), passkey: passkey),
         const SizedBox(height: HoomiSpacing.sm),
-        SecurityMethodBody(l10n.profilePasskeyAddOnWeb),
+        if (canAdd)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              key: const Key('security.passkey.add'),
+              onPressed: _adding ? null : _add,
+              icon: const Icon(Icons.add),
+              label: Text(l10n.profilePasskeyAdd),
+            ),
+          )
+        else
+          SecurityMethodBody(l10n.profilePasskeyAddOnWeb),
       ],
     );
+  }
+
+  Future<void> _add() async {
+    final l10n = AppLocalizations.of(context)!;
+    final notifier = ref.read(securityControllerProvider.notifier);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _adding = true);
+    try {
+      final result = await withReauth(
+        context,
+        (reauth) =>
+            notifier.addPasskey(name: hoomiDeviceLabel(), reauth: reauth),
+      );
+      if (result == null || !mounted) return;
+      final (outcome, codes) = result;
+      final message = switch (outcome) {
+        PasskeyAddOutcome.added => l10n.profilePasskeyAdded,
+        PasskeyAddOutcome.cancelled => null,
+        PasskeyAddOutcome.alreadyAdded => l10n.profilePasskeyAlreadyAdded,
+        PasskeyAddOutcome.unavailable => l10n.authPasskeyUnavailable,
+        PasskeyAddOutcome.failed => l10n.profilePasskeyAddFailed,
+      };
+      if (message != null) {
+        messenger.showSnackBar(SnackBar(content: Text(message)));
+      }
+      if (codes.isNotEmpty && mounted) {
+        await showRecoveryCodesSheet(context, codes);
+      }
+    } finally {
+      if (mounted) setState(() => _adding = false);
+    }
   }
 }
 

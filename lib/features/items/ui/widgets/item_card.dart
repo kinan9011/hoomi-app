@@ -64,7 +64,7 @@ class ItemCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final currencyFormat = _getCurrencyFormat(locale);
-    final value = item.insuranceValue ?? item.purchasePrice;
+    final value = item.purchasePrice;
 
     final baseUrl = ref.watch(currentBaseUrlProvider);
     final imageUrl = _thumbUrl(item, baseUrl);

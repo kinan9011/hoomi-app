@@ -1,3 +1,5 @@
+import '../../items/models/item_collection_match.dart';
+
 enum ScanResultType {
   /// A Hoomi item label (UUID or asset ID) resolved in the current collection.
   hoomiMatch,
@@ -18,6 +20,10 @@ enum ScanResultType {
   /// collection (deleted, or it belongs to another collection).
   unavailable,
 
+  /// A Hoomi item/asset label that is not in the current collection but is
+  /// in other collections of this user — offer to switch ([matches]).
+  otherCollection,
+
   /// The lookup failed (offline, server error) — the user can retry.
   lookupFailed,
 
@@ -26,7 +32,12 @@ enum ScanResultType {
 }
 
 class ScanResult {
-  const ScanResult._({required this.type, this.targetId, this.rawValue});
+  const ScanResult._({
+    required this.type,
+    this.targetId,
+    this.rawValue,
+    this.matches = const [],
+  });
 
   const ScanResult.hoomiMatch(String itemId)
     : this._(type: ScanResultType.hoomiMatch, targetId: itemId);
@@ -50,6 +61,15 @@ class ScanResult {
   const ScanResult.unavailable(String rawValue)
     : this._(type: ScanResultType.unavailable, rawValue: rawValue);
 
+  const ScanResult.otherCollection(
+    List<ItemCollectionMatch> matches,
+    String rawValue,
+  ) : this._(
+        type: ScanResultType.otherCollection,
+        rawValue: rawValue,
+        matches: matches,
+      );
+
   const ScanResult.lookupFailed(String rawValue)
     : this._(type: ScanResultType.lookupFailed, rawValue: rawValue);
 
@@ -61,6 +81,9 @@ class ScanResult {
   /// The resolved item / location / spool ID, when [type] is a match.
   final String? targetId;
   final String? rawValue;
+
+  /// Where the item is instead, for [ScanResultType.otherCollection].
+  final List<ItemCollectionMatch> matches;
 
   /// The resolved item ID for [ScanResultType.hoomiMatch] and
   /// [ScanResultType.barcodeMatch]; `null` otherwise.

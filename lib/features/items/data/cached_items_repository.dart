@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:drift/drift.dart' show StringExpressionOperators;
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/events/local_mutation_event.dart';
@@ -18,6 +19,7 @@ import '../../../core/offline/outbox_operation.dart';
 import '../../../core/offline/pending_sync_guard.dart';
 import '../../../core/offline/pending_sync_registry.dart';
 import '../../locations/data/items_sort.dart';
+import '../models/item_collection_match.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -458,6 +460,19 @@ class CachedItemsRepository implements ItemsRepository {
     );
   }
 
+  // Cross-collection lookups are never cached: they answer "where is it now".
+  @override
+  Future<List<ItemCollectionMatch>> locateItem(
+    String id, {
+    CancelToken? cancelToken,
+  }) => _inner.locateItem(id, cancelToken: cancelToken);
+
+  @override
+  Future<List<ItemCollectionMatch>> locateAsset(
+    String assetId, {
+    CancelToken? cancelToken,
+  }) => _inner.locateAsset(assetId, cancelToken: cancelToken);
+
   @override
   Future<ItemsPage> fetchItemsByAssetId(
     String assetId, {
@@ -868,27 +883,150 @@ class CachedItemsRepository implements ItemsRepository {
     cancelToken: cancelToken,
   );
 
+  // ─── Maintenance (outbox): the item tab's form works offline ────────
+  // Rows use the maintenance module's entity type, so the SyncEngine replays
+  // them through the same endpoints (`create` posts to the item).
+
+  static const _maintenanceEntityType = 'maintenance_entry';
+
   @override
   Future<MaintenanceEntrySummary> createMaintenanceEntry(
     String itemId,
     MaintenanceEntryCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createMaintenanceEntry(itemId, request, cancelToken: cancelToken);
+  }) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.createMaintenanceEntry(
+        itemId,
+        request,
+        cancelToken: cancelToken,
+      );
+    }
+    // ponytail: no optimistic row — a placeholder id could be edited or
+    // deleted before the server assigns the real one. It shows after sync.
+    final record = await outbox.enqueue(
+      entityType: _maintenanceEntityType,
+      entityId: 'new:$itemId:${_clock().microsecondsSinceEpoch}',
+      operation: OutboxOperation.create,
+      payload: {'itemId': itemId, 'request': request.toJson()},
+    );
+    return outbox.dispatch(
+      record,
+      () => _inner.createMaintenanceEntry(
+        itemId,
+        request,
+        cancelToken: cancelToken,
+      ),
+    );
+  }
 
   @override
   Future<MaintenanceEntrySummary> updateMaintenanceEntry(
     String entryId,
     MaintenanceEntryUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateMaintenanceEntry(entryId, request, cancelToken: cancelToken);
+  }) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.updateMaintenanceEntry(
+        entryId,
+        request,
+        cancelToken: cancelToken,
+      );
+    }
+    final groupId = _groupId();
+    if (groupId != null) {
+      await _patchCachedMaintenance(
+        groupId,
+        entryId,
+        (e) => e.copyWith(
+          name: request.name,
+          scheduledDate: request.scheduledDate,
+          completedDate: request.completedDate,
+          cost: request.cost,
+          description: request.description,
+          recurringIntervalDays: request.recurringIntervalDays,
+        ),
+      );
+    }
+    final record = await outbox.enqueue(
+      entityType: _maintenanceEntityType,
+      entityId: entryId,
+      operation: OutboxOperation.update,
+      payload: {
+        'id': entryId,
+        'kind': 'put',
+        'name': request.name,
+        'request': request.toJson(),
+      },
+    );
+    _pendingSyncRegistry?.markPending(entryId);
+    return outbox.dispatch(
+      record,
+      () => _inner.updateMaintenanceEntry(
+        entryId,
+        request,
+        cancelToken: cancelToken,
+      ),
+    );
+  }
 
   @override
   Future<void> deleteMaintenanceEntry(
     String entryId, {
     CancelToken? cancelToken,
-  }) => _inner.deleteMaintenanceEntry(entryId, cancelToken: cancelToken);
+  }) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.deleteMaintenanceEntry(entryId, cancelToken: cancelToken);
+    }
+    final record = await outbox.enqueue(
+      entityType: _maintenanceEntityType,
+      entityId: entryId,
+      operation: OutboxOperation.delete,
+      payload: {'id': entryId},
+    );
+    final groupId = _groupId();
+    if (groupId != null) {
+      await _patchCachedMaintenance(groupId, entryId, (_) => null);
+    }
+    _pendingSyncRegistry?.clear(entryId);
+    await outbox.dispatch(
+      record,
+      () => _inner.deleteMaintenanceEntry(entryId, cancelToken: cancelToken),
+    );
+  }
+
+  /// Applies [change] to [entryId] in every cached item maintenance list of
+  /// [groupId]; a null result removes it.
+  Future<void> _patchCachedMaintenance(
+    int groupId,
+    String entryId,
+    MaintenanceEntrySummary? Function(MaintenanceEntrySummary) change,
+  ) async {
+    final rows =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.equals(_entityType))
+              ..where((t) => t.entityId.like('maintenance:%'))
+              ..where((t) => t.deleted.equals(0)))
+            .get();
+    for (final row in rows) {
+      final List<MaintenanceEntrySummary> entries;
+      try {
+        entries = _decodeMaintenanceList(row.payloadJson);
+      } catch (_) {
+        continue;
+      }
+      if (!entries.any((e) => e.id == entryId)) continue;
+      final patched = [
+        for (final e in entries)
+          if (e.id != entryId) e else ?change(e),
+      ];
+      await _writeJson(groupId, row.entityId, _encodeMaintenanceList(patched));
+    }
+  }
 
   @override
   Future<Response<List<int>>> downloadAttachment(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/pantry/pantry_quantity_format.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
@@ -32,14 +33,12 @@ class SupplyItemCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final lowStock =
         item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
-    final quantity = formatSupplyQuantity(context, item.quantity);
-    final unit = l10n.foodUnitName(item.unit.name);
+    final quantity = formatPantryAmount(context, item.quantity, item.unit);
 
     return Semantics(
       button: true,
       // The name first: screen readers otherwise announced only the stock.
-      label:
-          '${item.name}, ${l10n.pantrySuppliesQuantityWithUnit(quantity, unit)}',
+      label: '${item.name}, $quantity',
       child: AbsorbPointer(
         absorbing: isBusy,
         child: Material(
@@ -96,10 +95,7 @@ class SupplyItemCard extends StatelessWidget {
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   Text(
-                                    l10n.pantrySuppliesQuantityWithUnit(
-                                      quantity,
-                                      unit,
-                                    ),
+                                    quantity,
                                     style: HoomiOneUi.body(context)?.copyWith(
                                       color: lowStock
                                           ? colors.warning

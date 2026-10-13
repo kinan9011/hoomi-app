@@ -66,6 +66,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
   /// Step order shown while a reorder request is in flight, so the dragged
   /// step does not jump back until the server confirms.
   List<String>? _stepOrderOverride;
+  List<String>? _ingredientOrderOverride;
 
   bool get _isEdit => widget.recipeId != null;
 
@@ -600,6 +601,42 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
     }
   }
 
+  Future<void> _reorderIngredients(
+    RecipeDetailController controller,
+    List<RecipeIngredientOut> ingredients,
+    int oldIndex,
+    int newIndex,
+  ) async {
+    if (newIndex > oldIndex) newIndex--;
+    if (newIndex == oldIndex) return;
+    final ids = ingredients.map((ingredient) => ingredient.id).toList();
+    ids.insert(newIndex, ids.removeAt(oldIndex));
+    setState(() => _ingredientOrderOverride = ids);
+    await controller.reorderIngredients(ids);
+    if (!mounted) return;
+    final failed =
+        _detailState.ingredientStatus == RecipeMutationStatus.failure;
+    setState(() => _ingredientOrderOverride = null);
+    if (failed) {
+      _showSnackBar(
+        AppLocalizations.of(context)!.recipeFormReorderIngredientsFailed,
+        error: true,
+      );
+    }
+  }
+
+  List<RecipeIngredientOut> _orderedIngredients(
+    List<RecipeIngredientOut> ingredients,
+  ) {
+    final override = _ingredientOrderOverride;
+    if (override == null || override.length != ingredients.length) {
+      return ingredients;
+    }
+    final byId = {for (final i in ingredients) i.id: i};
+    if (!override.every(byId.containsKey)) return ingredients;
+    return [for (final id in override) byId[id]!];
+  }
+
   List<RecipeStepOut> _orderedSteps(List<RecipeStepOut> steps) {
     final override = _stepOrderOverride;
     if (override == null || override.length != steps.length) return steps;
@@ -615,6 +652,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
+    final ingredients = _orderedIngredients(detail.ingredients);
 
     return _ManagementSection(
       child: Column(
@@ -626,7 +664,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
             onAction: () => _showAddIngredientDialog(controller),
           ),
           const SizedBox(height: HoomiSpacing.xs),
-          if (detail.ingredients.isEmpty)
+          if (ingredients.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
               child: Text(
@@ -637,43 +675,65 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
               ),
             )
           else
-            for (var index = 0; index < detail.ingredients.length; index++)
-              DecoratedBox(
-                key: ValueKey(detail.ingredients[index].id),
-                decoration: BoxDecoration(
-                  border: index == detail.ingredients.length - 1
-                      ? null
-                      : Border(bottom: BorderSide(color: colors.hairlineSoft)),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: RecipeIngredientRow(
-                        ingredient: detail.ingredients[index],
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: l10n.recipeCreateEditIngredientTooltip,
-                      icon: const Icon(Icons.edit_outlined),
-                      onPressed: () => _showEditIngredientDialog(
-                        controller,
-                        detail.ingredients[index],
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: l10n.recipeCreateDeleteIngredientTooltip,
-                      icon: Icon(
-                        Icons.delete_outline_rounded,
-                        color: colors.danger,
-                      ),
-                      onPressed: () => _deleteIngredient(
-                        controller,
-                        detail.ingredients[index],
-                      ),
-                    ),
-                  ],
-                ),
+            ReorderableListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: ingredients.length,
+              buildDefaultDragHandles: false,
+              onReorder: (oldIndex, newIndex) => _reorderIngredients(
+                controller,
+                ingredients,
+                oldIndex,
+                newIndex,
               ),
+              itemBuilder: (context, index) {
+                final ingredient = ingredients[index];
+                return DecoratedBox(
+                  key: ValueKey(ingredient.id),
+                  decoration: BoxDecoration(
+                    color: colors.surface,
+                    border: index == ingredients.length - 1
+                        ? null
+                        : Border(
+                            bottom: BorderSide(color: colors.hairlineSoft),
+                          ),
+                  ),
+                  child: Row(
+                    children: [
+                      ReorderableDragStartListener(
+                        index: index,
+                        child: Tooltip(
+                          message: l10n.recipeCreateReorderIngredientTooltip,
+                          child: const SizedBox(
+                            width: 48,
+                            height: 48,
+                            child: Icon(Icons.drag_handle_rounded),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: RecipeIngredientRow(ingredient: ingredient),
+                      ),
+                      IconButton(
+                        tooltip: l10n.recipeCreateEditIngredientTooltip,
+                        icon: const Icon(Icons.edit_outlined),
+                        onPressed: () =>
+                            _showEditIngredientDialog(controller, ingredient),
+                      ),
+                      IconButton(
+                        tooltip: l10n.recipeCreateDeleteIngredientTooltip,
+                        icon: Icon(
+                          Icons.delete_outline_rounded,
+                          color: colors.danger,
+                        ),
+                        onPressed: () =>
+                            _deleteIngredient(controller, ingredient),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
         ],
       ),
     );

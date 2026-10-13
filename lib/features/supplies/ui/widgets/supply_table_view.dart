@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/pantry/pantry_quantity_format.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
@@ -163,10 +164,7 @@ class SupplyTableView extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                l10n.pantrySuppliesQuantityWithUnit(
-                  formatSupplyQuantity(context, item.quantity),
-                  l10n.foodUnitName(item.unit.name),
-                ),
+                formatPantryAmount(context, item.quantity, item.unit),
                 style: TextStyle(
                   color: isLowStock ? colors.warning : colors.inkSoft,
                   fontWeight: isLowStock ? FontWeight.w500 : FontWeight.normal,
@@ -388,10 +386,7 @@ class _MobileDetail extends StatelessWidget {
         break;
       case SupplyTableColumn.quantity:
         icon = Icons.scale_outlined;
-        value = l10n.pantrySuppliesQuantityWithUnit(
-          formatSupplyQuantity(context, item.quantity),
-          l10n.foodUnitName(item.unit.name),
-        );
+        value = formatPantryAmount(context, item.quantity, item.unit);
         if (isLowStock) foreground = colors.warning;
         break;
       case SupplyTableColumn.location:

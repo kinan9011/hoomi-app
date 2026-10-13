@@ -10,10 +10,14 @@ import 'package:flutter/foundation.dart';
 
 import '../../features/items/data/items_repository.dart';
 import '../../features/items/models/item_models.dart';
+import '../../features/locations/data/locations_repository.dart';
+import '../../features/locations/models/location_models.dart';
 import '../../features/maintenance/data/maintenance_repository.dart';
 import '../../features/printing/data/printing_repository.dart';
 import '../../features/printing/models/printing_models.dart';
 import '../../features/recipes/data/recipes_repository.dart';
+import '../../features/supplies/data/supplies_repository.dart';
+import '../../features/supplies/models/supplies_models.dart';
 import '../../features/recipes/models/recipe_models.dart';
 import '../../features/templates/data/templates_repository.dart';
 import '../../features/utilities/data/utilities_repository.dart';
@@ -78,6 +82,8 @@ class SyncEngine {
     RecipesRepository? recipesRepository,
     TemplatesRepository? templatesRepository,
     WardrobeItemsRepository? wardrobeItemsRepository,
+    LocationsRepository? locationsRepository,
+    SuppliesRepository? suppliesRepository,
     DateTime Function()? clock,
     Random? random,
   }) : clock = clock ?? DateTime.now,
@@ -89,6 +95,8 @@ class SyncEngine {
        _recipesRepository = recipesRepository,
        _templatesRepository = templatesRepository,
        _wardrobeItemsRepository = wardrobeItemsRepository,
+       _locationsRepository = locationsRepository,
+       _suppliesRepository = suppliesRepository,
        _db = db;
 
   final ItemsRepository itemsRepository;
@@ -103,6 +111,8 @@ class SyncEngine {
   final RecipesRepository? _recipesRepository;
   final TemplatesRepository? _templatesRepository;
   final WardrobeItemsRepository? _wardrobeItemsRepository;
+  final LocationsRepository? _locationsRepository;
+  final SuppliesRepository? _suppliesRepository;
   final SyncReconciler _reconciler;
   final AppDatabase _db;
 
@@ -351,6 +361,11 @@ class SyncEngine {
         await _dispatchTemplate(record);
       case 'wardrobe_item':
         await _dispatchWardrobe(record);
+      case 'location_floor_markers':
+        await _dispatchFloorMarkers(record);
+      case 'supplies_item':
+      case 'supplies_stock':
+        await _dispatchSupplies(record);
       case 'item':
       default:
         await _dispatchItem(record);
@@ -371,12 +386,16 @@ class SyncEngine {
       );
     }
     final payload = record.payload;
-    final id = payload['id'] as String;
+    final id = payload['id'] as String? ?? record.entityId;
     switch (record.operation) {
       case OutboxOperation.create:
-        // Maintenance entries are not user-creatable in the current UI;
-        // the outbox enqueue path is reserved for future Phase 163+ work.
-        throw StateError('maintenance_entry create not supported');
+        // Queued by the item maintenance form: POST to the item.
+        await itemsRepository.createMaintenanceEntry(
+          payload['itemId'] as String,
+          MaintenanceEntryCreate.fromJson(
+            payload['request'] as Map<String, dynamic>,
+          ),
+        );
       case OutboxOperation.update:
         final kind = payload['kind'] as String? ?? 'put';
         final request = payload['request'];
@@ -410,6 +429,55 @@ class SyncEngine {
       case OutboxOperation.delete:
         await repo.deleteEntry(id);
     }
+  }
+
+  /// Supplies edits, deletes and stock moves queued offline by
+  /// `CachedSuppliesRepository`.
+  Future<void> _dispatchSupplies(OutboxRecord record) async {
+    final repo = _suppliesRepository;
+    if (repo == null) {
+      throw StateError(
+        'SyncEngine cannot dispatch ${record.entityType} without suppliesRepository',
+      );
+    }
+    final payload = record.payload;
+    final id = payload['id'] as String;
+    final request = payload['request'] as Map<String, dynamic>?;
+    if (record.entityType == 'supplies_stock') {
+      if (payload['kind'] == 'consume') {
+        await repo.consumeSupplyItem(
+          id,
+          SupplyConsumeRequest.fromJson(request!),
+        );
+      } else {
+        await repo.restockSupplyItem(
+          id,
+          SupplyRestockRequest.fromJson(request!),
+        );
+      }
+      return;
+    }
+    if (record.operation == OutboxOperation.delete) {
+      await repo.deleteSupplyItem(id);
+    } else {
+      await repo.updateSupplyItem(id, SupplyItemUpdate.fromJson(request!));
+    }
+  }
+
+  /// Floor plan marker list (full replace), queued offline by
+  /// `CachedLocationsRepository.updateFloorPlanMarkers`.
+  Future<void> _dispatchFloorMarkers(OutboxRecord record) async {
+    final repo = _locationsRepository;
+    if (repo == null) {
+      throw StateError(
+        'SyncEngine cannot dispatch location_floor_markers without locationsRepository',
+      );
+    }
+    final payload = record.payload;
+    await repo.updateFloorPlanMarkers(payload['locationId'] as String, [
+      for (final m in payload['markers'] as List)
+        FloorPlanMarker.fromJson(m as Map<String, dynamic>),
+    ]);
   }
 
   Future<void> _dispatchRecipe(OutboxRecord record) async {

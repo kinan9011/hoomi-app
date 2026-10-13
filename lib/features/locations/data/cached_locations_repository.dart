@@ -7,6 +7,8 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/offline/group_id_hash.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
+import '../../../core/offline/outbox_controller.dart';
+import '../../../core/offline/outbox_operation.dart';
 import '../models/location_models.dart';
 import 'locations_repository.dart';
 
@@ -29,7 +31,9 @@ class CachedLocationsRepository implements LocationsRepository {
     DateTime Function()? clock,
     bool Function()? isOnline,
     Duration refreshCooldown = const Duration(seconds: 5),
+    OutboxController? outbox,
   }) : _inner = inner,
+       _outbox = outbox,
        _clock = clock ?? DateTime.now,
        _isOnline = isOnline ?? _alwaysOnline,
        _refreshCooldown = refreshCooldown;
@@ -44,7 +48,11 @@ class CachedLocationsRepository implements LocationsRepository {
   static const _treeId = 'tree';
   static const _catalogId = 'catalog';
 
+  /// Outbox entity type for a queued floor plan marker list (SyncEngine).
+  static const floorMarkersEntityType = 'location_floor_markers';
+
   final LocationsRepository _inner;
+  final OutboxController? _outbox;
   final AppDatabase db;
   final int? Function() activeGroupId;
   final DateTime Function() _clock;
@@ -609,20 +617,58 @@ class CachedLocationsRepository implements LocationsRepository {
     CancelToken? cancelToken,
   }) async {
     final g = _gid();
-    await _inner.updateFloorPlanMarkers(
-      locationId,
-      markers,
-      cancelToken: cancelToken,
-    );
-    if (g == null || _gid() != g) return;
     final id = 'floor:$locationId';
-    final hit = await _read(g, _floorPlanType, id);
-    if (hit == null || hit['present'] == false) return;
+    final cached = g == null ? null : await _read(g, _floorPlanType, id);
+    Future<void> writeMarkers(List<FloorPlanMarker> list) async {
+      if (g == null || _gid() != g) return;
+      if (cached == null || cached['present'] == false) return;
+      try {
+        final plan = FloorPlan.fromJson(cached).copyWith(markers: list);
+        await _write(g, _floorPlanType, id, plan.toJson());
+      } catch (_) {
+        await _drop(g, _floorPlanType, id);
+      }
+    }
+
+    final outbox = _outbox;
+    if (outbox == null) {
+      await _inner.updateFloorPlanMarkers(
+        locationId,
+        markers,
+        cancelToken: cancelToken,
+      );
+      await writeMarkers(markers);
+      return;
+    }
+    // Offline: the PUT replaces the whole list, so each queued row carries
+    // the full list and replays in order (last one wins).
+    await writeMarkers(markers);
+    final record = await outbox.enqueue(
+      entityType: floorMarkersEntityType,
+      entityId: locationId,
+      operation: OutboxOperation.update,
+      payload: {
+        'locationId': locationId,
+        'markers': [for (final m in markers) m.toJson()],
+      },
+    );
     try {
-      final plan = FloorPlan.fromJson(hit).copyWith(markers: markers);
-      await _write(g, _floorPlanType, id, plan.toJson());
+      await outbox.dispatch(
+        record,
+        () => _inner.updateFloorPlanMarkers(
+          locationId,
+          markers,
+          cancelToken: cancelToken,
+        ),
+      );
+    } on QueuedOfflineException {
+      rethrow;
     } catch (_) {
-      await _drop(g, _floorPlanType, id);
+      // Rejected: put the cached list back the way it was.
+      if (cached != null && g != null && _gid() == g) {
+        await _write(g, _floorPlanType, id, cached);
+      }
+      rethrow;
     }
   }
 

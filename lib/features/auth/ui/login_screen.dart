@@ -13,6 +13,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
 import '../data/auth_repository.dart';
+import '../../../core/auth/passkeys.dart';
 import '../data/social_login.dart';
 import '../models/auth_models.dart';
 import 'auth_error_banner.dart';
@@ -310,6 +311,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               const SizedBox(height: HoomiSpacing.md),
 
+              if (passkeysSupportedPlatform) ...[
+                OutlinedButton.icon(
+                  key: const Key('login.passkey'),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  onPressed: _cooldownSeconds > 0 || isSubmitting
+                      ? null
+                      : _passkeyLogin,
+                  icon: const Icon(Icons.fingerprint),
+                  label: Text(
+                    l10n.authPasskeySignIn,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+              ],
+
               ..._socialButtons(l10n, colors, disabled: isSubmitting),
 
               Wrap(
@@ -386,6 +405,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return name.isEmpty
         ? l10n.authSocialSso
         : l10n.authSocialContinueWith(name);
+  }
+
+  Future<void> _passkeyLogin() async {
+    if (_submitting) return;
+    setState(() => _submitting = true);
+    try {
+      if (!await _applyServerUrl()) return;
+      await ref
+          .read(authControllerProvider.notifier)
+          .loginWithPasskey(keepSignedIn: _keepSignedIn);
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
   }
 
   Future<void> _socialLogin(AuthProviderInfo provider) async {

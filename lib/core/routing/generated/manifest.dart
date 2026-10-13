@@ -1562,7 +1562,7 @@ final routeManifest = <RouteSpec>[
     screenFactory: (c, s) => screenFactories['printingLabelPresets']!(c, s),
     showInDrawer: false,
     showDrawer: false,
-    showBackButton: true,
+    showBackButton: false,
     primary: false,
     premium: false,
     parent: 'printingRoot',

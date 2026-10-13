@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/pantry/pantry_quantity_format.dart';
 import '../../../core/pantry/widgets/pantry_batch_card.dart';
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
 import '../../../core/routing/app_router.dart';
@@ -49,7 +50,13 @@ class SupplyItemDetailScreen extends ConsumerWidget {
           messenger
             ..clearSnackBars()
             ..showSnackBar(
-              SnackBar(content: Text(l10n.pantrySuppliesDeleteSuccess)),
+              SnackBar(
+                content: Text(
+                  controller.lastWriteQueued
+                      ? l10n.savedOfflineWillSync
+                      : l10n.pantrySuppliesDeleteSuccess,
+                ),
+              ),
             );
         }
       }
@@ -73,7 +80,13 @@ class SupplyItemDetailScreen extends ConsumerWidget {
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
             ..showSnackBar(
-              SnackBar(content: Text(l10n.pantrySuppliesConsumeSuccess)),
+              SnackBar(
+                content: Text(
+                  controller.lastWriteQueued
+                      ? l10n.savedOfflineWillSync
+                      : l10n.pantrySuppliesConsumeSuccess,
+                ),
+              ),
             );
         }
       } else if (next == SuppliesMutationStatus.failure) {
@@ -431,9 +444,10 @@ class _Body extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
             sliver: _BatchGrid(
               batches: item.batches,
-              unitName: AppLocalizations.of(
-                context,
-              )!.foodUnitName(item.unit.name),
+              unitName: pantryUnitLabel(
+                AppLocalizations.of(context)!,
+                item.unit,
+              ),
               onEdit: onShowEditBatchSheet,
               onDelete: onShowDeleteBatchSheet,
             ),
@@ -645,8 +659,7 @@ class _StockStatusCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final isLowStock =
         item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
-    final quantity = formatSupplyQuantity(context, item.quantity);
-    final unitName = l10n.foodUnitName(item.unit.name);
+    final unitName = pantryUnitLabel(l10n, item.unit);
     final expiry = item.expiryDate == null
         ? null
         : DateTime.tryParse(item.expiryDate!);
@@ -698,7 +711,7 @@ class _StockStatusCard extends StatelessWidget {
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                l10n.pantrySuppliesQuantityWithUnit(quantity, unitName),
+                formatPantryQuantityWithUnit(context, item.quantity, unitName),
                 style: textTheme.displaySmall?.copyWith(
                   color: isLowStock ? colors.warning : colors.ink,
                   fontWeight: FontWeight.w800,
@@ -1370,7 +1383,15 @@ class _BatchSheet extends ConsumerWidget {
       Navigator.of(context).pop();
       messenger
         ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(successMessage)));
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              restock && controller.lastWriteQueued
+                  ? l10n.savedOfflineWillSync
+                  : successMessage,
+            ),
+          ),
+        );
     }
 
     return PantryBatchFormSheet(

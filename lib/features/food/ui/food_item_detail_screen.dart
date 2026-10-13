@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/pantry/pantry_quantity_format.dart';
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
@@ -715,7 +716,6 @@ class _StockSnapshotCard extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
-    final quantity = NumberFormat.decimalPattern(locale).format(item.quantity);
     final lowStock =
         item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
     final reduceMotion =
@@ -775,7 +775,7 @@ class _StockSnapshotCard extends StatelessWidget {
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                '$quantity $unitName',
+                formatPantryQuantityWithUnit(context, item.quantity, unitName),
                 style: textTheme.displaySmall?.copyWith(
                   color: lowStock
                       ? _semanticTone(context, colors.warning)

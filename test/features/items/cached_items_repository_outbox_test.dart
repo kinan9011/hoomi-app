@@ -25,6 +25,8 @@ void main() {
       const ItemUpdateRequest(name: 'fallback', locationId: 'fallback'),
     );
     registerFallbackValue(const ItemPatchRequest());
+    registerFallbackValue(const MaintenanceEntryUpdate(name: 'fallback'));
+    registerFallbackValue(const MaintenanceEntryCreate(name: 'fallback'));
   });
 
   late _MockItemsRepository inner;
@@ -441,6 +443,89 @@ void main() {
       verify(
         () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
       ).called(1);
+    });
+  });
+
+  group('item maintenance with outbox (offline)', () {
+    MaintenanceEntrySummary entry({String name = 'Oil'}) =>
+        MaintenanceEntrySummary(id: 'm-1', itemId: 'item-1', name: name);
+
+    Future<void> seedList() async {
+      when(
+        () => inner.fetchItemMaintenance(
+          'item-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => [entry()]);
+      await cache.fetchItemMaintenance('item-1');
+      when(
+        () => inner.fetchItemMaintenance(
+          'item-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(connectionError());
+    }
+
+    test('an offline edit is queued and shows in the cached list', () async {
+      await seedList();
+      when(
+        () => inner.updateMaintenanceEntry(
+          'm-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(connectionError());
+
+      await expectLater(
+        cache.updateMaintenanceEntry(
+          'm-1',
+          const MaintenanceEntryUpdate(name: 'Oil change'),
+        ),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+
+      final row = (await db.select(db.outboxEntries).get()).single;
+      expect(row.entityType, 'maintenance_entry');
+      expect(row.status, 'pending');
+      final cached = await cache.fetchItemMaintenance('item-1');
+      expect(cached.single.name, 'Oil change');
+    });
+
+    test('an offline delete removes the entry from the cached list', () async {
+      await seedList();
+      when(
+        () => inner.deleteMaintenanceEntry(
+          'm-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(connectionError());
+
+      await expectLater(
+        cache.deleteMaintenanceEntry('m-1'),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+      expect(await cache.fetchItemMaintenance('item-1'), isEmpty);
+    });
+
+    test('an offline create is queued with the item id', () async {
+      when(
+        () => inner.createMaintenanceEntry(
+          'item-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(connectionError());
+
+      await expectLater(
+        cache.createMaintenanceEntry(
+          'item-1',
+          const MaintenanceEntryCreate(name: 'Filter'),
+        ),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+      final row = (await db.select(db.outboxEntries).get()).single;
+      expect(row.operation, 'create');
+      expect(row.payloadJson, contains('"itemId":"item-1"'));
     });
   });
 }

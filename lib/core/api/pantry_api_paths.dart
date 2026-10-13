@@ -227,6 +227,10 @@ abstract final class PantryApiPaths {
   static String recipeIngredients(String id) =>
       '/api/v1/recipes/$id/ingredients';
 
+  /// Reorder a recipe's ingredients (PUT `{ingredientIds}`).
+  static String recipeIngredientsReorder(String id) =>
+      '/api/v1/recipes/$id/ingredients/reorder';
+
   /// PUT / DELETE a specific ingredient (no recipeId in path).
   static String recipeIngredient(String ingredientId) =>
       '/api/v1/recipes/ingredients/$ingredientId';

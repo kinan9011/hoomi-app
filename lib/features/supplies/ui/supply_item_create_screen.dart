@@ -2,6 +2,8 @@
 // Create can open with a first batch (`firstBatch`); edits change item
 // metadata only. Stock changes happen on the detail screen.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -124,6 +126,11 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
   String? _selectedLocationId;
   String _icon = '';
 
+  /// Form contents when opened (or last saved); leaving with anything else
+  /// asks first.
+  late String _pristine;
+  bool _dirty = false;
+
   @override
   void initState() {
     super.initState();
@@ -142,6 +149,61 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
     _selectedCategoryId = initial?.category?.id ?? initial?.categoryId;
     _selectedLocationId = initial?.location?.id;
     _icon = initial?.icon ?? '';
+    _pristine = _snapshot();
+    for (final controller in _textControllers) {
+      controller.addListener(_updateDirty);
+    }
+  }
+
+  List<TextEditingController> get _textControllers => [
+    _nameController,
+    _descriptionController,
+    _notesController,
+    _lowStockController,
+    _initialQuantityController,
+  ];
+
+  String _snapshot() => [
+    for (final controller in _textControllers) controller.text,
+    _selectedUnit.name,
+    _selectedCategoryId,
+    _selectedLocationId,
+    _icon,
+  ].join('\u0000');
+
+  void _updateDirty() {
+    final dirty = _snapshot() != _pristine;
+    if (dirty != _dirty && mounted) setState(() => _dirty = dirty);
+  }
+
+  void _change(VoidCallback update) {
+    setState(update);
+    _updateDirty();
+  }
+
+  Future<void> _confirmDiscard() async {
+    final l10n = AppLocalizations.of(context)!;
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.pantrySuppliesDiscardChangesTitle),
+        content: Text(l10n.pantrySuppliesDiscardChangesBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.pantrySuppliesKeepEditing),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.pantrySuppliesDiscardAction),
+          ),
+        ],
+      ),
+    );
+    if (discard == true && mounted) {
+      setState(() => _dirty = false);
+      context.pop();
+    }
   }
 
   @override
@@ -174,86 +236,98 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
                   ?.name ??
               l10n.pantrySuppliesTotalCategoryNone;
 
-    return Scaffold(
-      appBar: widget.showAppBar ? _buildAppBar(l10n) : null,
-      body: SafeArea(
-        top: !widget.showAppBar,
-        child: Form(
-          key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final isWide = constraints.maxWidth >= _wideLayoutBreakpoint;
-              return Scrollbar(
-                controller: _scrollController,
-                thumbVisibility: isWide,
-                child: SingleChildScrollView(
+    return PopScope(
+      canPop: !_dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_confirmDiscard());
+      },
+      child: Scaffold(
+        appBar: widget.showAppBar ? _buildAppBar(l10n) : null,
+        body: SafeArea(
+          top: !widget.showAppBar,
+          child: Form(
+            key: _formKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isWide = constraints.maxWidth >= _wideLayoutBreakpoint;
+                return Scrollbar(
                   controller: _scrollController,
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: const EdgeInsets.only(
-                    top: HoomiOneUi.sectionSpacing,
-                    bottom: HoomiOneUi.largeSectionSpacing,
-                  ),
-                  child: HoomiOneUiResponsiveContent(
-                    maxWidth: _contentMaxWidth,
-                    child: isWide
-                        ? Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                flex: 6,
-                                child: Column(
-                                  children: [
-                                    _buildItemSection(context, l10n),
-                                    const SizedBox(height: HoomiSpacing.md),
-                                    _buildNotesSection(context, l10n),
-                                  ],
+                  thumbVisibility: isWide,
+                  child: SingleChildScrollView(
+                    controller: _scrollController,
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: const EdgeInsets.only(
+                      top: HoomiOneUi.sectionSpacing,
+                      bottom: HoomiOneUi.largeSectionSpacing,
+                    ),
+                    child: HoomiOneUiResponsiveContent(
+                      maxWidth: _contentMaxWidth,
+                      child: isWide
+                          ? Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  flex: 6,
+                                  child: Column(
+                                    children: [
+                                      _buildItemSection(context, l10n),
+                                      const SizedBox(height: HoomiSpacing.md),
+                                      _buildNotesSection(context, l10n),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: HoomiSpacing.lg),
-                              Expanded(
-                                flex: 5,
-                                child: Column(
-                                  children: [
-                                    _buildStorageSection(
-                                      context,
-                                      l10n,
-                                      categoryName,
-                                    ),
-                                    const SizedBox(height: HoomiSpacing.md),
-                                    _buildStockInformation(context, l10n),
-                                  ],
+                                const SizedBox(width: HoomiSpacing.lg),
+                                Expanded(
+                                  flex: 5,
+                                  child: Column(
+                                    children: [
+                                      _buildStorageSection(
+                                        context,
+                                        l10n,
+                                        categoryName,
+                                      ),
+                                      const SizedBox(height: HoomiSpacing.md),
+                                      _buildStockInformation(context, l10n),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          )
-                        : Column(
-                            children: [
-                              _buildItemSection(context, l10n),
-                              const SizedBox(height: HoomiSpacing.md),
-                              _buildStorageSection(context, l10n, categoryName),
-                              const SizedBox(height: HoomiSpacing.md),
-                              _buildNotesSection(context, l10n),
-                              const SizedBox(height: HoomiSpacing.md),
-                              _buildStockInformation(context, l10n),
-                            ],
-                          ),
+                              ],
+                            )
+                          : Column(
+                              children: [
+                                _buildItemSection(context, l10n),
+                                const SizedBox(height: HoomiSpacing.md),
+                                _buildStorageSection(
+                                  context,
+                                  l10n,
+                                  categoryName,
+                                ),
+                                const SizedBox(height: HoomiSpacing.md),
+                                _buildNotesSection(context, l10n),
+                                const SizedBox(height: HoomiSpacing.md),
+                                _buildStockInformation(context, l10n),
+                              ],
+                            ),
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
-      ),
-      bottomNavigationBar: HoomiOneUiSubmitBar(
-        isSubmitting: isSubmitting,
-        submitLabel: widget.isEditMode
-            ? l10n.pantrySuppliesSaveChanges
-            : l10n.pantrySuppliesCreateCta,
-        cancelLabel: l10n.cancel,
-        onCancel: isSubmitting ? null : () => context.pop(),
-        onSubmit: isSubmitting ? null : _submit,
+        bottomNavigationBar: HoomiOneUiSubmitBar(
+          isSubmitting: isSubmitting,
+          submitLabel: widget.isEditMode
+              ? l10n.pantrySuppliesSaveChanges
+              : l10n.pantrySuppliesCreateCta,
+          cancelLabel: l10n.cancel,
+          onCancel: isSubmitting
+              ? null
+              : () => Navigator.of(context).maybePop(),
+          onSubmit: isSubmitting ? null : _submit,
+        ),
       ),
     );
   }
@@ -282,7 +356,7 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
               final stack = constraints.maxWidth < 360;
               final iconPicker = SupplyIconPicker(
                 value: _icon,
-                onChanged: (value) => setState(() => _icon = value),
+                onChanged: (value) => _change(() => _icon = value),
               );
               final nameField = TextFormField(
                 controller: _nameController,
@@ -374,7 +448,7 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
           const SizedBox(height: HoomiSpacing.md),
           _LocationSelector(
             selectedLocationId: _selectedLocationId,
-            onChanged: (id) => setState(() => _selectedLocationId = id),
+            onChanged: (id) => _change(() => _selectedLocationId = id),
           ),
           const SizedBox(height: HoomiSpacing.md),
           LayoutBuilder(
@@ -383,7 +457,7 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
               final unitField = PantryUnitDropdown(
                 value: _selectedUnit,
                 onChanged: (value) =>
-                    setState(() => _selectedUnit = value ?? _selectedUnit),
+                    _change(() => _selectedUnit = value ?? _selectedUnit),
                 decoration: InputDecoration(
                   labelText: l10n.pantrySuppliesUnitLabel,
                 ),
@@ -504,7 +578,7 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
         ),
         child: SuppliesCategoryPickerSheet(
           selectedCategoryId: _selectedCategoryId,
-          onSelected: (id) => setState(() => _selectedCategoryId = id),
+          onSelected: (id) => _change(() => _selectedCategoryId = id),
         ),
       ),
     );
@@ -604,13 +678,16 @@ class _SupplyItemFormState extends ConsumerState<_SupplyItemForm> {
       ..showSnackBar(
         SnackBar(
           content: Text(
-            widget.isEditMode
-                ? l10n.pantrySuppliesEditSuccess
-                : l10n.pantrySuppliesCreateSuccess,
+            !widget.isEditMode
+                ? l10n.pantrySuppliesCreateSuccess
+                : controller.lastWriteQueued
+                ? l10n.savedOfflineWillSync
+                : l10n.pantrySuppliesEditSuccess,
           ),
           behavior: SnackBarBehavior.floating,
         ),
       );
+    setState(() => _dirty = false);
     context.pop();
   }
 }

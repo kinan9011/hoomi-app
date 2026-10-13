@@ -664,9 +664,11 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
           .restockItem(item.id, quantity);
       if (!mounted) return;
       _showSnackBar(
-        success
-            ? l10n.pantrySuppliesRestockSuccess
-            : l10n.pantrySuppliesRestockError,
+        !success
+            ? l10n.pantrySuppliesRestockError
+            : ref.read(suppliesControllerProvider.notifier).lastWriteQueued
+            ? l10n.savedOfflineWillSync
+            : l10n.pantrySuppliesRestockSuccess,
         isError: !success,
       );
       if (success) {
@@ -710,9 +712,13 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
                 .deleteItem(item.id);
             if (!mounted) return;
             _showSnackBar(
-              success
-                  ? l10n.pantrySuppliesDeleteSuccess
-                  : l10n.pantrySuppliesDeleteError,
+              !success
+                  ? l10n.pantrySuppliesDeleteError
+                  : ref
+                        .read(suppliesControllerProvider.notifier)
+                        .lastWriteQueued
+                  ? l10n.savedOfflineWillSync
+                  : l10n.pantrySuppliesDeleteSuccess,
               isError: !success,
             );
             if (success) {
@@ -924,26 +930,32 @@ class _SuppliesToolbar extends StatelessWidget {
                 _buildSearchField(context),
                 const SizedBox(height: HoomiSpacing.sm),
                 if (narrowActions) ...<Widget>[
-                  SizedBox(
-                    width: double.infinity,
-                    child: _FilterButton(
-                      l10n: l10n,
-                      activeFilterCount: activeFilterCount,
-                      onPressed: onFilterPressed,
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
+                  // Large text on a phone: icon buttons keep filter, sort
+                  // and categories on one row, so the first items stay on
+                  // screen (labelled buttons stacked into two rows).
                   Row(
                     children: <Widget>[
-                      Expanded(
-                        child: FilledButton.tonalIcon(
-                          onPressed: onSortPressed,
-                          icon: Icon(
-                            sortAscending
-                                ? Icons.arrow_upward
-                                : Icons.arrow_downward,
-                          ),
-                          label: Text(_sortLabel(l10n, sortKey)),
+                      Badge(
+                        isLabelVisible: activeFilterCount > 0,
+                        label: Text('$activeFilterCount'),
+                        child: IconButton.filledTonal(
+                          tooltip: activeFilterCount > 0
+                              ? l10n.pantrySuppliesActiveFilters(
+                                  activeFilterCount,
+                                )
+                              : l10n.pantrySuppliesFilterTitle,
+                          onPressed: onFilterPressed,
+                          icon: const Icon(Icons.filter_list),
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      IconButton.filledTonal(
+                        tooltip: '${l10n.sort}: ${_sortLabel(l10n, sortKey)}',
+                        onPressed: onSortPressed,
+                        icon: Icon(
+                          sortAscending
+                              ? Icons.arrow_upward
+                              : Icons.arrow_downward,
                         ),
                       ),
                       const SizedBox(width: HoomiSpacing.sm),
@@ -1042,9 +1054,13 @@ class _SuppliesToolbar extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: HoomiSpacing.md),
-              Divider(height: 1, color: colorScheme.outlineVariant),
-              const SizedBox(height: HoomiSpacing.md),
+              if (narrowActions)
+                const SizedBox(height: HoomiSpacing.sm)
+              else ...<Widget>[
+                const SizedBox(height: HoomiSpacing.md),
+                Divider(height: 1, color: colorScheme.outlineVariant),
+                const SizedBox(height: HoomiSpacing.md),
+              ],
               Wrap(
                 spacing: HoomiSpacing.sm,
                 runSpacing: HoomiSpacing.sm,

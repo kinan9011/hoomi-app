@@ -172,7 +172,7 @@ String? _moduleRedirect(Ref ref, String path) {
   // which would bounce every optional-module route to /dashboard.
   final notifier = ref.read(enabledModulesControllerProvider.notifier);
   if (!notifier.loaded) return null;
-  final enabled = ref.read(enabledModulesProvider);
+  final enabled = ref.read(permittedModulesProvider);
   return moduleRedirectForPath(path, enabled);
 }
 

@@ -328,18 +328,8 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
     );
   }
 
-  /// One-time display: the user must tap "I've saved them" to close.
-  Future<void> _showRecoveryCodes(List<String> codes, AppLocalizations l10n) {
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      isDismissible: false,
-      enableDrag: false,
-      useSafeArea: true,
-      builder: (sheetContext) =>
-          _RecoveryCodesSheet(codes: codes, onCopy: (t) => _copy(t, l10n)),
-    );
-  }
+  Future<void> _showRecoveryCodes(List<String> codes, AppLocalizations l10n) =>
+      showRecoveryCodesSheet(context, codes);
 
   Future<void> _openInAuthenticator(String uri, AppLocalizations l10n) async {
     var opened = false;
@@ -405,8 +395,32 @@ class _StatusLine extends StatelessWidget {
   }
 }
 
-class _RecoveryCodesSheet extends StatelessWidget {
-  const _RecoveryCodesSheet({required this.codes, required this.onCopy});
+/// One-time display: the user must tap "I've saved them" to close.
+Future<void> showRecoveryCodesSheet(BuildContext context, List<String> codes) {
+  final messenger = ScaffoldMessenger.of(context);
+  final copied = AppLocalizations.of(context)!.securityCopied;
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    isDismissible: false,
+    enableDrag: false,
+    useSafeArea: true,
+    builder: (_) => RecoveryCodesSheet(
+      codes: codes,
+      onCopy: (text) async {
+        await Clipboard.setData(ClipboardData(text: text));
+        messenger.showSnackBar(SnackBar(content: Text(copied)));
+      },
+    ),
+  );
+}
+
+class RecoveryCodesSheet extends StatelessWidget {
+  const RecoveryCodesSheet({
+    super.key,
+    required this.codes,
+    required this.onCopy,
+  });
 
   final List<String> codes;
   final ValueChanged<String> onCopy;

@@ -107,6 +107,41 @@ class SecurityRepository {
     ];
   }
 
+  /// POST /api/v1/users/self/webauthn/register/begin {password|code}
+  /// → `{publicKey: PublicKeyCredentialCreationOptions}`. 403
+  /// `reauth_required` until the password or a code is sent.
+  Future<Map<String, dynamic>> beginPasskeyRegistration({
+    ReauthCredentials? reauth,
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        AuthApiPaths.webauthnBegin,
+        data: reauth?.toJson() ?? const <String, dynamic>{},
+        cancelToken: cancelToken,
+      ),
+    );
+    return r.data ?? const {};
+  }
+
+  /// POST /api/v1/users/self/webauthn/register/finish {name, credential}
+  /// → 201 `{credential, recoveryCodes?}`. Recovery codes come back only when
+  /// this is the account's first second factor.
+  Future<List<String>> finishPasskeyRegistration({
+    required String name,
+    required Map<String, dynamic> credential,
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        AuthApiPaths.webauthnFinish,
+        data: {'name': name, 'credential': credential},
+        cancelToken: cancelToken,
+      ),
+    );
+    return (r.data?['recoveryCodes'] as List? ?? const []).cast<String>();
+  }
+
   /// PATCH /api/v1/users/self/webauthn/{id} {name}
   Future<void> renamePasskey(
     String id,

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/items/data/maintenance_tab_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -163,6 +164,32 @@ void main() {
   });
 
   group('updateEntry()', () {
+    test('a save queued offline counts as saved', () async {
+      when(
+        () => repository.updateMaintenanceEntry(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const QueuedOfflineException());
+      when(
+        () => repository.fetchItemMaintenance(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => [entry1]);
+
+      final ok = await controller.updateEntry(
+        'maint-1',
+        const MaintenanceEntryUpdate(name: 'Offline'),
+      );
+
+      expect(ok, isTrue);
+      expect(controller.lastSaveQueued, isTrue);
+      expect(controller.state.mutationError, isNull);
+      expect(controller.state.isSubmitting, isFalse);
+    });
+
     test('calls updateMaintenanceEntry and reloads list', () async {
       final update = const MaintenanceEntryUpdate(name: 'Updated Name');
       when(

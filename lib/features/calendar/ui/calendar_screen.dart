@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:table_calendar/table_calendar.dart';
 
 import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/generated/manifest.dart';
@@ -18,6 +17,7 @@ import '../../_shared/providers.dart';
 import '../data/calendar_controller.dart';
 import '../models/calendar_event.dart';
 import 'widgets/calendar_event_card.dart';
+import 'widgets/calendar_month_grid.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});
@@ -27,8 +27,8 @@ class CalendarScreen extends ConsumerStatefulWidget {
 }
 
 class _CalendarScreenState extends ConsumerState<CalendarScreen> {
-  // table_calendar needs fixed bounds; keep them well clear of "now" so the
-  // calendar doesn't stop working in a few years.
+  // Navigation bounds, well clear of "now" so the calendar doesn't stop
+  // working in a few years.
   static final DateTime _firstDay = DateTime.utc(DateTime.now().year - 10);
   static final DateTime _lastDay = DateTime.utc(DateTime.now().year + 11, 1, 0);
 
@@ -271,24 +271,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     CalendarState calState,
     HoomiColors colors,
   ) {
-    final textTheme = Theme.of(context).textTheme;
-    final firstDayIndex = MaterialLocalizations.of(context).firstDayOfWeekIndex;
-    return TableCalendar<CalendarEvent>(
-      firstDay: _firstDay,
-      lastDay: _lastDay,
-      focusedDay: _focusedDay,
-      locale: Localizations.localeOf(context).toString(),
-      startingDayOfWeek: StartingDayOfWeek.values[(firstDayIndex + 6) % 7],
-      calendarFormat: CalendarFormat.month,
-      // The month header above replaces table_calendar's own (its title was
-      // an unlabeled sub-48dp tap target), and works for the list view too.
-      headerVisible: false,
-      // Vertical swipes scroll the page instead of fighting the calendar.
-      availableGestures: AvailableGestures.horizontalSwipe,
-      rowHeight: 48,
-      daysOfWeekHeight: 28,
-      selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-      onDaySelected: (selected, _) {
+    return CalendarMonthGrid(
+      month: _focusedDay,
+      selectedDay: _selectedDay,
+      eventCount: (day) => calState.eventsForDay(day).length,
+      markers: (day) => _markers(calState.eventsForDay(day), colors),
+      onDaySelected: (selected) {
         final day = DateUtils.dateOnly(selected);
         setState(() => _selectedDay = day);
         // A greyed day from the neighbouring month opens that month.
@@ -296,76 +284,35 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           _showMonth(day);
         }
       },
-      onPageChanged: _showMonth,
-      eventLoader: calState.eventsForDay,
-      calendarBuilders: CalendarBuilders<CalendarEvent>(
-        markerBuilder: (context, day, events) =>
-            _markers(context, events, colors),
-      ),
-      daysOfWeekStyle: DaysOfWeekStyle(
-        weekdayStyle: textTheme.labelSmall!.copyWith(color: colors.inkSoft),
-        weekendStyle: textTheme.labelSmall!.copyWith(color: colors.inkMuted),
-      ),
-      calendarStyle: CalendarStyle(
-        // Visible (muted) rather than blank: blank cells were still
-        // tappable, unlabeled targets for screen readers.
-        outsideTextStyle: textTheme.bodyMedium!.copyWith(
-          color: colors.inkMuted.withValues(alpha: 0.6),
-        ),
-        markersMaxCount: 3,
-        defaultTextStyle: textTheme.bodyMedium!.copyWith(color: colors.ink),
-        weekendTextStyle: textTheme.bodyMedium!.copyWith(color: colors.inkSoft),
-        // Today is a ring and the selection is filled, so both stay visible
-        // when they're different days.
-        todayDecoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: colors.accent, width: 1.5),
-        ),
-        todayTextStyle: textTheme.bodyMedium!.copyWith(
-          color: colors.accent,
-          fontWeight: FontWeight.w700,
-        ),
-        selectedDecoration: BoxDecoration(
-          color: colors.accent,
-          shape: BoxShape.circle,
-        ),
-        selectedTextStyle: textTheme.bodyMedium!.copyWith(
-          color: colors.accentInk,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
+      onPreviousMonth: () =>
+          _showMonth(DateTime(_focusedDay.year, _focusedDay.month - 1)),
+      onNextMonth: () =>
+          _showMonth(DateTime(_focusedDay.year, _focusedDay.month + 1)),
     );
   }
 
-  Widget? _markers(
-    BuildContext context,
-    List<CalendarEvent> events,
-    HoomiColors colors,
-  ) {
+  /// Event dots; the day cell's label already says the count.
+  Widget? _markers(List<CalendarEvent> events, HoomiColors colors) {
     if (events.isEmpty) return null;
     final dotColors = <Color>{
       for (final event in events) calendarEventColor(event, colors),
     }.take(3);
     return PositionedDirectional(
-      bottom: 4,
+      bottom: 2,
       start: 0,
       end: 0,
-      // The day cell's own label is the date; this adds the count.
-      child: Semantics(
-        label: AppLocalizations.of(context)!.calendarEventCount(events.length),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final color in dotColors)
-              Container(
-                width: 6,
-                height: 6,
-                margin: const EdgeInsets.symmetric(horizontal: 1.5),
-                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-              ),
-          ],
-        ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final color in dotColors)
+            Container(
+              width: 6,
+              height: 6,
+              margin: const EdgeInsets.symmetric(horizontal: 1.5),
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            ),
+        ],
       ),
     );
   }

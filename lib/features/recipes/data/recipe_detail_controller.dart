@@ -341,6 +341,15 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
     () => _repository.deleteIngredient(id, cancelToken: _cancelToken),
   );
 
+  Future<void> reorderIngredients(List<String> ingredientIds) =>
+      _runIngredientMutation(
+        () => _repository.reorderIngredients(
+          state.recipeId,
+          ingredientIds,
+          cancelToken: _cancelToken,
+        ),
+      );
+
   void clearIngredientFeedback() {
     state = state.copyWith(
       ingredientStatus: RecipeMutationStatus.idle,

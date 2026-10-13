@@ -53,6 +53,39 @@ class AuthRepository {
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
+  /// POST /users/login/webauthn/begin → `{publicKey: {...}}` (discoverable).
+  Future<Map<String, dynamic>> beginPasskeyLogin({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        AuthApiPaths.webauthnLoginBegin,
+        cancelToken: cancelToken,
+      ),
+    );
+    return response.data ?? const {};
+  }
+
+  /// POST /users/login/webauthn/finish with the platform assertion.
+  Future<TokenResponse> finishPasskeyLogin({
+    required Map<String, dynamic> credential,
+    required bool stayLoggedIn,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        AuthApiPaths.webauthnLoginFinish,
+        data: {
+          'credential': credential,
+          'stayLoggedIn': stayLoggedIn,
+          'deviceLabel': hoomiDeviceLabel(),
+        },
+        cancelToken: cancelToken,
+      ),
+    );
+    return TokenResponse.fromJson(response.data ?? const {});
+  }
+
   Future<void> register(
     RegisterRequest request, {
     CancelToken? cancelToken,

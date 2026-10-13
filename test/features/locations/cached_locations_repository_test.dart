@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
+import 'package:hoomi_app/core/offline/outbox_controller.dart';
 import 'package:hoomi_app/features/locations/data/cached_locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
@@ -291,6 +293,59 @@ void main() {
         ),
       ).thenThrow(const NetworkException(message: 'offline'));
       expect(await cache.fetchFloorPlan('loc-1'), isNull);
+    });
+  });
+
+  group('floor plan markers offline', () {
+    test('an offline edit is queued and kept in the cached plan', () async {
+      final outbox = OutboxController(
+        db: db,
+        activeGroupId: () => activeGroupId,
+        sessionIdProvider: () => 's',
+      );
+      final offline = CachedLocationsRepository(
+        inner: inner,
+        db: db,
+        activeGroupId: () => activeGroupId,
+        outbox: outbox,
+      );
+      when(
+        () => inner.fetchFloorPlan(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const FloorPlan(id: 'fp-1', imageUrl: '/img'));
+      await offline.fetchFloorPlan('loc-1');
+
+      final offlineError = DioException.connectionError(
+        requestOptions: RequestOptions(path: '/floor-plan'),
+        reason: 'offline',
+      );
+      when(
+        () => inner.updateFloorPlanMarkers(
+          'loc-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+      when(
+        () => inner.fetchFloorPlan(
+          'loc-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(offlineError);
+
+      const marker = FloorPlanMarker(id: 'm1', x: 0.5, y: 0.25, itemId: 'i1');
+      await expectLater(
+        offline.updateFloorPlanMarkers('loc-1', const [marker]),
+        throwsA(isA<QueuedOfflineException>()),
+      );
+
+      final row = (await db.select(db.outboxEntries).get()).single;
+      expect(row.entityType, CachedLocationsRepository.floorMarkersEntityType);
+      expect(row.status, 'pending');
+      final cached = await offline.fetchFloorPlan('loc-1');
+      expect(cached?.markers.single.itemId, 'i1');
     });
   });
 }

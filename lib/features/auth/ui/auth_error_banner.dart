@@ -58,6 +58,8 @@ String authErrorText(
     AuthErrorKind.passwordTooShort => l10n.passwordTooShort,
     AuthErrorKind.accessDenied => l10n.authErrorAccessDenied,
     AuthErrorKind.socialLoginFailed => l10n.authSocialLoginFailed,
+    AuthErrorKind.passkeyFailed => l10n.authPasskeyFailed,
+    AuthErrorKind.passkeyUnavailable => l10n.authPasskeyUnavailable,
     AuthErrorKind.rateLimited => l10n.authErrorRateLimited,
     AuthErrorKind.network => l10n.authErrorNetwork,
     AuthErrorKind.server || null => fallback,

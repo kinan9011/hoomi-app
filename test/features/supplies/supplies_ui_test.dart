@@ -328,6 +328,22 @@ void main() {
       });
     }
 
+    testWidgets('320dp phone at 2x text: the first row shows unscrolled', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const SuppliesListScreen(),
+        size: const Size(320, 640),
+        textScale: 2,
+      );
+      expect(tester.takeException(), isNull);
+      expect(
+        find.textContaining('Dishwasher tablets').hitTestable(),
+        findsWidgets,
+      );
+    });
+
     testWidgets('tablet width at 1x renders every view mode', (tester) async {
       await _pump(
         tester,
@@ -391,6 +407,37 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(find.text('Anfangsmenge (optional)'), findsOneWidget);
+    });
+  });
+
+  group('unsaved changes', () {
+    testWidgets('leaving an edited form asks first', (tester) async {
+      await _pump(tester, const SupplyItemCreateScreen());
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(SupplyItemCreateScreen)),
+      )!;
+
+      // Pristine: Cancel just leaves.
+      await tester.tap(find.text(l10n.cancel));
+      await tester.pumpAndSettle();
+      expect(find.byType(SupplyItemCreateScreen), findsNothing);
+
+      await _pump(tester, const SupplyItemCreateScreen());
+      await tester.enterText(find.byType(TextFormField).first, 'Batteries');
+      await tester.pump();
+      await tester.tap(find.text(l10n.cancel));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.pantrySuppliesDiscardChangesTitle), findsOneWidget);
+
+      await tester.tap(find.text(l10n.pantrySuppliesKeepEditing));
+      await tester.pumpAndSettle();
+      expect(find.byType(SupplyItemCreateScreen), findsOneWidget);
+
+      await tester.tap(find.text(l10n.cancel));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.pantrySuppliesDiscardAction));
+      await tester.pumpAndSettle();
+      expect(find.byType(SupplyItemCreateScreen), findsNothing);
     });
   });
 

@@ -10828,13 +10828,13 @@ abstract class AppLocalizations {
   /// No description provided for @itemsSortValueHigh.
   ///
   /// In en, this message translates to:
-  /// **'Value: High to Low'**
+  /// **'Price: High to Low'**
   String get itemsSortValueHigh;
 
   /// No description provided for @itemsSortValueLow.
   ///
   /// In en, this message translates to:
-  /// **'Value: Low to High'**
+  /// **'Price: Low to High'**
   String get itemsSortValueLow;
 
   /// Table column header: item category.
@@ -10864,7 +10864,7 @@ abstract class AppLocalizations {
   /// Table column header: item monetary value.
   ///
   /// In en, this message translates to:
-  /// **'Value'**
+  /// **'Price'**
   String get itemsTableColValue;
 
   /// No description provided for @itemsTagChipPrefix.
@@ -48825,6 +48825,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The chosen location or a tag no longer exists. Pick another one and try again.'**
   String get templatesStaleReference;
+
+  /// No description provided for @authPasskeySignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with a passkey'**
+  String get authPasskeySignIn;
+
+  /// No description provided for @authPasskeyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That passkey didn\'t work. Try again, or sign in with your password.'**
+  String get authPasskeyFailed;
+
+  /// No description provided for @authPasskeyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkeys aren\'t available on this server or device. Sign in with your password.'**
+  String get authPasskeyUnavailable;
+
+  /// No description provided for @profilePasskeyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a passkey'**
+  String get profilePasskeyAdd;
+
+  /// No description provided for @profilePasskeyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey added'**
+  String get profilePasskeyAdded;
+
+  /// No description provided for @profilePasskeyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your fingerprint, face or screen lock instead of a password.'**
+  String get profilePasskeyNone;
+
+  /// No description provided for @profilePasskeyAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The passkey wasn\'t added. Try again.'**
+  String get profilePasskeyAddFailed;
+
+  /// No description provided for @profilePasskeyAlreadyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'This device already has a passkey for your account.'**
+  String get profilePasskeyAlreadyAdded;
+
+  /// No description provided for @recipeCreateReorderIngredientTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder ingredient'**
+  String get recipeCreateReorderIngredientTooltip;
+
+  /// No description provided for @recipeFormReorderIngredientsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reorder the ingredients. Try again.'**
+  String get recipeFormReorderIngredientsFailed;
+
+  /// No description provided for @pantrySuppliesDiscardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get pantrySuppliesDiscardChangesTitle;
+
+  /// No description provided for @pantrySuppliesDiscardChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsaved changes to this supply will be lost.'**
+  String get pantrySuppliesDiscardChangesBody;
+
+  /// No description provided for @pantrySuppliesDiscardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get pantrySuppliesDiscardAction;
+
+  /// No description provided for @pantrySuppliesKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get pantrySuppliesKeepEditing;
+
+  /// No description provided for @scannerOtherCollectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In another collection'**
+  String get scannerOtherCollectionTitle;
+
+  /// No description provided for @scannerOtherCollectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This item isn\'t in the collection you\'re viewing. Switch collections to open it.'**
+  String get scannerOtherCollectionBody;
+
+  /// No description provided for @scannerOtherCollectionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch and open'**
+  String get scannerOtherCollectionOpen;
+
+  /// No description provided for @scannerOtherCollectionSwitchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t switch collections. Try again.'**
+  String get scannerOtherCollectionSwitchFailed;
 }
 
 class _AppLocalizationsDelegate

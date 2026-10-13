@@ -153,9 +153,11 @@ class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView>
         ..showSnackBar(
           SnackBar(
             content: Text(
-              ok
-                  ? l10n.maintenanceDeletedSnackbar
-                  : l10n.maintenanceDeleteError,
+              !ok
+                  ? l10n.maintenanceDeleteError
+                  : controller.lastSaveQueued
+                  ? l10n.savedOfflineWillSync
+                  : l10n.maintenanceDeletedSnackbar,
             ),
           ),
         );
@@ -181,9 +183,11 @@ class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView>
                 ..showSnackBar(
                   SnackBar(
                     content: Text(
-                      ok
-                          ? l10n.maintenanceMarkCompleteSuccess
-                          : l10n.maintenanceMarkCompleteError,
+                      !ok
+                          ? l10n.maintenanceMarkCompleteError
+                          : controller.lastSaveQueued
+                          ? l10n.savedOfflineWillSync
+                          : l10n.maintenanceMarkCompleteSuccess,
                     ),
                   ),
                 );

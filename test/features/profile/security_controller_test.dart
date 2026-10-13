@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:passkeys/types.dart';
 
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/profile/data/security_controller.dart';
@@ -15,6 +16,17 @@ import 'package:hoomi_app/features/profile/models/security_models.dart';
 class MockSecurityRepository extends Mock implements SecurityRepository {}
 
 class MockAuthController extends Mock implements AuthController {}
+
+class _FakePasskeyAuthenticator extends Fake
+    implements PasskeyAuthenticatorInterface {
+  _FakePasskeyAuthenticator(this.onRegister);
+
+  final Future<RegisterResponseType> Function(RegisterRequestType) onRegister;
+
+  @override
+  Future<RegisterResponseType> register(RegisterRequestType request) =>
+      onRegister(request);
+}
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -430,5 +442,106 @@ void main() {
       () =>
           mockRepo.fetchSecurityEvents(cancelToken: any(named: 'cancelToken')),
     );
+  });
+
+  group('addPasskey', () {
+    final created = RegisterResponseType(
+      id: 'cred',
+      rawId: 'cred',
+      clientDataJSON: 'cdj',
+      attestationObject: 'att',
+      transports: const ['internal'],
+    );
+    const options = {
+      'publicKey': {
+        'challenge': 'Y2hhbGxlbmdl',
+        'rp': {'id': 'hoomi.test', 'name': 'Hoomi'},
+        'user': {'id': 'dXNlcg', 'name': 'u@x.test', 'displayName': 'U'},
+      },
+    };
+
+    SecurityController controllerWith(
+      Future<RegisterResponseType> Function(RegisterRequestType) onRegister,
+    ) => SecurityController(
+      repository: mockRepo,
+      authController: mockAuth,
+      cancelToken: cancelToken,
+      authenticator: _FakePasskeyAuthenticator(onRegister),
+    );
+
+    setUp(() {
+      when(
+        () => mockRepo.beginPasskeyRegistration(
+          reauth: any(named: 'reauth'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => options);
+      when(
+        () => mockRepo.fetch2FAStatus(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => const TwoFactorStatus(
+          totpEnabled: false,
+          webauthnCount: 1,
+          recoveryCodesRemaining: 8,
+        ),
+      );
+      when(
+        () => mockRepo.fetchPasskeys(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => []);
+    });
+
+    test('registers the created credential and returns codes', () async {
+      RegisterRequestType? sent;
+      when(
+        () => mockRepo.finishPasskeyRegistration(
+          name: any(named: 'name'),
+          credential: any(named: 'credential'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => ['code-1']);
+
+      final controller = controllerWith((request) async {
+        sent = request;
+        return created;
+      });
+      final (outcome, codes) = await controller.addPasskey(name: 'Pixel');
+
+      expect(outcome, PasskeyAddOutcome.added);
+      expect(codes, ['code-1']);
+      expect(sent?.relyingParty.id, 'hoomi.test');
+      final credential =
+          verify(
+                () => mockRepo.finishPasskeyRegistration(
+                  name: 'Pixel',
+                  credential: captureAny(named: 'credential'),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as Map<String, dynamic>;
+      expect((credential['response'] as Map)['attestationObject'], 'att');
+    });
+
+    test('closing the sheet is a quiet cancel', () async {
+      final controller = controllerWith(
+        (_) async => throw PasskeyAuthCancelledException(),
+      );
+      final (outcome, _) = await controller.addPasskey(name: 'Pixel');
+      expect(outcome, PasskeyAddOutcome.cancelled);
+      verifyNever(
+        () => mockRepo.finishPasskeyRegistration(
+          name: any(named: 'name'),
+          credential: any(named: 'credential'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
+    });
+
+    test('an existing passkey on this device is reported', () async {
+      final controller = controllerWith(
+        (_) async => throw ExcludeCredentialsCanNotBeRegisteredException(),
+      );
+      final (outcome, _) = await controller.addPasskey(name: 'Pixel');
+      expect(outcome, PasskeyAddOutcome.alreadyAdded);
+    });
   });
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/pantry/pantry_quantity_format.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -33,11 +34,10 @@ class SupplyItemGridCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final isLowStock =
         item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
-    final quantity = formatSupplyQuantity(context, item.quantity);
+    final quantity = formatPantryAmount(context, item.quantity, item.unit);
     final cardRadius = MediaQuery.sizeOf(context).width < 600
         ? HoomiOneUi.focusBlockRadius
         : HoomiOneUi.mediumGridRadius;
-    final unit = l10n.foodUnitName(item.unit.name);
 
     return Material(
       color: colorScheme.surface,
@@ -160,7 +160,7 @@ class SupplyItemGridCard extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    l10n.pantrySuppliesQuantityWithUnit(quantity, unit),
+                    quantity,
                     style: HoomiOneUi.body(context)?.copyWith(
                       color: isLowStock ? colors.warning : colors.ink,
                       fontWeight: FontWeight.w500,

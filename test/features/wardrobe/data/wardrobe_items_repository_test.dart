@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/interceptors/group_header_interceptor.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
+import 'package:hoomi_app/core/time/device_time_zone.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_time_zone.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
 
@@ -794,6 +795,12 @@ void main() {
         expect(today.items.first.wornTodayCount, 2);
         expect(today.wornTodayTotal, 1);
       }
+    });
+
+    test('wardrobeTzParam prefers the device IANA zone', () {
+      DeviceTimeZone.debugName = 'Asia/Kolkata';
+      addTearDown(() => DeviceTimeZone.debugName = null);
+      expect(wardrobeTzParam(DateTime(2026, 10, 13)), 'Asia/Kolkata');
     });
 
     test('wardrobeTzForOffset maps whole-hour offsets to Etc zones', () {

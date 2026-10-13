@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:passkeys/types.dart';
 
 import '../../core/offline/auth_purge.dart';
 
@@ -9,6 +10,7 @@ import '../../core/api/app_exception.dart';
 import '../../core/api/auth_token_store.dart';
 import '../../core/api/dio_provider.dart';
 import '../../core/api/server_config_provider.dart';
+import '../../core/auth/passkeys.dart';
 import '../../core/env.dart';
 import '../../core/logging/logs.dart';
 import '../../core/notifications/notification_service.dart';
@@ -61,6 +63,13 @@ enum AuthErrorKind {
 
   /// 429 — too many attempts; see [AuthState.retryAfter].
   rateLimited,
+
+  /// Passkey sign-in was rejected, or this device has no passkey for the
+  /// server.
+  passkeyFailed,
+
+  /// The server has passkeys off, or this device can't use them.
+  passkeyUnavailable,
 
   /// The server could not be reached.
   network,
@@ -138,6 +147,18 @@ AuthErrorKind authErrorKindFor(Object error, {required String flow}) {
     case 'social':
       if (error is SessionExpiredException || error is ValidationException) {
         return AuthErrorKind.socialLoginFailed;
+      }
+    case 'passkey':
+      if (isPasskeyNotConfigured(error) ||
+          error is DeviceNotSupportedException ||
+          error is PasskeyUnsupportedException ||
+          error is DomainNotAssociatedException) {
+        return AuthErrorKind.passkeyUnavailable;
+      }
+      if (error is AuthenticatorException ||
+          error is SessionExpiredException ||
+          error is ValidationException) {
+        return AuthErrorKind.passkeyFailed;
       }
   }
   return AuthErrorKind.server;
@@ -269,6 +290,55 @@ class AuthController extends StateNotifier<AuthState> {
         retryAfter: e is AuthRateLimitedException ? e.retryAfter : null,
         keepSignedIn: keepSignedIn,
         pendingEmail: email,
+      );
+    } finally {
+      _busy = false;
+    }
+  }
+
+  /// Signs in with a discoverable passkey: the server issues a challenge, the
+  /// platform sheet picks a passkey and signs it, the server returns a full
+  /// session (a user-verified passkey satisfies 2FA). Cancelling the sheet
+  /// returns to the form without an error.
+  Future<void> loginWithPasskey({required bool keepSignedIn}) async {
+    if (_busy) return;
+    _busy = true;
+    state = AuthState(
+      status: AuthStatus.authenticating,
+      keepSignedIn: keepSignedIn,
+    );
+    try {
+      final repo = read(authRepositoryProvider);
+      final options = passkeyOptions(await repo.beginPasskeyLogin());
+      final assertion = await read(passkeyAuthenticatorProvider).authenticate(
+        AuthenticateRequestType.fromJson(
+          options,
+          preferImmediatelyAvailableCredentials: false,
+        ),
+      );
+      final response = await repo.finishPasskeyLogin(
+        credential: assertion.toJson(),
+        stayLoggedIn: keepSignedIn,
+      );
+      await _completeAuthenticatedSession(
+        token: response.token,
+        keepSignedIn: keepSignedIn,
+      );
+    } catch (e, st) {
+      if (isPasskeyCancelled(e)) {
+        state = AuthState(
+          status: AuthStatus.unauthenticated,
+          keepSignedIn: keepSignedIn,
+        );
+        return;
+      }
+      printError(e, st, '[AuthController] loginWithPasskey failed');
+      state = AuthState(
+        status: AuthStatus.failure,
+        errorMessage: 'login',
+        errorKind: authErrorKindFor(e, flow: 'passkey'),
+        retryAfter: e is AuthRateLimitedException ? e.retryAfter : null,
+        keepSignedIn: keepSignedIn,
       );
     } finally {
       _busy = false;

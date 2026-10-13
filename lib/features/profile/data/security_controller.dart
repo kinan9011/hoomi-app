@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:passkeys/types.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/auth/passkeys.dart';
 import '../../../core/logging/logs.dart';
 import '../../auth/auth_controller.dart';
 import '../models/security_models.dart';
@@ -12,6 +14,9 @@ import 'security_repository.dart';
 // ---------------------------------------------------------------------------
 
 enum TotpStep { idle, setup }
+
+/// How adding a passkey ended.
+enum PasskeyAddOutcome { added, cancelled, alreadyAdded, unavailable, failed }
 
 /// True for the server's 403 `reauth_required` (PR2): the action needs the
 /// password or a 2FA code. Callers prompt and retry (see `withReauth`).
@@ -112,6 +117,7 @@ final securityControllerProvider =
       return SecurityController(
         repository: ref.read(securityRepositoryProvider),
         authController: ref.read(authControllerProvider.notifier),
+        authenticator: ref.read(passkeyAuthenticatorProvider),
         cancelToken: cancelToken,
       )..load();
     });
@@ -127,13 +133,16 @@ class SecurityController extends StateNotifier<SecurityState> {
     required SecurityRepository repository,
     required AuthController authController,
     required CancelToken cancelToken,
+    PasskeyAuthenticatorInterface? authenticator,
   }) : _repository = repository,
        _authController = authController,
+       _authenticator = authenticator,
        _cancelToken = cancelToken,
        super(const SecurityState.initial());
 
   final SecurityRepository _repository;
   final AuthController _authController;
+  final PasskeyAuthenticatorInterface? _authenticator;
   final CancelToken _cancelToken;
 
   // ---- Loading -------------------------------------------------------------
@@ -377,6 +386,64 @@ class SecurityController extends StateNotifier<SecurityState> {
   }
 
   // ---- Passkeys ------------------------------------------------------------
+
+  /// Runs the platform passkey ceremony and stores the new passkey. Returns
+  /// the outcome plus recovery codes when this was the first second factor.
+  /// Throws when the server wants [reauth] (see [isReauthRequired]).
+  Future<(PasskeyAddOutcome, List<String>)> addPasskey({
+    required String name,
+    ReauthCredentials? reauth,
+  }) async {
+    final authenticator = _authenticator;
+    if (authenticator == null) {
+      return (PasskeyAddOutcome.unavailable, <String>[]);
+    }
+    try {
+      final options = passkeyOptions(
+        await _repository.beginPasskeyRegistration(
+          reauth: reauth,
+          cancelToken: _cancelToken,
+        ),
+      );
+      final created = await authenticator.register(
+        RegisterRequestType.fromJson(options),
+      );
+      final codes = await _repository.finishPasskeyRegistration(
+        name: name,
+        credential: created.toJson(),
+        cancelToken: _cancelToken,
+      );
+      if (mounted) await _loadStatus();
+      return (PasskeyAddOutcome.added, codes);
+    } catch (error, stack) {
+      if (isReauthRequired(error)) rethrow;
+      if (isPasskeyCancelled(error)) {
+        return (PasskeyAddOutcome.cancelled, <String>[]);
+      }
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        return (PasskeyAddOutcome.cancelled, <String>[]);
+      }
+      printError(error, stack, '[SecurityController] addPasskey failed');
+      return switch (error) {
+        ExcludeCredentialsCanNotBeRegisteredException() => (
+          PasskeyAddOutcome.alreadyAdded,
+          <String>[],
+        ),
+        DeviceNotSupportedException() ||
+        PasskeyUnsupportedException() ||
+        DomainNotAssociatedException() ||
+        NoCreateOptionException() => (
+          PasskeyAddOutcome.unavailable,
+          <String>[],
+        ),
+        _ when isPasskeyNotConfigured(error) => (
+          PasskeyAddOutcome.unavailable,
+          <String>[],
+        ),
+        _ => (PasskeyAddOutcome.failed, <String>[]),
+      };
+    }
+  }
 
   Future<bool> renamePasskey(String id, String name) async {
     final ok = await _attempt(

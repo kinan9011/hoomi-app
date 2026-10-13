@@ -141,7 +141,7 @@ class ModuleNavigationTree extends ConsumerWidget {
 
     // ponytail: default to the live provider when caller forgets to pass
     // enabledModules — otherwise drawerEntries() leaks every manifest entry.
-    final enabled = enabledModules ?? ref.watch(enabledModulesProvider);
+    final enabled = enabledModules ?? ref.watch(permittedModulesProvider);
 
     return ListView(
       padding: const EdgeInsets.all(HoomiSpacing.md),

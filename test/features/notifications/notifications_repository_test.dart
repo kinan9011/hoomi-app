@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/time/device_time_zone.dart';
 import 'package:hoomi_app/features/notifications/data/notifications_repository.dart';
 import 'package:hoomi_app/features/notifications/models/notification_models.dart';
 
@@ -104,6 +105,17 @@ void main() {
     );
     final body = backend.requests.single.data as Map<String, dynamic>;
     expect(body['timeZone'], 'Europe/Berlin');
+  });
+
+  test('the device IANA zone wins, so DST and +05:30 work', () async {
+    DeviceTimeZone.debugName = 'Asia/Kolkata';
+    addTearDown(() => DeviceTimeZone.debugName = null);
+    serve((_) => const <String, dynamic>{});
+    await repo.updateChannelSettings(
+      const NotificationChannelSettings(timeZone: 'Europe/Berlin'),
+    );
+    final body = backend.requests.single.data as Map<String, dynamic>;
+    expect(body['timeZone'], 'Asia/Kolkata');
   });
 
   test('deviceQuietHoursTimeZone maps whole-hour offsets to Etc zones', () {

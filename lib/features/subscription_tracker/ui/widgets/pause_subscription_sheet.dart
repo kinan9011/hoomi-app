@@ -108,8 +108,10 @@ class _PauseSubscriptionSheetState
           : Text(l10n.subTrackerPauseCta, textAlign: TextAlign.center),
     );
 
+    // The actions stay pinned under the scrolling content, so at 200% text
+    // on a small phone they are on screen without scrolling.
     return SafeArea(
-      child: SingleChildScrollView(
+      child: Padding(
         padding: EdgeInsetsDirectional.only(
           start: HoomiSpacing.md,
           end: HoomiSpacing.md,
@@ -119,68 +121,80 @@ class _PauseSubscriptionSheetState
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 32,
-                height: 4,
-                margin: const EdgeInsets.only(
-                  top: HoomiSpacing.sm,
-                  bottom: HoomiSpacing.lg,
-                ),
-                decoration: BoxDecoration(
-                  color: colors.hairline,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            Text(
-              l10n.subTrackerPause,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.subTrackerPauseSubtitle,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.inkMuted,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            SwitchListTile(
-              title: Text(l10n.subTrackerPauseUntilToggle),
-              value: _hasPauseUntil,
-              onChanged: _isLoading
-                  ? null
-                  : (v) => setState(() {
-                      _hasPauseUntil = v;
-                      _dateError = null;
-                      if (!v) _pauseUntilDate = null;
-                    }),
-              contentPadding: EdgeInsets.zero,
-            ),
-            if (_hasPauseUntil)
-              Semantics(
-                button: true,
-                label: l10n.stFormSelectDate(l10n.subTrackerResumeDate),
-                value: dateText,
-                excludeSemantics: true,
-                child: InkWell(
-                  onTap: _isLoading ? null : _pickDate,
-                  borderRadius: BorderRadius.circular(
-                    HoomiOneUi.compactThumbnailRadius,
-                  ),
-                  child: InputDecorator(
-                    decoration: InputDecoration(
-                      labelText: l10n.subTrackerResumeDate,
-                      errorText: _dateError,
-                      errorMaxLines: 3,
-                      suffixIcon: const Icon(Icons.calendar_today_outlined),
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 32,
+                        height: 4,
+                        margin: const EdgeInsets.only(
+                          top: HoomiSpacing.sm,
+                          bottom: HoomiSpacing.lg,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.hairline,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
                     ),
-                    child: Text(dateText),
-                  ),
+                    Text(
+                      l10n.subTrackerPause,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    Text(
+                      l10n.subTrackerPauseSubtitle,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colors.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    SwitchListTile(
+                      title: Text(l10n.subTrackerPauseUntilToggle),
+                      value: _hasPauseUntil,
+                      onChanged: _isLoading
+                          ? null
+                          : (v) => setState(() {
+                              _hasPauseUntil = v;
+                              _dateError = null;
+                              if (!v) _pauseUntilDate = null;
+                            }),
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    if (_hasPauseUntil)
+                      Semantics(
+                        button: true,
+                        label: l10n.stFormSelectDate(l10n.subTrackerResumeDate),
+                        value: dateText,
+                        excludeSemantics: true,
+                        child: InkWell(
+                          onTap: _isLoading ? null : _pickDate,
+                          borderRadius: BorderRadius.circular(
+                            HoomiOneUi.compactThumbnailRadius,
+                          ),
+                          child: InputDecorator(
+                            decoration: InputDecoration(
+                              labelText: l10n.subTrackerResumeDate,
+                              errorText: _dateError,
+                              errorMaxLines: 3,
+                              suffixIcon: const Icon(
+                                Icons.calendar_today_outlined,
+                              ),
+                            ),
+                            child: Text(dateText),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
+            ),
             const SizedBox(height: HoomiSpacing.lg),
             LayoutBuilder(
               builder: (context, constraints) {

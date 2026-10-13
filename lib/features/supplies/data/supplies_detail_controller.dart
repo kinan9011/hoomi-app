@@ -149,6 +149,20 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
 
   void _notifyWrite() => _onWrite?.call();
 
+  /// The last delete/restock/consume was saved offline and will sync later.
+  bool get lastWriteQueued => _lastWriteQueued;
+  bool _lastWriteQueued = false;
+
+  /// Runs [write]; a write queued offline counts as done.
+  Future<void> _writeOrQueue(Future<Object?> Function() write) async {
+    _lastWriteQueued = false;
+    try {
+      await write();
+    } on QueuedOfflineException {
+      _lastWriteQueued = true;
+    }
+  }
+
   // ─── Load / Refresh / Retry ─────────────────────────────────────────────────
 
   Future<void> load() async {
@@ -190,9 +204,11 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     );
 
     try {
-      await _repository.deleteSupplyItem(
-        state.itemId,
-        cancelToken: _cancelToken,
+      await _writeOrQueue(
+        () => _repository.deleteSupplyItem(
+          state.itemId,
+          cancelToken: _cancelToken,
+        ),
       );
       if (!mounted) return;
       state = state.copyWith(
@@ -232,10 +248,12 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     );
 
     try {
-      await _repository.restockSupplyItem(
-        state.itemId,
-        request,
-        cancelToken: _cancelToken,
+      await _writeOrQueue(
+        () => _repository.restockSupplyItem(
+          state.itemId,
+          request,
+          cancelToken: _cancelToken,
+        ),
       );
       _notifyWrite();
       // The write succeeded: report success even if the reload failed, or a
@@ -277,10 +295,12 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     );
 
     try {
-      await _repository.consumeSupplyItem(
-        state.itemId,
-        request,
-        cancelToken: _cancelToken,
+      await _writeOrQueue(
+        () => _repository.consumeSupplyItem(
+          state.itemId,
+          request,
+          cancelToken: _cancelToken,
+        ),
       );
       _notifyWrite();
       // The write succeeded: report success even if the reload failed, or a

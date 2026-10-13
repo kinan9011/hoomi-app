@@ -5940,10 +5940,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemsSortUpdated => 'Recently Updated';
 
   @override
-  String get itemsSortValueHigh => 'Value: High to Low';
+  String get itemsSortValueHigh => 'Price: High to Low';
 
   @override
-  String get itemsSortValueLow => 'Value: Low to High';
+  String get itemsSortValueLow => 'Price: Low to High';
 
   @override
   String get itemsTableColCategory => 'Category';
@@ -5958,7 +5958,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemsTableColName => 'Name';
 
   @override
-  String get itemsTableColValue => 'Value';
+  String get itemsTableColValue => 'Price';
 
   @override
   String get itemsTagChipPrefix => 'Tag';
@@ -28218,4 +28218,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get templatesStaleReference =>
       'The chosen location or a tag no longer exists. Pick another one and try again.';
+
+  @override
+  String get authPasskeySignIn => 'Sign in with a passkey';
+
+  @override
+  String get authPasskeyFailed =>
+      'That passkey didn\'t work. Try again, or sign in with your password.';
+
+  @override
+  String get authPasskeyUnavailable =>
+      'Passkeys aren\'t available on this server or device. Sign in with your password.';
+
+  @override
+  String get profilePasskeyAdd => 'Add a passkey';
+
+  @override
+  String get profilePasskeyAdded => 'Passkey added';
+
+  @override
+  String get profilePasskeyNone =>
+      'Sign in with your fingerprint, face or screen lock instead of a password.';
+
+  @override
+  String get profilePasskeyAddFailed => 'The passkey wasn\'t added. Try again.';
+
+  @override
+  String get profilePasskeyAlreadyAdded =>
+      'This device already has a passkey for your account.';
+
+  @override
+  String get recipeCreateReorderIngredientTooltip =>
+      'Drag to reorder ingredient';
+
+  @override
+  String get recipeFormReorderIngredientsFailed =>
+      'Could not reorder the ingredients. Try again.';
+
+  @override
+  String get pantrySuppliesDiscardChangesTitle => 'Discard changes?';
+
+  @override
+  String get pantrySuppliesDiscardChangesBody =>
+      'Your unsaved changes to this supply will be lost.';
+
+  @override
+  String get pantrySuppliesDiscardAction => 'Discard';
+
+  @override
+  String get pantrySuppliesKeepEditing => 'Keep editing';
+
+  @override
+  String get scannerOtherCollectionTitle => 'In another collection';
+
+  @override
+  String get scannerOtherCollectionBody =>
+      'This item isn\'t in the collection you\'re viewing. Switch collections to open it.';
+
+  @override
+  String get scannerOtherCollectionOpen => 'Switch and open';
+
+  @override
+  String get scannerOtherCollectionSwitchFailed =>
+      'Couldn\'t switch collections. Try again.';
 }

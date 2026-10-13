@@ -54,6 +54,7 @@ import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/printing/ui/printing_catalog_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_inventory_screen.dart';
+import '../../features/printing/ui/printing_label_presets_screen.dart';
 // import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
 import '../../features/printing/ui/printing_locations_screen.dart';
 import '../../features/printing/ui/printing_manufacturers_screen.dart';
@@ -266,7 +267,7 @@ final Map<String, ScreenFactory> screenFactories = {
       PrintingSpoolCreateScreen(spoolId: s.pathParameters['id']),
   'printingMaterials': (c, s) => const PrintingMaterialsScreen(),
   'printingCatalog': (c, s) => const PrintingCatalogScreen(),
-  // 'printingLabelPresets': (c, s) => const PrintingLabelPresetsScreen(), // ToDo: Not Implemented yet
+  'printingLabelPresets': (c, s) => const PrintingLabelPresetsScreen(),
   'printingScanPrinting': (c, s) => const PrintingQRScanScreen(),
   'printingManufacturers': (c, s) => const PrintingManufacturersScreen(),
   'printingPrinters': (c, s) => const PrintingPrintersListScreen(),

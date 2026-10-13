@@ -20,6 +20,7 @@ import 'core/env.dart';
 import 'core/force_update/force_update_checker.dart';
 import 'core/force_update/force_update_dialog.dart';
 import 'core/logging/logs.dart';
+import 'core/time/device_time_zone.dart';
 import 'core/notifications/notification_service.dart';
 import 'core/offline/hoomi_offline_database.dart';
 import 'core/offline/offline_database_provider.dart';
@@ -57,6 +58,7 @@ Future<void> main() async {
   await runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+      unawaited(DeviceTimeZone.load());
 
       // Edge-to-edge: let the app draw behind the status bar and nav bar,
       // while MediaQuery still reports the correct safe-area insets so

@@ -72,7 +72,7 @@ class _ItemsTableViewState extends State<ItemsTableView> {
   }
 
   String _valueText(BuildContext context, ItemSummary item) {
-    final value = item.insuranceValue ?? item.purchasePrice;
+    final value = item.purchasePrice;
     if (value == null) return '—';
     final locale = Localizations.localeOf(context).toLanguageTag();
     return NumberFormat.simpleCurrency(locale: locale).format(value);

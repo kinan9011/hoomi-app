@@ -5,6 +5,8 @@ import 'package:dio/dio.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
+import '../../../core/offline/outbox_controller.dart';
+import '../../../core/offline/outbox_operation.dart';
 import '../models/supplies_models.dart';
 import 'supplies_repository.dart';
 
@@ -18,7 +20,10 @@ import 'supplies_repository.dart';
 /// the request fails without a usable response (no connection, timeout,
 /// 5xx). Auth/permission/404/validation errors always surface.
 ///
-/// Mutations go straight to the network (supplies has no outbox).
+/// Item edits, deletes and stock moves (restock / consume) go through the
+/// offline outbox when one is given: without a connection they are queued,
+/// the cached detail is patched, and [QueuedOfflineException] is thrown so
+/// the UI says "saved offline". Other writes need a connection.
 class CachedSuppliesRepository implements SuppliesRepository {
   CachedSuppliesRepository({
     required SuppliesRepository inner,
@@ -27,7 +32,9 @@ class CachedSuppliesRepository implements SuppliesRepository {
     bool Function()? isOnline,
     DateTime Function()? clock,
     Duration refreshCooldown = const Duration(seconds: 5),
+    OutboxController? outbox,
   }) : _inner = inner,
+       _outbox = outbox,
        _isOnline = isOnline ?? _alwaysOnline,
        _clock = clock ?? DateTime.now,
        _refreshCooldown = refreshCooldown;
@@ -41,6 +48,11 @@ class CachedSuppliesRepository implements SuppliesRepository {
   static const _statsType = 'supplies_stats';
 
   final SuppliesRepository _inner;
+  final OutboxController? _outbox;
+
+  /// Outbox entity types replayed by the SyncEngine.
+  static const outboxItemType = 'supplies_item';
+  static const outboxStockType = 'supplies_stock';
   final AppDatabase db;
   final int? Function() activeGroupId;
   final bool Function() _isOnline;
@@ -70,6 +82,14 @@ class CachedSuppliesRepository implements SuppliesRepository {
     if (row == null) return null;
     final v = jsonDecode(row.payloadJson);
     return v is Map<String, dynamic> ? v : null;
+  }
+
+  Future<void> _drop(int g, String type, String id) async {
+    await (db.delete(db.cachedEntities)
+          ..where((t) => t.groupId.equals(g))
+          ..where((t) => t.entityType.equals(type))
+          ..where((t) => t.entityId.equals(id)))
+        .go();
   }
 
   /// Writes only while [g] is still the active group, so a collection switch
@@ -311,25 +331,131 @@ class CachedSuppliesRepository implements SuppliesRepository {
     String id,
     SupplyItemUpdate request, {
     CancelToken? cancelToken,
-  }) => _inner.updateSupplyItem(id, request, cancelToken: cancelToken);
+  }) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.updateSupplyItem(id, request, cancelToken: cancelToken);
+    }
+    await _patchCachedItem(
+      id,
+      (item) => item.copyWith(
+        name: request.name,
+        description: request.description,
+        unit: request.unit,
+        lowStockThreshold: request.lowStockThreshold,
+        notes: request.notes,
+        icon: request.icon,
+      ),
+    );
+    final record = await outbox.enqueue(
+      entityType: outboxItemType,
+      entityId: id,
+      operation: OutboxOperation.update,
+      payload: {'id': id, 'request': request.toJson()},
+    );
+    return outbox.dispatch(
+      record,
+      () => _inner.updateSupplyItem(id, request, cancelToken: cancelToken),
+    );
+  }
 
   @override
-  Future<void> deleteSupplyItem(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteSupplyItem(id, cancelToken: cancelToken);
+  Future<void> deleteSupplyItem(String id, {CancelToken? cancelToken}) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.deleteSupplyItem(id, cancelToken: cancelToken);
+    }
+    final record = await outbox.enqueue(
+      entityType: outboxItemType,
+      entityId: id,
+      operation: OutboxOperation.delete,
+      payload: {'id': id},
+    );
+    final g = _gid();
+    if (g != null) await _drop(g, _itemType, id);
+    await outbox.dispatch(
+      record,
+      () => _inner.deleteSupplyItem(id, cancelToken: cancelToken),
+    );
+  }
 
   @override
   Future<SupplyItemOut> restockSupplyItem(
     String id,
     SupplyRestockRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.restockSupplyItem(id, request, cancelToken: cancelToken);
+  }) => _stockMove(
+    id,
+    'restock',
+    request.toJson(),
+    request.quantity,
+    () => _inner.restockSupplyItem(id, request, cancelToken: cancelToken),
+  );
 
   @override
   Future<SupplyItemOut> consumeSupplyItem(
     String id,
     SupplyConsumeRequest request, {
     CancelToken? cancelToken,
-  }) => _inner.consumeSupplyItem(id, request, cancelToken: cancelToken);
+  }) => _stockMove(
+    id,
+    'consume',
+    request.toJson(),
+    -request.quantity,
+    () => _inner.consumeSupplyItem(id, request, cancelToken: cancelToken),
+  );
+
+  /// Restock / consume are not idempotent: they are queued as `create` rows,
+  /// so only a connection that never opened counts as offline (a timeout
+  /// may already have applied it, and a replay would apply it twice).
+  Future<SupplyItemOut> _stockMove(
+    String id,
+    String kind,
+    Map<String, dynamic> request,
+    num delta,
+    Future<SupplyItemOut> Function() call,
+  ) async {
+    final outbox = _outbox;
+    if (outbox == null) return call();
+    final record = await outbox.enqueue(
+      entityType: outboxStockType,
+      entityId: id,
+      operation: OutboxOperation.create,
+      payload: {'id': id, 'kind': kind, 'request': request},
+    );
+    try {
+      return await outbox.dispatch(record, call);
+    } on QueuedOfflineException {
+      await _patchCachedItem(
+        id,
+        (item) => item.copyWith(
+          quantity: (item.quantity + delta) < 0 ? 0 : item.quantity + delta,
+        ),
+      );
+      rethrow;
+    }
+  }
+
+  /// Applies [change] to the cached detail of [id], if there is one.
+  Future<void> _patchCachedItem(
+    String id,
+    SupplyItemOut Function(SupplyItemOut) change,
+  ) async {
+    final g = _gid();
+    if (g == null) return;
+    final cached = await _read(g, _itemType, id);
+    if (cached == null) return;
+    try {
+      await _write(
+        g,
+        _itemType,
+        id,
+        change(SupplyItemOut.fromJson(cached)).toJson(),
+      );
+    } catch (_) {
+      await _drop(g, _itemType, id);
+    }
+  }
 
   @override
   Future<SupplyItemBatchOut> createSupplyItemBatch(

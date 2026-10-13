@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../pantry_quantity_format.dart';
 import '../../theme/hoomi_colors.dart';
 import '../../theme/hoomi_spacing.dart';
 import '../../widgets/hoomi_card.dart';
@@ -29,10 +30,6 @@ class PantryBatchCard extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
-    // Locale-formatted: `num.toString()` showed `2.0` / `1.5` in de and ar.
-    final quantity = (NumberFormat.decimalPattern(
-      locale,
-    )..maximumFractionDigits = 3).format(batch.quantity);
 
     return HoomiCard(
       child: Column(
@@ -42,7 +39,11 @@ class PantryBatchCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '$quantity $unitName',
+                  formatPantryQuantityWithUnit(
+                    context,
+                    batch.quantity,
+                    unitName,
+                  ),
                   style: textTheme.titleMedium,
                 ),
               ),

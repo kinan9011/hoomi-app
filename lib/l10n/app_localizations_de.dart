@@ -6011,10 +6011,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemsSortUpdated => 'Recently Updated';
 
   @override
-  String get itemsSortValueHigh => 'Value: High to Low';
+  String get itemsSortValueHigh => 'Price: High to Low';
 
   @override
-  String get itemsSortValueLow => 'Value: Low to High';
+  String get itemsSortValueLow => 'Price: Low to High';
 
   @override
   String get itemsTableColCategory => 'Category';
@@ -6029,7 +6029,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemsTableColName => 'Name';
 
   @override
-  String get itemsTableColValue => 'Value';
+  String get itemsTableColValue => 'Price';
 
   @override
   String get itemsTagChipPrefix => 'Tag';
@@ -28666,4 +28666,68 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get templatesStaleReference =>
       'Der gewählte Ort oder ein Tag existiert nicht mehr. Wähle einen anderen und versuche es erneut.';
+
+  @override
+  String get authPasskeySignIn => 'Mit Passkey anmelden';
+
+  @override
+  String get authPasskeyFailed =>
+      'Dieser Passkey hat nicht funktioniert. Versuche es erneut oder melde dich mit deinem Passwort an.';
+
+  @override
+  String get authPasskeyUnavailable =>
+      'Passkeys sind auf diesem Server oder Gerät nicht verfügbar. Melde dich mit deinem Passwort an.';
+
+  @override
+  String get profilePasskeyAdd => 'Passkey hinzufügen';
+
+  @override
+  String get profilePasskeyAdded => 'Passkey hinzugefügt';
+
+  @override
+  String get profilePasskeyNone =>
+      'Melde dich mit Fingerabdruck, Gesicht oder Displaysperre statt mit einem Passwort an.';
+
+  @override
+  String get profilePasskeyAddFailed =>
+      'Der Passkey wurde nicht hinzugefügt. Versuche es erneut.';
+
+  @override
+  String get profilePasskeyAlreadyAdded =>
+      'Dieses Gerät hat bereits einen Passkey für dein Konto.';
+
+  @override
+  String get recipeCreateReorderIngredientTooltip =>
+      'Ziehen, um die Zutat neu anzuordnen';
+
+  @override
+  String get recipeFormReorderIngredientsFailed =>
+      'Die Zutaten konnten nicht neu angeordnet werden. Versuche es erneut.';
+
+  @override
+  String get pantrySuppliesDiscardChangesTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get pantrySuppliesDiscardChangesBody =>
+      'Deine nicht gespeicherten Änderungen an diesem Vorrat gehen verloren.';
+
+  @override
+  String get pantrySuppliesDiscardAction => 'Verwerfen';
+
+  @override
+  String get pantrySuppliesKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get scannerOtherCollectionTitle => 'In einer anderen Sammlung';
+
+  @override
+  String get scannerOtherCollectionBody =>
+      'Dieser Artikel ist nicht in der Sammlung, die du gerade ansiehst. Wechsle die Sammlung, um ihn zu öffnen.';
+
+  @override
+  String get scannerOtherCollectionOpen => 'Wechseln und öffnen';
+
+  @override
+  String get scannerOtherCollectionSwitchFailed =>
+      'Die Sammlung konnte nicht gewechselt werden. Versuche es erneut.';
 }

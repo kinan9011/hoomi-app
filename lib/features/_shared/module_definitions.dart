@@ -37,6 +37,13 @@ enum HoomiModule {
     HoomiModule.scanner,
   }.contains(this);
 
+  /// Permission the backend requires for the whole module; without it the
+  /// module is hidden (drawer, More, dashboard) and its routes redirect.
+  String? get requiredPermission => switch (this) {
+    HoomiModule.reports => 'reports:view',
+    _ => null,
+  };
+
   /// Whether this module's root route requires a paid tier.
   ///
   /// Derived from the generated manifest instead of hardcoded so it can

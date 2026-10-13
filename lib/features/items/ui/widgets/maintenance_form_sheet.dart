@@ -276,6 +276,7 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
     final notifier = ref.read(
       maintenanceTabControllerProvider(widget.itemId).notifier,
     );
+    final messenger = ScaffoldMessenger.of(context);
     final notes = _notesController.text.trim();
     final existing = widget.existing;
     final ok = existing == null
@@ -308,6 +309,11 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
         _submitError = l10n.maintenanceSaveError;
       });
       return;
+    }
+    if (notifier.lastSaveQueued) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.savedOfflineWillSync)),
+      );
     }
     Navigator.of(context).pop();
   }

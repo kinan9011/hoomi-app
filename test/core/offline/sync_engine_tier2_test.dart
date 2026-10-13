@@ -8,8 +8,12 @@ import 'package:hoomi_app/core/offline/outbox_operation.dart';
 import 'package:hoomi_app/core/offline/sync_engine.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
+import 'package:hoomi_app/features/locations/data/locations_repository.dart';
+import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart';
 import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
+import 'package:hoomi_app/features/supplies/data/supplies_repository.dart';
+import 'package:hoomi_app/features/supplies/models/supplies_models.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/templates/data/templates_repository.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
@@ -20,6 +24,7 @@ class _MockItemsRepository extends Mock implements ItemsRepository {
     registerFallbackValue(const ItemCreateRequest(name: '', locationId: ''));
     registerFallbackValue(const ItemUpdateRequest(name: '', locationId: ''));
     registerFallbackValue(const ItemPatchRequest());
+    registerFallbackValue(const MaintenanceEntryCreate(name: ''));
   }
 }
 
@@ -31,6 +36,10 @@ class _MockMaintenanceRepository extends Mock implements MaintenanceRepository {
 }
 
 class _MockRecipesRepository extends Mock implements RecipesRepository {}
+
+class _MockLocationsRepository extends Mock implements LocationsRepository {}
+
+class _MockSuppliesRepository extends Mock implements SuppliesRepository {}
 
 class _MockTemplatesRepository extends Mock implements TemplatesRepository {
   _MockTemplatesRepository() {
@@ -226,6 +235,136 @@ void main() {
       verify(() => maintenanceRepo.updateEntry('m1', request)).called(1);
     });
 
+    test('maintenance_entry create posts to the item', () async {
+      when(
+        () => itemsRepo.createMaintenanceEntry(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async =>
+            MaintenanceEntrySummary(id: 'm9', name: 'Filter', itemId: 'item-1'),
+      );
+      final request = MaintenanceEntryCreate(
+        name: 'Filter',
+        scheduledDate: DateTime(2026, 9, 1),
+        cost: 4,
+      );
+
+      await outbox.enqueue(
+        entityType: 'maintenance_entry',
+        entityId: 'new:item-1:1',
+        operation: OutboxOperation.create,
+        payload: {'itemId': 'item-1', 'request': request.toJson()},
+      );
+
+      await engine.flushOutbox();
+      verify(
+        () => itemsRepo.createMaintenanceEntry('item-1', request),
+      ).called(1);
+    });
+
+    test('location_floor_markers replays the full marker list', () async {
+      final locations = _MockLocationsRepository();
+      final engineWithLocations = SyncEngine(
+        itemsRepository: itemsRepo,
+        outbox: outbox,
+        activeGroupId: () => groupId,
+        db: db,
+        resolver: ConflictResolver(),
+        conflictStore: ConflictRecordStore(db: db),
+        locationsRepository: locations,
+      );
+      when(
+        () => locations.updateFloorPlanMarkers(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+      const marker = FloorPlanMarker(id: 'm1', x: 0.5, y: 0.5, itemId: 'i1');
+
+      await outbox.enqueue(
+        entityType: 'location_floor_markers',
+        entityId: 'loc-1',
+        operation: OutboxOperation.update,
+        payload: {
+          'locationId': 'loc-1',
+          'markers': [marker.toJson()],
+        },
+      );
+
+      await engineWithLocations.flushOutbox();
+      verify(
+        () => locations.updateFloorPlanMarkers('loc-1', [marker]),
+      ).called(1);
+    });
+
+    test('supplies stock moves replay restock and consume', () async {
+      final supplies = _MockSuppliesRepository();
+      registerFallbackValue(const SupplyRestockRequest(quantity: 1));
+      registerFallbackValue(const SupplyConsumeRequest(quantity: 1));
+      final engineWithSupplies = SyncEngine(
+        itemsRepository: itemsRepo,
+        outbox: outbox,
+        activeGroupId: () => groupId,
+        db: db,
+        resolver: ConflictResolver(),
+        conflictStore: ConflictRecordStore(db: db),
+        suppliesRepository: supplies,
+      );
+      when(
+        () => supplies.consumeSupplyItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async => _supply());
+      when(
+        () => supplies.restockSupplyItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async => _supply());
+
+      await outbox.enqueue(
+        entityType: 'supplies_stock',
+        entityId: 's1',
+        operation: OutboxOperation.create,
+        payload: {
+          'id': 's1',
+          'kind': 'consume',
+          'request': const SupplyConsumeRequest(quantity: 2).toJson(),
+        },
+      );
+      await outbox.enqueue(
+        entityType: 'supplies_stock',
+        entityId: 's1',
+        operation: OutboxOperation.create,
+        payload: {
+          'id': 's1',
+          'kind': 'restock',
+          'request': const SupplyRestockRequest(quantity: 5).toJson(),
+        },
+      );
+
+      await engineWithSupplies.flushOutbox();
+      verify(
+        () => supplies.consumeSupplyItem(
+          's1',
+          const SupplyConsumeRequest(quantity: 2),
+        ),
+      ).called(1);
+      verify(
+        () => supplies.restockSupplyItem(
+          's1',
+          const SupplyRestockRequest(quantity: 5),
+        ),
+      ).called(1);
+    });
+
     test('recipe create dispatches to inner repo', () async {
       when(
         () => recipesRepo.createRecipe(
@@ -410,3 +549,16 @@ void main() {
     });
   });
 }
+
+SupplyItemOut _supply() => SupplyItemOut(
+  id: 's1',
+  name: 'Batteries',
+  description: '',
+  unit: PantryUnit.piece,
+  lowStockThreshold: 0,
+  barcode: '',
+  notes: '',
+  icon: '',
+  createdAt: DateTime.utc(2026),
+  updatedAt: DateTime.utc(2026),
+);

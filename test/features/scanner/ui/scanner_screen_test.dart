@@ -2,12 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/features/items/models/item_collection_match.dart';
 import 'package:hoomi_app/features/scanner/data/scanner_controller.dart';
+import 'package:hoomi_app/features/settings/controllers/active_group_notifier.dart';
+import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/features/scanner/models/scan_result.dart';
 import 'package:hoomi_app/features/scanner/ui/scanner_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../helpers/mock_settings_repository.dart';
 
 import '../support/fake_scanner_controller.dart';
 import '../support/scanner_test_harness.dart';
@@ -23,13 +30,19 @@ Future<void> settleFor(WidgetTester tester) async {
 
 void main() {
   late _MockScannerController lookup;
+  late MockSettingsRepository settings;
 
   setUp(() {
     lookup = _MockScannerController();
+    settings = MockSettingsRepository();
+    SharedPreferences.setMockInitialValues({});
   });
 
   Widget scanner({FakeScannerController? camera}) => ProviderScope(
-    overrides: [scannerControllerProvider.overrideWithValue(lookup)],
+    overrides: [
+      scannerControllerProvider.overrideWithValue(lookup),
+      settingsRepositoryProvider.overrideWithValue(settings),
+    ],
     child: ScannerScreen(
       controllerFactory: camera == null ? null : () => camera,
     ),
@@ -133,6 +146,50 @@ void main() {
         expect(find.text('Item not available'), findsOneWidget);
         expect(find.text('Add Item'), findsNothing);
         expect(find.text('Scan again'), findsOneWidget);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.linux),
+    );
+
+    testWidgets(
+      'label in another of my collections switches and opens it',
+      (tester) async {
+        when(() => lookup.processRawValue(any())).thenAnswer(
+          (_) async => const ScanResult.otherCollection([
+            ItemCollectionMatch(
+              groupId: 'g2',
+              groupName: 'Cabin',
+              itemId: 'i9',
+              itemName: 'Drill',
+            ),
+          ], '000-001'),
+        );
+        when(
+          () => settings.fetchAllGroups(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer(
+          (_) async => const [
+            GroupInfo(id: 'g1', name: 'Home'),
+            GroupInfo(id: 'g2', name: 'Cabin'),
+          ],
+        );
+        when(() => settings.setDefaultGroup(any())).thenAnswer((_) async {});
+        final visited = <String>[];
+        await pumpRouted(tester, visited: visited);
+
+        await tester.enterText(find.byType(TextFormField), '000-001');
+        await tester.tap(find.text('Look Up'));
+        await settleFor(tester);
+
+        expect(find.text('In another collection'), findsOneWidget);
+        expect(find.text('Cabin'), findsOneWidget);
+        await tester.tap(find.text('Switch and open'));
+        await settleFor(tester);
+        await settleFor(tester);
+
+        expect(visited, ['/items/i9']);
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(ScannerScreen, skipOffstage: false)),
+        );
+        expect(container.read(activeGroupIdProvider), 'g2');
       },
       variant: TargetPlatformVariant.only(TargetPlatform.linux),
     );

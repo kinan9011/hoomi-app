@@ -362,7 +362,7 @@ class _DashboardSections extends ConsumerWidget {
     final state = ref.watch(dashboardControllerProvider);
     final controller = ref.read(dashboardControllerProvider.notifier);
     final layout = ref.watch(dashboardLayoutControllerProvider);
-    final enabledModules = ref.watch(enabledModulesProvider);
+    final enabledModules = ref.watch(permittedModulesProvider);
     final gap = ref.watch(
       appearanceNotifierProvider.select((s) => s.density.gap),
     );
@@ -631,7 +631,7 @@ class _RegisteredWidgets extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final enabled = ref.watch(enabledModulesProvider);
+    final enabled = ref.watch(permittedModulesProvider);
     final visible = registrations
         .where((w) => enabled.contains(w.module.id))
         .toList(growable: false);

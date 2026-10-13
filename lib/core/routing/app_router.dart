@@ -28,7 +28,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   // fills asynchronously from SharedPreferences; without this listener,
   // valid gated deep links land before the local load resolves and the
   // module guard bounces them to /dashboard.
-  ref.listen<Set<String>>(enabledModulesProvider, (_, _) => refresh.notify());
+  ref.listen<Set<String>>(permittedModulesProvider, (_, _) => refresh.notify());
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(

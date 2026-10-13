@@ -49,7 +49,7 @@ class MoreMenuScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final isSuperuser =
         ref.watch(authControllerProvider).user?.isSuperuser ?? false;
-    final enabledModules = ref.watch(enabledModulesProvider);
+    final enabledModules = ref.watch(permittedModulesProvider);
     // Core modules already live in the bottom bar.
     final optionalModules = HoomiModule.values
         .where((m) => !m.isCore && enabledModules.contains(m.id))

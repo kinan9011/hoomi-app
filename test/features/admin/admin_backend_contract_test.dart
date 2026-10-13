@@ -313,7 +313,7 @@ void main() {
     ]);
   });
 
-  test('duplicateTemplate GETs the source then POSTs the copy', () async {
+  test('duplicateTemplate POSTs to the duplicate endpoint', () async {
     final rec = _Recorder({
       'id': 'tpl',
       'name': 'Laptop',
@@ -323,9 +323,8 @@ void main() {
     await TemplatesRepository(_dio(rec)).duplicateTemplate('tpl', name: 'C');
 
     expect(rec.requests.map((r) => '${r.method} ${r.path}'), [
-      'GET /api/v1/templates/tpl',
-      'POST /api/v1/templates',
+      'POST /api/v1/templates/tpl/duplicate',
     ]);
-    expect((rec.requests.last.data as Map)['name'], 'C');
+    expect((rec.requests.single.data as Map)['name'], 'C');
   });
 }

@@ -27,9 +27,12 @@ abstract final class ItemsApiPaths {
       '/api/v1/items/$id/attachments/$aId';
   static String itemMaintenance(String id) => '/api/v1/items/$id/maintenance';
   static String itemLending(String id) => '/api/v1/items/$id/lending';
+  // Which of the user's collections hold the item (ignores X-Tenant).
+  static String itemLocate(String id) => '/api/v1/items/$id/locate';
 
   // ── Assets ────────────────────────────────────────────────────────────────
   static String asset(String id) => '/api/v1/assets/$id';
+  static String assetLocate(String id) => '/api/v1/assets/$id/locate';
 
   // ── Barcode / QR code ─────────────────────────────────────────────────────
   static const String barcodeSearch = '/api/v1/products/search-from-barcode';

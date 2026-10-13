@@ -30,15 +30,15 @@ Future<String> _runTool(String script, List<String> args) async {
 }
 
 void main() {
-  // ── Test 1: spec loader returns 233 ops ──────────────────────────────────
+  // ── Test 1: spec loader returns 240 ops ──────────────────────────────────
 
-  test('spec loader returns exactly 233 ops from swagger.json', () async {
+  test('spec loader returns exactly 240 ops from swagger.json', () async {
     final stdout = await _runTool('load_spec.dart', [_specPath]);
     final ops = jsonDecode(stdout) as List<dynamic>;
     expect(
       ops.length,
-      equals(233),
-      reason: 'swagger.json has 176 paths × 233 operations',
+      equals(240),
+      reason: 'swagger.json has 182 paths × 240 operations (backend handoff, 2026-10-13)',
     );
   });
 

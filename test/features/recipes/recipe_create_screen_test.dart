@@ -510,7 +510,8 @@ void main() {
         textScale: 2,
       );
       expect(tester.takeException(), isNull);
-      expect(find.byType(ReorderableListView), findsOneWidget);
+      // Ingredients and steps both reorder by drag.
+      expect(find.byType(ReorderableListView), findsNWidgets(2));
     });
   });
 }

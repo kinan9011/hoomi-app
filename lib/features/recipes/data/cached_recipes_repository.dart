@@ -278,10 +278,9 @@ class CachedRecipesRepository implements RecipesRepository {
     const paging = {'q', 'sort', 'page', 'pageSize'};
     if (params.keys.any((k) => !paging.contains(k))) return null;
     if ((query.page ?? 1) > 1) return null;
-    final base = RecipeQuery(sort: query.sort).withPage(
-      query.page,
-      query.pageSize,
-    );
+    final base = RecipeQuery(
+      sort: query.sort,
+    ).withPage(query.page, query.pageSize);
     final all = await _readList(groupId, _listKey(base));
     if (all == null) return null;
     final needle = (params['q'] as String?)?.toLowerCase();
@@ -492,6 +491,17 @@ class CachedRecipesRepository implements RecipesRepository {
   @override
   Future<void> deleteStep(String stepId, {CancelToken? cancelToken}) =>
       _inner.deleteStep(stepId, cancelToken: cancelToken);
+
+  @override
+  Future<void> reorderIngredients(
+    String recipeId,
+    List<String> ingredientIds, {
+    CancelToken? cancelToken,
+  }) => _inner.reorderIngredients(
+    recipeId,
+    ingredientIds,
+    cancelToken: cancelToken,
+  );
 
   @override
   Future<void> reorderSteps(

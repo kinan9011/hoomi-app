@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/pantry/pantry_quantity_format.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/utils/calendar_days.dart';
@@ -36,7 +37,6 @@ class FoodBatchRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final dangerForeground = _semanticTone(context, colors.danger);
     final locale = Localizations.localeOf(context).toString();
-    final quantity = NumberFormat.decimalPattern(locale).format(batch.quantity);
     final consumed = batch.consumedAt != null;
 
     return Semantics(
@@ -61,7 +61,11 @@ class FoodBatchRow extends StatelessWidget {
                 const SizedBox(width: HoomiSpacing.sm),
                 Flexible(
                   child: Text(
-                    '$quantity $unitName',
+                    formatPantryQuantityWithUnit(
+                      context,
+                      batch.quantity,
+                      unitName,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,

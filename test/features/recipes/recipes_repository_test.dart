@@ -288,6 +288,17 @@ void main() {
   });
 
   group('writes', () {
+    test('reorderIngredients PUTs every id in the new order', () async {
+      serve((_) => null);
+      await repo.reorderIngredients('r1', ['i2', 'i1']);
+      final request = adapter.requests.single;
+      expect(request.method, 'PUT');
+      expect(request.path, '/api/v1/recipes/r1/ingredients/reorder');
+      expect(request.data, {
+        'ingredientIds': ['i2', 'i1'],
+      });
+    });
+
     test('create without servings sends the default (not 0)', () async {
       serve((_) => _recipeJson());
       await repo.createRecipe(const RecipeCreate(name: 'Soup'));

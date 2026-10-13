@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../models/supplies_models.dart';
 import 'supplies_detail_controller.dart';
@@ -139,6 +140,10 @@ class SuppliesController extends StateNotifier<SuppliesState> {
   int _requestId = 0;
 
   void _notifyWrite() => _onWrite?.call();
+
+  /// The last update/delete/restock was saved offline and will sync later.
+  bool get lastWriteQueued => _lastWriteQueued;
+  bool _lastWriteQueued = false;
 
   Future<void> load() async {
     await _loadPage(
@@ -331,15 +336,32 @@ class SuppliesController extends StateNotifier<SuppliesState> {
       createStatus: SuppliesMutationStatus.submitting,
       clearCreateError: true,
     );
+    _lastWriteQueued = false;
     try {
-      final updated = await _repository.updateSupplyItem(
-        id,
-        request,
-        cancelToken: _cancelToken,
-      );
+      SupplyItemOut? updated;
+      try {
+        updated = await _repository.updateSupplyItem(
+          id,
+          request,
+          cancelToken: _cancelToken,
+        );
+      } on QueuedOfflineException {
+        _lastWriteQueued = true;
+      }
       final next = [
         for (final it in state.items)
-          if (it.id == id) updated else it,
+          if (it.id == id)
+            updated ??
+                it.copyWith(
+                  name: request.name,
+                  description: request.description,
+                  unit: request.unit,
+                  lowStockThreshold: request.lowStockThreshold,
+                  notes: request.notes,
+                  icon: request.icon,
+                )
+          else
+            it,
       ];
       state = state.copyWith(
         items: next,
@@ -372,8 +394,13 @@ class SuppliesController extends StateNotifier<SuppliesState> {
       createStatus: SuppliesMutationStatus.submitting,
       clearCreateError: true,
     );
+    _lastWriteQueued = false;
     try {
-      await _repository.deleteSupplyItem(id, cancelToken: _cancelToken);
+      try {
+        await _repository.deleteSupplyItem(id, cancelToken: _cancelToken);
+      } on QueuedOfflineException {
+        _lastWriteQueued = true;
+      }
       final next = [
         for (final it in state.items)
           if (it.id != id) it,
@@ -411,15 +438,24 @@ class SuppliesController extends StateNotifier<SuppliesState> {
       createStatus: SuppliesMutationStatus.submitting,
       clearCreateError: true,
     );
+    _lastWriteQueued = false;
     try {
-      final updated = await _repository.restockSupplyItem(
-        id,
-        SupplyRestockRequest(quantity: quantity),
-        cancelToken: _cancelToken,
-      );
+      SupplyItemOut? updated;
+      try {
+        updated = await _repository.restockSupplyItem(
+          id,
+          SupplyRestockRequest(quantity: quantity),
+          cancelToken: _cancelToken,
+        );
+      } on QueuedOfflineException {
+        _lastWriteQueued = true;
+      }
       final next = [
         for (final it in state.items)
-          if (it.id == id) updated else it,
+          if (it.id == id)
+            updated ?? it.copyWith(quantity: it.quantity + quantity)
+          else
+            it,
       ];
       state = state.copyWith(
         items: next,

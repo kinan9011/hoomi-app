@@ -4,6 +4,7 @@ import '../../../core/api/dio_provider.dart';
 import '../../../core/network/connectivity_service.dart';
 import '../../../core/offline/group_id_hash.dart';
 import '../../../core/offline/offline_database_provider.dart';
+import '../../../core/offline/outbox_controller_provider.dart';
 import '../../settings/controllers/active_group_notifier.dart';
 import 'cached_supplies_repository.dart';
 import 'supplies_repository.dart';
@@ -23,6 +24,7 @@ final cachedSuppliesRepositoryProvider = Provider<SuppliesRepository>((ref) {
     // Unknown connectivity counts as online so the first read goes to the
     // network rather than a possibly stale cache.
     isOnline: () => ref.read(onlineStatusProvider).valueOrNull ?? true,
+    outbox: ref.watch(outboxControllerProvider),
   );
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
     final wasOnline = prev?.valueOrNull ?? false;

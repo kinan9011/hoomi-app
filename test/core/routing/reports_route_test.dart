@@ -160,7 +160,7 @@ const _authenticatedUser = AuthUser(
   isOwner: false,
   oidcIssuer: null,
   oidcSubject: null,
-  permissions: <String>[],
+  permissions: <String>['reports:view'],
   groupRole: '',
 );
 

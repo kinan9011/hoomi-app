@@ -5952,10 +5952,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsSortUpdated => 'المحدثة مؤخرًا';
 
   @override
-  String get itemsSortValueHigh => 'القيمة: من الأعلى إلى الأقل';
+  String get itemsSortValueHigh => 'السعر: من الأعلى إلى الأقل';
 
   @override
-  String get itemsSortValueLow => 'القيمة: من الأقل إلى الأعلى';
+  String get itemsSortValueLow => 'السعر: من الأقل إلى الأعلى';
 
   @override
   String get itemsTableColCategory => 'الفئة';
@@ -5970,7 +5970,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsTableColName => 'الاسم';
 
   @override
-  String get itemsTableColValue => 'القيمة';
+  String get itemsTableColValue => 'السعر';
 
   @override
   String get itemsTagChipPrefix => 'وسم';
@@ -28449,4 +28449,68 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get templatesStaleReference =>
       'الموقع المختار أو إحدى العلامات لم يعد موجوداً. اختر غيره وحاول مرة أخرى.';
+
+  @override
+  String get authPasskeySignIn => 'تسجيل الدخول بمفتاح مرور';
+
+  @override
+  String get authPasskeyFailed =>
+      'لم ينجح مفتاح المرور هذا. حاول مرة أخرى أو سجّل الدخول بكلمة المرور.';
+
+  @override
+  String get authPasskeyUnavailable =>
+      'مفاتيح المرور غير متاحة على هذا الخادم أو الجهاز. سجّل الدخول بكلمة المرور.';
+
+  @override
+  String get profilePasskeyAdd => 'إضافة مفتاح مرور';
+
+  @override
+  String get profilePasskeyAdded => 'تمت إضافة مفتاح المرور';
+
+  @override
+  String get profilePasskeyNone =>
+      'سجّل الدخول ببصمة الإصبع أو الوجه أو قفل الشاشة بدلاً من كلمة المرور.';
+
+  @override
+  String get profilePasskeyAddFailed =>
+      'لم تتم إضافة مفتاح المرور. حاول مرة أخرى.';
+
+  @override
+  String get profilePasskeyAlreadyAdded =>
+      'يحتوي هذا الجهاز بالفعل على مفتاح مرور لحسابك.';
+
+  @override
+  String get recipeCreateReorderIngredientTooltip =>
+      'اسحب لإعادة ترتيب المكوّن';
+
+  @override
+  String get recipeFormReorderIngredientsFailed =>
+      'تعذّرت إعادة ترتيب المكوّنات. حاول مرة أخرى.';
+
+  @override
+  String get pantrySuppliesDiscardChangesTitle => 'تجاهل التغييرات؟';
+
+  @override
+  String get pantrySuppliesDiscardChangesBody =>
+      'ستفقد التغييرات غير المحفوظة على هذا المستلزم.';
+
+  @override
+  String get pantrySuppliesDiscardAction => 'تجاهل';
+
+  @override
+  String get pantrySuppliesKeepEditing => 'متابعة التعديل';
+
+  @override
+  String get scannerOtherCollectionTitle => 'في مجموعة أخرى';
+
+  @override
+  String get scannerOtherCollectionBody =>
+      'هذا العنصر ليس في المجموعة التي تعرضها. بدّل المجموعة لفتحه.';
+
+  @override
+  String get scannerOtherCollectionOpen => 'التبديل والفتح';
+
+  @override
+  String get scannerOtherCollectionSwitchFailed =>
+      'تعذّر تبديل المجموعة. حاول مرة أخرى.';
 }

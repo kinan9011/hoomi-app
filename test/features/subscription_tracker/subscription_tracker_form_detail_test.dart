@@ -802,9 +802,17 @@ void main() {
         expect(tester.takeException(), isNull);
         _expectReadable(tester, find.text(l10n.subTrackerPauseCta));
         _expectReadable(tester, find.text(l10n.subTrackerDismiss));
-        // The sheet scrolls at 200% text; the buttons are below the fold.
-        await tester.ensureVisible(find.text(l10n.subTrackerDismiss));
-        await tester.pumpAndSettle();
+        // At 200% text the content scrolls, but the actions stay on screen.
+        expect(
+          find
+              .descendant(
+                of: find.byType(FilledButton),
+                matching: find.text(l10n.subTrackerPauseCta),
+              )
+              .hitTestable(),
+          findsOneWidget,
+        );
+        expect(find.text(l10n.subTrackerDismiss).hitTestable(), findsOneWidget);
         await tester.tap(find.text(l10n.subTrackerDismiss));
         await tester.pumpAndSettle();
         expect(find.byType(PauseSubscriptionSheet), findsNothing);
