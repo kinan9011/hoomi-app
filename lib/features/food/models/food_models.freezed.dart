@@ -1895,6 +1895,14 @@ mixin _$FoodItemCreate {
   String get imageURL => throw _privateConstructorUsedError;
   FoodItemBatchCreate get firstBatch => throw _privateConstructorUsedError;
 
+  /// Product facts (FB3), usually copied from a barcode lookup.
+  String get brand => throw _privateConstructorUsedError;
+  String get packageSize => throw _privateConstructorUsedError;
+  List<String> get allergens => throw _privateConstructorUsedError;
+  String get nutriScore => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  FoodNutriments? get nutrimentsPer100g => throw _privateConstructorUsedError;
+
   /// Serializes this FoodItemCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -1925,9 +1933,15 @@ abstract class $FoodItemCreateCopyWith<$Res> {
     String icon,
     String imageURL,
     FoodItemBatchCreate firstBatch,
+    String brand,
+    String packageSize,
+    List<String> allergens,
+    String nutriScore,
+    @JsonKey(includeIfNull: false) FoodNutriments? nutrimentsPer100g,
   });
 
   $FoodItemBatchCreateCopyWith<$Res> get firstBatch;
+  $FoodNutrimentsCopyWith<$Res>? get nutrimentsPer100g;
 }
 
 /// @nodoc
@@ -1956,6 +1970,11 @@ class _$FoodItemCreateCopyWithImpl<$Res, $Val extends FoodItemCreate>
     Object? icon = null,
     Object? imageURL = null,
     Object? firstBatch = null,
+    Object? brand = null,
+    Object? packageSize = null,
+    Object? allergens = null,
+    Object? nutriScore = null,
+    Object? nutrimentsPer100g = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2003,6 +2022,26 @@ class _$FoodItemCreateCopyWithImpl<$Res, $Val extends FoodItemCreate>
                 ? _value.firstBatch
                 : firstBatch // ignore: cast_nullable_to_non_nullable
                       as FoodItemBatchCreate,
+            brand: null == brand
+                ? _value.brand
+                : brand // ignore: cast_nullable_to_non_nullable
+                      as String,
+            packageSize: null == packageSize
+                ? _value.packageSize
+                : packageSize // ignore: cast_nullable_to_non_nullable
+                      as String,
+            allergens: null == allergens
+                ? _value.allergens
+                : allergens // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            nutriScore: null == nutriScore
+                ? _value.nutriScore
+                : nutriScore // ignore: cast_nullable_to_non_nullable
+                      as String,
+            nutrimentsPer100g: freezed == nutrimentsPer100g
+                ? _value.nutrimentsPer100g
+                : nutrimentsPer100g // ignore: cast_nullable_to_non_nullable
+                      as FoodNutriments?,
           )
           as $Val,
     );
@@ -2015,6 +2054,20 @@ class _$FoodItemCreateCopyWithImpl<$Res, $Val extends FoodItemCreate>
   $FoodItemBatchCreateCopyWith<$Res> get firstBatch {
     return $FoodItemBatchCreateCopyWith<$Res>(_value.firstBatch, (value) {
       return _then(_value.copyWith(firstBatch: value) as $Val);
+    });
+  }
+
+  /// Create a copy of FoodItemCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FoodNutrimentsCopyWith<$Res>? get nutrimentsPer100g {
+    if (_value.nutrimentsPer100g == null) {
+      return null;
+    }
+
+    return $FoodNutrimentsCopyWith<$Res>(_value.nutrimentsPer100g!, (value) {
+      return _then(_value.copyWith(nutrimentsPer100g: value) as $Val);
     });
   }
 }
@@ -2041,10 +2094,17 @@ abstract class _$$FoodItemCreateImplCopyWith<$Res>
     String icon,
     String imageURL,
     FoodItemBatchCreate firstBatch,
+    String brand,
+    String packageSize,
+    List<String> allergens,
+    String nutriScore,
+    @JsonKey(includeIfNull: false) FoodNutriments? nutrimentsPer100g,
   });
 
   @override
   $FoodItemBatchCreateCopyWith<$Res> get firstBatch;
+  @override
+  $FoodNutrimentsCopyWith<$Res>? get nutrimentsPer100g;
 }
 
 /// @nodoc
@@ -2072,6 +2132,11 @@ class __$$FoodItemCreateImplCopyWithImpl<$Res>
     Object? icon = null,
     Object? imageURL = null,
     Object? firstBatch = null,
+    Object? brand = null,
+    Object? packageSize = null,
+    Object? allergens = null,
+    Object? nutriScore = null,
+    Object? nutrimentsPer100g = freezed,
   }) {
     return _then(
       _$FoodItemCreateImpl(
@@ -2119,6 +2184,26 @@ class __$$FoodItemCreateImplCopyWithImpl<$Res>
             ? _value.firstBatch
             : firstBatch // ignore: cast_nullable_to_non_nullable
                   as FoodItemBatchCreate,
+        brand: null == brand
+            ? _value.brand
+            : brand // ignore: cast_nullable_to_non_nullable
+                  as String,
+        packageSize: null == packageSize
+            ? _value.packageSize
+            : packageSize // ignore: cast_nullable_to_non_nullable
+                  as String,
+        allergens: null == allergens
+            ? _value._allergens
+            : allergens // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        nutriScore: null == nutriScore
+            ? _value.nutriScore
+            : nutriScore // ignore: cast_nullable_to_non_nullable
+                  as String,
+        nutrimentsPer100g: freezed == nutrimentsPer100g
+            ? _value.nutrimentsPer100g
+            : nutrimentsPer100g // ignore: cast_nullable_to_non_nullable
+                  as FoodNutriments?,
       ),
     );
   }
@@ -2141,7 +2226,12 @@ class _$FoodItemCreateImpl implements _FoodItemCreate {
     required this.icon,
     required this.imageURL,
     required this.firstBatch,
-  });
+    this.brand = '',
+    this.packageSize = '',
+    final List<String> allergens = const <String>[],
+    this.nutriScore = '',
+    @JsonKey(includeIfNull: false) this.nutrimentsPer100g,
+  }) : _allergens = allergens;
 
   factory _$FoodItemCreateImpl.fromJson(Map<String, dynamic> json) =>
       _$$FoodItemCreateImplFromJson(json);
@@ -2170,9 +2260,32 @@ class _$FoodItemCreateImpl implements _FoodItemCreate {
   @override
   final FoodItemBatchCreate firstBatch;
 
+  /// Product facts (FB3), usually copied from a barcode lookup.
+  @override
+  @JsonKey()
+  final String brand;
+  @override
+  @JsonKey()
+  final String packageSize;
+  final List<String> _allergens;
+  @override
+  @JsonKey()
+  List<String> get allergens {
+    if (_allergens is EqualUnmodifiableListView) return _allergens;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_allergens);
+  }
+
+  @override
+  @JsonKey()
+  final String nutriScore;
+  @override
+  @JsonKey(includeIfNull: false)
+  final FoodNutriments? nutrimentsPer100g;
+
   @override
   String toString() {
-    return 'FoodItemCreate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL, firstBatch: $firstBatch)';
+    return 'FoodItemCreate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL, firstBatch: $firstBatch, brand: $brand, packageSize: $packageSize, allergens: $allergens, nutriScore: $nutriScore, nutrimentsPer100g: $nutrimentsPer100g)';
   }
 
   @override
@@ -2196,7 +2309,18 @@ class _$FoodItemCreateImpl implements _FoodItemCreate {
             (identical(other.imageURL, imageURL) ||
                 other.imageURL == imageURL) &&
             (identical(other.firstBatch, firstBatch) ||
-                other.firstBatch == firstBatch));
+                other.firstBatch == firstBatch) &&
+            (identical(other.brand, brand) || other.brand == brand) &&
+            (identical(other.packageSize, packageSize) ||
+                other.packageSize == packageSize) &&
+            const DeepCollectionEquality().equals(
+              other._allergens,
+              _allergens,
+            ) &&
+            (identical(other.nutriScore, nutriScore) ||
+                other.nutriScore == nutriScore) &&
+            (identical(other.nutrimentsPer100g, nutrimentsPer100g) ||
+                other.nutrimentsPer100g == nutrimentsPer100g));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2214,6 +2338,11 @@ class _$FoodItemCreateImpl implements _FoodItemCreate {
     icon,
     imageURL,
     firstBatch,
+    brand,
+    packageSize,
+    const DeepCollectionEquality().hash(_allergens),
+    nutriScore,
+    nutrimentsPer100g,
   );
 
   /// Create a copy of FoodItemCreate
@@ -2247,6 +2376,11 @@ abstract class _FoodItemCreate implements FoodItemCreate {
     required final String icon,
     required final String imageURL,
     required final FoodItemBatchCreate firstBatch,
+    final String brand,
+    final String packageSize,
+    final List<String> allergens,
+    final String nutriScore,
+    @JsonKey(includeIfNull: false) final FoodNutriments? nutrimentsPer100g,
   }) = _$FoodItemCreateImpl;
 
   factory _FoodItemCreate.fromJson(Map<String, dynamic> json) =
@@ -2276,6 +2410,19 @@ abstract class _FoodItemCreate implements FoodItemCreate {
   @override
   FoodItemBatchCreate get firstBatch;
 
+  /// Product facts (FB3), usually copied from a barcode lookup.
+  @override
+  String get brand;
+  @override
+  String get packageSize;
+  @override
+  List<String> get allergens;
+  @override
+  String get nutriScore;
+  @override
+  @JsonKey(includeIfNull: false)
+  FoodNutriments? get nutrimentsPer100g;
+
   /// Create a copy of FoodItemCreate
   /// with the given fields replaced by the non-null parameter values.
   @override
@@ -2301,6 +2448,20 @@ mixin _$FoodItemUpdate {
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
   String get imageURL => throw _privateConstructorUsedError;
+
+  /// Product facts (FB3). Unlike the fields above these are not replaced
+  /// by the PUT: null is omitted and keeps the stored value; `""` / `[]`
+  /// / an empty [FoodNutriments] clears it.
+  @JsonKey(includeIfNull: false)
+  String? get brand => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get packageSize => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  List<String>? get allergens => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get nutriScore => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  FoodNutriments? get nutrimentsPer100g => throw _privateConstructorUsedError;
 
   /// Serializes this FoodItemUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2331,7 +2492,14 @@ abstract class $FoodItemUpdateCopyWith<$Res> {
     String notes,
     String icon,
     String imageURL,
+    @JsonKey(includeIfNull: false) String? brand,
+    @JsonKey(includeIfNull: false) String? packageSize,
+    @JsonKey(includeIfNull: false) List<String>? allergens,
+    @JsonKey(includeIfNull: false) String? nutriScore,
+    @JsonKey(includeIfNull: false) FoodNutriments? nutrimentsPer100g,
   });
+
+  $FoodNutrimentsCopyWith<$Res>? get nutrimentsPer100g;
 }
 
 /// @nodoc
@@ -2359,6 +2527,11 @@ class _$FoodItemUpdateCopyWithImpl<$Res, $Val extends FoodItemUpdate>
     Object? notes = null,
     Object? icon = null,
     Object? imageURL = null,
+    Object? brand = freezed,
+    Object? packageSize = freezed,
+    Object? allergens = freezed,
+    Object? nutriScore = freezed,
+    Object? nutrimentsPer100g = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2402,9 +2575,43 @@ class _$FoodItemUpdateCopyWithImpl<$Res, $Val extends FoodItemUpdate>
                 ? _value.imageURL
                 : imageURL // ignore: cast_nullable_to_non_nullable
                       as String,
+            brand: freezed == brand
+                ? _value.brand
+                : brand // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            packageSize: freezed == packageSize
+                ? _value.packageSize
+                : packageSize // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            allergens: freezed == allergens
+                ? _value.allergens
+                : allergens // ignore: cast_nullable_to_non_nullable
+                      as List<String>?,
+            nutriScore: freezed == nutriScore
+                ? _value.nutriScore
+                : nutriScore // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            nutrimentsPer100g: freezed == nutrimentsPer100g
+                ? _value.nutrimentsPer100g
+                : nutrimentsPer100g // ignore: cast_nullable_to_non_nullable
+                      as FoodNutriments?,
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of FoodItemUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FoodNutrimentsCopyWith<$Res>? get nutrimentsPer100g {
+    if (_value.nutrimentsPer100g == null) {
+      return null;
+    }
+
+    return $FoodNutrimentsCopyWith<$Res>(_value.nutrimentsPer100g!, (value) {
+      return _then(_value.copyWith(nutrimentsPer100g: value) as $Val);
+    });
   }
 }
 
@@ -2429,7 +2636,15 @@ abstract class _$$FoodItemUpdateImplCopyWith<$Res>
     String notes,
     String icon,
     String imageURL,
+    @JsonKey(includeIfNull: false) String? brand,
+    @JsonKey(includeIfNull: false) String? packageSize,
+    @JsonKey(includeIfNull: false) List<String>? allergens,
+    @JsonKey(includeIfNull: false) String? nutriScore,
+    @JsonKey(includeIfNull: false) FoodNutriments? nutrimentsPer100g,
   });
+
+  @override
+  $FoodNutrimentsCopyWith<$Res>? get nutrimentsPer100g;
 }
 
 /// @nodoc
@@ -2456,6 +2671,11 @@ class __$$FoodItemUpdateImplCopyWithImpl<$Res>
     Object? notes = null,
     Object? icon = null,
     Object? imageURL = null,
+    Object? brand = freezed,
+    Object? packageSize = freezed,
+    Object? allergens = freezed,
+    Object? nutriScore = freezed,
+    Object? nutrimentsPer100g = freezed,
   }) {
     return _then(
       _$FoodItemUpdateImpl(
@@ -2499,6 +2719,26 @@ class __$$FoodItemUpdateImplCopyWithImpl<$Res>
             ? _value.imageURL
             : imageURL // ignore: cast_nullable_to_non_nullable
                   as String,
+        brand: freezed == brand
+            ? _value.brand
+            : brand // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        packageSize: freezed == packageSize
+            ? _value.packageSize
+            : packageSize // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        allergens: freezed == allergens
+            ? _value._allergens
+            : allergens // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
+        nutriScore: freezed == nutriScore
+            ? _value.nutriScore
+            : nutriScore // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        nutrimentsPer100g: freezed == nutrimentsPer100g
+            ? _value.nutrimentsPer100g
+            : nutrimentsPer100g // ignore: cast_nullable_to_non_nullable
+                  as FoodNutriments?,
       ),
     );
   }
@@ -2520,7 +2760,12 @@ class _$FoodItemUpdateImpl implements _FoodItemUpdate {
     required this.notes,
     required this.icon,
     required this.imageURL,
-  });
+    @JsonKey(includeIfNull: false) this.brand,
+    @JsonKey(includeIfNull: false) this.packageSize,
+    @JsonKey(includeIfNull: false) final List<String>? allergens,
+    @JsonKey(includeIfNull: false) this.nutriScore,
+    @JsonKey(includeIfNull: false) this.nutrimentsPer100g,
+  }) : _allergens = allergens;
 
   factory _$FoodItemUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$FoodItemUpdateImplFromJson(json);
@@ -2547,9 +2792,36 @@ class _$FoodItemUpdateImpl implements _FoodItemUpdate {
   @override
   final String imageURL;
 
+  /// Product facts (FB3). Unlike the fields above these are not replaced
+  /// by the PUT: null is omitted and keeps the stored value; `""` / `[]`
+  /// / an empty [FoodNutriments] clears it.
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? brand;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? packageSize;
+  final List<String>? _allergens;
+  @override
+  @JsonKey(includeIfNull: false)
+  List<String>? get allergens {
+    final value = _allergens;
+    if (value == null) return null;
+    if (_allergens is EqualUnmodifiableListView) return _allergens;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? nutriScore;
+  @override
+  @JsonKey(includeIfNull: false)
+  final FoodNutriments? nutrimentsPer100g;
+
   @override
   String toString() {
-    return 'FoodItemUpdate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL)';
+    return 'FoodItemUpdate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL, brand: $brand, packageSize: $packageSize, allergens: $allergens, nutriScore: $nutriScore, nutrimentsPer100g: $nutrimentsPer100g)';
   }
 
   @override
@@ -2571,7 +2843,18 @@ class _$FoodItemUpdateImpl implements _FoodItemUpdate {
             (identical(other.notes, notes) || other.notes == notes) &&
             (identical(other.icon, icon) || other.icon == icon) &&
             (identical(other.imageURL, imageURL) ||
-                other.imageURL == imageURL));
+                other.imageURL == imageURL) &&
+            (identical(other.brand, brand) || other.brand == brand) &&
+            (identical(other.packageSize, packageSize) ||
+                other.packageSize == packageSize) &&
+            const DeepCollectionEquality().equals(
+              other._allergens,
+              _allergens,
+            ) &&
+            (identical(other.nutriScore, nutriScore) ||
+                other.nutriScore == nutriScore) &&
+            (identical(other.nutrimentsPer100g, nutrimentsPer100g) ||
+                other.nutrimentsPer100g == nutrimentsPer100g));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2588,6 +2871,11 @@ class _$FoodItemUpdateImpl implements _FoodItemUpdate {
     notes,
     icon,
     imageURL,
+    brand,
+    packageSize,
+    const DeepCollectionEquality().hash(_allergens),
+    nutriScore,
+    nutrimentsPer100g,
   );
 
   /// Create a copy of FoodItemUpdate
@@ -2620,6 +2908,11 @@ abstract class _FoodItemUpdate implements FoodItemUpdate {
     required final String notes,
     required final String icon,
     required final String imageURL,
+    @JsonKey(includeIfNull: false) final String? brand,
+    @JsonKey(includeIfNull: false) final String? packageSize,
+    @JsonKey(includeIfNull: false) final List<String>? allergens,
+    @JsonKey(includeIfNull: false) final String? nutriScore,
+    @JsonKey(includeIfNull: false) final FoodNutriments? nutrimentsPer100g,
   }) = _$FoodItemUpdateImpl;
 
   factory _FoodItemUpdate.fromJson(Map<String, dynamic> json) =
@@ -2646,6 +2939,25 @@ abstract class _FoodItemUpdate implements FoodItemUpdate {
   String get icon;
   @override
   String get imageURL;
+
+  /// Product facts (FB3). Unlike the fields above these are not replaced
+  /// by the PUT: null is omitted and keeps the stored value; `""` / `[]`
+  /// / an empty [FoodNutriments] clears it.
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get brand;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get packageSize;
+  @override
+  @JsonKey(includeIfNull: false)
+  List<String>? get allergens;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get nutriScore;
+  @override
+  @JsonKey(includeIfNull: false)
+  FoodNutriments? get nutrimentsPer100g;
 
   /// Create a copy of FoodItemUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2679,6 +2991,15 @@ mixin _$FoodItemOut {
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
   String get imageURL => throw _privateConstructorUsedError;
+  String get brand => throw _privateConstructorUsedError;
+
+  /// Package size text from the label, e.g. "400 g" — not stock quantity.
+  String get packageSize => throw _privateConstructorUsedError;
+  List<String> get allergens => throw _privateConstructorUsedError;
+
+  /// `a`–`e`, or `""` when unknown.
+  String get nutriScore => throw _privateConstructorUsedError;
+  FoodNutriments get nutrimentsPer100g => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get consumedAt => throw _privateConstructorUsedError;
   List<int> get firedReminders => throw _privateConstructorUsedError;
@@ -2723,6 +3044,11 @@ abstract class $FoodItemOutCopyWith<$Res> {
     String notes,
     String icon,
     String imageURL,
+    String brand,
+    String packageSize,
+    List<String> allergens,
+    String nutriScore,
+    FoodNutriments nutrimentsPer100g,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
     List<int> firedReminders,
@@ -2736,6 +3062,7 @@ abstract class $FoodItemOutCopyWith<$Res> {
     List<FoodItemBatchOut> batches,
   });
 
+  $FoodNutrimentsCopyWith<$Res> get nutrimentsPer100g;
   $FoodCategoryOutCopyWith<$Res>? get category;
   $FoodLocationSummaryCopyWith<$Res>? get location;
 }
@@ -2767,6 +3094,11 @@ class _$FoodItemOutCopyWithImpl<$Res, $Val extends FoodItemOut>
     Object? notes = null,
     Object? icon = null,
     Object? imageURL = null,
+    Object? brand = null,
+    Object? packageSize = null,
+    Object? allergens = null,
+    Object? nutriScore = null,
+    Object? nutrimentsPer100g = null,
     Object? consumedAt = freezed,
     Object? firedReminders = null,
     Object? createdAt = freezed,
@@ -2826,6 +3158,26 @@ class _$FoodItemOutCopyWithImpl<$Res, $Val extends FoodItemOut>
                 ? _value.imageURL
                 : imageURL // ignore: cast_nullable_to_non_nullable
                       as String,
+            brand: null == brand
+                ? _value.brand
+                : brand // ignore: cast_nullable_to_non_nullable
+                      as String,
+            packageSize: null == packageSize
+                ? _value.packageSize
+                : packageSize // ignore: cast_nullable_to_non_nullable
+                      as String,
+            allergens: null == allergens
+                ? _value.allergens
+                : allergens // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            nutriScore: null == nutriScore
+                ? _value.nutriScore
+                : nutriScore // ignore: cast_nullable_to_non_nullable
+                      as String,
+            nutrimentsPer100g: null == nutrimentsPer100g
+                ? _value.nutrimentsPer100g
+                : nutrimentsPer100g // ignore: cast_nullable_to_non_nullable
+                      as FoodNutriments,
             consumedAt: freezed == consumedAt
                 ? _value.consumedAt
                 : consumedAt // ignore: cast_nullable_to_non_nullable
@@ -2861,6 +3213,16 @@ class _$FoodItemOutCopyWithImpl<$Res, $Val extends FoodItemOut>
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of FoodItemOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FoodNutrimentsCopyWith<$Res> get nutrimentsPer100g {
+    return $FoodNutrimentsCopyWith<$Res>(_value.nutrimentsPer100g, (value) {
+      return _then(_value.copyWith(nutrimentsPer100g: value) as $Val);
+    });
   }
 
   /// Create a copy of FoodItemOut
@@ -2916,6 +3278,11 @@ abstract class _$$FoodItemOutImplCopyWith<$Res>
     String notes,
     String icon,
     String imageURL,
+    String brand,
+    String packageSize,
+    List<String> allergens,
+    String nutriScore,
+    FoodNutriments nutrimentsPer100g,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
     List<int> firedReminders,
@@ -2929,6 +3296,8 @@ abstract class _$$FoodItemOutImplCopyWith<$Res>
     List<FoodItemBatchOut> batches,
   });
 
+  @override
+  $FoodNutrimentsCopyWith<$Res> get nutrimentsPer100g;
   @override
   $FoodCategoryOutCopyWith<$Res>? get category;
   @override
@@ -2961,6 +3330,11 @@ class __$$FoodItemOutImplCopyWithImpl<$Res>
     Object? notes = null,
     Object? icon = null,
     Object? imageURL = null,
+    Object? brand = null,
+    Object? packageSize = null,
+    Object? allergens = null,
+    Object? nutriScore = null,
+    Object? nutrimentsPer100g = null,
     Object? consumedAt = freezed,
     Object? firedReminders = null,
     Object? createdAt = freezed,
@@ -3020,6 +3394,26 @@ class __$$FoodItemOutImplCopyWithImpl<$Res>
             ? _value.imageURL
             : imageURL // ignore: cast_nullable_to_non_nullable
                   as String,
+        brand: null == brand
+            ? _value.brand
+            : brand // ignore: cast_nullable_to_non_nullable
+                  as String,
+        packageSize: null == packageSize
+            ? _value.packageSize
+            : packageSize // ignore: cast_nullable_to_non_nullable
+                  as String,
+        allergens: null == allergens
+            ? _value._allergens
+            : allergens // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        nutriScore: null == nutriScore
+            ? _value.nutriScore
+            : nutriScore // ignore: cast_nullable_to_non_nullable
+                  as String,
+        nutrimentsPer100g: null == nutrimentsPer100g
+            ? _value.nutrimentsPer100g
+            : nutrimentsPer100g // ignore: cast_nullable_to_non_nullable
+                  as FoodNutriments,
         consumedAt: freezed == consumedAt
             ? _value.consumedAt
             : consumedAt // ignore: cast_nullable_to_non_nullable
@@ -3075,6 +3469,11 @@ class _$FoodItemOutImpl implements _FoodItemOut {
     required this.notes,
     required this.icon,
     required this.imageURL,
+    this.brand = '',
+    this.packageSize = '',
+    final List<String> allergens = const <String>[],
+    this.nutriScore = '',
+    this.nutrimentsPer100g = const FoodNutriments(),
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.consumedAt,
     final List<int> firedReminders = const <int>[],
@@ -3086,7 +3485,8 @@ class _$FoodItemOutImpl implements _FoodItemOut {
     this.location,
     final List<FoodWarningOut> warnings = const <FoodWarningOut>[],
     final List<FoodItemBatchOut> batches = const <FoodItemBatchOut>[],
-  }) : _firedReminders = firedReminders,
+  }) : _allergens = allergens,
+       _firedReminders = firedReminders,
        _warnings = warnings,
        _batches = batches;
 
@@ -3123,6 +3523,30 @@ class _$FoodItemOutImpl implements _FoodItemOut {
   final String icon;
   @override
   final String imageURL;
+  @override
+  @JsonKey()
+  final String brand;
+
+  /// Package size text from the label, e.g. "400 g" — not stock quantity.
+  @override
+  @JsonKey()
+  final String packageSize;
+  final List<String> _allergens;
+  @override
+  @JsonKey()
+  List<String> get allergens {
+    if (_allergens is EqualUnmodifiableListView) return _allergens;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_allergens);
+  }
+
+  /// `a`–`e`, or `""` when unknown.
+  @override
+  @JsonKey()
+  final String nutriScore;
+  @override
+  @JsonKey()
+  final FoodNutriments nutrimentsPer100g;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? consumedAt;
@@ -3165,7 +3589,7 @@ class _$FoodItemOutImpl implements _FoodItemOut {
 
   @override
   String toString() {
-    return 'FoodItemOut(id: $id, name: $name, description: $description, quantity: $quantity, unit: $unit, expiryDate: $expiryDate, lowStockThreshold: $lowStockThreshold, price: $price, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL, consumedAt: $consumedAt, firedReminders: $firedReminders, createdAt: $createdAt, updatedAt: $updatedAt, category: $category, location: $location, warnings: $warnings, batches: $batches)';
+    return 'FoodItemOut(id: $id, name: $name, description: $description, quantity: $quantity, unit: $unit, expiryDate: $expiryDate, lowStockThreshold: $lowStockThreshold, price: $price, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL, brand: $brand, packageSize: $packageSize, allergens: $allergens, nutriScore: $nutriScore, nutrimentsPer100g: $nutrimentsPer100g, consumedAt: $consumedAt, firedReminders: $firedReminders, createdAt: $createdAt, updatedAt: $updatedAt, category: $category, location: $location, warnings: $warnings, batches: $batches)';
   }
 
   @override
@@ -3190,6 +3614,17 @@ class _$FoodItemOutImpl implements _FoodItemOut {
             (identical(other.icon, icon) || other.icon == icon) &&
             (identical(other.imageURL, imageURL) ||
                 other.imageURL == imageURL) &&
+            (identical(other.brand, brand) || other.brand == brand) &&
+            (identical(other.packageSize, packageSize) ||
+                other.packageSize == packageSize) &&
+            const DeepCollectionEquality().equals(
+              other._allergens,
+              _allergens,
+            ) &&
+            (identical(other.nutriScore, nutriScore) ||
+                other.nutriScore == nutriScore) &&
+            (identical(other.nutrimentsPer100g, nutrimentsPer100g) ||
+                other.nutrimentsPer100g == nutrimentsPer100g) &&
             (identical(other.consumedAt, consumedAt) ||
                 other.consumedAt == consumedAt) &&
             const DeepCollectionEquality().equals(
@@ -3224,6 +3659,11 @@ class _$FoodItemOutImpl implements _FoodItemOut {
     notes,
     icon,
     imageURL,
+    brand,
+    packageSize,
+    const DeepCollectionEquality().hash(_allergens),
+    nutriScore,
+    nutrimentsPer100g,
     consumedAt,
     const DeepCollectionEquality().hash(_firedReminders),
     createdAt,
@@ -3264,6 +3704,11 @@ abstract class _FoodItemOut implements FoodItemOut {
     required final String notes,
     required final String icon,
     required final String imageURL,
+    final String brand,
+    final String packageSize,
+    final List<String> allergens,
+    final String nutriScore,
+    final FoodNutriments nutrimentsPer100g,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? consumedAt,
     final List<int> firedReminders,
@@ -3310,6 +3755,20 @@ abstract class _FoodItemOut implements FoodItemOut {
   String get icon;
   @override
   String get imageURL;
+  @override
+  String get brand;
+
+  /// Package size text from the label, e.g. "400 g" — not stock quantity.
+  @override
+  String get packageSize;
+  @override
+  List<String> get allergens;
+
+  /// `a`–`e`, or `""` when unknown.
+  @override
+  String get nutriScore;
+  @override
+  FoodNutriments get nutrimentsPer100g;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get consumedAt;
@@ -6329,8 +6788,22 @@ mixin _$FoodBarcodeResult {
   String get name => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
   String get brand => throw _privateConstructorUsedError;
+
+  /// Package size text, e.g. "400 g" — not stock quantity.
   String get quantity => throw _privateConstructorUsedError;
   String get imageURL => throw _privateConstructorUsedError;
+  String get categories => throw _privateConstructorUsedError;
+  String get ingredients => throw _privateConstructorUsedError;
+  List<String> get allergens => throw _privateConstructorUsedError;
+  String get labels => throw _privateConstructorUsedError;
+
+  /// `a`–`e`, or `""` when unknown.
+  String get nutriScore => throw _privateConstructorUsedError;
+
+  /// NOVA 1–4, 0 when unknown. Not stored on food items.
+  int get novaGroup => throw _privateConstructorUsedError;
+  String get servingSize => throw _privateConstructorUsedError;
+  FoodNutriments get nutrimentsPer100g => throw _privateConstructorUsedError;
 
   /// Serializes this FoodBarcodeResult to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -6356,7 +6829,17 @@ abstract class $FoodBarcodeResultCopyWith<$Res> {
     String brand,
     String quantity,
     String imageURL,
+    String categories,
+    String ingredients,
+    List<String> allergens,
+    String labels,
+    String nutriScore,
+    int novaGroup,
+    String servingSize,
+    FoodNutriments nutrimentsPer100g,
   });
+
+  $FoodNutrimentsCopyWith<$Res> get nutrimentsPer100g;
 }
 
 /// @nodoc
@@ -6380,6 +6863,14 @@ class _$FoodBarcodeResultCopyWithImpl<$Res, $Val extends FoodBarcodeResult>
     Object? brand = null,
     Object? quantity = null,
     Object? imageURL = null,
+    Object? categories = null,
+    Object? ingredients = null,
+    Object? allergens = null,
+    Object? labels = null,
+    Object? nutriScore = null,
+    Object? novaGroup = null,
+    Object? servingSize = null,
+    Object? nutrimentsPer100g = null,
   }) {
     return _then(
       _value.copyWith(
@@ -6407,9 +6898,51 @@ class _$FoodBarcodeResultCopyWithImpl<$Res, $Val extends FoodBarcodeResult>
                 ? _value.imageURL
                 : imageURL // ignore: cast_nullable_to_non_nullable
                       as String,
+            categories: null == categories
+                ? _value.categories
+                : categories // ignore: cast_nullable_to_non_nullable
+                      as String,
+            ingredients: null == ingredients
+                ? _value.ingredients
+                : ingredients // ignore: cast_nullable_to_non_nullable
+                      as String,
+            allergens: null == allergens
+                ? _value.allergens
+                : allergens // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            labels: null == labels
+                ? _value.labels
+                : labels // ignore: cast_nullable_to_non_nullable
+                      as String,
+            nutriScore: null == nutriScore
+                ? _value.nutriScore
+                : nutriScore // ignore: cast_nullable_to_non_nullable
+                      as String,
+            novaGroup: null == novaGroup
+                ? _value.novaGroup
+                : novaGroup // ignore: cast_nullable_to_non_nullable
+                      as int,
+            servingSize: null == servingSize
+                ? _value.servingSize
+                : servingSize // ignore: cast_nullable_to_non_nullable
+                      as String,
+            nutrimentsPer100g: null == nutrimentsPer100g
+                ? _value.nutrimentsPer100g
+                : nutrimentsPer100g // ignore: cast_nullable_to_non_nullable
+                      as FoodNutriments,
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of FoodBarcodeResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FoodNutrimentsCopyWith<$Res> get nutrimentsPer100g {
+    return $FoodNutrimentsCopyWith<$Res>(_value.nutrimentsPer100g, (value) {
+      return _then(_value.copyWith(nutrimentsPer100g: value) as $Val);
+    });
   }
 }
 
@@ -6429,7 +6962,18 @@ abstract class _$$FoodBarcodeResultImplCopyWith<$Res>
     String brand,
     String quantity,
     String imageURL,
+    String categories,
+    String ingredients,
+    List<String> allergens,
+    String labels,
+    String nutriScore,
+    int novaGroup,
+    String servingSize,
+    FoodNutriments nutrimentsPer100g,
   });
+
+  @override
+  $FoodNutrimentsCopyWith<$Res> get nutrimentsPer100g;
 }
 
 /// @nodoc
@@ -6452,6 +6996,14 @@ class __$$FoodBarcodeResultImplCopyWithImpl<$Res>
     Object? brand = null,
     Object? quantity = null,
     Object? imageURL = null,
+    Object? categories = null,
+    Object? ingredients = null,
+    Object? allergens = null,
+    Object? labels = null,
+    Object? nutriScore = null,
+    Object? novaGroup = null,
+    Object? servingSize = null,
+    Object? nutrimentsPer100g = null,
   }) {
     return _then(
       _$FoodBarcodeResultImpl(
@@ -6479,6 +7031,38 @@ class __$$FoodBarcodeResultImplCopyWithImpl<$Res>
             ? _value.imageURL
             : imageURL // ignore: cast_nullable_to_non_nullable
                   as String,
+        categories: null == categories
+            ? _value.categories
+            : categories // ignore: cast_nullable_to_non_nullable
+                  as String,
+        ingredients: null == ingredients
+            ? _value.ingredients
+            : ingredients // ignore: cast_nullable_to_non_nullable
+                  as String,
+        allergens: null == allergens
+            ? _value._allergens
+            : allergens // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        labels: null == labels
+            ? _value.labels
+            : labels // ignore: cast_nullable_to_non_nullable
+                  as String,
+        nutriScore: null == nutriScore
+            ? _value.nutriScore
+            : nutriScore // ignore: cast_nullable_to_non_nullable
+                  as String,
+        novaGroup: null == novaGroup
+            ? _value.novaGroup
+            : novaGroup // ignore: cast_nullable_to_non_nullable
+                  as int,
+        servingSize: null == servingSize
+            ? _value.servingSize
+            : servingSize // ignore: cast_nullable_to_non_nullable
+                  as String,
+        nutrimentsPer100g: null == nutrimentsPer100g
+            ? _value.nutrimentsPer100g
+            : nutrimentsPer100g // ignore: cast_nullable_to_non_nullable
+                  as FoodNutriments,
       ),
     );
   }
@@ -6494,7 +7078,15 @@ class _$FoodBarcodeResultImpl implements _FoodBarcodeResult {
     required this.brand,
     required this.quantity,
     required this.imageURL,
-  });
+    this.categories = '',
+    this.ingredients = '',
+    final List<String> allergens = const <String>[],
+    this.labels = '',
+    this.nutriScore = '',
+    this.novaGroup = 0,
+    this.servingSize = '',
+    this.nutrimentsPer100g = const FoodNutriments(),
+  }) : _allergens = allergens;
 
   factory _$FoodBarcodeResultImpl.fromJson(Map<String, dynamic> json) =>
       _$$FoodBarcodeResultImplFromJson(json);
@@ -6507,14 +7099,50 @@ class _$FoodBarcodeResultImpl implements _FoodBarcodeResult {
   final String description;
   @override
   final String brand;
+
+  /// Package size text, e.g. "400 g" — not stock quantity.
   @override
   final String quantity;
   @override
   final String imageURL;
+  @override
+  @JsonKey()
+  final String categories;
+  @override
+  @JsonKey()
+  final String ingredients;
+  final List<String> _allergens;
+  @override
+  @JsonKey()
+  List<String> get allergens {
+    if (_allergens is EqualUnmodifiableListView) return _allergens;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_allergens);
+  }
+
+  @override
+  @JsonKey()
+  final String labels;
+
+  /// `a`–`e`, or `""` when unknown.
+  @override
+  @JsonKey()
+  final String nutriScore;
+
+  /// NOVA 1–4, 0 when unknown. Not stored on food items.
+  @override
+  @JsonKey()
+  final int novaGroup;
+  @override
+  @JsonKey()
+  final String servingSize;
+  @override
+  @JsonKey()
+  final FoodNutriments nutrimentsPer100g;
 
   @override
   String toString() {
-    return 'FoodBarcodeResult(barcode: $barcode, name: $name, description: $description, brand: $brand, quantity: $quantity, imageURL: $imageURL)';
+    return 'FoodBarcodeResult(barcode: $barcode, name: $name, description: $description, brand: $brand, quantity: $quantity, imageURL: $imageURL, categories: $categories, ingredients: $ingredients, allergens: $allergens, labels: $labels, nutriScore: $nutriScore, novaGroup: $novaGroup, servingSize: $servingSize, nutrimentsPer100g: $nutrimentsPer100g)';
   }
 
   @override
@@ -6530,7 +7158,24 @@ class _$FoodBarcodeResultImpl implements _FoodBarcodeResult {
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity) &&
             (identical(other.imageURL, imageURL) ||
-                other.imageURL == imageURL));
+                other.imageURL == imageURL) &&
+            (identical(other.categories, categories) ||
+                other.categories == categories) &&
+            (identical(other.ingredients, ingredients) ||
+                other.ingredients == ingredients) &&
+            const DeepCollectionEquality().equals(
+              other._allergens,
+              _allergens,
+            ) &&
+            (identical(other.labels, labels) || other.labels == labels) &&
+            (identical(other.nutriScore, nutriScore) ||
+                other.nutriScore == nutriScore) &&
+            (identical(other.novaGroup, novaGroup) ||
+                other.novaGroup == novaGroup) &&
+            (identical(other.servingSize, servingSize) ||
+                other.servingSize == servingSize) &&
+            (identical(other.nutrimentsPer100g, nutrimentsPer100g) ||
+                other.nutrimentsPer100g == nutrimentsPer100g));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -6543,6 +7188,14 @@ class _$FoodBarcodeResultImpl implements _FoodBarcodeResult {
     brand,
     quantity,
     imageURL,
+    categories,
+    ingredients,
+    const DeepCollectionEquality().hash(_allergens),
+    labels,
+    nutriScore,
+    novaGroup,
+    servingSize,
+    nutrimentsPer100g,
   );
 
   /// Create a copy of FoodBarcodeResult
@@ -6570,6 +7223,14 @@ abstract class _FoodBarcodeResult implements FoodBarcodeResult {
     required final String brand,
     required final String quantity,
     required final String imageURL,
+    final String categories,
+    final String ingredients,
+    final List<String> allergens,
+    final String labels,
+    final String nutriScore,
+    final int novaGroup,
+    final String servingSize,
+    final FoodNutriments nutrimentsPer100g,
   }) = _$FoodBarcodeResultImpl;
 
   factory _FoodBarcodeResult.fromJson(Map<String, dynamic> json) =
@@ -6583,15 +7244,358 @@ abstract class _FoodBarcodeResult implements FoodBarcodeResult {
   String get description;
   @override
   String get brand;
+
+  /// Package size text, e.g. "400 g" — not stock quantity.
   @override
   String get quantity;
   @override
   String get imageURL;
+  @override
+  String get categories;
+  @override
+  String get ingredients;
+  @override
+  List<String> get allergens;
+  @override
+  String get labels;
+
+  /// `a`–`e`, or `""` when unknown.
+  @override
+  String get nutriScore;
+
+  /// NOVA 1–4, 0 when unknown. Not stored on food items.
+  @override
+  int get novaGroup;
+  @override
+  String get servingSize;
+  @override
+  FoodNutriments get nutrimentsPer100g;
 
   /// Create a copy of FoodBarcodeResult
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$FoodBarcodeResultImplCopyWith<_$FoodBarcodeResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodNutriments _$FoodNutrimentsFromJson(Map<String, dynamic> json) {
+  return _FoodNutriments.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodNutriments {
+  double? get energyKcal => throw _privateConstructorUsedError;
+  double? get fat => throw _privateConstructorUsedError;
+  double? get saturatedFat => throw _privateConstructorUsedError;
+  double? get carbohydrates => throw _privateConstructorUsedError;
+  double? get sugars => throw _privateConstructorUsedError;
+  double? get fiber => throw _privateConstructorUsedError;
+  double? get proteins => throw _privateConstructorUsedError;
+  double? get salt => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodNutriments to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodNutriments
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodNutrimentsCopyWith<FoodNutriments> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodNutrimentsCopyWith<$Res> {
+  factory $FoodNutrimentsCopyWith(
+    FoodNutriments value,
+    $Res Function(FoodNutriments) then,
+  ) = _$FoodNutrimentsCopyWithImpl<$Res, FoodNutriments>;
+  @useResult
+  $Res call({
+    double? energyKcal,
+    double? fat,
+    double? saturatedFat,
+    double? carbohydrates,
+    double? sugars,
+    double? fiber,
+    double? proteins,
+    double? salt,
+  });
+}
+
+/// @nodoc
+class _$FoodNutrimentsCopyWithImpl<$Res, $Val extends FoodNutriments>
+    implements $FoodNutrimentsCopyWith<$Res> {
+  _$FoodNutrimentsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodNutriments
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? energyKcal = freezed,
+    Object? fat = freezed,
+    Object? saturatedFat = freezed,
+    Object? carbohydrates = freezed,
+    Object? sugars = freezed,
+    Object? fiber = freezed,
+    Object? proteins = freezed,
+    Object? salt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            energyKcal: freezed == energyKcal
+                ? _value.energyKcal
+                : energyKcal // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            fat: freezed == fat
+                ? _value.fat
+                : fat // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            saturatedFat: freezed == saturatedFat
+                ? _value.saturatedFat
+                : saturatedFat // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            carbohydrates: freezed == carbohydrates
+                ? _value.carbohydrates
+                : carbohydrates // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            sugars: freezed == sugars
+                ? _value.sugars
+                : sugars // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            fiber: freezed == fiber
+                ? _value.fiber
+                : fiber // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            proteins: freezed == proteins
+                ? _value.proteins
+                : proteins // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            salt: freezed == salt
+                ? _value.salt
+                : salt // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodNutrimentsImplCopyWith<$Res>
+    implements $FoodNutrimentsCopyWith<$Res> {
+  factory _$$FoodNutrimentsImplCopyWith(
+    _$FoodNutrimentsImpl value,
+    $Res Function(_$FoodNutrimentsImpl) then,
+  ) = __$$FoodNutrimentsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    double? energyKcal,
+    double? fat,
+    double? saturatedFat,
+    double? carbohydrates,
+    double? sugars,
+    double? fiber,
+    double? proteins,
+    double? salt,
+  });
+}
+
+/// @nodoc
+class __$$FoodNutrimentsImplCopyWithImpl<$Res>
+    extends _$FoodNutrimentsCopyWithImpl<$Res, _$FoodNutrimentsImpl>
+    implements _$$FoodNutrimentsImplCopyWith<$Res> {
+  __$$FoodNutrimentsImplCopyWithImpl(
+    _$FoodNutrimentsImpl _value,
+    $Res Function(_$FoodNutrimentsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodNutriments
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? energyKcal = freezed,
+    Object? fat = freezed,
+    Object? saturatedFat = freezed,
+    Object? carbohydrates = freezed,
+    Object? sugars = freezed,
+    Object? fiber = freezed,
+    Object? proteins = freezed,
+    Object? salt = freezed,
+  }) {
+    return _then(
+      _$FoodNutrimentsImpl(
+        energyKcal: freezed == energyKcal
+            ? _value.energyKcal
+            : energyKcal // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        fat: freezed == fat
+            ? _value.fat
+            : fat // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        saturatedFat: freezed == saturatedFat
+            ? _value.saturatedFat
+            : saturatedFat // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        carbohydrates: freezed == carbohydrates
+            ? _value.carbohydrates
+            : carbohydrates // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        sugars: freezed == sugars
+            ? _value.sugars
+            : sugars // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        fiber: freezed == fiber
+            ? _value.fiber
+            : fiber // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        proteins: freezed == proteins
+            ? _value.proteins
+            : proteins // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        salt: freezed == salt
+            ? _value.salt
+            : salt // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodNutrimentsImpl extends _FoodNutriments {
+  const _$FoodNutrimentsImpl({
+    this.energyKcal,
+    this.fat,
+    this.saturatedFat,
+    this.carbohydrates,
+    this.sugars,
+    this.fiber,
+    this.proteins,
+    this.salt,
+  }) : super._();
+
+  factory _$FoodNutrimentsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodNutrimentsImplFromJson(json);
+
+  @override
+  final double? energyKcal;
+  @override
+  final double? fat;
+  @override
+  final double? saturatedFat;
+  @override
+  final double? carbohydrates;
+  @override
+  final double? sugars;
+  @override
+  final double? fiber;
+  @override
+  final double? proteins;
+  @override
+  final double? salt;
+
+  @override
+  String toString() {
+    return 'FoodNutriments(energyKcal: $energyKcal, fat: $fat, saturatedFat: $saturatedFat, carbohydrates: $carbohydrates, sugars: $sugars, fiber: $fiber, proteins: $proteins, salt: $salt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodNutrimentsImpl &&
+            (identical(other.energyKcal, energyKcal) ||
+                other.energyKcal == energyKcal) &&
+            (identical(other.fat, fat) || other.fat == fat) &&
+            (identical(other.saturatedFat, saturatedFat) ||
+                other.saturatedFat == saturatedFat) &&
+            (identical(other.carbohydrates, carbohydrates) ||
+                other.carbohydrates == carbohydrates) &&
+            (identical(other.sugars, sugars) || other.sugars == sugars) &&
+            (identical(other.fiber, fiber) || other.fiber == fiber) &&
+            (identical(other.proteins, proteins) ||
+                other.proteins == proteins) &&
+            (identical(other.salt, salt) || other.salt == salt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    energyKcal,
+    fat,
+    saturatedFat,
+    carbohydrates,
+    sugars,
+    fiber,
+    proteins,
+    salt,
+  );
+
+  /// Create a copy of FoodNutriments
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodNutrimentsImplCopyWith<_$FoodNutrimentsImpl> get copyWith =>
+      __$$FoodNutrimentsImplCopyWithImpl<_$FoodNutrimentsImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodNutrimentsImplToJson(this);
+  }
+}
+
+abstract class _FoodNutriments extends FoodNutriments {
+  const factory _FoodNutriments({
+    final double? energyKcal,
+    final double? fat,
+    final double? saturatedFat,
+    final double? carbohydrates,
+    final double? sugars,
+    final double? fiber,
+    final double? proteins,
+    final double? salt,
+  }) = _$FoodNutrimentsImpl;
+  const _FoodNutriments._() : super._();
+
+  factory _FoodNutriments.fromJson(Map<String, dynamic> json) =
+      _$FoodNutrimentsImpl.fromJson;
+
+  @override
+  double? get energyKcal;
+  @override
+  double? get fat;
+  @override
+  double? get saturatedFat;
+  @override
+  double? get carbohydrates;
+  @override
+  double? get sugars;
+  @override
+  double? get fiber;
+  @override
+  double? get proteins;
+  @override
+  double? get salt;
+
+  /// Create a copy of FoodNutriments
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodNutrimentsImplCopyWith<_$FoodNutrimentsImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

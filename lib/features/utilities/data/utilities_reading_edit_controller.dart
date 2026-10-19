@@ -62,13 +62,19 @@ class ReadingEditController extends StateNotifier<ReadingEditState> {
     String readingId, {
     double? value,
     DateTime? readingAt,
+    String? note,
   }) async {
-    if (value == null && readingAt == null) {
+    if (value == null && readingAt == null && note == null) {
       throw ArgumentError(
-        'ReadingEditController.patch requires at least one of value or readingAt',
+        'ReadingEditController.patch requires at least one of value, '
+        'readingAt or note',
       );
     }
-    final request = MeterReadingUpdate(value: value, readingAt: readingAt);
+    final request = MeterReadingUpdate(
+      value: value,
+      readingAt: readingAt,
+      note: note,
+    );
     state = state.copyWith(
       status: ReadingEditStatus.submitting,
       clearError: true,

@@ -41,9 +41,10 @@ class WardrobeImportState {
     this.source,
     this.preview,
     required this.accepted,
+    this.selectedImages = const {},
+    this.failedImageCount = 0,
     this.error,
     this.createdItemId,
-    this.prefill = const {},
     this.spreadsheetBytes,
     this.spreadsheetFilename,
     this.spreadsheetPreview,
@@ -58,9 +59,10 @@ class WardrobeImportState {
       source = null,
       preview = null,
       accepted = const {},
+      selectedImages = const {},
+      failedImageCount = 0,
       error = null,
       createdItemId = null,
-      prefill = const {},
       spreadsheetBytes = null,
       spreadsheetFilename = null,
       spreadsheetPreview = null,
@@ -76,9 +78,14 @@ class WardrobeImportState {
   /// field_key -> whether the user still wants it applied. Defaults to
   /// true for every staged field.
   final Map<String, bool> accepted;
+
+  /// Preview image URLs the user wants uploaded as item photos.
+  final Set<String> selectedImages;
+
+  /// Picked images that could not be copied to the new item.
+  final int failedImageCount;
   final Object? error;
   final String? createdItemId;
-  final Map<String, String> prefill;
 
   final List<int>? spreadsheetBytes;
   final String? spreadsheetFilename;
@@ -116,10 +123,11 @@ class WardrobeImportState {
     WardrobeImportSource? source,
     WardrobeImportPreview? preview,
     Map<String, bool>? accepted,
+    Set<String>? selectedImages,
+    int? failedImageCount,
     Object? error,
     bool clearError = false,
     String? createdItemId,
-    Map<String, String>? prefill,
     List<int>? spreadsheetBytes,
     String? spreadsheetFilename,
     WardrobeSpreadsheetPreview? spreadsheetPreview,
@@ -133,9 +141,10 @@ class WardrobeImportState {
       source: source ?? this.source,
       preview: preview ?? this.preview,
       accepted: accepted ?? this.accepted,
+      selectedImages: selectedImages ?? this.selectedImages,
+      failedImageCount: failedImageCount ?? this.failedImageCount,
       error: clearError ? null : (error ?? this.error),
       createdItemId: createdItemId ?? this.createdItemId,
-      prefill: prefill ?? this.prefill,
       spreadsheetBytes: spreadsheetBytes ?? this.spreadsheetBytes,
       spreadsheetFilename: spreadsheetFilename ?? this.spreadsheetFilename,
       spreadsheetPreview: spreadsheetPreview ?? this.spreadsheetPreview,
@@ -236,6 +245,7 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
       state = state.copyWith(
         preview: preview,
         accepted: accepted,
+        selectedImages: preview.images.toSet(),
         stage: WardrobeImportStage.preview,
         clearError: true,
       );
@@ -250,6 +260,12 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
     final next = Map<String, bool>.from(state.accepted);
     next[fieldKey] = !(next[fieldKey] ?? true);
     state = state.copyWith(accepted: next);
+  }
+
+  void toggleImage(String url) {
+    final next = Set<String>.from(state.selectedImages);
+    if (!next.remove(url)) next.add(url);
+    state = state.copyWith(selectedImages: next);
   }
 
   Future<bool> apply() async {
@@ -287,16 +303,12 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
         );
         return false;
       }
-      final prefill = {
-        for (final field in preview.fields)
-          if ((state.accepted[field.fieldKey] ?? true) &&
-              field.value.trim().isNotEmpty)
-            field.fieldKey: field.value,
-      };
+      final failedImages = await _attachImages(itemId, preview.images);
+      if (!mounted) return false;
       state = state.copyWith(
         stage: WardrobeImportStage.done,
         createdItemId: itemId,
-        prefill: prefill,
+        failedImageCount: failedImages,
         clearError: true,
       );
       onItemsChanged?.call();
@@ -307,6 +319,32 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
       state = state.copyWith(stage: WardrobeImportStage.preview, error: error);
       return false;
     }
+  }
+
+  /// Copies the picked images (in page order, first = cover) onto the new
+  /// item. Returns how many failed; a failed image never fails the apply,
+  /// the item already exists.
+  Future<int> _attachImages(String itemId, List<String> images) async {
+    final picked = images.where(state.selectedImages.contains).toList();
+    var failed = 0;
+    for (var i = 0; i < picked.length; i++) {
+      try {
+        await _repository.attachImageFromUrl(
+          itemId,
+          picked[i],
+          isCover: i == 0,
+          sortOrder: i,
+          cancelToken: _cancelToken,
+        );
+      } on Object catch (error, stackTrace) {
+        if (error is DioException && error.type == DioExceptionType.cancel) {
+          rethrow;
+        }
+        printError(error, stackTrace, '[WardrobeImportController] image');
+        failed++;
+      }
+    }
+    return failed;
   }
 
   /// Hard-deletes the staged source (if any) and resets to source-picker.

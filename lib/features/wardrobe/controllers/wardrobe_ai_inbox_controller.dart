@@ -21,6 +21,7 @@ import '../data/wardrobe_ai_repository.dart';
 import '../models/wardrobe_ai_models.dart';
 import 'wardrobe_item_detail_controller.dart';
 import 'wardrobe_items_controller.dart';
+import 'wardrobe_ws_reload.dart';
 
 /// Outcome of an accept/reject/undo, for the screen's feedback snackbar.
 enum WardrobeAiActionResult {
@@ -100,7 +101,7 @@ final wardrobeAiInboxControllerProvider =
     >((ref) {
       // A collection switch must not keep showing the previous group's inbox.
       ref.watch(activeGroupIdProvider);
-      return WardrobeAiInboxController(
+      final controller = WardrobeAiInboxController(
         ref.watch(wardrobeAiRepositoryProvider),
         onItemProfileChanged: (itemId) {
           // An accepted proposal writes the value into the item profile.
@@ -110,6 +111,12 @@ final wardrobeAiInboxControllerProvider =
           }
         },
       );
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => wardrobeMutationOf(e, const {'perception', 'suggestion'}),
+        controller.load,
+      );
+      return controller;
     });
 
 class WardrobeAiInboxController extends StateNotifier<WardrobeAiInboxState> {

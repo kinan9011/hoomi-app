@@ -475,10 +475,8 @@ final Map<String, ScreenFactory> screenFactories = {
   'wardrobeItemNew': (c, s) => const WardrobeItemFormScreen(),
   'wardrobeItemDetail': (c, s) =>
       WardrobeItemDetailScreen(itemId: s.pathParameters['id']!),
-  'wardrobeItemEdit': (c, s) => WardrobeItemFormScreen(
-    itemId: s.pathParameters['id']!,
-    prefill: s.extra as Map<String, String>?,
-  ),
+  'wardrobeItemEdit': (c, s) =>
+      WardrobeItemFormScreen(itemId: s.pathParameters['id']!),
   'wardrobeToday': (c, s) => const WardrobeTodayScreen(),
   'wardrobeCareSearch': (c, s) => const WardrobeCareSearchScreen(),
   'wardrobeImport': (c, s) => const WardrobeImportScreen(),

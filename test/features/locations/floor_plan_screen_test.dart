@@ -56,12 +56,13 @@ class _FakeRepo extends LocationsRepository {
   }
 
   @override
-  Future<void> updateFloorPlanMarkers(
+  Future<FloorPlan?> updateFloorPlanMarkers(
     String locationId,
     List<FloorPlanMarker> markers, {
     CancelToken? cancelToken,
   }) async {
     markerPuts.add(markers);
+    return null;
   }
 
   @override

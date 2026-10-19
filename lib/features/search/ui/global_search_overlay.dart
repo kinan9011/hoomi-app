@@ -86,6 +86,7 @@ class _KindSpec {
     required this.label,
     required this.icon,
     required this.route,
+    this.parentRoute,
     this.module,
     this.showSubtitle = true,
   });
@@ -97,6 +98,10 @@ class _KindSpec {
 
   /// Null for maintenance: the hit is an entry, resolved to its item on tap.
   final String Function(String id)? route;
+
+  /// Opens the hit's owner from its `parentId`; wins over [route] when the
+  /// hit carries one.
+  final String Function(String parentId)? parentRoute;
 
   /// Null for core kinds, which are never gated.
   final HoomiModule? module;
@@ -130,6 +135,7 @@ final Map<String, _KindSpec> _kinds = {
     label: (l) => l.maintenanceModule,
     icon: Icons.build_outlined,
     route: null,
+    parentRoute: (itemId) => Routes.itemsDetail_(id: itemId),
     module: HoomiModule.maintenance,
   ),
   'pantry.food': _KindSpec(
@@ -219,12 +225,13 @@ final Map<String, _KindSpec> _kinds = {
     module: HoomiModule.utilities,
     showSubtitle: false,
   ),
-  // A contract hit carries no meter id, so it opens the utilities home.
+  // A contract hit opens its meter; without a parentId, the utilities home.
   'utilities.contract': _KindSpec(
     section: 'utilities',
     label: (l) => l.utilities,
     icon: Icons.description_outlined,
     route: (_) => Routes.utilitiesRoot_,
+    parentRoute: (meterId) => Routes.meterDetail_(id: meterId),
     module: HoomiModule.utilities,
   ),
 };
@@ -391,8 +398,8 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     });
   }
 
-  /// A maintenance hit is an entry: open the item it belongs to, or the
-  /// maintenance list when that lookup fails.
+  /// A maintenance hit without `parentId` is just an entry: look up the item
+  /// it belongs to, or open the maintenance list when that lookup fails.
   Future<void> _openMaintenance(String entryId) async {
     final router = GoRouter.of(context);
     final repo = ref.read(searchRepositoryProvider);
@@ -418,6 +425,18 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   }
 
   void _go(String route) => _closeThen((router) => router.go(route));
+
+  VoidCallback _onHitTap(SearchHit hit, _KindSpec spec) {
+    final parentRoute = spec.parentRoute;
+    final parentId = hit.parentId;
+    if (parentRoute != null && parentId != null) {
+      return () => _go(parentRoute(parentId));
+    }
+    return switch (spec.route) {
+      final route? => () => _go(route(hit.id)),
+      null => () => _openMaintenance(hit.id),
+    };
+  }
 
   void _onRecentTap(String query) {
     _controller.text = query;
@@ -600,10 +619,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
                 ? hit.subtitle
                 : null,
             query: query,
-            onTap: switch (spec.route) {
-              final route? => () => _go(route(hit.id)),
-              null => () => _openMaintenance(hit.id),
-            },
+            onTap: _onHitTap(hit, spec),
           ),
       ],
       if (screens.isNotEmpty) ...[

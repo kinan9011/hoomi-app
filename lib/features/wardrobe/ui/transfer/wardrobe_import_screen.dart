@@ -5,10 +5,9 @@
 // always shows, but it skips preview entirely — the backend commits a
 // spreadsheet batch immediately, so that flow goes from a column mapping
 // step (validated client-side: a Name column, 1–5000 rows) to a result
-// summary with per-row errors. On paste/barcode/url apply, the backend only
-// persists `ean`/`sku` to the created item — every other accepted field is
-// carried forward as a `prefill` into the item edit form so the user can
-// review and save what the backend itself drops (CONTRACT.md blockers).
+// summary with per-row errors. On paste/barcode/url apply, the backend
+// writes every accepted field to the new draft (WR57), then the item edit
+// form opens so the user can review it.
 
 import 'dart:io';
 
@@ -32,6 +31,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_import_controller.dart';
 import '../../data/wardrobe_spreadsheet_mapping.dart';
 import 'wardrobe_field_labels.dart';
+import 'wardrobe_import_sites_sheet.dart';
 
 /// Whether [value] is an absolute http(s) URL the URL stage can fetch.
 bool isValidWardrobeImportUrl(String value) {
@@ -97,11 +97,17 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
       if (next.stage == WardrobeImportStage.done &&
           previous?.stage != WardrobeImportStage.done) {
         final itemId = next.createdItemId;
-        if (itemId != null) {
-          context.pushReplacement(
-            Routes.wardrobeItemEdit_(id: itemId),
-            extra: next.prefill,
+        if (next.failedImageCount > 0) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                l10n.wardrobeImportPhotosFailed(next.failedImageCount),
+              ),
+            ),
           );
+        }
+        if (itemId != null) {
+          context.pushReplacement(Routes.wardrobeItemEdit_(id: itemId));
         }
       }
     });
@@ -358,7 +364,37 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
           onPressed: _inputHasValue(state.source) ? () => _stage(state) : null,
           child: Text(l10n.wardrobeImportStageAction),
         ),
+        if (state.source == WardrobeImportSource.url &&
+            (state.capabilities?.siteRules ?? false)) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          TextButton.icon(
+            onPressed: () => showWardrobeImportSitesSheet(context),
+            icon: const Icon(Icons.storefront_outlined),
+            label: Text(l10n.wardrobeImportSitesAction),
+          ),
+        ],
       ],
+    );
+  }
+
+  /// "Add rules for this shop" — offered when a URL import came back
+  /// empty or sparse and the host supports custom shop rules.
+  Widget? _addSiteRulesButton(
+    AppLocalizations l10n,
+    WardrobeImportState state,
+  ) {
+    if (state.source != WardrobeImportSource.url ||
+        !(state.capabilities?.siteRules ?? false)) {
+      return null;
+    }
+    final domain = wardrobeImportSiteDomain(
+      state.preview?.urlDiagnostics?.finalUrl ?? _urlCtrl.text,
+    );
+    if (domain == null) return null;
+    return TextButton.icon(
+      onPressed: () => showWardrobeImportSitesSheet(context, addDomain: domain),
+      icon: const Icon(Icons.tune),
+      label: Text(l10n.wardrobeImportSiteAddForUrl(domain)),
     );
   }
 
@@ -643,6 +679,7 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
     final theme = Theme.of(context);
 
     if (preview == null) return const SizedBox.shrink();
+    final addSiteRules = _addSiteRulesButton(l10n, state);
 
     if (!preview.hasSource) {
       return Column(
@@ -655,6 +692,7 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
                   : _urlOutcomeMessage(l10n, preview.urlDiagnostics?.outcome),
             ),
           ),
+          ?addSiteRules,
           OutlinedButton(
             onPressed: notifier.discard,
             child: Text(l10n.wardrobeImportTryAgain),
@@ -675,8 +713,15 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
         ],
         if (preview.urlDiagnostics?.sparse ?? false) ...[
           _Notice(l10n.wardrobeImportUrlSparseWarning),
+          ?addSiteRules,
           const SizedBox(height: HoomiSpacing.sm),
         ],
+        if (preview.images.isNotEmpty)
+          _ImagePicker(
+            images: preview.images,
+            selected: state.selectedImages,
+            onToggle: applying ? null : notifier.toggleImage,
+          ),
         if (preview.fields.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
@@ -747,7 +792,14 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
     if (error == 'wardrobeImportApplyFailed') {
       return l10n.wardrobeImportApplyError;
     }
-    final stage = ref.read(wardrobeImportControllerProvider).stage;
+    final importState = ref.read(wardrobeImportControllerProvider);
+    final stage = importState.stage;
+    // Barcode staging rejects an EAN that isn't 8–14 digits with 422 (WR57).
+    if (error is ValidationException &&
+        importState.source == WardrobeImportSource.barcode &&
+        error.message.contains('ean must')) {
+      return l10n.wardrobeImportBarcodeInvalid;
+    }
     return switch (stage) {
       WardrobeImportStage.preview => l10n.wardrobeImportApplyError,
       WardrobeImportStage.spreadsheetMapping =>
@@ -814,6 +866,107 @@ class _SpreadsheetColumnTile extends StatelessWidget {
                 ),
             ],
             onChanged: (v) => onChanged(v ?? ''),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Thumbnails of the page's product images; tap to include/exclude one.
+class _ImagePicker extends StatelessWidget {
+  const _ImagePicker({
+    required this.images,
+    required this.selected,
+    required this.onToggle,
+  });
+
+  final List<String> images;
+  final Set<String> selected;
+  final ValueChanged<String>? onToggle;
+
+  static const double _size = 88;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.wardrobeImportPhotosTitle,
+            style: theme.textTheme.titleSmall,
+          ),
+          Text(
+            l10n.wardrobeImportPhotosHint,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          SizedBox(
+            height: _size,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: images.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(width: HoomiSpacing.xs),
+              itemBuilder: (context, index) {
+                final url = images[index];
+                final isSelected = selected.contains(url);
+                return Semantics(
+                  label: l10n.wardrobeImportPhotoLabel(index + 1),
+                  checked: isSelected,
+                  button: true,
+                  child: InkWell(
+                    onTap: onToggle == null ? null : () => onToggle!(url),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    child: Container(
+                      width: _size,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        color: scheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(
+                          HoomiSpacing.radiusMd,
+                        ),
+                        border: Border.all(
+                          color: isSelected ? scheme.primary : scheme.outline,
+                          width: isSelected ? 3 : 1,
+                        ),
+                      ),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Opacity(
+                            opacity: isSelected ? 1 : 0.45,
+                            child: Image.network(
+                              url,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => const Icon(
+                                Icons.image_not_supported_outlined,
+                              ),
+                            ),
+                          ),
+                          if (isSelected)
+                            PositionedDirectional(
+                              top: 4,
+                              end: 4,
+                              child: Icon(
+                                Icons.check_circle,
+                                color: scheme.primary,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),

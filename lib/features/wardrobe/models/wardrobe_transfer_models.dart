@@ -31,6 +31,9 @@ class WardrobeImportCapabilities with _$WardrobeImportCapabilities {
     @Default(false) bool email,
     @Default(false) bool barcode,
     @Default(false) bool url,
+    // Per-site URL extraction rules (`/import/sites`); not shipped yet —
+    // see .planning/BACKEND-HANDOFF-wardrobe-url-import.md (WI2).
+    @Default(false) bool siteRules,
   }) = _WardrobeImportCapabilities;
 
   factory WardrobeImportCapabilities.fromJson(Map<String, dynamic> json) =>
@@ -91,6 +94,11 @@ class WardrobeImportPreview with _$WardrobeImportPreview {
     @Default(false) bool unavailable,
     @Default('') String unavailableReason,
     WardrobeUrlDiagnostics? urlDiagnostics,
+
+    /// Absolute product image URLs found on the page (URL source only, max
+    /// 12). Never staged as fields: the app uploads the picked ones as item
+    /// photos after apply.
+    @Default([]) List<String> images,
   }) = _WardrobeImportPreview;
 
   factory WardrobeImportPreview.fromJson(Map<String, dynamic> json) =>
@@ -99,6 +107,48 @@ class WardrobeImportPreview with _$WardrobeImportPreview {
   /// True once staging actually produced a usable source (not a zero-UUID
   /// "nothing staged"/failed-fetch placeholder and not `unavailable`).
   bool get hasSource => !unavailable && sourceId != wardrobeZeroSourceId;
+}
+
+/// CSS selectors the backend runs on one shop's product page before the
+/// generic JSON-LD/microdata/OpenGraph chain. Empty = not overridden.
+@freezed
+class WardrobeImportSiteRules with _$WardrobeImportSiteRules {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeImportSiteRules({
+    @Default('') String name,
+    @Default('') String brand,
+    @Default('') String price,
+    @Default('') String color,
+    @Default('') String description,
+    @Default('') String images,
+
+    /// Attribute holding the image URL on [images] matches (`src`,
+    /// `data-src`, `srcset`, `content`, ...); empty means `src`.
+    @Default('') String imageAttr,
+  }) = _WardrobeImportSiteRules;
+
+  factory WardrobeImportSiteRules.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeImportSiteRulesFromJson(json);
+}
+
+/// A shop the URL import has extraction rules for. Built-in sites ship with
+/// the backend and are read-only; custom ones belong to the group and win
+/// over a built-in for the same domain.
+@freezed
+class WardrobeImportSite with _$WardrobeImportSite {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeImportSite({
+    @Default('') String id,
+
+    /// Bare host without `www.`, e.g. `soliver.de`; subdomains match too.
+    required String domain,
+    @Default('') String label,
+    @Default(false) bool builtIn,
+    @Default(WardrobeImportSiteRules()) WardrobeImportSiteRules rules,
+  }) = _WardrobeImportSite;
+
+  factory WardrobeImportSite.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeImportSiteFromJson(json);
 }
 
 /// One field-level accept/reject decision sent to `POST /import/apply`.

@@ -609,17 +609,9 @@ void main() {
     });
 
     test(
-      'fetchLatestReading reads the last page of an oldest-first server',
+      'fetchLatestReading asks for one newest-first row in one request',
       () async {
-        Map<String, dynamic> reading(String id, String at, double v) => {
-          'id': id,
-          'groupId': 'g1',
-          'meterId': 'meter-1',
-          'value': v,
-          'readingType': 'cumulative',
-          'readingAt': at,
-          'source': 'manual',
-        };
+        Map<String, dynamic>? params;
         when(
           () => mockDio.get<Map<String, dynamic>>(
             UtilitiesApiPaths.readings('meter-1'),
@@ -627,20 +619,24 @@ void main() {
             cancelToken: any(named: 'cancelToken'),
           ),
         ).thenAnswer((inv) async {
-          final page =
-              (inv.namedArguments[#queryParameters]
-                  as Map<String, dynamic>)['page'];
+          params = inv.namedArguments[#queryParameters] as Map<String, dynamic>;
           return Response(
             data: {
-              'page': page,
-              'pageSize': 2,
+              'page': 1,
+              'pageSize': 1,
               'total': 3,
-              'items': page == 1
-                  ? [
-                      reading('r1', '2026-01-01T00:00:00Z', 1),
-                      reading('r2', '2026-02-01T00:00:00Z', 2),
-                    ]
-                  : [reading('r3', '2026-03-01T00:00:00Z', 3)],
+              'items': [
+                {
+                  'id': 'r3',
+                  'groupId': 'g1',
+                  'meterId': 'meter-1',
+                  'value': 3,
+                  'readingType': 'cumulative',
+                  'readingAt': '2026-03-01T00:00:00Z',
+                  'source': 'manual',
+                  'note': 'after swap',
+                },
+              ],
             },
             statusCode: 200,
             requestOptions: RequestOptions(path: ''),
@@ -651,8 +647,53 @@ void main() {
 
         expect(latest?.id, 'r3');
         expect(latest?.value, 3);
+        expect(latest?.note, 'after swap');
+        expect(params, {'page': 1, 'pageSize': 1, 'order': 'desc'});
+        verify(
+          () => mockDio.get<Map<String, dynamic>>(
+            any(),
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
       },
     );
+
+    test('MeterContractUpdate sends clearValidUntil only when asked', () {
+      expect(
+        const MeterContractUpdate(clearValidUntil: true).toJson(),
+        containsPair('clearValidUntil', true),
+      );
+      expect(
+        const MeterContractUpdate(provider: 'x').toJson()['clearValidUntil'],
+        isFalse,
+      );
+    });
+
+    test('reading create/update carry the note', () {
+      expect(
+        MeterReadingCreate(
+          value: 1,
+          readingType: ReadingType.cumulative,
+          readingAt: DateTime.utc(2026),
+          note: 'n',
+        ).toJson()['note'],
+        'n',
+      );
+      expect(const MeterReadingUpdate(note: '').toJson()['note'], '');
+      expect(
+        MeterReadingOut.fromJson({
+          'id': 'r',
+          'groupId': 'g',
+          'meterId': 'm',
+          'value': 1,
+          'readingType': 'cumulative',
+          'readingAt': '2026-01-01T00:00:00Z',
+          'source': 'manual',
+        }).note,
+        '',
+      );
+    });
   });
 }
 

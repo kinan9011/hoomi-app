@@ -30662,6 +30662,18 @@ abstract class AppLocalizations {
   /// **'0.00'**
   String get utilitiesReadingValueHint;
 
+  /// Tooltip for the camera button that reads the meter value from a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Scan meter with camera'**
+  String get utilitiesReadingScan;
+
+  /// Shown when OCR could not find a reading in the meter photo
+  ///
+  /// In en, this message translates to:
+  /// **'No number found in the photo. Type the value instead.'**
+  String get utilitiesReadingScanNone;
+
   /// Validator error when the value is empty
   ///
   /// In en, this message translates to:
@@ -48933,6 +48945,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t switch collections. Try again.'**
   String get scannerOtherCollectionSwitchFailed;
+
+  /// No description provided for @utilitiesContractOverlapError.
+  ///
+  /// In en, this message translates to:
+  /// **'These dates overlap another contract on this meter. Change the dates or end the other contract first.'**
+  String get utilitiesContractOverlapError;
+
+  /// Snackbar when a floor plan marker save is rejected as invalid (422).
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejected these marker positions, so the change wasn\'t saved.'**
+  String get floorPlanMarkersRejected;
+
+  /// Template detail row label: how many live items were created from this template.
+  ///
+  /// In en, this message translates to:
+  /// **'Items created'**
+  String get itemTemplatesItemsCreated;
+
+  /// Template list card: how many live items were created from this template.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items created yet} =1{1 item created} other{{count} items created}}'**
+  String templatesUsageCount(int count);
+
+  /// No description provided for @foodBrandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get foodBrandLabel;
+
+  /// No description provided for @foodPackageSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Package size'**
+  String get foodPackageSizeLabel;
+
+  /// No description provided for @foodPackageSizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 400 g'**
+  String get foodPackageSizeHint;
+
+  /// No description provided for @foodDetailProductFactsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Product facts'**
+  String get foodDetailProductFactsSection;
+
+  /// No description provided for @foodDetailAllergensLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get foodDetailAllergensLabel;
+
+  /// No description provided for @foodDetailNutriScoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutri-Score'**
+  String get foodDetailNutriScoreLabel;
+
+  /// No description provided for @foodDetailNutriScoreSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutri-Score {grade}'**
+  String foodDetailNutriScoreSemantics(String grade);
+
+  /// No description provided for @foodDetailNutritionPer100g.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition per 100 g/ml'**
+  String get foodDetailNutritionPer100g;
+
+  /// No description provided for @foodNutrientEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get foodNutrientEnergy;
+
+  /// No description provided for @foodNutrientFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get foodNutrientFat;
+
+  /// No description provided for @foodNutrientSaturatedFat.
+  ///
+  /// In en, this message translates to:
+  /// **'of which saturates'**
+  String get foodNutrientSaturatedFat;
+
+  /// No description provided for @foodNutrientCarbohydrates.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrates'**
+  String get foodNutrientCarbohydrates;
+
+  /// No description provided for @foodNutrientSugars.
+  ///
+  /// In en, this message translates to:
+  /// **'of which sugars'**
+  String get foodNutrientSugars;
+
+  /// No description provided for @foodNutrientFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibre'**
+  String get foodNutrientFiber;
+
+  /// No description provided for @foodNutrientProteins.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get foodNutrientProteins;
+
+  /// No description provided for @foodNutrientSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt'**
+  String get foodNutrientSalt;
+
+  /// No description provided for @foodNutrientKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kcal'**
+  String foodNutrientKcal(String value);
+
+  /// No description provided for @foodNutrientGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} g'**
+  String foodNutrientGrams(String value);
+
+  /// No description provided for @wardrobeImportPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos from the page'**
+  String get wardrobeImportPhotosTitle;
+
+  /// No description provided for @wardrobeImportPhotosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected photos are added to the item. The first one becomes the cover.'**
+  String get wardrobeImportPhotosHint;
+
+  /// No description provided for @wardrobeImportPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {index}'**
+  String wardrobeImportPhotoLabel(int index);
+
+  /// No description provided for @wardrobeImportPhotosFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo couldn\'t be copied from the shop.} other{{count} photos couldn\'t be copied from the shop.}}'**
+  String wardrobeImportPhotosFailed(num count);
+
+  /// No description provided for @wardrobeImportSitesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported shops'**
+  String get wardrobeImportSitesAction;
+
+  /// No description provided for @wardrobeImportSitesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop import rules'**
+  String get wardrobeImportSitesTitle;
+
+  /// No description provided for @wardrobeImportSitesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in shops work out of the box. If a shop\'s import misses the name, price or photos, add rules for it — your rules win over built-in ones.'**
+  String get wardrobeImportSitesHint;
+
+  /// No description provided for @wardrobeImportSitesBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get wardrobeImportSitesBuiltIn;
+
+  /// No description provided for @wardrobeImportSitesCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rules'**
+  String get wardrobeImportSitesCustom;
+
+  /// No description provided for @wardrobeImportSitesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add shop'**
+  String get wardrobeImportSitesAdd;
+
+  /// No description provided for @wardrobeImportSitesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No shop rules yet.'**
+  String get wardrobeImportSitesEmpty;
+
+  /// No description provided for @wardrobeImportSitesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load shop rules.'**
+  String get wardrobeImportSitesLoadError;
+
+  /// No description provided for @wardrobeImportSiteCustomize.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize'**
+  String get wardrobeImportSiteCustomize;
+
+  /// No description provided for @wardrobeImportSiteEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop rules'**
+  String get wardrobeImportSiteEditTitle;
+
+  /// No description provided for @wardrobeImportSiteDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop domain'**
+  String get wardrobeImportSiteDomain;
+
+  /// No description provided for @wardrobeImportSiteDomainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. soliver.de'**
+  String get wardrobeImportSiteDomainHint;
+
+  /// No description provided for @wardrobeImportSiteDomainInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a domain like shop.com'**
+  String get wardrobeImportSiteDomainInvalid;
+
+  /// No description provided for @wardrobeImportSiteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name (optional)'**
+  String get wardrobeImportSiteLabel;
+
+  /// No description provided for @wardrobeImportSiteSelectorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'CSS selectors on the product page, e.g. h1.product-name or meta[property=\"og:image\"]. Leave a field empty to use automatic detection.'**
+  String get wardrobeImportSiteSelectorsHint;
+
+  /// No description provided for @wardrobeImportSiteRuleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name selector'**
+  String get wardrobeImportSiteRuleName;
+
+  /// No description provided for @wardrobeImportSiteRuleBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand selector'**
+  String get wardrobeImportSiteRuleBrand;
+
+  /// No description provided for @wardrobeImportSiteRulePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price selector'**
+  String get wardrobeImportSiteRulePrice;
+
+  /// No description provided for @wardrobeImportSiteRuleColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color selector'**
+  String get wardrobeImportSiteRuleColor;
+
+  /// No description provided for @wardrobeImportSiteRuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description selector'**
+  String get wardrobeImportSiteRuleDescription;
+
+  /// No description provided for @wardrobeImportSiteRuleImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos selector'**
+  String get wardrobeImportSiteRuleImages;
+
+  /// No description provided for @wardrobeImportSiteRuleImageAttr.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo URL attribute (src, data-src, srcset, content)'**
+  String get wardrobeImportSiteRuleImageAttr;
+
+  /// No description provided for @wardrobeImportSiteNeedsRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in at least one selector.'**
+  String get wardrobeImportSiteNeedsRule;
+
+  /// No description provided for @wardrobeImportSiteSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the shop rules.'**
+  String get wardrobeImportSiteSaveError;
+
+  /// No description provided for @wardrobeImportSiteDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your rules for {domain}?'**
+  String wardrobeImportSiteDeleteConfirm(String domain);
+
+  /// No description provided for @wardrobeImportSiteDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the shop rules.'**
+  String get wardrobeImportSiteDeleteError;
+
+  /// No description provided for @wardrobeImportSiteAddForUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Add import rules for {domain}'**
+  String wardrobeImportSiteAddForUrl(String domain);
 }
 
 class _AppLocalizationsDelegate

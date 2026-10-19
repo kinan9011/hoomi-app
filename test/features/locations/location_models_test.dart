@@ -267,7 +267,52 @@ void main() {
       },
     );
 
-    test('toApiJson writes the web shape in stage pixels', () {
+    test('L2: typed markerList (fractions) wins over the legacy string', () {
+      final plan = FloorPlan.fromJson({
+        'id': 'fp-1',
+        'markers': jsonEncode([
+          {'itemId': 'old', 'x': 400, 'y': 300},
+        ]),
+        'markerList': [
+          {
+            'id': 'm-1',
+            'itemId': 'item-1',
+            'x': 0.75,
+            'y': 0.1,
+            'label': 'Saw',
+          },
+        ],
+        'markersVersion': 1,
+      });
+      expect(plan.markersVersion, floorPlanMarkersFractions);
+      final m = plan.markers.single;
+      expect(
+        (m.id, m.itemId, m.x, m.y, m.itemName),
+        ('m-1', 'item-1', 0.75, 0.1, 'Saw'),
+      );
+      // Already fractions: the image size changes nothing.
+      expect(
+        identical(plan.withImageFractions(const Size(1600, 600)), plan),
+        isTrue,
+      );
+    });
+
+    test('legacy plan (markersVersion 0) converts through the web fit', () {
+      // 1600x600 image -> web stage 800x300; pixel (400, 150) is the centre.
+      final plan = FloorPlan.fromJson({
+        'markers': jsonEncode([
+          {'id': 'm-1', 'itemId': 'item-1', 'x': 400, 'y': 150},
+        ]),
+        'markersVersion': 0,
+      });
+      expect(plan.markersVersion, 0);
+      final converted = plan.withImageFractions(const Size(1600, 600));
+      expect(converted.markersVersion, floorPlanMarkersFractions);
+      expect(converted.markers.single.x, closeTo(0.5, 1e-9));
+      expect(converted.markers.single.y, closeTo(0.5, 1e-9));
+    });
+
+    test('toApiJson writes typed fraction markers', () {
       const m = FloorPlanMarker(
         id: 'm-1',
         x: 0.5,
@@ -275,18 +320,19 @@ void main() {
         itemId: 'item-1',
         itemName: 'Drill',
       );
-      final json = m.toApiJson();
-      expect(json['itemId'], 'item-1');
-      expect(json['x'], 400);
-      expect(json['y'], 150);
-      expect(json['label'], 'Drill');
-      // Round-trips through the API parser to the same position.
+      expect(m.toApiJson(), {
+        'id': 'm-1',
+        'itemId': 'item-1',
+        'x': 0.5,
+        'y': 0.25,
+        'label': 'Drill',
+      });
+      // The PUT response (markerList) parses back to the same marker.
       final back = FloorPlan.fromJson({
-        'markers': [json],
+        'markerList': [m.toApiJson()],
+        'markersVersion': 1,
       }).markers.single;
-      expect(back.x, closeTo(0.5, 1e-9));
-      expect(back.y, closeTo(0.25, 1e-9));
-      expect(back.id, 'm-1');
+      expect(back, m);
     });
 
     test('cache round trip (toJson/fromJson) keeps positions', () {

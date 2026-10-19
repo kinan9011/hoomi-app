@@ -238,6 +238,7 @@ class MeterDetailReadingsSectionState
     final valueController = TextEditingController(
       text: reading.value.toString(),
     );
+    final noteController = TextEditingController(text: reading.note);
     DateTime pickedDate = reading.readingAt;
     bool submitting = false;
     String? error;
@@ -325,6 +326,18 @@ class MeterDetailReadingsSectionState
                       ),
                     ),
                   ),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  TextField(
+                    controller: noteController,
+                    enabled: !submitting,
+                    maxLines: 2,
+                    minLines: 1,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: l10n.utilitiesReadingNotes,
+                      hintText: l10n.utilitiesReadingNotesHint,
+                    ),
+                  ),
                   const SizedBox(height: HoomiSpacing.lg),
                   Row(
                     children: [
@@ -367,6 +380,7 @@ class MeterDetailReadingsSectionState
                                           reading.id,
                                           value: parsed,
                                           readingAt: pickedDate,
+                                          note: noteController.text.trim(),
                                         );
                                     if (!ctx.mounted) return;
                                     Navigator.pop(ctx);
@@ -390,6 +404,7 @@ class MeterDetailReadingsSectionState
       },
     );
     valueController.dispose();
+    noteController.dispose();
   }
 
   Future<void> _confirmDelete(
@@ -529,6 +544,15 @@ class MeterDetailReadingRow extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (reading.note.isNotEmpty) ...[
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Text(
+                    reading.note,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 13, color: colors.inkSoft),
+                  ),
+                ],
               ],
             ),
           ),

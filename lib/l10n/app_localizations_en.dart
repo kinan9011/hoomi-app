@@ -17279,6 +17279,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesReadingValueHint => '0.00';
 
   @override
+  String get utilitiesReadingScan => 'Scan meter with camera';
+
+  @override
+  String get utilitiesReadingScanNone =>
+      'No number found in the photo. Type the value instead.';
+
+  @override
   String get utilitiesReadingValueRequired => 'Enter a value';
 
   @override
@@ -28281,4 +28288,204 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scannerOtherCollectionSwitchFailed =>
       'Couldn\'t switch collections. Try again.';
+
+  @override
+  String get utilitiesContractOverlapError =>
+      'These dates overlap another contract on this meter. Change the dates or end the other contract first.';
+
+  @override
+  String get floorPlanMarkersRejected =>
+      'The server rejected these marker positions, so the change wasn\'t saved.';
+
+  @override
+  String get itemTemplatesItemsCreated => 'Items created';
+
+  @override
+  String templatesUsageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items created',
+      one: '1 item created',
+      zero: 'No items created yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodBrandLabel => 'Brand';
+
+  @override
+  String get foodPackageSizeLabel => 'Package size';
+
+  @override
+  String get foodPackageSizeHint => 'e.g. 400 g';
+
+  @override
+  String get foodDetailProductFactsSection => 'Product facts';
+
+  @override
+  String get foodDetailAllergensLabel => 'Allergens';
+
+  @override
+  String get foodDetailNutriScoreLabel => 'Nutri-Score';
+
+  @override
+  String foodDetailNutriScoreSemantics(String grade) {
+    return 'Nutri-Score $grade';
+  }
+
+  @override
+  String get foodDetailNutritionPer100g => 'Nutrition per 100 g/ml';
+
+  @override
+  String get foodNutrientEnergy => 'Energy';
+
+  @override
+  String get foodNutrientFat => 'Fat';
+
+  @override
+  String get foodNutrientSaturatedFat => 'of which saturates';
+
+  @override
+  String get foodNutrientCarbohydrates => 'Carbohydrates';
+
+  @override
+  String get foodNutrientSugars => 'of which sugars';
+
+  @override
+  String get foodNutrientFiber => 'Fibre';
+
+  @override
+  String get foodNutrientProteins => 'Protein';
+
+  @override
+  String get foodNutrientSalt => 'Salt';
+
+  @override
+  String foodNutrientKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String foodNutrientGrams(String value) {
+    return '$value g';
+  }
+
+  @override
+  String get wardrobeImportPhotosTitle => 'Photos from the page';
+
+  @override
+  String get wardrobeImportPhotosHint =>
+      'Selected photos are added to the item. The first one becomes the cover.';
+
+  @override
+  String wardrobeImportPhotoLabel(int index) {
+    return 'Photo $index';
+  }
+
+  @override
+  String wardrobeImportPhotosFailed(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString photos couldn\'t be copied from the shop.',
+      one: '1 photo couldn\'t be copied from the shop.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSitesAction => 'Supported shops';
+
+  @override
+  String get wardrobeImportSitesTitle => 'Shop import rules';
+
+  @override
+  String get wardrobeImportSitesHint =>
+      'Built-in shops work out of the box. If a shop\'s import misses the name, price or photos, add rules for it — your rules win over built-in ones.';
+
+  @override
+  String get wardrobeImportSitesBuiltIn => 'Built-in';
+
+  @override
+  String get wardrobeImportSitesCustom => 'Your rules';
+
+  @override
+  String get wardrobeImportSitesAdd => 'Add shop';
+
+  @override
+  String get wardrobeImportSitesEmpty => 'No shop rules yet.';
+
+  @override
+  String get wardrobeImportSitesLoadError => 'Couldn\'t load shop rules.';
+
+  @override
+  String get wardrobeImportSiteCustomize => 'Customize';
+
+  @override
+  String get wardrobeImportSiteEditTitle => 'Shop rules';
+
+  @override
+  String get wardrobeImportSiteDomain => 'Shop domain';
+
+  @override
+  String get wardrobeImportSiteDomainHint => 'e.g. soliver.de';
+
+  @override
+  String get wardrobeImportSiteDomainInvalid => 'Enter a domain like shop.com';
+
+  @override
+  String get wardrobeImportSiteLabel => 'Display name (optional)';
+
+  @override
+  String get wardrobeImportSiteSelectorsHint =>
+      'CSS selectors on the product page, e.g. h1.product-name or meta[property=\"og:image\"]. Leave a field empty to use automatic detection.';
+
+  @override
+  String get wardrobeImportSiteRuleName => 'Name selector';
+
+  @override
+  String get wardrobeImportSiteRuleBrand => 'Brand selector';
+
+  @override
+  String get wardrobeImportSiteRulePrice => 'Price selector';
+
+  @override
+  String get wardrobeImportSiteRuleColor => 'Color selector';
+
+  @override
+  String get wardrobeImportSiteRuleDescription => 'Description selector';
+
+  @override
+  String get wardrobeImportSiteRuleImages => 'Photos selector';
+
+  @override
+  String get wardrobeImportSiteRuleImageAttr =>
+      'Photo URL attribute (src, data-src, srcset, content)';
+
+  @override
+  String get wardrobeImportSiteNeedsRule => 'Fill in at least one selector.';
+
+  @override
+  String get wardrobeImportSiteSaveError => 'Couldn\'t save the shop rules.';
+
+  @override
+  String wardrobeImportSiteDeleteConfirm(String domain) {
+    return 'Delete your rules for $domain?';
+  }
+
+  @override
+  String get wardrobeImportSiteDeleteError =>
+      'Couldn\'t delete the shop rules.';
+
+  @override
+  String wardrobeImportSiteAddForUrl(String domain) {
+    return 'Add import rules for $domain';
+  }
 }

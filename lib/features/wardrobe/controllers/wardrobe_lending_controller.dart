@@ -16,6 +16,7 @@ import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_lifecycle_repository.dart';
 import '../models/wardrobe_lifecycle_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeLendingListStatus { initial, loading, loaded, failure }
 
@@ -109,10 +110,16 @@ final wardrobeLendingControllerProvider =
       ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeLendingController(
+      final controller = WardrobeLendingController(
         repository: ref.watch(wardrobeLifecycleRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => wardrobeMutationOf(e, const {'lending', 'borrowing'}),
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeLendingController extends StateNotifier<WardrobeLendingState> {

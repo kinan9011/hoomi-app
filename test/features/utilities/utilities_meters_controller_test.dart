@@ -54,6 +54,48 @@ void main() {
 
     expect(controller.state.backgroundError, isFalse);
   });
+
+  test('a 500 on GET /meters is a retryable failure; the request is a bare '
+      'GET', () async {
+    final requests = <RequestOptions>[];
+    var fail = true;
+    final dio = Dio()
+      ..interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (o, h) {
+            requests.add(o);
+            if (fail) {
+              h.reject(
+                DioException(
+                  requestOptions: o,
+                  type: DioExceptionType.badResponse,
+                  response: Response(requestOptions: o, statusCode: 500),
+                ),
+              );
+            } else {
+              h.resolve(
+                Response(requestOptions: o, statusCode: 200, data: <dynamic>[]),
+              );
+            }
+          },
+        ),
+      );
+    final controller = UtilitiesMetersController(
+      repository: UtilitiesRepository(dio),
+      cancelToken: CancelToken(),
+    );
+
+    await controller.load();
+    expect(controller.state.status, UtilitiesMetersStatus.failure);
+    expect(requests.single.method, 'GET');
+    expect(requests.single.path, '/api/v1/utilities/meters');
+    expect(requests.single.queryParameters, isEmpty);
+    expect(requests.single.data, isNull);
+
+    fail = false;
+    await controller.load();
+    expect(controller.state.status, UtilitiesMetersStatus.empty);
+  });
 }
 
 class _FakeUtilitiesRepository extends UtilitiesRepository {

@@ -154,6 +154,13 @@ class FoodItemCreate with _$FoodItemCreate {
     required String icon,
     required String imageURL,
     required FoodItemBatchCreate firstBatch,
+
+    /// Product facts (FB3), usually copied from a barcode lookup.
+    @Default('') String brand,
+    @Default('') String packageSize,
+    @Default(<String>[]) List<String> allergens,
+    @Default('') String nutriScore,
+    @JsonKey(includeIfNull: false) FoodNutriments? nutrimentsPer100g,
   }) = _FoodItemCreate;
 
   factory FoodItemCreate.fromJson(Map<String, dynamic> json) =>
@@ -175,6 +182,15 @@ class FoodItemUpdate with _$FoodItemUpdate {
     required String notes,
     required String icon,
     required String imageURL,
+
+    /// Product facts (FB3). Unlike the fields above these are not replaced
+    /// by the PUT: null is omitted and keeps the stored value; `""` / `[]`
+    /// / an empty [FoodNutriments] clears it.
+    @JsonKey(includeIfNull: false) String? brand,
+    @JsonKey(includeIfNull: false) String? packageSize,
+    @JsonKey(includeIfNull: false) List<String>? allergens,
+    @JsonKey(includeIfNull: false) String? nutriScore,
+    @JsonKey(includeIfNull: false) FoodNutriments? nutrimentsPer100g,
   }) = _FoodItemUpdate;
 
   factory FoodItemUpdate.fromJson(Map<String, dynamic> json) =>
@@ -202,6 +218,15 @@ class FoodItemOut with _$FoodItemOut {
     required String notes,
     required String icon,
     required String imageURL,
+    @Default('') String brand,
+
+    /// Package size text from the label, e.g. "400 g" — not stock quantity.
+    @Default('') String packageSize,
+    @Default(<String>[]) List<String> allergens,
+
+    /// `a`–`e`, or `""` when unknown.
+    @Default('') String nutriScore,
+    @Default(FoodNutriments()) FoodNutriments nutrimentsPer100g,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
     @Default(<int>[]) List<int> firedReminders,
@@ -494,12 +519,57 @@ class FoodBarcodeResult with _$FoodBarcodeResult {
     required String name,
     required String description,
     required String brand,
+
+    /// Package size text, e.g. "400 g" — not stock quantity.
     required String quantity,
     required String imageURL,
+    @Default('') String categories,
+    @Default('') String ingredients,
+    @Default(<String>[]) List<String> allergens,
+    @Default('') String labels,
+
+    /// `a`–`e`, or `""` when unknown.
+    @Default('') String nutriScore,
+
+    /// NOVA 1–4, 0 when unknown. Not stored on food items.
+    @Default(0) int novaGroup,
+    @Default('') String servingSize,
+    @Default(FoodNutriments()) FoodNutriments nutrimentsPer100g,
   }) = _FoodBarcodeResult;
 
   factory FoodBarcodeResult.fromJson(Map<String, dynamic> json) =>
       _$FoodBarcodeResultFromJson(json);
+}
+
+/// Nutrition facts per 100 g/ml; null = unknown.
+@freezed
+class FoodNutriments with _$FoodNutriments {
+  const FoodNutriments._();
+
+  const factory FoodNutriments({
+    double? energyKcal,
+    double? fat,
+    double? saturatedFat,
+    double? carbohydrates,
+    double? sugars,
+    double? fiber,
+    double? proteins,
+    double? salt,
+  }) = _FoodNutriments;
+
+  factory FoodNutriments.fromJson(Map<String, dynamic> json) =>
+      _$FoodNutrimentsFromJson(json);
+
+  bool get isEmpty => [
+    energyKcal,
+    fat,
+    saturatedFat,
+    carbohydrates,
+    sugars,
+    fiber,
+    proteins,
+    salt,
+  ].every((value) => value == null);
 }
 
 // ─── Private Serialization Helpers ────────────────────────────────────────────

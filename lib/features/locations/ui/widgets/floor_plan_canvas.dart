@@ -33,10 +33,11 @@ String floorPlanImageUrl({
 
 /// Zoomable floor plan with item markers.
 ///
-/// Markers are stored in web stage units (see [floorPlanStageSize]); the
-/// canvas works in image fractions (0..1) so pins stay on the same spot at
-/// any zoom, viewport size or text direction (the image is never mirrored
-/// in RTL). [_toImage]/[_toModel] convert between the two.
+/// Marker positions are image fractions (0..1), so pins stay on the same
+/// spot at any zoom, viewport size or text direction (the image is never
+/// mirrored in RTL). Legacy stage-pixel plans (markersVersion 0) are shown
+/// converted and reported through [onImageSize] so the owner can convert
+/// its copy before the next save.
 class FloorPlanCanvas extends ConsumerStatefulWidget {
   const FloorPlanCanvas({
     super.key,
@@ -45,19 +46,24 @@ class FloorPlanCanvas extends ConsumerStatefulWidget {
     this.onPlace,
     this.onMarkerTap,
     this.onMarkerMoved,
+    this.onImageSize,
   });
 
   final FloorPlan floorPlan;
   final TransformationController transformController;
 
-  /// Called with the marker position (model units) while placing a marker;
-  /// null when placement is off.
+  /// Called with the marker position (image fraction) while placing a
+  /// marker; null when placement is off.
   final ValueChanged<Offset>? onPlace;
   final ValueChanged<FloorPlanMarker>? onMarkerTap;
 
-  /// Called with the new position (model units) when a marker is dropped
-  /// after a long-press drag; null disables dragging.
+  /// Called with the new position (image fraction) when a marker is
+  /// dropped after a long-press drag; null disables dragging.
   final void Function(String markerId, Offset normalized)? onMarkerMoved;
+
+  /// Called after the image of a legacy (markersVersion 0) plan is decoded,
+  /// with its pixel size.
+  final ValueChanged<Size>? onImageSize;
 
   @override
   ConsumerState<FloorPlanCanvas> createState() => _FloorPlanCanvasState();
@@ -67,24 +73,6 @@ class _FloorPlanCanvasState extends ConsumerState<FloorPlanCanvas> {
   final GlobalKey _planKey = GlobalKey();
   String? _draggingId;
   Offset? _dragPosition;
-
-  /// Model units per image fraction for [image]: the web stage may be
-  /// smaller than 800×600 (aspect ratio, small images).
-  static Offset _scale(Size image) {
-    final stage = floorPlanStageSize(image);
-    return Offset(
-      stage.width / floorPlanStageWidth,
-      stage.height / floorPlanStageHeight,
-    );
-  }
-
-  static Offset _toImage(Offset model, Offset scale) => Offset(
-    (model.dx / scale.dx).clamp(0.0, 1.0),
-    (model.dy / scale.dy).clamp(0.0, 1.0),
-  );
-
-  static Offset _toModel(Offset image, Offset scale) =>
-      Offset(image.dx * scale.dx, image.dy * scale.dy);
 
   Offset? _normalize(Offset globalPosition, Size planSize) {
     final box = _planKey.currentContext?.findRenderObject() as RenderBox?;
@@ -132,18 +120,21 @@ class _FloorPlanCanvasState extends ConsumerState<FloorPlanCanvas> {
 
   Widget _buildPlan(BuildContext context, FloorPlanImage img, Size size) {
     final scheme = Theme.of(context).colorScheme;
-    final scale = _scale(img.size);
+    final plan = widget.floorPlan.withImageFractions(img.size);
+    final onImageSize = widget.onImageSize;
+    if (!identical(plan, widget.floorPlan) && onImageSize != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) onImageSize(img.size);
+      });
+    }
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapUp: widget.onPlace == null
           ? null
           : (details) => widget.onPlace!(
-              _toModel(
-                Offset(
-                  (details.localPosition.dx / size.width).clamp(0.0, 1.0),
-                  (details.localPosition.dy / size.height).clamp(0.0, 1.0),
-                ),
-                scale,
+              Offset(
+                (details.localPosition.dx / size.width).clamp(0.0, 1.0),
+                (details.localPosition.dy / size.height).clamp(0.0, 1.0),
               ),
             ),
       child: SizedBox.fromSize(
@@ -163,8 +154,8 @@ class _FloorPlanCanvasState extends ConsumerState<FloorPlanCanvas> {
                 ),
               ),
             ),
-            for (final marker in widget.floorPlan.markers)
-              _positionedMarker(context, marker, size, scale),
+            for (final marker in plan.markers)
+              _positionedMarker(context, marker, size),
           ],
         ),
       ),
@@ -175,9 +166,8 @@ class _FloorPlanCanvasState extends ConsumerState<FloorPlanCanvas> {
     BuildContext context,
     FloorPlanMarker marker,
     Size size,
-    Offset scale,
   ) {
-    final home = _toImage(Offset(marker.x, marker.y), scale);
+    final home = Offset(marker.x, marker.y);
     final position = marker.id == _draggingId && _dragPosition != null
         ? _dragPosition!
         : home;
@@ -225,7 +215,7 @@ class _FloorPlanCanvasState extends ConsumerState<FloorPlanCanvas> {
                     _dragPosition = null;
                   });
                   if (target != null && (target - home).distance > 0.002) {
-                    moved(marker.id, _toModel(target, scale));
+                    moved(marker.id, target);
                   }
                 },
         ),

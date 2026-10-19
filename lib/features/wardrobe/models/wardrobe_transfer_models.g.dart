@@ -16,6 +16,7 @@ _$WardrobeImportCapabilitiesImpl _$$WardrobeImportCapabilitiesImplFromJson(
   email: json['email'] as bool? ?? false,
   barcode: json['barcode'] as bool? ?? false,
   url: json['url'] as bool? ?? false,
+  siteRules: json['site_rules'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$$WardrobeImportCapabilitiesImplToJson(
@@ -28,6 +29,7 @@ Map<String, dynamic> _$$WardrobeImportCapabilitiesImplToJson(
   'email': instance.email,
   'barcode': instance.barcode,
   'url': instance.url,
+  'site_rules': instance.siteRules,
 };
 
 _$WardrobeImportFieldImpl _$$WardrobeImportFieldImplFromJson(
@@ -95,6 +97,9 @@ _$WardrobeImportPreviewImpl _$$WardrobeImportPreviewImplFromJson(
       : WardrobeUrlDiagnostics.fromJson(
           json['url_diagnostics'] as Map<String, dynamic>,
         ),
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$$WardrobeImportPreviewImplToJson(
@@ -108,6 +113,53 @@ Map<String, dynamic> _$$WardrobeImportPreviewImplToJson(
   'unavailable': instance.unavailable,
   'unavailable_reason': instance.unavailableReason,
   'url_diagnostics': instance.urlDiagnostics?.toJson(),
+  'images': instance.images,
+};
+
+_$WardrobeImportSiteRulesImpl _$$WardrobeImportSiteRulesImplFromJson(
+  Map<String, dynamic> json,
+) => _$WardrobeImportSiteRulesImpl(
+  name: json['name'] as String? ?? '',
+  brand: json['brand'] as String? ?? '',
+  price: json['price'] as String? ?? '',
+  color: json['color'] as String? ?? '',
+  description: json['description'] as String? ?? '',
+  images: json['images'] as String? ?? '',
+  imageAttr: json['image_attr'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$WardrobeImportSiteRulesImplToJson(
+  _$WardrobeImportSiteRulesImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'brand': instance.brand,
+  'price': instance.price,
+  'color': instance.color,
+  'description': instance.description,
+  'images': instance.images,
+  'image_attr': instance.imageAttr,
+};
+
+_$WardrobeImportSiteImpl _$$WardrobeImportSiteImplFromJson(
+  Map<String, dynamic> json,
+) => _$WardrobeImportSiteImpl(
+  id: json['id'] as String? ?? '',
+  domain: json['domain'] as String,
+  label: json['label'] as String? ?? '',
+  builtIn: json['built_in'] as bool? ?? false,
+  rules: json['rules'] == null
+      ? const WardrobeImportSiteRules()
+      : WardrobeImportSiteRules.fromJson(json['rules'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$$WardrobeImportSiteImplToJson(
+  _$WardrobeImportSiteImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'domain': instance.domain,
+  'label': instance.label,
+  'built_in': instance.builtIn,
+  'rules': instance.rules.toJson(),
 };
 
 _$WardrobeSpreadsheetRowErrorImpl _$$WardrobeSpreadsheetRowErrorImplFromJson(

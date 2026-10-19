@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/api/app_exception.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_color_picker_field.dart';
@@ -327,12 +328,14 @@ class _PrintingFilamentFormDialogState
           ),
         ),
       );
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.printingFilamentFormError)),
-      );
+      // 422 carries the server's reason (bad type, temp range, ...).
+      final message = error is ValidationException && error.message.isNotEmpty
+          ? error.message
+          : l10n.printingFilamentFormError;
+      messenger.showSnackBar(SnackBar(content: Text(message)));
     }
   }
 

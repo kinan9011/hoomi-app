@@ -30,7 +30,10 @@ mixin _$WardrobeImportCapabilities {
       throw _privateConstructorUsedError; // Reported from the host's crypto availability (WR57).
   bool get email => throw _privateConstructorUsedError;
   bool get barcode => throw _privateConstructorUsedError;
-  bool get url => throw _privateConstructorUsedError;
+  bool get url =>
+      throw _privateConstructorUsedError; // Per-site URL extraction rules (`/import/sites`); not shipped yet —
+  // see .planning/BACKEND-HANDOFF-wardrobe-url-import.md (WI2).
+  bool get siteRules => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeImportCapabilities to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -61,6 +64,7 @@ abstract class $WardrobeImportCapabilitiesCopyWith<$Res> {
     bool email,
     bool barcode,
     bool url,
+    bool siteRules,
   });
 }
 
@@ -89,6 +93,7 @@ class _$WardrobeImportCapabilitiesCopyWithImpl<
     Object? email = null,
     Object? barcode = null,
     Object? url = null,
+    Object? siteRules = null,
   }) {
     return _then(
       _value.copyWith(
@@ -120,6 +125,10 @@ class _$WardrobeImportCapabilitiesCopyWithImpl<
                 ? _value.url
                 : url // ignore: cast_nullable_to_non_nullable
                       as bool,
+            siteRules: null == siteRules
+                ? _value.siteRules
+                : siteRules // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -143,6 +152,7 @@ abstract class _$$WardrobeImportCapabilitiesImplCopyWith<$Res>
     bool email,
     bool barcode,
     bool url,
+    bool siteRules,
   });
 }
 
@@ -171,6 +181,7 @@ class __$$WardrobeImportCapabilitiesImplCopyWithImpl<$Res>
     Object? email = null,
     Object? barcode = null,
     Object? url = null,
+    Object? siteRules = null,
   }) {
     return _then(
       _$WardrobeImportCapabilitiesImpl(
@@ -202,6 +213,10 @@ class __$$WardrobeImportCapabilitiesImplCopyWithImpl<$Res>
             ? _value.url
             : url // ignore: cast_nullable_to_non_nullable
                   as bool,
+        siteRules: null == siteRules
+            ? _value.siteRules
+            : siteRules // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -219,6 +234,7 @@ class _$WardrobeImportCapabilitiesImpl extends _WardrobeImportCapabilities {
     this.email = false,
     this.barcode = false,
     this.url = false,
+    this.siteRules = false,
   }) : super._();
 
   factory _$WardrobeImportCapabilitiesImpl.fromJson(
@@ -247,10 +263,15 @@ class _$WardrobeImportCapabilitiesImpl extends _WardrobeImportCapabilities {
   @override
   @JsonKey()
   final bool url;
+  // Per-site URL extraction rules (`/import/sites`); not shipped yet —
+  // see .planning/BACKEND-HANDOFF-wardrobe-url-import.md (WI2).
+  @override
+  @JsonKey()
+  final bool siteRules;
 
   @override
   String toString() {
-    return 'WardrobeImportCapabilities(paste: $paste, screenshot: $screenshot, invoice: $invoice, receipt: $receipt, email: $email, barcode: $barcode, url: $url)';
+    return 'WardrobeImportCapabilities(paste: $paste, screenshot: $screenshot, invoice: $invoice, receipt: $receipt, email: $email, barcode: $barcode, url: $url, siteRules: $siteRules)';
   }
 
   @override
@@ -265,7 +286,9 @@ class _$WardrobeImportCapabilitiesImpl extends _WardrobeImportCapabilities {
             (identical(other.receipt, receipt) || other.receipt == receipt) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.barcode, barcode) || other.barcode == barcode) &&
-            (identical(other.url, url) || other.url == url));
+            (identical(other.url, url) || other.url == url) &&
+            (identical(other.siteRules, siteRules) ||
+                other.siteRules == siteRules));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -279,6 +302,7 @@ class _$WardrobeImportCapabilitiesImpl extends _WardrobeImportCapabilities {
     email,
     barcode,
     url,
+    siteRules,
   );
 
   /// Create a copy of WardrobeImportCapabilities
@@ -307,6 +331,7 @@ abstract class _WardrobeImportCapabilities extends WardrobeImportCapabilities {
     final bool email,
     final bool barcode,
     final bool url,
+    final bool siteRules,
   }) = _$WardrobeImportCapabilitiesImpl;
   const _WardrobeImportCapabilities._() : super._();
 
@@ -326,7 +351,10 @@ abstract class _WardrobeImportCapabilities extends WardrobeImportCapabilities {
   @override
   bool get barcode;
   @override
-  bool get url;
+  bool get url; // Per-site URL extraction rules (`/import/sites`); not shipped yet —
+  // see .planning/BACKEND-HANDOFF-wardrobe-url-import.md (WI2).
+  @override
+  bool get siteRules;
 
   /// Create a copy of WardrobeImportCapabilities
   /// with the given fields replaced by the non-null parameter values.
@@ -893,6 +921,11 @@ mixin _$WardrobeImportPreview {
   WardrobeUrlDiagnostics? get urlDiagnostics =>
       throw _privateConstructorUsedError;
 
+  /// Absolute product image URLs found on the page (URL source only, max
+  /// 12). Never staged as fields: the app uploads the picked ones as item
+  /// photos after apply.
+  List<String> get images => throw _privateConstructorUsedError;
+
   /// Serializes this WardrobeImportPreview to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -919,6 +952,7 @@ abstract class $WardrobeImportPreviewCopyWith<$Res> {
     bool unavailable,
     String unavailableReason,
     WardrobeUrlDiagnostics? urlDiagnostics,
+    List<String> images,
   });
 
   $WardrobeUrlDiagnosticsCopyWith<$Res>? get urlDiagnostics;
@@ -950,6 +984,7 @@ class _$WardrobeImportPreviewCopyWithImpl<
     Object? unavailable = null,
     Object? unavailableReason = null,
     Object? urlDiagnostics = freezed,
+    Object? images = null,
   }) {
     return _then(
       _value.copyWith(
@@ -985,6 +1020,10 @@ class _$WardrobeImportPreviewCopyWithImpl<
                 ? _value.urlDiagnostics
                 : urlDiagnostics // ignore: cast_nullable_to_non_nullable
                       as WardrobeUrlDiagnostics?,
+            images: null == images
+                ? _value.images
+                : images // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
           )
           as $Val,
     );
@@ -1025,6 +1064,7 @@ abstract class _$$WardrobeImportPreviewImplCopyWith<$Res>
     bool unavailable,
     String unavailableReason,
     WardrobeUrlDiagnostics? urlDiagnostics,
+    List<String> images,
   });
 
   @override
@@ -1054,6 +1094,7 @@ class __$$WardrobeImportPreviewImplCopyWithImpl<$Res>
     Object? unavailable = null,
     Object? unavailableReason = null,
     Object? urlDiagnostics = freezed,
+    Object? images = null,
   }) {
     return _then(
       _$WardrobeImportPreviewImpl(
@@ -1089,6 +1130,10 @@ class __$$WardrobeImportPreviewImplCopyWithImpl<$Res>
             ? _value.urlDiagnostics
             : urlDiagnostics // ignore: cast_nullable_to_non_nullable
                   as WardrobeUrlDiagnostics?,
+        images: null == images
+            ? _value._images
+            : images // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
       ),
     );
   }
@@ -1107,7 +1152,9 @@ class _$WardrobeImportPreviewImpl extends _WardrobeImportPreview {
     this.unavailable = false,
     this.unavailableReason = '',
     this.urlDiagnostics,
+    final List<String> images = const [],
   }) : _fields = fields,
+       _images = images,
        super._();
 
   factory _$WardrobeImportPreviewImpl.fromJson(Map<String, dynamic> json) =>
@@ -1141,9 +1188,25 @@ class _$WardrobeImportPreviewImpl extends _WardrobeImportPreview {
   @override
   final WardrobeUrlDiagnostics? urlDiagnostics;
 
+  /// Absolute product image URLs found on the page (URL source only, max
+  /// 12). Never staged as fields: the app uploads the picked ones as item
+  /// photos after apply.
+  final List<String> _images;
+
+  /// Absolute product image URLs found on the page (URL source only, max
+  /// 12). Never staged as fields: the app uploads the picked ones as item
+  /// photos after apply.
+  @override
+  @JsonKey()
+  List<String> get images {
+    if (_images is EqualUnmodifiableListView) return _images;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_images);
+  }
+
   @override
   String toString() {
-    return 'WardrobeImportPreview(sourceId: $sourceId, sourceType: $sourceType, sourceRef: $sourceRef, fields: $fields, itemId: $itemId, unavailable: $unavailable, unavailableReason: $unavailableReason, urlDiagnostics: $urlDiagnostics)';
+    return 'WardrobeImportPreview(sourceId: $sourceId, sourceType: $sourceType, sourceRef: $sourceRef, fields: $fields, itemId: $itemId, unavailable: $unavailable, unavailableReason: $unavailableReason, urlDiagnostics: $urlDiagnostics, images: $images)';
   }
 
   @override
@@ -1164,7 +1227,8 @@ class _$WardrobeImportPreviewImpl extends _WardrobeImportPreview {
             (identical(other.unavailableReason, unavailableReason) ||
                 other.unavailableReason == unavailableReason) &&
             (identical(other.urlDiagnostics, urlDiagnostics) ||
-                other.urlDiagnostics == urlDiagnostics));
+                other.urlDiagnostics == urlDiagnostics) &&
+            const DeepCollectionEquality().equals(other._images, _images));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1179,6 +1243,7 @@ class _$WardrobeImportPreviewImpl extends _WardrobeImportPreview {
     unavailable,
     unavailableReason,
     urlDiagnostics,
+    const DeepCollectionEquality().hash(_images),
   );
 
   /// Create a copy of WardrobeImportPreview
@@ -1209,6 +1274,7 @@ abstract class _WardrobeImportPreview extends WardrobeImportPreview {
     final bool unavailable,
     final String unavailableReason,
     final WardrobeUrlDiagnostics? urlDiagnostics,
+    final List<String> images,
   }) = _$WardrobeImportPreviewImpl;
   const _WardrobeImportPreview._() : super._();
 
@@ -1232,12 +1298,614 @@ abstract class _WardrobeImportPreview extends WardrobeImportPreview {
   @override
   WardrobeUrlDiagnostics? get urlDiagnostics;
 
+  /// Absolute product image URLs found on the page (URL source only, max
+  /// 12). Never staged as fields: the app uploads the picked ones as item
+  /// photos after apply.
+  @override
+  List<String> get images;
+
   /// Create a copy of WardrobeImportPreview
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$WardrobeImportPreviewImplCopyWith<_$WardrobeImportPreviewImpl>
   get copyWith => throw _privateConstructorUsedError;
+}
+
+WardrobeImportSiteRules _$WardrobeImportSiteRulesFromJson(
+  Map<String, dynamic> json,
+) {
+  return _WardrobeImportSiteRules.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WardrobeImportSiteRules {
+  String get name => throw _privateConstructorUsedError;
+  String get brand => throw _privateConstructorUsedError;
+  String get price => throw _privateConstructorUsedError;
+  String get color => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  String get images => throw _privateConstructorUsedError;
+
+  /// Attribute holding the image URL on [images] matches (`src`,
+  /// `data-src`, `srcset`, `content`, ...); empty means `src`.
+  String get imageAttr => throw _privateConstructorUsedError;
+
+  /// Serializes this WardrobeImportSiteRules to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WardrobeImportSiteRules
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WardrobeImportSiteRulesCopyWith<WardrobeImportSiteRules> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WardrobeImportSiteRulesCopyWith<$Res> {
+  factory $WardrobeImportSiteRulesCopyWith(
+    WardrobeImportSiteRules value,
+    $Res Function(WardrobeImportSiteRules) then,
+  ) = _$WardrobeImportSiteRulesCopyWithImpl<$Res, WardrobeImportSiteRules>;
+  @useResult
+  $Res call({
+    String name,
+    String brand,
+    String price,
+    String color,
+    String description,
+    String images,
+    String imageAttr,
+  });
+}
+
+/// @nodoc
+class _$WardrobeImportSiteRulesCopyWithImpl<
+  $Res,
+  $Val extends WardrobeImportSiteRules
+>
+    implements $WardrobeImportSiteRulesCopyWith<$Res> {
+  _$WardrobeImportSiteRulesCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WardrobeImportSiteRules
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? brand = null,
+    Object? price = null,
+    Object? color = null,
+    Object? description = null,
+    Object? images = null,
+    Object? imageAttr = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            brand: null == brand
+                ? _value.brand
+                : brand // ignore: cast_nullable_to_non_nullable
+                      as String,
+            price: null == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as String,
+            color: null == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            images: null == images
+                ? _value.images
+                : images // ignore: cast_nullable_to_non_nullable
+                      as String,
+            imageAttr: null == imageAttr
+                ? _value.imageAttr
+                : imageAttr // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WardrobeImportSiteRulesImplCopyWith<$Res>
+    implements $WardrobeImportSiteRulesCopyWith<$Res> {
+  factory _$$WardrobeImportSiteRulesImplCopyWith(
+    _$WardrobeImportSiteRulesImpl value,
+    $Res Function(_$WardrobeImportSiteRulesImpl) then,
+  ) = __$$WardrobeImportSiteRulesImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String brand,
+    String price,
+    String color,
+    String description,
+    String images,
+    String imageAttr,
+  });
+}
+
+/// @nodoc
+class __$$WardrobeImportSiteRulesImplCopyWithImpl<$Res>
+    extends
+        _$WardrobeImportSiteRulesCopyWithImpl<
+          $Res,
+          _$WardrobeImportSiteRulesImpl
+        >
+    implements _$$WardrobeImportSiteRulesImplCopyWith<$Res> {
+  __$$WardrobeImportSiteRulesImplCopyWithImpl(
+    _$WardrobeImportSiteRulesImpl _value,
+    $Res Function(_$WardrobeImportSiteRulesImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WardrobeImportSiteRules
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? brand = null,
+    Object? price = null,
+    Object? color = null,
+    Object? description = null,
+    Object? images = null,
+    Object? imageAttr = null,
+  }) {
+    return _then(
+      _$WardrobeImportSiteRulesImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        brand: null == brand
+            ? _value.brand
+            : brand // ignore: cast_nullable_to_non_nullable
+                  as String,
+        price: null == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as String,
+        color: null == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        images: null == images
+            ? _value.images
+            : images // ignore: cast_nullable_to_non_nullable
+                  as String,
+        imageAttr: null == imageAttr
+            ? _value.imageAttr
+            : imageAttr // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+class _$WardrobeImportSiteRulesImpl implements _WardrobeImportSiteRules {
+  const _$WardrobeImportSiteRulesImpl({
+    this.name = '',
+    this.brand = '',
+    this.price = '',
+    this.color = '',
+    this.description = '',
+    this.images = '',
+    this.imageAttr = '',
+  });
+
+  factory _$WardrobeImportSiteRulesImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WardrobeImportSiteRulesImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String name;
+  @override
+  @JsonKey()
+  final String brand;
+  @override
+  @JsonKey()
+  final String price;
+  @override
+  @JsonKey()
+  final String color;
+  @override
+  @JsonKey()
+  final String description;
+  @override
+  @JsonKey()
+  final String images;
+
+  /// Attribute holding the image URL on [images] matches (`src`,
+  /// `data-src`, `srcset`, `content`, ...); empty means `src`.
+  @override
+  @JsonKey()
+  final String imageAttr;
+
+  @override
+  String toString() {
+    return 'WardrobeImportSiteRules(name: $name, brand: $brand, price: $price, color: $color, description: $description, images: $images, imageAttr: $imageAttr)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WardrobeImportSiteRulesImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.brand, brand) || other.brand == brand) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.images, images) || other.images == images) &&
+            (identical(other.imageAttr, imageAttr) ||
+                other.imageAttr == imageAttr));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    brand,
+    price,
+    color,
+    description,
+    images,
+    imageAttr,
+  );
+
+  /// Create a copy of WardrobeImportSiteRules
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WardrobeImportSiteRulesImplCopyWith<_$WardrobeImportSiteRulesImpl>
+  get copyWith =>
+      __$$WardrobeImportSiteRulesImplCopyWithImpl<
+        _$WardrobeImportSiteRulesImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WardrobeImportSiteRulesImplToJson(this);
+  }
+}
+
+abstract class _WardrobeImportSiteRules implements WardrobeImportSiteRules {
+  const factory _WardrobeImportSiteRules({
+    final String name,
+    final String brand,
+    final String price,
+    final String color,
+    final String description,
+    final String images,
+    final String imageAttr,
+  }) = _$WardrobeImportSiteRulesImpl;
+
+  factory _WardrobeImportSiteRules.fromJson(Map<String, dynamic> json) =
+      _$WardrobeImportSiteRulesImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get brand;
+  @override
+  String get price;
+  @override
+  String get color;
+  @override
+  String get description;
+  @override
+  String get images;
+
+  /// Attribute holding the image URL on [images] matches (`src`,
+  /// `data-src`, `srcset`, `content`, ...); empty means `src`.
+  @override
+  String get imageAttr;
+
+  /// Create a copy of WardrobeImportSiteRules
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WardrobeImportSiteRulesImplCopyWith<_$WardrobeImportSiteRulesImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+WardrobeImportSite _$WardrobeImportSiteFromJson(Map<String, dynamic> json) {
+  return _WardrobeImportSite.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WardrobeImportSite {
+  String get id => throw _privateConstructorUsedError;
+
+  /// Bare host without `www.`, e.g. `soliver.de`; subdomains match too.
+  String get domain => throw _privateConstructorUsedError;
+  String get label => throw _privateConstructorUsedError;
+  bool get builtIn => throw _privateConstructorUsedError;
+  WardrobeImportSiteRules get rules => throw _privateConstructorUsedError;
+
+  /// Serializes this WardrobeImportSite to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WardrobeImportSite
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WardrobeImportSiteCopyWith<WardrobeImportSite> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WardrobeImportSiteCopyWith<$Res> {
+  factory $WardrobeImportSiteCopyWith(
+    WardrobeImportSite value,
+    $Res Function(WardrobeImportSite) then,
+  ) = _$WardrobeImportSiteCopyWithImpl<$Res, WardrobeImportSite>;
+  @useResult
+  $Res call({
+    String id,
+    String domain,
+    String label,
+    bool builtIn,
+    WardrobeImportSiteRules rules,
+  });
+
+  $WardrobeImportSiteRulesCopyWith<$Res> get rules;
+}
+
+/// @nodoc
+class _$WardrobeImportSiteCopyWithImpl<$Res, $Val extends WardrobeImportSite>
+    implements $WardrobeImportSiteCopyWith<$Res> {
+  _$WardrobeImportSiteCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WardrobeImportSite
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? domain = null,
+    Object? label = null,
+    Object? builtIn = null,
+    Object? rules = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            domain: null == domain
+                ? _value.domain
+                : domain // ignore: cast_nullable_to_non_nullable
+                      as String,
+            label: null == label
+                ? _value.label
+                : label // ignore: cast_nullable_to_non_nullable
+                      as String,
+            builtIn: null == builtIn
+                ? _value.builtIn
+                : builtIn // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            rules: null == rules
+                ? _value.rules
+                : rules // ignore: cast_nullable_to_non_nullable
+                      as WardrobeImportSiteRules,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of WardrobeImportSite
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $WardrobeImportSiteRulesCopyWith<$Res> get rules {
+    return $WardrobeImportSiteRulesCopyWith<$Res>(_value.rules, (value) {
+      return _then(_value.copyWith(rules: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$WardrobeImportSiteImplCopyWith<$Res>
+    implements $WardrobeImportSiteCopyWith<$Res> {
+  factory _$$WardrobeImportSiteImplCopyWith(
+    _$WardrobeImportSiteImpl value,
+    $Res Function(_$WardrobeImportSiteImpl) then,
+  ) = __$$WardrobeImportSiteImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String domain,
+    String label,
+    bool builtIn,
+    WardrobeImportSiteRules rules,
+  });
+
+  @override
+  $WardrobeImportSiteRulesCopyWith<$Res> get rules;
+}
+
+/// @nodoc
+class __$$WardrobeImportSiteImplCopyWithImpl<$Res>
+    extends _$WardrobeImportSiteCopyWithImpl<$Res, _$WardrobeImportSiteImpl>
+    implements _$$WardrobeImportSiteImplCopyWith<$Res> {
+  __$$WardrobeImportSiteImplCopyWithImpl(
+    _$WardrobeImportSiteImpl _value,
+    $Res Function(_$WardrobeImportSiteImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WardrobeImportSite
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? domain = null,
+    Object? label = null,
+    Object? builtIn = null,
+    Object? rules = null,
+  }) {
+    return _then(
+      _$WardrobeImportSiteImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        domain: null == domain
+            ? _value.domain
+            : domain // ignore: cast_nullable_to_non_nullable
+                  as String,
+        label: null == label
+            ? _value.label
+            : label // ignore: cast_nullable_to_non_nullable
+                  as String,
+        builtIn: null == builtIn
+            ? _value.builtIn
+            : builtIn // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        rules: null == rules
+            ? _value.rules
+            : rules // ignore: cast_nullable_to_non_nullable
+                  as WardrobeImportSiteRules,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+class _$WardrobeImportSiteImpl implements _WardrobeImportSite {
+  const _$WardrobeImportSiteImpl({
+    this.id = '',
+    required this.domain,
+    this.label = '',
+    this.builtIn = false,
+    this.rules = const WardrobeImportSiteRules(),
+  });
+
+  factory _$WardrobeImportSiteImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WardrobeImportSiteImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String id;
+
+  /// Bare host without `www.`, e.g. `soliver.de`; subdomains match too.
+  @override
+  final String domain;
+  @override
+  @JsonKey()
+  final String label;
+  @override
+  @JsonKey()
+  final bool builtIn;
+  @override
+  @JsonKey()
+  final WardrobeImportSiteRules rules;
+
+  @override
+  String toString() {
+    return 'WardrobeImportSite(id: $id, domain: $domain, label: $label, builtIn: $builtIn, rules: $rules)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WardrobeImportSiteImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.domain, domain) || other.domain == domain) &&
+            (identical(other.label, label) || other.label == label) &&
+            (identical(other.builtIn, builtIn) || other.builtIn == builtIn) &&
+            (identical(other.rules, rules) || other.rules == rules));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, domain, label, builtIn, rules);
+
+  /// Create a copy of WardrobeImportSite
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WardrobeImportSiteImplCopyWith<_$WardrobeImportSiteImpl> get copyWith =>
+      __$$WardrobeImportSiteImplCopyWithImpl<_$WardrobeImportSiteImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WardrobeImportSiteImplToJson(this);
+  }
+}
+
+abstract class _WardrobeImportSite implements WardrobeImportSite {
+  const factory _WardrobeImportSite({
+    final String id,
+    required final String domain,
+    final String label,
+    final bool builtIn,
+    final WardrobeImportSiteRules rules,
+  }) = _$WardrobeImportSiteImpl;
+
+  factory _WardrobeImportSite.fromJson(Map<String, dynamic> json) =
+      _$WardrobeImportSiteImpl.fromJson;
+
+  @override
+  String get id;
+
+  /// Bare host without `www.`, e.g. `soliver.de`; subdomains match too.
+  @override
+  String get domain;
+  @override
+  String get label;
+  @override
+  bool get builtIn;
+  @override
+  WardrobeImportSiteRules get rules;
+
+  /// Create a copy of WardrobeImportSite
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WardrobeImportSiteImplCopyWith<_$WardrobeImportSiteImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc

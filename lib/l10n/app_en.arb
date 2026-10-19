@@ -12147,6 +12147,14 @@
   "@utilitiesReadingValueHint": {
     "description": "Hint for the reading value field"
   },
+  "utilitiesReadingScan": "Scan meter with camera",
+  "@utilitiesReadingScan": {
+    "description": "Tooltip for the camera button that reads the meter value from a photo"
+  },
+  "utilitiesReadingScanNone": "No number found in the photo. Type the value instead.",
+  "@utilitiesReadingScanNone": {
+    "description": "Shown when OCR could not find a reading in the meter photo"
+  },
   "utilitiesReadingValueRequired": "Enter a value",
   "@utilitiesReadingValueRequired": {
     "description": "Validator error when the value is empty"
@@ -18062,5 +18070,97 @@
   "scannerOtherCollectionTitle": "In another collection",
   "scannerOtherCollectionBody": "This item isn't in the collection you're viewing. Switch collections to open it.",
   "scannerOtherCollectionOpen": "Switch and open",
-  "scannerOtherCollectionSwitchFailed": "Couldn't switch collections. Try again."
+  "scannerOtherCollectionSwitchFailed": "Couldn't switch collections. Try again.",
+  "utilitiesContractOverlapError": "These dates overlap another contract on this meter. Change the dates or end the other contract first.",
+  "floorPlanMarkersRejected": "The server rejected these marker positions, so the change wasn't saved.",
+  "@floorPlanMarkersRejected": {
+    "description": "Snackbar when a floor plan marker save is rejected as invalid (422)."
+  },
+  "itemTemplatesItemsCreated": "Items created",
+  "@itemTemplatesItemsCreated": {
+    "description": "Template detail row label: how many live items were created from this template."
+  },
+  "templatesUsageCount": "{count, plural, =0{No items created yet} =1{1 item created} other{{count} items created}}",
+  "@templatesUsageCount": {
+    "description": "Template list card: how many live items were created from this template.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodBrandLabel": "Brand",
+  "foodPackageSizeLabel": "Package size",
+  "foodPackageSizeHint": "e.g. 400 g",
+  "foodDetailProductFactsSection": "Product facts",
+  "foodDetailAllergensLabel": "Allergens",
+  "foodDetailNutriScoreLabel": "Nutri-Score",
+  "foodDetailNutriScoreSemantics": "Nutri-Score {grade}",
+  "@foodDetailNutriScoreSemantics": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "foodDetailNutritionPer100g": "Nutrition per 100 g/ml",
+  "foodNutrientEnergy": "Energy",
+  "foodNutrientFat": "Fat",
+  "foodNutrientSaturatedFat": "of which saturates",
+  "foodNutrientCarbohydrates": "Carbohydrates",
+  "foodNutrientSugars": "of which sugars",
+  "foodNutrientFiber": "Fibre",
+  "foodNutrientProteins": "Protein",
+  "foodNutrientSalt": "Salt",
+  "foodNutrientKcal": "{value} kcal",
+  "@foodNutrientKcal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "foodNutrientGrams": "{value} g",
+  "@foodNutrientGrams": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "wardrobeImportPhotosTitle": "Photos from the page",
+  "wardrobeImportPhotosHint": "Selected photos are added to the item. The first one becomes the cover.",
+  "wardrobeImportPhotoLabel": "Photo {index}",
+  "@wardrobeImportPhotoLabel": {"placeholders": {"index": {"type": "int"}}},
+  "wardrobeImportPhotosFailed": "{count, plural, =1{1 photo couldn't be copied from the shop.} other{{count} photos couldn't be copied from the shop.}}",
+  "@wardrobeImportPhotosFailed": {"placeholders": {"count": {"type": "num", "format": "compact"}}},
+  "wardrobeImportSitesAction": "Supported shops",
+  "wardrobeImportSitesTitle": "Shop import rules",
+  "wardrobeImportSitesHint": "Built-in shops work out of the box. If a shop's import misses the name, price or photos, add rules for it — your rules win over built-in ones.",
+  "wardrobeImportSitesBuiltIn": "Built-in",
+  "wardrobeImportSitesCustom": "Your rules",
+  "wardrobeImportSitesAdd": "Add shop",
+  "wardrobeImportSitesEmpty": "No shop rules yet.",
+  "wardrobeImportSitesLoadError": "Couldn't load shop rules.",
+  "wardrobeImportSiteCustomize": "Customize",
+  "wardrobeImportSiteEditTitle": "Shop rules",
+  "wardrobeImportSiteDomain": "Shop domain",
+  "wardrobeImportSiteDomainHint": "e.g. soliver.de",
+  "wardrobeImportSiteDomainInvalid": "Enter a domain like shop.com",
+  "wardrobeImportSiteLabel": "Display name (optional)",
+  "wardrobeImportSiteSelectorsHint": "CSS selectors on the product page, e.g. h1.product-name or meta[property=\"og:image\"]. Leave a field empty to use automatic detection.",
+  "wardrobeImportSiteRuleName": "Name selector",
+  "wardrobeImportSiteRuleBrand": "Brand selector",
+  "wardrobeImportSiteRulePrice": "Price selector",
+  "wardrobeImportSiteRuleColor": "Color selector",
+  "wardrobeImportSiteRuleDescription": "Description selector",
+  "wardrobeImportSiteRuleImages": "Photos selector",
+  "wardrobeImportSiteRuleImageAttr": "Photo URL attribute (src, data-src, srcset, content)",
+  "wardrobeImportSiteNeedsRule": "Fill in at least one selector.",
+  "wardrobeImportSiteSaveError": "Couldn't save the shop rules.",
+  "wardrobeImportSiteDeleteConfirm": "Delete your rules for {domain}?",
+  "@wardrobeImportSiteDeleteConfirm": {"placeholders": {"domain": {"type": "String"}}},
+  "wardrobeImportSiteDeleteError": "Couldn't delete the shop rules.",
+  "wardrobeImportSiteAddForUrl": "Add import rules for {domain}",
+  "@wardrobeImportSiteAddForUrl": {"placeholders": {"domain": {"type": "String"}}}
 }

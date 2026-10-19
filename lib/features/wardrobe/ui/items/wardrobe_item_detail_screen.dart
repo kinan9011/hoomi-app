@@ -507,6 +507,9 @@ class _AttributesSection extends StatelessWidget {
 
     final rows = <(String, String)>[
       (l10n.wardrobeFormTypeLabel, wardrobeTypeLabel(l10n, attrs.wardrobeType)),
+      // Read-only: the host item's manufacturer, set by import (WR57).
+      if (item.brand?.trim().isNotEmpty ?? false)
+        (l10n.wardrobeImportFieldBrand, item.brand!.trim()),
       if (attrs.category != null)
         (
           l10n.wardrobeFormCategoryLabel,

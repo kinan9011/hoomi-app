@@ -4,6 +4,7 @@
 **From:** Flutter app (`hoomi_app`) core audit, 2026-10-11; shopping module audit, 2026-10-12 (tasks S1–S6).
 **Backend status (2026-10-12):** every task below (C1–C3, P1–P4, M1, A1, S1–S6, R1–R13, D1–D12, SH1–SH5, SS1–SS3, SN1–SN17) is reported done by the backend agent and marked ✅. Backend changes are **uncommitted** in `Hoomi-Test/hoomi`, Postgres migrations not yet run live. See "Backend developer" report and "Decisions — answers" at the end.
 **Backend status (2026-10-13):** F, IT, L, PF, PR, ST, MT, PAY, PRT, RPT, SUP, TG, TPL, WR, CAL, SET tasks are done, except where a heading says ⚠️ PARTIAL or ⏭ SKIPPED. Changes are **uncommitted** in `Hoomi-Modules/{hoomi,pantry,printing,subscriptions,wardrobe}`. See "Backend developer — 2026-10-13" at the end.
+**Backend status (2026-10-19):** ST8 and WR57 done; every "App follow-up findings (2026-10-13)" item fixed except quiet hours (no backend change needed). L2, RPT2, CAL4, TPL7, WR39 also done (second pass, same day); every task in this file is now ✅. All Go tests, the web typecheck and the web API test suite pass. Changes are **uncommitted** in `Hoomi-Modules/{hoomi,pantry,printing,subscriptions,utilities,wardrobe,expenses}`. See "Backend developer — 2026-10-19" at the end.
 **Status of the app side:** done and tested. The app already understands every topic name and payload below, so each backend task goes live in the app with no further app release.
 
 ---
@@ -733,7 +734,9 @@ Covers `lib/features/locations/` (tree, detail + bulk actions, form, parent pick
 - **Needed:** parse them like `HandleLocationGetAll` and filter at every depth, not only roots.
 - **App side:** filters the tree on the device (printing kanban, location filters).
 
-#### Task L2 — Floor plan markers have no schema — ⚠️ PARTIAL (backend)
+#### Task L2 — Floor plan markers have no schema — ✅ DONE (backend, 2026-10-19)
+
+- **2026-10-19:** markers are typed `{id, itemId, x, y, label}` with x/y as 0..1 fractions of the image. Existing pixel markers are converted once at server start (image size read from the stored file; unreadable → left as is, retried next start). GET adds `markerList` (typed array) and `markersVersion` (1 = fractions, 0 = legacy pixels). PUT `{markers, units?: "fraction"|"pixel"}`: `pixel` is converted through the 800×600 fit; without `units`, any value >1 means pixels. **The app should send `units` explicitly.** PUT now answers **200 with the floor plan** (was 204); markers without `id` get a server UUID; unknown marker keys are dropped; bad values → 422. Web editor writes fractions.
 
 - Markers are an opaque JSON string (`repo_floor_plans.go:27`, `v1_ctrl_floor_plans.go:~205`). The web stores `{itemId, x, y, label}` in pixels of its stage, which is the image fitted inside 800×600 without upscaling (`frontend/components/FloorPlan/FloorPlanEditor.vue:71-76,131`) — so a pixel value means nothing without the image size.
 - **Needed:** a typed marker (`id`, `itemId`, `x`, `y` as 0..1 fractions of the image, optional `label`), validated on PUT, plus a one-off migration of existing pixel values (divide by the fitted stage size).
@@ -877,7 +880,9 @@ Covers `lib/features/subscription_tracker/` (dashboard, list, create/edit, detai
 - Accepts only basic params; `status`, `paused`, `due`, `risk`, `sortKey`, `sortAsc` are silently dropped. Search only covers name/provider/category (`repo_subscription.go:582-621`).
 - **Needed (optional, scale):** support those filters + sort, and search notes/tags/payment method. Meanwhile the app loads every page and filters/sorts/searches locally — fine up to a few hundred rows per group.
 
-#### Task ST8 — `GET /v1/subscriptions/monthly-history` ignores filters — ⚠️ PARTIAL (backend)
+#### Task ST8 — `GET /v1/subscriptions/monthly-history` ignores filters — ✅ DONE (backend, 2026-10-19)
+
+- **2026-10-19:** monthly-history now runs the list endpoint's query parsing and filters (`category`, `active`, `search`, `tag`, `status`, `due`, `risk`, `visibility`); bad values fail exactly like `GET /v1/subscriptions`. Filters pick subscriptions by their state today, then sum every past month. Paging/sort params are accepted and ignored.
 
 - The handler reads only `months` (`v1_ctrl_subscriptions_tracker.go:791-810`). Totals may also mix currencies (not verified). The app removed its history filters and sends only `months`.
 
@@ -996,7 +1001,9 @@ Covers `lib/features/reports/`. Backend: `backend/app/api/handlers/v1/v1_ctrl_re
 - `service_insurance.go:123,190,249,274` format every amount as `$%.2f`. A EUR/SAR household gets dollar signs on the report it sends to its insurer.
 - **Needed:** use the group's currency (the same one the app shows) and a locale-aware number format.
 
-### Task RPT2 — Insurance PDF is English-only, with a server-local date — ⚠️ PARTIAL (backend)
+### Task RPT2 — Insurance PDF is English-only, with a server-local date — ✅ DONE (backend, 2026-10-19)
+
+- **2026-10-19:** `?lang=ar` (or `Accept-Language: ar…`) renders an Arabic, right-to-left PDF (embedded DejaVu Sans subset, Arabic shaping + bidi in-house, Arabic month names, group time zone). EN/DE now use the same embedded font, so non-Latin item names render in every language.
 - Title, headings and "Generated: " + `time.Now().Format("January 2, 2006")` (`service_insurance.go:100-107`) are fixed English in the server's time zone. The app's UI is EN/DE/AR.
 - **Needed:** accept a `lang` query param (or `Accept-Language`; the app does not send it yet) for headings and the date. Arabic needs an Arabic-capable font in maroto.
 
@@ -1112,7 +1119,9 @@ Covers `lib/features/templates/`. Backend: `backend/app/api/handlers/v1/v1_ctrl_
 - `publishMutationEvent` sends `EventItemMutation`, so there is no template-specific WebSocket topic. The app refetches the template list (and an open template) on every `item.mutation`, which also fires for every item edit.
 - **Optional:** a `template.mutation` topic so clients refetch only when templates change.
 
-### Task TPL7 — No usage count on templates (feature) — ⏭ SKIPPED
+### Task TPL7 — No usage count on templates (feature) — ✅ DONE (backend, 2026-10-19)
+
+- **2026-10-19:** items created via `POST /templates/{id}/create-item` store `templateId` (on `ItemOut`, null otherwise; cleared if the template is deleted). `usageCount` (live, non-trashed items) on `ItemTemplateSummary` and `ItemTemplateOut`. Web template card shows it.
 - `ItemTemplateSummary`/`ItemTemplateOut` carry no count of items created from a template; items keep no `templateId`. The old app showed an "Items created" row that was always 0 — removed.
 - **Optional:** store `templateId` on items created from a template and return a count, if usage stats are wanted.
 
@@ -1339,7 +1348,9 @@ Covers `lib/features/wardrobe/`. Backend: `Hoomi-Test/hoomi/modules/wardrobe/bac
 - **Evidence:** `reportsvc/sell.go:34` `fmt.Sprintf("roughly €%.2f", ...)`; `reportsvc/dto.go` `Candidate` has no currency field.
 - **Needed:** Add `currency` to `Candidate` (from the item's purchase currency) and drop the symbol from the text (see D-B3).
 
-#### Task WR39 — Contract drift: report `reason` is populated — ⏭ SKIPPED  _(audit id D-B5)_
+#### Task WR39 — Contract drift: report `reason` is populated — ✅ DONE (contract, 2026-10-19)  _(audit id D-B5)_
+
+- **2026-10-19:** kept the field (the web renders it). Updated `test/features/wardrobe/fixtures/contracts/reports.md`: top-level `reason` is an English summary per verb; candidates carry `code`/`params`/`currency`.
 - **Problem:** The frozen contract (`test/features/wardrobe/fixtures/contracts/reports.md`) says the top-level `Report.reason` is always empty. Every verb sets it to an English sentence.
 - **Evidence:** `reportsvc/keep.go:46`, `sell.go:41`, `donate.go:35`, `replace.go:46`, `repair.go:71`, `buy.go:83`.
 - **Needed:** Either update the contract or drop the field. The app shows its own localized description per verb and ignores this field.
@@ -1443,7 +1454,9 @@ Covers `lib/features/wardrobe/`. Backend: `Hoomi-Test/hoomi/modules/wardrobe/bac
 - **Evidence:** `handlers/wardrobe_export.go:41-49` uses `newHTTPError` (`handlers/wardrobe_bulk.go:39`). The host error middleware does not recognise that private type.
 - **Needed:** Return `validate.NewRequestError(…, 422)` (or the host's equivalent), and set `Content-Disposition` only after validation passes.
 
-#### Task WR57 — Import reports the email capability as available, and apply drops accepted fields — ⚠️ PARTIAL (backend)  _(audit id W-E10)_
+#### Task WR57 — Import reports the email capability as available, and apply drops accepted fields — ✅ DONE (backend, 2026-10-19)  _(audit id W-E10)_
+
+- **2026-10-19:** `email` is reported only when an encryptor is wired (the host wires none, so `false`). `POST /import/apply` now applies brand (→ host item `manufacturer`), price, currency, store, purchase date and the edited name on a new draft; on an existing item / URL re-import only `accepted` fields change and purchase fields are merged. Item responses carry read-only `brand`. Price is always major units (receipt extractor now emits `"19.90"`). Barcode staging: `ean` not 8–14 digits → 422.
 - **Problem:**
   - Capabilities report `email: true`, but `StageEmail` always returns 422 because no encryptor is wired. The app hardcodes `email: false`.
   - `POST /import/apply` only persists `ean`/`sku`. The app works around this by prefilling the item form.
@@ -1485,7 +1498,9 @@ Covers `lib/features/calendar/` (the core calendar that merges maintenance, subs
 - **Problem:** Subscription CRUD and `POST/PUT/DELETE /wardrobe/plans` publish nothing (the subscriptions module only publishes the durable renewal reminder). Changes made on another device appear in the calendar only after pull-to-refresh or a collection switch. Maintenance is covered by `maintenance.mutation` (C2).
 - **Needed (optional):** `subscription.mutation` and `wardrobe.plan.mutation` group-scoped topics (no payload needed); the app would map them to a calendar reload.
 
-### Task CAL4 — One aggregated calendar endpoint (optional) — ⏭ SKIPPED
+### Task CAL4 — One aggregated calendar endpoint (optional) — ✅ DONE (backend, 2026-10-19)
+
+- **2026-10-19:** `GET /v1/calendar?month=YYYY-MM[&tz=IANA]` → `{month, items:[{kind, id, parentId?, date, title, subtitle?, amount?, currency?, status?}]}` sorted by date. Kinds: `maintenance` (recurrence projected; parentId = item id; status scheduled/overdue/completed; needs `maintenance:view`), `subscriptions.renewal` (amount/currency), `wardrobe.plan` (parentId = look id; status planned/matched/different/not_logged). Module kinds appear only when the module is on. Bad month/tz → 400; a failing source is skipped. `tz` only sets "today" for statuses.
 - **Problem:** A month costs at least four requests (maintenance ×2 statuses, subscriptions, wardrobe), each gated by its own module/permission.
 - **Optional:** `GET /calendar?month=YYYY-MM` returning maintenance occurrences, renewals and plans the caller may see, with recurrence projected server-side so web and app agree. Would supersede CAL1/CAL2 for the calendar view.
 
@@ -1716,9 +1731,45 @@ New locale keys exist only in English in the non-English locale files.
 ## App follow-up findings (2026-10-13)
 
 - **Search (SN7):** a `maintenance` hit carries only the entry id, so the app needs an extra `GET /maintenance/{id}` to open the item. Add the item id (e.g. `itemId` on the hit) or a `route` field. A `utilities.contract` hit has no meter id, so the app can only open `/utilities`.
+  - **✅ FIXED (backend, 2026-10-19):** `SearchHit` has optional `parentId`: item id on `maintenance` hits, meter id on `utilities.contract` hits (omitted elsewhere).
 - **Search (SN7):** `GET /search` requires `items:view` at the route, so a role without it can't search any module, even ones it can read. The per-provider permission checks already cover this.
+  - **✅ FIXED (backend, 2026-10-19):** route-level `items:view` gate removed; only per-provider permissions apply.
 - **Quiet hours (SN16):** the app has no time-zone plugin, so it sends `Etc/GMT∓N` from the device's current UTC offset. That zone doesn't follow DST until the settings are saved again. A real IANA zone set from the web is kept.
 - **Wardrobe (WR2):** `wardrobe.mutation` is only published for item, wear, location move, status, bulk, set, import and plan/trip/wishlist writes. Looks, outfit rules, lending/borrowing, care/wash/damage notes, resale, photos and shares publish nothing, so those screens still only refresh on pull-to-refresh. Wrap those routes in `WithWardrobeMutation` too (`routes_wardrobe.go`).
+  - **✅ FIXED (backend, 2026-10-19):** `wardrobe.mutation {entity, action, id?}` now also fires for `photo` (create/update/delete/cutout_save/cutout_discard, + `item.mutation`), `care` (update), `wash` (create), `damage_note` (create), `lending` (lend/return, + `item.mutation`), `borrowing` (create/return; id = borrowing id), `look` (create/update/delete/clone/item_swap/item_remove), `rule` (create/update/delete), `set` (pieces_update), `resale` (create/update/delist/reduce_price/sold/unmark_sold/photo_add/photo_remove; sold/unmark_sold + `item.mutation`), `share` (create/revoke), `perception` (accept, + `item.mutation`), `suggestion` (accept). A route test fails if a new write route publishes nothing.
 - **Wardrobe (WR3):** `GET /wear/today` takes only `?tz=` (IANA). The app has no time-zone plugin, so it sends `Etc/GMT∓N` from the current UTC offset and, for half-hour offsets (India, Iran, parts of Australia), falls back to the local `last_worn` day. Accepting `?today=YYYY-MM-DD` as `GET /calendar` does would make the count exact everywhere.
+  - **✅ FIXED (backend, 2026-10-19):** `GET /wear/today?today=YYYY-MM-DD` (wins over `tz`; bad format → 400). With `tz` also sent, the day runs midnight–midnight in that zone, else UTC.
 - **Utilities readings order:** `GET /utilities/meters/{id}/readings` still returns oldest-first with a fixed 50-row page and ignores `pageSize`/`order` (`repo_utilities.go` `ListReadings`: `Order(meterreading.ByReadingAt())`, `const pageSize = 50`). The newest-first fix noted in the 2026-10-11 utilities audit is not in Hoomi-Modules/utilities. The app works around it (history and the offline reading sync jump to the last page), at the cost of an extra request. Needed: newest-first order (or honour `order=desc`) and honour `pageSize`.
+  - **✅ FIXED (backend, 2026-10-19):** `order=asc|desc` (other → 400) and `pageSize` (default 50, max 500). Default stays oldest-first; ties broken by id. Send `order=desc` to drop the last-page workaround. Web meter page now uses `desc`.
 - **Utilities contracts:** `PUT` can't clear `validUntil` (nil means "unchanged"), and CSV import drops reading notes. The app hides the clear button on contracts that already have an end date.
+  - **✅ FIXED (backend, 2026-10-19):** `PUT /utilities/contracts/{id}` accepts `"clearValidUntil": true` (wins over `validUntil`; overlap check still runs → may 409). Readings have a `note` (string, default `""`): in `ReadingOut`, create, PATCH, CSV import `readings[].note`, CSV export last column, backups. Migration `20271019120001_utilities_reading_note`.
+
+# Backend developer — 2026-10-19
+
+**Done today**
+- **ST8, WR57** — see their headings.
+- **Search (SN7 follow-ups)** — `parentId` on hits (maintenance → item id, `utilities.contract` → meter id); `GET /search` no longer needs `items:view`.
+- **WR2 / WR3 follow-ups, utilities readings/contracts/notes** — see the bullets under "App follow-up findings (2026-10-13)".
+
+**App changes worth making**
+- Use `parentId` from search hits to open maintenance and contract hits directly.
+- Utilities: send `order=desc` (and `pageSize`) for readings; send `clearValidUntil: true` to clear a contract's end date; show/edit reading `note`.
+- Wardrobe: send `?today=YYYY-MM-DD` (plus `tz`) to `GET /wear/today`; subscribe to the new `wardrobe.mutation` entities.
+- Subscriptions: monthly-history can take the list filters again.
+
+**Migrations (SQLite + Postgres)**
+- utilities `20271019120001_utilities_reading_note`
+
+**Second pass (2026-10-19)** — L2, RPT2, TPL7, CAL4, WR39 done (see their headings). Also fixed every failing backend test, 354 web type errors and the web API tests (several were real bugs: SSRF IPv4-mapped addresses in printing, pantry warning matching dropping other collections' links, expenses template delete leaving tag rows, item create silently renumbering duplicate asset ids, expired sessions not redirecting to login on the web).
+
+**App-visible changes from the second pass**
+- Floor plans: PUT returns 200 + body (was 204); send `units`.
+- `GET /v1/calendar` (new), `templateId` on items, `usageCount` on templates, `?lang=ar` insurance PDF.
+- Printing: catalog refresh/preview with no valid row → error (was "0 imported"); filament `type` validated everywhere (422).
+- Utilities: money rounding fixed for exact half cents (`1.005` → `1.01`).
+
+**Migrations (second pass, SQLite + Postgres)**
+- core `20271019200001_floor_plan_markers_version`, `20271019200002_item_template_id`
+
+**Still not done**
+- Email import stays unavailable until the host wires an encryptor.

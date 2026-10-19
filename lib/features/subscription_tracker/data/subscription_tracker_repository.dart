@@ -341,21 +341,29 @@ class SubscriptionTrackerRepository {
     return SubscriptionCalendarOut.fromJson(response.data ?? const {});
   }
 
-  /// `GET /subscriptions/monthly-history`. The backend only reads `months`
-  /// (1..24); [from], [to], [category] and [active] are accepted for API
-  /// compatibility but are not sent because the server would ignore them.
+  /// `GET /subscriptions/monthly-history`. Takes the list endpoint's filters
+  /// (category, active, search, tag, status, due, risk, visibility) from
+  /// [filter]; its paging/sort fields are not sent. [months] is 1..24.
   Future<List<MonthlySpend>> fetchMonthlyHistory({
     int months = 12,
-    DateTime? from,
-    DateTime? to,
-    String? category,
-    bool? active,
+    SubscriptionListQuery filter = const SubscriptionListQuery(),
     CancelToken? cancelToken,
   }) async {
+    final params = filter.toQueryParameters()
+      ..removeWhere(
+        (k, _) => const {
+          'sortKey',
+          'sortAsc',
+          'limit',
+          'offset',
+          'unbounded',
+        }.contains(k),
+      )
+      ..['months'] = months.clamp(1, 24);
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         SubscriptionTrackerApiPaths.monthlyHistory,
-        queryParameters: {'months': months.clamp(1, 24)},
+        queryParameters: params,
         cancelToken: cancelToken,
       ),
     );

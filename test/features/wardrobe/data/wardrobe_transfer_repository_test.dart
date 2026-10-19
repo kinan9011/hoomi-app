@@ -83,7 +83,7 @@ void main() {
   });
 
   group('capabilities', () {
-    test('unwraps the envelope and forces email false', () async {
+    test('unwraps the envelope and reads email as reported', () async {
       adapter.responseJson = {
         'capabilities': {
           'paste': true,

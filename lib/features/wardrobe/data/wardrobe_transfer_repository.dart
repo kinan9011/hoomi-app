@@ -22,10 +22,26 @@ final wardrobeTransferRepositoryProvider = Provider<WardrobeTransferRepository>(
   (ref) => WardrobeTransferRepository(ref.watch(dioProvider)),
 );
 
+/// Largest product image the import downloads; the photo route rejects
+/// anything over 10 MiB anyway.
+const int wardrobeImportMaxImageBytes = 10 * 1024 * 1024;
+
 class WardrobeTransferRepository {
-  const WardrobeTransferRepository(this._dio);
+  WardrobeTransferRepository(this._dio, {Dio? imageDio})
+    : _imageDio =
+          imageDio ??
+          Dio(
+            BaseOptions(
+              connectTimeout: const Duration(seconds: 15),
+              receiveTimeout: const Duration(seconds: 30),
+            ),
+          );
 
   final Dio _dio;
+
+  /// Bare Dio for shop CDNs: the authenticated one would send the Hoomi
+  /// bearer token to third-party hosts.
+  final Dio _imageDio;
 
   // ─── Import ───────────────────────────────────────────────────────────
 
@@ -124,6 +140,104 @@ class WardrobeTransferRepository {
       () => _dio.post<void>(
         WardrobeApiPaths.importReject,
         data: {'source_id': sourceId},
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// Downloads a product image found by URL staging and uploads it as a
+  /// photo of [itemId]. Throws when the URL does not serve an image.
+  // ponytail: client-side copy so images work today; WI1 in the backend
+  // handoff moves this server-side.
+  Future<void> attachImageFromUrl(
+    String itemId,
+    String imageUrl, {
+    bool isCover = false,
+    int sortOrder = 0,
+    CancelToken? cancelToken,
+  }) async {
+    final uri = Uri.parse(imageUrl);
+    if (uri.scheme != 'https' && uri.scheme != 'http') {
+      throw ArgumentError.value(imageUrl, 'imageUrl', 'not an http(s) URL');
+    }
+    final image = await _imageDio.get<List<int>>(
+      uri.replace(scheme: 'https').toString(),
+      cancelToken: cancelToken,
+      options: Options(
+        responseType: ResponseType.bytes,
+        headers: {'Accept': 'image/avif,image/webp,image/jpeg,image/png,*/*'},
+      ),
+    );
+    final bytes = image.data ?? const <int>[];
+    final mime = image.headers.value(Headers.contentTypeHeader) ?? '';
+    if (bytes.isEmpty ||
+        bytes.length > wardrobeImportMaxImageBytes ||
+        !mime.startsWith('image/')) {
+      throw FormatException('Not an importable image: $imageUrl ($mime)');
+    }
+    final type = DioMediaType.parse(mime.split(';').first.trim());
+    await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.itemPhotos(itemId),
+        data: FormData.fromMap({
+          'file': MultipartFile.fromBytes(
+            bytes,
+            filename: 'import-$sortOrder.${type.subtype}',
+            contentType: type,
+          ),
+          'is_cover': '$isCover',
+          'sort_order': '$sortOrder',
+        }),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  // ─── Import site rules (WI2, gated on `site_rules`) ───────────────────
+
+  Future<List<WardrobeImportSite>> listSites({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        WardrobeApiPaths.importSites,
+        cancelToken: cancelToken,
+      ),
+    );
+    final raw = (response.data ?? const {})['sites'] as List<dynamic>? ?? [];
+    return raw
+        .map((e) => WardrobeImportSite.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// Creates a custom site when [site] has no id, else replaces it.
+  Future<WardrobeImportSite> saveSite(
+    WardrobeImportSite site, {
+    CancelToken? cancelToken,
+  }) async {
+    final body = {
+      'domain': site.domain,
+      'label': site.label,
+      'rules': site.rules.toJson(),
+    };
+    final response = await _guard(
+      () => site.id.isEmpty
+          ? _dio.post<Map<String, dynamic>>(
+              WardrobeApiPaths.importSites,
+              data: body,
+              cancelToken: cancelToken,
+            )
+          : _dio.put<Map<String, dynamic>>(
+              WardrobeApiPaths.importSite(site.id),
+              data: body,
+              cancelToken: cancelToken,
+            ),
+    );
+    return WardrobeImportSite.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteSite(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        WardrobeApiPaths.importSite(id),
         cancelToken: cancelToken,
       ),
     );

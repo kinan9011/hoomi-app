@@ -435,30 +435,67 @@ void main() {
     },
   );
 
-  test('updateFloorPlanMarkers PUTs the web-compatible marker shape', () async {
-    adapter.statusCode = 204;
-    await repository.updateFloorPlanMarkers('loc-1', const [
-      FloorPlanMarker(
-        id: 'm-1',
-        x: 0.5,
-        y: 0.5,
-        itemId: 'item-1',
-        itemName: 'Drill',
-      ),
-    ]);
+  test(
+    'updateFloorPlanMarkers PUTs fractions and returns the saved plan',
+    () async {
+      adapter.responseData = {
+        'id': 'fp-1',
+        'imagePath': 'p.png',
+        'markers': '[]',
+        'markerList': [
+          {
+            'id': 'm-1',
+            'itemId': 'item-1',
+            'x': 0.5,
+            'y': 0.5,
+            'label': 'Drill',
+          },
+        ],
+        'markersVersion': 1,
+      };
+      final saved = await repository.updateFloorPlanMarkers('loc-1', const [
+        FloorPlanMarker(
+          id: 'm-1',
+          x: 0.5,
+          y: 0.5,
+          itemId: 'item-1',
+          itemName: 'Drill',
+        ),
+      ]);
 
-    expect(adapter.lastRequest?.method, 'PUT');
-    expect(
-      adapter.lastRequest?.path,
-      '/api/v1/locations/loc-1/floor-plan/markers',
-    );
-    final body = adapter.lastRequest?.body as Map<String, dynamic>;
-    final marker = (body['markers'] as List).single as Map<String, dynamic>;
-    expect(marker['itemId'], 'item-1');
-    expect(marker['x'], 400);
-    expect(marker['y'], 300);
-    expect(marker['label'], 'Drill');
-  });
+      expect(adapter.lastRequest?.method, 'PUT');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/locations/loc-1/floor-plan/markers',
+      );
+      final body = adapter.lastRequest?.body as Map<String, dynamic>;
+      expect(body['units'], 'fraction');
+      final marker = (body['markers'] as List).single as Map<String, dynamic>;
+      expect(marker, {
+        'id': 'm-1',
+        'itemId': 'item-1',
+        'x': 0.5,
+        'y': 0.5,
+        'label': 'Drill',
+      });
+      expect(saved?.id, 'fp-1');
+      expect(saved?.markers.single.itemName, 'Drill');
+    },
+  );
+
+  test(
+    'updateFloorPlanMarkers surfaces a 422 as ValidationException',
+    () async {
+      adapter.statusCode = 422;
+      adapter.responseData = {'error': 'marker 0 has x above 1'};
+      await expectLater(
+        repository.updateFloorPlanMarkers('loc-1', const [
+          FloorPlanMarker(id: 'm-1', x: 0.5, y: 0.5, itemId: 'item-1'),
+        ]),
+        throwsA(isA<ValidationException>()),
+      );
+    },
+  );
 
   test('uploadFloorPlan maps failures to AppException', () async {
     final file = File(

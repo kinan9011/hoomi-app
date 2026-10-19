@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
@@ -59,6 +60,10 @@ class _UtilitiesContractFormScreenState
   DateTime? _periodStart;
   DateTime? _validFrom;
   DateTime? _validUntil;
+
+  /// The loaded contract had an end date: clearing it must be sent as
+  /// `clearValidUntil` (a null `validUntil` means "unchanged").
+  bool _hadValidUntil = false;
 
   String? _providerError;
   String? _billingModelError;
@@ -141,6 +146,7 @@ class _UtilitiesContractFormScreenState
         _periodStart = contract.periodStart;
         _validFrom = contract.validFrom;
         _validUntil = contract.validUntil;
+        _hadValidUntil = contract.validUntil != null;
         _isLoading = false;
       });
     } catch (_) {
@@ -255,7 +261,9 @@ class _UtilitiesContractFormScreenState
             .submitUpdate(
               widget.meterId,
               widget.contractId!,
-              _createAsUpdate(request),
+              _createAsUpdate(request).copyWith(
+                clearValidUntil: _hadValidUntil && _validUntil == null,
+              ),
             );
       } else {
         await ref
@@ -273,12 +281,18 @@ class _UtilitiesContractFormScreenState
           ),
         ),
       );
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesContractSaveError)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e is ConflictException
+                ? l10n.utilitiesContractOverlapError
+                : l10n.utilitiesContractSaveError,
+          ),
+        ),
+      );
     }
   }
 

@@ -78,8 +78,9 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
 
   Future<void> _startCamera() async {
     if (!_cameraScanningSupported || _processing) return;
-    if (_scannerController.value.isRunning ||
-        _scannerController.value.isInitialized) {
+    // Only `isRunning`: stop() keeps `isInitialized` true, and bailing on it
+    // left the camera dead after manual entry or app backgrounding.
+    if (_scannerController.value.isRunning) {
       if (mounted && _startingCamera) {
         setState(() => _startingCamera = false);
       }
@@ -359,11 +360,10 @@ class _CameraViewport extends StatelessWidget {
         return Stack(
           fit: StackFit.expand,
           children: [
-            MobileScanner(
-              controller: controller,
-              fit: BoxFit.cover,
-              scanWindow: scanWindow,
-            ),
+            // ponytail: no `scanWindow` — mobile_scanner 6.x on Android
+            // filters by an unrotated bounding box and drops every barcode.
+            // The overlay frame below is a visual guide only.
+            MobileScanner(controller: controller, fit: BoxFit.cover),
             IgnorePointer(
               child: _AnimatedScannerOverlay(
                 scanWindow: scanWindow,

@@ -2099,6 +2099,9 @@ mixin _$WardrobeItem {
   String get groupId => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
+
+  /// Read-only host item manufacturer (written by import apply, WR57).
+  String? get brand => throw _privateConstructorUsedError;
   WardrobeItemAttributes get attributes => throw _privateConstructorUsedError;
   Map<String, dynamic> get longTail => throw _privateConstructorUsedError;
   WardrobeItemPurchase? get purchase => throw _privateConstructorUsedError;
@@ -2129,6 +2132,7 @@ abstract class $WardrobeItemCopyWith<$Res> {
     String groupId,
     String name,
     String? description,
+    String? brand,
     WardrobeItemAttributes attributes,
     Map<String, dynamic> longTail,
     WardrobeItemPurchase? purchase,
@@ -2167,6 +2171,7 @@ class _$WardrobeItemCopyWithImpl<$Res, $Val extends WardrobeItem>
     Object? groupId = null,
     Object? name = null,
     Object? description = freezed,
+    Object? brand = freezed,
     Object? attributes = null,
     Object? longTail = null,
     Object? purchase = freezed,
@@ -2190,6 +2195,10 @@ class _$WardrobeItemCopyWithImpl<$Res, $Val extends WardrobeItem>
             description: freezed == description
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            brand: freezed == brand
+                ? _value.brand
+                : brand // ignore: cast_nullable_to_non_nullable
                       as String?,
             attributes: null == attributes
                 ? _value.attributes
@@ -2255,6 +2264,7 @@ abstract class _$$WardrobeItemImplCopyWith<$Res>
     String groupId,
     String name,
     String? description,
+    String? brand,
     WardrobeItemAttributes attributes,
     Map<String, dynamic> longTail,
     WardrobeItemPurchase? purchase,
@@ -2294,6 +2304,7 @@ class __$$WardrobeItemImplCopyWithImpl<$Res>
     Object? groupId = null,
     Object? name = null,
     Object? description = freezed,
+    Object? brand = freezed,
     Object? attributes = null,
     Object? longTail = null,
     Object? purchase = freezed,
@@ -2317,6 +2328,10 @@ class __$$WardrobeItemImplCopyWithImpl<$Res>
         description: freezed == description
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        brand: freezed == brand
+            ? _value.brand
+            : brand // ignore: cast_nullable_to_non_nullable
                   as String?,
         attributes: null == attributes
             ? _value.attributes
@@ -2352,6 +2367,7 @@ class _$WardrobeItemImpl implements _WardrobeItem {
     required this.groupId,
     required this.name,
     this.description,
+    this.brand,
     required this.attributes,
     final Map<String, dynamic> longTail = const <String, dynamic>{},
     this.purchase,
@@ -2378,6 +2394,10 @@ class _$WardrobeItemImpl implements _WardrobeItem {
   final String name;
   @override
   final String? description;
+
+  /// Read-only host item manufacturer (written by import apply, WR57).
+  @override
+  final String? brand;
   @override
   final WardrobeItemAttributes attributes;
   final Map<String, dynamic> _longTail;
@@ -2400,7 +2420,7 @@ class _$WardrobeItemImpl implements _WardrobeItem {
 
   @override
   String toString() {
-    return 'WardrobeItem(id: $id, groupId: $groupId, name: $name, description: $description, attributes: $attributes, longTail: $longTail, purchase: $purchase, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'WardrobeItem(id: $id, groupId: $groupId, name: $name, description: $description, brand: $brand, attributes: $attributes, longTail: $longTail, purchase: $purchase, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -2413,6 +2433,7 @@ class _$WardrobeItemImpl implements _WardrobeItem {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.description, description) ||
                 other.description == description) &&
+            (identical(other.brand, brand) || other.brand == brand) &&
             (identical(other.attributes, attributes) ||
                 other.attributes == attributes) &&
             const DeepCollectionEquality().equals(other._longTail, _longTail) &&
@@ -2432,6 +2453,7 @@ class _$WardrobeItemImpl implements _WardrobeItem {
     groupId,
     name,
     description,
+    brand,
     attributes,
     const DeepCollectionEquality().hash(_longTail),
     purchase,
@@ -2459,6 +2481,7 @@ abstract class _WardrobeItem implements WardrobeItem {
     required final String groupId,
     required final String name,
     final String? description,
+    final String? brand,
     required final WardrobeItemAttributes attributes,
     final Map<String, dynamic> longTail,
     final WardrobeItemPurchase? purchase,
@@ -2485,6 +2508,10 @@ abstract class _WardrobeItem implements WardrobeItem {
   String get name;
   @override
   String? get description;
+
+  /// Read-only host item manufacturer (written by import apply, WR57).
+  @override
+  String? get brand;
   @override
   WardrobeItemAttributes get attributes;
   @override

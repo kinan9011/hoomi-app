@@ -392,6 +392,66 @@ void main() {
     expect(find.text('Second safety warning'), findsOneWidget);
   });
 
+  group('product facts (FB3)', () {
+    final withFacts = _item.copyWith(
+      brand: 'Ferrero',
+      packageSize: '400 g',
+      allergens: const ['milk', 'nuts'],
+      nutriScore: 'e',
+      nutrimentsPer100g: const FoodNutriments(
+        energyKcal: 539,
+        fat: 30.9,
+        sugars: 56.3,
+      ),
+    );
+
+    testWidgets('shows brand, package size, allergens, Nutri-Score and the '
+        'per-100 g table', (tester) async {
+      await pumpScreen(tester, size: const Size(390, 844), item: withFacts);
+      await tester.scrollUntilVisible(
+        find.text('Nutrition per 100 g/ml'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+
+      expect(find.text('Product facts'), findsOneWidget);
+      expect(find.text('Ferrero'), findsOneWidget);
+      expect(find.text('400 g'), findsOneWidget);
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Nuts'), findsOneWidget);
+      expect(find.bySemanticsLabel('Nutri-Score E'), findsOneWidget);
+      expect(find.text('539 kcal'), findsOneWidget);
+      expect(find.text('30.9 g'), findsOneWidget);
+      expect(find.text('56.3 g'), findsOneWidget);
+      // Unknown nutrients get no row.
+      expect(find.text('Salt'), findsNothing);
+    });
+
+    testWidgets('no card without facts', (tester) async {
+      await pumpScreen(tester, size: const Size(390, 844));
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -2000));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Product facts'), findsNothing);
+    });
+
+    testWidgets('compact Arabic layout with facts has no overflow', (
+      tester,
+    ) async {
+      await pumpScreen(
+        tester,
+        size: const Size(320, 700),
+        locale: const Locale('ar'),
+        textScale: 2,
+        item: withFacts,
+      );
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -4000));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   testWidgets('compact Arabic dark layout has no overflow', (tester) async {
     await pumpScreen(
       tester,

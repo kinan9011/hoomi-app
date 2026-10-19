@@ -1,3 +1,5 @@
+import 'dart:ui' show Size;
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/locations/data/floor_plan_controller.dart';
@@ -135,6 +137,45 @@ void main() {
       },
     );
 
+    test('L2: a marker save takes the plan the server returns', () async {
+      final fake = _FakeLocationsRepository(floorPlanToReturn: _testPlan);
+      final controller = _makeController(fake);
+      await controller.load();
+      fake.floorPlanToReturn = _testPlan.copyWith(imageUrl: 'server.png');
+
+      await controller.addMarker(const Offset(0.2, 0.3), 'item-1', 'Saw');
+
+      expect(controller.state.floorPlan!.imageUrl, 'server.png');
+      expect(controller.state.floorPlan!.locationId, 'loc-1');
+      expect(controller.state.floorPlan!.markers.single.x, 0.2);
+    });
+
+    test(
+      'L2: legacy pixel markers become image fractions before saving',
+      () async {
+        // 1600x600 image -> web stage 800x300: stage-normalised y 0.25 is
+        // pixel 150, i.e. half the image height.
+        const legacy = FloorPlan(
+          id: 'fp-1',
+          markersVersion: 0,
+          markers: [FloorPlanMarker(id: 'm-1', x: 0.5, y: 0.25, itemId: 'i')],
+        );
+        final fake = _FakeLocationsRepository(floorPlanToReturn: legacy);
+        final controller = _makeController(fake);
+        await controller.load();
+
+        controller.useImageSize(const Size(1600, 600));
+        final plan = controller.state.floorPlan!;
+        expect(plan.markersVersion, floorPlanMarkersFractions);
+        expect(plan.markers.single.y, closeTo(0.5, 1e-9));
+
+        await controller.addMarker(const Offset(0.1, 0.1), 'item-2', null);
+        final sent = fake.floorPlanToReturn!.markers;
+        expect(sent.first.y, closeTo(0.5, 1e-9));
+        expect(sent.last.x, 0.1);
+      },
+    );
+
     test('FP-05: deleteMarker removes marker from state', () async {
       const marker1 = FloorPlanMarker(
         id: 'marker-1',
@@ -244,7 +285,7 @@ class _ScriptedMarkers extends LocationsRepository {
   }) async => plan;
 
   @override
-  Future<void> updateFloorPlanMarkers(
+  Future<FloorPlan?> updateFloorPlanMarkers(
     String locationId,
     List<FloorPlanMarker> markers, {
     CancelToken? cancelToken,
@@ -252,5 +293,6 @@ class _ScriptedMarkers extends LocationsRepository {
     if (delay) await Future<void>.delayed(const Duration(milliseconds: 5));
     puts.add(markers);
     if (fail) throw DioException(requestOptions: RequestOptions(path: '/'));
+    return null;
   }
 }

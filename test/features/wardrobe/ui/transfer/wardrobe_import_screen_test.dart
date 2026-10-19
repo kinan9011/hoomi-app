@@ -1,6 +1,6 @@
 // Widget tests for WardrobeImportScreen (Wave 6): source visibility per
-// capability, staging into a preview, apply navigation with a prefill
-// extra, and discard.
+// capability, staging into a preview, apply navigation to the edit route
+// (the server persists the accepted fields, WR57), and discard.
 
 import 'dart:convert';
 
@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_import_controller.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_transfer_repository.dart';
@@ -89,7 +90,7 @@ void main() {
         paste: true,
         barcode: false,
         url: true,
-        email: true, // model forces this false regardless
+        email: true, // no email import flow in the app
       ),
     );
 
@@ -152,54 +153,51 @@ void main() {
     );
   });
 
-  testWidgets(
-    'apply navigates to the edit route with the accepted-field prefill',
-    (tester) async {
-      when(
-        () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => const WardrobeImportCapabilities(paste: true));
-      when(
-        () => repository.stagePaste(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (_) async => const WardrobeImportPreview(
-          sourceId: 'src-1',
-          sourceType: 'paste',
-          sourceRef: 'paste',
-          fields: [
-            WardrobeImportField(
-              fieldKey: 'name',
-              value: 'Wool coat',
-              kind: 'paste',
-              status: 'pending',
-            ),
-          ],
-        ),
-      );
-      when(
-        () => repository.apply(
-          'src-1',
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => 'item-9');
+  testWidgets('apply navigates to the edit route without a prefill extra', (
+    tester,
+  ) async {
+    when(
+      () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const WardrobeImportCapabilities(paste: true));
+    when(
+      () =>
+          repository.stagePaste(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => const WardrobeImportPreview(
+        sourceId: 'src-1',
+        sourceType: 'paste',
+        sourceRef: 'paste',
+        fields: [
+          WardrobeImportField(
+            fieldKey: 'name',
+            value: 'Wool coat',
+            kind: 'paste',
+            status: 'pending',
+          ),
+        ],
+      ),
+    );
+    when(
+      () => repository.apply(
+        'src-1',
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => 'item-9');
 
-      await pumpScreen(tester);
-      await tester.tap(find.text('Paste text'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'Brand: X');
-      await tester.pump();
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Add item'));
-      await tester.pumpAndSettle();
+    await pumpScreen(tester);
+    await tester.tap(find.text('Paste text'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Brand: X');
+    await tester.pump();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add item'));
+    await tester.pumpAndSettle();
 
-      expect(find.text('edit-screen-opened'), findsOneWidget);
-      expect(capturedExtra, {'name': 'Wool coat'});
-    },
-  );
+    expect(find.text('edit-screen-opened'), findsOneWidget);
+    expect(capturedExtra, isNull);
+  });
 
   testWidgets('discard rejects the staged source', (tester) async {
     when(
@@ -379,6 +377,30 @@ void main() {
         cancelToken: any(named: 'cancelToken'),
       ),
     );
+  });
+
+  testWidgets('a server 422 on a bad EAN shows the barcode hint (WR57)', (
+    tester,
+  ) async {
+    when(
+      () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const WardrobeImportCapabilities(barcode: true));
+    when(
+      () => repository.stageBarcode(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenThrow(const ValidationException(message: 'ean must be 8-14 digits'));
+
+    await pumpScreen(tester);
+    await tester.tap(find.text('Barcode'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '12345678');
+    await tester.pump();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enter 8 to 14 digits'), findsOneWidget);
   });
 
   testWidgets('Arabic RTL at 2x text on a 320 px phone: source picker and '

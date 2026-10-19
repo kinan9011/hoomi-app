@@ -171,12 +171,7 @@ class UtilitiesRepository {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         UtilitiesApiPaths.readings(meterId),
-        queryParameters: {
-          'page': page,
-          'pageSize': limit,
-          'orderBy': 'readingAt',
-          'order': 'desc',
-        },
+        queryParameters: {'page': page, 'pageSize': limit, 'order': 'desc'},
         cancelToken: cancelToken,
       ),
     );
@@ -196,21 +191,10 @@ class UtilitiesRepository {
     );
   }
 
-  /// Newest reading, or null when the meter has none. The list endpoint pages
-  /// oldest-first with a fixed size (ignoring `order`), so the newest sits on
-  /// the last page; a newest-first server has it on page 1.
+  /// Newest reading, or null when the meter has none (`order=desc`, one row).
   Future<MeterReadingOut?> fetchLatestReading(String meterId) async {
-    final first = await fetchReadings(meterId);
-    var items = first.items;
-    final ascending =
-        items.length > 1 &&
-        items.first.readingAt.isBefore(items.last.readingAt);
-    if (ascending && first.total > items.length) {
-      final lastPage = (first.total + items.length - 1) ~/ items.length;
-      items = (await fetchReadings(meterId, page: lastPage)).items;
-    }
-    if (items.isEmpty) return null;
-    return items.reduce((a, b) => b.readingAt.isAfter(a.readingAt) ? b : a);
+    final items = (await fetchReadings(meterId, limit: 1)).items;
+    return items.isEmpty ? null : items.first;
   }
 
   Future<MeterReadingOut> createReading(

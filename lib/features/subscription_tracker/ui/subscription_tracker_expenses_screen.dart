@@ -81,10 +81,14 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final months = ref.watch(_expensesMonthsProvider);
     final filter = ref.watch(_expensesFilterProvider);
+    final historyQuery = SubscriptionHistoryQuery(
+      months: months,
+      category: filter.category,
+      active: filter.active,
+      pausedOnly: filter.pausedOnly,
+    );
     final historyAsync = ref.watch(
-      subscriptionTrackerMonthlyHistoryProvider(
-        SubscriptionHistoryQuery(months: months),
-      ),
+      subscriptionTrackerMonthlyHistoryProvider(historyQuery),
     );
     final subsAsync = ref.watch(_expensesSubscriptionsProvider);
     final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -132,9 +136,7 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
               message: l10n.subTrackerErrorExpenses,
               retryLabel: l10n.retry,
               onRetry: () => ref.invalidate(
-                subscriptionTrackerMonthlyHistoryProvider(
-                  SubscriptionHistoryQuery(months: months),
-                ),
+                subscriptionTrackerMonthlyHistoryProvider(historyQuery),
               ),
             ),
             data: (monthlyData) {
@@ -281,8 +283,7 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
         initialActive: filter.active,
         initialPausedOnly: filter.pausedOnly,
         extraCategories: extra,
-        // The history endpoint only honours `months`; a date range here
-        // changed nothing.
+        // History takes the filters but not a date range (only `months`).
         showDateRange: false,
         onApply: ({category, active, pausedOnly, from, to}) {
           ref.read(_expensesFilterProvider.notifier).state = _ExpensesFilter(

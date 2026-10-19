@@ -195,6 +195,9 @@ class WardrobeItem with _$WardrobeItem {
     required String groupId,
     required String name,
     String? description,
+
+    /// Read-only host item manufacturer (written by import apply, WR57).
+    String? brand,
     required WardrobeItemAttributes attributes,
     @Default(<String, dynamic>{}) Map<String, dynamic> longTail,
     WardrobeItemPurchase? purchase,

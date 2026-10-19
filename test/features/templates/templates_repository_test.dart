@@ -201,4 +201,19 @@ void main() {
     final body = const TemplateCreateBody(name: 'x').toJson();
     expect(body.containsKey('defaultLocationId'), isFalse);
   });
+
+  test('TPL7: usageCount parses on summary and detail (0 when absent)', () {
+    final base = {
+      'id': 't',
+      'name': 'T',
+      'createdAt': '2026-05-01T00:00:00Z',
+      'updatedAt': '2026-05-01T00:00:00Z',
+    };
+    expect(
+      ItemTemplateSummary.fromJson({...base, 'usageCount': 4}).usageCount,
+      4,
+    );
+    expect(ItemTemplateOut.fromJson({...base, 'usageCount': 2}).usageCount, 2);
+    expect(ItemTemplateSummary.fromJson(base).usageCount, 0);
+  });
 }

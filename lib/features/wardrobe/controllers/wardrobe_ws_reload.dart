@@ -30,3 +30,11 @@ void wardrobeReloadOnEvents(
 /// the payload-less resync after a reconnect).
 bool wardrobeEventIsFor(String? eventId, String id) =>
     eventId == null || eventId == id;
+
+/// True for a `wardrobe.mutation` about one of [entities] (and, when [id] is
+/// given, about that entity id). The payload-less reconnect resync matches
+/// everything.
+bool wardrobeMutationOf(WsEvent event, Set<String> entities, {String? id}) =>
+    event is WsEventWardrobeMutation &&
+    (event.entity == null || entities.contains(event.entity)) &&
+    (id == null || wardrobeEventIsFor(event.id, id));

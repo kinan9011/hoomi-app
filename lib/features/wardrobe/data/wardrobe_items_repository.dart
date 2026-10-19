@@ -469,20 +469,27 @@ class WardrobeItemsRepository {
     return WardrobeTodayCountResponse.fromJson(response.data ?? const {});
   }
 
-  /// GET /wear/today?tz= — every active item with `worn_today_count` for
-  /// the device's calendar day. When the offset has no IANA name (see
-  /// [wardrobeTzParam]) the server would count the UTC day, so the counts
+  /// GET /wear/today?today=YYYY-MM-DD&tz= — every active item with
+  /// `worn_today_count` for the device's calendar day (`today` wins over
+  /// `tz`). The day's window starts at midnight in `tz`, or in UTC without
+  /// it: when the offset has no IANA name (see [wardrobeTzParam]) the counts
   /// are derived from `last_worn` on the local day instead.
   Future<WardrobeTodayResponse> fetchToday({
     DateTime? now,
     CancelToken? cancelToken,
   }) async {
-    final at = now ?? DateTime.now();
+    final at = (now ?? DateTime.now()).toLocal();
     final tz = wardrobeTzParam(at);
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         WardrobeApiPaths.wearToday,
-        queryParameters: {'tz': ?tz},
+        queryParameters: {
+          'today':
+              '${at.year.toString().padLeft(4, '0')}-'
+              '${at.month.toString().padLeft(2, '0')}-'
+              '${at.day.toString().padLeft(2, '0')}',
+          'tz': ?tz,
+        },
         cancelToken: cancelToken,
       ),
     );

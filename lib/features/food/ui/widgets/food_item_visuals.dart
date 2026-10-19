@@ -152,33 +152,45 @@ class FoodItemAvatar extends StatelessWidget {
     final expired = FoodExpiryInfo.of(context, item.expiryDate).isExpired;
     final icon = item.icon.trim();
     final name = item.name.trim();
+    final imageURL = item.imageURL.trim();
+
+    // Fixed-size tile, so keep the glyph from scaling out of it at 2x text.
+    final glyph = MediaQuery.withNoTextScaling(
+      child: Text(
+        icon.isNotEmpty
+            ? icon
+            : (name.isEmpty ? '?' : name.characters.first.toUpperCase()),
+        style: icon.isNotEmpty
+            ? TextStyle(fontSize: size * 0.5)
+            : theme.textTheme.titleLarge?.copyWith(
+                color: expired
+                    ? scheme.onErrorContainer
+                    : scheme.onPrimaryContainer,
+                fontWeight: FontWeight.w800,
+              ),
+      ),
+    );
 
     return Container(
       width: size,
       height: size,
       alignment: Alignment.center,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: expired ? scheme.errorContainer : scheme.primaryContainer,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      // Decorative (the name is announced by the card); fixed-size tile, so
-      // keep the glyph from scaling out of it at 2x text.
+      // Decorative: the name is announced by the card.
       child: ExcludeSemantics(
-        child: MediaQuery.withNoTextScaling(
-          child: Text(
-            icon.isNotEmpty
-                ? icon
-                : (name.isEmpty ? '?' : name.characters.first.toUpperCase()),
-            style: icon.isNotEmpty
-                ? TextStyle(fontSize: size * 0.5)
-                : theme.textTheme.titleLarge?.copyWith(
-                    color: expired
-                        ? scheme.onErrorContainer
-                        : scheme.onPrimaryContainer,
-                    fontWeight: FontWeight.w800,
-                  ),
-          ),
-        ),
+        child: imageURL.isEmpty
+            ? glyph
+            : Image.network(
+                imageURL,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => glyph,
+              ),
       ),
     );
   }

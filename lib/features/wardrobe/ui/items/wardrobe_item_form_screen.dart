@@ -44,16 +44,9 @@ const Map<String, String> kWardrobeLongTailKeyByType = <String, String>{
 final RegExp _currencyPattern = RegExp(r'^[A-Z]{3}$');
 
 class WardrobeItemFormScreen extends ConsumerStatefulWidget {
-  const WardrobeItemFormScreen({super.key, this.itemId, this.prefill});
+  const WardrobeItemFormScreen({super.key, this.itemId});
 
   final String? itemId;
-
-  /// field_key -> value from a staged import's accepted fields (Wave 6).
-  /// Backend `apply` only persists `ean`/`sku` to the item (see
-  /// CONTRACT.md's Wave 6 blockers) — every other accepted field arrives
-  /// here so the user can review and actually save it. Applied on top of
-  /// the fetched item once, after hydration.
-  final Map<String, String>? prefill;
 
   bool get isEditMode => itemId != null;
 
@@ -100,7 +93,6 @@ class _WardrobeItemFormScreenState
   /// this form doesn't show, so a save round-trips them unchanged.
   WardrobeItem? _original;
   bool _hydrated = false;
-  bool _prefillApplied = false;
   bool _submitting = false;
   Map<String, List<String>> _fieldErrors = const {};
 
@@ -110,16 +102,6 @@ class _WardrobeItemFormScreenState
   /// The request as first shown — a pop with a different request asks
   /// before discarding the edits.
   String? _baseline;
-
-  @override
-  void initState() {
-    super.initState();
-    final prefill = widget.prefill;
-    if (!widget.isEditMode && prefill != null) {
-      _prefillApplied = true;
-      _applyPrefill(prefill);
-    }
-  }
 
   @override
   void dispose() {
@@ -207,42 +189,6 @@ class _WardrobeItemFormScreenState
     }
   }
 
-  void _applyPrefill(Map<String, String> prefill) {
-    String? value(String key) => _nonEmpty(prefill[key]);
-    void set(TextEditingController controller, String key) {
-      final v = value(key);
-      if (v != null) controller.text = v;
-    }
-
-    set(_nameCtrl, 'name');
-    set(_descCtrl, 'description');
-    set(_primaryColorCtrl, 'color');
-    set(_materialsCtrl, 'material');
-    set(_sizeLabelCtrl, 'size');
-    set(_storeCtrl, 'store');
-    final currency = value('currency');
-    if (currency != null) _currencyCtrl.text = currency.toUpperCase();
-
-    // Enum prefills are only taken when they are a value the backend
-    // accepts — an arbitrary scraped string would just 422 on save.
-    String? enumValue(String key, List<String> allowed) {
-      final v = value(key)?.toLowerCase();
-      return (v != null && allowed.contains(v)) ? v : null;
-    }
-
-    _category = enumValue('category', kWardrobeCategories) ?? _category;
-    _pattern = enumValue('pattern', kWardrobePatterns) ?? _pattern;
-    _sizeSystem = enumValue('size_system', kWardrobeSizeSystems) ?? _sizeSystem;
-    _fit = enumValue('fit', kWardrobeFits) ?? _fit;
-
-    final priceMinor = int.tryParse(prefill['price'] ?? '');
-    if (priceMinor != null) {
-      _priceCtrl.text = formatWardrobeMoneyInput(priceMinor, 'en');
-    }
-    final purchaseDate = DateTime.tryParse(prefill['purchase_date'] ?? '');
-    if (purchaseDate != null) _purchaseDate = purchaseDate;
-  }
-
   /// Backend field errors are keyed `name`, `wardrobe_type`,
   /// `attributes.<field>`, `purchase.<field>` or `long_tail.<key>`.
   String? _errorFor(List<String> keys) {
@@ -264,11 +210,6 @@ class _WardrobeItemFormScreenState
       } else if (detail.item != null) {
         _hydrated = true;
         _hydrateFrom(detail.item!, Localizations.localeOf(context).toString());
-        final prefill = widget.prefill;
-        if (prefill != null && !_prefillApplied) {
-          _prefillApplied = true;
-          _applyPrefill(prefill);
-        }
       } else {
         // Never show an empty edit form: saving it would overwrite the item
         // with blanks (PUT is a full replace).

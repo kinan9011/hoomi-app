@@ -159,6 +159,19 @@ _$FoodItemCreateImpl _$$FoodItemCreateImplFromJson(Map<String, dynamic> json) =>
       firstBatch: FoodItemBatchCreate.fromJson(
         json['firstBatch'] as Map<String, dynamic>,
       ),
+      brand: json['brand'] as String? ?? '',
+      packageSize: json['packageSize'] as String? ?? '',
+      allergens:
+          (json['allergens'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      nutriScore: json['nutriScore'] as String? ?? '',
+      nutrimentsPer100g: json['nutrimentsPer100g'] == null
+          ? null
+          : FoodNutriments.fromJson(
+              json['nutrimentsPer100g'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$$FoodItemCreateImplToJson(
@@ -175,6 +188,12 @@ Map<String, dynamic> _$$FoodItemCreateImplToJson(
   'icon': instance.icon,
   'imageURL': instance.imageURL,
   'firstBatch': instance.firstBatch.toJson(),
+  'brand': instance.brand,
+  'packageSize': instance.packageSize,
+  'allergens': instance.allergens,
+  'nutriScore': instance.nutriScore,
+  if (instance.nutrimentsPer100g?.toJson() case final value?)
+    'nutrimentsPer100g': value,
 };
 
 _$FoodItemUpdateImpl _$$FoodItemUpdateImplFromJson(Map<String, dynamic> json) =>
@@ -189,6 +208,17 @@ _$FoodItemUpdateImpl _$$FoodItemUpdateImplFromJson(Map<String, dynamic> json) =>
       notes: json['notes'] as String,
       icon: json['icon'] as String,
       imageURL: json['imageURL'] as String,
+      brand: json['brand'] as String?,
+      packageSize: json['packageSize'] as String?,
+      allergens: (json['allergens'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      nutriScore: json['nutriScore'] as String?,
+      nutrimentsPer100g: json['nutrimentsPer100g'] == null
+          ? null
+          : FoodNutriments.fromJson(
+              json['nutrimentsPer100g'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$$FoodItemUpdateImplToJson(
@@ -204,49 +234,65 @@ Map<String, dynamic> _$$FoodItemUpdateImplToJson(
   'notes': instance.notes,
   'icon': instance.icon,
   'imageURL': instance.imageURL,
+  if (instance.brand case final value?) 'brand': value,
+  if (instance.packageSize case final value?) 'packageSize': value,
+  if (instance.allergens case final value?) 'allergens': value,
+  if (instance.nutriScore case final value?) 'nutriScore': value,
+  if (instance.nutrimentsPer100g?.toJson() case final value?)
+    'nutrimentsPer100g': value,
 };
 
-_$FoodItemOutImpl _$$FoodItemOutImplFromJson(Map<String, dynamic> json) =>
-    _$FoodItemOutImpl(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      description: json['description'] as String,
-      quantity: json['quantity'] == null ? 0 : _numFromJson(json['quantity']),
-      unit: PantryUnit.fromJson(json['unit'] as String),
-      expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
-      lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
-      price: _centsFromJson(json['price']),
-      barcode: json['barcode'] as String,
-      notes: json['notes'] as String,
-      icon: json['icon'] as String,
-      imageURL: json['imageURL'] as String,
-      consumedAt: _nullableDateTimeFromJson(json['consumedAt']),
-      firedReminders:
-          (json['firedReminders'] as List<dynamic>?)
-              ?.map((e) => (e as num).toInt())
-              .toList() ??
-          const <int>[],
-      createdAt: _nullableDateTimeFromJson(json['createdAt']),
-      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
-      category: json['category'] == null
-          ? null
-          : FoodCategoryOut.fromJson(json['category'] as Map<String, dynamic>),
-      location: json['location'] == null
-          ? null
-          : FoodLocationSummary.fromJson(
-              json['location'] as Map<String, dynamic>,
-            ),
-      warnings:
-          (json['warnings'] as List<dynamic>?)
-              ?.map((e) => FoodWarningOut.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <FoodWarningOut>[],
-      batches:
-          (json['batches'] as List<dynamic>?)
-              ?.map((e) => FoodItemBatchOut.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <FoodItemBatchOut>[],
-    );
+_$FoodItemOutImpl _$$FoodItemOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$FoodItemOutImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String,
+  quantity: json['quantity'] == null ? 0 : _numFromJson(json['quantity']),
+  unit: PantryUnit.fromJson(json['unit'] as String),
+  expiryDate: _nullableDateTimeFromJson(json['expiryDate']),
+  lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
+  price: _centsFromJson(json['price']),
+  barcode: json['barcode'] as String,
+  notes: json['notes'] as String,
+  icon: json['icon'] as String,
+  imageURL: json['imageURL'] as String,
+  brand: json['brand'] as String? ?? '',
+  packageSize: json['packageSize'] as String? ?? '',
+  allergens:
+      (json['allergens'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  nutriScore: json['nutriScore'] as String? ?? '',
+  nutrimentsPer100g: json['nutrimentsPer100g'] == null
+      ? const FoodNutriments()
+      : FoodNutriments.fromJson(
+          json['nutrimentsPer100g'] as Map<String, dynamic>,
+        ),
+  consumedAt: _nullableDateTimeFromJson(json['consumedAt']),
+  firedReminders:
+      (json['firedReminders'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList() ??
+      const <int>[],
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+  category: json['category'] == null
+      ? null
+      : FoodCategoryOut.fromJson(json['category'] as Map<String, dynamic>),
+  location: json['location'] == null
+      ? null
+      : FoodLocationSummary.fromJson(json['location'] as Map<String, dynamic>),
+  warnings:
+      (json['warnings'] as List<dynamic>?)
+          ?.map((e) => FoodWarningOut.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <FoodWarningOut>[],
+  batches:
+      (json['batches'] as List<dynamic>?)
+          ?.map((e) => FoodItemBatchOut.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <FoodItemBatchOut>[],
+);
 
 Map<String, dynamic> _$$FoodItemOutImplToJson(_$FoodItemOutImpl instance) =>
     <String, dynamic>{
@@ -262,6 +308,11 @@ Map<String, dynamic> _$$FoodItemOutImplToJson(_$FoodItemOutImpl instance) =>
       'notes': instance.notes,
       'icon': instance.icon,
       'imageURL': instance.imageURL,
+      'brand': instance.brand,
+      'packageSize': instance.packageSize,
+      'allergens': instance.allergens,
+      'nutriScore': instance.nutriScore,
+      'nutrimentsPer100g': instance.nutrimentsPer100g,
       'consumedAt': apiDateTimeOrNull(instance.consumedAt),
       'firedReminders': instance.firedReminders,
       'createdAt': apiDateTimeOrNull(instance.createdAt),
@@ -501,6 +552,20 @@ _$FoodBarcodeResultImpl _$$FoodBarcodeResultImplFromJson(
   brand: json['brand'] as String,
   quantity: json['quantity'] as String,
   imageURL: json['imageURL'] as String,
+  categories: json['categories'] as String? ?? '',
+  ingredients: json['ingredients'] as String? ?? '',
+  allergens:
+      (json['allergens'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  labels: json['labels'] as String? ?? '',
+  nutriScore: json['nutriScore'] as String? ?? '',
+  novaGroup: (json['novaGroup'] as num?)?.toInt() ?? 0,
+  servingSize: json['servingSize'] as String? ?? '',
+  nutrimentsPer100g: json['nutrimentsPer100g'] == null
+      ? const FoodNutriments()
+      : FoodNutriments.fromJson(
+          json['nutrimentsPer100g'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$$FoodBarcodeResultImplToJson(
@@ -512,4 +577,37 @@ Map<String, dynamic> _$$FoodBarcodeResultImplToJson(
   'brand': instance.brand,
   'quantity': instance.quantity,
   'imageURL': instance.imageURL,
+  'categories': instance.categories,
+  'ingredients': instance.ingredients,
+  'allergens': instance.allergens,
+  'labels': instance.labels,
+  'nutriScore': instance.nutriScore,
+  'novaGroup': instance.novaGroup,
+  'servingSize': instance.servingSize,
+  'nutrimentsPer100g': instance.nutrimentsPer100g,
+};
+
+_$FoodNutrimentsImpl _$$FoodNutrimentsImplFromJson(Map<String, dynamic> json) =>
+    _$FoodNutrimentsImpl(
+      energyKcal: (json['energyKcal'] as num?)?.toDouble(),
+      fat: (json['fat'] as num?)?.toDouble(),
+      saturatedFat: (json['saturatedFat'] as num?)?.toDouble(),
+      carbohydrates: (json['carbohydrates'] as num?)?.toDouble(),
+      sugars: (json['sugars'] as num?)?.toDouble(),
+      fiber: (json['fiber'] as num?)?.toDouble(),
+      proteins: (json['proteins'] as num?)?.toDouble(),
+      salt: (json['salt'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$$FoodNutrimentsImplToJson(
+  _$FoodNutrimentsImpl instance,
+) => <String, dynamic>{
+  'energyKcal': instance.energyKcal,
+  'fat': instance.fat,
+  'saturatedFat': instance.saturatedFat,
+  'carbohydrates': instance.carbohydrates,
+  'sugars': instance.sugars,
+  'fiber': instance.fiber,
+  'proteins': instance.proteins,
+  'salt': instance.salt,
 };

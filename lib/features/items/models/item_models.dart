@@ -169,6 +169,9 @@ class ItemDetail with _$ItemDetail {
     num? soldPrice,
     String? soldNotes,
     String? barcode,
+
+    /// Template the item was created from (TPL7); null otherwise.
+    String? templateId,
   }) = _ItemDetail;
 
   factory ItemDetail.fromJson(Map<String, dynamic> json) =>
@@ -842,6 +845,9 @@ class ItemTemplateSummary with _$ItemTemplateSummary {
     String? description,
     required DateTime createdAt,
     required DateTime updatedAt,
+
+    /// Live (not trashed) items created from this template (TPL7).
+    @Default(0) int usageCount,
   }) = _ItemTemplateSummary;
 
   factory ItemTemplateSummary.fromJson(Map<String, dynamic> json) =>
@@ -896,6 +902,9 @@ class ItemTemplateOut with _$ItemTemplateOut {
     @Default(false) bool includePurchaseFields,
     @Default(false) bool includeSoldFields,
     @Default(<TemplateField>[]) List<TemplateField> fields,
+
+    /// Live (not trashed) items created from this template (TPL7).
+    @Default(0) int usageCount,
   }) = _ItemTemplateOut;
 
   factory ItemTemplateOut.fromJson(Map<String, dynamic> json) =>

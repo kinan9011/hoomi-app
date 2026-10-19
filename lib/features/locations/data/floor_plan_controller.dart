@@ -190,6 +190,17 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
     }
   }
 
+  /// Legacy plans (markersVersion 0) hold web stage pixels; once the image
+  /// size is known they become image fractions, which every save sends.
+  void useImageSize(Size image) {
+    final plan = state.floorPlan;
+    if (plan == null || plan.markersVersion >= floorPlanMarkersFractions) {
+      return;
+    }
+    _update((s) => s.copyWith(floorPlan: plan.withImageFractions(image)));
+  }
+
+  /// [normalizedPosition] is a 0..1 fraction of the image.
   Future<bool> addMarker(
     Offset normalizedPosition,
     String itemId,
@@ -246,14 +257,17 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
     final completer = Completer<bool>();
     _markerSaves = _markerSaves.then((_) async {
       try {
-        await _repository.updateFloorPlanMarkers(
+        final saved = await _repository.updateFloorPlanMarkers(
           _locationId,
           next,
           cancelToken: _cancelToken,
         );
         if (version == _markersVersion) {
           _update(
-            (s) => s.copyWith(mutationStatus: FloorPlanMutationStatus.success),
+            (s) => s.copyWith(
+              mutationStatus: FloorPlanMutationStatus.success,
+              floorPlan: saved?.copyWith(locationId: _locationId),
+            ),
           );
         }
         completer.complete(true);

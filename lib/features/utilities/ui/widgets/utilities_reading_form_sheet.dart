@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/meter_reading_ocr.dart';
 import '../../data/utilities_reading_form_controller.dart';
 import '../../models/utilities_models.dart';
 
@@ -26,8 +28,10 @@ class _UtilitiesReadingFormSheetState
   ReadingSource _source = ReadingSource.manual;
   late DateTime _readingAt;
   late TextEditingController _valueController;
+  final _noteController = TextEditingController();
   String? _valueError;
   bool _submitting = false;
+  bool _scanning = false;
 
   @override
   void initState() {
@@ -39,7 +43,39 @@ class _UtilitiesReadingFormSheetState
   @override
   void dispose() {
     _valueController.dispose();
+    _noteController.dispose();
     super.dispose();
+  }
+
+  /// Photographs the meter and pre-fills the value; the user still confirms.
+  Future<void> _scan() async {
+    final l10n = AppLocalizations.of(context)!;
+    final photo = await ImagePicker().pickImage(
+      source: ImageSource.camera,
+      maxWidth: 2048,
+      maxHeight: 2048,
+    );
+    if (photo == null || !mounted) return;
+    setState(() => _scanning = true);
+    String? value;
+    try {
+      value = await readMeterValue(photo.path);
+    } catch (_) {
+      value = null;
+    }
+    if (!mounted) return;
+    setState(() {
+      _scanning = false;
+      if (value != null) {
+        _valueController.text = value;
+        _valueError = null;
+      }
+    });
+    if (value == null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesReadingScanNone)));
+    }
   }
 
   Future<void> _submit() async {
@@ -65,6 +101,7 @@ class _UtilitiesReadingFormSheetState
               readingType: _type,
               readingAt: _readingAt,
               source: _source,
+              note: _noteController.text.trim(),
             ),
           );
       if (!mounted) return;
@@ -125,6 +162,21 @@ class _UtilitiesReadingFormSheetState
               labelText: l10n.utilitiesReadingValue,
               hintText: l10n.utilitiesReadingValueHint,
               errorText: _valueError,
+              suffixIcon: !meterOcrSupported
+                  ? null
+                  : _scanning
+                  ? const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    )
+                  : IconButton(
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      tooltip: l10n.utilitiesReadingScan,
+                      onPressed: _submitting ? null : _scan,
+                    ),
             ),
           ),
           const SizedBox(height: HoomiSpacing.md),
@@ -146,6 +198,19 @@ class _UtilitiesReadingFormSheetState
             onChanged: _submitting
                 ? null
                 : (v) => setState(() => _source = v ?? _source),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+
+          TextField(
+            controller: _noteController,
+            enabled: !_submitting,
+            maxLines: 2,
+            minLines: 1,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l10n.utilitiesReadingNotes,
+              hintText: l10n.utilitiesReadingNotesHint,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.xl),
 

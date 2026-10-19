@@ -17443,11 +17443,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesReadingModeDelta => 'Delta';
 
   @override
-  String get utilitiesReadingNotes => 'Notes (optional)';
+  String get utilitiesReadingNotes => 'Notizen (optional)';
 
   @override
   String get utilitiesReadingNotesHint =>
-      'Anything worth remembering about this reading';
+      'Alles Wissenswerte zu diesem Zählerstand';
 
   @override
   String get utilitiesReadingRowDeleteTooltip => 'Delete reading';
@@ -17525,6 +17525,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesReadingValueHint => '0.00';
+
+  @override
+  String get utilitiesReadingScan => 'Zähler mit Kamera scannen';
+
+  @override
+  String get utilitiesReadingScanNone =>
+      'Keine Zahl im Foto gefunden. Bitte Wert eintippen.';
 
   @override
   String get utilitiesReadingValueRequired => 'Enter a value';
@@ -28730,4 +28737,208 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scannerOtherCollectionSwitchFailed =>
       'Die Sammlung konnte nicht gewechselt werden. Versuche es erneut.';
+
+  @override
+  String get utilitiesContractOverlapError =>
+      'Diese Daten überschneiden sich mit einem anderen Vertrag dieses Zählers. Ändere die Daten oder beende zuerst den anderen Vertrag.';
+
+  @override
+  String get floorPlanMarkersRejected =>
+      'Der Server hat diese Markierungspositionen abgelehnt, die Änderung wurde nicht gespeichert.';
+
+  @override
+  String get itemTemplatesItemsCreated => 'Erstellte Artikel';
+
+  @override
+  String templatesUsageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel erstellt',
+      one: '1 Artikel erstellt',
+      zero: 'Noch keine Artikel erstellt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodBrandLabel => 'Marke';
+
+  @override
+  String get foodPackageSizeLabel => 'Packungsgröße';
+
+  @override
+  String get foodPackageSizeHint => 'z. B. 400 g';
+
+  @override
+  String get foodDetailProductFactsSection => 'Produktinfos';
+
+  @override
+  String get foodDetailAllergensLabel => 'Allergene';
+
+  @override
+  String get foodDetailNutriScoreLabel => 'Nutri-Score';
+
+  @override
+  String foodDetailNutriScoreSemantics(String grade) {
+    return 'Nutri-Score $grade';
+  }
+
+  @override
+  String get foodDetailNutritionPer100g => 'Nährwerte pro 100 g/ml';
+
+  @override
+  String get foodNutrientEnergy => 'Energie';
+
+  @override
+  String get foodNutrientFat => 'Fett';
+
+  @override
+  String get foodNutrientSaturatedFat => 'davon gesättigte Fettsäuren';
+
+  @override
+  String get foodNutrientCarbohydrates => 'Kohlenhydrate';
+
+  @override
+  String get foodNutrientSugars => 'davon Zucker';
+
+  @override
+  String get foodNutrientFiber => 'Ballaststoffe';
+
+  @override
+  String get foodNutrientProteins => 'Eiweiß';
+
+  @override
+  String get foodNutrientSalt => 'Salz';
+
+  @override
+  String foodNutrientKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String foodNutrientGrams(String value) {
+    return '$value g';
+  }
+
+  @override
+  String get wardrobeImportPhotosTitle => 'Fotos von der Seite';
+
+  @override
+  String get wardrobeImportPhotosHint =>
+      'Ausgewählte Fotos werden zum Teil hinzugefügt. Das erste wird das Titelbild.';
+
+  @override
+  String wardrobeImportPhotoLabel(int index) {
+    return 'Foto $index';
+  }
+
+  @override
+  String wardrobeImportPhotosFailed(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Fotos konnten nicht vom Shop übernommen werden.',
+      one: '1 Foto konnte nicht vom Shop übernommen werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSitesAction => 'Unterstützte Shops';
+
+  @override
+  String get wardrobeImportSitesTitle => 'Import-Regeln für Shops';
+
+  @override
+  String get wardrobeImportSitesHint =>
+      'Integrierte Shops funktionieren sofort. Fehlen bei einem Shop Name, Preis oder Fotos, füge Regeln hinzu — deine Regeln haben Vorrang.';
+
+  @override
+  String get wardrobeImportSitesBuiltIn => 'Integriert';
+
+  @override
+  String get wardrobeImportSitesCustom => 'Deine Regeln';
+
+  @override
+  String get wardrobeImportSitesAdd => 'Shop hinzufügen';
+
+  @override
+  String get wardrobeImportSitesEmpty => 'Noch keine Shop-Regeln.';
+
+  @override
+  String get wardrobeImportSitesLoadError =>
+      'Shop-Regeln konnten nicht geladen werden.';
+
+  @override
+  String get wardrobeImportSiteCustomize => 'Anpassen';
+
+  @override
+  String get wardrobeImportSiteEditTitle => 'Shop-Regeln';
+
+  @override
+  String get wardrobeImportSiteDomain => 'Shop-Domain';
+
+  @override
+  String get wardrobeImportSiteDomainHint => 'z. B. soliver.de';
+
+  @override
+  String get wardrobeImportSiteDomainInvalid =>
+      'Gib eine Domain wie shop.de ein';
+
+  @override
+  String get wardrobeImportSiteLabel => 'Anzeigename (optional)';
+
+  @override
+  String get wardrobeImportSiteSelectorsHint =>
+      'CSS-Selektoren auf der Produktseite, z. B. h1.product-name oder meta[property=\"og:image\"]. Leeres Feld = automatische Erkennung.';
+
+  @override
+  String get wardrobeImportSiteRuleName => 'Selektor Name';
+
+  @override
+  String get wardrobeImportSiteRuleBrand => 'Selektor Marke';
+
+  @override
+  String get wardrobeImportSiteRulePrice => 'Selektor Preis';
+
+  @override
+  String get wardrobeImportSiteRuleColor => 'Selektor Farbe';
+
+  @override
+  String get wardrobeImportSiteRuleDescription => 'Selektor Beschreibung';
+
+  @override
+  String get wardrobeImportSiteRuleImages => 'Selektor Fotos';
+
+  @override
+  String get wardrobeImportSiteRuleImageAttr =>
+      'Attribut der Foto-URL (src, data-src, srcset, content)';
+
+  @override
+  String get wardrobeImportSiteNeedsRule =>
+      'Fülle mindestens einen Selektor aus.';
+
+  @override
+  String get wardrobeImportSiteSaveError =>
+      'Shop-Regeln konnten nicht gespeichert werden.';
+
+  @override
+  String wardrobeImportSiteDeleteConfirm(String domain) {
+    return 'Deine Regeln für $domain löschen?';
+  }
+
+  @override
+  String get wardrobeImportSiteDeleteError =>
+      'Shop-Regeln konnten nicht gelöscht werden.';
+
+  @override
+  String wardrobeImportSiteAddForUrl(String domain) {
+    return 'Import-Regeln für $domain hinzufügen';
+  }
 }

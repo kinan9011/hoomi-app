@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
@@ -731,7 +732,9 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
         ..showSnackBar(
           SnackBar(
             content: Text(
-              l10n.printingCatalogOptInSyncFailed(error.toString()),
+              l10n.printingCatalogOptInSyncFailed(
+                error is AppException ? error.message : error.toString(),
+              ),
             ),
           ),
         );

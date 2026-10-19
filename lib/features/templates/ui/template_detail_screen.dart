@@ -262,6 +262,12 @@ class _TemplateDetailBody extends StatelessWidget {
                 color: colors.inkMuted,
               ),
             ),
+            const SizedBox(height: HoomiSpacing.md),
+            _InfoRow(
+              icon: Icons.inventory_2_outlined,
+              label: l10n.itemTemplatesItemsCreated,
+              value: '${t.usageCount}',
+            ),
             const SizedBox(height: HoomiSpacing.lg),
             _Section(
               title: l10n.itemTemplatesDefaultsSection,

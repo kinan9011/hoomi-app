@@ -32,6 +32,7 @@ import '../models/wardrobe_lifecycle_models.dart';
 import '../models/wardrobe_planning_models.dart';
 import 'wardrobe_lending_controller.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeCareLoadStatus { initial, loading, loaded, notFound, failure }
 
@@ -191,7 +192,7 @@ final wardrobeLifecycleControllerProvider = StateNotifierProvider.autoDispose
     ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeLifecycleController(
+      final controller = WardrobeLifecycleController(
         itemId: itemId,
         lifecycleRepository: ref.watch(wardrobeLifecycleRepositoryProvider),
         planningRepository: ref.watch(wardrobePlanningRepositoryProvider),
@@ -200,6 +201,21 @@ final wardrobeLifecycleControllerProvider = StateNotifierProvider.autoDispose
         onLendingChanged: () =>
             ref.invalidate(wardrobeLendingControllerProvider),
       )..load();
+      // Care/wash/damage/lending events carry the item id; rule events carry
+      // the rule id, and any rule may mention this item.
+      wardrobeReloadOnEvents(
+        ref,
+        (e) =>
+            wardrobeMutationOf(e, const {
+              'care',
+              'wash',
+              'damage_note',
+              'lending',
+            }, id: itemId) ||
+            wardrobeMutationOf(e, const {'rule'}),
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeLifecycleController

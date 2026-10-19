@@ -17361,6 +17361,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesReadingValueHint => '0.00';
 
   @override
+  String get utilitiesReadingScan => 'مسح العداد بالكاميرا';
+
+  @override
+  String get utilitiesReadingScanNone =>
+      'لم يُعثر على رقم في الصورة. أدخل القيمة يدوياً.';
+
+  @override
   String get utilitiesReadingValueRequired => 'أدخل قيمة';
 
   @override
@@ -28513,4 +28520,202 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get scannerOtherCollectionSwitchFailed =>
       'تعذّر تبديل المجموعة. حاول مرة أخرى.';
+
+  @override
+  String get utilitiesContractOverlapError =>
+      'تتداخل هذه التواريخ مع عقد آخر لهذا العداد. غيّر التواريخ أو أنهِ العقد الآخر أولاً.';
+
+  @override
+  String get floorPlanMarkersRejected =>
+      'رفض الخادم مواضع هذه العلامات، لذا لم يُحفظ التغيير.';
+
+  @override
+  String get itemTemplatesItemsCreated => 'العناصر المُنشأة';
+
+  @override
+  String templatesUsageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'العناصر المُنشأة: $count',
+      zero: 'لم يُنشأ منه أي عنصر بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodBrandLabel => 'العلامة التجارية';
+
+  @override
+  String get foodPackageSizeLabel => 'حجم العبوة';
+
+  @override
+  String get foodPackageSizeHint => 'مثلًا 400 غ';
+
+  @override
+  String get foodDetailProductFactsSection => 'معلومات المنتج';
+
+  @override
+  String get foodDetailAllergensLabel => 'مسببات الحساسية';
+
+  @override
+  String get foodDetailNutriScoreLabel => 'Nutri-Score';
+
+  @override
+  String foodDetailNutriScoreSemantics(String grade) {
+    return 'Nutri-Score $grade';
+  }
+
+  @override
+  String get foodDetailNutritionPer100g => 'القيم الغذائية لكل 100 غ/مل';
+
+  @override
+  String get foodNutrientEnergy => 'الطاقة';
+
+  @override
+  String get foodNutrientFat => 'الدهون';
+
+  @override
+  String get foodNutrientSaturatedFat => 'منها دهون مشبعة';
+
+  @override
+  String get foodNutrientCarbohydrates => 'الكربوهيدرات';
+
+  @override
+  String get foodNutrientSugars => 'منها سكريات';
+
+  @override
+  String get foodNutrientFiber => 'الألياف';
+
+  @override
+  String get foodNutrientProteins => 'البروتين';
+
+  @override
+  String get foodNutrientSalt => 'الملح';
+
+  @override
+  String foodNutrientKcal(String value) {
+    return '$value سعرة حرارية';
+  }
+
+  @override
+  String foodNutrientGrams(String value) {
+    return '$value غ';
+  }
+
+  @override
+  String get wardrobeImportPhotosTitle => 'صور من الصفحة';
+
+  @override
+  String get wardrobeImportPhotosHint =>
+      'تُضاف الصور المحددة إلى القطعة. تصبح الأولى صورة الغلاف.';
+
+  @override
+  String wardrobeImportPhotoLabel(int index) {
+    return 'الصورة $index';
+  }
+
+  @override
+  String wardrobeImportPhotosFailed(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذر نسخ $countString صور من المتجر.',
+      one: 'تعذر نسخ صورة واحدة من المتجر.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSitesAction => 'المتاجر المدعومة';
+
+  @override
+  String get wardrobeImportSitesTitle => 'قواعد الاستيراد من المتاجر';
+
+  @override
+  String get wardrobeImportSitesHint =>
+      'المتاجر المدمجة تعمل مباشرة. إذا فات الاستيراد الاسم أو السعر أو الصور، أضف قواعد للمتجر — قواعدك لها الأولوية على المدمجة.';
+
+  @override
+  String get wardrobeImportSitesBuiltIn => 'مدمج';
+
+  @override
+  String get wardrobeImportSitesCustom => 'قواعدك';
+
+  @override
+  String get wardrobeImportSitesAdd => 'إضافة متجر';
+
+  @override
+  String get wardrobeImportSitesEmpty => 'لا توجد قواعد متاجر بعد.';
+
+  @override
+  String get wardrobeImportSitesLoadError => 'تعذر تحميل قواعد المتاجر.';
+
+  @override
+  String get wardrobeImportSiteCustomize => 'تخصيص';
+
+  @override
+  String get wardrobeImportSiteEditTitle => 'قواعد المتجر';
+
+  @override
+  String get wardrobeImportSiteDomain => 'نطاق المتجر';
+
+  @override
+  String get wardrobeImportSiteDomainHint => 'مثال: soliver.de';
+
+  @override
+  String get wardrobeImportSiteDomainInvalid => 'أدخل نطاقًا مثل shop.com';
+
+  @override
+  String get wardrobeImportSiteLabel => 'اسم العرض (اختياري)';
+
+  @override
+  String get wardrobeImportSiteSelectorsHint =>
+      'محددات CSS في صفحة المنتج، مثل h1.product-name أو meta[property=\"og:image\"]. اترك الحقل فارغًا للاكتشاف التلقائي.';
+
+  @override
+  String get wardrobeImportSiteRuleName => 'محدد الاسم';
+
+  @override
+  String get wardrobeImportSiteRuleBrand => 'محدد العلامة التجارية';
+
+  @override
+  String get wardrobeImportSiteRulePrice => 'محدد السعر';
+
+  @override
+  String get wardrobeImportSiteRuleColor => 'محدد اللون';
+
+  @override
+  String get wardrobeImportSiteRuleDescription => 'محدد الوصف';
+
+  @override
+  String get wardrobeImportSiteRuleImages => 'محدد الصور';
+
+  @override
+  String get wardrobeImportSiteRuleImageAttr =>
+      'سمة رابط الصورة (src أو data-src أو srcset أو content)';
+
+  @override
+  String get wardrobeImportSiteNeedsRule => 'املأ محددًا واحدًا على الأقل.';
+
+  @override
+  String get wardrobeImportSiteSaveError => 'تعذر حفظ قواعد المتجر.';
+
+  @override
+  String wardrobeImportSiteDeleteConfirm(String domain) {
+    return 'حذف قواعدك لـ $domain؟';
+  }
+
+  @override
+  String get wardrobeImportSiteDeleteError => 'تعذر حذف قواعد المتجر.';
+
+  @override
+  String wardrobeImportSiteAddForUrl(String domain) {
+    return 'إضافة قواعد استيراد لـ $domain';
+  }
 }

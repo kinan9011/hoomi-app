@@ -13,6 +13,7 @@ import '../../../core/logging/logs.dart';
 import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_transfer_repository.dart';
 import '../models/wardrobe_transfer_models.dart';
+import 'wardrobe_ws_reload.dart';
 
 class WardrobeSharesState {
   const WardrobeSharesState({
@@ -58,10 +59,16 @@ final wardrobeSharesControllerProvider =
       ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeSharesController(
+      final controller = WardrobeSharesController(
         repository: ref.watch(wardrobeTransferRepositoryProvider),
         cancelToken: cancelToken,
       );
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => wardrobeMutationOf(e, const {'share'}),
+        controller.load,
+      );
+      return controller;
     });
 
 class WardrobeSharesController extends StateNotifier<WardrobeSharesState> {

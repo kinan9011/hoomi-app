@@ -175,7 +175,7 @@ class _UtilitiesCsvImportSheetState
         : const LineSplitter().convert(_text);
     final headerRow = lines.isEmpty
         ? const <String>[]
-        : _splitLine(lines.first);
+        : _splitLine(lines.first).map(normalizeCsvHeader).toList();
     final rows = _parseRows(_text);
     final missing = headerRow.isEmpty
         ? const <String>[]

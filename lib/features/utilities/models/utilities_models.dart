@@ -205,6 +205,9 @@ class MeterContractUpdate with _$MeterContractUpdate {
       toJson: apiDateWithMidnightUTCOrNull,
     )
     DateTime? validUntil,
+
+    /// True removes the end date; a null [validUntil] alone means unchanged.
+    @Default(false) bool clearValidUntil,
     bool? autoRenew,
     double? basePrice,
     double? includedUnits,
@@ -421,6 +424,7 @@ class MeterReadingCreate with _$MeterReadingCreate {
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime readingAt,
     @Default(ReadingSource.manual) ReadingSource source,
+    @Default('') String note,
   }) = _MeterReadingCreate;
 
   factory MeterReadingCreate.fromJson(Map<String, dynamic> json) =>
@@ -433,6 +437,7 @@ class MeterReadingUpdate with _$MeterReadingUpdate {
     double? value,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? readingAt,
+    String? note,
   }) = _MeterReadingUpdate;
 
   factory MeterReadingUpdate.fromJson(Map<String, dynamic> json) =>
@@ -528,6 +533,7 @@ class MeterReadingOut with _$MeterReadingOut {
     required DateTime readingAt,
     required ReadingSource source,
     String? externalId,
+    @Default('') String note,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)

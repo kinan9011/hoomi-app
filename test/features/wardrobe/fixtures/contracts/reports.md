@@ -25,7 +25,7 @@ Any other value returns 400 "unknown report verb: <verb>". This exact set matche
 ```json
 {
   "verb": "sell",
-  "reason": "",
+  "reason": "Underused with recoverable value.",
   "coverage": {
     "worn_at_least_once": 42,
     "never_worn": 8,
@@ -44,13 +44,17 @@ Any other value returns 400 "unknown report verb: <verb>". This exact set matche
       "days_owned": 412,
       "wears": 3,
       "cost_per_wear_minor": 2840,
-      "source_rule_id": null
+      "source_rule_id": null,
+      "currency": "EUR",
+      "code": "sell_underused",
+      "params": { "days_owned": 412, "stale_days": 180, "price_minor": 8500 }
     }
   ]
 }
 ```
 - Status: 200 for any of the six valid verbs, even when candidates is empty (empty list is a valid, non-error result).
-- Report.Reason at the top level (dto.go:13) was observed as never populated by any of the six verb implementations reviewed (keep.go/sell.go/donate.go/replace.go/repair.go/buy.go all leave it at Go zero value "") — treat it as always-empty/reserved-for-future-use rather than a field the UI should render; the per-candidate reason field is the one that carries real text.
+- Report.reason (top level) is populated by every verb with a short English summary of the verb (e.g. sell: "Underused with recoverable value."). It is an English fallback only — the UI should show its own localized description per verb (updated 2026-10-19, WR39; the earlier "always empty" note was wrong).
+- candidates[].code / candidates[].params are the machine-readable reason (WR37); candidates[].reason and metric stay as English fallbacks. candidates[].currency (omitempty) is the item's purchase currency and applies to cost_per_wear_minor and any price in params (WR38).
 - candidates[].metric is omitempty — absent (not null, not empty string) when the item has zero wears; the UI must render its own "Never worn" copy for that case rather than expecting a server-provided string (dto.go comment, Candidate.Metric).
 - candidates[].cost_per_wear_minor is omitempty and a nullable pointer (*int64) — absent when TimesWorn == 0 (confirmed by TestReports_NeverWornRendering, service_test.go:374-407: a never-worn item's candidate must NOT carry cost_per_wear_minor). This is integer minor units (matches the plan's "nullable money in minor units" convention) — no currency code in the payload; currency is presumably the group/host default, not carried per-candidate (not independently verified — flag below).
 - candidates[].source_rule_id is omitempty nullable UUID — populated only for Repair (a fired rule) and Buy (a category-gap rule's target), null/absent for Keep/Sell/Donate/Replace (dto.go comment, confirmed by TestRepair_RuleFiresSourceRuleIDSet and TestBuy_CategoryGapFromRule, service_test.go:263-358).
@@ -79,4 +83,4 @@ From reportsvc/service.go:26-34:
 - resolved — auth matches module.json exactly, no owner-role drift risk (route never owner-gated by design, consistent everywhere).
 - deferred-out-of-scope — the six verbs' internal eligibility thresholds (wear counts, day windows, price cutoffs) are pure backend business rules with no client-facing configuration surface; nothing to freeze beyond documenting them for UI copy.
 - could not verify — whether cost_per_wear_minor's currency is always the group's configured currency vs. a hardcoded assumption; no currency code travels in this payload and the currency-resolution path was not traced beyond this handler/service pair in this pass. Flag as an open question if the Flutter money-formatting layer needs an explicit currency code rather than inferring it from group settings elsewhere in the app.
-- could not verify — Report.Reason (top-level) being permanently empty across all six verbs was confirmed by reading keep.go/sell.go/donate.go/replace.go/repair.go/buy.go filenames' existence and the shared dto.go/service_test.go, but the six verb-specific files' full bodies were not read line-by-line in this pass (only service.go and dto.go were read directly) — treat "always empty" as high-confidence, not certain.
+- resolved (2026-10-19, WR39) — Report.reason (top-level) is always populated (English summary per verb); see the note above.

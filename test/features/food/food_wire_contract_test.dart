@@ -93,6 +93,10 @@ void main() {
         'icon',
         'imageURL',
         'firstBatch',
+        'brand',
+        'packageSize',
+        'allergens',
+        'nutriScore',
       });
 
       const update = FoodItemUpdate(
@@ -106,6 +110,44 @@ void main() {
         imageURL: '',
       );
       expect(update.toJson().containsKey('firstBatch'), isFalse);
+      // FB3: omitted product facts keep the stored values.
+      expect(
+        update.toJson().keys,
+        isNot(
+          anyOf(
+            contains('brand'),
+            contains('packageSize'),
+            contains('allergens'),
+            contains('nutriScore'),
+            contains('nutrimentsPer100g'),
+          ),
+        ),
+      );
+    });
+
+    test('item update sends set or cleared product facts (FB3)', () {
+      const update = FoodItemUpdate(
+        name: 'Milk',
+        description: '',
+        unit: PantryUnit.liter,
+        lowStockThreshold: 1,
+        barcode: '',
+        notes: '',
+        icon: '',
+        imageURL: '',
+        brand: '',
+        packageSize: '1 l',
+        allergens: [],
+        nutriScore: 'b',
+        nutrimentsPer100g: FoodNutriments(fat: 3.5),
+      );
+      final json =
+          jsonDecode(jsonEncode(update.toJson())) as Map<String, dynamic>;
+      expect(json['brand'], '');
+      expect(json['packageSize'], '1 l');
+      expect(json['allergens'], isEmpty);
+      expect(json['nutriScore'], 'b');
+      expect((json['nutrimentsPer100g'] as Map)['fat'], 3.5);
     });
 
     test('consume quantity goes out as an int', () {
@@ -196,6 +238,97 @@ void main() {
   });
 
   group('barcode', () {
+    test('lookup maps the FB2 product facts', () {
+      final result = FoodBarcodeResult.fromJson({
+        'barcode': '3017620422003',
+        'name': 'Nutella',
+        'description': 'Hazelnut spread',
+        'brand': 'Ferrero',
+        'quantity': '400 g',
+        'imageURL': 'https://images.openfoodfacts.org/x.jpg',
+        'categories': 'Spreads',
+        'ingredients': 'Sugar, palm oil',
+        'allergens': ['milk', 'nuts', 'soybeans'],
+        'labels': '',
+        'nutriScore': 'e',
+        'novaGroup': 4,
+        'servingSize': '15 g',
+        'nutrimentsPer100g': {
+          'energyKcal': 539,
+          'fat': 30.9,
+          'saturatedFat': 10.6,
+          'carbohydrates': 57.5,
+          'sugars': 56.3,
+          'fiber': null,
+          'proteins': 6.3,
+          'salt': 0.107,
+        },
+      });
+      expect(result.allergens, ['milk', 'nuts', 'soybeans']);
+      expect(result.nutriScore, 'e');
+      expect(result.novaGroup, 4);
+      expect(result.servingSize, '15 g');
+      expect(result.nutrimentsPer100g.energyKcal, 539);
+      expect(result.nutrimentsPer100g.fiber, isNull);
+      expect(result.nutrimentsPer100g.isEmpty, isFalse);
+    });
+
+    test('a lookup without the FB2 keys still parses', () {
+      final result = FoodBarcodeResult.fromJson({
+        'barcode': '1',
+        'name': 'n',
+        'description': '',
+        'brand': '',
+        'quantity': '',
+        'imageURL': '',
+      });
+      expect(result.allergens, isEmpty);
+      expect(result.novaGroup, 0);
+      expect(result.nutrimentsPer100g.isEmpty, isTrue);
+    });
+
+    test('item product facts survive the JSON cache round trip (FB3)', () {
+      final item = FoodItemOut.fromJson({
+        'id': 'i',
+        'name': 'Nutella',
+        'description': '',
+        'unit': 'pieces',
+        'lowStockThreshold': 0,
+        'barcode': '',
+        'notes': '',
+        'icon': '',
+        'imageURL': '',
+        'brand': 'Ferrero',
+        'packageSize': '400 g',
+        'allergens': ['milk'],
+        'nutriScore': 'e',
+        'nutrimentsPer100g': {'energyKcal': 539, 'salt': null},
+      });
+      final cached = FoodItemOut.fromJson(
+        jsonDecode(jsonEncode(item.toJson())) as Map<String, dynamic>,
+      );
+      expect(cached, item);
+      expect(cached.brand, 'Ferrero');
+      expect(cached.packageSize, '400 g');
+      expect(cached.allergens, ['milk']);
+      expect(cached.nutrimentsPer100g.energyKcal, 539);
+
+      // A row cached before FB3 reads as "no facts".
+      final old = FoodItemOut.fromJson(
+        Map.of(item.toJson())..removeWhere(
+          (key, _) => const {
+            'brand',
+            'packageSize',
+            'allergens',
+            'nutriScore',
+            'nutrimentsPer100g',
+          }.contains(key),
+        ),
+      );
+      expect(old.brand, '');
+      expect(old.nutrimentsPer100g.isEmpty, isTrue);
+    });
+
     test('invalid EANs are rejected without a request', () async {
       final repo = FoodRepository(Dio());
       expect(isLookupableBarcode('4006381333931'), isTrue);

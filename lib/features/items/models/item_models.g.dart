@@ -215,6 +215,7 @@ _$ItemDetailImpl _$$ItemDetailImplFromJson(
   soldPrice: _nullableNumFromJson(json['soldPrice']),
   soldNotes: json['soldNotes'] as String?,
   barcode: json['barcode'] as String?,
+  templateId: json['templateId'] as String?,
 );
 
 Map<String, dynamic> _$$ItemDetailImplToJson(_$ItemDetailImpl instance) =>
@@ -258,6 +259,7 @@ Map<String, dynamic> _$$ItemDetailImplToJson(_$ItemDetailImpl instance) =>
       'soldPrice': _nullableNumToJson(instance.soldPrice),
       'soldNotes': instance.soldNotes,
       'barcode': instance.barcode,
+      'templateId': instance.templateId,
     };
 
 _$ItemsPageImpl _$$ItemsPageImplFromJson(Map<String, dynamic> json) =>
@@ -801,6 +803,7 @@ _$ItemTemplateSummaryImpl _$$ItemTemplateSummaryImplFromJson(
   description: json['description'] as String?,
   createdAt: DateTime.parse(json['createdAt'] as String),
   updatedAt: DateTime.parse(json['updatedAt'] as String),
+  usageCount: (json['usageCount'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$$ItemTemplateSummaryImplToJson(
@@ -811,6 +814,7 @@ Map<String, dynamic> _$$ItemTemplateSummaryImplToJson(
   'description': instance.description,
   'createdAt': instance.createdAt.toIso8601String(),
   'updatedAt': instance.updatedAt.toIso8601String(),
+  'usageCount': instance.usageCount,
 };
 
 _$TemplateRefImpl _$$TemplateRefImplFromJson(Map<String, dynamic> json) =>
@@ -871,6 +875,7 @@ _$ItemTemplateOutImpl _$$ItemTemplateOutImplFromJson(
           ?.map((e) => TemplateField.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <TemplateField>[],
+  usageCount: (json['usageCount'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$$ItemTemplateOutImplToJson(
@@ -896,6 +901,7 @@ Map<String, dynamic> _$$ItemTemplateOutImplToJson(
   'includePurchaseFields': instance.includePurchaseFields,
   'includeSoldFields': instance.includeSoldFields,
   'fields': instance.fields.map((e) => e.toJson()).toList(),
+  'usageCount': instance.usageCount,
 };
 
 _$TemplatesPageImpl _$$TemplatesPageImplFromJson(Map<String, dynamic> json) =>

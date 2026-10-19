@@ -186,6 +186,7 @@ _$MeterContractUpdateImpl _$$MeterContractUpdateImplFromJson(
   periodStart: _nullableDateTimeFromJson(json['periodStart']),
   validFrom: _nullableDateTimeFromJson(json['validFrom']),
   validUntil: _nullableDateTimeFromJson(json['validUntil']),
+  clearValidUntil: json['clearValidUntil'] as bool? ?? false,
   autoRenew: json['autoRenew'] as bool?,
   basePrice: (json['basePrice'] as num?)?.toDouble(),
   includedUnits: (json['includedUnits'] as num?)?.toDouble(),
@@ -215,6 +216,7 @@ Map<String, dynamic> _$$MeterContractUpdateImplToJson(
   'periodStart': apiDateWithMidnightUTCOrNull(instance.periodStart),
   'validFrom': apiDateWithMidnightUTCOrNull(instance.validFrom),
   'validUntil': apiDateWithMidnightUTCOrNull(instance.validUntil),
+  'clearValidUntil': instance.clearValidUntil,
   'autoRenew': instance.autoRenew,
   'basePrice': instance.basePrice,
   'includedUnits': instance.includedUnits,
@@ -485,6 +487,7 @@ _$MeterReadingCreateImpl _$$MeterReadingCreateImplFromJson(
   source:
       $enumDecodeNullable(_$ReadingSourceEnumMap, json['source']) ??
       ReadingSource.manual,
+  note: json['note'] as String? ?? '',
 );
 
 Map<String, dynamic> _$$MeterReadingCreateImplToJson(
@@ -496,6 +499,7 @@ Map<String, dynamic> _$$MeterReadingCreateImplToJson(
   'readingType': _$ReadingTypeEnumMap[instance.readingType]!,
   'readingAt': apiDateTime(instance.readingAt),
   'source': _$ReadingSourceEnumMap[instance.source]!,
+  'note': instance.note,
 };
 
 const _$ReadingTypeEnumMap = {
@@ -515,6 +519,7 @@ _$MeterReadingUpdateImpl _$$MeterReadingUpdateImplFromJson(
 ) => _$MeterReadingUpdateImpl(
   value: (json['value'] as num?)?.toDouble(),
   readingAt: _nullableDateTimeFromJson(json['readingAt']),
+  note: json['note'] as String?,
 );
 
 Map<String, dynamic> _$$MeterReadingUpdateImplToJson(
@@ -522,6 +527,7 @@ Map<String, dynamic> _$$MeterReadingUpdateImplToJson(
 ) => <String, dynamic>{
   'value': instance.value,
   'readingAt': apiDateTimeOrNull(instance.readingAt),
+  'note': instance.note,
 };
 
 _$ImportReadingRowImpl _$$ImportReadingRowImplFromJson(
@@ -647,6 +653,7 @@ _$MeterReadingOutImpl _$$MeterReadingOutImplFromJson(
   readingAt: _dateTimeFromJson(json['readingAt']),
   source: $enumDecode(_$ReadingSourceEnumMap, json['source']),
   externalId: json['externalId'] as String?,
+  note: json['note'] as String? ?? '',
   createdAt: _nullableDateTimeFromJson(json['createdAt']),
   updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
 );
@@ -663,6 +670,7 @@ Map<String, dynamic> _$$MeterReadingOutImplToJson(
   'readingAt': apiDateTime(instance.readingAt),
   'source': _$ReadingSourceEnumMap[instance.source]!,
   'externalId': instance.externalId,
+  'note': instance.note,
   'createdAt': apiDateTimeOrNull(instance.createdAt),
   'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };

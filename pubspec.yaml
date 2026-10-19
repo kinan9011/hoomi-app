@@ -76,6 +76,7 @@ dependencies:
   wakelock_plus: ^1.5.2
   passkeys: ^2.23.1
   flutter_timezone: ^5.1.0
+  google_mlkit_text_recognition: ^0.16.0
 
 dev_dependencies:
   flutter_test:

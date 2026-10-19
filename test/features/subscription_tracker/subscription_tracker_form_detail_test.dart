@@ -178,10 +178,7 @@ class _FakeRepo extends Fake implements SubscriptionTrackerRepository {
   @override
   Future<List<MonthlySpend>> fetchMonthlyHistory({
     int months = 12,
-    DateTime? from,
-    DateTime? to,
-    String? category,
-    bool? active,
+    SubscriptionListQuery filter = const SubscriptionListQuery(),
     CancelToken? cancelToken,
   }) async => const [
     MonthlySpend(month: '2026-08', total: 40),

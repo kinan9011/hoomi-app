@@ -7,6 +7,7 @@ import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/models/item_models.dart';
+import '../../data/templates_providers.dart';
 import '../../data/templates_repository.dart';
 import 'template_form_sheet.dart' show validTemplateQuantity;
 import 'template_picker_fields.dart';
@@ -78,6 +79,7 @@ class _TemplateCreateItemSheetState
     final navigator = Navigator.of(context);
     final router = GoRouter.of(context);
     final repo = ref.read(templatesRepositoryProvider);
+    final container = ProviderScope.containerOf(context);
 
     setState(() {
       _submitting = true;
@@ -103,6 +105,8 @@ class _TemplateCreateItemSheetState
       });
       return;
     }
+    // The template's usage count changed; no template.mutation is sent.
+    refreshTemplateViews(container, _t.id);
     navigator.pop();
     router.push(Routes.itemsDetail_(id: item.id));
     messenger.showSnackBar(

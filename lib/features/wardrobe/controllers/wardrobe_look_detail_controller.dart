@@ -22,6 +22,7 @@ import '../../../core/logging/logs.dart';
 import '../data/wardrobe_planning_repository.dart';
 import '../models/wardrobe_planning_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeLookDetailStatus { initial, loading, loaded, notFound, failure }
 
@@ -165,11 +166,17 @@ final wardrobeLookDetailControllerProvider = StateNotifierProvider.autoDispose
     ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeLookDetailController(
+      final controller = WardrobeLookDetailController(
         lookId: lookId,
         repository: ref.watch(wardrobePlanningRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => wardrobeMutationOf(e, const {'look'}, id: lookId),
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeLookDetailController

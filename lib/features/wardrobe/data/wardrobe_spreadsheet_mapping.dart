@@ -11,7 +11,7 @@ import 'dart:convert';
 
 /// The field keys a spreadsheet column can be mapped to. A subset of
 /// `fieldkey.go`'s full vocabulary — the ones the item edit form actually
-/// has a control for (see wardrobe_item_form_screen.dart's prefill mapping).
+/// has a control for.
 const List<String> wardrobeImportFieldKeys = [
   'name',
   'brand',

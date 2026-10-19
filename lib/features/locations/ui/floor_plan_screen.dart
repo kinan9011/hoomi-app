@@ -169,6 +169,7 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
                     onPlace: state.placementMode ? _onPlace : null,
                     onMarkerTap: (marker) => _onMarkerTap(marker, perms),
                     onMarkerMoved: perms.canEditMarkers ? _onMarkerMoved : null,
+                    onImageSize: _controller.useImageSize,
                   ),
                 ),
               ],
@@ -297,16 +298,25 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
     );
     if (item == null || !mounted) return;
     final ok = await _controller.addMarker(normalized, item.id, item.name);
-    if (!ok && mounted) {
-      _showSnack(AppLocalizations.of(context)!.locationsFloorPlanSaveError);
-    }
+    if (!ok && mounted) _showMarkerSaveError();
   }
 
   Future<void> _onMarkerMoved(String markerId, Offset normalized) async {
     final ok = await _controller.moveMarker(markerId, normalized);
-    if (!ok && mounted) {
-      _showSnack(AppLocalizations.of(context)!.locationsFloorPlanSaveError);
-    }
+    if (!ok && mounted) _showMarkerSaveError();
+  }
+
+  /// A 422 means the server rejected the marker values (L2 validation).
+  void _showMarkerSaveError() {
+    final l10n = AppLocalizations.of(context)!;
+    final error = ref
+        .read(floorPlanControllerProvider(widget.locationId))
+        .mutationError;
+    _showSnack(
+      error is ValidationException
+          ? l10n.floorPlanMarkersRejected
+          : l10n.locationsFloorPlanSaveError,
+    );
   }
 
   Future<void> _onMarkerTap(
@@ -392,7 +402,7 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
     );
     if (confirmed != true || !mounted) return;
     final ok = await _controller.deleteMarker(marker.id);
-    if (!ok && mounted) _showSnack(l10n.locationsFloorPlanSaveError);
+    if (!ok && mounted) _showMarkerSaveError();
   }
 
   Future<void> _onDeleteFloorPlan() async {

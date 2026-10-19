@@ -10,6 +10,7 @@ import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_planning_repository.dart';
 import '../models/wardrobe_planning_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeRulesListStatus { initial, loading, loaded, empty, failure }
 
@@ -76,10 +77,16 @@ final wardrobeRulesControllerProvider =
       ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeRulesController(
+      final controller = WardrobeRulesController(
         repository: ref.watch(wardrobePlanningRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => wardrobeMutationOf(e, const {'rule'}),
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeRulesController extends StateNotifier<WardrobeRulesState> {

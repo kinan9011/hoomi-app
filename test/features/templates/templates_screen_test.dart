@@ -48,14 +48,19 @@ class _FakeTaxonomyController extends TaxonomyController {
 
 final _t0 = DateTime.utc(2026, 5, 1);
 
-ItemTemplateSummary _summary(String id, String name, {String? desc}) =>
-    ItemTemplateSummary(
-      id: id,
-      name: name,
-      description: desc,
-      createdAt: _t0,
-      updatedAt: _t0,
-    );
+ItemTemplateSummary _summary(
+  String id,
+  String name, {
+  String? desc,
+  int usageCount = 0,
+}) => ItemTemplateSummary(
+  id: id,
+  name: name,
+  description: desc,
+  createdAt: _t0,
+  updatedAt: _t0,
+  usageCount: usageCount,
+);
 
 final _laptop = ItemTemplateOut(
   id: 'tpl-1',
@@ -72,6 +77,7 @@ final _laptop = ItemTemplateOut(
   defaultTags: const [TemplateRef(id: 'tag-1', name: 'IT')],
   includeWarrantyFields: true,
   fields: const [TemplateField(id: 'f-1', name: 'Serial', textValue: 'SN-1')],
+  usageCount: 7,
 );
 
 const _allPerms = (create: true, edit: true, delete: true);
@@ -115,7 +121,7 @@ void main() {
     testWidgets('lists templates and filters them by search', (tester) async {
       when(() => repo.fetchTemplates()).thenAnswer(
         (_) async => _page([
-          _summary('1', 'Laptop', desc: 'Work laptops'),
+          _summary('1', 'Laptop', desc: 'Work laptops', usageCount: 3),
           _summary('2', 'Power drill'),
         ]),
       );
@@ -128,6 +134,9 @@ void main() {
       expect(find.text('Laptop'), findsOneWidget);
       expect(find.text('Work laptops'), findsOneWidget);
       expect(find.text('Power drill'), findsOneWidget);
+      // TPL7 usage count on each card.
+      expect(find.text('3 items created'), findsOneWidget);
+      expect(find.text('No items created yet'), findsOneWidget);
       expect(find.text('Create template'), findsOneWidget); // FAB
 
       await tester.enterText(find.byType(TextField), 'drill');
@@ -293,6 +302,8 @@ void main() {
       expect(find.text('SN-1'), findsOneWidget);
       expect(find.text('Check the charger'), findsOneWidget);
       expect(find.text('Create item'), findsOneWidget);
+      expect(find.text('Items created'), findsOneWidget);
+      expect(find.text('7'), findsOneWidget);
     });
 
     testWidgets('detail renders across width/RTL/text-scale matrix', (

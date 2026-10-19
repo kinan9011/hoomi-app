@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hoomi FoodBarcodeResult",
+  "description": "HTTP 200 response from GET /api/v1/food/barcode?ean={barcode}, matching the inspected pantry backend handler. Error responses use non-200 HTTP statuses.",
+  "type": "object",
+  "required": [
+    "barcode",
+    "name",
+    "description",
+    "brand",
+    "quantity",
+    "imageURL"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "barcode": {
+      "type": "string",
+      "pattern": "^[0-9]{8,14}$",
+      "description": "Validated, trimmed ean query value. Leading zeros are preserved."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Trimmed Open Food Facts product_name. A blank upstream name causes HTTP 404."
+    },
+    "description": {
+      "type": "string",
+      "description": "Trimmed generic_name, falling back to trimmed brands; may be empty."
+    },
+    "brand": {
+      "type": "string",
+      "description": "Trimmed brands text, not an array; may be empty."
+    },
+    "quantity": {
+      "type": "string",
+      "description": "Trimmed package-size text such as 330 ml. Not an inventory count; may be empty."
+    },
+    "imageURL": {
+      "type": "string",
+      "description": "image_front_url when nonempty, otherwise image_url. May be empty. This schema does not impose the app's separate HTTPS/host allowlist."
+    }
+  },
+  "$defs": {
+    "query": {
+      "title": "Validated barcode lookup query",
+      "type": "object",
+      "required": ["ean"],
+      "properties": {
+        "ean": {
+          "type": "string",
+          "pattern": "^[0-9]{8,14}$"
+        }
+      }
+    },
+    "upstreamConsumedSubset": {
+      "title": "Open Food Facts v0 response subset consumed by Hoomi",
+      "description": "Documents only fields decoded by the handler, not the full upstream API. Missing Go string/int fields default to empty strings/zero; malformed types can cause a parsing error.",
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "type": "integer",
+          "description": "Zero is treated as product not found."
+        },
+        "product": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "product_name": {"type": "string"},
+            "generic_name": {"type": "string"},
+            "brands": {"type": "string"},
+            "quantity": {"type": "string"},
+            "image_front_url": {"type": "string"},
+            "image_url": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

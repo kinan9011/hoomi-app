@@ -319,6 +319,14 @@ abstract final class WardrobeApiPaths {
   /// immediately, no preview step).
   static const String importSpreadsheet = '$_base/import/spreadsheet';
 
+  /// GET (built-in + custom) / POST (custom, owner-only) URL import site
+  /// rules. Proposed contract, gated on the `site_rules` capability — see
+  /// .planning/BACKEND-HANDOFF-wardrobe-url-import.md (WI2).
+  static const String importSites = '$_base/import/sites';
+
+  /// PUT (full replace) / DELETE one custom site rule.
+  static String importSite(String id) => '$_base/import/sites/$id';
+
   // --- Export (export.md, Wave 6 addition; synchronous CSV only — async
   // export jobs are skipped, see CONTRACT.md blockers ledger) ---
 

@@ -1650,6 +1650,9 @@ mixin _$MeterContractUpdate {
     toJson: apiDateWithMidnightUTCOrNull,
   )
   DateTime? get validUntil => throw _privateConstructorUsedError;
+
+  /// True removes the end date; a null [validUntil] alone means unchanged.
+  bool get clearValidUntil => throw _privateConstructorUsedError;
   bool? get autoRenew => throw _privateConstructorUsedError;
   double? get basePrice => throw _privateConstructorUsedError;
   double? get includedUnits => throw _privateConstructorUsedError;
@@ -1700,6 +1703,7 @@ abstract class $MeterContractUpdateCopyWith<$Res> {
       toJson: apiDateWithMidnightUTCOrNull,
     )
     DateTime? validUntil,
+    bool clearValidUntil,
     bool? autoRenew,
     double? basePrice,
     double? includedUnits,
@@ -1736,6 +1740,7 @@ class _$MeterContractUpdateCopyWithImpl<$Res, $Val extends MeterContractUpdate>
     Object? periodStart = freezed,
     Object? validFrom = freezed,
     Object? validUntil = freezed,
+    Object? clearValidUntil = null,
     Object? autoRenew = freezed,
     Object? basePrice = freezed,
     Object? includedUnits = freezed,
@@ -1781,6 +1786,10 @@ class _$MeterContractUpdateCopyWithImpl<$Res, $Val extends MeterContractUpdate>
                 ? _value.validUntil
                 : validUntil // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            clearValidUntil: null == clearValidUntil
+                ? _value.clearValidUntil
+                : clearValidUntil // ignore: cast_nullable_to_non_nullable
+                      as bool,
             autoRenew: freezed == autoRenew
                 ? _value.autoRenew
                 : autoRenew // ignore: cast_nullable_to_non_nullable
@@ -1857,6 +1866,7 @@ abstract class _$$MeterContractUpdateImplCopyWith<$Res>
       toJson: apiDateWithMidnightUTCOrNull,
     )
     DateTime? validUntil,
+    bool clearValidUntil,
     bool? autoRenew,
     double? basePrice,
     double? includedUnits,
@@ -1892,6 +1902,7 @@ class __$$MeterContractUpdateImplCopyWithImpl<$Res>
     Object? periodStart = freezed,
     Object? validFrom = freezed,
     Object? validUntil = freezed,
+    Object? clearValidUntil = null,
     Object? autoRenew = freezed,
     Object? basePrice = freezed,
     Object? includedUnits = freezed,
@@ -1937,6 +1948,10 @@ class __$$MeterContractUpdateImplCopyWithImpl<$Res>
             ? _value.validUntil
             : validUntil // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        clearValidUntil: null == clearValidUntil
+            ? _value.clearValidUntil
+            : clearValidUntil // ignore: cast_nullable_to_non_nullable
+                  as bool,
         autoRenew: freezed == autoRenew
             ? _value.autoRenew
             : autoRenew // ignore: cast_nullable_to_non_nullable
@@ -2006,6 +2021,7 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
       toJson: apiDateWithMidnightUTCOrNull,
     )
     this.validUntil,
+    this.clearValidUntil = false,
     this.autoRenew,
     this.basePrice,
     this.includedUnits,
@@ -2049,6 +2065,11 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
     toJson: apiDateWithMidnightUTCOrNull,
   )
   final DateTime? validUntil;
+
+  /// True removes the end date; a null [validUntil] alone means unchanged.
+  @override
+  @JsonKey()
+  final bool clearValidUntil;
   @override
   final bool? autoRenew;
   @override
@@ -2072,7 +2093,7 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
 
   @override
   String toString() {
-    return 'MeterContractUpdate(billingModel: $billingModel, provider: $provider, contractNumber: $contractNumber, currency: $currency, periodKind: $periodKind, periodStart: $periodStart, validFrom: $validFrom, validUntil: $validUntil, autoRenew: $autoRenew, basePrice: $basePrice, includedUnits: $includedUnits, unitRate: $unitRate, standingCharge: $standingCharge, standingChargeCycle: $standingChargeCycle, prepaymentAmount: $prepaymentAmount, prepaymentCycle: $prepaymentCycle, notes: $notes, allowanceWarnPercent: $allowanceWarnPercent)';
+    return 'MeterContractUpdate(billingModel: $billingModel, provider: $provider, contractNumber: $contractNumber, currency: $currency, periodKind: $periodKind, periodStart: $periodStart, validFrom: $validFrom, validUntil: $validUntil, clearValidUntil: $clearValidUntil, autoRenew: $autoRenew, basePrice: $basePrice, includedUnits: $includedUnits, unitRate: $unitRate, standingCharge: $standingCharge, standingChargeCycle: $standingChargeCycle, prepaymentAmount: $prepaymentAmount, prepaymentCycle: $prepaymentCycle, notes: $notes, allowanceWarnPercent: $allowanceWarnPercent)';
   }
 
   @override
@@ -2096,6 +2117,8 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
                 other.validFrom == validFrom) &&
             (identical(other.validUntil, validUntil) ||
                 other.validUntil == validUntil) &&
+            (identical(other.clearValidUntil, clearValidUntil) ||
+                other.clearValidUntil == clearValidUntil) &&
             (identical(other.autoRenew, autoRenew) ||
                 other.autoRenew == autoRenew) &&
             (identical(other.basePrice, basePrice) ||
@@ -2119,7 +2142,7 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     billingModel,
     provider,
@@ -2129,6 +2152,7 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
     periodStart,
     validFrom,
     validUntil,
+    clearValidUntil,
     autoRenew,
     basePrice,
     includedUnits,
@@ -2139,7 +2163,7 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
     prepaymentCycle,
     notes,
     allowanceWarnPercent,
-  );
+  ]);
 
   /// Create a copy of MeterContractUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2180,6 +2204,7 @@ abstract class _MeterContractUpdate implements MeterContractUpdate {
       toJson: apiDateWithMidnightUTCOrNull,
     )
     final DateTime? validUntil,
+    final bool clearValidUntil,
     final bool? autoRenew,
     final double? basePrice,
     final double? includedUnits,
@@ -2223,6 +2248,10 @@ abstract class _MeterContractUpdate implements MeterContractUpdate {
     toJson: apiDateWithMidnightUTCOrNull,
   )
   DateTime? get validUntil;
+
+  /// True removes the end date; a null [validUntil] alone means unchanged.
+  @override
+  bool get clearValidUntil;
   @override
   bool? get autoRenew;
   @override
@@ -5400,6 +5429,7 @@ mixin _$MeterReadingCreate {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
   DateTime get readingAt => throw _privateConstructorUsedError;
   ReadingSource get source => throw _privateConstructorUsedError;
+  String get note => throw _privateConstructorUsedError;
 
   /// Serializes this MeterReadingCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -5426,6 +5456,7 @@ abstract class $MeterReadingCreateCopyWith<$Res> {
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     DateTime readingAt,
     ReadingSource source,
+    String note,
   });
 }
 
@@ -5450,6 +5481,7 @@ class _$MeterReadingCreateCopyWithImpl<$Res, $Val extends MeterReadingCreate>
     Object? readingType = null,
     Object? readingAt = null,
     Object? source = null,
+    Object? note = null,
   }) {
     return _then(
       _value.copyWith(
@@ -5477,6 +5509,10 @@ class _$MeterReadingCreateCopyWithImpl<$Res, $Val extends MeterReadingCreate>
                 ? _value.source
                 : source // ignore: cast_nullable_to_non_nullable
                       as ReadingSource,
+            note: null == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -5500,6 +5536,7 @@ abstract class _$$MeterReadingCreateImplCopyWith<$Res>
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     DateTime readingAt,
     ReadingSource source,
+    String note,
   });
 }
 
@@ -5523,6 +5560,7 @@ class __$$MeterReadingCreateImplCopyWithImpl<$Res>
     Object? readingType = null,
     Object? readingAt = null,
     Object? source = null,
+    Object? note = null,
   }) {
     return _then(
       _$MeterReadingCreateImpl(
@@ -5550,6 +5588,10 @@ class __$$MeterReadingCreateImplCopyWithImpl<$Res>
             ? _value.source
             : source // ignore: cast_nullable_to_non_nullable
                   as ReadingSource,
+        note: null == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -5566,6 +5608,7 @@ class _$MeterReadingCreateImpl implements _MeterReadingCreate {
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required this.readingAt,
     this.source = ReadingSource.manual,
+    this.note = '',
   });
 
   factory _$MeterReadingCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -5586,10 +5629,13 @@ class _$MeterReadingCreateImpl implements _MeterReadingCreate {
   @override
   @JsonKey()
   final ReadingSource source;
+  @override
+  @JsonKey()
+  final String note;
 
   @override
   String toString() {
-    return 'MeterReadingCreate(meterId: $meterId, deviceId: $deviceId, value: $value, readingType: $readingType, readingAt: $readingAt, source: $source)';
+    return 'MeterReadingCreate(meterId: $meterId, deviceId: $deviceId, value: $value, readingType: $readingType, readingAt: $readingAt, source: $source, note: $note)';
   }
 
   @override
@@ -5605,7 +5651,8 @@ class _$MeterReadingCreateImpl implements _MeterReadingCreate {
                 other.readingType == readingType) &&
             (identical(other.readingAt, readingAt) ||
                 other.readingAt == readingAt) &&
-            (identical(other.source, source) || other.source == source));
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.note, note) || other.note == note));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -5618,6 +5665,7 @@ class _$MeterReadingCreateImpl implements _MeterReadingCreate {
     readingType,
     readingAt,
     source,
+    note,
   );
 
   /// Create a copy of MeterReadingCreate
@@ -5646,6 +5694,7 @@ abstract class _MeterReadingCreate implements MeterReadingCreate {
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required final DateTime readingAt,
     final ReadingSource source,
+    final String note,
   }) = _$MeterReadingCreateImpl;
 
   factory _MeterReadingCreate.fromJson(Map<String, dynamic> json) =
@@ -5665,6 +5714,8 @@ abstract class _MeterReadingCreate implements MeterReadingCreate {
   DateTime get readingAt;
   @override
   ReadingSource get source;
+  @override
+  String get note;
 
   /// Create a copy of MeterReadingCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -5683,6 +5734,7 @@ mixin _$MeterReadingUpdate {
   double? get value => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get readingAt => throw _privateConstructorUsedError;
+  String? get note => throw _privateConstructorUsedError;
 
   /// Serializes this MeterReadingUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -5705,6 +5757,7 @@ abstract class $MeterReadingUpdateCopyWith<$Res> {
     double? value,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? readingAt,
+    String? note,
   });
 }
 
@@ -5722,7 +5775,11 @@ class _$MeterReadingUpdateCopyWithImpl<$Res, $Val extends MeterReadingUpdate>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? value = freezed, Object? readingAt = freezed}) {
+  $Res call({
+    Object? value = freezed,
+    Object? readingAt = freezed,
+    Object? note = freezed,
+  }) {
     return _then(
       _value.copyWith(
             value: freezed == value
@@ -5733,6 +5790,10 @@ class _$MeterReadingUpdateCopyWithImpl<$Res, $Val extends MeterReadingUpdate>
                 ? _value.readingAt
                 : readingAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            note: freezed == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -5752,6 +5813,7 @@ abstract class _$$MeterReadingUpdateImplCopyWith<$Res>
     double? value,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? readingAt,
+    String? note,
   });
 }
 
@@ -5768,7 +5830,11 @@ class __$$MeterReadingUpdateImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? value = freezed, Object? readingAt = freezed}) {
+  $Res call({
+    Object? value = freezed,
+    Object? readingAt = freezed,
+    Object? note = freezed,
+  }) {
     return _then(
       _$MeterReadingUpdateImpl(
         value: freezed == value
@@ -5779,6 +5845,10 @@ class __$$MeterReadingUpdateImplCopyWithImpl<$Res>
             ? _value.readingAt
             : readingAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        note: freezed == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -5791,6 +5861,7 @@ class _$MeterReadingUpdateImpl implements _MeterReadingUpdate {
     this.value,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.readingAt,
+    this.note,
   });
 
   factory _$MeterReadingUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -5801,10 +5872,12 @@ class _$MeterReadingUpdateImpl implements _MeterReadingUpdate {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? readingAt;
+  @override
+  final String? note;
 
   @override
   String toString() {
-    return 'MeterReadingUpdate(value: $value, readingAt: $readingAt)';
+    return 'MeterReadingUpdate(value: $value, readingAt: $readingAt, note: $note)';
   }
 
   @override
@@ -5814,12 +5887,13 @@ class _$MeterReadingUpdateImpl implements _MeterReadingUpdate {
             other is _$MeterReadingUpdateImpl &&
             (identical(other.value, value) || other.value == value) &&
             (identical(other.readingAt, readingAt) ||
-                other.readingAt == readingAt));
+                other.readingAt == readingAt) &&
+            (identical(other.note, note) || other.note == note));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, value, readingAt);
+  int get hashCode => Object.hash(runtimeType, value, readingAt, note);
 
   /// Create a copy of MeterReadingUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -5843,6 +5917,7 @@ abstract class _MeterReadingUpdate implements MeterReadingUpdate {
     final double? value,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? readingAt,
+    final String? note,
   }) = _$MeterReadingUpdateImpl;
 
   factory _MeterReadingUpdate.fromJson(Map<String, dynamic> json) =
@@ -5853,6 +5928,8 @@ abstract class _MeterReadingUpdate implements MeterReadingUpdate {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get readingAt;
+  @override
+  String? get note;
 
   /// Create a copy of MeterReadingUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -7240,6 +7317,7 @@ mixin _$MeterReadingOut {
   DateTime get readingAt => throw _privateConstructorUsedError;
   ReadingSource get source => throw _privateConstructorUsedError;
   String? get externalId => throw _privateConstructorUsedError;
+  String get note => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -7273,6 +7351,7 @@ abstract class $MeterReadingOutCopyWith<$Res> {
     DateTime readingAt,
     ReadingSource source,
     String? externalId,
+    String note,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -7304,6 +7383,7 @@ class _$MeterReadingOutCopyWithImpl<$Res, $Val extends MeterReadingOut>
     Object? readingAt = null,
     Object? source = null,
     Object? externalId = freezed,
+    Object? note = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -7345,6 +7425,10 @@ class _$MeterReadingOutCopyWithImpl<$Res, $Val extends MeterReadingOut>
                 ? _value.externalId
                 : externalId // ignore: cast_nullable_to_non_nullable
                       as String?,
+            note: null == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -7379,6 +7463,7 @@ abstract class _$$MeterReadingOutImplCopyWith<$Res>
     DateTime readingAt,
     ReadingSource source,
     String? externalId,
+    String note,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -7409,6 +7494,7 @@ class __$$MeterReadingOutImplCopyWithImpl<$Res>
     Object? readingAt = null,
     Object? source = null,
     Object? externalId = freezed,
+    Object? note = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -7450,6 +7536,10 @@ class __$$MeterReadingOutImplCopyWithImpl<$Res>
             ? _value.externalId
             : externalId // ignore: cast_nullable_to_non_nullable
                   as String?,
+        note: null == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -7477,6 +7567,7 @@ class _$MeterReadingOutImpl implements _MeterReadingOut {
     required this.readingAt,
     required this.source,
     this.externalId,
+    this.note = '',
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -7506,6 +7597,9 @@ class _$MeterReadingOutImpl implements _MeterReadingOut {
   @override
   final String? externalId;
   @override
+  @JsonKey()
+  final String note;
+  @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
@@ -7514,7 +7608,7 @@ class _$MeterReadingOutImpl implements _MeterReadingOut {
 
   @override
   String toString() {
-    return 'MeterReadingOut(id: $id, groupId: $groupId, meterId: $meterId, deviceId: $deviceId, value: $value, readingType: $readingType, readingAt: $readingAt, source: $source, externalId: $externalId, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'MeterReadingOut(id: $id, groupId: $groupId, meterId: $meterId, deviceId: $deviceId, value: $value, readingType: $readingType, readingAt: $readingAt, source: $source, externalId: $externalId, note: $note, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -7535,6 +7629,7 @@ class _$MeterReadingOutImpl implements _MeterReadingOut {
             (identical(other.source, source) || other.source == source) &&
             (identical(other.externalId, externalId) ||
                 other.externalId == externalId) &&
+            (identical(other.note, note) || other.note == note) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -7554,6 +7649,7 @@ class _$MeterReadingOutImpl implements _MeterReadingOut {
     readingAt,
     source,
     externalId,
+    note,
     createdAt,
     updatedAt,
   );
@@ -7587,6 +7683,7 @@ abstract class _MeterReadingOut implements MeterReadingOut {
     required final DateTime readingAt,
     required final ReadingSource source,
     final String? externalId,
+    final String note,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -7615,6 +7712,8 @@ abstract class _MeterReadingOut implements MeterReadingOut {
   ReadingSource get source;
   @override
   String? get externalId;
+  @override
+  String get note;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;

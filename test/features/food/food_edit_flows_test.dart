@@ -202,6 +202,122 @@ void main() {
     });
   });
 
+  group('product facts (FB3)', () {
+    const scanned = FoodBarcodeResult(
+      barcode: '3017620422003',
+      name: 'Nutella',
+      description: 'Hazelnut spread',
+      brand: 'Ferrero',
+      quantity: '400 g',
+      imageURL: '',
+      allergens: ['milk', 'nuts'],
+      nutriScore: 'e',
+      novaGroup: 4,
+      nutrimentsPer100g: FoodNutriments(energyKcal: 539, fat: 30.9),
+    );
+
+    Future<void> scan(WidgetTester tester, GoRouter router) async {
+      await tester.tap(find.byTooltip('Scan barcode'));
+      await tester.pumpAndSettle();
+      router.pop(scanned.barcode);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a scan prefills brand and package size and creates the '
+        'item with its facts, leaving stock quantity alone', (tester) async {
+      final repository = FakeFoodRepository()..barcodeResult = scanned;
+      final foodController = StubFoodController();
+      final router = await _pushScreen(
+        tester,
+        const FoodItemCreateScreen(),
+        overrides: foodEditOverrides(
+          repository: repository,
+          foodController: foodController,
+        ),
+      );
+
+      await scan(tester, router);
+      expect(repository.lookedUpBarcode, scanned.barcode);
+      expect(find.text('Ferrero'), findsOneWidget);
+      expect(find.text('400 g'), findsOneWidget);
+
+      await tester.enterText(_field('Brand'), 'Ferrero Italia');
+      await tester.tap(find.widgetWithText(FilledButton, 'Add Food Item'));
+      await tester.pump(const Duration(milliseconds: 600));
+
+      final created = foodController.created.single;
+      expect(created.name, 'Nutella');
+      expect(created.brand, 'Ferrero Italia');
+      expect(created.packageSize, '400 g');
+      expect(created.allergens, ['milk', 'nuts']);
+      expect(created.nutriScore, 'e');
+      expect(created.nutrimentsPer100g, scanned.nutrimentsPer100g);
+      expect(created.firstBatch.quantity, isNot(400));
+    });
+
+    testWidgets('an edit leaves untouched facts out of the PUT', (
+      tester,
+    ) async {
+      final controller = StubFoodDetailController(
+        FoodDetailState.initial('item-1').copyWith(
+          status: FoodDetailStatus.loaded,
+          detail: foodFixtureItem.copyWith(
+            brand: 'Andechser',
+            packageSize: '500 g',
+            nutriScore: 'a',
+          ),
+        ),
+      );
+      await _pushScreen(
+        tester,
+        const FoodItemCreateScreen(itemId: 'item-1'),
+        overrides: foodEditOverrides(detailController: controller),
+      );
+
+      expect(find.text('Andechser'), findsOneWidget);
+      await tester.enterText(_field('Package size'), '');
+      await tester.tap(find.text('Save Changes'));
+      await tester.pump(const Duration(milliseconds: 600));
+
+      final update = controller.updated!;
+      expect(update.brand, isNull);
+      expect(update.packageSize, '');
+      expect(update.allergens, isNull);
+      expect(update.nutriScore, isNull);
+      expect(update.nutrimentsPer100g, isNull);
+    });
+
+    testWidgets('a scan while editing replaces the stored facts', (
+      tester,
+    ) async {
+      final repository = FakeFoodRepository()..barcodeResult = scanned;
+      final controller = StubFoodDetailController(
+        FoodDetailState.initial(
+          'item-1',
+        ).copyWith(status: FoodDetailStatus.loaded, detail: foodFixtureItem),
+      );
+      final router = await _pushScreen(
+        tester,
+        const FoodItemCreateScreen(itemId: 'item-1'),
+        overrides: foodEditOverrides(
+          repository: repository,
+          detailController: controller,
+        ),
+      );
+
+      await scan(tester, router);
+      await tester.tap(find.text('Save Changes'));
+      await tester.pump(const Duration(milliseconds: 600));
+
+      final update = controller.updated!;
+      expect(update.brand, 'Ferrero');
+      expect(update.packageSize, '400 g');
+      expect(update.allergens, ['milk', 'nuts']);
+      expect(update.nutriScore, 'e');
+      expect(update.nutrimentsPer100g, scanned.nutrimentsPer100g);
+    });
+  });
+
   group('edit', () {
     testWidgets('waits for the item instead of showing an empty form', (
       tester,

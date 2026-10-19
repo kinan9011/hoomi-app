@@ -75,6 +75,31 @@ void main() {
       },
     );
 
+    test('server export (snake_case header) imports back', () async {
+      List<dynamic>? sent;
+      when(
+        () => repo.importReadings(
+          'm1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async {
+        sent = inv.positionalArguments[1] as List<dynamic>;
+        return const ImportReadingsResult(imported: 1, failed: []);
+      });
+
+      final ctrl = container.read(csvImportControllerProvider.notifier);
+      final result = await ctrl.importFromText(
+        'm1',
+        'reading_at,value,reading_type,unit,source,device_id,note\n'
+            '2026-01-01T00:00:00Z,10.5,cumulative,kWh,manual,,hello\n',
+      );
+
+      expect(result.status, CsvImportStatus.success);
+      expect(sent, hasLength(1));
+      expect(sent!.single.note, 'hello');
+    });
+
     test(
       'CSV-04: bad row is reported in failed[] and total still counts it',
       () async {

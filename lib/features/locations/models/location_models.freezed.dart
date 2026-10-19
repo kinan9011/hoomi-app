@@ -2934,10 +2934,15 @@ mixin _$FloorPlan {
   String? get locationId =>
       throw _privateConstructorUsedError; // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
   @JsonKey(name: 'imagePath')
-  String? get imageUrl => throw _privateConstructorUsedError; // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-  // not a JSON array — custom decoder handles both shapes and both
-  // clients' marker formats (see [_markerFromWire]).
-  @JsonKey(fromJson: _markersFromJson)
+  String? get imageUrl => throw _privateConstructorUsedError;
+
+  /// [floorPlanMarkersFractions]: marker x/y are 0..1 fractions of the
+  /// image. 0: legacy web stage pixels (server could not read the image
+  /// size, or an older server/cache entry); see [FloorPlanMarkersX].
+  @JsonKey(readValue: _readMarkersVersion)
+  int get markersVersion => throw _privateConstructorUsedError; // Typed `markerList` (L2) when present, else the legacy `markers`
+  // JSON string / array; parsed per [markersVersion] in [_readMarkers].
+  @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers => throw _privateConstructorUsedError;
 
   /// Serializes this FloorPlan to a JSON map.
@@ -2959,7 +2964,9 @@ abstract class $FloorPlanCopyWith<$Res> {
     String? id,
     String? locationId,
     @JsonKey(name: 'imagePath') String? imageUrl,
-    @JsonKey(fromJson: _markersFromJson) List<FloorPlanMarker> markers,
+    @JsonKey(readValue: _readMarkersVersion) int markersVersion,
+    @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
+    List<FloorPlanMarker> markers,
   });
 }
 
@@ -2981,6 +2988,7 @@ class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
     Object? id = freezed,
     Object? locationId = freezed,
     Object? imageUrl = freezed,
+    Object? markersVersion = null,
     Object? markers = null,
   }) {
     return _then(
@@ -2997,6 +3005,10 @@ class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
                 ? _value.imageUrl
                 : imageUrl // ignore: cast_nullable_to_non_nullable
                       as String?,
+            markersVersion: null == markersVersion
+                ? _value.markersVersion
+                : markersVersion // ignore: cast_nullable_to_non_nullable
+                      as int,
             markers: null == markers
                 ? _value.markers
                 : markers // ignore: cast_nullable_to_non_nullable
@@ -3020,7 +3032,9 @@ abstract class _$$FloorPlanImplCopyWith<$Res>
     String? id,
     String? locationId,
     @JsonKey(name: 'imagePath') String? imageUrl,
-    @JsonKey(fromJson: _markersFromJson) List<FloorPlanMarker> markers,
+    @JsonKey(readValue: _readMarkersVersion) int markersVersion,
+    @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
+    List<FloorPlanMarker> markers,
   });
 }
 
@@ -3041,6 +3055,7 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
     Object? id = freezed,
     Object? locationId = freezed,
     Object? imageUrl = freezed,
+    Object? markersVersion = null,
     Object? markers = null,
   }) {
     return _then(
@@ -3057,6 +3072,10 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
             ? _value.imageUrl
             : imageUrl // ignore: cast_nullable_to_non_nullable
                   as String?,
+        markersVersion: null == markersVersion
+            ? _value.markersVersion
+            : markersVersion // ignore: cast_nullable_to_non_nullable
+                  as int,
         markers: null == markers
             ? _value._markers
             : markers // ignore: cast_nullable_to_non_nullable
@@ -3073,7 +3092,9 @@ class _$FloorPlanImpl implements _FloorPlan {
     this.id,
     this.locationId,
     @JsonKey(name: 'imagePath') this.imageUrl,
-    @JsonKey(fromJson: _markersFromJson)
+    @JsonKey(readValue: _readMarkersVersion)
+    this.markersVersion = floorPlanMarkersFractions,
+    @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
     final List<FloorPlanMarker> markers = const <FloorPlanMarker>[],
   }) : _markers = markers;
 
@@ -3088,15 +3109,20 @@ class _$FloorPlanImpl implements _FloorPlan {
   @override
   @JsonKey(name: 'imagePath')
   final String? imageUrl;
-  // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-  // not a JSON array — custom decoder handles both shapes and both
-  // clients' marker formats (see [_markerFromWire]).
-  final List<FloorPlanMarker> _markers;
-  // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-  // not a JSON array — custom decoder handles both shapes and both
-  // clients' marker formats (see [_markerFromWire]).
+
+  /// [floorPlanMarkersFractions]: marker x/y are 0..1 fractions of the
+  /// image. 0: legacy web stage pixels (server could not read the image
+  /// size, or an older server/cache entry); see [FloorPlanMarkersX].
   @override
-  @JsonKey(fromJson: _markersFromJson)
+  @JsonKey(readValue: _readMarkersVersion)
+  final int markersVersion;
+  // Typed `markerList` (L2) when present, else the legacy `markers`
+  // JSON string / array; parsed per [markersVersion] in [_readMarkers].
+  final List<FloorPlanMarker> _markers;
+  // Typed `markerList` (L2) when present, else the legacy `markers`
+  // JSON string / array; parsed per [markersVersion] in [_readMarkers].
+  @override
+  @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers {
     if (_markers is EqualUnmodifiableListView) return _markers;
     // ignore: implicit_dynamic_type
@@ -3105,7 +3131,7 @@ class _$FloorPlanImpl implements _FloorPlan {
 
   @override
   String toString() {
-    return 'FloorPlan(id: $id, locationId: $locationId, imageUrl: $imageUrl, markers: $markers)';
+    return 'FloorPlan(id: $id, locationId: $locationId, imageUrl: $imageUrl, markersVersion: $markersVersion, markers: $markers)';
   }
 
   @override
@@ -3118,6 +3144,8 @@ class _$FloorPlanImpl implements _FloorPlan {
                 other.locationId == locationId) &&
             (identical(other.imageUrl, imageUrl) ||
                 other.imageUrl == imageUrl) &&
+            (identical(other.markersVersion, markersVersion) ||
+                other.markersVersion == markersVersion) &&
             const DeepCollectionEquality().equals(other._markers, _markers));
   }
 
@@ -3128,6 +3156,7 @@ class _$FloorPlanImpl implements _FloorPlan {
     id,
     locationId,
     imageUrl,
+    markersVersion,
     const DeepCollectionEquality().hash(_markers),
   );
 
@@ -3150,7 +3179,9 @@ abstract class _FloorPlan implements FloorPlan {
     final String? id,
     final String? locationId,
     @JsonKey(name: 'imagePath') final String? imageUrl,
-    @JsonKey(fromJson: _markersFromJson) final List<FloorPlanMarker> markers,
+    @JsonKey(readValue: _readMarkersVersion) final int markersVersion,
+    @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
+    final List<FloorPlanMarker> markers,
   }) = _$FloorPlanImpl;
 
   factory _FloorPlan.fromJson(Map<String, dynamic> json) =
@@ -3162,11 +3193,17 @@ abstract class _FloorPlan implements FloorPlan {
   String? get locationId; // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
   @override
   @JsonKey(name: 'imagePath')
-  String? get imageUrl; // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-  // not a JSON array — custom decoder handles both shapes and both
-  // clients' marker formats (see [_markerFromWire]).
+  String? get imageUrl;
+
+  /// [floorPlanMarkersFractions]: marker x/y are 0..1 fractions of the
+  /// image. 0: legacy web stage pixels (server could not read the image
+  /// size, or an older server/cache entry); see [FloorPlanMarkersX].
   @override
-  @JsonKey(fromJson: _markersFromJson)
+  @JsonKey(readValue: _readMarkersVersion)
+  int get markersVersion; // Typed `markerList` (L2) when present, else the legacy `markers`
+  // JSON string / array; parsed per [markersVersion] in [_readMarkers].
+  @override
+  @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers;
 
   /// Create a copy of FloorPlan

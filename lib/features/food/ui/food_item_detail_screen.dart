@@ -28,6 +28,7 @@ import '../models/food_models.dart';
 import 'widgets/food_batch_row.dart';
 import 'widgets/food_number_input.dart';
 import 'widgets/food_price_history_section.dart';
+import 'widgets/food_product_facts_card.dart';
 import 'widgets/food_warning_banner.dart';
 
 class FoodItemDetailScreen extends ConsumerWidget {
@@ -519,6 +520,16 @@ class _Body extends StatelessWidget {
               onDelete: onDeleteBatch,
             ),
           ),
+        if (FoodProductFactsCard.hasFacts(item))
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              HoomiSpacing.xl,
+              horizontalPadding,
+              0,
+            ),
+            sliver: SliverToBoxAdapter(child: FoodProductFactsCard(item: item)),
+          ),
         SliverPadding(
           padding: EdgeInsets.fromLTRB(
             horizontalPadding,
@@ -597,7 +608,11 @@ class _ItemOverviewCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _ItemIcon(icon: item.icon, name: item.name),
+              _ItemIcon(
+                icon: item.icon,
+                name: item.name,
+                imageURL: item.imageURL,
+              ),
               const SizedBox(width: HoomiSpacing.md),
               Expanded(
                 child: Column(
@@ -666,39 +681,55 @@ class _ItemOverviewCard extends StatelessWidget {
 }
 
 class _ItemIcon extends StatelessWidget {
-  const _ItemIcon({required this.icon, required this.name});
+  const _ItemIcon({
+    required this.icon,
+    required this.name,
+    required this.imageURL,
+  });
 
   final String icon;
   final String name;
+  final String imageURL;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final hasIcon = icon.isNotEmpty;
+    final hasImage = imageURL.trim().isNotEmpty;
+    final glyph = hasIcon
+        ? Text(icon, style: textTheme.headlineMedium)
+        : Text(
+            name.isEmpty ? '?' : name.characters.first.toUpperCase(),
+            style: textTheme.headlineSmall?.copyWith(
+              color: colors.accentDeep,
+              fontWeight: FontWeight.w800,
+            ),
+          );
 
     return Semantics(
-      image: hasIcon,
-      excludeSemantics: hasIcon,
-      label: hasIcon ? name : null,
+      image: hasIcon || hasImage,
+      excludeSemantics: hasIcon || hasImage,
+      label: hasIcon || hasImage ? name : null,
       child: Container(
         width: 64,
         height: 64,
         alignment: Alignment.center,
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: colors.accentSoft,
           border: Border.all(color: colors.hairlineSoft),
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
         ),
-        child: hasIcon
-            ? Text(icon, style: textTheme.headlineMedium)
-            : Text(
-                name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-                style: textTheme.headlineSmall?.copyWith(
-                  color: colors.accentDeep,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
+        child: hasImage
+            ? Image.network(
+                imageURL.trim(),
+                width: 64,
+                height: 64,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => glyph,
+              )
+            : glyph,
       ),
     );
   }

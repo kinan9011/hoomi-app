@@ -177,10 +177,16 @@ class FloorPlan with _$FloorPlan {
     String? locationId,
     // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
     @JsonKey(name: 'imagePath') String? imageUrl,
-    // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
-    // not a JSON array — custom decoder handles both shapes and both
-    // clients' marker formats (see [_markerFromWire]).
-    @JsonKey(fromJson: _markersFromJson)
+
+    /// [floorPlanMarkersFractions]: marker x/y are 0..1 fractions of the
+    /// image. 0: legacy web stage pixels (server could not read the image
+    /// size, or an older server/cache entry); see [FloorPlanMarkersX].
+    @JsonKey(readValue: _readMarkersVersion)
+    @Default(floorPlanMarkersFractions)
+    int markersVersion,
+    // Typed `markerList` (L2) when present, else the legacy `markers`
+    // JSON string / array; parsed per [markersVersion] in [_readMarkers].
+    @JsonKey(readValue: _readMarkers, fromJson: _markersFromJson)
     @Default(<FloorPlanMarker>[])
     List<FloorPlanMarker> markers,
   }) = _FloorPlan;
@@ -189,10 +195,14 @@ class FloorPlan with _$FloorPlan {
       _$FloorPlanFromJson(json);
 }
 
-/// The web editor (`FloorPlanEditor.vue`) stores marker `x`/`y` in stage
-/// pixels as `{itemId, x, y, label}`. The app keeps them in memory as
-/// pixels / 800×600; the canvas maps that onto the image through
-/// [floorPlanStageSize], since the web stage is the image scaled to fit.
+/// `markersVersion` of a plan whose marker x/y are 0..1 image fractions.
+const floorPlanMarkersFractions = 1;
+
+/// Legacy (markersVersion 0) markers were written by the web editor in
+/// stage pixels: the image fitted inside 800×600, never upscaled. The app
+/// holds them as pixels / 800×600 until the image size is known, then
+/// [FloorPlanMarkersX.withImageFractions] converts them like the server's
+/// one-off migration does.
 const floorPlanStageWidth = 800.0;
 const floorPlanStageHeight = 600.0;
 
@@ -214,16 +224,37 @@ Size floorPlanStageSize(Size image) {
   );
 }
 
+extension FloorPlanMarkersX on FloorPlan {
+  /// The plan with its markers as fractions of [image]. Legacy plans
+  /// (markersVersion 0) are divided by the web stage fit; others are
+  /// returned as is.
+  FloorPlan withImageFractions(Size image) {
+    if (markersVersion >= floorPlanMarkersFractions) return this;
+    final stage = floorPlanStageSize(image);
+    final sx = stage.width / floorPlanStageWidth;
+    final sy = stage.height / floorPlanStageHeight;
+    return copyWith(
+      markersVersion: floorPlanMarkersFractions,
+      markers: List.unmodifiable([
+        for (final m in markers)
+          m.copyWith(
+            x: (m.x / sx).clamp(0.0, 1.0),
+            y: (m.y / sy).clamp(0.0, 1.0),
+          ),
+      ]),
+    );
+  }
+}
+
 extension FloorPlanMarkerApiX on FloorPlanMarker {
-  /// Wire shape shared with the web client (stage pixels + `label`). `id`
-  /// and `itemName` ride along so app-created markers keep a stable id.
+  /// Typed marker for `PUT …/floor-plan/markers` with `units: "fraction"`
+  /// (x/y are 0..1 of the image). The server shows `label` as the name.
   Map<String, dynamic> toApiJson() => <String, dynamic>{
     'id': id,
     'itemId': itemId,
-    'x': x * floorPlanStageWidth,
-    'y': y * floorPlanStageHeight,
+    'x': x,
+    'y': y,
     'label': _markerLabel(itemName),
-    'itemName': itemName,
   };
 }
 
@@ -237,7 +268,23 @@ String _markerLabel(String? name) {
   return label;
 }
 
-List<FloorPlanMarker> _markersFromJson(dynamic raw) {
+Object? _readMarkersVersion(Map<dynamic, dynamic> json, String key) {
+  final v = json[key];
+  return v is num ? v.toInt() : 0;
+}
+
+Object? _readMarkers(Map<dynamic, dynamic> json, String key) {
+  final fractions =
+      (_readMarkersVersion(json, 'markersVersion') as int) >=
+      floorPlanMarkersFractions;
+  final list = json['markerList'];
+  return _parseMarkers(list is List ? list : json[key], fractions: fractions);
+}
+
+List<FloorPlanMarker> _markersFromJson(Object? raw) =>
+    raw is List<FloorPlanMarker> ? raw : const <FloorPlanMarker>[];
+
+List<FloorPlanMarker> _parseMarkers(Object? raw, {required bool fractions}) {
   if (raw == null) return const <FloorPlanMarker>[];
   Object? decoded = raw;
   if (raw is String) {
@@ -251,7 +298,7 @@ List<FloorPlanMarker> _markersFromJson(dynamic raw) {
   if (decoded is! List) return const <FloorPlanMarker>[];
   final markers = <FloorPlanMarker>[];
   for (var i = 0; i < decoded.length; i++) {
-    final marker = _markerFromWire(decoded[i], i);
+    final marker = _markerFromWire(decoded[i], i, fractions: fractions);
     if (marker != null) markers.add(marker);
   }
   return List.unmodifiable(markers);
@@ -259,7 +306,11 @@ List<FloorPlanMarker> _markersFromJson(dynamic raw) {
 
 /// Parses one marker written by either client. Skips entries without an
 /// item or coordinates instead of failing the whole floor plan.
-FloorPlanMarker? _markerFromWire(Object? raw, int index) {
+FloorPlanMarker? _markerFromWire(
+  Object? raw,
+  int index, {
+  required bool fractions,
+}) {
   if (raw is FloorPlanMarker) return raw;
   if (raw is! Map) return null;
   final itemId = raw['itemId'];
@@ -268,9 +319,9 @@ FloorPlanMarker? _markerFromWire(Object? raw, int index) {
   if (itemId is! String || itemId.isEmpty || x is! num || y is! num) {
     return null;
   }
-  // Values within 0..1 on both axes are normalised (app cache, older app
-  // builds); anything larger is a web stage-pixel position.
-  final normalised = x <= 1 && y <= 1 && x >= 0 && y >= 0;
+  // Legacy: values within 0..1 on both axes are already stage-normalised
+  // (app cache, older app builds); anything larger is a stage pixel.
+  final normalised = fractions || (x <= 1 && y <= 1 && x >= 0 && y >= 0);
   final nx = normalised ? x.toDouble() : x / floorPlanStageWidth;
   final ny = normalised ? y.toDouble() : y / floorPlanStageHeight;
   final rawId = raw['id'];

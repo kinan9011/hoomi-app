@@ -19,6 +19,7 @@ import '../../settings/controllers/active_group_notifier.dart';
 import '../data/wardrobe_planning_repository.dart';
 import '../models/wardrobe_planning_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 /// A defensively-extracted display summary of one `GET /looks` row. Every
 /// field is best-effort — the exact wire shape of this list row was not
@@ -150,10 +151,16 @@ final wardrobeLooksControllerProvider =
       ref.watch(activeGroupIdProvider.select((id) => id));
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeLooksController(
+      final controller = WardrobeLooksController(
         repository: ref.watch(wardrobePlanningRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => wardrobeMutationOf(e, const {'look'}),
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeLooksController extends StateNotifier<WardrobeLooksState> {

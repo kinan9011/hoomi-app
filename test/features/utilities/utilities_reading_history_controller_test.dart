@@ -86,6 +86,38 @@ void main() {
       expect(ctrl.state.readings.firstWhere((r) => r.id == 'r1').value, 999);
     });
 
+    test('RH-02b: patchReading() sends a note-only update', () async {
+      when(
+        () => repo.patchReading(
+          'm1',
+          'r1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _reading('r1', 100).copyWith(note: 'swap'));
+
+      final ctrl = _build(repo);
+      ctrl.state = ctrl.state.copyWith(
+        status: ReadingHistoryStatus.loaded,
+        readings: [_reading('r1', 100)],
+      );
+
+      await ctrl.patchReading('m1', 'r1', note: 'swap');
+
+      final sent =
+          verify(
+                () => repo.patchReading(
+                  'm1',
+                  'r1',
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as MeterReadingUpdate;
+      expect(sent.toJson()['note'], 'swap');
+      expect(ctrl.state.readings.single.note, 'swap');
+    });
+
     test('RH-03: patchReading() without args throws ArgumentError', () async {
       final ctrl = _build(repo);
       ctrl.state = ctrl.state.copyWith(
@@ -147,32 +179,38 @@ void main() {
       );
     }
 
-    test('oldest-first server: loads the last pages, newest first', () async {
-      // 7 readings, server pages of 3 ascending: [0,1,2] [3,4,5] [6].
-      stubPage(1, days([0, 1, 2]), 7);
-      stubPage(2, days([3, 4, 5]), 7);
-      stubPage(3, days([6]), 7);
+    test('load() makes one request for page 1 (order=desc)', () async {
+      stubPage(1, days([6, 5, 4]), 7);
 
       final ctrl = _build(repo);
       await ctrl.load();
 
-      expect(ctrl.state.readings.map((r) => r.id), ['r6', 'r5', 'r4', 'r3']);
+      expect(ctrl.state.readings.map((r) => r.id), ['r6', 'r5', 'r4']);
+      expect(ctrl.state.currentPage, 1);
+      verify(
+        () => repo.fetchReadings(
+          'm1',
+          page: any(named: 'page'),
+          limit: any(named: 'limit'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    });
+
+    test('an empty page past the end stops paging', () async {
+      // A reading was deleted elsewhere: total says 4, page 2 is empty.
+      stubPage(1, days([6, 5, 4]), 4);
+      stubPage(2, const [], 3);
+
+      final ctrl = _build(repo);
+      await ctrl.load();
       expect(ctrl.state.hasMore, isTrue);
 
       await ctrl.loadMore();
-      expect(ctrl.state.readings.map((r) => r.id), [
-        'r6',
-        'r5',
-        'r4',
-        'r3',
-        'r2',
-        'r1',
-        'r0',
-      ]);
       expect(ctrl.state.hasMore, isFalse);
     });
 
-    test('newest-first server: pages forward unchanged', () async {
+    test('pages forward, newest first', () async {
       stubPage(1, days([6, 5, 4]), 6);
       stubPage(2, days([3, 2, 1]), 6);
 

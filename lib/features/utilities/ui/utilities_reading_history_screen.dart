@@ -271,6 +271,15 @@ class _ReadingRow extends StatelessWidget {
                         color: colors.ink,
                       ),
                     ),
+                    if (reading.note.isNotEmpty) ...[
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Text(
+                        reading.note,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 13, color: colors.inkSoft),
+                      ),
+                    ],
                   ],
                 ),
               ),

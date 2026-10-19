@@ -75,6 +75,12 @@ class CsvImportRowException implements Exception {
 
 const List<String> _requiredCsvHeader = ['readingAt', 'value', 'readingType'];
 
+/// Trims a header cell and maps the server export's snake_case names
+/// (`reading_at`, `device_id`) to the camelCase keys the importer reads, so an
+/// exported file imports back unchanged.
+String normalizeCsvHeader(String h) =>
+    h.trim().replaceAllMapped(RegExp(r'_([a-z])'), (m) => m[1]!.toUpperCase());
+
 ({List<String> header, List<List<String>> rows, List<String> warnings})
 _parseRawCsv(String text) {
   final warnings = <String>[];
@@ -90,7 +96,7 @@ _parseRawCsv(String text) {
     );
   }
   final rawHeader = _splitCsvLine(lines.first);
-  final header = rawHeader.map((h) => h.trim()).toList(growable: false);
+  final header = rawHeader.map(normalizeCsvHeader).toList(growable: false);
   final rows = <List<String>>[];
   for (var i = 1; i < lines.length; i++) {
     rows.add(_splitCsvLine(lines[i]));

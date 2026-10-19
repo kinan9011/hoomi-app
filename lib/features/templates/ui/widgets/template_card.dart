@@ -77,14 +77,22 @@ class TemplateCard extends ConsumerWidget {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontWeight: FontWeight.w700, color: colors.ink),
         ),
-        subtitle: description.isEmpty
-            ? null
-            : Text(
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (description.isNotEmpty)
+              Text(
                 description,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: colors.inkMuted),
               ),
+            Text(
+              l10n.templatesUsageCount(template.usageCount),
+              style: TextStyle(color: colors.inkMuted),
+            ),
+          ],
+        ),
         trailing: actions.isEmpty
             ? null
             : PopupMenuButton<_TemplateAction>(

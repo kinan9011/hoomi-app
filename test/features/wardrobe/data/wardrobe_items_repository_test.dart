@@ -772,8 +772,8 @@ void main() {
       );
     });
 
-    test('fetchToday hits GET /wear/today with the device tz and reads '
-        'worn_today_count (WR3)', () async {
+    test('fetchToday hits GET /wear/today with the local date and device tz '
+        'and reads worn_today_count (WR3)', () async {
       adapter.responseData = {
         'items': [
           {
@@ -790,7 +790,11 @@ void main() {
       final today = await repository.fetchToday(now: now);
       expect(adapter.lastRequest?.path, '/api/v1/wardrobe/wear/today');
       final tz = wardrobeTzParam(now);
-      expect(adapter.lastRequest?.queryParameters, {'tz': ?tz});
+      final ymd =
+          '${now.year.toString().padLeft(4, '0')}-'
+          '${now.month.toString().padLeft(2, '0')}-'
+          '${now.day.toString().padLeft(2, '0')}';
+      expect(adapter.lastRequest?.queryParameters, {'today': ymd, 'tz': ?tz});
       if (tz != null) {
         expect(today.items.first.wornTodayCount, 2);
         expect(today.wornTodayTotal, 1);

@@ -19,42 +19,33 @@ final subscriptionTrackerUpcomingProvider =
       return ref.watch(subscriptionTrackerRepositoryProvider).fetchUpcoming();
     });
 
-/// Query object for monthly history. Only [months] reaches the backend;
-/// the other fields are ignored server-side (see
+/// Query object for monthly history: [months] plus the same filters the
+/// expenses breakdown applies (sent to the server, see
 /// `SubscriptionTrackerRepository.fetchMonthlyHistory`).
 class SubscriptionHistoryQuery {
   const SubscriptionHistoryQuery({
     this.months = 12,
-    this.from,
-    this.to,
     this.category,
     this.active,
+    this.pausedOnly = false,
   });
 
   final int months;
-  final DateTime? from;
-  final DateTime? to;
   final String? category;
   final bool? active;
+  final bool pausedOnly;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is SubscriptionHistoryQuery &&
-          runtimeType == other.runtimeType &&
           months == other.months &&
-          from == other.from &&
-          to == other.to &&
           category == other.category &&
-          active == other.active;
+          active == other.active &&
+          pausedOnly == other.pausedOnly;
 
   @override
-  int get hashCode =>
-      months.hashCode ^
-      from.hashCode ^
-      to.hashCode ^
-      category.hashCode ^
-      active.hashCode;
+  int get hashCode => Object.hash(months, category, active, pausedOnly);
 }
 
 /// Variable months spend history.
@@ -65,10 +56,11 @@ final subscriptionTrackerMonthlyHistoryProvider = FutureProvider.autoDispose
           .watch(subscriptionTrackerRepositoryProvider)
           .fetchMonthlyHistory(
             months: query.months,
-            from: query.from,
-            to: query.to,
-            category: query.category,
-            active: query.active,
+            filter: SubscriptionListQuery(
+              category: query.category,
+              active: query.active,
+              pausedOnly: query.pausedOnly,
+            ),
           );
     });
 

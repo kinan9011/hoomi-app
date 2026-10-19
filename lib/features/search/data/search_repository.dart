@@ -15,7 +15,8 @@ final searchRepositoryProvider = Provider<SearchRepository>(
 /// [kind] is `item`, `location`, `tag`, `maintenance` or a module kind such
 /// as `pantry.food`, `wardrobe.item`, `utilities.meter`. [id] is the id the
 /// kind's detail route takes (wardrobe: the host item id; maintenance: the
-/// entry id).
+/// entry id). [parentId] is the owner's id where the hit has one: the item
+/// on `maintenance` hits, the meter on `utilities.contract` hits.
 @immutable
 class SearchHit {
   const SearchHit({
@@ -23,6 +24,7 @@ class SearchHit {
     required this.id,
     required this.title,
     this.subtitle = '',
+    this.parentId,
   });
 
   factory SearchHit.fromJson(Map<String, dynamic> json) => SearchHit(
@@ -30,12 +32,17 @@ class SearchHit {
     id: json['id'] as String? ?? '',
     title: json['title'] as String? ?? '',
     subtitle: json['subtitle'] as String? ?? '',
+    parentId: switch (json['parentId']) {
+      final String id when id.isNotEmpty => id,
+      _ => null,
+    },
   );
 
   final String kind;
   final String id;
   final String title;
   final String subtitle;
+  final String? parentId;
 }
 
 /// The server's global search: one call across every module the user may
@@ -66,8 +73,8 @@ class SearchRepository {
         .toList(growable: false);
   }
 
-  /// The item a maintenance entry belongs to (`GET /maintenance/{id}`):
-  /// search hits carry only the entry id.
+  /// The item a maintenance entry belongs to (`GET /maintenance/{id}`), for
+  /// hits from a server that sends no `parentId`.
   Future<String?> maintenanceItemId(String entryId) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(ItemsApiPaths.maintenance(entryId)),

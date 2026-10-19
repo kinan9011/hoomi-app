@@ -195,6 +195,7 @@ _$WardrobeItemImpl _$$WardrobeItemImplFromJson(
   groupId: json['group_id'] as String,
   name: json['name'] as String,
   description: json['description'] as String?,
+  brand: json['brand'] as String?,
   attributes: WardrobeItemAttributes.fromJson(
     json['attributes'] as Map<String, dynamic>,
   ),
@@ -213,6 +214,7 @@ Map<String, dynamic> _$$WardrobeItemImplToJson(_$WardrobeItemImpl instance) =>
       'group_id': instance.groupId,
       'name': instance.name,
       'description': instance.description,
+      'brand': instance.brand,
       'attributes': instance.attributes.toJson(),
       'long_tail': instance.longTail,
       'purchase': instance.purchase?.toJson(),

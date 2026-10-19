@@ -611,7 +611,7 @@ class CachedLocationsRepository implements LocationsRepository {
   }
 
   @override
-  Future<void> updateFloorPlanMarkers(
+  Future<FloorPlan?> updateFloorPlanMarkers(
     String locationId,
     List<FloorPlanMarker> markers, {
     CancelToken? cancelToken,
@@ -619,11 +619,20 @@ class CachedLocationsRepository implements LocationsRepository {
     final g = _gid();
     final id = 'floor:$locationId';
     final cached = g == null ? null : await _read(g, _floorPlanType, id);
-    Future<void> writeMarkers(List<FloorPlanMarker> list) async {
+    Future<void> writeMarkers(
+      List<FloorPlanMarker> list, [
+      FloorPlan? saved,
+    ]) async {
       if (g == null || _gid() != g) return;
+      if (saved != null) {
+        await _write(g, _floorPlanType, id, saved.toJson());
+        return;
+      }
       if (cached == null || cached['present'] == false) return;
       try {
-        final plan = FloorPlan.fromJson(cached).copyWith(markers: list);
+        final plan = FloorPlan.fromJson(
+          cached,
+        ).copyWith(markers: list, markersVersion: floorPlanMarkersFractions);
         await _write(g, _floorPlanType, id, plan.toJson());
       } catch (_) {
         await _drop(g, _floorPlanType, id);
@@ -632,13 +641,13 @@ class CachedLocationsRepository implements LocationsRepository {
 
     final outbox = _outbox;
     if (outbox == null) {
-      await _inner.updateFloorPlanMarkers(
+      final saved = await _inner.updateFloorPlanMarkers(
         locationId,
         markers,
         cancelToken: cancelToken,
       );
-      await writeMarkers(markers);
-      return;
+      await writeMarkers(markers, saved);
+      return saved;
     }
     // Offline: the PUT replaces the whole list, so each queued row carries
     // the full list and replays in order (last one wins).
@@ -653,7 +662,7 @@ class CachedLocationsRepository implements LocationsRepository {
       },
     );
     try {
-      await outbox.dispatch(
+      final saved = await outbox.dispatch(
         record,
         () => _inner.updateFloorPlanMarkers(
           locationId,
@@ -661,6 +670,8 @@ class CachedLocationsRepository implements LocationsRepository {
           cancelToken: cancelToken,
         ),
       );
+      if (saved != null) await writeMarkers(markers, saved);
+      return saved;
     } on QueuedOfflineException {
       rethrow;
     } catch (_) {

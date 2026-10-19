@@ -88,49 +88,105 @@ void main() {
     expect(controller.state.accepted, {'name': true, 'price': false});
   });
 
-  test(
-    'apply sends field_key/status per current toggle state and stores prefill',
-    () async {
-      when(
-        () => repository.stagePaste(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => stagedPreview);
-      await controller.stagePaste('Brand: X');
-      controller.toggleField('price'); // reject price
+  test('apply sends field_key/status per current toggle state', () async {
+    when(
+      () =>
+          repository.stagePaste(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => stagedPreview);
+    await controller.stagePaste('Brand: X');
+    controller.toggleField('price'); // reject price
 
-      when(
-        () => repository.apply(
-          'src-1',
-          any(that: hasLength(2)),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => 'item-9');
+    when(
+      () => repository.apply(
+        'src-1',
+        any(that: hasLength(2)),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => 'item-9');
 
-      final ok = await controller.apply();
+    final ok = await controller.apply();
 
-      expect(ok, isTrue);
-      expect(controller.state.stage, WardrobeImportStage.done);
-      expect(controller.state.createdItemId, 'item-9');
-      // Only the accepted field is carried into the prefill.
-      expect(controller.state.prefill, {'name': 'Wool coat'});
+    expect(ok, isTrue);
+    expect(controller.state.stage, WardrobeImportStage.done);
+    expect(controller.state.createdItemId, 'item-9');
 
-      final captured =
-          verify(
-                () => repository.apply(
-                  'src-1',
-                  captureAny(),
-                  cancelToken: any(named: 'cancelToken'),
-                ),
-              ).captured.single
-              as List<WardrobeImportDecision>;
-      expect(captured, [
-        const WardrobeImportDecision(fieldKey: 'name', status: 'accepted'),
-        const WardrobeImportDecision(fieldKey: 'price', status: 'rejected'),
-      ]);
-    },
-  );
+    final captured =
+        verify(
+              () => repository.apply(
+                'src-1',
+                captureAny(),
+                cancelToken: any(named: 'cancelToken'),
+              ),
+            ).captured.single
+            as List<WardrobeImportDecision>;
+    expect(captured, [
+      const WardrobeImportDecision(fieldKey: 'name', status: 'accepted'),
+      const WardrobeImportDecision(fieldKey: 'price', status: 'rejected'),
+    ]);
+  });
+
+  test('apply copies only the picked URL images, first as cover, and counts '
+      'failures without failing the apply', () async {
+    when(
+      () => repository.stageUrl(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => stagedPreview.copyWith(
+        sourceType: 'url',
+        images: const ['https://a/1.jpg', 'https://a/2.jpg', 'https://a/3.jpg'],
+      ),
+    );
+    when(
+      () => repository.apply(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => 'item-1');
+    when(
+      () => repository.attachImageFromUrl(
+        any(),
+        any(),
+        isCover: any(named: 'isCover'),
+        sortOrder: any(named: 'sortOrder'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => repository.attachImageFromUrl(
+        any(),
+        'https://a/3.jpg',
+        isCover: any(named: 'isCover'),
+        sortOrder: any(named: 'sortOrder'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenThrow(const FormatException('not an image'));
+
+    await controller.stageUrl('https://a/p');
+    expect(controller.state.selectedImages, hasLength(3));
+    controller.toggleImage('https://a/2.jpg');
+
+    expect(await controller.apply(), isTrue);
+    verify(
+      () => repository.attachImageFromUrl(
+        'item-1',
+        'https://a/1.jpg',
+        isCover: true,
+        sortOrder: 0,
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+    verifyNever(
+      () => repository.attachImageFromUrl(
+        any(),
+        'https://a/2.jpg',
+        isCover: any(named: 'isCover'),
+        sortOrder: any(named: 'sortOrder'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    );
+    expect(controller.state.stage, WardrobeImportStage.done);
+    expect(controller.state.failedImageCount, 1);
+  });
 
   test('a zero-source-id preview cannot be applied', () async {
     when(

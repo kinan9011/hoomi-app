@@ -104,11 +104,8 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
   final UtilitiesRepository _repository;
   final CancelToken _cancelToken;
 
-  /// True when the server pages oldest-first. The readings list endpoint
-  /// returns ASC with a fixed page size and ignores `order`, so the newest
-  /// readings sit on the last page; paging then walks backwards.
-  bool _serverAscending = false;
-
+  /// Pages arrive newest-first (`order=desc`); merging dedupes by id because
+  /// a reading added meanwhile shifts the next page by one.
   static List<MeterReadingOut> _newestFirst(Iterable<MeterReadingOut> items) {
     final byId = <String, MeterReadingOut>{for (final r in items) r.id: r};
     return byId.values.toList()
@@ -128,43 +125,12 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
         limit: state.pageSize,
         cancelToken: _cancelToken,
       );
-      final items = first.items;
-      _serverAscending =
-          items.length > 1 &&
-          items.first.readingAt.isBefore(items.last.readingAt);
-      var readings = items;
-      var currentPage = 1;
-      if (_serverAscending && first.total > items.length && items.isNotEmpty) {
-        final size = items.length;
-        currentPage = (first.total + size - 1) ~/ size;
-        final last = await _repository.fetchReadings(
-          state.meterId,
-          page: currentPage,
-          limit: state.pageSize,
-          cancelToken: _cancelToken,
-        );
-        readings = last.items;
-        // A short last page: also pull the one before it so the screen has a
-        // full page of recent readings.
-        if (last.items.length < size && currentPage > 1) {
-          currentPage -= 1;
-          final prev = currentPage == 1
-              ? items
-              : (await _repository.fetchReadings(
-                  state.meterId,
-                  page: currentPage,
-                  limit: state.pageSize,
-                  cancelToken: _cancelToken,
-                )).items;
-          readings = [...readings, ...prev];
-        }
-      }
       state = state.copyWith(
-        status: readings.isEmpty
+        status: first.items.isEmpty
             ? ReadingHistoryStatus.empty
             : ReadingHistoryStatus.loaded,
-        readings: _newestFirst(readings),
-        currentPage: currentPage,
+        readings: _newestFirst(first.items),
+        currentPage: 1,
         totalCount: first.total,
       );
     } on DioException catch (e) {
@@ -183,10 +149,7 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
   /// Append the next (older) page to the existing list.
   Future<void> loadMore() async {
     if (!state.hasMore || state.isLoadingMore) return;
-    final nextPage = _serverAscending
-        ? state.currentPage - 1
-        : state.currentPage + 1;
-    if (nextPage < 1) return;
+    final nextPage = state.currentPage + 1;
 
     state = state.copyWith(isLoadingMore: true);
     try {
@@ -196,11 +159,14 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
         limit: state.pageSize,
         cancelToken: _cancelToken,
       );
+      final readings = _newestFirst([...state.readings, ...page.items]);
       state = state.copyWith(
-        readings: _newestFirst([...state.readings, ...page.items]),
+        readings: readings,
         currentPage: nextPage,
-        totalCount: page.total,
+        // Past the end (rows deleted meanwhile): stop paging.
+        totalCount: page.items.isEmpty ? readings.length : page.total,
         isLoadingMore: false,
+        isLoadingMoreError: false,
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -284,10 +250,11 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
     String readingId, {
     double? value,
     DateTime? readingAt,
+    String? note,
   }) async {
-    if (value == null && readingAt == null) {
+    if (value == null && readingAt == null && note == null) {
       throw ArgumentError(
-        'patchReading requires at least one of value or readingAt',
+        'patchReading requires at least one of value, readingAt or note',
       );
     }
     final prev = state.readings;
@@ -302,7 +269,7 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
       final updated = await _repository.patchReading(
         meterId,
         readingId,
-        MeterReadingUpdate(value: value, readingAt: readingAt),
+        MeterReadingUpdate(value: value, readingAt: readingAt, note: note),
         cancelToken: _cancelToken,
       );
       if (!mounted) return;

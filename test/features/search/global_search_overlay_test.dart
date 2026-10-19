@@ -54,12 +54,28 @@ class _FakeSearchRepository extends SearchRepository {
     return hits;
   }
 
+  int maintenanceLookups = 0;
+
   @override
-  Future<String?> maintenanceItemId(String entryId) async => maintenanceItem;
+  Future<String?> maintenanceItemId(String entryId) async {
+    maintenanceLookups++;
+    return maintenanceItem;
+  }
 }
 
-SearchHit _hit(String kind, String id, String title, [String subtitle = '']) =>
-    SearchHit(kind: kind, id: id, title: title, subtitle: subtitle);
+SearchHit _hit(
+  String kind,
+  String id,
+  String title, [
+  String subtitle = '',
+  String? parentId,
+]) => SearchHit(
+  kind: kind,
+  id: id,
+  title: title,
+  subtitle: subtitle,
+  parentId: parentId,
+);
 
 void main() {
   late _FakeSearchRepository repo;
@@ -120,6 +136,15 @@ void main() {
           path: '/items/:id',
           builder: (_, state) =>
               Text('item page ${state.pathParameters['id']}'),
+        ),
+        GoRoute(
+          path: '/utilities',
+          builder: (_, _) => const Text('utilities home'),
+        ),
+        GoRoute(
+          path: '/utilities/meters/:id',
+          builder: (_, state) =>
+              Text('meter page ${state.pathParameters['id']}'),
         ),
       ],
     );
@@ -419,6 +444,61 @@ void main() {
 
     expect(find.byType(GlobalSearchOverlay), findsNothing);
     expect(router.routeInformationProvider.value.uri.path, '/items/i-9');
+    expect(repo.maintenanceLookups, 1);
+  });
+
+  testWidgets('SRCH-17c: a maintenance hit with parentId opens its item '
+      'without a lookup', (tester) async {
+    repo.hits = [_hit('maintenance', 'm-1', 'Filter check', 'Fridge', 'i-4')];
+    final router = await pumpRouted(tester);
+    await tester.enterText(find.byType(TextField), 'filter');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(find.text('Filter check'));
+    await tester.pumpAndSettle();
+
+    expect(router.routeInformationProvider.value.uri.path, '/items/i-4');
+    expect(repo.maintenanceLookups, 0);
+  });
+
+  testWidgets('SRCH-17d: a contract hit opens its meter, or utilities home '
+      'without parentId', (tester) async {
+    repo.hits = [
+      _hit('utilities.contract', 'c-1', 'Grid power', '', 'mt-2'),
+      _hit('utilities.contract', 'c-2', 'Old water'),
+    ];
+    final router = await pumpRouted(tester);
+    await tester.enterText(find.byType(TextField), 'contract');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(find.text('Grid power'));
+    await tester.pumpAndSettle();
+    expect(
+      router.routeInformationProvider.value.uri.path,
+      '/utilities/meters/mt-2',
+    );
+
+    router.go('/');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'contract');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.text('Old water'));
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/utilities');
+  });
+
+  test('SearchHit.fromJson reads parentId; empty or missing is null', () {
+    SearchHit parse(Object? parentId) => SearchHit.fromJson({
+      'kind': 'maintenance',
+      'id': 'm-1',
+      'title': 't',
+      'parentId': ?parentId,
+    });
+    expect(parse('i-1').parentId, 'i-1');
+    expect(parse('').parentId, isNull);
+    expect(parse(null).parentId, isNull);
   });
 
   testWidgets('SRCH-18: Escape closes the overlay', (tester) async {

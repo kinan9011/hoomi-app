@@ -23,8 +23,9 @@ class ReportsRepository {
     String? lang,
     CancelToken? cancelToken,
   }) async {
-    // [lang] localizes headings and the date (en/de; others fall back to
-    // English server-side). Location filters include sub-locations.
+    // [lang] localizes headings and the date (en/de/ar, Arabic is RTL;
+    // others fall back to English server-side). Location filters include
+    // sub-locations.
     final queryParameters = <String, dynamic>{};
     if (lang != null && lang.isNotEmpty) queryParameters['lang'] = lang;
     if (locationIds.isNotEmpty) {

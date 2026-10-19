@@ -218,21 +218,28 @@ class LocationsRepository {
     return FloorPlan.fromJson(response.data ?? const {});
   }
 
-  Future<void> updateFloorPlanMarkers(
+  /// Replaces the markers (x/y as image fractions). Returns the saved plan
+  /// (L2: 200 with the body); null if the server sent none (older 204).
+  /// Invalid markers are a 422 [ValidationException].
+  Future<FloorPlan?> updateFloorPlanMarkers(
     String locationId,
     List<FloorPlanMarker> markers, {
     CancelToken? cancelToken,
   }) async {
-    // ponytail: marker PUT response shape varies (204 / partial). Controller
-    // already holds the full FloorPlan in state and the exact marker list it
-    // just sent, so it builds the new state locally — no response parsing.
-    await _guard(
-      () => _dio.put<void>(
+    final response = await _guard(
+      () => _dio.put<Object?>(
         LocationsApiPaths.floorPlanMarkers(locationId),
-        data: {'markers': markers.map((m) => m.toApiJson()).toList()},
+        data: {
+          'markers': markers.map((m) => m.toApiJson()).toList(),
+          'units': 'fraction',
+        },
         cancelToken: cancelToken,
       ),
     );
+    final data = response.data;
+    return data is Map<String, dynamic> && data.isNotEmpty
+        ? FloorPlan.fromJson(data)
+        : null;
   }
 
   Future<void> deleteFloorPlan(

@@ -23,6 +23,7 @@ import '../../../core/logging/logs.dart';
 import '../data/wardrobe_items_repository.dart';
 import '../models/wardrobe_core_models.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeItemDetailStatus {
   initial,
@@ -185,11 +186,17 @@ final wardrobeItemDetailControllerProvider = StateNotifierProvider.autoDispose
     ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeItemDetailController(
+      final controller = WardrobeItemDetailController(
         itemId: itemId,
         repository: ref.watch(wardrobeItemsRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => wardrobeMutationOf(e, const {'photo'}, id: itemId),
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeItemDetailController

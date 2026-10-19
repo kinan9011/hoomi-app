@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/widgets/hoomi_color_picker_field.dart';
@@ -79,10 +80,12 @@ class _StubFilaments extends PrintingFilamentsController {
 
   FilamentCreate? lastCreate;
   FilamentUpdate? lastUpdate;
+  Object? createError;
 
   @override
   Future<FilamentOut> createFilament(FilamentCreate request) async {
     lastCreate = request;
+    if (createError != null) throw createError!;
     return FilamentOut(
       id: 'mat-new',
       name: request.name,
@@ -350,6 +353,39 @@ void main() {
 
       expect(filaments.lastCreate, isNotNull);
       expect(filaments.lastCreate!.externalId, isNull);
+    });
+
+    testWidgets('a 422 on save shows the server message', (tester) async {
+      final filaments =
+          _StubFilaments(repository: _repo(), cancelToken: CancelToken())
+            ..createError = const ValidationException(
+              message: 'invalid filament type "x" (must be filament or resin)',
+            );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material Name'),
+        'PLA Pro',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material Type'),
+        'PLA',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Density (g/cm3)'),
+        '1.24',
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Create Material'),
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('invalid filament type "x" (must be filament or resin)'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('colors[] capped at 5: picker hidden, chip delete re-enables', (

@@ -7,12 +7,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
 import 'package:hoomi_app/core/websocket/websocket_provider.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_trip_detail_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_looks_controller.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_trips_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_ws_reload.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_planning_repository.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_trips_repository.dart';
+import 'package:hoomi_app/features/wardrobe/models/wardrobe_planning_models.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_secondary_models.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockTripsRepository extends Mock implements WardrobeTripsRepository {}
+
+class _MockPlanningRepository extends Mock
+    implements WardrobePlanningRepository {}
 
 final _trip = WardrobeTrip(
   id: 't-1',
@@ -26,15 +33,18 @@ final _trip = WardrobeTrip(
 
 void main() {
   late _MockTripsRepository repo;
+  late _MockPlanningRepository planning;
   late StreamController<WsEvent> events;
   late ProviderContainer container;
 
   setUp(() {
     repo = _MockTripsRepository();
+    planning = _MockPlanningRepository();
     events = StreamController<WsEvent>.broadcast();
     container = ProviderContainer(
       overrides: [
         wardrobeTripsRepositoryProvider.overrideWithValue(repo),
+        wardrobePlanningRepositoryProvider.overrideWithValue(planning),
         wsEventStreamProvider.overrideWith((ref) => events.stream),
       ],
     );
@@ -44,6 +54,9 @@ void main() {
     when(
       () => repo.fetchTrip('t-1', cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => WardrobeTripDetailResponse(trip: _trip));
+    when(
+      () => planning.fetchLooks(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const WardrobeLookListResponse());
   });
 
   tearDown(() async {
@@ -91,6 +104,50 @@ void main() {
     await emit(const [WsEvent.wardrobeTripMutation()]);
     verify(
       () => repo.fetchTrip('t-1', cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+  });
+
+  test('wardrobeMutationOf matches the entity (and id), or a bare resync', () {
+    const look = WsEvent.wardrobeMutation(
+      entity: 'look',
+      action: 'update',
+      id: 'l-1',
+    );
+    expect(wardrobeMutationOf(look, const {'look'}), isTrue);
+    expect(wardrobeMutationOf(look, const {'look'}, id: 'l-1'), isTrue);
+    expect(wardrobeMutationOf(look, const {'look'}, id: 'l-2'), isFalse);
+    expect(wardrobeMutationOf(look, const {'rule'}), isFalse);
+    expect(
+      wardrobeMutationOf(const WsEvent.wardrobeMutation(), const {'share'}),
+      isTrue,
+    );
+    expect(
+      wardrobeMutationOf(
+        const WsEvent.wardrobeTripMutation(entity: 'look'),
+        const {'look'},
+      ),
+      isFalse,
+    );
+  });
+
+  test('the looks list reloads on look events only (WR2 follow-up)', () async {
+    container.listen(wardrobeLooksControllerProvider, (_, _) {});
+    await Future<void>.delayed(Duration.zero);
+    clearInteractions(planning);
+
+    await emit(const [
+      WsEvent.wardrobeMutation(entity: 'rule', action: 'create'),
+      WsEvent.wardrobeMutation(entity: 'share', action: 'revoke'),
+    ]);
+    verifyNever(
+      () => planning.fetchLooks(cancelToken: any(named: 'cancelToken')),
+    );
+
+    await emit(const [
+      WsEvent.wardrobeMutation(entity: 'look', action: 'clone', id: 'l-1'),
+    ]);
+    verify(
+      () => planning.fetchLooks(cancelToken: any(named: 'cancelToken')),
     ).called(1);
   });
 }

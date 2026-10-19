@@ -282,7 +282,7 @@ void main() {
           any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer((_) async {});
+      ).thenAnswer((_) async => null);
       const marker = FloorPlanMarker(id: 'm1', x: 0.5, y: 0.5, itemId: 'i1');
 
       await outbox.enqueue(

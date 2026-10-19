@@ -16,6 +16,7 @@ import 'wardrobe_dashboard_controller.dart';
 import 'wardrobe_item_detail_controller.dart';
 import 'wardrobe_items_controller.dart';
 import 'wardrobe_mutation_status.dart';
+import 'wardrobe_ws_reload.dart';
 
 enum WardrobeResaleControllerStatus { initial, loading, loaded, failure }
 
@@ -173,12 +174,18 @@ final wardrobeResaleControllerProvider = StateNotifierProvider.autoDispose
     ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WardrobeResaleController(
+      final controller = WardrobeResaleController(
         itemId: itemId,
         repository: ref.watch(wardrobeResaleRepositoryProvider),
         cancelToken: cancelToken,
         ref: ref,
       )..load();
+      wardrobeReloadOnEvents(
+        ref,
+        (e) => wardrobeMutationOf(e, const {'resale'}, id: itemId),
+        controller.refresh,
+      );
+      return controller;
     });
 
 class WardrobeResaleController extends StateNotifier<WardrobeResaleState> {

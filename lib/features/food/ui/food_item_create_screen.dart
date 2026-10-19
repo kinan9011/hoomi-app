@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -49,12 +50,9 @@ class FoodItemCreateScreen extends ConsumerStatefulWidget {
 class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   static const double _contentMaxWidth = 1120;
   static const double _wideLayoutBreakpoint = 900;
-  static const _scannerImageHosts = [
-    'world.openfoodfacts.org',
-    'images.openfoodfacts.org',
-    'static.openfoodfacts.org',
-    'fr.openfoodfacts.org',
-  ];
+  // Any OpenFoodFacts subdomain: lookups also return regional hosts
+  // (de./uk.openfoodfacts.org) and the .net mirror.
+  static const _scannerImageHosts = ['openfoodfacts.org', 'openfoodfacts.net'];
 
   final _formKey = GlobalKey<FormState>();
   final _scrollController = ScrollController();
@@ -66,6 +64,8 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   final _nameCtrl = TextEditingController();
   final _descCtrl = TextEditingController();
   final _barcodeCtrl = TextEditingController();
+  final _brandCtrl = TextEditingController();
+  final _packageSizeCtrl = TextEditingController();
   final _notesCtrl = TextEditingController();
   final _lowStockCtrl = TextEditingController(text: '0');
   final _batchQtyCtrl = TextEditingController();
@@ -80,6 +80,17 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   String? _selectedLocationId;
   String _icon = '';
   String _imageURL = '';
+
+  /// Brand / package size as loaded for edit: unchanged values are left out
+  /// of the PUT so the server keeps them (FB3), even if this copy was stale.
+  String _loadedBrand = '';
+  String _loadedPackageSize = '';
+
+  /// Facts from the last barcode lookup (FB3). Null = none scanned, so an
+  /// edit leaves the stored values alone.
+  List<String>? _scannedAllergens;
+  String? _scannedNutriScore;
+  FoodNutriments? _scannedNutriments;
   DateTime? _batchExpiryDate;
   DateTime? _batchPurchaseDate;
   bool _batchExpanded = false;
@@ -92,6 +103,8 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     _nameCtrl,
     _descCtrl,
     _barcodeCtrl,
+    _brandCtrl,
+    _packageSizeCtrl,
     _notesCtrl,
     _lowStockCtrl,
     _batchQtyCtrl,
@@ -159,6 +172,8 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     _nameCtrl.text = detail.name;
     _descCtrl.text = detail.description;
     _barcodeCtrl.text = detail.barcode;
+    _brandCtrl.text = _loadedBrand = detail.brand;
+    _packageSizeCtrl.text = _loadedPackageSize = detail.packageSize;
     _notesCtrl.text = detail.notes;
     _selectedUnit = detail.unit;
     _selectedCategoryId = detail.category?.id;
@@ -179,10 +194,8 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       _nameCtrl.text = params['name'] ?? _nameCtrl.text;
       _barcodeCtrl.text = params['barcode'] ?? _barcodeCtrl.text;
       _descCtrl.text = params['description'] ?? _descCtrl.text;
-      final imageURL = params['imageUrl'];
-      if (imageURL != null && _isAllowedScannerImageHost(imageURL)) {
-        _imageURL = imageURL;
-      }
+      final imageURL = _scannerImageURL(params['imageUrl']);
+      if (imageURL != null) _imageURL = imageURL;
       if ((params['barcode'] != null || params['name'] != null) &&
           _batchQtyCtrl.text.isEmpty) {
         _batchQtyCtrl.text = '1';
@@ -193,12 +206,20 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     _updateDirty();
   }
 
-  bool _isAllowedScannerImageHost(String url) {
-    final parsed = Uri.tryParse(url);
-    if (parsed == null || parsed.scheme != 'https') return false;
-    return _scannerImageHosts.any(
-      (host) => parsed.host == host || parsed.host.endsWith('.$host'),
+  /// The lookup image as an https URL, or null when it is not an
+  /// OpenFoodFacts image. Some products still carry http:// URLs, which
+  /// Android/iOS refuse to load, so they are upgraded.
+  String? _scannerImageURL(String? url) {
+    final parsed = Uri.tryParse(url?.trim() ?? '');
+    if (parsed == null ||
+        (parsed.scheme != 'https' && parsed.scheme != 'http')) {
+      return null;
+    }
+    final host = parsed.host.toLowerCase();
+    final allowed = _scannerImageHosts.any(
+      (root) => host == root || host.endsWith('.$root'),
     );
+    return allowed ? parsed.replace(scheme: 'https').toString() : null;
   }
 
   // ─── Build ──────────────────────────────────────────────────────────────
@@ -394,6 +415,25 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           FoodBarcodeField(
             controller: _barcodeCtrl,
             onScanned: _onBarcodeScanned,
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          _ResponsivePair(
+            first: TextFormField(
+              controller: _brandCtrl,
+              textInputAction: TextInputAction.next,
+              textCapitalization: TextCapitalization.words,
+              inputFormatters: [LengthLimitingTextInputFormatter(200)],
+              decoration: InputDecoration(labelText: l10n.foodBrandLabel),
+            ),
+            second: TextFormField(
+              controller: _packageSizeCtrl,
+              textInputAction: TextInputAction.next,
+              inputFormatters: [LengthLimitingTextInputFormatter(100)],
+              decoration: InputDecoration(
+                labelText: l10n.foodPackageSizeLabel,
+                hintText: l10n.foodPackageSizeHint,
+              ),
+            ),
           ),
           const SizedBox(height: HoomiSpacing.md),
           TextFormField(
@@ -712,15 +752,27 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         if (_descCtrl.text.trim().isEmpty) {
           _descCtrl.text = result.description;
         }
-        if (_imageURL.isEmpty && _isAllowedScannerImageHost(result.imageURL)) {
-          _imageURL = result.imageURL;
+        if (_brandCtrl.text.trim().isEmpty) _brandCtrl.text = result.brand;
+        // The label's package size ("400 g"), not the stock quantity.
+        if (_packageSizeCtrl.text.trim().isEmpty) {
+          _packageSizeCtrl.text = result.quantity;
         }
+        final scannedImage = _scannerImageURL(result.imageURL);
+        if (_imageURL.isEmpty && scannedImage != null) {
+          _imageURL = scannedImage;
+        }
+        // Facts of the scanned product replace the old ones.
+        _scannedAllergens = result.allergens;
+        _scannedNutriScore = result.nutriScore;
+        _scannedNutriments = result.nutrimentsPer100g;
       });
       _showSnackBar(l10n.foodBarcodeFilled);
     } on NotFoundException {
       if (mounted) _showSnackBar(l10n.foodBarcodeNotFound);
+    } on ValidationException {
+      if (mounted) _showSnackBar(l10n.foodBarcodeInvalidForLookup);
     } catch (_) {
-      // 429 (rate limit), 503 (OpenFoodFacts down) or offline.
+      // 429 (rate limit), 502/503 (OpenFoodFacts failing or down) or offline.
       if (mounted) _showSnackBar(l10n.foodBarcodeLookupUnavailable);
     }
   }
@@ -862,6 +914,11 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
             notes: _notesCtrl.text.trim(),
             icon: _icon,
             imageURL: _imageURL,
+            brand: _changedOrNull(_brandCtrl, _loadedBrand),
+            packageSize: _changedOrNull(_packageSizeCtrl, _loadedPackageSize),
+            allergens: _scannedAllergens,
+            nutriScore: _scannedNutriScore,
+            nutrimentsPer100g: _scannedNutriments,
           ),
         );
     return l10n.foodUpdateSuccess;
@@ -903,6 +960,11 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         icon: _icon,
         imageURL: _imageURL,
         firstBatch: firstBatch,
+        brand: _brandCtrl.text.trim(),
+        packageSize: _packageSizeCtrl.text.trim(),
+        allergens: _scannedAllergens ?? const [],
+        nutriScore: _scannedNutriScore ?? '',
+        nutrimentsPer100g: _scannedNutriments,
       ),
     );
     final state = ref.read(foodControllerProvider);
@@ -917,6 +979,12 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         ? l10n.foodCreateSuccess
         : l10n.foodCreateSuccessWithWarnings(warnings.length);
   }
+}
+
+/// The trimmed text, or null (left out: the server keeps it) when unchanged.
+String? _changedOrNull(TextEditingController controller, String loaded) {
+  final value = controller.text.trim();
+  return value == loaded.trim() ? null : value;
 }
 
 DateTime _clampDate(DateTime value, DateTime first, DateTime last) =>

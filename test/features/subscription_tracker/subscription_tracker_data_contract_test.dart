@@ -4,8 +4,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_repository.dart';
+import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_stats_provider.dart';
 import 'package:hoomi_app/features/subscription_tracker/models/subscription_tracker_models.dart';
 
 /// Records requests and answers with a canned JSON body.
@@ -397,9 +399,41 @@ void main() {
       expect(r.data, {'amount': 5.0});
     });
 
-    test('monthly history only sends months (others are ignored)', () async {
-      await repo.fetchMonthlyHistory(months: 40, category: 'x', active: true);
-      expect(adapter.requests.single.queryParameters, {'months': 24});
+    test('monthly history sends months + list filters, no paging', () async {
+      await repo.fetchMonthlyHistory(
+        months: 40,
+        filter: const SubscriptionListQuery(
+          category: 'x',
+          active: true,
+          pausedOnly: true,
+          sortKey: 'name',
+          limit: 10,
+        ),
+      );
+      expect(adapter.requests.single.queryParameters, {
+        'category': 'x',
+        'active': true,
+        'status': 'paused',
+        'months': 24,
+      });
+    });
+
+    test('monthly history provider passes the filters', () async {
+      final container = ProviderContainer(
+        overrides: [
+          subscriptionTrackerRepositoryProvider.overrideWithValue(repo),
+        ],
+      );
+      addTearDown(container.dispose);
+      await container.read(
+        subscriptionTrackerMonthlyHistoryProvider(
+          const SubscriptionHistoryQuery(months: 6, category: 'video'),
+        ).future,
+      );
+      expect(adapter.requests.single.queryParameters, {
+        'category': 'video',
+        'months': 6,
+      });
     });
 
     test('fetchAllSubscriptions pages through the 100-row cap', () async {
