@@ -1366,6 +1366,102 @@ abstract class AppLocalizations {
   /// **'Terracotta'**
   String get appearancePaletteTerracotta;
 
+  /// No description provided for @appearanceHuePink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get appearanceHuePink;
+
+  /// No description provided for @appearanceHueCoral.
+  ///
+  /// In en, this message translates to:
+  /// **'Coral'**
+  String get appearanceHueCoral;
+
+  /// No description provided for @appearanceHueAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get appearanceHueAmber;
+
+  /// No description provided for @appearanceHueGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get appearanceHueGreen;
+
+  /// No description provided for @appearanceHueTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get appearanceHueTeal;
+
+  /// No description provided for @appearanceHueBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get appearanceHueBlue;
+
+  /// No description provided for @appearanceHueViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get appearanceHueViolet;
+
+  /// No description provided for @appearanceCardGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass'**
+  String get appearanceCardGlass;
+
+  /// No description provided for @appearanceCardSolid.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid'**
+  String get appearanceCardSolid;
+
+  /// No description provided for @appearanceCardOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline'**
+  String get appearanceCardOutline;
+
+  /// No description provided for @appearanceBarFloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Floating'**
+  String get appearanceBarFloating;
+
+  /// No description provided for @appearanceBarDocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Docked'**
+  String get appearanceBarDocked;
+
+  /// No description provided for @appearanceTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get appearanceTextSize;
+
+  /// No description provided for @appearanceTextSizeStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get appearanceTextSizeStandard;
+
+  /// No description provided for @appearanceTextSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get appearanceTextSizeLarge;
+
+  /// No description provided for @appearanceTextSizeLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest'**
+  String get appearanceTextSizeLargest;
+
   /// Generic apply button label
   ///
   /// In en, this message translates to:

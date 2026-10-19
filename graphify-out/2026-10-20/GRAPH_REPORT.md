@@ -1,16 +1,16 @@
-# Graph Report - hoomi_app  (2026-10-19)
+# Graph Report - hoomi_app  (2026-10-20)
 
 ## Corpus Check
-- 2189 files · ~3,148,220 words
+- 2189 files · ~2,689,410 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 71332 nodes · 94057 edges · 1197 communities (827 shown, 370 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 268 edges (avg confidence: 0.56)
+- 71677 nodes · 94531 edges · 1160 communities (793 shown, 367 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 245 edges (avg confidence: 0.67)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9b1434de`
+- Built from commit: `d01ad4f3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -496,6 +496,7 @@
 - [[_COMMUNITY_locations_repository.dart|locations_repository.dart]]
 - [[_COMMUNITY_Part IV - Accessibility|Part IV - Accessibility]]
 - [[_COMMUNITY_3. Architecture|3. Architecture]]
+- [[_COMMUNITY_hu-mobile-shell.jsx|hu-mobile-shell.jsx]]
 - [[_COMMUNITY_Hoomi Frontend UI Functionality Handoff|Hoomi Frontend UI Functionality Handoff]]
 - [[_COMMUNITY_Hoomi Frontend UI Functionality Handoff|Hoomi Frontend UI Functionality Handoff]]
 - [[_COMMUNITY_Design|Design]]
@@ -529,6 +530,7 @@
 - [[_COMMUNITY_supplies_sort_sheet.dart|supplies_sort_sheet.dart]]
 - [[_COMMUNITY_design-canvas.jsx|design-canvas.jsx]]
 - [[_COMMUNITY_hu-mobile-auth.jsx|hu-mobile-auth.jsx]]
+- [[_COMMUNITY_tweaks-panel.jsx|tweaks-panel.jsx]]
 - [[_COMMUNITY_Admin Pages|Admin Pages]]
 - [[_COMMUNITY_Admin Pages|Admin Pages]]
 - [[_COMMUNITY_File Structure|File Structure]]
@@ -560,6 +562,7 @@
 - [[_COMMUNITY_templates_route_test.dart|templates_route_test.dart]]
 - [[_COMMUNITY_Part V - Project Implementation Requirements|Part V - Project Implementation Requirements]]
 - [[_COMMUNITY_design-canvas.jsx|design-canvas.jsx]]
+- [[_COMMUNITY_screens-modules.jsx|screens-modules.jsx]]
 - [[_COMMUNITY_Templates Vue-Parity Implementation Plan|Templates Vue-Parity Implementation Plan]]
 - [[_COMMUNITY_scan_result.dart|scan_result.dart]]
 - [[_COMMUNITY_fold_aware_pane.dart|fold_aware_pane.dart]]
@@ -579,6 +582,8 @@
 - [[_COMMUNITY_agents|agents.md]]
 - [[_COMMUNITY_design|design.md]]
 - [[_COMMUNITY_9. Sound Feedback|9. Sound Feedback]]
+- [[_COMMUNITY_hu-screens-auth.jsx|hu-screens-auth.jsx]]
+- [[_COMMUNITY_hu-screens-modals.jsx|hu-screens-modals.jsx]]
 - [[_COMMUNITY_2. Migration Path|2. Migration Path]]
 - [[_COMMUNITY_Phase 2 Networking & Authentication|Phase 2: Networking & Authentication]]
 - [[_COMMUNITY_File Map|File Map]]
@@ -602,6 +607,7 @@
 - [[_COMMUNITY_Route GET apiv1wardrobereports{verb}|Route: GET /api/v1/wardrobe/reports/{verb}]]
 - [[_COMMUNITY_21. Supplemental Signatures|21. Supplemental Signatures]]
 - [[_COMMUNITY_5.7 Dialog|5.7 Dialog]]
+- [[_COMMUNITY_hu-shell.jsx|hu-shell.jsx]]
 - [[_COMMUNITY_Public And Authentication Pages|Public And Authentication Pages]]
 - [[_COMMUNITY_Collection Settings Pages|Collection Settings Pages]]
 - [[_COMMUNITY_Public And Authentication Pages|Public And Authentication Pages]]
@@ -627,7 +633,6 @@
 - [[_COMMUNITY_Shopping Parity Implementation Plan|Shopping Parity Implementation Plan]]
 - [[_COMMUNITY_Templates Page Vue-Parity Design|Templates Page Vue-Parity Design]]
 - [[_COMMUNITY_pantry_test_config.dart|pantry_test_config.dart]]
-- [[_COMMUNITY_locations_api_paths.dart|locations_api_paths.dart]]
 - [[_COMMUNITY_calendar_days.dart|calendar_days.dart]]
 - [[_COMMUNITY_typedef|typedef]]
 - [[_COMMUNITY_Phase 01 Plan 02 Secure Storage & Exceptions Summary|Phase 01 Plan 02: Secure Storage & Exceptions Summary]]
@@ -639,6 +644,7 @@
 - [[_COMMUNITY_Wardrobe Contract — Export (Wave 6 freeze)|Wardrobe Contract — Export (Wave 6 freeze)]]
 - [[_COMMUNITY_Part VIII - Definition of Done|Part VIII - Definition of Done]]
 - [[_COMMUNITY_browser-window.jsx|browser-window.jsx]]
+- [[_COMMUNITY_hu-mobile-settings.jsx|hu-mobile-settings.jsx]]
 - [[_COMMUNITY_Account Pages|Account Pages]]
 - [[_COMMUNITY_Account Pages|Account Pages]]
 - [[_COMMUNITY_Printing Manufacturers Redesign Implementation Plan|Printing Manufacturers Redesign Implementation Plan]]
@@ -663,6 +669,7 @@
 - [[_COMMUNITY_Task 5 (flat bottom bar style) — Review Fix Report|Task 5 (flat bottom bar style) — Review Fix Report]]
 - [[_COMMUNITY_GeneratedPluginRegistrant|GeneratedPluginRegistrant]]
 - [[_COMMUNITY_7. Motion Principles|7. Motion Principles]]
+- [[_COMMUNITY_hu-screens-home.jsx|hu-screens-home.jsx]]
 - [[_COMMUNITY_Reports And Tools|Reports And Tools]]
 - [[_COMMUNITY_Reports And Tools|Reports And Tools]]
 - [[_COMMUNITY_Hoomi Flutter App MVP Implementation Plan|Hoomi Flutter App MVP Implementation Plan]]
@@ -710,6 +717,8 @@
 - [[_COMMUNITY_Common Development Tasks|Common Development Tasks]]
 - [[_COMMUNITY_Agent Workflow|Agent Workflow]]
 - [[_COMMUNITY_validate_manifest.dart|validate_manifest.dart]]
+- [[_COMMUNITY_hu-mobile-home.jsx|hu-mobile-home.jsx]]
+- [[_COMMUNITY_hu-mobile-workflows.jsx|hu-mobile-workflows.jsx]]
 - [[_COMMUNITY_Slice 2 — Completion flow|Slice 2 — Completion flow]]
 - [[_COMMUNITY_Slice 3 — Templates folding|Slice 3 — Templates folding]]
 - [[_COMMUNITY_Slice 4 — Stores  aisles  mapping|Slice 4 — Stores / aisles / mapping]]
@@ -1074,14 +1083,7 @@
 - [[_COMMUNITY_CatalogSource|CatalogSource]]
 - [[_COMMUNITY_recipeTagsControllerProvider|recipeTagsControllerProvider]]
 - [[_COMMUNITY_change_password_screen.dart|change_password_screen.dart]]
-- [[_COMMUNITY_wardrobe_trips_repository.dart|wardrobe_trips_repository.dart]]
-- [[_COMMUNITY_exchange_rate_history_controller.dart|exchange_rate_history_controller.dart]]
-- [[_COMMUNITY_import_batches_list_controller.dart|import_batches_list_controller.dart]]
 - [[_COMMUNITY_tools_controller.dart|tools_controller.dart]]
-- [[_COMMUNITY_wardrobe_resale_repository.dart|wardrobe_resale_repository.dart]]
-- [[_COMMUNITY_meal_plan_repository.dart|meal_plan_repository.dart]]
-- [[_COMMUNITY_Timer|Timer?]]
-- [[_COMMUNITY_ImportJobEnqueueOut|ImportJobEnqueueOut]]
 - [[_COMMUNITY_fix_browse_catalog.dart|fix_browse_catalog.dart]]
 - [[_COMMUNITY_assets.dart|assets.dart]]
 - [[_COMMUNITY_onboarding_screen.dart|onboarding_screen.dart]]
@@ -1092,40 +1094,24 @@
 - [[_COMMUNITY_onboarding_flush_service.dart|onboarding_flush_service.dart]]
 - [[_COMMUNITY_EnvelopeCreate|EnvelopeCreate?]]
 - [[_COMMUNITY_app_theme.dart|app_theme.dart]]
-- [[_COMMUNITY_validate_manifest.dart|validate_manifest.dart]]
-- [[_COMMUNITY_logs.dart|logs.dart]]
 - [[_COMMUNITY_EnvelopeForecastOutV2|EnvelopeForecastOutV2]]
 - [[_COMMUNITY_dashboard_food_providers.dart|dashboard_food_providers.dart]]
 - [[_COMMUNITY_LocationRelationSummary|LocationRelationSummary]]
-- [[_COMMUNITY_admin_feedback.dart|admin_feedback.dart]]
 - [[_COMMUNITY_analytics_service_test.dart|analytics_service_test.dart]]
 - [[_COMMUNITY_MeterUpdate|MeterUpdate]]
-- [[_COMMUNITY_WeightHistoryEntry|WeightHistoryEntry]]
-- [[_COMMUNITY_api_error_mapper.dart|api_error_mapper.dart]]
 - [[_COMMUNITY_food_repository.dart|food_repository.dart]]
 - [[_COMMUNITY_pantry_unit_dropdown.dart|pantry_unit_dropdown.dart]]
-- [[_COMMUNITY_app_theme.dart|app_theme.dart]]
 - [[_COMMUNITY_ClusterAcceptRequest|ClusterAcceptRequest]]
 - [[_COMMUNITY_EnvelopeCreate|EnvelopeCreate?]]
 - [[_COMMUNITY_EnvelopeForecastOutV2|EnvelopeForecastOutV2]]
 - [[_COMMUNITY_EnvelopeOutV2|EnvelopeOutV2]]
-- [[_COMMUNITY_pantry_test_config.dart|pantry_test_config.dart]]
 - [[_COMMUNITY_byCurrency|byCurrency]]
 - [[_COMMUNITY_false|false]]
 - [[_COMMUNITY_nullableCalendarDateFromJson|nullableCalendarDateFromJson]]
 - [[_COMMUNITY_nullableCalendarDateToJson|nullableCalendarDateToJson]]
 - [[_COMMUNITY__nullableDateTimeFromJsonLocal|_nullableDateTimeFromJsonLocal]]
-- [[_COMMUNITY_onboarding_notifier.dart|onboarding_notifier.dart]]
-- [[_COMMUNITY_printing_qr_renderer.dart|printing_qr_renderer.dart]]
-- [[_COMMUNITY__ShoppingAnalyticsScreenState|_ShoppingAnalyticsScreenState]]
-- [[_COMMUNITY_Part VIII - Definition of Done|Part VIII - Definition of Done]]
-- [[_COMMUNITY_import_progress_card.dart|import_progress_card.dart]]
 - [[_COMMUNITY_FoodItemQuery|FoodItemQuery]]
-- [[_COMMUNITY_quill_delta_codec.dart|quill_delta_codec.dart]]
-- [[_COMMUNITY_printingLabelPresetsControllerProvider|printingLabelPresetsControllerProvider]]
-- [[_COMMUNITY_meterStatsProvider|meterStatsProvider]]
 - [[_COMMUNITY_CustomPainter|CustomPainter]]
-- [[_COMMUNITY_StatsQuery|StatsQuery?]]
 - [[_COMMUNITY_AdminSubscriptionTierInput|AdminSubscriptionTierInput]]
 - [[_COMMUNITY_itemId|itemId]]
 - [[_COMMUNITY_markers|markers]]
@@ -1133,14 +1119,11 @@
 - [[_COMMUNITY_x|x]]
 - [[_COMMUNITY_y|y]]
 - [[_COMMUNITY_5.4 Bottom navigation|5.4 Bottom navigation]]
-- [[_COMMUNITY_FloorPlan|FloorPlan?]]
-- [[_COMMUNITY_FloorPlanMarker|FloorPlanMarker]]
 - [[_COMMUNITY__FlMethodCodecClass|_FlMethodCodecClass]]
 - [[_COMMUNITY_AdminUserMembership|AdminUserMembership]]
 - [[_COMMUNITY_AnomalyOut|AnomalyOut]]
 - [[_COMMUNITY_AppModule|AppModule]]
 - [[_COMMUNITY_AuthProviderInput|AuthProviderInput]]
-- [[_COMMUNITY_LocationTreeApiNode|LocationTreeApiNode]]
 - [[_COMMUNITY_BackupJob|BackupJob]]
 - [[_COMMUNITY_BackupScheduleInput|BackupScheduleInput]]
 - [[_COMMUNITY__UtilitiesCsvImportSheetState|_UtilitiesCsvImportSheetState]]
@@ -1164,26 +1147,15 @@
 - [[_COMMUNITY_BrandingSettings|BrandingSettings]]
 - [[_COMMUNITY_SharedItemsNotifier|SharedItemsNotifier]]
 - [[_COMMUNITY_DeviceBreakdownItem|DeviceBreakdownItem]]
-- [[_COMMUNITY_brand|brand]]
 - [[_COMMUNITY_ImportRowError|ImportRowError]]
-- [[_COMMUNITY_IngestResponse|IngestResponse]]
-- [[_COMMUNITY_ItemTreeNode|ItemTreeNode?]]
-- [[_COMMUNITY_ItemTypeSpec|ItemTypeSpec]]
-- [[_COMMUNITY_ItemTypeSpecGroup|ItemTypeSpecGroup]]
-- [[_COMMUNITY_LabelPreset|LabelPreset?]]
 - [[_COMMUNITY_ImportReadingRow|ImportReadingRow]]
 - [[_COMMUNITY_transactionsMapControllerProvider|transactionsMapControllerProvider]]
 - [[_COMMUNITY_IngestItemResult|IngestItemResult]]
 - [[_COMMUNITY_IngestReadingItem|IngestReadingItem]]
-- [[_COMMUNITY_LocationCreateInput|LocationCreateInput]]
-- [[_COMMUNITY_LocationRelationSummary|LocationRelationSummary]]
-- [[_COMMUNITY_LocationUpdateInput|LocationUpdateInput]]
 - [[_COMMUNITY_MeterContractCreate|MeterContractCreate]]
 - [[_COMMUNITY_MeterContractUpdate|MeterContractUpdate]]
 - [[_COMMUNITY_MeterDeviceOut|MeterDeviceOut]]
-- [[_COMMUNITY_MeterPaymentOut|MeterPaymentOut]]
 - [[_COMMUNITY_MeterReadingCreate|MeterReadingCreate]]
-- [[_COMMUNITY_PrepaymentAdjustmentOut|PrepaymentAdjustmentOut]]
 - [[_COMMUNITY_SharedViewRepository|SharedViewRepository]]
 - [[_COMMUNITY_SupportLink|SupportLink]]
 - [[_COMMUNITY_UserSubscription|UserSubscription]]
@@ -1197,21 +1169,21 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `HoomiColors` - 339 edges
-2. `ExpensesRepository` - 89 edges
-3. `ItemsRepository` - 68 edges
-4. `appearanceNotifierProvider` - 57 edges
-5. `LocationsRepository` - 57 edges
-6. `PrintingRepository` - 57 edges
-7. `AppDatabase` - 55 edges
-8. `authControllerProvider` - 54 edges
-9. `SettingsRepository` - 45 edges
-10. `WsEvent` - 44 edges
+2. `useH()` - 91 edges
+3. `ExpensesRepository` - 89 edges
+4. `ItemsRepository` - 68 edges
+5. `appearanceNotifierProvider` - 57 edges
+6. `LocationsRepository` - 57 edges
+7. `PrintingRepository` - 57 edges
+8. `AppDatabase` - 55 edges
+9. `authControllerProvider` - 54 edges
+10. `SettingsRepository` - 45 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `_ThrowingStore` --implements--> `ServerPreferencesStore`  [EXTRACTED]
+  test/core/theme/theme_hardening_test.dart → lib/core/api/server_config_provider.dart
 - `_MemoryPreferences` --implements--> `ServerPreferencesStore`  [EXTRACTED]
   test/features/food/food_browse_layout_test.dart → lib/core/api/server_config_provider.dart
-- `_StubEnabledModulesController` --inherits--> `EnabledModulesController`  [EXTRACTED]
-  test/features/auth/auth_controller_test.dart → lib/features/_shared/enabled_modules_store.dart
 - `_TestAuthController` --inherits--> `AuthController`  [EXTRACTED]
   test/features/locations/locations_screen_test.dart → lib/features/auth/auth_controller.dart
 - `main` --references--> `authControllerProvider`  [EXTRACTED]
@@ -1227,7 +1199,7 @@
 - **Code Generation Stack: Freezed + Riverpod + Drift all require build_runner** — planning_research_stack_freezed, planning_research_stack_riverpod, planning_research_stack_drift, planning_research_stack_build_runner [EXTRACTED 1.00]
 - **Milestone Progression: v1.0 → v2.0 → v3.0 → v4.0 → v5.0 shipping sequence** — milestone_v1_mvp, milestone_v2_ui_redesign, milestone_v3_web_parity, milestone_v4_pantry, milestone_v5_extended [EXTRACTED 1.00]
 
-## Communities (1197 total, 370 thin omitted)
+## Communities (1160 total, 367 thin omitted)
 
 ### Community 0 - "Hoomi Flutter App"
 Cohesion: 0.10
@@ -1287,28 +1259,28 @@ Nodes (8182): aboutLinkError, aboutTitle, actions, actionSearch, activeShoppingL
 
 ### Community 21 - "dashboard_screen_test.dart"
 Cohesion: 0.01
-Nodes (163): DateTime? consumedAt,
-  List, food_browse_test_utils.dart, ActiveShoppingListWidget, CachedFoodRepository, _MockFoodRepository, package:hoomi_app/core/utils/calendar_days.dart, package:hoomi_app/features/dashboard/data/dashboard_food_providers.dart, package:hoomi_app/features/dashboard/pantry/active_recipes_widget.dart (+155 more)
+Nodes (181): ConsumeRequest?, food_browse_test_utils.dart, CachedFoodRepository, FoodRepository, ConsumeRequest, _ConsumeRequest, CachedLocationsRepository, _MockFoodRepository (+173 more)
 
 ### Community 22 - "StatelessWidget"
 Cohesion: 0.00
-Nodes (605): Color?, ../../../../core/pantry/pantry_quantity_format.dart, ../../../core/pantry/widgets/pantry_batch_card.dart, ../../../../core/utils/calendar_days.dart, ../../../../core/widgets/quill_editor.dart, dashboard_module_card.dart, ../data/food_batches_controller.dart, ../data/food_detail_controller.dart (+597 more)
+Nodes (618): Color?, compact,
+  medium,, ../../../../core/pantry/pantry_quantity_format.dart, ../../../core/pantry/widgets/pantry_batch_card.dart, ../../../../core/widgets/quill_editor.dart, ../data/food_batches_controller.dart, ../data/food_detail_controller.dart, ../data/printing_backup_controller.dart (+610 more)
 
 ### Community 23 - "package:flutter/material.dart"
-Cohesion: 0.02
-Nodes (139): CalendarFormat, ../../../../../core/widgets/hoomi_network_image.dart, ../../data/meal_plan_calendar_controller.dart, ../../data/meal_plan_repository.dart, ../../data/recipe_detail_controller.dart, ../../data/recipes_repository.dart, DateTimeRange, mealPlanCalendarControllerProvider (+131 more)
+Cohesion: 0.01
+Nodes (210): CalendarFormat, ../../../../../core/widgets/hoomi_network_image.dart, ../../data/meal_plan_calendar_controller.dart, ../../data/meal_plan_repository.dart, ../../data/recipe_detail_controller.dart, ../../data/recipes_repository.dart, DateTimeRange, ActiveRecipesWidget (+202 more)
 
 ### Community 24 - "package:flutter_riverpod/flutter_riverpod.dart"
-Cohesion: 0.01
-Nodes (155): ../../controllers/wardrobe_trip_detail_controller.dart, ../../controllers/wardrobe_trips_controller.dart, wardrobeDedupCompareControllerProvider, _barcodeCtrl, build, _check, _controller, createState (+147 more)
+Cohesion: 0.03
+Nodes (59): ../../controllers/wardrobe_wishlist_controller.dart, wardrobeWishlistControllerProvider, advice, _AdviceRow, _AdviceSection, canLog, _constrained, createState (+51 more)
 
 ### Community 25 - "@freezed"
 Cohesion: 0.01
-Nodes (431): AccountBalanceOut, AccountOut?, AccountStatus? get, ActiveLendingResponse, AmountsQueryRow, @freezed, AssetTrendPoint, AssignTagsRequest (+423 more)
+Nodes (436): AccountBalanceOut, AccountOut?, AccountStatus? get, ActiveLendingResponse, AmountsQueryRow, @freezed, AssetTrendPoint, AssignTagsRequest (+428 more)
 
 ### Community 26 - "package:dio/dio.dart"
-Cohesion: 0.02
-Nodes (140): class _MockTransferRepository extends, WardrobeTransferRepository, _MockTransferRepository, _MockWardrobeAiRepository, package:hoomi_app/core/widgets/quick_action_card.dart, package:hoomi_app/features/search/data/search_repository.dart, package:hoomi_app/features/search/ui/global_search_overlay.dart, package:hoomi_app/features/wardrobe/controllers/wardrobe_ai_inbox_controller.dart (+132 more)
+Cohesion: 0.03
+Nodes (75): WardrobeAiRepository, _MockDedupRepository, _MockWardrobeAiRepository, package:hoomi_app/features/admin/ui/admin_ai_screen.dart, package:hoomi_app/features/admin/ui/admin_auth_screen.dart, package:hoomi_app/features/admin/ui/admin_backup_screen.dart, package:hoomi_app/features/admin/ui/admin_branding_screen.dart, package:hoomi_app/features/admin/ui/admin_instance_settings_screen.dart (+67 more)
 
 ### Community 27 - "@JsonSerializable"
 Cohesion: 0.01
@@ -1316,60 +1288,63 @@ Nodes (254): activitiesJson, actorId, advice, askingPriceMinor, availability, ba
 
 ### Community 28 - "Map"
 Cohesion: 0.01
-Nodes (419): _CapturedRequest?, class MockRequestInterceptorHandler extends, dart:convert, DioException?, FormData, HttpClientAdapter, AppException, AuthException (+411 more)
+Nodes (426): _CapturedRequest?, class MockRequestInterceptorHandler extends, dart:convert, DioException?, FormData, HttpClientAdapter, AppException, AuthException (+418 more)
 
 ### Community 29 - "printing_models.dart"
 Cohesion: 0.01
-Nodes (321): BackupExportResponse, BackupImportResult?, BulkOperationResult, BulkSpoolAction, CatalogCandidate, CatalogCandidate get, CatalogFacets, CatalogImportError (+313 more)
+Nodes (325): BulkOperationResult, BulkSpoolAction, CatalogBulkImportResult, CatalogCandidate, CatalogCandidate get, CatalogFacets, CatalogImportSuccess, CatalogPreview (+317 more)
 
 ### Community 30 - "package:mocktail/mocktail.dart"
 Cohesion: 0.01
-Nodes (335): ArgumentError, BarChart, class _FakePrepaymentCreate extends, class _FakePrepaymentUpdate extends, ../../helpers/screen_matrix.dart, ShoppingListsController, ShoppingListsState, ShoppingListsStatus (+327 more)
+Nodes (283): BarChart, CheckboxListTile, ChoiceChip, dart:async, GoRouterState, ../../helpers/screen_matrix.dart, NetworkException, CachedShoppingRepository (+275 more)
 
 ### Community 31 - "VoidCallback"
 Cohesion: 0.01
-Nodes (206): BuildContext, dart:io, Directory, File, helpers.dart, helpers/pantry_test_config.dart, main, main (+198 more)
+Nodes (219): ButtonStyleButton, class _MockTransferRepository extends, dashboard_widget_test_utils.dart, helpers/pantry_test_config.dart, _, IconButton, main, main (+211 more)
 
 ### Community 32 - "dashboard_screen.dart"
-Cohesion: 0.02
-Nodes (119): ../../controllers/wardrobe_picker_providers.dart, ../../controllers/wardrobe_rules_controller.dart, ../../controllers/wardrobe_unknown_locations_controller.dart, ../../data/wardrobe_dashboard_summary_provider.dart, ../data/wardrobe_items_repository.dart, ../data/wardrobe_planning_repository.dart, ../items/wardrobe_item_format.dart, wardrobePickableItemsProvider (+111 more)
+Cohesion: 0.33
+Nodes (6): _leave, _buildSpreadsheetResult, build, Routes.wardrobeLending_, Routes.wardrobeRoot_, Routes.wardrobeToday_
 
 ### Community 33 - "Mock"
-Cohesion: 0.05
-Nodes (39): package:hoomi_app/features/expenses/ui/widgets/expenses_template_form_sheet.dart, TemplateOut? template,
-  bool, accountId, accounts, _acct, amount, autoExecute, _cat (+31 more)
+Cohesion: 0.02
+Nodes (100): TransactionType, TransactionTypeWire, package:hoomi_app/features/expenses/ui/widgets/expenses_template_form_sheet.dart, package:hoomi_app/features/expenses/ui/widgets/expenses_template_tools_dialogs.dart, required String name,
+  String, String? relatedAccountId,
+  String, TemplateOut? template,
+  bool, accountId (+92 more)
 
 ### Community 34 - "State"
 Cohesion: 0.01
-Nodes (382): ../data/printing_analytics_controller.dart, ../data/printing_dashboard_config_controller.dart, ../../data/printing_filaments_controller.dart, ../../data/printing_printer_detail_controller.dart, ../../data/printing_printers_controller.dart, ../../data/printing_repository.dart, ../data/printing_settings_controller.dart, ../data/printing_spool_event_listener.dart (+374 more)
+Nodes (231): ../data/printing_analytics_controller.dart, ../data/printing_dashboard_config_controller.dart, ../../data/printing_printer_detail_controller.dart, ../../data/printing_printers_controller.dart, ../data/printing_spool_event_listener.dart, ../../data/printing_spools_controller.dart, _DetailAction, printingAnalyticsControllerProvider (+223 more)
 
 ### Community 35 - "package:hoomi_app/l10n/app_localizations.dart"
-Cohesion: 0.02
-Nodes (93): AutoDisposeStateNotifierProvider, isOwnerProvider, build, _cancel, _Card, child, _confirm, _contractLabel (+85 more)
+Cohesion: 0.01
+Nodes (159): AutoDisposeStateNotifierProvider, ../../../core/auth/is_owner_provider.dart, ../../../../core/utils/subscription_http_url.dart, ../../data/subscription_tracker_repository.dart, ../../data/subscription_tracker_sync.dart, isOwnerProvider, subscriptionTrackerRepositoryProvider, subscriptionTrackerDataRevisionProvider (+151 more)
 
 ### Community 36 - "class"
-Cohesion: 0.04
-Nodes (45): abstract class, AppNotification, _, copyWith, createdAt, emailDigestEnabled, enabled, eventTopic (+37 more)
+Cohesion: 0.05
+Nodes (42): abstract class, AppNotification, _, copyWith, createdAt, emailDigestEnabled, enabled, eventTopic (+34 more)
 
 ### Community 37 - "utilities_meter_detail_screen.dart"
 Cohesion: 0.01
-Nodes (223): ../../controllers/wardrobe_calendar_controller.dart, ../../controllers/wardrobe_item_detail_controller.dart, ../../controllers/wardrobe_lifecycle_controller.dart, ../../controllers/wardrobe_look_detail_controller.dart, ../../controllers/wardrobe_looks_controller.dart, ../../controllers/wardrobe_mutation_status.dart, ../../../core/routing/app_router.dart, ../../../../core/widgets/confirm_delete_sheet.dart (+215 more)
+Nodes (229): conflict_review_providers.dart, ../../../core/offline/conflict_record_store.dart, ../../../core/routing/app_router.dart, ../../../../core/utils/calendar_days.dart, ../../../../core/widgets/inline_error_banner.dart, ../../../core/widgets/section_header.dart, dashboard_module_card.dart, ../../data/dashboard_food_providers.dart (+221 more)
 
 ### Community 38 - "package:go_router/go_router.dart"
 Cohesion: 0.03
 Nodes (77): C, actions, _applyDescriptionFilter, build, _buildBody, _buildRow, categories, _CategoriesToolbar (+69 more)
 
 ### Community 39 - "recipe_gallery_manager.dart"
-Cohesion: 0.04
-Nodes (57): ../auth_controller.dart, auth_error_banner.dart, auth_fields.dart, authControllerProvider, AuthState, AuthErrorBanner, authErrorText, build (+49 more)
+Cohesion: 0.01
+Nodes (232): Brightness, ColorFiltered, FilledButton, ../../helpers/fake_network_image_http.dart, int? expiresInDays,
+  num, HoomiNetworkImage, build, ProjectedStatusBadge (+224 more)
 
 ### Community 40 - "expenses_account_list_screen.dart"
 Cohesion: 0.02
-Nodes (120): class _MockPreferencesRepository extends, ../../../core/api/user_preferences_api_paths.dart, OnboardingDraftStore, _dio, patch, PreferencesApi, PreferencesController, PreferencesRepository (+112 more)
+Nodes (137): class _MockPreferencesRepository extends, ../../../core/api/user_preferences_api_paths.dart, authPurgeProvider, db, delete, purgeUserDataOnLogout, clear, OnboardingDraftStore (+129 more)
 
 ### Community 41 - "subscription_tracker_models.dart"
 Cohesion: 0.01
-Nodes (254): BudgetsSetInput, CategoryTotal, CurrencyTotal, activeCount, activity, amount, annualizedAmount, autoMapping (+246 more)
+Nodes (263): BudgetSetInput?, BudgetsSetInput, BudgetsStatusOut, BudgetStatusOut?, CategoryTotal, CurrencyTotal, activeCount, activity (+255 more)
 
 ### Community 42 - "wardrobe_core_models.dart"
 Cohesion: 0.01
@@ -1377,19 +1352,19 @@ Nodes (394): @JsonSerializable, CatalogConflict, ConflictResolutionOut, Dashboar
 
 ### Community 43 - "item_models.dart"
 Cohesion: 0.01
-Nodes (253): ActivityLogEntry, ActivityLogPage, BarcodeProduct, BulkEditAction get, BulkEditRequest, BulkEditResult, ConditionEntry, action (+245 more)
+Nodes (248): ActivityLogEntry, ActivityLogPage, BarcodeProduct, BulkEditAction get, BulkEditRequest, BulkEditResult, ConditionEntry, action (+240 more)
 
 ### Community 44 - "sync_diagnostics_screen_test.dart"
-Cohesion: 0.06
-Nodes (31): ImportJobPollState, ImportJobStatusController, build, ImportProgressCard, onCancel, onResume, state, package:hoomi_app/features/expenses/data/import_job_status_controller.dart (+23 more)
+Cohesion: 0.01
+Nodes (167): ../../data/location_detail_controller.dart, ../data/printing_locations_controller.dart, ../../data/printing_spool_detail_controller.dart, ../../data/subscription_tracker_detail_controller.dart, _loadExisting, _JobProgressSection, build, build (+159 more)
 
 ### Community 45 - "manifest.dart"
 Cohesion: 0.01
 Nodes (215): admin, adminAi, adminAuth, adminBackup, adminBranding, adminCollections, adminInstanceSettings, adminLandingPage (+207 more)
 
 ### Community 46 - "ConsumerWidget"
-Cohesion: 0.05
-Nodes (40): AdminCollection, ../../controllers/collections_controller.dart, collectionsControllerProvider, AdminCollection, MemberDetail, _AdminCollection, _MemberDetail, AdminCollectionsScreen (+32 more)
+Cohesion: 0.06
+Nodes (37): AdminCollection, collectionsControllerProvider, AdminCollection, MemberDetail, _AdminCollection, _MemberDetail, AdminCollectionsScreen, build (+29 more)
 
 ### Community 47 - "../../../../core/widgets/one_ui.dart"
 Cohesion: 0.02
@@ -1397,39 +1372,39 @@ Nodes (113): ../data/printing_kanban_controller.dart, printingKanbanControllerPr
 
 ### Community 48 - "subscription_tracker_dashboard_screen.dart"
 Cohesion: 0.01
-Nodes (223): ../../../core/widgets/filter_controls.dart, ../../../../core/widgets/inline_error_banner.dart, ../data/export_helper.dart, ../data/subscription_tracker_list_controller.dart, ../../data/subscription_tracker_stats_provider.dart, ../../food/ui/widgets/food_recent_items_section.dart, serverPreferencesStoreProvider, PantryRecentFoodSection (+215 more)
+Nodes (200): ../../../core/widgets/filter_controls.dart, ../../../core/widgets/fold_aware_pane.dart, ../data/export_helper.dart, ../data/subscription_tracker_list_controller.dart, ../../data/subscription_tracker_stats_provider.dart, ../../data/utilities_meters_controller.dart, serverPreferencesStoreProvider, adminPendingUnblockCountProvider (+192 more)
 
 ### Community 49 - "expenses_account_form_screen_test.dart"
-Cohesion: 0.05
-Nodes (41): _applyQuery, applySearch, archive, archiveError, archiveStatus, _cancelToken, clearArchiveFeedback, clearCompleteFeedback (+33 more)
+Cohesion: 0.02
+Nodes (87): AsyncError, MockAdminRepository, package:hoomi_app/features/admin/controllers/admin_support_links_controller.dart, package:hoomi_app/features/admin/controllers/ai_config_controller.dart, package:hoomi_app/features/admin/controllers/auth_providers_controller.dart, package:hoomi_app/features/admin/controllers/backup_controller.dart, package:hoomi_app/features/admin/controllers/branding_controller.dart, package:hoomi_app/features/admin/controllers/collections_controller.dart (+79 more)
 
 ### Community 50 - "String get"
 Cohesion: 0.01
 Nodes (217): AuthLink, AvailableAuthProvider, CurrencyDto, DateTime get, expenses_models.dart, _, copyWith, currency (+209 more)
 
 ### Community 51 - "ConsumerState"
-Cohesion: 0.06
-Nodes (40): ../../controllers/members_controller.dart, ../../controllers/roles_controller.dart, GroupMember, GroupRole, rolesControllerProvider, GroupMember, GroupRole, _GroupMember (+32 more)
+Cohesion: 0.02
+Nodes (81): _FakeRepo, package:hoomi_app/features/printing/ui/widgets/printing_label_preset_form_dialog.dart, package:hoomi_app/features/recipes/ui/widgets/recipe_ingredient_edit_dialog.dart, package:hoomi_app/features/recipes/ui/widgets/recipe_step_edit_dialog.dart, package:hoomi_app/features/settings/ui/api_keys_screen.dart, package:hoomi_app/features/settings/ui/appearance_screen.dart, package:hoomi_app/features/settings/ui/change_password_screen.dart, package:hoomi_app/features/settings/ui/invites_screen.dart (+73 more)
 
 ### Community 52 - "shopping_models.dart"
 Cohesion: 0.01
-Nodes (179): CompleteItemAction, CompleteListRequest, FrequencyItem, FrequencyResult, action, actualPrice, actualQuantity, actualTotal (+171 more)
+Nodes (172): CompleteItemAction, CompleteListRequest, FrequencyItem, FrequencyResult, action, actualPrice, actualQuantity, actualTotal (+164 more)
 
 ### Community 53 - "package:flutter/services.dart"
-Cohesion: 0.09
-Nodes (22): attachment_category_sheet.dart, attachment_queued_row.dart, attachment_saved_row.dart, build, _buildNonPhotoCategory, _buildPhotoCategory, _categoryDisplayName, createState (+14 more)
+Cohesion: 0.08
+Nodes (25): attachment_category_sheet.dart, attachment_queued_row.dart, attachment_saved_row.dart, attachment_source_sheet.dart, showItemDetailAttachmentSourceSheet, build, _buildNonPhotoCategory, _buildPhotoCategory (+17 more)
 
 ### Community 54 - "core/logging/logs.dart"
 Cohesion: 0.02
-Nodes (93): ../data/import_batches_list_controller.dart, ../data/import_job_status_controller.dart, ../data/import_rules_list_controller.dart, ImportPreviewResponse?, expensesRepositoryProvider, importRulesListControllerProvider, ImportPreviewResponse, _ImportPreviewResponse (+85 more)
+Nodes (89): ../data/import_batches_list_controller.dart, ../data/import_job_status_controller.dart, ../data/import_rules_list_controller.dart, ImportPreviewResponse?, importRulesListControllerProvider, ImportPreviewResponse, _ImportPreviewResponse, _AccountField (+81 more)
 
 ### Community 55 - "printing_settings_screen.dart"
 Cohesion: 0.01
-Nodes (188): ../controllers/tools_controller.dart, ../../../../core/auth/passkeys.dart, ../../../core/widgets/settings_card.dart, ../../../core/widgets/settings_tile.dart, ../../data/auth_link_flow.dart, ../../data/profile_controller.dart, ../../data/security_controller.dart, build (+180 more)
+Nodes (175): ../../auth/models/auth_models.dart, AuthUser?, ../../../../core/auth/passkeys.dart, ../../data/auth_link_flow.dart, ../../data/profile_controller.dart, ../../data/security_controller.dart, build, ForceUpdateDialog (+167 more)
 
 ### Community 56 - "ItemsRepository"
 Cohesion: 0.01
-Nodes (150): ../../../../core/widgets/hoomi_card.dart, ../../../core/widgets/shimmer_box.dart, dashboard_expenses_format.dart, dashboard_inline_error.dart, DashboardSection, ../../data/dashboard_controller.dart, ../../data/dashboard_expenses_provider.dart, DateFormat (+142 more)
+Nodes (262): ../../../../core/widgets/hoomi_card.dart, ../../../../core/widgets/hoomi_mark.dart, ../../../core/widgets/shimmer_box.dart, dashboard_expenses_format.dart, dashboard_inline_error.dart, DashboardSection, ../../data/dashboard_controller.dart, ../../data/dashboard_expenses_provider.dart (+254 more)
 
 ### Community 57 - "utilities_models.dart"
 Cohesion: 0.02
@@ -1437,32 +1412,31 @@ Nodes (115): BillingModel get, CostResult, CostResult get, accepted, active, all
 
 ### Community 58 - "bool get"
 Cohesion: 0.03
-Nodes (64): double? get, _, borrowerName, copyWith, count, date, end, entries (+56 more)
+Nodes (66): double? get, _, borrowerName, copyWith, count, date, end, entries (+58 more)
 
 ### Community 59 - "wardrobe_planning_models.dart"
 Cohesion: 0.01
-Nodes (178): _, accepted, actuals, available, blocks, candidates, code, copyWith (+170 more)
+Nodes (181): _, accepted, actuals, available, blocks, candidates, code, copyWith (+173 more)
 
 ### Community 60 - "recipe_models.dart"
 Cohesion: 0.01
-Nodes (196): AddToListRequest, AddToListResponse, AddToListSkipped, FoodItemSummary, FoodItemSummary? get, availabilityStatus, availableCount, availableQuantity (+188 more)
+Nodes (199): AddToListRequest, AddToListResponse, AddToListSkipped, FoodItemSummary, FoodItemSummary? get, availabilityStatus, availableCount, availableQuantity (+191 more)
 
 ### Community 61 - "global_search_overlay_test.dart"
 Cohesion: 0.03
-Nodes (70): ChangeNotifier, conflict_record_store.dart, ../../features/settings/controllers/active_group_notifier.dart, group_id_hash.dart, BannerSnapshotController, AttachmentController, attachments, attachmentsActive (+62 more)
+Nodes (59): conflict_record_store.dart, ../../features/settings/controllers/active_group_notifier.dart, group_id_hash.dart, ConflictRecordStore, attachments, attachmentsActive, _buildState, completedAttachments (+51 more)
 
 ### Community 62 - "TextEditingController"
-Cohesion: 0.01
-Nodes (204): class _MockMaintenanceRepository extends, dart:async, DateTime? completedDate,
-  String, event_bus.dart, ItemsPage, close, _controller, emit (+196 more)
+Cohesion: 0.04
+Nodes (55): LineChart, package:hoomi_app/features/dashboard/ui/widgets/analytics_bar_card.dart, package:hoomi_app/features/dashboard/ui/widgets/analytics_chart_utils.dart, package:hoomi_app/features/dashboard/ui/widgets/analytics_donut_card.dart, package:hoomi_app/features/dashboard/ui/widgets/analytics_lent_card.dart, package:hoomi_app/features/dashboard/ui/widgets/analytics_line_card.dart, package:hoomi_app/features/dashboard/ui/widgets/analytics_list_card.dart, package:hoomi_app/features/dashboard/ui/widgets/analytics_section_shell.dart (+47 more)
 
 ### Community 63 - "package:flutter_test/flutter_test.dart"
 Cohesion: 0.03
-Nodes (69): ../data/envelopes_controller.dart, envelopeFormControllerProvider, envelopeFundingAccountsProvider, envelopesListControllerProvider, _amountPerOccurrence, _amountValidator, _archiving, _BalanceCard (+61 more)
+Nodes (58): ../data/envelopes_controller.dart, _amountPerOccurrence, _amountValidator, _archiving, _BalanceCard, _body, _cadence, _cadenceLabel (+50 more)
 
 ### Community 64 - "branding_controller.dart"
-Cohesion: 0.03
-Nodes (68): class MockNotificationsRepository extends, _FakeBackend, NotificationsRepository, _MockNotificationsRepo, MockNotificationsRepository, _MockSettingsRepo, package:hoomi_app/core/time/device_time_zone.dart, package:hoomi_app/features/notifications/controllers/notification_preferences_controller.dart (+60 more)
+Cohesion: 0.05
+Nodes (43): class MockNotificationsRepository extends, _FakeBackend, MockNotificationsRepository, package:flutter/semantics.dart, package:hoomi_app/core/time/device_time_zone.dart, package:hoomi_app/features/notifications/controllers/notifications_controller.dart, package:hoomi_app/features/notifications/data/notification_route.dart, package:hoomi_app/features/notifications/data/notifications_repository.dart (+35 more)
 
 ### Community 65 - "wardrobe_transfer_models.dart"
 Cohesion: 0.01
@@ -1470,34 +1444,34 @@ Nodes (141): barcode, brand, builtIn, category, categoryOther, color, column, co
 
 ### Community 66 - "admin_models.dart"
 Cohesion: 0.02
-Nodes (120): AdminSubscriptionTier, AdminSubscriptionTier? get, AdminUserSubscriptionDetail? get, HelpLinks, HelpLinks? get, accessLevel, adminOperations, adminReason (+112 more)
+Nodes (123): AdminSubscriptionTier, AdminSubscriptionTier? get, AdminUserSubscriptionDetail?, AdminUserSubscriptionDetail? get, HelpLinks, HelpLinks? get, accessLevel, adminOperations (+115 more)
 
 ### Community 67 - "DateTime"
 Cohesion: 0.01
-Nodes (315): Brightness, class _FakeSubscriptionListQuery extends, class _MockSubscriptionTrackerRepository extends, ColorFiltered, _Config, DateTime? cancelledAt,
+Nodes (261): class _FakeSubscriptionListQuery extends, class _MockMaintenanceRepository extends, class _MockSubscriptionTrackerRepository extends, class _MockWardrobePlanningRepository extends, _Config, DateTime? cancelledAt,
+  String, DateTime? completedDate,
   String, DateTime? next,
-  bool, food_edit_fixtures.dart (+307 more)
+  bool (+253 more)
 
 ### Community 68 - "screen_factories.dart"
 Cohesion: 0.01
 Nodes (152): ../../features/calendar/ui/calendar_screen.dart, ../../features/expenses/ui/expenses_account_detail_screen.dart, ../../features/expenses/ui/expenses_account_form_screen.dart, ../../features/expenses/ui/expenses_account_list_screen.dart, ../../features/expenses/ui/expenses_budget_detail_screen.dart, ../../features/expenses/ui/expenses_budget_form_screen.dart, ../../features/expenses/ui/expenses_budget_list_screen.dart, ../../features/expenses/ui/expenses_category_form_screen.dart (+144 more)
 
 ### Community 69 - "auth_controller_test.dart"
-Cohesion: 0.07
-Nodes (29): LocationTreeNode, _LocationTreeNode, _buildList, _ClearTile, colors, createState, depth, _expandedIds (+21 more)
+Cohesion: 0.04
+Nodes (54): StoreAisle, _StoreAisle, _addAisle, _addressController, _addressMaxLength, aisle, _aisles, build (+46 more)
 
 ### Community 70 - "wardrobe_lifecycle_models.dart"
 Cohesion: 0.02
 Nodes (116): bleach, borrowed, borrowedAt, conditionAfter, conditionBefore, conditionNotes, contact, copyWith (+108 more)
 
 ### Community 71 - "auth_screens_responsive_test.dart"
-Cohesion: 0.03
-Nodes (59): compact,
-  medium,, _accent, _amount, amountFromMinorUnits, build, child, _compact, compactAmount (+51 more)
+Cohesion: 0.04
+Nodes (53): appendError, applyBulkEdit, applyFilters, _applyQuery, applySort, bulkEditError, _cancelToken, clearBulkEditFeedback (+45 more)
 
 ### Community 72 - "UtilitiesRepository"
-Cohesion: 0.02
-Nodes (109): ../../data/printing_catalog_controller.dart, ../../data/printing_manufacturers_controller.dart, ../../exceptions.dart, printingManufacturersControllerProvider, build, _buildBody, _buildGrid, _buildList (+101 more)
+Cohesion: 0.01
+Nodes (273): ../../data/printing_catalog_controller.dart, ../../data/printing_filaments_controller.dart, ../../data/printing_manufacturers_controller.dart, ../../data/printing_repository.dart, ../data/printing_settings_controller.dart, ../../exceptions.dart, printingCatalogControllerProvider, printingFilamentsControllerProvider (+265 more)
 
 ### Community 73 - "recipe_add_to_list_sheet.dart"
 Cohesion: 0.03
@@ -1508,8 +1482,8 @@ Cohesion: 0.01
 Nodes (145): _, acceptRate, aiShareableUsed, apiKey, apiKeyConfigured, applyDiff, applyKind, applyTargetId (+137 more)
 
 ### Community 75 - "login_screen.dart"
-Cohesion: 0.01
-Nodes (169): analytics_chart_utils.dart, BoxConstraints, ../data/category_form_controller.dart, ../data/category_reorder_controller.dart, compact, HoomiBreakpoints, isCompact, isExpanded (+161 more)
+Cohesion: 0.03
+Nodes (57): base, computeBackoff, initialDelaySeconds, jitter, jitterCeiling, maxDelaySeconds, min, rand (+49 more)
 
 ### Community 76 - "shopping_store_form_sheet.dart"
 Cohesion: 0.03
@@ -1517,15 +1491,15 @@ Nodes (59): _baseline, _blankToNull, _buildRequest, _category, _categoryOtherCtr
 
 ### Community 77 - "printing_locations_screen.dart"
 Cohesion: 0.01
-Nodes (278): ../../../../core/widgets/empty_state_view.dart, ../data/account_list_controller.dart, ../data/budget_form_controller.dart, ../data/budget_list_controller.dart, ../data/budget_progress_controller.dart, ../data/category_list_controller.dart, ../../data/expenses_repository.dart, ../data/printing_weight_history_controller.dart (+270 more)
+Nodes (355): class, ../controllers/ai_config_controller.dart, ../../controllers/collections_controller.dart, ../controllers/modules_controller.dart, ../controllers/subscription_controller.dart, ../../../../core/widgets/error_view.dart, ../../../../core/widgets/loading_view.dart, ../../../../core/widgets/one_ui.dart (+347 more)
 
 ### Community 78 - "food_models.dart"
 Cohesion: 0.01
-Nodes (164): ConsumeRequest?, FoodAuditLogOut, FoodAuditLogPaginatedResult, FoodAuditLogQuery, FoodBarcodeResult?, FoodCategoryCreate, FoodCategoryOut?, FoodCategoryOut? get (+156 more)
+Nodes (167): FoodAuditLogOut, FoodAuditLogPaginatedResult, FoodAuditLogQuery, FoodBarcodeResult?, FoodCategoryCreate, FoodCategoryOut?, FoodCategoryOut? get, FoodCategoryUpdate (+159 more)
 
 ### Community 79 - "sync_engine.dart"
 Cohesion: 0.02
-Nodes (104): ../api/api_date.dart, app.dart, background/background_tasks.dart, conflict_record_store_provider.dart, conflict_resolver.dart, core/force_update/force_update_checker.dart, core/force_update/force_update_dialog.dart, features/calendar/data/cached_calendar_repository_provider.dart (+96 more)
+Nodes (113): ../api/api_date.dart, app.dart, background/background_tasks.dart, client_id_generator.dart, conflict_record_store_provider.dart, conflict_resolver.dart, core/force_update/force_update_checker.dart, core/force_update/force_update_dialog.dart (+105 more)
 
 ### Community 80 - "T"
 Cohesion: 0.04
@@ -1533,15 +1507,15 @@ Nodes (48): ../../../../core/widgets/image_viewer/image_actions.dart, ../../../.
 
 ### Community 81 - "expenses_transaction_form_screen.dart"
 Cohesion: 0.02
-Nodes (123): CategoryOut?, ../data/templates_list_controller.dart, ../data/transaction_form_controller.dart, CategoryOut, _CategoryOut, _accountDropdown, _accountError, accountId (+115 more)
+Nodes (120): ../data/templates_list_controller.dart, ../data/transaction_form_controller.dart, _accountDropdown, _accountError, accountId, _accountsSub, all, amount (+112 more)
 
 ### Community 82 - "cached_expenses_repository.dart"
 Cohesion: 0.02
 Nodes (119): acceptCluster, _accountsType, _accountType, archiveEnvelope, assignTemplateTags, assignTransactionTags, batchDeleteTransactions, callMcp (+111 more)
 
 ### Community 83 - "meal_plan_shared.dart"
-Cohesion: 0.10
-Nodes (19): apply, attachImageFromUrl, capabilities, createShare, deleteSite, _dio, exportCsvToFile, _imageDio (+11 more)
+Cohesion: 0.04
+Nodes (48): food_picker_surface.dart, createState, dispose, FoodCategoryPickerSheet, _FoodCategoryPickerSheetState, onSelected, _query, _searchController (+40 more)
 
 ### Community 84 - "cached_repository_local_query_test.dart"
 Cohesion: 0.04
@@ -1566,8 +1540,8 @@ Cohesion: 0.07
 Nodes (30): ../../../core/routing/bottom_nav_destinations.dart, _archDepth, _archHalfWidth, _archWidth, barColor, _barHeight, borderColor, _borderPaint (+22 more)
 
 ### Community 88 - "items_controller.dart"
-Cohesion: 0.01
-Nodes (140): ../../items/data/items_controller.dart, items_sort.dart, ItemsQuery, appendError, applyBulkEdit, applyFilters, _applyQuery, applySort (+132 more)
+Cohesion: 0.02
+Nodes (83): ../../items/data/items_controller.dart, items_sort.dart, ItemsViewMode, applyFilters, applySort, attempted, bulkAddTags, bulkCreateMaintenance (+75 more)
 
 ### Community 89 - "printing_weight_adjust_sheet.dart"
 Cohesion: 0.02
@@ -1579,23 +1553,23 @@ Nodes (105): class AttachmentUploadEntry extends, ColumnFilters, ColumnOrderings
 
 ### Community 91 - "admin_config_screens_test.dart"
 Cohesion: 0.06
-Nodes (32): TemplatesFilter, TemplatesPageTab, TemplatesSort, TemplatesSortDir, active, _buildAppBar, _buildBody, _buildStatsRow (+24 more)
+Nodes (34): TemplatesFilter, TemplatesPageController, TemplatesPageState, TemplatesPageTab, TemplatesSort, TemplatesSortDir, active, _buildAppBar (+26 more)
 
 ### Community 92 - "template_form_sheet_test.dart"
 Cohesion: 0.01
-Nodes (222): ../../../../core/widgets/hoomi_mark.dart, EdgeInsetsGeometry?, ../../../../features/supplies/models/supplies_models.dart, fold_aware_pane.dart, hoomi_card.dart, child, icon, onRetry (+214 more)
+Nodes (334): admin_ai_screen.dart, admin_branding_screen.dart, AsyncSnapshot, billing_cycle_badge.dart, category_badge.dart, _CategoryAction, ../../../../core/theme/hoomi_typography.dart, EdgeInsetsGeometry? (+326 more)
 
 ### Community 93 - "item_form_fields.dart"
-Cohesion: 0.05
-Nodes (38): ../../data/locale_notifier.dart, ../../expenses/data/expenses_repository.dart, ../../expenses/models/transaction_list_out.dart, ../../expenses/models/transaction_query.dart, accounts, budgetProgress, _budgetProgressFetchCap, budgets (+30 more)
+Cohesion: 0.06
+Nodes (31): ../../expenses/data/expenses_repository.dart, ../../expenses/models/transaction_list_out.dart, ../../expenses/models/transaction_query.dart, accounts, budgetProgress, _budgetProgressFetchCap, budgets, chosen (+23 more)
 
 ### Community 94 - "settings_models.dart"
 Cohesion: 0.02
-Nodes (104): BillingEntry, CreateShareRequest, GroupInfo, GroupShare, GroupStorageInfo, aiCallsPerMonth, aiCallsThisPeriod, amount (+96 more)
+Nodes (107): ApiKey, BillingEntry, CreateShareRequest, GroupInvitation, GroupStorageInfo, aiCallsPerMonth, aiCallsThisPeriod, amount (+99 more)
 
 ### Community 95 - "../../../core/api/dio_provider.dart"
-Cohesion: 0.02
-Nodes (129): _archive, _buildAppBar, _buildCompactLayout, _buildExpandedLayout, _buildFilterStrip, _buildItemSlivers, _categoryFilter, _clearFilters (+121 more)
+Cohesion: 0.03
+Nodes (75): _archive, _buildAppBar, _buildCompactLayout, _buildExpandedLayout, _buildFilterStrip, _buildItemSlivers, _categoryFilter, _clearFilters (+67 more)
 
 ### Community 96 - "wardrobe_api_paths.dart"
 Cohesion: 0.02
@@ -1607,27 +1581,27 @@ Nodes (44): adminSlugify, AdminTierForm, _AdminTierFormState, arabic, _billingIn
 
 ### Community 98 - "websocket_service.dart"
 Cohesion: 0.03
-Nodes (76): ../../../core/api/locations_api_paths.dart, addMarker, all, base, bytes, _cancelToken, canDelete, canEditMarkers (+68 more)
+Nodes (58): ../../../core/api/locations_api_paths.dart, addMarker, all, base, bytes, _cancelToken, canDelete, canEditMarkers (+50 more)
 
 ### Community 99 - "recipe_detail_screen.dart"
-Cohesion: 0.05
-Nodes (39): action, _addIngredient, _addTag, _adopt, build, _buildContent, _commit, count (+31 more)
+Cohesion: 0.01
+Nodes (166): ../../../core/pantry/widgets/pantry_batch_form_sheet.dart, ../../data/expenses_repository.dart, ../../data/expenses_templates_page_controller.dart, ../data/mcp_info_controller.dart, ../data/templates_match_controller.dart, expenses_template_frequency_picker.dart, expenses_template_tag_picker.dart, Key (+158 more)
 
 ### Community 100 - "shopping_list_detail_screen.dart"
-Cohesion: 0.08
-Nodes (24): lend_item_sheet.dart, LendingRecord, LendingRecord, _LendingRecord, color, confirmLendingDelete, confirmLendingReturned, due (+16 more)
+Cohesion: 0.05
+Nodes (52): ../../../data/item_tab_permissions.dart, ../../../data/lending_tab_controller.dart, lend_item_sheet.dart, ../lending_record_tile.dart, LendingRecord, itemTabPermissionsProvider, lendingTabControllerProvider, LendingRecord (+44 more)
 
 ### Community 101 - "network_banner.dart"
-Cohesion: 0.03
-Nodes (87): BannerSnapshot get, Connectivity, connectivity_service.dart, ../../../../core/network/force_offline_provider.dart, force_offline_provider.dart, buildOnlineStream, checkOnline, composeWithOverride (+79 more)
+Cohesion: 0.02
+Nodes (111): await, BannerSnapshot get, Connectivity, connectivity_service.dart, force_offline_provider.dart, buildOnlineStream, checkOnline, composeWithOverride (+103 more)
 
 ### Community 102 - "shopping_detail_controller.dart"
-Cohesion: 0.03
-Nodes (60): DashboardLocationSummary, DashboardLocationSummary? get, GroupStatistics, _, assetId, completedDate, copyWith, cost (+52 more)
+Cohesion: 0.02
+Nodes (82): DashboardLocationSummary, DashboardLocationSummary? get, GroupStatistics, _, assetId, completedDate, copyWith, cost (+74 more)
 
 ### Community 103 - "branding_controller_test.dart"
-Cohesion: 0.03
-Nodes (80): ../../data/meter_reading_ocr.dart, ../data/transaction_pictures_controller.dart, ../../data/utilities_reading_form_controller.dart, transactionPicturesControllerProvider, build, _confirmDeleteSheet, onDelete, _pickAndUpload (+72 more)
+Cohesion: 0.05
+Nodes (42): RecipePhotoOut, _RecipePhotoOut, actionsLabel, _CaptionDialog, _CaptionDialogState, _CellBadge, _CellButton, child (+34 more)
 
 ### Community 104 - "expenses_repository.dart"
 Cohesion: 0.02
@@ -1635,11 +1609,11 @@ Nodes (99): acceptCluster, archiveEnvelope, assignTemplateTags, assignTransactio
 
 ### Community 105 - "expenses_templates_page_controller.dart"
 Cohesion: 0.02
-Nodes (100): accountId, accounts, activeForm, addRule, amount, autoExecute, autoExecuteCount, _cancelToken (+92 more)
+Nodes (98): accountId, accounts, activeForm, addRule, amount, autoExecute, autoExecuteCount, _cancelToken (+90 more)
 
 ### Community 106 - "cached_items_repository.dart"
 Cohesion: 0.02
-Nodes (102): ../../../core/offline/pending_sync_guard.dart, _alwaysOnline, bulkEdit, canServeCache, createItem, createLendingRecord, createMaintenanceEntry, db (+94 more)
+Nodes (107): ../../../core/offline/pending_sync_guard.dart, EventBus, bus, localMutationEventBusProvider, LocalMutationEvent, _alwaysOnline, bulkEdit, canServeCache (+99 more)
 
 ### Community 107 - "expenses_repository_test.dart"
 Cohesion: 0.04
@@ -1650,16 +1624,16 @@ Cohesion: 0.04
 Nodes (59): ../data/food_by_location_provider.dart, bucket, buckets, child, compact, count, displayName, hasLocation (+51 more)
 
 ### Community 109 - "register_screen_test.dart"
-Cohesion: 0.03
-Nodes (58): @pragma, ../core/offline/attachment_controller.dart, ../core/offline/attachment_upload_queue.dart, ../core/offline/attachment_upload_worker.dart, ../core/offline/sync_reconciler.dart, dart:developer, ../features/items/data/group_id_hash.dart, baseUrl (+50 more)
+Cohesion: 0.06
+Nodes (33): ../../../../core/network/force_offline_provider.dart, ../core/offline/attachment_controller.dart, ../core/offline/attachment_upload_queue.dart, ../core/offline/attachment_upload_worker.dart, ../core/offline/sync_reconciler.dart, dart:developer, ../features/items/data/group_id_hash.dart, baseUrl (+25 more)
 
 ### Community 110 - "env.dart"
 Cohesion: 0.02
 Nodes (94): appEnv, appName, appPackageName, _appStoreIdIos, appStoreUrlAndroid, appStoreUrlIos, assertHttpsInRelease, authAllowGuestMode (+86 more)
 
 ### Community 111 - "return"
-Cohesion: 0.03
-Nodes (82): cached_dashboard_repository.dart, cached_dashboard_repository_provider.dart, cached_expenses_repository.dart, cached_food_repository.dart, cached_items_repository.dart, cached_locations_repository.dart, cached_maintenance_repository.dart, cached_recipes_repository.dart (+74 more)
+Cohesion: 0.02
+Nodes (129): cached_dashboard_repository.dart, cached_dashboard_repository_provider.dart, cached_food_repository.dart, cached_items_repository.dart, cached_locations_repository.dart, cached_maintenance_repository.dart, cached_recipes_repository.dart, cached_reports_repository.dart (+121 more)
 
 ### Community 112 - "expenses_format_preferences_screen.dart"
 Cohesion: 0.06
@@ -1698,12 +1672,12 @@ Cohesion: 0.04
 Nodes (58): ../../../core/offline/diagnostics_provider.dart, ../../../core/offline/sync_engine.dart, syncDiagnosticsControllerProvider, age, _attachmentIcon, _AttachmentRow, _AttachmentsSection, _AttachmentStatus (+50 more)
 
 ### Community 121 - "taxonomyControllerProvider"
-Cohesion: 0.08
-Nodes (26): build, _completedDate, _costController, _costError, createState, _dateError, dispose, existing (+18 more)
+Cohesion: 0.05
+Nodes (42): ../../../data/maintenance_tab_controller.dart, item_tab_fab.dart, maintenanceTabControllerProvider, build, _completedDate, _costController, _costError, createState (+34 more)
 
 ### Community 122 - "wardrobe_secondary_repositories_test.dart"
 Cohesion: 0.05
-Nodes (40): ../api/auth_token_store.dart, ../api/dio_provider.dart, parts, raw, token, service, wsEventStreamProvider, _armStaleTimer (+32 more)
+Nodes (35): service, wsEventStreamProvider, _armStaleTimer, baseUrl, _channel, _closeChannel, connect, connectionState (+27 more)
 
 ### Community 123 - "expenses_import_screen.dart"
 Cohesion: 0.07
@@ -1711,7 +1685,7 @@ Nodes (29): accept, active, _cancelToken, clearError, ClusterActionController, C
 
 ### Community 124 - "food_filter_sheet.dart"
 Cohesion: 0.01
-Nodes (283): AsyncData, AsyncError, class _FakePasskeyAuthenticator extends, GoRouterState, ../../helpers/mock_settings_repository.dart, ScannerController, SettingsRepository, MobileScanner (+275 more)
+Nodes (257): AsyncData, class _FakePasskeyAuthenticator extends, GroupInfo, ../../helpers/mock_settings_repository.dart, _HoomiLogOutput, logger, output, printError (+249 more)
 
 ### Community 125 - "supplies_detail_controller.dart"
 Cohesion: 0.04
@@ -1723,7 +1697,7 @@ Nodes (73): ../data/wardrobe_wishlist_repository.dart, _cancelToken, clearCreate
 
 ### Community 127 - "expenses_v23_models.dart"
 Cohesion: 0.02
-Nodes (86): ClusterAcceptRequest, EnvelopeCreate?, EnvelopeUpdate, FundingEventOutV2, _, accountId, active, allocationTxId (+78 more)
+Nodes (83): ClusterAcceptRequest, EnvelopeCreate?, EnvelopeUpdate, _, accountId, active, allocationTxId, amount (+75 more)
 
 ### Community 128 - "tools_controller.dart"
 Cohesion: 0.03
@@ -1731,11 +1705,12 @@ Nodes (65): ../../../controllers/wardrobe_resale_controller.dart, ../../items/wi
 
 ### Community 129 - "printing_spools_controller.dart"
 Cohesion: 0.01
-Nodes (218): _Adapter, ButtonStyleButton, ChoiceChip, FilterChip, build, categoryType, CategoryTypeBadge, compact (+210 more)
+Nodes (225): _Adapter, BorderRadiusGeometry, DateTime? consumedAt,
+  List, FilterChip, ServerException, PantryRecentFoodSection, ActiveShoppingListWidget, build (+217 more)
 
 ### Community 130 - "collection_list_tile.dart"
 Cohesion: 0.04
-Nodes (53): ImportRuleOut, TemplatesImportResult, ImportRuleOut, _ImportRuleOut, _busy, categories, _categoryId, categoryName (+45 more)
+Nodes (50): TemplatesImportResult, _busy, categories, _categoryId, categoryName, createState, defaultPickJsonFile, defaultShareJsonFile (+42 more)
 
 ### Community 131 - "cached_dashboard_repository.dart"
 Cohesion: 0.06
@@ -1743,7 +1718,7 @@ Nodes (36): ../admin_backup_screen.dart, BackupSchedule?, ../../controllers/back
 
 ### Community 132 - "location_models.dart"
 Cohesion: 0.02
-Nodes (80): _, children, copyWith, core, createdAt, description, hashCode, id (+72 more)
+Nodes (110): FloorPlan?, FloorPlanMarker, _, children, copyWith, core, createdAt, description (+102 more)
 
 ### Community 133 - "food_categories_screen.dart"
 Cohesion: 0.04
@@ -1771,27 +1746,27 @@ Nodes (51): addLabel, addTooltip, categories, clearFilters, clearSearch, createS
 
 ### Community 139 - "printing_repository.dart"
 Cohesion: 0.02
-Nodes (97): CatalogSource, ../../../core/api/printing_api_paths.dart, ExternalFilament, ExtraFieldDefOut?, content, file, main, replacement (+89 more)
+Nodes (92): CatalogSource, ../../../core/api/printing_api_paths.dart, ExternalFilament, ExtraFieldDefOut?, LabelPreset?, adjustSpoolWeight, batchCreateSpools, browseCatalog (+84 more)
 
 ### Community 140 - "adaptive_shell.dart"
 Cohesion: 0.03
-Nodes (79): app_router.dart, bottom_nav_destinations.dart, ../../features/printing/data/printing_spool_event_listener.dart, ../../features/search/ui/global_search_overlay.dart, ../../features/shell/widgets/collection_switcher.dart, ../../features/shell/widgets/hoomi_bottom_bar.dart, ../../features/shell/widgets/keyboard_shortcuts_dialog.dart, ../../features/shell/widgets/notification_bell.dart (+71 more)
+Nodes (72): app_router.dart, bottom_nav_destinations.dart, ../../features/printing/data/printing_spool_event_listener.dart, ../../features/search/ui/global_search_overlay.dart, ../../features/shell/widgets/collection_switcher.dart, ../../features/shell/widgets/hoomi_bottom_bar.dart, ../../features/shell/widgets/keyboard_shortcuts_dialog.dart, ../../features/shell/widgets/notification_bell.dart (+64 more)
 
 ### Community 141 - "printing_dashboard_screen.dart"
-Cohesion: 0.05
-Nodes (44): _cancelToken, columns, copyWith, dispose, error, initial, localColorHex, localIconName (+36 more)
+Cohesion: 0.04
+Nodes (50): acknowledgeFinishedJob, activeJob, backups, BackupStrategy, cancelActiveJob, _cancelToken, cleanRestore, clearError (+42 more)
 
 ### Community 142 - "food_audit_screen.dart"
 Cohesion: 0.03
-Nodes (80): ../data/food_audit_controller.dart, action, _ActionAvatar, _actionColor, _actionIcon, actionLabel, actions, _activeFilterCount (+72 more)
+Nodes (79): ../data/food_audit_controller.dart, action, _ActionAvatar, _actionColor, _actionIcon, actionLabel, actions, _activeFilterCount (+71 more)
 
 ### Community 143 - "maintenance_screen.dart"
-Cohesion: 0.05
-Nodes (41): ../api/items_api_paths.dart, attachment_upload_queue.dart, attachment_upload_worker.dart, attachmentControllerProvider, attachmentUploadTransportProvider, _clearCounts, completedAttachmentCount, dispose (+33 more)
+Cohesion: 0.02
+Nodes (93): ../api/items_api_paths.dart, attachment_upload_queue.dart, attachment_upload_worker.dart, AttachmentUploadProgress get, Duration, attachmentControllerProvider, attachmentUploadTransportProvider, _clearCounts (+85 more)
 
 ### Community 144 - "printing_filament_form_dialog_test.dart"
-Cohesion: 0.05
-Nodes (42): currencies_controller.dart, currencies_models.dart, FormFieldValidator, build, _initialCurrency, build, createState, CurrenciesBootstrapScreen (+34 more)
+Cohesion: 0.08
+Nodes (28): FormFieldValidator, build, _initialCurrency, _run, currenciesControllerProvider, build, createState, CurrencyPickerField (+20 more)
 
 ### Community 145 - "pantry_api_paths.dart"
 Cohesion: 0.03
@@ -1807,35 +1782,35 @@ Nodes (41): ../../core/api/auth_token_store.dart, ../../core/offline/auth_purge.
 
 ### Community 148 - "recipes_screen.dart"
 Cohesion: 0.03
-Nodes (74): recipeListControllerProvider, _activeFilterCount, _ActiveFilters, build, _buildActionBar, _buildContent, _buildFab, _buildFilterButton (+66 more)
+Nodes (61): _activeFilterCount, _ActiveFilters, _buildContent, _buildFab, _buildFilterButton, _buildHeader, _buildSearchField, _chip (+53 more)
 
 ### Community 149 - "utilities_stats_screen.dart"
 Cohesion: 0.03
 Nodes (88): ../data/utilities_stats_preferences.dart, utilitiesStatsPreferencesProvider, anomalies, _AnomaliesSection, anomaly, _AnomalyRow, _autoGranularity, build (+80 more)
 
 ### Community 150 - "dart:async"
-Cohesion: 0.03
-Nodes (62): AccountCreate, AccountUpdate, Fake, InAppPurchase, ItemCreateRequest, ItemPatchRequest, ItemUpdateRequest, AccountCreate (+54 more)
+Cohesion: 0.04
+Nodes (58): AccountCreate, AccountUpdate, Fake, InAppPurchase, ItemCreateRequest, ItemPatchRequest, ItemUpdateRequest, AccountCreate (+50 more)
 
 ### Community 151 - "StateNotifier"
-Cohesion: 0.05
-Nodes (41): EnvelopeForecastOutV2, EnvelopeOutV2, archive, _cancelToken, copyWith, createInitial, draft, _editId (+33 more)
+Cohesion: 0.06
+Nodes (35): archive, _cancelToken, copyWith, createInitial, draft, _editId, editInitial, envelope (+27 more)
 
 ### Community 152 - "food_detail_controller.dart"
 Cohesion: 0.05
 Nodes (44): food_detail_controller.dart, appendError, applyFilters, _applyQuery, _cancelToken, clearCreateFeedback, clearFilters, copyWith (+36 more)
 
 ### Community 153 - "Object?"
-Cohesion: 0.04
-Nodes (56): ../../controllers/wardrobe_ai_settings_controller.dart, ../../data/wardrobe_ai_audit_provider.dart, wardrobeAiSettingsControllerProvider, _AuditEntryTile, batch, _BatchTile, entry, _formatTimestamp (+48 more)
+Cohesion: 0.02
+Nodes (99): ../../controllers/wardrobe_ai_inbox_controller.dart, ../../controllers/wardrobe_ai_settings_controller.dart, ../../data/wardrobe_ai_audit_provider.dart, wardrobeAiInboxControllerProvider, wardrobeAiSettingsControllerProvider, wardrobeAiAuditProvider, wardrobeAiAvailabilityProvider, _AuditEntryTile (+91 more)
 
 ### Community 154 - "package:hoomi_app/features/printing/models/printing_models.dart"
-Cohesion: 0.22
-Nodes (8): base, computeBackoff, initialDelaySeconds, jitter, jitterCeiling, maxDelaySeconds, min, rand
+Cohesion: 0.05
+Nodes (49): ../data/shopping_trip_groups.dart, ../../food/ui/food_barcode_scan_screen.dart, shoppingDetailControllerProvider, shoppingStoresControllerProvider, build, build, _activeStore, _activeStoreId (+41 more)
 
 ### Community 155 - "recipes_repository.dart"
-Cohesion: 0.05
-Nodes (41): BudgetSetInput?, BudgetsStatusOut, BudgetStatusOut?, ../../../core/auth/is_owner_provider.dart, ../../data/subscription_tracker_repository.dart, ../../data/subscription_tracker_sync.dart, subscriptionTrackerRepositoryProvider, BudgetSetInput (+33 more)
+Cohesion: 0.04
+Nodes (49): _buildParentIndex, _cancelToken, clearMutationNote, collapseAll, copyWith, createLocation, createTag, deleteLocation (+41 more)
 
 ### Community 156 - "taxonomy_picker.dart"
 Cohesion: 0.04
@@ -1846,48 +1821,48 @@ Cohesion: 0.03
 Nodes (69): account, accountBalance, accountMoveTransactions, accountReconciliation, accounts, budget, budgetProgress, budgets (+61 more)
 
 ### Community 158 - "expenses_envelopes_screen.dart"
-Cohesion: 0.04
-Nodes (48): auth_repository.dart, ../data/social_login.dart, authLinkRedirectUri, _base64Url, challenge, externalUrlLauncherProvider, generate, hoomiDeviceLabel (+40 more)
+Cohesion: 0.03
+Nodes (73): auth_repository.dart, ../data/auth_repository.dart, ../data/social_login.dart, authRepositoryProvider, authLinkRedirectUri, _base64Url, challenge, externalUrlLauncherProvider (+65 more)
 
 ### Community 159 - "dashboard_utilities_widgets_test.dart"
-Cohesion: 0.08
-Nodes (25): ../../../expenses/models/expenses_models.dart, expenses_template_form_sheet.dart, templatesPageControllerProvider, initState, build, initState, _showCreateSheet, _amountColor (+17 more)
+Cohesion: 0.15
+Nodes (13): templatesPageControllerProvider, initState, build, initState, _showCreateSheet, build, _onAction, TemplateCard (+5 more)
 
 ### Community 160 - "admin_repository.dart"
 Cohesion: 0.03
 Nodes (67): ../../../core/api/admin_api_paths.dart, ../../../core/api/admin_collections_api_paths.dart, ../../../core/api/backups_api_paths.dart, ../../../core/api/subscriptions_admin_api_paths.dart, approveUnblockRequest, assignUserTier, _backupPart, blockUser (+59 more)
 
 ### Community 161 - "expenses_explorer_form_screen.dart"
-Cohesion: 0.05
-Nodes (40): _alertsGen, _backgroundRefresh, _backgroundRefreshQueued, _cancelToken, copyWith, DashboardSection, DashboardSectionStatus, data (+32 more)
+Cohesion: 0.02
+Nodes (81): bool get, assigningUserId, assignTier, bulkAssign, _cancelToken, clearSelection, copyWith, initial (+73 more)
 
 ### Community 162 - "reports_screen_test.dart"
 Cohesion: 0.04
 Nodes (49): load_spec.dart, auditMdPath, backendRows, buf, byPath, byPathMethod, coverage, cwd (+41 more)
 
 ### Community 163 - "meal_plan_day_sheet.dart"
-Cohesion: 0.05
-Nodes (43): BulkEditStatus, itemsControllerProvider, _AppBarAction, build, _buildHeader, _confirmBulkDelete, createState, dispose (+35 more)
+Cohesion: 0.04
+Nodes (56): _openEvent, build, BulkEditStatus, itemsControllerProvider, _showDuplicateDialog, _AppBarAction, build, _buildHeader (+48 more)
 
 ### Community 164 - "scanner_screen.dart"
-Cohesion: 0.07
-Nodes (30): addSupportLink, _adminRepository, AdminSupportLinksController, AdminSupportLinksState, bugUrl, _cancelToken, copyWith, discard (+22 more)
+Cohesion: 0.05
+Nodes (40): ErrorInterceptorHandler, package:hoomi_app/core/api/interceptors/auth_interceptor.dart, package:hoomi_app/core/api/interceptors/error_interceptor.dart, Response, _ErrorHandler, forwarded, main, _MockDio (+32 more)
 
 ### Community 165 - "recipe_ingredient_edit_dialog.dart"
 Cohesion: 0.03
-Nodes (68): build, _buildCreate, _buildResults, _buildUpdate, _canAddMore, createState, _debounce, didChangeDependencies (+60 more)
+Nodes (64): build, _buildCreate, _buildResults, _buildUpdate, _canAddMore, createState, _debounce, didChangeDependencies (+56 more)
 
 ### Community 166 - "food_by_location_screen.dart"
-Cohesion: 0.03
-Nodes (63): subscriptionTrackerManagedCategoriesProvider, _amount, _amountController, _appBar, _applyDetail, _autoRenew, _billingCycle, build (+55 more)
+Cohesion: 0.04
+Nodes (56): _amount, _amountController, _appBar, _applyDetail, _autoRenew, _billingCycle, _built, _cancelBy (+48 more)
 
 ### Community 167 - "shopping_trip_screen.dart"
-Cohesion: 0.02
-Nodes (123): dart:typed_data, AnalyticsRepository, LineChart, MockAnalyticsRepository, MockReportsRepository, package:hoomi_app/core/api/statistics_api_paths.dart, package:hoomi_app/features/dashboard/data/analytics_controller.dart, package:hoomi_app/features/dashboard/data/analytics_repository.dart (+115 more)
+Cohesion: 0.03
+Nodes (78): dart:typed_data, AnalyticsRepository, CachedReportsRepository, ReportsRepository, MockAnalyticsRepository, MockReportsRepository, package:hoomi_app/core/api/statistics_api_paths.dart, package:hoomi_app/features/dashboard/data/analytics_controller.dart (+70 more)
 
 ### Community 168 - "items_repository.dart"
 Cohesion: 0.04
-Nodes (52): camera_permission_view.dart, desktop_scanner_fallback.dart, _alreadyInitRetries, _appActive, _blocked, _BottomPanel, _BottomPanelState, build (+44 more)
+Nodes (50): camera_permission_view.dart, desktop_scanner_fallback.dart, _alreadyInitRetries, _appActive, _blocked, _BottomPanel, _BottomPanelState, build (+42 more)
 
 ### Community 169 - "dart:convert"
 Cohesion: 0.09
@@ -1900,11 +1875,11 @@ Nodes (47): ../../data/wardrobe_spreadsheet_mapping.dart, accepted, acceptedCoun
 
 ### Community 171 - "location_detail_screen.dart"
 Cohesion: 0.01
-Nodes (222): cached_staleness_pill.dart, CalendarController get, ../../../core/routing/adaptive_shell.dart, ../../../core/routing/generated/manifest.dart, ../data/calendar_controller.dart, ../../data/dashboard_layout_controller.dart, ../data/dashboard_staleness_provider.dart, ../../data/dashboard_upcoming_provider.dart (+214 more)
+Nodes (255): cached_staleness_pill.dart, CalendarController get, ../../../core/routing/adaptive_shell.dart, ../../../dashboard/data/analytics_controller.dart, ../../../dashboard/models/analytics_models.dart, ../../../dashboard/ui/widgets/analytics_bar_card.dart, ../../../dashboard/ui/widgets/analytics_donut_card.dart, ../../../dashboard/ui/widgets/analytics_lent_card.dart (+247 more)
 
 ### Community 172 - "location_detail_controller.dart"
 Cohesion: 0.03
-Nodes (66): addItem, archive, _busyItemIds, _cancelToken, checkItems, clearDeleteFeedback, clearItemMutationFeedback, completeList (+58 more)
+Nodes (64): addItem, archive, _busyItemIds, _cancelToken, checkItems, clearDeleteFeedback, clearItemMutationFeedback, completeList (+56 more)
 
 ### Community 173 - "food_barcode_scan_screen.dart"
 Cohesion: 0.03
@@ -1916,23 +1891,23 @@ Nodes (56): _cancelToken, changeStatus, clearDeleteFeedback, clearMoveFeedback, 
 
 ### Community 175 - "wardrobe_items_controller.dart"
 Cohesion: 0.03
-Nodes (70): byDate, _cancelToken, clearMutationFeedback, copyWith, createEntry, deleteEntry, entries, error (+62 more)
+Nodes (73): byDate, _cancelToken, clearMutationFeedback, copyWith, createEntry, deleteEntry, entries, error (+65 more)
 
 ### Community 176 - "auth_provider_dialog.dart"
 Cohesion: 0.04
-Nodes (55): admin_form_helpers.dart, auth_provider_dialog.dart, AuthProvider, authProvidersControllerProvider, AuthProvider, _AuthProvider, AuthProviderDialog, _AuthProviderDialogState (+47 more)
+Nodes (61): admin_form_helpers.dart, auth_provider_dialog.dart, AuthProvider, ../../controllers/auth_providers_controller.dart, dioProvider, authProvidersControllerProvider, AuthProvider, _AuthProvider (+53 more)
 
 ### Community 177 - "sync_diagnostics_screen.dart"
-Cohesion: 0.02
-Nodes (108): ../../items/ui/widgets/active_filter_chips.dart, ../../items/ui/widgets/bulk_selection_bar.dart, ../../items/ui/widgets/items_filter_sheet.dart, ../../items/ui/widgets/items_inline_error.dart, ../../items/ui/widgets/items_pagination_footer.dart, ../../items/ui/widgets/items_results_grid.dart, ../../items/ui/widgets/items_search_field.dart, ../../items/ui/widgets/items_table_view.dart (+100 more)
+Cohesion: 0.05
+Nodes (47): ../../items/ui/widgets/active_filter_chips.dart, ../../items/ui/widgets/bulk_selection_bar.dart, ../../items/ui/widgets/items_filter_sheet.dart, ../../items/ui/widgets/items_inline_error.dart, ../../items/ui/widgets/items_pagination_footer.dart, ../../items/ui/widgets/items_results_grid.dart, ../../items/ui/widgets/items_search_field.dart, ../../items/ui/widgets/items_table_view.dart (+39 more)
 
 ### Community 178 - "dashboard_models.dart"
 Cohesion: 0.08
 Nodes (29): ../data/exchange_rate_history_controller.dart, ../data/exchange_rates_list_controller.dart, expenses_exchange_rate_history_chart.dart, expenses_exchange_rate_set_dialog.dart, exchangeRateHistoryControllerProvider, exchangeRatesListControllerProvider, ExchangeRateHistoryRange, build (+21 more)
 
 ### Community 179 - "one_ui.dart"
-Cohesion: 0.08
-Nodes (26): ../controllers/bom_report_controller.dart, ../controllers/label_sheet_controller.dart, bomReportControllerProvider, labelSheetControllerProvider, BomReportCard, build, build, _controller (+18 more)
+Cohesion: 0.05
+Nodes (41): appendError, applyFilters, _applyQuery, applySort, _cancelToken, clearCreateFeedback, clearFilters, copyWith (+33 more)
 
 ### Community 180 - "auth_controller.dart"
 Cohesion: 0.04
@@ -1947,64 +1922,64 @@ Cohesion: 0.04
 Nodes (47): recipeDetailControllerProvider, _buildBottomAction, _editBody, build, _addSubStep, _bodyController, build, _buildCreate (+39 more)
 
 ### Community 183 - "websocket_event.dart"
-Cohesion: 0.03
-Nodes (96): _, action, autoArchived, autoArchiveEmpty, copyWith, entity, filamentId, filamentName (+88 more)
+Cohesion: 0.02
+Nodes (110): _, action, autoArchived, autoArchiveEmpty, copyWith, entity, filamentId, filamentName (+102 more)
 
 ### Community 184 - "item_detail_controller.dart"
-Cohesion: 0.01
-Nodes (133): core/env.dart, acknowledgeFinishedJob, activeJob, BackupController, backups, BackupState, BackupStrategy, cancelActiveJob (+125 more)
+Cohesion: 0.03
+Nodes (55): core/env.dart, AdminSearchField, _AdminSearchFieldState, build, _clear, _controller, createState, _debounce (+47 more)
 
 ### Community 185 - "shopping_lists_screen.dart"
-Cohesion: 0.08
-Nodes (32): ../data/tag_detail_controller.dart, ../../data/tags_providers.dart, ../../data/tags_repository.dart, ../../items/ui/widgets/item_card.dart, tagDetailControllerProvider, tagPermissionsProvider, tagsListProvider, build (+24 more)
+Cohesion: 0.04
+Nodes (65): ../data/tag_detail_controller.dart, ../../data/tags_providers.dart, ../../data/tags_repository.dart, ../../items/ui/widgets/item_card.dart, tagDetailControllerProvider, tagPermissionsProvider, tagsListProvider, tagsRepositoryProvider (+57 more)
 
 ### Community 186 - "Fake"
 Cohesion: 0.05
-Nodes (42): wardrobeItemDetailControllerProvider, _aiShareable, _Badge, _busy, canManage, _chooseSource, color, _controller (+34 more)
+Nodes (39): _aiShareable, _Badge, _busy, canManage, _chooseSource, color, _controller, createState (+31 more)
 
 ### Community 187 - "auth_models.dart"
-Cohesion: 0.02
-Nodes (81): ../../auth/models/auth_models.dart, AuthProviderInfo, AuthUser?, AuthUser get, _, attachmentToken, buttonText, code (+73 more)
+Cohesion: 0.03
+Nodes (58): AuthProviderInfo, AuthUser get, _, attachmentToken, buttonText, code, copyWith, defaultGroupId (+50 more)
 
 ### Community 188 - "wardrobe_import_screen_test.dart"
 Cohesion: 0.01
-Nodes (432): class _MockLifecycleRepository extends, class _MockPlanningRepository extends, class _MockWardrobeItemsRepository extends, class _MockWishlistRepository extends, _FakeWardrobeItemsRepository, CachedReadDecorator, AuthRepository, CalendarRepository (+424 more)
+Nodes (363): class _MockLifecycleRepository extends, class _MockPlanningRepository extends, class _MockWardrobeItemsRepository extends, class _MockWishlistRepository extends, _FakeWardrobeItemsRepository, WardrobeLifecycleRepository, WardrobePlanningRepository, WardrobeWishlistRepository (+355 more)
 
 ### Community 189 - "wardrobe_lifecycle_controller.dart"
 Cohesion: 0.04
 Nodes (52): activeLending, _cancelToken, care, careError, careStatus, careWriteError, careWriteStatus, clearCareWriteFeedback (+44 more)
 
 ### Community 190 - "security_models.dart"
-Cohesion: 0.05
-Nodes (46): ../controllers/notifications_controller.dart, ../data/notification_route.dart, _refreshNotifications, didChangeAppLifecycleState, notificationsControllerProvider, build, _buildList, _buildRow (+38 more)
+Cohesion: 0.03
+Nodes (62): ../controllers/notification_preferences_controller.dart, ../controllers/notifications_controller.dart, ../../../core/routing/generated/manifest.dart, currencies_controller.dart, ../data/notification_route.dart, expenseCreateUri, params, query (+54 more)
 
 ### Community 191 - "printing_backup_controller.dart"
-Cohesion: 0.02
-Nodes (98): attachment_source_sheet.dart, _cancelToken, ConditionHistoryTabController, ConditionHistoryTabState, ConditionHistoryTabStatus, copyWith, entries, error (+90 more)
+Cohesion: 0.04
+Nodes (47): ItemDetail, actionError, actionStatus, _cancelToken, clearActionFeedback, clearDeleteFeedback, clearMediaMutationFeedback, clearPrimaryPhotoFeedback (+39 more)
 
 ### Community 192 - "recipe_tags_screen.dart"
 Cohesion: 0.04
 Nodes (64): ../../data/recipe_list_controller.dart, ../data/recipe_tags_controller.dart, recipeTagsControllerProvider, actionEnabled, actionLabel, build, _buildAppBar, _buildExpandedLayout (+56 more)
 
 ### Community 193 - "wardrobe_resale_controller.dart"
-Cohesion: 0.04
-Nodes (54): ../data/wardrobe_resale_repository.dart, addPhoto, addPhotoError, addPhotoStatus, _cancelToken, clearCreateFeedback, clearDelistFeedback, clearMarkSoldFeedback (+46 more)
+Cohesion: 0.03
+Nodes (79): ../data/wardrobe_resale_repository.dart, acceptProposal, acceptSuggestion, copyWith, createSuggestion, creating, error, initial (+71 more)
 
 ### Community 194 - "backup_controller.dart"
 Cohesion: 0.05
-Nodes (37): EventBus, events, bus, localMutationEventBusProvider, LocalMutationEvent, _applyOptimistic, _cacheRowId, db (+29 more)
+Nodes (41): addItem, _cancelToken, clearItemMutationFeedback, clearSaveFeedback, copyWith, _currentItemInputs, dressCode, error (+33 more)
 
 ### Community 195 - "recipe_step_edit_dialog.dart"
 Cohesion: 0.04
 Nodes (48): bulkEdit, createItem, createLendingRecord, createMaintenanceEntry, deleteAttachment, deleteItem, deleteLendingRecord, deleteMaintenanceEntry (+40 more)
 
 ### Community 196 - "printing_analytics_controller.dart"
-Cohesion: 0.04
-Nodes (53): ../../data/recipe_add_to_list_controller.dart, recipeAddToListControllerProvider, actionLabel, _applyPreset, _baseServings, build, busy, color (+45 more)
+Cohesion: 0.09
+Nodes (34): Bar(), BigTitle(), BottomBar(), Btn(), Chip(), Drawer(), Field(), Glass() (+26 more)
 
 ### Community 197 - "admin_instance_settings_screen.dart"
 Cohesion: 0.04
-Nodes (51): ../../../core/biometric/biometric_gate.dart, adminRepositoryProvider, AdminInstanceSettingsScreen, _AdminInstanceSettingsScreenState, _apply, build, _buildForm, createState (+43 more)
+Nodes (47): ../../../core/biometric/biometric_gate.dart, _apply, build, _buildForm, createState, _current, _defaultCurrencyController, _defaultTimezoneController (+39 more)
 
 ### Community 198 - "printing_api_paths.dart"
 Cohesion: 0.04
@@ -2012,15 +1987,15 @@ Nodes (51): analyticsBreakdown, analyticsConsumption, analyticsCosts, analyticsS
 
 ### Community 199 - "utilities_dashboard_screen.dart"
 Cohesion: 0.01
-Nodes (206): AsyncValue, CancelToken, ../../data/admin_repository.dart, AiConfigController, AiConfigState, _cancelToken, config, copyWith (+198 more)
+Nodes (199): ../../data/admin_repository.dart, addSupportLink, _adminRepository, AdminSupportLinksController, AdminSupportLinksState, bugUrl, _cancelToken, copyWith (+191 more)
 
 ### Community 200 - "admin_branding_screen.dart"
 Cohesion: 0.05
 Nodes (50): ../controllers/admin_support_links_controller.dart, ../controllers/branding_controller.dart, adminSupportLinksControllerProvider, brandingControllerProvider, _addLink, AdminBrandingScreen, _AdminBrandingScreenState, _applyAppName (+42 more)
 
 ### Community 201 - "shopping_sse_service.dart"
-Cohesion: 0.02
-Nodes (108): BorderRadiusGeometry, ActiveRecipesWidget, build, _maxShown, onTap, recipe, _RecipeRow, recipePickerControllerProvider (+100 more)
+Cohesion: 0.20
+Nodes (10): build, _openRecipe, _openCreatedRecipe, _duplicateRecipe, _leave, _relatedSection, _showRecipesWithTag, Routes.recipesDetail_ (+2 more)
 
 ### Community 202 - "meal_plan_calendar_controller.dart"
 Cohesion: 0.03
@@ -2032,35 +2007,35 @@ Nodes (28): buffer, calendarDateLocal, calendarDateUtc, date, day, _decimalSepar
 
 ### Community 204 - "expenses_transactions_map_view.dart"
 Cohesion: 0.04
-Nodes (46): ../data/transactions_map_controller.dart, accountId, _asinh, centreLat, centreLng, _centreOf, clampedXt, clampedYt (+38 more)
+Nodes (44): ../data/transactions_map_controller.dart, accountId, _asinh, centreLat, centreLng, _centreOf, clampedXt, clampedYt (+36 more)
 
 ### Community 205 - "expenses_template_tools_dialogs.dart"
 Cohesion: 0.05
 Nodes (38): item_parent_picker.dart, _assetIdCtrl, _barcodeCtrl, createState, decoration, _descriptionCtrl, didUpdateWidget, dispose (+30 more)
 
 ### Community 206 - "cached_food_repository.dart"
-Cohesion: 0.13
-Nodes (14): input, isInsecure, isValid, normalized, normalizedValue, normalizeServerUrl, result, ServerUrlStatus (+6 more)
+Cohesion: 0.04
+Nodes (45): currentBaseUrl, currentServerUrlValidationProvider, getString, initialServerUrlProvider, InMemoryServerStore, _preferences, ref, remove (+37 more)
 
 ### Community 207 - "generate_matrix.dart"
-Cohesion: 0.06
-Nodes (36): ../../controllers/wardrobe_reports_controller.dart, candidate, _CandidateCard, coverage, _CoverageCard, createState, decimalPatternDigits, dispose (+28 more)
+Cohesion: 0.02
+Nodes (108): ../../controllers/wardrobe_reports_controller.dart, ../../data/wardrobe_public_share_repository.dart, ../items/wardrobe_item_format.dart, wardrobePublicShareViewProvider, enumLike, _enumValuedFieldKeys, formatWardrobeAiValue, kWardrobeAiPendingRunnerReasoning (+100 more)
 
 ### Community 208 - "taxonomy_controller.dart"
 Cohesion: 0.06
 Nodes (43): ../data/onboarding_config.dart, ../../data/onboarding_draft_store.dart, ../../data/onboarding_flow_controller.dart, ../../data/onboarding_notifier.dart, authRedirect, onboardingDraftStoreProvider, onboardingFlowProvider, firstRunProvider (+35 more)
 
 ### Community 209 - "printing_kanban_controller.dart"
-Cohesion: 0.04
-Nodes (47): ActiveFilterChips, build, _locationNames, onClearAll, onClearArchived, onClearPhotoFilter, onRemoveCustomFieldFilter, onRemoveItemType (+39 more)
+Cohesion: 0.07
+Nodes (31): build, build, taxonomyControllerProvider, build, _buildInputStep, _submit, build, LocationParentPicker (+23 more)
 
 ### Community 210 - "../../../core/api/app_exception.dart"
 Cohesion: 0.01
-Nodes (283): Animation, AnimationController, ../../controllers/wardrobe_lending_controller.dart, _ExportSheet, food_list_enums.dart, BiometricGate, _BiometricGateState, build (+275 more)
+Nodes (307): Animation, AnimationController, AutomaticKeepAliveClientMixin, ../controllers/label_sheet_controller.dart, GlobalKey, ConfirmDeleteSheet, _ConfirmDeleteSheetState, baseColor (+299 more)
 
 ### Community 211 - "screens-more.jsx"
-Cohesion: 0.04
-Nodes (7): ModuleTile(), NotifDot(), DrawerTile(), Chip(), HOOMI_TABS, Stat(), tint()
+Cohesion: 0.05
+Nodes (37): Adaptive shell layouts, Auth, Blocked (`/blocked`), Bottom bar (`HoomiBottomBar`, 68px + safe area), Collection (group) switcher sheet, Cross-cutting design language (read first), Currencies bootstrap (`/currencies-bootstrap`), Dashboard (+29 more)
 
 ### Community 212 - "rewrite_form.dart"
 Cohesion: 0.05
@@ -2083,8 +2058,8 @@ Cohesion: 0.04
 Nodes (46): Capability blockers, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes (+38 more)
 
 ### Community 217 - "conflict_review_providers.dart"
-Cohesion: 0.06
-Nodes (35): SpoolUpdate, _SpoolUpdate, SpoolUpdate?, addJobCalls, addJobResult, adjustCalls, adjustResult, adjustSpoolWeight (+27 more)
+Cohesion: 0.05
+Nodes (37): PrintJobOut, SpoolUpdate, _PrintJobOut, _SpoolUpdate, PrintJobOut?, SpoolUpdate?, addJobCalls, addJobResult (+29 more)
 
 ### Community 218 - "recipe_scrape_preview.dart"
 Cohesion: 0.06
@@ -2100,23 +2075,23 @@ Nodes (59): _CardAction, ../../data/maintenance_controller.dart, ../../../items/
 
 ### Community 221 - "hoomi_colors.dart"
 Cohesion: 0.00
-Nodes (620): EditableText, ErrorInterceptorHandler, FakePaymentRepository, FlutterSecureStorage, ../../helpers/test_database.dart, main, AuthTokenStore, currentBaseUrl (+612 more)
+Nodes (635): class _StubCurrenciesSettingsRepository extends, currencies_models.dart, EditableText, FakePaymentRepository, FlutterSecureStorage, ../../helpers/test_database.dart, main, AuthTokenStore (+627 more)
 
 ### Community 222 - "global_search_overlay.dart"
 Cohesion: 0.05
 Nodes (42): ../../../../features/food/models/food_models.dart, _batchNumberCtrl, build, _clampDate, createState, _DateTrailing, decimalSep, dispose (+34 more)
 
 ### Community 223 - "subscription_tracker_list_screen.dart"
-Cohesion: 0.00
-Nodes (545): Completer, Dio, Dio get, _FakeRepo, IgnorePointer, build, FoodPickerHeader, sheetHeightFactor (+537 more)
+Cohesion: 0.01
+Nodes (541): Dio, Dio get, event_bus.dart, WsEventItemCreated, IgnorePointer, FilamentHasSpoolsException, ManufacturerHasFilamentsException, events (+533 more)
 
 ### Community 224 - "expenses_clusters_screen.dart"
-Cohesion: 0.08
-Nodes (25): _, dioProvider, _redirectUrl, _activeBytes, build, _buildLabelTab, _buildQrTab, createState (+17 more)
+Cohesion: 0.09
+Nodes (22): _, _activeBytes, build, _buildLabelTab, _buildQrTab, createState, dispose, _download (+14 more)
 
 ### Community 225 - "template_form_sheet.dart"
-Cohesion: 0.05
-Nodes (38): _buildOnboarding, _createdMeterId, createState, _defaultIconKey, dispose, _hasAttemptedSubmit, _iconKeyForType, initState (+30 more)
+Cohesion: 0.04
+Nodes (47): utilitiesMeterFormControllerProvider, build, _buildOnboarding, _createdMeterId, createState, _defaultIconKey, dispose, _doDelete (+39 more)
 
 ### Community 226 - "printing_catalog_controller.dart"
 Cohesion: 0.05
@@ -2124,7 +2099,7 @@ Nodes (44): _cancelToken, clearFilters, clearSelection, copyWith, current, dispo
 
 ### Community 227 - "printing_batch_spool_form_sheet.dart"
 Cohesion: 0.01
-Nodes (149): _cancelToken, clearPlanMutationFeedback, copyWith, createPlan, days, deletePlan, editPlan, error (+141 more)
+Nodes (140): ../../data/wardrobe_ai_availability_provider.dart, ../data/wardrobe_ai_repository.dart, clearSaveFeedback, clearTestFeedback, copyWith, error, flagSubmitting, initial (+132 more)
 
 ### Community 228 - "recipe_filter_sheet.dart"
 Cohesion: 0.04
@@ -2139,16 +2114,16 @@ Cohesion: 0.04
 Nodes (44): Capability blockers, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes (+36 more)
 
 ### Community 231 - "subscription_tracker_repository.dart"
-Cohesion: 0.03
-Nodes (63): ../data/format_preferences_controller.dart, ../data/statistics_controller.dart, expenses_statistics_asset_trends_line.dart, expenses_statistics_categories_pie.dart, expenses_statistics_heatmap.dart, expenses_statistics_monthly_bar.dart, expenses_statistics_sankey.dart, formatPreferencesControllerProvider (+55 more)
+Cohesion: 0.06
+Nodes (33): Auth, Blocked (`/blocked`), Cross-cutting design language (read first), Currencies bootstrap (`/currencies-bootstrap`), Dashboard, Dashboard / Home (`/dashboard`, primary tab 1, module bar chrome, FAB), Forgot password (`/forgot-password`), Global search overlay (no route; opened by the app-bar / sidebar search icon, or Ctrl/Cmd+K / Ctrl/Cmd+F) (+25 more)
 
 ### Community 232 - "Master route inventory"
 Cohesion: 0.05
 Nodes (43): AI: generative suggestions (`ai.md`, Wave 7), AI: perception (`ai.md`, Wave 7), AI: settings (`ai.md`, Wave 7), Blocked (real defects — flag to backend, do not silently work around in Flutter), Blocked — Wave 6 additions (import/export/sharing), Blocked — Wave 7 additions (outbox/AI), Bulk operations (no dedicated fixture — Wave 5 addition), Calendar / plans (`calendar.md`) (+35 more)
 
 ### Community 233 - "filter_controls.dart"
-Cohesion: 0.02
-Nodes (87): ../../data/subscription_tracker_detail_controller.dart, DateTime?, build, CalendarMonthGrid, day, _DayCell, _isWeekend, leadingDays (+79 more)
+Cohesion: 0.01
+Nodes (147): ../../controllers/wardrobe_trip_detail_controller.dart, ../../controllers/wardrobe_trips_controller.dart, DateTime?, build, CalendarMonthGrid, day, _DayCell, _isWeekend (+139 more)
 
 ### Community 234 - "label_maker_dialog.dart"
 Cohesion: 0.05
@@ -2163,48 +2138,48 @@ Cohesion: 0.07
 Nodes (31): GestureLongPressEndCallback?, GestureLongPressMoveUpdateCallback?, GestureLongPressStartCallback?, floorPlanImageProvider, build, _buildPlan, createState, dragging (+23 more)
 
 ### Community 237 - "shimmer_box.dart"
-Cohesion: 0.07
-Nodes (29): PaperSize, build, _columns, createState, dispose, _errorMessage, existing, _formKey (+21 more)
+Cohesion: 0.06
+Nodes (35): printingLabelPresetsControllerProvider, PaperSize, build, PrintingLabelPresetsScreen, build, _columns, createState, dispose (+27 more)
 
 ### Community 238 - "outbox_controller.dart"
-Cohesion: 0.10
-Nodes (20): AmountsGroupBy, amounts, amountsCalls, assetTrends, categories, error, _FakeRepo, fetchStatsAmounts (+12 more)
+Cohesion: 0.06
+Nodes (34): AmountsGroupBy, package:hoomi_app/features/expenses/data/statistics_controller.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_amounts.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_asset_trends_line.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_categories_pie.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_heatmap.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_monthly_bar.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_sankey.dart (+26 more)
 
 ### Community 239 - "utilities_repository.dart"
-Cohesion: 0.03
-Nodes (73): CachedSuppliesRepository, SuppliesRepository, _MockSuppliesRepository, OutlinedButton, package:hoomi_app/core/pantry/widgets/pantry_batch_form_sheet.dart, package:hoomi_app/features/supplies/data/cached_supplies_repository.dart, package:hoomi_app/features/supplies/data/supplies_categories_controller.dart, package:hoomi_app/features/supplies/data/supplies_controller.dart (+65 more)
+Cohesion: 0.01
+Nodes (244): app_exception.dart, ArgumentError, class _FakePrepaymentCreate extends, class _FakePrepaymentUpdate extends, Exception, _, ApiErrorMapper, _extractCode (+236 more)
 
 ### Community 240 - "supply_item_create_screen.dart"
 Cohesion: 0.04
-Nodes (50): ../data/supplies_detail_controller.dart, ../../food/ui/widgets/food_location_picker.dart, _buildAppBar, _buildItemSection, _buildNotesSection, _buildStockInformation, _buildStorageSection, _change (+42 more)
+Nodes (57): ../data/supplies_detail_controller.dart, ../../food/ui/widgets/food_location_picker.dart, _load, _LocationSelectorState, _fetchLocations, locationsRepositoryProvider, _buildAppBar, _buildItemSection (+49 more)
 
 ### Community 241 - "../../../items/models/item_models.dart"
-Cohesion: 0.06
-Nodes (31): accentPalette, AppearanceNotifier, AppearanceState, bottomBarStyle, cardStyle, copyWith, customAccentHex, density (+23 more)
+Cohesion: 0.04
+Nodes (51): appearance_notifier.dart, _, hoomi_colors.dart, hoomi_spacing.dart, hoomi_typography.dart, AppTheme, buildTheme, _colorsForState (+43 more)
 
 ### Community 242 - "printing_printer_detail_controller.dart"
 Cohesion: 0.05
 Nodes (46): conflict_review_sheet.dart, ../../../data/item_detail_controller.dart, ../item_detail_sections.dart, ../item_photo_gallery.dart, itemDetailControllerProvider, build, _copyLink, createState (+38 more)
 
 ### Community 243 - "wardrobe_items_repository.dart"
-Cohesion: 0.04
-Nodes (49): class CachedWardrobeItemsRepository extends, ../../../core/offline/cached_read_decorator_mixin.dart, ../../../core/offline/outbox_controller.dart, ../../../core/offline/outbox_operation.dart, ../../../core/offline/pending_sync_registry.dart, createItemFromTemplate, createTemplate, db (+41 more)
+Cohesion: 0.02
+Nodes (128): class CachedWardrobeItemsRepository extends, ../../../core/offline/cached_read_decorator_mixin.dart, core/offline/hoomi_offline_database.dart, ../../../core/offline/outbox_controller.dart, ../../../core/offline/outbox_operation.dart, ../../../core/offline/pending_sync_registry.dart, onRequest, skipTenantKey (+120 more)
 
 ### Community 244 - "transaction_list_controller.dart"
-Cohesion: 0.06
-Nodes (38): account_list_controller.dart, accountIds, activeQuery, _cancelToken, clearSelection, data, _debounce, deleteOne (+30 more)
+Cohesion: 0.05
+Nodes (41): account_list_controller.dart, accountIds, activeQuery, _cancelToken, clearSelection, data, _debounce, deleteOne (+33 more)
 
 ### Community 245 - "utilities_csv_import_sheet.dart"
-Cohesion: 0.05
-Nodes (39): core/offline/hoomi_offline_database.dart, onRequest, skipTenantKey, _alphabet, ClientIdGenerator, generate, isClientId, _prefix (+31 more)
+Cohesion: 0.07
+Nodes (30): ../data/category_form_controller.dart, accentColor, _buildAppBar, _buildLivePreviewCard, _CategorizedIconPicker, categoryId, _categoryType, _color (+22 more)
 
 ### Community 246 - "dashboard_expenses_provider.dart"
 Cohesion: 0.08
 Nodes (25): _cancelToken, clearMutationFeedback, copyWith, createTag, deleteTag, duplicateNameError, error, initial (+17 more)
 
 ### Community 247 - "image_actions.dart"
-Cohesion: 0.07
-Nodes (27): _, LocationSummary, _LocationSummary, breadcrumb, build, itemCount, location, LocationLabelDialog (+19 more)
+Cohesion: 0.03
+Nodes (54): dart:io, content, file, main, replacement, target, content, file (+46 more)
 
 ### Community 248 - "3. Model contract"
 Cohesion: 0.05
@@ -2215,36 +2190,36 @@ Cohesion: 0.08
 Nodes (26): _addingNew, build, _buildAddNewRow, _buildEditRow, _buildIdleRow, _commitAdd, createState, didUpdateWidget (+18 more)
 
 ### Community 250 - "auth_redirect.dart"
-Cohesion: 0.03
-Nodes (67): ../analytics/analytics_service.dart, auth_redirect.dart, core/network/network_banner.dart, core/notifications/notification_service.dart, ../../../core/offline/client_id_generator.dart, core/offline/pending_sync_exception.dart, core/theme/app_theme.dart, ../../features/auth/auth_controller.dart (+59 more)
+Cohesion: 0.04
+Nodes (60): ../analytics/analytics_service.dart, auth_redirect.dart, core/network/network_banner.dart, core/notifications/notification_service.dart, ../../../core/offline/client_id_generator.dart, core/offline/pending_sync_exception.dart, core/theme/app_theme.dart, ../../data/locale_notifier.dart (+52 more)
 
 ### Community 251 - "app.dart"
 Cohesion: 0.04
-Nodes (51): dart:ui, ../../data/cached_reports_repository.dart, ../../data/report_file_sharer.dart, ../../data/reports_repository.dart, dir, file, reportFileName, ReportFileSharer (+43 more)
+Nodes (56): ../controllers/bom_report_controller.dart, dart:ui, ../../data/cached_reports_repository.dart, ../../data/report_file_sharer.dart, ../../data/reports_repository.dart, dir, file, reportFileName (+48 more)
 
 ### Community 252 - "standalone_routes.dart"
 Cohesion: 0.03
 Nodes (60): adaptive_shell.dart, ../../features/admin/ui/admin_ai_screen.dart, ../../features/admin/ui/admin_auth_screen.dart, ../../features/admin/ui/admin_backup_screen.dart, ../../features/admin/ui/admin_branding_screen.dart, ../../features/admin/ui/admin_collections_screen.dart, ../../features/admin/ui/admin_instance_settings_screen.dart, ../../features/admin/ui/admin_landing_page_screen.dart (+52 more)
 
 ### Community 253 - "wardrobe_photo_section.dart"
-Cohesion: 0.09
-Nodes (24): _loadFocusedMonth, _buildBody, _matchingScreens, usableModulesProvider, _anyTrue, build, canExpenses, canItems (+16 more)
+Cohesion: 0.07
+Nodes (29): _cancelToken, categories, clearMutationFeedback, copyWith, createCategory, deleteCategory, error, initial (+21 more)
 
 ### Community 254 - "group_api_paths.dart"
 Cohesion: 0.05
 Nodes (39): adminCollBase, adminCollectionMembersBase, adminCollectionRolesBase, adminCollMemberDelete, adminCollMemberRole, adminCollMembers, adminCollRoles, group (+31 more)
 
 ### Community 255 - "analytics_chart_utils.dart"
-Cohesion: 0.05
-Nodes (39): analyticsCategoryPalette, AnalyticsChartFrame, analyticsMoneyFormat, analyticsOtherColor, bottom, buffer, build, ChartAxisLabel (+31 more)
+Cohesion: 0.01
+Nodes (205): BuildContext, category_type_badge.dart, food_edit_fixtures.dart, helpers.dart, fnvPrime, groupIdHash, hash, LayoutBreakpointContextX (+197 more)
 
 ### Community 256 - "printing_printer_form_sheet.dart"
-Cohesion: 0.12
-Nodes (17): _cancelToken, checkHealth, copyWith, error, finishAndSave, healthCheckPassed, isLoading, purchase (+9 more)
+Cohesion: 0.07
+Nodes (28): @pragma, callbackDispatcher, _channel, consumePendingRoute, _firebaseMessagingBackgroundHandler, handleNotificationTap, init, _initialized (+20 more)
 
 ### Community 257 - "printing_catalog_screen_test.dart"
 Cohesion: 0.01
-Nodes (170): ../../auth/auth_controller.dart, AutoDisposeFutureProvider, ../controllers/insurance_report_controller.dart, ../../../core/permissions/auth_user_permissions.dart, ../../../core/websocket/websocket_event.dart, ../../../core/websocket/websocket_provider.dart, features/tags/data/tags_repository.dart, build (+162 more)
+Nodes (151): AsyncValue, AutoDisposeFutureProvider, ../controllers/insurance_report_controller.dart, ../../../core/websocket/websocket_event.dart, ../../../core/websocket/websocket_provider.dart, features/tags/data/tags_repository.dart, TransactionDetailController, build (+143 more)
 
 ### Community 258 - "shopping_lists_controller.dart"
 Cohesion: 0.05
@@ -2260,43 +2235,43 @@ Nodes (23): ActivityTabController, ActivityTabState, ActivityTabStatus, _cancelT
 
 ### Community 261 - "food_controller.dart"
 Cohesion: 0.01
-Nodes (221): ../../../core/widgets/fold_aware_pane.dart, ../../data/utilities_contract_list_controller.dart, ../../data/utilities_device_list_controller.dart, ../../data/utilities_payment_list_controller.dart, ../../data/utilities_prepayment_list_controller.dart, ../../data/utilities_reading_edit_controller.dart, ../../data/utilities_reading_history_controller.dart, ../data/utilities_repository.dart (+213 more)
+Nodes (277): ../../../core/theme/hoomi_colors.dart, ../../../../core/widgets/hoomi_data_table.dart, ../../data/meter_reading_ocr.dart, ../../data/utilities_contract_list_controller.dart, ../../data/utilities_dashboard_provider.dart, ../../data/utilities_device_list_controller.dart, ../../data/utilities_payment_list_controller.dart, ../../data/utilities_prepayment_list_controller.dart (+269 more)
 
 ### Community 262 - "recipe_form_kit.dart"
 Cohesion: 0.05
 Nodes (38): InheritedWidget, action, actions, asSheet, build, color, confirmRecipeDiscard, content (+30 more)
 
 ### Community 263 - "no_home_sheets.dart"
-Cohesion: 0.06
-Nodes (34): AttachmentUploadProgress get, AttachmentUploadProgress, AttachmentUploadRecord, AttachmentUploadStatus, byteSize, completedChunks, createdAt, _db (+26 more)
+Cohesion: 0.08
+Nodes (28): ../../../../core/pantry/widgets/pantry_unit_dropdown.dart, _addItemStoresProvider, build, createState, dispose, existingItem, _formKey, initState (+20 more)
 
 ### Community 264 - "cached_locations_repository.dart"
-Cohesion: 0.08
-Nodes (24): AmountsGroupBy get, format_preferences_controller.dart, amounts, amountsGroupBy, assetTrends, _cancelToken, categories, copyWith (+16 more)
+Cohesion: 0.06
+Nodes (32): AmountsGroupBy get, format_preferences_controller.dart, amounts, amountsGroupBy, assetTrends, _cancelToken, categories, copyWith (+24 more)
 
 ### Community 265 - "supplies_controller.dart"
-Cohesion: 0.06
-Nodes (34): ../../../../core/utils/subscription_http_url.dart, subscriptionTrackerDataRevisionProvider, _commit, _add, _AddDocumentSheet, _AddDocumentSheetState, build, canEdit (+26 more)
+Cohesion: 0.07
+Nodes (28): _buildMainContent, build, canExpenses, canItems, canLocations, canPantryFood, canPantrySupplies, canPrinting (+20 more)
 
 ### Community 266 - "utilities_csv_import_controller.dart"
 Cohesion: 0.06
 Nodes (32): activeFilter, allSubscriptions, applyFilters, _cancelToken, categoryFilter, clearCreateFeedback, copyWith, createError (+24 more)
 
 ### Community 267 - "wardrobe_trip_detail_controller.dart"
-Cohesion: 0.05
-Nodes (36): ../api_error_mapper.dart, ../api/server_config_provider.dart, ../auth_token_store.dart, error_interceptor.dart, Interceptor, AuthInterceptor, _currentToken, _dio (+28 more)
+Cohesion: 0.08
+Nodes (22): ../api_error_mapper.dart, ../api/server_config_provider.dart, error_interceptor.dart, Interceptor, AuthInterceptor, ErrorInterceptor, onError, redactUri (+14 more)
 
 ### Community 268 - "Wardrobe Contract — Media / Photos / Cutout (Phase 0 freeze)"
 Cohesion: 0.05
 Nodes (38): Capability blockers, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes, ⚠️ Headline blocker — read before implementing any Media UI (+30 more)
 
 ### Community 269 - "supplies_filter_sheet.dart"
-Cohesion: 0.06
-Nodes (32): ../../data/printing_extra_field_defs_controller.dart, printingExtraFieldDefsControllerProvider, _addChoice, build, _choiceCtrl, _choices, createState, _defaultCtrl (+24 more)
+Cohesion: 0.07
+Nodes (30): ../../data/printing_extra_field_defs_controller.dart, _addChoice, build, _choiceCtrl, _choices, createState, _defaultCtrl, dispose (+22 more)
 
 ### Community 270 - "pantry_batch_form_sheet.dart"
-Cohesion: 0.01
-Nodes (191): ../../data/shopping_stores_controller.dart, ../data/shopping_trip_groups.dart, ../../food/ui/food_barcode_scan_screen.dart, shoppingDetailControllerProvider, shoppingStoresControllerProvider, ShoppingStoresSort, build, _addAisle (+183 more)
+Cohesion: 0.02
+Nodes (119): ../../../../core/widgets/hoomi_color_picker_field.dart, ../../data/shopping_stores_controller.dart, ShoppingStoresSort, showCreateSheet, _addAisle, _AddAisleDialog, _AddAisleDialogState, aisleMutationInProgress (+111 more)
 
 ### Community 271 - "module_drawer.dart"
 Cohesion: 0.05
@@ -2307,38 +2282,36 @@ Cohesion: 0.05
 Nodes (41): asset, assetLocate, barcodeSearch, item, itemActivity, itemAttachment, itemAttachments, itemConditionEntries (+33 more)
 
 ### Community 273 - "printingSpoolsControllerProvider"
-Cohesion: 0.06
-Nodes (31): TransactionType, TransactionTypeWire, required String name,
-  String, String? relatedAccountId,
-  String, accountId, _acct, amount, _cat (+23 more)
+Cohesion: 0.07
+Nodes (28): borrowed, _cancelToken, clearCreateBorrowFeedback, clearReturnFeedback, copyWith, createBorrowError, createBorrowing, createBorrowStatus (+20 more)
 
 ### Community 274 - "printing_printer_detail_controller_test.dart"
-Cohesion: 0.09
-Nodes (21): AuthFieldLabel, authInputDecoration, authMinPasswordLength, border, build, _emailPattern, hideTooltip, isPlausibleEmail (+13 more)
+Cohesion: 0.22
+Nodes (8): extractSpoolUuid, _httpsSpool, m1, m2, null, trimmed, _webPlusHoomi, RegExp
 
 ### Community 275 - "utilities_meter_form_screen.dart"
 Cohesion: 0.06
-Nodes (31): _attempts, _authRetried, connect, _connectCancel, _connected, _controller, dio, disconnect (+23 more)
+Nodes (30): _attempts, _authRetried, connect, _connectCancel, _connected, _controller, dio, disconnect (+22 more)
 
 ### Community 276 - "wardrobe_look_detail_controller.dart"
 Cohesion: 0.07
 Nodes (27): build, _buildResults, category, createState, _debounce, dispose, _doSearch, _failed (+19 more)
 
 ### Community 277 - "wardrobe_today_screen_test.dart"
-Cohesion: 0.06
-Nodes (30): auth_api_paths.dart, ../auth/secure_storage_provider.dart, ../env.dart, interceptors/auth_interceptor.dart, interceptors/error_interceptor.dart, interceptors/group_header_interceptor.dart, interceptors/logging_interceptor.dart, authTokenStoreProvider (+22 more)
+Cohesion: 0.05
+Nodes (35): auth_api_paths.dart, ../auth_token_store.dart, interceptors/auth_interceptor.dart, interceptors/error_interceptor.dart, interceptors/group_header_interceptor.dart, interceptors/logging_interceptor.dart, apiCacheKey, _applyCertificatePinning (+27 more)
 
 ### Community 278 - "printing_label_preset_form_dialog.dart"
 Cohesion: 0.07
 Nodes (30): _cancelToken, copyWith, debounce, _debounceTimer, dispose, flushPending, initial, isSubmitting (+22 more)
 
 ### Community 279 - "wardrobe_looks_controller.dart"
-Cohesion: 0.04
-Nodes (55): BackupExportPreview, _cancelToken, copyWith, exportBackup, exportError, exportStatus, extraFieldDefs, filaments (+47 more)
+Cohesion: 0.02
+Nodes (97): BackupExportPreview, _cancelToken, copyWith, exportBackup, exportError, exportStatus, extraFieldDefs, filaments (+89 more)
 
 ### Community 280 - "wardrobe_wishlist_detail_controller.dart"
-Cohesion: 0.05
-Nodes (42): ../../controllers/subscription_tiers_controller.dart, ../../controllers/user_subscriptions_controller.dart, subscriptionTiersControllerProvider, userSubscriptionsControllerProvider, AdminSubscriptionsScreen, _AdminSubscriptionsScreenState, _apply, build (+34 more)
+Cohesion: 0.02
+Nodes (116): admin_feedback.dart, ../../controllers/subscription_tiers_controller.dart, ../../controllers/unblock_requests_controller.dart, ../../controllers/user_subscriptions_controller.dart, ../../controllers/users_controller.dart, ../../../../../core/widgets/meta_chip.dart, subscriptionTiersControllerProvider, unblockRequestsControllerProvider (+108 more)
 
 ### Community 281 - "Phase 03: Adaptive Shell - Research"
 Cohesion: 0.06
@@ -2353,8 +2326,8 @@ Cohesion: 0.07
 Nodes (33): ../../data/location_catalog_controller.dart, locationCatalogProvider, _allTypes, assignedModules, build, CatalogBadges, CatalogChipMode, CatalogChips (+25 more)
 
 ### Community 284 - "conflict_resolver.dart"
-Cohesion: 0.07
-Nodes (36): ConflictKind? get, AdditiveMerge, applyDelete, baselineValue, ConflictResolution, ConflictResolver, ConvergedSync, _deepMapEqual (+28 more)
+Cohesion: 0.08
+Nodes (33): ConflictKind? get, AdditiveMerge, applyDelete, baselineValue, ConflictResolution, ConflictResolver, ConvergedSync, _deepMapEqual (+25 more)
 
 ### Community 285 - "insurance_report_controller.dart"
 Cohesion: 0.05
@@ -2374,39 +2347,39 @@ Nodes (26): ActionsApiPaths, createMissingThumbnails, ensureAssetIds, ensureImpo
 
 ### Community 289 - "expenses_templates_screen.dart"
 Cohesion: 0.01
-Nodes (220): active_group_notifier.dart, ../../../auth/data/social_login.dart, ../../controllers/shares_controller.dart, core/logging/logs.dart, ../data/settings_repository.dart, Iterable, _moduleRedirect, _cancelToken (+212 more)
+Nodes (170): active_group_notifier.dart, ../data/settings_repository.dart, _activeGroupIdKey, _cancelToken, init, _persist, _ref, _saveDefault (+162 more)
 
 ### Community 290 - "label_sheet_controller.dart"
 Cohesion: 0.04
 Nodes (48): buildLabelSheetPdf, cellH, cellHeightMm, cellW, cellWidthMm, cols, copyWith, doc (+40 more)
 
 ### Community 291 - "cached_supplies_repository.dart"
-Cohesion: 0.06
-Nodes (31): package:hoomi_app/features/expenses/ui/widgets/expenses_template_tools_dialogs.dart, accounts, _cat, categories, container, controller, _group, id (+23 more)
+Cohesion: 0.07
+Nodes (27): All transactions (`/expenses/transactions`) and wallet transactions (`/expenses/wallets/:id/transactions`) — `ExpensesTransactionsAllScreen`, Budget create / edit (`/expenses/budgets/create`, `/expenses/budgets/:budgetId/edit`, `ExpensesBudgetFormScreen`), Budget detail (`/expenses/budgets/:budgetId`, `ExpensesBudgetDetailScreen`), Budgets list (`/expenses/budgets`, `ExpensesBudgetListScreen`), Categories list (`/expenses/categories`, `ExpensesCategoryListScreen`), Category create / edit (`/expenses/categories/create`, `/expenses/categories/:id/edit`, `ExpensesCategoryFormScreen`), Envelopes — list, form, detail (`/expenses/envelopes`, `ExpensesEnvelopesScreen`; form and detail are pushed as plain `MaterialPageRoute`s from the list, not router routes), Exchange rates (`/expenses/exchange-rates`, also Settings tab 3; `ExpensesExchangeRatesScreen`) (+19 more)
 
 ### Community 292 - "Phase 02: Authentication - Research"
 Cohesion: 0.06
 Nodes (34): Anti-Patterns to Avoid, Applicable ASVS Categories, Architectural Responsibility Map, Architecture Patterns, Assumptions Log, Code Examples, Common Pitfalls, Core (+26 more)
 
 ### Community 293 - "wardrobe_import_screen.dart"
-Cohesion: 0.04
-Nodes (58): ../../controllers/wardrobe_import_controller.dart, wardrobeImportControllerProvider, _leave, _addSiteRulesButton, _barcodeCtrl, _BarcodeScanSheet, _BarcodeScanSheetState, build (+50 more)
+Cohesion: 0.05
+Nodes (44): ../../controllers/wardrobe_import_controller.dart, _addSiteRulesButton, _barcodeCtrl, _BarcodeScanSheet, _BarcodeScanSheetState, _buildBody, _buildSourcePicker, _columnName (+36 more)
 
 ### Community 294 - "wardrobe_resale_section.dart"
-Cohesion: 0.07
-Nodes (27): checkWarnings, consumeFoodItem, createBatch, createCategory, createFoodItem, deleteBatch, deleteCategory, deleteFoodItem (+19 more)
+Cohesion: 0.03
+Nodes (65): ../../../../core/api/app_exception.dart, ../../../core/api/pantry_api_paths.dart, checkWarnings, consumeFoodItem, createBatch, createCategory, createFoodItem, deleteBatch (+57 more)
 
 ### Community 295 - "import_job_status_controller.dart"
 Cohesion: 0.08
 Nodes (24): _action, copyWith, entries, error, FoodAuditController, foodAuditControllerProvider, FoodAuditState, _from (+16 more)
 
 ### Community 296 - "security_controller.dart"
-Cohesion: 0.02
-Nodes (83): ../../../core/api/group_api_paths.dart, ../../../core/api/settings_api_paths.dart, _authController, _cancelToken, load, _loadFailed, ProfileController, _repository (+75 more)
+Cohesion: 0.05
+Nodes (42): _attempt, _authController, _authenticator, authLinks, availableProviders, _cancelToken, cancelTotpSetup, copyWith (+34 more)
 
 ### Community 297 - "shopping_analytics_controller.dart"
-Cohesion: 0.08
-Nodes (25): add, apiValue, byKey, chronologicalSpending, first, _isoWeekOf, _isoWeekStart, jan1 (+17 more)
+Cohesion: 0.07
+Nodes (33): add, apiValue, byKey, chronologicalSpending, first, frequencyProvider, _isoWeekOf, _isoWeekStart (+25 more)
 
 ### Community 298 - "hoomi_bottom_bar.dart"
 Cohesion: 0.05
@@ -2417,24 +2390,24 @@ Cohesion: 0.05
 Nodes (36): ../../../core/api/utilities_api_paths.dart, createContract, createDevice, createMeter, createPayment, createPrepayment, createReading, _dayEnd (+28 more)
 
 ### Community 300 - "transaction_filter_bar.dart"
-Cohesion: 0.10
-Nodes (21): build, createState, current, dispose, initState, kWardrobePseudoLocations, _loadLocations, _locationError (+13 more)
+Cohesion: 0.07
+Nodes (29): Future, build, createState, current, dispose, initState, kWardrobePseudoLocations, _loadLocations (+21 more)
 
 ### Community 301 - "image_viewer.dart"
-Cohesion: 0.03
-Nodes (58): @immutable, image_actions.dart, image_viewer.dart, SyncDiagnosticsState, HoomiViewOption, build, _busy, _controller (+50 more)
+Cohesion: 0.04
+Nodes (57): @immutable, image_actions.dart, image_viewer.dart, SyncDiagnosticsState, HoomiViewOption, build, _busy, _controller (+49 more)
 
 ### Community 302 - "printing_spool_detail_controller_test.dart"
 Cohesion: 0.07
-Nodes (28): Duration, _alertsId, alertsType, _alwaysOnline, db, _encodeAlerts, fetchMaintenanceAlerts, fetchRecentItems (+20 more)
+Nodes (27): All transactions (`/expenses/transactions`) and wallet transactions (`/expenses/wallets/:id/transactions`) — `ExpensesTransactionsAllScreen`, Budget create / edit (`/expenses/budgets/create`, `/expenses/budgets/:budgetId/edit`, `ExpensesBudgetFormScreen`), Budget detail (`/expenses/budgets/:budgetId`, `ExpensesBudgetDetailScreen`), Budgets list (`/expenses/budgets`, `ExpensesBudgetListScreen`), Categories list (`/expenses/categories`, `ExpensesCategoryListScreen`), Category create / edit (`/expenses/categories/create`, `/expenses/categories/:id/edit`, `ExpensesCategoryFormScreen`), Envelopes — list, form, detail (`/expenses/envelopes`, `ExpensesEnvelopesScreen`; form and detail are pushed as plain `MaterialPageRoute`s from the list, not router routes), Exchange rates (`/expenses/exchange-rates`, also Settings tab 3; `ExpensesExchangeRatesScreen`) (+19 more)
 
 ### Community 303 - "Wardrobe Contract — Items (Phase 0 freeze)"
 Cohesion: 0.06
 Nodes (32): Capability blockers, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes, Notes, Notes (+24 more)
 
 ### Community 304 - "dashboard_pantry_widgets_test.dart"
-Cohesion: 0.06
-Nodes (31): controller, cooking, croppedBytes, done, _DurationControl, extension, filename, formatStepTimer (+23 more)
+Cohesion: 0.08
+Nodes (25): ../../../core/api/group_api_paths.dart, ../../../core/api/settings_api_paths.dart, beginPasskeyRegistration, completeAuthLink, deleteAuthLink, deletePasskey, deleteSelf, _dio (+17 more)
 
 ### Community 305 - "appearance_notifier.dart"
 Cohesion: 0.05
@@ -2446,7 +2419,7 @@ Nodes (20): AlignmentGeometry, ../../../expenses/models/expenses_money.dart, ali
 
 ### Community 307 - "subscription_tracker_detail_controller.dart"
 Cohesion: 0.05
-Nodes (39): _applyInsights, cancel, _cancelToken, clearMutationFeedback, copyWith, delete, _deleted, detail (+31 more)
+Nodes (36): _applyInsights, cancel, _cancelToken, clearMutationFeedback, copyWith, delete, _deleted, detail (+28 more)
 
 ### Community 308 - "Wardrobe Contract — Wear / Cost-per-wear (Phase 0 freeze)"
 Cohesion: 0.06
@@ -2461,44 +2434,44 @@ Cohesion: 0.06
 Nodes (30): Adaptive Layout, Architecture, Backend API, Business Model, Cache Strategy, Cloud Subscription, Conventions, Dependency Graph (+22 more)
 
 ### Community 311 - "admin_support_links_controller.dart"
-Cohesion: 0.07
-Nodes (29): expenses_template_frequency_picker.dart, expenses_template_tag_picker.dart, TemplateOut, _TemplateOut, _CommaToDotFormatter, createState, describeTemplateFrequency, _emptyForm (+21 more)
+Cohesion: 0.08
+Nodes (25): B2. Inventory core: items, locations, tags, templates, maintenance, calendar, reports, Calendar, Calendar - `/calendar`, Floor plan viewer/editor - `/locations/:id/floor-plan`, Item activity / Item lending (standalone) - `/items/:id/activity`, `/items/:id/lending`, Item create / edit - `/items/new` and `/items/:id/edit`, Item detail - `/items/:id`, Items (+17 more)
 
 ### Community 312 - "Wardrobe Contract — Rules (Phase 0 freeze)"
 Cohesion: 0.06
 Nodes (30): Capability blockers, Failure modes, Failure modes, Failure modes, Failure modes, Failure modes, Notes, Notes (+22 more)
 
 ### Community 313 - "shared_widgets_hardening_test.dart"
-Cohesion: 0.04
-Nodes (49): ../../items/data/items_repository.dart, build, _buildBody, createState, _debounce, dispose, _error, initState (+41 more)
+Cohesion: 0.03
+Nodes (74): ../../items/data/items_repository.dart, build, _buildBody, createState, _debounce, dispose, _error, initState (+66 more)
 
 ### Community 314 - "clusters_controller.dart"
 Cohesion: 0.11
-Nodes (18): ../../../features/printing/data/printing_qr_parser.dart, build, createState, PrintingQRScanScreen, _PrintingQRScanScreenState, printingSpoolScanFormats, _processValue, resolvePrintingSpoolDeepLink (+10 more)
+Nodes (18): core/analytics/analytics_service.dart, ../data/scanner_controller.dart, build, createState, _processValue, ScannerScreen, _ScannerScreenState, package:mobile_scanner/mobile_scanner.dart (+10 more)
 
 ### Community 315 - "shopping_repository.dart"
 Cohesion: 0.05
 Nodes (42): active, addBatch, allConsumed, batchError, batchStatus, _cancelToken, clearBatchFeedback, clearConsumeFeedback (+34 more)
 
 ### Community 316 - "subscription_tracker_list_controller.dart"
-Cohesion: 0.07
-Nodes (28): Key, ScheduleType, build, clearable, date, _EndCondition, errorText, fieldKey (+20 more)
+Cohesion: 0.08
+Nodes (25): B2. Inventory core: items, locations, tags, templates, maintenance, calendar, reports, Calendar, Calendar - `/calendar`, Floor plan viewer/editor - `/locations/:id/floor-plan`, Item activity / Item lending (standalone) - `/items/:id/activity`, `/items/:id/lending`, Item create / edit - `/items/new` and `/items/:id/edit`, Item detail - `/items/:id`, Items (+17 more)
 
 ### Community 317 - "wardrobe_home_screen_test.dart"
-Cohesion: 0.07
-Nodes (26): ../../data/items_controller.dart, duplicate_item_dialog.dart, item_card.dart, build, _copyAttachments, _copyCustomFields, _copyMaintenance, createState (+18 more)
+Cohesion: 0.15
+Nodes (13): ../../data/items_controller.dart, build, _copyAttachments, _copyCustomFields, _copyMaintenance, createState, DuplicateItemDialog, _DuplicateItemDialogState (+5 more)
 
 ### Community 318 - "wardrobe_ai_screen.dart"
 Cohesion: 0.08
-Nodes (27): tagsRepositoryProvider, _confirmDelete, build, _color, createState, _descriptionController, _descriptionMax, dispose (+19 more)
+Nodes (23): BackupExportResponse, BackupImportResult?, BackupExportResponse, BackupImportResult, _BackupExportResponse, _BackupImportResult, package:hoomi_app/features/printing/data/printing_backup_controller.dart, _bytes (+15 more)
 
 ### Community 319 - "expenses_api_paths_test.dart"
 Cohesion: 0.07
 Nodes (28): apply, build, _busy, canonicalFile, _confirm, _controller, copy, _copyToTemp (+20 more)
 
 ### Community 320 - "quick_create_fab.dart"
-Cohesion: 0.07
-Nodes (33): ../../../../core/api/server_url.dart, ../../data/payment_repository.dart, ../../data/self_host_purchase_controller.dart, serverConfigControllerProvider, build, selfHostPurchaseControllerProvider, _advanceToHealthCheck, build (+25 more)
+Cohesion: 0.04
+Nodes (50): ../../../../core/api/server_url.dart, ../../data/payment_repository.dart, ../../data/self_host_purchase_controller.dart, serverConfigControllerProvider, build, _cancelToken, checkHealth, copyWith (+42 more)
 
 ### Community 321 - "wardrobe_move_location_sheet.dart"
 Cohesion: 0.10
@@ -2533,12 +2506,12 @@ Cohesion: 0.05
 Nodes (44): BulkEditAction, PhotoFilter, _action, _archived, BulkActionSheet, _BulkActionSheetState, createState, dispose (+36 more)
 
 ### Community 329 - "tags_list_screen.dart"
-Cohesion: 0.06
-Nodes (34): ../../data/wardrobe_public_share_repository.dart, _dio, items, load, _mapPublicError, share, WardrobePublicShareRepository, wardrobePublicShareRepositoryProvider (+26 more)
+Cohesion: 0.08
+Nodes (23): ../../features/_shared/currencies/currencies_controller.dart, auth, _authOnlyPaths, currentLocation, decoded, enabled, isManifestModuleAllowed, isProtected (+15 more)
 
 ### Community 330 - "wardrobe_wishlist_controller.dart"
-Cohesion: 0.07
-Nodes (26): MockAdapter, adapter, close, dir, _encode, f, fetch, lastDelete (+18 more)
+Cohesion: 0.09
+Nodes (22): _cancelToken, copyWith, createEntry, deleteEntry, entries, error, initial, isSubmitting (+14 more)
 
 ### Community 331 - "admin_form_helpers.dart"
 Cohesion: 0.06
@@ -2546,23 +2519,23 @@ Nodes (32): adminErrorText, AdminSaveBar, adminUnsavedChanges, AdminUnsavedGuard
 
 ### Community 332 - "shopping_item_link_sheet.dart"
 Cohesion: 0.01
-Nodes (184): ../../../../core/widgets/hidden_amount_text.dart, ../../../../core/widgets/one_ui.dart, food_picker_surface.dart, build, createState, _export, ExportCsvSink, _exporting (+176 more)
+Nodes (192): ../../../../core/widgets/hidden_amount_text.dart, duplicate_item_dialog.dart, ../../../expenses/models/expenses_models.dart, expenses_template_form_sheet.dart, item_card.dart, _amountColor, _amountLine, _badge (+184 more)
 
 ### Community 333 - "shopping_ui_helpers.dart"
 Cohesion: 0.05
-Nodes (46): utilitiesMeterFormControllerProvider, build, _doDelete, _UtilitiesMeterFormScreenState, build, _buildOnboarding, content, _createdMeterId (+38 more)
+Nodes (37): _buildOnboarding, content, _createdMeterId, createState, _defaultIconKey, dispose, _hasAttemptedSubmit, _iconKeyForType (+29 more)
 
 ### Community 334 - "wardrobe_lending_controller.dart"
-Cohesion: 0.08
-Nodes (24): build, createState, dispose, _entries, _Entry, excludeIds, id, _itemSubtitle (+16 more)
+Cohesion: 0.09
+Nodes (22): build, categories, category, _categoryLabel, _clearFilter, custom, _FilterChipSurface, fromKey (+14 more)
 
 ### Community 335 - "walk_flutter.dart"
-Cohesion: 0.09
-Nodes (23): ../data/auth_repository.dart, authRepositoryProvider, BlockedScreen, _BlockedScreenState, build, _buildContent, _buildForm, createState (+15 more)
+Cohesion: 0.10
+Nodes (21): templatesRepositoryProvider, build, _create, createState, _description, dispose, _error, _formKey (+13 more)
 
 ### Community 336 - "schedule_dialog.dart"
-Cohesion: 0.08
-Nodes (23): byName, code, decimalPatternDigits, encodeSubscriptionSort, formatSubscriptionDate, formatSubscriptionMoney, formatSubscriptionNumber, key (+15 more)
+Cohesion: 0.12
+Nodes (20): eur(), HBUDGETS, HCLOTHES, HLOOKS, HSPOOLS, BudgetDetail(), ClothDetail(), ClothTile() (+12 more)
 
 ### Community 337 - "CLAUDE.md"
 Cohesion: 0.07
@@ -2593,8 +2566,8 @@ Cohesion: 0.09
 Nodes (22): ../../data/location_service.dart, ../expenses_transactions_map_view.dart, ensurePermission, getCurrentPosition, LocationCoords, LocationPermissionStatus, LocationService, locationServiceProvider (+14 more)
 
 ### Community 344 - "label_sheet_card.dart"
-Cohesion: 0.09
-Nodes (22): ../../../core/pantry/widgets/pantry_batch_form_sheet.dart, ../../data/food_categories_controller.dart, foodCategoriesControllerProvider, build, _config, FoodCategoriesScreen, showAppBar, _strings (+14 more)
+Cohesion: 0.10
+Nodes (20): ItemsQuery, ItemsQuery, _ItemsQuery, ActiveFilterChips, build, _locationNames, onClearAll, onClearArchived (+12 more)
 
 ### Community 345 - "transactions_query_controller.dart"
 Cohesion: 0.11
@@ -2622,27 +2595,27 @@ Nodes (27): SetExchangeRateRequest, _SetExchangeRateRequest, build, createState,
 
 ### Community 351 - "food_categories_controller.dart"
 Cohesion: 0.01
-Nodes (282): ../activity_event_tile.dart, ../activity_filter_chip_row.dart, ApiKey, ../../auth/ui/auth_error_banner.dart, AutomaticKeepAliveClientMixin, bool get, ../controllers/ai_config_controller.dart, ../controllers/api_keys_controller.dart (+274 more)
+Nodes (369): ../../auth/auth_controller.dart, ../auth_controller.dart, auth_error_banner.dart, auth_fields.dart, auth_form_shell.dart, ../../auth/ui/auth_error_banner.dart, ../controllers/api_keys_controller.dart, ../controllers/collection_controller.dart (+361 more)
 
 ### Community 352 - "food_repository.dart"
 Cohesion: 0.09
-Nodes (22): IconData get, FoodQuickFilter, FoodSortKey, FoodSortKeyX, FoodTableColumn, FoodTableColumnX, FoodViewMode, fromQuery (+14 more)
+Nodes (21): IconData get, FoodSortKey, FoodSortKeyX, FoodTableColumn, FoodTableColumnX, FoodViewMode, fromQuery, icon (+13 more)
 
 ### Community 353 - "items_filter_sheet.dart"
-Cohesion: 0.06
-Nodes (31): addItem, archiveList, completeList, createFromTemplate, createList, createStore, deleteItem, deleteItemPhoto (+23 more)
+Cohesion: 0.10
+Nodes (20): _cancelToken, clearMutationFeedback, copyWith, delete, error, initial, load, mutationStatus (+12 more)
 
 ### Community 354 - "supplies_categories_controller.dart"
-Cohesion: 0.07
-Nodes (42): accountListControllerProvider, categoryListControllerProvider, tagGroupsListControllerProvider, tagsListControllerProvider, templatesListControllerProvider, transactionCalendarControllerProvider, transactionDetailControllerProvider, transactionFormControllerProvider (+34 more)
+Cohesion: 0.06
+Nodes (48): accountListControllerProvider, categoryListControllerProvider, expensesRepositoryProvider, tagGroupsListControllerProvider, tagsListControllerProvider, templatesListControllerProvider, templatesMatchControllerProvider, transactionCalendarControllerProvider (+40 more)
 
 ### Community 355 - "admin_landing_page_screen.dart"
 Cohesion: 0.09
 Nodes (24): ../controllers/landing_page_controller.dart, LandingPageContent?, landingPageControllerProvider, LandingPageContent, _LandingPageContent, AdminLandingPageScreen, _AdminLandingPageScreenState, _apply (+16 more)
 
 ### Community 356 - "wardrobe_ai_settings_controller.dart"
-Cohesion: 0.07
-Nodes (26): blocks, cloneLook, createLook, createPlan, createRule, deleteLook, deletePlan, deleteRule (+18 more)
+Cohesion: 0.10
+Nodes (20): 1. What Hoomi is, 2. Technical constraints a designer should know, 3.1 Top-level structure, 3.2 Navigation chrome by breakpoint, 3.3 Bottom bar styles (user-selectable in Appearance), 3. Information architecture & navigation, 4. Responsive & adaptive behaviour, 5.1 Principle (+12 more)
 
 ### Community 357 - "tag_detail_controller.dart"
 Cohesion: 0.10
@@ -2653,16 +2626,16 @@ Cohesion: 0.08
 Nodes (24): AdminApiPaths, authProvider, authProviders, branding, brandingHelpLinks, brandingLogo, brandingSupportLinks, collection (+16 more)
 
 ### Community 359 - "conflict_record_store.dart"
-Cohesion: 0.07
-Nodes (32): activeAuthTokenProvider, currentBaseUrlProvider, build, HoomiNetworkImage, build, build, _buildItemInfo, _currencyFormatCache (+24 more)
+Cohesion: 0.06
+Nodes (35): activeAuthTokenProvider, currentBaseUrlProvider, build, build, build, _buildItemInfo, _currencyFormatCache, _getCurrencyFormat (+27 more)
 
 ### Community 360 - "auth_providers_controller.dart"
 Cohesion: 0.07
 Nodes (28): build, createState, _description, dispose, _error, _formKey, _initial, initState (+20 more)
 
 ### Community 361 - "printing_filaments_controller.dart"
-Cohesion: 0.07
-Nodes (27): ../../../core/offline/last_known_cache.dart, InAppPurchase get, checkServerHealth, _dio, dispose, fetchStripeCheckoutUrl, fetchSubscriptionStatus, handlePurchaseUpdate (+19 more)
+Cohesion: 0.10
+Nodes (20): AI — `/wardrobe/ai`, `/wardrobe/ai/settings`, `/wardrobe/ai/audit`, Calendar — `/wardrobe/calendar`, Care Search — `/wardrobe/care/search`, Home-screen dashboard card (embedded in the app's main Dashboard), Import — `/wardrobe/import` (URL import, barcode, paste, spreadsheet), Item Create / Edit — `/wardrobe/items/new`, `/wardrobe/items/:id/edit`, Item Detail — `/wardrobe/items/:id`, Lending — `/wardrobe/lending` (+12 more)
 
 ### Community 362 - "Wardrobe Contract — Calendar / Plans (Phase 0 freeze)"
 Cohesion: 0.08
@@ -2673,32 +2646,32 @@ Cohesion: 0.09
 Nodes (23): _cancelToken, copyWith, currentPage, deleteReading, error, hasMore, initial, isLoadingMore (+15 more)
 
 ### Community 364 - "wardrobe_ai_settings_screen.dart"
-Cohesion: 0.06
-Nodes (33): ImportJobOut, _backoffMax, _backoffMin, cancel, _cancelToken, _consecutiveErrors, _consecutiveNoProgress, copyWith (+25 more)
+Cohesion: 0.03
+Nodes (64): ImportJobOut, _backoffMax, _backoffMin, cancel, _cancelToken, _consecutiveErrors, _consecutiveNoProgress, copyWith (+56 more)
 
 ### Community 365 - "wardrobe_dedup_settings_sheet.dart"
-Cohesion: 0.09
-Nodes (21): package:hoomi_app/core/api/expenses_api_paths.dart, _apiPrefix, false, flutterPath, flutterSegments, fromEnv, _isV23SoftPass, main (+13 more)
+Cohesion: 0.06
+Nodes (29): File, package:hoomi_app/core/api/expenses_api_paths.dart, _apiPrefix, false, flutterPath, flutterSegments, fromEnv, _isV23SoftPass (+21 more)
 
 ### Community 366 - "auth_api_paths.dart"
 Cohesion: 0.07
 Nodes (29): AuthApiPaths, authLinksAvailable, authLinksComplete, dynamicCallback, dynamicLogin, landingPage, login, loginExchange (+21 more)
 
 ### Community 367 - "biometric_gate.dart"
-Cohesion: 0.05
-Nodes (39): AppDatabase get, Duration get, hoomi_offline_database.dart, db, deleteCachedJson, invalidateAllOfType, _lastRefreshAt, readCachedJson (+31 more)
+Cohesion: 0.08
+Nodes (24): ConflictRecordData, _db, entityId, entityType, fromRow, fromStorageValue, groupId, id (+16 more)
 
 ### Community 368 - "hidden_amount_text.dart"
 Cohesion: 0.09
 Nodes (23): alignment, build, builder, createState, hidden, HiddenAmountBuilder, HiddenAmountText, _HiddenAmountTextState (+15 more)
 
 ### Community 369 - "build"
-Cohesion: 0.02
-Nodes (114): _cancelToken, categories, clearMutationFeedback, copyWith, createCategory, deleteCategory, error, initial (+106 more)
+Cohesion: 0.05
+Nodes (44): addBatch, batchError, batchStatus, _cancelToken, clearBatchFeedback, clearConsumeFeedback, clearDeleteFeedback, clearRestockFeedback (+36 more)
 
 ### Community 370 - "item_custom_fields_editor.dart"
-Cohesion: 0.10
-Nodes (21): ../../../core/offline/conflict_record_store_provider.dart, ConflictKind, conflictRecordStoreProvider, entityId, entityType, fromConflictRecord, groupId, id (+13 more)
+Cohesion: 0.08
+Nodes (28): ../../../core/offline/conflict_record_store_provider.dart, ConflictKind, conflictRecordStoreProvider, entityId, entityType, fromConflictRecord, groupId, id (+20 more)
 
 ### Community 371 - "printing_catalog_json_preview_sheet.dart"
 Cohesion: 0.10
@@ -2717,32 +2690,36 @@ Cohesion: 0.08
 Nodes (23): Commands and results, Commands and results, Concerns, Concerns, Files changed by this task, Finding 1 — strengthen the non-English / stable-ID regression, Finding 2 — robust visible-overlay dropdown interaction, flutter analyze (touched scope) (+15 more)
 
 ### Community 375 - "shell_factory.dart"
-Cohesion: 0.09
-Nodes (22): accounts, build, categories, _clearSearch, compactMode, controller, createState, didUpdateWidget (+14 more)
+Cohesion: 0.12
+Nodes (19): Actions(), Banner(), CookMode(), DetailLayout(), DetailScreen(), Facts(), FoodDetail(), hdays() (+11 more)
 
 ### Community 376 - "notifications_screen.dart"
-Cohesion: 0.06
-Nodes (34): ../../data/food_controller.dart, FoodItemQuery, FoodItemQuery, _FoodItemQuery, _load, _LocationSelectorState, action, _apply (+26 more)
+Cohesion: 0.04
+Nodes (50): ../../data/food_categories_controller.dart, ../../data/food_controller.dart, foodCategoriesControllerProvider, build, _config, FoodCategoriesScreen, showAppBar, _strings (+42 more)
 
 ### Community 377 - "recipe_detail_add_to_plan_sheet.dart"
 Cohesion: 0.07
 Nodes (27): _barePathRe, _constPathRe, _dioCallRe, _dioMethodRe, dir, extractDioCalls, extractPathConstants, filePath (+19 more)
 
 ### Community 378 - "hu-screens-settings.jsx"
-Cohesion: 0.09
-Nodes (4): ACCOUNT_NAV, ADMIN_NAV, COLLECTION_NAV(), SettingsLayout()
+Cohesion: 0.10
+Nodes (20): 1. What Hoomi is, 2. Technical constraints a designer should know, 3.1 Top-level structure, 3.2 Navigation chrome by breakpoint, 3.3 Bottom bar styles (user-selectable in Appearance), 3. Information architecture & navigation, 4. Responsive & adaptive behaviour, 5.1 Principle (+12 more)
+
+### Community 379 - "hu-ui.jsx"
+Cohesion: 0.10
+Nodes (20): AI — `/wardrobe/ai`, `/wardrobe/ai/settings`, `/wardrobe/ai/audit`, Calendar — `/wardrobe/calendar`, Care Search — `/wardrobe/care/search`, Home-screen dashboard card (embedded in the app's main Dashboard), Import — `/wardrobe/import` (URL import, barcode, paste, spreadsheet), Item Create / Edit — `/wardrobe/items/new`, `/wardrobe/items/:id/edit`, Item Detail — `/wardrobe/items/:id`, Lending — `/wardrobe/lending` (+12 more)
 
 ### Community 380 - "Expenses Transaction Form — Categories, Tags, Location Fixes"
 Cohesion: 0.09
 Nodes (22): Categories, Categories (categories dropdown), Category create/edit form (exposes `categoryType`), Data flow, Error handling, Expenses Transaction Form — Categories, Tags, Location Fixes, Files, Goal (+14 more)
 
 ### Community 381 - "transaction_query.dart"
-Cohesion: 0.07
-Nodes (28): Future, _auth, _authenticate, _authenticated, build, _checking, child, createState (+20 more)
+Cohesion: 0.09
+Nodes (22): _auth, _authenticate, _authenticated, BiometricGate, _BiometricGateState, build, _checking, child (+14 more)
 
 ### Community 382 - "recipe_tags_controller.dart"
 Cohesion: 0.01
-Nodes (215): ../../../../core/theme/appearance_notifier.dart, ../../../core/theme/breakpoints.dart, ../../../dashboard/ui/widgets/stat_card.dart, ../data/food_overview_data.dart, ../data/food_stats_provider.dart, ../data/food_warnings_refresh_provider.dart, appearanceNotifierProvider, themeModeNotifierProvider (+207 more)
+Nodes (204): ConsumerWidget, ../../../../core/theme/appearance_notifier.dart, ../../../core/theme/breakpoints.dart, ../../../dashboard/ui/widgets/stat_card.dart, appearanceNotifierProvider, themeModeNotifierProvider, HoomiAccentPalette, HoomiBottomBarStyle (+196 more)
 
 ### Community 383 - "qr_label_sheet.dart"
 Cohesion: 0.10
@@ -2753,28 +2730,28 @@ Cohesion: 0.10
 Nodes (20): ../data/utilities_meter_form_controller.dart, build, createState, dispose, initState, meter, _meterNumberController, _nameController (+12 more)
 
 ### Community 385 - "utilities_reading_history_controller.dart"
-Cohesion: 0.04
-Nodes (43): ../../api/app_exception.dart, isPasskeyCancelled, isPasskeyNotConfigured, options, passkeyAuthenticatorProvider, passkeyOptions, passkeysSupportedPlatform, core (+35 more)
+Cohesion: 0.17
+Nodes (11): core, currentParts, false, _fetchMinVersion, isVersionLessThan, minParts, null, _parseVersion (+3 more)
 
 ### Community 386 - "wardrobe_ai_inbox_controller.dart"
 Cohesion: 0.09
 Nodes (22): byId, cancelToken, epoch, expiring, expiringFoodItems, fetch, FoodOverview, foodWarnings (+14 more)
 
 ### Community 387 - "wardrobe_item_detail_screen_test.dart"
-Cohesion: 0.03
-Nodes (60): ../../data/wardrobe_ai_availability_provider.dart, ../data/wardrobe_ai_repository.dart, acceptProposal, acceptSuggestion, copyWith, createSuggestion, creating, error (+52 more)
+Cohesion: 0.10
+Nodes (19): Iterable, _moduleRedirect, backfillFromServerPrefs, enabledModulesControllerProvider, EnabledModulesStore, enabledModulesStoreProvider, exists, _hasLocalState (+11 more)
 
 ### Community 388 - "Task 5 Report — Make Transfer Filters Usable"
 Cohesion: 0.09
 Nodes (22): Changes, Commands and results, Commands and results, Concerns, Concerns, Concerns, Files changed, Files changed by this task (+14 more)
 
 ### Community 389 - "wardrobe_reports_controller.dart"
-Cohesion: 0.07
-Nodes (27): RecipeIngredientOut, _RecipeIngredientOut, build, checked, color, format, formatRecipeAmount, formatRecipeQuantity (+19 more)
+Cohesion: 0.11
+Nodes (19): ShoppingItemLinkResult, action, _actionToApi, _allResolved, build, _buildActions, createState, linkToId (+11 more)
 
 ### Community 390 - "hu-mobile-modals.jsx"
 Cohesion: 0.10
-Nodes (4): M_ITEMS, MSearch(), MLocationDetail(), MTagDetail()
+Nodes (19): package:hoomi_app/features/expenses/data/clusters_controller.dart, package:hoomi_app/features/expenses/models/expenses_v23_models.dart, package:hoomi_app/features/expenses/ui/expenses_clusters_screen.dart, package:hoomi_app/features/expenses/ui/expenses_envelopes_screen.dart, clusterCompleters, clusters, created, createEnvelope (+11 more)
 
 ### Community 391 - "my_application.cc"
 Cohesion: 0.12
@@ -2785,20 +2762,20 @@ Cohesion: 0.11
 Nodes (19): _cancelToken, copyWith, _decodeQueryKey, encodeTransactionsMapQuery, error, fetchTile, initial, load (+11 more)
 
 ### Community 393 - "account_list_controller.dart"
-Cohesion: 0.12
-Nodes (18): ../../controllers/notifiers_controller.dart, GroupNotifier, notifiersControllerProvider, GroupNotifier, _GroupNotifier, build, NotifiersScreen, build (+10 more)
+Cohesion: 0.11
+Nodes (18): Completer, _controller, createCalls, createExtraFieldDef, _def, deleteCalls, deleteExtraFieldDef, error (+10 more)
 
 ### Community 394 - "route_generator_test.dart"
-Cohesion: 0.09
-Nodes (21): notificationRoute, null, _payloadRoutes, topic, _topicRoots, build, diff, formatDate (+13 more)
+Cohesion: 0.29
+Nodes (6): notificationRoute, null, _payloadRoutes, topic, _topicRoots, ../../models/notification_models.dart
 
 ### Community 395 - "activity_tab_controller.dart"
 Cohesion: 0.11
-Nodes (18): current, end, explanation, formatWardrobeTripDate, formatWardrobeTripRange, past, sortWardrobeTrips, start (+10 more)
+Nodes (18): build, _buildContent, createState, currentParentId, _debounce, dispose, _error, excludeItemId (+10 more)
 
 ### Community 396 - "utilities_payment_list_controller.dart"
-Cohesion: 0.08
-Nodes (23): acceptPerceptionProposal, acceptSuggestion, createSuggestion, _dio, fetchPerceptionBatches, fetchPerceptionFlag, fetchPerceptionProposal, fetchPerceptionProposals (+15 more)
+Cohesion: 0.11
+Nodes (18): catalog, copyWith, error, initial, isLoading, load, loaded, loadIfNeeded (+10 more)
 
 ### Community 397 - "wardrobe_dedup_controller.dart"
 Cohesion: 0.09
@@ -2821,8 +2798,8 @@ Cohesion: 0.09
 Nodes (21): Capability blockers, Failure modes, Failure modes, Failure modes, Notes, Notes, Notes, Owner/member/public behavior (+13 more)
 
 ### Community 402 - "dashboard_expenses_format.dart"
-Cohesion: 0.12
-Nodes (15): WsEventFoodMutated, WsEventItemUpdated, WsEventLocationMutated, WsEventTagMutated, package:hoomi_app/core/utils/backoff.dart, main, close, closed (+7 more)
+Cohesion: 0.11
+Nodes (18): _cancelToken, copyWith, entries, error, hasMore, initial, isLoadingMore, load (+10 more)
 
 ### Community 403 - "utilities_meter_edit_sheet.dart"
 Cohesion: 0.09
@@ -2833,8 +2810,8 @@ Cohesion: 0.10
 Nodes (20): 0. Headline — invert the premise, 1. Priority-ordered feature gap list, 2. Already-parity / no action, 3. Out-of-scope (Spoolman doesn't have these — keep them as hooni advantages), 4. Cross-cutting behaviors worth copying (small, isolated), 5. Localization comparison, 6. Recommended execution order, 7. Open questions to resolve before coding (+12 more)
 
 ### Community 405 - "hu-screens-other.jsx"
-Cohesion: 0.10
-Nodes (3): SAMPLE_ITEMS, ScreenLocationDetail(), ScreenTagDetail()
+Cohesion: 0.11
+Nodes (18): add, backgroundError, _cancelToken, clearBackgroundError, copyWith, delete, DeviceListController, DeviceListState (+10 more)
 
 ### Community 406 - "Navigation & Routing Redesign — Implementation Plan"
 Cohesion: 0.10
@@ -2849,12 +2826,12 @@ Cohesion: 0.10
 Nodes (20): 1. Dependency, 2. `lib/core/env.dart`, 3. `lib/core/theme/hoomi_spacing.dart`, 4. `lib/core/theme/appearance_notifier.dart`, 5. New widget: `HoomiBottomBar`, 6. Styles, 7. `lib/core/routing/adaptive_shell.dart`, 8. `lib/features/settings/ui/appearance_screen.dart` (+12 more)
 
 ### Community 409 - "template_detail_controller.dart"
-Cohesion: 0.10
-Nodes (19): calendar_repository.dart, ../../../core/api/api_date.dart, _alwaysOnline, _attempt, calendarIsOnlineProvider, calendarRepositoryProvider, error, _fetchMaintenancePages (+11 more)
+Cohesion: 0.14
+Nodes (17): hmod(), HMODULES, AllAppsSheet(), EditBadge(), hblockMod(), HomeAddSheet(), HomeBlockSheet(), HomeScreen() (+9 more)
 
 ### Community 410 - "enabled_modules_store.dart"
-Cohesion: 0.12
-Nodes (17): _cancelToken, copyWith, delete, error, initial, load, pictures, _repository (+9 more)
+Cohesion: 0.07
+Nodes (27): TransactionPicturesController, TransactionPicturesState, package:hoomi_app/features/expenses/data/transaction_detail_controller.dart, package:hoomi_app/features/expenses/data/transaction_pictures_controller.dart, package:hoomi_app/features/expenses/ui/expenses_transaction_detail_screen.dart, package:hoomi_app/features/expenses/ui/expenses_transaction_pictures.dart, fetchAccounts, fetchCategories (+19 more)
 
 ### Community 411 - "tag_groups_list_controller.dart"
 Cohesion: 0.04
@@ -2865,56 +2842,56 @@ Cohesion: 0.10
 Nodes (20): 1. Widget registry tag (9 widgets, not 22), 2. Dashboard widget loop filter, 3. Drawer filter, 4. Route guard, 5. Settings menu filter, Commits, Commits, Concerns / deviations (+12 more)
 
 ### Community 413 - "load_spec.dart"
-Cohesion: 0.01
-Nodes (350): conflict_review_providers.dart, ConsumerWidget, ../../controllers/wardrobe_ai_inbox_controller.dart, ../../controllers/wardrobe_dashboard_controller.dart, ../../controllers/wardrobe_items_controller.dart, ../../controllers/wardrobe_shares_controller.dart, ../../../core/offline/conflict_record_store.dart, ../../../../core/widgets/quick_action_card.dart (+342 more)
+Cohesion: 0.00
+Nodes (520): ../../controllers/wardrobe_calendar_controller.dart, ../../controllers/wardrobe_dashboard_controller.dart, ../../controllers/wardrobe_item_detail_controller.dart, ../../controllers/wardrobe_items_controller.dart, ../../controllers/wardrobe_lending_controller.dart, ../../controllers/wardrobe_lifecycle_controller.dart, ../../controllers/wardrobe_look_detail_controller.dart, ../../controllers/wardrobe_looks_controller.dart (+512 more)
 
 ### Community 414 - "Non-Negotiable Engineering Rules"
 Cohesion: 0.10
 Nodes (20): 10. Riverpod Rules, 11. Freezed and Model Rules, 12. API and Repository Rules, 13. Configuration and Environments, 14. Routing and Navigation, 15. Background Work, 16. Local Persistence and Caching, 17. Logging, Analytics, and Crash Reporting (+12 more)
 
 ### Community 415 - "mcp_info_controller.dart"
-Cohesion: 0.13
-Nodes (14): Builder, build, buildExtensions, factoryBuilder, _interpolate, _paramListLiteral, _params, _paramSig (+6 more)
+Cohesion: 0.08
+Nodes (24): Builder, build, buildExtensions, factoryBuilder, _interpolate, _paramListLiteral, _params, _paramSig (+16 more)
 
 ### Community 416 - "5. Components"
 Cohesion: 0.10
 Nodes (20): 5.10 Progress indicator, 5.11 First-time use, 5.12 Label toast, 5.13 Action toast, 5.14 System navigation bar, 5.15 Edit mode, 5.16 Selection control, 5.1 App bar (+12 more)
 
 ### Community 417 - "Inventory Pages"
-Cohesion: 0.10
-Nodes (20): `/a/:id`, `/assets/:id`, `/calendar`, Inventory Pages, Item create modal, `/item/:id`, `/item/:id/activity`, `/item/:id/edit` (+12 more)
+Cohesion: 0.12
+Nodes (17): _cancelToken, clearMutationFeedback, copyWith, error, initial, load, mutationStatus, PrintingSettingsController (+9 more)
 
 ### Community 418 - "Inventory Pages"
-Cohesion: 0.10
-Nodes (20): `/a/:id`, `/assets/:id`, `/calendar`, Inventory Pages, Item create modal, `/item/:id`, `/item/:id/activity`, `/item/:id/edit` (+12 more)
+Cohesion: 0.12
+Nodes (17): About (`/settings/about`), API keys (`/api-keys`, standalone), Appearance (`/appearance`, standalone), Collection settings (`/settings/collection`), Imports / Exports (`/settings/imports`), Invitations (`/settings/invites`), Members (`/settings/members`), Modules (`/settings/modules`) (+9 more)
 
 ### Community 419 - "Currency Dropdown from Backend — Design"
 Cohesion: 0.10
 Nodes (19): `AccountUpdate` model, Architecture, Bootstrap gate (post-auth), Currency Dropdown from Backend — Design, Data model, Error handling, `expenses_account_form_screen.dart`, Form wiring (+11 more)
 
 ### Community 420 - "user_subscriptions_controller.dart"
-Cohesion: 0.13
-Nodes (14): kWardrobeLookDressCodes, kWardrobeLookItemRoles, kWardrobeLookOccasions, kWardrobeLookSeasons, kWardrobeLookWeathers, wardrobeDressCodeLabel, wardrobeLookRoleLabel, wardrobeOccasionLabel (+6 more)
+Cohesion: 0.09
+Nodes (18): action, permissionActionName, permissionCategoryName, roleDisplayName, kWardrobeLookDressCodes, kWardrobeLookItemRoles, kWardrobeLookOccasions, kWardrobeLookSeasons (+10 more)
 
 ### Community 421 - "transactions_map_controller.dart"
-Cohesion: 0.14
-Nodes (16): CalendarEvent, CalendarEventMaintenance, CalendarEventSubscription, CalendarEventWardrobePlan, date, entry, plan, subscription (+8 more)
+Cohesion: 0.18
+Nodes (13): CalendarEvent, CalendarEventMaintenance, CalendarEventSubscription, CalendarEventWardrobePlan, date, entry, plan, subscription (+5 more)
 
 ### Community 422 - "maintenance_tab_controller.dart"
 Cohesion: 0.12
-Nodes (17): add, backgroundError, _cancelToken, clearBackgroundError, ContractListController, ContractListState, ContractListStatus, contracts (+9 more)
+Nodes (17): About (`/settings/about`), API keys (`/api-keys`, standalone), Appearance (`/appearance`, standalone), Collection settings (`/settings/collection`), Imports / Exports (`/settings/imports`), Invitations (`/settings/invites`), Members (`/settings/members`), Modules (`/settings/modules`) (+9 more)
 
 ### Community 423 - "maintenance_form_sheet.dart"
-Cohesion: 0.05
-Nodes (48): ../../data/templates_providers.dart, templateDetailProvider, templatePermissionsProvider, templatesListProvider, build, child, children, _DetailAction (+40 more)
+Cohesion: 0.13
+Nodes (14): AppDatabase get, Duration get, CachedReadDecorator, db, deleteCachedJson, invalidateAllOfType, _lastRefreshAt, readCachedJson (+6 more)
 
 ### Community 424 - "printing_extra_field_defs_controller.dart"
-Cohesion: 0.12
-Nodes (16): _cancelToken, categories, CategoryListController, CategoryListState, CategoryListStatus, copyWith, delete, error (+8 more)
+Cohesion: 0.16
+Nodes (13): useCols(), ShoppingHome(), CalendarScreen(), HEVENTS, MaintenanceScreen(), NotificationsScreen(), PrintingScreen(), ReadingSheet() (+5 more)
 
 ### Community 425 - "wardrobe_dashboard_controller.dart"
-Cohesion: 0.11
-Nodes (18): core/api/server_config_provider.dart, base, copyLink, messenger, serverLink, setData, showLinkSheet, base (+10 more)
+Cohesion: 0.13
+Nodes (14): base, buffer, build, cleaned, _escapeCsv, jsonEncode, safe, shoppingListToCsv (+6 more)
 
 ### Community 426 - "Test commands and output excerpts"
 Cohesion: 0.10
@@ -2925,12 +2902,12 @@ Cohesion: 0.10
 Nodes (19): Code change, Commands and results, Commands and results, Concerns, Concerns (carry-over + new), Files changed by this task, flutter analyze (touched scope), flutter test (form sheet only — Step 4) (+11 more)
 
 ### Community 428 - "@visibleForTesting"
-Cohesion: 0.05
-Nodes (43): ../../data/templates_repository.dart, ItemTemplateOut?, ItemTemplateOut, _ItemTemplateOut, templatesRepositoryProvider, confirmed, container, createItemFromTemplateById (+35 more)
+Cohesion: 0.09
+Nodes (22): ../../data/templates_repository.dart, ItemTemplateOut?, ItemTemplateOut, _ItemTemplateOut, confirmed, container, createItemFromTemplateById, danger (+14 more)
 
 ### Community 429 - "floor_plan_screen.dart"
-Cohesion: 0.11
-Nodes (19): ../../../core/api/expenses_api_paths.dart, _cancelToken, copyWith, empty, endpoint, error, _extractTools, info (+11 more)
+Cohesion: 0.14
+Nodes (14): 3D Printing (`/3d-printing`), External Catalog — `/3d-printing/catalog`, Label Presets — `/3d-printing/label-presets`, Locations (kanban) — `/3d-printing/locations`, Manufacturers — `/3d-printing/manufacturers`, Materials — `/3d-printing/materials`, Printers — `/3d-printing/printers`, `/3d-printing/printers/create`, `/3d-printing/printers/:id`, Printing Dashboard — `/3d-printing` (+6 more)
 
 ### Community 430 - "Navigation & Routing Redesign — Design"
 Cohesion: 0.11
@@ -2941,40 +2918,40 @@ Cohesion: 0.11
 Nodes (18): Architecture, Backend migration, Backend test scope (Phase 129), Data Model & API, Decisions (from brainstorming), Endpoints, Files Affected (summary), Flutter model (+10 more)
 
 ### Community 432 - "viewer_image.dart"
-Cohesion: 0.05
-Nodes (40): ../../../core/api/api_error_mapper.dart, ../../../core/api/wardrobe_api_paths.dart, dashboardRepositoryProvider, _dio, fetchMaintenanceAlerts, fetchRecentItems, fetchStatistics, maxMaintenanceAlerts (+32 more)
+Cohesion: 0.01
+Nodes (222): ../../api/app_exception.dart, ../../../core/api/api_error_mapper.dart, ../../../../../core/api/items_api_paths.dart, ../../../core/api/statistics_api_paths.dart, ../../../core/api/wardrobe_api_paths.dart, clearLastKnown, _kPrefix, _read (+214 more)
 
 ### Community 433 - "mealPlanCalendarControllerProvider"
 Cohesion: 0.02
-Nodes (112): clearFeedback, ContractFormController, contractFormControllerProvider, ContractFormState, ContractFormStatus, copyWith, error, initial (+104 more)
+Nodes (119): flushIfPending, _inFlight, OnboardingFlushService, onboardingFlushServiceProvider, _ref, clearFeedback, ContractFormController, contractFormControllerProvider (+111 more)
 
 ### Community 434 - "tags_list_controller.dart"
-Cohesion: 0.02
-Nodes (121): items_inline_error.dart, appendError, build, hasMore, isLoadingMore, ItemsPaginationFooter, onLoadMore, onRetryLoadMore (+113 more)
+Cohesion: 0.11
+Nodes (19): applyCreated, applyDeleted, applyUpdated, _cancelToken, copyWith, deletePreset, dispose, error (+11 more)
 
 ### Community 435 - "supplies_repository.dart"
 Cohesion: 0.07
 Nodes (27): arabicIndic, buffer, code, colour, count, easternArabic, explanation, format (+19 more)
 
 ### Community 436 - "utilities_meters_controller.dart"
-Cohesion: 0.13
-Nodes (14): _, _assetId, _barcode, isUuid, kind, parse, _parseAssetId, _parseUri (+6 more)
+Cohesion: 0.14
+Nodes (14): B4. Pantry, supplies, shopping, recipes, Create / Edit recipe - `/recipes/new` and `/recipes/:id/edit` (`RecipeCreateScreen`), Gallery manager (widget in Detail and Edit; `RecipeGalleryManager`), Meal plan calendar - `/recipes/meal-plan` (`MealPlanCalendarScreen`), Recipe categories - `/recipes/categories` (placeholder), Recipe detail - `/recipes/:id` (`RecipeDetailScreen`), Recipe tags - `/recipes/tags` (`RecipeTagsScreen`), Recipes list - `/recipes` (screen `RecipesScreen`, shell supplies the menu button) (+6 more)
 
 ### Community 437 - "utilities_prepayment_list_controller.dart"
 Cohesion: 0.14
 Nodes (14): type, type, type, type, type, properties, brands, generic_name (+6 more)
 
 ### Community 438 - "wardrobe_home_root_matrix_test.dart"
-Cohesion: 0.02
-Nodes (90): ../../../../core/api/app_exception.dart, load, refresh, reloadIfFailed, _repository, setStatus, SubscriptionStatusNotifier, _cancelToken (+82 more)
+Cohesion: 0.10
+Nodes (21): _cancelToken, clearMutationFeedback, copyWith, createPrinter, deletePrinter, error, initial, load (+13 more)
 
 ### Community 439 - "screen_matrix.dart"
-Cohesion: 0.10
-Nodes (19): Function, adapter, close, _encode, fetch, lastDelete, lastGet, lastPost (+11 more)
+Cohesion: 0.14
+Nodes (14): 3D Printing (`/3d-printing`), External Catalog — `/3d-printing/catalog`, Label Presets — `/3d-printing/label-presets`, Locations (kanban) — `/3d-printing/locations`, Manufacturers — `/3d-printing/manufacturers`, Materials — `/3d-printing/materials`, Printers — `/3d-printing/printers`, `/3d-printing/printers/create`, `/3d-printing/printers/:id`, Printing Dashboard — `/3d-printing` (+6 more)
 
 ### Community 440 - "printing_filaments_controller_test.dart"
 Cohesion: 0.01
-Nodes (478): class, ConsumerState, ConsumerStatefulWidget, ../../../../core/pantry/pantry_enums.dart, ../../../../core/pantry/widgets/pantry_unit_dropdown.dart, ../../../../core/widgets/hoomi_color_picker_field.dart, ../../data/shopping_detail_controller.dart, ../../data/shopping_lists_controller.dart (+470 more)
+Nodes (417): ../activity_event_tile.dart, ../activity_filter_chip_row.dart, ConsumerState, ConsumerStatefulWidget, ../../../../core/pantry/pantry_enums.dart, ../../../data/activity_tab_controller.dart, ../../data/recipe_add_to_list_controller.dart, ../../data/shopping_detail_controller.dart (+409 more)
 
 ### Community 441 - "Wardrobe Contract — Sets (Phase 0 freeze)"
 Cohesion: 0.11
@@ -3005,12 +2982,12 @@ Cohesion: 0.08
 Nodes (24): copyWith, hasActiveFilters, initial, _initialAccountId, listController, _logFilterChanged, _pushToList, query (+16 more)
 
 ### Community 448 - "printing_label_presets_controller.dart"
-Cohesion: 0.11
-Nodes (18): FormatPreferences?, _cancelToken, copyWith, error, FormatPreferencesController, FormatPreferencesState, FormatPreferencesStatus, initial (+10 more)
+Cohesion: 0.07
+Nodes (29): FormatPreferences?, FormatPreferences, _FormatPreferences, package:hoomi_app/features/expenses/data/format_preferences_controller.dart, package:hoomi_app/features/expenses/ui/expenses_format_preferences_screen.dart, fetchFormatPreferences, _fp, main (+21 more)
 
 ### Community 449 - "notifiers_controller.dart"
-Cohesion: 0.04
-Nodes (47): AccountListState get, class _MockAccountDetailController extends, class _MockAccountDetailControllerForEdit extends, DropdownButtonFormField, AccountDetailController, accountDetailControllerProvider, _accountId, _cancelToken (+39 more)
+Cohesion: 0.02
+Nodes (98): AccountListState get, class _MockAccountDetailController extends, class _MockAccountDetailControllerForEdit extends, DropdownButtonFormField, BackupController, BackupState, copyWith, DashboardLayoutController (+90 more)
 
 ### Community 450 - "utilities_contract_list_controller.dart"
 Cohesion: 0.12
@@ -3025,8 +3002,8 @@ Cohesion: 0.13
 Nodes (15): build, _cost, _costError, count, createState, dispose, initState, LocationBulkMaintenanceSheet (+7 more)
 
 ### Community 453 - "notification_channel_settings_screen.dart"
-Cohesion: 0.12
-Nodes (16): comparePrior, isCumulative, _keyComparePrior, _keyGranularity, _keyIsCumulative, _keyPeriod, _keyShowCost, prefs (+8 more)
+Cohesion: 0.06
+Nodes (32): core/api/server_config_provider.dart, clearLocale, load, _prefs, setLocale, comparePrior, isCumulative, _keyComparePrior (+24 more)
 
 ### Community 454 - "File map"
 Cohesion: 0.12
@@ -3045,16 +3022,16 @@ Cohesion: 0.18
 Nodes (11): description, pattern, type, description, type, description, type, properties (+3 more)
 
 ### Community 458 - "tokenized_id_input.dart"
-Cohesion: 0.13
-Nodes (14): load, patch, preferencesControllerProvider, preferencesRepositoryProvider, _repo, _writes, _api, _errorCode (+6 more)
+Cohesion: 0.14
+Nodes (14): B4. Pantry, supplies, shopping, recipes, Create / Edit recipe - `/recipes/new` and `/recipes/:id/edit` (`RecipeCreateScreen`), Gallery manager (widget in Detail and Edit; `RecipeGalleryManager`), Meal plan calendar - `/recipes/meal-plan` (`MealPlanCalendarScreen`), Recipe categories - `/recipes/categories` (placeholder), Recipe detail - `/recipes/:id` (`RecipeDetailScreen`), Recipe tags - `/recipes/tags` (`RecipeTagsScreen`), Recipes list - `/recipes` (screen `RecipesScreen`, shell supplies the menu button) (+6 more)
 
 ### Community 459 - "onboarding_flow_controller.dart"
-Cohesion: 0.04
-Nodes (54): @visibleForTesting, apiCacheKey, parseRefreshedToken, shellBack, debugName, DeviceTimeZone, _listener, load (+46 more)
+Cohesion: 0.05
+Nodes (45): @visibleForTesting, shellBack, variantForTopic, analyticsDateRange, currentMonthRange, relativeDayLabel, topBudgetsByProximity, dashboardColumnCount (+37 more)
 
 ### Community 460 - "api_keys_controller.dart"
-Cohesion: 0.12
-Nodes (19): build, _controller, createState, dispose, error, host, ipv4, isSubmitting (+11 more)
+Cohesion: 0.10
+Nodes (22): build, _controller, createState, dispose, error, host, ipv4, isSubmitting (+14 more)
 
 ### Community 461 - "utilities_stats_preferences.dart"
 Cohesion: 0.26
@@ -3077,8 +3054,8 @@ Cohesion: 0.09
 Nodes (22): baseUrl, build, _cancel, _dio, fetchSharedPage, _firstPage, hasMore, items (+14 more)
 
 ### Community 466 - "printing_qr_badge.dart"
-Cohesion: 0.07
-Nodes (35): ../../data/supplies_categories_controller.dart, features/locations/data/locations_repository.dart, ../../../../features/locations/models/location_models.dart, suppliesCategoriesControllerProvider, SupplyItemQuery, _SupplyItemQuery, build, _config (+27 more)
+Cohesion: 0.04
+Nodes (56): ../../data/supplies_categories_controller.dart, features/locations/data/locations_repository.dart, ../../../../features/locations/models/location_models.dart, suppliesCategoriesControllerProvider, consumeSupplyItem, createCategory, createSupplyItem, createSupplyItemBatch (+48 more)
 
 ### Community 467 - "Expenses V2 Transaction Form — Design"
 Cohesion: 0.12
@@ -3093,24 +3070,24 @@ Cohesion: 0.10
 Nodes (20): ../../data/item_form_controller.dart, item_custom_fields_editor.dart, item_form_fields.dart, ItemFormController, ItemFormState, build, createState, _dateField (+12 more)
 
 ### Community 470 - "explorers_list_controller.dart"
-Cohesion: 0.11
-Nodes (18): add, backgroundError, _cancelToken, clearBackgroundError, _contractId, ContractPaymentListController, ContractPaymentListState, copyWith (+10 more)
+Cohesion: 0.06
+Nodes (33): busyIds, _cancelToken, copyWith, data, emptyTrash, initial, isSubmitting, load (+25 more)
 
 ### Community 471 - "format_preferences_controller.dart"
-Cohesion: 0.11
-Nodes (15): client_id_generator.dart, ../../features/items/models/item_models.dart, assertReady, isPending, PendingSyncGuard, pendingSyncGuardProvider, _registry, _db (+7 more)
+Cohesion: 0.03
+Nodes (57): entityId, PendingSyncException, toString, assertReady, isPending, PendingSyncGuard, pendingSyncGuardProvider, _registry (+49 more)
 
 ### Community 472 - "printing_dashboard_config_controller.dart"
-Cohesion: 0.17
-Nodes (17): ../../../data/lending_tab_controller.dart, itemTabPermissionsProvider, lendingTabControllerProvider, build, _buildBody, createState, initState, itemId (+9 more)
+Cohesion: 0.15
+Nodes (12): Add / Edit Subscription — `/subscription-tracker/create`, `/subscription-tracker/:id/edit`, All Subscriptions — `/subscription-tracker/all`, B1. App shell, auth, home, settings, admin, B3. Expenses, B5. Wardrobe, 3D printing, utilities, subscription tracker, Budgets — `/subscription-tracker/budgets`, Dashboard — `/subscription-tracker`, Expenses — `/subscription-tracker/expenses` (+4 more)
 
 ### Community 473 - "roles_controller.dart"
 Cohesion: 0.18
 Nodes (8): Flutter, FlutterSceneDelegate, GeneratedPluginRegistrant, +registerWithRegistry, SceneDelegate, NSObject, UIKit, XCTest
 
 ### Community 474 - "shopping_trip_groups.dart"
-Cohesion: 0.12
-Nodes (14): decimalPattern, formatPantryAmount, formatPantryQuantity, formatPantryQuantityWithUnit, locale, of, pantryUnitLabel, package:flutter/widgets.dart (+6 more)
+Cohesion: 0.22
+Nodes (8): decimalPattern, formatPantryAmount, formatPantryQuantity, formatPantryQuantityWithUnit, locale, of, pantryUnitLabel, ../pantry_enums.dart
 
 ### Community 476 - "Task 129 Report — Backend `user_preferences` schema + endpoints"
 Cohesion: 0.12
@@ -3125,8 +3102,8 @@ Cohesion: 0.12
 Nodes (15): Capability blockers, Failure modes, Failure modes, Notes, Notes, Owner/member/public behavior, Owner/member/public behavior, Request (+7 more)
 
 ### Community 479 - "locations_repository.dart"
-Cohesion: 0.12
-Nodes (17): ../data/notifications_repository.dart, build, _clearTime, createState, _draft, _formatHHmm, initState, _isLoading (+9 more)
+Cohesion: 0.10
+Nodes (20): ../data/notifications_repository.dart, NotificationChannelSettings, _NotificationChannelSettings, build, _clearTime, createState, _draft, _formatHHmm (+12 more)
 
 ### Community 480 - "Part IV - Accessibility"
 Cohesion: 0.13
@@ -3136,13 +3113,17 @@ Nodes (15): 10.1 Consideration, 10.2 Comprehensiveness, 10.3 Coherence, 10.4 Co-
 Cohesion: 0.13
 Nodes (15): 2. Overview, 3.1 Viewing Area and Interaction Area, 3.2 Focus blocks, 3.3 Theme, 3.4 Responsive UI, 3.5 Margins, keylines, and safe areas, 3.6 Screen optimization, 3. Architecture (+7 more)
 
+### Community 482 - "hu-mobile-shell.jsx"
+Cohesion: 0.15
+Nodes (13): Admin AI / MCP (`/admin/ai`, `/admin/mcp-config`), Admin auth providers (`/admin/auth`), Admin backup (`/admin/backup`; also available to `backups:view` users and linked from Settings > Tools), Admin branding (`/admin/branding`, `/admin/support-links`), Admin collections (`/admin/collections`), Admin instance settings (`/admin/settings`), Admin landing page (`/admin/landing-page`), Admin modules (`/admin/modules`) (+5 more)
+
 ### Community 483 - "Hoomi Frontend UI Functionality Handoff"
-Cohesion: 0.13
-Nodes (14): App Shell, Collection Management Routes, Current Design System Baseline, `/home`, Home Dashboard, Hoomi Frontend UI Functionality Handoff, Permission And Subscription Rules, Product Model (+6 more)
+Cohesion: 0.15
+Nodes (12): Add / Edit Subscription — `/subscription-tracker/create`, `/subscription-tracker/:id/edit`, All Subscriptions — `/subscription-tracker/all`, B1. App shell, auth, home, settings, admin, B3. Expenses, B5. Wardrobe, 3D printing, utilities, subscription tracker, Budgets — `/subscription-tracker/budgets`, Dashboard — `/subscription-tracker`, Expenses — `/subscription-tracker/expenses` (+4 more)
 
 ### Community 484 - "Hoomi Frontend UI Functionality Handoff"
-Cohesion: 0.13
-Nodes (14): App Shell, Collection Management Routes, Current Design System Baseline, `/home`, Home Dashboard, Hoomi Frontend UI Functionality Handoff, Permission And Subscription Rules, Product Model (+6 more)
+Cohesion: 0.15
+Nodes (13): Admin AI / MCP (`/admin/ai`, `/admin/mcp-config`), Admin auth providers (`/admin/auth`), Admin backup (`/admin/backup`; also available to `backups:view` users and linked from Settings > Tools), Admin branding (`/admin/branding`, `/admin/support-links`), Admin collections (`/admin/collections`), Admin instance settings (`/admin/settings`), Admin landing page (`/admin/landing-page`), Admin modules (`/admin/modules`) (+5 more)
 
 ### Community 485 - "Design"
 Cohesion: 0.13
@@ -3153,16 +3134,16 @@ Cohesion: 0.20
 Nodes (9): groupsStatistics, groupsStatisticsLocations, groupsStatisticsMaintenanceCosts, groupsStatisticsMostExpensive, groupsStatisticsPurchasePrice, groupsStatisticsTags, groupsStatisticsWarrantyExpiring, lendingActiveCount (+1 more)
 
 ### Community 487 - "analytics_service.dart"
-Cohesion: 0.13
-Nodes (14): FirebaseAnalytics?, _analytics, AnalyticsNavigatorObserver, AnalyticsService, analyticsServiceProvider, didPush, didReplace, init (+6 more)
+Cohesion: 0.09
+Nodes (21): ../auth/secure_storage_provider.dart, ../env.dart, FirebaseAnalytics?, _analytics, AnalyticsNavigatorObserver, AnalyticsService, analyticsServiceProvider, didPush (+13 more)
 
 ### Community 488 - "server_url.dart"
-Cohesion: 0.11
-Nodes (17): ExplorerCreate?, ExplorerUpdate?, ExplorerCreate, ExplorerUpdate, _ExplorerCreate, _ExplorerUpdate, package:hoomi_app/features/expenses/data/explorers_list_controller.dart, createExplorer (+9 more)
+Cohesion: 0.24
+Nodes (10): hroom(), HROOMS, DeskScanner(), Fab(), ItemNew(), ItemsScreen(), LocationsScreen(), PhoneScanner() (+2 more)
 
 ### Community 489 - "budget_progress_controller.dart"
-Cohesion: 0.11
-Nodes (17): _, barcodeMatch, hoomiMatch, itemId, locationMatch, lookupFailed, matches, notFound (+9 more)
+Cohesion: 0.06
+Nodes (28): _, ../../../items/models/item_collection_match.dart, fromJson, groupId, groupName, ItemCollectionMatch, itemId, itemName (+20 more)
 
 ### Community 490 - "expenses_money.dart"
 Cohesion: 0.13
@@ -3225,16 +3206,16 @@ Cohesion: 0.11
 Nodes (17): action, build, color, _EmptyStateIcon, EmptyStateView, icon, iconColor, iconSize (+9 more)
 
 ### Community 505 - "utilitiesStatsPreferencesProvider"
-Cohesion: 0.12
-Nodes (17): StatisticsController, StatisticsState, package:hoomi_app/features/expenses/data/statistics_controller.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_amounts.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_asset_trends_line.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_categories_pie.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_heatmap.dart, package:hoomi_app/features/expenses/ui/expenses_statistics_monthly_bar.dart (+9 more)
+Cohesion: 0.17
+Nodes (11): HLISTS, AppearanceScreen(), ExpenseSheet(), HHUES, HSlider(), ModulesScreen(), MoreScreen(), OnboardingScreen() (+3 more)
 
 ### Community 506 - "templates_screen_test.dart"
 Cohesion: 0.22
 Nodes (8): Confirmed camera restart defect, Current Hoomi API contract, Existing backend OpenAPI discrepancy, Food barcode scanning and product data, Is it the app or the backend?, Photo: storage and display are separate, Verification and limits, Which API is used?
 
 ### Community 507 - "printing_catalog_import_sheet_test.dart"
-Cohesion: 0.14
-Nodes (13): BoxFit, errorWidget, fit, height, heroTag, onTap, _resolvedUrl, thumbQuality (+5 more)
+Cohesion: 0.10
+Nodes (18): ../api/auth_token_store.dart, ../api/dio_provider.dart, BoxFit, parts, raw, token, errorWidget, fit (+10 more)
 
 ### Community 508 - "Phase 01: Core Infrastructure Verification Report"
 Cohesion: 0.14
@@ -3253,48 +3234,56 @@ Cohesion: 0.14
 Nodes (13): AI settings (`aisettingssvc`), Audit, Consent, Feature flags — two independent surfaces, deliberately not conflated, Generative suggestions (`generativesvc`), GET response, Mandatory blockers (this capability group), Perception (`perceptionsvc`) (+5 more)
 
 ### Community 512 - "reports_insights_section.dart"
-Cohesion: 0.02
-Nodes (92): copyWith, DashboardLayoutController, DashboardLayoutState, DashboardSectionId, DashboardSectionIdX, _DiscoverDismissedNotifier, dismiss, hidden (+84 more)
+Cohesion: 0.01
+Nodes (277): cached_expenses_repository.dart, CancelToken, ../../../core/api/expenses_api_paths.dart, core/logging/logs.dart, expenses_repository.dart, items_inline_error.dart, accountDetailControllerProvider, _accountId (+269 more)
 
 ### Community 513 - "supplies_sort_sheet.dart"
 Cohesion: 0.22
 Nodes (9): $defs, query, pattern, type, ean, properties, required, title (+1 more)
 
 ### Community 514 - "design-canvas.jsx"
-Cohesion: 0.18
-Nodes (5): DC, DCCtx, dcFlatten(), DCSection(), DesignCanvas()
+Cohesion: 0.17
+Nodes (11): Global Constraints, Review Focus, Task 4.1: Glass top bar, Task 4.2: Customizable bottom bar, Task 4.3: Navigation tree data (keeps sub-pages), Task 4.4: Drawer (compact) + desktop sidebar + medium rail, Task 4.5: Sidebar editor + All apps sheet, Task 4.6: Quick add sheet (+3 more)
+
+### Community 515 - "hu-mobile-auth.jsx"
+Cohesion: 0.17
+Nodes (11): Global Constraints, Review Focus, Task 11.1: More hub, Task 11.2: Your apps (modules), Task 11.3: Look & feel, Task 11.4: Onboarding, splash, currencies bootstrap, no-collections, Task 11.5: Auth screens, Task 11.6: Profile, security, settings sub-screens, notifications settings link (+3 more)
+
+### Community 516 - "tweaks-panel.jsx"
+Cohesion: 0.17
+Nodes (11): Global Constraints, Review Focus, Task 12.1: Contrast guard for every hue, Task 12.2: RTL + long strings + large text, Task 12.3: Accessibility + reduce motion, Task 12.4: Blur performance budget, Task 12.5: Golden tests for key screens, Task 12.6: Dead code + storage cleanup (+3 more)
 
 ### Community 517 - "Admin Pages"
-Cohesion: 0.15
-Nodes (13): `/admin/ai-access`, `/admin/auth`, `/admin/backup`, `/admin/branding`, `/admin/collections`, `/admin/landing-page`, `/admin/modules`, Admin Pages (+5 more)
+Cohesion: 0.17
+Nodes (11): isPasskeyCancelled, isPasskeyNotConfigured, options, passkeyAuthenticatorProvider, passkeyOptions, passkeysSupportedPlatform, package:passkeys/authenticator.dart, package:passkeys/types.dart (+3 more)
 
 ### Community 518 - "Admin Pages"
-Cohesion: 0.15
-Nodes (13): `/admin/ai-access`, `/admin/auth`, `/admin/backup`, `/admin/branding`, `/admin/collections`, `/admin/landing-page`, `/admin/modules`, Admin Pages (+5 more)
+Cohesion: 0.18
+Nodes (9): parsePrintingDecimal, printingDecimalFormatter, printingNum, package:flutter/widgets.dart, package:hoomi_app/features/recipes/ui/widgets/recipe_form_kit.dart, ar, de, en (+1 more)
 
 ### Community 519 - "File Structure"
 Cohesion: 0.15
 Nodes (12): Expenses Templates Targeted Repair Implementation Plan, File Structure, Global Constraints, Self-Review, Task 1: Establish a Compiling Test Baseline, Task 2: Repair Controller Filter and Schedule Semantics, Task 3: Repair Cached Template-Tag Delegation, Task 4: Keep Card Interaction Inside Expenses (+4 more)
 
 ### Community 520 - "Flutter"
-Cohesion: 0.11
-Nodes (17): ShoppingSpendingPeriod, _AnalyticsHeader, _awaitIgnoringFailure, compact, createState, _frequencyLimit, onChanged, _period (+9 more)
+Cohesion: 0.18
+Nodes (11): wardrobeImportControllerProvider, build, _buildInput, _buildPreview, _buildSpreadsheetMapping, _errorMessage, initState, _selectSource (+3 more)
 
 ### Community 521 - "fl_engine.h"
 Cohesion: 0.19
 Nodes (6): GtkApplicationClass, GTypeInterface, _FlApplicationClass, parent_class, _FlPluginRegistryInterface, g_iface
 
 ### Community 522 - "DataClass"
-Cohesion: 0.12
-Nodes (18): admin_feedback.dart, AdminUser, ../../controllers/users_controller.dart, adminCurrentUserIdProvider, usersControllerProvider, AdminUser, _AdminUser, AdminUsersScreen (+10 more)
+Cohesion: 0.67
+Nodes (3): AdminUser, AdminUser, _AdminUser
 
 ### Community 523 - "templatesPageControllerProvider"
-Cohesion: 0.12
-Nodes (16): ../../../dashboard/data/analytics_controller.dart, ../../../dashboard/models/analytics_models.dart, ../../../dashboard/ui/widgets/analytics_bar_card.dart, ../../../dashboard/ui/widgets/analytics_donut_card.dart, ../../../dashboard/ui/widgets/analytics_lent_card.dart, ../../../dashboard/ui/widgets/analytics_line_card.dart, ../../../dashboard/ui/widgets/analytics_list_card.dart, ../../../dashboard/ui/widgets/analytics_section_shell.dart (+8 more)
+Cohesion: 0.22
+Nodes (9): ../../../auth/data/social_login.dart, AuthLinkFlow, AuthLinkOutcome, begin, complete, consume, _ref, _verifier (+1 more)
 
 ### Community 524 - "templates_screen_root_matrix_test.dart"
-Cohesion: 0.11
-Nodes (18): _cancelToken, copyWith, create, delete, error, groupId, initial, isNameTaken (+10 more)
+Cohesion: 0.20
+Nodes (10): Add Reading sheet (with ML Kit photo OCR), Contract Create / Edit — `/utilities/meters/:id/contracts/create`, `.../:cid/edit`, Contracts List — `/utilities/meters/:id/contracts`, Devices — `/utilities/meters/:id/devices`, Meter Create / Edit — `/utilities/meters/create`, `/utilities/meters/:id/edit`, Meter Detail — `/utilities/meters/:id`, Readings History — `/utilities/meters/:id/readings`, Stats — `/utilities/meters/:id/stats` (+2 more)
 
 ### Community 525 - "Critical Pitfalls"
 Cohesion: 0.15
@@ -3326,31 +3315,31 @@ Nodes (9): _In_, _In_opt_, vector, wWinMain(), string, wchar_t, CreateAndAttachC
 
 ### Community 532 - "force_update_checker.dart"
 Cohesion: 0.11
-Nodes (17): _active, cancelTimer, _checkedIngredients, completedStepCount, _completedSteps, dispose, isIngredientChecked, isStepDone (+9 more)
+Nodes (18): _active, cancelTimer, _checkedIngredients, completedStepCount, _completedSteps, dispose, isIngredientChecked, isStepDone (+10 more)
 
 ### Community 533 - "hoomi_typography.dart"
-Cohesion: 0.06
-Nodes (30): ../../../core/api/pantry_api_paths.dart, createMealPlan, deleteMealPlan, _dio, fetchMealPlans, maxRangeDays, mealPlanRepositoryProvider, normalizeDate (+22 more)
+Cohesion: 0.20
+Nodes (10): Barcode scanner — `/scan/food` (FoodBarcodeScanScreen), Food audit log — `/pantry/food/audit` (global) and `/pantry/food/:id/audit` (single item) (FoodAuditScreen), Food batches — `/pantry/food/:id/batches` (FoodBatchesScreen), Food categories — `/pantry/food/categories` (FoodCategoriesScreen), Food create / edit — `/pantry/food/new` and `/pantry/food/:id/edit` (FoodItemCreateScreen), Food dashboard — `/pantry` (FoodDashboardScreen), Food item detail — `/pantry/food/:id` (FoodItemDetailScreen), Food items by location — `/pantry/food/locations` (FoodByLocationScreen) (+2 more)
 
 ### Community 534 - "food_sort_sheet.dart"
 Cohesion: 0.22
 Nodes (8): Backend handoff (`.planning/BACKEND-HANDOFF-realtime.md` → "Tags module gaps"), Bugs found and fixed, Files changed, Localization, RTL, themes, accessibility, Queue task 06 — Tags module audit (`lib/features/tags`), Remaining issues and limitations, Tests performed and results, UI/UX and user journey
 
 ### Community 535 - "recipeTagsControllerProvider"
-Cohesion: 0.13
-Nodes (16): ../../../data/item_tab_permissions.dart, ../../../data/maintenance_tab_controller.dart, maintenanceTabControllerProvider, _submit, build, _buildDismissibleEntry, _confirmDelete, createState (+8 more)
+Cohesion: 0.20
+Nodes (10): Add Reading sheet (with ML Kit photo OCR), Contract Create / Edit — `/utilities/meters/:id/contracts/create`, `.../:cid/edit`, Contracts List — `/utilities/meters/:id/contracts`, Devices — `/utilities/meters/:id/devices`, Meter Create / Edit — `/utilities/meters/create`, `/utilities/meters/:id/edit`, Meter Detail — `/utilities/meters/:id`, Readings History — `/utilities/meters/:id/readings`, Stats — `/utilities/meters/:id/stats` (+2 more)
 
 ### Community 536 - "utilities_meter_card_test.dart"
 Cohesion: 0.03
-Nodes (77): ../../../../core/widgets/quill_delta_codec.dart, _openRecipe, _openCreatedRecipe, _actionBar, _addToPlan, base, buffer, _buildAppBar (+69 more)
+Nodes (72): ../../../../core/widgets/quill_delta_codec.dart, _actionBar, _addToPlan, base, buffer, _buildAppBar, _buildBody, _buildLoadedContent (+64 more)
 
 ### Community 537 - "build"
-Cohesion: 0.18
-Nodes (11): copyWith, error, initial, load, repository, result, status, unplacedItems (+3 more)
+Cohesion: 0.20
+Nodes (10): Barcode scanner — `/scan/food` (FoodBarcodeScanScreen), Food audit log — `/pantry/food/audit` (global) and `/pantry/food/:id/audit` (single item) (FoodAuditScreen), Food batches — `/pantry/food/:id/batches` (FoodBatchesScreen), Food categories — `/pantry/food/categories` (FoodCategoriesScreen), Food create / edit — `/pantry/food/new` and `/pantry/food/:id/edit` (FoodItemCreateScreen), Food dashboard — `/pantry` (FoodDashboardScreen), Food item detail — `/pantry/food/:id` (FoodItemDetailScreen), Food items by location — `/pantry/food/locations` (FoodByLocationScreen) (+2 more)
 
 ### Community 538 - "floor_plan_controller_test.dart"
 Cohesion: 0.01
-Nodes (500): analytics_item_row.dart, auth_form_shell.dart, billing_cycle_badge.dart, category_badge.dart, _CategoryAction, ../../../core/theme/hoomi_colors.dart, ../../../core/theme/hoomi_spacing.dart, ../../../../core/theme/hoomi_typography.dart (+492 more)
+Nodes (426): analytics_chart_utils.dart, analytics_item_row.dart, ../condition_entry_tile.dart, ../../../core/theme/hoomi_spacing.dart, ../../../../core/widgets/empty_state_view.dart, dashboard_stats_grid.dart, ../../data/food_price_history_provider.dart, ../../data/printing_label_presets_controller.dart (+418 more)
 
 ### Community 539 - "Tasks"
 Cohesion: 0.17
@@ -3373,16 +3362,24 @@ Cohesion: 0.17
 Nodes (11): Diff summary, Files Changed, `flutter analyze` (scoped to changed files), `flutter test test/features/shell/ test/core/theme/`, Imports in new file, Line Range Note (vs. Brief), Ponytail Notes, Public API Produced (+3 more)
 
 ### Community 544 - "contrast_test.dart"
-Cohesion: 0.12
-Nodes (16): ExchangeRateHistoryQuery?, _cancelToken, copyWith, error, ExchangeRateHistoryController, ExchangeRateHistoryState, ExchangeRateHistoryStatus, history (+8 more)
+Cohesion: 0.20
+Nodes (9): Global Constraints, Review Focus, Task 2.1: Background + scaffold transparency, Task 2.2: Core primitives, Task 2.3: Overlay primitives (sheet, toast, detail building blocks), Task 2.4: Re-skin existing shared widgets (API unchanged), Task 2.5: Debug gallery, Task 2.6: Wave exit (+1 more)
 
 ### Community 545 - "templates_route_test.dart"
 Cohesion: 0.01
-Nodes (461): admin_ai_screen.dart, admin_branding_screen.dart, category_type_badge.dart, dashboard_widget_test_utils.dart, FilledButton, ../../helpers/fake_network_image_http.dart, _, IconButton (+453 more)
+Nodes (227): CachedExpensesRepository, CategoryListController, CategoryListState, ExpensesRepository, _MockExpensesRepository, package:hoomi_app/features/expenses/data/account_list_controller.dart, package:hoomi_app/features/expenses/data/budget_list_controller.dart, package:hoomi_app/features/expenses/data/budget_progress_controller.dart (+219 more)
 
 ### Community 546 - "Part V - Project Implementation Requirements"
 Cohesion: 0.18
 Nodes (11): 15.1 Mobile-first, 15.2 Large screens, 15.3 Keyboard and pointer, 15. Responsive Flutter Behavior, 16. Localization and RTL, 17.1 Shared Flutter implementation, 17. Semantic Theme Architecture, 18. Accessibility Implementation (+3 more)
+
+### Community 547 - "design-canvas.jsx"
+Cohesion: 0.18
+Nodes (5): DC, DCCtx, dcFlatten(), DCSection(), DesignCanvas()
+
+### Community 548 - "screens-modules.jsx"
+Cohesion: 0.20
+Nodes (9): Global Constraints, Review Focus, Task 5.1: Grid packing, Task 5.2: "Today" attention aggregator, Task 5.3: Widget registry + bodies, Task 5.4: Home screen, Task 5.5: Block & add sheets, Task 5.6: Wave exit (+1 more)
 
 ### Community 549 - "Templates Vue-Parity Implementation Plan"
 Cohesion: 0.18
@@ -3397,16 +3394,16 @@ Cohesion: 0.29
 Nodes (7): additionalProperties, type, product, status, description, type, properties
 
 ### Community 552 - "supplies_formatters.dart"
-Cohesion: 0.33
-Nodes (10): dashboardExpiringFoodProvider, dashboardRecentFoodProvider, build, build, PantryExpiryWidget, build, Routes.foodBarcodeScan_, Routes.pantryFood_ (+2 more)
+Cohesion: 0.29
+Nodes (11): dashboardExpiringFoodProvider, dashboardRecentFoodProvider, build, build, build, PantryExpiryWidget, build, Routes.foodBarcodeScan_ (+3 more)
 
 ### Community 553 - "utilities_sort_sheet.dart"
-Cohesion: 0.22
-Nodes (8): ../../data/printing_qr_renderer.dart, baseUrl, build, mode, PrintingQrBadge, _qr, size, spoolId
+Cohesion: 0.09
+Nodes (19): ../../data/printing_qr_renderer.dart, mode, normalized, qrPayloadsFor, _spoolUrl, toString, webscheme, QRDisplayMode (+11 more)
 
 ### Community 554 - "assets.dart"
-Cohesion: 0.12
-Nodes (15): ../../data/expenses_templates_page_controller.dart, TemplateForm, build, form, _groupById, groupId, groupName, _GroupSection (+7 more)
+Cohesion: 0.20
+Nodes (9): Global Constraints, Review Focus, Task 7.1: Items list, Task 7.2: Item detail, Task 7.3: Item create / edit form, Task 7.4: Rooms (locations), room detail, floor plan, Task 7.5: Tags, templates, trash, Task 7.6: Wave exit (+1 more)
 
 ### Community 555 - "Codebase Patterns Extracted"
 Cohesion: 0.18
@@ -3460,6 +3457,14 @@ Nodes (16): 0. Agent Contract, 1.1 Normative rules, 1.2 Supplemental rules, 1.3 
 Cohesion: 0.20
 Nodes (10): 8.1 Use sound consistently, 8.2 Provide positive feedback, 8.3 Avoid repetitive sound, 8. Auditory Principles, 9.1 General feedback, 9.2 Notifications and warnings, 9.3 Branding, 9.4 Accessibility requirements for sound (+2 more)
 
+### Community 568 - "hu-screens-auth.jsx"
+Cohesion: 0.20
+Nodes (9): Global Constraints, Review Focus, Task 9.1: Money hub + expense quick sheet, Task 9.2: Transaction detail, budget detail, remaining expenses screens, Task 9.3: Subscriptions, Task 9.4: Utilities, Task 9.5: Reports, Task 9.6: Wave exit (+1 more)
+
+### Community 569 - "hu-screens-modals.jsx"
+Cohesion: 0.20
+Nodes (9): Global Constraints, Review Focus, Task 10.1: Maintenance + task detail, Task 10.2: Calendar, Task 10.3: Wardrobe home, clothing detail, outfit detail, Task 10.4: Remaining wardrobe screens, Task 10.5: 3D printing, Task 10.6: Wave exit (+1 more)
+
 ### Community 570 - "2. Migration Path"
 Cohesion: 0.20
 Nodes (9): 1. Context, 2.1 Package Swap, 2.2 Key Derivation, 2.3 Migration Strategy (Existing Unencrypted DB → Encrypted), 2.4 Risks, 2.5 Rollback Plan, 2. Migration Path, 3. Acceptance Criteria (for the Future Phase Implementing This) (+1 more)
@@ -3485,12 +3490,12 @@ Cohesion: 0.20
 Nodes (9): 15. Required test matrix, 16. Parallel execution and dependencies, 17. Definition of done, 18. Executor start checklist, 1. Outcome, 3. Contract authority and allowed APIs, 4. Backend capability map and release slices, 5. Target Flutter architecture (+1 more)
 
 ### Community 576 - "statistics_api_paths.dart"
-Cohesion: 0.01
-Nodes (475): BulkOutcome get, Checkbox, class _StubCurrenciesSettingsRepository extends, InputChip, ItemsController, ItemsState, LocationDetailController, LocationDetailState (+467 more)
+Cohesion: 0.00
+Nodes (605): BulkOutcome get, Checkbox, InputChip, ItemsPage, ItemDetailController, ItemDetailState, ItemsRepository, ItemsPage (+597 more)
 
 ### Community 577 - "admin_feedback.dart"
-Cohesion: 0.13
-Nodes (15): _cancelToken, copyWith, create, delete, error, explorers, ExplorersListController, ExplorersListState (+7 more)
+Cohesion: 0.20
+Nodes (9): debugName, DeviceTimeZone, _listener, load, _name, package:flutter_timezone/flutter_timezone.dart, static AppLifecycleListener?, static String? (+1 more)
 
 ### Community 578 - "Phase 01: Core Infrastructure - Technical Research"
 Cohesion: 0.20
@@ -3552,29 +3557,33 @@ Nodes (9): 21.1 Now Bar, 21.2 Now Brief, 21.3 Squircle app icons, 21.4 Frosted s
 Cohesion: 0.22
 Nodes (9): 5.7 Dialog, Chooser activity, Color picker, Contextual menu, Date/time picker, Dialog content, Placement, Responsive widths (+1 more)
 
+### Community 593 - "hu-shell.jsx"
+Cohesion: 0.20
+Nodes (10): recipeListControllerProvider, build, initState, _maybeLoadMore, _queueSearch, RecipesScreen, _RecipesScreenState, _refresh (+2 more)
+
 ### Community 594 - "Public And Authentication Pages"
 Cohesion: 0.22
-Nodes (9): `/2fa`, `/blocked`, `/forgot-password`, `/login`, `/no-collections`, Public And Authentication Pages, `/subscribe`, `/subscribe/success` (+1 more)
+Nodes (9): Related shared sheet: "Add to a shopping list" (AddToShoppingListSheet), Shopping Analytics: `/shopping/analytics` (ShoppingAnalyticsScreen), Shopping List Detail: `/shopping/:id` (ShoppingListDetailScreen), Shopping Lists: `/shopping` (ShoppingListsScreen), Shopping (module `shopping`, root `/shopping`), Store Detail: `/shopping/stores/:id` (ShoppingStoreDetailScreen), Stores: `/shopping/stores` (ShoppingStoresScreen), Templates: `/shopping/templates` (ShoppingTemplatesScreen) (+1 more)
 
 ### Community 595 - "Collection Settings Pages"
 Cohesion: 0.22
-Nodes (9): Collection Settings Pages, `/settings/general`, `/settings/invites`, `/settings/members`, `/settings/notification-log`, `/settings/notifications`, `/settings/auth`, `/settings/ai-access`, `/settings/backup`, `/settings/branding`, `/settings/datetime`, `/settings/security`, `/settings/support-links`, `/settings/theme`, `/settings/notifiers`, `/settings/roles` (+1 more)
+Nodes (9): Related shared sheet: "Add to a shopping list" (AddToShoppingListSheet), Shopping Analytics: `/shopping/analytics` (ShoppingAnalyticsScreen), Shopping List Detail: `/shopping/:id` (ShoppingListDetailScreen), Shopping Lists: `/shopping` (ShoppingListsScreen), Shopping (module `shopping`, root `/shopping`), Store Detail: `/shopping/stores/:id` (ShoppingStoreDetailScreen), Stores: `/shopping/stores` (ShoppingStoresScreen), Templates: `/shopping/templates` (ShoppingTemplatesScreen) (+1 more)
 
 ### Community 596 - "Public And Authentication Pages"
 Cohesion: 0.22
-Nodes (9): `/2fa`, `/blocked`, `/forgot-password`, `/login`, `/no-collections`, Public And Authentication Pages, `/subscribe`, `/subscribe/success` (+1 more)
+Nodes (8): Global Constraints, Review Focus, Task 1.1: Hue token recipe + `HoomiGlass` extension, Task 1.2: Appearance state, presets, migration, Task 1.3: Typography + Material component themes, Task 1.4: Compile the app against the new model, Task 1.5: Wave exit, Wave 1 — Theme Engine & Appearance Model Implementation Plan
 
 ### Community 597 - "Collection Settings Pages"
 Cohesion: 0.22
-Nodes (9): Collection Settings Pages, `/settings/general`, `/settings/invites`, `/settings/members`, `/settings/notification-log`, `/settings/notifications`, `/settings/auth`, `/settings/ai-access`, `/settings/backup`, `/settings/branding`, `/settings/datetime`, `/settings/security`, `/settings/support-links`, `/settings/theme`, `/settings/notifiers`, `/settings/roles` (+1 more)
+Nodes (8): Global Constraints, Review Focus, Task 3.1: Module identity, Task 3.2: Layout model, Task 3.3: Layout controller, Task 3.4: Migrate old dashboard customisation, Task 3.5: Wave exit, Wave 3 — Module Identity & Customizable Layout Model Implementation Plan
 
 ### Community 598 - "Slice 7 — Integrations"
 Cohesion: 0.22
 Nodes (9): Slice 7 — Integrations, Task 7.1: Fix recipe add-to-list URL and shape, Task 7.2: Recipe add-to-list controller and sheet UI, Task 7.3: Recipe add-to-list unit test, Task 7.4: Dashboard widget fix, Task 7.5: Dashboard widget test, Task 7.6: Search shopping filter chip + client-side name filter, Task 7.7: Search shopping unit test (+1 more)
 
 ### Community 599 - "fix_browse_catalog_3.dart"
-Cohesion: 0.13
-Nodes (15): _accountId, _cancelToken, copyWith, days, error, initial, loading, loadMonth (+7 more)
+Cohesion: 0.22
+Nodes (8): Global Constraints, Review Focus, Task 6.1: Search overlay, Task 6.2: Phone scanner, Task 6.3: Desktop scanner + spool scanner + QR label sheet, Task 6.4: Notifications inbox + preferences, Task 6.5: Wave exit, Wave 6 — Search, Scanner & Notifications Implementation Plan
 
 ### Community 600 - "subscriptionTrackerDetailControllerProvider"
 Cohesion: 0.33
@@ -3625,12 +3634,16 @@ Cohesion: 0.25
 Nodes (8): 1. Security Comes First, Client Trust Boundary, Deep Links and External Inputs, Multi-Tenant Isolation, Network Security, Payments and Subscriptions, Secrets and Credentials, WebSocket Security
 
 ### Community 612 - "app_theme.dart"
-Cohesion: 0.13
-Nodes (15): addLabel, build, createState, emptyLabel, initial, label, MultiSelectChipField, noItemsLabel (+7 more)
+Cohesion: 0.22
+Nodes (8): Global Constraints, Review Focus, Task 8.1: Pantry (Food tab) + supplies tab, Task 8.2: Food & supply detail, create forms, Task 8.3: Shopping home, list, trip, stores, analytics, templates, Task 8.4: Recipes, recipe detail, cook mode, Task 8.5: Wave exit, Wave 8 — Food & Shopping (Pantry, Supplies, Shopping, Recipes, Cook Mode) Implementation Plan
 
 ### Community 613 - "4. Official Quantitative Baseline"
 Cohesion: 0.25
 Nodes (8): 4.1 Color categories, 4.2 Color meaning, 4.3 Typography, 4.4 Thumbnail and focus-block radius, 4.5 Expandable app-bar dimensions, 4.6 Dialog minimum widths, 4.7 Tablet list widths, 4. Official Quantitative Baseline
+
+### Community 614 - "android-frame.jsx"
+Cohesion: 0.25
+Nodes (8): Adaptive shell layouts, Bottom bar (`HoomiBottomBar`, 68px + safe area), Collection (group) switcher sheet, Module drawer (`ModuleDrawer` / `ModuleNavigationTree`), More menu (`/more`, primary tab 4), Notification bell, Quick-create FAB + sheet (`QuickCreateFab`, `QuickCreateSheet`), Shell (navigation chrome)
 
 ### Community 615 - "Global Constraints"
 Cohesion: 0.25
@@ -3648,17 +3661,13 @@ Nodes (7): Architecture, Behavior, Goal, Responsive UI, Scope boundary, Template
 Cohesion: 0.14
 Nodes (12): build, hex, hexStringToColor, hexToHoomiColor, HoomiColorPickerField, hoomiColorToHex, onChanged, _openPicker (+4 more)
 
-### Community 619 - "locations_api_paths.dart"
-Cohesion: 0.12
-Nodes (16): _cancelToken, copyWith, error, ExchangeRatesListController, ExchangeRatesListState, ExchangeRatesListStatus, initial, lastRefreshed (+8 more)
-
 ### Community 620 - "calendar_days.dart"
 Cohesion: 0.25
 Nodes (7): calendarDate, date, daysUntilExpiry, isUtcMidnight, local, localToday, utc
 
 ### Community 621 - "typedef"
-Cohesion: 0.12
-Nodes (15): createBorrowing, _dio, fetchActiveBorrowing, fetchActiveLendings, fetchCare, fetchDamageNotes, fetchWashEvents, lendOut (+7 more)
+Cohesion: 0.25
+Nodes (7): Decisions (made for this plan — review before Wave 1), Feature coverage matrix (nothing gets lost), Global Constraints (every task implicitly includes these), Hoomi Redesign — Overview & Wave Index, Screen patterns (for screens the design does not draw), Wave exit checklist (last task of every wave — the user asked "commit and test after each wave"), Waves
 
 ### Community 622 - "Phase 01 Plan 02: Secure Storage & Exceptions Summary"
 Cohesion: 0.25
@@ -3692,13 +3701,21 @@ Nodes (7): Formula-cell escaping (verified, `csvutil/sanitize.go:29-46`), Mandat
 Cohesion: 0.17
 Nodes (11): 05 — Supplies module audit (`lib/features/supplies`), Backend handoff items (`.planning/BACKEND-HANDOFF-realtime.md`, "Supplies module gaps"), Bugs found and fixed, Contract drift with the backend (`models/supplies_models.dart`), Layout widths, localization, themes, accessibility, Remaining issues / limitations, Screens, Shared files touched (minimal) (+3 more)
 
+### Community 630 - "browser-window.jsx"
+Cohesion: 0.29
+Nodes (8): envelopeFormControllerProvider, envelopeFundingAccountsProvider, envelopesListControllerProvider, build, ExpensesEnvelopeFormScreen, _ExpensesEnvelopeFormScreenState, ExpensesEnvelopesScreen, _submit
+
+### Community 631 - "hu-mobile-settings.jsx"
+Cohesion: 0.29
+Nodes (5): DeskSidebar(), HoomiApp(), HSCREENS, HSHEETS, HHOME_PRESETS
+
 ### Community 632 - "Account Pages"
 Cohesion: 0.29
-Nodes (7): `/account/api-keys`, `/account/appearance`, `/account/homes`, `/account/notifications`, Account Pages, `/account/profile`, `/account/security`
+Nodes (6): Global Constraints, Review Focus, Task 0.1: Record baseline, Task 0.2: Route inventory guard, Task 0.3: Wave exit, Wave 0 — Baseline & Guardrails Implementation Plan
 
 ### Community 633 - "Account Pages"
 Cohesion: 0.29
-Nodes (7): `/account/api-keys`, `/account/appearance`, `/account/homes`, `/account/notifications`, Account Pages, `/account/profile`, `/account/security`
+Nodes (7): subscriptionTrackerManagedCategoriesProvider, build, _categories, _detailProvider, _submitEdit, SubscriptionTrackerCreateScreen, _SubscriptionTrackerCreateScreenState
 
 ### Community 634 - "Printing Manufacturers Redesign Implementation Plan"
 Cohesion: 0.29
@@ -3745,16 +3762,16 @@ Cohesion: 0.29
 Nodes (6): apiDateOnly, apiDateOnlyOrNull, apiDateTime, apiDateTimeOrNull, apiDateWithMidnightUTC, apiDateWithMidnightUTCOrNull
 
 ### Community 645 - "notification_route.dart"
-Cohesion: 0.15
-Nodes (11): ../../../items/models/item_collection_match.dart, fromJson, groupId, groupName, ItemCollectionMatch, itemId, itemName, build (+3 more)
+Cohesion: 0.40
+Nodes (5): Change password (`/settings/change-password`), Edit profile (`/settings/edit-profile`), Profile and Security, Profile (`/profile`, standalone, AppBar "Profile"), Security (`/profile/security`)
 
 ### Community 646 - "wardrobe_spreadsheet_mapping.dart"
-Cohesion: 0.14
-Nodes (14): GlobalKey, build, _controller, createState, didChangeDependencies, dispose, _formKey, initState (+6 more)
+Cohesion: 0.40
+Nodes (5): Change password (`/settings/change-password`), Edit profile (`/settings/edit-profile`), Profile and Security, Profile (`/profile`, standalone, AppBar "Profile"), Security (`/profile/security`)
 
 ### Community 647 - "package:flutter/widgets.dart"
-Cohesion: 0.14
-Nodes (14): _budgetId, BudgetProgressController, BudgetProgressState, BudgetProgressStatus, _cancelToken, copyWith, error, initial (+6 more)
+Cohesion: 0.40
+Nodes (4): Hoomi Redesign — Execution Progress (handoff), Orchestrator notes, Status, Wave handoffs
 
 ### Community 648 - "Phase 01 Plan 05: Core Foundation Widgets Summary"
 Cohesion: 0.29
@@ -3788,13 +3805,17 @@ Nodes (4): GeneratedPluginRegistrant, String, FlutterEngine, Keep
 Cohesion: 0.33
 Nodes (6): 7.1 Intuitive, 7.2 Seamless, 7.3 Tangible, 7.4 Motion implementation rules, 7. Motion Principles, Part II - Motion and Interaction
 
+### Community 656 - "hu-screens-home.jsx"
+Cohesion: 0.50
+Nodes (4): Notification channels (`/settings/notification-channels`), Notification preferences (`/notifications/preferences`), Notifications inbox (`/notifications`), Notifications (inbox + preferences)
+
 ### Community 657 - "Reports And Tools"
-Cohesion: 0.33
-Nodes (6): `/reports`, Reports And Tools, `/reports/label-generator`, `/settings/imports`, Settings Tools `/settings/tools`, `/settings/trash`
+Cohesion: 0.50
+Nodes (3): Analyze, Redesign Baseline (2026-10-19, commit b9fcf449), Tests
 
 ### Community 658 - "Reports And Tools"
-Cohesion: 0.33
-Nodes (6): `/reports`, Reports And Tools, `/reports/label-generator`, `/settings/imports`, Settings Tools `/settings/tools`, `/settings/trash`
+Cohesion: 0.50
+Nodes (4): adminRepositoryProvider, AdminInstanceSettingsScreen, _AdminInstanceSettingsScreenState, _save
 
 ### Community 659 - "Hoomi Flutter App MVP Implementation Plan"
 Cohesion: 0.33
@@ -3893,8 +3914,8 @@ Cohesion: 0.40
 Nodes (4): Android Release Signing, CI Environment Variables, Fallback Behavior, Local Development
 
 ### Community 683 - "12. Hearing"
-Cohesion: 0.14
-Nodes (14): build, _bytes, createState, _fetchFuture, initState, _load, _onPrint, _onSave (+6 more)
+Cohesion: 0.03
+Nodes (58): ../../data/items_repository.dart, ../../data/wardrobe_transfer_repository.dart, _, baseUrl, email, hasExplicitCredentials, PantryTestConfig, password (+50 more)
 
 ### Community 684 - "CODING AGENTS: READ THIS FIRST"
 Cohesion: 0.40
@@ -3937,8 +3958,8 @@ Cohesion: 0.12
 Nodes (16): _cancelToken, categories, CategoryReorderController, CategoryReorderState, CategoryReorderStatus, copyWith, error, initial (+8 more)
 
 ### Community 694 - "websocket_provider.dart"
-Cohesion: 0.14
-Nodes (14): actionIcon, actionLabel, build, _busy, createState, description, icon, ImportsScreen (+6 more)
+Cohesion: 0.15
+Nodes (13): actionIcon, actionLabel, build, _busy, createState, description, icon, ImportsScreen (+5 more)
 
 ### Community 695 - "_FlMessageCodecClass"
 Cohesion: 0.40
@@ -3973,8 +3994,16 @@ Cohesion: 0.50
 Nodes (4): After Implementation, Agent Workflow, Before Editing, During Implementation
 
 ### Community 703 - "validate_manifest.dart"
-Cohesion: 0.05
-Nodes (35): ../../../../../core/api/items_api_paths.dart, ../../../items/models/item_models.dart, base, baseUtc, CalendarOccurrence, completed, date, endUtc (+27 more)
+Cohesion: 0.10
+Nodes (19): ../../../items/models/item_models.dart, base, baseUtc, CalendarOccurrence, completed, date, endUtc, entryId (+11 more)
+
+### Community 704 - "hu-mobile-home.jsx"
+Cohesion: 0.67
+Nodes (3): CategoryOut?, CategoryOut, _CategoryOut
+
+### Community 705 - "hu-mobile-workflows.jsx"
+Cohesion: 0.67
+Nodes (3): description, type, imageURL
 
 ### Community 706 - "Slice 2 — Completion flow"
 Cohesion: 0.50
@@ -4001,8 +4030,8 @@ Cohesion: 0.50
 Nodes (4): 14. Phase 8 — Localization, accessibility, resilience, and release verification, Objective, Tasks, Verification commands
 
 ### Community 712 - "statistics_api_paths.dart"
-Cohesion: 0.12
-Nodes (16): back, copyWith, finishSnapshot, _initial, inProgress, next, OnboardingFlowController, OnboardingFlowState (+8 more)
+Cohesion: 0.13
+Nodes (15): back, copyWith, finishSnapshot, _initial, inProgress, next, OnboardingFlowController, OnboardingFlowState (+7 more)
 
 ### Community 713 - "wardrobe_dedup_precision_math.dart"
 Cohesion: 0.50
@@ -4049,52 +4078,60 @@ Cohesion: 0.40
 Nodes (5): upstreamConsumedSubset, additionalProperties, description, title, type
 
 ### Community 728 - "BackupFile"
-Cohesion: 0.13
-Nodes (14): addItemsFromLook, addPackItem, createTrip, deleteTrip, _dio, dismissFinding, evaluateWarnings, fetchTrip (+6 more)
+Cohesion: 0.67
+Nodes (3): EnvelopeForecastOutV2, EnvelopeForecastOutV2, _EnvelopeForecastOutV2
 
 ### Community 729 - "locations_repository.dart"
 Cohesion: 0.06
 Nodes (37): _base32Token, body, build, _controller, CreateHomeSheet, _CreateHomeSheetState, createState, dispose (+29 more)
 
 ### Community 730 - "transaction_calendar_controller.dart"
-Cohesion: 0.17
-Nodes (11): ../../data/printing_label_presets_controller.dart, _confirmDelete, _emptyState, onDelete, onTap, _openCreateDialog, _openEditDialog, _paperSizeLabel (+3 more)
+Cohesion: 0.67
+Nodes (3): EnvelopeOutV2, EnvelopeOutV2, _EnvelopeOutV2
+
+### Community 731 - "hu-icons.jsx"
+Cohesion: 0.67
+Nodes (3): FundingEventOutV2, FundingEventOutV2, _FundingEventOutV2
+
+### Community 732 - "icons.jsx"
+Cohesion: 0.67
+Nodes (3): ImportRuleOut, ImportRuleOut, _ImportRuleOut
 
 ### Community 733 - "2. Verified current state"
 Cohesion: 0.67
 Nodes (3): 2.1 Wardrobe backend, 2.2 Flutter app, 2. Verified current state
 
 ### Community 735 - "pantry_test_config.dart"
-Cohesion: 0.05
-Nodes (42): ../../data/subscription_status_notifier.dart, enabled_modules_store.dart, _initializePayments, initState, build, GatedStatsSection, paymentRepositoryProvider, subscriptionStatusNotifierProvider (+34 more)
+Cohesion: 0.04
+Nodes (60): ../../../core/offline/last_known_cache.dart, ../../data/subscription_status_notifier.dart, InAppPurchase get, _initializePayments, initState, build, GatedStatsSection, checkServerHealth (+52 more)
 
 ### Community 736 - "authProvidersControllerProvider"
 Cohesion: 0.12
 Nodes (15): aisle, aisleName, aislePosition, checked, id, items, kind, name (+7 more)
 
 ### Community 737 - "printing_dashboard_config_controller.dart"
-Cohesion: 0.14
-Nodes (13): ../../data/items_repository.dart, _AttachmentSourceSheetContent, build, category, _categoryDisplayName, _deliver, ext, _hasCamera (+5 more)
+Cohesion: 0.67
+Nodes (3): TagGroupOut, _TagGroupOut, TagGroupOut?
 
 ### Community 738 - "shares_controller.dart"
-Cohesion: 0.16
-Nodes (13): ../data/templates_match_controller.dart, templatesMatchControllerProvider, build, _buildBody, _controller, createState, _debounce, dispose (+5 more)
+Cohesion: 0.67
+Nodes (3): _buildActionBar, Routes.recipesMealPlan_, Routes.recipesTags_
 
 ### Community 739 - "FloorPlanMarker"
 Cohesion: 0.50
 Nodes (4): description, minLength, type, name
 
+### Community 777 - "data.jsx"
+Cohesion: 0.67
+Nodes (3): SharedItem, _SharedItem, SharedItem
+
 ### Community 782 - "wardrobe_planning_labels.dart"
-Cohesion: 0.13
-Nodes (15): _cancelToken, copyWith, create, delete, error, ImportRulesListController, ImportRulesListState, ImportRulesListStatus (+7 more)
+Cohesion: 0.67
+Nodes (3): SubscriptionDetailInsights, _SubscriptionDetailInsights, SubscriptionDetailInsights
 
 ### Community 963 - "printing_label_presets_screen.dart"
-Cohesion: 0.14
-Nodes (13): ../../data/wardrobe_transfer_repository.dart, wardrobeTransferRepositoryProvider, box, _exportInFlight, exportWardrobeCsv, fileName, _isDesktop, l10n (+5 more)
-
-### Community 977 - "LocationTreeApiNode"
-Cohesion: 0.14
-Nodes (13): Exception, _RetryRequestedSignal, InvalidBackupArchiveException, MissingBaseUrlException, CachedReportFallback, QrLabelGalleryAccessDenied, _ShoppingTripActionException, CsvTooLargeException (+5 more)
+Cohesion: 0.67
+Nodes (3): LocalAuthentication, _FakeAuth, _PassAuth
 
 ### Community 1003 - "utilities_meter_card_test.dart"
 Cohesion: 0.17
@@ -4102,7 +4139,7 @@ Nodes (11): MeterType, package:hoomi_app/features/utilities/ui/widgets/utilities
 
 ### Community 1013 - "landing_page_controller.dart"
 Cohesion: 0.02
-Nodes (114): ../condition_entry_tile.dart, ../../../../../core/widgets/meta_chip.dart, account, _AccountCard, _AccountEmptyState, _AccountFilter, _accountSliver, _AccountToolbar (+106 more)
+Nodes (129): BoxConstraints, ../../data/food_expiry_stats_provider.dart, ../data/food_overview_data.dart, ../data/food_stats_provider.dart, ../data/food_warnings_refresh_provider.dart, ../../data/transaction_calendar_controller.dart, compact, HoomiBreakpoints (+121 more)
 
 ### Community 1070 - "contrast_test.dart"
 Cohesion: 0.12
@@ -4112,57 +4149,13 @@ Nodes (17): subscriptionTrackerListControllerProvider, active, category, hashCod
 Cohesion: 0.15
 Nodes (12): A — Home, list, Today, care search, dashboard card, B — Item detail, form, photos, dedup, resale, Backend handoff, Bugs found and fixed, C — Looks, rules, calendar, lending, D — Trips, wishlist, reports, E — AI, import/export, sharing, Notes (+4 more)
 
-### Community 1072 - "MeterDeviceUpdate"
-Cohesion: 0.15
-Nodes (13): _cancelToken, copyWith, error, explorerId, ExplorerResultsController, ExplorerResultsState, ExplorerResultsStatus, initial (+5 more)
-
-### Community 1073 - "CatalogSource"
-Cohesion: 0.14
-Nodes (14): BudgetListController, BudgetListState, BudgetListStatus, budgets, _cancelToken, copyWith, delete, error (+6 more)
-
-### Community 1074 - "recipeTagsControllerProvider"
-Cohesion: 0.15
-Nodes (13): _cancelToken, copyWith, initial, isLoading, isSubmitting, _repository, run, running (+5 more)
-
-### Community 1075 - "change_password_screen.dart"
-Cohesion: 0.14
-Nodes (12): createTag, deleteTag, _dio, fetchTags, getTag, updateTag, build, color (+4 more)
-
-### Community 1076 - "wardrobe_trips_repository.dart"
-Cohesion: 0.17
-Nodes (12): _cancelToken, copyWith, error, initial, keyword, match, matches, _repository (+4 more)
-
-### Community 1077 - "exchange_rate_history_controller.dart"
-Cohesion: 0.17
-Nodes (11): ../../../core/api/statistics_api_paths.dart, analyticsRepositoryProvider, _dio, fetchActiveLending, fetchGroupStatistics, fetchLocationStats, fetchMaintenanceCosts, fetchMostExpensive (+3 more)
-
-### Community 1078 - "import_batches_list_controller.dart"
-Cohesion: 0.18
-Nodes (11): item_tab_fab.dart, ../lending_record_tile.dart, active, createState, itemId, LendingTabView, _LendingTabViewState, newestFirst (+3 more)
-
 ### Community 1079 - "tools_controller.dart"
 Cohesion: 0.17
 Nodes (11): buildTextTheme, copyWith, disableGoogleFontsInTests, displayTitle, fontFamily, labelStrong, lerp, mutedText (+3 more)
 
-### Community 1080 - "wardrobe_resale_repository.dart"
-Cohesion: 0.17
-Nodes (11): _dio, fromJson, id, kind, maintenanceItemId, parentId, search, SearchRepository (+3 more)
-
-### Community 1081 - "meal_plan_repository.dart"
-Cohesion: 0.18
-Nodes (10): AsyncSnapshot, build, _DefaultError, emptyBuilder, errorBuilder, _isEmpty, loadingBuilder, SafeAsyncBoundary (+2 more)
-
-### Community 1082 - "Timer?"
-Cohesion: 0.18
-Nodes (10): clear, _controller, dispose, hydrate, _ids, isPending, markPending, pendingIds (+2 more)
-
-### Community 1083 - "ImportJobEnqueueOut"
-Cohesion: 0.18
-Nodes (10): build, child, effectiveWidth, fullRect, HoomiFoldAwarePane, _largestAvailablePane, selectedArea, selectedPane (+2 more)
-
 ### Community 1084 - "fix_browse_catalog.dart"
-Cohesion: 0.06
-Nodes (30): adapter, close, dir, _encode, f, fetch, lastDelete, lastGet (+22 more)
+Cohesion: 0.03
+Nodes (75): Function, MockAdapter, adapter, close, dir, _encode, f, fetch (+67 more)
 
 ### Community 1085 - "assets.dart"
 Cohesion: 0.18
@@ -4177,8 +4170,8 @@ Cohesion: 0.17
 Nodes (11): 1. Bugs found and fixed, 2. UI/UX and user journey, 3. Localization, RTL, themes, accessibility, 4. Tests, 5. Remaining issues / limitations, 6. Backend handoff, Data layer / backend contract, Integration fixes (coordinator) (+3 more)
 
 ### Community 1088 - "ItemTypeSpecGroup"
-Cohesion: 0.67
-Nodes (3): ImportReadingsResult, ImportReadingsResult, _ImportReadingsResult
+Cohesion: 0.10
+Nodes (19): ImportReadingsResult, IngestResponse, ImportReadingsResult, IngestResponse, MeterPaymentOut, PrepaymentAdjustmentOut, _ImportReadingsResult, _IngestResponse (+11 more)
 
 ### Community 1089 - "utilitiesMeterFormControllerProvider"
 Cohesion: 0.22
@@ -4200,101 +4193,37 @@ Nodes (8): 04 — Reports module audit (`lib/features/reports`), Backend handoff
 Cohesion: 0.25
 Nodes (8): Backend handoff (`.planning/BACKEND-HANDOFF-realtime.md` → "Item templates module gaps"), Bugs found and fixed, Files changed, Localization, RTL, themes, accessibility, Queue task 07 — Item templates module audit (`lib/features/templates`), Remaining issues and limitations, Tests performed and results, UI/UX and user journey
 
-### Community 1094 - "validate_manifest.dart"
-Cohesion: 0.18
-Nodes (10): package:yaml/yaml.dart, errors, file, ids, main, path, routes, warnings (+2 more)
-
-### Community 1095 - "logs.dart"
-Cohesion: 0.22
-Nodes (9): core/analytics/analytics_service.dart, ../data/scanner_controller.dart, build, createState, _processValue, ScannerScreen, _ScannerScreenState, widgets/scan_not_found_sheet.dart (+1 more)
-
 ### Community 1096 - "EnvelopeForecastOutV2"
 Cohesion: 0.33
 Nodes (3): Log, Queue Progress, Result
 
 ### Community 1097 - "dashboard_food_providers.dart"
-Cohesion: 0.20
-Nodes (9): ../../food/data/food_overview_data.dart, ../../../food/data/food_repository.dart, ../../food/data/food_sync.dart, ../../../food/models/food_models.dart, FoodItemPaginatedResult, dashboardExpiringFoodLimit, dashboardRecentFoodLimit, FoodItemPaginatedResult (+1 more)
+Cohesion: 0.17
+Nodes (11): ../../food/data/food_overview_data.dart, ../../../food/data/food_repository.dart, ../../food/data/food_sync.dart, ../../../food/models/food_models.dart, FoodItemPaginatedResult, dashboardExpiringFoodLimit, dashboardFoodWarningsProvider, dashboardRecentFoodLimit (+3 more)
 
 ### Community 1098 - "LocationRelationSummary"
 Cohesion: 0.67
 Nodes (3): McpConfig, _McpConfig, McpConfig
 
-### Community 1099 - "admin_feedback.dart"
-Cohesion: 0.20
-Nodes (9): colorScheme, confirmAdminAction, destructive, false, l10n, messenger, result, showAdminSnackBar (+1 more)
-
 ### Community 1100 - "analytics_service_test.dart"
 Cohesion: 0.22
 Nodes (9): sharedItemsProvider, build, SharedItemViewerScreen, package:hoomi_app/core/analytics/analytics_service.dart, Route /, main, _NamedRoute, _NamelessRoute (+1 more)
 
-### Community 1102 - "WeightHistoryEntry"
-Cohesion: 0.20
-Nodes (9): buildMeterIconWidget, colorHex, encode, getColor, iconKey, MeterIconData, meterIconPool, meterTypeDefaultColor (+1 more)
-
-### Community 1103 - "api_error_mapper.dart"
-Cohesion: 0.22
-Nodes (8): app_exception.dart, _, ApiErrorMapper, _extractCode, _extractFieldErrors, _extractMessage, map, _mapDioException
-
 ### Community 1104 - "food_repository.dart"
-Cohesion: 0.25
-Nodes (7): food_repository.dart, food_sync.dart, FoodStats, watch, watch, FoodStats, _FoodStats
+Cohesion: 0.19
+Nodes (11): food_repository.dart, food_sync.dart, watch, watch, foodPriceHistoryProvider, watch, foodWarningsRefreshProvider, _refreshWarnings (+3 more)
 
 ### Community 1105 - "pantry_unit_dropdown.dart"
 Cohesion: 0.22
 Nodes (8): InputDecoration, PantryUnit, build, decoration, isExpanded, onChanged, PantryUnitDropdown, value
 
-### Community 1106 - "app_theme.dart"
-Cohesion: 0.25
-Nodes (7): appearance_notifier.dart, hoomi_colors.dart, hoomi_spacing.dart, hoomi_typography.dart, AppTheme, buildTheme, _colorsForState
-
-### Community 1111 - "pantry_test_config.dart"
-Cohesion: 0.25
-Nodes (7): _, baseUrl, email, hasExplicitCredentials, PantryTestConfig, password, static bool get
-
-### Community 1117 - "onboarding_notifier.dart"
-Cohesion: 0.29
-Nodes (7): complete, isFirstRun, isLoading, load, _onboardingCompleteKey, OnboardingNotifier, OnboardingState
-
-### Community 1118 - "printing_qr_renderer.dart"
-Cohesion: 0.25
-Nodes (7): mode, normalized, qrPayloadsFor, _spoolUrl, toString, webscheme, QRDisplayMode
-
-### Community 1119 - "_ShoppingAnalyticsScreenState"
-Cohesion: 0.32
-Nodes (8): frequencyProvider, seasonalProvider, spendingProvider, build, ShoppingAnalyticsScreen, _ShoppingAnalyticsScreenState, build, ShoppingDetailSeasonalBanner
-
-### Community 1120 - "Part VIII - Definition of Done"
-Cohesion: 0.33
-Nodes (5): content, file, main, replacement, target
-
-### Community 1121 - "import_progress_card.dart"
-Cohesion: 0.33
-Nodes (5): content, file, main, replacement, target
-
 ### Community 1123 - "FoodItemQuery"
 Cohesion: 0.01
-Nodes (491): _, @DriftDatabase, await, CheckboxListTile, class _MockWardrobePlanningRepository extends, dart:math, int?, ItemDetail (+483 more)
-
-### Community 1124 - "quill_delta_codec.dart"
-Cohesion: 0.33
-Nodes (5): decodeQuillDelta, _looksLikeHtml, startsWith, trimmed, package:flutter_quill_delta_from_html/flutter_quill_delta_from_html.dart
-
-### Community 1125 - "printingLabelPresetsControllerProvider"
-Cohesion: 0.33
-Nodes (6): printingLabelPresetsControllerProvider, build, PrintingLabelPresetsScreen, PrintingLabelPresetFormDialog, _PrintingLabelPresetFormDialogState, _submit
-
-### Community 1126 - "meterStatsProvider"
-Cohesion: 0.33
-Nodes (6): build, MeterDetailPriorPeriodStrip, MeterDetailStatsSection, MeterDetailUsageSection, meterStatsProvider, Routes.meterStats_
+Nodes (203): _, @DriftDatabase, ChangeNotifier, dart:math, Directory, int?, BannerSnapshotController, AttachmentController (+195 more)
 
 ### Community 1127 - "CustomPainter"
 Cohesion: 0.40
 Nodes (5): CustomPainter, _MarkerPainter, _ScannerOverlayPainter, _ScannerOverlayPainter, _HoomiBarPainter
-
-### Community 1128 - "StatsQuery?"
-Cohesion: 0.40
-Nodes (5): StatsQuery, _StatsQuery, StatsQuery, _StatsQuery, StatsQuery?
 
 ### Community 1129 - "AdminSubscriptionTierInput"
 Cohesion: 0.50
@@ -4303,14 +4232,6 @@ Nodes (4): AdminSubscriptionTierInput, AdminSubscriptionTierInput, _AdminSubscri
 ### Community 1135 - "5.4 Bottom navigation"
 Cohesion: 0.50
 Nodes (4): 5.4 Bottom navigation, Main tabs, Subtabs, Tab strings and localization
-
-### Community 1136 - "FloorPlan?"
-Cohesion: 0.50
-Nodes (4): FloorPlan?, FloorPlan, FloorPlanMarkersX, _FloorPlan
-
-### Community 1137 - "FloorPlanMarker"
-Cohesion: 0.50
-Nodes (4): FloorPlanMarker, FloorPlanMarker, FloorPlanMarkerApiX, _FloorPlanMarker
 
 ### Community 1138 - "_FlMethodCodecClass"
 Cohesion: 0.67
@@ -4331,10 +4252,6 @@ Nodes (3): AppModule, AppModule, _AppModule
 ### Community 1142 - "AuthProviderInput"
 Cohesion: 0.67
 Nodes (3): AuthProviderInput, AuthProviderInput, _AuthProviderInput
-
-### Community 1143 - "LocationTreeApiNode"
-Cohesion: 0.50
-Nodes (4): LocationTreeApiNode, _LocationTreeApiNode, LocationTreeApiNodeX, LocationTreeApiNode
 
 ### Community 1144 - "BackupJob"
 Cohesion: 0.67
@@ -4364,33 +4281,9 @@ Nodes (3): AutoDisposeFamilyAsyncNotifier, SharedItemsNotifier, SharedItemsState
 Cohesion: 0.67
 Nodes (3): DeviceBreakdownItem, DeviceBreakdownItem, _DeviceBreakdownItem
 
-### Community 1167 - "brand"
-Cohesion: 0.67
-Nodes (3): description, type, brand
-
 ### Community 1168 - "ImportRowError"
 Cohesion: 0.67
 Nodes (3): ImportRowError, ImportRowError, _ImportRowError
-
-### Community 1169 - "IngestResponse"
-Cohesion: 0.67
-Nodes (3): IngestResponse, IngestResponse, _IngestResponse
-
-### Community 1170 - "ItemTreeNode?"
-Cohesion: 0.67
-Nodes (3): ItemTreeNode?, ItemTreeNode, _ItemTreeNode
-
-### Community 1171 - "ItemTypeSpec"
-Cohesion: 0.67
-Nodes (3): ItemTypeSpec, ItemTypeSpec, _ItemTypeSpec
-
-### Community 1172 - "ItemTypeSpecGroup"
-Cohesion: 0.67
-Nodes (3): ItemTypeSpecGroup, ItemTypeSpecGroup, _ItemTypeSpecGroup
-
-### Community 1173 - "LabelPreset?"
-Cohesion: 0.67
-Nodes (3): LabelPreset?, LabelPreset, _LabelPreset
 
 ### Community 1174 - "ImportReadingRow"
 Cohesion: 0.67
@@ -4408,18 +4301,6 @@ Nodes (3): IngestItemResult, IngestItemResult, _IngestItemResult
 Cohesion: 0.67
 Nodes (3): IngestReadingItem, IngestReadingItem, _IngestReadingItem
 
-### Community 1178 - "LocationCreateInput"
-Cohesion: 0.67
-Nodes (3): LocationCreateInput, _LocationCreateInput, LocationCreateInput
-
-### Community 1179 - "LocationRelationSummary"
-Cohesion: 0.67
-Nodes (3): LocationRelationSummary, _LocationRelationSummary, LocationRelationSummary
-
-### Community 1180 - "LocationUpdateInput"
-Cohesion: 0.67
-Nodes (3): LocationUpdateInput, _LocationUpdateInput, LocationUpdateInput
-
 ### Community 1181 - "MeterContractCreate"
 Cohesion: 0.67
 Nodes (3): MeterContractCreate, _MeterContractCreate, MeterContractCreate
@@ -4432,25 +4313,17 @@ Nodes (3): MeterContractUpdate, _MeterContractUpdate, MeterContractUpdate
 Cohesion: 0.67
 Nodes (3): MeterDeviceOut, _MeterDeviceOut, MeterDeviceOut?
 
-### Community 1184 - "MeterPaymentOut"
-Cohesion: 0.67
-Nodes (3): MeterPaymentOut, _MeterPaymentOut, MeterPaymentOut
-
 ### Community 1185 - "MeterReadingCreate"
 Cohesion: 0.67
 Nodes (3): MeterReadingCreate, _MeterReadingCreate, MeterReadingCreate
-
-### Community 1186 - "PrepaymentAdjustmentOut"
-Cohesion: 0.67
-Nodes (3): PrepaymentAdjustmentOut, _PrepaymentAdjustmentOut, PrepaymentAdjustmentOut
 
 ### Community 1188 - "SupportLink"
 Cohesion: 0.67
 Nodes (3): SupportLink, _SupportLink, SupportLink
 
 ### Community 1189 - "UserSubscription"
-Cohesion: 0.08
-Nodes (25): AdminUserSubscriptionDetail?, AdminUserSubscriptionDetail, UserSubscription, _AdminUserSubscriptionDetail, _UserSubscription, assignableTiers, build, createState (+17 more)
+Cohesion: 0.67
+Nodes (3): UserSubscription, _UserSubscription, UserSubscription
 
 ### Community 1199 - "MeterContractOut"
 Cohesion: 0.67
@@ -4481,21 +4354,21 @@ Cohesion: 0.67
 Nodes (3): TimeSeriesBucket, _TimeSeriesBucket, TimeSeriesBucket
 
 ## Knowledge Gaps
-- **59619 isolated node(s):** `$schema`, `title`, `description`, `type`, `required` (+59614 more)
+- **59986 isolated node(s):** `$schema`, `title`, `description`, `type`, `required` (+59981 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **370 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **367 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `HoomiColors` connect `floor_plan_controller_test.dart` to `Flutter`, `DataClass`, `StatelessWidget`, `package:flutter/material.dart`, `utilities_meter_card_test.dart`, `package:flutter_riverpod/flutter_riverpod.dart`, `dashboard_screen.dart`, `templates_route_test.dart`, `State`, `package:hoomi_app/l10n/app_localizations.dart`, `utilities_meter_detail_screen.dart`, `package:go_router/go_router.dart`, `recipe_gallery_manager.dart`, `assets.dart`, `ConsumerWidget`, `subscription_tracker_dashboard_screen.dart`, `change_password_screen.dart`, `core/logging/logs.dart`, `printing_settings_screen.dart`, `ItemsRepository`, `package:flutter_test/flutter_test.dart`, `DateTime`, `auth_controller_test.dart`, `auth_screens_responsive_test.dart`, `UtilitiesRepository`, `login_screen.dart`, `printing_locations_screen.dart`, `expenses_transaction_form_screen.dart`, `static const`, `ValueChanged`, `printing_weight_adjust_sheet.dart`, `admin_config_screens_test.dart`, `template_form_sheet_test.dart`, `recipe_detail_screen.dart`, `shopping_list_detail_screen.dart`, `network_banner.dart`, `branding_controller_test.dart`, `expenses_repository_test.dart`, `expenses_category_list_screen.dart`, `utilities_contract_form_screen.dart`, `recipe_create_screen.dart`, `tools_controller.dart`, `printing_spools_controller.dart`, `collection_list_tile.dart`, `food_categories_screen.dart`, `recipe_create_form.dart`, `adaptive_shell.dart`, `food_audit_screen.dart`, `recipes_screen.dart`, `utilities_stats_screen.dart`, `Object?`, `recipes_repository.dart`, `expenses_envelopes_screen.dart`, `dashboard_utilities_widgets_test.dart`, `recipe_ingredient_edit_dialog.dart`, `location_detail_screen.dart`, `auth_provider_dialog.dart`, `sync_diagnostics_screen.dart`, `dashboard_models.dart`, `diagnostics_provider.dart`, `shopping_lists_screen.dart`, `Fake`, `auth_models.dart`, `security_models.dart`, `recipe_tags_screen.dart`, `printing_analytics_controller.dart`, `utilities_dashboard_screen.dart`, `shopping_sse_service.dart`, `meal_plan_calendar_controller.dart`, `expenses_transactions_map_view.dart`, `expenses_template_tools_dialogs.dart`, `generate_matrix.dart`, `taxonomy_controller.dart`, `../../../core/api/app_exception.dart`, `admin_backup_screen.dart`, `locations_repository.dart`, `notification_models.dart`, `global_search_overlay.dart`, `pantry_test_config.dart`, `template_form_sheet.dart`, `shares_controller.dart`, `recipe_filter_sheet.dart`, `subscription_tracker_repository.dart`, `filter_controls.dart`, `label_maker_dialog.dart`, `printing_catalog_screen_test.dart`, `food_controller.dart`, `pantry_batch_form_sheet.dart`, `printing_printer_detail_controller_test.dart`, `wardrobe_wishlist_detail_controller.dart`, `cached_calendar_repository.dart`, `self_host_purchase_screen.dart`, `dashboard_pantry_widgets_test.dart`, `admin_support_links_controller.dart`, `subscription_tracker_list_controller.dart`, `wardrobe_ai_screen.dart`, `admin_form_helpers.dart`, `shopping_item_link_sheet.dart`, `shopping_ui_helpers.dart`, `walk_flutter.dart`, `wardrobe_rules_controller.dart`, `route_generator.dart`, `food_categories_controller.dart`, `conflict_record_store.dart`, `shell_factory.dart`, `recipe_tags_controller.dart`, `shopping_detail_filter_strip.dart`, `wardrobe_reports_controller.dart`, `route_generator_test.dart`, `load_spec.dart`, `maintenance_form_sheet.dart`, `@visibleForTesting`, `printing_filaments_controller_test.dart`, `api_keys_controller.dart`, `printing_dashboard_config_controller.dart`, `locations_repository.dart`, `landing_page_controller.dart`, `printing_catalog_import_sheet_test.dart`?**
+- **Why does `AppLocalizations` connect `../../../core/api/app_exception.dart` to `State`, `recipe_detail_screen.dart`, `utilities_meter_detail_screen.dart`, `food_controller.dart`, `food_items_list_screen.dart`, `UtilitiesRepository`, `label_maker_dialog.dart`, `expenses_transactions_map_view.dart`, `printing_locations_screen.dart`, `shopping_item_link_sheet.dart`, `_AppLocalizationsDelegate`, `app_localizations.dart`, `supplies_list_screen.dart`, `wardrobe_rules_controller.dart`, `core/logging/logs.dart`, `StatelessWidget`, `ValueChanged`, `expenses_api_paths_test.dart`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `SupplyItemCreate` connect `supplies_models.dart` to `@freezed`, `wardrobe_core_models.dart`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
-- **Why does `AppLocalizations` connect `auth_screens_responsive_test.dart` to `food_controller.dart`, `food_items_list_screen.dart`, `_AppLocalizationsDelegate`, `app_localizations.dart`, `StatelessWidget`, `load_spec.dart`, `State`, `core/logging/logs.dart`, `expenses_api_paths_test.dart`, `UtilitiesRepository`, `login_screen.dart`, `expenses_transactions_map_view.dart`, `printing_locations_screen.dart`, `shopping_item_link_sheet.dart`, `../../../core/api/app_exception.dart`, `wardrobe_rules_controller.dart`, `ValueChanged`, `food_categories_controller.dart`, `branding_controller_test.dart`, `label_maker_dialog.dart`, `supplies_list_screen.dart`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
-- **Why does `RegisterGeneratedPlugins()` connect `websocket_service_test.dart` to `GeneratedPluginRegistrant.swift`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
+- **Why does `SubscriptionPriceEventOut` connect `subscription_tracker_models.dart` to `@freezed`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **What connects `$schema`, `title`, `description` to the rest of the system?**
-  _59620 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _59987 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Hoomi Flutter App` be split into smaller, more focused modules?**
   _Cohesion score 0.10476190476190476 - nodes in this community are weakly interconnected._
 - **Should `Milestone v3.0 Complete Web Frontend Parity (Phases 41-48, shipped 2026-05-21)` be split into smaller, more focused modules?**

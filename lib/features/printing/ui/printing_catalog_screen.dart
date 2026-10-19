@@ -151,6 +151,9 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
             SliverAppBar(
               floating: true,
               pinned: true,
+              // Opaque: the theme app bar is transparent and list rows scroll
+              // under this pinned bar.
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               titleSpacing: HoomiSpacing.md,
               title: Row(
                 children: [

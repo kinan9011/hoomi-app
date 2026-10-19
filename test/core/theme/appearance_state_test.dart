@@ -36,16 +36,20 @@ void main() {
     expect(cleared.hasCustomAccent, isFalse);
   });
 
-  test('buildTheme falls back to palette when no custom hex', () {
+  test('buildTheme derives tokens from the accent hue when no custom hex', () {
     final light = AppTheme.buildTheme(
-      state: AppearanceState(accentPalette: HoomiAccentPalette.forest),
+      state: const AppearanceState(accentHue: 160),
       brightness: Brightness.light,
     );
     final dark = AppTheme.buildTheme(
-      state: AppearanceState(accentPalette: HoomiAccentPalette.forest),
+      state: const AppearanceState(accentHue: 160),
       brightness: Brightness.dark,
     );
     // Surface tone flips between modes even when the accent hue is the same.
+    expect(
+      light.extension<HoomiColors>()!.accent,
+      HoomiColors.forHue(160, Brightness.light).accent,
+    );
     expect(
       light.extension<HoomiColors>()!.bg,
       isNot(equals(dark.extension<HoomiColors>()!.bg)),
@@ -55,17 +59,11 @@ void main() {
   test('buildTheme seeds custom hex into both light and dark palettes', () {
     const hex = '#E91E63';
     final light = AppTheme.buildTheme(
-      state: AppearanceState(
-        accentPalette: HoomiAccentPalette.terracotta,
-        customAccentHex: hex,
-      ),
+      state: const AppearanceState(customAccentHex: hex),
       brightness: Brightness.light,
     );
     final dark = AppTheme.buildTheme(
-      state: AppearanceState(
-        accentPalette: HoomiAccentPalette.terracotta,
-        customAccentHex: hex,
-      ),
+      state: const AppearanceState(customAccentHex: hex),
       brightness: Brightness.dark,
     );
     final lightAccent = light.extension<HoomiColors>()!.accent;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 
 class BulkSelectionBar extends StatelessWidget {
@@ -30,6 +31,9 @@ class BulkSelectionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    // At 2x text the icons alone cost a 320dp card ~45px, enough to break
+    // short labels like "Löschen" mid-word; the label carries the meaning.
+    final showIcons = !HoomiOneUi.isLargeText(context);
 
     return HoomiCard(
       child: Column(
@@ -72,12 +76,12 @@ class BulkSelectionBar extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: colorScheme.error,
                   ),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: showIcons ? const Icon(Icons.delete_outline) : null,
                   label: Text(l10n.itemsListBulkDelete),
                 ),
               FilledButton.icon(
                 onPressed: isBusy ? null : onChooseAction,
-                icon: const Icon(Icons.edit_outlined),
+                icon: showIcons ? const Icon(Icons.edit_outlined) : null,
                 label: Text(l10n.itemsBulkChooseAction),
               ),
             ],

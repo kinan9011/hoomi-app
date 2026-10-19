@@ -75,7 +75,7 @@ class ExpensesDashboardSection extends ConsumerWidget {
     final state = ref.watch(expensesDashboardProvider);
 
     return HoomiCard(
-      style: HoomiCardStyle.elevated,
+      style: HoomiCardStyle.glass,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

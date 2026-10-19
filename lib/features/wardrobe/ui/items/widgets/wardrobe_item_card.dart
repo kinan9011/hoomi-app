@@ -62,7 +62,7 @@ class WardrobeItemCard extends StatelessWidget {
     return HoomiCard(
       onTap: isBusy ? null : onTap,
       onLongPress: isBusy ? null : onLongPress,
-      style: selected ? HoomiCardStyle.outlined : HoomiCardStyle.elevated,
+      style: selected ? HoomiCardStyle.outline : HoomiCardStyle.glass,
       child: Row(
         children: [
           if (selectionMode)
@@ -159,7 +159,7 @@ class WardrobeItemGridCard extends StatelessWidget {
     return HoomiCard(
       onTap: isBusy ? null : onTap,
       onLongPress: isBusy ? null : onLongPress,
-      style: selected ? HoomiCardStyle.outlined : HoomiCardStyle.elevated,
+      style: selected ? HoomiCardStyle.outline : HoomiCardStyle.glass,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

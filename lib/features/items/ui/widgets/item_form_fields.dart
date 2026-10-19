@@ -273,7 +273,7 @@ class _ItemFormFieldsState extends ConsumerState<ItemFormFields> {
               state.parentName ?? state.args.parentId ?? '',
             ),
             child: HoomiCard(
-              style: HoomiCardStyle.flat,
+              style: HoomiCardStyle.solid,
               padding: const EdgeInsets.symmetric(
                 vertical: HoomiSpacing.sm,
                 horizontal: HoomiSpacing.md,

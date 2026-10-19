@@ -436,8 +436,16 @@ void main() {
         expect(tester.takeException(), isNull);
         final context = tester.element(find.byType(ListView));
         final l10n = AppLocalizations.of(context)!;
-        _expectReadable(tester, find.text(l10n.subTrackerYearlyTotal));
         _expectReadable(tester, find.text(l10n.subTrackerWidgetTitle));
+
+        // At 2x text the home card is taller than the 640dp viewport, so
+        // bring the stats grid on screen before checking its labels.
+        await tester.ensureVisible(
+          find.byType(SubscriptionTrackerStatsGrid, skipOffstage: false),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        _expectReadable(tester, find.text(l10n.subTrackerYearlyTotal));
       });
     }
   });

@@ -52,7 +52,7 @@ class LowBalanceAlertWidget extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
       child: HoomiCard(
-        style: HoomiCardStyle.outlined,
+        style: HoomiCardStyle.outline,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

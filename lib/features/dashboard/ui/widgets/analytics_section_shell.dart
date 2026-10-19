@@ -57,7 +57,7 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
     );
 
     return HoomiCard(
-      style: HoomiCardStyle.elevated,
+      style: HoomiCardStyle.glass,
       padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

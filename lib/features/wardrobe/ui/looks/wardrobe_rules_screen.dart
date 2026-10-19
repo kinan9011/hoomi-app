@@ -550,6 +550,7 @@ class _RuleFormSheetState extends ConsumerState<_RuleFormSheet> {
           decoration: InputDecoration(
             labelText: l10n.wardrobeRuleOccasionsLabel,
             border: InputBorder.none,
+            filled: false,
           ),
           child: Wrap(
             spacing: HoomiSpacing.xs,

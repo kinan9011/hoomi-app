@@ -77,7 +77,7 @@ class RecentTransactionsWidget extends ConsumerWidget {
     final state = ref.watch(recentTransactionsProvider);
 
     return HoomiCard(
-      style: HoomiCardStyle.elevated,
+      style: HoomiCardStyle.glass,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

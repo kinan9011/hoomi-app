@@ -7,7 +7,7 @@ import 'package:hoomi_app/core/routing/bottom_nav_destinations.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/theme/glass_options.dart';
 import 'package:hoomi_app/core/theme/hoomi_typography.dart';
 import 'package:hoomi_app/features/shell/widgets/hoomi_bottom_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -31,8 +31,8 @@ Widget _wrap(Widget child, AppearanceState state) {
 void main() {
   setUp(() => disableGoogleFontsInTests());
 
-  testWidgets('flat style does not paint the notched arch', (tester) async {
-    final state = AppearanceState(bottomBarStyle: HoomiBottomBarStyle.flat);
+  testWidgets('docked style does not paint the notched arch', (tester) async {
+    const state = AppearanceState(barStyle: HoomiBarStyle.docked);
     final theme = AppTheme.buildTheme(
       state: state,
       brightness: Brightness.light,
@@ -46,7 +46,7 @@ void main() {
           onBranchSelected: (_) {},
           hoomiColors: theme.extension<HoomiColors>()!,
           l10n: l10n,
-          style: HoomiBottomBarStyle.flat,
+          style: HoomiBarStyle.docked,
         ),
         state,
       ),
@@ -63,11 +63,9 @@ void main() {
   });
 
   testWidgets(
-    'liquidGlass style wraps the bar and the active tab in LiquidGlassLens',
+    'floating style wraps the bar and the active tab in LiquidGlassLens',
     (tester) async {
-      final state = AppearanceState(
-        bottomBarStyle: HoomiBottomBarStyle.liquidGlass,
-      );
+      const state = AppearanceState(barStyle: HoomiBarStyle.floating);
       final theme = AppTheme.buildTheme(
         state: state,
         brightness: Brightness.light,
@@ -81,7 +79,7 @@ void main() {
             onBranchSelected: (_) {},
             hoomiColors: theme.extension<HoomiColors>()!,
             l10n: l10n,
-            style: HoomiBottomBarStyle.liquidGlass,
+            style: HoomiBarStyle.floating,
           ),
           state,
         ),

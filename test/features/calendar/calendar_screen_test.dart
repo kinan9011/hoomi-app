@@ -127,12 +127,7 @@ Future<_StubCalendarController> _pump(
         locale: locale,
         theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
         darkTheme: ThemeData.dark().copyWith(
-          extensions: [
-            HoomiColors.forAccent(
-              HoomiAccentPalette.terracotta,
-              Brightness.dark,
-            ),
-          ],
+          extensions: [HoomiColors.forHue(340, Brightness.dark)],
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

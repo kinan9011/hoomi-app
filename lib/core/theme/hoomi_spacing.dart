@@ -41,13 +41,6 @@ abstract final class HoomiSpacing {
 
 enum HoomiDensity { compact, comfortable, cozy }
 
-/// Visual style variant for HoomiCard.
-/// Defined here alongside HoomiDensity so AppearanceNotifier can import it
-/// without a circular dependency on hoomi_card.dart.
-enum HoomiCardStyle { flat, outlined, elevated }
-
-enum HoomiBottomBarStyle { notched, flat, liquidGlass }
-
 extension HoomiDensityTokens on HoomiDensity {
   double get rowPad => switch (this) {
     HoomiDensity.compact => 10.0,

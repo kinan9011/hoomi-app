@@ -1509,7 +1509,7 @@ class _EmptyBatchesCard extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return HoomiCard(
-      style: HoomiCardStyle.outlined,
+      style: HoomiCardStyle.outline,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final message = Row(

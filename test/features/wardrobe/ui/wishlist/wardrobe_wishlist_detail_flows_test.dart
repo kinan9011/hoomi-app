@@ -132,9 +132,7 @@ void main() {
         ],
         child: MaterialApp(
           theme: (dark ? ThemeData.dark() : ThemeData.light()).copyWith(
-            extensions: [
-              HoomiColors.forAccent(HoomiAccentPalette.terracotta, brightness),
-            ],
+            extensions: [HoomiColors.forHue(340, brightness)],
           ),
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,

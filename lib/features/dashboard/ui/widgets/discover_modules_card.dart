@@ -40,7 +40,7 @@ class DiscoverModulesCard extends ConsumerWidget {
         ActionChip(avatar: avatar, label: label, onPressed: browse);
 
     return HoomiCard(
-      style: HoomiCardStyle.outlined,
+      style: HoomiCardStyle.outline,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

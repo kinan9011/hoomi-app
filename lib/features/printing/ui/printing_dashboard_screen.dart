@@ -740,6 +740,9 @@ class _PrintingDashboardScreenState
   SliverAppBar _buildSelectionBar(AppLocalizations l10n) {
     return SliverAppBar(
       pinned: true,
+      // Opaque: the theme app bar is transparent and list rows scroll
+      // under this pinned bar.
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       automaticallyImplyLeading: false,
       leading: IconButton(
         tooltip: l10n.printingBulkDeleteCancel,

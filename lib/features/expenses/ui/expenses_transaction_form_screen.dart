@@ -965,6 +965,7 @@ class _ExpensesTransactionFormScreenState
                     onChanged: (_) => _clearFieldErrors(),
                     decoration: InputDecoration(
                       border: InputBorder.none,
+                      filled: false,
                       errorText: _amountError,
                       errorMaxLines: 2,
                       hintText: _formatAmountInput(0),

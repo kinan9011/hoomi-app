@@ -284,7 +284,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
                   onBranchSelected: _goToBranch,
                   hoomiColors: hoomiColors,
                   l10n: l10n,
-                  style: ref.watch(appearanceNotifierProvider).bottomBarStyle,
+                  style: ref.watch(appearanceNotifierProvider).barStyle,
                 )
               : null,
         ),

@@ -150,12 +150,7 @@ void main() {
           locale: locale,
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           darkTheme: ThemeData.dark().copyWith(
-            extensions: [
-              HoomiColors.forAccent(
-                HoomiAccentPalette.terracotta,
-                Brightness.dark,
-              ),
-            ],
+            extensions: [HoomiColors.forHue(340, Brightness.dark)],
           ),
           themeMode: brightness == Brightness.dark
               ? ThemeMode.dark

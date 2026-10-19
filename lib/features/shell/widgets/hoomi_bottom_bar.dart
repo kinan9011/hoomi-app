@@ -4,16 +4,16 @@ import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 
 import '../../../core/routing/bottom_nav_destinations.dart';
 import '../../../core/routing/app_router.dart' show Routes;
+import '../../../core/theme/glass_options.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// User-selectable bottom navigation bar for the compact breakpoint.
 ///
-/// Dispatches rendering to one of three styles via [style]:
-/// - [HoomiBottomBarStyle.notched]: hand-painted arch + scanner FAB.
-/// - [HoomiBottomBarStyle.flat]: flat-topped bar + inline scanner FAB.
-/// - [HoomiBottomBarStyle.liquidGlass]: notched shape wrapped in a glass lens.
+/// Dispatches rendering via [style] (Wave 4 replaces this widget):
+/// - [HoomiBarStyle.floating]: notched shape wrapped in a glass lens.
+/// - [HoomiBarStyle.docked]: flat-topped bar + inline scanner FAB.
 class HoomiBottomBar extends StatelessWidget {
   const HoomiBottomBar({
     super.key,
@@ -29,7 +29,7 @@ class HoomiBottomBar extends StatelessWidget {
   final ValueChanged<int> onBranchSelected;
   final HoomiColors hoomiColors;
   final AppLocalizations l10n;
-  final HoomiBottomBarStyle style;
+  final HoomiBarStyle style;
 
   /// Internal — only used by `HoomiBottomBar`. Do not pass from application
   /// code. When true, the active tab item is wrapped in a per-item glass lens
@@ -38,22 +38,11 @@ class HoomiBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    switch (style) {
-      case HoomiBottomBarStyle.notched:
-        return _buildNotched(context);
-      case HoomiBottomBarStyle.flat:
-        return _buildFlat(context);
-      case HoomiBottomBarStyle.liquidGlass:
-        return _buildLiquidGlass(context);
-    }
+    return switch (style) {
+      HoomiBarStyle.floating => _buildLiquidGlass(context),
+      HoomiBarStyle.docked => _buildFlat(context),
+    };
   }
-
-  Widget _buildNotched(BuildContext context) => _NotchedShell(
-    selectedIndex: selectedIndex,
-    onBranchSelected: onBranchSelected,
-    hoomiColors: hoomiColors,
-    l10n: l10n,
-  );
 
   Widget _buildFlat(BuildContext context) {
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
@@ -278,10 +267,9 @@ class HoomiBottomBar extends StatelessWidget {
 }
 
 /// Internal shell that paints the notched bar, destinations, and scanner FAB.
-/// Shared by [HoomiBottomBarStyle.notched] and (with a lens wrap)
-/// [HoomiBottomBarStyle.liquidGlass]. Extends [HoomiBottomBar] to inherit
-/// `_buildTab` and the destination-related fields; only the notched layout,
-/// painter, and arch spacer live here.
+/// Wrapped in a glass lens for [HoomiBarStyle.floating]. Extends
+/// [HoomiBottomBar] to inherit `_buildTab` and the destination-related
+/// fields; only the notched layout, painter, and arch spacer live here.
 class _NotchedShell extends HoomiBottomBar {
   const _NotchedShell({
     required super.selectedIndex,
@@ -291,14 +279,14 @@ class _NotchedShell extends HoomiBottomBar {
     super.wrapActiveTabInGlass,
     this.filled = true,
     this.includeScannerFab = true,
-  }) : super(style: HoomiBottomBarStyle.notched);
+  }) : super(style: HoomiBarStyle.floating);
 
   static const double _barHeight = 68.0;
   static const double _buttonSize = 50.0;
   static const double _archWidth = 80.0;
 
   /// When false, the bar shape is rendered without an opaque fill so a glass
-  /// lens wrap can show through. Used by [HoomiBottomBarStyle.liquidGlass].
+  /// lens wrap can show through. Used by [HoomiBarStyle.floating].
   final bool filled;
 
   /// When false, the scanner FAB is omitted from the shell so callers can

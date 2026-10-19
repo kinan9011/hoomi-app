@@ -455,7 +455,13 @@ void main() {
       locale: const Locale('de'),
       height: 2400,
     );
-    for (final label in ['Bequem', 'Großzügig', 'Flüssiges Glas', 'Arabisch']) {
+    for (final label in [
+      'Bequem',
+      'Großzügig',
+      'Schwebend',
+      'Am größten',
+      'Arabisch',
+    ]) {
       expectOneLine(tester, label);
     }
   });

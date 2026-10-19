@@ -120,17 +120,17 @@ abstract final class Env {
   /// Values: 'light', 'dark', 'system'
   static const String defaultThemeMode = 'system';
 
-  /// Values: 'terracotta', 'forest', 'indigo', 'graphite', 'tan'
-  static const String defaultAccentPalette = 'terracotta';
+  /// Accent hue 0–359 (Frost preset pink).
+  static const double defaultAccentHue = 340;
 
   /// Values: 'compact', 'comfortable', 'cozy'
   static const String defaultDensity = 'comfortable';
 
-  /// Values: 'flat', 'outlined', 'elevated'
-  static const String defaultCardStyle = 'elevated';
+  /// Values: 'glass', 'solid', 'outline'
+  static const String defaultCardStyle = 'glass';
 
-  /// Values: 'notched', 'flat', 'liquidGlass'
-  static const String defaultBottomBarStyle = 'notched';
+  /// Values: 'floating', 'docked'
+  static const String defaultBottomBarStyle = 'floating';
 
   /// null = device default. Values: 'en', 'ar'
   static const String? defaultLocale = null;
@@ -171,7 +171,17 @@ abstract final class Env {
   // ── SharedPreferences keys ────────────────────────────────────────────────
   static const String keyCustomServerUrl = 'custom_server_url';
   static const String keyThemeMode = 'theme_mode';
+
+  /// Legacy (pre-redesign) palette name; read once by the appearance
+  /// migration, then removed.
   static const String keyAccentPalette = 'accent_palette';
+  static const String keyAccentHue = 'accent_hue';
+  static const String keyBgStyle = 'bg_style';
+  static const String keyGlassBlur = 'glass_blur';
+  static const String keyGlassOpacity = 'glass_opacity';
+  static const String keyGlassTint = 'glass_tint';
+  static const String keyCornerRadius = 'corner_radius';
+  static const String keyTextSize = 'text_size';
   static const String keyCustomAccentHex = 'custom_accent_hex';
   static const String keyDensity = 'density';
   static const String keyCardStyle = 'card_style';

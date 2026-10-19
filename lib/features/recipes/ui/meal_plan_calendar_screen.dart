@@ -285,13 +285,21 @@ class _MealPlanCalendarScreenState
                 ],
               );
             } else {
+              // A load failure leads the column: below a month grid it sits
+              // under the fold, so the empty calendar reads as "no meals"
+              // and Retry is out of reach.
+              final failed = state.status == MealPlanCalendarStatus.failure;
               content = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (failed && status != null) ...[
+                    status,
+                    const SizedBox(height: HoomiSpacing.lg),
+                  ],
                   calendar,
                   const SizedBox(height: HoomiSpacing.md),
                   legend,
-                  if (status != null) ...[
+                  if (!failed && status != null) ...[
                     const SizedBox(height: HoomiSpacing.lg),
                     status,
                   ],

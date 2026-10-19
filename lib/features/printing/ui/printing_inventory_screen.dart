@@ -540,6 +540,11 @@ class _PrintingInventoryScreenState
                     SliverAppBar(
                       floating: true,
                       pinned: true,
+                      // Opaque: the theme app bar is transparent and list rows scroll
+                      // under this pinned bar.
+                      backgroundColor: Theme.of(
+                        context,
+                      ).scaffoldBackgroundColor,
                       titleSpacing: HoomiSpacing.md,
                       // While selecting, the bar shows the count instead of
                       // squeezing the search field next to the bulk actions.

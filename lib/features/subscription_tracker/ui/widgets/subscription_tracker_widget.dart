@@ -112,6 +112,16 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
     }
 
     final muted = theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted);
+    final nameStyle = theme.textTheme.bodyMedium?.copyWith(
+      fontWeight: FontWeight.w500,
+    );
+    final nextBilling = nextPayment == null
+        ? ''
+        : DateFormat.MMMd(
+            subscriptionIntlLocale(context),
+          ).format(nextPayment.nextBilling);
+    final stackNextPayment =
+        MediaQuery.textScalerOf(context).scale(10) / 10 >= 1.5;
 
     return HoomiCard(
       child: Column(
@@ -127,10 +137,17 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
             runSpacing: HoomiSpacing.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(
-                money(stats.monthlyTotal),
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
+              // Scale a long amount down rather than breaking it mid-number.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  money(stats.monthlyTotal),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               Text(l10n.subTrackerPerMonthFull, style: muted),
@@ -152,37 +169,47 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
             const SizedBox(height: HoomiSpacing.sm),
             const Divider(height: 1),
             const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    l10n.subTrackerNextPaymentLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: muted,
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.xs),
-                Expanded(
-                  flex: 3,
-                  child: Text(
+            // Label, name and date share one line at normal text; at large
+            // text they stack so none is squeezed or pushed off the card.
+            if (stackNextPayment)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.subTrackerNextPaymentLabel, style: muted),
+                  Text(
                     nextPayment.name,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
+                    style: nameStyle,
+                  ),
+                  Text(nextBilling, style: muted),
+                ],
+              )
+            else
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      l10n.subTrackerNextPaymentLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: muted,
                     ),
                   ),
-                ),
-                const SizedBox(width: HoomiSpacing.xs),
-                Text(
-                  DateFormat.MMMd(
-                    subscriptionIntlLocale(context),
-                  ).format(nextPayment.nextBilling),
-                  style: muted,
-                ),
-              ],
-            ),
+                  const SizedBox(width: HoomiSpacing.xs),
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      nextPayment.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: nameStyle,
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.xs),
+                  Text(nextBilling, style: muted),
+                ],
+              ),
           ],
         ],
       ),

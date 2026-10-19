@@ -494,6 +494,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
               decoration: InputDecoration(
                 hintText: l10n.globalSearchPlaceholder,
                 border: InputBorder.none,
+                filled: false,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.close),

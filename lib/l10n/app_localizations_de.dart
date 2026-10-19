@@ -691,6 +691,54 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appearancePaletteTerracotta => 'Terrakotta';
 
   @override
+  String get appearanceHuePink => 'Rosa';
+
+  @override
+  String get appearanceHueCoral => 'Koralle';
+
+  @override
+  String get appearanceHueAmber => 'Bernstein';
+
+  @override
+  String get appearanceHueGreen => 'Grün';
+
+  @override
+  String get appearanceHueTeal => 'Petrol';
+
+  @override
+  String get appearanceHueBlue => 'Blau';
+
+  @override
+  String get appearanceHueViolet => 'Violett';
+
+  @override
+  String get appearanceCardGlass => 'Glas';
+
+  @override
+  String get appearanceCardSolid => 'Deckend';
+
+  @override
+  String get appearanceCardOutline => 'Umriss';
+
+  @override
+  String get appearanceBarFloating => 'Schwebend';
+
+  @override
+  String get appearanceBarDocked => 'Angedockt';
+
+  @override
+  String get appearanceTextSize => 'Textgröße';
+
+  @override
+  String get appearanceTextSizeStandard => 'Standard';
+
+  @override
+  String get appearanceTextSizeLarge => 'Groß';
+
+  @override
+  String get appearanceTextSizeLargest => 'Am größten';
+
+  @override
   String get apply => 'Anwenden';
 
   @override

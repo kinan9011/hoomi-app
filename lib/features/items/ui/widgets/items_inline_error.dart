@@ -18,7 +18,7 @@ class ItemsInlineError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HoomiCard(
-      style: HoomiCardStyle.outlined,
+      style: HoomiCardStyle.outline,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

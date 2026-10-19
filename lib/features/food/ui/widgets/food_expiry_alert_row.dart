@@ -25,7 +25,7 @@ class FoodExpiryAlertRow extends StatelessWidget {
       button: true,
       label: '${item.name}, ${expiry.label}',
       child: HoomiCard(
-        style: HoomiCardStyle.outlined,
+        style: HoomiCardStyle.outline,
         onTap: onTap,
         child: ExcludeSemantics(
           child: Row(

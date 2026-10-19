@@ -111,135 +111,67 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Accent palette OKLCH tuples
-  // ---------------------------------------------------------------------------
-  // Each tuple: (baseL, baseC, baseH, softL_L, softL_C, softL_H,
-  //              softD_L, softD_C, softD_H, inkL, inkC, inkH,
-  //              deepL, deepC, deepH)
-  static _AccentTokens _accentTokens(
-    HoomiAccentPalette palette,
-    Brightness brightness,
-  ) {
-    switch (palette) {
-      case HoomiAccentPalette.terracotta:
-        return _AccentTokens(
-          base: oklchToColor(0.65, 0.14, 38),
-          soft: brightness == Brightness.light
-              ? oklchToColor(0.93, 0.04, 50)
-              : oklchToColor(0.32, 0.06, 38),
-          accentInk: oklchToColor(0.98, 0.01, 60),
-          deep: brightness == Brightness.light
-              ? oklchToColor(0.42, 0.10, 35)
-              : oklchToColor(0.65, 0.14, 38), // dark: deep = base
-        );
-      case HoomiAccentPalette.forest:
-        return _AccentTokens(
-          base: oklchToColor(0.55, 0.10, 160),
-          soft: brightness == Brightness.light
-              ? oklchToColor(0.93, 0.03, 160)
-              : oklchToColor(0.30, 0.05, 160),
-          accentInk: oklchToColor(0.98, 0.01, 160),
-          deep: brightness == Brightness.light
-              ? oklchToColor(0.38, 0.08, 160)
-              : oklchToColor(0.55, 0.10, 160),
-        );
-      case HoomiAccentPalette.indigo:
-        return _AccentTokens(
-          base: oklchToColor(0.55, 0.13, 275),
-          soft: brightness == Brightness.light
-              ? oklchToColor(0.93, 0.03, 275)
-              : oklchToColor(0.30, 0.06, 275),
-          accentInk: oklchToColor(0.98, 0.01, 275),
-          deep: brightness == Brightness.light
-              ? oklchToColor(0.40, 0.10, 275)
-              : oklchToColor(0.55, 0.13, 275),
-        );
-      case HoomiAccentPalette.graphite:
-        return _AccentTokens(
-          base: oklchToColor(0.30, 0.02, 60),
-          soft: brightness == Brightness.light
-              ? oklchToColor(0.94, 0.01, 60)
-              : oklchToColor(0.28, 0.01, 60),
-          accentInk: oklchToColor(0.98, 0.005, 60),
-          deep: brightness == Brightness.light
-              ? oklchToColor(0.20, 0.01, 60)
-              : oklchToColor(0.30, 0.02, 60),
-        );
-      case HoomiAccentPalette.tan:
-        return _AccentTokens(
-          base: oklchToColor(0.58, 0.09, 65),
-          soft: brightness == Brightness.light
-              ? oklchToColor(0.94, 0.03, 65)
-              : oklchToColor(0.30, 0.04, 65),
-          accentInk: oklchToColor(0.98, 0.01, 65),
-          deep: brightness == Brightness.light
-              ? oklchToColor(0.40, 0.07, 65)
-              : oklchToColor(0.58, 0.09, 65),
-        );
-    }
+  /// [oklchToColor] with an alpha channel (CSS `oklch(l c h / alpha)`).
+  static Color oklch(double l, double c, double h, [double alpha = 1]) =>
+      oklchToColor(l, c, h).withValues(alpha: alpha);
+
+  /// OKLCH hue of [color] in degrees, 0–360 (sRGB → OKLab → atan2).
+  /// Greys have no hue and return 0.
+  static double hueOf(Color color) {
+    double linear(double v) => v <= 0.04045
+        ? v / 12.92
+        : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+    double cbrt(double v) => math.pow(v, 1 / 3).toDouble();
+    final r = linear(color.r);
+    final g = linear(color.g);
+    final b = linear(color.b);
+    final l = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    final m = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    final s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    final labA = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+    final labB = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+    if (labA.abs() < 1e-6 && labB.abs() < 1e-6) return 0;
+    return (math.atan2(labB, labA) * 180 / math.pi + 360) % 360;
   }
 
   // ---------------------------------------------------------------------------
-  // Factory: compute all 17 tokens for a given accent palette and brightness
+  // Factory: all tokens from one accent hue — design `makeT`
+  // (`hoomi-core.jsx:121-150`, background base `:159`).
   // ---------------------------------------------------------------------------
-  static HoomiColors forAccent(
-    HoomiAccentPalette palette,
-    Brightness brightness,
-  ) {
-    final a = _accentTokens(palette, brightness);
-
-    if (brightness == Brightness.dark) {
-      return HoomiColors(
-        bg: oklchToColor(0.18, 0.008, 50),
-        bgRaised: oklchToColor(0.22, 0.01, 50),
-        surface: oklchToColor(0.24, 0.012, 50),
-        surfaceAlt: oklchToColor(0.27, 0.013, 50),
-        ink: oklchToColor(0.97, 0.005, 60),
-        inkSoft: oklchToColor(0.78, 0.01, 60),
-        inkMuted: oklchToColor(0.58, 0.01, 60),
-        hairline: oklchToColor(0.32, 0.01, 50),
-        hairlineSoft: oklchToColor(0.28, 0.008, 50),
-        accent: a.base,
-        accentSoft: a.soft,
-        accentInk: a.accentInk,
-        accentDeep: a.deep,
-        success: oklchToColor(0.70, 0.13, 150),
-        warning: oklchToColor(0.78, 0.14, 75),
-        danger: oklchToColor(0.66, 0.18, 25),
-        info: oklchToColor(0.68, 0.10, 230),
-      );
-    }
-
-    // Brightness.light
+  static HoomiColors forHue(double hue, Brightness brightness) {
+    final h = hue;
+    final d = brightness == Brightness.dark;
+    final bg = d ? oklch(0.17, 0.03, h) : oklch(0.965, 0.014, h);
+    final solidCard = d ? oklch(0.23, 0.015, h) : oklch(0.995, 0.003, h);
+    final field = d ? oklch(1, 0, 0, 0.08) : oklch(1, 0, 0, 0.65);
+    final hair = d ? oklch(1, 0, 0, 0.12) : oklch(0.3, 0.03, h, 0.12);
+    Color toneFg(double hue, double c) =>
+        d ? oklch(0.82, c, hue) : oklch(0.47, c, hue);
     return HoomiColors(
-      bg: oklchToColor(0.985, 0.006, 60),
-      bgRaised: oklchToColor(0.995, 0.004, 60),
-      surface: oklchToColor(1.0, 0.0, 0.0),
-      surfaceAlt: oklchToColor(0.965, 0.008, 60),
-      ink: oklchToColor(0.18, 0.01, 50),
-      inkSoft: oklchToColor(0.38, 0.01, 50),
-      inkMuted: oklchToColor(0.58, 0.008, 50),
-      hairline: oklchToColor(0.91, 0.008, 60),
-      hairlineSoft: oklchToColor(0.95, 0.006, 60),
-      accent: a.base,
-      accentSoft: a.soft,
-      accentInk: a.accentInk,
-      accentDeep: a.deep,
-      success: oklchToColor(0.55, 0.13, 150),
-      warning: oklchToColor(0.70, 0.15, 75),
-      danger: oklchToColor(0.55, 0.20, 25),
-      info: oklchToColor(0.55, 0.13, 230),
+      bg: bg,
+      bgRaised: solidCard,
+      surface: solidCard,
+      surfaceAlt: Color.alphaBlend(field, bg),
+      ink: d ? oklch(0.97, 0.005, h) : oklch(0.2, 0.02, h),
+      inkSoft: d ? oklch(0.84, 0.01, h) : oklch(0.38, 0.02, h),
+      inkMuted: d ? oklch(0.72, 0.015, h) : oklch(0.48, 0.02, h),
+      hairline: hair,
+      hairlineSoft: hair.withValues(alpha: hair.a / 2),
+      accent: d ? oklch(0.76, 0.15, h) : oklch(0.56, 0.18, h),
+      accentSoft: d ? oklch(0.4, 0.1, h, 0.6) : oklch(0.91, 0.06, h, 0.9),
+      accentInk: d ? oklch(0.2, 0.04, h) : const Color(0xFFFFFFFF),
+      accentDeep: oklch(d ? 0.6 : 0.46, 0.18, h),
+      success: toneFg(150, 0.14),
+      warning: toneFg(70, 0.13),
+      danger: toneFg(25, 0.17),
+      info: toneFg(240, 0.12),
     );
   }
 
   // ---------------------------------------------------------------------------
   // Static fallback for deferred feature files that use ?? HoomiColors.light
   // ---------------------------------------------------------------------------
-  static final HoomiColors light = HoomiColors.forAccent(
-    HoomiAccentPalette.terracotta,
-    Brightness.light,
-  );
+  static final HoomiColors light = HoomiColors.forHue(340, Brightness.light);
 
   // ---------------------------------------------------------------------------
   // Deprecated v1 compatibility getters — maps v1 field names to v2 equivalents.
@@ -375,25 +307,3 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
     );
   }
 }
-
-// ---------------------------------------------------------------------------
-// Private helper: accent OKLCH resolved colors
-// ---------------------------------------------------------------------------
-class _AccentTokens {
-  const _AccentTokens({
-    required this.base,
-    required this.soft,
-    required this.accentInk,
-    required this.deep,
-  });
-
-  final Color base;
-  final Color soft;
-  final Color accentInk;
-  final Color deep;
-}
-
-// ---------------------------------------------------------------------------
-// Accent palette enum
-// ---------------------------------------------------------------------------
-enum HoomiAccentPalette { terracotta, forest, indigo, graphite, tan }

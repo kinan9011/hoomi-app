@@ -44,12 +44,15 @@ class HoomiTypography extends ThemeExtension<HoomiTypography> {
 
   /// Builds a Material [TextTheme] for the given [brightness].
   ///
-  /// [fontShift] is added to body/label font sizes (not display). Default 0.0.
-  /// [inkColor] is the primary text color override; falls back to hardcoded values.
-  /// [inkSoftColor] is the secondary text color override; falls back to hardcoded values.
+  /// Sizes and weights follow the redesign (`hoomi-core.jsx`: BigTitle 30/800,
+  /// SecTitle 18/800, row title 16/700, button 15.5/700, chip 14/600, pill
+  /// 12.5/700). Every size is multiplied by [scale] (design text size,
+  /// rounded like `T.f`); [fontShift] (density) is then added to body/label
+  /// sizes only. [inkColor] / [inkSoftColor] override the text colours.
   static TextTheme buildTextTheme({
     required Brightness brightness,
     double fontShift = 0.0,
+    double scale = 1.0,
     Color? inkColor,
     Color? inkSoftColor,
   }) {
@@ -74,90 +77,62 @@ class HoomiTypography extends ThemeExtension<HoomiTypography> {
             ? const Color(0xFF5E5147)
             : const Color(0xFFD5C7BC));
 
+    TextStyle style(
+      TextStyle? from,
+      double size,
+      FontWeight weight,
+      double height, {
+      double letterSpacing = 0,
+      double shift = 0,
+      Color? ink,
+    }) => (from ?? const TextStyle()).copyWith(
+      fontSize: (size * scale * 10).round() / 10 + shift,
+      fontWeight: weight,
+      height: height,
+      letterSpacing: letterSpacing,
+      color: ink ?? color,
+    );
+
+    const w500 = FontWeight.w500;
+    const w600 = FontWeight.w600;
+    const w700 = FontWeight.w700;
+    const w800 = FontWeight.w800;
+    final b = base;
+    final f = fontShift;
     return base.copyWith(
-      displayLarge: base.displayLarge?.copyWith(
-        fontSize: 28,
-        fontWeight: FontWeight.w700,
-        height: 1.20,
-        letterSpacing: 0,
-        color: color,
+      displayLarge: style(b.displayLarge, 30, w800, 1.1, letterSpacing: -0.6),
+      displayMedium: style(
+        b.displayMedium,
+        28,
+        w800,
+        1.15,
+        letterSpacing: -0.5,
       ),
-      displayMedium: base.displayMedium?.copyWith(
-        fontSize: 28,
-        fontWeight: FontWeight.w700,
-        height: 1.20,
-        letterSpacing: 0,
-        color: color,
+      headlineLarge: style(b.headlineLarge, 20, w600, 1.30),
+      headlineMedium: style(b.headlineMedium, 20, w600, 1.30),
+      headlineSmall: style(b.headlineSmall, 21, w800, 1.25),
+      titleLarge: style(b.titleLarge, 18, w800, 1.3, letterSpacing: -0.2),
+      titleMedium: style(b.titleMedium, 16, w700, 1.3),
+      titleSmall: style(b.titleSmall, 15.5, w700, 1.3),
+      bodyLarge: style(b.bodyLarge, 16, w500, 1.45, shift: f),
+      bodyMedium: style(b.bodyMedium, 15, w500, 1.45, shift: f),
+      bodySmall: style(
+        b.bodySmall,
+        14,
+        w500,
+        1.4,
+        shift: f,
+        ink: secondaryColor,
       ),
-      headlineLarge: base.headlineLarge?.copyWith(
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-        height: 1.30,
-        letterSpacing: 0,
-        color: color,
-      ),
-      headlineMedium: base.headlineMedium?.copyWith(
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-        height: 1.30,
-        letterSpacing: 0,
-        color: color,
-      ),
-      titleLarge: base.titleLarge?.copyWith(
-        fontSize: 16,
-        fontWeight: FontWeight.w700,
-        height: 1.30,
-        letterSpacing: 0,
-        color: color,
-      ),
-      titleMedium: base.titleMedium?.copyWith(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        height: 1.43,
-        letterSpacing: 0,
-        color: color,
-      ),
-      bodyLarge: base.bodyLarge?.copyWith(
-        fontSize: 16 + fontShift,
-        fontWeight: FontWeight.w400,
-        height: 1.50,
-        letterSpacing: 0,
-        color: color,
-      ),
-      bodyMedium: base.bodyMedium?.copyWith(
-        fontSize: 13 + fontShift,
-        fontWeight: FontWeight.w400,
-        height: 1.50,
-        letterSpacing: 0,
-        color: color,
-      ),
-      bodySmall: base.bodySmall?.copyWith(
-        fontSize: 13 + fontShift,
-        fontWeight: FontWeight.w400,
-        height: 1.43,
-        letterSpacing: 0,
-        color: secondaryColor,
-      ),
-      labelLarge: base.labelLarge?.copyWith(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        height: 1.43,
-        letterSpacing: 0,
-        color: color,
-      ),
-      labelMedium: base.labelMedium?.copyWith(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        height: 1.43,
-        letterSpacing: 0,
-        color: color,
-      ),
-      labelSmall: base.labelSmall?.copyWith(
-        fontSize: 11 + fontShift,
-        fontWeight: FontWeight.w700,
-        height: 1.43,
-        letterSpacing: 0,
-        color: secondaryColor,
+      labelLarge: style(b.labelLarge, 15.5, w700, 1.3, shift: f),
+      labelMedium: style(b.labelMedium, 14, w600, 1.3, shift: f),
+      labelSmall: style(
+        b.labelSmall,
+        12.5,
+        w700,
+        1.3,
+        shift: f,
+        ink: secondaryColor,
       ),
     );
   }

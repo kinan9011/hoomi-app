@@ -676,6 +676,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearancePaletteTerracotta => 'تراكوتا';
 
   @override
+  String get appearanceHuePink => 'وردي';
+
+  @override
+  String get appearanceHueCoral => 'مرجاني';
+
+  @override
+  String get appearanceHueAmber => 'كهرماني';
+
+  @override
+  String get appearanceHueGreen => 'أخضر';
+
+  @override
+  String get appearanceHueTeal => 'فيروزي';
+
+  @override
+  String get appearanceHueBlue => 'أزرق';
+
+  @override
+  String get appearanceHueViolet => 'بنفسجي';
+
+  @override
+  String get appearanceCardGlass => 'زجاجي';
+
+  @override
+  String get appearanceCardSolid => 'مصمت';
+
+  @override
+  String get appearanceCardOutline => 'محدد';
+
+  @override
+  String get appearanceBarFloating => 'عائم';
+
+  @override
+  String get appearanceBarDocked => 'مثبت';
+
+  @override
+  String get appearanceTextSize => 'حجم النص';
+
+  @override
+  String get appearanceTextSizeStandard => 'عادي';
+
+  @override
+  String get appearanceTextSizeLarge => 'كبير';
+
+  @override
+  String get appearanceTextSizeLargest => 'الأكبر';
+
+  @override
   String get apply => 'تطبيق';
 
   @override

@@ -3,16 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_shadows.dart';
+import '../theme/glass_options.dart';
 import '../theme/hoomi_spacing.dart';
 import '../theme/appearance_notifier.dart';
 
-export '../theme/hoomi_spacing.dart' show HoomiCardStyle;
+export '../theme/glass_options.dart' show HoomiCardStyle;
 
 class HoomiCard extends ConsumerWidget {
   const HoomiCard({
     super.key,
     required this.child,
-    this.style = HoomiCardStyle.elevated,
+    this.style = HoomiCardStyle.glass,
     this.padding,
     this.onTap,
     this.onLongPress,
@@ -34,16 +35,16 @@ class HoomiCard extends ConsumerWidget {
     final radius = BorderRadius.circular(HoomiSpacing.radiusMd);
 
     final decoration = switch (style) {
-      HoomiCardStyle.flat => BoxDecoration(
+      HoomiCardStyle.solid => BoxDecoration(
         color: colors.surfaceAlt,
         borderRadius: radius,
       ),
-      HoomiCardStyle.outlined => BoxDecoration(
+      HoomiCardStyle.outline => BoxDecoration(
         color: colors.surface,
         border: Border.all(color: colors.hairline, width: 1),
         borderRadius: radius,
       ),
-      HoomiCardStyle.elevated => BoxDecoration(
+      HoomiCardStyle.glass => BoxDecoration(
         color: colors.surface,
         border: Border.all(color: colors.hairlineSoft, width: 1),
         borderRadius: radius,

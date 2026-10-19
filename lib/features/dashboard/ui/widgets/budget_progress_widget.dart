@@ -7,6 +7,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/dashboard_expenses_provider.dart'
     show budgetProgressProvider;
@@ -51,7 +52,7 @@ class BudgetProgressWidget extends ConsumerWidget {
     final state = ref.watch(budgetProgressProvider);
 
     return HoomiCard(
-      style: HoomiCardStyle.elevated,
+      style: HoomiCardStyle.glass,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -149,6 +150,29 @@ class _BudgetRow extends StatelessWidget {
           ].join('. ')
         : '${row.label}. ${l10n.dashboardBudgetNoProgress}';
 
+    final largeText = HoomiOneUi.isLargeText(context);
+    final label = Text(
+      row.label,
+      style: theme.textTheme.bodyMedium,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+    );
+    final warning = [
+      if (over) ...[
+        Icon(Icons.warning_amber_rounded, size: 16, color: colors.danger),
+        const SizedBox(width: HoomiSpacing.xs),
+      ],
+    ];
+    final percent = Text(
+      percentText,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: theme.textTheme.labelLarge?.copyWith(
+        color: over ? colors.danger : theme.colorScheme.onSurfaceVariant,
+        fontWeight: over ? FontWeight.w700 : null,
+      ),
+    );
+
     return Semantics(
       label: semantics,
       button: true,
@@ -167,37 +191,31 @@ class _BudgetRow extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        row.label,
-                        style: theme.textTheme.bodyMedium,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                if (largeText)
+                  // At 2x text a wide value ("1.250 %") leaves the label no
+                  // room beside it, so the value drops under the label.
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      label,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          ...warning,
+                          Flexible(child: percent),
+                        ],
                       ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    if (over) ...[
-                      Icon(
-                        Icons.warning_amber_rounded,
-                        size: 16,
-                        color: colors.danger,
-                      ),
-                      const SizedBox(width: HoomiSpacing.xs),
                     ],
-                    Text(
-                      percentText,
-                      maxLines: 1,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: over
-                            ? colors.danger
-                            : theme.colorScheme.onSurfaceVariant,
-                        fontWeight: over ? FontWeight.w700 : null,
-                      ),
-                    ),
-                  ],
-                ),
+                  )
+                else
+                  Row(
+                    children: [
+                      Expanded(child: label),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      ...warning,
+                      percent,
+                    ],
+                  ),
                 const SizedBox(height: HoomiSpacing.xs),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),

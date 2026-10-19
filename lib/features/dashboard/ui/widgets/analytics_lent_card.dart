@@ -83,7 +83,7 @@ class AnalyticsLentCard extends StatelessWidget {
     final showAction = !isLoading && !isFailure && items.isNotEmpty;
 
     return HoomiCard(
-      style: HoomiCardStyle.elevated,
+      style: HoomiCardStyle.glass,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

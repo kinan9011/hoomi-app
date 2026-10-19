@@ -1497,7 +1497,7 @@ class _ItemCard extends StatelessWidget {
         .toList(growable: false);
 
     final Widget card = HoomiCard(
-      style: isDragging ? HoomiCardStyle.elevated : HoomiCardStyle.outlined,
+      style: isDragging ? HoomiCardStyle.glass : HoomiCardStyle.outline,
       padding: const EdgeInsets.all(HoomiSpacing.sm),
       onTap: () {
         context.push(Routes.printingSpoolDetail_(id: item.id));

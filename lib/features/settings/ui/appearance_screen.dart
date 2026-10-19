@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/appearance_notifier.dart';
+import '../../../core/theme/glass_options.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/hoomi_color_picker_field.dart';
@@ -15,8 +16,9 @@ import 'widgets/settings_choice_chips.dart';
 import 'widgets/theme_selector_tile.dart';
 
 /// Appearance settings screen.
-/// Provides live-preview controls for theme mode, accent palette,
-/// card style, density, bottom bar style and language.
+/// Provides live-preview controls for theme mode, accent hue, card style,
+/// text size, density, bottom bar style and language. (Full "Look & feel"
+/// redesign with the remaining glass axes lands in Wave 11.)
 class AppearanceScreen extends ConsumerWidget {
   const AppearanceScreen({super.key});
 
@@ -51,9 +53,8 @@ class AppearanceScreen extends ConsumerWidget {
           sectionHeader(l10n.appearanceAccentPalette),
           SettingsCard(
             children: [
-              ...HoomiAccentPalette.values.map(
-                (palette) => _AccentSwatchTile(palette: palette),
-              ),
+              for (final (hue, name) in _hues(l10n))
+                _HueSwatchTile(hue: hue, name: name),
               _CustomAccentTile(state: appearance),
             ],
           ),
@@ -62,12 +63,24 @@ class AppearanceScreen extends ConsumerWidget {
           sectionHeader(l10n.appearanceCardStyle),
           _ChoiceCard<HoomiCardStyle>(
             options: [
-              (HoomiCardStyle.flat, l10n.appearanceCardFlat),
-              (HoomiCardStyle.outlined, l10n.appearanceCardOutlined),
-              (HoomiCardStyle.elevated, l10n.appearanceCardElevated),
+              (HoomiCardStyle.glass, l10n.appearanceCardGlass),
+              (HoomiCardStyle.solid, l10n.appearanceCardSolid),
+              (HoomiCardStyle.outline, l10n.appearanceCardOutline),
             ],
             selected: appearance.cardStyle,
             onSelected: notifier.setCardStyle,
+          ),
+
+          // ── Text Size ────────────────────────────────────────────────
+          sectionHeader(l10n.appearanceTextSize),
+          _ChoiceCard<HoomiTextSize>(
+            options: [
+              (HoomiTextSize.standard, l10n.appearanceTextSizeStandard),
+              (HoomiTextSize.large, l10n.appearanceTextSizeLarge),
+              (HoomiTextSize.xl, l10n.appearanceTextSizeLargest),
+            ],
+            selected: appearance.textSize,
+            onSelected: notifier.setTextSize,
           ),
 
           // ── Density ──────────────────────────────────────────────────
@@ -84,17 +97,13 @@ class AppearanceScreen extends ConsumerWidget {
 
           // ── Bottom Bar Style ──────────────────────────────────────
           sectionHeader(l10n.appearanceBottomBarStyle),
-          _ChoiceCard<HoomiBottomBarStyle>(
+          _ChoiceCard<HoomiBarStyle>(
             options: [
-              (HoomiBottomBarStyle.notched, l10n.appearanceBottomBarNotched),
-              (HoomiBottomBarStyle.flat, l10n.appearanceBottomBarFlat),
-              (
-                HoomiBottomBarStyle.liquidGlass,
-                l10n.appearanceBottomBarLiquidGlass,
-              ),
+              (HoomiBarStyle.floating, l10n.appearanceBarFloating),
+              (HoomiBarStyle.docked, l10n.appearanceBarDocked),
             ],
-            selected: appearance.bottomBarStyle,
-            onSelected: notifier.setBottomBarStyle,
+            selected: appearance.barStyle,
+            onSelected: notifier.setBarStyle,
           ),
           const SizedBox(height: HoomiSpacing.xl),
         ],
@@ -131,40 +140,41 @@ class _ChoiceCard<T> extends StatelessWidget {
   }
 }
 
-class _AccentSwatchTile extends ConsumerWidget {
-  const _AccentSwatchTile({required this.palette});
+/// The design's seven accent swatches (`HHUES`, `hoomi-screens2.jsx:231`).
+List<(double, String)> _hues(AppLocalizations l10n) => [
+  (340, l10n.appearanceHuePink),
+  (25, l10n.appearanceHueCoral),
+  (60, l10n.appearanceHueAmber),
+  (150, l10n.appearanceHueGreen),
+  (185, l10n.appearanceHueTeal),
+  (250, l10n.appearanceHueBlue),
+  (290, l10n.appearanceHueViolet),
+];
 
-  final HoomiAccentPalette palette;
+class _HueSwatchTile extends ConsumerWidget {
+  const _HueSwatchTile({required this.hue, required this.name});
+
+  final double hue;
+  final String name;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appearance = ref.watch(appearanceNotifierProvider);
-    // A custom accent overrides the palette, so no palette is "current".
+    // A custom accent overrides the hue, so no swatch is "current".
     final selected =
-        !appearance.hasCustomAccent && appearance.accentPalette == palette;
-    final brightness = Theme.of(context).brightness;
-    final accentColor = HoomiColors.forAccent(palette, brightness).accent;
+        !appearance.hasCustomAccent && (appearance.accentHue - hue).abs() < 0.5;
     final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
-    final l10n = AppLocalizations.of(context)!;
-
-    final displayName = switch (palette) {
-      HoomiAccentPalette.terracotta => l10n.appearancePaletteTerracotta,
-      HoomiAccentPalette.forest => l10n.appearancePaletteForest,
-      HoomiAccentPalette.indigo => l10n.appearancePaletteIndigo,
-      HoomiAccentPalette.graphite => l10n.appearancePaletteGraphite,
-      HoomiAccentPalette.tan => l10n.appearancePaletteTan,
-    };
 
     return ListTile(
-      leading: CircleAvatar(backgroundColor: accentColor, radius: 16),
-      title: Text(displayName, style: TextStyle(color: hoomiColors.ink)),
+      leading: CircleAvatar(
+        backgroundColor: HoomiColors.oklchToColor(0.64, 0.17, hue),
+        radius: 16,
+      ),
+      title: Text(name, style: TextStyle(color: hoomiColors.ink)),
       trailing: selected ? Icon(Icons.check, color: hoomiColors.accent) : null,
       selected: selected,
-      onTap: () async {
-        final notifier = ref.read(appearanceNotifierProvider.notifier);
-        await notifier.setCustomAccentHex(null);
-        await notifier.setAccentPalette(palette);
-      },
+      onTap: () =>
+          ref.read(appearanceNotifierProvider.notifier).setAccentHue(hue),
     );
   }
 }

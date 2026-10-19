@@ -408,6 +408,7 @@ class _PrintingSpoolCreateScreenState
                             labelText: l10n.printingMaterialFieldLabel,
                             errorText: _filamentError,
                             border: InputBorder.none,
+                            filled: false,
                             contentPadding: EdgeInsets.zero,
                           ),
                           child: Row(
@@ -447,6 +448,7 @@ class _PrintingSpoolCreateScreenState
                           decoration: InputDecoration(
                             labelText: l10n.printingLocationFieldLabel,
                             border: InputBorder.none,
+                            filled: false,
                             contentPadding: EdgeInsets.zero,
                           ),
                           child: Row(
@@ -487,6 +489,7 @@ class _PrintingSpoolCreateScreenState
                       decoration: InputDecoration(
                         labelText: l10n.printingInitialWeightLabel,
                         border: InputBorder.none,
+                        filled: false,
                         contentPadding: EdgeInsets.zero,
                       ),
                       validator: (v) {
@@ -517,6 +520,7 @@ class _PrintingSpoolCreateScreenState
                             color: colors.inkMuted,
                           ),
                           border: InputBorder.none,
+                          filled: false,
                           contentPadding: EdgeInsets.zero,
                         ),
                         validator: (v) {
@@ -547,6 +551,7 @@ class _PrintingSpoolCreateScreenState
                       decoration: InputDecoration(
                         labelText: l10n.printingPriceFieldLabel,
                         border: InputBorder.none,
+                        filled: false,
                         contentPadding: EdgeInsets.zero,
                       ),
                       validator: (v) {
@@ -596,6 +601,7 @@ class _PrintingSpoolCreateScreenState
                       decoration: InputDecoration(
                         labelText: l10n.printingNotesFieldLabel,
                         border: InputBorder.none,
+                        filled: false,
                         contentPadding: EdgeInsets.zero,
                       ),
                     ),
