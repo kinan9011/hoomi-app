@@ -79,8 +79,16 @@ class BudgetProgressSummary extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final ratio = progress.percent / 100;
     final color = budgetProgressColor(ratio, colors);
-    final spent = formatExpensesMoney(context, progress.spentMajor, currency: currency);
-    final limit = formatExpensesMoney(context, progress.limitMajor, currency: currency);
+    final spent = formatExpensesMoney(
+      context,
+      progress.spentMajor,
+      currency: currency,
+    );
+    final limit = formatExpensesMoney(
+      context,
+      progress.limitMajor,
+      currency: currency,
+    );
     final remaining = progress.remainingMajor;
     final percentText = NumberFormat.decimalPatternDigits(
       locale: Localizations.localeOf(context).toLanguageTag(),
@@ -384,7 +392,11 @@ class _BudgetTile extends ConsumerWidget {
               if (progress == null) ...[
                 const SizedBox(height: HoomiSpacing.xs),
                 Text(
-                  formatExpensesMoney(context, budget.amount, currency: budget.currency),
+                  formatExpensesMoney(
+                    context,
+                    budget.amount,
+                    currency: budget.currency,
+                  ),
                   style: TextStyle(fontSize: 12, color: colors.inkMuted),
                 ),
               ],

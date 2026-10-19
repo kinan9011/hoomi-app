@@ -222,9 +222,7 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
   /// restored (unless a newer fetch already replaced them).
   Future<void> deleteEntry(String id) async {
     final previous = state.entries;
-    final remaining = previous
-        .where((e) => e.id != id)
-        .toList(growable: false);
+    final remaining = previous.where((e) => e.id != id).toList(growable: false);
     _fetchSeq++;
     state = state.copyWith(
       mutationStatus: MealPlanMutationStatus.submitting,
@@ -241,9 +239,7 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
       state = state.copyWith(
         entries: previous,
         byDate: _groupByDate(previous),
-        status: previous.isEmpty
-            ? state.status
-            : MealPlanCalendarStatus.loaded,
+        status: previous.isEmpty ? state.status : MealPlanCalendarStatus.loaded,
       );
     }
 

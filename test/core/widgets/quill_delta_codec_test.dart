@@ -28,7 +28,9 @@ void main() {
         (op) => (op['attributes'] as Map?)?.containsKey('bold') == true,
       );
       expect(hasBold, isTrue, reason: 'bold attribute should survive: $out');
-      final hasPlain = ops.any((op) => (op['insert'] as String).contains('flour'));
+      final hasPlain = ops.any(
+        (op) => (op['insert'] as String).contains('flour'),
+      );
       expect(hasPlain, isTrue);
     });
 

@@ -873,6 +873,7 @@ class _TagNameEditor extends StatefulWidget {
   final String title;
   final String helper;
   final String actionLabel;
+
   /// Read after a failed submit, so it can name the server's reason.
   final String Function() failureMessage;
   final String initialName;

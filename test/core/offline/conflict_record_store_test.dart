@@ -76,10 +76,7 @@ void main() {
       final all = await db.select(db.conflictRecords).get();
       expect(all, hasLength(1));
       expect(all.single.reviewedAt, reviewedAt.millisecondsSinceEpoch);
-      expect(
-        await store.unreviewedForGroup(groupId: 1),
-        isEmpty,
-      );
+      expect(await store.unreviewedForGroup(groupId: 1), isEmpty);
     });
 
     test('unreviewedForGroup scopes by group and reviewedAt', () async {

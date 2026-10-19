@@ -19,9 +19,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(RequestOptions(path: '/api/v1/items/x/attachments'));
-    registerFallbackValue(
-      AttachmentUploadProgress(uploadedOffset: 0),
-    );
+    registerFallbackValue(AttachmentUploadProgress(uploadedOffset: 0));
   });
 
   group('runAttachmentResume', () {
@@ -40,8 +38,7 @@ void main() {
       String? path,
       int groupId = 1,
     }) async {
-      final resolvedPath = path ??
-          '${Directory.systemTemp.path}/$uploadId.bin';
+      final resolvedPath = path ?? '${Directory.systemTemp.path}/$uploadId.bin';
       // ponytail: real file existence matters for the missing-file
       // diagnostics path; tests below explicitly create or skip files.
       if (path != null) {
@@ -59,7 +56,9 @@ void main() {
           if (await file.exists()) await file.delete();
         });
       }
-      await db.into(db.attachmentUploadEntries).insert(
+      await db
+          .into(db.attachmentUploadEntries)
+          .insert(
             AttachmentUploadEntriesCompanion.insert(
               uploadId: uploadId,
               groupId: groupId,
@@ -83,19 +82,17 @@ void main() {
       });
       final dio = _MockDio();
 
-      final result = await runAttachmentResume(
-        dio: dio,
-        db: db,
-        groupId: 1,
-      );
+      final result = await runAttachmentResume(dio: dio, db: db, groupId: 1);
 
       expect(result, isTrue);
-      verifyNever(() => dio.post(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          ));
+      verifyNever(
+        () => dio.post(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
       expect(await db.select(db.attachmentUploadEntries).get(), isEmpty);
     });
 
@@ -104,182 +101,169 @@ void main() {
       FlutterSecureStorage.setMockInitialValues(<String, String>{});
       final dio = _MockDio();
 
-      final result = await runAttachmentResume(
-        dio: dio,
-        db: db,
-        groupId: 1,
-      );
+      final result = await runAttachmentResume(dio: dio, db: db, groupId: 1);
 
       expect(result, isTrue);
-      verifyNever(() => dio.post(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          ));
-    });
-
-    test('no active group (groupId <= 0) makes the resume bail out cleanly',
-        () async {
-      SharedPreferences.setMockInitialValues({});
-      FlutterSecureStorage.setMockInitialValues({'auth_token': 'token'});
-      final dio = _MockDio();
-
-      final result = await runAttachmentResume(
-        dio: dio,
-        db: db,
-        groupId: 0,
+      verifyNever(
+        () => dio.post(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       );
-
-      expect(result, isTrue);
-      verifyNever(() => dio.post(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          ));
     });
 
     test(
-      'normal path drains pending attachments through the queue/worker pair '
-      'after the sync-pull cache refresh',
+      'no active group (groupId <= 0) makes the resume bail out cleanly',
       () async {
         SharedPreferences.setMockInitialValues({});
         FlutterSecureStorage.setMockInitialValues({'auth_token': 'token'});
-        await enqueueAttachment('upload-1');
-        await enqueueAttachment('upload-2');
-
-        // ponytail: swap Dio's post() with a permissive stub so the
-        // production Dio transport exercises the same code path without
-        // needing a real multipart transport. The transport uses
-        // `<void>` as the response type, so the mock must match.
         final dio = _MockDio();
-        when(
-          () => dio.post<void>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenAnswer(
-          (_) async => Response<void>(
-            requestOptions: RequestOptions(path: '/api/v1/items/x/attachments'),
-            statusCode: 200,
-          ),
-        );
 
-        final result = await runAttachmentResume(
-          dio: dio,
-          db: db,
-          groupId: 1,
-        );
+        final result = await runAttachmentResume(dio: dio, db: db, groupId: 0);
 
         expect(result, isTrue);
-        final rows = await db.select(db.attachmentUploadEntries).get();
-        expect(rows, hasLength(2));
-        for (final row in rows) {
-          expect(row.status, 'completed',
-              reason: 'lastError=${row.lastError}');
-          expect(row.uploadedOffset, 10);
-          expect(row.lastError, isNull);
-          expect(row.updatedAt, greaterThan(0));
-        }
-        verify(
-          () => dio.post<void>(
+        verifyNever(
+          () => dio.post(
             any(),
             data: any(named: 'data'),
             options: any(named: 'options'),
             cancelToken: any(named: 'cancelToken'),
           ),
-        ).called(2);
+        );
       },
     );
 
-    test('returns true even when the worker throws (best-effort contract)',
-        () async {
+    test('normal path drains pending attachments through the queue/worker pair '
+        'after the sync-pull cache refresh', () async {
       SharedPreferences.setMockInitialValues({});
       FlutterSecureStorage.setMockInitialValues({'auth_token': 'token'});
-      // Enqueue an attachment whose target entity type is unsupported —
-      // DioAttachmentUploadTransport throws StateError on non-item targets,
-      // simulating a transient failure that must not break the contract.
-      final file = File('${Directory.systemTemp.path}/unsupported');
-      await file.writeAsBytes(List<int>.filled(10, 1));
-      addTearDown(() async {
-        if (await file.exists()) await file.delete();
-      });
-      await db.into(db.attachmentUploadEntries).insert(
-            AttachmentUploadEntriesCompanion.insert(
-              uploadId: 'unsupported-1',
-              groupId: 1,
-              sessionId: const Value(null),
-              localFilePath: file.path,
-              // 'meter' is unsupported by the current transport; the worker
-              // marks the row failed with a persisted error/timestamp.
-              targetEntityType: 'meter',
-              targetEntityId: 'meter-1',
-              byteSize: 10,
-              createdAt: DateTime.utc(2026, 7, 25, 12).millisecondsSinceEpoch,
-              updatedAt: DateTime.utc(2026, 7, 25, 12).millisecondsSinceEpoch,
-            ),
-          );
+      await enqueueAttachment('upload-1');
+      await enqueueAttachment('upload-2');
 
+      // ponytail: swap Dio's post() with a permissive stub so the
+      // production Dio transport exercises the same code path without
+      // needing a real multipart transport. The transport uses
+      // `<void>` as the response type, so the mock must match.
       final dio = _MockDio();
-      final result = await runAttachmentResume(
-        dio: dio,
-        db: db,
-        groupId: 1,
+      when(
+        () => dio.post<void>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => Response<void>(
+          requestOptions: RequestOptions(path: '/api/v1/items/x/attachments'),
+          statusCode: 200,
+        ),
       );
 
+      final result = await runAttachmentResume(dio: dio, db: db, groupId: 1);
+
       expect(result, isTrue);
-      final failedRow = await (db.select(db.attachmentUploadEntries)
-            ..where((t) => t.uploadId.equals('unsupported-1')))
-          .getSingle();
-      expect(failedRow.status, 'failed');
-      expect(failedRow.lastError, isNotNull);
-      expect(failedRow.lastError, contains('meter'));
+      final rows = await db.select(db.attachmentUploadEntries).get();
+      expect(rows, hasLength(2));
+      for (final row in rows) {
+        expect(row.status, 'completed', reason: 'lastError=${row.lastError}');
+        expect(row.uploadedOffset, 10);
+        expect(row.lastError, isNull);
+        expect(row.updatedAt, greaterThan(0));
+      }
+      verify(
+        () => dio.post<void>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(2);
     });
 
     test(
-      'persists updatedAt and lastError so the foreground UI diagnostics '
-      'reflect the background attempt',
+      'returns true even when the worker throws (best-effort contract)',
       () async {
         SharedPreferences.setMockInitialValues({});
         FlutterSecureStorage.setMockInitialValues({'auth_token': 'token'});
-        final missingPath = '${Directory.systemTemp.path}/never-uploaded.bin';
-        // Intentionally NOT creating the file so the worker marks it failed
-        // with a permanent 'Local file is missing' diagnostic.
-        await db.into(db.attachmentUploadEntries).insert(
+        // Enqueue an attachment whose target entity type is unsupported —
+        // DioAttachmentUploadTransport throws StateError on non-item targets,
+        // simulating a transient failure that must not break the contract.
+        final file = File('${Directory.systemTemp.path}/unsupported');
+        await file.writeAsBytes(List<int>.filled(10, 1));
+        addTearDown(() async {
+          if (await file.exists()) await file.delete();
+        });
+        await db
+            .into(db.attachmentUploadEntries)
+            .insert(
               AttachmentUploadEntriesCompanion.insert(
-                uploadId: 'missing-1',
+                uploadId: 'unsupported-1',
                 groupId: 1,
                 sessionId: const Value(null),
-                localFilePath: missingPath,
-                targetEntityType: 'item',
-                targetEntityId: 'item-missing',
+                localFilePath: file.path,
+                // 'meter' is unsupported by the current transport; the worker
+                // marks the row failed with a persisted error/timestamp.
+                targetEntityType: 'meter',
+                targetEntityId: 'meter-1',
                 byteSize: 10,
-                createdAt: DateTime.utc(2026, 6, 1).millisecondsSinceEpoch,
-                updatedAt: DateTime.utc(2026, 6, 1).millisecondsSinceEpoch,
+                createdAt: DateTime.utc(2026, 7, 25, 12).millisecondsSinceEpoch,
+                updatedAt: DateTime.utc(2026, 7, 25, 12).millisecondsSinceEpoch,
               ),
             );
 
         final dio = _MockDio();
-        final result = await runAttachmentResume(
-          dio: dio,
-          db: db,
-          groupId: 1,
-        );
+        final result = await runAttachmentResume(dio: dio, db: db, groupId: 1);
 
         expect(result, isTrue);
-        final row = await (db.select(db.attachmentUploadEntries)
-              ..where((t) => t.uploadId.equals('missing-1')))
-            .getSingle();
-        expect(row.status, 'failed');
-        expect(row.lastError, contains('Local file is missing'));
-        // Foreground diagnostics rely on updatedAt > 0; ensure the
-        // background attempt actually wrote a fresh timestamp.
-        expect(row.updatedAt, greaterThan(DateTime.utc(2026, 6, 1)
-            .millisecondsSinceEpoch));
+        final failedRow = await (db.select(
+          db.attachmentUploadEntries,
+        )..where((t) => t.uploadId.equals('unsupported-1'))).getSingle();
+        expect(failedRow.status, 'failed');
+        expect(failedRow.lastError, isNotNull);
+        expect(failedRow.lastError, contains('meter'));
       },
     );
+
+    test('persists updatedAt and lastError so the foreground UI diagnostics '
+        'reflect the background attempt', () async {
+      SharedPreferences.setMockInitialValues({});
+      FlutterSecureStorage.setMockInitialValues({'auth_token': 'token'});
+      final missingPath = '${Directory.systemTemp.path}/never-uploaded.bin';
+      // Intentionally NOT creating the file so the worker marks it failed
+      // with a permanent 'Local file is missing' diagnostic.
+      await db
+          .into(db.attachmentUploadEntries)
+          .insert(
+            AttachmentUploadEntriesCompanion.insert(
+              uploadId: 'missing-1',
+              groupId: 1,
+              sessionId: const Value(null),
+              localFilePath: missingPath,
+              targetEntityType: 'item',
+              targetEntityId: 'item-missing',
+              byteSize: 10,
+              createdAt: DateTime.utc(2026, 6, 1).millisecondsSinceEpoch,
+              updatedAt: DateTime.utc(2026, 6, 1).millisecondsSinceEpoch,
+            ),
+          );
+
+      final dio = _MockDio();
+      final result = await runAttachmentResume(dio: dio, db: db, groupId: 1);
+
+      expect(result, isTrue);
+      final row = await (db.select(
+        db.attachmentUploadEntries,
+      )..where((t) => t.uploadId.equals('missing-1'))).getSingle();
+      expect(row.status, 'failed');
+      expect(row.lastError, contains('Local file is missing'));
+      // Foreground diagnostics rely on updatedAt > 0; ensure the
+      // background attempt actually wrote a fresh timestamp.
+      expect(
+        row.updatedAt,
+        greaterThan(DateTime.utc(2026, 6, 1).millisecondsSinceEpoch),
+      );
+    });
   });
 }

@@ -379,9 +379,7 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
           : await _repository.unarchiveList(id, cancelToken: _cancelToken);
       if (!mounted) return true;
       state = state.copyWith(
-        items: [
-          for (final list in state.items) list.id == id ? updated : list,
-        ],
+        items: [for (final list in state.items) list.id == id ? updated : list],
         archiveStatus: ShoppingMutationStatus.success,
       );
       return true;

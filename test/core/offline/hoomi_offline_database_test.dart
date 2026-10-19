@@ -27,16 +27,18 @@ void main() {
     });
 
     test('insert + read back a cached entity row', () async {
-      await db.into(db.cachedEntities).insert(
-        CachedEntitiesCompanion.insert(
-          id: 'row-1',
-          groupId: 1,
-          entityType: 'item',
-          entityId: 'item-1',
-          payloadJson: '{"id":"item-1","name":"Drill"}',
-          updatedAt: 1700000000,
-        ),
-      );
+      await db
+          .into(db.cachedEntities)
+          .insert(
+            CachedEntitiesCompanion.insert(
+              id: 'row-1',
+              groupId: 1,
+              entityType: 'item',
+              entityId: 'item-1',
+              payloadJson: '{"id":"item-1","name":"Drill"}',
+              updatedAt: 1700000000,
+            ),
+          );
 
       final rows = await db.select(db.cachedEntities).get();
       expect(rows, hasLength(1));
@@ -49,14 +51,16 @@ void main() {
     });
 
     test('insert + read back a sync cursor row', () async {
-      await db.into(db.syncCursors).insert(
-        SyncCursorsCompanion.insert(
-          key: 'items:list:updated_since',
-          groupId: 1,
-          value: '1700000000',
-          updatedAt: 1700000000,
-        ),
-      );
+      await db
+          .into(db.syncCursors)
+          .insert(
+            SyncCursorsCompanion.insert(
+              key: 'items:list:updated_since',
+              groupId: 1,
+              value: '1700000000',
+              updatedAt: 1700000000,
+            ),
+          );
 
       final row = await (db.select(
         db.syncCursors,
@@ -65,27 +69,31 @@ void main() {
       expect(row.value, '1700000000');
     });
 
-    test('insert + read back an outbox placeholder row (schemaVersion=2)',
-        () async {
-      await db.into(db.outboxEntries).insert(
-        OutboxEntriesCompanion.insert(
-          id: 'outbox-1',
-          groupId: 1,
-          entityType: 'item',
-          operation: 'create',
-          payloadJson: '{"id":"item-1","name":"Drill"}',
-          createdAt: 1700000000,
-        ),
-      );
+    test(
+      'insert + read back an outbox placeholder row (schemaVersion=2)',
+      () async {
+        await db
+            .into(db.outboxEntries)
+            .insert(
+              OutboxEntriesCompanion.insert(
+                id: 'outbox-1',
+                groupId: 1,
+                entityType: 'item',
+                operation: 'create',
+                payloadJson: '{"id":"item-1","name":"Drill"}',
+                createdAt: 1700000000,
+              ),
+            );
 
-      final row = await (db.select(
-        db.outboxEntries,
-      )..where((t) => t.id.equals('outbox-1'))).getSingle();
-      expect(row.groupId, 1);
-      expect(row.entityType, 'item');
-      expect(row.operation, 'create');
-      expect(row.attempts, 0);
-    });
+        final row = await (db.select(
+          db.outboxEntries,
+        )..where((t) => t.id.equals('outbox-1'))).getSingle();
+        expect(row.groupId, 1);
+        expect(row.entityType, 'item');
+        expect(row.operation, 'create');
+        expect(row.attempts, 0);
+      },
+    );
   });
 
   group('AppDatabase (file-backed)', () {

@@ -49,11 +49,7 @@ void main() {
     test('never exceeds a custom maxDelaySeconds', () {
       final random = Random.secure();
       for (var i = 0; i < 200; i++) {
-        final delay = computeBackoff(
-          8,
-          maxDelaySeconds: 10,
-          random: random,
-        );
+        final delay = computeBackoff(8, maxDelaySeconds: 10, random: random);
         expect(delay, lessThanOrEqualTo(10));
       }
     });

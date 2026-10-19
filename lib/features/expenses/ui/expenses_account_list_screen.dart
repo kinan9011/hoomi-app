@@ -757,7 +757,11 @@ class _AccountCard extends StatelessWidget {
     final parsedColor = parseWalletColor(account.color, colors.accent);
     final iconColor = isInactive ? colors.warning : parsedColor;
     final iconBg = iconColor.withValues(alpha: 0.12);
-    final money = formatExpensesMoney(context, balance, currency: account.currency);
+    final money = formatExpensesMoney(
+      context,
+      balance,
+      currency: account.currency,
+    );
     final categoryLabel = account.category.isEmpty
         ? account.currency.toUpperCase()
         : '${walletCategoryLabel(l10n, account.category)} · '

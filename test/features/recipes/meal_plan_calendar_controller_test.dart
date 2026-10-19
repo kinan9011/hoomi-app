@@ -197,7 +197,8 @@ void main() {
       final repo = _MockMealPlanRepository();
       final queries = <MealPlanQuery>[];
       when(
-        () => repo.fetchMealPlans(any(), cancelToken: any(named: 'cancelToken')),
+        () =>
+            repo.fetchMealPlans(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((inv) async {
         queries.add(inv.positionalArguments.first as MealPlanQuery);
         return const <MealPlanOut>[];

@@ -16,10 +16,9 @@ void main() {
 
   AppearanceNotifier newNotifier() => AppearanceNotifier(InMemoryServerStore());
 
-  Future<AppearanceNotifier> newNotifierWithPrefs() async =>
-      AppearanceNotifier(
-        SharedPreferencesServerStore(await SharedPreferences.getInstance()),
-      );
+  Future<AppearanceNotifier> newNotifierWithPrefs() async => AppearanceNotifier(
+    SharedPreferencesServerStore(await SharedPreferences.getInstance()),
+  );
 
   test('default bottomBarStyle is parsed from Env.defaultBottomBarStyle', () {
     final n = newNotifier();
@@ -40,14 +39,17 @@ void main() {
     expect(prefs.getString('bottom_bar_style'), 'liquidGlass');
   });
 
-  test('load() reads persisted bottomBarStyle from SharedPreferences', () async {
-    SharedPreferences.setMockInitialValues(<String, Object>{
-      'bottom_bar_style': 'flat',
-    });
-    final n = await newNotifierWithPrefs();
-    await n.load();
-    expect(n.state.bottomBarStyle, HoomiBottomBarStyle.flat);
-  });
+  test(
+    'load() reads persisted bottomBarStyle from SharedPreferences',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        'bottom_bar_style': 'flat',
+      });
+      final n = await newNotifierWithPrefs();
+      await n.load();
+      expect(n.state.bottomBarStyle, HoomiBottomBarStyle.flat);
+    },
+  );
 
   test('load() falls back to notched on invalid persisted value', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{

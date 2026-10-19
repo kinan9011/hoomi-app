@@ -161,7 +161,11 @@ class _Header extends ConsumerWidget {
           Text(budget.name, style: textTheme.headlineSmall),
           const SizedBox(height: HoomiSpacing.xs),
           Text(
-            formatExpensesMoney(context, budget.amount, currency: budget.currency),
+            formatExpensesMoney(
+              context,
+              budget.amount,
+              currency: budget.currency,
+            ),
             style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: HoomiSpacing.sm),

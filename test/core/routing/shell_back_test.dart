@@ -36,9 +36,7 @@ GoRouter _router(String initialLocation) => GoRouter(
 );
 
 void main() {
-  testWidgets('pops a page pushed inside the branch navigator', (
-    tester,
-  ) async {
+  testWidgets('pops a page pushed inside the branch navigator', (tester) async {
     final router = _router('/root');
     addTearDown(router.dispose);
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));

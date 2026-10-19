@@ -63,19 +63,21 @@ void main() {
         ],
       },
     );
-    await tester.pumpWidget(MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('en'),
-      home: Scaffold(
-        body: TransactionCalendarView(
-          state: state,
-          onDayTap: (_) {},
-          onMonthChange: (_, _) {},
-          onRetry: () => retried++,
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        home: Scaffold(
+          body: TransactionCalendarView(
+            state: state,
+            onDayTap: (_) {},
+            onMonthChange: (_, _) {},
+            onRetry: () => retried++,
+          ),
         ),
       ),
-    ));
+    );
     expect(tester.takeException(), isNull);
     expect(find.textContaining('-1.23K'), findsOneWidget);
     expect(find.byTooltip('Previous month'), findsOneWidget);

@@ -151,10 +151,7 @@ void main() {
   group('OFFUX-01 banner states (D-02 + D-03)', () {
     test('all four mutually-exclusive states derive correctly', () {
       // offlineViewingCache: offline, no pending work
-      expect(
-        _snapshot(online: false).state,
-        isA<OfflineViewingCacheState>(),
-      );
+      expect(_snapshot(online: false).state, isA<OfflineViewingCacheState>());
       // offlinePendingChanges: offline + pending JSON or attachments
       expect(
         _snapshot(online: false, pendingChanges: 2).state,
@@ -166,8 +163,7 @@ void main() {
       );
       // syncing: active flush, pull, or attachment upload only
       expect(
-        _snapshot(syncState: SyncEngineState.flushing, pendingChanges: 2)
-            .state,
+        _snapshot(syncState: SyncEngineState.flushing, pendingChanges: 2).state,
         isA<SyncingState>(),
       );
       expect(
@@ -190,26 +186,22 @@ void main() {
       );
     });
 
-    test(
-      'spinner terminates: syncing transitions to hidden idle (D-03)',
-      () {
-        // While work is in flight the banner is `syncing`.
-        final flushing = _snapshot(
-          syncState: SyncEngineState.flushing,
-          pendingChanges: 1,
-          attachmentsActive: true,
-          totalWork: 3,
-        );
-        expect(flushing.state, isA<SyncingState>());
-        // Once the engine returns to idle and no attachment work is active,
-        // the banner disappears — no indeterminate spinner survives.
-        final idle = _snapshot();
-        expect(idle.state, equals(null));
-      },
-    );
+    test('spinner terminates: syncing transitions to hidden idle (D-03)', () {
+      // While work is in flight the banner is `syncing`.
+      final flushing = _snapshot(
+        syncState: SyncEngineState.flushing,
+        pendingChanges: 1,
+        attachmentsActive: true,
+        totalWork: 3,
+      );
+      expect(flushing.state, isA<SyncingState>());
+      // Once the engine returns to idle and no attachment work is active,
+      // the banner disappears — no indeterminate spinner survives.
+      final idle = _snapshot();
+      expect(idle.state, equals(null));
+    });
 
-    test('priority: error > active work > pending offline > cache (D-02)',
-        () {
+    test('priority: error > active work > pending offline > cache (D-02)', () {
       expect(
         _snapshot(
           online: false,
@@ -231,10 +223,7 @@ void main() {
         _snapshot(online: false, pendingChanges: 1).state,
         isA<OfflinePendingChangesState>(),
       );
-      expect(
-        _snapshot(online: false).state,
-        isA<OfflineViewingCacheState>(),
-      );
+      expect(_snapshot(online: false).state, isA<OfflineViewingCacheState>());
     });
   });
 
@@ -260,14 +249,19 @@ void main() {
             _itemJson(id: 'item-z', name: 'Zulu Lamp', purchasePrice: 20),
             _itemJson(id: 'item-a', name: 'Alpha Lamp', purchasePrice: 10),
             _itemJson(id: 'item-deleted', name: 'Deleted Lamp', deleted: true),
-            _itemJson(id: 'item-archived', name: 'Archived Lamp', archived: true),
+            _itemJson(
+              id: 'item-archived',
+              name: 'Archived Lamp',
+              archived: true,
+            ),
           ],
         },
       );
 
       // Force the network to fail so the local fallback runs.
-      when(() => inner.fetchItems(any(), cancelToken: any(named: 'cancelToken')))
-          .thenThrow(
+      when(
+        () => inner.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(
         DioException(
           requestOptions: RequestOptions(path: '/items'),
           type: DioExceptionType.connectionError,
@@ -277,10 +271,7 @@ void main() {
       // Search for "Lamp", non-archived → matches Alpha and Zulu only,
       // sorted by name ascending.
       final result = await cached.fetchItems(
-        const ItemsQuery(
-          search: 'Lamp',
-          sort: ItemsSort.name,
-        ),
+        const ItemsQuery(search: 'Lamp', sort: ItemsSort.name),
       );
       expect(result.items.map((i) => i.id), ['item-a', 'item-z']);
 
@@ -294,20 +285,22 @@ void main() {
   });
 
   group('OFFUX-03 manual resync + diagnostics single-flight (D-07)', () {
-    test('BannerRetryGuard coalesces duplicate retries into one flight',
-        () async {
-      final guard = BannerRetryGuard();
-      var calls = 0;
-      final shared = Future<void>.delayed(const Duration(milliseconds: 20));
-      Future<void> retry() async {
-        calls++;
-        await shared;
-      }
+    test(
+      'BannerRetryGuard coalesces duplicate retries into one flight',
+      () async {
+        final guard = BannerRetryGuard();
+        var calls = 0;
+        final shared = Future<void>.delayed(const Duration(milliseconds: 20));
+        Future<void> retry() async {
+          calls++;
+          await shared;
+        }
 
-      await Future.wait(<Future<void>>[guard.run(retry), guard.run(retry)]);
-      expect(calls, 1);
-      expect(guard.isRunning, isFalse);
-    });
+        await Future.wait(<Future<void>>[guard.run(retry), guard.run(retry)]);
+        expect(calls, 1);
+        expect(guard.isRunning, isFalse);
+      },
+    );
 
     test(
       'DiagnosticsRetryGuard coalesces duplicate manual resyncs into one flight',
@@ -331,10 +324,7 @@ void main() {
     test(
       'attachments never enter OutboxEntries — JSON outbox remains independent',
       () async {
-        final outbox = OutboxController(
-          db: db,
-          activeGroupId: () => groupId,
-        );
+        final outbox = OutboxController(db: db, activeGroupId: () => groupId);
         final queue = AttachmentUploadQueue(
           db: db,
           clock: () => DateTime.utc(2026, 7, 25, 12),
@@ -368,7 +358,9 @@ void main() {
         expect(outboxRows, isEmpty);
 
         // Attachment row exists independently.
-        final attachmentRows = await db.select(db.attachmentUploadEntries).get();
+        final attachmentRows = await db
+            .select(db.attachmentUploadEntries)
+            .get();
         expect(attachmentRows, hasLength(1));
         expect(attachmentRows.single.status, 'pending');
 
@@ -510,98 +502,102 @@ void main() {
     );
   });
 
-  group('OFFUX-05 background pre-sync via runAttachmentResume (D-15 + D-16)',
-      () {
+  group(
+    'OFFUX-05 background pre-sync via runAttachmentResume (D-15 + D-16)',
+    () {
+      test(
+        'background resume drains queue, persists updatedAt, and returns true',
+        () async {
+          // Seed an attachment in the same shared database.
+          final queue = AttachmentUploadQueue(
+            db: db,
+            clock: () => DateTime.utc(2026, 7, 25, 12),
+          );
+          final file = File('${Directory.systemTemp.path}/phase164-bg');
+          await file.writeAsBytes(List<int>.filled(10, 3));
+          addTearDown(() async {
+            if (await file.exists()) await file.delete();
+          });
+          await queue.enqueue(
+            uploadId: 'bg-1',
+            groupId: groupId,
+            sessionId: 'bg-session',
+            localFilePath: file.path,
+            targetEntityType: 'item',
+            targetEntityId: 'item-bg',
+            byteSize: 10,
+          );
+
+          // The background resume function reads force-offline / auth_token /
+          // active group from prefs + secure storage. Stub both so the gate
+          // checks pass and the worker actually runs.
+          SharedPreferences.setMockInitialValues({});
+          FlutterSecureStorage.setMockInitialValues({'auth_token': 'token'});
+
+          // Swap Dio's post() with a permissive stub so the production
+          // transport exercises the same code path without a real multipart
+          // transport. The transport uses `<void>` as the response type.
+          final dio = Dio(BaseOptions(baseUrl: 'https://example.invalid'));
+          final adapter = _PostAdapter();
+          dio.httpClientAdapter = adapter;
+
+          // Best-effort contract: returns true even if Dio throws.
+          final result = await runAttachmentResume(
+            dio: dio,
+            db: db,
+            groupId: groupId,
+          );
+          expect(result, isTrue);
+          expect(adapter.calls, 1);
+
+          // Row reached completed — proving runAttachmentResume is the entry
+          // point that the WorkManager sync-pull task wires in.
+          final rows = await queue.listAll(groupId: groupId);
+          expect(rows.single.status, AttachmentUploadStatus.completed);
+          expect(rows.single.uploadedOffset, 10);
+        },
+      );
+    },
+  );
+
+  group('OFFUX-04 group isolation', () {
     test(
-      'background resume drains queue, persists updatedAt, and returns true',
+      'attachment rows for different groupIds do not bleed across groups',
       () async {
-        // Seed an attachment in the same shared database.
         final queue = AttachmentUploadQueue(
           db: db,
           clock: () => DateTime.utc(2026, 7, 25, 12),
         );
-        final file = File('${Directory.systemTemp.path}/phase164-bg');
-        await file.writeAsBytes(List<int>.filled(10, 3));
-        addTearDown(() async {
-          if (await file.exists()) await file.delete();
-        });
         await queue.enqueue(
-          uploadId: 'bg-1',
-          groupId: groupId,
-          sessionId: 'bg-session',
-          localFilePath: file.path,
+          uploadId: 'g1-1',
+          groupId: 1,
+          sessionId: null,
+          localFilePath: '/tmp/g1',
           targetEntityType: 'item',
-          targetEntityId: 'item-bg',
+          targetEntityId: 'item-1',
+          byteSize: 10,
+        );
+        await queue.enqueue(
+          uploadId: 'g2-1',
+          groupId: 2,
+          sessionId: null,
+          localFilePath: '/tmp/g2',
+          targetEntityType: 'item',
+          targetEntityId: 'item-2',
           byteSize: 10,
         );
 
-        // The background resume function reads force-offline / auth_token /
-        // active group from prefs + secure storage. Stub both so the gate
-        // checks pass and the worker actually runs.
-        SharedPreferences.setMockInitialValues({});
-        FlutterSecureStorage.setMockInitialValues({'auth_token': 'token'});
+        final groupOne = await queue.listAll(groupId: 1);
+        final groupTwo = await queue.listAll(groupId: 2);
+        expect(groupOne.map((r) => r.uploadId), ['g1-1']);
+        expect(groupTwo.map((r) => r.uploadId), ['g2-1']);
 
-        // Swap Dio's post() with a permissive stub so the production
-        // transport exercises the same code path without a real multipart
-        // transport. The transport uses `<void>` as the response type.
-        final dio = Dio(BaseOptions(baseUrl: 'https://example.invalid'));
-        final adapter = _PostAdapter();
-        dio.httpClientAdapter = adapter;
-
-        // Best-effort contract: returns true even if Dio throws.
-        final result = await runAttachmentResume(
-          dio: dio,
-          db: db,
-          groupId: groupId,
-        );
-        expect(result, isTrue);
-        expect(adapter.calls, 1);
-
-        // Row reached completed — proving runAttachmentResume is the entry
-        // point that the WorkManager sync-pull task wires in.
-        final rows = await queue.listAll(groupId: groupId);
-        expect(rows.single.status, AttachmentUploadStatus.completed);
-        expect(rows.single.uploadedOffset, 10);
+        final failedOne = await queue.listFailed(groupId: 1);
+        final failedTwo = await queue.listFailed(groupId: 2);
+        expect(failedOne, isEmpty);
+        expect(failedTwo, isEmpty);
       },
     );
-  });
-
-  group('OFFUX-04 group isolation', () {
-    test('attachment rows for different groupIds do not bleed across groups',
-        () async {
-      final queue = AttachmentUploadQueue(
-        db: db,
-        clock: () => DateTime.utc(2026, 7, 25, 12),
-      );
-      await queue.enqueue(
-        uploadId: 'g1-1',
-        groupId: 1,
-        sessionId: null,
-        localFilePath: '/tmp/g1',
-        targetEntityType: 'item',
-        targetEntityId: 'item-1',
-        byteSize: 10,
-      );
-      await queue.enqueue(
-        uploadId: 'g2-1',
-        groupId: 2,
-        sessionId: null,
-        localFilePath: '/tmp/g2',
-        targetEntityType: 'item',
-        targetEntityId: 'item-2',
-        byteSize: 10,
-      );
-
-      final groupOne = await queue.listAll(groupId: 1);
-      final groupTwo = await queue.listAll(groupId: 2);
-      expect(groupOne.map((r) => r.uploadId), ['g1-1']);
-      expect(groupTwo.map((r) => r.uploadId), ['g2-1']);
-
-      final failedOne = await queue.listFailed(groupId: 1);
-      final failedTwo = await queue.listFailed(groupId: 2);
-      expect(failedOne, isEmpty);
-      expect(failedTwo, isEmpty);
-    });
   });
 
   group('D-17 dead-network timeout fallback', () {
@@ -624,14 +620,13 @@ void main() {
             'page': 1,
             'pageSize': 25,
             'total': 1,
-            'items': [
-              _itemJson(id: 'item-cache', name: 'Cached Lamp'),
-            ],
+            'items': [_itemJson(id: 'item-cache', name: 'Cached Lamp')],
           },
         );
 
-        when(() => inner.fetchItems(any(), cancelToken: any(named: 'cancelToken')))
-            .thenThrow(
+        when(
+          () => inner.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+        ).thenThrow(
           DioException(
             requestOptions: RequestOptions(path: '/items'),
             type: DioExceptionType.connectionTimeout,

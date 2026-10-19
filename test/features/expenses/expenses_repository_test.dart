@@ -324,25 +324,27 @@ void main() {
       },
     );
 
-    test('updateTransaction PUTs /transactions/{id} (backend has no PATCH)',
-        () async {
-      adapter.onPut = (_, body) {
-        adapter.lastPutBody = body;
-        return {
-          'id': 'tx1',
-          'type': 'expense',
-          'accountId': 'a1',
-          'amount': '1250',
+    test(
+      'updateTransaction PUTs /transactions/{id} (backend has no PATCH)',
+      () async {
+        adapter.onPut = (_, body) {
+          adapter.lastPutBody = body;
+          return {
+            'id': 'tx1',
+            'type': 'expense',
+            'accountId': 'a1',
+            'amount': '1250',
+          };
         };
-      };
-      final out = await repo.updateTransaction(
-        'tx1',
-        const TransactionUpdate(amount: '1250'),
-      );
-      expect(out.amount, '1250');
-      expect(adapter.lastPut, '/api/v1/expenses/transactions/tx1');
-      expect((adapter.lastPutBody as Map)['amount'], '1250');
-    });
+        final out = await repo.updateTransaction(
+          'tx1',
+          const TransactionUpdate(amount: '1250'),
+        );
+        expect(out.amount, '1250');
+        expect(adapter.lastPut, '/api/v1/expenses/transactions/tx1');
+        expect((adapter.lastPutBody as Map)['amount'], '1250');
+      },
+    );
 
     test('setTransactionLocation PUTs /transactions/{id}/location', () async {
       adapter.onPut = (_, body) {

@@ -301,7 +301,9 @@ void main() {
             operation: OutboxOperation.update.value,
             payloadJson: jsonEncode(payload),
             createdAt: 1,
-            baselineUpdatedAt: Value(DateTime.utc(2026, 7, 1).millisecondsSinceEpoch),
+            baselineUpdatedAt: Value(
+              DateTime.utc(2026, 7, 1).millisecondsSinceEpoch,
+            ),
           ),
         );
 

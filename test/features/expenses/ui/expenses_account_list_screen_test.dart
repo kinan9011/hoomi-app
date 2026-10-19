@@ -112,10 +112,7 @@ void main() {
       expect(walletAmountToMinorUnits('1.234,56'), '123456');
       expect(walletAmountToMinorUnits('1,234.56'), '123456');
       expect(walletAmountToMinorUnits('1.234'), '123400');
-      expect(
-        walletAmountToMinorUnits('1.234', decimalSeparator: '.'),
-        '123',
-      );
+      expect(walletAmountToMinorUnits('1.234', decimalSeparator: '.'), '123');
       expect(
         walletAmountToMinorUnits('1.234', decimalSeparator: ','),
         '123400',

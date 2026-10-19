@@ -91,10 +91,7 @@ class ReauthCredentials {
   final String? password;
   final String? code;
 
-  Map<String, String> toJson() => {
-    'password': ?password,
-    'code': ?code,
-  };
+  Map<String, String> toJson() => {'password': ?password, 'code': ?code};
 }
 
 /// An active user session — returned by GET /api/v1/users/self/sessions.

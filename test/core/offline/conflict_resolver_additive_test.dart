@@ -5,17 +5,19 @@ void main() {
   final resolver = ConflictResolver();
 
   group('spool /use additive merge (D-11)', () {
-    test('server consumed more, local also consumed: merged = server + delta',
-        () {
-      final r = resolver.resolvePhysicalCounter(
-        currentServerValue: 100,
-        localValue: 80,
-        baselineValue: 95,
-      );
-      final merge = r as AdditiveMerge;
-      expect(merge.localDelta, closeTo(-15, 1e-9));
-      expect(merge.mergedValue, closeTo(85, 1e-9));
-    });
+    test(
+      'server consumed more, local also consumed: merged = server + delta',
+      () {
+        final r = resolver.resolvePhysicalCounter(
+          currentServerValue: 100,
+          localValue: 80,
+          baselineValue: 95,
+        );
+        final merge = r as AdditiveMerge;
+        expect(merge.localDelta, closeTo(-15, 1e-9));
+        expect(merge.mergedValue, closeTo(85, 1e-9));
+      },
+    );
 
     test('server only consumed: merged = currentServerValue', () {
       final r = resolver.resolvePhysicalCounter(
@@ -41,21 +43,23 @@ void main() {
   });
 
   group('spool /measure additive merge (D-11)', () {
-    test('gross reading captures baseline; delta applied against server total',
-        () {
-      // Baseline 100g at enqueue. Local measure reports 92g. Server has
-      // already moved on to 88g independently. The merged value is
-      // 88 + (92 - 100) = 80g — the local 8g consumption is applied to
-      // the live server total, not summed absolutely.
-      final r = resolver.resolvePhysicalCounter(
-        currentServerValue: 88,
-        localValue: 92,
-        baselineValue: 100,
-      );
-      final merge = r as AdditiveMerge;
-      expect(merge.localDelta, closeTo(-8, 1e-9));
-      expect(merge.mergedValue, closeTo(80, 1e-9));
-    });
+    test(
+      'gross reading captures baseline; delta applied against server total',
+      () {
+        // Baseline 100g at enqueue. Local measure reports 92g. Server has
+        // already moved on to 88g independently. The merged value is
+        // 88 + (92 - 100) = 80g — the local 8g consumption is applied to
+        // the live server total, not summed absolutely.
+        final r = resolver.resolvePhysicalCounter(
+          currentServerValue: 88,
+          localValue: 92,
+          baselineValue: 100,
+        );
+        final merge = r as AdditiveMerge;
+        expect(merge.localDelta, closeTo(-8, 1e-9));
+        expect(merge.mergedValue, closeTo(80, 1e-9));
+      },
+    );
   });
 
   group('utility meter reading additive merge (D-12)', () {
@@ -116,15 +120,17 @@ void main() {
       (server: 1.0, local: 1.0, baseline: 1.0, expected: 1.0),
     ];
     for (final c in cases) {
-      test('merged = ${c.server} + (${c.local} - ${c.baseline}) = ${c.expected}',
-          () {
-        final r = resolver.resolvePhysicalCounter(
-          currentServerValue: c.server,
-          localValue: c.local,
-          baselineValue: c.baseline,
-        );
-        expect((r as AdditiveMerge).mergedValue, closeTo(c.expected, 1e-9));
-      });
+      test(
+        'merged = ${c.server} + (${c.local} - ${c.baseline}) = ${c.expected}',
+        () {
+          final r = resolver.resolvePhysicalCounter(
+            currentServerValue: c.server,
+            localValue: c.local,
+            baselineValue: c.baseline,
+          );
+          expect((r as AdditiveMerge).mergedValue, closeTo(c.expected, 1e-9));
+        },
+      );
     }
   });
 }

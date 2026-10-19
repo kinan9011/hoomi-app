@@ -74,42 +74,59 @@ void main() {
       );
     }
 
-    test('no in-memory AND no stored token → propagate without refresh', () async {
-      when(() => mockStorage.read(key: any(named: 'key'))).thenAnswer((_) async => null);
-      final interceptor = AuthInterceptor(
-        dio: mockDio,
-        tokenStore: store,
-        readActiveToken: () async => null,
-        refreshToken: () async {
-          refreshCalls++;
-          return null;
-        },
-        onLogout: () async {
-          logoutCalls++;
-        },
-      );
-      final handler = _ErrorHandler();
+    test(
+      'no in-memory AND no stored token → propagate without refresh',
+      () async {
+        when(
+          () => mockStorage.read(key: any(named: 'key')),
+        ).thenAnswer((_) async => null);
+        final interceptor = AuthInterceptor(
+          dio: mockDio,
+          tokenStore: store,
+          readActiveToken: () async => null,
+          refreshToken: () async {
+            refreshCalls++;
+            return null;
+          },
+          onLogout: () async {
+            logoutCalls++;
+          },
+        );
+        final handler = _ErrorHandler();
 
-      await interceptor.onError(build401(), handler);
+        await interceptor.onError(build401(), handler);
 
-      expect(refreshCalls, 0,
-          reason: 'no token anywhere → refresh must not run');
-      expect(logoutCalls, 0,
-          reason: 'no token anywhere → logout must not run');
-      expect(handler.forwarded, isNotNull,
-          reason: 'original 401 must propagate to caller');
-    });
+        expect(
+          refreshCalls,
+          0,
+          reason: 'no token anywhere → refresh must not run',
+        );
+        expect(
+          logoutCalls,
+          0,
+          reason: 'no token anywhere → logout must not run',
+        );
+        expect(
+          handler.forwarded,
+          isNotNull,
+          reason: 'original 401 must propagate to caller',
+        );
+      },
+    );
 
     test('stored token but no in-memory → refresh IS attempted', () async {
-      when(() => mockStorage.read(key: any(named: 'key')))
-          .thenAnswer((_) async => 'Bearer stored-token');
+      when(
+        () => mockStorage.read(key: any(named: 'key')),
+      ).thenAnswer((_) async => 'Bearer stored-token');
       // Mock the retry fetch so the interceptor resolves the retried request
       // instead of falling through to the catch (which would logout).
       final response = Response<dynamic>(
         requestOptions: RequestOptions(path: '/api/v1/items'),
         statusCode: 200,
       );
-      when(() => mockDio.fetch<dynamic>(any())).thenAnswer((_) async => response);
+      when(
+        () => mockDio.fetch<dynamic>(any()),
+      ).thenAnswer((_) async => response);
       final interceptor = AuthInterceptor(
         dio: mockDio,
         tokenStore: store,
@@ -126,17 +143,27 @@ void main() {
 
       await interceptor.onError(build401(), handler);
 
-      expect(refreshCalls, 1,
-          reason: 'stored-but-not-in-memory must still attempt refresh');
-      expect(logoutCalls, 0,
-          reason: 'refresh succeeded + retry succeeded → no logout');
-      expect(handler.resolved, isTrue,
-          reason: 'handler must resolve with the retried response');
+      expect(
+        refreshCalls,
+        1,
+        reason: 'stored-but-not-in-memory must still attempt refresh',
+      );
+      expect(
+        logoutCalls,
+        0,
+        reason: 'refresh succeeded + retry succeeded → no logout',
+      );
+      expect(
+        handler.resolved,
+        isTrue,
+        reason: 'handler must resolve with the retried response',
+      );
     });
 
     test('SSE stream 401 → never invokes refresh or logout', () async {
-      when(() => mockStorage.read(key: any(named: 'key')))
-          .thenAnswer((_) async => 'Bearer in-memory-token');
+      when(
+        () => mockStorage.read(key: any(named: 'key')),
+      ).thenAnswer((_) async => 'Bearer in-memory-token');
       final interceptor = AuthInterceptor(
         dio: mockDio,
         tokenStore: store,
@@ -155,8 +182,11 @@ void main() {
 
       expect(refreshCalls, 0, reason: 'SSE 401 must not refresh');
       expect(logoutCalls, 0, reason: 'SSE 401 must not logout');
-      expect(handler.forwarded, isNotNull,
-          reason: 'SSE service owns its auth lifecycle; error must propagate');
+      expect(
+        handler.forwarded,
+        isNotNull,
+        reason: 'SSE service owns its auth lifecycle; error must propagate',
+      );
     });
   });
 }

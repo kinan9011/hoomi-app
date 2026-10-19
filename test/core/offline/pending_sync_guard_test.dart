@@ -23,15 +23,19 @@ void main() {
     });
 
     test('blocks client- prefixed ids', () {
-      expect(() => guard.assertReady('client-abc123'),
-          throwsA(isA<PendingSyncException>()));
+      expect(
+        () => guard.assertReady('client-abc123'),
+        throwsA(isA<PendingSyncException>()),
+      );
       expect(guard.isPending('client-abc123'), isTrue);
     });
 
     test('blocks server ids that are in the pending registry', () async {
       registry.markPending('item-pending');
-      expect(() => guard.assertReady('item-pending'),
-          throwsA(isA<PendingSyncException>()));
+      expect(
+        () => guard.assertReady('item-pending'),
+        throwsA(isA<PendingSyncException>()),
+      );
       expect(guard.isPending('item-pending'), isTrue);
     });
 

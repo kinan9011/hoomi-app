@@ -112,10 +112,7 @@ class NotificationLogController extends StateNotifier<NotificationLogState> {
     // A filter change while a load is in flight must not be overwritten by
     // the older, unfiltered result.
     final generation = ++_generation;
-    state = state.copyWith(
-      entries: const AsyncLoading(),
-      isLoadingMore: false,
-    );
+    state = state.copyWith(entries: const AsyncLoading(), isLoadingMore: false);
     if (state.notifierNames.isEmpty) unawaited(_loadNotifierNames());
     unawaited(_loadTopics());
     try {

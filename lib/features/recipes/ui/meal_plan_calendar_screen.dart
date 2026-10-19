@@ -168,8 +168,10 @@ class _MealPlanCalendarScreenState
       return DateFormat.yMMMM(locale).format(range.start);
     }
     final sameYear = range.start.year == range.end.year;
-    final start = (sameYear ? DateFormat.MMMd(locale) : DateFormat.yMMMd(locale))
-        .format(range.start);
+    final start =
+        (sameYear ? DateFormat.MMMd(locale) : DateFormat.yMMMd(locale)).format(
+          range.start,
+        );
     return '$start – ${DateFormat.yMMMd(locale).format(range.end)}';
   }
 

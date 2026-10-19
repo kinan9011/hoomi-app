@@ -222,7 +222,8 @@ class PaymentRepository {
             ..status = PurchaseStatus.error
             ..error = IAPError(
               source: kStoreReceiptErrorSource,
-              code: (e is AppException ? e.code : null) ??
+              code:
+                  (e is AppException ? e.code : null) ??
                   (retryLater ? 'store_unavailable' : 'store_receipt_invalid'),
               message: e is AppException ? e.message : '$e',
             );

@@ -51,10 +51,7 @@ void main() {
       expect(parseExpensesAmount('1.234,56'), 1234.56);
       // A lone grouping-looking separator depends on the locale.
       expect(parseExpensesAmount('1,234'), 1234);
-      expect(
-        parseExpensesAmount('1,234', decimalSeparator: ','),
-        1.234,
-      );
+      expect(parseExpensesAmount('1,234', decimalSeparator: ','), 1.234);
       expect(parseExpensesAmount('1.234', decimalSeparator: ','), 1234);
       expect(parseExpensesAmount(' 1 000 '), 1000);
     });

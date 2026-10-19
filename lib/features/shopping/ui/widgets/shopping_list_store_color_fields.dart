@@ -43,7 +43,8 @@ class ShoppingListStoreColorFields extends ConsumerWidget {
           decoration: InputDecoration(labelText: l10n.shoppingListStoreLabel),
           items: [
             DropdownMenuItem(value: '', child: Text(l10n.shoppingListNoStore)),
-            if (unknown) DropdownMenuItem(value: storeId, child: const Text('…')),
+            if (unknown)
+              DropdownMenuItem(value: storeId, child: const Text('…')),
             for (final store in stores)
               DropdownMenuItem(
                 value: store.id,
@@ -95,7 +96,9 @@ class _Swatch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final fill = hex.isEmpty ? scheme.surfaceContainerHighest : hexStringToColor(hex);
+    final fill = hex.isEmpty
+        ? scheme.surfaceContainerHighest
+        : hexStringToColor(hex);
     return Semantics(
       button: true,
       selected: selected,

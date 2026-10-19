@@ -29,7 +29,8 @@ class Pkce {
 
   final String verifier;
 
-  String get challenge => _base64Url(sha256.convert(ascii.encode(verifier)).bytes);
+  String get challenge =>
+      _base64Url(sha256.convert(ascii.encode(verifier)).bytes);
 
   static String _base64Url(List<int> bytes) =>
       base64UrlEncode(bytes).replaceAll('=', '');

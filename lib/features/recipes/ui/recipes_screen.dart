@@ -166,98 +166,99 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
               child: NotificationListener<ScrollNotification>(
                 onNotification: _maybeLoadMore,
                 child: CustomScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverPadding(
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      layout.startInset,
-                      HoomiSpacing.md,
-                      layout.endInset,
-                      0,
-                    ),
-                    sliver: SliverToBoxAdapter(
-                      child: _buildHeader(
-                        context,
-                        state,
-                        visibleRecipes.length,
-                        showInlinePrimaryAction: !showCompactFab,
-                      ),
-                    ),
-                  ),
-                  if (showInlineProgress)
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
                     SliverPadding(
                       padding: EdgeInsetsDirectional.fromSTEB(
                         layout.startInset,
-                        HoomiSpacing.sm,
+                        HoomiSpacing.md,
                         layout.endInset,
                         0,
                       ),
                       sliver: SliverToBoxAdapter(
-                        child: LinearProgressIndicator(
-                          key: const ValueKey('recipe-list-progress'),
-                          semanticsLabel: l10n.recipeListRefreshing,
+                        child: _buildHeader(
+                          context,
+                          state,
+                          visibleRecipes.length,
+                          showInlinePrimaryAction: !showCompactFab,
                         ),
                       ),
                     ),
-                  if (showStaleError)
+                    if (showInlineProgress)
+                      SliverPadding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          layout.startInset,
+                          HoomiSpacing.sm,
+                          layout.endInset,
+                          0,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: LinearProgressIndicator(
+                            key: const ValueKey('recipe-list-progress'),
+                            semanticsLabel: l10n.recipeListRefreshing,
+                          ),
+                        ),
+                      ),
+                    if (showStaleError)
+                      SliverPadding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          layout.startInset,
+                          HoomiSpacing.sm,
+                          layout.endInset,
+                          0,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: HoomiInlineErrorBanner(
+                            key: const ValueKey('recipe-list-stale-error'),
+                            message: l10n.recipeListRefreshFailed,
+                            retryLabel: l10n.tryLoadingAgain,
+                            onRetry: () => unawaited(_refresh()),
+                          ),
+                        ),
+                      ),
                     SliverPadding(
                       padding: EdgeInsetsDirectional.fromSTEB(
                         layout.startInset,
-                        HoomiSpacing.sm,
+                        HoomiSpacing.md,
                         layout.endInset,
-                        0,
+                        HoomiSpacing.md,
                       ),
-                      sliver: SliverToBoxAdapter(
-                        child: HoomiInlineErrorBanner(
-                          key: const ValueKey('recipe-list-stale-error'),
-                          message: l10n.recipeListRefreshFailed,
-                          retryLabel: l10n.tryLoadingAgain,
-                          onRetry: () => unawaited(_refresh()),
-                        ),
+                      sliver: _buildContent(
+                        state: state,
+                        recipes: visibleRecipes,
+                        availableWidth: layout.contentWidth,
+                        adaptiveWidth:
+                            layout.contentWidth + HoomiSpacing.md * 2,
+                        textScale: textScale,
+                        l10n: l10n,
                       ),
                     ),
-                  SliverPadding(
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      layout.startInset,
-                      HoomiSpacing.md,
-                      layout.endInset,
-                      HoomiSpacing.md,
-                    ),
-                    sliver: _buildContent(
-                      state: state,
-                      recipes: visibleRecipes,
-                      availableWidth: layout.contentWidth,
-                      adaptiveWidth: layout.contentWidth + HoomiSpacing.md * 2,
-                      textScale: textScale,
-                      l10n: l10n,
-                    ),
-                  ),
-                  if (state.hasMore && visibleRecipes.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: Center(
-                        child: state.isLoadingMore
-                            ? const Padding(
-                                padding: EdgeInsets.all(HoomiSpacing.md),
-                                child: CircularProgressIndicator(),
-                              )
-                            : TextButton(
-                                key: const ValueKey('recipe-list-load-more'),
-                                onPressed: () => unawaited(
-                                  ref
-                                      .read(
-                                        recipeListControllerProvider.notifier,
-                                      )
-                                      .loadMore(),
+                    if (state.hasMore && visibleRecipes.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: Center(
+                          child: state.isLoadingMore
+                              ? const Padding(
+                                  padding: EdgeInsets.all(HoomiSpacing.md),
+                                  child: CircularProgressIndicator(),
+                                )
+                              : TextButton(
+                                  key: const ValueKey('recipe-list-load-more'),
+                                  onPressed: () => unawaited(
+                                    ref
+                                        .read(
+                                          recipeListControllerProvider.notifier,
+                                        )
+                                        .loadMore(),
+                                  ),
+                                  child: Text(l10n.recipesListLoadMore),
                                 ),
-                                child: Text(l10n.recipesListLoadMore),
-                              ),
+                        ),
                       ),
-                    ),
-                  // Keeps the last card clear of the FAB.
-                  const SliverToBoxAdapter(child: SizedBox(height: 96)),
-                ],
+                    // Keeps the last card clear of the FAB.
+                    const SliverToBoxAdapter(child: SizedBox(height: 96)),
+                  ],
                 ),
               ),
             );

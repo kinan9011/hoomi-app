@@ -156,8 +156,7 @@ String apiCacheKey({
     return null;
   }
 
-  final scope =
-      '${header('authorization') ?? ''}|${header('x-tenant') ?? ''}';
+  final scope = '${header('authorization') ?? ''}|${header('x-tenant') ?? ''}';
   return sha256.convert(utf8.encode('$url|$scope')).toString();
 }
 

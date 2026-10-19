@@ -238,8 +238,8 @@ class _MealPlanDateRangePickerState
     final startFormat = sameYear
         ? DateFormat.MMMd(locale)
         : DateFormat.yMMMd(locale);
-    final rangeLabel = mealPlanDateKey(_range.start) ==
-            mealPlanDateKey(_range.end)
+    final rangeLabel =
+        mealPlanDateKey(_range.start) == mealPlanDateKey(_range.end)
         ? DateFormat.yMMMd(locale).format(_range.start)
         : '${startFormat.format(_range.start)} – '
               '${DateFormat.yMMMd(locale).format(_range.end)}';

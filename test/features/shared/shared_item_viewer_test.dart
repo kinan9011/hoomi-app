@@ -312,16 +312,16 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       repo.all = [
-          SharedItem.fromJson(
-            _summary(
-              'مثقاب كهربائي لاسلكي بطارية ليثيوم طويلة الاسم جدا',
-              assetId: '000-123',
-              location: 'المرآب الخلفي بجانب الحديقة والمخزن الكبير',
-              tags: ['أدوات', 'كهرباء'],
-              quantity: 3,
-            ),
+        SharedItem.fromJson(
+          _summary(
+            'مثقاب كهربائي لاسلكي بطارية ليثيوم طويلة الاسم جدا',
+            assetId: '000-123',
+            location: 'المرآب الخلفي بجانب الحديقة والمخزن الكبير',
+            tags: ['أدوات', 'كهرباء'],
+            quantity: 3,
           ),
-        ];
+        ),
+      ];
       await pump(tester, locale: const Locale('ar'), textScale: 2);
       expect(tester.takeException(), isNull);
       expect(

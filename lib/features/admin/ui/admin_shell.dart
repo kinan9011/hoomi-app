@@ -34,6 +34,7 @@ class AdminShell extends ConsumerWidget {
       if (!await confirmAdminLeave(context) || !context.mounted) return;
       context.go(Routes.dashboard_);
     }
+
     // Pending unblock requests; the badge hides while loading or on error.
     final pendingUnblocks =
         ref.watch(adminPendingUnblockCountProvider).valueOrNull ?? 0;

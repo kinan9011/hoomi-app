@@ -13,7 +13,9 @@ import 'package:mocktail/mocktail.dart';
 class MockAnalyticsRepository extends Mock implements AnalyticsRepository {}
 
 void _stubAllMethods(MockAnalyticsRepository mock) {
-  when(() => mock.fetchTagStats(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => <TagStat>[]);
+  when(
+    () => mock.fetchTagStats(cancelToken: any(named: 'cancelToken')),
+  ).thenAnswer((_) async => <TagStat>[]);
   when(
     () => mock.fetchLocationStats(cancelToken: any(named: 'cancelToken')),
   ).thenAnswer((_) async => <LocationStat>[]);

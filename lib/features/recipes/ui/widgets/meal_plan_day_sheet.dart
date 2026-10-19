@@ -67,9 +67,9 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
       ref.read(mealPlanCalendarControllerProvider(widget.rangeKey).notifier);
 
   List<MealPlanOut> get _dayEntries =>
-      ref.read(mealPlanCalendarControllerProvider(widget.rangeKey)).byDate[
-        _dateKey
-      ] ??
+      ref
+          .read(mealPlanCalendarControllerProvider(widget.rangeKey))
+          .byDate[_dateKey] ??
       const [];
 
   bool get _isBusy => _isSubmitting || _busyEntryId != null;
@@ -80,16 +80,16 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
     _selectedMealSlot = _suggestedSlot(_dayEntries);
     // The range may still be loading when the sheet opens; re-suggest once
     // the day's meals arrive unless the user already picked a slot.
-    ref.listenManual(
-      mealPlanCalendarControllerProvider(widget.rangeKey),
-      (previous, next) {
-        if (_slotTouched || _isBusy) return;
-        final suggested = _suggestedSlot(next.byDate[_dateKey] ?? const []);
-        if (suggested != _selectedMealSlot) {
-          setState(() => _selectedMealSlot = suggested);
-        }
-      },
-    );
+    ref.listenManual(mealPlanCalendarControllerProvider(widget.rangeKey), (
+      previous,
+      next,
+    ) {
+      if (_slotTouched || _isBusy) return;
+      final suggested = _suggestedSlot(next.byDate[_dateKey] ?? const []);
+      if (suggested != _selectedMealSlot) {
+        setState(() => _selectedMealSlot = suggested);
+      }
+    });
   }
 
   @override
@@ -276,9 +276,7 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
     final textTheme = theme.textTheme;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
-    final dateLabel = DateFormat.yMMMMEEEEd(
-      locale,
-    ).format(widget.selectedDate);
+    final dateLabel = DateFormat.yMMMMEEEEd(locale).format(widget.selectedDate);
 
     final calendarState = ref.watch(
       mealPlanCalendarControllerProvider(widget.rangeKey),
@@ -369,9 +367,7 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                   child: _feedback == null
                       ? const SizedBox(width: double.infinity)
                       : Padding(
-                          padding: const EdgeInsets.only(
-                            top: HoomiSpacing.sm,
-                          ),
+                          padding: const EdgeInsets.only(top: HoomiSpacing.sm),
                           child: _FeedbackBanner(
                             feedback: _feedback!,
                             onUndo: _feedback!.undoEntry == null || _isBusy
@@ -995,21 +991,53 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
       content: Form(
         key: _formKey,
         child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            widget.entry.recipeName,
-            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          InkWell(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            onTap: _pickDate,
-            child: InputDecorator(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              widget.entry.recipeName,
+              style: textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            InkWell(
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+              onTap: _pickDate,
+              child: InputDecorator(
+                decoration: InputDecoration(
+                  labelText: l10n.mealPlanDateLabel,
+                  prefixIcon: const Icon(Icons.event_outlined),
+                  filled: true,
+                  fillColor: colors.surfaceAlt,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                child: Text(DateFormat.yMMMEd(locale).format(_date)),
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              l10n.mealPlanMealTypeLabel,
+              style: textTheme.labelLarge?.copyWith(color: colors.inkSoft),
+            ),
+            const SizedBox(height: HoomiSpacing.xs),
+            _MealSlotChoice(
+              selected: _slot,
+              onSelected: (slot) => setState(() => _slot = slot),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            TextField(
+              controller: _notes,
+              minLines: 1,
+              maxLines: 3,
+              textCapitalization: TextCapitalization.sentences,
+              inputFormatters: [LengthLimitingTextInputFormatter(500)],
               decoration: InputDecoration(
-                labelText: l10n.mealPlanDateLabel,
-                prefixIcon: const Icon(Icons.event_outlined),
+                labelText: l10n.mealPlanNotesLabel,
+                prefixIcon: const Icon(Icons.sticky_note_2_outlined),
                 filled: true,
                 fillColor: colors.surfaceAlt,
                 border: OutlineInputBorder(
@@ -1017,70 +1045,40 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                   borderSide: BorderSide.none,
                 ),
               ),
-              child: Text(DateFormat.yMMMEd(locale).format(_date)),
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(
-            l10n.mealPlanMealTypeLabel,
-            style: textTheme.labelLarge?.copyWith(color: colors.inkSoft),
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          _MealSlotChoice(
-            selected: _slot,
-            onSelected: (slot) => setState(() => _slot = slot),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          TextField(
-            controller: _notes,
-            minLines: 1,
-            maxLines: 3,
-            textCapitalization: TextCapitalization.sentences,
-            inputFormatters: [LengthLimitingTextInputFormatter(500)],
-            decoration: InputDecoration(
-              labelText: l10n.mealPlanNotesLabel,
-              prefixIcon: const Icon(Icons.sticky_note_2_outlined),
-              filled: true,
-              fillColor: colors.surfaceAlt,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                borderSide: BorderSide.none,
+            const SizedBox(height: HoomiSpacing.md),
+            // Empty = the recipe's default servings.
+            TextFormField(
+              key: const ValueKey('meal-plan-edit-servings'),
+              controller: _servings,
+              keyboardType: TextInputType.number,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(3),
+              ],
+              decoration: InputDecoration(
+                labelText: l10n.recipeDetailServings,
+                hintText: widget.entry.recipeServings > 0
+                    ? '${widget.entry.recipeServings}'
+                    : null,
+                prefixIcon: const Icon(Icons.people_outline),
+                filled: true,
+                fillColor: colors.surfaceAlt,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  borderSide: BorderSide.none,
+                ),
               ),
+              validator: (value) {
+                final text = value?.trim() ?? '';
+                if (text.isEmpty) return null;
+                final n = int.tryParse(text);
+                return n == null || n < 1
+                    ? l10n.recipeAddToListServingsInvalid
+                    : null;
+              },
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          // Empty = the recipe's default servings.
-          TextFormField(
-            key: const ValueKey('meal-plan-edit-servings'),
-            controller: _servings,
-            keyboardType: TextInputType.number,
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(3),
-            ],
-            decoration: InputDecoration(
-              labelText: l10n.recipeDetailServings,
-              hintText: widget.entry.recipeServings > 0
-                  ? '${widget.entry.recipeServings}'
-                  : null,
-              prefixIcon: const Icon(Icons.people_outline),
-              filled: true,
-              fillColor: colors.surfaceAlt,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                borderSide: BorderSide.none,
-              ),
-            ),
-            validator: (value) {
-              final text = value?.trim() ?? '';
-              if (text.isEmpty) return null;
-              final n = int.tryParse(text);
-              return n == null || n < 1
-                  ? l10n.recipeAddToListServingsInvalid
-                  : null;
-            },
-          ),
-        ],
+          ],
         ),
       ),
       actions: [

@@ -43,7 +43,8 @@ void main() {
           'fcm_token',
           'refresh_token',
         }),
-        reason: 'S-001 sensitive-key catalog must list known credential '
+        reason:
+            'S-001 sensitive-key catalog must list known credential '
             'fields for any future body-logging code to honour',
       );
     });
@@ -66,11 +67,17 @@ void main() {
 
       interceptor.onError(err, handler);
 
-      expect(handler.forwarded, isNotNull,
-          reason: 'error must propagate so callers can react');
+      expect(
+        handler.forwarded,
+        isNotNull,
+        reason: 'error must propagate so callers can react',
+      );
       // The mapped error should be an AppException (not the raw DioException).
-      expect(handler.forwarded!.error, isNotNull,
-          reason: 'ErrorInterceptor maps to AppException via ApiErrorMapper');
+      expect(
+        handler.forwarded!.error,
+        isNotNull,
+        reason: 'ErrorInterceptor maps to AppException via ApiErrorMapper',
+      );
     });
   });
 }

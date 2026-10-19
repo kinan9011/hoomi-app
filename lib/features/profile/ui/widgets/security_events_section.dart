@@ -34,7 +34,9 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
     if (!ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.securityFailedToLoadEvents),
+          content: Text(
+            AppLocalizations.of(context)!.securityFailedToLoadEvents,
+          ),
         ),
       );
     }
@@ -168,12 +170,12 @@ class _EventTile extends StatelessWidget {
         Icons.link_off,
         l10n.securityEventLinkedAccountRemoved,
       ),
-      'email_changed' => (
-        Icons.alternate_email,
-        l10n.profileEventEmailChanged,
-      ),
+      'email_changed' => (Icons.alternate_email, l10n.profileEventEmailChanged),
       'session_revoked' => (Icons.logout, l10n.profileEventSessionRevoked),
-      'login_failed' => (Icons.no_accounts_outlined, l10n.profileEventLoginFailed),
+      'login_failed' => (
+        Icons.no_accounts_outlined,
+        l10n.profileEventLoginFailed,
+      ),
       'passkey_added' => (Icons.fingerprint, l10n.profileEventPasskeyAdded),
       'passkey_removed' => (
         Icons.fingerprint_outlined,

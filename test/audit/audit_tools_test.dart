@@ -38,7 +38,8 @@ void main() {
     expect(
       ops.length,
       equals(241),
-      reason: 'swagger.json has 183 paths × 241 operations (backend handoff, 2026-10-19: + GET /v1/calendar)',
+      reason:
+          'swagger.json has 183 paths × 241 operations (backend handoff, 2026-10-19: + GET /v1/calendar)',
     );
   });
 

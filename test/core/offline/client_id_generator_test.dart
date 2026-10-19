@@ -43,8 +43,10 @@ void main() {
     test('isClientId rejects server-shaped ids', () {
       expect(ClientIdGenerator.isClientId('item-uuid-1234'), isFalse);
       expect(ClientIdGenerator.isClientId('server-uuid'), isFalse);
-      expect(ClientIdGenerator.isClientId('550e8400-e29b-41d4-a716-446655440000'),
-          isFalse);
+      expect(
+        ClientIdGenerator.isClientId('550e8400-e29b-41d4-a716-446655440000'),
+        isFalse,
+      );
     });
 
     test('isClientId rejects empty string', () {

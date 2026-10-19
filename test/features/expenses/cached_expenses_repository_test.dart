@@ -155,32 +155,36 @@ void main() {
       );
     });
 
-    test('each page is fetched from the network, never page 1 from cache',
-        () async {
-      when(
-        () => inner.fetchTransactions(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((inv) async {
-        final q = inv.positionalArguments.first as TransactionQuery;
-        return TransactionListOut(
-          transactions: [sampleTransaction(id: 'tx-p${q.page}')],
-          page: q.page,
+    test(
+      'each page is fetched from the network, never page 1 from cache',
+      () async {
+        when(
+          () => inner.fetchTransactions(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((inv) async {
+          final q = inv.positionalArguments.first as TransactionQuery;
+          return TransactionListOut(
+            transactions: [sampleTransaction(id: 'tx-p${q.page}')],
+            page: q.page,
+          );
+        });
+        await cache.fetchTransactions(
+          TransactionQuery.empty().copyWith(page: 1),
         );
-      });
-      await cache.fetchTransactions(TransactionQuery.empty().copyWith(page: 1));
-      final p2 = await cache.fetchTransactions(
-        TransactionQuery.empty().copyWith(page: 2),
-      );
-      expect(p2.transactions.single.id, 'tx-p2');
-      verify(
-        () => inner.fetchTransactions(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(2);
-    });
+        final p2 = await cache.fetchTransactions(
+          TransactionQuery.empty().copyWith(page: 2),
+        );
+        expect(p2.transactions.single.id, 'tx-p2');
+        verify(
+          () => inner.fetchTransactions(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(2);
+      },
+    );
 
     test('offline falls back to the cached copy of the same page', () async {
       var offline = false;
@@ -236,10 +240,10 @@ void main() {
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((_) async {});
-      Future<int> cachedLists() async => (await db.select(db.cachedEntities)
-              .get())
-          .where((r) => r.entityType == 'expenses_transactions')
-          .length;
+      Future<int> cachedLists() async =>
+          (await db.select(db.cachedEntities).get())
+              .where((r) => r.entityType == 'expenses_transactions')
+              .length;
 
       await cache.fetchTransactions(TransactionQuery.empty());
       expect(await cachedLists(), 1);

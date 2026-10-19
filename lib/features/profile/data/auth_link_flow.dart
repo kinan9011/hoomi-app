@@ -52,8 +52,8 @@ class AuthLinkFlow extends StateNotifier<AuthLinkOutcome?> {
     } on AppException catch (e) {
       printLog('[AuthLinkFlow] complete failed: $e (${e.code})');
       state = switch (e.code) {
-        'link_already_used' || 'oidc_already_linked' =>
-          AuthLinkOutcome.alreadyLinked,
+        'link_already_used' ||
+        'oidc_already_linked' => AuthLinkOutcome.alreadyLinked,
         _ => AuthLinkOutcome.failed,
       };
     } catch (e, st) {

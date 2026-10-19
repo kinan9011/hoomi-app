@@ -220,9 +220,7 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
         DateTime.fromMillisecondsSinceEpoch(0);
 
     return all
-        .where(
-          (list) => list.status == status && _matchesSearch(list),
-        )
+        .where((list) => list.status == status && _matchesSearch(list))
         .toList(growable: false)
       ..sort((a, b) => sortKey(b).compareTo(sortKey(a)));
   }

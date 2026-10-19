@@ -310,7 +310,11 @@ class _AccountDetailBody extends StatelessWidget {
                             fit: BoxFit.scaleDown,
                             alignment: AlignmentDirectional.centerStart,
                             child: Text(
-                              formatExpensesMoney(context, balance, currency: account.currency),
+                              formatExpensesMoney(
+                                context,
+                                balance,
+                                currency: account.currency,
+                              ),
                               style: HoomiOneUi.expandedTitle(context)
                                   ?.copyWith(
                                     color: balance < 0

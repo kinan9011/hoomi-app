@@ -121,7 +121,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
 
       expect(find.byType(ShoppingAnalyticsScreen), findsOneWidget);
-      expect(find.byType(SegmentedButton<ShoppingSpendingPeriod>), findsOneWidget);
+      expect(
+        find.byType(SegmentedButton<ShoppingSpendingPeriod>),
+        findsOneWidget,
+      );
       expect(find.text('SPENDING'), findsOneWidget);
       expect(find.text('PURCHASE FREQUENCY'), findsOneWidget);
       expect(find.text('SEASONAL SUGGESTIONS'), findsOneWidget);

@@ -326,15 +326,15 @@ class _AsyncContent extends ConsumerWidget {
                     ),
                   )
                 : _NotificationLogTile(
-              entry: entries[i],
-              // Without the notifier list (no access, or it failed) a
-              // missing name doesn't mean the notifier was deleted.
-              notifierName:
-                  state.notifierNames[entries[i].notifierId] ??
-                  (state.notifierNames.isEmpty
-                      ? l10n.notificationLogNotifier
-                      : l10n.notificationLogUnknownNotifier),
-            ),
+                    entry: entries[i],
+                    // Without the notifier list (no access, or it failed) a
+                    // missing name doesn't mean the notifier was deleted.
+                    notifierName:
+                        state.notifierNames[entries[i].notifierId] ??
+                        (state.notifierNames.isEmpty
+                            ? l10n.notificationLogNotifier
+                            : l10n.notificationLogUnknownNotifier),
+                  ),
           );
         },
       ),

@@ -227,9 +227,7 @@ void main() {
       final pending = controller.archive('l1');
       expect(controller.state.items.single.status, ShoppingListStatus.archived);
 
-      completer.complete(
-        _list(id: 'l1', status: ShoppingListStatus.archived),
-      );
+      completer.complete(_list(id: 'l1', status: ShoppingListStatus.archived));
       expect(await pending, isTrue);
       expect(controller.state.archiveStatus, ShoppingMutationStatus.success);
       verifyNever(
