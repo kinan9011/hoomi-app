@@ -49,7 +49,7 @@ void main() {
       expect(find.text('Amount'), findsOneWidget);
       // Bulk selection is discoverable: header "select all" + one per row.
       expect(find.byType(Checkbox), findsNWidgets(2));
-      expect(find.text('-50.00'), findsOneWidget);
+      expect(find.text('\u221250.00'), findsOneWidget);
     },
   );
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
@@ -145,8 +146,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('All Transactions'), findsOneWidget);
     // Row amount uses the wallet currency; mixed-wallet totals are plain.
-    expect(find.text('-\$50.00'), findsOneWidget);
-    expect(find.text('-50.00'), findsOneWidget);
+    expect(find.text('\u2212\$50.00'), findsOneWidget);
+    expect(find.text('\u221250.00'), findsOneWidget);
     expect(find.text('1 transaction'), findsOneWidget);
   });
 
@@ -266,8 +267,8 @@ void main() {
     await tester.tap(find.byTooltip('Next page'));
     await tester.pumpAndSettle();
     expect(find.text('Showing 26-50 of 60'), findsOneWidget);
-    final prev = tester.widget<IconButton>(
-      find.widgetWithIcon(IconButton, Icons.chevron_left_rounded),
+    final prev = tester.widget<HIconButton>(
+      find.widgetWithIcon(HIconButton, Icons.chevron_left_rounded),
     );
     expect(prev.onPressed, isNotNull);
   });
@@ -299,7 +300,7 @@ void main() {
     );
     expect(find.text('Delete Transaction'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.tap(find.widgetWithText(HButton, 'Delete'));
     await tester.pumpAndSettle();
     verify(
       () =>
@@ -315,10 +316,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('No transactions yet'), findsOneWidget);
 
-    await tester.enterText(find.byType(SearchBar), 'zzz');
+    await tester.enterText(find.byType(TextField), 'zzz');
     await tester.pumpAndSettle();
     expect(find.text('No transactions match'), findsOneWidget);
-    final reset = find.widgetWithText(OutlinedButton, 'Reset filters');
+    final reset = find.widgetWithText(HButton, 'Reset filters');
     await tester.ensureVisible(reset);
     await tester.pumpAndSettle();
     await tester.tap(reset);
@@ -333,7 +334,7 @@ void main() {
     _useViewport(tester, logicalSize: const Size(400, 800));
     await tester.pumpWidget(scopedRouter(onPush: pushed.add));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byType(HFab));
     await tester.pumpAndSettle();
     expect(pushed.last, '/expenses/transactions/create');
   });

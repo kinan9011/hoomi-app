@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/transactions_map_controller.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
@@ -146,14 +147,14 @@ void main() {
     await tester.tap(find.text('open picker'));
     await tester.pumpAndSettle();
 
-    final confirmFinder = find.widgetWithIcon(FilledButton, Icons.check);
+    final confirmFinder = find.widgetWithIcon(HButton, Icons.check);
     expect(confirmFinder, findsOneWidget);
-    expect(tester.widget<FilledButton>(confirmFinder).onPressed, isNull);
+    expect(tester.widget<HButton>(confirmFinder).onPressed, isNull);
 
     await tester.tapAt(const Offset(400, 200));
     await tester.pump();
 
-    expect(tester.widget<FilledButton>(confirmFinder).onPressed, isNotNull);
+    expect(tester.widget<HButton>(confirmFinder).onPressed, isNotNull);
 
     await tester.tap(confirmFinder);
     await tester.pumpAndSettle();

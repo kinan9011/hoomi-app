@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass_buttons.dart';
 import 'package:hoomi_app/features/expenses/data/clusters_controller.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
@@ -168,7 +169,7 @@ void main() {
           _wrap(const ExpensesEnvelopesScreen(showAppBar: true), repo),
         );
         await tester.pumpAndSettle();
-        expect(find.byType(FloatingActionButton), findsOneWidget);
+        expect(find.byType(HFab), findsOneWidget);
         expect(find.text('Vacation'), findsOneWidget);
         expect(find.text('€125.50'), findsOneWidget);
         expect(find.text('Target: €500.00'), findsOneWidget);

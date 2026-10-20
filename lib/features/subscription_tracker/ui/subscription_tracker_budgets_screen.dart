@@ -5,15 +5,18 @@ import 'package:intl/intl.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/auth/is_owner_provider.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/currencies/currency_picker_field.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/subscription_tracker_repository.dart';
 import '../data/subscription_tracker_sync.dart';
 import '../models/subscription_tracker_models.dart';
@@ -41,34 +44,29 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final async = ref.watch(subscriptionTrackerBudgetsProvider);
     // Budgets are owner-only writes on the backend (RBAC-01).
     final isOwner = ref.watch(isOwnerProvider).valueOrNull ?? false;
     final budgets = async.valueOrNull?.budgets ?? const <BudgetStatusOut>[];
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.surface,
-      appBar: AppBar(
-        title: Text(
-          l10n.subTrackerBudgetsTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(
+        context,
+        title: l10n.subTrackerBudgetsTitle,
         actions: [
           if (isOwner && budgets.isNotEmpty)
-            IconButton(
-              icon: const Icon(Icons.delete_sweep_outlined),
-              tooltip: l10n.stFormBudgetClearAll,
+            HIconButton(
+              icon: Icons.delete_sweep_outlined,
+              label: l10n.stFormBudgetClearAll,
               onPressed: () => _confirmClear(context, ref),
             ),
         ],
       ),
       floatingActionButton: isOwner && budgets.isNotEmpty
-          ? FloatingActionButton.extended(
+          ? HFab(
+              label: l10n.subTrackerBudgetAdd,
               onPressed: () => _editBudget(context, ref, null),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.subTrackerBudgetAdd),
             )
           : null,
       body: HoomiFoldAwarePane(
@@ -83,10 +81,10 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
                       title: l10n.subTrackerBudgetsEmpty,
                       subtitle: l10n.subTrackerBudgetEmptyBody,
                       action: isOwner
-                          ? FilledButton.icon(
+                          ? HButton(
                               onPressed: () => _editBudget(context, ref, null),
-                              icon: const Icon(Icons.add),
-                              label: Text(l10n.subTrackerBudgetAdd),
+                              icon: Icons.add_rounded,
+                              label: l10n.subTrackerBudgetAdd,
                             )
                           : null,
                     ),
@@ -369,21 +367,14 @@ class _EditBudgetSheetState extends State<_EditBudgetSheet> {
                 },
               ),
               const SizedBox(height: HoomiSpacing.xl),
-              FilledButton(
-                style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
-                onPressed: _save,
-                child: Text(l10n.save),
-              ),
+              HButton(full: true, onPressed: _save, label: l10n.save),
               if (existing != null) ...[
                 const SizedBox(height: HoomiSpacing.sm),
-                TextButton.icon(
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(64, 48),
-                    foregroundColor: theme.colorScheme.error,
-                  ),
+                HButton.danger(
+                  full: true,
                   onPressed: _remove,
-                  icon: const Icon(Icons.delete_outline),
-                  label: Text(l10n.stFormBudgetDelete),
+                  icon: Icons.delete_outline_rounded,
+                  label: l10n.stFormBudgetDelete,
                 ),
               ],
             ],
@@ -432,133 +423,117 @@ class _BudgetCard extends StatelessWidget {
       budget.currency,
     );
 
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: theme.colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(
-          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return GlassCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(HoomiSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.sm,
-                      vertical: HoomiSpacing.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusMd,
-                      ),
-                    ),
-                    child: Text(
-                      budget.currency,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  if (onTap != null)
-                    Icon(
-                      Icons.edit_outlined,
-                      color: colors.inkMuted,
-                      size: 20,
-                      semanticLabel: l10n.stFormBudgetEdit(budget.currency),
-                    ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                spent,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: pct >= 1
-                      ? theme.colorScheme.error
-                      : theme.colorScheme.onSurface,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.sm,
+                  vertical: HoomiSpacing.xs,
                 ),
-              ),
-              const SizedBox(height: 2),
-              // Wrap: "of €50.00" and "64 % used" drop to a second line instead
-              // of squeezing each other at 320dp / large text.
-              Wrap(
-                spacing: HoomiSpacing.md,
-                runSpacing: 2,
-                children: [
-                  Text(
-                    '${l10n.subTrackerBudgetLimit}: $limit',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colors.inkMuted,
-                    ),
-                  ),
-                  Text(
-                    l10n.stFormBudgetPercentUsed(percentText),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: progressColor,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: pct.clamp(0.0, 1.0),
-                  minHeight: 8,
-                  backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                  valueColor: AlwaysStoppedAnimation<Color>(progressColor),
-                  semanticsLabel: l10n.subTrackerBudgetSpentOf(spent, limit),
+                decoration: BoxDecoration(
+                  color: context.glass.accentSoft,
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                 ),
-              ),
-              if (pct >= 1) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.warning_amber_rounded,
-                      color: theme.colorScheme.error,
-                      size: 16,
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Flexible(
-                      child: Text(
-                        l10n.subTrackerBudgetExceeded,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.error,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-              if (uncounted.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  l10n.stFormBudgetExcluded(uncounted.join(', ')),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.inkMuted,
+                child: Text(
+                  budget.currency,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: context.glass.accentText,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-              ],
+              ),
+              const Spacer(),
+              if (onTap != null)
+                Icon(
+                  Icons.edit_outlined,
+                  color: colors.inkMuted,
+                  size: 20,
+                  semanticLabel: l10n.stFormBudgetEdit(budget.currency),
+                ),
             ],
           ),
-        ),
+          const SizedBox(height: HoomiSpacing.md),
+          Text(
+            spent,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: pct >= 1
+                  ? theme.colorScheme.error
+                  : theme.colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 2),
+          // Wrap: "of €50.00" and "64 % used" drop to a second line instead
+          // of squeezing each other at 320dp / large text.
+          Wrap(
+            spacing: HoomiSpacing.md,
+            runSpacing: 2,
+            children: [
+              Text(
+                '${l10n.subTrackerBudgetLimit}: $limit',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors.inkMuted,
+                ),
+              ),
+              Text(
+                l10n.stFormBudgetPercentUsed(percentText),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: progressColor,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: pct.clamp(0.0, 1.0),
+              minHeight: 8,
+              backgroundColor: context.glass.field,
+              valueColor: AlwaysStoppedAnimation<Color>(progressColor),
+              semanticsLabel: l10n.subTrackerBudgetSpentOf(spent, limit),
+            ),
+          ),
+          if (pct >= 1) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.warning_amber_rounded,
+                  color: theme.colorScheme.error,
+                  size: 16,
+                ),
+                const SizedBox(width: HoomiSpacing.xs),
+                Flexible(
+                  child: Text(
+                    l10n.subTrackerBudgetExceeded,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.error,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          if (uncounted.isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(
+              l10n.stFormBudgetExcluded(uncounted.join(', ')),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.inkMuted,
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
 import 'package:hoomi_app/features/expenses/ui/widgets/export_dialog.dart';
@@ -70,7 +71,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Export 2 selected transactions to CSV?'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Export'));
+    await tester.tap(find.widgetWithText(HButton, 'Export'));
     await tester.pumpAndSettle();
 
     expect(sharedCsv, 'a,b\n1,2');
@@ -81,7 +82,7 @@ void main() {
     expect(sentQuery!.containsKey('page'), isFalse);
     expect(sentQuery!.containsKey('pageSize'), isFalse);
     // Sheet closes on success.
-    expect(find.widgetWithText(FilledButton, 'Export'), findsNothing);
+    expect(find.widgetWithText(HButton, 'Export'), findsNothing);
   });
 
   testWidgets('export failure keeps the sheet open with an error', (
@@ -97,7 +98,7 @@ void main() {
     await tester.pumpWidget(host(sink: (_, _, _) async => shared = true));
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Export'));
+    await tester.tap(find.widgetWithText(HButton, 'Export'));
     await tester.pumpAndSettle();
 
     expect(shared, isFalse);
@@ -105,6 +106,6 @@ void main() {
       find.text('Could not export transactions. Try again.'),
       findsOneWidget,
     );
-    expect(find.widgetWithText(FilledButton, 'Export'), findsOneWidget);
+    expect(find.widgetWithText(HButton, 'Export'), findsOneWidget);
   });
 }

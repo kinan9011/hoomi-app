@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
+import 'package:hoomi_app/core/theme/hoomi_glass.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/import_job_status_controller.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
@@ -35,8 +37,9 @@ class ImportProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final job = state.job;
+    final danger = hText(context, 14, color: g.danger.fg);
 
     final statusLabel = switch (state.status) {
       ImportJobPollStatus.idle => l10n.expensesImportJobQueued,
@@ -55,10 +58,9 @@ class ImportProgressCard extends StatelessWidget {
     final processed = job?.rowsProcessed ?? 0;
     final fraction = total > 0 ? (processed / total).clamp(0.0, 1.0) : 0.0;
 
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: GlassCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -68,16 +70,15 @@ class ImportProgressCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     statusLabel,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: hText(context, 17, weight: FontWeight.w800),
                   ),
                 ),
                 if (state.status == ImportJobPollStatus.polling)
-                  TextButton.icon(
+                  HButton.ghost(
+                    small: true,
+                    icon: Icons.visibility_off_rounded,
+                    label: l10n.expensesImportJobStopTracking,
                     onPressed: onCancel,
-                    icon: const Icon(Icons.visibility_off_outlined),
-                    label: Text(l10n.expensesImportJobStopTracking),
                   ),
               ],
             ),
@@ -100,16 +101,11 @@ class ImportProgressCard extends StatelessWidget {
                   job.skipped,
                   job.failed,
                 ),
-                style: theme.textTheme.bodyMedium,
+                style: hText(context, 14, color: g.inkSoft),
               ),
               if (job.errorMessage.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(
-                  job.errorMessage,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.error,
-                  ),
-                ),
+                Text(job.errorMessage, style: danger),
               ],
             ],
             if (pollError != null &&
@@ -117,41 +113,34 @@ class ImportProgressCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 userErrorMessage(pollError, l10n.expensesImportJobPollError),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
+                style: hText(context, 13, color: g.danger.fg),
               ),
             ],
             if (state.status == ImportJobPollStatus.cancelled &&
                 job?.status != 'cancelled') ...[
               const SizedBox(height: 12),
-              OutlinedButton.icon(
+              HButton.glass(
+                icon: Icons.visibility_rounded,
+                label: l10n.expensesImportJobResume,
                 onPressed: onResume ?? onRetry,
-                icon: const Icon(Icons.visibility_outlined),
-                label: Text(l10n.expensesImportJobResume),
               ),
             ],
             if (state.status == ImportJobPollStatus.failed) ...[
               const SizedBox(height: 12),
-              FilledButton.icon(
+              HButton(
+                icon: Icons.refresh_rounded,
+                label: l10n.expensesImportJobRetry,
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh),
-                label: Text(l10n.expensesImportJobRetry),
               ),
             ],
             if (state.status == ImportJobPollStatus.stalled) ...[
               const SizedBox(height: 12),
-              Text(
-                l10n.expensesImportJobStalled,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
-              ),
+              Text(l10n.expensesImportJobStalled, style: danger),
               const SizedBox(height: 12),
-              FilledButton.icon(
+              HButton(
+                icon: Icons.refresh_rounded,
+                label: l10n.expensesImportJobResume,
                 onPressed: onResume ?? onRetry,
-                icon: const Icon(Icons.refresh),
-                label: Text(l10n.expensesImportJobResume),
               ),
             ],
           ],

@@ -2666,6 +2666,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesEnvelopesTitle => 'Envelopes';
 
   @override
+  String moneyCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories',
+      one: '1 category',
+      zero: 'No categories',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyEnvelopesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count envelopes',
+      one: '1 envelope',
+      zero: 'No envelopes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyTagsGroupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+      zero: 'No groups',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get expensesEnvelopesEmpty =>
       'No envelopes yet. Create one to start budgeting.';
 
@@ -3658,6 +3694,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesTransactionDetailTitle => 'Transaction Detail';
+
+  @override
+  String get txDetailDetails => 'Details';
+
+  @override
+  String get txDetailPaidFrom => 'Paid from';
+
+  @override
+  String get txDetailPaidInto => 'Paid into';
+
+  @override
+  String get txDetailBudget => 'Budget';
+
+  @override
+  String get txDetailReceipt => 'Receipt';
+
+  @override
+  String get txDetailReceiptEmpty =>
+      'Photograph a receipt or add one from your gallery';
+
+  @override
+  String get txDetailNote => 'Note';
+
+  @override
+  String get txDetailNoteSave => 'Save note';
+
+  @override
+  String get txDetailNoteSaved => 'Note saved';
+
+  @override
+  String get txDetailNoteTooLong => 'Keep the note to 255 characters or fewer.';
 
   @override
   String get expensesTransactionEditTitle => 'Edit Transaction';
@@ -16718,6 +16785,71 @@ class AppLocalizationsEn extends AppLocalizations {
       'Monitor usage, costs, and connected meters.';
 
   @override
+  String get utilitiesGlassReading => 'Reading';
+
+  @override
+  String utilitiesGlassAddReadingFor(String name) {
+    return 'Add a reading for $name';
+  }
+
+  @override
+  String utilitiesGlassCostSoFar(String cost) {
+    return 'About $cost so far';
+  }
+
+  @override
+  String utilitiesGlassChangeLess(int percent, String period) {
+    return '$percent% less than $period';
+  }
+
+  @override
+  String utilitiesGlassChangeMore(int percent, String period) {
+    return '$percent% more than $period';
+  }
+
+  @override
+  String utilitiesGlassChangeSame(String period) {
+    return 'Same as $period';
+  }
+
+  @override
+  String get utilitiesGlassPreviousPeriod => 'the previous period';
+
+  @override
+  String get utilitiesGlassUsedThisPeriod => 'Used this period';
+
+  @override
+  String get utilitiesGlassRecentMonths => 'Recent months';
+
+  @override
+  String get utilitiesGlassReadingSheetTitle => 'Add a meter reading';
+
+  @override
+  String get utilitiesGlassTakePhoto => 'Take a photo of the meter';
+
+  @override
+  String get utilitiesGlassOrType => 'Or type the number';
+
+  @override
+  String utilitiesGlassFoundInPhoto(String value) {
+    return 'Found $value in the photo';
+  }
+
+  @override
+  String get utilitiesGlassViewAllReadings => 'View all readings';
+
+  @override
+  String get utilitiesGlassReadingSaved => 'Reading saved';
+
+  @override
+  String get utilitiesGlassYourContract => 'Your contract';
+
+  @override
+  String utilitiesGlassPerUnit(String price, String unit) {
+    return '$price per $unit';
+  }
+
+  @override
   String get utilitiesContractSectionBasicDescription =>
       'Identify the provider and contract.';
 
@@ -22677,6 +22809,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesFormSaveAndAddAnother => 'Save and add another';
 
   @override
+  String get txFormReceiptPlaceholder => 'Drop or photograph a receipt';
+
+  @override
   String get expensesFormErrorAccountInvalid =>
       'Choose a valid transaction account.';
 
@@ -23533,6 +23668,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesBudgetNotFound => 'This budget no longer exists.';
+
+  @override
+  String budgetDetailOfLimit(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String budgetDetailOver(String amount) {
+    return '$amount over budget';
+  }
+
+  @override
+  String budgetDetailPerDay(int days, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'About $amount a day for $days days',
+      one: 'About $amount for the last day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDetailDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetDetailLower => 'Lower the limit';
+
+  @override
+  String get budgetDetailRaise => 'Raise the limit';
+
+  @override
+  String budgetDetailSpentOn(String name) {
+    return 'Spent on $name';
+  }
+
+  @override
+  String get budgetDetailNoSpending =>
+      'No spending recorded here yet in this period.';
+
+  @override
+  String budgetListCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count budgets',
+      one: '1 budget',
+      zero: 'No budgets',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetFormBasics => 'Name and amount';
 
   @override
   String get expensesDeleteTagSuccess => 'Tag deleted';
@@ -25812,6 +26009,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stListActivityReminded => 'Reminder sent';
 
   @override
+  String subsRegularPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count regular payments',
+      one: '1 regular payment',
+      zero: 'No regular payments',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subsHeroLead => 'You pay about';
+
+  @override
+  String subsHeroYearly(String amount) {
+    return 'That\'s about $amount a year.';
+  }
+
+  @override
+  String get subsPerWeek => 'a week';
+
+  @override
+  String get subsPerMonth => 'a month';
+
+  @override
+  String get subsPerQuarter => 'a quarter';
+
+  @override
+  String get subsPerYear => 'a year';
+
+  @override
+  String get subsEveryWeek => 'every week';
+
+  @override
+  String get subsEveryMonth => 'every month';
+
+  @override
+  String get subsEveryQuarter => 'every quarter';
+
+  @override
+  String get subsEveryYear => 'every year';
+
+  @override
+  String subsNextPayment(String date) {
+    return 'Next payment: $date';
+  }
+
+  @override
+  String subsPaidFromBanner(String method) {
+    return 'From $method';
+  }
+
+  @override
+  String get subsDetailsSection => 'Details';
+
+  @override
+  String get subsFactYearly => 'A year that is';
+
+  @override
+  String get subsFactPaidFrom => 'Paid from';
+
+  @override
+  String get subsFactStarted => 'Started';
+
+  @override
+  String get subsCancelledThis => 'I cancelled this';
+
+  @override
   String get maintenanceStatusOverdue => 'Overdue';
 
   @override
@@ -26294,6 +26560,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsInsightsHeader => 'Insights';
+
+  @override
+  String get reportsGlassSubtitle => 'Simple summaries you can share or print';
+
+  @override
+  String get reportsGlassTabSummary => 'Summary';
+
+  @override
+  String get reportsGlassWorthTitle => 'What your things are worth';
+
+  @override
+  String reportsGlassWorthSubtitle(String total) {
+    return '$total in total, by room';
+  }
+
+  @override
+  String get reportsGlassSpendingTitle => 'Spending this month';
+
+  @override
+  String get reportsGlassSpendingSubtitle => 'By budget';
+
+  @override
+  String get reportsGlassWarrantiesTitle => 'Warranties ending soon';
+
+  @override
+  String reportsGlassWarrantyUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get reportsGlassPrintTitle => 'Print or share';
+
+  @override
+  String get reportsGlassPrintSubtitle =>
+      'For insurance, moving or labelling boxes';
 
   @override
   String get reportsInsuranceAllLocations => 'All locations';
@@ -29797,6 +30098,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeExpensesOver(String amount) {
     return '$amount over';
   }
+
+  @override
+  String get moneyHubSpentThisMonth => 'Spent this month';
+
+  @override
+  String moneyHubOverBudget(String amount) {
+    return '$amount over budget';
+  }
+
+  @override
+  String moneyHubBudgetDaysLeft(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days to go',
+      one: '1 day to go',
+    );
+    return 'Budget $amount · $_temp0';
+  }
+
+  @override
+  String get moneyHubSetBudget => 'Set a monthly budget';
+
+  @override
+  String get moneyHubManage => 'Manage';
+
+  @override
+  String get moneyHubBudgets => 'Budgets';
+
+  @override
+  String moneyHubSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String get moneyHubRecent => 'Recent';
+
+  @override
+  String get moneyHubSeeAll => 'See all';
+
+  @override
+  String get moneyHubNoRecent => 'No transactions yet.';
+
+  @override
+  String get moneyHubTools => 'Money tools';
+
+  @override
+  String get moneyHubAddExpense => 'Add expense';
+
+  @override
+  String get moneyHubLoadError =>
+      'Could not load this month\'s spending. Try again.';
+
+  @override
+  String get expenseSheetTitle => 'Add an expense';
+
+  @override
+  String get expenseSheetHowMuch => 'How much?';
+
+  @override
+  String get expenseSheetWhatFor => 'What for?';
+
+  @override
+  String get expenseSheetPaidFrom => 'Paid from';
+
+  @override
+  String get expenseSheetSave => 'Save expense';
+
+  @override
+  String get expenseSheetMoreCategories => 'More…';
+
+  @override
+  String expenseSheetSaved(String amount) {
+    return '$amount saved';
+  }
+
+  @override
+  String get expenseSheetAmountRequired => 'Enter an amount above zero';
+
+  @override
+  String get expenseSheetNoWallet => 'Add a wallet first to log expenses.';
 
   @override
   String homeShoppingLeft(int count) {

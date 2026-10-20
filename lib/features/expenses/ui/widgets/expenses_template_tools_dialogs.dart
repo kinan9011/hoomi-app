@@ -26,8 +26,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/logging/logs.dart';
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../data/expenses_templates_page_controller.dart';
@@ -62,9 +63,20 @@ Future<void> defaultShareJsonFile(String filename, String content) async {
   await Share.shareXFiles([XFile(tempFile.path)]);
 }
 
+/// Title row for a tool pumped on its own; inside [showGlassSheet] the sheet
+/// draws it.
+Widget _toolTitle(BuildContext context, String title) => Padding(
+  padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+  child: Semantics(
+    header: true,
+    child: Text(title, style: hText(context, 21, weight: FontWeight.w800)),
+  ),
+);
+
 // ─── Import dialog ───────────────────────────────────────────────────────────
 
-/// Modal dialog that uses file_picker to import a JSON file via the controller.
+/// Glass sheet (dialog on desktop) that uses file_picker to import a JSON file
+/// via the controller.
 ///
 /// Returns the [TemplatesImportResult] on success, `null` on cancellation /
 /// failure (the error is exposed via the controller's `mutationError` for the
@@ -73,18 +85,24 @@ class TemplateImportDialog extends ConsumerStatefulWidget {
   const TemplateImportDialog({
     super.key,
     this.pickJsonFile = defaultPickJsonFile,
+    this.showTitle = true,
   });
 
   final PickJsonFile pickJsonFile;
+
+  /// False inside [showGlassSheet], which draws the title.
+  final bool showTitle;
 
   static Future<TemplatesImportResult?> show(
     BuildContext context, {
     PickJsonFile? pickJsonFile,
   }) {
-    return showDialog<TemplatesImportResult>(
-      context: context,
+    return showGlassSheet<TemplatesImportResult>(
+      context,
+      title: AppLocalizations.of(context)!.templatesToolsImportTitle,
       builder: (_) => TemplateImportDialog(
         pickJsonFile: pickJsonFile ?? defaultPickJsonFile,
+        showTitle: false,
       ),
     );
   }
@@ -142,40 +160,32 @@ class _TemplateImportDialogState extends ConsumerState<TemplateImportDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return AlertDialog(
+    final g = context.glass;
+    return Column(
       key: const Key('templateTools.importDialog'),
-      title: Text(l10n.templatesToolsImportTitle),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          FilledButton.icon(
-            key: const Key('templateTools.importPick'),
-            onPressed: _busy ? null : _onPick,
-            icon: _busy
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.file_upload_outlined),
-            label: Text(l10n.templatesToolsPickFile),
-          ),
-          if (_status != null) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              _status!,
-              style: TextStyle(color: colors.inkMuted, fontSize: 13),
-            ),
-          ],
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.showTitle)
+          _toolTitle(context, l10n.templatesToolsImportTitle),
+        HButton(
+          key: const Key('templateTools.importPick'),
+          full: true,
+          loading: _busy,
+          onPressed: _onPick,
+          icon: Icons.file_upload_outlined,
+          label: l10n.templatesToolsPickFile,
+        ),
+        if (_status != null) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(_status!, style: hText(context, 14, color: g.inkSoft)),
         ],
-      ),
-      actions: [
-        TextButton(
+        const SizedBox(height: HoomiSpacing.sm),
+        HButton.glass(
           key: const Key('templateTools.importClose'),
+          full: true,
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.templatesToolsClose),
+          label: l10n.templatesToolsClose,
         ),
       ],
     );
@@ -184,24 +194,30 @@ class _TemplateImportDialogState extends ConsumerState<TemplateImportDialog> {
 
 // ─── Export dialog ───────────────────────────────────────────────────────────
 
-/// Modal dialog that exports the current templates to a JSON file and opens
+/// Glass sheet that exports the current templates to a JSON file and opens
 /// the system share sheet via share_plus.
 class TemplateExportDialog extends ConsumerStatefulWidget {
   const TemplateExportDialog({
     super.key,
     this.shareJsonFile = defaultShareJsonFile,
+    this.showTitle = true,
   });
 
   final ShareJsonFile shareJsonFile;
+
+  /// False inside [showGlassSheet], which draws the title.
+  final bool showTitle;
 
   static Future<bool?> show(
     BuildContext context, {
     ShareJsonFile? shareJsonFile,
   }) {
-    return showDialog<bool>(
-      context: context,
+    return showGlassSheet<bool>(
+      context,
+      title: AppLocalizations.of(context)!.templatesToolsExportTitle,
       builder: (_) => TemplateExportDialog(
         shareJsonFile: shareJsonFile ?? defaultShareJsonFile,
+        showTitle: false,
       ),
     );
   }
@@ -242,20 +258,32 @@ class _TemplateExportDialogState extends ConsumerState<TemplateExportDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(templatesPageControllerProvider);
-    return AlertDialog(
+    return Column(
       key: const Key('templateTools.exportDialog'),
-      title: Text(l10n.templatesToolsExportTitle),
-      content: Text(l10n.templatesExportSnackbar(state.templates.length)),
-      actions: [
-        TextButton(
-          key: const Key('templateTools.exportCancel'),
-          onPressed: _busy ? null : () => Navigator.of(context).pop(false),
-          child: Text(l10n.templatesToolsClose),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.showTitle)
+          _toolTitle(context, l10n.templatesToolsExportTitle),
+        Text(
+          l10n.templatesExportSnackbar(state.templates.length),
+          style: hText(context, 15),
         ),
-        FilledButton(
+        const SizedBox(height: HoomiSpacing.lg),
+        HButton(
           key: const Key('templateTools.exportShare'),
-          onPressed: _busy ? null : _onShare,
-          child: Text(l10n.templatesExportAction),
+          full: true,
+          loading: _busy,
+          onPressed: _onShare,
+          icon: Icons.ios_share_rounded,
+          label: l10n.templatesExportAction,
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        HButton.glass(
+          key: const Key('templateTools.exportCancel'),
+          full: true,
+          onPressed: _busy ? null : () => Navigator.of(context).pop(false),
+          label: l10n.templatesToolsClose,
         ),
       ],
     );
@@ -264,21 +292,19 @@ class _TemplateExportDialogState extends ConsumerState<TemplateExportDialog> {
 
 // ─── Rule builder ────────────────────────────────────────────────────────────
 
-/// Modal bottom sheet showing the existing import rules and an inline
-/// add/delete form.
+/// Glass sheet showing the existing import rules and an inline add/delete
+/// form.
 class TemplateRuleBuilder extends ConsumerWidget {
-  const TemplateRuleBuilder({super.key});
+  const TemplateRuleBuilder({super.key, this.showTitle = true});
+
+  /// False inside [showGlassSheet], which draws the title.
+  final bool showTitle;
 
   static Future<void> show(BuildContext context) {
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
-      builder: (_) => const TemplateRuleBuilder(),
+    return showGlassSheet<void>(
+      context,
+      title: AppLocalizations.of(context)!.templatesToolsRuleBuilderTitle,
+      builder: (_) => const TemplateRuleBuilder(showTitle: false),
     );
   }
 
@@ -287,83 +313,55 @@ class TemplateRuleBuilder extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(templatesPageControllerProvider);
     final notifier = ref.read(templatesPageControllerProvider.notifier);
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottomInset),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.templatesToolsRuleBuilderTitle,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              _RuleForm(
-                onSubmit:
-                    ({
-                      required String pattern,
-                      String? categoryId,
-                      required int priority,
-                    }) {
-                      notifier.addRule(
-                        pattern: pattern,
-                        categoryId: categoryId,
-                        priority: priority,
-                      );
-                    },
-                categories: state.categories,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Flexible(
-                child: state.importRules.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: HoomiSpacing.md,
-                        ),
-                        child: Text(
-                          l10n.templatesToolsRuleEmpty,
-                          style: TextStyle(
-                            color: Theme.of(
-                              context,
-                            ).extension<HoomiColors>()!.inkMuted,
-                          ),
-                        ),
-                      )
-                    : ListView.separated(
-                        shrinkWrap: true,
-                        itemCount: state.importRules.length,
-                        separatorBuilder: (_, _) =>
-                            const SizedBox(height: HoomiSpacing.xs),
-                        itemBuilder: (_, i) {
-                          final r = state.importRules[i];
-                          return _RuleRow(
-                            rule: r,
-                            categoryName: state.categories
-                                .where((c) => c.id == r.categoryId)
-                                .map((c) => c.name)
-                                .firstOrNull,
-                            onDelete: () => notifier.deleteRule(r.id),
-                          );
-                        },
-                      ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(
-                  key: const Key('templateTools.ruleBuilderClose'),
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l10n.templatesToolsClose),
-                ),
-              ),
-            ],
-          ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (showTitle) _toolTitle(context, l10n.templatesToolsRuleBuilderTitle),
+        _RuleForm(
+          onSubmit:
+              ({
+                required String pattern,
+                String? categoryId,
+                required int priority,
+              }) {
+                notifier.addRule(
+                  pattern: pattern,
+                  categoryId: categoryId,
+                  priority: priority,
+                );
+              },
+          categories: state.categories,
         ),
-      ),
+        const SizedBox(height: HoomiSpacing.md),
+        if (state.importRules.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+            child: Text(
+              l10n.templatesToolsRuleEmpty,
+              style: hText(context, 14, color: context.glass.inkMuted),
+            ),
+          )
+        else
+          for (final (i, r) in state.importRules.indexed) ...[
+            if (i > 0) const SizedBox(height: HoomiSpacing.xs),
+            _RuleRow(
+              rule: r,
+              categoryName: state.categories
+                  .where((c) => c.id == r.categoryId)
+                  .map((c) => c.name)
+                  .firstOrNull,
+              onDelete: () => notifier.deleteRule(r.id),
+            ),
+          ],
+        const SizedBox(height: HoomiSpacing.md),
+        HButton.glass(
+          key: const Key('templateTools.ruleBuilderClose'),
+          full: true,
+          onPressed: () => Navigator.of(context).pop(),
+          label: l10n.templatesToolsClose,
+        ),
+      ],
     );
   }
 }
@@ -423,7 +421,7 @@ class _RuleFormState extends State<_RuleForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -434,20 +432,19 @@ class _RuleFormState extends State<_RuleForm> {
           decoration: InputDecoration(
             labelText: l10n.templatesToolsRulePatternLabel,
             hintText: l10n.expensesImportRulePatternHintContains,
-            border: const OutlineInputBorder(),
           ),
         ),
         if (_error != null) ...[
           const SizedBox(height: HoomiSpacing.xs),
-          Text(_error!, style: TextStyle(color: colors.danger, fontSize: 12)),
+          Text(_error!, style: hText(context, 12.5, color: g.danger.fg)),
         ],
         const SizedBox(height: HoomiSpacing.sm),
         DropdownButtonFormField<String?>(
           key: const Key('templateTools.ruleCategory'),
           initialValue: _categoryId,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.templatesToolsRuleCategoryLabel,
-            border: const OutlineInputBorder(),
           ),
           items: [
             const DropdownMenuItem<String?>(value: null, child: Text('—')),
@@ -467,17 +464,16 @@ class _RuleFormState extends State<_RuleForm> {
           decoration: InputDecoration(
             labelText: l10n.templatesToolsRulePriorityLabel,
             helperText: l10n.expensesImportRulePriorityHelper,
-            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
         Align(
           alignment: AlignmentDirectional.centerEnd,
-          child: FilledButton.icon(
+          child: HButton(
             key: const Key('templateTools.ruleAdd'),
             onPressed: _submit,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.templatesToolsRuleAdd),
+            icon: Icons.add_rounded,
+            label: l10n.templatesToolsRuleAdd,
           ),
         ),
       ],
@@ -498,17 +494,15 @@ class _RuleRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     return Container(
       key: Key('templateTools.ruleRow.${rule.id}'),
       decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        color: g.field,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: g.hair),
       ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 6, 6),
       child: Row(
         children: [
           Expanded(
@@ -518,26 +512,22 @@ class _RuleRow extends StatelessWidget {
               children: [
                 Text(
                   rule.payeePattern,
-                  style: TextStyle(
-                    color: colors.ink,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: hText(context, 15, weight: FontWeight.w700),
                 ),
                 Text(
                   AppLocalizations.of(context)!.expensesImportRuleDetails(
                     categoryName ?? '—',
                     rule.priority,
                   ),
-                  style: TextStyle(color: colors.inkMuted, fontSize: 12),
+                  style: hText(context, 13, color: g.inkSoft),
                 ),
               ],
             ),
           ),
-          IconButton(
+          HIconButton(
             key: Key('templateTools.ruleDelete.${rule.id}'),
-            tooltip: AppLocalizations.of(context)!.templatesToolsRuleDelete,
-            icon: Icon(Icons.delete_outline, color: colors.danger),
+            label: AppLocalizations.of(context)!.templatesToolsRuleDelete,
+            icon: Icons.delete_outline_rounded,
             onPressed: onDelete,
           ),
         ],
@@ -554,7 +544,10 @@ class _RuleRow extends StatelessWidget {
 /// pressing "Create" asks the controller to create the missing tag names
 /// inside the selected group.
 class TemplateTagPreset extends ConsumerStatefulWidget {
-  const TemplateTagPreset({super.key});
+  const TemplateTagPreset({super.key, this.showTitle = true});
+
+  /// False inside [showGlassSheet], which draws the title.
+  final bool showTitle;
 
   /// Predefined mapping of preset key → (tag-group name, tag names).
   static const Map<String, TagPresetSpec> presets = <String, TagPresetSpec>{
@@ -593,14 +586,10 @@ class TemplateTagPreset extends ConsumerStatefulWidget {
   };
 
   static Future<void> show(BuildContext context) {
-    return showModalBottomSheet<void>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
-      builder: (_) => const TemplateTagPreset(),
+    return showGlassSheet<void>(
+      context,
+      title: AppLocalizations.of(context)!.templatesToolsPresetTitle,
+      builder: (_) => const TemplateTagPreset(showTitle: false),
     );
   }
 
@@ -630,68 +619,53 @@ class _TemplateTagPresetState extends ConsumerState<TemplateTagPreset> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final state = ref.watch(templatesPageControllerProvider);
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.templatesToolsPresetTitle,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              l10n.templatesToolsPresetSubtitle,
-              style: TextStyle(color: colors.inkMuted, fontSize: 13),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            DropdownButtonFormField<String>(
-              key: const Key('templateTools.presetGroup'),
-              initialValue: _selectedGroupId,
-              isExpanded: true,
-              decoration: InputDecoration(
-                border: const OutlineInputBorder(),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.sm,
-                  vertical: HoomiSpacing.sm,
-                ),
-                labelText: l10n.templatesToolsPresetGroupLabel,
-              ),
-              items: [
-                for (final g in state.tagGroups)
-                  DropdownMenuItem<String>(
-                    key: Key('templateTools.presetGroupOption.${g.id}'),
-                    value: g.id,
-                    child: Text(g.name),
-                  ),
-              ],
-              onChanged: (v) => setState(() => _selectedGroupId = v),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            for (final entry in TemplateTagPreset.presets.entries)
-              _PresetRow(
-                presetKey: entry.key,
-                label: _presetLabel(context, entry.value),
-                preset: entry.value,
-                inFlight: state.presetInFlight,
-                onCreate: () => _onCreate(context, entry.value),
-              ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                key: const Key('templateTools.presetClose'),
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(l10n.templatesToolsClose),
-              ),
-            ),
-          ],
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.showTitle)
+          _toolTitle(context, l10n.templatesToolsPresetTitle),
+        Text(
+          l10n.templatesToolsPresetSubtitle,
+          style: hText(context, 14, color: g.inkSoft),
         ),
-      ),
+        const SizedBox(height: HoomiSpacing.md),
+        DropdownButtonFormField<String>(
+          key: const Key('templateTools.presetGroup'),
+          initialValue: _selectedGroupId,
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: l10n.templatesToolsPresetGroupLabel,
+          ),
+          items: [
+            for (final group in state.tagGroups)
+              DropdownMenuItem<String>(
+                key: Key('templateTools.presetGroupOption.${group.id}'),
+                value: group.id,
+                child: Text(group.name),
+              ),
+          ],
+          onChanged: (v) => setState(() => _selectedGroupId = v),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        for (final entry in TemplateTagPreset.presets.entries)
+          _PresetRow(
+            presetKey: entry.key,
+            label: _presetLabel(context, entry.value),
+            preset: entry.value,
+            inFlight: state.presetInFlight,
+            onCreate: () => _onCreate(context, entry.value),
+          ),
+        const SizedBox(height: HoomiSpacing.md),
+        HButton.glass(
+          key: const Key('templateTools.presetClose'),
+          full: true,
+          onPressed: () => Navigator.of(context).pop(),
+          label: l10n.templatesToolsClose,
+        ),
+      ],
     );
   }
 
@@ -738,10 +712,10 @@ class _PresetRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
           Expanded(
@@ -749,17 +723,10 @@ class _PresetRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: colors.ink,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                Text(label, style: hText(context, 15, weight: FontWeight.w700)),
                 Text(
                   preset.tags.join(' · '),
-                  style: TextStyle(color: colors.inkMuted, fontSize: 12),
+                  style: hText(context, 13, color: g.inkSoft),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -767,11 +734,12 @@ class _PresetRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: HoomiSpacing.sm),
-          FilledButton.tonalIcon(
+          HButton.tonal(
             key: Key('templateTools.presetCreate.$presetKey'),
+            small: true,
             onPressed: inFlight ? null : onCreate,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.templatesToolsPresetCreate),
+            icon: Icons.add_rounded,
+            label: l10n.templatesToolsPresetCreate,
           ),
         ],
       ),

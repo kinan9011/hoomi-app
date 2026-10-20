@@ -6,6 +6,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/expenses_repository.dart';
 import '../data/expenses_templates_page_controller.dart';
 import '../models/expenses_models.dart';
@@ -112,9 +113,17 @@ class _ExpensesTemplateFormScreenState
     }
 
     return Scaffold(
-      // Keep the AppBar in loading / error states too so the user can leave.
-      appBar: widget.showAppBar ? AppBar(title: Text(title)) : null,
-      body: SafeArea(child: body),
+      backgroundColor: Colors.transparent,
+      // Keep the bar in loading / error states too so the user can leave.
+      appBar: widget.showAppBar
+          ? shellTopBar(
+              context,
+              title: title,
+              leading: TopBarLeading.close,
+              actions: const [],
+            )
+          : null,
+      body: SafeArea(top: !widget.showAppBar, child: body),
     );
   }
 }

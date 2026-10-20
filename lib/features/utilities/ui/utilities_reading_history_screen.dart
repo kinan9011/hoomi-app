@@ -7,9 +7,11 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/utilities_reading_history_controller.dart';
 import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
@@ -60,19 +62,7 @@ class _UtilitiesReadingHistoryScreenState
   }
 
   void _showReadingSheet(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-        child: UtilitiesReadingFormSheet(meterId: widget.meterId),
-      ),
-    );
+    showUtilitiesReadingSheet(context, meterId: widget.meterId);
   }
 
   Future<void> _exportCsv(BuildContext context) async {
@@ -100,7 +90,8 @@ class _UtilitiesReadingHistoryScreenState
     if (state.status == ReadingHistoryStatus.loading &&
         state.readings.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesReadingsTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(context, title: l10n.utilitiesReadingsTitle),
         body: _responsiveBody(const LoadingView()),
       );
     }
@@ -109,7 +100,8 @@ class _UtilitiesReadingHistoryScreenState
     if (state.status == ReadingHistoryStatus.failure &&
         state.readings.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesReadingsTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(context, title: l10n.utilitiesReadingsTitle),
         body: _responsiveBody(
           ErrorView(
             message: l10n.utilitiesReadingsLoadError,
@@ -125,23 +117,21 @@ class _UtilitiesReadingHistoryScreenState
     // State guard 3: empty (loaded, no readings)
     if (state.readings.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesReadingsTitle)),
-        floatingActionButton: FloatingActionButton(
-          tooltip: l10n.utilitiesAddReadingTooltip,
-          backgroundColor: colors.accent,
-          foregroundColor: colors.accentInk,
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(context, title: l10n.utilitiesReadingsTitle),
+        floatingActionButton: HFab(
+          label: l10n.utilitiesAddReadingTooltip,
           onPressed: () => _showReadingSheet(context),
-          child: const Icon(Icons.add),
         ),
         body: _responsiveBody(
           EmptyStateView(
             icon: Icons.history_outlined,
             title: l10n.utilitiesReadingsEmpty,
             subtitle: l10n.utilitiesReadingsEmptyBody,
-            action: FilledButton.icon(
+            action: HButton(
+              icon: Icons.add_rounded,
+              label: l10n.utilitiesAddReadingTitle,
               onPressed: () => _showReadingSheet(context),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.utilitiesAddReadingTitle),
             ),
           ),
         ),
@@ -150,11 +140,14 @@ class _UtilitiesReadingHistoryScreenState
 
     // Data view
     return Scaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(
-        title: Text(l10n.utilitiesReadingsTitle),
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(
+        context,
+        title: l10n.utilitiesReadingsTitle,
         actions: [
           PopupMenuButton<String>(
+            tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+            icon: const Icon(Icons.more_horiz_rounded),
             onSelected: (value) {
               if (value == 'csv') _exportCsv(context);
             },
@@ -167,16 +160,13 @@ class _UtilitiesReadingHistoryScreenState
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.utilitiesAddReadingTooltip,
-        backgroundColor: colors.accent,
-        foregroundColor: colors.accentInk,
+      floatingActionButton: HFab(
+        label: l10n.utilitiesAddReadingTooltip,
         onPressed: () => _showReadingSheet(context),
-        child: const Icon(Icons.add),
       ),
       body: _responsiveBody(
         ListView.builder(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 120),
           controller: _scrollController,
           itemCount: state.readings.length + (state.hasMore ? 1 : 0),
           itemBuilder: (ctx, i) {
@@ -240,105 +230,51 @@ class _ReadingRow extends StatelessWidget {
         ? l10n.utilitiesReadingModeCumulative
         : l10n.utilitiesReadingModeDelta;
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      dateStr,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkMuted,
-                      ),
-                    ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: GlassCard(
+        flat: true,
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    dateStr,
+                    style: hText(context, 13.5, color: colors.inkMuted),
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Text(
+                    '${reading.value}',
+                    style: hText(context, 17, weight: FontWeight.w800),
+                  ),
+                  if (reading.note.isNotEmpty) ...[
                     const SizedBox(height: HoomiSpacing.xs),
                     Text(
-                      '${reading.value}',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: colors.ink,
-                      ),
+                      reading.note,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: hText(context, 13.5, color: colors.inkSoft),
                     ),
-                    if (reading.note.isNotEmpty) ...[
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        reading.note,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 13, color: colors.inkSoft),
-                      ),
-                    ],
                   ],
-                ),
+                ],
               ),
-              const SizedBox(width: HoomiSpacing.md),
-              Semantics(
+            ),
+            const SizedBox(width: HoomiSpacing.md),
+            Semantics(
+              label: typeLabel,
+              excludeSemantics: true,
+              child: HPill(
                 label: typeLabel,
-                excludeSemantics: true,
-                child: _TypeBadge(
-                  type: reading.readingType,
-                  l10n: l10n,
-                  colors: colors,
-                ),
+                tone: reading.readingType == ReadingType.cumulative
+                    ? HTone.info
+                    : HTone.warn,
               ),
-            ],
-          ),
-        ),
-        Divider(
-          color: colors.hairlineSoft,
-          indent: HoomiSpacing.md,
-          endIndent: HoomiSpacing.md,
-        ),
-      ],
-    );
-  }
-}
-
-class _TypeBadge extends StatelessWidget {
-  const _TypeBadge({
-    required this.type,
-    required this.l10n,
-    required this.colors,
-  });
-
-  final ReadingType type;
-  final AppLocalizations l10n;
-  final HoomiColors colors;
-
-  @override
-  Widget build(BuildContext context) {
-    final isCumulative = type == ReadingType.cumulative;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: isCumulative
-            ? colors.info.withValues(alpha: 0.12)
-            : colors.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Text(
-        isCumulative
-            ? l10n.utilitiesReadingModeCumulative
-            : l10n.utilitiesReadingModeDelta,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: isCumulative ? colors.info : colors.warning,
+            ),
+          ],
         ),
       ),
     );

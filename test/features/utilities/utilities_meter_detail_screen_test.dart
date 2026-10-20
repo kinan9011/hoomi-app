@@ -107,11 +107,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ExpansionTile), findsNothing);
-    expect(find.byType(FloatingActionButton), findsOneWidget);
-    expect(
-      find.widgetWithText(FloatingActionButton, 'Add reading'),
-      findsOneWidget,
-    );
+    // Glass redesign: the hero's full-width "Add reading" replaces the FAB.
+    expect(find.widgetWithText(HButton, 'Add reading'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.edit_outlined).first);
     await tester.pumpAndSettle();
     expect(find.text('Meter number'), findsOneWidget);
@@ -126,10 +123,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(
-      find.widgetWithText(FloatingActionButton, 'Add reading'),
-      findsOneWidget,
-    );
+    expect(find.widgetWithText(HButton, 'Add reading'), findsOneWidget);
     expect(find.byType(UtilitiesReadingFormSheet), findsOneWidget);
   });
 

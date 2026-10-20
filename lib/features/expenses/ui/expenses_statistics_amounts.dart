@@ -6,6 +6,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
+import 'widgets/expenses_chart_style.dart';
 
 /// Grouped bar chart for `AmountsQueryRow`. Two rods per dimension:
 /// income (primary color) + expense (error color); the dimension name sits
@@ -17,7 +18,6 @@ class ExpensesAmountsChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
     final l10n = AppLocalizations.of(context)!;
 
@@ -28,6 +28,9 @@ class ExpensesAmountsChart extends StatelessWidget {
       );
     }
 
+    final income = expensesChartHighlight();
+    final expense = expensesChartExpense();
+    final axis = expensesChartAxisStyle(context);
     final groups = <BarChartGroupData>[];
     double maxY = 0;
     for (var i = 0; i < rows.length; i++) {
@@ -43,15 +46,15 @@ class ExpensesAmountsChart extends StatelessWidget {
           barRods: [
             BarChartRodData(
               toY: inc,
-              color: theme.colorScheme.primary,
-              width: 8,
-              borderRadius: BorderRadius.circular(2),
+              color: income,
+              width: 10,
+              borderRadius: BorderRadius.circular(4),
             ),
             BarChartRodData(
               toY: exp,
-              color: theme.colorScheme.error,
-              width: 8,
-              borderRadius: BorderRadius.circular(2),
+              color: expense,
+              width: 10,
+              borderRadius: BorderRadius.circular(4),
             ),
           ],
         ),
@@ -66,19 +69,17 @@ class ExpensesAmountsChart extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
         child: Column(
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: HoomiSpacing.md,
               children: [
-                _LegendDot(color: theme.colorScheme.primary),
-                Text(
-                  l10n.expensesStatisticsMonthlyLegendIncome,
-                  style: theme.textTheme.bodySmall,
+                ExpensesChartLegendItem(
+                  color: income,
+                  label: l10n.expensesStatisticsMonthlyLegendIncome,
                 ),
-                const SizedBox(width: HoomiSpacing.md),
-                _LegendDot(color: theme.colorScheme.error),
-                Text(
-                  l10n.expensesStatisticsMonthlyLegendExpense,
-                  style: theme.textTheme.bodySmall,
+                ExpensesChartLegendItem(
+                  color: expense,
+                  label: l10n.expensesStatisticsMonthlyLegendExpense,
                 ),
               ],
             ),
@@ -105,7 +106,7 @@ class ExpensesAmountsChart extends StatelessWidget {
                               width: 72,
                               child: Text(
                                 rows[i].dimensionName,
-                                style: theme.textTheme.bodySmall,
+                                style: axis,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 textAlign: TextAlign.center,
@@ -121,10 +122,7 @@ class ExpensesAmountsChart extends StatelessWidget {
                         reservedSize: 44,
                         getTitlesWidget: (value, meta) => SideTitleWidget(
                           meta: meta,
-                          child: Text(
-                            fmt.format(value),
-                            style: theme.textTheme.bodySmall,
-                          ),
+                          child: Text(fmt.format(value), style: axis),
                         ),
                       ),
                     ),
@@ -139,10 +137,8 @@ class ExpensesAmountsChart extends StatelessWidget {
                     show: true,
                     drawHorizontalLine: true,
                     drawVerticalLine: false,
-                    getDrawingHorizontalLine: (_) => FlLine(
-                      color: theme.colorScheme.outlineVariant,
-                      strokeWidth: 1,
-                    ),
+                    getDrawingHorizontalLine: (_) =>
+                        expensesChartGridLine(context),
                   ),
                   borderData: FlBorderData(show: false),
                 ),
@@ -150,23 +146,6 @@ class ExpensesAmountsChart extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _LegendDot extends StatelessWidget {
-  const _LegendDot({required this.color});
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Container(
-        width: 10,
-        height: 10,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       ),
     );
   }

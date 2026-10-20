@@ -21,8 +21,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../data/expenses_templates_page_controller.dart';
@@ -112,7 +112,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toString();
     final isWeekly = form.scheduleType == ScheduleType.weekly;
     final isMonthly = form.scheduleType == ScheduleType.monthly;
@@ -137,7 +136,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
           isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.templatesFieldScheduleType,
-            border: const OutlineInputBorder(),
           ),
           items: ScheduleType.values
               .map(
@@ -169,7 +167,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
           decoration: InputDecoration(
             labelText: l10n.expensesTemplateRepeatEvery,
             suffixText: _unitLabel(l10n),
-            border: const OutlineInputBorder(),
           ),
           keyboardType: TextInputType.number,
           textInputAction: TextInputAction.next,
@@ -199,20 +196,19 @@ class TemplateFrequencyPicker extends StatelessWidget {
         ],
         if (isMonthly) ...[
           const SizedBox(height: HoomiSpacing.md),
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment(
+          HSeg<bool>(
+            options: [
+              HSegOption(
                 value: false,
-                label: Text(l10n.expensesTemplateMonthlyOnDay),
+                label: l10n.expensesTemplateMonthlyOnDay,
               ),
-              ButtonSegment(
+              HSegOption(
                 value: true,
-                label: Text(l10n.expensesTemplateMonthlyOnWeekday),
+                label: l10n.expensesTemplateMonthlyOnWeekday,
               ),
             ],
-            selected: {monthlyByWeekday},
-            onSelectionChanged: (s) {
-              final byWeekday = s.first;
+            value: monthlyByWeekday,
+            onChanged: (byWeekday) {
               onChanged(
                 byWeekday
                     ? form.copyWith(
@@ -232,11 +228,11 @@ class TemplateFrequencyPicker extends StatelessWidget {
             DropdownButtonFormField<int>(
               key: const Key('templateForm.dayOfMonth'),
               initialValue: domValue,
+              isExpanded: true,
               decoration: InputDecoration(
                 labelText: l10n.templatesFieldDayOfMonth,
                 helperText: l10n.expensesTemplateDayOfMonthHelper,
                 helperMaxLines: 2,
-                border: const OutlineInputBorder(),
               ),
               items: dayItems,
               onChanged: (v) => onChanged(
@@ -254,9 +250,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
                     key: const Key('templateForm.monthAnchor'),
                     initialValue: (form.scheduleMonthAnchor ?? 1).clamp(1, 5),
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                    ),
                     items: [
                       for (var n = 1; n <= 5; n++)
                         DropdownMenuItem(
@@ -274,9 +267,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
                     key: const Key('templateForm.dayAnchor'),
                     initialValue: (form.scheduleDayAnchor ?? 1).clamp(1, 7),
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                    ),
                     items: [
                       for (var d = 1; d <= 7; d++)
                         DropdownMenuItem(
@@ -307,7 +297,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
                   isExpanded: true,
                   decoration: InputDecoration(
                     labelText: l10n.expensesTemplateMonth,
-                    border: const OutlineInputBorder(),
                   ),
                   items: [
                     for (var m = 1; m <= 12; m++)
@@ -334,7 +323,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
                   isExpanded: true,
                   decoration: InputDecoration(
                     labelText: l10n.templatesFieldDayOfMonth,
-                    border: const OutlineInputBorder(),
                   ),
                   items: dayItems,
                   onChanged: (v) => onChanged(
@@ -359,32 +347,28 @@ class TemplateFrequencyPicker extends StatelessWidget {
         const SizedBox(height: HoomiSpacing.md),
         Text(
           l10n.expensesTemplateEnds,
-          style: TextStyle(
-            color: colors.inkSoft,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
+          style: hText(context, 14.5, weight: FontWeight.w800),
         ),
-        const SizedBox(height: HoomiSpacing.xs),
-        SegmentedButton<_EndCondition>(
+        const SizedBox(height: HoomiSpacing.sm),
+        HSeg<_EndCondition>(
           key: const Key('templateForm.endCondition'),
-          segments: [
-            ButtonSegment(
+          options: [
+            HSegOption(
               value: _EndCondition.never,
-              label: Text(l10n.expensesTemplateEndsNever),
+              label: l10n.expensesTemplateEndsNever,
             ),
-            ButtonSegment(
+            HSegOption(
               value: _EndCondition.onDate,
-              label: Text(l10n.expensesTemplateEndsOnDate),
+              label: l10n.expensesTemplateEndsOnDate,
             ),
-            ButtonSegment(
+            HSegOption(
               value: _EndCondition.after,
-              label: Text(l10n.expensesTemplateEndsAfter),
+              label: l10n.expensesTemplateEndsAfter,
             ),
           ],
-          selected: {end},
-          onSelectionChanged: (s) {
-            switch (s.first) {
+          value: end,
+          onChanged: (condition) {
+            switch (condition) {
               case _EndCondition.never:
                 onChanged(
                   form.copyWith(
@@ -428,7 +412,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
             initialValue: form.scheduleOccurrenceCount?.toString() ?? '',
             decoration: InputDecoration(
               labelText: l10n.expensesTemplateOccurrences,
-              border: const OutlineInputBorder(),
             ),
             keyboardType: TextInputType.number,
             inputFormatters: [
@@ -455,7 +438,6 @@ class TemplateFrequencyPicker extends StatelessWidget {
                 '${l10n.templatesFieldTimezone} '
                 '(${l10n.commonOptional})',
             hintText: l10n.expensesTemplateTimezoneHint,
-            border: const OutlineInputBorder(),
           ),
           autocorrect: false,
           onChanged: (v) =>
@@ -524,7 +506,6 @@ class TemplateDateField extends StatelessWidget {
         decoration: InputDecoration(
           labelText: label,
           errorText: errorText,
-          border: const OutlineInputBorder(),
           suffixIcon: clearable && hasValue
               ? IconButton(
                   tooltip: l10n.expensesTemplateClearDate,
@@ -553,39 +534,36 @@ class _WeeklyDaysField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           l10n.templatesFieldDaysOfWeek,
-          style: TextStyle(
-            color: colors.inkSoft,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
+          style: hText(context, 14.5, weight: FontWeight.w800),
         ),
-        const SizedBox(height: HoomiSpacing.xs),
+        const SizedBox(height: HoomiSpacing.sm),
         Wrap(
-          spacing: HoomiSpacing.xs,
-          runSpacing: HoomiSpacing.xs,
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.sm,
           children: List.generate(7, (i) {
             final day = i + 1;
             final isSelected = selected.contains(day);
-            return FilterChip(
-              label: Text(templateWeekdayName(locale, day, short: true)),
-              tooltip: templateWeekdayName(locale, day),
-              selected: isSelected,
-              onSelected: (v) {
-                final next = Set<int>.from(selected);
-                if (v) {
-                  next.add(day);
-                } else {
-                  next.remove(day);
-                }
-                onChanged(next);
-              },
+            return Tooltip(
+              message: templateWeekdayName(locale, day),
+              child: HChip(
+                label: templateWeekdayName(locale, day, short: true),
+                selected: isSelected,
+                onTap: () {
+                  final next = Set<int>.from(selected);
+                  if (isSelected) {
+                    next.remove(day);
+                  } else {
+                    next.add(day);
+                  }
+                  onChanged(next);
+                },
+              ),
             );
           }),
         ),

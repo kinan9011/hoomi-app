@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/routing/adaptive_shell.dart';
-import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import 'expenses_exchange_rates_screen.dart';
 import 'expenses_explorers_screen.dart';
 import 'expenses_format_preferences_screen.dart';
@@ -38,9 +38,10 @@ enum SettingsTab {
   }
 }
 
-/// Settings hub screen hosting expense configuration sub-screens in tabs.
+/// Settings hub hosting the expense configuration sub-screens as pages,
+/// switched by a scrollable row of glass chips (or a swipe).
 class ExpensesSettingsScreen extends StatelessWidget {
-  /// Whether to show the top [AppBar]. Defaults to `true`.
+  /// Whether to show the glass top bar. Defaults to `true`.
   final bool showAppBar;
 
   /// 0-based index matching [SettingsTab.values].
@@ -77,63 +78,66 @@ class ExpensesSettingsScreen extends StatelessWidget {
     return DefaultTabController(
       length: tabs.length,
       initialIndex: initialTabIndex.clamp(0, tabs.length - 1),
-      child: Scaffold(
-        appBar: showAppBar
-            ? AppBar(
-                // Opened from the drawer (no Back) → expose the drawer.
-                leading: shellLeading(context),
-                title: Text(l10n.expensesSettingsTitle),
-                bottom: TabBar(
-                  isScrollable: true,
-                  tabs: [for (final tab in tabs) Tab(text: _label(l10n, tab))],
-                ),
-              )
-            : null,
-        body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (!showAppBar)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    HoomiOneUi.minimumSideMargin,
-                    HoomiSpacing.md,
-                    HoomiOneUi.minimumSideMargin,
-                    0,
+      child: Builder(
+        builder: (context) {
+          final controller = DefaultTabController.of(context);
+          return Scaffold(
+            backgroundColor: Colors.transparent,
+            // Opened from the drawer (no Back) → the bar shows the menu.
+            appBar: showAppBar
+                ? shellTopBar(context, title: l10n.expensesSettingsTitle)
+                : null,
+            body: SafeArea(
+              top: !showAppBar,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (!showAppBar)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: BigTitle(
+                        title: l10n.expensesSettingsTitle,
+                        subtitle: l10n.expensesSettingsSubtitle,
+                        module: HoomiModule.expenses,
+                      ),
+                    ),
+                  ListenableBuilder(
+                    listenable: controller,
+                    builder: (context, _) => SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                      child: Row(
+                        children: [
+                          for (final (i, tab) in tabs.indexed)
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(end: 8),
+                              child: HChip(
+                                label: _label(l10n, tab),
+                                selected: controller.index == i,
+                                onTap: () => controller.animateTo(i),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
-                  child: HoomiOneUiViewingHeader(
-                    title: l10n.expensesSettingsTitle,
-                    subtitle: l10n.expensesSettingsSubtitle,
+                  const Expanded(
+                    child: TabBarView(
+                      children: [
+                        ExpensesTagsScreen(showAppBar: false),
+                        ExpensesTemplatesScreen(embedded: true),
+                        ExpensesExchangeRatesScreen(),
+                        ExpensesExplorersScreen(),
+                        ExpensesImportScreen(showAppBar: false),
+                        ExpensesFormatPreferencesScreen(showAppBar: false),
+                      ],
+                    ),
                   ),
-                ),
-              if (!showAppBar)
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiOneUi.minimumSideMargin,
-                    vertical: HoomiSpacing.sm,
-                  ),
-                  child: TabBar(
-                    isScrollable: true,
-                    tabs: [
-                      for (final tab in tabs) Tab(text: _label(l10n, tab)),
-                    ],
-                  ),
-                ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    const ExpensesTagsScreen(showAppBar: false),
-                    const ExpensesTemplatesScreen(embedded: true),
-                    const ExpensesExchangeRatesScreen(),
-                    const ExpensesExplorersScreen(),
-                    const ExpensesImportScreen(showAppBar: false),
-                    const ExpensesFormatPreferencesScreen(showAppBar: false),
-                  ],
-                ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }

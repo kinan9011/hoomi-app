@@ -6,9 +6,9 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/logging/logs.dart';
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/expenses_repository.dart';
 import '../../models/transaction_query.dart';
@@ -26,7 +26,7 @@ Future<void> _shareCsv(String csv, String filename, Rect? origin) async {
   );
 }
 
-/// One UI compliant export dialog for transactions.
+/// Glass export sheet for transactions (centred dialog on desktop).
 ///
 /// Downloads the CSV for [filters] (or only [selectedIds]) and opens the
 /// platform share sheet so the file can be saved or sent. [sink] replaces the
@@ -37,15 +37,9 @@ Future<void> showExportDialog(
   List<String>? selectedIds,
   @visibleForTesting ExportCsvSink? sink,
 }) async {
-  await showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(HoomiOneUi.focusBlockRadius),
-      ),
-    ),
+  await showGlassSheet<void>(
+    context,
+    title: AppLocalizations.of(context)!.expensesTransactionsAllExport,
     builder: (ctx) => _ExportSheet(
       filters: filters,
       selectedIds: selectedIds,
@@ -114,70 +108,49 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
 
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            Text(
-              l10n.expensesTransactionsAllExport,
-              style: HoomiOneUi.title(context),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              _hasSelection
-                  ? l10n.expensesExportConfirmSelectedBody(
-                      widget.selectedIds!.length,
-                    )
-                  : l10n.expensesExportConfirmBody,
-              style: HoomiOneUi.body(context)?.copyWith(color: colors.inkMuted),
-              textAlign: TextAlign.center,
-            ),
-            if (_failed) ...[
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.expensesExportError,
-                style: HoomiOneUi.body(context)?.copyWith(color: colors.danger),
-                textAlign: TextAlign.center,
-              ),
-            ],
-            const SizedBox(height: HoomiSpacing.xl),
-            FilledButton.icon(
-              icon: _exporting
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.download),
-              onPressed: _exporting ? null : _export,
-              label: Text(l10n.expensesTransactionsAllExport),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            OutlinedButton(
-              onPressed: _exporting ? null : () => Navigator.of(context).pop(),
-              child: Text(l10n.commonCancel),
-            ),
-          ],
+    final g = context.glass;
+
+    // Glass sheet frame draws the title, handle and close button.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          _hasSelection
+              ? l10n.expensesExportConfirmSelectedBody(
+                  widget.selectedIds!.length,
+                )
+              : l10n.expensesExportConfirmBody,
+          style: hText(context, 15, color: g.inkSoft),
         ),
-      ),
+        if (_failed) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          Text(
+            l10n.expensesExportError,
+            style: hText(
+              context,
+              14,
+              weight: FontWeight.w600,
+              color: g.danger.fg,
+            ),
+          ),
+        ],
+        const SizedBox(height: HoomiSpacing.xl),
+        HButton(
+          full: true,
+          icon: Icons.download_rounded,
+          label: l10n.expensesTransactionsAllExport,
+          loading: _exporting,
+          onPressed: _exporting ? null : _export,
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        HButton.glass(
+          full: true,
+          label: l10n.commonCancel,
+          onPressed: _exporting ? null : () => Navigator.of(context).pop(),
+        ),
+      ],
     );
   }
 }

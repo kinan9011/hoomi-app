@@ -22,6 +22,7 @@ class BomReportCard extends ConsumerWidget {
       description: l10n.reportsBomDescription,
       actionLabel: l10n.reportsBomDownload,
       busyLabel: l10n.reportsBomDownloading,
+      actionIcon: Icons.download_rounded,
       busy: state.isLoading,
       onAction: (origin) => ref
           .read(bomReportControllerProvider.notifier)

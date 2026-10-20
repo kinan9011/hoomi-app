@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
 
-/// Shared shell for the export cards: icon + title + description header,
-/// optional form [children], a full-width action button with a labelled
-/// busy state, and an inline status line (error or cached-copy notice).
+/// Shared shell for the export cards ("Print or share",
+/// `hoomi-screens3.jsx:227`): icon tile + title + description, optional form
+/// [children], a full-width primary button with a labelled busy state, and
+/// the outcome as a banner (error, or the cached-copy notice as info).
 class ReportCard extends StatelessWidget {
   const ReportCard({
     super.key,
@@ -19,6 +21,7 @@ class ReportCard extends StatelessWidget {
     required this.busyLabel,
     required this.busy,
     required this.onAction,
+    this.actionIcon,
     this.children = const [],
     this.errorText,
     this.noticeText,
@@ -33,21 +36,18 @@ class ReportCard extends StatelessWidget {
 
   /// Receives the button's global rect (the iPad share popover anchor).
   final void Function(Rect? origin) onAction;
+
+  /// Button glyph; swapped for the spinner while [busy].
+  final IconData? actionIcon;
   final List<Widget> children;
   final String? errorText;
   final String? noticeText;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
 
-    return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-      ),
+    return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -55,17 +55,13 @@ class ReportCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ExcludeSemantics(
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: colors.accentSoft,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(icon, color: colors.accent, size: 22),
+                child: HThumb(
+                  icon: icon,
+                  hue: HoomiModule.reports.hue,
+                  size: 44,
                 ),
               ),
-              const SizedBox(width: HoomiSpacing.md),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,74 +70,42 @@ class ReportCard extends StatelessWidget {
                       header: true,
                       child: Text(
                         title,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colors.ink,
-                        ),
+                        style: hText(context, 17, weight: FontWeight.w800),
                       ),
                     ),
-                    const SizedBox(height: HoomiSpacing.xs),
+                    const SizedBox(height: 2),
                     Text(
                       description,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.inkSoft,
-                      ),
+                      style: hText(context, 14, color: g.inkSoft),
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          if (children.isNotEmpty) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            ...children,
-          ],
-          const SizedBox(height: HoomiSpacing.md),
+          if (children.isNotEmpty) ...[const SizedBox(height: 16), ...children],
+          const SizedBox(height: 16),
           Builder(
-            builder: (buttonContext) => FilledButton(
+            builder: (buttonContext) => HButton(
+              full: true,
+              icon: actionIcon,
+              label: busy ? busyLabel : actionLabel,
+              loading: busy,
               onPressed: busy
                   ? null
                   : () => onAction(_globalRect(buttonContext)),
-              style: FilledButton.styleFrom(
-                backgroundColor: colors.accent,
-                foregroundColor: colors.accentInk,
-                minimumSize: const Size.fromHeight(48),
-              ),
-              child: busy
-                  ? Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox.square(
-                          dimension: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: theme.colorScheme.onSurface.withValues(
-                              alpha: 0.38,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Flexible(
-                          child: Text(
-                            busyLabel,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    )
-                  : Text(actionLabel, textAlign: TextAlign.center),
             ),
           ),
           if (errorText != null)
-            _StatusLine(
-              icon: Icons.error_outline,
-              color: theme.colorScheme.error,
+            _StatusBanner(
+              tone: HTone.danger,
+              icon: Icons.error_outline_rounded,
               text: errorText!,
             )
           else if (noticeText != null)
-            _StatusLine(
-              icon: Icons.history,
-              color: colors.warning,
+            _StatusBanner(
+              tone: HTone.info,
+              icon: Icons.history_rounded,
               text: noticeText!,
             ),
         ],
@@ -156,42 +120,27 @@ class ReportCard extends StatelessWidget {
   }
 }
 
-class _StatusLine extends StatelessWidget {
-  const _StatusLine({
+class _StatusBanner extends StatelessWidget {
+  const _StatusBanner({
+    required this.tone,
     required this.icon,
-    required this.color,
     required this.text,
   });
 
+  final HTone tone;
   final IconData icon;
-  final Color color;
   final String text;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
-      child: Semantics(
-        liveRegion: true,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ExcludeSemantics(child: Icon(icon, size: 16, color: color)),
-            const SizedBox(width: HoomiSpacing.xs),
-            Expanded(
-              child: Text(
-                text,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurface,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: HBanner(
+      tone: tone,
+      icon: icon,
+      title: text,
+      margin: const EdgeInsets.only(top: 12),
+    ),
+  );
 }
 
 /// User-facing message for a failed report export.

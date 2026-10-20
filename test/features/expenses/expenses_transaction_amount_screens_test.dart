@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/transaction_detail_controller.dart';
 import 'package:hoomi_app/features/expenses/data/transaction_pictures_controller.dart';
@@ -54,7 +55,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('€1,000.00'), findsOneWidget);
+    // Expense amounts carry the design's minus sign (U+2212).
+    expect(find.text('\u2212€1,000.00'), findsOneWidget);
   });
 
   testWidgets('transaction detail resolves wallet and category names', (
@@ -73,7 +75,7 @@ void main() {
     expect(find.text('account1'), findsNothing);
     expect(find.text('cat1'), findsNothing);
     // The primary action reads "Edit", not a screen title.
-    expect(find.widgetWithText(FilledButton, 'Edit'), findsOneWidget);
+    expect(find.widgetWithText(HButton, 'Edit'), findsOneWidget);
   });
 
   testWidgets('modify-balance is not labelled as a transfer', (tester) async {

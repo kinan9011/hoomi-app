@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/hoomi_typography.dart';
@@ -164,62 +165,52 @@ class SubscriptionCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: subscriptionSemanticsLabel(context, sub),
+      onTap: onTap,
       excludeSemantics: true,
-      child: Material(
-        color: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.lg),
-          side: BorderSide(color: colors.hairlineSoft),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.all(density.cardPad),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final stacked =
-                    constraints.maxWidth < 280 ||
-                    HoomiOneUi.isLargeText(context);
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (stacked) ...[
-                      titleBlock,
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
+      child: GlassCard(
+        onTap: onTap,
+        padding: EdgeInsets.all(density.cardPad),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final stacked =
+                constraints.maxWidth < 280 || HoomiOneUi.isLargeText(context);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (stacked) ...[
+                  titleBlock,
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: amount,
+                    ),
+                  ),
+                ] else
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: titleBlock),
+                      const SizedBox(width: HoomiSpacing.md),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: constraints.maxWidth * 0.45,
+                        ),
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
-                          alignment: AlignmentDirectional.centerStart,
+                          alignment: AlignmentDirectional.centerEnd,
                           child: amount,
                         ),
                       ),
-                    ] else
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: titleBlock),
-                          const SizedBox(width: HoomiSpacing.md),
-                          ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxWidth: constraints.maxWidth * 0.45,
-                            ),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: AlignmentDirectional.centerEnd,
-                              child: amount,
-                            ),
-                          ),
-                        ],
-                      ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    meta,
-                  ],
-                );
-              },
-            ),
-          ),
+                    ],
+                  ),
+                const SizedBox(height: HoomiSpacing.sm),
+                meta,
+              ],
+            );
+          },
         ),
       ),
     );

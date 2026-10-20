@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
 import 'package:hoomi_app/features/expenses/ui/widgets/transaction_pagination.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -25,13 +26,13 @@ void main() {
         ),
       ),
     );
-    final nextBtn = tester.widget<IconButton>(
-      find.widgetWithIcon(IconButton, Icons.chevron_right_rounded),
+    final nextBtn = tester.widget<HIconButton>(
+      find.widgetWithIcon(HIconButton, Icons.chevron_right_rounded),
     );
     expect(nextBtn.onPressed, isNull);
 
-    final prevBtn = tester.widget<IconButton>(
-      find.widgetWithIcon(IconButton, Icons.chevron_left_rounded),
+    final prevBtn = tester.widget<HIconButton>(
+      find.widgetWithIcon(HIconButton, Icons.chevron_left_rounded),
     );
     expect(prevBtn.onPressed, isNotNull);
   });
@@ -49,8 +50,8 @@ void main() {
         ),
       ),
     );
-    final prevBtn = tester.widget<IconButton>(
-      find.widgetWithIcon(IconButton, Icons.chevron_left_rounded),
+    final prevBtn = tester.widget<HIconButton>(
+      find.widgetWithIcon(HIconButton, Icons.chevron_left_rounded),
     );
     expect(prevBtn.onPressed, isNull);
   });

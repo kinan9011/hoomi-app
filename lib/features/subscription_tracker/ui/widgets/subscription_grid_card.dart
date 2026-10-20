@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/hoomi_typography.dart';
@@ -73,76 +74,63 @@ class SubscriptionGridCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: subscriptionSemanticsLabel(context, sub),
+      onTap: onTap,
       excludeSemantics: true,
-      child: Material(
-        color: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          side: BorderSide(color: colors.hairlineSoft),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(_padding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: GlassCard(
+        onTap: onTap,
+        padding: const EdgeInsets.all(_padding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              sub.name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: _nameStyle(theme)?.copyWith(color: colors.ink),
+            ),
+            const SizedBox(height: _gap),
+            Text(
+              sub.provider,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: _metaStyle(theme)?.copyWith(color: colors.inkSoft),
+            ),
+            const Spacer(),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  formatSubscriptionMoney(context, sub.amount, sub.currency),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: _amountStyle(
+                    theme,
+                  ).copyWith(color: inactive ? colors.inkSoft : colors.ink),
+                ),
+              ),
+            ),
+            const SizedBox(height: _gap),
+            Text(
+              formatSubscriptionDate(context, sub.nextBilling),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: _metaStyle(theme)?.copyWith(color: colors.inkMuted),
+            ),
+            const SizedBox(height: _gap),
+            Row(
               children: [
-                Text(
-                  sub.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: _nameStyle(theme)?.copyWith(color: colors.ink),
-                ),
-                const SizedBox(height: _gap),
-                Text(
-                  sub.provider,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _metaStyle(theme)?.copyWith(color: colors.inkSoft),
-                ),
-                const Spacer(),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      formatSubscriptionMoney(
-                        context,
-                        sub.amount,
-                        sub.currency,
-                      ),
-                      maxLines: 1,
-                      softWrap: false,
-                      style: _amountStyle(
-                        theme,
-                      ).copyWith(color: inactive ? colors.inkSoft : colors.ink),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: _gap),
-                Text(
-                  formatSubscriptionDate(context, sub.nextBilling),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _metaStyle(theme)?.copyWith(color: colors.inkMuted),
-                ),
-                const SizedBox(height: _gap),
-                Row(
-                  children: [
-                    Flexible(child: CategoryBadge(category: sub.category)),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Flexible(
-                      child: inactive
-                          ? SubscriptionStatusPill(subscription: sub)
-                          : BillingCycleBadge(billingCycle: sub.billingCycle),
-                    ),
-                  ],
+                Flexible(child: CategoryBadge(category: sub.category)),
+                const SizedBox(width: HoomiSpacing.xs),
+                Flexible(
+                  child: inactive
+                      ? SubscriptionStatusPill(subscription: sub)
+                      : BillingCycleBadge(billingCycle: sub.billingCycle),
                 ),
               ],
             ),
-          ),
+          ],
         ),
       ),
     );

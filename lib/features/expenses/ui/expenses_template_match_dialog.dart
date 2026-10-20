@@ -3,21 +3,23 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/templates_match_controller.dart';
 import '../models/expenses_models.dart';
 
-/// Paste-a-payee dialog: returns the matched [TemplateOut] via
-/// `Navigator.pop` (or null if cancelled).
+/// Paste-a-payee glass sheet (dialog on desktop): returns the matched
+/// [TemplateOut] via `Navigator.pop` (or null if cancelled).
 ///
 /// Phase 104 — UI-07.
 Future<TemplateOut?> showExpensesTemplateMatchDialog(BuildContext context) {
-  return showDialog<TemplateOut>(
-    context: context,
+  return showGlassSheet<TemplateOut>(
+    context,
+    title: AppLocalizations.of(context)!.expensesTemplateMatchTitle,
     builder: (_) => const _ExpensesTemplateMatchDialog(),
   );
 }
@@ -57,43 +59,35 @@ class _ExpensesTemplateMatchDialogState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     final trimmed = _keyword.trim();
     final state = trimmed.isEmpty
         ? const TemplatesMatchState.initial()
         : ref.watch(templatesMatchControllerProvider(trimmed));
 
-    return AlertDialog(
-      title: Text(l10n.expensesTemplateMatchTitle),
-      content: SizedBox(
-        width: double.maxFinite,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: _controller,
-              autofocus: true,
-              decoration: InputDecoration(
-                hintText: l10n.expensesTemplateMatchHint,
-              ),
-              onChanged: _onChanged,
-              textInputAction: TextInputAction.search,
-              onSubmitted: (value) {
-                _debounce?.cancel();
-                setState(() => _keyword = value.trim());
-              },
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            SizedBox(height: 240, child: _buildBody(state, colors, l10n)),
-          ],
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HField(
+          controller: _controller,
+          autofocus: true,
+          hint: l10n.expensesTemplateMatchHint,
+          icon: Icons.search_rounded,
+          onChanged: _onChanged,
+          onSubmitted: (value) {
+            _debounce?.cancel();
+            setState(() => _keyword = value.trim());
+          },
         ),
-      ),
-      actions: [
-        TextButton(
+        const SizedBox(height: HoomiSpacing.md),
+        SizedBox(height: 240, child: _buildBody(state, g, l10n)),
+        const SizedBox(height: HoomiSpacing.sm),
+        HButton.glass(
+          full: true,
           onPressed: () => Navigator.pop(context),
-          child: Text(l10n.commonCancel),
+          label: l10n.commonCancel,
         ),
       ],
     );
@@ -101,7 +95,7 @@ class _ExpensesTemplateMatchDialogState
 
   Widget _buildBody(
     TemplatesMatchState state,
-    HoomiColors colors,
+    HoomiGlass g,
     AppLocalizations l10n,
   ) {
     switch (state.status) {
@@ -109,7 +103,7 @@ class _ExpensesTemplateMatchDialogState
         return Center(
           child: Text(
             l10n.expensesTemplateMatchHint,
-            style: TextStyle(color: colors.inkMuted),
+            style: hText(context, 14, color: g.inkMuted),
           ),
         );
       case TemplatesMatchStatus.loading:
@@ -127,20 +121,21 @@ class _ExpensesTemplateMatchDialogState
           return Center(
             child: Text(
               l10n.expensesTemplateMatchEmpty,
-              style: TextStyle(color: colors.inkMuted),
+              style: hText(context, 14, color: g.inkMuted),
             ),
           );
         }
-        return ListView.separated(
+        return ListView.builder(
           itemCount: state.matches.length,
-          separatorBuilder: (_, _) => const Divider(height: 1),
           itemBuilder: (context, i) {
             final tpl = state.matches[i];
-            return ListTile(
-              title: Text(tpl.name, overflow: TextOverflow.ellipsis),
+            return HRow(
+              divider: i > 0,
+              title: Text(tpl.name),
               subtitle: Text(
                 tpl.comment.isEmpty ? tpl.templateType : tpl.comment,
               ),
+              trailing: Icon(Icons.chevron_right_rounded, color: g.inkMuted),
               onTap: () => Navigator.pop(context, tpl),
             );
           },

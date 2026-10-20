@@ -167,8 +167,8 @@ void main() {
       await tester.pumpAndSettle();
       // Chart axis label + list row.
       expect(find.text('Food'), findsWidgets);
-      // Cents → major units (200.00), net shown negative.
-      expect(find.text('-200.00'), findsWidgets);
+      // Cents → major units (200.00), net shown negative (U+2212 minus).
+      expect(find.text('\u2212200.00'), findsWidgets);
     });
 
     testWidgets('time-based explorer explains missing grouped results', (

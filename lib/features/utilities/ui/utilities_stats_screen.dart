@@ -10,7 +10,9 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/utilities_repository.dart';
 import '../data/utilities_stats_preferences.dart';
 import '../models/utilities_models.dart';
@@ -336,13 +338,14 @@ class _UtilitiesStatsScreenState extends ConsumerState<UtilitiesStatsScreen> {
     final comparisonAsync = ref.watch(_comparisonStatsProvider(widget.meterId));
 
     return Scaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(
-        title: Text(l10n.utilitiesStatsTitle),
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(
+        context,
+        title: l10n.utilitiesStatsTitle,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.tune),
-            tooltip: l10n.utilitiesStatsFilterTitle,
+          HIconButton(
+            icon: Icons.tune_rounded,
+            label: l10n.utilitiesStatsFilterTitle,
             onPressed: _showFilterSheet,
           ),
         ],

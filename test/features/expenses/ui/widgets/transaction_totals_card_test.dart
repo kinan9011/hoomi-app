@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
 import 'package:hoomi_app/features/expenses/ui/widgets/transaction_totals_card.dart';
@@ -145,7 +146,7 @@ void main() {
     );
     await tester.pumpWidget(wrap(rebuild()));
 
-    final segmented = find.byType(SegmentedButton<TransactionView>);
+    final segmented = find.byType(HSeg<TransactionView>);
     expect(segmented, findsOneWidget);
 
     await tester.tap(

@@ -3,31 +3,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/hoomi_color_picker_field.dart'
     show hexStringToColor;
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/tag_groups_list_controller.dart';
 import '../models/expenses_models.dart';
 
-/// Top-level Tag Groups manager with drag-reorder + add/delete.
-/// Follows One UI design system specification.
+/// Tag Groups manager (List pattern): glass group cards with drag-reorder,
+/// expand to see the tags, open / rename / delete.
 class ExpensesTagGroupsScreen extends ConsumerStatefulWidget {
   const ExpensesTagGroupsScreen({super.key, this.showAppBar = false});
 
-  // Optional app bar integration placeholder:
-  // final bool showAppBar;
+  /// Draws its own glass top bar (the shell route shows its back bar).
   final bool showAppBar;
-
-  // Optional app bar constructor placeholder:
-  // const ExpensesTagGroupsScreen({super.key, this.showAppBar = true});
 
   @override
   ConsumerState<ExpensesTagGroupsScreen> createState() =>
@@ -59,19 +58,9 @@ class _ExpensesTagGroupsScreenState
     super.dispose();
   }
 
-  /*
-  PreferredSizeWidget _buildAppBar(BuildContext context, AppLocalizations l10n) {
-    return AppBar(
-      title: Text(l10n.expensesTagGroupsTitle),
-      leading: const BackButton(),
-    );
-  }
-  */
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(tagGroupsListControllerProvider);
     final screenWidth = MediaQuery.sizeOf(context).width;
     final showDesktopAddButton = screenWidth >= _desktopBreakpoint;
@@ -123,19 +112,15 @@ class _ExpensesTagGroupsScreenState
     }
 
     return Scaffold(
-      // Optional app bar integration scaffold placeholder:
-      // appBar: widget.showAppBar ? _buildAppBar(context, l10n) : null,
+      backgroundColor: Colors.transparent,
       appBar: widget.showAppBar
-          ? AppBar(title: Text(l10n.expensesTagGroupsTitle))
+          ? shellTopBar(context, title: l10n.expensesTagGroupsTitle)
           : null,
       floatingActionButton: showDesktopAddButton
           ? null
-          : FloatingActionButton(
-              tooltip: l10n.expensesAddTagGroupCta,
-              backgroundColor: colors.accent,
-              foregroundColor: colors.accentInk,
+          : HFab(
+              label: l10n.expensesAddTagGroupCta,
               onPressed: () => _showGroupSheet(context, ref),
-              child: const Icon(Icons.add),
             ),
       body: SafeArea(
         top: !widget.showAppBar,
@@ -143,32 +128,30 @@ class _ExpensesTagGroupsScreenState
           maxWidth: _contentMaxWidth,
           child: CustomScrollView(
             slivers: [
-              // When optional app bar support is enabled, hide this page header so the
-              // title and navigation action remain single-source.
+              // With its own bar the title lives there (single source).
               if (!widget.showAppBar)
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiOneUi.minimumSideMargin,
+                    ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
-                          child: HoomiOneUiViewingHeader(
+                          child: BigTitle(
                             title: l10n.expensesTagGroupsTitle,
-                            subtitle: '',
+                            subtitle: state.status == TagGroupsListStatus.loaded
+                                ? l10n.moneyTagsGroupCount(allGroups.length)
+                                : null,
+                            module: HoomiModule.expenses,
                           ),
                         ),
                         if (showDesktopAddButton)
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(
-                              end: HoomiOneUi.minimumSideMargin,
-                              top: HoomiSpacing.md,
-                            ),
-                            child: FilledButton.icon(
-                              onPressed: () => _showGroupSheet(context, ref),
-                              icon: const Icon(Icons.add, size: 20),
-                              label: Text(l10n.expensesAddTagGroupCta),
-                            ),
+                          HButton(
+                            onPressed: () => _showGroupSheet(context, ref),
+                            icon: Icons.add_rounded,
+                            label: l10n.expensesAddTagGroupCta,
                           ),
                       ],
                     ),
@@ -182,28 +165,10 @@ class _ExpensesTagGroupsScreenState
                     padding: const EdgeInsets.symmetric(
                       horizontal: HoomiOneUi.minimumSideMargin,
                     ).copyWith(bottom: HoomiSpacing.md),
-                    child: TextField(
+                    child: HField(
                       controller: _searchController,
-                      decoration: InputDecoration(
-                        hintText: l10n.expensesTagGroupsSearchHint,
-                        prefixIcon: const Icon(Icons.search, size: 20),
-                        suffixIcon: _searchQuery.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(Icons.clear, size: 20),
-                                onPressed: () => _searchController.clear(),
-                              )
-                            : null,
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.md,
-                          vertical: HoomiSpacing.sm,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(
-                            HoomiOneUi.compactThumbnailRadius,
-                          ),
-                        ),
-                      ),
+                      hint: l10n.expensesTagGroupsSearchHint,
+                      icon: Icons.search_rounded,
                     ),
                   ),
                 ),
@@ -226,6 +191,9 @@ class _ExpensesTagGroupsScreenState
                 ),
 
               sliverBody,
+              // Keeps the last row clear of the floating Add button.
+              if (!showDesktopAddButton && sliverBody is! SliverFillRemaining)
+                const SliverToBoxAdapter(child: SizedBox(height: 112)),
             ],
           ),
         ),
@@ -249,9 +217,10 @@ class _TagGroupsEmptyState extends StatelessWidget {
       icon: Icons.label_outline,
       title: l10n.expensesTagGroupsEmpty,
       subtitle: l10n.expensesTagGroupsEmptyBody,
-      action: FilledButton(
+      action: HButton(
         onPressed: onAddGroup,
-        child: Text(l10n.expensesAddTagGroupCta),
+        icon: Icons.add_rounded,
+        label: l10n.expensesAddTagGroupCta,
       ),
     );
   }
@@ -272,7 +241,7 @@ class _TagGroupsList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
 
     return SliverReorderableList(
@@ -293,37 +262,32 @@ class _TagGroupsList extends ConsumerWidget {
             horizontal: HoomiOneUi.minimumSideMargin,
             vertical: HoomiSpacing.xs,
           ),
-          child: HoomiOneUiInteractionBlock(
+          child: GlassCard(
             padding: EdgeInsets.zero,
             child: ExpansionTile(
               shape: const Border(),
+              collapsedShape: const Border(),
+              tilePadding: const EdgeInsetsDirectional.fromSTEB(14, 4, 6, 4),
               title: Text(
                 group.name,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: colors.ink,
-                ),
+                style: hText(context, 16, weight: FontWeight.w700),
               ),
               subtitle: Text(
                 l10n.expensesTagCount(count),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: colors.inkMuted,
-                ),
+                style: hText(context, 14, color: g.inkSoft),
               ),
-              leading: isFiltered
-                  ? Icon(Icons.folder_outlined, color: colors.inkMuted)
-                  : Icon(Icons.drag_handle, color: colors.inkMuted),
+              leading: Icon(
+                isFiltered ? Icons.folder_outlined : Icons.drag_handle,
+                color: g.inkMuted,
+              ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton(
-                    tooltip: l10n.expensesTagsTitle,
-                    icon: Icon(Icons.sell_outlined, color: colors.accent),
+                  HIconButton(
+                    label: l10n.expensesTagsTitle,
+                    icon: Icons.sell_outlined,
                     onPressed: () async {
                       await context.push(
                         Routes.expensesTagGroupDetail_(groupId: group.id),
@@ -334,46 +298,51 @@ class _TagGroupsList extends ConsumerWidget {
                           .load();
                     },
                   ),
-                  IconButton(
-                    tooltip: l10n.expensesRenameTagGroup,
-                    icon: Icon(Icons.edit_outlined, color: colors.inkMuted),
+                  const SizedBox(width: 4),
+                  HIconButton(
+                    label: l10n.expensesRenameTagGroup,
+                    icon: Icons.edit_outlined,
                     onPressed: () =>
                         _showGroupSheet(context, ref, group: group),
                   ),
-                  IconButton(
-                    tooltip: l10n.expensesDeleteTagGroupConfirm,
-                    icon: Icon(Icons.delete_outline, color: colors.danger),
+                  const SizedBox(width: 4),
+                  HIconButton(
+                    label: l10n.expensesDeleteTagGroupConfirm,
+                    icon: Icons.delete_outline_rounded,
                     onPressed: () => _confirmDeleteGroup(context, ref, group),
                   ),
                 ],
               ),
+              childrenPadding: const EdgeInsetsDirectional.fromSTEB(
+                14,
+                0,
+                14,
+                8,
+              ),
               children: [
                 if (tags.isEmpty)
                   Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Text(
                       l10n.expensesTagGroupNoTags,
-                      style: TextStyle(color: colors.inkMuted),
+                      style: hText(context, 14, color: g.inkMuted),
                     ),
                   )
                 else
-                  ...tags.map((tag) {
-                    final color = hexStringToColor(tag.color);
-                    return ListTile(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.lg,
-                      ),
+                  for (final (i, tag) in tags.indexed)
+                    HRow(
+                      divider: true,
+                      key: ValueKey('tag-${tag.id}-$i'),
                       leading: Container(
                         width: 16,
                         height: 16,
                         decoration: BoxDecoration(
-                          color: color,
+                          color: hexStringToColor(tag.color),
                           shape: BoxShape.circle,
                         ),
                       ),
                       title: Text(tag.name),
-                    );
-                  }),
+                    ),
               ],
             ),
           ),
@@ -399,41 +368,26 @@ Future<void> _confirmDeleteGroup(
   TagGroupOut group,
 ) async {
   final l10n = AppLocalizations.of(context)!;
-
-  await showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: false,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(HoomiSpacing.radiusXl),
-      ),
-    ),
-    builder: (_) => ConfirmDeleteSheet(
-      icon: Icons.delete_outline,
-      title: l10n.expensesDeleteTagGroupTitle,
-      description: l10n.expensesDeleteTagGroupBody,
-      destructiveLabel: l10n.expensesDeleteTagGroupConfirm,
-      keepLabel: l10n.expensesDeleteTagGroupCancel,
-      onConfirm: () async {
-        try {
-          await ref
-              .read(tagGroupsListControllerProvider.notifier)
-              .delete(group.id);
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.expensesDeleteTagGroupSuccess)),
-            );
-          }
-        } catch (_) {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.expensesTagGroupSaveError)),
-            );
-          }
-        }
-      },
-    ),
+  final messenger = ScaffoldMessenger.of(context);
+  final confirmed = await ConfirmDeleteSheet.show(
+    context,
+    icon: Icons.delete_outline_rounded,
+    title: l10n.expensesDeleteTagGroupTitle,
+    description: l10n.expensesDeleteTagGroupBody,
+    destructiveLabel: l10n.expensesDeleteTagGroupConfirm,
+    keepLabel: l10n.expensesDeleteTagGroupCancel,
   );
+  if (!confirmed) return;
+  try {
+    await ref.read(tagGroupsListControllerProvider.notifier).delete(group.id);
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.expensesDeleteTagGroupSuccess)),
+    );
+  } catch (_) {
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.expensesTagGroupSaveError)),
+    );
+  }
 }
 
 // ─── Create / Rename Group Sheet ─────────────────────────────────────────────
@@ -443,14 +397,12 @@ Future<void> _showGroupSheet(
   WidgetRef ref, {
   TagGroupOut? group,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(HoomiSpacing.radiusXl),
-      ),
-    ),
+  final l10n = AppLocalizations.of(context)!;
+  return showGlassSheet<void>(
+    context,
+    title: group == null
+        ? l10n.expensesAddTagGroupCta
+        : l10n.expensesRenameTagGroup,
     builder: (_) => _TagGroupSheet(group: group),
   );
 }
@@ -507,114 +459,48 @@ class _TagGroupSheetState extends ConsumerState<_TagGroupSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final title = _isEdit
-        ? l10n.expensesRenameTagGroup
-        : l10n.expensesAddTagGroupCta;
-
-    return Padding(
-      padding: EdgeInsetsDirectional.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-        start: HoomiSpacing.lg,
-        end: HoomiSpacing.lg,
-        top: HoomiSpacing.lg,
-      ),
-      child: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Drag handle
-              Center(
-                child: Container(
-                  width: 32,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                  decoration: BoxDecoration(
-                    color: colors.outlineVariant,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-
-              Icon(
-                _isEdit ? Icons.edit_outlined : Icons.add_circle_outline,
-                size: 48,
-                color: colors.accent,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: colors.ink,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              TextFormField(
-                controller: _controller,
-                autofocus: true,
-                maxLength: 64,
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.done,
-                onFieldSubmitted: (_) => _submit(),
-                decoration: InputDecoration(
-                  labelText: l10n.expensesTagGroupNameLabel,
-                  counterText: '',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiOneUi.compactThumbnailRadius,
-                    ),
-                  ),
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return l10n.expensesTagGroupNameRequired;
-                  }
-                  final taken = ref
-                      .read(tagGroupsListControllerProvider.notifier)
-                      .isNameTaken(value, exceptId: widget.group?.id);
-                  if (taken) return l10n.expensesTagGroupNameDuplicate;
-                  return null;
-                },
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              SizedBox(
-                height: 48,
-                child: FilledButton(
-                  onPressed: _saving ? null : _submit,
-                  child: _saving
-                      ? SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.5,
-                            color: colors.accentInk,
-                          ),
-                        )
-                      : Text(
-                          _isEdit
-                              ? l10n.commonSave
-                              : l10n.expensesAddTagGroupCta,
-                        ),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              SizedBox(
-                height: 48,
-                child: TextButton(
-                  onPressed: _saving ? null : () => Navigator.pop(context),
-                  child: Text(l10n.commonCancel),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-            ],
+    return Form(
+      key: _formKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextFormField(
+            controller: _controller,
+            autofocus: true,
+            maxLength: 64,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.done,
+            onFieldSubmitted: (_) => _submit(),
+            decoration: InputDecoration(
+              labelText: l10n.expensesTagGroupNameLabel,
+              counterText: '',
+            ),
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return l10n.expensesTagGroupNameRequired;
+              }
+              final taken = ref
+                  .read(tagGroupsListControllerProvider.notifier)
+                  .isNameTaken(value, exceptId: widget.group?.id);
+              if (taken) return l10n.expensesTagGroupNameDuplicate;
+              return null;
+            },
           ),
-        ),
+          const SizedBox(height: HoomiSpacing.lg),
+          HButton(
+            full: true,
+            loading: _saving,
+            onPressed: _submit,
+            label: _isEdit ? l10n.commonSave : l10n.expensesAddTagGroupCta,
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          HButton.ghost(
+            full: true,
+            onPressed: _saving ? null : () => Navigator.pop(context),
+            label: l10n.commonCancel,
+          ),
+        ],
       ),
     );
   }

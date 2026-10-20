@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/exchange_rate_history_controller.dart';
 import '../data/exchange_rates_list_controller.dart';
 import '../models/expenses_models.dart';
@@ -147,107 +149,115 @@ class _ExpensesExchangeRatesScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(exchangeRatesListControllerProvider);
     final rates = state.rates;
     final pair = _historyPair(rates);
     final isLoading =
         state.status == ExchangeRatesListStatus.initial ||
         state.status == ExchangeRatesListStatus.loading;
+    final top = widget.showAppBar
+        ? shellTopBar(
+            context,
+            title: l10n.expensesExchangeRatesTitle,
+            actions: [
+              HIconButton(
+                icon: Icons.refresh_rounded,
+                label: l10n.expensesExchangeRateRefreshCta,
+                onPressed: _refreshing ? null : _onRefresh,
+              ),
+            ],
+          )
+        : null;
 
     final Widget body;
     if (rates.isEmpty && isLoading) {
-      body = const LoadingView();
+      body = _withTop(top, const LoadingView());
     } else if (rates.isEmpty && state.status == ExchangeRatesListStatus.error) {
-      body = ErrorView(
-        message: l10n.expensesExchangeRateLoadError,
-        onRetry: () =>
-            ref.read(exchangeRatesListControllerProvider.notifier).load(),
+      body = _withTop(
+        top,
+        ErrorView(
+          message: l10n.expensesExchangeRateLoadError,
+          onRetry: () =>
+              ref.read(exchangeRatesListControllerProvider.notifier).load(),
+        ),
       );
     } else if (rates.isEmpty) {
-      body = RefreshIndicator(
+      // Scrollable so pull-to-refresh also works on the empty state.
+      body = GlassScreen(
+        top: top,
         onRefresh: _onRefresh,
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Center(
-                child: EmptyStateView(
-                  icon: Icons.swap_horiz,
-                  title: l10n.expensesExchangeRatesEmpty,
-                  subtitle: l10n.expensesExchangeRatesEmptyHint,
-                  action: FilledButton.tonalIcon(
-                    onPressed: _refreshing ? null : _onRefresh,
-                    icon: const Icon(Icons.refresh),
-                    label: Text(l10n.expensesExchangeRateRefreshCta),
-                  ),
-                ),
-              ),
+        children: [
+          EmptyStateView(
+            icon: Icons.swap_horiz,
+            title: l10n.expensesExchangeRatesEmpty,
+            subtitle: l10n.expensesExchangeRatesEmptyHint,
+            action: HButton.tonal(
+              icon: Icons.refresh_rounded,
+              label: l10n.expensesExchangeRateRefreshCta,
+              loading: _refreshing,
+              onPressed: _refreshing ? null : _onRefresh,
             ),
           ),
-        ),
+        ],
       );
     } else {
-      body = RefreshIndicator(
+      body = GlassScreen(
+        top: top,
+        controller: _scrollController,
         onRefresh: _onRefresh,
-        child: ListView(
-          controller: _scrollController,
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: HoomiSpacing.xl2 * 2),
-          children: [
-            if (isLoading || _refreshing)
-              const LinearProgressIndicator(minHeight: 2),
-            if (pair != null)
-              Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: _HistoryCard(
-                  from: pair.from,
-                  to: pair.to,
-                  range: _historyRange,
-                  onRangeChanged: (r) => setState(() => _historyRange = r),
+        children: [
+          if (isLoading || _refreshing)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 8),
+              child: LinearProgressIndicator(minHeight: 2),
+            ),
+          if (pair != null)
+            _HistoryCard(
+              from: pair.from,
+              to: pair.to,
+              range: _historyRange,
+              onRangeChanged: (r) => setState(() => _historyRange = r),
+            ),
+          SecTitle(title: l10n.expensesExchangeRatesTitle),
+          GlassList(
+            children: [
+              for (final r in rates)
+                _RateRow(
+                  rate: r,
+                  selected:
+                      pair != null &&
+                      r.fromCurrency == pair.from &&
+                      r.toCurrency == pair.to,
+                  onSet: () => _setCustom(existing: r),
+                  onHistory: () => _showHistory(r),
                 ),
-              ),
-            for (final r in rates)
-              _RateRow(
-                rate: r,
-                selected:
-                    pair != null &&
-                    r.fromCurrency == pair.from &&
-                    r.toCurrency == pair.to,
-                onSet: () => _setCustom(existing: r),
-                onHistory: () => _showHistory(r),
-              ),
-          ],
-        ),
+            ],
+          ),
+          // Keeps the last row's buttons clear of the FAB (with the
+          // screen's own 40 → the 120 the list roots use).
+          const SizedBox(height: 80),
+        ],
       );
     }
 
     return Scaffold(
-      appBar: widget.showAppBar
-          ? AppBar(
-              title: Text(l10n.expensesExchangeRatesTitle),
-              actions: [
-                IconButton(
-                  tooltip: l10n.expensesExchangeRateRefreshCta,
-                  icon: Icon(Icons.refresh, color: colors.accent),
-                  onPressed: _refreshing ? null : _onRefresh,
-                ),
-              ],
-            )
-          : null,
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'expensesSetCustomRateFab',
-        tooltip: l10n.expensesExchangeRateSetCta,
-        backgroundColor: colors.accent,
-        foregroundColor: colors.accentInk,
+      backgroundColor: Colors.transparent,
+      floatingActionButton: HFab(
+        label: l10n.expensesExchangeRateSetCta,
         onPressed: _setCustom,
-        icon: const Icon(Icons.add),
-        label: Text(l10n.expensesExchangeRateSetCta),
       ),
-      body: SafeArea(top: !widget.showAppBar, child: body),
+      body: body,
     );
   }
+
+  static Widget _withTop(PreferredSizeWidget? top, Widget child) => top == null
+      ? child
+      : Column(
+          children: [
+            top,
+            Expanded(child: child),
+          ],
+        );
 }
 
 // ─── Rate Row ─────────────────────────────────────────────────────────────────
@@ -268,7 +278,7 @@ class _RateRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final fmt = NumberFormat('#,##0.0000', locale);
     final sourceLabel = rate.isCustom
@@ -278,42 +288,45 @@ class _RateRow extends StatelessWidget {
         ? ' · ${DateFormat.yMMMd(locale).format(rate.fetchedAt)}'
         : '';
 
-    return ListTile(
+    return Semantics(
       selected: selected,
-      selectedTileColor: colors.accent.withValues(alpha: 0.08),
-      contentPadding: const EdgeInsetsDirectional.only(
-        start: HoomiSpacing.md,
-        end: HoomiSpacing.xs,
-      ),
-      onTap: onHistory,
-      title: Text(
-        '${rate.fromCurrency} → ${rate.toCurrency}',
-        style: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: colors.ink,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: selected ? g.accentSoft : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
         ),
-      ),
-      subtitle: Text(
-        '${fmt.format(rate.displayRate)} · $sourceLabel$updated',
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 14, color: colors.inkMuted),
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            tooltip: l10n.expensesExchangeRateSetCta,
-            icon: Icon(Icons.edit_outlined, color: colors.accent, size: 22),
-            onPressed: onSet,
+        child: HRow(
+          onTap: onHistory,
+          leading: HThumb(
+            icon: rate.isCustom
+                ? Icons.edit_note_rounded
+                : Icons.currency_exchange_rounded,
+            hue: HoomiModule.expenses.hue,
+            size: 44,
           ),
-          IconButton(
-            tooltip: l10n.expensesExchangeRateHistoryCta,
-            icon: Icon(Icons.show_chart, color: colors.accent, size: 22),
-            onPressed: onHistory,
+          title: Text('${rate.fromCurrency} → ${rate.toCurrency}'),
+          subtitle: Text(
+            '${fmt.format(rate.displayRate)} · $sourceLabel$updated',
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
-        ],
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              HIconButton(
+                icon: Icons.edit_rounded,
+                label: l10n.expensesExchangeRateSetCta,
+                onPressed: onSet,
+              ),
+              const SizedBox(width: 4),
+              HIconButton(
+                icon: Icons.show_chart_rounded,
+                label: l10n.expensesExchangeRateHistoryCta,
+                onPressed: onHistory,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -337,7 +350,6 @@ class _HistoryCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final query = ExchangeRateHistoryQuery(
       fromCurrency: from,
       toCurrency: to,
@@ -352,50 +364,50 @@ class _HistoryCard extends ConsumerWidget {
       (ExchangeRateHistoryRange.y1, l10n.expensesExchangeRateRangeChip1Y),
     ];
 
-    return HoomiOneUiFocusBlock(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            '${l10n.expensesExchangeRateHistoryTitle} · $from → $to',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: colors.ink,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(
+          title: '${l10n.expensesExchangeRateHistoryTitle} · $from → $to',
+        ),
+        GlassCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final (value, label) in ranges)
-                ChoiceChip(
-                  label: Text(label),
-                  selected: range == value,
-                  onSelected: (_) => onRangeChanged(value),
-                ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (value, label) in ranges)
+                    HChip(
+                      label: label,
+                      selected: range == value,
+                      onTap: () => onRangeChanged(value),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 220,
+                child: switch (state.status) {
+                  ExchangeRateHistoryStatus.initial ||
+                  ExchangeRateHistoryStatus.loading => const LoadingView(),
+                  ExchangeRateHistoryStatus.error => ErrorView(
+                    message: l10n.expensesExchangeRateLoadError,
+                    onRetry: () => ref
+                        .read(
+                          exchangeRateHistoryControllerProvider(query).notifier,
+                        )
+                        .load(),
+                  ),
+                  ExchangeRateHistoryStatus.loaded =>
+                    ExpensesExchangeRateHistoryChart(history: state.history),
+                },
+              ),
             ],
           ),
-          const SizedBox(height: HoomiSpacing.sm),
-          SizedBox(
-            height: 220,
-            child: switch (state.status) {
-              ExchangeRateHistoryStatus.initial ||
-              ExchangeRateHistoryStatus.loading => const LoadingView(),
-              ExchangeRateHistoryStatus.error => ErrorView(
-                message: l10n.expensesExchangeRateLoadError,
-                onRetry: () => ref
-                    .read(exchangeRateHistoryControllerProvider(query).notifier)
-                    .load(),
-              ),
-              ExchangeRateHistoryStatus.loaded =>
-                ExpensesExchangeRateHistoryChart(history: state.history),
-            },
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

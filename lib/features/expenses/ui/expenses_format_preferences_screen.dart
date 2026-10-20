@@ -6,16 +6,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/routing/adaptive_shell.dart';
-
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/meta_chip.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/format_preferences_controller.dart';
 import '../models/expenses_models.dart';
 
@@ -57,14 +59,13 @@ class _ExpensesFormatPreferencesScreenState
     final prefs = state.preferences;
     final isSaving = state.status == FormatPreferencesStatus.saving;
 
-    return AppBar(
-      // Drawer entry point → branch root with no Back; reach the drawer.
-      leading: shellLeading(context),
-      title: Text(l10n.expensesFormatTitle),
+    // Drawer entry point → branch root: menu at the root, Back otherwise.
+    return shellTopBar(
+      context,
       actions: [
-        IconButton(
-          tooltip: l10n.expensesSettingsSaveCta,
-          icon: const Icon(Icons.save_outlined),
+        HIconButton(
+          icon: Icons.save_rounded,
+          label: l10n.expensesSettingsSaveCta,
           onPressed: prefs == null || isSaving
               ? null
               : () => _save(context, controller),
@@ -91,17 +92,26 @@ class _ExpensesFormatPreferencesScreenState
       }
     }
 
+    final top = widget.showAppBar
+        ? _buildAppBar(context, l10n, state, controller)
+        : null;
+    final hasForm = prefs != null;
     return Scaffold(
-      appBar: widget.showAppBar
-          ? _buildAppBar(context, l10n, state, controller)
-          : null,
-      body: SafeArea(
-        top: !widget.showAppBar,
-        child: _buildBody(context, state, prefs, l10n, controller),
-      ),
+      backgroundColor: Colors.transparent,
+      body: hasForm
+          ? _buildForm(context, state, prefs, l10n, controller, top)
+          : Column(
+              children: [
+                ?top,
+                Expanded(
+                  child: _buildBody(context, state, prefs, l10n, controller),
+                ),
+              ],
+            ),
     );
   }
 
+  /// Loading / error states before preferences exist.
   Widget _buildBody(
     BuildContext context,
     FormatPreferencesState state,
@@ -109,29 +119,14 @@ class _ExpensesFormatPreferencesScreenState
     AppLocalizations l10n,
     FormatPreferencesController controller,
   ) {
-    switch (state.status) {
-      case FormatPreferencesStatus.loading:
-        if (prefs == null) {
-          return LoadingView(message: l10n.expensesFormatTitle);
-        }
-        return _buildForm(context, state, prefs, l10n, controller);
-      case FormatPreferencesStatus.error:
-        if (prefs == null) {
-          return ErrorView(
-            message: l10n.expensesFormatLoadError,
-            onRetry: controller.load,
-            retryLabel: l10n.expensesFormatRetry,
-          );
-        }
-        return _buildForm(context, state, prefs, l10n, controller);
-      case FormatPreferencesStatus.saving:
-      case FormatPreferencesStatus.loaded:
-      case FormatPreferencesStatus.saved:
-        if (prefs == null) {
-          return LoadingView(message: l10n.expensesFormatTitle);
-        }
-        return _buildForm(context, state, prefs, l10n, controller);
+    if (state.status == FormatPreferencesStatus.error) {
+      return ErrorView(
+        message: l10n.expensesFormatLoadError,
+        onRetry: controller.load,
+        retryLabel: l10n.expensesFormatRetry,
+      );
     }
+    return LoadingView(message: l10n.expensesFormatTitle);
   }
 
   Widget _buildForm(
@@ -140,115 +135,129 @@ class _ExpensesFormatPreferencesScreenState
     FormatPreferences prefs,
     AppLocalizations l10n,
     FormatPreferencesController controller,
+    PreferredSizeWidget? top,
   ) {
     return Column(
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            child: HoomiOneUiResponsiveContent(
-              maxWidth: HoomiOneUi.formMaxContentWidth,
-              padding: const EdgeInsets.symmetric(
-                vertical: HoomiOneUi.sectionSpacing,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // When optional app bar support is enabled, hide this page header so the
-                  // title and navigation action remain single-source.
-                  if (!widget.showAppBar)
-                    HoomiOneUiViewingHeader(
-                      title: l10n.expensesFormatTitle,
-                      subtitle: l10n.expensesFormatSubtitle,
-                    ),
-
-                  if (state.status == FormatPreferencesStatus.error &&
-                      state.error != null) ...[
-                    HoomiInlineErrorBanner(
-                      message: l10n.expensesFormatSaveError,
-                      retryLabel: l10n.expensesFormatRetry,
-                      onRetry: () =>
-                          _save(context, controller, popOnSuccess: false),
-                    ),
-                    const SizedBox(height: HoomiOneUi.sectionSpacing),
-                  ],
-
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final isWide = constraints.maxWidth >= 800;
-
-                      if (isWide) {
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                children: [
-                                  _buildLivePreviewCard(context, prefs, l10n),
-                                  const SizedBox(
-                                    height: HoomiOneUi.sectionSpacing,
-                                  ),
-                                  _buildDateTimeSection(
-                                    context,
-                                    prefs,
-                                    l10n,
-                                    controller,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: HoomiOneUi.sectionSpacing),
-                            Expanded(
-                              child: Column(
-                                children: [
-                                  _buildNumberSection(
-                                    context,
-                                    prefs,
-                                    l10n,
-                                    controller,
-                                  ),
-                                  const SizedBox(
-                                    height: HoomiOneUi.sectionSpacing,
-                                  ),
-                                  _buildFiscalYearSection(
-                                    context,
-                                    prefs,
-                                    l10n,
-                                    controller,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        );
-                      }
-
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _buildLivePreviewCard(context, prefs, l10n),
-                          const SizedBox(height: HoomiOneUi.sectionSpacing),
-                          _buildDateTimeSection(
-                            context,
-                            prefs,
-                            l10n,
-                            controller,
-                          ),
-                          const SizedBox(height: HoomiOneUi.sectionSpacing),
-                          _buildNumberSection(context, prefs, l10n, controller),
-                          const SizedBox(height: HoomiOneUi.sectionSpacing),
-                          _buildFiscalYearSection(
-                            context,
-                            prefs,
-                            l10n,
-                            controller,
-                          ),
-                        ],
-                      );
-                    },
+          child: GlassScreen(
+            top: top,
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: HoomiOneUi.formMaxContentWidth,
                   ),
-                ],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      BigTitle(
+                        title: l10n.expensesFormatTitle,
+                        subtitle: l10n.expensesFormatSubtitle,
+                        module: HoomiModule.expenses,
+                      ),
+
+                      if (state.status == FormatPreferencesStatus.error &&
+                          state.error != null) ...[
+                        HoomiInlineErrorBanner(
+                          message: l10n.expensesFormatSaveError,
+                          retryLabel: l10n.expensesFormatRetry,
+                          onRetry: () =>
+                              _save(context, controller, popOnSuccess: false),
+                        ),
+                        const SizedBox(height: HoomiOneUi.sectionSpacing),
+                      ],
+
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final isWide = constraints.maxWidth >= 800;
+
+                          if (isWide) {
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      _buildLivePreviewCard(
+                                        context,
+                                        prefs,
+                                        l10n,
+                                      ),
+                                      const SizedBox(
+                                        height: HoomiOneUi.sectionSpacing,
+                                      ),
+                                      _buildDateTimeSection(
+                                        context,
+                                        prefs,
+                                        l10n,
+                                        controller,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: HoomiOneUi.sectionSpacing,
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      _buildNumberSection(
+                                        context,
+                                        prefs,
+                                        l10n,
+                                        controller,
+                                      ),
+                                      const SizedBox(
+                                        height: HoomiOneUi.sectionSpacing,
+                                      ),
+                                      _buildFiscalYearSection(
+                                        context,
+                                        prefs,
+                                        l10n,
+                                        controller,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            );
+                          }
+
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _buildLivePreviewCard(context, prefs, l10n),
+                              const SizedBox(height: HoomiOneUi.sectionSpacing),
+                              _buildDateTimeSection(
+                                context,
+                                prefs,
+                                l10n,
+                                controller,
+                              ),
+                              const SizedBox(height: HoomiOneUi.sectionSpacing),
+                              _buildNumberSection(
+                                context,
+                                prefs,
+                                l10n,
+                                controller,
+                              ),
+                              const SizedBox(height: HoomiOneUi.sectionSpacing),
+                              _buildFiscalYearSection(
+                                context,
+                                prefs,
+                                l10n,
+                                controller,
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
 
@@ -273,7 +282,7 @@ class _ExpensesFormatPreferencesScreenState
     AppLocalizations l10n,
   ) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
 
     final locale = Localizations.localeOf(context).toLanguageTag();
     final sampleDate = _formatSampleDate(
@@ -302,7 +311,10 @@ class _ExpensesFormatPreferencesScreenState
         children: [
           Row(
             children: [
-              Icon(Icons.tune_outlined, color: colorScheme.primary),
+              Icon(
+                Icons.tune_rounded,
+                color: g.modTone(HoomiModule.expenses.hue).fg,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -315,9 +327,7 @@ class _ExpensesFormatPreferencesScreenState
           const SizedBox(height: 4),
           Text(
             l10n.expensesFormatPreviewSubtitle,
-            style: HoomiOneUi.subList(
-              context,
-            )?.copyWith(color: colorScheme.onSurfaceVariant),
+            style: hText(context, 14, color: g.inkSoft),
           ),
           const SizedBox(height: HoomiSpacing.md),
 
@@ -439,7 +449,6 @@ class _ExpensesFormatPreferencesScreenState
               errorText: _dateFmtCtrl.text.trim().isEmpty
                   ? l10n.expensesFormatValueRequired
                   : null,
-              border: const OutlineInputBorder(),
               suffixIcon: _dateFmtCtrl.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear),
@@ -462,12 +471,11 @@ class _ExpensesFormatPreferencesScreenState
             runSpacing: HoomiSpacing.xs,
             children: [
               for (final preset in datePresets)
-                ActionChip(
-                  label: Text(preset),
-                  avatar: prefs.dateFormat == preset
-                      ? const Icon(Icons.check, size: 16)
-                      : null,
-                  onPressed: () {
+                HChip(
+                  label: preset,
+                  icon: prefs.dateFormat == preset ? Icons.check_rounded : null,
+                  selected: prefs.dateFormat == preset,
+                  onTap: () {
                     _dateFmtCtrl.text = preset;
                     controller.updateDraft(prefs.copyWith(dateFormat: preset));
                   },
@@ -547,7 +555,6 @@ class _ExpensesFormatPreferencesScreenState
               errorText: _numberFmtCtrl.text.trim().isEmpty
                   ? l10n.expensesFormatValueRequired
                   : null,
-              border: const OutlineInputBorder(),
               suffixIcon: _numberFmtCtrl.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear),
@@ -572,12 +579,13 @@ class _ExpensesFormatPreferencesScreenState
             runSpacing: HoomiSpacing.xs,
             children: [
               for (final preset in numberPresets)
-                ActionChip(
-                  label: Text(preset),
-                  avatar: prefs.numberFormat == preset
-                      ? const Icon(Icons.check, size: 16)
+                HChip(
+                  label: preset,
+                  icon: prefs.numberFormat == preset
+                      ? Icons.check_rounded
                       : null,
-                  onPressed: () {
+                  selected: prefs.numberFormat == preset,
+                  onTap: () {
                     _numberFmtCtrl.text = preset;
                     controller.updateDraft(
                       prefs.copyWith(numberFormat: preset),
@@ -636,7 +644,6 @@ class _ExpensesFormatPreferencesScreenState
             initialValue: prefs.fiscalYearStart,
             decoration: InputDecoration(
               labelText: l10n.expensesFormatFiscalYearStartLabel,
-              border: const OutlineInputBorder(),
               prefixIcon: const Icon(Icons.calendar_month_outlined),
             ),
             items: [
@@ -821,7 +828,7 @@ class _PreviewTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
 
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -829,13 +836,13 @@ class _PreviewTile extends StatelessWidget {
         vertical: HoomiSpacing.xs,
       ),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+        color: g.field,
         borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
-        border: Border.all(color: colorScheme.outlineVariant),
+        border: Border.all(color: g.hair),
       ),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: colorScheme.primary),
+          Icon(icon, size: 20, color: g.modTone(HoomiModule.expenses.hue).fg),
           const SizedBox(width: HoomiSpacing.xs),
           Expanded(
             child: Column(
@@ -846,17 +853,13 @@ class _PreviewTile extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: HoomiOneUi.subList(
-                    context,
-                  )?.copyWith(color: colorScheme.onSurfaceVariant),
+                  style: hText(context, 13, color: g.inkSoft),
                 ),
                 Text(
                   value,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: HoomiOneUi.mainList(
-                    context,
-                  )?.copyWith(fontWeight: FontWeight.w600),
+                  style: hText(context, 16, weight: FontWeight.w700),
                 ),
               ],
             ),
@@ -884,32 +887,21 @@ class _EnumSegmentChoice<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: HoomiOneUi.subheader(
-            context,
-          )?.copyWith(color: colorScheme.onSurface),
-        ),
-        const SizedBox(height: HoomiSpacing.xs),
+        // Question-style label (Form pattern, 14.5/800).
+        Text(label, style: hText(context, 14.5, weight: FontWeight.w800)),
+        const SizedBox(height: HoomiSpacing.sm),
         Wrap(
           spacing: HoomiSpacing.xs,
           runSpacing: HoomiSpacing.xs,
           children: options
               .map(
-                (o) => ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: HoomiOneUi.minimumTouchTarget,
-                  ),
-                  child: ChoiceChip(
-                    label: Text(labelOf(o)),
-                    selected: o == value,
-                    onSelected: (_) => onChanged(o),
-                  ),
+                (o) => HChip(
+                  label: labelOf(o),
+                  selected: o == value,
+                  onTap: () => onChanged(o),
                 ),
               )
               .toList(growable: false),

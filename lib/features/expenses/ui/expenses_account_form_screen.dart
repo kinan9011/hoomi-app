@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/hoomi_color_picker_field.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/currencies/currencies_controller.dart';
 import '../../settings/controllers/active_group_notifier.dart';
@@ -17,7 +17,11 @@ import '../data/account_list_controller.dart';
 import '../models/expenses_models.dart';
 import '../models/expenses_money.dart';
 import 'expenses_account_list_screen.dart'
-    show kWalletCategories, walletCategoryLabel, walletStatusLabel;
+    show
+        KeyboardDismissOnDrag,
+        kWalletCategories,
+        walletCategoryLabel,
+        walletStatusLabel;
 
 const _kBackendAccountTypes = <String>['single_account', 'multi_sub_accounts'];
 
@@ -230,88 +234,84 @@ class _ExpensesAccountFormScreenState
               .firstOrNull
               ?.name;
 
+    final title = _isEdit
+        ? l10n.expensesEditWalletTitle
+        : l10n.expensesAddWalletTitle;
+    final saveLabel = _isEdit
+        ? l10n.expensesWalletSaveChanges
+        : l10n.expensesWalletSave;
+
+    // Form pattern: close + title + small Save on top, question labels,
+    // glass fields, full-width Save at the end.
     return Scaffold(
-      appBar: widget.showAppBar
-          ? AppBar(
-              title: Text(
-                _isEdit
-                    ? l10n.expensesEditWalletTitle
-                    : l10n.expensesAddWalletTitle,
-              ),
-            )
-          : null,
-      bottomNavigationBar: HoomiOneUiSubmitBar(
-        isSubmitting: _submitting,
-        submitLabel: _isEdit
-            ? l10n.expensesWalletSaveChanges
-            : l10n.expensesWalletSave,
-        cancelLabel: l10n.commonCancel,
-        onCancel: () => context.pop(),
-        onSubmit: _submitting ? null : _submit,
-      ),
-      body: SafeArea(
-        child: HoomiOneUiResponsiveContent(
-          maxWidth: HoomiOneUi.formMaxContentWidth,
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-              ).copyWith(top: HoomiSpacing.lg, bottom: HoomiSpacing.xl2),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesWalletNameLabel,
-                    description: l10n.expensesWalletNameHint,
-                    focus: true,
-                    child: TextFormField(
-                      controller: _nameController,
-                      autofocus: !_isEdit,
-                      textCapitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      maxLength: _kNameMaxLength,
-                      enabled: !_submitting,
-                      decoration: InputDecoration(
-                        labelText: l10n.expensesWalletNameLabel,
-                        hintText: l10n.expensesWalletNameHint,
-                        errorText: _nameError,
-                        counterText: '',
+      backgroundColor: Colors.transparent,
+      body: KeyboardDismissOnDrag(
+        child: GlassScreen(
+          bottomBar: false,
+          top: widget.showAppBar
+              ? _WalletFormTopBar(
+                  title: title,
+                  action: HButton(
+                    small: true,
+                    label: l10n.commonSave,
+                    loading: _submitting,
+                    onPressed: _submitting ? null : _submit,
+                  ),
+                )
+              : null,
+          children: [
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _Question(l10n.expensesWalletNameLabel),
+                    _labelled(
+                      l10n.expensesWalletNameLabel,
+                      TextFormField(
+                        controller: _nameController,
+                        autofocus: !_isEdit,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        maxLength: _kNameMaxLength,
+                        enabled: !_submitting,
+                        style: hText(context, 17, weight: FontWeight.w700),
+                        decoration: InputDecoration(
+                          hintText: l10n.expensesWalletNameHint,
+                          counterText: '',
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesWalletTypeLabel,
-                    description: '',
-                    child: DropdownButtonFormField<String>(
-                      key: const Key('walletCategoryDropdown'),
-                      initialValue: _category,
-                      isExpanded: true,
-                      decoration: InputDecoration(
-                        labelText: l10n.expensesWalletTypeLabel,
+                    if (_nameError != null) _ErrorRow(_nameError!),
+                    _Question(l10n.expensesWalletTypeLabel),
+                    _labelled(
+                      l10n.expensesWalletTypeLabel,
+                      DropdownButtonFormField<String>(
+                        key: const Key('walletCategoryDropdown'),
+                        initialValue: _category,
+                        isExpanded: true,
+                        borderRadius: BorderRadius.circular(
+                          context.glass.radius,
+                        ),
+                        items: kWalletCategories
+                            .map(
+                              (c) => DropdownMenuItem<String>(
+                                value: c,
+                                child: Text(walletCategoryLabel(l10n, c)),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: _submitting
+                            ? null
+                            : (v) {
+                                if (v == null) return;
+                                setState(() => _category = v);
+                              },
                       ),
-                      items: kWalletCategories
-                          .map(
-                            (c) => DropdownMenuItem<String>(
-                              value: c,
-                              child: Text(walletCategoryLabel(l10n, c)),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: _submitting
-                          ? null
-                          : (v) {
-                              if (v == null) return;
-                              setState(() => _category = v);
-                            },
                     ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesWalletCurrencyLabel,
-                    description: _isEdit ? l10n.expensesWalletSetOnceHint : '',
-                    child: Consumer(
+                    _Question(l10n.expensesWalletCurrencyLabel),
+                    Consumer(
                       builder: (context, ref, _) {
                         final currencies = ref.watch(
                           currenciesControllerProvider,
@@ -324,164 +324,293 @@ class _ExpensesAccountFormScreenState
                             )
                             .firstOrNull
                             ?.code;
-                        return DropdownButtonFormField<String>(
-                          key: const Key('walletCurrencyDropdown'),
-                          initialValue: selected,
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            labelText: l10n.expensesWalletCurrencyLabel,
-                          ),
-                          items: currencies
-                              .map(
-                                (c) => DropdownMenuItem<String>(
-                                  value: c.code,
-                                  child: Text(
-                                    '${c.code} — ${c.name} (${c.symbol})',
-                                    overflow: TextOverflow.ellipsis,
+                        return _labelled(
+                          l10n.expensesWalletCurrencyLabel,
+                          DropdownButtonFormField<String>(
+                            key: const Key('walletCurrencyDropdown'),
+                            initialValue: selected,
+                            isExpanded: true,
+                            borderRadius: BorderRadius.circular(
+                              context.glass.radius,
+                            ),
+                            items: currencies
+                                .map(
+                                  (c) => DropdownMenuItem<String>(
+                                    value: c.code,
+                                    child: Text(
+                                      '${c.code} — ${c.name} (${c.symbol})',
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
-                                ),
-                              )
-                              .toList(),
-                          onChanged: _submitting || _isEdit
-                              ? null
-                              : (v) {
-                                  if (v == null) return;
-                                  setState(() => _currency = v);
-                                },
+                                )
+                                .toList(),
+                            onChanged: _submitting || _isEdit
+                                ? null
+                                : (v) {
+                                    if (v == null) return;
+                                    setState(() => _currency = v);
+                                  },
+                          ),
                         );
                       },
                     ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  if (!_isEdit)
-                    HoomiOneUiFormSection(
-                      title: l10n.expensesWalletParentLabel,
-                      description: l10n.expensesWalletParentNone,
-                      child: DropdownButtonFormField<String?>(
-                        key: const Key('walletParentDropdown'),
-                        initialValue: _parentAccountId,
-                        isExpanded: true,
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesWalletParentLabel,
-                        ),
-                        items: [
-                          DropdownMenuItem<String?>(
-                            value: null,
-                            child: Text(l10n.expensesWalletParentNone),
+                    if (_isEdit) _Hint(l10n.expensesWalletSetOnceHint),
+                    if (!_isEdit) ...[
+                      _Question(l10n.expensesWalletParentLabel),
+                      _labelled(
+                        l10n.expensesWalletParentLabel,
+                        DropdownButtonFormField<String?>(
+                          key: const Key('walletParentDropdown'),
+                          initialValue: _parentAccountId,
+                          isExpanded: true,
+                          borderRadius: BorderRadius.circular(
+                            context.glass.radius,
                           ),
-                          ...parentCandidates.map(
-                            (a) => DropdownMenuItem<String?>(
-                              value: a.id,
-                              child: Text(
-                                a.name,
-                                overflow: TextOverflow.ellipsis,
+                          items: [
+                            DropdownMenuItem<String?>(
+                              value: null,
+                              child: Text(l10n.expensesWalletParentNone),
+                            ),
+                            ...parentCandidates.map(
+                              (a) => DropdownMenuItem<String?>(
+                                value: a.id,
+                                child: Text(
+                                  a.name,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                        onChanged: _submitting
-                            ? null
-                            : (v) => setState(() => _parentAccountId = v),
-                      ),
-                    )
-                  else if (parentName != null)
-                    HoomiOneUiFormSection(
-                      title: l10n.expensesWalletParentLabel,
-                      description: l10n.expensesWalletSetOnceHint,
-                      child: InputDecorator(
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesWalletParentLabel,
-                          enabled: false,
+                          ],
+                          onChanged: _submitting
+                              ? null
+                              : (v) => setState(() => _parentAccountId = v),
                         ),
-                        child: Text(parentName),
                       ),
-                    ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesWalletColorLabel,
-                    description: '',
-                    child: HoomiColorPickerField(
+                    ] else if (parentName != null) ...[
+                      _Question(l10n.expensesWalletParentLabel),
+                      _labelled(
+                        l10n.expensesWalletParentLabel,
+                        InputDecorator(
+                          decoration: const InputDecoration(enabled: false),
+                          child: Text(parentName),
+                        ),
+                      ),
+                      _Hint(l10n.expensesWalletSetOnceHint),
+                    ],
+                    _Question(l10n.expensesWalletColorLabel),
+                    HoomiColorPickerField(
                       value: _color,
                       onChanged: _submitting
                           ? (_) {}
                           : (c) => setState(() => _color = c),
                     ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  if (!_isEdit) ...[
-                    HoomiOneUiFormSection(
-                      title: l10n.expensesWalletInitialBalanceLabel,
-                      description: l10n.expensesWalletInitialBalanceHint,
-                      child: TextFormField(
-                        key: const Key('walletInitialBalanceField'),
-                        controller: _initialBalanceController,
-                        enabled: !_submitting,
-                        textInputAction: TextInputAction.next,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                          signed: true,
-                        ),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExp(r'[0-9.,\- ]'),
+                    if (!_isEdit) ...[
+                      _Question(l10n.expensesWalletInitialBalanceLabel),
+                      _labelled(
+                        l10n.expensesWalletInitialBalanceLabel,
+                        TextFormField(
+                          key: const Key('walletInitialBalanceField'),
+                          controller: _initialBalanceController,
+                          enabled: !_submitting,
+                          textInputAction: TextInputAction.next,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                            signed: true,
                           ),
-                        ],
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                              RegExp(r'[0-9.,\- ]'),
+                            ),
+                          ],
+                          decoration: InputDecoration(
+                            hintText: l10n.expensesWalletInitialBalanceHint,
+                          ),
+                        ),
+                      ),
+                      if (_balanceError != null) _ErrorRow(_balanceError!),
+                    ],
+                    // New wallets are always created active (the create
+                    // endpoint has no status field); status is an edit-only
+                    // control.
+                    if (_isEdit) ...[
+                      _Question(l10n.expensesWalletStatusLabel),
+                      _labelled(
+                        l10n.expensesWalletStatusLabel,
+                        DropdownButtonFormField<AccountStatus>(
+                          key: const Key('walletStatusDropdown'),
+                          initialValue: _status,
+                          isExpanded: true,
+                          borderRadius: BorderRadius.circular(
+                            context.glass.radius,
+                          ),
+                          items: AccountStatus.values
+                              .map(
+                                (s) => DropdownMenuItem<AccountStatus>(
+                                  value: s,
+                                  child: Text(walletStatusLabel(l10n, s)),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: _submitting
+                              ? null
+                              : (v) {
+                                  if (v == null) return;
+                                  setState(() => _status = v);
+                                },
+                        ),
+                      ),
+                    ],
+                    _Question(l10n.expensesWalletNotesLabel),
+                    _labelled(
+                      l10n.expensesWalletNotesLabel,
+                      TextFormField(
+                        controller: _notesController,
+                        maxLines: 3,
+                        maxLength: _kCommentMaxLength,
+                        enabled: !_submitting,
                         decoration: InputDecoration(
-                          labelText: l10n.expensesWalletInitialBalanceLabel,
-                          hintText: l10n.expensesWalletInitialBalanceHint,
-                          errorText: _balanceError,
+                          hintText: l10n.expensesWalletNotesHint,
                         ),
                       ),
                     ),
-                    const SizedBox(height: HoomiSpacing.md),
-                  ],
-                  // New wallets are always created active (the create
-                  // endpoint has no status field); status is an edit-only
-                  // control.
-                  if (_isEdit) ...[
-                    HoomiOneUiFormSection(
-                      title: l10n.expensesWalletStatusLabel,
-                      description: '',
-                      child: DropdownButtonFormField<AccountStatus>(
-                        key: const Key('walletStatusDropdown'),
-                        initialValue: _status,
-                        isExpanded: true,
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesWalletStatusLabel,
-                        ),
-                        items: AccountStatus.values
-                            .map(
-                              (s) => DropdownMenuItem<AccountStatus>(
-                                value: s,
-                                child: Text(walletStatusLabel(l10n, s)),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: _submitting
-                            ? null
-                            : (v) {
-                                if (v == null) return;
-                                setState(() => _status = v);
-                              },
-                      ),
+                    const SizedBox(height: 18),
+                    HButton(
+                      full: true,
+                      icon: Icons.check_rounded,
+                      label: saveLabel,
+                      loading: _submitting,
+                      onPressed: _submitting ? null : _submit,
                     ),
-                    const SizedBox(height: HoomiSpacing.md),
                   ],
-                  TextFormField(
-                    controller: _notesController,
-                    maxLines: 3,
-                    maxLength: _kCommentMaxLength,
-                    enabled: !_submitting,
-                    decoration: InputDecoration(
-                      labelText: l10n.expensesWalletNotesLabel,
-                      hintText: l10n.expensesWalletNotesHint,
-                      alignLabelWithHint: true,
-                    ),
-                  ),
-                ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Gives [field] the accessible name the old floating label carried; the
+/// visible question above it is a separate heading node.
+Widget _labelled(String label, Widget field) => MergeSemantics(
+  child: Semantics(label: label, child: field),
+);
+
+/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
+/// centred title, small primary Save.
+class _WalletFormTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const _WalletFormTopBar({required this.title, required this.action});
+
+  final String title;
+  final Widget action;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(64);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final mq = MediaQuery.of(context);
+    final desk = mq.size.width >= 900;
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        desk ? 32 : 16,
+        mq.padding.top + (desk ? 22 : 10),
+        desk ? 32 : 16,
+        desk ? 14 : 10,
+      ),
+      child: Row(
+        children: [
+          HIconButton(
+            icon: Icons.close_rounded,
+            label: l10n.commonClose,
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: desk ? TextAlign.start : TextAlign.center,
+                style: hText(
+                  context,
+                  desk ? 22 : 16,
+                  weight: desk ? FontWeight.w800 : FontWeight.w700,
+                ),
               ),
             ),
           ),
+          const SizedBox(width: 10),
+          action,
+        ],
+      ),
+    );
+  }
+}
+
+/// Question-style label (`ItemNew` `lbl`, `hoomi-screens1.jsx:132`).
+class _Question extends StatelessWidget {
+  const _Question(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.fromSTEB(4, 22, 4, 8),
+    child: Semantics(
+      header: true,
+      child: Text(text, style: hText(context, 14.5, weight: FontWeight.w800)),
+    ),
+  );
+}
+
+class _Hint extends StatelessWidget {
+  const _Hint(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 6, 0),
+    child: Text(
+      text,
+      style: hText(context, 13.5, color: context.glass.inkSoft),
+    ),
+  );
+}
+
+/// Danger text row with an error icon (`hoomi-screens1.jsx:142`).
+class _ErrorRow extends StatelessWidget {
+  const _ErrorRow(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final danger = context.glass.danger;
+    return Semantics(
+      liveRegion: true,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(6, 8, 6, 0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.error_rounded, size: 18, color: danger.fg),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                text,
+                style: hText(
+                  context,
+                  14,
+                  weight: FontWeight.w700,
+                  color: danger.fg,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

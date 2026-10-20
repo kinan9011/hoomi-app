@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/format_preferences_controller.dart';
 import '../data/statistics_controller.dart';
 import '../models/expenses_models.dart';
@@ -18,8 +17,9 @@ import 'expenses_statistics_heatmap.dart';
 import 'expenses_statistics_monthly_bar.dart';
 import 'expenses_statistics_sankey.dart';
 
-/// Statistics dashboard (Phase 108 — UI-11). Top filter (date range + type +
-/// amounts groupBy) feeds all 6 chart cards.
+/// Statistics dashboard (Phase 108 — UI-11; glass Charts pattern, Wave 9).
+/// The sticky filter card (date range + type) feeds all 6 chart cards; the
+/// amounts card has its own group-by.
 class ExpensesStatisticsScreen extends ConsumerStatefulWidget {
   const ExpensesStatisticsScreen({super.key, this.showAppBar = false});
 
@@ -86,7 +86,6 @@ class _ExpensesStatisticsScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(statisticsControllerProvider);
     final controller = ref.read(statisticsControllerProvider.notifier);
     final locale = Localizations.localeOf(context).toString();
@@ -127,68 +126,54 @@ class _ExpensesStatisticsScreenState
         break;
     }
 
+    final types = <(TransactionType?, String)>[
+      (null, l10n.expensesStatisticsTypeAll),
+      (TransactionType.expense, l10n.expensesStatisticsTypeExpense),
+      (TransactionType.income, l10n.expensesStatisticsTypeIncome),
+      (TransactionType.transfer, l10n.expensesStatisticsTypeTransfer),
+    ];
+
+    // Charts pattern; the shell draws the back bar (manifest
+    // show_back_button), so the filter card heads the page and stays put.
     return Scaffold(
-      backgroundColor: colors.bg,
-      appBar: widget.showAppBar
-          ? AppBar(title: Text(l10n.expensesStatisticsTitle))
-          : null,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
-              ),
-              child: HoomiOneUiInteractionBlock(
-                child: Wrap(
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.sm,
-                  children: [
-                    FilterChip(
-                      label: Text(
-                        // En dash reads correctly in both LTR and RTL; an
-                        // arrow would point the wrong way in Arabic.
-                        '${dateFmt.format(_from)} – ${dateFmt.format(_to)}',
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      avatar: const Icon(Icons.calendar_today, size: 16),
-                      onSelected: (_) => _pickDateRange(),
-                    ),
-                    DropdownButton<TransactionType?>(
-                      value: _type,
-                      hint: Text(l10n.expensesStatisticsTypeAll),
-                      onChanged: (next) {
-                        setState(() => _type = next);
+      backgroundColor: Colors.transparent,
+      body: Column(
+        children: [
+          if (widget.showAppBar)
+            shellTopBar(context, title: l10n.expensesStatisticsTitle),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 8),
+            child: GlassCard(
+              padding: const EdgeInsets.all(12),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  HChip(
+                    icon: Icons.calendar_today_rounded,
+                    // En dash reads correctly in both LTR and RTL; an
+                    // arrow would point the wrong way in Arabic.
+                    label: '${dateFmt.format(_from)} – ${dateFmt.format(_to)}',
+                    selected: true,
+                    onTap: _pickDateRange,
+                  ),
+                  for (final (type, label) in types)
+                    HChip(
+                      label: label,
+                      selected: _type == type,
+                      onTap: () {
+                        if (_type == type) return;
+                        setState(() => _type = type);
                         _reload();
                       },
-                      items: [
-                        DropdownMenuItem(
-                          value: null,
-                          child: Text(l10n.expensesStatisticsTypeAll),
-                        ),
-                        DropdownMenuItem(
-                          value: TransactionType.expense,
-                          child: Text(l10n.expensesStatisticsTypeExpense),
-                        ),
-                        DropdownMenuItem(
-                          value: TransactionType.income,
-                          child: Text(l10n.expensesStatisticsTypeIncome),
-                        ),
-                        DropdownMenuItem(
-                          value: TransactionType.transfer,
-                          child: Text(l10n.expensesStatisticsTypeTransfer),
-                        ),
-                      ],
                     ),
-                  ],
-                ),
+                ],
               ),
             ),
-            if (isReloading) const LinearProgressIndicator(minHeight: 2),
-            Expanded(child: body),
-          ],
-        ),
+          ),
+          if (isReloading) const LinearProgressIndicator(minHeight: 2),
+          Expanded(child: body),
+        ],
       ),
     );
   }
@@ -199,67 +184,64 @@ class _ExpensesStatisticsScreenState
     StatisticsController controller,
     Map<String, String> accountNames,
   ) {
-    return RefreshIndicator(
+    return GlassScreen(
       onRefresh: () async => _reload(),
-      child: ListView(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-        children: [
-          _SectionCard(
-            title: l10n.expensesStatisticsCategoriesTitle,
-            child: ExpensesCategoriesPieChart(rows: state.categories),
+      children: [
+        _SectionCard(
+          title: l10n.expensesStatisticsCategoriesTitle,
+          child: ExpensesCategoriesPieChart(rows: state.categories),
+        ),
+        _SectionCard(
+          title: _monthlyTitle(l10n, ref),
+          child: ExpensesMonthlyBarChart(rows: state.monthly),
+        ),
+        _SectionCard(
+          title: l10n.expensesStatisticsAssetTrendsTitle,
+          child: ExpensesAssetTrendsLineChart(
+            rows: state.assetTrends,
+            accountNames: accountNames,
           ),
-          _SectionCard(
-            title: _monthlyTitle(l10n, ref),
-            child: ExpensesMonthlyBarChart(rows: state.monthly),
+        ),
+        _SectionCard(
+          title: l10n.expensesStatisticsSankeyTitle,
+          child: ExpensesSankeyChart(rows: state.sankey),
+        ),
+        _SectionCard(
+          title: l10n.expensesStatisticsHeatmapTitle,
+          child: ExpensesHeatmapChart(rows: state.heatmap),
+        ),
+        _SectionCard(
+          title: l10n.expensesStatisticsAmountsTitle,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              HSeg<AmountsGroupBy>(
+                options: [
+                  HSegOption(
+                    value: AmountsGroupBy.account,
+                    label: l10n.expensesStatisticsGroupByAccount,
+                  ),
+                  HSegOption(
+                    value: AmountsGroupBy.category,
+                    label: l10n.expensesStatisticsGroupByCategory,
+                  ),
+                  HSegOption(
+                    value: AmountsGroupBy.tag,
+                    label: l10n.expensesStatisticsGroupByTag,
+                  ),
+                ],
+                value: _groupBy,
+                onChanged: (next) {
+                  setState(() => _groupBy = next);
+                  controller.setAmountsGroupBy(next);
+                },
+              ),
+              const SizedBox(height: 14),
+              ExpensesAmountsChart(rows: state.amounts),
+            ],
           ),
-          _SectionCard(
-            title: l10n.expensesStatisticsAssetTrendsTitle,
-            child: ExpensesAssetTrendsLineChart(
-              rows: state.assetTrends,
-              accountNames: accountNames,
-            ),
-          ),
-          _SectionCard(
-            title: l10n.expensesStatisticsSankeyTitle,
-            child: ExpensesSankeyChart(rows: state.sankey),
-          ),
-          _SectionCard(
-            title: l10n.expensesStatisticsHeatmapTitle,
-            child: ExpensesHeatmapChart(rows: state.heatmap),
-          ),
-          _SectionCard(
-            title: l10n.expensesStatisticsAmountsTitle,
-            child: Column(
-              children: [
-                SegmentedButton<AmountsGroupBy>(
-                  segments: [
-                    ButtonSegment(
-                      value: AmountsGroupBy.account,
-                      label: Text(l10n.expensesStatisticsGroupByAccount),
-                    ),
-                    ButtonSegment(
-                      value: AmountsGroupBy.category,
-                      label: Text(l10n.expensesStatisticsGroupByCategory),
-                    ),
-                    ButtonSegment(
-                      value: AmountsGroupBy.tag,
-                      label: Text(l10n.expensesStatisticsGroupByTag),
-                    ),
-                  ],
-                  selected: {_groupBy},
-                  onSelectionChanged: (sel) {
-                    setState(() => _groupBy = sel.first);
-                    controller.setAmountsGroupBy(sel.first);
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                ExpensesAmountsChart(rows: state.amounts),
-              ],
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -281,6 +263,7 @@ class _ExpensesStatisticsScreenState
   }
 }
 
+/// `SecTitle` over a glass card holding one chart.
 class _SectionCard extends StatelessWidget {
   const _SectionCard({required this.title, required this.child});
 
@@ -289,23 +272,12 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
-      ),
-      child: HoomiOneUiResponsiveContent(
-        child: HoomiOneUiFocusBlock(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(title, style: HoomiOneUi.title(context)),
-              const SizedBox(height: HoomiSpacing.md),
-              child,
-            ],
-          ),
-        ),
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(title: title),
+        GlassCard(child: child),
+      ],
     );
   }
 }

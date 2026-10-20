@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/location_service.dart';
 import '../expenses_transactions_map_view.dart';
 
+/// Full-screen location picker: tap the map (in a glass card), then
+/// "Use this location" returns the coordinates to the transaction form.
 class ExpensesLocationMapPickerScreen extends ConsumerStatefulWidget {
   const ExpensesLocationMapPickerScreen({
     super.key,
@@ -52,14 +55,45 @@ class _ExpensesLocationMapPickerScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
+    final mq = MediaQuery.of(context);
     final MapLatLng? initial = _hasInitial
         ? (lat: widget.initialLat!, lng: widget.initialLng!)
         : _deviceCentre;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.expensesFormLocationPickOnMapTitle)),
+      backgroundColor: Colors.transparent,
       body: Column(
         children: [
+          // Own bar (route has no shell chrome): back + title.
+          Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              16,
+              mq.padding.top + 10,
+              16,
+              6,
+            ),
+            child: Row(
+              children: [
+                HIconButton(
+                  icon: Icons.arrow_back_rounded,
+                  label: l10n.commonBack,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.expensesFormLocationPickOnMapTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: hText(context, 17, weight: FontWeight.w800),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           Expanded(
             child: ExpensesTransactionsMapView(
               initialCentre: initial,
@@ -68,36 +102,48 @@ class _ExpensesLocationMapPickerScreenState
               onTapPosition: (p) => setState(() => _picked = p),
             ),
           ),
-          Container(
-            padding: EdgeInsets.fromLTRB(
+          Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(
               16,
+              0,
               16,
-              16,
-              16 + MediaQuery.paddingOf(context).bottom,
+              16 + mq.padding.bottom,
             ),
-            color: colors.surfaceAlt,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _picked == null
-                        ? l10n.expensesFormLocationNotPicked
-                        : '${_picked!.lat.toStringAsFixed(5)}, ${_picked!.lng.toStringAsFixed(5)}',
+            child: GlassCard(
+              padding: const EdgeInsets.all(12),
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 140),
+                    child: Text(
+                      _picked == null
+                          ? l10n.expensesFormLocationNotPicked
+                          : '${_picked!.lat.toStringAsFixed(5)}, ${_picked!.lng.toStringAsFixed(5)}',
+                      style: hText(
+                        context,
+                        14.5,
+                        weight: FontWeight.w700,
+                        color: g.inkSoft,
+                      ),
+                    ),
                   ),
-                ),
-                TextButton(
-                  onPressed: () => context.pop(),
-                  child: Text(l10n.commonCancel),
-                ),
-                const SizedBox(width: 8),
-                FilledButton.icon(
-                  icon: const Icon(Icons.check),
-                  onPressed: _picked == null
-                      ? null
-                      : () => context.pop(_picked!),
-                  label: Text(l10n.expensesFormLocationConfirmSelection),
-                ),
-              ],
+                  HButton.glass(
+                    label: l10n.commonCancel,
+                    onPressed: () => context.pop(),
+                  ),
+                  HButton(
+                    icon: Icons.check,
+                    label: l10n.expensesFormLocationConfirmSelection,
+                    onPressed: _picked == null
+                        ? null
+                        : () => context.pop(_picked!),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

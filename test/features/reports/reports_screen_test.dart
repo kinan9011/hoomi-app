@@ -21,6 +21,7 @@ import 'package:hoomi_app/features/reports/ui/controllers/bom_report_controller.
 import 'package:hoomi_app/features/reports/ui/controllers/insurance_report_controller.dart';
 import 'package:hoomi_app/features/reports/ui/controllers/label_sheet_controller.dart';
 import 'package:hoomi_app/features/reports/ui/reports_screen.dart';
+import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -126,6 +127,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          // Expenses off: no "Spending this month" card (covered in
+          // reports_redesign_test.dart).
+          shellModulesProvider.overrideWithValue(const {}),
           reportsRepositoryProvider.overrideWithValue(mockReportsRepo),
           if (events != null)
             wsEventStreamProvider.overrideWith((ref) => events),
@@ -175,20 +179,24 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  // Wave 9: exports moved behind the Summary | Export switch on phones.
+  // (Icon finder: the switch drops its labels when they won't fit.)
+  Future<void> openExport(WidgetTester tester) async {
+    await tester.tap(find.byIcon(Icons.ios_share_rounded));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets(
     'RPT-01: ReportsScreen renders Insurance, Label Sheet, and BOM cards',
     (tester) async {
       await pumpScreen(tester);
 
+      // Summary is the first segment (design); exports one tap away.
+      expect(find.text('Total Value Over Time'), findsOneWidget);
+      await openExport(tester);
       expect(find.text('Insurance Report'), findsOneWidget);
       expect(find.text('Label Sheet'), findsOneWidget);
       expect(find.text('Bill of Materials'), findsOneWidget);
-      expect(find.text('Total Value Over Time'), findsOneWidget);
-      // Exports come first: they're what people open Reports for.
-      expect(
-        tester.getTopLeft(find.text('Bill of Materials')).dy,
-        lessThan(tester.getTopLeft(find.text('Total Value Over Time')).dy),
-      );
     },
   );
 
@@ -196,6 +204,7 @@ void main() {
     tester,
   ) async {
     await pumpScreen(tester, size: const Size(320, 9000), textScale: 2);
+    await openExport(tester);
 
     expect(tester.takeException(), isNull);
     for (final label in [
@@ -216,6 +225,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     final l10n = await AppLocalizations.delegate.load(const Locale('ar'));
+    await openExport(tester);
     expect(find.text(l10n.reportsBomTitle), findsOneWidget);
     expect(find.text(l10n.reportsInsuranceNoLocations), findsOneWidget);
     expect(
@@ -226,6 +236,7 @@ void main() {
 
   testWidgets('German strings are translated', (tester) async {
     await pumpScreen(tester, locale: const Locale('de'));
+    await openExport(tester);
 
     expect(find.text('Stückliste'), findsOneWidget);
     expect(find.text('Etiketten erstellen'), findsOneWidget);
@@ -236,8 +247,8 @@ void main() {
   ) async {
     await pumpScreen(tester, size: const Size(1280, 3000));
 
-    final exports = tester.getTopLeft(find.text('Export'));
-    final insights = tester.getTopLeft(find.text('Insights'));
+    final exports = tester.getTopLeft(find.text('Print or share'));
+    final insights = tester.getTopLeft(find.text('Summary'));
     expect(exports.dy, insights.dy);
     expect(exports.dx, lessThan(insights.dx));
   });
@@ -256,6 +267,7 @@ void main() {
         loc('l3', 'Garage'),
       ],
     );
+    await openExport(tester);
 
     expect(find.text('All locations'), findsOneWidget);
     await tester.tap(find.widgetWithText(ActionChip, 'Add').first);
@@ -297,6 +309,7 @@ void main() {
         ),
       ],
     );
+    await openExport(tester);
     final container = ProviderScope.containerOf(
       tester.element(find.byType(ReportsScreen)),
     );
@@ -324,6 +337,7 @@ void main() {
     tester,
   ) async {
     await pumpScreen(tester);
+    await openExport(tester);
 
     expect(find.text('Required'), findsNothing);
     await tester.tap(find.text('Generate Labels'));
@@ -339,6 +353,7 @@ void main() {
 
   testWidgets('label range accepts Arabic-Indic digits', (tester) async {
     await pumpScreen(tester);
+    await openExport(tester);
 
     await tester.enterText(find.widgetWithText(TextField, 'From ID'), '١');
     await tester.enterText(find.widgetWithText(TextField, 'To ID'), '١٢');

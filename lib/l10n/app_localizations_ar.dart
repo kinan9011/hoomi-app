@@ -2667,6 +2667,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesEnvelopesTitle => 'المظاريف';
 
   @override
+  String moneyCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فئة',
+      many: '$count فئة',
+      few: '$count فئات',
+      two: 'فئتان',
+      one: 'فئة واحدة',
+      zero: 'لا توجد فئات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyEnvelopesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مظروف',
+      many: '$count مظروفاً',
+      few: '$count مظاريف',
+      two: 'مظروفان',
+      one: 'مظروف واحد',
+      zero: 'لا مظاريف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyTagsGroupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مجموعة',
+      many: '$count مجموعة',
+      few: '$count مجموعات',
+      two: 'مجموعتان',
+      one: 'مجموعة واحدة',
+      zero: 'لا مجموعات',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get expensesEnvelopesEmpty =>
       'لا توجد مظاريف بعد. أنشئ واحداً لبدء الميزانية.';
 
@@ -3655,6 +3700,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesTransactionDetailTitle => 'تفاصيل المعاملة';
+
+  @override
+  String get txDetailDetails => 'التفاصيل';
+
+  @override
+  String get txDetailPaidFrom => 'دُفع من';
+
+  @override
+  String get txDetailPaidInto => 'أُودع في';
+
+  @override
+  String get txDetailBudget => 'الميزانية';
+
+  @override
+  String get txDetailReceipt => 'الإيصال';
+
+  @override
+  String get txDetailReceiptEmpty => 'صوّر إيصالًا أو أضفه من المعرض';
+
+  @override
+  String get txDetailNote => 'ملاحظة';
+
+  @override
+  String get txDetailNoteSave => 'حفظ الملاحظة';
+
+  @override
+  String get txDetailNoteSaved => 'تم حفظ الملاحظة';
+
+  @override
+  String get txDetailNoteTooLong => 'اجعل الملاحظة 255 حرفًا أو أقل.';
 
   @override
   String get expensesTransactionEditTitle => 'تعديل المعاملة';
@@ -16861,6 +16936,71 @@ class AppLocalizationsAr extends AppLocalizations {
       'راقب الاستهلاك والتكاليف والعدّادات المتصلة.';
 
   @override
+  String get utilitiesGlassReading => 'قراءة';
+
+  @override
+  String utilitiesGlassAddReadingFor(String name) {
+    return 'أضف قراءة لـ $name';
+  }
+
+  @override
+  String utilitiesGlassCostSoFar(String cost) {
+    return 'حوالي $cost حتى الآن';
+  }
+
+  @override
+  String utilitiesGlassChangeLess(int percent, String period) {
+    return 'أقل بنسبة $percent٪ من $period';
+  }
+
+  @override
+  String utilitiesGlassChangeMore(int percent, String period) {
+    return 'أكثر بنسبة $percent٪ من $period';
+  }
+
+  @override
+  String utilitiesGlassChangeSame(String period) {
+    return 'بنفس مستوى $period';
+  }
+
+  @override
+  String get utilitiesGlassPreviousPeriod => 'الفترة السابقة';
+
+  @override
+  String get utilitiesGlassUsedThisPeriod => 'الاستهلاك في هذه الفترة';
+
+  @override
+  String get utilitiesGlassRecentMonths => 'الأشهر الأخيرة';
+
+  @override
+  String get utilitiesGlassReadingSheetTitle => 'أضف قراءة عدّاد';
+
+  @override
+  String get utilitiesGlassTakePhoto => 'التقط صورة للعدّاد';
+
+  @override
+  String get utilitiesGlassOrType => 'أو اكتب الرقم';
+
+  @override
+  String utilitiesGlassFoundInPhoto(String value) {
+    return 'تم العثور على $value في الصورة';
+  }
+
+  @override
+  String get utilitiesGlassViewAllReadings => 'عرض كل القراءات';
+
+  @override
+  String get utilitiesGlassReadingSaved => 'تم حفظ القراءة';
+
+  @override
+  String get utilitiesGlassYourContract => 'عقدك';
+
+  @override
+  String utilitiesGlassPerUnit(String price, String unit) {
+    return '$price لكل $unit';
+  }
+
+  @override
   String get utilitiesContractSectionBasicDescription => 'حدّد المزوّد والعقد.';
 
   @override
@@ -22847,6 +22987,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormSaveAndAddAnother => 'حفظ وإضافة معاملة أخرى';
 
   @override
+  String get txFormReceiptPlaceholder => 'أفلت إيصالًا هنا أو التقط صورة له';
+
+  @override
   String get expensesFormErrorAccountInvalid => 'اختر محفظة صالحة للمعاملة.';
 
   @override
@@ -23708,6 +23851,77 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesBudgetNotFound => 'هذه الميزانية لم تعد موجودة.';
+
+  @override
+  String budgetDetailOfLimit(String amount) {
+    return 'من $amount';
+  }
+
+  @override
+  String budgetDetailOver(String amount) {
+    return 'تجاوز الميزانية بمقدار $amount';
+  }
+
+  @override
+  String budgetDetailPerDay(int days, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'حوالي $amount يوميًا لمدة $days يوم',
+      many: 'حوالي $amount يوميًا لمدة $days يومًا',
+      few: 'حوالي $amount يوميًا لمدة $days أيام',
+      two: 'حوالي $amount يوميًا لمدة يومين',
+      one: 'حوالي $amount لليوم الأخير',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDetailDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بقي $days يوم',
+      many: 'بقي $days يومًا',
+      few: 'بقي $days أيام',
+      two: 'بقي يومان',
+      one: 'بقي يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetDetailLower => 'خفض الحد';
+
+  @override
+  String get budgetDetailRaise => 'رفع الحد';
+
+  @override
+  String budgetDetailSpentOn(String name) {
+    return 'المصروف على $name';
+  }
+
+  @override
+  String get budgetDetailNoSpending =>
+      'لا يوجد إنفاق مسجّل هنا في هذه الفترة بعد.';
+
+  @override
+  String budgetListCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ميزانية',
+      many: '$count ميزانية',
+      few: '$count ميزانيات',
+      two: 'ميزانيتان',
+      one: 'ميزانية واحدة',
+      zero: 'لا توجد ميزانيات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetFormBasics => 'الاسم والمبلغ';
 
   @override
   String get expensesDeleteTagSuccess => 'تم حذف الوسم';
@@ -26034,6 +26248,78 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stListActivityReminded => 'تم إرسال تذكير';
 
   @override
+  String subsRegularPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة منتظمة',
+      many: '$count دفعة منتظمة',
+      few: '$count مدفوعات منتظمة',
+      two: 'دفعتان منتظمتان',
+      one: 'دفعة منتظمة واحدة',
+      zero: 'لا توجد مدفوعات منتظمة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subsHeroLead => 'تدفع حوالي';
+
+  @override
+  String subsHeroYearly(String amount) {
+    return 'أي حوالي $amount في السنة.';
+  }
+
+  @override
+  String get subsPerWeek => 'في الأسبوع';
+
+  @override
+  String get subsPerMonth => 'في الشهر';
+
+  @override
+  String get subsPerQuarter => 'في الربع';
+
+  @override
+  String get subsPerYear => 'في السنة';
+
+  @override
+  String get subsEveryWeek => 'كل أسبوع';
+
+  @override
+  String get subsEveryMonth => 'كل شهر';
+
+  @override
+  String get subsEveryQuarter => 'كل ثلاثة أشهر';
+
+  @override
+  String get subsEveryYear => 'كل سنة';
+
+  @override
+  String subsNextPayment(String date) {
+    return 'الدفعة التالية: $date';
+  }
+
+  @override
+  String subsPaidFromBanner(String method) {
+    return 'من $method';
+  }
+
+  @override
+  String get subsDetailsSection => 'التفاصيل';
+
+  @override
+  String get subsFactYearly => 'سنويًا';
+
+  @override
+  String get subsFactPaidFrom => 'يُدفع من';
+
+  @override
+  String get subsFactStarted => 'بدأ في';
+
+  @override
+  String get subsCancelledThis => 'لقد ألغيت هذا';
+
+  @override
   String get maintenanceStatusOverdue => 'متأخرة';
 
   @override
@@ -26512,6 +26798,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportsInsightsHeader => 'الرؤى';
+
+  @override
+  String get reportsGlassSubtitle => 'ملخصات بسيطة يمكنك مشاركتها أو طباعتها';
+
+  @override
+  String get reportsGlassTabSummary => 'الملخص';
+
+  @override
+  String get reportsGlassWorthTitle => 'قيمة أغراضك';
+
+  @override
+  String reportsGlassWorthSubtitle(String total) {
+    return '$total إجمالًا، حسب الغرفة';
+  }
+
+  @override
+  String get reportsGlassSpendingTitle => 'الإنفاق هذا الشهر';
+
+  @override
+  String get reportsGlassSpendingSubtitle => 'حسب الميزانية';
+
+  @override
+  String get reportsGlassWarrantiesTitle => 'ضمانات تنتهي قريبًا';
+
+  @override
+  String reportsGlassWarrantyUntil(String date) {
+    return 'حتى $date';
+  }
+
+  @override
+  String get reportsGlassPrintTitle => 'اطبع أو شارك';
+
+  @override
+  String get reportsGlassPrintSubtitle =>
+      'للتأمين أو الانتقال أو تسمية الصناديق';
 
   @override
   String get reportsInsuranceAllLocations => 'كل المواقع';
@@ -30107,6 +30428,91 @@ class AppLocalizationsAr extends AppLocalizations {
   String homeExpensesOver(String amount) {
     return 'تجاوز بمقدار $amount';
   }
+
+  @override
+  String get moneyHubSpentThisMonth => 'المصروف هذا الشهر';
+
+  @override
+  String moneyHubOverBudget(String amount) {
+    return 'تجاوز الميزانية بمقدار $amount';
+  }
+
+  @override
+  String moneyHubBudgetDaysLeft(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم متبقٍ',
+      many: '$days يومًا متبقيًا',
+      few: '$days أيام متبقية',
+      two: 'يومان متبقيان',
+      one: 'يوم واحد متبقٍ',
+      zero: 'ينتهي اليوم',
+    );
+    return 'الميزانية $amount · $_temp0';
+  }
+
+  @override
+  String get moneyHubSetBudget => 'حدّد ميزانية شهرية';
+
+  @override
+  String get moneyHubManage => 'إدارة';
+
+  @override
+  String get moneyHubBudgets => 'الميزانيات';
+
+  @override
+  String moneyHubSpentOf(String spent, String limit) {
+    return '$spent من $limit';
+  }
+
+  @override
+  String get moneyHubRecent => 'الأخيرة';
+
+  @override
+  String get moneyHubSeeAll => 'عرض الكل';
+
+  @override
+  String get moneyHubNoRecent => 'لا توجد معاملات بعد.';
+
+  @override
+  String get moneyHubTools => 'أدوات المال';
+
+  @override
+  String get moneyHubAddExpense => 'إضافة مصروف';
+
+  @override
+  String get moneyHubLoadError =>
+      'تعذّر تحميل مصروفات هذا الشهر. حاول مرة أخرى.';
+
+  @override
+  String get expenseSheetTitle => 'إضافة مصروف';
+
+  @override
+  String get expenseSheetHowMuch => 'كم المبلغ؟';
+
+  @override
+  String get expenseSheetWhatFor => 'لأي غرض؟';
+
+  @override
+  String get expenseSheetPaidFrom => 'الدفع من';
+
+  @override
+  String get expenseSheetSave => 'حفظ المصروف';
+
+  @override
+  String get expenseSheetMoreCategories => 'المزيد…';
+
+  @override
+  String expenseSheetSaved(String amount) {
+    return 'تم حفظ $amount';
+  }
+
+  @override
+  String get expenseSheetAmountRequired => 'أدخل مبلغًا أكبر من صفر';
+
+  @override
+  String get expenseSheetNoWallet => 'أضف محفظة أولًا لتسجيل المصروفات.';
 
   @override
   String homeShoppingLeft(int count) {

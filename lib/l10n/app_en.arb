@@ -1606,6 +1606,33 @@
   "@expensesEnvelopesTitle": {
     "description": "v8.1 Phase 24 — list-screen title"
   },
+  "moneyCategoriesCount": "{count, plural, =0{No categories} =1{1 category} other{{count} categories}}",
+  "@moneyCategoriesCount": {
+    "description": "Money categories list title subtitle: number of categories",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyEnvelopesCount": "{count, plural, =0{No envelopes} =1{1 envelope} other{{count} envelopes}}",
+  "@moneyEnvelopesCount": {
+    "description": "Envelopes list title subtitle: number of envelopes shown",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyTagsGroupCount": "{count, plural, =0{No groups} =1{1 group} other{{count} groups}}",
+  "@moneyTagsGroupCount": {
+    "description": "Tag groups list title subtitle: number of tag groups",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "expensesEnvelopesEmpty": "No envelopes yet. Create one to start budgeting.",
   "@expensesEnvelopesEmpty": {
     "description": "v8.1 Phase 24 — empty state for the list screen"
@@ -2661,6 +2688,16 @@
   "expensesTransactionDestWalletLabel": "Destination Wallet",
   "expensesTransactionDestWalletRequired": "Select a destination wallet",
   "expensesTransactionDetailTitle": "Transaction Detail",
+  "txDetailDetails": "Details",
+  "txDetailPaidFrom": "Paid from",
+  "txDetailPaidInto": "Paid into",
+  "txDetailBudget": "Budget",
+  "txDetailReceipt": "Receipt",
+  "txDetailReceiptEmpty": "Photograph a receipt or add one from your gallery",
+  "txDetailNote": "Note",
+  "txDetailNoteSave": "Save note",
+  "txDetailNoteSaved": "Note saved",
+  "txDetailNoteTooLong": "Keep the note to 255 characters or fewer.",
   "expensesTransactionEditTitle": "Edit Transaction",
   "expensesTransactionFxAddTitle": "Cross-Currency Transfer",
   "expensesTransactionFxDestAmount": "Destination Amount",
@@ -11154,6 +11191,118 @@
   "@utilitiesDashboardSubtitle": {
     "description": "Subtitle in the utilities dashboard viewing area"
   },
+  "utilitiesGlassReading": "Reading",
+  "@utilitiesGlassReading": {
+    "description": "Short label of the add-reading button on a meter card (design '+ Reading')"
+  },
+  "utilitiesGlassAddReadingFor": "Add a reading for {name}",
+  "@utilitiesGlassAddReadingFor": {
+    "description": "Tooltip and screen-reader label of a meter card's add-reading button",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesGlassCostSoFar": "About {cost} so far",
+  "@utilitiesGlassCostSoFar": {
+    "description": "Cost of the current period on a meter card / hero, e.g. 'About €42 so far'",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesGlassChangeLess": "{percent}% less than {period}",
+  "@utilitiesGlassChangeLess": {
+    "description": "Usage change vs the previous period, e.g. '12% less than September'. period is a month name or utilitiesGlassPreviousPeriod",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesGlassChangeMore": "{percent}% more than {period}",
+  "@utilitiesGlassChangeMore": {
+    "description": "Usage change vs the previous period, e.g. '23% more than September'",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesGlassChangeSame": "Same as {period}",
+  "@utilitiesGlassChangeSame": {
+    "description": "Usage unchanged vs the previous period, e.g. 'Same as September'",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesGlassPreviousPeriod": "the previous period",
+  "@utilitiesGlassPreviousPeriod": {
+    "description": "Fills {period} in the change texts when the billing period is not one month"
+  },
+  "utilitiesGlassUsedThisPeriod": "Used this period",
+  "@utilitiesGlassUsedThisPeriod": {
+    "description": "Label above the consumption figure on the meter detail hero"
+  },
+  "utilitiesGlassRecentMonths": "Recent months",
+  "@utilitiesGlassRecentMonths": {
+    "description": "Section title above the monthly usage bars on meter detail"
+  },
+  "utilitiesGlassReadingSheetTitle": "Add a meter reading",
+  "@utilitiesGlassReadingSheetTitle": {
+    "description": "Title of the add-reading sheet"
+  },
+  "utilitiesGlassTakePhoto": "Take a photo of the meter",
+  "@utilitiesGlassTakePhoto": {
+    "description": "Button in the reading sheet that photographs the meter and reads the number (OCR)"
+  },
+  "utilitiesGlassOrType": "Or type the number",
+  "@utilitiesGlassOrType": {
+    "description": "Label above the reading value field in the reading sheet"
+  },
+  "utilitiesGlassFoundInPhoto": "Found {value} in the photo",
+  "@utilitiesGlassFoundInPhoto": {
+    "description": "Toast after the meter photo was read, e.g. 'Found 48213 in the photo'",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesGlassViewAllReadings": "View all readings",
+  "@utilitiesGlassViewAllReadings": {
+    "description": "Link under the recent readings on meter detail to the full readings history"
+  },
+  "utilitiesGlassReadingSaved": "Reading saved",
+  "@utilitiesGlassReadingSaved": {
+    "description": "Toast after a meter reading was saved"
+  },
+  "utilitiesGlassYourContract": "Your contract",
+  "@utilitiesGlassYourContract": {
+    "description": "Section title of the active contract facts on meter detail"
+  },
+  "utilitiesGlassPerUnit": "{price} per {unit}",
+  "@utilitiesGlassPerUnit": {
+    "description": "Unit price fact, e.g. '€0.32 per kWh'",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "utilitiesContractSectionBasicDescription": "Identify the provider and contract.",
   "@utilitiesContractSectionBasicDescription": {
     "description": "Description for the basic contract form section"
@@ -14943,6 +15092,10 @@
   "@expensesFormSaveAndAddAnother": {
     "description": "Submit-bar button that saves the current transaction and resets the form for the next entry"
   },
+  "txFormReceiptPlaceholder": "Drop or photograph a receipt",
+  "@txFormReceiptPlaceholder": {
+    "description": "Placeholder in the transaction form's attachment section while no receipt picture is queued"
+  },
   "expensesFormErrorAccountInvalid": "Choose a valid transaction account.",
   "@expensesFormErrorAccountInvalid": {
     "description": "Validation error when the selected account is not a leaf account"
@@ -15401,6 +15554,61 @@
   },
   "expensesBudgetProgressLoadError": "Could not load budget progress.",
   "expensesBudgetNotFound": "This budget no longer exists.",
+  "budgetDetailOfLimit": "of {amount}",
+  "@budgetDetailOfLimit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDetailOver": "{amount} over budget",
+  "@budgetDetailOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDetailPerDay": "{days, plural, =1{About {amount} for the last day} other{About {amount} a day for {days} days}}",
+  "@budgetDetailPerDay": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDetailDaysLeft": "{days, plural, =1{1 day left} other{{days} days left}}",
+  "@budgetDetailDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetDetailLower": "Lower the limit",
+  "budgetDetailRaise": "Raise the limit",
+  "budgetDetailSpentOn": "Spent on {name}",
+  "@budgetDetailSpentOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDetailNoSpending": "No spending recorded here yet in this period.",
+  "budgetListCount": "{count, plural, =0{No budgets} =1{1 budget} other{{count} budgets}}",
+  "@budgetListCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetFormBasics": "Name and amount",
   "expensesDeleteTagSuccess": "Tag deleted",
   "expensesEditTagTitle": "Edit Tag",
   "expensesTagNameDuplicate": "A tag with this name already exists",
@@ -17113,6 +17321,52 @@
   "stListActivityCancelled": "Cancelled",
   "stListActivityReactivated": "Reactivated",
   "stListActivityReminded": "Reminder sent",
+  "subsRegularPayments": "{count, plural, =0{No regular payments} =1{1 regular payment} other{{count} regular payments}}",
+  "@subsRegularPayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subsHeroLead": "You pay about",
+  "subsHeroYearly": "That's about {amount} a year.",
+  "@subsHeroYearly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "subsPerWeek": "a week",
+  "subsPerMonth": "a month",
+  "subsPerQuarter": "a quarter",
+  "subsPerYear": "a year",
+  "subsEveryWeek": "every week",
+  "subsEveryMonth": "every month",
+  "subsEveryQuarter": "every quarter",
+  "subsEveryYear": "every year",
+  "subsNextPayment": "Next payment: {date}",
+  "@subsNextPayment": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subsPaidFromBanner": "From {method}",
+  "@subsPaidFromBanner": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "subsDetailsSection": "Details",
+  "subsFactYearly": "A year that is",
+  "subsFactPaidFrom": "Paid from",
+  "subsFactStarted": "Started",
+  "subsCancelledThis": "I cancelled this",
   "maintenanceStatusOverdue": "Overdue",
   "maintenanceFilterAll": "All",
   "maintenanceFilterOverdue": "Overdue",
@@ -17653,6 +17907,30 @@
   },
   "reportsExportsHeader": "Export",
   "reportsInsightsHeader": "Insights",
+  "reportsGlassSubtitle": "Simple summaries you can share or print",
+  "reportsGlassTabSummary": "Summary",
+  "reportsGlassWorthTitle": "What your things are worth",
+  "reportsGlassWorthSubtitle": "{total} in total, by room",
+  "@reportsGlassWorthSubtitle": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsGlassSpendingTitle": "Spending this month",
+  "reportsGlassSpendingSubtitle": "By budget",
+  "reportsGlassWarrantiesTitle": "Warranties ending soon",
+  "reportsGlassWarrantyUntil": "Until {date}",
+  "@reportsGlassWarrantyUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsGlassPrintTitle": "Print or share",
+  "reportsGlassPrintSubtitle": "For insurance, moving or labelling boxes",
   "reportsInsuranceAllLocations": "All locations",
   "reportsInsuranceAllTags": "All tags",
   "reportsInsuranceNoLocations": "No locations yet",
@@ -18950,6 +19228,62 @@
       }
     }
   },
+  "moneyHubSpentThisMonth": "Spent this month",
+  "moneyHubOverBudget": "{amount} over budget",
+  "@moneyHubOverBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyHubBudgetDaysLeft": "Budget {amount} · {days, plural, =1{1 day to go} other{{days} days to go}}",
+  "@moneyHubBudgetDaysLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyHubSetBudget": "Set a monthly budget",
+  "moneyHubManage": "Manage",
+  "moneyHubBudgets": "Budgets",
+  "moneyHubSpentOf": "{spent} of {limit}",
+  "@moneyHubSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyHubRecent": "Recent",
+  "moneyHubSeeAll": "See all",
+  "moneyHubNoRecent": "No transactions yet.",
+  "moneyHubTools": "Money tools",
+  "moneyHubAddExpense": "Add expense",
+  "moneyHubLoadError": "Could not load this month's spending. Try again.",
+  "expenseSheetTitle": "Add an expense",
+  "expenseSheetHowMuch": "How much?",
+  "expenseSheetWhatFor": "What for?",
+  "expenseSheetPaidFrom": "Paid from",
+  "expenseSheetSave": "Save expense",
+  "expenseSheetMoreCategories": "More…",
+  "expenseSheetSaved": "{amount} saved",
+  "@expenseSheetSaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseSheetAmountRequired": "Enter an amount above zero",
+  "expenseSheetNoWallet": "Add a wallet first to log expenses.",
   "homeShoppingLeft": "{count, plural, =1{left to buy} other{left to buy}}",
   "@homeShoppingLeft": {
     "placeholders": {

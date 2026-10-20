@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
 
@@ -18,16 +19,18 @@ class ExchangeRateSetResult {
   final SetExchangeRateRequest request;
 }
 
-/// Modal dialog that lets the user set a manual override rate for a currency
-/// pair. Returns an [ExchangeRateSetResult] on save, or `null` on cancel.
+/// Glass sheet (centred dialog on desktop) that lets the user set a manual
+/// override rate for a currency pair. Returns an [ExchangeRateSetResult] on
+/// save, or `null` on cancel.
 Future<ExchangeRateSetResult?> showExpensesExchangeRateSetDialog(
   BuildContext context, {
   String initialFrom = '',
   String initialTo = '',
   double? initialRate,
 }) {
-  return showDialog<ExchangeRateSetResult>(
-    context: context,
+  return showGlassSheet<ExchangeRateSetResult>(
+    context,
+    title: AppLocalizations.of(context)!.expensesExchangeRateSetDialogTitle,
     builder: (ctx) => ExpensesExchangeRateSetDialog(
       initialFrom: initialFrom,
       initialTo: initialTo,
@@ -137,70 +140,67 @@ class _ExpensesExchangeRateSetDialogState
       LengthLimitingTextInputFormatter(3),
     ];
 
-    return AlertDialog(
-      title: Text(l10n.expensesExchangeRateSetDialogTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: _from,
-              textCapitalization: TextCapitalization.characters,
-              textInputAction: TextInputAction.next,
-              inputFormatters: currencyFormatters,
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: l10n.expensesExchangeRateSetFromLabel,
-                hintText: l10n.expensesWalletCurrencyHint,
-                errorText: _fromError,
-              ),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _to,
-              textCapitalization: TextCapitalization.characters,
-              textInputAction: TextInputAction.next,
-              inputFormatters: currencyFormatters,
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: l10n.expensesExchangeRateSetToLabel,
-                hintText: l10n.expensesWalletCurrencyHint,
-                errorText: _toError,
-              ),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _rate,
-              autofocus: widget.initialFrom.isNotEmpty,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _onSave(),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'^\d*[.,]?\d{0,8}')),
-              ],
-              decoration: InputDecoration(
-                labelText: l10n.expensesExchangeRateSetRateLabel,
-                hintText: l10n.expensesExchangeRateSetRateHint,
-                helperText: _from.text.isNotEmpty && _to.text.isNotEmpty
-                    ? '1 ${_from.text.toUpperCase()} = ? ${_to.text.toUpperCase()}'
-                    : null,
-                errorText: _rateError,
-              ),
-            ),
+    // Picker / small create pattern: fields, then full-width Save. The
+    // sheet already scrolls, so this is a plain column.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _from,
+          textCapitalization: TextCapitalization.characters,
+          textInputAction: TextInputAction.next,
+          inputFormatters: currencyFormatters,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            labelText: l10n.expensesExchangeRateSetFromLabel,
+            hintText: l10n.expensesWalletCurrencyHint,
+            errorText: _fromError,
+          ),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _to,
+          textCapitalization: TextCapitalization.characters,
+          textInputAction: TextInputAction.next,
+          inputFormatters: currencyFormatters,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            labelText: l10n.expensesExchangeRateSetToLabel,
+            hintText: l10n.expensesWalletCurrencyHint,
+            errorText: _toError,
+          ),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _rate,
+          autofocus: widget.initialFrom.isNotEmpty,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _onSave(),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'^\d*[.,]?\d{0,8}')),
           ],
+          decoration: InputDecoration(
+            labelText: l10n.expensesExchangeRateSetRateLabel,
+            hintText: l10n.expensesExchangeRateSetRateHint,
+            helperText: _from.text.isNotEmpty && _to.text.isNotEmpty
+                ? '1 ${_from.text.toUpperCase()} = ? ${_to.text.toUpperCase()}'
+                : null,
+            errorText: _rateError,
+          ),
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.expensesExchangeRateSetCancel),
-        ),
-        FilledButton(
+        const SizedBox(height: 20),
+        HButton(
+          full: true,
+          label: l10n.expensesExchangeRateSetSave,
           onPressed: _onSave,
-          child: Text(l10n.expensesExchangeRateSetSave),
+        ),
+        const SizedBox(height: 8),
+        HButton.ghost(
+          full: true,
+          label: l10n.expensesExchangeRateSetCancel,
+          onPressed: () => Navigator.of(context).pop(),
         ),
       ],
     );

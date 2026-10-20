@@ -5,6 +5,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
+import 'widgets/expenses_chart_style.dart';
 
 /// Sankey-style stacked-bar approximation. fl_chart 0.70.2 has no Sankey
 /// widget; we render one horizontal `BarChart` rod per unique source, with
@@ -16,7 +17,6 @@ class ExpensesSankeyChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
     if (rows.isEmpty) {
@@ -34,19 +34,10 @@ class ExpensesSankeyChart extends StatelessWidget {
     }
 
     final targetColors = <String, Color>{};
-    const palette = <Color>[
-      Color(0xFF1976D2),
-      Color(0xFFD32F2F),
-      Color(0xFF388E3C),
-      Color(0xFFF57C00),
-      Color(0xFF7B1FA2),
-      Color(0xFF0288D1),
-      Color(0xFFC2185B),
-      Color(0xFF5D4037),
-    ];
     for (var i = 0; i < targets.length; i++) {
-      targetColors[targets[i]] = palette[i % palette.length];
+      targetColors[targets[i]] = expensesChartSeriesColor(i);
     }
+    final axis = expensesChartAxisStyle(context);
 
     final maxY = rows.fold<double>(0, (m, r) {
       final total = bySource[r.source]!.fold<double>(
@@ -71,7 +62,7 @@ class ExpensesSankeyChart extends StatelessWidget {
           BarChartRodStackItem(
             cursor,
             cursor + h,
-            targetColors[flow.target] ?? theme.colorScheme.primary,
+            targetColors[flow.target] ?? expensesChartHighlight(),
           ),
         );
         cursor += h;
@@ -84,7 +75,7 @@ class ExpensesSankeyChart extends StatelessWidget {
               toY: cursor,
               rodStackItems: rods,
               width: 18,
-              borderRadius: BorderRadius.circular(2),
+              borderRadius: BorderRadius.circular(4),
             ),
           ],
         ),
@@ -118,7 +109,7 @@ class ExpensesSankeyChart extends StatelessWidget {
                               width: 72,
                               child: Text(
                                 sources[i],
-                                style: theme.textTheme.bodySmall,
+                                style: axis,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 textAlign: TextAlign.center,
@@ -149,27 +140,7 @@ class ExpensesSankeyChart extends StatelessWidget {
               runSpacing: HoomiSpacing.xs,
               children: [
                 for (final t in targets)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 10,
-                        height: 10,
-                        decoration: BoxDecoration(
-                          color: targetColors[t],
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      Flexible(
-                        child: Text(
-                          t,
-                          style: theme.textTheme.bodySmall,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ),
+                  ExpensesChartLegendItem(color: targetColors[t]!, label: t),
               ],
             ),
             const SizedBox(height: HoomiSpacing.sm),

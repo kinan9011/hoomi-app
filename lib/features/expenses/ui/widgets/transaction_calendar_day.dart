@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 
-/// One UI compliant day cell widget for calendar view.
+/// Day cell of the transaction calendar (glass tokens).
 class TransactionCalendarDay extends StatelessWidget {
   const TransactionCalendarDay({
     super.key,
@@ -28,35 +26,27 @@ class TransactionCalendarDay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final g = context.glass;
+    final radius = BorderRadius.circular(g.radius * 0.5);
     final compact = NumberFormat.compact(
       locale: Localizations.localeOf(context).toString(),
     );
 
     return Material(
-      color: isSelected
-          ? colors.accent.withValues(alpha: 0.12)
-          : Theme.of(context).colorScheme.surface,
-      borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
+      color: isSelected ? g.accentSoft : g.field,
+      borderRadius: radius,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
+        borderRadius: radius,
         child: Container(
           decoration: BoxDecoration(
             border: Border.all(
-              color: isToday
-                  ? colors.accent
-                  : Theme.of(
-                      context,
-                    ).colorScheme.outlineVariant.withValues(alpha: 0.5),
-              width: isToday ? 1.5 : 0.5,
+              color: isToday ? g.accent : g.hair,
+              width: isToday ? 1.5 : 1,
             ),
-            borderRadius: BorderRadius.circular(
-              HoomiOneUi.compactThumbnailRadius,
-            ),
+            borderRadius: radius,
           ),
-          padding: const EdgeInsets.all(HoomiSpacing.xs),
+          padding: const EdgeInsets.all(4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -71,7 +61,7 @@ class TransactionCalendarDay extends StatelessWidget {
                       fontWeight: isToday || count > 0
                           ? FontWeight.bold
                           : FontWeight.normal,
-                      color: isToday ? colors.accent : colors.ink,
+                      color: isToday ? g.accentText : g.ink,
                     ),
                   ),
                   if (count > 0)
@@ -81,7 +71,7 @@ class TransactionCalendarDay extends StatelessWidget {
                         vertical: 1,
                       ),
                       decoration: BoxDecoration(
-                        color: colors.accent.withValues(alpha: 0.15),
+                        color: g.accentSoft,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -89,7 +79,7 @@ class TransactionCalendarDay extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          color: colors.accent,
+                          color: g.accentText,
                         ),
                       ),
                     ),
@@ -104,18 +94,18 @@ class TransactionCalendarDay extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 9,
                         fontWeight: FontWeight.w600,
-                        color: colors.success,
+                        color: g.ok.fg,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   if (expense > 0)
                     Text(
-                      '-${compact.format(expense)}',
+                      '\u2212${compact.format(expense)}',
                       style: TextStyle(
                         fontSize: 9,
                         fontWeight: FontWeight.w600,
-                        color: colors.danger,
+                        color: g.danger.fg,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

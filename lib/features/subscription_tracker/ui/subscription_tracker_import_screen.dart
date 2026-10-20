@@ -8,9 +8,11 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/subscription_tracker_repository.dart';
 import '../data/subscription_tracker_sync.dart';
 import '../models/subscription_tracker_models.dart';
@@ -326,31 +328,17 @@ class _SubscriptionTrackerImportScreenState
         mapped != null && missing.isEmpty && mapped.valid.isNotEmpty && !_busy;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l10n.subTrackerImportTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(context, title: l10n.subTrackerImportTitle),
       bottomNavigationBar: mapped == null
           ? null
           : HoomiFoldAwarePane(
               child: HoomiOneUiBottomActionBar(
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(64, 48),
-                  ),
+                child: HButton(
+                  full: true,
+                  loading: _committing,
                   onPressed: canCommit ? _commit : null,
-                  child: _committing
-                      ? const SizedBox.square(
-                          dimension: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(
-                          l10n.stFormImportCommitCount(mapped.valid.length),
-                          textAlign: TextAlign.center,
-                        ),
+                  label: l10n.stFormImportCommitCount(mapped.valid.length),
                 ),
               ),
             ),
@@ -367,24 +355,14 @@ class _SubscriptionTrackerImportScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      FilledButton.tonalIcon(
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(64, 48),
-                        ),
-                        icon: _previewing
-                            ? const SizedBox.square(
-                                dimension: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Icon(Icons.upload_file),
+                      HButton.tonal(
+                        full: true,
+                        loading: _previewing,
+                        icon: Icons.upload_file_rounded,
                         onPressed: _busy ? null : _pick,
-                        label: Text(
-                          _fileName == null
-                              ? l10n.subTrackerImportPickFile
-                              : l10n.stFormImportChooseAnother,
-                        ),
+                        label: _fileName == null
+                            ? l10n.subTrackerImportPickFile
+                            : l10n.stFormImportChooseAnother,
                       ),
                       if (_fileName != null) ...[
                         const SizedBox(height: HoomiSpacing.sm),
@@ -564,19 +542,19 @@ class _SubscriptionTrackerImportScreenState
             const SizedBox(height: HoomiSpacing.md),
           ],
           if (result.created > 0)
-            FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
+            HButton(
+              full: true,
               onPressed: () => context.go(Routes.subscriptionTrackerAll_),
-              child: Text(l10n.stFormImportViewList),
+              label: l10n.stFormImportViewList,
             ),
           const SizedBox(height: HoomiSpacing.sm),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(minimumSize: const Size(64, 48)),
+          HButton.glass(
+            full: true,
             onPressed: () {
               _reset();
               _pick();
             },
-            child: Text(l10n.stFormImportChooseAnother),
+            label: l10n.stFormImportChooseAnother,
           ),
         ],
       ),
@@ -606,13 +584,9 @@ class _ColumnMapping extends StatelessWidget {
     final colors = theme.extension<HoomiColors>()!;
     // Header + sample above a full-width picker: a header/picker Row squeezed
     // long German/Arabic labels into one letter per line at 320dp.
-    return Container(
+    return GlassCard(
+      flat: true,
       padding: const EdgeInsets.all(HoomiSpacing.md),
-      decoration: BoxDecoration(
-        color: colors.bgRaised,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: colors.hairlineSoft),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

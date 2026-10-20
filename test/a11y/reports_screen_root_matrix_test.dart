@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/dashboard/data/analytics_controller.dart';
@@ -17,8 +18,10 @@ import 'package:hoomi_app/features/reports/ui/controllers/bom_report_controller.
 import 'package:hoomi_app/features/reports/ui/controllers/insurance_report_controller.dart';
 import 'package:hoomi_app/features/reports/ui/controllers/label_sheet_controller.dart';
 import 'package:hoomi_app/features/reports/ui/reports_screen.dart';
+import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../helpers/screen_matrix.dart';
@@ -139,6 +142,7 @@ List<Override> _loadedOverrides() {
   ).thenAnswer((_) async => Uint8List(0));
 
   return [
+    shellModulesProvider.overrideWithValue(const {}),
     reportsRepositoryProvider.overrideWithValue(mockReportsRepo),
     locationsRepositoryProvider.overrideWithValue(mockLocationsRepo),
     tagsRepositoryProvider.overrideWithValue(mockTagsRepo),
@@ -186,7 +190,40 @@ void main() {
       locale: kMatrixLocaleEn,
     );
 
-    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  });
+
+  // Wave 9: below 900 px the exports sit behind the Summary | Export switch.
+  testWidgets('ReportsScreen Export tab across the matrix + guidelines', (
+    tester,
+  ) async {
+    for (final width in kMatrixWidths) {
+      for (final locale in kMatrixLocales) {
+        await pumpScreenAt(
+          tester,
+          screenBuilder: () => const ReportsScreen(),
+          overrides: _loadedOverrides(),
+          width: width,
+          height: 5000,
+          locale: locale,
+        );
+        final l10n = await AppLocalizations.delegate.load(locale.locale);
+        if (width < 900) {
+          await tester.tap(find.byIcon(Icons.ios_share_rounded));
+          await tester.pumpAndSettle();
+        }
+        expect(find.text(l10n.reportsBomTitle), findsOneWidget);
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: 'width=$width locale=$locale',
+        );
+        if (width == 390 && locale == kMatrixLocaleEn) {
+          await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        }
+      }
+    }
   });
 }

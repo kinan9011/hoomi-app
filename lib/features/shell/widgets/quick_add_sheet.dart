@@ -11,6 +11,7 @@ import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/models/auth_models.dart';
+import '../../expenses/ui/widgets/expense_quick_sheet.dart';
 import '../../utilities/ui/widgets/utilities_meter_picker_sheet.dart';
 import '../../utilities/ui/widgets/utilities_reading_form_sheet.dart';
 
@@ -81,13 +82,12 @@ List<QuickAddEntry> _entries(
         l10n.quickAddShoppingSub,
         Routes.shoppingNew_,
       ),
-    // ponytail: Wave 9 swaps this for the expense quick sheet.
     if (on(HoomiModule.expenses))
-      push(
-        HoomiModule.expenses,
-        l10n.quickAddExpenseTitle,
-        l10n.quickAddExpenseSub,
-        Routes.expensesTransactionCreate_,
+      QuickAddEntry(
+        module: HoomiModule.expenses,
+        title: l10n.quickAddExpenseTitle,
+        subtitle: l10n.quickAddExpenseSub,
+        open: showExpenseQuickSheet,
       ),
     if (user.can('locations:create'))
       QuickAddEntry(
@@ -166,14 +166,7 @@ Future<void> _addMeterReading(BuildContext context) async {
     builder: (_) => const UtilitiesMeterPickerSheet(),
   );
   if (meterId == null || !context.mounted) return;
-  await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    builder: (ctx) => Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-      child: UtilitiesReadingFormSheet(meterId: meterId),
-    ),
-  );
+  await showUtilitiesReadingSheet(context, meterId: meterId);
 }
 
 /// Opens "What do you want to add?" (`QuickAddSheet`,

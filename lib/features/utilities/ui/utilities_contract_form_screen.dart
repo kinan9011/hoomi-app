@@ -11,6 +11,7 @@ import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/utilities_contract_form_controller.dart';
 import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
@@ -302,25 +303,24 @@ class _UtilitiesContractFormScreenState
 
     if (_isLoading) {
       return Scaffold(
-        appBar: AppBar(
-          title: Text(
-            _isEdit
-                ? l10n.utilitiesEditContractTitle
-                : l10n.utilitiesAddContractTitle,
-          ),
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(
+          context,
+          title: _isEdit
+              ? l10n.utilitiesEditContractTitle
+              : l10n.utilitiesAddContractTitle,
         ),
         body: const LoadingView(),
       );
     }
 
     return Scaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(
-        title: Text(
-          _isEdit
-              ? l10n.utilitiesEditContractTitle
-              : l10n.utilitiesAddContractTitle,
-        ),
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(
+        context,
+        title: _isEdit
+            ? l10n.utilitiesEditContractTitle
+            : l10n.utilitiesAddContractTitle,
       ),
       bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: _submitting,

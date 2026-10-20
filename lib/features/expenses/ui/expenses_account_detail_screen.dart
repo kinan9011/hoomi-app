@@ -3,27 +3,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/meta_chip.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/account_list_controller.dart';
 import '../models/expenses_models.dart';
-import '../models/expenses_money.dart';
 import 'expenses_account_list_screen.dart'
     show
-        parseWalletColor,
+        WalletThumb,
+        formatWalletMoney,
         walletCategoryIcon,
         walletCategoryLabel,
         walletStatusLabel;
 
-/// S2 — Account detail screen with balance focus block, details and actions.
+/// Wallet detail (Detail pattern): balance hero with Add Transaction, the
+/// wallet's facts and its actions.
 ///
-/// The shell draws the AppBar + Back button for this route
+/// The shell draws the top bar + Back for this route
 /// (`show_back_button: true`), so the body carries no navigation of its own.
 class ExpensesAccountDetailScreen extends ConsumerWidget {
   const ExpensesAccountDetailScreen({super.key, required this.accountId});
@@ -37,25 +35,26 @@ class ExpensesAccountDetailScreen extends ConsumerWidget {
     final account = listState.accounts
         .where((a) => a.id == accountId)
         .firstOrNull;
+    Future<void> reload() =>
+        ref.read(accountListControllerProvider.notifier).load();
 
     if (account == null &&
         (listState.status == AccountListStatus.loading ||
             listState.status == AccountListStatus.initial)) {
-      return const Scaffold(body: SafeArea(child: LoadingView()));
+      return const Scaffold(
+        backgroundColor: Colors.transparent,
+        body: LoadingView(),
+      );
     }
 
     return Scaffold(
-      body: SafeArea(
-        child: account == null
-            ? ErrorView(
-                message: l10n.expensesWalletLoadError,
-                onRetry: () =>
-                    ref.read(accountListControllerProvider.notifier).load(),
-              )
-            : RefreshIndicator.adaptive(
-                onRefresh: () =>
-                    ref.read(accountListControllerProvider.notifier).load(),
-                child: _AccountDetailBody(
+      backgroundColor: Colors.transparent,
+      body: account == null
+          ? ErrorView(message: l10n.expensesWalletLoadError, onRetry: reload)
+          : GlassScreen(
+              onRefresh: reload,
+              children: [
+                _AccountDetailBody(
                   account: account,
                   balance: listState.balanceOf(account),
                   onAddTransaction: () async {
@@ -64,18 +63,16 @@ class ExpensesAccountDetailScreen extends ConsumerWidget {
                       '?accountId=${Uri.encodeQueryComponent(accountId)}',
                     );
                     // Balance changed server-side; re-pull it.
-                    await ref
-                        .read(accountListControllerProvider.notifier)
-                        .load();
+                    await reload();
                   },
                   onEdit: () =>
                       context.push(Routes.expensesWalletEdit_(id: accountId)),
-                  onArchive: () => _showArchiveSheet(context, ref, l10n),
+                  onArchive: () => _confirmArchive(context, ref, l10n),
                   onUnarchive: () => _unarchive(context, ref, l10n),
-                  onDelete: () => _showDeleteSheet(context, ref, l10n),
+                  onDelete: () => _confirmDelete(context, ref, l10n),
                 ),
-              ),
-      ),
+              ],
+            ),
     );
   }
 
@@ -99,124 +96,131 @@ class ExpensesAccountDetailScreen extends ConsumerWidget {
     }
   }
 
-  void _showArchiveSheet(
+  Future<void> _confirmArchive(
     BuildContext context,
     WidgetRef ref,
     AppLocalizations l10n,
-  ) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+  ) async {
     final messenger = ScaffoldMessenger.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
+    final ok = await showGlassSheet<bool>(
+      context,
+      title: l10n.expensesArchiveWalletTitle,
+      builder: (sheet) => _ConfirmBody(
+        icon: Icons.archive_rounded,
+        tone: HTone.warn,
+        body: l10n.expensesArchiveWalletBody,
+        confirm: HButton(
+          full: true,
+          icon: Icons.archive_rounded,
+          label: l10n.expensesArchiveWalletConfirm,
+          onPressed: () => Navigator.of(sheet).pop(true),
         ),
-      ),
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.archive_outlined, size: 48, color: colors.warning),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.expensesArchiveWalletTitle,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: colors.ink,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                l10n.expensesArchiveWalletBody,
-                style: TextStyle(fontSize: 14, color: colors.inkMuted),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.xl),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.warning,
-                  ),
-                  onPressed: () async {
-                    Navigator.pop(sheetContext);
-                    try {
-                      await ref
-                          .read(accountListControllerProvider.notifier)
-                          .archive(accountId);
-                      messenger.showSnackBar(
-                        SnackBar(
-                          content: Text(l10n.expensesWalletArchivedSuccess),
-                        ),
-                      );
-                    } catch (_) {
-                      messenger.showSnackBar(
-                        SnackBar(
-                          content: Text(l10n.expensesArchiveWalletError),
-                        ),
-                      );
-                    }
-                  },
-                  child: Text(l10n.expensesArchiveWalletConfirm),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextButton(
-                onPressed: () => Navigator.pop(sheetContext),
-                child: Text(l10n.expensesArchiveWalletCancel),
-              ),
-            ],
-          ),
-        ),
+        cancelLabel: l10n.expensesArchiveWalletCancel,
       ),
     );
+    if (ok != true) return;
+    try {
+      await ref.read(accountListControllerProvider.notifier).archive(accountId);
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesWalletArchivedSuccess)),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesArchiveWalletError)),
+      );
+    }
   }
 
-  void _showDeleteSheet(
+  Future<void> _confirmDelete(
     BuildContext context,
     WidgetRef ref,
     AppLocalizations l10n,
-  ) {
+  ) async {
     final messenger = ScaffoldMessenger.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
+    final ok = await showGlassSheet<bool>(
+      context,
+      title: l10n.expensesDeleteWalletTitle,
+      builder: (sheet) => _ConfirmBody(
+        icon: Icons.delete_outline_rounded,
+        tone: HTone.danger,
+        body: l10n.expensesDeleteWalletBody,
+        confirm: HButton.danger(
+          full: true,
+          icon: Icons.delete_outline_rounded,
+          label: l10n.expensesDeleteWalletConfirm,
+          onPressed: () => Navigator.of(sheet).pop(true),
         ),
+        cancelLabel: l10n.expensesDeleteWalletCancel,
       ),
-      builder: (_) => ConfirmDeleteSheet(
-        icon: Icons.delete_outline,
-        title: l10n.expensesDeleteWalletTitle,
-        description: l10n.expensesDeleteWalletBody,
-        destructiveLabel: l10n.expensesDeleteWalletConfirm,
-        keepLabel: l10n.expensesDeleteWalletCancel,
-        onConfirm: () async {
-          try {
-            await ref
-                .read(accountListControllerProvider.notifier)
-                .delete(accountId);
-            if (context.mounted) context.pop();
-            messenger.showSnackBar(
-              SnackBar(content: Text(l10n.expensesWalletDeletedSuccess)),
-            );
-          } catch (_) {
-            messenger.showSnackBar(
-              SnackBar(content: Text(l10n.expensesWalletDeleteError)),
-            );
-          }
-        },
-      ),
+    );
+    if (ok != true) return;
+    try {
+      await ref.read(accountListControllerProvider.notifier).delete(accountId);
+      if (context.mounted) context.pop();
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesWalletDeletedSuccess)),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesWalletDeleteError)),
+      );
+    }
+  }
+}
+
+/// Body of the archive / delete glass confirmation: toned icon, text,
+/// confirm and cancel.
+class _ConfirmBody extends StatelessWidget {
+  const _ConfirmBody({
+    required this.icon,
+    required this.tone,
+    required this.body,
+    required this.confirm,
+    required this.cancelLabel,
+  });
+
+  final IconData icon;
+  final HTone tone;
+  final String body;
+  final Widget confirm;
+  final String cancelLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final t = g.tone(tone);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(color: t.bg, shape: BoxShape.circle),
+              child: Icon(icon, color: t.fg),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(body, style: hText(context, 15, color: g.inkSoft)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        confirm,
+        const SizedBox(height: 10),
+        HButton.glass(
+          full: true,
+          label: cancelLabel,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+      ],
     );
   }
 }
 
-// ─── Detail Body ──────────────────────────────────────────────────────────────
+// ─── Detail Body ─────────────────────────────────────────────────────────────
 
 class _AccountDetailBody extends StatelessWidget {
   const _AccountDetailBody({
@@ -240,293 +244,211 @@ class _AccountDetailBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final isActive = account.status == AccountStatus.active;
-    final parsedColor = parseWalletColor(account.color, colors.accent);
-    final iconColor = isActive ? parsedColor : colors.warning;
-    final iconBg = iconColor.withValues(alpha: 0.12);
 
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      child: HoomiOneUiResponsiveContent(
-        maxWidth: HoomiOneUi.detailMaxContentWidth,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.lg,
-            HoomiSpacing.md,
-            HoomiSpacing.xl2,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final hero = GlassCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      account.name,
-                      style: HoomiOneUi.title(
-                        context,
-                      )?.copyWith(fontWeight: FontWeight.w600),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+              WalletThumb(account: account, size: 56),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    account.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: hText(context, 22, weight: FontWeight.w800),
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.edit_outlined),
-                    tooltip: l10n.expensesEditWalletTooltip,
-                    onPressed: onEdit,
-                  ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-
-              HoomiOneUiFocusBlock(
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 28,
-                      backgroundColor: iconBg,
-                      foregroundColor: iconColor,
-                      child: Icon(
-                        walletCategoryIcon(account.category),
-                        size: 28,
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.expensesWalletBalanceLabel,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: colors.inkMuted,
-                            ),
-                          ),
-                          const SizedBox(height: HoomiSpacing.xs),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Text(
-                              formatExpensesMoney(
-                                context,
-                                balance,
-                                currency: account.currency,
-                              ),
-                              style: HoomiOneUi.expandedTitle(context)
-                                  ?.copyWith(
-                                    color: balance < 0
-                                        ? colors.danger
-                                        : colors.ink,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                            ),
-                          ),
-                          const SizedBox(height: HoomiSpacing.xs),
-                          HoomiMetaChip(
-                            label: walletStatusLabel(l10n, account.status),
-                            icon: isActive
-                                ? Icons.check_circle_outline
-                                : Icons.archive_outlined,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
                 ),
               ),
-              const SizedBox(height: HoomiSpacing.md),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: onAddTransaction,
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.expensesTransactionAddTitle),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-
-              Text(
-                l10n.expensesWalletDetailsSection,
-                style: HoomiOneUi.subheader(
-                  context,
-                )?.copyWith(color: colors.inkMuted),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              HoomiOneUiInteractionBlock(
-                child: Column(
-                  children: [
-                    if (account.category.isNotEmpty) ...[
-                      _DetailRow(
-                        icon: walletCategoryIcon(account.category),
-                        label: l10n.expensesWalletTypeLabel,
-                        value: walletCategoryLabel(l10n, account.category),
-                      ),
-                      Divider(color: colors.hairlineSoft),
-                    ],
-                    _DetailRow(
-                      icon: Icons.currency_exchange_outlined,
-                      label: l10n.expensesWalletCurrencyLabel,
-                      value: account.currency.toUpperCase(),
-                    ),
-                    if (account.comment.isNotEmpty) ...[
-                      Divider(color: colors.hairlineSoft),
-                      _DetailRow(
-                        icon: Icons.notes_outlined,
-                        label: l10n.expensesWalletNotesLabel,
-                        value: account.comment,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-
-              Text(
-                l10n.expensesWalletQuickActions,
-                style: HoomiOneUi.subheader(
-                  context,
-                )?.copyWith(color: colors.inkMuted),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              HoomiOneUiInteractionBlock(
-                padding: EdgeInsets.zero,
-                child: Column(
-                  children: [
-                    _ActionTile(
-                      icon: Icons.receipt_long_outlined,
-                      color: colors.info,
-                      label: l10n.expensesTransactionViewTransactions,
-                      showChevron: true,
-                      onTap: () => context.push(
-                        Routes.expensesWalletTransactions_(id: account.id),
-                      ),
-                    ),
-                    Divider(height: 1, color: colors.hairlineSoft),
-                    _ActionTile(
-                      icon: Icons.edit_outlined,
-                      color: colors.accent,
-                      label: l10n.expensesEditWalletTooltip,
-                      showChevron: true,
-                      onTap: onEdit,
-                    ),
-                    Divider(height: 1, color: colors.hairlineSoft),
-                    if (isActive)
-                      _ActionTile(
-                        icon: Icons.archive_outlined,
-                        color: colors.warning,
-                        label: l10n.expensesArchiveWalletTooltip,
-                        onTap: onArchive,
-                      )
-                    else
-                      _ActionTile(
-                        icon: Icons.unarchive_outlined,
-                        color: colors.accent,
-                        label: l10n.expensesUnarchiveWalletTooltip,
-                        onTap: onUnarchive,
-                      ),
-                    Divider(height: 1, color: colors.hairlineSoft),
-                    _ActionTile(
-                      icon: Icons.delete_outline,
-                      color: colors.danger,
-                      label: l10n.expensesDeleteWalletTooltip,
-                      labelColor: colors.danger,
-                      onTap: onDelete,
-                    ),
-                  ],
-                ),
+              const SizedBox(width: 8),
+              HIconButton(
+                icon: Icons.edit_rounded,
+                label: l10n.expensesEditWalletTooltip,
+                onPressed: onEdit,
               ),
             ],
           ),
+          const SizedBox(height: 16),
+          Text(
+            l10n.expensesWalletBalanceLabel,
+            style: hText(
+              context,
+              14.5,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
+            ),
+          ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              formatWalletMoney(context, balance, currency: account.currency),
+              style: hText(
+                context,
+                40,
+                weight: FontWeight.w800,
+                letterSpacing: -1,
+                color: balance < 0 ? g.danger.fg : g.ink,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          HPill(
+            label: walletStatusLabel(l10n, account.status),
+            tone: isActive ? HTone.ok : HTone.warn,
+            icon: isActive ? Icons.check_circle_rounded : Icons.archive_rounded,
+          ),
+          const SizedBox(height: 18),
+          HButton(
+            full: true,
+            icon: Icons.add_rounded,
+            label: l10n.expensesTransactionAddTitle,
+            onPressed: onAddTransaction,
+          ),
+        ],
+      ),
+    );
+
+    return DetailLayout(
+      hero: hero,
+      body: [
+        SecTitle(title: l10n.expensesWalletDetailsSection),
+        HFacts(
+          facts: [
+            if (account.category.isNotEmpty)
+              HFact(
+                icon: walletCategoryIcon(account.category),
+                label: l10n.expensesWalletTypeLabel,
+                value: walletCategoryLabel(l10n, account.category),
+              ),
+            HFact(
+              icon: Icons.currency_exchange_rounded,
+              label: l10n.expensesWalletCurrencyLabel,
+              value: account.currency.toUpperCase(),
+            ),
+          ],
         ),
-      ),
-    );
-  }
-}
-
-class _ActionTile extends StatelessWidget {
-  const _ActionTile({
-    required this.icon,
-    required this.color,
-    required this.label,
-    required this.onTap,
-    this.labelColor,
-    this.showChevron = false,
-  });
-
-  final IconData icon;
-  final Color color;
-  final String label;
-  final VoidCallback onTap;
-  final Color? labelColor;
-  final bool showChevron;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: CircleAvatar(
-        backgroundColor: color.withValues(alpha: 0.12),
-        foregroundColor: color,
-        child: Icon(icon),
-      ),
-      title: Text(
-        label,
-        style: labelColor == null ? null : TextStyle(color: labelColor),
-      ),
-      trailing: showChevron ? const Icon(Icons.chevron_right) : null,
-      onTap: onTap,
-    );
-  }
-}
-
-// ─── Detail Row ───────────────────────────────────────────────────────────────
-
-class _DetailRow extends StatelessWidget {
-  const _DetailRow({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: colors.inkSoft, size: 20),
-          const SizedBox(width: HoomiSpacing.md),
-          Expanded(
+        if (account.comment.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          GlassCard(
+            flat: true,
+            padding: const EdgeInsets.all(14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  label,
-                  style: TextStyle(fontSize: 14, color: colors.inkMuted),
+                Row(
+                  children: [
+                    Icon(Icons.notes_rounded, size: 18, color: g.inkSoft),
+                    const SizedBox(width: 6),
+                    Text(
+                      l10n.expensesWalletNotesLabel,
+                      style: hText(
+                        context,
+                        13,
+                        weight: FontWeight.w700,
+                        color: g.inkSoft,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  value,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                ),
+                const SizedBox(height: 6),
+                Text(account.comment, style: hText(context, 15.5)),
               ],
             ),
           ),
         ],
+        SecTitle(title: l10n.expensesWalletQuickActions),
+        GlassList(
+          children: [
+            _ActionRow(
+              icon: Icons.receipt_long_rounded,
+              tone: HTone.info,
+              label: l10n.expensesTransactionViewTransactions,
+              chevron: true,
+              onTap: () => context.push(
+                Routes.expensesWalletTransactions_(id: account.id),
+              ),
+            ),
+            _ActionRow(
+              icon: Icons.edit_rounded,
+              label: l10n.expensesEditWalletTooltip,
+              chevron: true,
+              onTap: onEdit,
+            ),
+            if (isActive)
+              _ActionRow(
+                icon: Icons.archive_rounded,
+                tone: HTone.warn,
+                label: l10n.expensesArchiveWalletTooltip,
+                onTap: onArchive,
+              )
+            else
+              _ActionRow(
+                icon: Icons.unarchive_rounded,
+                label: l10n.expensesUnarchiveWalletTooltip,
+                onTap: onUnarchive,
+              ),
+            _ActionRow(
+              icon: Icons.delete_outline_rounded,
+              tone: HTone.danger,
+              label: l10n.expensesDeleteWalletTooltip,
+              danger: true,
+              onTap: onDelete,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _ActionRow extends StatelessWidget {
+  const _ActionRow({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.tone,
+    this.chevron = false,
+    this.danger = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  /// Null = accent.
+  final HTone? tone;
+  final bool chevron;
+  final bool danger;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final t = tone == null
+        ? HoomiTone(g.accentText, g.accentSoft)
+        : g.tone(tone!);
+    return HRow(
+      onTap: onTap,
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: t.bg,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, size: 22, color: t.fg),
       ),
+      title: Text(label, style: danger ? TextStyle(color: g.danger.fg) : null),
+      trailing: chevron
+          ? Icon(Icons.chevron_right_rounded, color: g.inkMuted)
+          : null,
     );
   }
 }

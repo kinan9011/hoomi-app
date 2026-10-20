@@ -2,14 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../models/transaction_query.dart';
 
-/// One UI compliant tag filter picker for transactions.
+/// Tag filter picker for transactions (glass chips).
 ///
 /// Shows up to [maxVisibleChips] tags (selected tags always first and always
 /// visible); a "+N more" chip expands the full list so every tag is reachable.
@@ -66,8 +66,7 @@ class _TransactionTagPickerState extends State<TransactionTagPicker> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final g = context.glass;
     final ordered = [
       ...tags.where((t) => selectedIds.contains(t.id)),
       ...tags.where((t) => !selectedIds.contains(t.id)),
@@ -89,39 +88,17 @@ class _TransactionTagPickerState extends State<TransactionTagPicker> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               ...visible.map(
-                (t) => FilterChip(
-                  label: Text(t.name),
+                (t) => HChip(
+                  label: t.name,
                   selected: selectedIds.contains(t.id),
-                  selectedColor: colors.accent.withValues(alpha: 0.15),
-                  checkmarkColor: colors.accent,
-                  labelStyle: TextStyle(
-                    color: selectedIds.contains(t.id)
-                        ? colors.accent
-                        : colors.ink,
-                    fontSize: 13,
-                    fontWeight: selectedIds.contains(t.id)
-                        ? FontWeight.w600
-                        : FontWeight.normal,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiOneUi.compactThumbnailRadius,
-                    ),
-                  ),
-                  onSelected: disabled ? null : (_) => _toggle(t.id),
+                  onTap: disabled ? null : () => _toggle(t.id),
                 ),
               ),
               if (overflow > 0)
-                ActionChip(
-                  onPressed: () => setState(() => _expanded = true),
-                  label: Text(l10n.expensesTagPickerMore(overflow)),
-                  backgroundColor: colors.surfaceAlt,
-                  labelStyle: TextStyle(color: colors.inkMuted, fontSize: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiOneUi.compactThumbnailRadius,
-                    ),
-                  ),
+                HChip(
+                  icon: Icons.expand_more_rounded,
+                  label: l10n.expensesTagPickerMore(overflow),
+                  onTap: () => setState(() => _expanded = true),
                 ),
             ],
           ),
@@ -132,9 +109,9 @@ class _TransactionTagPickerState extends State<TransactionTagPicker> {
             child: DropdownButtonFormField<TagFilterMode>(
               initialValue: mode,
               isExpanded: true,
+              borderRadius: BorderRadius.circular(g.radius),
               decoration: InputDecoration(
                 labelText: l10n.expensesTagsTitle,
-                border: const OutlineInputBorder(),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 8,
@@ -152,7 +129,7 @@ class _TransactionTagPickerState extends State<TransactionTagPicker> {
                       child: Text(
                         _modeLabel(m, l10n),
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: colors.ink, fontSize: 13),
+                        style: hText(context, 13.5, weight: FontWeight.w600),
                       ),
                     ),
                   )

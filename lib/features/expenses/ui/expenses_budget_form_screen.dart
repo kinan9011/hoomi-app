@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/api/api_date.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -337,6 +339,7 @@ class _ExpensesBudgetFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     // Budgets sum expense transactions only (GetBudgetProgress), so only
     // expense categories are meaningful — keep the current one selectable.
     final categories = ref
@@ -352,39 +355,37 @@ class _ExpensesBudgetFormScreenState
     final walletValue = accounts.any((a) => a.id == _walletId)
         ? _walletId
         : null;
+    final canSubmit = !_submitting && !_loadingExisting;
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: widget.showAppBar
-          ? AppBar(
-              title: Text(
-                _isEdit
-                    ? l10n.expensesBudgetEditTitle
-                    : l10n.expensesBudgetAddTitle,
+          ? _FormTopBar(
+              title: _isEdit
+                  ? l10n.expensesBudgetEditTitle
+                  : l10n.expensesBudgetAddTitle,
+              desk: MediaQuery.sizeOf(context).width >= 900,
+              action: _TopSave(
+                label: l10n.expensesBudgetSave,
+                onPressed: canSubmit ? _submit : null,
               ),
             )
           : null,
-      bottomNavigationBar: HoomiOneUiSubmitBar(
-        isSubmitting: _submitting,
-        submitLabel: l10n.expensesBudgetSave,
-        cancelLabel: l10n.commonCancel,
-        onCancel: () => context.pop(),
-        onSubmit: _submitting || _loadingExisting ? null : _submit,
-      ),
       body: SafeArea(
+        top: !widget.showAppBar,
         child: _loadingExisting
             ? const LoadingView()
             : HoomiOneUiResponsiveContent(
                 maxWidth: HoomiOneUi.formMaxContentWidth,
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiOneUi.minimumSideMargin,
-                    vertical: HoomiSpacing.lg,
-                  ),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 40),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       HoomiOneUiFormSection(
-                        title: l10n.expensesBudgetTitle,
+                        title: l10n.budgetFormBasics,
                         description: '',
                         child: Column(
                           children: [
@@ -425,7 +426,6 @@ class _ExpensesBudgetFormScreenState
                           ],
                         ),
                       ),
-                      const SizedBox(height: HoomiSpacing.xl),
                       HoomiOneUiFormSection(
                         title: l10n.expensesBudgetCategoryLabel,
                         description: '',
@@ -498,30 +498,33 @@ class _ExpensesBudgetFormScreenState
                           ],
                         ),
                       ),
-                      const SizedBox(height: HoomiSpacing.xl),
                       HoomiOneUiFormSection(
                         title: l10n.expensesBudgetPeriodLabel,
                         description: '',
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            DropdownButtonFormField<RepeatCycle>(
-                              key: ValueKey('cycle-$_prefillVersion'),
-                              initialValue: _repeatCycle,
-                              isExpanded: true,
-                              decoration: InputDecoration(
-                                labelText: l10n.expensesBudgetRepeatCycleLabel,
+                            Text(
+                              l10n.expensesBudgetRepeatCycleLabel,
+                              style: hText(
+                                context,
+                                14.5,
+                                weight: FontWeight.w800,
                               ),
-                              items: RepeatCycle.values
-                                  .map(
-                                    (c) => DropdownMenuItem<RepeatCycle>(
-                                      value: c,
-                                      child: Text(budgetCycleLabel(l10n, c)),
-                                    ),
-                                  )
-                                  .toList(),
-                              onChanged: (v) => setState(
-                                () => _repeatCycle = v ?? RepeatCycle.monthly,
-                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                for (final c in RepeatCycle.values)
+                                  HChip(
+                                    label: budgetCycleLabel(l10n, c),
+                                    selected: _repeatCycle == c,
+                                    onTap: () =>
+                                        setState(() => _repeatCycle = c),
+                                  ),
+                              ],
                             ),
                             if (_repeatCycle == RepeatCycle.none) ...[
                               const SizedBox(height: HoomiSpacing.md),
@@ -539,19 +542,35 @@ class _ExpensesBudgetFormScreenState
                                 onTap: _pickPeriodEnd,
                               ),
                             ],
+                            const SizedBox(height: HoomiSpacing.md),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    l10n.expensesBudgetRolloverLabel,
+                                    style: hText(context, 16, color: g.ink),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                HToggle(
+                                  value: _rollover,
+                                  semanticLabel:
+                                      l10n.expensesBudgetRolloverLabel,
+                                  onChanged: (v) =>
+                                      setState(() => _rollover = v),
+                                ),
+                              ],
+                            ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: HoomiSpacing.xl),
-                      HoomiOneUiFormSection(
-                        title: l10n.expensesBudgetRolloverLabel,
-                        description: '',
-                        child: SwitchListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(l10n.expensesBudgetRolloverLabel),
-                          value: _rollover,
-                          onChanged: (v) => setState(() => _rollover = v),
-                        ),
+                      const SizedBox(height: 8),
+                      HButton(
+                        full: true,
+                        icon: Icons.check_rounded,
+                        label: l10n.expensesBudgetSave,
+                        loading: _submitting,
+                        onPressed: canSubmit ? _submit : null,
                       ),
                     ],
                   ),
@@ -579,6 +598,7 @@ class _DatePickerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: label,
@@ -586,6 +606,93 @@ class _DatePickerTile extends StatelessWidget {
         ),
         child: Text(DateFormat.yMMMd(locale).format(value)),
       ),
+    );
+  }
+}
+
+/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
+/// centred title, small primary Save (the Wave 08 form idiom).
+///
+/// Not the shell GlassTopBar: on desktop that one adds search, bell and
+/// Add, which don't belong on a form.
+class _FormTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const _FormTopBar({required this.title, required this.desk, this.action});
+
+  final String title;
+  final Widget? action;
+
+  /// ≥ 900 px: the desktop paddings (22 + 44 + 14 = 80; phone 10 + 44 + 10).
+  final bool desk;
+
+  @override
+  Size get preferredSize => Size.fromHeight(desk ? 80 : 64);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final mq = MediaQuery.of(context);
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        desk ? 32 : 16,
+        mq.padding.top + (desk ? 22 : 10),
+        desk ? 32 : 16,
+        desk ? 14 : 10,
+      ),
+      child: Row(
+        children: [
+          HIconButton(
+            icon: Icons.close_rounded,
+            label: l10n.commonClose,
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: desk ? TextAlign.start : TextAlign.center,
+                style: hText(
+                  context,
+                  desk ? 22 : 16,
+                  weight: desk ? FontWeight.w800 : FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          action ?? const SizedBox(width: 44),
+        ],
+      ),
+    );
+  }
+}
+
+/// Small primary Save; an accent check icon on narrow / large-text bars so
+/// the title keeps its room.
+class _TopSave extends StatelessWidget {
+  const _TopSave({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    if (MediaQuery.sizeOf(context).width / scale < 400) {
+      return HIconButton(
+        icon: Icons.check_rounded,
+        label: label,
+        accent: true,
+        onPressed: onPressed,
+      );
+    }
+    // The small pill is 40; stretch it to the 44 px tap-target floor.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 44),
+      child: HButton(small: true, label: label, onPressed: onPressed),
     );
   }
 }

@@ -45,7 +45,7 @@ void main() {
     );
     expect(find.text('Acme'), findsOneWidget);
     expect(find.text('Main'), findsOneWidget);
-    expect(find.text('-\$123.45'), findsOneWidget);
+    expect(find.text('\u2212\$123.45'), findsOneWidget);
   });
 
   testWidgets('long category names do not overflow the row', (tester) async {
@@ -107,7 +107,7 @@ void main() {
       ),
     );
     expect(find.text(kHiddenAmountMask), findsOneWidget);
-    expect(find.text('-123.45'), findsNothing);
+    expect(find.text('\u2212123.45'), findsNothing);
     expect(
       find.bySemanticsLabel(RegExp(r'^Acme, Amount hidden')),
       findsOneWidget,
@@ -115,7 +115,7 @@ void main() {
 
     await tester.tap(find.text(kHiddenAmountMask));
     await tester.pump();
-    expect(find.text('-123.45'), findsOneWidget);
+    expect(find.text('\u2212123.45'), findsOneWidget);
     expect(opened, 0);
 
     // The reveal is remembered for the session, keyed by transaction id.
@@ -132,7 +132,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('-123.45'), findsOneWidget);
+    expect(find.text('\u2212123.45'), findsOneWidget);
     semantics.dispose();
   });
 }

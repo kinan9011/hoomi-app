@@ -14,13 +14,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/envelopes_controller.dart';
 import '../models/expenses_models.dart';
 import '../models/expenses_v23_models.dart';
@@ -67,9 +71,12 @@ String _cadenceLabel(AppLocalizations l10n, String cadence) =>
 
 // ─── List ────────────────────────────────────────────────────────────────────
 
+/// Envelopes list (List pattern): archived toggle, one glass card per
+/// envelope with its balance and target progress.
 class ExpensesEnvelopesScreen extends ConsumerWidget {
   const ExpensesEnvelopesScreen({super.key, this.showAppBar = false});
 
+  /// Draws its own glass top bar (the routed screen has no shell bar).
   final bool showAppBar;
 
   @override
@@ -78,37 +85,51 @@ class ExpensesEnvelopesScreen extends ConsumerWidget {
     final state = ref.watch(envelopesListControllerProvider);
     final controller = ref.read(envelopesListControllerProvider.notifier);
     final showArchived = state.statusFilter == 'archived';
+    void setArchived(bool v) => controller.setStatusFilter(v ? 'archived' : '');
 
     return Scaffold(
-      appBar: showAppBar
-          ? AppBar(title: Text(l10n.expensesEnvelopesTitle))
-          : null,
-      body: SafeArea(
-        top: !showAppBar,
-        child: Column(
-          children: [
-            SwitchListTile(
-              title: Text(l10n.expensesEnvelopeShowArchived),
-              value: showArchived,
-              onChanged: (v) => controller.setStatusFilter(v ? 'archived' : ''),
-            ),
-            Expanded(child: _body(context, ref, state, l10n, controller)),
-          ],
-        ),
-      ),
+      backgroundColor: Colors.transparent,
       floatingActionButton: showArchived
           ? null
-          : FloatingActionButton(
+          : HFab(
+              label: l10n.expensesEnvelopesAdd,
               onPressed: () => _openCreate(context, controller),
-              tooltip: l10n.expensesEnvelopesAdd,
-              child: const Icon(Icons.add),
             ),
+      body: GlassScreen(
+        top: showAppBar ? shellTopBar(context) : null,
+        onRefresh: controller.load,
+        children: [
+          BigTitle(
+            title: l10n.expensesEnvelopesTitle,
+            subtitle: state.status == EnvelopesListStatus.loaded
+                ? l10n.moneyEnvelopesCount(state.envelopes.length)
+                : null,
+            module: HoomiModule.expenses,
+          ),
+          GlassList(
+            children: [
+              HRow(
+                title: Text(l10n.expensesEnvelopeShowArchived),
+                onTap: () => setArchived(!showArchived),
+                trailing: HToggle(
+                  value: showArchived,
+                  onChanged: setArchived,
+                  semanticLabel: l10n.expensesEnvelopeShowArchived,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          ..._body(context, state, l10n, controller),
+          // Keeps the last card clear of the floating Add button.
+          if (!showArchived) const SizedBox(height: 72),
+        ],
+      ),
     );
   }
 
-  Widget _body(
+  List<Widget> _body(
     BuildContext context,
-    WidgetRef ref,
     EnvelopesListState state,
     AppLocalizations l10n,
     EnvelopesListController controller,
@@ -116,48 +137,43 @@ class ExpensesEnvelopesScreen extends ConsumerWidget {
     switch (state.status) {
       case EnvelopesListStatus.idle:
       case EnvelopesListStatus.loading:
-        return const LoadingView();
+        return const [_StateBox(child: LoadingView())];
       case EnvelopesListStatus.error:
-        return ErrorView(
-          message: l10n.expensesEnvelopesLoadError,
-          onRetry: controller.load,
-        );
+        return [
+          _StateBox(
+            child: ErrorView(
+              message: l10n.expensesEnvelopesLoadError,
+              onRetry: controller.load,
+            ),
+          ),
+        ];
       case EnvelopesListStatus.loaded:
         if (state.envelopes.isEmpty) {
           final archived = state.statusFilter == 'archived';
-          return EmptyStateView(
-            icon: Icons.savings_outlined,
-            title: l10n.expensesEnvelopesEmpty,
-            action: archived
-                ? null
-                : FilledButton.icon(
-                    onPressed: () => _openCreate(context, controller),
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.expensesEnvelopesAdd),
-                  ),
-          );
+          return [
+            EmptyStateView(
+              icon: Icons.savings_outlined,
+              title: l10n.expensesEnvelopesEmpty,
+              action: archived
+                  ? null
+                  : HButton(
+                      onPressed: () => _openCreate(context, controller),
+                      icon: Icons.add_rounded,
+                      label: l10n.expensesEnvelopesAdd,
+                    ),
+            ),
+          ];
         }
-        return RefreshIndicator(
-          onRefresh: controller.load,
-          child: HoomiOneUiResponsiveContent(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-            child: ListView.separated(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.only(
-                top: HoomiSpacing.sm,
-                // Clear the FAB.
-                bottom: HoomiSpacing.xl * 3,
-              ),
-              itemCount: state.envelopes.length,
-              separatorBuilder: (_, _) =>
-                  const SizedBox(height: HoomiSpacing.sm),
-              itemBuilder: (context, i) => _EnvelopeRow(
-                envelope: state.envelopes[i],
+        return [
+          for (final envelope in state.envelopes)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _EnvelopeRow(
+                envelope: envelope,
                 onChanged: controller.load,
               ),
             ),
-          ),
-        );
+        ];
     }
   }
 
@@ -172,6 +188,19 @@ class ExpensesEnvelopesScreen extends ConsumerWidget {
   }
 }
 
+/// Loading / error body with room to centre in, below the title.
+class _StateBox extends StatelessWidget {
+  const _StateBox({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 320),
+    child: child,
+  );
+}
+
 class _EnvelopeRow extends StatelessWidget {
   const _EnvelopeRow({required this.envelope, required this.onChanged});
 
@@ -181,7 +210,7 @@ class _EnvelopeRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final balance = int.tryParse(envelope.currentBalance) ?? 0;
     final target = int.tryParse(envelope.targetAmount) ?? 0;
@@ -196,73 +225,70 @@ class _EnvelopeRow extends StatelessWidget {
       if (envelope.status == 'completed') l10n.expensesEnvelopeStatusCompleted,
     ].join(' · ');
 
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        // GET /envelopes/{id} 404s for archived envelopes — nothing to open.
-        onTap: archived
-            ? null
-            : () async {
-                await Navigator.of(context).push<void>(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        ExpensesEnvelopeDetailScreen(envelopeId: envelope.id),
-                  ),
-                );
-                // Balance/name may have changed (edit, archive, new funding).
-                await onChanged();
-              },
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return GlassCard(
+      // GET /envelopes/{id} 404s for archived envelopes — nothing to open.
+      onTap: archived
+          ? null
+          : () async {
+              await Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      ExpensesEnvelopeDetailScreen(envelopeId: envelope.id),
+                ),
+              );
+              // Balance/name may have changed (edit, archive, new funding).
+              await onChanged();
+            },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      envelope.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Text(
-                    _formatCents(
-                      envelope.currentBalance,
-                      envelope.currency,
-                      locale,
-                    ),
-                    style: theme.textTheme.titleSmall,
-                  ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                subtitle,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall,
-              ),
-              if (target > 0) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                LinearProgressIndicator(
-                  value: fraction,
-                  semanticsLabel: l10n.expensesEnvelopeTargetAmount,
+              Expanded(
+                child: Text(
+                  envelope.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: hText(context, 16, weight: FontWeight.w700),
                 ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  '${l10n.expensesEnvelopeTargetAmount}: '
-                  '${_formatCents(envelope.targetAmount, envelope.currency, locale)}',
-                  style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Text(
+                  _formatCents(
+                    envelope.currentBalance,
+                    envelope.currency,
+                    locale,
+                  ),
+                  textAlign: TextAlign.end,
+                  style: hText(context, 16, weight: FontWeight.w800),
                 ),
-              ],
+              ),
             ],
           ),
-        ),
+          const SizedBox(height: 4),
+          Text(
+            subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: hText(context, 14, color: g.inkSoft),
+          ),
+          if (target > 0) ...[
+            const SizedBox(height: 12),
+            HBar(
+              value: fraction,
+              hue: HoomiModule.expenses.hue,
+              semanticLabel: l10n.expensesEnvelopeTargetAmount,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '${l10n.expensesEnvelopeTargetAmount}: '
+              '${_formatCents(envelope.targetAmount, envelope.currency, locale)}',
+              style: hText(context, 13, color: g.inkSoft),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -354,19 +380,25 @@ class _ExpensesEnvelopeFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final dateFmt = DateFormat.yMMMd(locale);
     final state = ref.watch(envelopeFormControllerProvider(widget.editId));
     final saving = state.status == EnvelopeFormStatus.saving;
-    final title = Text(
-      _isEdit ? l10n.expensesEnvelopeFormEditTitle : l10n.expensesEnvelopesAdd,
+    final topBar = shellTopBar(
+      context,
+      title: _isEdit
+          ? l10n.expensesEnvelopeFormEditTitle
+          : l10n.expensesEnvelopesAdd,
+      leading: TopBarLeading.close,
+      actions: const [],
     );
 
     if (_loadingExisting || (_isEdit && state.draft == null)) {
-      // Keep the AppBar in loading/error states so Back always works.
+      // Keep the top bar in loading/error states so Close always works.
       return Scaffold(
-        appBar: AppBar(title: title),
+        backgroundColor: Colors.transparent,
+        appBar: topBar,
         body: SafeArea(
           child: _loadingExisting
               ? const LoadingView()
@@ -382,7 +414,8 @@ class _ExpensesEnvelopeFormScreenState
     final accounts = accountsAsync.valueOrNull ?? const <AccountOut>[];
 
     return Scaffold(
-      appBar: AppBar(title: title),
+      backgroundColor: Colors.transparent,
+      appBar: topBar,
       bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: saving,
         submitLabel: l10n.commonSave,
@@ -398,17 +431,11 @@ class _ExpensesEnvelopeFormScreenState
               padding: const EdgeInsets.all(HoomiSpacing.md),
               children: [
                 if (state.status == EnvelopeFormStatus.error)
-                  Container(
+                  HBanner(
+                    tone: HTone.danger,
+                    icon: Icons.error_outline_rounded,
+                    title: l10n.expensesEnvelopeSaveError,
                     margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                    padding: const EdgeInsets.all(HoomiSpacing.sm),
-                    decoration: BoxDecoration(
-                      color: colors.dangerContainer,
-                      borderRadius: BorderRadius.circular(HoomiSpacing.sm),
-                    ),
-                    child: Text(
-                      l10n.expensesEnvelopeSaveError,
-                      style: TextStyle(color: colors.danger),
-                    ),
                   ),
                 TextFormField(
                   controller: _name,
@@ -416,7 +443,6 @@ class _ExpensesEnvelopeFormScreenState
                   textInputAction: TextInputAction.next,
                   decoration: InputDecoration(
                     labelText: l10n.expensesEnvelopeFormNameLabel,
-                    border: const OutlineInputBorder(),
                   ),
                   validator: (v) => (v == null || v.trim().isEmpty)
                       ? l10n.expensesEnvelopeFormValidationRequired
@@ -444,7 +470,6 @@ class _ExpensesEnvelopeFormScreenState
                   decoration: InputDecoration(
                     labelText: l10n.expensesEnvelopeFormTargetAmountLabel,
                     suffixText: _currency.text.toUpperCase(),
-                    border: const OutlineInputBorder(),
                   ),
                   validator: (v) => _amountValidator(v, l10n),
                 ),
@@ -458,9 +483,17 @@ class _ExpensesEnvelopeFormScreenState
                 else if (accountsAsync.isLoading && accounts.isEmpty)
                   const LinearProgressIndicator()
                 else if (accounts.isEmpty)
-                  Text(
-                    l10n.expensesEnvelopeFormNoAccounts,
-                    style: TextStyle(color: colors.danger),
+                  Row(
+                    children: [
+                      Icon(Icons.error_outline_rounded, color: g.danger.fg),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          l10n.expensesEnvelopeFormNoAccounts,
+                          style: hText(context, 14, color: g.danger.fg),
+                        ),
+                      ),
+                    ],
                   )
                 else
                   DropdownButtonFormField<String>(
@@ -471,7 +504,6 @@ class _ExpensesEnvelopeFormScreenState
                     decoration: InputDecoration(
                       labelText:
                           l10n.expensesEnvelopeFormFundingAccountPickerLabel,
-                      border: const OutlineInputBorder(),
                     ),
                     items: [
                       for (final a in accounts)
@@ -509,7 +541,6 @@ class _ExpensesEnvelopeFormScreenState
                   ],
                   decoration: InputDecoration(
                     labelText: l10n.expensesEnvelopeFormCurrencyLabel,
-                    border: const OutlineInputBorder(),
                   ),
                   onChanged: (_) => setState(() {}),
                   validator: (v) => (v == null || v.trim().length != 3)
@@ -537,7 +568,6 @@ class _ExpensesEnvelopeFormScreenState
                     labelText:
                         l10n.expensesEnvelopeFormAmountPerOccurrenceLabel,
                     suffixText: _currency.text.toUpperCase(),
-                    border: const OutlineInputBorder(),
                   ),
                   validator: (v) => _amountValidator(v, l10n),
                 ),
@@ -567,11 +597,15 @@ class _ExpensesEnvelopeFormScreenState
                   ),
                 ],
                 const SizedBox(height: HoomiSpacing.sm),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
+                HRow(
                   title: Text(l10n.expensesEnvelopeFormRolloverLabel),
-                  value: _rolloverSurplus,
-                  onChanged: (v) => setState(() => _rolloverSurplus = v),
+                  onTap: () =>
+                      setState(() => _rolloverSurplus = !_rolloverSurplus),
+                  trailing: HToggle(
+                    value: _rolloverSurplus,
+                    onChanged: (v) => setState(() => _rolloverSurplus = v),
+                    semanticLabel: l10n.expensesEnvelopeFormRolloverLabel,
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
@@ -579,7 +613,6 @@ class _ExpensesEnvelopeFormScreenState
                   maxLength: 1024,
                   decoration: InputDecoration(
                     labelText: l10n.expensesEnvelopeFormNotesLabel,
-                    border: const OutlineInputBorder(),
                   ),
                   maxLines: 3,
                 ),
@@ -653,27 +686,30 @@ class _ExpensesEnvelopeDetailScreenState
     final canMutate = env != null && env.status != 'archived' && !_archiving;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          env?.name ?? l10n.expensesEnvelopesTitle,
-          overflow: TextOverflow.ellipsis,
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(
+          context,
+          actions: [
+            HIconButton(
+              icon: Icons.edit_outlined,
+              label: l10n.expensesEnvelopeFormEditTitle,
+              onPressed: canMutate ? () => _openEdit(controller) : null,
+            ),
+            HIconButton(
+              icon: Icons.archive_outlined,
+              label: l10n.expensesEnvelopeArchiveTitle,
+              onPressed: canMutate
+                  ? () => _confirmArchive(context, controller)
+                  : null,
+            ),
+          ],
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.edit_outlined),
-            tooltip: l10n.expensesEnvelopeFormEditTitle,
-            onPressed: canMutate ? () => _openEdit(controller) : null,
-          ),
-          IconButton(
-            icon: const Icon(Icons.archive_outlined),
-            tooltip: l10n.expensesEnvelopeArchiveTitle,
-            onPressed: canMutate
-                ? () => _confirmArchive(context, controller)
-                : null,
-          ),
-        ],
+        onRefresh: state.status == EnvelopeDetailSectionStatus.loaded
+            ? () => controller.load(silent: true)
+            : null,
+        children: [_body(context, state, controller, locale, l10n)],
       ),
-      body: SafeArea(child: _body(context, state, controller, locale, l10n)),
     );
   }
 
@@ -687,27 +723,51 @@ class _ExpensesEnvelopeDetailScreenState
     switch (state.status) {
       case EnvelopeDetailSectionStatus.idle:
       case EnvelopeDetailSectionStatus.loading:
-        return const LoadingView();
+        return const _StateBox(child: LoadingView());
       case EnvelopeDetailSectionStatus.error:
-        return ErrorView(
-          message: l10n.expensesEnvelopeLoadError,
-          onRetry: controller.load,
+        return _StateBox(
+          child: ErrorView(
+            message: l10n.expensesEnvelopeLoadError,
+            onRetry: controller.load,
+          ),
         );
       case EnvelopeDetailSectionStatus.loaded:
         final env = state.envelope!;
         final forecast = state.forecast;
+        final dateFmt = DateFormat.yMMMd(locale);
         final eventFmt = DateFormat.yMMMd(locale).add_jm();
-        return RefreshIndicator(
-          onRefresh: () => controller.load(silent: true),
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(HoomiSpacing.md),
+        final due = env.dueDate;
+        return DetailLayout(
+          hero: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              HeroTitle(title: env.name, subtitle: _kindLabel(l10n, env.kind)),
+              const SizedBox(height: 16),
               _BalanceCard(env: env, locale: locale),
-              const SizedBox(height: HoomiSpacing.md),
-              if (forecast != null) ...[
-                _SectionTitle(text: l10n.expensesEnvelopeForecastTitle),
-                Wrap(
+            ],
+          ),
+          body: [
+            const SizedBox(height: 16),
+            HFacts(
+              facts: [
+                HFact(
+                  label: l10n.expensesEnvelopeFormCadenceLabel,
+                  value:
+                      '${_cadenceLabel(l10n, env.cadence)}: '
+                      '${_formatCents(env.amountPerOccurrence, env.currency, locale)}',
+                  icon: Icons.event_repeat_rounded,
+                ),
+                HFact(
+                  label: l10n.expensesEnvelopeFormDueDateLabel,
+                  value: due == null ? null : dateFmt.format(due),
+                  icon: Icons.event_outlined,
+                ),
+              ],
+            ),
+            if (forecast != null) ...[
+              SecTitle(title: l10n.expensesEnvelopeForecastTitle),
+              GlassCard(
+                child: Wrap(
                   spacing: HoomiSpacing.sm,
                   runSpacing: HoomiSpacing.xs,
                   crossAxisAlignment: WrapCrossAlignment.center,
@@ -719,34 +779,30 @@ class _ExpensesEnvelopeDetailScreenState
                         env.currency,
                         locale,
                       ),
-                      style: Theme.of(context).textTheme.titleMedium,
+                      style: hText(context, 18, weight: FontWeight.w800),
                     ),
                     if (forecast.projectionDate != null)
                       Text(
                         l10n.expensesEnvelopeDueOn(
-                          DateFormat.yMMMd(
-                            locale,
-                          ).format(forecast.projectionDate!),
+                          dateFmt.format(forecast.projectionDate!),
                         ),
-                        style: Theme.of(context).textTheme.bodySmall,
+                        style: hText(context, 14, color: context.glass.inkSoft),
                       ),
                   ],
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-              ],
-              _SectionTitle(text: l10n.expensesEnvelopeFundingEventsTitle),
-              if (state.events.isEmpty)
-                Text(l10n.expensesEnvelopeFundingEventsEmpty)
-              else
-                for (final e in state.events)
-                  _FundingEventTile(
-                    event: e,
-                    currency: env.currency,
-                    locale: locale,
-                    dateFormat: eventFmt,
-                  ),
+              ),
             ],
-          ),
+            SecTitle(title: l10n.expensesEnvelopeFundingEventsTitle),
+            if (state.events.isEmpty)
+              GlassCard(child: Text(l10n.expensesEnvelopeFundingEventsEmpty))
+            else
+              HHistory(
+                rows: [
+                  for (final e in state.events)
+                    _fundingEventRow(l10n, e, env.currency, locale, eventFmt),
+                ],
+              ),
+          ],
         );
     }
   }
@@ -767,24 +823,15 @@ class _ExpensesEnvelopeDetailScreenState
     final l10n = AppLocalizations.of(context)!;
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.expensesEnvelopeArchiveTitle),
-        content: Text(l10n.expensesEnvelopeArchiveBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(l10n.expensesEnvelopeArchiveCta),
-          ),
-        ],
-      ),
+    final confirmed = await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.archive_outlined,
+      title: l10n.expensesEnvelopeArchiveTitle,
+      description: l10n.expensesEnvelopeArchiveBody,
+      destructiveLabel: l10n.expensesEnvelopeArchiveCta,
+      keepLabel: l10n.commonCancel,
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     setState(() => _archiving = true);
     final archived = await controller.archive();
     if (!mounted) return;
@@ -813,115 +860,74 @@ class _BalanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final balance = int.tryParse(env.currentBalance) ?? 0;
     final target = int.tryParse(env.targetAmount) ?? 0;
     final fraction = target > 0 ? (balance / target).clamp(0.0, 1.0) : 0.0;
-    final due = env.dueDate;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.expensesEnvelopeCurrentBalance,
-              style: theme.textTheme.bodySmall,
+    return GlassCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.expensesEnvelopeCurrentBalance,
+            style: hText(context, 14, color: g.inkSoft),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            _formatCents(env.currentBalance, env.currency, locale),
+            style: hText(
+              context,
+              40,
+              weight: FontWeight.w800,
+              letterSpacing: -1,
+              height: 1.1,
             ),
-            Text(
-              _formatCents(env.currentBalance, env.currency, locale),
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            LinearProgressIndicator(
-              value: fraction,
-              semanticsLabel: l10n.expensesEnvelopeTargetAmount,
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              '${l10n.expensesEnvelopeTargetAmount}: '
-              '${_formatCents(env.targetAmount, env.currency, locale)} · '
-              '${l10n.expensesEnvelopeProgress((fraction * 100).round())}',
-              style: theme.textTheme.bodySmall,
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              [
-                _kindLabel(l10n, env.kind),
-                '${_cadenceLabel(l10n, env.cadence)}: '
-                    '${_formatCents(env.amountPerOccurrence, env.currency, locale)}',
-                if (due != null)
-                  l10n.expensesEnvelopeDueOn(
-                    DateFormat.yMMMd(locale).format(due),
-                  ),
-              ].join(' · '),
-              style: theme.textTheme.bodySmall,
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 14),
+          HBar(
+            value: fraction,
+            hue: HoomiModule.expenses.hue,
+            semanticLabel: l10n.expensesEnvelopeTargetAmount,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${l10n.expensesEnvelopeTargetAmount}: '
+            '${_formatCents(env.targetAmount, env.currency, locale)} · '
+            '${l10n.expensesEnvelopeProgress((fraction * 100).round())}',
+            style: hText(context, 13, color: g.inkSoft),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _FundingEventTile extends StatelessWidget {
-  const _FundingEventTile({
-    required this.event,
-    required this.currency,
-    required this.locale,
-    required this.dateFormat,
-  });
-
-  final FundingEventOutV2 event;
-  final String currency;
-  final String locale;
-  final DateFormat dateFormat;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final statusLabel = switch (event.status) {
-      'applied' => l10n.expensesEnvelopeFundingEventApplied,
-      'skipped' => l10n.expensesEnvelopeFundingEventSkipped,
-      'pending' => l10n.expensesEnvelopeFundingEventPending,
-      _ => event.status,
-    };
-    final when = event.occurredAt;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(_formatCents(event.amount, currency, locale)),
-      subtitle: Text(
-        when == null
-            ? statusLabel
-            : '$statusLabel · ${dateFormat.format(when.toLocal())}',
-      ),
-      leading: Icon(switch (event.status) {
-        'applied' => Icons.check_circle_outline,
-        'skipped' => Icons.skip_next_outlined,
-        _ => Icons.schedule_outlined,
-      }),
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-      child: Text(
-        text,
-        style: Theme.of(
-          context,
-        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-      ),
-    );
-  }
+HHistoryRow _fundingEventRow(
+  AppLocalizations l10n,
+  FundingEventOutV2 event,
+  String currency,
+  String locale,
+  DateFormat dateFormat,
+) {
+  final statusLabel = switch (event.status) {
+    'applied' => l10n.expensesEnvelopeFundingEventApplied,
+    'skipped' => l10n.expensesEnvelopeFundingEventSkipped,
+    'pending' => l10n.expensesEnvelopeFundingEventPending,
+    _ => event.status,
+  };
+  final when = event.occurredAt;
+  return HHistoryRow(
+    icon: switch (event.status) {
+      'applied' => Icons.check_circle_outline,
+      'skipped' => Icons.skip_next_outlined,
+      _ => Icons.schedule_outlined,
+    },
+    title: _formatCents(event.amount, currency, locale),
+    subtitle: when == null
+        ? statusLabel
+        : '$statusLabel · ${dateFormat.format(when.toLocal())}',
+  );
 }
 
 class _EnumChoice<T> extends StatelessWidget {
@@ -946,19 +952,23 @@ class _EnumChoice<T> extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label),
-        const SizedBox(height: HoomiSpacing.xs),
-        Wrap(
-          spacing: HoomiSpacing.xs,
-          runSpacing: HoomiSpacing.xs,
-          children: [
-            for (final o in options)
-              ChoiceChip(
-                label: Text(labelOf(o)),
-                selected: o == value,
-                onSelected: onChanged == null ? null : (_) => onChanged!(o),
-              ),
-          ],
+        Text(label, style: hText(context, 14.5, weight: FontWeight.w800)),
+        const SizedBox(height: HoomiSpacing.sm),
+        // Read-only (edit of the kind): dimmed, not tappable.
+        Opacity(
+          opacity: onChanged == null ? 0.6 : 1,
+          child: Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              for (final o in options)
+                HChip(
+                  label: labelOf(o),
+                  selected: o == value,
+                  onTap: onChanged == null ? null : () => onChanged!(o),
+                ),
+            ],
+          ),
         ),
       ],
     );
@@ -1006,7 +1016,6 @@ class _DatePickerField extends StatelessWidget {
         decoration: InputDecoration(
           labelText: label,
           errorText: errorText,
-          border: const OutlineInputBorder(),
           suffixIcon: value != null && onClear != null
               ? IconButton(
                   tooltip: clearTooltip,

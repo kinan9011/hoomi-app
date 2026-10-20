@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../controllers/label_sheet_controller.dart';
@@ -40,6 +41,7 @@ class LabelSheetCard extends ConsumerWidget {
       description: l10n.reportsLabelDescription,
       actionLabel: l10n.reportsLabelGenerate,
       busyLabel: l10n.reportsLabelGenerating,
+      actionIcon: Icons.qr_code_2,
       busy: state.isLoading,
       onAction: (origin) => notifier.generate(shareOrigin: origin),
       errorText: error == null ? null : l10n.reportsErrorGeneric,
@@ -226,6 +228,12 @@ class _NumberFieldState extends State<_NumberField> {
 
   @override
   Widget build(BuildContext context) {
+    final g = context.glass;
+    OutlineInputBorder border(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: color, width: width),
+        );
     return TextField(
       controller: _controller,
       keyboardType: TextInputType.numberWithOptions(decimal: widget.decimal),
@@ -241,7 +249,13 @@ class _NumberFieldState extends State<_NumberField> {
         helperText: widget.helperText,
         helperMaxLines: 2,
         errorMaxLines: 2,
-        border: const OutlineInputBorder(),
+        // Glass field (`Field`, `hoomi-core.jsx:251`), keeping the floating
+        // label and inline error text.
+        filled: true,
+        fillColor: g.field,
+        border: border(g.hair),
+        enabledBorder: border(g.hair),
+        focusedBorder: border(g.accent, 2),
       ),
       onChanged: (v) => widget.onChanged(_westernDigits(v)),
     );

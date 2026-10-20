@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/transactions_query_controller.dart';
 import '../../models/expenses_models.dart';
 import '../../models/transaction_query.dart';
 import 'transaction_tag_picker.dart';
 
-/// One UI compliant filter control bar for transactions.
+/// Transaction filter controls (glass fields and buttons).
 class TransactionFilterBar extends StatefulWidget {
   const TransactionFilterBar({
     super.key,
@@ -99,8 +99,16 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
   Widget build(BuildContext context) {
     final q = widget.state.query;
     final l10n = AppLocalizations.of(context)!;
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final g = context.glass;
+    final pill = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(999),
+      borderSide: BorderSide(color: g.hair),
+    );
+    // Dropdowns take the theme's glass field; only the radius is set here.
+    final field = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(g.radius * 0.7),
+      borderSide: BorderSide(color: g.hair),
+    );
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -110,26 +118,28 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
         TextField(
           controller: _keyword,
           decoration: InputDecoration(
-            prefixIcon: const Icon(Icons.search),
+            prefixIcon: const Icon(Icons.search_rounded),
             suffixIcon: _keyword.text.isNotEmpty
                 ? IconButton(
-                    icon: const Icon(Icons.close, size: 20),
+                    icon: const Icon(Icons.close_rounded, size: 20),
                     tooltip: l10n.expensesTransactionsAllClear,
                     onPressed: _clearSearch,
                   )
                 : null,
             hintText: l10n.expensesTransactionsAllSearch,
             filled: true,
-            fillColor: Theme.of(context).colorScheme.surfaceContainerLow,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(
-                HoomiOneUi.compactThumbnailRadius,
-              ),
-              borderSide: BorderSide.none,
+            fillColor: g.field,
+            constraints: const BoxConstraints(minHeight: 52),
+            border: pill,
+            enabledBorder: pill,
+            focusedBorder: pill.copyWith(
+              borderSide: BorderSide(color: g.accent, width: 1.5),
             ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: 12,
+            contentPadding: const EdgeInsetsDirectional.fromSTEB(
+              18,
+              15,
+              18,
+              15,
             ),
           ),
           onChanged: _onKeywordChanged,
@@ -152,11 +162,8 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
                 isExpanded: true,
                 decoration: InputDecoration(
                   labelText: l10n.expensesFilterAccountLabel,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiOneUi.compactThumbnailRadius,
-                    ),
-                  ),
+                  border: field,
+                  enabledBorder: field,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 8,
@@ -194,11 +201,8 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
                 isExpanded: true,
                 decoration: InputDecoration(
                   labelText: l10n.expensesFilterCategoryLabel,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiOneUi.compactThumbnailRadius,
-                    ),
-                  ),
+                  border: field,
+                  enabledBorder: field,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 8,
@@ -236,11 +240,8 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
                 isExpanded: true,
                 decoration: InputDecoration(
                   labelText: l10n.expensesFilterTypeLabel,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiOneUi.compactThumbnailRadius,
-                    ),
-                  ),
+                  border: field,
+                  enabledBorder: field,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 8,
@@ -277,14 +278,11 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
           runSpacing: HoomiSpacing.sm,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(
-                    HoomiOneUi.compactThumbnailRadius,
-                  ),
-                ),
-              ),
+            HButton.glass(
+              icon: Icons.calendar_today_rounded,
+              label: q.startTime == null || q.endTime == null
+                  ? l10n.expensesFilterDateAll
+                  : _formatRange(context, q.startTime!, q.endTime!),
               onPressed: () async {
                 final picked = await showDateRangePicker(
                   context: context,
@@ -313,18 +311,12 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
                   );
                 }
               },
-              icon: const Icon(Icons.calendar_today_outlined, size: 18),
-              label: Text(
-                q.startTime == null || q.endTime == null
-                    ? l10n.expensesFilterDateAll
-                    : _formatRange(context, q.startTime!, q.endTime!),
-              ),
             ),
 
             if (q.startTime != null)
-              IconButton(
-                icon: const Icon(Icons.close, size: 18),
-                tooltip: l10n.expensesTransactionsAllClear,
+              HIconButton(
+                icon: Icons.close_rounded,
+                label: l10n.expensesTransactionsAllClear,
                 onPressed: () =>
                     widget.controller.updateDates(start: null, end: null),
               ),
@@ -348,13 +340,18 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
           children: [
             Text(
               '${l10n.sort}:',
-              style: HoomiOneUi.subList(
+              style: hText(
                 context,
-              )?.copyWith(color: colors.inkMuted),
+                14,
+                weight: FontWeight.w700,
+                color: g.inkSoft,
+              ),
             ),
             const SizedBox(width: HoomiSpacing.xs),
             DropdownButton<TransactionSort>(
               value: q.sort,
+              underline: const SizedBox.shrink(),
+              borderRadius: BorderRadius.circular(g.radius),
               onChanged: (v) => widget.controller.updateSort(
                 v ?? TransactionSort.date,
                 q.sortDir,
@@ -374,14 +371,12 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
                 ),
               ],
             ),
-            IconButton(
-              icon: Icon(
-                q.sortDir == TransactionSortDir.asc
-                    ? Icons.arrow_upward
-                    : Icons.arrow_downward,
-                size: 20,
-              ),
-              tooltip: q.sortDir == TransactionSortDir.asc
+            const SizedBox(width: 4),
+            HIconButton(
+              icon: q.sortDir == TransactionSortDir.asc
+                  ? Icons.arrow_upward_rounded
+                  : Icons.arrow_downward_rounded,
+              label: q.sortDir == TransactionSortDir.asc
                   ? l10n.expensesTransactionsAllSortAsc
                   : l10n.expensesTransactionsAllSortDesc,
               onPressed: () => widget.controller.updateSort(
@@ -391,12 +386,17 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
                     : TransactionSortDir.asc,
               ),
             ),
-            const Spacer(),
             if (widget.state.hasActiveFilters)
-              TextButton.icon(
-                icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
-                label: Text(l10n.expensesTransactionsAllReset),
-                onPressed: widget.controller.resetFilters,
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: HButton.ghost(
+                    small: true,
+                    icon: Icons.filter_alt_off_rounded,
+                    label: l10n.expensesTransactionsAllReset,
+                    onPressed: widget.controller.resetFilters,
+                  ),
+                ),
               ),
           ],
         ),
@@ -407,9 +407,6 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
       return content;
     }
 
-    return HoomiOneUiInteractionBlock(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: content,
-    );
+    return GlassCard(padding: const EdgeInsets.all(16), child: content);
   }
 }

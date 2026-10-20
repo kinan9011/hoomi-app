@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/websocket/websocket_event.dart';
 import '../../../../core/websocket/websocket_provider.dart';
 import '../../../../features/locations/data/locations_repository.dart';
@@ -72,6 +73,7 @@ class InsuranceReportCard extends ConsumerWidget {
       description: l10n.reportsInsuranceDescription,
       actionLabel: l10n.reportsInsuranceGenerate,
       busyLabel: l10n.reportsInsuranceGenerating,
+      actionIcon: Icons.picture_as_pdf_outlined,
       busy: state.isLoading,
       onAction: (origin) => notifier.generate(
         shareOrigin: origin,
@@ -100,13 +102,53 @@ class InsuranceReportCard extends ConsumerWidget {
           onChanged: notifier.setTags,
         ),
         const SizedBox(height: HoomiSpacing.sm),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.reportsInsuranceInsuredOnlyLabel),
+        _ToggleRow(
+          label: l10n.reportsInsuranceInsuredOnlyLabel,
           value: state.insuredOnly,
           onChanged: notifier.setInsuredOnly,
         ),
       ],
+    );
+  }
+}
+
+/// Label + [HToggle]; the whole row toggles and is one ≥48 px target.
+class _ToggleRow extends StatelessWidget {
+  const _ToggleRow({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return MergeSemantics(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => onChanged(!value),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(
+            children: [
+              Expanded(
+                // HToggle announces the label.
+                child: ExcludeSemantics(
+                  child: Text(
+                    label,
+                    style: hText(context, 15, weight: FontWeight.w600),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              HToggle(value: value, onChanged: onChanged, semanticLabel: label),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

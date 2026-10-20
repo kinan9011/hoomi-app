@@ -13,6 +13,7 @@ import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_repository.dart';
 import 'package:hoomi_app/features/subscription_tracker/models/subscription_tracker_models.dart';
 import 'package:hoomi_app/features/subscription_tracker/ui/subscription_tracker_budgets_screen.dart';
@@ -543,7 +544,7 @@ void main() {
         'Renamed',
       );
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.close).first);
+      await tester.tap(find.byIcon(Icons.close_rounded).first);
       await tester.pumpAndSettle();
       expect(find.text(l10n.stFormDiscardTitle), findsOneWidget);
 
@@ -551,7 +552,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Renamed'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.close).first);
+      await tester.tap(find.byIcon(Icons.close_rounded).first);
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.stFormDiscard));
       await tester.pumpAndSettle();
@@ -565,7 +566,7 @@ void main() {
         initial: '/subscription-tracker/sub-1/edit',
         repo: _FakeRepo(),
       );
-      await tester.tap(find.byIcon(Icons.close).first);
+      await tester.tap(find.byIcon(Icons.close_rounded).first);
       await tester.pumpAndSettle();
       expect(find.text(_l10n(tester).stFormDiscardTitle), findsNothing);
       expect(find.byKey(const ValueKey('stForm.name')), findsNothing);
@@ -625,7 +626,7 @@ void main() {
       final l10n = _l10n(tester);
       expect(find.byTooltip(l10n.subTrackerEditTooltip), findsOneWidget);
       expect(find.text(l10n.subTrackerPause), findsOneWidget);
-      expect(find.text(l10n.subTrackerCancel), findsOneWidget);
+      expect(find.text(l10n.subsCancelledThis), findsOneWidget);
       expect(find.text(l10n.stFormOpenWebsite), findsOneWidget);
     });
 
@@ -651,7 +652,7 @@ void main() {
       );
       l10n = _l10n(tester);
       expect(find.text(l10n.subTrackerReactivateButton), findsOneWidget);
-      expect(find.text(l10n.subTrackerCancel), findsNothing);
+      expect(find.text(l10n.subsCancelledThis), findsNothing);
     });
 
     testWidgets('non-owners get a read-only page', (tester) async {
@@ -708,7 +709,7 @@ void main() {
         repo: _FakeRepo()..notFound = true,
       );
       final l10n = _l10n(tester);
-      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byType(GlassTopBar), findsOneWidget);
       expect(find.text(l10n.stFormNotFoundTitle), findsOneWidget);
       await tester.tap(find.text(l10n.stFormBackToList));
       await tester.pumpAndSettle();
@@ -773,15 +774,15 @@ void main() {
         _expectReadable(tester, find.text('Streaming Premium Family').last);
         _expectReadable(tester, find.text(l10n.subTrackerStatusActive));
         _expectReadable(tester, find.text(l10n.subTrackerPause));
-        _expectReadable(tester, find.text(l10n.subTrackerCancel));
+        _expectReadable(tester, find.text(l10n.subsCancelledThis));
 
         await tester.scrollUntilVisible(
-          find.text(l10n.subTrackerPaymentMethod),
+          find.text(l10n.subsFactPaidFrom),
           200,
           scrollable: find.byType(Scrollable).first,
         );
         expect(tester.takeException(), isNull);
-        _expectReadable(tester, find.text(l10n.subTrackerPaymentMethod));
+        _expectReadable(tester, find.text(l10n.subsFactPaidFrom));
         _expectReadable(tester, find.text('Visa 4242'));
       });
 

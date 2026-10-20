@@ -4988,6 +4988,24 @@ abstract class AppLocalizations {
   /// **'Envelopes'**
   String get expensesEnvelopesTitle;
 
+  /// Money categories list title subtitle: number of categories
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No categories} =1{1 category} other{{count} categories}}'**
+  String moneyCategoriesCount(int count);
+
+  /// Envelopes list title subtitle: number of envelopes shown
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No envelopes} =1{1 envelope} other{{count} envelopes}}'**
+  String moneyEnvelopesCount(int count);
+
+  /// Tag groups list title subtitle: number of tag groups
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No groups} =1{1 group} other{{count} groups}}'**
+  String moneyTagsGroupCount(int count);
+
   /// v8.1 Phase 24 — empty state for the list screen
   ///
   /// In en, this message translates to:
@@ -6831,6 +6849,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transaction Detail'**
   String get expensesTransactionDetailTitle;
+
+  /// No description provided for @txDetailDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get txDetailDetails;
+
+  /// No description provided for @txDetailPaidFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from'**
+  String get txDetailPaidFrom;
+
+  /// No description provided for @txDetailPaidInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid into'**
+  String get txDetailPaidInto;
+
+  /// No description provided for @txDetailBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get txDetailBudget;
+
+  /// No description provided for @txDetailReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get txDetailReceipt;
+
+  /// No description provided for @txDetailReceiptEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph a receipt or add one from your gallery'**
+  String get txDetailReceiptEmpty;
+
+  /// No description provided for @txDetailNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get txDetailNote;
+
+  /// No description provided for @txDetailNoteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get txDetailNoteSave;
+
+  /// No description provided for @txDetailNoteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved'**
+  String get txDetailNoteSaved;
+
+  /// No description provided for @txDetailNoteTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the note to 255 characters or fewer.'**
+  String get txDetailNoteTooLong;
 
   /// No description provided for @expensesTransactionEditTitle.
   ///
@@ -29480,6 +29558,108 @@ abstract class AppLocalizations {
   /// **'Monitor usage, costs, and connected meters.'**
   String get utilitiesDashboardSubtitle;
 
+  /// Short label of the add-reading button on a meter card (design '+ Reading')
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get utilitiesGlassReading;
+
+  /// Tooltip and screen-reader label of a meter card's add-reading button
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reading for {name}'**
+  String utilitiesGlassAddReadingFor(String name);
+
+  /// Cost of the current period on a meter card / hero, e.g. 'About €42 so far'
+  ///
+  /// In en, this message translates to:
+  /// **'About {cost} so far'**
+  String utilitiesGlassCostSoFar(String cost);
+
+  /// Usage change vs the previous period, e.g. '12% less than September'. period is a month name or utilitiesGlassPreviousPeriod
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% less than {period}'**
+  String utilitiesGlassChangeLess(int percent, String period);
+
+  /// Usage change vs the previous period, e.g. '23% more than September'
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% more than {period}'**
+  String utilitiesGlassChangeMore(int percent, String period);
+
+  /// Usage unchanged vs the previous period, e.g. 'Same as September'
+  ///
+  /// In en, this message translates to:
+  /// **'Same as {period}'**
+  String utilitiesGlassChangeSame(String period);
+
+  /// Fills {period} in the change texts when the billing period is not one month
+  ///
+  /// In en, this message translates to:
+  /// **'the previous period'**
+  String get utilitiesGlassPreviousPeriod;
+
+  /// Label above the consumption figure on the meter detail hero
+  ///
+  /// In en, this message translates to:
+  /// **'Used this period'**
+  String get utilitiesGlassUsedThisPeriod;
+
+  /// Section title above the monthly usage bars on meter detail
+  ///
+  /// In en, this message translates to:
+  /// **'Recent months'**
+  String get utilitiesGlassRecentMonths;
+
+  /// Title of the add-reading sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meter reading'**
+  String get utilitiesGlassReadingSheetTitle;
+
+  /// Button in the reading sheet that photographs the meter and reads the number (OCR)
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of the meter'**
+  String get utilitiesGlassTakePhoto;
+
+  /// Label above the reading value field in the reading sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Or type the number'**
+  String get utilitiesGlassOrType;
+
+  /// Toast after the meter photo was read, e.g. 'Found 48213 in the photo'
+  ///
+  /// In en, this message translates to:
+  /// **'Found {value} in the photo'**
+  String utilitiesGlassFoundInPhoto(String value);
+
+  /// Link under the recent readings on meter detail to the full readings history
+  ///
+  /// In en, this message translates to:
+  /// **'View all readings'**
+  String get utilitiesGlassViewAllReadings;
+
+  /// Toast after a meter reading was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Reading saved'**
+  String get utilitiesGlassReadingSaved;
+
+  /// Section title of the active contract facts on meter detail
+  ///
+  /// In en, this message translates to:
+  /// **'Your contract'**
+  String get utilitiesGlassYourContract;
+
+  /// Unit price fact, e.g. '€0.32 per kWh'
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per {unit}'**
+  String utilitiesGlassPerUnit(String price, String unit);
+
   /// Description for the basic contract form section
   ///
   /// In en, this message translates to:
@@ -39764,6 +39944,12 @@ abstract class AppLocalizations {
   /// **'Save and add another'**
   String get expensesFormSaveAndAddAnother;
 
+  /// Placeholder in the transaction form's attachment section while no receipt picture is queued
+  ///
+  /// In en, this message translates to:
+  /// **'Drop or photograph a receipt'**
+  String get txFormReceiptPlaceholder;
+
   /// Validation error when the selected account is not a leaf account
   ///
   /// In en, this message translates to:
@@ -41225,6 +41411,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This budget no longer exists.'**
   String get expensesBudgetNotFound;
+
+  /// No description provided for @budgetDetailOfLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}'**
+  String budgetDetailOfLimit(String amount);
+
+  /// No description provided for @budgetDetailOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over budget'**
+  String budgetDetailOver(String amount);
+
+  /// No description provided for @budgetDetailPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{About {amount} for the last day} other{About {amount} a day for {days} days}}'**
+  String budgetDetailPerDay(int days, String amount);
+
+  /// No description provided for @budgetDetailDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day left} other{{days} days left}}'**
+  String budgetDetailDaysLeft(int days);
+
+  /// No description provided for @budgetDetailLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the limit'**
+  String get budgetDetailLower;
+
+  /// No description provided for @budgetDetailRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the limit'**
+  String get budgetDetailRaise;
+
+  /// No description provided for @budgetDetailSpentOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent on {name}'**
+  String budgetDetailSpentOn(String name);
+
+  /// No description provided for @budgetDetailNoSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending recorded here yet in this period.'**
+  String get budgetDetailNoSpending;
+
+  /// No description provided for @budgetListCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No budgets} =1{1 budget} other{{count} budgets}}'**
+  String budgetListCount(int count);
+
+  /// No description provided for @budgetFormBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and amount'**
+  String get budgetFormBasics;
 
   /// No description provided for @expensesDeleteTagSuccess.
   ///
@@ -44716,6 +44962,114 @@ abstract class AppLocalizations {
   /// **'Reminder sent'**
   String get stListActivityReminded;
 
+  /// No description provided for @subsRegularPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No regular payments} =1{1 regular payment} other{{count} regular payments}}'**
+  String subsRegularPayments(int count);
+
+  /// No description provided for @subsHeroLead.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay about'**
+  String get subsHeroLead;
+
+  /// No description provided for @subsHeroYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s about {amount} a year.'**
+  String subsHeroYearly(String amount);
+
+  /// No description provided for @subsPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'a week'**
+  String get subsPerWeek;
+
+  /// No description provided for @subsPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'a month'**
+  String get subsPerMonth;
+
+  /// No description provided for @subsPerQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'a quarter'**
+  String get subsPerQuarter;
+
+  /// No description provided for @subsPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'a year'**
+  String get subsPerYear;
+
+  /// No description provided for @subsEveryWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'every week'**
+  String get subsEveryWeek;
+
+  /// No description provided for @subsEveryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'every month'**
+  String get subsEveryMonth;
+
+  /// No description provided for @subsEveryQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'every quarter'**
+  String get subsEveryQuarter;
+
+  /// No description provided for @subsEveryYear.
+  ///
+  /// In en, this message translates to:
+  /// **'every year'**
+  String get subsEveryYear;
+
+  /// No description provided for @subsNextPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment: {date}'**
+  String subsNextPayment(String date);
+
+  /// No description provided for @subsPaidFromBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'From {method}'**
+  String subsPaidFromBanner(String method);
+
+  /// No description provided for @subsDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get subsDetailsSection;
+
+  /// No description provided for @subsFactYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'A year that is'**
+  String get subsFactYearly;
+
+  /// No description provided for @subsFactPaidFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from'**
+  String get subsFactPaidFrom;
+
+  /// No description provided for @subsFactStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get subsFactStarted;
+
+  /// No description provided for @subsCancelledThis.
+  ///
+  /// In en, this message translates to:
+  /// **'I cancelled this'**
+  String get subsCancelledThis;
+
   /// No description provided for @maintenanceStatusOverdue.
   ///
   /// In en, this message translates to:
@@ -45561,6 +45915,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Insights'**
   String get reportsInsightsHeader;
+
+  /// No description provided for @reportsGlassSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple summaries you can share or print'**
+  String get reportsGlassSubtitle;
+
+  /// No description provided for @reportsGlassTabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get reportsGlassTabSummary;
+
+  /// No description provided for @reportsGlassWorthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What your things are worth'**
+  String get reportsGlassWorthTitle;
+
+  /// No description provided for @reportsGlassWorthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} in total, by room'**
+  String reportsGlassWorthSubtitle(String total);
+
+  /// No description provided for @reportsGlassSpendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending this month'**
+  String get reportsGlassSpendingTitle;
+
+  /// No description provided for @reportsGlassSpendingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By budget'**
+  String get reportsGlassSpendingSubtitle;
+
+  /// No description provided for @reportsGlassWarrantiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranties ending soon'**
+  String get reportsGlassWarrantiesTitle;
+
+  /// No description provided for @reportsGlassWarrantyUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String reportsGlassWarrantyUntil(String date);
+
+  /// No description provided for @reportsGlassPrintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Print or share'**
+  String get reportsGlassPrintTitle;
+
+  /// No description provided for @reportsGlassPrintSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For insurance, moving or labelling boxes'**
+  String get reportsGlassPrintSubtitle;
 
   /// No description provided for @reportsInsuranceAllLocations.
   ///
@@ -51219,6 +51633,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} over'**
   String homeExpensesOver(String amount);
+
+  /// No description provided for @moneyHubSpentThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent this month'**
+  String get moneyHubSpentThisMonth;
+
+  /// No description provided for @moneyHubOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over budget'**
+  String moneyHubOverBudget(String amount);
+
+  /// No description provided for @moneyHubBudgetDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount} · {days, plural, =1{1 day to go} other{{days} days to go}}'**
+  String moneyHubBudgetDaysLeft(String amount, int days);
+
+  /// No description provided for @moneyHubSetBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly budget'**
+  String get moneyHubSetBudget;
+
+  /// No description provided for @moneyHubManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get moneyHubManage;
+
+  /// No description provided for @moneyHubBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get moneyHubBudgets;
+
+  /// No description provided for @moneyHubSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String moneyHubSpentOf(String spent, String limit);
+
+  /// No description provided for @moneyHubRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get moneyHubRecent;
+
+  /// No description provided for @moneyHubSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get moneyHubSeeAll;
+
+  /// No description provided for @moneyHubNoRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet.'**
+  String get moneyHubNoRecent;
+
+  /// No description provided for @moneyHubTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Money tools'**
+  String get moneyHubTools;
+
+  /// No description provided for @moneyHubAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get moneyHubAddExpense;
+
+  /// No description provided for @moneyHubLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this month\'s spending. Try again.'**
+  String get moneyHubLoadError;
+
+  /// No description provided for @expenseSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an expense'**
+  String get expenseSheetTitle;
+
+  /// No description provided for @expenseSheetHowMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'How much?'**
+  String get expenseSheetHowMuch;
+
+  /// No description provided for @expenseSheetWhatFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What for?'**
+  String get expenseSheetWhatFor;
+
+  /// No description provided for @expenseSheetPaidFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from'**
+  String get expenseSheetPaidFrom;
+
+  /// No description provided for @expenseSheetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save expense'**
+  String get expenseSheetSave;
+
+  /// No description provided for @expenseSheetMoreCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'More…'**
+  String get expenseSheetMoreCategories;
+
+  /// No description provided for @expenseSheetSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} saved'**
+  String expenseSheetSaved(String amount);
+
+  /// No description provided for @expenseSheetAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero'**
+  String get expenseSheetAmountRequired;
+
+  /// No description provided for @expenseSheetNoWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a wallet first to log expenses.'**
+  String get expenseSheetNoWallet;
 
   /// No description provided for @homeShoppingLeft.
   ///

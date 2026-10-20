@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
-import 'package:hoomi_app/core/widgets/meta_chip.dart';
+import 'package:hoomi_app/core/theme/hoomi_glass.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../models/expenses_models.dart';
@@ -56,8 +54,36 @@ const Map<String, IconData> _categoryIcons = <String, IconData>{
 IconData categoryIconFromName(String name) =>
     _categoryIcons[name] ?? Icons.category_outlined;
 
-/// A One UI styled list tile for category items.
-class CategoryTile extends ConsumerWidget {
+/// Tinted rounded square with the category's icon in its colour.
+class CategoryIconTile extends StatelessWidget {
+  const CategoryIconTile({
+    super.key,
+    required this.color,
+    required this.icon,
+    this.size = 44,
+  });
+
+  final Color color;
+  final IconData icon;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(size * 0.3),
+        border: Border.all(color: color.withValues(alpha: 0.3), width: 1.5),
+      ),
+      child: Icon(icon, size: size / 2, color: color),
+    );
+  }
+}
+
+/// Glass list row ([HRow]) for a category; swipe end-to-start to delete.
+class CategoryTile extends StatelessWidget {
   const CategoryTile({
     super.key,
     required this.category,
@@ -74,11 +100,10 @@ class CategoryTile extends ConsumerWidget {
   final Future<bool?> Function() onDeleteConfirm;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final categoryColor = categoryColorFromHex(category.color, colors.inkMuted);
-    final iconData = categoryIconFromName(category.icon);
+    final g = context.glass;
+    final categoryColor = categoryColorFromHex(category.color, g.inkMuted);
 
     return Semantics(
       label: isChild
@@ -90,110 +115,44 @@ class CategoryTile extends ConsumerWidget {
         direction: DismissDirection.endToStart,
         background: Container(
           decoration: BoxDecoration(
-            color: colors.danger.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+            color: g.danger.bg,
+            borderRadius: BorderRadius.circular(12),
           ),
           alignment: AlignmentDirectional.centerEnd,
-          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.lg),
-          child: Icon(
-            Icons.delete_outline_rounded,
-            color: colors.danger,
-            size: 24,
-          ),
+          padding: const EdgeInsetsDirectional.only(end: 20),
+          child: Icon(Icons.delete_outline_rounded, color: g.danger.fg),
         ),
         confirmDismiss: (_) => onDeleteConfirm(),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 4),
-              padding: EdgeInsetsDirectional.only(
-                start: isChild ? HoomiSpacing.xl : HoomiSpacing.md,
-                end: HoomiSpacing.md,
-                top: HoomiSpacing.sm,
-                bottom: HoomiSpacing.sm,
-              ),
-              decoration: BoxDecoration(
-                color: isChild
-                    ? colors.surfaceAlt.withValues(alpha: 0.4)
-                    : colors.surface,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-                border: Border.all(
-                  color: isChild ? colors.hairlineSoft : colors.hairline,
-                  width: 1,
-                ),
-              ),
-              child: Row(
-                children: [
-                  // Category Thumbnail / Icon
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: categoryColor.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusMd,
-                      ),
-                      border: Border.all(
-                        color: categoryColor.withValues(alpha: 0.3),
-                        width: 1.5,
-                      ),
-                    ),
-                    child: Icon(iconData, size: 22, color: categoryColor),
-                  ),
-                  const SizedBox(width: HoomiSpacing.md),
-                  // Title & Badge Column
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                category.name,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: isChild
-                                      ? FontWeight.w500
-                                      : FontWeight.w600,
-                                  color: colors.ink,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            if (!isChild && childCount > 0) ...[
-                              const SizedBox(width: HoomiSpacing.xs),
-                              HoomiStatusPill(
-                                label: l10n.expensesCategoryChildCount(
-                                  childCount,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        CategoryTypeBadge(
-                          categoryType: category.categoryType,
-                          compact: true,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    color: colors.inkMuted,
-                    size: 20,
-                  ),
-                ],
-              ),
+        child: HRow(
+          onTap: onTap,
+          leading: Padding(
+            // Subcategories sit indented under their parent.
+            padding: EdgeInsetsDirectional.only(start: isChild ? 22 : 0),
+            child: CategoryIconTile(
+              color: categoryColor,
+              icon: categoryIconFromName(category.icon),
+              size: isChild ? 38 : 44,
             ),
           ),
+          title: Text(
+            category.name,
+            style: isChild
+                ? const TextStyle(fontWeight: FontWeight.w600)
+                : null,
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                CategoryTypeBadge(categoryType: category.categoryType),
+                if (!isChild && childCount > 0)
+                  HPill(label: l10n.expensesCategoryChildCount(childCount)),
+              ],
+            ),
+          ),
+          trailing: Icon(Icons.chevron_right_rounded, color: g.inkMuted),
         ),
       ),
     );

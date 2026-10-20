@@ -45,6 +45,9 @@ List<Override> _loadedOverrides() {
     subscriptionTrackerUpcomingProvider.overrideWith(
       (ref) async => _upcoming(),
     ),
+    subscriptionTrackerRootListProvider.overrideWith(
+      (ref) async => _upcoming(),
+    ),
   ];
 }
 

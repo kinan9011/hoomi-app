@@ -17,8 +17,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 05 | home | done | `379986f3` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5427 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 06 | search-scanner-notifications | done | `58abd354` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5510 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 07 | inventory-core | done | `66ae7a57` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5612 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 08 | food-and-shopping | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5882 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 09 | money | pending | | |
+| 08 | food-and-shopping | done | `494778ae` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5882 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 09 | money | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +6186 ~28 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 10 | home-and-hobbies | pending | | |
 | 11 | settings-account-onboarding | pending | | |
 | 12 | polish-and-hardening | pending | | |
@@ -363,3 +363,67 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 - **Limitations:**
   - No GUI smoke walk (headless); the smoke script is covered only by widget tests.
   - Not device-tested: cook-mode wakelock, the timer sound and haptics, the barcode → food form path.
+
+### Wave 09 — money
+
+- **Decisions:**
+  - **Money hub:** `MoneyHubScreen` (`expenses/ui/money_hub_screen.dart`) is the `/expenses` root. The wallets list stays at `/expenses/wallets` and `manifest.yaml` is unchanged; its `screen:` text for `expensesRoot` is informational only.
+    - Hero data comes from new read-only `expenses/data/money_hub_provider.dart`. It mirrors Home's `monthSpent` and `homeMonthBudget` and uses the server's per-currency totals, never a client-side mixed-currency sum.
+    - The hero currency is the first wallet's, with an `EUR` fallback, the same as Home. `GroupInfo.currency` exists; Wave 12 should switch Home and the hub together.
+    - With no budget, the hero shows spent only and a "Set a monthly budget" CTA.
+    - "Money tools" links all 15 tool screens.
+    - Every push from the hub, and the quick sheet's save, "More options" and "Add wallet", invalidates `moneyHubProvider` on return.
+  - **Quick sheet:** `showExpenseQuickSheet` (`expenses/ui/widgets/expense_quick_sheet.dart`) uses the transaction form's own amount parser (Arabic-Indic digits and comma decimal) and the same `saveCreate`. Quick add's expense entry opens it. "More options" passes amount, account and the new `categoryId` query param to `expensesTransactionCreate`.
+  - **Privacy:** there is no global privacy mode. Single-transaction amounts (hub Recent, rows, table, calendar, detail) use `HiddenAmountText(hidden: tx.hideAmount, revealKey: tx.id)`. Aggregates (hero, budgets, charts) show real numbers. Map points can't be masked, because `TransactionMapPoint` has no `hideAmount` (same as HEAD).
+  - **Signs and tones:**
+    - Expenses show `−` (U+2212) and income `+` in the ok tone, both via `transactionAmountSign`. Transfers and balance changes are unsigned.
+    - Expense amounts in rows are ink, not red, and negative wallet balances use the danger tone.
+  - **Transaction and budget detail:**
+    - The transaction detail's Edit sits in the bottom row beside Delete, because the shell draws the bar and that bar takes no per-screen actions.
+    - Geotagged transactions show the new public `TransactionLocationPreview(lat:, lng:, height:)` (in `expenses_transactions_map_view.dart`).
+    - The budget fact respects the budget's wallet.
+    - Budget detail: the ±50 limit stepper uses the existing partial `updateBudget`. "Spent on" shows the latest 20 for the category and wallet, via the read-only `budgetSpendingProvider`.
+  - **D8 omitted (evidence in the slice reports):**
+    - Transaction Split (the update API has no splits), "Added by", budget "Past months".
+    - Subscription reminder toggle (no field). Its plan test is kept with `skip:` next to a companion "omitted" test.
+    - Subscription "Paid so far" and payments history.
+    - Meter reading photo pill and author.
+  - **Subscriptions:**
+    - The design root is in `subscription_tracker_dashboard_screen.dart` (the manifest root), with the new read-only `subscriptionTrackerRootListProvider`. `/all` keeps the filtered list.
+    - The monthly hero uses the server stats. Other currencies appear as pills.
+    - "Renewing soon" means ≤ 7 calendar days, counted DST-safe with UTC dates.
+    - The calendar link opens `/calendar`, because the subscription calendar route redirects. It is hidden when Calendar isn't usable.
+  - **Utilities:**
+    - Meter hues are electricity 88, water 220 and gas 30; other meters use the module hue.
+    - The photo button is gated on `meterOcrSupported`. Quick add's reading entry opens `showUtilitiesReadingSheet`.
+    - The bars show up to 6 months from the backend stats window, titled "Recent months", because the backend clamps the window to the contract period. The change pill appears only when the meter has a contract.
+  - **Reports:**
+    - The Summary | Export switch is a `HoomiViewToggle`, because `HSeg` segments are 42 px. At ≥ 900 px the two sit side by side with no switch.
+    - The spending card uses the read-only `reportsBudgetsProvider` (reports → expenses import, the same precedent as dashboard and subscription_tracker). It shows monthly budgets only and takes no grid slot when hidden.
+    - The cached-copy notice is an `HBanner(info)`.
+  - **Bug fixed:**
+    - Deep-linking to `expensesExplorerEdit` with an empty cache threw "modified a provider while building" (HEAD bug).
+    - The first load is now post-frame and waits for the list, so the screen no longer shows "not found" while loading.
+  - **Process:** 8 parallel slices with disjoint ownership, each with a task review and 0–2 fix rounds. Then an integration round (7 cross-slice items), the S9 route-build test, a whole-wave review, one fix wave and its re-review. 91 new ARB keys in en/ar/de.
+- **For later waves:**
+  - `test/features/expenses/expenses_routes_build_test.dart` pumps every `expenses*` factory, so new expenses routes get covered automatically.
+  - New shared helpers:
+    - `WalletThumb`, `formatWalletMoney` and `KeyboardDismissOnDrag` (`expenses_account_list_screen.dart`).
+    - `categoryIconFromName` (`widgets/category_tile.dart`).
+    - `widgets/expenses_chart_style.dart` (module-hue chart colours).
+    - `subscriptionDaysUntil` (`subscription_tracker/ui/widgets/subscription_row.dart`).
+  - The `expensesMap` route now uses `ExpensesMapScreen` (a transparent Scaffold with `shellTopBar`).
+  - Still Material, for Wave 12: the budget form fields, the template form's `SwitchListTile`, the tag picker, the utilities edit/CSV/columns/sort sheets and a few subscription sheets. Forms use `shellTopBar(leading: close)`, so the desktop bar still adds search, bell and Add, which is the open Wave 12 item.
+  - The expenses module has no permission providers, so nothing in money (including the new limit stepper) is permission-gated, the same as HEAD.
+- **Tests:**
+  - `flutter analyze`: 155 info, identical per rule and file to the baseline.
+  - `flutter test -j 2`: +6186 ~28 (the 27 baseline skips plus the 1 D8 reminder skip), 0 failed, on the final tree.
+  - Guard `test/redesign`: 3/3. `flutter build linux --debug` ok.
+- **Limitations:**
+  - No GUI smoke walk (headless). Not device-tested: meter OCR and camera, and the map tiles.
+  - Deferred minors for Wave 12:
+    - An unknown `categoryId` deep link is not validated on create.
+    - The quick-add reading sheet doesn't receive `meters`, so there is no in-sheet meter switch (the same as before).
+    - "Spent on" excludes subcategories.
+    - The filter sheet's Reset/Apply aren't pinned (`showGlassSheet` scrolls its content). They are reachable, and a test checks it.
+    - Explorer results and amount charts show no currency, and the rate titles' `→` doesn't mirror in RTL (both HEAD).

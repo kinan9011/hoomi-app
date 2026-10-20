@@ -5,15 +5,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/routing/module_drawer.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/meta_chip.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../data/account_list_controller.dart';
 import '../models/expenses_models.dart';
 import '../models/expenses_money.dart';
@@ -106,13 +105,91 @@ String walletStatusLabel(AppLocalizations l10n, AccountStatus status) {
   }
 }
 
+/// Glass hue for a wallet: its own colour's hue, or the Money hue for
+/// grey / unparseable colours (a grey has no hue to speak of).
+double walletHue(AccountOut account) {
+  final hsl = HSLColor.fromColor(
+    parseWalletColor(account.color, const Color(0xFF9E9E9E)),
+  );
+  return hsl.saturation < 0.15 ? HoomiModule.expenses.hue : hsl.hue;
+}
+
+/// Wallet balance in its currency with the design minus (U+2212) for
+/// negative amounts (`eur(n)`, `hoomi-core.jsx:119`).
+String formatWalletMoney(
+  BuildContext context,
+  double amount, {
+  required String currency,
+}) {
+  final text = formatExpensesMoney(context, amount.abs(), currency: currency);
+  return amount < 0 ? '\u2212$text' : text;
+}
+
+/// Thumb for a wallet: its colour's hue, warn tone while not active.
+class WalletThumb extends StatelessWidget {
+  const WalletThumb({super.key, required this.account, this.size = 44});
+
+  final AccountOut account;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    if (account.status != AccountStatus.active) {
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: g.warn.bg,
+          borderRadius: BorderRadius.circular(size * 0.3),
+        ),
+        child: Icon(
+          walletCategoryIcon(account.category),
+          size: size * 0.48,
+          color: g.warn.fg,
+        ),
+      );
+    }
+    return HThumb(
+      icon: walletCategoryIcon(account.category),
+      hue: walletHue(account),
+      size: size,
+    );
+  }
+}
+
+/// Hides the keyboard when the user drags the scroll view below it (the
+/// `ScrollViewKeyboardDismissBehavior.onDrag` that [GlassScreen] doesn't
+/// expose). Only reacts to the nearest scrollable, not to text fields'
+/// own inner scrolling.
+class KeyboardDismissOnDrag extends StatelessWidget {
+  const KeyboardDismissOnDrag({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return NotificationListener<ScrollUpdateNotification>(
+      onNotification: (n) {
+        if (n.depth == 0 && n.dragDetails != null) {
+          FocusManager.instance.primaryFocus?.unfocus();
+        }
+        return false;
+      },
+      child: child,
+    );
+  }
+}
+
 enum _AccountFilter { all, active, archived }
 
 /// Search only earns its space once the list is long enough to scan.
 const int _kSearchThreshold = 5;
 
-/// S1 — Expenses module home: wallets, totals per currency, entry points to
-/// transactions / categories / budgets / statistics.
+/// Wallets list (List pattern): totals per currency, shortcuts into the
+/// module, search / status filter and the wallet rows. Shown at
+/// `/expenses/wallets` (and `/expenses` until the Money hub takes the root);
+/// the shell draws the top bar (back or menu) for both routes.
 class ExpensesAccountListScreen extends ConsumerStatefulWidget {
   const ExpensesAccountListScreen({super.key});
 
@@ -123,9 +200,7 @@ class ExpensesAccountListScreen extends ConsumerStatefulWidget {
 
 class _ExpensesAccountListScreenState
     extends ConsumerState<ExpensesAccountListScreen> {
-  static const double _desktopBreakpoint = 900;
   static const double _headerActionBreakpoint = 700;
-  static const double _maxContentWidth = 1320;
 
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
@@ -178,12 +253,35 @@ class _ExpensesAccountListScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(accountListControllerProvider);
-    final viewport = MediaQuery.sizeOf(context);
-    final isDesktop = viewport.width >= _desktopBreakpoint;
-    final showHeaderAction = viewport.width >= _headerActionBreakpoint;
     final hasAccounts = state.accounts.isNotEmpty;
+
+    final Widget body;
+    if (state.accounts.isEmpty &&
+        (state.status == AccountListStatus.initial ||
+            state.status == AccountListStatus.loading)) {
+      body = const LoadingView();
+    } else if (state.accounts.isEmpty &&
+        state.status == AccountListStatus.error) {
+      body = ErrorView(
+        message: l10n.expensesWalletsLoadError,
+        onRetry: _reload,
+      );
+    } else {
+      body = KeyboardDismissOnDrag(
+        child: GlassScreen(
+          onRefresh: () =>
+              ref.read(accountListControllerProvider.notifier).load(),
+          children: _content(
+            context,
+            state,
+            l10n,
+            isRefreshing: state.status == AccountListStatus.loading,
+            hasErrorBanner: state.status == AccountListStatus.error,
+          ),
+        ),
+      );
+    }
 
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
@@ -195,91 +293,21 @@ class _ExpensesAccountListScreenState
       },
       child: FocusTraversalGroup(
         child: Scaffold(
+          backgroundColor: Colors.transparent,
           // Logging a transaction is the everyday action; it needs a wallet,
           // so the FAB appears only once one exists (the empty state offers
           // "Add wallet" instead).
           floatingActionButton: hasAccounts
-              ? FloatingActionButton.extended(
-                  heroTag: 'expensesAddTransactionFab',
-                  tooltip: l10n.expensesTransactionAddTitle,
-                  backgroundColor: colors.accent,
-                  foregroundColor: colors.accentInk,
+              ? HFab(
+                  label: l10n.expensesTransactionAddTitle,
                   onPressed: () =>
                       _pushAndReload(Routes.expensesTransactionCreate_),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.expensesTransactionAddTitle),
                 )
               : null,
-          body: SafeArea(
-            child: RefreshIndicator.adaptive(
-              onRefresh: () =>
-                  ref.read(accountListControllerProvider.notifier).load(),
-              child: _buildContent(
-                context: context,
-                state: state,
-                l10n: l10n,
-                colors: colors,
-                showHeaderAction: showHeaderAction,
-                isDesktop: isDesktop,
-              ),
-            ),
-          ),
+          body: body,
         ),
       ),
     );
-  }
-
-  Widget _buildContent({
-    required BuildContext context,
-    required AccountListState state,
-    required AppLocalizations l10n,
-    required HoomiColors colors,
-    required bool showHeaderAction,
-    required bool isDesktop,
-  }) {
-    switch (state.status) {
-      case AccountListStatus.initial:
-      case AccountListStatus.loading:
-        if (state.accounts.isEmpty) {
-          return const LoadingView();
-        }
-        return _buildLoadedSlivers(
-          context: context,
-          state: state,
-          l10n: l10n,
-          colors: colors,
-          showHeaderAction: showHeaderAction,
-          isDesktop: isDesktop,
-          isRefreshing: true,
-        );
-
-      case AccountListStatus.error:
-        if (state.accounts.isEmpty) {
-          return ErrorView(
-            message: l10n.expensesWalletsLoadError,
-            onRetry: _reload,
-          );
-        }
-        return _buildLoadedSlivers(
-          context: context,
-          state: state,
-          l10n: l10n,
-          colors: colors,
-          showHeaderAction: showHeaderAction,
-          isDesktop: isDesktop,
-          hasErrorBanner: true,
-        );
-
-      case AccountListStatus.loaded:
-        return _buildLoadedSlivers(
-          context: context,
-          state: state,
-          l10n: l10n,
-          colors: colors,
-          showHeaderAction: showHeaderAction,
-          isDesktop: isDesktop,
-        );
-    }
   }
 
   bool _matches(AccountOut a, String query) {
@@ -289,13 +317,10 @@ class _ExpensesAccountListScreenState
         a.category.toLowerCase().contains(query);
   }
 
-  Widget _buildLoadedSlivers({
-    required BuildContext context,
-    required AccountListState state,
-    required AppLocalizations l10n,
-    required HoomiColors colors,
-    required bool showHeaderAction,
-    required bool isDesktop,
+  List<Widget> _content(
+    BuildContext context,
+    AccountListState state,
+    AppLocalizations l10n, {
     bool isRefreshing = false,
     bool hasErrorBanner = false,
   }) {
@@ -324,230 +349,172 @@ class _ExpensesAccountListScreenState
         (showArchived ? filteredArchived.length : 0);
     final hasNoSearchResults = query.isNotEmpty && visibleCount == 0;
     final filterIsEmpty = !hasNoAccounts && query.isEmpty && visibleCount == 0;
+    final wideHeader =
+        MediaQuery.sizeOf(context).width >= _headerActionBreakpoint;
 
-    return CustomScrollView(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        SliverToBoxAdapter(
-          child: HoomiOneUiSliverContent(
-            maxWidth: _maxContentWidth,
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              HoomiSpacing.md,
-              HoomiSpacing.lg,
-              HoomiSpacing.md,
-              HoomiSpacing.sm,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.expensesWalletsTitle,
-                        style: HoomiOneUi.expandedTitle(context),
-                      ),
-                      if (!hasNoAccounts) ...[
-                        const SizedBox(height: HoomiSpacing.xs),
-                        Text(
-                          l10n.expensesWalletsSummaryActiveCount(active.length),
-                          style: HoomiOneUi.body(
-                            context,
-                          )?.copyWith(color: colors.inkMuted),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (!hasNoAccounts)
-                  showHeaderAction
-                      ? FilledButton.tonalIcon(
-                          onPressed: () =>
-                              _pushAndReload(Routes.expensesWalletCreate_),
-                          icon: const Icon(Icons.add),
-                          label: Text(l10n.expensesAddWalletCta),
-                        )
-                      : IconButton.filledTonal(
-                          tooltip: l10n.expensesAddWalletTooltip,
-                          onPressed: () =>
-                              _pushAndReload(Routes.expensesWalletCreate_),
-                          icon: const Icon(Icons.add_card_outlined),
-                        ),
-              ],
+    void add() => _pushAndReload(Routes.expensesWalletCreate_);
+
+    return [
+      Row(
+        children: [
+          Expanded(
+            child: BigTitle(
+              title: l10n.expensesWalletsTitle,
+              subtitle: hasNoAccounts
+                  ? null
+                  : l10n.expensesWalletsSummaryActiveCount(active.length),
+              module: HoomiModule.expenses,
             ),
           ),
-        ),
-
-        if (!hasNoAccounts)
-          SliverToBoxAdapter(
-            child: HoomiOneUiSliverContent(
-              maxWidth: _maxContentWidth,
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
-              ),
-              child: _SummaryCard(
-                totals: state.activeTotalsByCurrency,
-                archivedCount: archived.length,
-              ),
-            ),
-          ),
-
-        if (!hasNoAccounts)
-          SliverToBoxAdapter(
-            child: HoomiOneUiSliverContent(
-              maxWidth: _maxContentWidth,
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.xs,
-              ),
-              child: _ModuleShortcuts(onOpen: context.push),
-            ),
-          ),
-
-        if (!hasNoAccounts && (showSearch || showFilters))
-          SliverToBoxAdapter(
-            child: HoomiOneUiSliverContent(
-              maxWidth: _maxContentWidth,
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-              ),
-              child: _AccountToolbar(
-                searchController: _searchController,
-                searchFocusNode: _searchFocusNode,
-                showSearch: showSearch,
-                showFilters: showFilters,
-                filter: _filter,
-                onSearchChanged: (_) => setState(() {}),
-                onClearSearch: _clearOrDismissSearch,
-                onFilterChanged: (f) => setState(() => _filter = f),
-              ),
-            ),
-          ),
-
-        if (isRefreshing)
-          const SliverToBoxAdapter(
-            child: LinearProgressIndicator(minHeight: 2),
-          ),
-
-        if (hasErrorBanner)
-          SliverToBoxAdapter(
-            child: HoomiOneUiSliverContent(
-              maxWidth: _maxContentWidth,
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: HoomiInlineErrorBanner(
-                message: l10n.expensesWalletsLoadError,
-                retryLabel: l10n.commonRetry,
-                onRetry: _reload,
-              ),
-            ),
-          ),
-
-        if (hasNoAccounts)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: _FillCenter(
-              child: _AccountEmptyState(
-                onAdd: () => _pushAndReload(Routes.expensesWalletCreate_),
-              ),
-            ),
-          ),
-
-        if (hasNoSearchResults)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: _FillCenter(
-              child: EmptyStateView(
-                icon: Icons.search_off_outlined,
-                title: l10n.expensesWalletNoSearchResults,
-                subtitle: l10n.expensesWalletsSearchHint,
-              ),
-            ),
-          ),
-
-        if (filterIsEmpty)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: _FillCenter(
-              child: _filter == _AccountFilter.archived
-                  ? EmptyStateView(
-                      icon: Icons.archive_outlined,
-                      title: l10n.expensesWalletsArchivedEmpty,
-                      subtitle: l10n.expensesWalletsArchivedEmptyBody,
+          if (!hasNoAccounts)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 8, bottom: 14),
+              child: wideHeader
+                  ? HButton.tonal(
+                      icon: Icons.add_rounded,
+                      label: l10n.expensesAddWalletCta,
+                      tooltip: l10n.expensesAddWalletTooltip,
+                      onPressed: add,
                     )
-                  : EmptyStateView(
-                      icon: Icons.account_balance_wallet_outlined,
-                      title: l10n.expensesWalletsActiveEmpty,
-                      subtitle: l10n.expensesWalletsEmptyBody,
+                  : HIconButton(
+                      icon: Icons.add_card_rounded,
+                      label: l10n.expensesAddWalletTooltip,
+                      onPressed: add,
                     ),
             ),
+        ],
+      ),
+      if (isRefreshing)
+        const Padding(
+          padding: EdgeInsets.only(bottom: 8),
+          child: LinearProgressIndicator(minHeight: 2),
+        ),
+      if (hasErrorBanner)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: HoomiInlineErrorBanner(
+            message: l10n.expensesWalletsLoadError,
+            retryLabel: l10n.commonRetry,
+            onRetry: _reload,
           ),
-
+        ),
+      if (hasNoAccounts)
+        _AccountEmptyState(onAdd: add)
+      else ...[
+        _SummaryCard(
+          totals: state.activeTotalsByCurrency,
+          archivedCount: archived.length,
+        ),
+        const SizedBox(height: 14),
+        _ModuleShortcuts(onOpen: context.push),
+        if (showSearch) ...[
+          const SizedBox(height: 14),
+          TextField(
+            controller: _searchController,
+            focusNode: _searchFocusNode,
+            onChanged: (_) => setState(() {}),
+            textInputAction: TextInputAction.search,
+            decoration: _searchDecoration(context, l10n),
+          ),
+        ],
+        if (showFilters) ...[
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (f, label) in [
+                (_AccountFilter.all, l10n.expensesWalletsFilterAll),
+                (_AccountFilter.active, l10n.expensesWalletsTabActive),
+                (_AccountFilter.archived, l10n.expensesWalletsTabArchived),
+              ])
+                HChip(
+                  label: label,
+                  selected: _filter == f,
+                  onTap: () => setState(() => _filter = f),
+                ),
+            ],
+          ),
+        ],
+        if (hasNoSearchResults)
+          EmptyStateView(
+            icon: Icons.search_off_outlined,
+            title: l10n.expensesWalletNoSearchResults,
+            subtitle: l10n.expensesWalletsSearchHint,
+          ),
+        if (filterIsEmpty)
+          _filter == _AccountFilter.archived
+              ? EmptyStateView(
+                  icon: Icons.archive_outlined,
+                  title: l10n.expensesWalletsArchivedEmpty,
+                  subtitle: l10n.expensesWalletsArchivedEmptyBody,
+                )
+              : EmptyStateView(
+                  icon: Icons.account_balance_wallet_outlined,
+                  title: l10n.expensesWalletsActiveEmpty,
+                  subtitle: l10n.expensesWalletsEmptyBody,
+                ),
         if (showActive && filteredActive.isNotEmpty) ...[
-          _sectionHeader(context, colors, l10n.expensesWalletsTabActive),
-          _accountSliver(filteredActive, state),
+          SecTitle(title: l10n.expensesWalletsTabActive),
+          _walletList(filteredActive, state),
         ],
-
         if (showArchived && filteredArchived.isNotEmpty) ...[
-          _sectionHeader(context, colors, l10n.expensesWalletsTabArchived),
-          _accountSliver(filteredArchived, state),
+          SecTitle(title: l10n.expensesWalletsTabArchived),
+          _walletList(filteredArchived, state),
         ],
-
-        // Keeps the last card clear of the FAB.
-        const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2 * 2)),
       ],
-    );
+      // Keeps the last row clear of the FAB.
+      const SizedBox(height: 72),
+    ];
   }
 
-  Widget _sectionHeader(BuildContext context, HoomiColors colors, String text) {
-    return SliverToBoxAdapter(
-      child: HoomiOneUiSliverContent(
-        maxWidth: _maxContentWidth,
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          HoomiSpacing.xs,
-        ),
-        child: Text(
-          text,
-          style: HoomiOneUi.subheader(
-            context,
-          )?.copyWith(color: colors.inkMuted),
-        ),
+  InputDecoration _searchDecoration(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
+    final g = context.glass;
+    final pill = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(999),
+      borderSide: BorderSide(color: g.hair),
+    );
+    return InputDecoration(
+      hintText: l10n.expensesWalletsSearchHint,
+      prefixIcon: const Icon(Icons.search_rounded),
+      suffixIcon: _searchController.text.isNotEmpty
+          ? IconButton(
+              icon: const Icon(Icons.close_rounded),
+              tooltip: l10n.commonClose,
+              onPressed: _clearOrDismissSearch,
+            )
+          : null,
+      filled: true,
+      fillColor: g.field,
+      constraints: const BoxConstraints(minHeight: 52),
+      contentPadding: const EdgeInsetsDirectional.fromSTEB(18, 15, 18, 15),
+      border: pill,
+      enabledBorder: pill,
+      focusedBorder: pill.copyWith(
+        borderSide: BorderSide(color: g.accent, width: 1.5),
       ),
     );
   }
 
-  Widget _accountSliver(List<AccountOut> accounts, AccountListState state) {
-    return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (ctx, i) => HoomiOneUiResponsiveContent(
-          maxWidth: _maxContentWidth,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: _AccountCard(
-              key: ValueKey(accounts[i].id),
-              account: accounts[i],
-              balance: state.balanceOf(accounts[i]),
-              onTap: () => _pushAndReload(
-                Routes.expensesWalletDetail_(id: accounts[i].id),
-              ),
-            ),
+  Widget _walletList(List<AccountOut> accounts, AccountListState state) {
+    return GlassList(
+      children: [
+        for (final a in accounts)
+          _AccountRow(
+            key: ValueKey(a.id),
+            account: a,
+            balance: state.balanceOf(a),
+            onTap: () => _pushAndReload(Routes.expensesWalletDetail_(id: a.id)),
           ),
-        ),
-        childCount: accounts.length,
-      ),
+      ],
     );
   }
 }
 
-// ─── Summary Focus Block ──────────────────────────────────────────────────────
+// ─── Summary ─────────────────────────────────────────────────────────────────
 
 class _SummaryCard extends StatelessWidget {
   const _SummaryCard({required this.totals, required this.archivedCount});
@@ -560,48 +527,51 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final entries = totals.entries.toList()
       ..sort((a, b) => a.key.compareTo(b.key));
-    final titleStyle = HoomiOneUi.expandedTitle(
+    final single = entries.length <= 1;
+    TextStyle style(double v) => hText(
       context,
-    )?.copyWith(color: colors.ink, fontWeight: FontWeight.w600);
+      single ? 40 : 26,
+      weight: FontWeight.w800,
+      letterSpacing: single ? -1 : -0.4,
+      color: v < 0 ? g.danger.fg : g.ink,
+    );
 
-    return HoomiOneUiFocusBlock(
+    return GlassCard(
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n.expensesWalletsSummaryTotal,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: colors.inkMuted,
+            style: hText(
+              context,
+              14.5,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
             ),
           ),
-          const SizedBox(height: HoomiSpacing.xs),
+          const SizedBox(height: 2),
           if (entries.isEmpty)
-            Text('—', style: titleStyle)
+            Text('—', style: style(0))
           else
             for (final e in entries)
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(
-                  formatExpensesMoney(context, e.value, currency: e.key),
-                  style: entries.length == 1
-                      ? titleStyle
-                      : HoomiOneUi.title(context)?.copyWith(
-                          color: colors.ink,
-                          fontWeight: FontWeight.w600,
-                        ),
+                  formatWalletMoney(context, e.value, currency: e.key),
+                  style: style(e.value),
                 ),
               ),
           if (archivedCount > 0) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            HoomiMetaChip(
+            const SizedBox(height: 12),
+            HPill(
               label: '${l10n.expensesWalletsTabArchived}: $archivedCount',
-              icon: Icons.archive_outlined,
+              tone: HTone.warn,
+              icon: Icons.archive_rounded,
             ),
           ],
         ],
@@ -610,7 +580,7 @@ class _SummaryCard extends StatelessWidget {
   }
 }
 
-// ─── Module shortcuts ─────────────────────────────────────────────────────────
+// ─── Module shortcuts ────────────────────────────────────────────────────────
 
 /// One-tap entry points to the rest of the module, so a first-time user can
 /// discover transactions, categories, budgets and statistics without the
@@ -631,114 +601,24 @@ class _ModuleShortcuts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Wrap(
-      spacing: HoomiSpacing.xs,
-      runSpacing: HoomiSpacing.xs,
+      spacing: 8,
+      runSpacing: 8,
       children: [
         for (final (id, location) in _targets)
-          ActionChip(
-            avatar: Icon(drawerIcon(id), size: 18),
-            label: Text(drawerLabel(id, l10n)),
-            onPressed: () => onOpen(location),
+          HChip(
+            icon: drawerIcon(id),
+            label: drawerLabel(id, l10n),
+            onTap: () => onOpen(location),
           ),
       ],
     );
   }
 }
 
-// ─── Account Toolbar ─────────────────────────────────────────────────────────
+// ─── Wallet row ──────────────────────────────────────────────────────────────
 
-class _AccountToolbar extends StatelessWidget {
-  const _AccountToolbar({
-    required this.searchController,
-    required this.searchFocusNode,
-    required this.showSearch,
-    required this.showFilters,
-    required this.filter,
-    required this.onSearchChanged,
-    required this.onClearSearch,
-    required this.onFilterChanged,
-  });
-
-  final TextEditingController searchController;
-  final FocusNode searchFocusNode;
-  final bool showSearch;
-  final bool showFilters;
-  final _AccountFilter filter;
-  final ValueChanged<String> onSearchChanged;
-  final VoidCallback onClearSearch;
-  final ValueChanged<_AccountFilter> onFilterChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (showSearch) ...[
-          TextField(
-            controller: searchController,
-            focusNode: searchFocusNode,
-            onChanged: onSearchChanged,
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: l10n.expensesWalletsSearchHint,
-              prefixIcon: const Icon(Icons.search),
-              suffixIcon: searchController.text.isNotEmpty
-                  ? IconButton(
-                      icon: const Icon(Icons.clear),
-                      tooltip: l10n.commonClose,
-                      onPressed: onClearSearch,
-                    )
-                  : null,
-              filled: true,
-              fillColor: colors.surfaceAlt,
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  HoomiOneUi.mediumGridRadius,
-                ),
-                borderSide: BorderSide.none,
-              ),
-            ),
-          ),
-          if (showFilters) const SizedBox(height: HoomiSpacing.sm),
-        ],
-        if (showFilters)
-          Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
-            children: [
-              FilterChip(
-                selected: filter == _AccountFilter.all,
-                label: Text(l10n.expensesWalletsFilterAll),
-                onSelected: (_) => onFilterChanged(_AccountFilter.all),
-              ),
-              FilterChip(
-                selected: filter == _AccountFilter.active,
-                label: Text(l10n.expensesWalletsTabActive),
-                onSelected: (_) => onFilterChanged(_AccountFilter.active),
-              ),
-              FilterChip(
-                selected: filter == _AccountFilter.archived,
-                label: Text(l10n.expensesWalletsTabArchived),
-                onSelected: (_) => onFilterChanged(_AccountFilter.archived),
-              ),
-            ],
-          ),
-      ],
-    );
-  }
-}
-
-// ─── Account Card ─────────────────────────────────────────────────────────────
-
-class _AccountCard extends StatelessWidget {
-  const _AccountCard({
+class _AccountRow extends StatelessWidget {
+  const _AccountRow({
     super.key,
     required this.account,
     required this.balance,
@@ -752,12 +632,9 @@ class _AccountCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final isInactive = account.status != AccountStatus.active;
-    final parsedColor = parseWalletColor(account.color, colors.accent);
-    final iconColor = isInactive ? colors.warning : parsedColor;
-    final iconBg = iconColor.withValues(alpha: 0.12);
-    final money = formatExpensesMoney(
+    final money = formatWalletMoney(
       context,
       balance,
       currency: account.currency,
@@ -776,110 +653,56 @@ class _AccountCard extends StatelessWidget {
       ].join(', '),
       button: true,
       excludeSemantics: true,
-      child: Material(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
-        clipBehavior: Clip.antiAlias,
-        child: ListTile(
-          minVerticalPadding: HoomiSpacing.sm,
-          contentPadding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.xs,
-            HoomiSpacing.sm,
-            HoomiSpacing.xs,
-          ),
-          onTap: onTap,
-          leading: CircleAvatar(
-            backgroundColor: iconBg,
-            foregroundColor: iconColor,
-            child: Icon(walletCategoryIcon(account.category)),
-          ),
-          title: Row(
-            children: [
-              Flexible(
-                child: Text(
-                  account.name,
-                  style: HoomiOneUi.mainList(
-                    context,
-                  )?.copyWith(color: colors.ink, fontWeight: FontWeight.w600),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+      child: HRow(
+        onTap: onTap,
+        leading: WalletThumb(account: account),
+        title: Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(account.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            if (isInactive)
+              HPill(
+                label: walletStatusLabel(l10n, account.status),
+                tone: HTone.warn,
               ),
-              if (isInactive) ...[
-                const SizedBox(width: HoomiSpacing.xs),
-                _StatusBadge(label: walletStatusLabel(l10n, account.status)),
-              ],
-            ],
-          ),
-          subtitle: Text(
-            categoryLabel,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: HoomiOneUi.subList(
-              context,
-            )?.copyWith(color: colors.inkMuted),
-          ),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 160),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Text(
-                    money,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: balance < 0 ? colors.danger : colors.ink,
-                    ),
+          ],
+        ),
+        subtitle: Text(
+          categoryLabel,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 160),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(
+                  money,
+                  style: hText(
+                    context,
+                    16,
+                    weight: FontWeight.w800,
+                    color: balance < 0 ? g.danger.fg : g.ink,
                   ),
                 ),
               ),
-              Icon(Icons.chevron_right, color: colors.inkMuted, size: 20),
-            ],
-          ),
+            ),
+            const SizedBox(width: 4),
+            Icon(Icons.chevron_right_rounded, color: g.inkMuted, size: 22),
+          ],
         ),
       ),
     );
   }
 }
 
-// ─── Status Badge ─────────────────────────────────────────────────────────────
-
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: 2,
-      ),
-      decoration: BoxDecoration(
-        color: colors.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: colors.warning,
-        ),
-      ),
-    );
-  }
-}
-
-// ─── Empty State ──────────────────────────────────────────────────────────────
+// ─── Empty State ─────────────────────────────────────────────────────────────
 
 /// First-run state: explains what a wallet is and that one is needed before
 /// any transaction can be logged.
@@ -895,29 +718,10 @@ class _AccountEmptyState extends StatelessWidget {
       icon: Icons.account_balance_wallet_outlined,
       title: l10n.expensesWalletsEmpty,
       subtitle: l10n.expensesWalletsFirstRunBody,
-      action: FilledButton.icon(
+      action: HButton(
+        icon: Icons.add_rounded,
+        label: l10n.expensesAddWalletCta,
         onPressed: onAdd,
-        icon: const Icon(Icons.add),
-        label: Text(l10n.expensesAddWalletCta),
-      ),
-    );
-  }
-}
-
-/// Centers a state view inside a `SliverFillRemaining(hasScrollBody: false)`.
-/// That sliver measures intrinsic height, which a LayoutBuilder (e.g.
-/// [HoomiOneUiResponsiveContent]) cannot report — so plain boxes only.
-class _FillCenter extends StatelessWidget {
-  const _FillCenter({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
-        child: child,
       ),
     );
   }

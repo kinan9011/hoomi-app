@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/ui/expenses_account_form_screen.dart';
@@ -57,8 +58,8 @@ void main() {
       find.textContaining('A wallet is where your money lives'),
       findsOneWidget,
     );
-    expect(find.widgetWithText(FilledButton, 'Add Wallet'), findsOneWidget);
-    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.widgetWithText(HButton, 'Add Wallet'), findsOneWidget);
+    expect(find.byType(HFab), findsNothing);
   });
 
   testWidgets(
@@ -74,12 +75,9 @@ void main() {
 
       // Totals are never summed across currencies.
       expect(find.text('€10.50'), findsWidgets);
-      expect(find.text(r'-$5.00'), findsWidgets);
-      expect(
-        find.widgetWithText(FloatingActionButton, 'Add Transaction'),
-        findsOneWidget,
-      );
-      expect(find.byType(ActionChip), findsNWidgets(4));
+      expect(find.text('\u2212\$5.00'), findsWidgets);
+      expect(find.widgetWithText(HFab, 'Add Transaction'), findsOneWidget);
+      expect(find.byType(HChip), findsNWidgets(4));
     },
   );
 
@@ -98,7 +96,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Daily'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilterChip, 'Archived'));
+    await tester.tap(find.widgetWithText(HChip, 'Archived'));
     await tester.pumpAndSettle();
     expect(find.text('Daily'), findsNothing);
     expect(find.text('Old savings'), findsOneWidget);

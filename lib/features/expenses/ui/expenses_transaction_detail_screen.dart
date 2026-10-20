@@ -4,33 +4,65 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/hidden_amount_text.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../data/account_list_controller.dart';
+import '../data/budget_list_controller.dart';
 import '../data/category_list_controller.dart';
 import '../data/expenses_repository.dart';
 import '../data/transaction_detail_controller.dart';
 import '../data/transaction_list_controller.dart';
 import '../models/expenses_models.dart';
-import 'expenses_transaction_pictures.dart';
 import '../models/expenses_money.dart';
+import 'expenses_transaction_pictures.dart';
+import 'expenses_transactions_map_view.dart' show TransactionLocationPreview;
+import 'widgets/category_tile.dart' show categoryIconFromName;
 
-/// S2 — Transaction detail screen with attachment support.
+/// Formats one transaction's amount like the design's `eur(n, sign)`
+/// (`hoomi-core.jsx:119`): `+` for income, `−` (U+2212) for expenses, no
+/// sign for transfers and balance changes.
+String signedTransactionMoney(
+  BuildContext context,
+  TransactionOut tx, {
+  String? currency,
+}) {
+  final amount = tx.displayAmount;
+  return switch (tx.type) {
+    TransactionType.income =>
+      '+${formatExpensesMoney(context, amount.abs(), currency: currency)}',
+    TransactionType.expense =>
+      '−${formatExpensesMoney(context, amount.abs(), currency: currency)}',
+    _ => formatExpensesMoney(context, amount, currency: currency),
+  };
+}
+
+/// Glyph for a transaction: its category icon, else one per type.
+IconData transactionIcon(TransactionOut tx, CategoryOut? category) {
+  if (category != null) return categoryIconFromName(category.icon);
+  return switch (tx.type) {
+    TransactionType.income => Icons.south_west_rounded,
+    TransactionType.expense => Icons.north_east_rounded,
+    TransactionType.transfer => Icons.swap_horiz_rounded,
+    TransactionType.modifyBalance => Icons.tune_rounded,
+  };
+}
+
+/// Transaction detail (`TxDetail`, `hoomi-details2.jsx:188`). The shell
+/// draws the back bar (manifest `show_back_button`), so Edit sits beside
+/// Delete at the bottom.
 class ExpensesTransactionDetailScreen extends ConsumerStatefulWidget {
   const ExpensesTransactionDetailScreen({
     super.key,
     required this.transactionId,
-    // this.showAppBar = true,
   });
 
   final String transactionId;
-  // Optional app bar integration placeholder:
-  // final bool showAppBar;
 
   @override
   ConsumerState<ExpensesTransactionDetailScreen> createState() =>
@@ -46,159 +78,52 @@ class _ExpensesTransactionDetailScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final asyncTx = ref.watch(
-      transactionDetailControllerProvider(transactionId),
-    );
+    final provider = transactionDetailControllerProvider(transactionId);
+    final asyncTx = ref.watch(provider);
 
-    return asyncTx.when(
-      loading: () => Scaffold(
-        // Optional app bar placeholder:
-        // appBar: showAppBar ? _buildAppBar(context) : null,
-        body: const SafeArea(child: LoadingView()),
-      ),
-      error: (e, st) => Scaffold(
-        // Optional app bar placeholder:
-        // appBar: showAppBar ? _buildAppBar(context) : null,
-        body: SafeArea(
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: asyncTx.when(
+        loading: () => const SafeArea(child: LoadingView()),
+        error: (e, st) => SafeArea(
           child: ErrorView(
             message: l10n.expensesTransactionLoadError,
-            onRetry: () => ref
-                .read(
-                  transactionDetailControllerProvider(transactionId).notifier,
-                )
-                .reload(),
+            onRetry: () => ref.read(provider.notifier).reload(),
             retryLabel: l10n.commonRetry,
           ),
         ),
-      ),
-      data: (tx) => Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        // Optional app bar placeholder:
-        // appBar: showAppBar ? _buildAppBar(context) : null,
-        bottomNavigationBar: HoomiOneUiBottomActionBar(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: colors.danger,
-                      side: BorderSide(color: colors.danger),
-                    ),
-                    icon: const Icon(Icons.delete_outline, size: 18),
-                    label: Text(l10n.expensesTransactionDeleteConfirm),
-                    onPressed: _deleting
-                        ? null
-                        : () => _showDeleteSheet(context, l10n, tx),
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: FilledButton.icon(
-                    icon: const Icon(Icons.edit_outlined, size: 18),
-                    label: Text(l10n.edit),
-                    onPressed: _deleting
-                        ? null
-                        : () => context.push(
-                            Routes.expensesTransactionEdit_(
-                              txId: transactionId,
-                            ),
-                          ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        body: SafeArea(
-          child: HoomiOneUiResponsiveContent(
-            maxWidth: HoomiOneUi.detailMaxContentWidth,
-            child: RefreshIndicator.adaptive(
-              onRefresh: () => ref
-                  .read(
-                    transactionDetailControllerProvider(transactionId).notifier,
-                  )
-                  .load(),
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                child: _TransactionDetailBody(transaction: tx),
+        data: (tx) => GlassScreen(
+          bottomBar: false,
+          onRefresh: () => ref.read(provider.notifier).load(),
+          children: [
+            _TransactionDetailBody(
+              transaction: tx,
+              deleting: _deleting,
+              onEdit: () => context.push(
+                Routes.expensesTransactionEdit_(txId: transactionId),
               ),
+              onDelete: () => _delete(context, l10n, tx),
             ),
-          ),
+          ],
         ),
       ),
     );
   }
 
-  /// Optional app bar builder placeholder.
-  /// Un-comment when optional app bar support is enabled across the shell.
-  /*
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return AppBar(
-      title: Text(l10n.expensesTransactionDetailTitle),
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.edit_outlined),
-          tooltip: l10n.expensesTransactionsTitle,
-          onPressed: () => context.push(
-            Routes.expensesTransactionEdit_(txId: transactionId),
-          ),
-        ),
-      ],
-    );
-  }
-  */
-
-  Future<void> _showDeleteSheet(
+  Future<void> _delete(
     BuildContext context,
     AppLocalizations l10n,
     TransactionOut tx,
   ) async {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.expensesTransactionDeleteTitle,
-                style: HoomiOneUi.title(ctx),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.expensesTransactionDeleteBody,
-                style: HoomiOneUi.body(ctx),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.xl),
-              FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: colors.danger),
-                onPressed: () => Navigator.pop(ctx, true),
-                child: Text(l10n.expensesTransactionDeleteConfirm),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              FilledButton.tonal(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: Text(l10n.expensesTransactionDeleteCancel),
-              ),
-            ],
-          ),
-        ),
-      ),
+    final confirmed = await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_outline_rounded,
+      title: l10n.expensesTransactionDeleteTitle,
+      description: l10n.expensesTransactionDeleteBody,
+      destructiveLabel: l10n.expensesTransactionDeleteConfirm,
+      keepLabel: l10n.expensesTransactionDeleteCancel,
     );
-
-    if (confirmed != true || !context.mounted || _deleting) return;
+    if (!confirmed || !context.mounted || _deleting) return;
 
     setState(() => _deleting = true);
     try {
@@ -225,276 +150,335 @@ class _ExpensesTransactionDetailScreenState
 // ─── Detail Body ──────────────────────────────────────────────────────────────
 
 class _TransactionDetailBody extends ConsumerWidget {
-  const _TransactionDetailBody({required this.transaction});
+  const _TransactionDetailBody({
+    required this.transaction,
+    required this.deleting,
+    required this.onEdit,
+    required this.onDelete,
+  });
 
   final TransactionOut transaction;
+  final bool deleting;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
+    final tx = transaction;
     final locale = Localizations.localeOf(context).toString();
     final accounts = ref.watch(accountListControllerProvider).accounts;
     final categories = ref.watch(categoryListControllerProvider).categories;
+    final budgets = ref.watch(budgetListControllerProvider).budgets;
     AccountOut? accountById(String? id) =>
         id == null ? null : accounts.where((a) => a.id == id).firstOrNull;
-    final account = accountById(transaction.accountId);
-    final destAccount = accountById(transaction.destAccountId);
-    final category = transaction.categoryId == null
+    final account = accountById(tx.accountId);
+    final destAccount = accountById(tx.destAccountId);
+    final category = tx.categoryId == null
         ? null
-        : categories.where((c) => c.id == transaction.categoryId).firstOrNull;
+        : categories.where((c) => c.id == tx.categoryId).firstOrNull;
+    // Budgets count expenses of their category, in their wallet when they
+    // have one (GetBudgetProgress).
+    final budget = tx.type == TransactionType.expense && tx.categoryId != null
+        ? budgets
+              .where(
+                (b) =>
+                    b.categoryId == tx.categoryId &&
+                    (b.walletId == null || b.walletId == tx.accountId),
+              )
+              .firstOrNull
+        : null;
 
-    final Color amountColor;
-    switch (transaction.type) {
-      case TransactionType.income:
-        amountColor = colors.success;
-      case TransactionType.expense:
-        amountColor = colors.danger;
-      case TransactionType.transfer:
-      case TransactionType.modifyBalance:
-        amountColor = colors.ink;
-    }
-
-    final String typeLabel;
-    switch (transaction.type) {
-      case TransactionType.income:
-        typeLabel = l10n.expensesTransactionTypeIncome;
-      case TransactionType.expense:
-        typeLabel = l10n.expensesTransactionTypeExpense;
-      case TransactionType.transfer:
-        typeLabel = l10n.expensesTransactionTypeTransfer;
-      case TransactionType.modifyBalance:
-        typeLabel = l10n.expensesTransactionTypeModifyBalance;
-    }
-
-    final formattedAmount = formatExpensesMoney(
-      context,
-      transaction.displayAmount,
-      currency: account?.currency,
-    );
+    final typeLabel = switch (tx.type) {
+      TransactionType.income => l10n.expensesTransactionTypeIncome,
+      TransactionType.expense => l10n.expensesTransactionTypeExpense,
+      TransactionType.transfer => l10n.expensesTransactionTypeTransfer,
+      TransactionType.modifyBalance =>
+        l10n.expensesTransactionTypeModifyBalance,
+    };
+    final walletLabel = switch (tx.type) {
+      TransactionType.income => l10n.txDetailPaidInto,
+      TransactionType.modifyBalance => l10n.expensesTransactionWalletLabel,
+      _ => l10n.txDetailPaidFrom,
+    };
+    final title = tx.merchant.isNotEmpty ? tx.merchant : typeLabel;
+    final subtitle = [
+      if (tx.merchant.isNotEmpty) typeLabel,
+      if (tx.date != null) DateFormat.yMMMd(locale).add_jm().format(tx.date!),
+    ].join(' · ');
     final showDestAmount =
-        transaction.type == TransactionType.transfer &&
-        transaction.destAmount != '0' &&
+        tx.type == TransactionType.transfer &&
+        tx.destAmount != '0' &&
         destAccount != null &&
         destAccount.currency.toLowerCase() !=
             (account?.currency ?? '').toLowerCase();
+    final hasLocation =
+        (tx.locationName ?? '').isNotEmpty || tx.geoLatitude != null;
 
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiOneUi.minimumSideMargin,
-        HoomiSpacing.md,
-        HoomiOneUi.minimumSideMargin,
-        HoomiSpacing.xl2,
-      ),
+    final amountStyle = hText(
+      context,
+      40,
+      weight: FontWeight.w800,
+      letterSpacing: -1,
+      color: tx.type == TransactionType.income ? g.ok.fg : g.ink,
+    );
+
+    final hero = GlassCard(
+      padding: const EdgeInsets.all(22),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // When optional app bar support is enabled, hide this page header so the
-          // title and navigation action remain single-source.
-          HoomiOneUiViewingHeader(
-            title: l10n.expensesTransactionDetailTitle,
-            subtitle: typeLabel,
+          HThumb(
+            icon: transactionIcon(tx, category),
+            hue: HoomiModule.expenses.hue,
+            size: 64,
           ),
-          const SizedBox(height: HoomiSpacing.md),
-
-          // Amount Focus Block
-          HoomiOneUiFocusBlock(
-            padding: const EdgeInsets.all(HoomiOneUi.sectionSpacing),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+          const SizedBox(height: 12),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: hText(context, 19, weight: FontWeight.w800),
+          ),
+          HiddenAmountText(
+            key: const ValueKey('txDetailAmount'),
+            text: signedTransactionMoney(
+              context,
+              tx,
+              currency: account?.currency,
+            ),
+            hidden: tx.hideAmount,
+            revealKey: tx.id,
+            alignment: AlignmentDirectional.center,
+            style: amountStyle,
+            builder: (context, text) => FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(text, maxLines: 1, style: amountStyle),
+            ),
+          ),
+          if (showDestAmount)
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 6,
               children: [
                 Text(
-                  l10n.expensesTransactionAmountLabel,
-                  style: HoomiOneUi.subList(
-                    context,
-                  )?.copyWith(color: colors.inkMuted),
+                  l10n.expensesFormDestAmountLabel,
+                  style: hText(context, 14.5, color: g.inkSoft),
                 ),
-                const SizedBox(height: HoomiSpacing.sm),
                 HiddenAmountText(
-                  text: formattedAmount,
-                  hidden: transaction.hideAmount,
-                  revealKey: transaction.id,
-                  alignment: AlignmentDirectional.centerStart,
-                  style: HoomiOneUi.expandedTitle(
+                  text: formatExpensesMoney(
                     context,
-                  )?.copyWith(color: amountColor, fontWeight: FontWeight.w600),
+                    tx.displayDestAmount,
+                    currency: destAccount.currency,
+                  ),
+                  hidden: tx.hideAmount,
+                  revealKey: tx.id,
+                  alignment: AlignmentDirectional.center,
+                  style: hText(context, 14.5, weight: FontWeight.w700),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-
-          // Transaction details interaction block
-          HoomiOneUiInteractionBlock(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              children: [
-                // Account
-                _DetailRow(
-                  icon: Icons.account_balance_wallet_outlined,
-                  label: l10n.expensesTransactionWalletLabel,
-                  value: account?.name ?? '—',
-                ),
-                if (transaction.type == TransactionType.transfer &&
-                    transaction.destAccountId != null) ...[
-                  const Divider(height: HoomiSpacing.md),
-                  _DetailRow(
-                    icon: Icons.swap_horiz,
-                    label: l10n.expensesTransactionDestWalletLabel,
-                    value: destAccount?.name ?? '—',
-                  ),
-                ],
-                if (showDestAmount) ...[
-                  const Divider(height: HoomiSpacing.md),
-                  _DetailRow(
-                    icon: Icons.currency_exchange,
-                    label: l10n.expensesFormDestAmountLabel,
-                    value: formatExpensesMoney(
-                      context,
-                      transaction.displayDestAmount,
-                      currency: destAccount.currency,
-                    ),
-                    hideValue: transaction.hideAmount,
-                    revealKey: transaction.id,
-                  ),
-                ],
-                // Date & Time
-                if (transaction.date != null) ...[
-                  const Divider(height: HoomiSpacing.md),
-                  _DetailRow(
-                    icon: Icons.calendar_today_outlined,
-                    label: l10n.expensesTransactionDateLabel,
-                    value: DateFormat.yMMMd(
-                      locale,
-                    ).add_jm().format(transaction.date!),
-                  ),
-                ],
-                // Category
-                if (transaction.categoryId != null) ...[
-                  const Divider(height: HoomiSpacing.md),
-                  _DetailRow(
-                    icon: Icons.label_outline,
-                    label: l10n.expensesTransactionCategoryLabel,
-                    value: category?.name ?? '—',
-                  ),
-                ],
-                if (transaction.tags.isNotEmpty) ...[
-                  const Divider(height: HoomiSpacing.md),
-                  _DetailRow(
-                    icon: Icons.sell_outlined,
-                    label: l10n.expensesFormTagsLabel,
-                    value: transaction.tags.map((t) => t.name).join(', '),
-                  ),
-                ],
-                if ((transaction.locationName ?? '').isNotEmpty ||
-                    transaction.geoLatitude != null) ...[
-                  const Divider(height: HoomiSpacing.md),
-                  _DetailRow(
-                    icon: Icons.place_outlined,
-                    label: l10n.expensesFormLocationTitle,
-                    value: (transaction.locationName ?? '').isNotEmpty
-                        ? transaction.locationName!
-                        : '${transaction.geoLatitude!.toStringAsFixed(5)}, '
-                              '${transaction.geoLongitude?.toStringAsFixed(5) ?? ''}',
-                  ),
-                ],
-                // Payee
-                if (transaction.merchant.isNotEmpty) ...[
-                  const Divider(height: HoomiSpacing.md),
-                  _DetailRow(
-                    icon: Icons.person_outline,
-                    label: l10n.expensesTransactionPayeeLabel,
-                    value: transaction.merchant,
-                  ),
-                ],
-                // Notes
-                if (transaction.comment.isNotEmpty) ...[
-                  const Divider(height: HoomiSpacing.md),
-                  _DetailRow(
-                    icon: Icons.notes_outlined,
-                    label: l10n.expensesTransactionNotesLabel,
-                    value: transaction.comment,
-                  ),
-                ],
-              ],
+          if (subtitle.isNotEmpty)
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: hText(context, 14.5, color: g.inkSoft),
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-
-          // Pictures gallery (Phase 107 — UI-10).
-          TransactionPicturesGallery(transactionId: transaction.id),
         ],
       ),
+    );
+
+    return DetailLayout(
+      hero: hero,
+      body: [
+        SecTitle(title: l10n.txDetailDetails),
+        HFacts(
+          facts: [
+            if (tx.categoryId != null)
+              HFact(
+                label: l10n.expensesTransactionCategoryLabel,
+                value: category?.name,
+                icon: Icons.category_outlined,
+              ),
+            HFact(
+              label: walletLabel,
+              value: account?.name,
+              icon: Icons.account_balance_outlined,
+            ),
+            if (tx.type == TransactionType.transfer && tx.destAccountId != null)
+              HFact(
+                label: l10n.expensesTransactionDestWalletLabel,
+                value: destAccount?.name,
+                icon: Icons.swap_horiz_rounded,
+              ),
+            if (budget != null)
+              HFact(
+                label: l10n.txDetailBudget,
+                value: budget.name,
+                icon: Icons.savings_outlined,
+              ),
+            if (tx.tags.isNotEmpty)
+              HFact(
+                label: l10n.expensesFormTagsLabel,
+                value: tx.tags.map((t) => t.name).join(', '),
+                icon: Icons.sell_outlined,
+              ),
+            if (hasLocation)
+              HFact(
+                label: l10n.expensesFormLocationTitle,
+                value: (tx.locationName ?? '').isNotEmpty
+                    ? tx.locationName!
+                    : '${tx.geoLatitude!.toStringAsFixed(5)}, '
+                          '${tx.geoLongitude?.toStringAsFixed(5) ?? ''}',
+                icon: Icons.place_outlined,
+              ),
+          ],
+        ),
+        if (tx.geoLatitude != null && tx.geoLongitude != null) ...[
+          const SizedBox(height: 12),
+          TransactionLocationPreview(
+            lat: tx.geoLatitude!,
+            lng: tx.geoLongitude!,
+          ),
+        ],
+        // Pictures gallery (Phase 107 — UI-10): receipts.
+        const SizedBox(height: 26),
+        TransactionPicturesGallery(
+          transactionId: tx.id,
+          title: l10n.txDetailReceipt,
+          emptyLabel: l10n.txDetailReceiptEmpty,
+        ),
+        SecTitle(title: l10n.txDetailNote),
+        _NoteField(transaction: tx),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            Expanded(
+              child: HButton.glass(
+                full: true,
+                icon: Icons.edit_outlined,
+                label: l10n.edit,
+                onPressed: deleting ? null : onEdit,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: HButton.danger(
+                full: true,
+                icon: Icons.delete_outline_rounded,
+                label: l10n.expensesTransactionDeleteConfirm,
+                loading: deleting,
+                onPressed: deleting ? null : onDelete,
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-// ─── Detail Row ───────────────────────────────────────────────────────────────
+// ─── Note ─────────────────────────────────────────────────────────────────────
 
-class _DetailRow extends StatelessWidget {
-  const _DetailRow({
-    required this.icon,
-    required this.label,
-    required this.value,
-    this.hideValue = false,
-    this.revealKey,
-  });
+/// The transaction's note (`comment`), saved with a partial update (the
+/// backend keeps every field the body leaves null).
+class _NoteField extends ConsumerStatefulWidget {
+  const _NoteField({required this.transaction});
 
-  final IconData icon;
-  final String label;
-  final String value;
+  final TransactionOut transaction;
 
-  /// Masks [value] as a hidden amount (transaction `hideAmount`).
-  final bool hideValue;
-  final String? revealKey;
+  @override
+  ConsumerState<_NoteField> createState() => _NoteFieldState();
+}
+
+class _NoteFieldState extends ConsumerState<_NoteField> {
+  late final _controller = TextEditingController(
+    text: widget.transaction.comment,
+  );
+  bool _saving = false;
+
+  @override
+  void didUpdateWidget(_NoteField old) {
+    super.didUpdateWidget(old);
+    // A reload with a new note replaces the text unless the user is editing.
+    if (old.transaction.comment != widget.transaction.comment &&
+        _controller.text == old.transaction.comment) {
+      _controller.text = widget.transaction.comment;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  bool get _dirty => _controller.text.trim() != widget.transaction.comment;
+
+  Future<void> _save() async {
+    if (_saving || !_dirty) return;
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final text = _controller.text.trim();
+    if (text.length > 255) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.txDetailNoteTooLong)));
+      return;
+    }
+    setState(() => _saving = true);
+    final tx = widget.transaction;
+    try {
+      await ref
+          .read(expensesRepositoryProvider)
+          .updateTransaction(tx.id, TransactionUpdate(comment: text));
+      if (!mounted) return;
+      refreshTransactionViews(
+        ref,
+        accountIds: {tx.accountId, tx.destAccountId},
+        transactionId: tx.id,
+      );
+      messenger.showSnackBar(SnackBar(content: Text(l10n.txDetailNoteSaved)));
+    } catch (_) {
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesTransactionSaveError)),
+      );
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final l10n = AppLocalizations.of(context)!;
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: _controller,
+      builder: (context, _, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CircleAvatar(
-            backgroundColor: colors.surfaceAlt,
-            foregroundColor: colors.inkSoft,
-            radius: 18,
-            child: Icon(icon, size: 18),
+          HField(
+            controller: _controller,
+            hint: l10n.expensesTransactionNotesHint,
+            icon: Icons.edit_note_rounded,
+            onSubmitted: (_) => _save(),
           ),
-          const SizedBox(width: HoomiSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: HoomiOneUi.subList(
-                    context,
-                  )?.copyWith(color: colors.inkMuted),
+          if (_dirty) ...[
+            const SizedBox(height: 10),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: HButton(
+                  small: true,
+                  icon: Icons.check_rounded,
+                  label: l10n.txDetailNoteSave,
+                  loading: _saving,
+                  onPressed: _save,
                 ),
-                const SizedBox(height: 2),
-                if (hideValue)
-                  HiddenAmountText(
-                    text: value,
-                    hidden: true,
-                    revealKey: revealKey,
-                    alignment: AlignmentDirectional.centerStart,
-                    style: HoomiOneUi.mainList(
-                      context,
-                    )?.copyWith(color: colors.ink, fontWeight: FontWeight.w500),
-                  )
-                else
-                  Text(
-                    value,
-                    style: HoomiOneUi.mainList(
-                      context,
-                    )?.copyWith(color: colors.ink, fontWeight: FontWeight.w500),
-                  ),
-              ],
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../models/transaction_list_out.dart';
 import '../../models/transaction_query.dart';
 import '../../models/expenses_money.dart';
 
-/// One UI compliant summary card for transaction totals and view controls.
+/// Glass summary card for the transaction list: income / expense / net per
+/// currency, the selection count and the List | Calendar switch.
 class TransactionTotalsCard extends StatelessWidget {
   const TransactionTotalsCard({
     super.key,
@@ -32,8 +32,7 @@ class TransactionTotalsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final g = context.glass;
     // One block per currency (D5). Older servers only send the legacy
     // single totals; show those in the scoped wallet's currency.
     final rows = data.totals.isNotEmpty
@@ -48,34 +47,40 @@ class TransactionTotalsCard extends StatelessWidget {
           ];
     final showCodes = rows.length > 1;
 
-    return HoomiOneUiFocusBlock(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
+    return GlassCard(
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.xs,
+            spacing: 12,
+            runSpacing: 8,
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     l10n.expensesDashboardTitle,
-                    style: HoomiOneUi.title(
+                    style: hText(
                       context,
-                    )?.copyWith(fontWeight: FontWeight.w700, color: colors.ink),
+                      14.5,
+                      weight: FontWeight.w700,
+                      color: g.inkSoft,
+                    ),
                   ),
                   if (selectedCount > 0)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
                       child: Text(
                         l10n.expensesTransactionsAllSelected(selectedCount),
-                        style: HoomiOneUi.subList(context)?.copyWith(
-                          color: colors.accent,
-                          fontWeight: FontWeight.w600,
+                        style: hText(
+                          context,
+                          13.5,
+                          weight: FontWeight.w700,
+                          color: g.accentText,
                         ),
                       ),
                     ),
@@ -83,45 +88,45 @@ class TransactionTotalsCard extends StatelessWidget {
               ),
               Semantics(
                 label: l10n.expensesTransactionsAllViewMode,
-                child: SegmentedButton<TransactionView>(
-                  segments: [
-                    ButtonSegment(
-                      value: TransactionView.list,
-                      icon: const Icon(Icons.format_list_bulleted, size: 18),
-                      label: Text(l10n.expensesTransactionsAllListView),
-                    ),
-                    ButtonSegment(
-                      value: TransactionView.calendar,
-                      icon: const Icon(Icons.calendar_month, size: 18),
-                      label: Text(l10n.expensesTransactionsAllCalendarView),
-                    ),
-                  ],
-                  selected: {view},
-                  showSelectedIcon: false,
-                  style: const ButtonStyle(
-                    visualDensity: VisualDensity.compact,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 280),
+                  child: HSeg<TransactionView>(
+                    value: view,
+                    onChanged: onViewChanged,
+                    options: [
+                      HSegOption(
+                        value: TransactionView.list,
+                        icon: Icons.format_list_bulleted_rounded,
+                        label: l10n.expensesTransactionsAllListView,
+                      ),
+                      HSegOption(
+                        value: TransactionView.calendar,
+                        icon: Icons.calendar_month_rounded,
+                        label: l10n.expensesTransactionsAllCalendarView,
+                      ),
+                    ],
                   ),
-                  onSelectionChanged: (s) => onViewChanged(s.first),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: HoomiSpacing.md),
+          const SizedBox(height: 14),
           for (final (i, row) in rows.indexed) ...[
-            if (i > 0) const SizedBox(height: HoomiSpacing.sm),
+            if (i > 0) const SizedBox(height: 10),
             if (showCodes)
               Padding(
-                padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
+                padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
                 child: Text(
                   row.currency,
-                  style: HoomiOneUi.subList(context)?.copyWith(
-                    color: colors.inkMuted,
-                    fontWeight: FontWeight.w600,
+                  style: hText(
+                    context,
+                    13,
+                    weight: FontWeight.w800,
+                    color: g.inkMuted,
                   ),
                 ),
               ),
-            _TotalsRow(row: row, colors: colors, l10n: l10n),
+            _TotalsRow(row: row, l10n: l10n),
           ],
         ],
       ),
@@ -130,51 +135,50 @@ class TransactionTotalsCard extends StatelessWidget {
 }
 
 class _TotalsRow extends StatelessWidget {
-  const _TotalsRow({
-    required this.row,
-    required this.colors,
-    required this.l10n,
-  });
+  const _TotalsRow({required this.row, required this.l10n});
 
   final TransactionCurrencyTotal row;
-  final HoomiColors colors;
   final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
+    final g = context.glass;
     final code = row.currency.trim();
-    String money(String minor) => formatExpensesMoney(
-      context,
-      expensesMinorToMajor(minor),
-      currency: code.isEmpty ? null : code,
-    );
+    // Design minus (U+2212) for a negative net, as in the rows.
+    String money(String minor) {
+      final v = expensesMinorToMajor(minor);
+      final text = formatExpensesMoney(
+        context,
+        v.abs(),
+        currency: code.isEmpty ? null : code,
+      );
+      return v < 0 ? '\u2212$text' : text;
+    }
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final isCompact = constraints.maxWidth < 480;
         final tiles = [
           _StatTile(
             icon: Icons.arrow_downward_rounded,
-            iconBg: colors.success.withValues(alpha: 0.12),
-            iconColor: colors.success,
+            tone: g.ok,
             label: l10n.expensesTotalsIncome,
             value: money(row.income),
-            valueColor: colors.success,
+            valueColor: g.ok.fg,
           ),
           _StatTile(
             icon: Icons.arrow_upward_rounded,
-            iconBg: colors.danger.withValues(alpha: 0.12),
-            iconColor: colors.danger,
+            tone: g.danger,
             label: l10n.expensesTotalsExpense,
             value: money(row.expense),
-            valueColor: colors.danger,
+            valueColor: g.danger.fg,
           ),
           _StatTile(
-            icon: Icons.account_balance_wallet_outlined,
-            iconBg: colors.surfaceAlt,
-            iconColor: colors.ink,
+            icon: Icons.account_balance_wallet_rounded,
+            tone: HoomiTone(g.ink, g.field),
             label: l10n.expensesTotalsNet,
             value: money(row.net),
-            valueColor: colors.ink,
+            valueColor: g.ink,
           ),
         ];
 
@@ -184,11 +188,11 @@ class _TotalsRow extends StatelessWidget {
               Row(
                 children: [
                   Expanded(child: tiles[0]),
-                  const SizedBox(width: HoomiSpacing.sm),
+                  const SizedBox(width: 8),
                   Expanded(child: tiles[1]),
                 ],
               ),
-              const SizedBox(height: HoomiSpacing.sm),
+              const SizedBox(height: 8),
               tiles[2],
             ],
           );
@@ -197,9 +201,9 @@ class _TotalsRow extends StatelessWidget {
         return Row(
           children: [
             Expanded(child: tiles[0]),
-            const SizedBox(width: HoomiSpacing.sm),
+            const SizedBox(width: 8),
             Expanded(child: tiles[1]),
-            const SizedBox(width: HoomiSpacing.sm),
+            const SizedBox(width: 8),
             Expanded(child: tiles[2]),
           ],
         );
@@ -211,40 +215,36 @@ class _TotalsRow extends StatelessWidget {
 class _StatTile extends StatelessWidget {
   const _StatTile({
     required this.icon,
-    required this.iconBg,
-    required this.iconColor,
+    required this.tone,
     required this.label,
     required this.value,
     required this.valueColor,
   });
 
   final IconData icon;
-  final Color iconBg;
-  final Color iconColor;
+  final HoomiTone tone;
   final String label;
   final String value;
   final Color valueColor;
 
   @override
   Widget build(BuildContext context) {
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-
+    final g = context.glass;
     return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
+        color: g.field,
+        borderRadius: BorderRadius.circular(g.radius * 0.7),
       ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 16,
-            backgroundColor: iconBg,
-            foregroundColor: iconColor,
-            child: Icon(icon, size: 16),
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(color: tone.bg, shape: BoxShape.circle),
+            child: Icon(icon, size: 16, color: tone.fg),
           ),
-          const SizedBox(width: HoomiSpacing.xs),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,18 +252,22 @@ class _StatTile extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: HoomiOneUi.subList(
+                  style: hText(
                     context,
-                  )?.copyWith(color: colors.inkMuted, fontSize: 12),
+                    12.5,
+                    weight: FontWeight.w700,
+                    color: g.inkMuted,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
                   value,
-                  style: HoomiOneUi.mainList(context)?.copyWith(
-                    fontWeight: FontWeight.w700,
+                  style: hText(
+                    context,
+                    15,
+                    weight: FontWeight.w800,
                     color: valueColor,
-                    fontSize: 14,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -6,13 +6,16 @@ import 'package:intl/intl.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/utilities_contract_list_controller.dart';
 import '../models/utilities_models.dart';
 import 'utilities_contract_form_screen.dart';
@@ -98,7 +101,9 @@ class _UtilitiesContractListScreenState
                 icon: Icons.description_outlined,
                 title: l10n.utilitiesContractsEmpty,
                 subtitle: l10n.utilitiesContractsEmptyBody,
-                action: FilledButton(
+                action: HButton(
+                  icon: Icons.add_rounded,
+                  label: l10n.utilitiesAddContractCta,
                   onPressed: () async {
                     await context.push(
                       Routes.meterContractCreate_(id: widget.meterId),
@@ -113,7 +118,6 @@ class _UtilitiesContractListScreenState
                           .refresh();
                     }
                   },
-                  child: Text(l10n.utilitiesAddContractCta),
                 ),
               ),
             ),
@@ -149,10 +153,14 @@ class _UtilitiesContractListScreenState
                       )
                     : null,
                 filled: true,
-                fillColor: colors.surfaceAlt,
+                fillColor: context.glass.field,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide: BorderSide.none,
+                  borderRadius: BorderRadius.circular(999),
+                  borderSide: BorderSide(color: context.glass.hair),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(999),
+                  borderSide: BorderSide(color: context.glass.hair),
                 ),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: HoomiSpacing.md,
@@ -179,9 +187,15 @@ class _UtilitiesContractListScreenState
                     )
                   : ListView.separated(
                       physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        16,
+                        0,
+                        16,
+                        120,
+                      ),
                       itemCount: filteredContracts.length,
                       separatorBuilder: (context2, index) =>
-                          Divider(color: colors.hairlineSoft, height: 1),
+                          const SizedBox(height: 10),
                       itemBuilder: (ctx, i) => _ContractCard(
                         contract: filteredContracts[i],
                         meterId: widget.meterId,
@@ -203,12 +217,10 @@ class _UtilitiesContractListScreenState
     }
 
     return Scaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(title: Text(l10n.utilitiesContractsTitle)),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.utilitiesAddContractCta,
-        backgroundColor: colors.accent,
-        foregroundColor: colors.accentInk,
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(context, title: l10n.utilitiesContractsTitle),
+      floatingActionButton: HFab(
+        label: l10n.utilitiesAddContractCta,
         onPressed: () async {
           await context.push(Routes.meterContractCreate_(id: widget.meterId));
           if (context.mounted) {
@@ -217,7 +229,6 @@ class _UtilitiesContractListScreenState
                 .refresh();
           }
         },
-        child: const Icon(Icons.add),
       ),
       body: SafeArea(
         child: HoomiFoldAwarePane(
@@ -351,7 +362,9 @@ class _ContractCard extends ConsumerWidget {
       child: Semantics(
         label: semanticsLabel,
         button: true,
-        child: InkWell(
+        child: GlassCard(
+          flat: true,
+          padding: EdgeInsets.zero,
           onTap: () async {
             await context.push(
               Routes.meterContractEdit_(id: meterId, cid: contract.id),

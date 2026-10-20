@@ -9,16 +9,19 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/api/app_exception.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/hoomi_data_table.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/meta_chip.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/account_list_controller.dart';
 import '../data/category_list_controller.dart';
 import '../data/clusters_controller.dart';
@@ -314,94 +317,94 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
       Tab(text: l10n.expensesImportTabClusters),
     ];
 
+    final g = context.glass;
+
     return DefaultTabController(
       length: tabs.length,
       child: Scaffold(
-        appBar: widget.showAppBar
-            ? AppBar(
-                title: Text(l10n.expensesImportTitle),
-                actions: [
-                  IconButton(
-                    tooltip: l10n.expensesImportTemplateDownload,
-                    icon: const Icon(Icons.download_outlined),
+        backgroundColor: Colors.transparent,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.showAppBar) shellTopBar(context),
+            Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                16,
+                widget.showAppBar ? 0 : 12 + MediaQuery.paddingOf(context).top,
+                16,
+                0,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: BigTitle(
+                      title: l10n.expensesImportTitle,
+                      subtitle: l10n.expensesImportSubtitle,
+                      module: HoomiModule.expenses,
+                    ),
+                  ),
+                  HIconButton(
+                    icon: Icons.download_rounded,
+                    label: l10n.expensesImportTemplateDownload,
                     onPressed: _downloadTemplate,
                   ),
                 ],
-                bottom: TabBar(isScrollable: true, tabs: tabs),
-              )
-            : null,
-        body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // When the app bar is shown, hide this page header so the title
-              // and navigation action remain single-source.
-              if (!widget.showAppBar)
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    HoomiOneUi.minimumSideMargin,
-                    HoomiSpacing.md,
-                    HoomiOneUi.minimumSideMargin,
-                    0,
-                  ),
-                  child: HoomiOneUiViewingHeader(
-                    title: l10n.expensesImportTitle,
-                    subtitle: l10n.expensesImportSubtitle,
-                    action: IconButton(
-                      tooltip: l10n.expensesImportTemplateDownload,
-                      icon: const Icon(Icons.download_outlined),
-                      onPressed: _downloadTemplate,
-                    ),
-                  ),
-                ),
-              if (!widget.showAppBar)
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiOneUi.minimumSideMargin,
-                    vertical: HoomiSpacing.sm,
-                  ),
-                  child: TabBar(
-                    isScrollable: true,
-                    tabAlignment: TabAlignment.start,
-                    tabs: tabs,
-                  ),
-                ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    _ImportWizardTab(
-                      pickedFilename: _pickedFilename,
-                      pickedSize: _pickedSize,
-                      format: _format,
-                      accountId: _accountId,
-                      preview: _preview,
-                      previewing: _previewing,
-                      enqueuing: _enqueuing,
-                      errorMessage: _errorMessage,
-                      activeJobId: _activeJobId,
-                      onPickFile: _pickFile,
-                      onDownloadTemplate: _downloadTemplate,
-                      onFormatChanged: (v) => setState(() {
-                        _format = v;
-                        _preview = null;
-                      }),
-                      onAccountIdChanged: (v) => setState(() {
-                        _accountId = v;
-                        _preview = null;
-                      }),
-                      onRunPreview: _runPreview,
-                      onEnqueueImport: _enqueueImport,
-                      onClearError: () => setState(() => _errorMessage = null),
-                      onReset: _reset,
-                    ),
-                    const _BatchesTab(),
-                    const _RulesTab(),
-                    const _ClustersTab(),
-                  ],
-                ),
               ),
-            ],
-          ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TabBar(
+                isScrollable: true,
+                tabAlignment: TabAlignment.start,
+                labelColor: g.ink,
+                unselectedLabelColor: g.inkSoft,
+                labelStyle: hText(context, 15, weight: FontWeight.w800),
+                unselectedLabelStyle: hText(
+                  context,
+                  15,
+                  weight: FontWeight.w600,
+                ),
+                indicatorColor: g.accent,
+                dividerColor: g.hair,
+                tabs: tabs,
+              ),
+            ),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _ImportWizardTab(
+                    pickedFilename: _pickedFilename,
+                    pickedSize: _pickedSize,
+                    format: _format,
+                    accountId: _accountId,
+                    preview: _preview,
+                    previewing: _previewing,
+                    enqueuing: _enqueuing,
+                    errorMessage: _errorMessage,
+                    activeJobId: _activeJobId,
+                    onPickFile: _pickFile,
+                    onDownloadTemplate: _downloadTemplate,
+                    onFormatChanged: (v) => setState(() {
+                      _format = v;
+                      _preview = null;
+                    }),
+                    onAccountIdChanged: (v) => setState(() {
+                      _accountId = v;
+                      _preview = null;
+                    }),
+                    onRunPreview: _runPreview,
+                    onEnqueueImport: _enqueueImport,
+                    onClearError: () => setState(() => _errorMessage = null),
+                    onReset: _reset,
+                  ),
+                  const _BatchesTab(),
+                  const _RulesTab(),
+                  const _ClustersTab(),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -455,7 +458,8 @@ class _ImportWizardTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
+    final hint = hText(context, 14, color: g.inkSoft);
     final accountsState = ref.watch(accountListControllerProvider);
     final accounts = accountsState.activeAccounts;
 
@@ -493,29 +497,24 @@ class _ImportWizardTab extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.expensesImportPickFileHint,
-                    style: TextStyle(fontSize: 13, color: colors.inkMuted),
-                  ),
+                  Text(l10n.expensesImportPickFileHint, style: hint),
                   const SizedBox(height: HoomiSpacing.sm),
                   Wrap(
                     spacing: HoomiSpacing.sm,
                     runSpacing: HoomiSpacing.xs,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      FilledButton.icon(
+                      HButton(
+                        icon: Icons.upload_file_outlined,
+                        label: hasFile
+                            ? l10n.expensesImportChangeFile
+                            : l10n.expensesImportPickFile,
                         onPressed: busy ? null : onPickFile,
-                        icon: const Icon(Icons.upload_file_outlined),
-                        label: Text(
-                          hasFile
-                              ? l10n.expensesImportChangeFile
-                              : l10n.expensesImportPickFile,
-                        ),
                       ),
-                      TextButton.icon(
+                      HButton.ghost(
+                        icon: Icons.description_outlined,
+                        label: l10n.expensesImportTemplateDownload,
                         onPressed: onDownloadTemplate,
-                        icon: const Icon(Icons.description_outlined),
-                        label: Text(l10n.expensesImportTemplateDownload),
                       ),
                     ],
                   ),
@@ -526,17 +525,13 @@ class _ImportWizardTab extends ConsumerWidget {
                         Icon(
                           Icons.insert_drive_file_outlined,
                           size: 18,
-                          color: colors.inkMuted,
+                          color: g.inkMuted,
                         ),
                         const SizedBox(width: HoomiSpacing.xs),
                         Expanded(
                           child: Text(
                             pickedFilename!,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: colors.ink,
-                            ),
+                            style: hText(context, 14, weight: FontWeight.w700),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -544,10 +539,7 @@ class _ImportWizardTab extends ConsumerWidget {
                         const SizedBox(width: HoomiSpacing.xs),
                         Text(
                           _formatBytes(pickedSize),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colors.inkMuted,
-                          ),
+                          style: hText(context, 12, color: g.inkMuted),
                         ),
                       ],
                     ),
@@ -583,11 +575,6 @@ class _ImportWizardTab extends ConsumerWidget {
                       labelText: l10n.expensesImportFormatLabel,
                       helperText: l10n.expensesImportFormatHelper,
                       helperMaxLines: 2,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusMd,
-                        ),
-                      ),
                     ),
                     items: [
                       for (final fmt in kExpensesImportFormats)
@@ -620,7 +607,7 @@ class _ImportWizardTab extends ConsumerWidget {
                       ready
                           ? l10n.expensesImportReviewHint
                           : l10n.expensesImportEmptyPreview,
-                      style: TextStyle(fontSize: 13, color: colors.inkMuted),
+                      style: hint,
                     ),
                   if (previewing)
                     const Padding(
@@ -630,17 +617,17 @@ class _ImportWizardTab extends ConsumerWidget {
                   if (preview != null && previewRows == 0)
                     Text(
                       l10n.expensesImportPreviewNoRows,
-                      style: TextStyle(fontSize: 13, color: colors.warning),
+                      style: hText(context, 14, color: g.warn.fg),
                     ),
                   if (preview != null && previewRows > 0)
                     _PreviewTable(preview: preview!),
                   const SizedBox(height: HoomiSpacing.sm),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: FilledButton.tonalIcon(
+                    child: HButton.tonal(
+                      icon: Icons.preview_outlined,
+                      label: l10n.expensesImportRunPreview,
                       onPressed: ready && !busy ? onRunPreview : null,
-                      icon: const Icon(Icons.preview_outlined),
-                      label: Text(l10n.expensesImportRunPreview),
                     ),
                   ),
                 ],
@@ -656,31 +643,22 @@ class _ImportWizardTab extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    l10n.expensesImportStepImportHint,
-                    style: TextStyle(fontSize: 13, color: colors.inkMuted),
-                  ),
+                  Text(l10n.expensesImportStepImportHint, style: hint),
                   const SizedBox(height: HoomiSpacing.sm),
-                  FilledButton.icon(
+                  HButton(
                     key: const Key('importConfirmButton'),
+                    full: true,
+                    icon: Icons.download_done_outlined,
+                    loading: enqueuing,
+                    label: previewRows > 0
+                        ? l10n.expensesImportRunConfirmCount(previewRows)
+                        : l10n.expensesImportRunConfirm,
                     // Import only after a successful, non-empty preview of the
                     // current file/account/format (the preview is cleared
                     // whenever one of them changes).
                     onPressed: ready && previewRows > 0 && !busy
                         ? onEnqueueImport
                         : null,
-                    icon: enqueuing
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.download_done_outlined),
-                    label: Text(
-                      previewRows > 0
-                          ? l10n.expensesImportRunConfirmCount(previewRows)
-                          : l10n.expensesImportRunConfirm,
-                    ),
                   ),
                 ],
               ),
@@ -707,7 +685,8 @@ class _StepBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
+    final tone = done ? g.ok : g.modTone(HoomiModule.expenses.hue);
     return HoomiOneUiFocusBlock(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       child: Column(
@@ -715,17 +694,23 @@ class _StepBlock extends StatelessWidget {
         children: [
           Row(
             children: [
-              CircleAvatar(
-                radius: 12,
-                backgroundColor: done ? colors.success : colors.accentSoft,
+              Container(
+                width: 28,
+                height: 28,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: tone.bg,
+                  shape: BoxShape.circle,
+                ),
                 child: done
-                    ? Icon(Icons.check, size: 14, color: colors.surface)
+                    ? Icon(Icons.check_rounded, size: 16, color: tone.fg)
                     : Text(
                         '$step',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: colors.accent,
+                        style: hText(
+                          context,
+                          13,
+                          weight: FontWeight.w800,
+                          color: tone.fg,
                         ),
                       ),
               ),
@@ -733,11 +718,7 @@ class _StepBlock extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: colors.ink,
-                  ),
+                  style: hText(context, 16, weight: FontWeight.w800),
                 ),
               ),
             ],
@@ -758,8 +739,9 @@ class _InlineError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
+    // HBanner look (danger tone) with a dismiss button.
     return Semantics(
       liveRegion: true,
       child: Container(
@@ -770,23 +752,27 @@ class _InlineError extends StatelessWidget {
           HoomiSpacing.xs,
         ),
         decoration: BoxDecoration(
-          color: colors.danger.withValues(alpha: 0.10),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          border: Border.all(color: colors.danger.withValues(alpha: 0.4)),
+          color: g.danger.bg,
+          borderRadius: BorderRadius.circular(g.radius),
         ),
         child: Row(
           children: [
-            Icon(Icons.error_outline, color: colors.danger, size: 20),
+            Icon(Icons.error_rounded, color: g.danger.fg, size: 22),
             const SizedBox(width: HoomiSpacing.sm),
             Expanded(
               child: Text(
                 message,
-                style: TextStyle(color: colors.ink, fontSize: 13),
+                style: hText(
+                  context,
+                  14,
+                  weight: FontWeight.w600,
+                  color: g.danger.fg,
+                ),
               ),
             ),
-            IconButton(
-              tooltip: l10n.commonClose,
-              icon: const Icon(Icons.close, size: 18),
+            HIconButton(
+              icon: Icons.close_rounded,
+              label: l10n.commonClose,
               onPressed: onDismiss,
             ),
           ],
@@ -816,17 +802,21 @@ class _AccountField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     if (state.status == AccountListStatus.error && accounts.isEmpty) {
       return Row(
         children: [
           Expanded(
             child: Text(
               l10n.expensesImportAccountsLoadError,
-              style: TextStyle(fontSize: 13, color: colors.danger),
+              style: hText(context, 14, color: g.danger.fg),
             ),
           ),
-          TextButton(onPressed: onRetry, child: Text(l10n.commonRetry)),
+          HButton.ghost(
+            small: true,
+            label: l10n.commonRetry,
+            onPressed: onRetry,
+          ),
         ],
       );
     }
@@ -836,7 +826,7 @@ class _AccountField extends StatelessWidget {
     if (!loading && accounts.isEmpty) {
       return Text(
         l10n.expensesImportNoAccounts,
-        style: TextStyle(fontSize: 13, color: colors.warning),
+        style: hText(context, 14, color: g.warn.fg),
       );
     }
     final selected = accounts.any((a) => a.id == accountId) ? accountId : null;
@@ -848,9 +838,6 @@ class _AccountField extends StatelessWidget {
         labelText: l10n.expensesImportAccountLabel,
         helperText: l10n.expensesImportAccountHelper,
         helperMaxLines: 2,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
         suffixIcon: loading
             ? const Padding(
                 padding: EdgeInsets.all(HoomiSpacing.sm),
@@ -911,16 +898,19 @@ class _JobProgressSection extends ConsumerWidget {
         ),
         const SizedBox(height: HoomiSpacing.sm),
         if (pollState.status == ImportJobPollStatus.completed)
-          OutlinedButton.icon(
+          HButton.glass(
+            full: true,
+            icon: Icons.history_rounded,
+            label: l10n.expensesImportViewBatches,
             onPressed: () => DefaultTabController.of(context).animateTo(1),
-            icon: const Icon(Icons.history),
-            label: Text(l10n.expensesImportViewBatches),
           ),
-        TextButton(
+        const SizedBox(height: HoomiSpacing.xs),
+        HButton.ghost(
+          full: true,
+          label: terminal
+              ? l10n.expensesImportAnother
+              : l10n.expensesImportDismiss,
           onPressed: onReset,
-          child: Text(
-            terminal ? l10n.expensesImportAnother : l10n.expensesImportDismiss,
-          ),
         ),
       ],
     );
@@ -943,9 +933,18 @@ class _PreviewTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final dateFmt = DateFormat.yMMMd(locale);
+    // Design sign (`eur(n, sign)`): U+2212 minus for money out, + for in.
+    String signed(num minor, String currency) {
+      final text = formatExpensesMoney(
+        context,
+        minor.abs() / 100,
+        currency: currency,
+      );
+      return minor < 0 ? '\u2212$text' : (minor > 0 ? '+$text' : text);
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -957,10 +956,11 @@ class _PreviewTable extends StatelessWidget {
               preview.totalRows,
               preview.rows.length,
             ),
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: colors.onSurfaceVariant,
+            style: hText(
+              context,
+              13,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
             ),
           ),
         ),
@@ -991,13 +991,10 @@ class _PreviewTable extends StatelessWidget {
                   DataCell(
                     Text(
                       // Wire amount is signed minor units (cents).
-                      formatExpensesMoney(
-                        context,
-                        r.amount / 100,
-                        currency: r.currency,
-                      ),
+                      signed(r.amount, r.currency),
                       style: TextStyle(
-                        color: r.amount < 0 ? colors.danger : colors.success,
+                        color: r.amount < 0 ? g.danger.fg : g.ok.fg,
+                        fontWeight: FontWeight.w700,
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
@@ -1083,7 +1080,7 @@ class _BatchesTab extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(importBatchesListControllerProvider);
     final notifier = ref.read(importBatchesListControllerProvider.notifier);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     return HoomiOneUiResponsiveContent(
       child: Builder(
@@ -1152,10 +1149,11 @@ class _BatchesTab extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: HoomiSpacing.sm),
-                                HoomiStatusPill(
+                                HPill(
+                                  icon: Icons.check_rounded,
                                   label:
                                       l10n.expensesImportBatchStatusCompleted,
-                                  color: colors.success,
+                                  tone: HTone.ok,
                                 ),
                               ],
                             ),
@@ -1166,27 +1164,22 @@ class _BatchesTab extends ConsumerWidget {
                                 b.rowCount,
                                 dateFmt.format(b.importedAt),
                               ),
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: colors.onSurfaceVariant,
-                              ),
+                              style: hText(context, 14, color: g.inkSoft),
                             ),
                             if (b.notes.isNotEmpty)
                               Text(
                                 b.notes,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: colors.inkMuted,
-                                ),
+                                style: hText(context, 13, color: g.inkMuted),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
                           ],
                         ),
                       ),
-                      IconButton(
-                        icon: Icon(Icons.undo, color: colors.danger),
-                        tooltip: l10n.expensesImportRollback,
+                      const SizedBox(width: HoomiSpacing.sm),
+                      HIconButton(
+                        icon: Icons.undo_rounded,
+                        label: l10n.expensesImportRollback,
                         onPressed: () => _confirmRollback(context, ref, b),
                       ),
                     ],
@@ -1215,14 +1208,11 @@ class _RulesTab extends ConsumerWidget {
   ]) async {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
-    final saved = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
+    final saved = await showGlassSheet<bool>(
+      context,
+      title: rule == null
+          ? l10n.expensesImportRuleNew
+          : l10n.expensesImportRuleEdit,
       builder: (ctx) => _RuleFormSheet(rule: rule),
     );
     if (saved == true) {
@@ -1279,14 +1269,13 @@ class _RulesTab extends ConsumerWidget {
     final state = ref.watch(importRulesListControllerProvider);
     final categories = ref.watch(categoryListControllerProvider).categories;
     final categoryNames = {for (final c in categories) c.id: c.name};
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'expensesImportRuleFab',
+      backgroundColor: Colors.transparent,
+      floatingActionButton: HFab(
+        label: l10n.expensesImportRuleNew,
         onPressed: () => _openRuleSheet(context, ref),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.expensesImportRuleNew),
       ),
       body: HoomiOneUiResponsiveContent(
         child: Builder(
@@ -1351,22 +1340,21 @@ class _RulesTab extends ConsumerWidget {
                                 category,
                                 r.priority,
                               ),
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: colors.onSurfaceVariant,
-                              ),
+                              style: hText(context, 14, color: g.inkSoft),
                             ),
                           ],
                         ),
                       ),
-                      IconButton(
-                        icon: const Icon(Icons.edit_outlined),
-                        tooltip: l10n.expensesImportRuleEdit,
+                      const SizedBox(width: HoomiSpacing.sm),
+                      HIconButton(
+                        icon: Icons.edit_rounded,
+                        label: l10n.expensesImportRuleEdit,
                         onPressed: () => _openRuleSheet(context, ref, r),
                       ),
-                      IconButton(
-                        icon: Icon(Icons.delete_outline, color: colors.danger),
-                        tooltip: l10n.expensesImportRuleDelete,
+                      const SizedBox(width: 4),
+                      HIconButton(
+                        icon: Icons.delete_rounded,
+                        label: l10n.expensesImportRuleDelete,
                         onPressed: () => _confirmDeleteRule(context, ref, r),
                       ),
                     ],
@@ -1449,120 +1437,93 @@ class _RuleFormSheetState extends ConsumerState<_RuleFormSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final categories = ref.watch(categoryListControllerProvider).categories;
     final categoryValue = categories.any((c) => c.id == _categoryId)
         ? _categoryId
         : null;
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiOneUi.minimumSideMargin,
+    // Inside a glass sheet: it scrolls and owns the title, so this is a
+    // plain form column.
+    return Form(
+      key: _formKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.expensesImportRuleFormDescription,
+            style: hText(context, 14, color: g.inkSoft),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            controller: _payeeController,
+            autofocus: widget.rule == null,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.expensesImportRulePatternLabel,
+              hintText: l10n.expensesImportRulePatternHint,
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                HoomiOneUiFormSection(
-                  title: widget.rule == null
-                      ? l10n.expensesImportRuleNew
-                      : l10n.expensesImportRuleEdit,
-                  description: l10n.expensesImportRuleFormDescription,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      TextFormField(
-                        controller: _payeeController,
-                        autofocus: widget.rule == null,
-                        textInputAction: TextInputAction.next,
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesImportRulePatternLabel,
-                          hintText: l10n.expensesImportRulePatternHint,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
-                            ),
-                          ),
-                        ),
-                        validator: (v) => v == null || v.trim().isEmpty
-                            ? l10n.templatesToolsRulePatternRequired
-                            : null,
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      DropdownButtonFormField<String?>(
-                        key: const Key('importRuleCategory'),
-                        initialValue: categoryValue,
-                        isExpanded: true,
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesClusterAcceptCategoryLabel,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
-                            ),
-                          ),
-                        ),
-                        items: [
-                          const DropdownMenuItem<String?>(
-                            value: null,
-                            child: Text('—'),
-                          ),
-                          for (final c in categories)
-                            DropdownMenuItem<String?>(
-                              value: c.id,
-                              child: Text(
-                                c.name,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                        ],
-                        onChanged: (v) => setState(() => _categoryId = v),
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      TextFormField(
-                        controller: _priorityController,
-                        keyboardType: TextInputType.number,
-                        textInputAction: TextInputAction.done,
-                        onFieldSubmitted: (_) => _submit(),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesImportRulePriorityLabel,
-                          helperText: l10n.expensesImportRulePriorityHelper,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
-                            ),
-                          ),
-                        ),
-                      ),
-                      if (_error != null) ...[
-                        const SizedBox(height: HoomiSpacing.sm),
-                        Text(
-                          _error!,
-                          style: TextStyle(color: colors.danger, fontSize: 13),
-                        ),
-                      ],
-                    ],
-                  ),
+            validator: (v) => v == null || v.trim().isEmpty
+                ? l10n.templatesToolsRulePatternRequired
+                : null,
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          DropdownButtonFormField<String?>(
+            key: const Key('importRuleCategory'),
+            initialValue: categoryValue,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.expensesClusterAcceptCategoryLabel,
+            ),
+            items: [
+              const DropdownMenuItem<String?>(value: null, child: Text('—')),
+              for (final c in categories)
+                DropdownMenuItem<String?>(
+                  value: c.id,
+                  child: Text(c.name, overflow: TextOverflow.ellipsis),
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                HoomiOneUiSubmitBar(
-                  submitLabel: l10n.expensesImportRuleSave,
-                  cancelLabel: l10n.expensesImportRuleCancel,
-                  isSubmitting: _busy,
-                  onSubmit: _busy ? null : _submit,
-                  onCancel: () => Navigator.of(context).pop(false),
-                ),
-              ],
+            ],
+            onChanged: (v) => setState(() => _categoryId = v),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          TextFormField(
+            controller: _priorityController,
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
+            onFieldSubmitted: (_) => _submit(),
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: InputDecoration(
+              labelText: l10n.expensesImportRulePriorityLabel,
+              helperText: l10n.expensesImportRulePriorityHelper,
             ),
           ),
-        ),
+          if (_error != null) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(
+              _error!,
+              style: hText(
+                context,
+                14,
+                weight: FontWeight.w600,
+                color: g.danger.fg,
+              ),
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.lg),
+          HButton(
+            full: true,
+            label: l10n.expensesImportRuleSave,
+            loading: _busy,
+            onPressed: _busy ? null : _submit,
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          HButton.glass(
+            full: true,
+            label: l10n.expensesImportRuleCancel,
+            onPressed: () => Navigator.of(context).pop(false),
+          ),
+        ],
       ),
     );
   }
@@ -1624,7 +1585,7 @@ class _ClustersHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     return HoomiOneUiFocusBlock(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       child: Column(
@@ -1635,34 +1596,30 @@ class _ClustersHeader extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.expensesImportClustersHeading,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
+                  style: hText(context, 17, weight: FontWeight.w800),
                 ),
               ),
-              IconButton(
-                tooltip: l10n.expensesExchangeRateRefreshCta,
-                icon: Icon(Icons.refresh, color: colors.accent),
+              HIconButton(
+                icon: Icons.refresh_rounded,
+                label: l10n.expensesExchangeRateRefreshCta,
                 onPressed: () => controller.load(),
               ),
             ],
           ),
           Text(
             l10n.expensesImportClustersDescription,
-            style: TextStyle(fontSize: 13, color: colors.inkMuted),
+            style: hText(context, 14, color: g.inkSoft),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               for (final s in const ['pending', 'accepted', 'rejected'])
-                ChoiceChip(
-                  label: Text(_clusterStatusLabel(s, l10n)),
+                HChip(
+                  label: _clusterStatusLabel(s, l10n),
                   selected: state.statusFilter == s,
-                  onSelected: (_) => controller.setStatusFilter(s),
+                  onTap: () => controller.setStatusFilter(s),
                 ),
             ],
           ),
@@ -1681,7 +1638,7 @@ class _ClustersList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     if (state.status == ClustersListStatus.loading && state.clusters.isEmpty) {
       return const Padding(
         padding: EdgeInsets.all(HoomiSpacing.lg),
@@ -1699,7 +1656,7 @@ class _ClustersList extends ConsumerWidget {
         padding: const EdgeInsets.all(HoomiSpacing.md),
         child: Text(
           l10n.expensesClustersEmpty,
-          style: TextStyle(fontSize: 14, color: colors.inkMuted),
+          style: hText(context, 15, color: g.inkSoft),
           textAlign: TextAlign.center,
         ),
       );
@@ -1724,7 +1681,6 @@ class _ClusterRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final actionState = ref.watch(clusterActionControllerProvider);
     final isBusy = actionState.inFlightId == cluster.id;
 
@@ -1737,11 +1693,7 @@ class _ClusterRow extends ConsumerWidget {
             cluster.canonicalName.isNotEmpty
                 ? cluster.canonicalName
                 : l10n.expensesImportClustersNoCanonical,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: colors.ink,
-            ),
+            style: hText(context, 16, weight: FontWeight.w700),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -1770,48 +1722,32 @@ class _ClusterRow extends ConsumerWidget {
           if (cluster.sampleMerchants.isNotEmpty) ...[
             const SizedBox(height: HoomiSpacing.xs),
             Wrap(
-              spacing: 4,
-              runSpacing: 4,
-              children: cluster.sampleMerchants
-                  .take(5)
-                  .map((s) {
-                    return Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.surface,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        s,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontFamily: 'monospace',
-                          color: colors.ink,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    );
-                  })
-                  .toList(growable: false),
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final m in cluster.sampleMerchants.take(5))
+                  HPill(label: m),
+              ],
             ),
           ],
           if (cluster.status == 'pending') ...[
             const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 8,
               children: [
-                TextButton(
+                HButton.glass(
+                  small: true,
+                  label: l10n.expensesImportClustersReject,
                   onPressed: isBusy ? null : () => _onReject(context, ref),
-                  child: Text(l10n.expensesImportClustersReject),
                 ),
-                const SizedBox(width: HoomiSpacing.xs),
-                FilledButton(
+                HButton(
+                  small: true,
+                  icon: Icons.check_rounded,
+                  label: l10n.expensesImportClustersAccept,
+                  loading: isBusy,
                   onPressed: isBusy ? null : () => _onAccept(context, ref),
-                  child: Text(l10n.expensesImportClustersAccept),
                 ),
               ],
             ),
@@ -1824,8 +1760,9 @@ class _ClusterRow extends ConsumerWidget {
   Future<void> _onAccept(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
-    final accepted = await showDialog<(String, String?)>(
-      context: context,
+    final accepted = await showGlassSheet<(String, String?)>(
+      context,
+      title: l10n.expensesClusterAcceptTitle,
       builder: (ctx) => _ClusterAcceptDialog(cluster: cluster),
     );
     if (accepted == null) return;
@@ -1922,52 +1859,48 @@ class _ClusterAcceptDialogState extends ConsumerState<_ClusterAcceptDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final categories = ref.watch(categoryListControllerProvider).categories;
-    return AlertDialog(
-      title: Text(l10n.expensesClusterAcceptTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: _nameCtrl,
-              autofocus: true,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _submit(),
-              decoration: InputDecoration(
-                labelText: l10n.expensesClusterAcceptCanonicalNameLabel,
-                errorText: _nameError,
-                border: const OutlineInputBorder(),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _nameCtrl,
+          autofocus: true,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _submit(),
+          decoration: InputDecoration(
+            labelText: l10n.expensesClusterAcceptCanonicalNameLabel,
+            errorText: _nameError,
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        DropdownButtonFormField<String?>(
+          initialValue: _categoryId,
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: l10n.expensesClusterAcceptCategoryLabel,
+          ),
+          items: [
+            const DropdownMenuItem<String?>(value: null, child: Text('—')),
+            for (final c in categories)
+              DropdownMenuItem<String?>(
+                value: c.id,
+                child: Text(c.name, overflow: TextOverflow.ellipsis),
               ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            DropdownButtonFormField<String?>(
-              initialValue: _categoryId,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.expensesClusterAcceptCategoryLabel,
-                border: const OutlineInputBorder(),
-              ),
-              items: [
-                const DropdownMenuItem<String?>(value: null, child: Text('—')),
-                for (final c in categories)
-                  DropdownMenuItem<String?>(
-                    value: c.id,
-                    child: Text(c.name, overflow: TextOverflow.ellipsis),
-                  ),
-              ],
-              onChanged: (v) => setState(() => _categoryId = v),
-            ),
           ],
+          onChanged: (v) => setState(() => _categoryId = v),
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
+        const SizedBox(height: HoomiSpacing.lg),
+        HButton(
+          full: true,
+          label: l10n.expensesImportClustersAccept,
           onPressed: _submit,
-          child: Text(l10n.expensesImportClustersAccept),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        HButton.ghost(
+          full: true,
+          label: l10n.commonCancel,
+          onPressed: () => Navigator.of(context).pop(),
         ),
       ],
     );
@@ -1980,7 +1913,7 @@ class _NormalizationRulesSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final state = ref.watch(normalizationRulesControllerProvider);
     final controller = ref.read(normalizationRulesControllerProvider.notifier);
 
@@ -1989,32 +1922,24 @@ class _NormalizationRulesSection extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.expensesImportNormalizationRulesHeading,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                ),
-              ),
-              Flexible(
-                child: Text(
-                  l10n.expensesNormalizationRulesActiveToggle,
-                  style: TextStyle(fontSize: 13, color: colors.inkMuted),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              Switch(value: state.active, onChanged: controller.setActive),
-            ],
+          Text(
+            l10n.expensesImportNormalizationRulesHeading,
+            style: hText(context, 17, weight: FontWeight.w800),
           ),
           const SizedBox(height: HoomiSpacing.xs),
           Text(
             l10n.expensesImportNormalizationRulesDescription,
-            style: TextStyle(fontSize: 13, color: colors.inkMuted),
+            style: hText(context, 14, color: g.inkSoft),
+          ),
+          // The whole row toggles (label + switch).
+          HRow(
+            title: Text(l10n.expensesNormalizationRulesActiveToggle),
+            onTap: () => controller.setActive(!state.active),
+            trailing: HToggle(
+              value: state.active,
+              onChanged: controller.setActive,
+              semanticLabel: l10n.expensesNormalizationRulesActiveToggle,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           if (state.status == NormalizationRulesStatus.loading)
@@ -2032,7 +1957,7 @@ class _NormalizationRulesSection extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
               child: Text(
                 l10n.expensesImportNormalizationRulesEmpty,
-                style: TextStyle(fontSize: 14, color: colors.inkMuted),
+                style: hText(context, 15, color: g.inkSoft),
                 textAlign: TextAlign.center,
               ),
             )

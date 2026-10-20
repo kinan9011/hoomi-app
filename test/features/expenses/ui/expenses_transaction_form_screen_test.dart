@@ -121,6 +121,7 @@ void main() {
     Future<void> pumpForm(
       WidgetTester tester, {
       String? transactionId,
+      String? initialCategoryId,
       void Function(Object?)? onPopped,
     }) async {
       tester.view.physicalSize = const Size(800, 2400);
@@ -143,8 +144,10 @@ void main() {
           ),
           GoRoute(
             path: '/form',
-            builder: (_, _) =>
-                ExpensesTransactionFormScreen(transactionId: transactionId),
+            builder: (_, _) => ExpensesTransactionFormScreen(
+              transactionId: transactionId,
+              initialCategoryId: initialCategoryId,
+            ),
           ),
         ],
       );
@@ -496,6 +499,39 @@ void main() {
               as TransactionCreate;
       expect(body.type, TransactionType.income);
       expect(body.categoryId, isNull);
+    });
+
+    testWidgets('create prefills the category passed by the quick sheet', (
+      tester,
+    ) async {
+      when(
+        () => repo.fetchCategories(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => const [
+          CategoryOut(id: 'food', name: 'Food', categoryType: 'expense'),
+        ],
+      );
+      when(
+        () => repo.createTransaction(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _tx());
+      await pumpForm(tester, initialCategoryId: 'food');
+
+      expect(find.text('Food'), findsOneWidget);
+      await tester.enterText(amountField(), '5');
+      await tester.tap(find.text('Save Transaction'));
+      await tester.pumpAndSettle();
+      final body =
+          verify(
+                () => repo.createTransaction(
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as TransactionCreate;
+      expect(body.categoryId, 'food');
     });
 
     testWidgets('expense with zero amount is rejected', (tester) async {

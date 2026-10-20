@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/category_reorder_controller.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import 'widgets/category_tile.dart';
 import 'widgets/category_type_badge.dart';
 
-/// S6 — Drag-reorderable category list with One UI styling and reset-to-defaults dialog.
+/// Drag-reorderable category list (glass rows) with save and a confirmed
+/// reset-to-defaults.
 class ExpensesCategoryReorderScreen extends ConsumerWidget {
   const ExpensesCategoryReorderScreen({super.key, this.showAppBar = true});
 
@@ -23,13 +28,14 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final state = ref.watch(categoryReorderControllerProvider);
     final controller = ref.read(categoryReorderControllerProvider.notifier);
 
     // When optional app bar support is enabled, hide page header so the title
     // and navigation action remain single-source.
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: showAppBar
           ? _buildAppBar(context, l10n, controller, state)
           : null,
@@ -51,9 +57,14 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
           child: Column(
             children: [
               if (!showAppBar)
-                HoomiOneUiViewingHeader(
-                  title: l10n.expensesCategoryReorderTitle,
-                  subtitle: '',
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiOneUi.minimumSideMargin,
+                  ),
+                  child: BigTitle(
+                    title: l10n.expensesCategoryReorderTitle,
+                    module: HoomiModule.expenses,
+                  ),
                 ),
               Expanded(
                 child: state.categories.isEmpty
@@ -65,9 +76,9 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
                           retryLabel: l10n.commonRetry,
                           onRetry: controller.load,
                         ),
-                        CategoryReorderStatus.loaded => _EmptyState(
-                          colors: colors,
-                          l10n: l10n,
+                        CategoryReorderStatus.loaded => EmptyStateView(
+                          icon: Icons.label_outline,
+                          title: l10n.expensesCategoryReorderEmpty,
                         ),
                       }
                     : ReorderableListView.builder(
@@ -83,69 +94,59 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
                             controller.reorder(oldIndex, newIndex),
                         itemBuilder: (context, index) {
                           final cat = state.categories[index];
-                          final catColor = categoryColorFromHex(
-                            cat.color,
-                            colors.inkMuted,
-                          );
-                          final iconData = categoryIconFromName(cat.icon);
-
-                          return Container(
+                          return Padding(
                             key: ValueKey(cat.id),
                             // Indent subcategories so the hierarchy stays
                             // readable in the flat drag list.
-                            margin: EdgeInsetsDirectional.only(
-                              top: HoomiSpacing.xs,
-                              bottom: HoomiSpacing.xs,
-                              start: cat.parentId == null ? 0 : HoomiSpacing.xl,
+                            padding: EdgeInsetsDirectional.only(
+                              top: 5,
+                              bottom: 5,
+                              start: cat.parentId == null ? 0 : 28,
                             ),
-                            child: HoomiCard(
-                              padding: const EdgeInsets.all(HoomiSpacing.sm),
-                              child: ListTile(
-                                leading: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.drag_handle,
-                                      color: colors.inkMuted,
+                            child: GlassCard(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
+                                12,
+                                10,
+                                14,
+                                10,
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.drag_handle, color: g.inkMuted),
+                                  const SizedBox(width: 10),
+                                  CategoryIconTile(
+                                    color: categoryColorFromHex(
+                                      cat.color,
+                                      g.inkMuted,
                                     ),
-                                    const SizedBox(width: HoomiSpacing.sm),
-                                    Container(
-                                      width: 40,
-                                      height: 40,
-                                      decoration: BoxDecoration(
-                                        color: catColor.withValues(alpha: 0.15),
-                                        borderRadius: BorderRadius.circular(
-                                          HoomiSpacing.radiusMd,
+                                    icon: categoryIconFromName(cat.icon),
+                                    size: 40,
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          cat.name,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: hText(
+                                            context,
+                                            16,
+                                            weight: FontWeight.w700,
+                                          ),
                                         ),
-                                      ),
-                                      child: Icon(
-                                        iconData,
-                                        size: 20,
-                                        color: catColor,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                title: Text(
-                                  cat.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: colors.ink,
-                                  ),
-                                ),
-                                subtitle: Padding(
-                                  padding: const EdgeInsets.only(top: 4),
-                                  child: Align(
-                                    alignment: AlignmentDirectional.centerStart,
-                                    child: CategoryTypeBadge(
-                                      categoryType: cat.categoryType,
-                                      compact: true,
+                                        const SizedBox(height: 4),
+                                        CategoryTypeBadge(
+                                          categoryType: cat.categoryType,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ),
+                                ],
                               ),
                             ),
                           );
@@ -165,18 +166,19 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
     CategoryReorderController controller,
     CategoryReorderState state,
   ) {
-    return AppBar(
-      title: Text(l10n.expensesCategoryReorderTitle),
-      leading: const BackButton(),
+    return shellTopBar(
+      context,
+      title: l10n.expensesCategoryReorderTitle,
       actions: [
-        IconButton(
-          icon: const Icon(Icons.restart_alt_rounded),
-          tooltip: l10n.expensesCategoryResetDefaults,
+        HIconButton(
+          icon: Icons.restart_alt_rounded,
+          label: l10n.expensesCategoryResetDefaults,
           onPressed: () => _confirmReset(context, controller),
         ),
-        IconButton(
-          icon: const Icon(Icons.check_rounded),
-          tooltip: l10n.expensesCategorySaveChanges,
+        HIconButton(
+          icon: Icons.check_rounded,
+          label: l10n.expensesCategorySaveChanges,
+          accent: true,
           onPressed: state.status == CategoryReorderStatus.saving
               ? null
               : () => _save(context, controller),
@@ -210,30 +212,15 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
     CategoryReorderController controller,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-        ),
-        title: Text(l10n.expensesCategoryResetDefaults),
-        content: Text(l10n.expensesCategoryResetDefaultsWarning),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: colors.danger),
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(l10n.expensesCategoryResetDefaults),
-          ),
-        ],
-      ),
+    final ok = await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.restart_alt_rounded,
+      title: l10n.expensesCategoryResetDefaults,
+      description: l10n.expensesCategoryResetDefaultsWarning,
+      destructiveLabel: l10n.expensesCategoryResetDefaults,
+      keepLabel: l10n.commonCancel,
     );
-    if (ok != true) return;
+    if (!ok) return;
     final reset = await controller.resetDefaults();
     if (!context.mounted) return;
     if (!reset) {
@@ -241,37 +228,5 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
         context,
       ).showSnackBar(SnackBar(content: Text(l10n.expensesCategorySaveError)));
     }
-  }
-}
-
-class _EmptyState extends StatelessWidget {
-  const _EmptyState({required this.colors, required this.l10n});
-
-  final HoomiColors colors;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.label_outline, size: 56, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              l10n.expensesCategoryReorderEmpty,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

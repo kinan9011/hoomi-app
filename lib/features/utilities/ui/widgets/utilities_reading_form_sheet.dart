@@ -3,19 +3,64 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/meter_reading_ocr.dart';
 import '../../data/utilities_reading_form_controller.dart';
 import '../../models/utilities_models.dart';
+import 'meter_detail_data.dart';
+import 'utilities_meter_card.dart';
+
+/// Opens "Add a meter reading" (`ReadingSheet`, `hoomi-screens3.jsx:188-201`)
+/// in a glass sheet. [meters] (the dashboard's list) lets the user switch
+/// meter in the sheet. Resolves true when a reading was saved.
+Future<bool?> showUtilitiesReadingSheet(
+  BuildContext context, {
+  required String meterId,
+  List<MeterOut> meters = const [],
+}) async {
+  final dismissible = ValueNotifier<bool>(true);
+  try {
+    return await showGlassSheet<bool>(
+      context,
+      title: AppLocalizations.of(context)!.utilitiesGlassReadingSheetTitle,
+      dismissible: dismissible,
+      builder: (_) => UtilitiesReadingFormSheet(
+        meterId: meterId,
+        meters: meters,
+        dismissible: dismissible,
+        padding: EdgeInsets.zero,
+      ),
+    );
+  } finally {
+    dismissible.dispose();
+  }
+}
 
 // ─── Sheet ────────────────────────────────────────────────────────────────────
 
+/// Reading form body: meter choice, mode, photo (ML Kit, Android/iOS only),
+/// value, date & time, source, notes, Save. Pops true on save.
 class UtilitiesReadingFormSheet extends ConsumerStatefulWidget {
-  const UtilitiesReadingFormSheet({super.key, required this.meterId});
+  const UtilitiesReadingFormSheet({
+    super.key,
+    required this.meterId,
+    this.meters = const [],
+    this.dismissible,
+    this.padding = const EdgeInsets.all(24),
+  });
 
   final String meterId;
+
+  /// Inset around the form; the glass sheet passes zero (it pads itself).
+  final EdgeInsetsGeometry padding;
+
+  /// Meters to choose from; the choice is shown only for two or more.
+  final List<MeterOut> meters;
+
+  /// Set to false while saving so the host sheet cannot be dismissed.
+  final ValueNotifier<bool>? dismissible;
 
   @override
   ConsumerState<UtilitiesReadingFormSheet> createState() =>
@@ -24,6 +69,7 @@ class UtilitiesReadingFormSheet extends ConsumerStatefulWidget {
 
 class _UtilitiesReadingFormSheetState
     extends ConsumerState<UtilitiesReadingFormSheet> {
+  late String _meterId = widget.meterId;
   ReadingType _type = ReadingType.cumulative;
   ReadingSource _source = ReadingSource.manual;
   late DateTime _readingAt;
@@ -45,6 +91,11 @@ class _UtilitiesReadingFormSheetState
     _valueController.dispose();
     _noteController.dispose();
     super.dispose();
+  }
+
+  void _setSubmitting(bool value) {
+    setState(() => _submitting = value);
+    widget.dismissible?.value = !value;
   }
 
   /// Photographs the meter and pre-fills the value; the user still confirms.
@@ -72,9 +123,13 @@ class _UtilitiesReadingFormSheetState
       }
     });
     if (value == null) {
-      ScaffoldMessenger.of(
+      showHToast(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesReadingScanNone)));
+        l10n.utilitiesReadingScanNone,
+        icon: Icons.info_outline_rounded,
+      );
+    } else {
+      showHToast(context, l10n.utilitiesGlassFoundInPhoto(value));
     }
   }
 
@@ -86,17 +141,15 @@ class _UtilitiesReadingFormSheetState
       setState(() => _valueError = l10n.utilitiesReadingValueRequired);
       return;
     }
-    setState(() {
-      _valueError = null;
-      _submitting = true;
-    });
+    setState(() => _valueError = null);
+    _setSubmitting(true);
     try {
       await ref
           .read(readingFormControllerProvider.notifier)
           .submit(
-            widget.meterId,
+            _meterId,
             MeterReadingCreate(
-              meterId: widget.meterId,
+              meterId: _meterId,
               value: parsed,
               readingType: _type,
               readingAt: _readingAt,
@@ -105,132 +158,193 @@ class _UtilitiesReadingFormSheetState
             ),
           );
       if (!mounted) return;
-      Navigator.of(context).pop(true);
+      widget.dismissible?.value = true;
+      final navigator = Navigator.of(context);
+      showHToast(context, l10n.utilitiesGlassReadingSaved);
+      navigator.pop(true);
     } catch (_) {
       if (!mounted) return;
-      setState(() => _submitting = false);
-      ScaffoldMessenger.of(
+      _setSubmitting(false);
+      showHToast(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesReadingSaveError)));
+        l10n.utilitiesReadingSaveError,
+        icon: Icons.error_outline_rounded,
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
+    final meters = widget.meters;
 
-    return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
+    // Scrolls itself for hosts that are not a glass sheet (quick add); inside
+    // the glass sheet's own scroll view it simply sizes to its content.
+    return SingleChildScrollView(
+      padding: widget.padding,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.utilitiesAddReadingTitle,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              color: colors.ink,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-
-          Text(
-            l10n.utilitiesReadingMode,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: colors.inkSoft,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          _TypeToggle(
-            type: _type,
-            onChanged: _submitting ? null : (t) => setState(() => _type = t),
-            l10n: l10n,
-            colors: colors,
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-
-          TextField(
-            controller: _valueController,
-            enabled: !_submitting,
-            autofocus: true,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: l10n.utilitiesReadingValue,
-              hintText: l10n.utilitiesReadingValueHint,
-              errorText: _valueError,
-              suffixIcon: !meterOcrSupported
-                  ? null
-                  : _scanning
-                  ? const Padding(
-                      padding: EdgeInsets.all(12),
-                      child: SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    )
-                  : IconButton(
-                      icon: const Icon(Icons.photo_camera_outlined),
-                      tooltip: l10n.utilitiesReadingScan,
-                      onPressed: _submitting ? null : _scan,
+          if (meters.length > 1) ...[
+            if (meters.length <= 4)
+              HSeg<String>(
+                value: _meterId,
+                onChanged: (id) {
+                  if (!_submitting) setState(() => _meterId = id);
+                },
+                options: [
+                  for (final m in meters)
+                    HSegOption(
+                      value: m.id,
+                      label: m.name,
+                      icon: meterTypeIcon(m.type),
                     ),
+                ],
+              )
+            else
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final m in meters)
+                    HChip(
+                      label: m.name,
+                      icon: meterTypeIcon(m.type),
+                      selected: m.id == _meterId,
+                      onTap: _submitting
+                          ? null
+                          : () => setState(() => _meterId = m.id),
+                    ),
+                ],
+              ),
+            const SizedBox(height: 16),
+          ],
+          _Label(l10n.utilitiesReadingMode, top: 0),
+          HSeg<ReadingType>(
+            value: _type,
+            onChanged: (t) {
+              if (!_submitting) setState(() => _type = t);
+            },
+            options: [
+              HSegOption(
+                value: ReadingType.cumulative,
+                label: l10n.utilitiesReadingModeCumulative,
+              ),
+              HSegOption(
+                value: ReadingType.delta,
+                label: l10n.utilitiesReadingModeDelta,
+              ),
+            ],
+          ),
+          if (meterOcrSupported) ...[
+            const SizedBox(height: 16),
+            HButton.glass(
+              full: true,
+              icon: Icons.photo_camera_outlined,
+              label: l10n.utilitiesGlassTakePhoto,
+              tooltip: l10n.utilitiesReadingScan,
+              loading: _scanning,
+              onPressed: _submitting ? null : _scan,
+            ),
+          ],
+          _Label(l10n.utilitiesGlassOrType),
+          Semantics(
+            label: l10n.utilitiesReadingValue,
+            textField: true,
+            child: HField(
+              controller: _valueController,
+              hint: l10n.utilitiesReadingValueHint,
+              icon: Icons.speed_rounded,
+              autofocus: !meterOcrSupported,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
             ),
           ),
-          const SizedBox(height: HoomiSpacing.md),
-
+          if (_valueError != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(6, 8, 6, 0),
+              child: Semantics(
+                liveRegion: true,
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.error_outline_rounded,
+                      size: 18,
+                      color: g.danger.fg,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        _valueError!,
+                        style: hText(
+                          context,
+                          13.5,
+                          weight: FontWeight.w600,
+                          color: g.danger.fg,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          _Label(l10n.utilitiesReadingTimestamp),
           _DateTimePickerField(
             label: l10n.utilitiesReadingTimestamp,
             value: _readingAt,
             enabled: !_submitting,
             onPicked: (dt) => setState(() => _readingAt = dt),
           ),
-          const SizedBox(height: HoomiSpacing.md),
-
-          DropdownButtonFormField<ReadingSource>(
-            initialValue: _source,
-            decoration: InputDecoration(labelText: l10n.utilitiesReadingSource),
-            items: ReadingSource.values
-                .map((s) => DropdownMenuItem(value: s, child: Text(s.name)))
-                .toList(),
-            onChanged: _submitting
-                ? null
-                : (v) => setState(() => _source = v ?? _source),
+          _Label(l10n.utilitiesReadingSource),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final s in ReadingSource.values)
+                HChip(
+                  label: utilitiesReadingSourceLabel(l10n, s),
+                  selected: s == _source,
+                  onTap: _submitting ? null : () => setState(() => _source = s),
+                ),
+            ],
           ),
-          const SizedBox(height: HoomiSpacing.md),
-
+          _Label(l10n.utilitiesReadingNotes),
           TextField(
             controller: _noteController,
             enabled: !_submitting,
             maxLines: 2,
             minLines: 1,
             textCapitalization: TextCapitalization.sentences,
+            style: hText(context, 16),
             decoration: InputDecoration(
-              labelText: l10n.utilitiesReadingNotes,
               hintText: l10n.utilitiesReadingNotesHint,
+              filled: true,
+              fillColor: g.field,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 18,
+                vertical: 14,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(22),
+                borderSide: BorderSide(color: g.hair),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(22),
+                borderSide: BorderSide(color: g.hair),
+              ),
             ),
           ),
-          const SizedBox(height: HoomiSpacing.xl),
-
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: _submitting ? null : _submit,
-              child: _submitting
-                  ? SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: colors.accentInk,
-                      ),
-                    )
-                  : Text(l10n.utilitiesReadingSave),
-            ),
+          const SizedBox(height: 18),
+          HButton(
+            full: true,
+            icon: Icons.check_rounded,
+            label: l10n.utilitiesReadingSave,
+            loading: _submitting,
+            onPressed: _submit,
           ),
-          const SizedBox(height: HoomiSpacing.lg),
         ],
       ),
     );
@@ -239,37 +353,25 @@ class _UtilitiesReadingFormSheetState
 
 // ─── Private Widgets ──────────────────────────────────────────────────────────
 
-class _TypeToggle extends StatelessWidget {
-  const _TypeToggle({
-    required this.type,
-    required this.onChanged,
-    required this.l10n,
-    required this.colors,
-  });
+/// Question-style field label (design `margin: 16px 4px 8px`, 14/700).
+class _Label extends StatelessWidget {
+  const _Label(this.text, {this.top = 16});
 
-  final ReadingType type;
-  final ValueChanged<ReadingType>? onChanged;
-  final AppLocalizations l10n;
-  final HoomiColors colors;
+  final String text;
+  final double top;
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<ReadingType>(
-      segments: [
-        ButtonSegment(
-          value: ReadingType.cumulative,
-          label: Text(l10n.utilitiesReadingModeCumulative),
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(4, top, 4, 8),
+      child: Text(
+        text,
+        style: hText(
+          context,
+          14,
+          weight: FontWeight.w700,
+          color: context.glass.inkSoft,
         ),
-        ButtonSegment(
-          value: ReadingType.delta,
-          label: Text(l10n.utilitiesReadingModeDelta),
-        ),
-      ],
-      selected: {type},
-      onSelectionChanged: onChanged == null ? null : (s) => onChanged!(s.first),
-      style: SegmentedButton.styleFrom(
-        selectedBackgroundColor: colors.accentSoft,
-        selectedForegroundColor: colors.accent,
       ),
     );
   }
@@ -312,29 +414,43 @@ class _DateTimePickerField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final formatted = DateFormat(
       'd MMM yyyy, HH:mm',
       l10n.localeName,
     ).format(value);
+    final pill = BorderRadius.circular(999);
 
-    return InkWell(
-      onTap: enabled ? () => _pick(context) : null,
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          suffixIcon: Icon(
-            Icons.calendar_today_outlined,
-            size: 18,
-            color: enabled ? colors.inkSoft : colors.inkMuted,
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      child: Pressable(
+        onTap: enabled ? () => _pick(context) : null,
+        borderRadius: pill,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 52),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 12),
+          decoration: BoxDecoration(
+            color: g.field,
+            borderRadius: pill,
+            border: Border.all(color: g.hair),
           ),
-        ),
-        child: Text(
-          formatted,
-          style: TextStyle(
-            fontSize: 16,
-            color: enabled ? colors.ink : colors.inkMuted,
+          child: Row(
+            children: [
+              Icon(Icons.event_rounded, size: 22, color: g.inkMuted),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  formatted,
+                  style: hText(
+                    context,
+                    16,
+                    color: enabled ? g.ink : g.inkMuted,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

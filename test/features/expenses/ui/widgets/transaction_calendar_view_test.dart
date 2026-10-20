@@ -79,7 +79,7 @@ void main() {
       ),
     );
     expect(tester.takeException(), isNull);
-    expect(find.textContaining('-1.23K'), findsOneWidget);
+    expect(find.textContaining('\u22121.23K'), findsOneWidget);
     expect(find.byTooltip('Previous month'), findsOneWidget);
     expect(find.byTooltip('Next month'), findsOneWidget);
     await tester.tap(find.text('Retry'));

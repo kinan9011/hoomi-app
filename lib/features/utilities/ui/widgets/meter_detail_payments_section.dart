@@ -70,15 +70,16 @@ class MeterDetailPaymentsSection extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
             child: Row(
               children: [
-                Text(
-                  l10n.utilitiesPaymentTotalLabel,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: colors.inkSoft,
+                Expanded(
+                  child: Text(
+                    l10n.utilitiesPaymentTotalLabel,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: colors.inkSoft,
+                    ),
                   ),
                 ),
-                const Spacer(),
                 Text(
                   total.toStringAsFixed(2),
                   style: TextStyle(

@@ -8,7 +8,10 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/utilities_device_list_controller.dart';
 import '../models/utilities_models.dart';
 
@@ -41,14 +44,16 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
 
     if (state.status == DeviceListStatus.loading && state.devices.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(context, title: l10n.utilitiesDevicesTitle),
         body: _responsiveBody(const LoadingView()),
       );
     }
 
     if (state.status == DeviceListStatus.failure && state.devices.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(context, title: l10n.utilitiesDevicesTitle),
         body: _responsiveBody(
           ErrorView(
             message: l10n.utilitiesDevicesLoadError,
@@ -61,50 +66,44 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
 
     if (state.status == DeviceListStatus.empty && state.devices.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(context, title: l10n.utilitiesDevicesTitle),
         body: _responsiveBody(
           EmptyStateView(
             icon: Icons.devices_outlined,
             title: l10n.utilitiesDevicesEmpty,
             subtitle: l10n.utilitiesDevicesEmptyBody,
-            action: FilledButton.icon(
+            action: HButton(
+              icon: Icons.add_rounded,
+              label: l10n.utilitiesAddDeviceTooltip,
               onPressed: () => _showDeviceDialog(context, ref, null, l10n),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.utilitiesAddDeviceTooltip),
             ),
           ),
         ),
-        floatingActionButton: FloatingActionButton(
-          tooltip: l10n.utilitiesAddDeviceTooltip,
-          backgroundColor: colors.accent,
-          foregroundColor: colors.accentInk,
+        floatingActionButton: HFab(
+          label: l10n.utilitiesAddDeviceTooltip,
           onPressed: () => _showDeviceDialog(context, ref, null, l10n),
-          child: const Icon(Icons.add),
         ),
       );
     }
 
     return Scaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(context, title: l10n.utilitiesDevicesTitle),
       body: _responsiveBody(
         ListView.separated(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 120),
           itemCount: state.devices.length,
-          separatorBuilder: (context2, index2) =>
-              Divider(color: colors.hairlineSoft),
+          separatorBuilder: (context2, index2) => const SizedBox(height: 10),
           itemBuilder: (context, index) {
             final device = state.devices[index];
             return _buildDeviceRow(context, ref, device, l10n, colors);
           },
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.utilitiesAddDeviceTooltip,
-        backgroundColor: colors.accent,
-        foregroundColor: colors.accentInk,
+      floatingActionButton: HFab(
+        label: l10n.utilitiesAddDeviceTooltip,
         onPressed: () => _showDeviceDialog(context, ref, null, l10n),
-        child: const Icon(Icons.add),
       ),
     );
   }
@@ -141,34 +140,30 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
       onDismissed: (_) => ref
           .read(deviceListControllerProvider(meterId).notifier)
           .delete(device.id),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.sm,
-        ),
-        leading: Icon(Icons.devices_outlined, color: colors.inkSoft, size: 22),
-        title: Semantics(
-          label: device.name,
-          button: true,
-          child: Text(
-            device.name,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: colors.ink,
-            ),
+      child: GlassCard(
+        flat: true,
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 2, 10, 2),
+        child: HRow(
+          leading: HThumb(
+            icon: Icons.devices_outlined,
+            hue: HoomiModule.utilities.hue,
+            size: 40,
           ),
+          title: Semantics(
+            label: device.name,
+            button: true,
+            child: Text(device.name),
+          ),
+          subtitle: device.externalId != null
+              ? Text(
+                  device.externalId!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                )
+              : null,
+          trailing: Icon(Icons.chevron_right, color: colors.inkMuted, size: 22),
+          onTap: () => _showDeviceDialog(context, ref, device, l10n),
         ),
-        subtitle: device.externalId != null
-            ? Text(
-                device.externalId!,
-                style: TextStyle(fontSize: 14, color: colors.inkMuted),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              )
-            : null,
-        trailing: Icon(Icons.chevron_right, color: colors.inkMuted, size: 20),
-        onTap: () => _showDeviceDialog(context, ref, device, l10n),
       ),
     );
   }

@@ -7,22 +7,30 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
+import '../data/expenses_repository.dart';
 import '../data/transactions_map_controller.dart';
 import '../models/expenses_models.dart';
 import '../models/expenses_money.dart';
+import 'widgets/transaction_list_row.dart'
+    show transactionAmountColor, transactionAmountSign;
 
 typedef MapLatLng = ({double lat, double lng});
+
+/// Loads one map tile (backend tile proxy) as bytes.
+typedef MapTileFetcher =
+    Future<List<int>> Function(String provider, int z, int x, int y);
 
 /// `dart:math` 3.11 lacks a top-level `asinh` on some Flutter SDK shims;
 /// compute via log-sqrt identity so the call site stays one line.
@@ -86,7 +94,7 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final query = <String, dynamic>{
       if (accountId != null) 'accountId': accountId,
     };
@@ -96,18 +104,29 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
       transactionsMapControllerProvider(queryKey).notifier,
     );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(child: _mapArea(context, state, controller, colors, l10n)),
-        const Divider(height: 1),
-        _PointsList(
-          state: state,
-          colors: colors,
-          l10n: l10n,
-          onOpenExternal: (p) => _openInOsm(p),
-        ),
-      ],
+    // The map sits in a glass card; the points list below is a glass list.
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: GlassCard(
+              padding: EdgeInsets.zero,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(g.radius),
+                child: _mapArea(context, state, controller, g, l10n),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _PointsList(
+            state: state,
+            l10n: l10n,
+            onOpenExternal: (p) => _openInOsm(p),
+          ),
+        ],
+      ),
     );
   }
 
@@ -115,7 +134,7 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
     BuildContext context,
     TransactionsMapState state,
     TransactionsMapController controller,
-    HoomiColors colors,
+    HoomiGlass g,
     AppLocalizations l10n,
   ) {
     Widget content;
@@ -143,10 +162,9 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
         centreLng: centre.$2,
         zoom: zoom,
         provider: tileProvider.wireValue,
-        controller: controller,
+        fetchTile: controller.fetchTile,
         points: state.points,
-        colors: colors,
-        l10n: l10n,
+        markerColor: g.accent,
         pickMode: pickMode,
         onTapPosition: onTapPosition,
         pendingLatLng: pendingLatLng,
@@ -202,16 +220,104 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
   }
 }
 
+/// `/expenses/map` page: shell top bar (back, or menu at a branch root)
+/// over the map view. The route has no shell chrome of its own.
+class ExpensesMapScreen extends StatelessWidget {
+  const ExpensesMapScreen({super.key, this.accountId});
+
+  final String? accountId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(context, title: l10n.expensesMapTitle),
+      body: ExpensesTransactionsMapView(accountId: accountId),
+    );
+  }
+}
+
+/// Static map preview of one location (the map view's 3×3 tile mosaic at
+/// zoom 13 with an accent dot), in a glass card [height] high. For
+/// geotagged transactions, e.g. the transaction detail.
+class TransactionLocationPreview extends ConsumerStatefulWidget {
+  const TransactionLocationPreview({
+    super.key,
+    required this.lat,
+    required this.lng,
+    this.height = 180,
+  });
+
+  final double lat;
+  final double lng;
+  final double height;
+
+  @override
+  ConsumerState<TransactionLocationPreview> createState() =>
+      _TransactionLocationPreviewState();
+}
+
+class _TransactionLocationPreviewState
+    extends ConsumerState<TransactionLocationPreview> {
+  final _cancelToken = CancelToken();
+
+  @override
+  void dispose() {
+    _cancelToken.cancel();
+    super.dispose();
+  }
+
+  Future<List<int>> _fetchTile(String provider, int z, int x, int y) => ref
+      .read(expensesRepositoryProvider)
+      .fetchMapTile(provider, z, x, y, cancelToken: _cancelToken);
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final l10n = AppLocalizations.of(context)!;
+    final coords =
+        '${widget.lat.toStringAsFixed(5)}, ${widget.lng.toStringAsFixed(5)}';
+    return Semantics(
+      image: true,
+      label: '${l10n.expensesFormLocationSet}: $coords',
+      child: GlassCard(
+        padding: EdgeInsets.zero,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(g.radius),
+          child: SizedBox(
+            height: widget.height,
+            child: _TilePreview(
+              centreLat: widget.lat,
+              centreLng: widget.lng,
+              zoom: 13,
+              provider: MapTileDisplayProvider.osm.wireValue,
+              fetchTile: _fetchTile,
+              points: [
+                TransactionMapPoint(
+                  id: '',
+                  geoLatitude: widget.lat,
+                  geoLongitude: widget.lng,
+                ),
+              ],
+              markerColor: g.accent,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _TilePreview extends StatefulWidget {
   const _TilePreview({
     required this.centreLat,
     required this.centreLng,
     required this.zoom,
     required this.provider,
-    required this.controller,
+    required this.fetchTile,
     required this.points,
-    required this.colors,
-    required this.l10n,
+    required this.markerColor,
     this.pickMode = false,
     this.onTapPosition,
     this.pendingLatLng,
@@ -221,10 +327,9 @@ class _TilePreview extends StatefulWidget {
   final double centreLng;
   final int zoom;
   final String provider;
-  final TransactionsMapController controller;
+  final MapTileFetcher fetchTile;
   final List<TransactionMapPoint> points;
-  final HoomiColors colors;
-  final AppLocalizations l10n;
+  final Color markerColor;
   final bool pickMode;
   final void Function(MapLatLng)? onTapPosition;
   final MapLatLng? pendingLatLng;
@@ -278,7 +383,7 @@ class _TilePreviewState extends State<_TilePreview> {
           continue;
         }
         try {
-          final bytes = await widget.controller.fetchTile(
+          final bytes = await widget.fetchTile(
             widget.provider,
             widget.zoom,
             x,
@@ -301,7 +406,7 @@ class _TilePreviewState extends State<_TilePreview> {
 
   @override
   Widget build(BuildContext context) {
-    final surfaceColor = Theme.of(context).colorScheme.surfaceContainerHighest;
+    final surfaceColor = context.glass.field;
     return Stack(
       children: [
         Positioned.fill(child: Container(color: surfaceColor)),
@@ -339,7 +444,7 @@ class _TilePreviewState extends State<_TilePreview> {
               centreLat: widget.centreLat,
               centreLng: widget.centreLng,
               zoom: widget.zoom,
-              markerColor: widget.colors.accent,
+              markerColor: widget.markerColor,
               pickMode: widget.pickMode,
               pendingLatLng: widget.pendingLatLng,
             ),
@@ -422,74 +527,90 @@ class _MarkerPainter extends CustomPainter {
 class _PointsList extends StatelessWidget {
   const _PointsList({
     required this.state,
-    required this.colors,
     required this.l10n,
     required this.onOpenExternal,
   });
 
   final TransactionsMapState state;
-  final HoomiColors colors;
   final AppLocalizations l10n;
   final Future<void> Function(TransactionMapPoint) onOpenExternal;
 
   @override
   Widget build(BuildContext context) {
+    final g = context.glass;
     if (state.points.isEmpty) {
       return Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+        padding: const EdgeInsets.all(4),
         child: Text(
           l10n.expensesMapPointsEmpty,
-          style: HoomiOneUi.subList(context)?.copyWith(color: colors.inkMuted),
+          style: hText(context, 14, color: g.inkSoft),
         ),
       );
     }
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxHeight: 200),
-      child: ListView.builder(
-        itemCount: state.points.length,
-        itemBuilder: (context, index) {
-          final p = state.points[index];
-          final title = p.locationName.isNotEmpty
-              ? p.locationName
-              : p.comment.isNotEmpty
-              ? p.comment
-              : p.categoryName;
-          // Map point amounts are Int64String cents.
-          final amount = formatExpensesMoney(
-            context,
-            expensesMinorToMajor(p.amount),
-          );
-          return ListTile(
-            contentPadding: const EdgeInsetsDirectional.symmetric(
-              horizontal: HoomiOneUi.minimumSideMargin,
-            ),
-            leading: CircleAvatar(
-              backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-              foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
-              child: const Icon(Icons.place_outlined),
-            ),
-            title: Text(
-              [
-                if (title.isNotEmpty) title,
-                amount,
-                if (p.categoryName.isNotEmpty && p.categoryName != title)
-                  p.categoryName,
-              ].join(' · '),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: HoomiOneUi.mainList(context),
-            ),
-            subtitle: Text(
-              '${p.geoLatitude.toStringAsFixed(5)}, ${p.geoLongitude.toStringAsFixed(5)}',
-              style: HoomiOneUi.subList(context),
-            ),
-            trailing: IconButton(
-              icon: const Icon(Icons.open_in_new),
-              tooltip: l10n.expensesMapOpenExternal,
-              onPressed: () => onOpenExternal(p),
-            ),
-          );
-        },
+      constraints: const BoxConstraints(maxHeight: 220),
+      child: GlassCard(
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 2, 6, 2),
+        child: ListView.separated(
+          shrinkWrap: true,
+          itemCount: state.points.length,
+          separatorBuilder: (_, _) => Divider(height: 1, color: g.hair),
+          itemBuilder: (context, index) {
+            final p = state.points[index];
+            final title = p.locationName.isNotEmpty
+                ? p.locationName
+                : p.comment.isNotEmpty
+                ? p.comment
+                : p.categoryName;
+            // Map point amounts are Int64String cents. The map payload has
+            // no wallet currency or hide flag, so the amount is a plain
+            // signed number.
+            final amount =
+                '${transactionAmountSign(p.type)}'
+                '${formatExpensesMoney(context, expensesMinorToMajor(p.amount))}';
+            return HRow(
+              leading: HThumb(icon: Icons.place_rounded, hue: g.hue, size: 40),
+              title: Text(
+                [
+                  if (title.isNotEmpty) title,
+                  if (p.categoryName.isNotEmpty && p.categoryName != title)
+                    p.categoryName,
+                ].join(' · '),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              subtitle: Text(
+                '${p.geoLatitude.toStringAsFixed(5)}, '
+                '${p.geoLongitude.toStringAsFixed(5)}',
+              ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 120),
+                    child: Text(
+                      amount,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: hText(
+                        context,
+                        15,
+                        weight: FontWeight.w800,
+                        color: transactionAmountColor(context, p.type),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  HIconButton(
+                    icon: Icons.open_in_new_rounded,
+                    label: l10n.expensesMapOpenExternal,
+                    onPressed: () => onOpenExternal(p),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

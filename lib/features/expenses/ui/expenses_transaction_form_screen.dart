@@ -8,12 +8,13 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../data/account_list_controller.dart';
 import '../data/category_list_controller.dart';
 import '../data/expenses_repository.dart';
@@ -89,6 +90,7 @@ class ExpensesTransactionFormScreen extends ConsumerStatefulWidget {
     this.initialAmount,
     this.initialComment,
     this.initialDate,
+    this.initialCategoryId,
     // this.showAppBar = false,
   });
 
@@ -101,6 +103,9 @@ class ExpensesTransactionFormScreen extends ConsumerStatefulWidget {
   final double? initialAmount;
   final String? initialComment;
   final DateTime? initialDate;
+
+  /// Category picked in the quick-add sheet ("More options").
+  final String? initialCategoryId;
   // Optional app bar integration placeholder:
   // final bool showAppBar;
 
@@ -218,6 +223,9 @@ class _ExpensesTransactionFormScreenState
     _date = widget.initialDate ?? DateTime.now();
     if (!_isEdit && widget.initialComment != null) {
       _commentController.text = widget.initialComment!;
+    }
+    if (!_isEdit && (widget.initialCategoryId?.isNotEmpty ?? false)) {
+      _categoryId = widget.initialCategoryId;
     }
     _commentController.addListener(_onCommentChanged);
     if (_isEdit) {
@@ -481,14 +489,9 @@ class _ExpensesTransactionFormScreenState
   static String _toMinorUnits(double major) => expensesMajorToMinor(major);
 
   void _openCalculator() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiOneUi.focusBlockRadius),
-        ),
-      ),
+    showGlassSheet<void>(
+      context,
+      title: AppLocalizations.of(context)!.expensesFormCalculatorTooltip,
       builder: (sheetContext) => _CalculatorModal(
         initialValue: _parseAmount(_amountController.text) ?? 0,
         onConfirm: (result) {
@@ -755,7 +758,6 @@ class _ExpensesTransactionFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final screenTitle = _isEdit
         ? l10n.expensesTransactionEditTitle
         : l10n.expensesTransactionAddTitle;
@@ -781,25 +783,23 @@ class _ExpensesTransactionFormScreenState
 
     if (_isEdit && (_prefilling || _prefillFailed)) {
       return Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        body: SafeArea(
-          child: _prefillFailed
-              ? ErrorView(
-                  message: l10n.expensesTransactionLoadError,
-                  onRetry: _prefill,
-                  retryLabel: l10n.commonRetry,
-                )
-              : const LoadingView(),
-        ),
+        backgroundColor: Colors.transparent,
+        body: _prefillFailed
+            ? ErrorView(
+                message: l10n.expensesTransactionLoadError,
+                onRetry: _prefill,
+                retryLabel: l10n.commonRetry,
+              )
+            : const LoadingView(),
       );
     }
 
+    // Form pattern under the shell's back bar (`show_back_button: true`):
+    // in-body title, question labels over glass cards, sticky Cancel / Save.
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      // Optional app bar placeholder:
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      bottomNavigationBar: HoomiOneUiSubmitBar(
-        isSubmitting: _submitting,
+      backgroundColor: Colors.transparent,
+      bottomNavigationBar: _SubmitBar(
+        submitting: _submitting,
         submitLabel: _isEdit
             ? l10n.expensesTransactionSaveChanges
             : l10n.expensesTransactionSave,
@@ -807,30 +807,22 @@ class _ExpensesTransactionFormScreenState
         onCancel: _submitting ? null : () => context.pop(),
         onSubmit: _submitting ? null : () => _submit(andAddAnother: false),
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: HoomiOneUiResponsiveContent(
-            maxWidth: HoomiOneUi.formMaxContentWidth,
-            child: Padding(
-              padding:
-                  const EdgeInsetsDirectional.symmetric(
-                    horizontal: HoomiOneUi.minimumSideMargin,
-                  ).copyWith(
-                    top: HoomiOneUi.sectionSpacing,
-                    bottom: HoomiOneUi.largeSectionSpacing,
-                  ),
+      body: GlassScreen(
+        bottomBar: false,
+        children: [
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // When optional app bar support is enabled, hide this page header so the
-                  // title and navigation action remain single-source.
-                  HoomiOneUiViewingHeader(title: screenTitle, subtitle: ''),
+                  BigTitle(title: screenTitle, module: HoomiModule.expenses),
 
                   // Template selector (create only)
                   if (!_isEdit) _templateSection(l10n, templatesState),
 
                   // Type toggle + Amount + Calculator + Scan
-                  _amountSection(l10n, colors),
+                  _amountSection(l10n),
 
                   // Account + Category + Dest
                   _detailsSection(
@@ -861,37 +853,24 @@ class _ExpensesTransactionFormScreenState
                   _picturesSection(l10n),
 
                   if (!_isEdit) ...[
-                    const SizedBox(height: HoomiSpacing.md),
-                    SizedBox(
-                      width: double.infinity,
-                      child: TextButton.icon(
-                        onPressed: _submitting
-                            ? null
-                            : () => _submit(andAddAnother: true),
-                        icon: const Icon(Icons.add_circle_outline, size: 18),
-                        label: Text(l10n.expensesFormSaveAndAddAnother),
-                      ),
+                    const SizedBox(height: 18),
+                    HButton.ghost(
+                      full: true,
+                      icon: Icons.add_circle_outline_rounded,
+                      label: l10n.expensesFormSaveAndAddAnother,
+                      onPressed: _submitting
+                          ? null
+                          : () => _submit(andAddAnother: true),
                     ),
                   ],
                 ],
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
-
-  /// Optional app bar builder placeholder.
-  /// Un-comment when optional app bar support is enabled across the shell.
-  /*
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return AppBar(
-      title: Text(_isEdit ? l10n.expensesTransactionEditTitle : l10n.expensesTransactionAddTitle),
-    );
-  }
-  */
 
   // ── Section: Template ──────────────────────────────────────────────────────
 
@@ -899,12 +878,12 @@ class _ExpensesTransactionFormScreenState
     if (state.status == TemplatesListStatus.loaded && state.templates.isEmpty) {
       return const SizedBox.shrink();
     }
-    return HoomiOneUiFormSection(
+    return _FormSection(
       title: l10n.expensesFormTemplateSelector,
-      description: '',
       child: DropdownButtonFormField<String>(
         initialValue: _templateSelectValue,
-        decoration: const InputDecoration(border: OutlineInputBorder()),
+        isExpanded: true,
+        borderRadius: BorderRadius.circular(context.glass.radius),
         items: [
           DropdownMenuItem(
             value: _kNoTemplate,
@@ -930,19 +909,20 @@ class _ExpensesTransactionFormScreenState
 
   // ── Section: Amount + Calculator + Scan ───────────────────────────────────
 
-  Widget _amountSection(AppLocalizations l10n, HoomiColors colors) {
-    return HoomiOneUiFormSection(
+  Widget _amountSection(AppLocalizations l10n) {
+    final g = context.glass;
+    return _FormSection(
       title: l10n.expensesTransactionAmountLabel,
-      description: '',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _typeToggle(l10n),
-          const SizedBox(height: HoomiSpacing.md),
-          HoomiOneUiFocusBlock(
-            padding: const EdgeInsets.symmetric(
-              vertical: HoomiSpacing.lg,
-              horizontal: HoomiSpacing.md,
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 8, 14),
+            decoration: BoxDecoration(
+              color: g.field,
+              borderRadius: BorderRadius.circular(g.radius * 0.8),
             ),
             child: Row(
               children: [
@@ -958,9 +938,12 @@ class _ExpensesTransactionFormScreenState
                     ),
                     textInputAction: TextInputAction.done,
                     textAlign: TextAlign.center,
-                    style: HoomiOneUi.expandedTitle(
+                    style: hText(
                       context,
-                    )?.copyWith(color: colors.ink, fontWeight: FontWeight.w600),
+                      40,
+                      weight: FontWeight.w800,
+                      letterSpacing: -1,
+                    ),
                     enabled: !_submitting,
                     onChanged: (_) => _clearFieldErrors(),
                     decoration: InputDecoration(
@@ -977,32 +960,25 @@ class _ExpensesTransactionFormScreenState
                     ),
                   ),
                 ),
-                IconButton(
-                  icon: const Icon(Icons.calculate_outlined, size: 28),
-                  color: colors.accent,
-                  tooltip: l10n.expensesFormCalculatorTooltip,
+                HIconButton(
+                  icon: Icons.calculate_rounded,
+                  label: l10n.expensesFormCalculatorTooltip,
                   onPressed: _submitting ? null : _openCalculator,
                 ),
               ],
             ),
           ),
-          const SizedBox(height: HoomiSpacing.md),
-          OutlinedButton.icon(
+          const SizedBox(height: 14),
+          HButton.glass(
+            full: true,
+            icon: Icons.document_scanner_rounded,
+            loading: _scanning,
+            label: _scanning
+                ? l10n.expensesReceiptScanning
+                : l10n.expensesReceiptScan,
             onPressed: (_submitting || _scanning)
                 ? null
                 : () => _scanReceipt(l10n),
-            icon: _scanning
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.document_scanner_outlined, size: 18),
-            label: Text(
-              _scanning
-                  ? l10n.expensesReceiptScanning
-                  : l10n.expensesReceiptScan,
-            ),
           ),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
@@ -1012,90 +988,103 @@ class _ExpensesTransactionFormScreenState
                 : (v) => setState(() => _hideAmount = v),
             title: Text(
               l10n.expensesFormHideAmount,
-              style: HoomiOneUi.mainList(context),
+              style: hText(context, 16, weight: FontWeight.w700),
             ),
-            subtitle: Text(l10n.expensesFormHideAmountHint),
+            subtitle: Text(
+              l10n.expensesFormHideAmountHint,
+              style: hText(context, 13.5, color: g.inkSoft),
+            ),
           ),
         ],
       ),
     );
   }
 
+  void _setType(TransactionType type) {
+    setState(() {
+      _type = type;
+      if (!_showCategory) _categoryId = null;
+      if (!_showTags) _tagIds = const [];
+      if (!_showDestAccount) _destAccountId = null;
+      if (!_showSplit) {
+        _splitEnabled = false;
+        _splitLines = const [];
+      }
+      _seedDestAccount(
+        _leafAccounts(ref.read(accountListControllerProvider).accounts),
+      );
+      // A category picked for expense may not exist for income.
+      final cats = _filteredCategories(
+        ref.read(categoryListControllerProvider).categories,
+      );
+      if (_categoryId != null && !cats.any((c) => c.id == _categoryId)) {
+        _categoryId = null;
+      }
+    });
+    _clearFieldErrors();
+  }
+
+  /// Type chips (wrap instead of a 4-way segmented control so long labels
+  /// never truncate). Locked while editing.
   Widget _typeToggle(AppLocalizations l10n) {
+    final g = context.glass;
+    final types = [
+      (
+        TransactionType.modifyBalance,
+        Icons.tune_rounded,
+        l10n.expensesTransactionTypeModifyBalance,
+      ),
+      (
+        TransactionType.income,
+        Icons.arrow_downward_rounded,
+        l10n.expensesTransactionTypeIncome,
+      ),
+      (
+        TransactionType.expense,
+        Icons.arrow_upward_rounded,
+        l10n.expensesTransactionTypeExpense,
+      ),
+      (
+        TransactionType.transfer,
+        Icons.swap_horiz_rounded,
+        l10n.expensesTransactionTypeTransfer,
+      ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Wrap(
           alignment: WrapAlignment.spaceBetween,
-          spacing: HoomiSpacing.sm,
+          spacing: 8,
           children: [
             Text(
               l10n.expensesTransactionTypeLabel,
-              style: HoomiOneUi.title(context),
+              style: hText(context, 15, weight: FontWeight.w800),
             ),
             if (_isEdit)
               Text(
                 l10n.expensesTransactionTypeLockedHint,
-                style: HoomiOneUi.subList(context)?.copyWith(
-                  color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
-                ),
+                style: hText(context, 13.5, color: g.inkSoft),
               ),
           ],
         ),
-        const SizedBox(height: HoomiSpacing.sm),
-        SegmentedButton<TransactionType>(
-          segments: [
-            ButtonSegment(
-              value: TransactionType.modifyBalance,
-              label: Text(l10n.expensesTransactionTypeModifyBalance),
-              icon: const Icon(Icons.tune),
-            ),
-            ButtonSegment(
-              value: TransactionType.income,
-              label: Text(l10n.expensesTransactionTypeIncome),
-              icon: const Icon(Icons.arrow_downward),
-            ),
-            ButtonSegment(
-              value: TransactionType.expense,
-              label: Text(l10n.expensesTransactionTypeExpense),
-              icon: const Icon(Icons.arrow_upward),
-            ),
-            ButtonSegment(
-              value: TransactionType.transfer,
-              label: Text(l10n.expensesTransactionTypeTransfer),
-              icon: const Icon(Icons.swap_horiz),
-            ),
-          ],
-          selected: {_type},
-          showSelectedIcon: false,
-          onSelectionChanged: _isEdit
-              ? null
-              : (s) {
-                  setState(() {
-                    _type = s.first;
-                    if (!_showCategory) _categoryId = null;
-                    if (!_showTags) _tagIds = const [];
-                    if (!_showDestAccount) _destAccountId = null;
-                    if (!_showSplit) {
-                      _splitEnabled = false;
-                      _splitLines = const [];
-                    }
-                    _seedDestAccount(
-                      _leafAccounts(
-                        ref.read(accountListControllerProvider).accounts,
-                      ),
-                    );
-                    // A category picked for expense may not exist for income.
-                    final cats = _filteredCategories(
-                      ref.read(categoryListControllerProvider).categories,
-                    );
-                    if (_categoryId != null &&
-                        !cats.any((c) => c.id == _categoryId)) {
-                      _categoryId = null;
-                    }
-                  });
-                  _clearFieldErrors();
-                },
+        const SizedBox(height: 10),
+        Semantics(
+          label: l10n.expensesTransactionTypeLabel,
+          container: true,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (type, icon, label) in types)
+                HChip(
+                  icon: icon,
+                  label: label,
+                  selected: _type == type,
+                  onTap: _isEdit || _type == type ? null : () => _setType(type),
+                ),
+            ],
+          ),
         ),
       ],
     );
@@ -1111,9 +1100,8 @@ class _ExpensesTransactionFormScreenState
     AccountOut? sourceAccount,
     AccountOut? destAccount,
   ) {
-    return HoomiOneUiFormSection(
+    return _FormSection(
       title: l10n.expensesFormDetailsSection,
-      description: '',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1149,7 +1137,6 @@ class _ExpensesTransactionFormScreenState
       return InputDecorator(
         decoration: InputDecoration(
           labelText: labelText,
-          border: const OutlineInputBorder(),
           helperText: isDest ? l10n.expensesFormAccountNone : null,
           errorText: errorText,
         ),
@@ -1157,17 +1144,15 @@ class _ExpensesTransactionFormScreenState
           isDest
               ? l10n.expensesFormAccountNone
               : l10n.expensesTransactionWalletRequired,
-          style: HoomiOneUi.subList(context),
+          style: hText(context, 14, color: context.glass.inkSoft),
         ),
       );
     }
     return DropdownButtonFormField<String>(
       initialValue: selected?.id,
-      decoration: InputDecoration(
-        labelText: labelText,
-        border: const OutlineInputBorder(),
-        errorText: errorText,
-      ),
+      isExpanded: true,
+      borderRadius: BorderRadius.circular(context.glass.radius),
+      decoration: InputDecoration(labelText: labelText, errorText: errorText),
       items: accounts
           .map(
             (a) => DropdownMenuItem(
@@ -1207,10 +1192,11 @@ class _ExpensesTransactionFormScreenState
       initialValue: categories.any((c) => c.id == _categoryId)
           ? _categoryId
           : _kNoCategory,
+      isExpanded: true,
+      borderRadius: BorderRadius.circular(context.glass.radius),
       decoration: InputDecoration(
         labelText: l10n.expensesTransactionCategoryLabel,
         hintText: l10n.expensesTransactionCategoryOptional,
-        border: const OutlineInputBorder(),
       ),
       items: [
         DropdownMenuItem(
@@ -1226,9 +1212,7 @@ class _ExpensesTransactionFormScreenState
               child: Text(
                 group.parent!.name,
                 overflow: TextOverflow.ellipsis,
-                style: HoomiOneUi.mainList(
-                  context,
-                )?.copyWith(fontWeight: FontWeight.w600),
+                style: hText(context, 15.5, weight: FontWeight.w800),
               ),
             ),
           for (final c in group.children)
@@ -1286,7 +1270,6 @@ class _ExpensesTransactionFormScreenState
       onChanged: (_) => _clearFieldErrors(),
       decoration: InputDecoration(
         labelText: l10n.expensesFormDestAmountLabel,
-        border: const OutlineInputBorder(),
         errorText: _destAmountError,
         suffixText: destAccount?.currency.toUpperCase(),
       ),
@@ -1296,17 +1279,15 @@ class _ExpensesTransactionFormScreenState
   // ── Section: Date/Time ────────────────────────────────────────────────────
 
   Widget _dateTimeSection(AppLocalizations l10n) {
-    return HoomiOneUiFormSection(
+    return _FormSection(
       title: l10n.expensesFormDateTimeLabel,
-      description: '',
-      child: ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: const Icon(Icons.event_outlined),
-        title: Text(
-          _formatSelectedDateTime(l10n),
-          style: HoomiOneUi.mainList(context),
+      child: HRow(
+        leading: Icon(Icons.event_rounded, color: context.glass.inkSoft),
+        title: Text(_formatSelectedDateTime(l10n)),
+        trailing: Icon(
+          Icons.chevron_right_rounded,
+          color: context.glass.inkMuted,
         ),
-        trailing: const Icon(Icons.chevron_right),
         onTap: _submitting ? null : _pickDateTime,
       ),
     );
@@ -1363,9 +1344,8 @@ class _ExpensesTransactionFormScreenState
     final selectedTags = state.tags
         .where((t) => _tagIds.contains(t.id))
         .toList(growable: false);
-    return HoomiOneUiFormSection(
+    return _FormSection(
       title: l10n.expensesFormTagsLabel,
-      description: '',
       child: Wrap(
         spacing: HoomiSpacing.sm,
         runSpacing: HoomiSpacing.sm,
@@ -1374,7 +1354,7 @@ class _ExpensesTransactionFormScreenState
           if (selectedTags.isEmpty)
             Text(
               l10n.expensesFormTagsEmpty,
-              style: HoomiOneUi.subList(context),
+              style: hText(context, 14, color: context.glass.inkSoft),
             ),
           for (final t in selectedTags)
             InputChip(
@@ -1385,10 +1365,10 @@ class _ExpensesTransactionFormScreenState
                     .toList(growable: false);
               }),
             ),
-          ActionChip(
-            avatar: const Icon(Icons.add, size: 18),
-            label: Text(l10n.expensesFormTagsAddAction),
-            onPressed: _submitting ? null : () => _openTagPicker(l10n, state),
+          HChip(
+            icon: Icons.add_rounded,
+            label: l10n.expensesFormTagsAddAction,
+            onTap: _submitting ? null : () => _openTagPicker(l10n, state),
           ),
         ],
       ),
@@ -1403,11 +1383,7 @@ class _ExpensesTransactionFormScreenState
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiOneUi.focusBlockRadius),
-        ),
-      ),
+      showDragHandle: true,
       builder: (_) => _TagPickerSheet(initial: _tagIds.toSet()),
     );
     if (selected != null && mounted) {
@@ -1418,12 +1394,10 @@ class _ExpensesTransactionFormScreenState
   // ── Section: Location ──────────────────────────────────────────────────────
 
   Widget _locationSection(AppLocalizations l10n) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final hasCoords =
         _geoLatController.text.isNotEmpty && _geoLngController.text.isNotEmpty;
-    return HoomiOneUiFormSection(
+    return _FormSection(
       title: l10n.expensesFormLocationTitle,
-      description: '',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1432,26 +1406,23 @@ class _ExpensesTransactionFormScreenState
             enabled: !_submitting,
             decoration: InputDecoration(
               labelText: l10n.expensesFormLocationNameLabel,
-              border: const OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.place_rounded),
             ),
           ),
           const SizedBox(height: HoomiSpacing.md),
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _submitting ? null : _pickOnMap,
-                  icon: const Icon(Icons.map_outlined, size: 18),
-                  label: Text(l10n.expensesFormLocationPickOnMap),
-                ),
+              HButton.glass(
+                icon: Icons.map_rounded,
+                label: l10n.expensesFormLocationPickOnMap,
+                onPressed: _submitting ? null : _pickOnMap,
               ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _submitting ? null : _useGps,
-                  icon: const Icon(Icons.my_location, size: 18),
-                  label: Text(l10n.expensesFormLocationUseGps),
-                ),
+              HButton.glass(
+                icon: Icons.my_location_rounded,
+                label: l10n.expensesFormLocationUseGps,
+                onPressed: _submitting ? null : _useGps,
               ),
             ],
           ),
@@ -1460,15 +1431,15 @@ class _ExpensesTransactionFormScreenState
             Row(
               children: [
                 Icon(
-                  Icons.location_on_outlined,
+                  Icons.location_on_rounded,
                   size: 18,
-                  color: colors.accent,
+                  color: context.glass.accentText,
                 ),
                 const SizedBox(width: HoomiSpacing.xs),
                 Expanded(
                   child: Text(
                     '${l10n.expensesFormLocationSet}: ${_geoLatController.text}, ${_geoLngController.text}',
-                    style: HoomiOneUi.subList(context),
+                    style: hText(context, 14, color: context.glass.inkSoft),
                   ),
                 ),
                 IconButton(
@@ -1569,9 +1540,8 @@ class _ExpensesTransactionFormScreenState
             .toList() ??
         const <TemplateOut>[];
     final showSuggestions = suggestions.isNotEmpty && _matchKeyword.isNotEmpty;
-    return HoomiOneUiFormSection(
+    return _FormSection(
       title: l10n.expensesTransactionNotesLabel,
-      description: '',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1584,22 +1554,21 @@ class _ExpensesTransactionFormScreenState
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
               hintText: l10n.expensesTransactionNotesHint,
-              border: const OutlineInputBorder(),
             ),
           ),
           // Template suggestions render inline (not as an overlay) so they
           // are never clipped by the section and stay reachable by scroll.
           if (showSuggestions)
-            Material(
-              color: Theme.of(context).colorScheme.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-              clipBehavior: Clip.antiAlias,
-              child: Column(
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: GlassList(
                 children: [
                   for (final t in suggestions)
-                    ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.bolt_outlined, size: 20),
+                    HRow(
+                      leading: Icon(
+                        Icons.bolt_rounded,
+                        color: context.glass.accentText,
+                      ),
                       title: Text(t.name, overflow: TextOverflow.ellipsis),
                       subtitle: Text(
                         _formatAmountInput(expensesMinorToMajor(t.amount)),
@@ -1625,9 +1594,8 @@ class _ExpensesTransactionFormScreenState
     final remaining = parentAmount - sum;
     final valid =
         (remaining).abs() < 0.001 || !_splitEnabled || _splitLines.isEmpty;
-    return HoomiOneUiFormSection(
+    return _FormSection(
       title: l10n.expensesFormSplitToggle,
-      description: '',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1644,7 +1612,7 @@ class _ExpensesTransactionFormScreenState
                   }),
             title: Text(
               l10n.expensesFormSplitToggle,
-              style: HoomiOneUi.mainList(context),
+              style: hText(context, 16, weight: FontWeight.w700),
             ),
           ),
           if (_splitEnabled) ...[
@@ -1653,29 +1621,40 @@ class _ExpensesTransactionFormScreenState
               _splitLineRow(l10n, categories, i),
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: TextButton.icon(
+              child: HButton.ghost(
+                small: true,
+                icon: Icons.add_rounded,
+                label: l10n.expensesFormSplitAddLine,
                 onPressed: _submitting
                     ? null
                     : () => setState(
                         () => _splitLines = [..._splitLines, _SplitLine()],
                       ),
-                icon: const Icon(Icons.add, size: 18),
-                label: Text(l10n.expensesFormSplitAddLine),
               ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
+              runSpacing: 4,
               children: [
                 Text(
                   '${l10n.expensesFormSplitRemaining}: ${_formatAmountInput(remaining)}',
-                  style: HoomiOneUi.subList(context),
+                  style: hText(
+                    context,
+                    14,
+                    weight: FontWeight.w700,
+                    color: context.glass.inkSoft,
+                  ),
                 ),
                 if (!valid)
                   Text(
                     l10n.expensesFormSplitInvalidSum,
-                    style: HoomiOneUi.subList(context)?.copyWith(
-                      color: Theme.of(context).extension<HoomiColors>()!.danger,
+                    style: hText(
+                      context,
+                      14,
+                      weight: FontWeight.w700,
+                      color: context.glass.danger.fg,
                     ),
                   ),
               ],
@@ -1704,10 +1683,7 @@ class _ExpensesTransactionFormScreenState
                   ? line.categoryId
                   : _kNoCategory,
               isExpanded: true,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                isDense: true,
-              ),
+              decoration: const InputDecoration(isDense: true),
               items: [
                 DropdownMenuItem(
                   value: _kNoCategory,
@@ -1740,7 +1716,6 @@ class _ExpensesTransactionFormScreenState
                 decimal: true,
               ),
               decoration: InputDecoration(
-                border: const OutlineInputBorder(),
                 isDense: true,
                 hintText: _formatAmountInput(0),
               ),
@@ -1767,9 +1742,8 @@ class _ExpensesTransactionFormScreenState
   // ── Section: Pictures ──────────────────────────────────────────────────────
 
   Widget _picturesSection(AppLocalizations l10n) {
-    return HoomiOneUiFormSection(
+    return _FormSection(
       title: l10n.expensesTransactionAttachmentLabel,
-      description: '',
       child: _isEdit
           ? TransactionPicturesGallery(transactionId: widget.transactionId!)
           : _queuedPicturesView(l10n),
@@ -1796,28 +1770,33 @@ class _ExpensesTransactionFormScreenState
                 ),
             ],
           ),
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed:
-                    _submitting || _queuedPictures.length >= _kMaxPictures
-                    ? null
-                    : () => _pickImageForQueue(ImageSource.gallery),
-                icon: const Icon(Icons.photo_library_outlined, size: 18),
-                label: Text(l10n.expensesTransactionAttachmentPickImage),
-              ),
+        if (_queuedPictures.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: HPlaceholder(
+              label: l10n.txFormReceiptPlaceholder,
+              height: 96,
             ),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed:
-                    _submitting || _queuedPictures.length >= _kMaxPictures
-                    ? null
-                    : () => _pickImageForQueue(ImageSource.camera),
-                icon: const Icon(Icons.camera_alt_outlined, size: 18),
-                label: Text(l10n.expensesTransactionAttachmentPickCamera),
-              ),
+          )
+        else
+          const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            HButton.glass(
+              icon: Icons.photo_library_rounded,
+              label: l10n.expensesTransactionAttachmentPickImage,
+              onPressed: _submitting || _queuedPictures.length >= _kMaxPictures
+                  ? null
+                  : () => _pickImageForQueue(ImageSource.gallery),
+            ),
+            HButton.glass(
+              icon: Icons.photo_camera_rounded,
+              label: l10n.expensesTransactionAttachmentPickCamera,
+              onPressed: _submitting || _queuedPictures.length >= _kMaxPictures
+                  ? null
+                  : () => _pickImageForQueue(ImageSource.camera),
             ),
           ],
         ),
@@ -1898,7 +1877,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final glass = context.glass;
     final state = ref.watch(tagGroupsListControllerProvider);
     final tags = state.tags;
     final groups = state.groups;
@@ -1912,21 +1891,23 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
         .toList(growable: false);
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
+        padding: const EdgeInsets.all(18),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              l10n.expensesFormTagsAddAction,
-              style: HoomiOneUi.title(context),
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.expensesFormTagsAddAction,
+                style: hText(context, 21, weight: FontWeight.w800),
+              ),
             ),
             const SizedBox(height: HoomiSpacing.md),
             TextField(
               autofocus: true,
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(Icons.search_rounded),
                 hintText: l10n.actionSearch,
-                border: const OutlineInputBorder(),
               ),
               onChanged: (v) => setState(() => _filter = v),
             ),
@@ -1943,7 +1924,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                               filterLower.isEmpty ||
                               t.name.toLowerCase().contains(filterLower),
                         ))
-                      _groupSection(context, g, colors, filterLower, tags),
+                      _groupSection(context, g, filterLower, tags),
                   const SizedBox(height: HoomiSpacing.sm),
                   Padding(
                     padding: const EdgeInsets.symmetric(
@@ -1951,7 +1932,12 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                     ),
                     child: Text(
                       l10n.expensesTagsTitle,
-                      style: HoomiOneUi.subheader(context),
+                      style: hText(
+                        context,
+                        14.5,
+                        weight: FontWeight.w800,
+                        color: glass.inkSoft,
+                      ),
                     ),
                   ),
                   for (final t in visibleOrphan)
@@ -1965,7 +1951,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                           _selected.remove(t.id);
                         }
                       }),
-                      title: Text(t.name, style: HoomiOneUi.body(context)),
+                      title: Text(t.name, style: hText(context, 15)),
                     ),
                   if (_creatingGroups.contains(_kOrphanGroupId))
                     Padding(
@@ -1980,7 +1966,6 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                               controller: _controllerFor(_draftKeyFor(null)),
                               decoration: InputDecoration(
                                 hintText: l10n.expensesFormTagsNewTagHint,
-                                border: const OutlineInputBorder(),
                                 isDense: true,
                               ),
                               onSubmitted: (_) => _createTag(groupId: null),
@@ -2014,12 +1999,11 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
               ),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () => Navigator.pop(context, _selected),
-                child: Text(l10n.apply),
-              ),
+            HButton(
+              full: true,
+              icon: Icons.check_rounded,
+              label: l10n.apply,
+              onPressed: () => Navigator.pop(context, _selected),
             ),
           ],
         ),
@@ -2030,7 +2014,6 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
   Widget _groupSection(
     BuildContext context,
     TagGroupOut group,
-    HoomiColors colors,
     String filterLower,
     List<TagOut> allTags,
   ) {
@@ -2051,9 +2034,12 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
           padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
           child: Text(
             group.name,
-            style: HoomiOneUi.subheader(
+            style: hText(
               context,
-            )?.copyWith(color: colors.inkMuted),
+              14.5,
+              weight: FontWeight.w800,
+              color: context.glass.inkSoft,
+            ),
           ),
         ),
         for (final t in tags)
@@ -2067,7 +2053,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                 _selected.remove(t.id);
               }
             }),
-            title: Text(t.name, style: HoomiOneUi.body(context)),
+            title: Text(t.name, style: hText(context, 15)),
           ),
         if (_creatingGroups.contains(group.id))
           Padding(
@@ -2080,7 +2066,6 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                     controller: _controllerFor(_draftKeyFor(group.id)),
                     decoration: InputDecoration(
                       hintText: l10n.expensesFormTagsNewTagHint,
-                      border: const OutlineInputBorder(),
                       isDense: true,
                     ),
                     onSubmitted: (v) => _createTag(groupId: group.id),
@@ -2209,7 +2194,7 @@ class _CalculatorModalState extends State<_CalculatorModal> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final display = _expression.isEmpty ? '0' : _expression;
 
@@ -2236,82 +2221,151 @@ class _CalculatorModalState extends State<_CalculatorModal> {
       '',
     ];
 
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          HoomiOneUi.minimumSideMargin,
-          HoomiSpacing.lg,
-          HoomiOneUi.minimumSideMargin,
-          HoomiSpacing.md,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.md,
+            vertical: HoomiSpacing.lg,
+          ),
+          decoration: BoxDecoration(
+            color: context.glass.field,
+            borderRadius: BorderRadius.circular(context.glass.radius),
+          ),
+          child: Text(
+            display,
+            textAlign: TextAlign.end,
+            style: hText(context, 34, weight: FontWeight.w800),
+          ),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.lg,
-              ),
-              decoration: BoxDecoration(
-                color: colors.surfaceAlt,
-                borderRadius: BorderRadius.circular(
-                  HoomiOneUi.mediumGridRadius,
+        const SizedBox(height: HoomiSpacing.md),
+        GridView.count(
+          crossAxisCount: 4,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: HoomiSpacing.xs,
+          crossAxisSpacing: HoomiSpacing.xs,
+          childAspectRatio: 1.5,
+          children: buttons.map((label) {
+            if (label.isEmpty) return const SizedBox.shrink();
+            final isOperator = _operators.contains(label);
+            final isAction = label == 'C' || label == '⌫' || label == '=';
+            return TextButton(
+              onPressed: () => _onButton(label),
+              style: TextButton.styleFrom(
+                backgroundColor: isOperator
+                    ? g.accentSoft
+                    : isAction
+                    ? g.field
+                    : null,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(g.radius * 0.6),
                 ),
               ),
               child: Text(
-                display,
-                textAlign: TextAlign.end,
-                style: HoomiOneUi.expandedTitle(
+                label,
+                style: hText(
                   context,
-                )?.copyWith(fontWeight: FontWeight.w600, color: colors.ink),
+                  22,
+                  weight: FontWeight.w700,
+                  color: isOperator ? g.accentText : g.ink,
+                ),
               ),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        HButton(
+          full: true,
+          icon: Icons.check_rounded,
+          label: l10n.expensesCalculatorConfirm,
+          onPressed: () => widget.onConfirm(_evaluate()),
+        ),
+      ],
+    );
+  }
+}
+
+/// Form section: question-style label (`ItemNew` `lbl`,
+/// `hoomi-screens1.jsx:132`) over a glass card.
+class _FormSection extends StatelessWidget {
+  const _FormSection({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 22, 4, 8),
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: hText(context, 14.5, weight: FontWeight.w800),
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            GridView.count(
-              crossAxisCount: 4,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: HoomiSpacing.xs,
-              crossAxisSpacing: HoomiSpacing.xs,
-              childAspectRatio: 1.5,
-              children: buttons.map((label) {
-                if (label.isEmpty) return const SizedBox.shrink();
-                final isOperator = _operators.contains(label);
-                final isAction = label == 'C' || label == '⌫' || label == '=';
-                return TextButton(
-                  onPressed: () => _onButton(label),
-                  style: TextButton.styleFrom(
-                    backgroundColor: isOperator
-                        ? colors.accent.withValues(alpha: 0.15)
-                        : isAction
-                        ? colors.surfaceAlt
-                        : null,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusXs,
-                      ),
-                    ),
+          ),
+        ),
+        GlassCard(padding: const EdgeInsets.all(14), child: child),
+      ],
+    );
+  }
+}
+
+/// Sticky glass Cancel / Save bar of the transaction form.
+class _SubmitBar extends StatelessWidget {
+  const _SubmitBar({
+    required this.submitting,
+    required this.submitLabel,
+    required this.cancelLabel,
+    required this.onCancel,
+    required this.onSubmit,
+  });
+
+  final bool submitting;
+  final String submitLabel;
+  final String cancelLabel;
+  final VoidCallback? onCancel;
+  final VoidCallback? onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 12),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: Row(
+              children: [
+                Expanded(
+                  child: HButton.glass(
+                    full: true,
+                    label: cancelLabel,
+                    onPressed: onCancel,
                   ),
-                  child: Text(
-                    label,
-                    style: HoomiOneUi.title(context)?.copyWith(
-                      color: isOperator ? colors.accent : colors.ink,
-                      fontWeight: FontWeight.w500,
-                    ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 2,
+                  child: HButton(
+                    full: true,
+                    icon: Icons.check_rounded,
+                    label: submitLabel,
+                    loading: submitting,
+                    onPressed: onSubmit,
                   ),
-                );
-              }).toList(),
+                ),
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () => widget.onConfirm(_evaluate()),
-                child: Text(l10n.expensesCalculatorConfirm),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

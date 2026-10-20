@@ -9,15 +9,18 @@ import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/filter_controls.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../data/subscription_tracker_list_controller.dart';
 import '../data/subscription_tracker_stats_provider.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import 'widgets/subscription_card.dart';
 import 'widgets/subscription_columns_sheet.dart';
 import 'widgets/subscription_filter_sheet.dart';
@@ -227,8 +230,6 @@ class _SubscriptionTrackerListScreenState
     );
     final sidePadding = HoomiOneUi.horizontalInset(context);
     final largeText = HoomiOneUi.isLargeText(context);
-    final showExtendedFab =
-        MediaQuery.sizeOf(context).width >= 840 && !largeText;
     final showContentControls =
         state.allSubscriptions.isNotEmpty || hasActiveFilters;
     final isInitialLoading =
@@ -246,45 +247,30 @@ class _SubscriptionTrackerListScreenState
       },
       child: FocusTraversalGroup(
         child: Scaffold(
-          appBar: AppBar(
-            title: Text(
-              l10n.subTrackerAllSubscriptions,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+          backgroundColor: Colors.transparent,
+          // BigTitle-free list (design List pattern): title in the bar.
+          appBar: shellTopBar(
+            context,
+            title: l10n.subTrackerAllSubscriptions,
             actions: [
-              IconButton(
-                icon: const Icon(Icons.file_upload_outlined),
-                tooltip: l10n.subTrackerImportTitle,
+              HIconButton(
+                icon: Icons.file_upload_outlined,
+                label: l10n.subTrackerImportTitle,
                 onPressed: () =>
                     context.push(Routes.subscriptionTrackerImport_),
               ),
-              IconButton(
-                icon: const Icon(Icons.bar_chart_outlined),
-                tooltip: l10n.subTrackerExpensesTooltip,
+              HIconButton(
+                icon: Icons.bar_chart_rounded,
+                label: l10n.subTrackerExpensesTooltip,
                 onPressed: () =>
                     context.push(Routes.subscriptionTrackerExpenses_),
               ),
             ],
           ),
-          floatingActionButton: showExtendedFab
-              ? FloatingActionButton.extended(
-                  heroTag: null,
-                  tooltip: l10n.subTrackerAddSubscription,
-                  backgroundColor: colors.accent,
-                  foregroundColor: colors.accentInk,
-                  onPressed: _openCreate,
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.subTrackerAddSubscription),
-                )
-              : FloatingActionButton(
-                  heroTag: null,
-                  tooltip: l10n.subTrackerAddSubscription,
-                  backgroundColor: colors.accent,
-                  foregroundColor: colors.accentInk,
-                  onPressed: _openCreate,
-                  child: const Icon(Icons.add),
-                ),
+          floatingActionButton: HFab(
+            label: l10n.subTrackerAddSubscription,
+            onPressed: _openCreate,
+          ),
           body: HoomiFoldAwarePane(
             child: SafeArea(
               top: false,
@@ -359,17 +345,17 @@ class _SubscriptionTrackerListScreenState
                             spacing: HoomiSpacing.sm,
                             runSpacing: HoomiSpacing.sm,
                             children: [
-                              FilledButton.icon(
+                              HButton(
                                 onPressed: _openCreate,
-                                icon: const Icon(Icons.add),
-                                label: Text(l10n.subTrackerAddSubscription),
+                                icon: Icons.add_rounded,
+                                label: l10n.subTrackerAddSubscription,
                               ),
-                              OutlinedButton.icon(
+                              HButton.tonal(
                                 onPressed: () => context.push(
                                   Routes.subscriptionTrackerImport_,
                                 ),
-                                icon: const Icon(Icons.file_upload_outlined),
-                                label: Text(l10n.subTrackerImportTitle),
+                                icon: Icons.file_upload_outlined,
+                                label: l10n.subTrackerImportTitle,
                               ),
                             ],
                           ),
@@ -397,10 +383,10 @@ class _SubscriptionTrackerListScreenState
                             icon: Icons.search_off_outlined,
                             title: l10n.subTrackerNoMatchesTitle,
                             subtitle: l10n.subTrackerNoMatchesBody,
-                            action: OutlinedButton.icon(
+                            action: HButton.tonal(
                               onPressed: _clearFilters,
-                              icon: const Icon(Icons.filter_alt_off_outlined),
-                              label: Text(l10n.subTrackerClearFilters),
+                              icon: Icons.filter_alt_off_outlined,
+                              label: l10n.subTrackerClearFilters,
                             ),
                           ),
                         )
@@ -494,7 +480,7 @@ class _SubscriptionTrackerListScreenState
               )
             : null,
         filled: true,
-        fillColor: colors.surfaceAlt,
+        fillColor: context.glass.field,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
           borderSide: BorderSide(color: colors.hairlineSoft),
@@ -511,13 +497,13 @@ class _SubscriptionTrackerListScreenState
       activeFilterCount: activeFilterCount,
       onPressed: _showFilterSheet,
     );
-    final sort = Tooltip(
-      message: l10n.subTrackerSortBy,
-      child: FilledButton.tonalIcon(
-        onPressed: _showSortSheet,
-        icon: Icon(_sortAsc ? Icons.arrow_upward : Icons.arrow_downward),
-        label: Text(subscriptionSortLabel(l10n, _sortKey)),
-      ),
+    final sort = HButton.tonal(
+      tooltip: l10n.subTrackerSortBy,
+      onPressed: _showSortSheet,
+      icon: _sortAsc
+          ? Icons.arrow_upward_rounded
+          : Icons.arrow_downward_rounded,
+      label: subscriptionSortLabel(l10n, _sortKey),
     );
     final views = HoomiViewToggle<SubscriptionViewMode>(
       options: [
@@ -546,10 +532,10 @@ class _SubscriptionTrackerListScreenState
         _savePref(Env.keySubscriptionViewMode, value.name);
       },
     );
-    final columns = ActionChip(
-      onPressed: _showColumnsSheet,
-      label: Text(l10n.subTrackerColumns),
-      avatar: const Icon(Icons.view_column_outlined, size: 18),
+    final columns = HChip(
+      onTap: _showColumnsSheet,
+      label: l10n.subTrackerColumns,
+      icon: Icons.view_column_outlined,
     );
 
     return LayoutBuilder(
@@ -615,10 +601,11 @@ class _SubscriptionTrackerListScreenState
           ),
         ),
         if (hasActiveFilters)
-          TextButton.icon(
+          HButton.ghost(
+            small: true,
             onPressed: _clearFilters,
-            icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
-            label: Text(l10n.subTrackerClearFilters),
+            icon: Icons.filter_alt_off_outlined,
+            label: l10n.subTrackerClearFilters,
           ),
       ],
     );

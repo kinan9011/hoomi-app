@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/ui/widgets/transaction_selection_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
@@ -11,13 +12,12 @@ void main() {
     home: Scaffold(body: child),
   );
 
-  ButtonStyleButton deleteButton(WidgetTester tester) =>
-      tester.widget<ButtonStyleButton>(
-        find.ancestor(
-          of: find.byIcon(Icons.delete_outline),
-          matching: find.bySubtype<ButtonStyleButton>(),
-        ),
-      );
+  HButton deleteButton(WidgetTester tester) => tester.widget<HButton>(
+    find.ancestor(
+      of: find.byIcon(Icons.delete_outline),
+      matching: find.byType(HButton),
+    ),
+  );
 
   testWidgets('Delete is enabled when count > 0', (tester) async {
     var cleared = 0;
@@ -38,7 +38,7 @@ void main() {
     await tester.pump();
     expect(deleted, 1);
 
-    await tester.tap(find.widgetWithIcon(IconButton, Icons.close));
+    await tester.tap(find.widgetWithIcon(HIconButton, Icons.close));
     await tester.pump();
     expect(cleared, 1);
   });

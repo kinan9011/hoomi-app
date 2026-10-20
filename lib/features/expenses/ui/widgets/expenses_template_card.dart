@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../expenses/models/expenses_models.dart';
 import '../../data/expenses_templates_page_controller.dart';
@@ -13,9 +14,9 @@ import '../../models/expenses_money.dart';
 
 enum _CardAction { edit, duplicate, toggleActive, delete }
 
-/// Template card driven by the parity [TemplatesPageController]. Renders
-/// transaction metadata, tags, paused/automation badges, and the action menu
-/// (edit / duplicate / pause-resume / delete).
+/// Glass template card driven by the parity [TemplatesPageController].
+/// Renders transaction metadata, tags, paused/automation pills, and the
+/// action menu (edit / duplicate / pause-resume / delete).
 class TemplateCard extends ConsumerWidget {
   const TemplateCard({super.key, required this.template});
 
@@ -59,28 +60,19 @@ class TemplateCard extends ConsumerWidget {
           );
         }
       case _CardAction.delete:
-        await showModalBottomSheet<void>(
-          context: context,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(HoomiSpacing.radiusXl),
-            ),
-          ),
-          builder: (_) => ConfirmDeleteSheet(
-            icon: Icons.delete_outline,
-            title: l10n.templatesDeleteConfirmTitle,
-            description: l10n.expensesTemplateDeleteConfirmBody(template.name),
-            destructiveLabel: l10n.templatesDeleteConfirmAction,
-            keepLabel: l10n.templatesDeleteConfirmCancel,
-            onConfirm: () async {
-              if (await notifier.delete(template.id)) {
-                messenger.showSnackBar(
-                  SnackBar(content: Text(l10n.templatesDeletedSnackbar)),
-                );
-              }
-            },
-          ),
+        final confirmed = await ConfirmDeleteSheet.show(
+          context,
+          icon: Icons.delete_outline_rounded,
+          title: l10n.templatesDeleteConfirmTitle,
+          description: l10n.expensesTemplateDeleteConfirmBody(template.name),
+          destructiveLabel: l10n.templatesDeleteConfirmAction,
+          keepLabel: l10n.templatesDeleteConfirmCancel,
         );
+        if (confirmed && await notifier.delete(template.id)) {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.templatesDeletedSnackbar)),
+          );
+        }
     }
   }
 
@@ -99,7 +91,7 @@ class TemplateCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final state = ref.watch(templatesPageControllerProvider);
 
     final account = template.accountId == null
@@ -145,226 +137,199 @@ class TemplateCard extends ConsumerWidget {
     return Semantics(
       label: template.name,
       button: true,
-      child: Material(
-        color: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          side: BorderSide(color: colors.hairlineSoft),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => _showEditSheet(context, ref),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              HoomiSpacing.md,
-              HoomiSpacing.sm,
-              HoomiSpacing.xs,
-              HoomiSpacing.md,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+      child: GlassCard(
+        onTap: () => _showEditSheet(context, ref),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 4, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    _typeIcon(context, colors),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        template.name,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: colors.ink,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                _typeIcon(g),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    template.name,
+                    style: hText(context, 16, weight: FontWeight.w700),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                PopupMenuButton<_CardAction>(
+                  key: Key('templateCard.menu.${template.id}'),
+                  tooltip: l10n.expensesTemplateActions,
+                  enabled: !busy,
+                  icon: Icon(Icons.more_horiz_rounded, color: g.inkSoft),
+                  onSelected: (a) => _onAction(context, ref, a),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: _CardAction.edit,
+                      child: ListTile(
+                        leading: const Icon(Icons.edit_outlined),
+                        title: Text(l10n.templatesEditAction),
+                        contentPadding: EdgeInsets.zero,
                       ),
                     ),
-                    PopupMenuButton<_CardAction>(
-                      key: Key('templateCard.menu.${template.id}'),
-                      tooltip: l10n.expensesTemplateActions,
-                      enabled: !busy,
-                      icon: Icon(Icons.more_vert, color: colors.inkMuted),
-                      onSelected: (a) => _onAction(context, ref, a),
-                      itemBuilder: (_) => [
-                        PopupMenuItem(
-                          value: _CardAction.edit,
-                          child: ListTile(
-                            leading: const Icon(Icons.edit_outlined),
-                            title: Text(l10n.templatesEditAction),
-                            contentPadding: EdgeInsets.zero,
+                    PopupMenuItem(
+                      value: _CardAction.duplicate,
+                      child: ListTile(
+                        leading: const Icon(Icons.copy_outlined),
+                        title: Text(l10n.templatesDuplicateAction),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    if (_isScheduled)
+                      PopupMenuItem(
+                        value: _CardAction.toggleActive,
+                        child: ListTile(
+                          leading: Icon(
+                            template.isActive
+                                ? Icons.pause_circle_outline
+                                : Icons.play_circle_outline,
                           ),
+                          title: Text(
+                            template.isActive
+                                ? l10n.expensesTemplatePause
+                                : l10n.expensesTemplateResume,
+                          ),
+                          contentPadding: EdgeInsets.zero,
                         ),
-                        PopupMenuItem(
-                          value: _CardAction.duplicate,
-                          child: ListTile(
-                            leading: const Icon(Icons.copy_outlined),
-                            title: Text(l10n.templatesDuplicateAction),
-                            contentPadding: EdgeInsets.zero,
-                          ),
+                      ),
+                    PopupMenuItem(
+                      value: _CardAction.delete,
+                      child: ListTile(
+                        leading: Icon(Icons.delete_outline, color: g.danger.fg),
+                        title: Text(
+                          l10n.templatesDeleteAction,
+                          style: TextStyle(color: g.danger.fg),
                         ),
-                        if (_isScheduled)
-                          PopupMenuItem(
-                            value: _CardAction.toggleActive,
-                            child: ListTile(
-                              leading: Icon(
-                                template.isActive
-                                    ? Icons.pause_circle_outline
-                                    : Icons.play_circle_outline,
-                              ),
-                              title: Text(
-                                template.isActive
-                                    ? l10n.expensesTemplatePause
-                                    : l10n.expensesTemplateResume,
-                              ),
-                              contentPadding: EdgeInsets.zero,
-                            ),
-                          ),
-                        PopupMenuItem(
-                          value: _CardAction.delete,
-                          child: ListTile(
-                            leading: Icon(
-                              Icons.delete_outline,
-                              color: colors.danger,
-                            ),
-                            title: Text(
-                              l10n.templatesDeleteAction,
-                              style: TextStyle(color: colors.danger),
-                            ),
-                            contentPadding: EdgeInsets.zero,
-                          ),
-                        ),
-                      ],
+                        contentPadding: EdgeInsets.zero,
+                      ),
                     ),
                   ],
                 ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  _amountLine(context, account),
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: _amountColor(colors),
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (account != null && account.id.isNotEmpty) ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    template.transactionType == TransactionType.transfer &&
-                            relatedAccount != null &&
-                            relatedAccount.id.isNotEmpty
-                        ? '${account.name} ${l10n.templatesCardRelated(relatedAccount.name)}'
-                        : l10n.templatesCardAccount(account.name),
-                    style: TextStyle(fontSize: 13, color: colors.inkMuted),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-                if (category != null && category.id.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    l10n.templatesCardCategory(category.name),
-                    style: TextStyle(fontSize: 12, color: colors.inkMuted),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-                if (template.comment.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    l10n.templatesCardComment(template.comment),
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: colors.inkSoft,
-                      fontStyle: FontStyle.italic,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-                if (_isScheduled) ...[
-                  const SizedBox(height: HoomiSpacing.sm),
-                  _scheduleLine(context, l10n, colors),
-                ],
-                const SizedBox(height: HoomiSpacing.xs),
-                Row(
-                  children: [
-                    if (!template.isActive)
-                      _badge(l10n.templatesBadgePaused, colors.warning),
-                    if (!template.isActive && template.autoExecute)
-                      const SizedBox(width: HoomiSpacing.xs),
-                    if (template.autoExecute)
-                      _badge(l10n.templatesBadgeAuto, colors.info),
-                  ],
-                ),
-                if (tags.isNotEmpty) ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Wrap(
-                    spacing: 4,
-                    runSpacing: 4,
-                    children: tags
-                        .take(3)
-                        .map((t) => _tagChip(t.name, colors))
-                        .toList(growable: false),
-                  ),
-                ] else ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    l10n.templatesCardTagsEmpty,
-                    style: TextStyle(fontSize: 11, color: colors.inkMuted),
-                  ),
-                ],
               ],
             ),
-          ),
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              _amountLine(context, account),
+              style: hText(
+                context,
+                22,
+                weight: FontWeight.w800,
+                color: _amountColor(g),
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            if (account != null && account.id.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.xs),
+              Text(
+                template.transactionType == TransactionType.transfer &&
+                        relatedAccount != null &&
+                        relatedAccount.id.isNotEmpty
+                    ? '${account.name} ${l10n.templatesCardRelated(relatedAccount.name)}'
+                    : l10n.templatesCardAccount(account.name),
+                style: hText(context, 13.5, color: g.inkSoft),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+            if (category != null && category.id.isNotEmpty) ...[
+              const SizedBox(height: 2),
+              Text(
+                l10n.templatesCardCategory(category.name),
+                style: hText(context, 13, color: g.inkSoft),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+            if (template.comment.isNotEmpty) ...[
+              const SizedBox(height: 2),
+              Text(
+                l10n.templatesCardComment(template.comment),
+                style: hText(
+                  context,
+                  13,
+                  color: g.inkSoft,
+                ).copyWith(fontStyle: FontStyle.italic),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+            if (_isScheduled) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              _scheduleLine(context, l10n, g),
+            ],
+            if (!template.isActive || template.autoExecute) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  if (!template.isActive)
+                    HPill(
+                      label: l10n.templatesBadgePaused,
+                      tone: HTone.warn,
+                      icon: Icons.pause_rounded,
+                    ),
+                  if (template.autoExecute)
+                    HPill(
+                      label: l10n.templatesBadgeAuto,
+                      icon: Icons.bolt_rounded,
+                    ),
+                ],
+              ),
+            ],
+            if (tags.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.xs),
+              Wrap(
+                spacing: 4,
+                runSpacing: 4,
+                children: tags
+                    .take(3)
+                    .map((t) => _tagChip(context, t.name, g))
+                    .toList(growable: false),
+              ),
+            ] else ...[
+              const SizedBox(height: HoomiSpacing.xs),
+              Text(
+                l10n.templatesCardTagsEmpty,
+                style: hText(context, 12, color: g.inkMuted),
+              ),
+            ],
+          ],
         ),
       ),
     );
   }
 
-  Widget _typeIcon(BuildContext context, HoomiColors colors) {
-    final IconData icon;
-    final Color color;
-    switch (template.transactionType) {
-      case TransactionType.income:
-        icon = Icons.arrow_downward;
-        color = colors.success;
-      case TransactionType.expense:
-        icon = Icons.arrow_upward;
-        color = colors.danger;
-      case TransactionType.transfer:
-        icon = Icons.swap_horiz;
-        color = colors.info;
-      case TransactionType.modifyBalance:
-        icon = Icons.tune;
-        color = colors.warning;
-    }
+  Widget _typeIcon(HoomiGlass g) {
+    final (IconData icon, HoomiTone tone) = switch (template.transactionType) {
+      TransactionType.income => (Icons.arrow_downward_rounded, g.ok),
+      TransactionType.expense => (Icons.arrow_upward_rounded, g.danger),
+      TransactionType.transfer => (Icons.swap_horiz_rounded, g.info),
+      TransactionType.modifyBalance => (Icons.tune_rounded, g.warn),
+    };
     return Container(
-      width: 40,
-      height: 40,
+      width: 44,
+      height: 44,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        color: tone.bg,
+        borderRadius: BorderRadius.circular(14),
       ),
-      child: Icon(icon, size: 20, color: color),
+      child: Icon(icon, size: 22, color: tone.fg),
     );
   }
 
-  Color _amountColor(HoomiColors colors) {
-    switch (template.transactionType) {
-      case TransactionType.income:
-        return colors.success;
-      case TransactionType.expense:
-      case TransactionType.modifyBalance:
-        return colors.danger;
-      case TransactionType.transfer:
-        return colors.info;
-    }
-  }
+  Color _amountColor(HoomiGlass g) => switch (template.transactionType) {
+    TransactionType.income => g.ok.fg,
+    TransactionType.expense || TransactionType.modifyBalance => g.danger.fg,
+    TransactionType.transfer => g.info.fg,
+  };
 
+  /// Design `eur(n, sign)`: `+` for income, `−` (U+2212) for expenses.
   String _amountLine(BuildContext context, AccountOut? account) {
     // Wire amount is minor units (cents).
     final amount = formatExpensesMoney(
@@ -372,21 +337,17 @@ class TemplateCard extends ConsumerWidget {
       templateAmountMajor(template.amount),
       currency: account == null || account.id.isEmpty ? null : account.currency,
     );
-    switch (template.transactionType) {
-      case TransactionType.income:
-        return '+$amount';
-      case TransactionType.expense:
-        return '-$amount';
-      case TransactionType.modifyBalance:
-      case TransactionType.transfer:
-        return amount;
-    }
+    return switch (template.transactionType) {
+      TransactionType.income => '+$amount',
+      TransactionType.expense => '\u2212$amount',
+      TransactionType.modifyBalance || TransactionType.transfer => amount,
+    };
   }
 
   Widget _scheduleLine(
     BuildContext context,
     AppLocalizations l10n,
-    HoomiColors colors,
+    HoomiGlass g,
   ) {
     var label = describeTemplateFrequency(
       l10n,
@@ -402,12 +363,12 @@ class TemplateCard extends ConsumerWidget {
     }
     return Row(
       children: [
-        Icon(Icons.schedule, size: 14, color: colors.inkMuted),
-        const SizedBox(width: 4),
+        Icon(Icons.schedule_rounded, size: 16, color: g.inkMuted),
+        const SizedBox(width: 6),
         Expanded(
           child: Text(
             label,
-            style: TextStyle(fontSize: 12, color: colors.inkMuted),
+            style: hText(context, 13, color: g.inkSoft),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -416,39 +377,16 @@ class TemplateCard extends ConsumerWidget {
     );
   }
 
-  Widget _badge(String label, Color background) {
+  Widget _tagChip(BuildContext context, String label, HoomiGlass g) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: background.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-        border: Border.all(color: background.withValues(alpha: 0.5)),
+        color: g.accentSoft,
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
         label,
-        style: TextStyle(
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-          color: background,
-        ),
-      ),
-    );
-  }
-
-  Widget _tagChip(String label, HoomiColors colors) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: colors.accentSoft,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 10,
-          color: colors.accent,
-          fontWeight: FontWeight.w600,
-        ),
+        style: hText(context, 12, weight: FontWeight.w700, color: g.accentText),
       ),
     );
   }

@@ -13,13 +13,17 @@ import '../../../dashboard/ui/widgets/analytics_lent_card.dart';
 import '../../../dashboard/ui/widgets/analytics_line_card.dart';
 import '../../../dashboard/ui/widgets/analytics_list_card.dart';
 import '../../../dashboard/ui/widgets/analytics_section_shell.dart';
+import 'reports_summary_cards.dart';
 
-/// Insurance/BOM/label reports are on-demand exports; this section is the
-/// "how is my stuff doing" view — item-value analytics that used to live on
-/// the dashboard (Wave 3: wired into Reports, since that's where insights
-/// about owned items belong, not the home hub).
+/// The Reports "Summary" tab (`hoomi-screens3.jsx:203`): what the household
+/// owns is worth by room, this month's budgets, warranties ending soon, then
+/// the item-value analytics moved here from the dashboard (Wave 3). Each card
+/// loads and retries on its own.
 class ReportsInsightsSection extends ConsumerWidget {
-  const ReportsInsightsSection({super.key});
+  const ReportsInsightsSection({super.key, this.showSpending = false});
+
+  /// Adds "Spending this month" — only when Expenses is usable.
+  final bool showSpending;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,10 +37,17 @@ class ReportsInsightsSection extends ConsumerWidget {
       ),
     );
     final currencyCode = currency == null || currency.isEmpty ? null : currency;
+    // Decided here, not inside the card, so an empty card never takes a grid
+    // slot (an extra gap, or a later pop-in shifting the second column).
+    final spending =
+        showSpending &&
+        reportsSpendingVisible(ref.watch(reportsBudgetsProvider));
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return ReportsCardGrid(
       children: [
+        ReportsWorthCard(currencyCode: currencyCode),
+        if (spending) const ReportsSpendingCard(),
+        const ReportsWarrantiesCard(),
         AnalyticsSectionShell<ValueOverTime>(
           title: l10n.analyticsTotalValueOverTimeTitle,
           section: state.valueOverTime,
@@ -49,13 +60,6 @@ class ReportsInsightsSection extends ConsumerWidget {
           builder: (data) =>
               AnalyticsLineCard(data: data, currencyCode: currencyCode),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        AnalyticsLentCard(
-          section: state.activeLending,
-          title: l10n.analyticsLentItemsTitle,
-          onRetry: controller.reloadActiveLending,
-        ),
-        const SizedBox(height: HoomiSpacing.md),
         AnalyticsSectionShell<List<TagStat>>(
           title: l10n.analyticsCategoryValueTitle,
           section: state.tagStats,
@@ -67,19 +71,6 @@ class ReportsInsightsSection extends ConsumerWidget {
             stats: [for (final t in data) (name: t.name, total: t.total)],
           ),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        AnalyticsSectionShell<List<LocationStat>>(
-          title: l10n.analyticsLocationValueTitle,
-          section: state.locationStats,
-          onRetry: controller.reloadLocationStats,
-          emptyMessage: l10n.analyticsLocationEmpty,
-          builder: (data) => AnalyticsDonutCard(
-            currencyCode: currencyCode,
-            title: l10n.analyticsLocationValueTitle,
-            stats: [for (final t in data) (name: t.name, total: t.total)],
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
         AnalyticsSectionShell<List<ItemSummary>>(
           title: l10n.analyticsTopItemsTitle,
           section: state.mostExpensive,
@@ -88,21 +79,11 @@ class ReportsInsightsSection extends ConsumerWidget {
           builder: (data) =>
               AnalyticsListCard(items: data, currencyCode: currencyCode),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        AnalyticsSectionShell<List<ItemSummary>>(
-          title: l10n.analyticsWarrantyExpiringTitle,
-          subtitle: l10n.analyticsWarrantyExpiringSubtitle,
-          section: state.warrantyExpiring,
-          onRetry: controller.reloadWarrantyExpiring,
-          emptyMessage: l10n.analyticsWarrantyExpiringEmpty,
-          builder: (data) => AnalyticsListCard(
-            currencyCode: currencyCode,
-            items: data,
-            showRank: false,
-            warrantyMode: true,
-          ),
+        AnalyticsLentCard(
+          section: state.activeLending,
+          title: l10n.analyticsLentItemsTitle,
+          onRetry: controller.reloadActiveLending,
         ),
-        const SizedBox(height: HoomiSpacing.md),
         AnalyticsSectionShell<List<MaintenanceCostByPeriod>>(
           title: l10n.analyticsMaintenanceCostsTitle,
           section: state.maintenanceCosts,
@@ -114,6 +95,53 @@ class ReportsInsightsSection extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Cards in one column, or two when there is room (design
+/// `gridTemplateColumns: desk ? '1fr 1fr' : '1fr'`). Two columns fill
+/// alternately so each keeps its own height.
+class ReportsCardGrid extends StatelessWidget {
+  const ReportsCardGrid({super.key, required this.children});
+
+  final List<Widget> children;
+
+  static const double twoColumnWidth = 640;
+  static const double _gap = 12;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < twoColumnWidth) return _column(children);
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _column([
+                for (var i = 0; i < children.length; i += 2) children[i],
+              ]),
+            ),
+            const SizedBox(width: _gap),
+            Expanded(
+              child: _column([
+                for (var i = 1; i < children.length; i += 2) children[i],
+              ]),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  static Widget _column(List<Widget> cards) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (var i = 0; i < cards.length; i++) ...[
+        if (i > 0) const SizedBox(height: _gap),
+        cards[i],
+      ],
+    ],
+  );
 }
 
 class _PeriodChips extends StatelessWidget {
@@ -141,7 +169,7 @@ class _PeriodChips extends StatelessWidget {
           children: [
             for (final entry in labels.entries)
               Padding(
-                padding: const EdgeInsets.only(right: HoomiSpacing.xs),
+                padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.xs),
                 child: ChoiceChip(
                   label: Text(entry.value),
                   selected: period == entry.key,

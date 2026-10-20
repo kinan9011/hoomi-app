@@ -77,7 +77,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Shortfall'), findsOneWidget);
-    expect(find.textContaining('-3.50'), findsOneWidget);
+    expect(find.textContaining('\u22123.50'), findsOneWidget);
   });
 
   testWidgets('shows unknown status when stats missing', (tester) async {

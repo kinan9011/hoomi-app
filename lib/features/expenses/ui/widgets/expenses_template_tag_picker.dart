@@ -8,8 +8,9 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../data/expenses_templates_page_controller.dart';
@@ -49,7 +50,7 @@ class TemplateTagPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final grouped = _groupById();
     final orderedGroups = <MapEntry<String?, List<TagOut>>>[
       for (final g in tagGroups)
@@ -68,7 +69,7 @@ class TemplateTagPicker extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
         child: Text(
           l10n.templatesCardTagsEmpty,
-          style: TextStyle(color: colors.inkMuted, fontSize: 12),
+          style: hText(context, 13, color: g.inkMuted),
         ),
       );
     }
@@ -117,7 +118,7 @@ class _GroupSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final selectedCount = tags.where((t) => selectedIds.contains(t.id)).length;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
@@ -130,35 +131,29 @@ class _GroupSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   groupName,
-                  style: TextStyle(
-                    color: colors.ink,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: hText(context, 14, weight: FontWeight.w700),
                 ),
               ),
               if (selectedCount > 0)
                 Text(
                   l10n.templatesTagsSelectedCount(selectedCount),
-                  style: TextStyle(color: colors.inkMuted, fontSize: 12),
+                  style: hText(context, 12.5, color: g.inkMuted),
                 ),
             ],
           ),
-          const SizedBox(height: HoomiSpacing.xs),
+          const SizedBox(height: HoomiSpacing.sm),
           Wrap(
-            spacing: HoomiSpacing.xs,
-            runSpacing: HoomiSpacing.xs,
-            children: tags
-                .map(
-                  (t) => FilterChip(
-                    label: Text(t.name),
-                    selected: selectedIds.contains(t.id),
-                    selectedColor: colors.accent.withValues(alpha: 0.15),
-                    checkmarkColor: colors.accent,
-                    onSelected: (_) => onToggle(t.id),
-                  ),
-                )
-                .toList(),
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              for (final t in tags)
+                HChip(
+                  label: t.name,
+                  icon: selectedIds.contains(t.id) ? Icons.check_rounded : null,
+                  selected: selectedIds.contains(t.id),
+                  onTap: () => onToggle(t.id),
+                ),
+            ],
           ),
         ],
       ),

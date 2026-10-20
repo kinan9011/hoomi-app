@@ -2,79 +2,98 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/theme/hoomi_glass.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../data/transaction_pictures_controller.dart';
 import '../models/expenses_models.dart';
 
 /// Pictures gallery for a transaction (Phase 107 — UI-10). Lists uploaded
 /// pictures, supports add (gallery/camera) and delete-with-confirm.
 class TransactionPicturesGallery extends ConsumerWidget {
-  const TransactionPicturesGallery({super.key, required this.transactionId});
+  const TransactionPicturesGallery({
+    super.key,
+    required this.transactionId,
+    this.title,
+    this.emptyLabel,
+  });
 
   final String transactionId;
+
+  /// Header text; defaults to "Pictures".
+  final String? title;
+
+  /// Empty placeholder text; defaults to "No pictures yet".
+  final String? emptyLabel;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(
       transactionPicturesControllerProvider(transactionId),
     );
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(
-              child: Text(
-                l10n.expensesPicturesTitle,
-                overflow: TextOverflow.ellipsis,
-                style: HoomiOneUi.title(context)?.copyWith(color: colors.ink),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 0, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title ?? l10n.expensesPicturesTitle,
+                    overflow: TextOverflow.ellipsis,
+                    style: hText(
+                      context,
+                      18,
+                      weight: FontWeight.w800,
+                      letterSpacing: -0.2,
+                    ),
+                  ),
+                ),
               ),
-            ),
-            Row(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.photo_library_outlined),
-                  tooltip: l10n.expensesPicturesAddGallery,
-                  onPressed: state.uploading
-                      ? null
-                      : () => _pickAndUpload(
-                          context,
-                          ref,
-                          l10n,
-                          ImageSource.gallery,
-                        ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.camera_alt_outlined),
-                  tooltip: l10n.expensesPicturesAddCamera,
-                  onPressed: state.uploading
-                      ? null
-                      : () => _pickAndUpload(
-                          context,
-                          ref,
-                          l10n,
-                          ImageSource.camera,
-                        ),
-                ),
-              ],
-            ),
-          ],
+              HIconButton(
+                icon: Icons.photo_library_outlined,
+                label: l10n.expensesPicturesAddGallery,
+                onPressed: state.uploading
+                    ? null
+                    : () => _pickAndUpload(
+                        context,
+                        ref,
+                        l10n,
+                        ImageSource.gallery,
+                      ),
+              ),
+              const SizedBox(width: 8),
+              HIconButton(
+                icon: Icons.camera_alt_outlined,
+                label: l10n.expensesPicturesAddCamera,
+                onPressed: state.uploading
+                    ? null
+                    : () => _pickAndUpload(
+                        context,
+                        ref,
+                        l10n,
+                        ImageSource.camera,
+                      ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: HoomiSpacing.sm),
         if (state.uploading)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-            child: LinearProgressIndicator(),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(99),
+              child: const LinearProgressIndicator(minHeight: 4),
+            ),
           ),
         if (state.status == TransactionPicturesStatus.loading)
           const LoadingView()
@@ -89,16 +108,20 @@ class TransactionPicturesGallery extends ConsumerWidget {
             retryLabel: l10n.commonRetry,
           )
         else if (state.pictures.isEmpty)
-          EmptyStateView(
-            icon: Icons.image_outlined,
-            title: l10n.expensesPicturesEmpty,
+          HPlaceholder(
+            label: emptyLabel ?? l10n.expensesPicturesEmpty,
+            height: 140,
           )
         else
-          ...state.pictures.map(
-            (pic) => _PictureCard(
-              picture: pic,
-              onDelete: () => _confirmDeleteSheet(context, ref, l10n, pic),
-            ),
+          GlassList(
+            children: [
+              for (final (i, pic) in state.pictures.indexed)
+                _PictureRow(
+                  picture: pic,
+                  divider: i > 0,
+                  onDelete: () => _confirmDelete(context, ref, l10n, pic),
+                ),
+            ],
           ),
       ],
     );
@@ -127,52 +150,21 @@ class TransactionPicturesGallery extends ConsumerWidget {
     }
   }
 
-  Future<void> _confirmDeleteSheet(
+  Future<void> _confirmDelete(
     BuildContext context,
     WidgetRef ref,
     AppLocalizations l10n,
     PictureOut pic,
   ) async {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.expensesPictureDeleteTitle,
-                style: HoomiOneUi.title(ctx),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.expensesPictureDeleteBody,
-                style: HoomiOneUi.body(ctx),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.xl),
-              FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: colors.danger),
-                onPressed: () => Navigator.pop(ctx, true),
-                child: Text(l10n.expensesPictureDeleteConfirm),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              FilledButton.tonal(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: Text(l10n.expensesPictureDeleteCancel),
-              ),
-            ],
-          ),
-        ),
-      ),
+    final confirmed = await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_outline_rounded,
+      title: l10n.expensesPictureDeleteTitle,
+      description: l10n.expensesPictureDeleteBody,
+      destructiveLabel: l10n.expensesPictureDeleteConfirm,
+      keepLabel: l10n.expensesPictureDeleteCancel,
     );
-    if (confirmed != true) return;
+    if (!confirmed) return;
     try {
       await ref
           .read(transactionPicturesControllerProvider(transactionId).notifier)
@@ -186,62 +178,38 @@ class TransactionPicturesGallery extends ConsumerWidget {
   }
 }
 
-class _PictureCard extends StatelessWidget {
-  const _PictureCard({required this.picture, required this.onDelete});
+class _PictureRow extends StatelessWidget {
+  const _PictureRow({
+    required this.picture,
+    required this.divider,
+    required this.onDelete,
+  });
 
   final PictureOut picture;
+  final bool divider;
   final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final filename = picture.originalFilename.isEmpty
         ? picture.id
         : picture.originalFilename;
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      child: HoomiOneUiInteractionBlock(
-        padding: const EdgeInsets.all(HoomiSpacing.sm),
-        child: Row(
-          children: [
-            CircleAvatar(
-              backgroundColor: colors.surfaceAlt,
-              foregroundColor: colors.inkSoft,
-              radius: 20,
-              child: const Icon(Icons.receipt_long_outlined, size: 20),
-            ),
-            const SizedBox(width: HoomiSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    filename,
-                    overflow: TextOverflow.ellipsis,
-                    style: HoomiOneUi.mainList(
-                      context,
-                    )?.copyWith(color: colors.ink, fontWeight: FontWeight.w500),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    picture.mimeType,
-                    style: HoomiOneUi.subList(
-                      context,
-                    )?.copyWith(color: colors.inkMuted),
-                  ),
-                ],
-              ),
-            ),
-            IconButton(
-              icon: Icon(Icons.delete_outline, color: colors.danger, size: 20),
-              tooltip:
-                  AppLocalizations.of(context)?.expensesPictureDeleteConfirm ??
-                  'Delete',
-              onPressed: onDelete,
-            ),
-          ],
-        ),
+    return HRow(
+      divider: divider,
+      leading: HThumb(
+        icon: Icons.receipt_long_outlined,
+        hue: HoomiModule.expenses.hue,
+        size: 42,
+      ),
+      title: Text(filename, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(picture.mimeType),
+      trailing: IconButton(
+        tooltip: AppLocalizations.of(context)!.expensesPictureDeleteConfirm,
+        constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+        icon: Icon(Icons.delete_outline, color: g.danger.fg, size: 20),
+        onPressed: onDelete,
       ),
     );
   }

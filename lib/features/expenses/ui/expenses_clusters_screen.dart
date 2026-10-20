@@ -12,14 +12,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/routing/generated/manifest.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/clusters_controller.dart';
 import '../models/expenses_v23_models.dart';
 
@@ -48,89 +50,76 @@ class _ExpensesClustersScreenState
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(clustersListControllerProvider);
     final controller = ref.read(clustersListControllerProvider.notifier);
-
-    return Scaffold(
-      appBar: widget.showAppBar
-          ? AppBar(
-              title: Text(l10n.expensesClustersTitle),
-              actions: [
-                IconButton(
-                  tooltip: l10n.expensesNormalizationRulesTitle,
-                  icon: const Icon(Icons.rule_outlined),
-                  onPressed: () =>
-                      context.push(Routes.expensesNormalizationRules_),
-                ),
-              ],
-            )
-          : null,
-      body: SafeArea(
-        top: !widget.showAppBar,
-        child: Column(
-          children: [
-            _StatusFilterBar(
-              value: state.statusFilter,
-              onChanged: controller.setStatusFilter,
-            ),
-            Expanded(child: _body(context, state, l10n, controller)),
-          ],
+    final top = widget.showAppBar
+        ? shellTopBar(
+            context,
+            actions: [
+              HIconButton(
+                icon: Icons.rule_rounded,
+                label: l10n.expensesNormalizationRulesTitle,
+                onPressed: () =>
+                    context.push(Routes.expensesNormalizationRules_),
+              ),
+            ],
+          )
+        : null;
+    final header = <Widget>[
+      if (widget.showAppBar)
+        BigTitle(
+          title: l10n.expensesClustersTitle,
+          module: HoomiModule.expenses,
         ),
+      _StatusFilterBar(
+        value: state.statusFilter,
+        onChanged: controller.setStatusFilter,
       ),
-    );
-  }
+    ];
 
-  Widget _body(
-    BuildContext context,
-    ClustersListState state,
-    AppLocalizations l10n,
-    ClustersListController controller,
-  ) {
-    switch (state.status) {
-      case ClustersListStatus.idle:
-      case ClustersListStatus.loading:
-        return const LoadingView();
-      case ClustersListStatus.error:
-        return ErrorView(
-          message: l10n.expensesClustersLoadError,
-          onRetry: controller.load,
-        );
-      case ClustersListStatus.loaded:
-        return RefreshIndicator(
-          onRefresh: controller.load,
-          child: state.clusters.isEmpty
-              // Scrollable so pull-to-refresh also works on the empty state.
-              ? LayoutBuilder(
-                  builder: (context, constraints) => SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: constraints.maxHeight,
-                      ),
-                      child: Center(
-                        child: EmptyStateView(
-                          icon: Icons.scatter_plot_outlined,
-                          title: l10n.expensesClustersEmpty,
-                        ),
-                      ),
-                    ),
-                  ),
-                )
-              : _list(state.clusters, l10n),
-        );
+    final Widget body;
+    if (state.status == ClustersListStatus.loaded) {
+      // Scrollable either way so pull-to-refresh also works when empty.
+      body = GlassScreen(
+        top: top,
+        onRefresh: controller.load,
+        children: [
+          ...header,
+          if (state.clusters.isEmpty)
+            EmptyStateView(
+              icon: Icons.scatter_plot_outlined,
+              title: l10n.expensesClustersEmpty,
+            )
+          else
+            for (final c in state.clusters)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _ClusterCard(cluster: c, l10n: l10n),
+              ),
+        ],
+      );
+    } else {
+      body = Column(
+        children: [
+          ?top,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: header,
+            ),
+          ),
+          Expanded(
+            child: state.status == ClustersListStatus.error
+                ? ErrorView(
+                    message: l10n.expensesClustersLoadError,
+                    onRetry: controller.load,
+                  )
+                : const LoadingView(),
+          ),
+        ],
+      );
     }
-  }
 
-  Widget _list(List<MerchantClusterOut> clusters, AppLocalizations l10n) {
-    return HoomiOneUiResponsiveContent(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-      child: ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-        itemCount: clusters.length,
-        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-        itemBuilder: (context, i) =>
-            _ClusterCard(cluster: clusters[i], l10n: l10n),
-      ),
-    );
+    return Scaffold(backgroundColor: Colors.transparent, body: body);
   }
 }
 
@@ -144,23 +133,19 @@ class _StatusFilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
-      ),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Semantics(
+        container: true,
+        label: l10n.expensesClustersStatusFilter,
         child: Wrap(
-          spacing: HoomiSpacing.xs,
-          runSpacing: HoomiSpacing.xs,
-          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            Text(l10n.expensesClustersStatusFilter),
             for (final o in _kClusterStatuses)
-              ChoiceChip(
-                label: Text(_statusLabel(l10n, o)),
+              HChip(
+                label: _statusLabel(l10n, o),
                 selected: o == value,
-                onSelected: (_) => onChanged(o),
+                onTap: () => onChanged(o),
               ),
           ],
         ),
@@ -177,97 +162,97 @@ class _ClusterCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final action = ref.watch(clusterActionControllerProvider);
     // One mutation at a time across the list.
     final anyBusy = action.inFlightId != null;
     final isBusy = action.inFlightId == cluster.id;
     final hiddenSamples = cluster.sampleMerchants.length - 5;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              cluster.canonicalName.isEmpty
-                  ? l10n.expensesClusterUnnamed
-                  : cluster.canonicalName,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
+    final g = context.glass;
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              HThumb(
+                icon: Icons.storefront_rounded,
+                hue: HoomiModule.expenses.hue,
+                size: 44,
               ),
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              l10n.expensesClusterMembers(
-                cluster.memberCount,
-                cluster.transactionCount,
-              ),
-              style: theme.textTheme.bodySmall,
-            ),
-            if (cluster.sampleMerchants.isNotEmpty) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              Wrap(
-                spacing: HoomiSpacing.xs,
-                runSpacing: HoomiSpacing.xs,
-                children: [
-                  for (final m in cluster.sampleMerchants.take(5))
-                    Chip(
-                      label: Text(
-                        m,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                      visualDensity: VisualDensity.compact,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      cluster.canonicalName.isEmpty
+                          ? l10n.expensesClusterUnnamed
+                          : cluster.canonicalName,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: hText(context, 16, weight: FontWeight.w700),
                     ),
-                  if (hiddenSamples > 0)
-                    Chip(
-                      label: Text(
-                        l10n.expensesClusterSampleMore(hiddenSamples),
-                        style: theme.textTheme.bodySmall,
+                    Text(
+                      l10n.expensesClusterMembers(
+                        cluster.memberCount,
+                        cluster.transactionCount,
                       ),
-                      visualDensity: VisualDensity.compact,
+                      style: hText(context, 14, color: g.inkSoft),
                     ),
-                ],
+                  ],
+                ),
               ),
             ],
-            const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+          ),
+          if (cluster.sampleMerchants.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
               children: [
-                if (cluster.status == 'pending') ...[
-                  TextButton(
-                    onPressed: anyBusy
-                        ? null
-                        : () => _onReject(context, ref, cluster.id),
-                    child: Text(l10n.expensesImportClustersReject),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  FilledButton.icon(
-                    onPressed: anyBusy
-                        ? null
-                        : () => _onAccept(context, ref, cluster),
-                    icon: isBusy
-                        ? const SizedBox.square(
-                            dimension: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.check),
-                    label: Text(l10n.expensesImportClustersAccept),
-                  ),
-                ] else
-                  Chip(
-                    label: Text(_statusLabel(l10n, cluster.status)),
-                    visualDensity: VisualDensity.compact,
-                  ),
+                for (final m in cluster.sampleMerchants.take(5))
+                  HPill(label: m),
+                if (hiddenSamples > 0)
+                  HPill(label: l10n.expensesClusterSampleMore(hiddenSamples)),
               ],
             ),
           ],
-        ),
+          const SizedBox(height: 12),
+          if (cluster.status == 'pending')
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                HButton.glass(
+                  small: true,
+                  label: l10n.expensesImportClustersReject,
+                  onPressed: anyBusy
+                      ? null
+                      : () => _onReject(context, ref, cluster.id),
+                ),
+                HButton(
+                  small: true,
+                  icon: Icons.check_rounded,
+                  label: l10n.expensesImportClustersAccept,
+                  loading: isBusy,
+                  onPressed: anyBusy
+                      ? null
+                      : () => _onAccept(context, ref, cluster),
+                ),
+              ],
+            )
+          else
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: HPill(
+                label: _statusLabel(l10n, cluster.status),
+                tone: cluster.status == 'accepted' ? HTone.ok : HTone.warn,
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -280,8 +265,9 @@ class _ClusterCard extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final controller = ref.read(clusterActionControllerProvider.notifier);
     final list = ref.read(clustersListControllerProvider.notifier);
-    final accepted = await showDialog<(String, String?)>(
-      context: context,
+    final accepted = await showGlassSheet<(String, String?)>(
+      context,
+      title: l10n.expensesClusterAcceptTitle,
       builder: (_) => _AcceptClusterDialog(cluster: cluster),
     );
     if (accepted == null) return;
@@ -380,59 +366,55 @@ class _AcceptClusterDialogState extends ConsumerState<_AcceptClusterDialog> {
     final l10n = AppLocalizations.of(context)!;
     final categories =
         ref.watch(clusterCategoryOptionsProvider).valueOrNull ?? const [];
-    return AlertDialog(
-      title: Text(l10n.expensesClusterAcceptTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: _name,
-              autofocus: true,
-              maxLength: 128,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _submit(l10n),
-              onChanged: (_) {
-                if (_error != null) setState(() => _error = null);
-              },
-              decoration: InputDecoration(
-                labelText: l10n.expensesClusterAcceptCanonicalNameLabel,
-                errorText: _error,
-                border: const OutlineInputBorder(),
-              ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _name,
+          autofocus: true,
+          maxLength: 128,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _submit(l10n),
+          onChanged: (_) {
+            if (_error != null) setState(() => _error = null);
+          },
+          decoration: InputDecoration(
+            labelText: l10n.expensesClusterAcceptCanonicalNameLabel,
+            errorText: _error,
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        DropdownButtonFormField<String?>(
+          initialValue: _categoryId,
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: l10n.expensesClusterAcceptCategoryLabel,
+          ),
+          items: [
+            DropdownMenuItem<String?>(
+              value: null,
+              child: Text(l10n.expensesFormCategoryNone),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            DropdownButtonFormField<String?>(
-              initialValue: _categoryId,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.expensesClusterAcceptCategoryLabel,
-                border: const OutlineInputBorder(),
+            for (final c in categories)
+              DropdownMenuItem<String?>(
+                value: c.id,
+                child: Text(c.name, overflow: TextOverflow.ellipsis),
               ),
-              items: [
-                DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text(l10n.expensesFormCategoryNone),
-                ),
-                for (final c in categories)
-                  DropdownMenuItem<String?>(
-                    value: c.id,
-                    child: Text(c.name, overflow: TextOverflow.ellipsis),
-                  ),
-              ],
-              onChanged: (v) => setState(() => _categoryId = v),
-            ),
           ],
+          onChanged: (v) => setState(() => _categoryId = v),
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
+        const SizedBox(height: 20),
+        HButton(
+          full: true,
+          label: l10n.expensesImportClustersAccept,
           onPressed: () => _submit(l10n),
-          child: Text(l10n.expensesImportClustersAccept),
+        ),
+        const SizedBox(height: 8),
+        HButton.ghost(
+          full: true,
+          label: l10n.commonCancel,
+          onPressed: () => Navigator.of(context).pop(),
         ),
       ],
     );
@@ -451,91 +433,99 @@ class ExpensesNormalizationRulesScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(normalizationRulesControllerProvider);
     final controller = ref.read(normalizationRulesControllerProvider.notifier);
-
-    return Scaffold(
-      appBar: showAppBar
-          ? AppBar(title: Text(l10n.expensesNormalizationRulesTitle))
-          : null,
-      body: SafeArea(
-        top: !showAppBar,
-        child: Column(
-          children: [
-            SwitchListTile(
-              title: Text(l10n.expensesNormalizationRulesActiveToggle),
+    final top = showAppBar ? shellTopBar(context) : null;
+    final header = <Widget>[
+      if (showAppBar)
+        BigTitle(
+          title: l10n.expensesNormalizationRulesTitle,
+          module: HoomiModule.expenses,
+        ),
+      GlassList(
+        children: [
+          HRow(
+            title: Text(l10n.expensesNormalizationRulesActiveToggle),
+            onTap: () => controller.setActive(!state.active),
+            trailing: HToggle(
               value: state.active,
               onChanged: controller.setActive,
+              semanticLabel: l10n.expensesNormalizationRulesActiveToggle,
             ),
-            Expanded(child: _body(context, state, l10n, controller)),
-          ],
+          ),
+        ],
+      ),
+      const SizedBox(height: 16),
+    ];
+
+    final Widget body;
+    if (state.status == NormalizationRulesStatus.loaded) {
+      body = GlassScreen(
+        top: top,
+        onRefresh: controller.load,
+        children: [
+          ...header,
+          if (state.rules.isEmpty)
+            EmptyStateView(
+              icon: Icons.rule_outlined,
+              title: l10n.expensesNormalizationRulesEmpty,
+            )
+          else
+            GlassList(
+              children: [for (final rule in state.rules) _RuleRow(rule: rule)],
+            ),
+        ],
+      );
+    } else {
+      body = Column(
+        children: [
+          ?top,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: header,
+            ),
+          ),
+          Expanded(
+            child: state.status == NormalizationRulesStatus.error
+                ? ErrorView(
+                    message: l10n.expensesNormalizationRulesLoadError,
+                    onRetry: controller.load,
+                  )
+                : const LoadingView(),
+          ),
+        ],
+      );
+    }
+    return Scaffold(backgroundColor: Colors.transparent, body: body);
+  }
+}
+
+class _RuleRow extends StatelessWidget {
+  const _RuleRow({required this.rule});
+
+  final NormalizationRuleOut rule;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    return HRow(
+      title: Text(rule.replacement, maxLines: 1),
+      subtitle: Text(
+        '${l10n.expensesNormalizationRulesColPattern}: '
+        '${rule.pattern.join(' · ')}',
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+      ),
+      trailing: Tooltip(
+        message: rule.active
+            ? l10n.expensesNormalizationRulesActiveToggle
+            : l10n.notifierIsInactive,
+        child: Icon(
+          rule.active ? Icons.check_circle_rounded : Icons.cancel_outlined,
+          color: rule.active ? g.ok.fg : g.inkMuted,
         ),
       ),
     );
-  }
-
-  Widget _body(
-    BuildContext context,
-    NormalizationRulesState state,
-    AppLocalizations l10n,
-    NormalizationRulesController controller,
-  ) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    switch (state.status) {
-      case NormalizationRulesStatus.idle:
-      case NormalizationRulesStatus.loading:
-        return const LoadingView();
-      case NormalizationRulesStatus.error:
-        return ErrorView(
-          message: l10n.expensesNormalizationRulesLoadError,
-          onRetry: controller.load,
-        );
-      case NormalizationRulesStatus.loaded:
-        if (state.rules.isEmpty) {
-          return EmptyStateView(
-            icon: Icons.rule_outlined,
-            title: l10n.expensesNormalizationRulesEmpty,
-          );
-        }
-        return RefreshIndicator(
-          onRefresh: controller.load,
-          child: ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            itemCount: state.rules.length,
-            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
-            itemBuilder: (context, i) {
-              final rule = state.rules[i];
-              return Card(
-                child: ListTile(
-                  title: Text(
-                    rule.replacement,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  subtitle: Text(
-                    '${l10n.expensesNormalizationRulesColPattern}: '
-                    '${rule.pattern.join(' · ')}',
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: Tooltip(
-                    message: rule.active
-                        ? l10n.expensesNormalizationRulesActiveToggle
-                        : l10n.notifierIsInactive,
-                    child: Icon(
-                      rule.active
-                          ? Icons.check_circle_outline
-                          : Icons.cancel_outlined,
-                      color: rule.active ? colors.success : colors.inkMuted,
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        );
-    }
   }
 }

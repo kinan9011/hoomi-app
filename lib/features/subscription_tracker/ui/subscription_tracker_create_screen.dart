@@ -4,10 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/utils/subscription_http_url.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -421,9 +423,7 @@ class _SubscriptionTrackerCreateScreenState
       suffixIcon: suffixIcon,
       prefixIcon: prefixIcon,
       filled: true,
-      fillColor: theme.colorScheme.surfaceContainerHighest.withValues(
-        alpha: 0.3,
-      ),
+      fillColor: context.glass.field,
       border: OutlineInputBorder(
         borderRadius: radius,
         borderSide: BorderSide.none,
@@ -554,19 +554,13 @@ class _SubscriptionTrackerCreateScreenState
     };
   }
 
+  /// Close + title form bar (the shared form-bar idiom; the desk
+  /// `GlassTopBar` would add search, bell and Add to a form).
   PreferredSizeWidget _appBar(AppLocalizations l10n) {
-    return AppBar(
-      title: Text(
-        _isEditing ? l10n.subTrackerEditTitle : l10n.subTrackerCreateTitle,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      leading: IconButton(
-        icon: const Icon(Icons.close),
-        tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-        onPressed: _requestLeave,
-      ),
-      scrolledUnderElevation: 1,
+    return _FormTopBar(
+      title: _isEditing ? l10n.subTrackerEditTitle : l10n.subTrackerCreateTitle,
+      closeLabel: MaterialLocalizations.of(context).closeButtonTooltip,
+      onClose: _requestLeave,
     );
   }
 
@@ -574,7 +568,6 @@ class _SubscriptionTrackerCreateScreenState
   Widget build(BuildContext context) {
     _built = true;
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
 
     if (_isEditing && !_populated) {
       final detailState = ref.watch(_detailProvider);
@@ -582,6 +575,7 @@ class _SubscriptionTrackerCreateScreenState
           detailState.status == SubscriptionTrackerDetailStatus.failure ||
           detailState.status == SubscriptionTrackerDetailStatus.notFound;
       return Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: _appBar(l10n),
         body: HoomiFoldAwarePane(
           child: SafeArea(
@@ -609,7 +603,7 @@ class _SubscriptionTrackerCreateScreenState
         if (!didPop) _requestLeave();
       },
       child: Scaffold(
-        backgroundColor: theme.colorScheme.surface,
+        backgroundColor: Colors.transparent,
         appBar: _appBar(l10n),
         bottomNavigationBar: HoomiFoldAwarePane(
           child: HoomiOneUiSubmitBar(
@@ -964,6 +958,63 @@ class _SubscriptionTrackerCreateScreenState
               textCapitalization: TextCapitalization.sentences,
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _FormTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const _FormTopBar({
+    required this.title,
+    required this.closeLabel,
+    required this.onClose,
+  });
+
+  final String title;
+  final String closeLabel;
+  final VoidCallback onClose;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(64);
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final desk = mq.size.width >= 900;
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        desk ? 32 : 16,
+        mq.padding.top + (desk ? 22 : 10),
+        desk ? 32 : 16,
+        desk ? 14 : 10,
+      ),
+      child: Row(
+        children: [
+          HIconButton(
+            icon: Icons.close_rounded,
+            label: closeLabel,
+            onPressed: onClose,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: desk ? TextAlign.start : TextAlign.center,
+                style: hText(
+                  context,
+                  desk ? 22 : 16,
+                  weight: desk ? FontWeight.w800 : FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          // Keeps the title centred against the close button.
+          const SizedBox(width: 54),
         ],
       ),
     );

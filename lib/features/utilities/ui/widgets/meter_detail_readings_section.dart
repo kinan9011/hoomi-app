@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/utilities_reading_edit_controller.dart';
 import '../../data/utilities_reading_history_controller.dart';
@@ -43,7 +45,7 @@ class MeterDetailReadingsSectionState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     final state = ref.watch(readingHistoryControllerProvider(widget.meter.id));
 
@@ -64,51 +66,38 @@ class MeterDetailReadingsSectionState
       }
     });
 
-    final body = <Widget>[];
+    final rows = <Widget>[];
+    Widget? note;
     switch (state.status) {
       case ReadingHistoryStatus.initial:
       case ReadingHistoryStatus.loading:
-        body.add(
-          const Padding(
-            padding: EdgeInsets.all(HoomiSpacing.md),
+        note = const Padding(
+          padding: EdgeInsets.all(HoomiSpacing.md),
+          child: Center(
             child: SizedBox(
-              height: 24,
-              child: Center(
-                child: SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              ),
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
             ),
           ),
         );
         break;
       case ReadingHistoryStatus.failure:
-        body.add(
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.sm),
-            child: Text(
-              l10n.utilitiesReadingsLoadError,
-              style: TextStyle(color: colors.danger, fontSize: 13),
-            ),
-          ),
+        note = Text(
+          l10n.utilitiesReadingsLoadError,
+          style: hText(context, 14, color: g.danger.fg),
         );
         break;
       case ReadingHistoryStatus.empty:
-        body.add(
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.sm),
-            child: Text(
-              l10n.utilitiesReadingsEmptyInline,
-              style: TextStyle(fontSize: 13, color: colors.inkMuted),
-            ),
-          ),
+        note = Text(
+          l10n.utilitiesReadingsEmptyInline,
+          style: hText(context, 14, color: g.inkMuted),
         );
         break;
       case ReadingHistoryStatus.loaded:
+        // The controller keeps readings newest first.
         for (final r in state.readings.take(15)) {
-          body.add(
+          rows.add(
             MeterDetailReadingRow(
               reading: r,
               unit: widget.meter.unit,
@@ -117,82 +106,59 @@ class MeterDetailReadingsSectionState
             ),
           );
         }
-        if (state.readings.length > 15) {
-          body.add(
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                onPressed: () =>
-                    context.push(Routes.meterReadings_(id: widget.meter.id)),
-                child: Text(l10n.utilitiesContractsManageCta),
-              ),
-            ),
-          );
-        }
         break;
     }
 
-    return MeterDetailSectionCard(
-      title: l10n.utilitiesReadingsSectionTitle,
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            tooltip: l10n.utilitiesDownloadCsvAction,
-            icon: const Icon(Icons.file_download_outlined, size: 20),
-            onPressed: () => _exportCsv(context, ref, l10n),
-          ),
-          IconButton(
-            tooltip: l10n.utilitiesImportCsvAction,
-            icon: const Icon(Icons.file_upload_outlined, size: 20),
-            onPressed: () => _importCsv(context),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => _exportCsv(context, ref, l10n),
-                  icon: const Icon(Icons.file_download_outlined, size: 18),
-                  label: Text(l10n.utilitiesDownloadCsvAction),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: FilledButton.tonalIcon(
-                  onPressed: () => _importCsv(context),
-                  icon: const Icon(Icons.file_upload_outlined, size: 18),
-                  label: Text(l10n.utilitiesImportCsvAction),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          ...body,
-          if (state.hasMore) ...[
-            const SizedBox(height: HoomiSpacing.xs),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                onPressed: state.isLoadingMore
-                    ? null
-                    : () => ref
-                          .read(
-                            readingHistoryControllerProvider(
-                              widget.meter.id,
-                            ).notifier,
-                          )
-                          .loadMore(),
-                child: Text(l10n.utilitiesReadingsLoadingMore),
-              ),
+    // `History` look (`hoomi-details2.jsx:83`): SecTitle + one glass list.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(title: l10n.utilitiesReadingsSectionTitle),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            HButton.glass(
+              icon: Icons.file_download_outlined,
+              label: l10n.utilitiesDownloadCsvAction,
+              onPressed: () => _exportCsv(context, ref, l10n),
+            ),
+            HButton.glass(
+              icon: Icons.file_upload_outlined,
+              label: l10n.utilitiesImportCsvAction,
+              onPressed: () => _importCsv(context),
             ),
           ],
-        ],
-      ),
+        ),
+        const SizedBox(height: 12),
+        if (rows.isNotEmpty)
+          GlassList(children: rows)
+        else
+          GlassCard(child: note ?? const SizedBox.shrink()),
+        if (state.status == ReadingHistoryStatus.loaded &&
+            state.readings.length > 15)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: HButton.ghost(
+              label: l10n.utilitiesGlassViewAllReadings,
+              onPressed: () =>
+                  context.push(Routes.meterReadings_(id: widget.meter.id)),
+            ),
+          ),
+        if (state.hasMore)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: HButton.ghost(
+              label: l10n.utilitiesReadingsLoadingMore,
+              loading: state.isLoadingMore,
+              onPressed: () => ref
+                  .read(
+                    readingHistoryControllerProvider(widget.meter.id).notifier,
+                  )
+                  .loadMore(),
+            ),
+          ),
+      ],
     );
   }
 
@@ -448,6 +414,8 @@ class MeterDetailReadingsSectionState
   }
 }
 
+/// One reading in the glass history list: value, "date · source · mode",
+/// note, and Edit / Delete.
 class MeterDetailReadingRow extends StatelessWidget {
   const MeterDetailReadingRow({
     super.key,
@@ -465,115 +433,44 @@ class MeterDetailReadingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final date = DateFormat(
       'd MMM yyyy, HH:mm',
       l10n.localeName,
     ).format(reading.readingAt);
     final typeLabel = utilitiesReadingTypeLabel(l10n, reading.readingType);
     final sourceLabel = utilitiesReadingSourceLabel(l10n, reading.source);
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: colors.hairlineSoft)),
+    return HRow(
+      leading: SizedBox(
+        width: 36,
+        child: Icon(Icons.speed_rounded, color: g.inkSoft),
       ),
-      child: Row(
+      title: Text('${reading.value} $unit'),
+      subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  date,
-                  style: TextStyle(fontSize: 12, color: colors.inkMuted),
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  '${reading.value} $unit',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: colors.ink,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Wrap(
-                  spacing: HoomiSpacing.xs,
-                  runSpacing: HoomiSpacing.xs,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.sm,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.info.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusXs,
-                        ),
-                      ),
-                      child: Text(
-                        typeLabel,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: colors.info,
-                        ),
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.sm,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.surfaceAlt,
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusXs,
-                        ),
-                      ),
-                      child: Text(
-                        sourceLabel,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: colors.inkSoft,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                if (reading.note.isNotEmpty) ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    reading.note,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: colors.inkSoft),
-                  ),
-                ],
-              ],
+          Text('$date · $sourceLabel · $typeLabel'),
+          if (reading.note.isNotEmpty)
+            Text(
+              reading.note,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: hText(context, 13.5, color: g.inkMuted),
             ),
+        ],
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          HIconButton(
+            icon: Icons.edit_outlined,
+            label: l10n.utilitiesReadingRowEditTooltip,
+            onPressed: onEdit,
           ),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                tooltip: l10n.utilitiesReadingRowEditTooltip,
-                icon: const Icon(Icons.edit_outlined, size: 18),
-                onPressed: onEdit,
-              ),
-              IconButton(
-                tooltip: l10n.utilitiesReadingRowDeleteTooltip,
-                icon: Icon(
-                  Icons.delete_outline,
-                  size: 18,
-                  color: colors.danger,
-                ),
-                onPressed: onDelete,
-              ),
-            ],
+          HIconButton(
+            icon: Icons.delete_outline,
+            label: l10n.utilitiesReadingRowDeleteTooltip,
+            onPressed: onDelete,
           ),
         ],
       ),

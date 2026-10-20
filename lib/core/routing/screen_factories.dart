@@ -34,6 +34,7 @@ import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
 import '../../features/expenses/ui/expenses_transactions_all_screen.dart';
 import '../../features/expenses/ui/expenses_transactions_map_view.dart';
+import '../../features/expenses/ui/money_hub_screen.dart';
 import '../../features/expenses/ui/widgets/expenses_location_map_picker_screen.dart';
 import '../../features/food/ui/food_audit_screen.dart';
 import '../../features/food/ui/food_batches_screen.dart';
@@ -361,7 +362,7 @@ final Map<String, ScreenFactory> screenFactories = {
       const NotificationChannelSettingsScreen(),
 
   // Expenses (Task 9).
-  'expensesRoot': (c, s) => const ExpensesAccountListScreen(),
+  'expensesRoot': (c, s) => const MoneyHubScreen(),
   'expensesWallets': (c, s) => const ExpensesAccountListScreen(),
   'expensesWalletCreate': (c, s) => const ExpensesAccountFormScreen(),
   'expensesWalletDetail': (c, s) =>
@@ -382,6 +383,7 @@ final Map<String, ScreenFactory> screenFactories = {
     initialAmount: double.tryParse(s.uri.queryParameters['amount'] ?? ''),
     initialComment: s.uri.queryParameters['comment'],
     initialDate: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
+    initialCategoryId: s.uri.queryParameters['categoryId'],
   ),
   'expensesTransactionDetail': (c, s) =>
       ExpensesTransactionDetailScreen(transactionId: s.pathParameters['txId']!),
@@ -424,15 +426,8 @@ final Map<String, ScreenFactory> screenFactories = {
     return ExpensesSettingsScreen(initialTabIndex: index >= 0 ? index : 0);
   },
   'expensesMcp': (c, s) => const ExpensesMcpInfoScreen(),
-  'expensesMap': (c, s) {
-    final l10n = AppLocalizations.of(c);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n?.expensesMapTitle ?? 'Map')),
-      body: ExpensesTransactionsMapView(
-        accountId: s.uri.queryParameters['accountId'],
-      ),
-    );
-  },
+  'expensesMap': (c, s) =>
+      ExpensesMapScreen(accountId: s.uri.queryParameters['accountId']),
   'expensesTransactionMapPicker': (c, s) {
     final lat = double.tryParse(s.uri.queryParameters['lat'] ?? '');
     final lng = double.tryParse(s.uri.queryParameters['lng'] ?? '');

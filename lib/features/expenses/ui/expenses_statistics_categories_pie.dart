@@ -4,11 +4,15 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
+import 'widgets/expenses_chart_style.dart';
 
-/// Pie chart of expenses grouped by category. Slices colored by the backend's
-/// `color` field, with a side legend showing category name + percentage.
+/// Pie chart of expenses grouped by category. Slices keep the category's own
+/// (user-picked) `color`; a missing or invalid colour falls back to the
+/// module chart palette. Side legend with category name + amount; stacked
+/// under the pie when the card is narrow.
 class ExpensesCategoriesPieChart extends StatelessWidget {
   const ExpensesCategoriesPieChart({super.key, required this.rows});
 
@@ -16,7 +20,6 @@ class ExpensesCategoriesPieChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
     final l10n = AppLocalizations.of(context)!;
 
@@ -45,95 +48,113 @@ class ExpensesCategoriesPieChart extends StatelessWidget {
           )
         : NumberFormat.compact(locale: locale);
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(
-          flex: 3,
-          child: AspectRatio(
-            aspectRatio: 1,
-            child: PieChart(
-              PieChartData(
-                sectionsSpace: 2,
-                centerSpaceRadius: 32,
-                sections: [
-                  for (final r in rows)
-                    PieChartSectionData(
-                      color: _parseColor(r.color, theme),
-                      value: major(r),
-                      // Labels on slivers under 5% overlap their neighbours.
-                      title: major(r) / total >= 0.05
-                          ? NumberFormat.percentPattern(
-                              locale,
-                            ).format(major(r) / total)
-                          : '',
-                      // Category colours are user-picked: pick the label
-                      // ink by slice luminance, not by theme.
-                      titleStyle: theme.textTheme.bodySmall?.copyWith(
-                        color:
-                            _parseColor(r.color, theme).computeLuminance() > 0.5
-                            ? Colors.black87
-                            : Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      radius: 60,
-                    ),
-                ],
+    final colors = [
+      for (var i = 0; i < rows.length; i++) _parseColor(rows[i].color, i),
+    ];
+    final pie = AspectRatio(
+      aspectRatio: 1,
+      child: PieChart(
+        PieChartData(
+          sectionsSpace: 2,
+          centerSpaceRadius: 32,
+          sections: [
+            for (var i = 0; i < rows.length; i++)
+              PieChartSectionData(
+                color: colors[i],
+                value: major(rows[i]),
+                // Labels on slivers under 5% overlap their neighbours.
+                title: major(rows[i]) / total >= 0.05
+                    ? NumberFormat.percentPattern(
+                        locale,
+                      ).format(major(rows[i]) / total)
+                    : '',
+                // Category colours are user-picked: pick the label ink by
+                // slice luminance, not by theme.
+                titleStyle: hText(
+                  context,
+                  12,
+                  weight: FontWeight.w700,
+                  color: colors[i].computeLuminance() > 0.5
+                      ? Colors.black87
+                      : Colors.white,
+                ),
+                radius: 60,
               ),
-            ),
-          ),
+          ],
         ),
-        const SizedBox(width: HoomiSpacing.md),
-        Expanded(
-          flex: 2,
-          // A Column (not a nested ListView) so drags on the legend still
-          // scroll the dashboard.
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final r in rows)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 12,
-                        height: 12,
-                        decoration: BoxDecoration(
-                          color: _parseColor(r.color, theme),
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: Text(
-                          r.categoryName,
-                          style: theme.textTheme.bodySmall,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      Text(
-                        fmt.format(major(r)),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
+      ),
+    );
+    // A Column (not a nested ListView) so drags on the legend still scroll
+    // the dashboard.
+    final legend = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < rows.length; i++)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              children: [
+                Container(
+                  width: 12,
+                  height: 12,
+                  decoration: BoxDecoration(
+                    color: colors[i],
+                    borderRadius: BorderRadius.circular(3),
                   ),
                 ),
-            ],
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(
+                  child: Text(
+                    rows[i].categoryName,
+                    style: expensesChartLegendStyle(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.xs),
+                Text(
+                  fmt.format(major(rows[i])),
+                  style: expensesChartAxisStyle(context),
+                ),
+              ],
+            ),
           ),
-        ),
       ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (box.maxWidth < 360) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: SizedBox(
+                  width: box.maxWidth.clamp(0, 220).toDouble(),
+                  child: pie,
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              legend,
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(flex: 3, child: pie),
+            const SizedBox(width: HoomiSpacing.md),
+            Expanded(flex: 2, child: legend),
+          ],
+        );
+      },
     );
   }
 }
 
-Color _parseColor(String hex, ThemeData theme) {
+Color _parseColor(String hex, int index) {
   final cleaned = hex.replaceAll('#', '');
-  if (cleaned.length != 6) {
-    return theme.colorScheme.primary;
-  }
-  final value = int.tryParse('FF$cleaned', radix: 16);
-  if (value == null) return theme.colorScheme.primary;
-  return Color(value);
+  final value = cleaned.length == 6
+      ? int.tryParse('FF$cleaned', radix: 16)
+      : null;
+  return value == null ? expensesChartSeriesColor(index) : Color(value);
 }

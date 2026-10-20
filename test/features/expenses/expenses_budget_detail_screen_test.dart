@@ -8,6 +8,8 @@ import 'package:hoomi_app/features/expenses/data/budget_progress_controller.dart
 import 'package:hoomi_app/features/expenses/data/category_list_controller.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
+import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
+import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
 import 'package:hoomi_app/features/expenses/ui/expenses_budget_detail_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
@@ -49,6 +51,8 @@ Widget _wrap(Widget child, List<Override> overrides) {
       categoryListControllerProvider.overrideWith(
         (ref) => _StubCategoryListController(),
       ),
+      // "Spent on …" lists the period's expenses; wallets give currencies.
+      expensesRepositoryProvider.overrideWithValue(_UnusedRepo()),
       ...overrides,
     ],
     child: MaterialApp(
@@ -141,6 +145,16 @@ class _StubBudgetProgressController extends BudgetProgressController {
 
 class _UnusedRepo extends ExpensesRepository {
   _UnusedRepo() : super(Dio());
+
+  @override
+  Future<TransactionListOut> fetchTransactions(
+    TransactionQuery query, {
+    CancelToken? cancelToken,
+  }) async => const TransactionListOut();
+
+  @override
+  Future<List<AccountOut>> fetchAccounts({CancelToken? cancelToken}) async =>
+      const [];
 }
 
 class _StubCategoryListController extends CategoryListController {

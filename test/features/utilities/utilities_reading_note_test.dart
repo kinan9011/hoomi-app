@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/utilities/data/utilities_repository.dart';
 import 'package:hoomi_app/features/utilities/models/utilities_models.dart';
 import 'package:hoomi_app/features/utilities/ui/utilities_reading_history_screen.dart';
@@ -94,7 +95,10 @@ void main() {
     final fields = find.byType(TextField);
     await tester.enterText(fields.first, '42');
     await tester.enterText(fields.last, '  New meter fitted ');
-    await tester.tap(find.byType(FilledButton));
+    final save = find.widgetWithText(HButton, 'Save reading');
+    await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
+    await tester.tap(save);
     await tester.pumpAndSettle();
 
     expect(repo.created.single.note, 'New meter fitted');

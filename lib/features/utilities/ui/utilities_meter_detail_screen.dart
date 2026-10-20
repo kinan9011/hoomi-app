@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:intl/intl.dart';
+
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/utilities_contract_list_controller.dart';
 import '../data/utilities_device_list_controller.dart';
 import '../data/utilities_meter_form_controller.dart';
@@ -24,50 +28,15 @@ import 'widgets/meter_detail_payments_section.dart';
 import 'widgets/meter_detail_prepayment_section.dart';
 import 'widgets/meter_detail_usage_section.dart';
 import 'widgets/meter_detail_contracts_section.dart';
-import 'widgets/meter_detail_header.dart';
+import 'widgets/meter_detail_data.dart';
+import 'widgets/utilities_meter_card.dart';
 
-// ─── Providers ────────────────────────────────────────────────────────────────
+export 'widgets/meter_detail_data.dart';
 
 final _meterDetailProvider = FutureProvider.autoDispose
     .family<MeterOut, String>(
       (ref, id) => ref.watch(utilitiesRepositoryProvider).fetchMeter(id),
     );
-
-final meterStatsProvider = FutureProvider.autoDispose
-    .family<MeterStatsOut?, String>((ref, id) async {
-      try {
-        return await ref
-            .read(utilitiesRepositoryProvider)
-            .fetchMeterStats(
-              id,
-              query: const StatsQuery(
-                granularity: StatsGranularity.month,
-                // Fills `comparison` for the prior-period strip.
-                compare: 'prior_period',
-              ),
-            );
-      } catch (_) {
-        return null;
-      }
-    });
-
-// ─── Reading-type / source labels ─────────────────────────────────────────────
-
-String utilitiesReadingSourceLabel(AppLocalizations l10n, ReadingSource src) {
-  return switch (src) {
-    ReadingSource.manual => l10n.utilitiesReadingSourceManual,
-    ReadingSource.api => l10n.utilitiesReadingSourceApi,
-    ReadingSource.homeassistant => l10n.utilitiesReadingSourceHomeAssistant,
-    ReadingSource.import => l10n.utilitiesReadingSourceImport,
-  };
-}
-
-String utilitiesReadingTypeLabel(AppLocalizations l10n, ReadingType type) {
-  return switch (type) {
-    ReadingType.cumulative => l10n.utilitiesReadingModeCumulative,
-    ReadingType.delta => l10n.utilitiesReadingModeDelta,
-  };
-}
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
@@ -89,11 +58,13 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
 
     return meterAsync.when(
       loading: () => Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(child: LoadingView()),
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(context, actions: const []),
+        body: const SafeArea(child: LoadingView()),
       ),
       error: (e, _) => Scaffold(
-        appBar: AppBar(),
+        backgroundColor: Colors.transparent,
+        appBar: shellTopBar(context, actions: const []),
         body: SafeArea(
           child: ErrorView(
             message: l10n.utilitiesErrorState,
@@ -164,18 +135,9 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
   }
 
   Future<void> _showReadingSheet() async {
-    final added = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-        child: UtilitiesReadingFormSheet(meterId: widget.meterId),
-      ),
+    final added = await showUtilitiesReadingSheet(
+      context,
+      meterId: widget.meterId,
     );
     if (added == true) {
       ref.invalidate(_meterDetailProvider(widget.meterId));
@@ -196,189 +158,74 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
     );
   }
 
-  PreferredSizeWidget _buildAppBar(
-    BuildContext context,
-    AppLocalizations l10n,
-    HoomiColors colors,
-  ) {
-    return AppBar(
-      title: Text(widget.meter.name),
-      actions: [
-        IconButton(
-          tooltip: l10n.utilitiesEditMeterLabel,
-          icon: const Icon(Icons.edit_outlined),
-          onPressed: () => _showEditSheet(context, l10n),
-        ),
-        IconButton(
-          tooltip: l10n.utilitiesMeterHeaderDelete,
-          icon: Icon(Icons.delete_outline, color: colors.danger),
-          onPressed: () => _showDeleteSheet(context, ref, l10n),
-        ),
-      ],
-    );
+  Future<void> _refresh() async {
+    ref.invalidate(_meterDetailProvider(widget.meterId));
+    ref.invalidate(meterStatsProvider(widget.meterId));
+    ref
+        .read(readingHistoryControllerProvider(widget.meterId).notifier)
+        .refresh();
+    ref
+        .read(contractPaymentListControllerProvider(widget.meterId).notifier)
+        .refresh();
+    ref.read(contractListControllerProvider(widget.meterId).notifier).refresh();
+    ref.read(deviceListControllerProvider(widget.meterId).notifier).refresh();
+    try {
+      await ref.read(_meterDetailProvider(widget.meterId).future);
+    } catch (_) {}
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final meter = widget.meter;
+    // `MeterDetail` (`hoomi-details2.jsx:51-90`): hero + add reading, recent
+    // months, readings, your contract; then every older section restyled.
+    final layout = DetailLayout(
+      hero: _MeterHero(meter: meter, onAddReading: _showReadingSheet),
+      body: [
+        _RecentMonths(meter: meter),
+        MeterDetailReadingsSection(meter: meter),
+        _ContractFacts(meter: meter),
+        SecTitle(title: l10n.utilitiesStatsSectionTitle),
+        MeterDetailStatsSection(meter: meter),
+        const SizedBox(height: 12),
+        MeterDetailPriorPeriodStrip(meter: meter),
+        const SizedBox(height: 12),
+        MeterDetailUsageSection(meter: meter),
+        const SizedBox(height: 12),
+        MeterDetailDevicesSection(meter: meter),
+        const SizedBox(height: 12),
+        MeterDetailContractsSection(meter: meter),
+        const SizedBox(height: 12),
+        MeterDetailPrepaymentSection(meter: meter),
+        const SizedBox(height: 12),
+        MeterDetailPaymentsSection(meter: meter),
+      ],
+    );
     return Scaffold(
-      appBar: widget.showAppBar ? _buildAppBar(context, l10n, colors) : null,
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showReadingSheet(),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.utilitiesAddReadingTitle),
-      ),
-      body: SafeArea(
-        child: HoomiFoldAwarePane(
-          child: HoomiOneUiResponsiveContent(
-            maxWidth: HoomiOneUi.detailMaxContentWidth,
-            padding: EdgeInsets.zero,
-            child: RefreshIndicator(
-              onRefresh: () async {
-                ref.invalidate(_meterDetailProvider(widget.meterId));
-                ref.invalidate(meterStatsProvider(widget.meterId));
-                ref
-                    .read(
-                      readingHistoryControllerProvider(widget.meterId).notifier,
-                    )
-                    .refresh();
-                ref
-                    .read(
-                      contractPaymentListControllerProvider(
-                        widget.meterId,
-                      ).notifier,
-                    )
-                    .refresh();
-                ref
-                    .read(
-                      contractListControllerProvider(widget.meterId).notifier,
-                    )
-                    .refresh();
-                ref
-                    .read(deviceListControllerProvider(widget.meterId).notifier)
-                    .refresh();
-                try {
-                  await ref.read(_meterDetailProvider(widget.meterId).future);
-                } catch (_) {}
-              },
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  if (constraints.maxWidth >= 800) {
-                    // Desktop/Tablet 2-column layout
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: ListView(
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            padding: const EdgeInsets.all(HoomiSpacing.md),
-                            children: [
-                              MeterDetailMeterHeader(meter: meter),
-                              const SizedBox(height: HoomiSpacing.md),
-                              HoomiOneUiFocusBlock(
-                                child: Column(
-                                  children: [
-                                    MeterDetailStatsSection(meter: meter),
-                                    const SizedBox(height: HoomiSpacing.md),
-                                    MeterDetailPriorPeriodStrip(meter: meter),
-                                    const SizedBox(height: HoomiSpacing.md),
-                                    MeterDetailUsageSection(meter: meter),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          flex: 3,
-                          child: ListView(
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            padding: const EdgeInsetsDirectional.only(
-                              top: HoomiSpacing.md,
-                              end: HoomiSpacing.md,
-                              bottom: HoomiSpacing.md,
-                            ),
-                            children: [
-                              HoomiOneUiFocusBlock(
-                                child: Column(
-                                  children: [
-                                    MeterDetailDevicesSection(meter: meter),
-                                    const SizedBox(height: HoomiSpacing.md),
-                                    MeterDetailContractsSection(meter: meter),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: HoomiSpacing.md),
-                              HoomiOneUiFocusBlock(
-                                child: Column(
-                                  children: [
-                                    MeterDetailReadingsSection(meter: meter),
-                                    const SizedBox(height: HoomiSpacing.md),
-                                    MeterDetailPrepaymentSection(meter: meter),
-                                    const SizedBox(height: HoomiSpacing.md),
-                                    MeterDetailPaymentsSection(meter: meter),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: HoomiSpacing.lg),
-                            ],
-                          ),
-                        ),
-                      ],
-                    );
-                  }
-
-                  // Mobile Layout
-                  return ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    children: [
-                      MeterDetailMeterHeader(meter: meter),
-                      const SizedBox(height: HoomiSpacing.md),
-                      HoomiOneUiFocusBlock(
-                        child: Column(
-                          children: [
-                            MeterDetailStatsSection(meter: meter),
-                            const SizedBox(height: HoomiSpacing.md),
-                            MeterDetailPriorPeriodStrip(meter: meter),
-                            const SizedBox(height: HoomiSpacing.md),
-                            MeterDetailUsageSection(meter: meter),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      HoomiOneUiFocusBlock(
-                        child: Column(
-                          children: [
-                            MeterDetailDevicesSection(meter: meter),
-                            const SizedBox(height: HoomiSpacing.md),
-                            MeterDetailContractsSection(meter: meter),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      HoomiOneUiFocusBlock(
-                        child: Column(
-                          children: [
-                            MeterDetailReadingsSection(meter: meter),
-                            const SizedBox(height: HoomiSpacing.md),
-                            MeterDetailPrepaymentSection(meter: meter),
-                            const SizedBox(height: HoomiSpacing.md),
-                            MeterDetailPaymentsSection(meter: meter),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.lg),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ),
-        ),
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        bottomBar: false,
+        onRefresh: _refresh,
+        top: widget.showAppBar
+            ? shellTopBar(
+                context,
+                actions: [
+                  HIconButton(
+                    icon: Icons.edit_outlined,
+                    label: l10n.utilitiesEditMeterLabel,
+                    onPressed: () => _showEditSheet(context, l10n),
+                  ),
+                  const SizedBox(width: 8),
+                  HIconButton(
+                    icon: Icons.delete_outline,
+                    label: l10n.utilitiesMeterHeaderDelete,
+                    onPressed: () => _showDeleteSheet(context, ref, l10n),
+                  ),
+                ],
+              )
+            : null,
+        children: [layout],
       ),
     );
   }
@@ -452,6 +299,8 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
 
 // ─── Section card primitives ──────────────────────────────────────────────────
 
+/// Glass card with a 17/800 title row and optional [trailing] action(s);
+/// the shared frame of the older meter detail sections.
 class MeterDetailSectionCard extends StatelessWidget {
   const MeterDetailSectionCard({
     super.key,
@@ -468,33 +317,26 @@ class MeterDetailSectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      padding: padding ?? const EdgeInsets.all(HoomiSpacing.md),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.hairlineSoft),
-      ),
+    return GlassCard(
+      padding: padding ?? const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
               Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: hText(context, 17, weight: FontWeight.w800),
                   ),
                 ),
               ),
-              ?trailing,
+              if (trailing != null) Flexible(child: trailing!),
             ],
           ),
-          const SizedBox(height: HoomiSpacing.sm),
+          const SizedBox(height: 10),
           child,
         ],
       ),
@@ -502,20 +344,197 @@ class MeterDetailSectionCard extends StatelessWidget {
   }
 }
 
-// ─── Meter header ─────────────────────────────────────────────────────────────
+/// Hero (`hoomi-details2.jsx:57-69`): thumb + name, usage this period,
+/// "About €x so far", change pill, then the full-width "Add reading".
+class _MeterHero extends ConsumerWidget {
+  const _MeterHero({required this.meter, required this.onAddReading});
 
-// ─── Stats section (5 tiles) ─────────────────────────────────────────────────
+  final MeterOut meter;
+  final VoidCallback onAddReading;
 
-// ─── Prior period strip ──────────────────────────────────────────────────────
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final stats = ref.watch(meterStatsProvider(meter.id)).valueOrNull;
+    final cost = meterCostSoFar(context, stats);
+    final change = meterChange(context, stats);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GlassCard(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  MeterThumb(meter: meter, size: 48),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            meter.name,
+                            style: hText(context, 18, weight: FontWeight.w800),
+                          ),
+                        ),
+                        Text(
+                          '${meterTypeLabel(l10n, meter.type)} · ${meter.unit}',
+                          style: hText(context, 14, color: g.inkSoft),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.utilitiesGlassUsedThisPeriod,
+                style: hText(
+                  context,
+                  14.5,
+                  weight: FontWeight.w700,
+                  color: g.inkSoft,
+                ),
+              ),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  stats == null
+                      ? '— ${meter.unit}'
+                      : '${formatMeterValue(stats.consumed)} ${meter.unit}',
+                  maxLines: 1,
+                  style: hText(
+                    context,
+                    36,
+                    weight: FontWeight.w800,
+                    letterSpacing: -1,
+                  ),
+                ),
+              ),
+              if (cost != null)
+                Text(cost, style: hText(context, 14.5, color: g.inkSoft)),
+              if (change != null) ...[
+                const SizedBox(height: 10),
+                HPill(label: change.text, tone: change.tone, icon: change.icon),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        HButton(
+          full: true,
+          icon: Icons.add_rounded,
+          label: l10n.utilitiesAddReadingTitle,
+          onPressed: onAddReading,
+        ),
+      ],
+    );
+  }
+}
 
-// ─── Usage section ───────────────────────────────────────────────────────────
+/// "Recent months" bars (design "Last 6 months", `MiniBars(showValues)`,
+/// 180 high) from the monthly stats buckets, with the link to full stats.
+class _RecentMonths extends ConsumerWidget {
+  const _RecentMonths({required this.meter});
 
-// ─── Devices section ─────────────────────────────────────────────────────────
+  final MeterOut meter;
 
-// ─── Contracts section ───────────────────────────────────────────────────────
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final stats = ref.watch(meterStatsProvider(meter.id)).valueOrNull;
+    final bars = meterRecentMonths(context, stats);
+    if (bars.values.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(
+          title: l10n.utilitiesGlassRecentMonths,
+          actionLabel: l10n.utilitiesStatsSectionTitle,
+          onAction: () => context.push(Routes.meterStats_(id: meter.id)),
+        ),
+        GlassCard(
+          child: MiniBars(
+            values: bars.values,
+            labels: bars.labels,
+            hue: meterHue(meter.type),
+            height: 180,
+            showValues: true,
+          ),
+        ),
+      ],
+    );
+  }
+}
 
-// ─── Readings section ────────────────────────────────────────────────────────
+/// "Your contract" facts from the meter's active contract (provider, unit
+/// price, base price, end date). Hidden when no contract is active.
+class _ContractFacts extends ConsumerWidget {
+  const _ContractFacts({required this.meter});
 
-// ─── Prepayment adjustments section ──────────────────────────────────────────
+  final MeterOut meter;
 
-// ─── Payments section ────────────────────────────────────────────────────────
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final contracts = ref
+        .watch(contractListControllerProvider(meter.id))
+        .contracts;
+    final now = DateTime.now();
+    MeterContractOut? active;
+    for (final c in contracts) {
+      if (c.validFrom.isAfter(now)) continue;
+      if (c.validUntil != null && c.validUntil!.isBefore(now)) continue;
+      active = c;
+      break;
+    }
+    final c = active;
+    if (c == null) return const SizedBox.shrink();
+    String money(double v) => utilitiesMoney(context, v, c.currency);
+    final rate = switch (c.billingModel) {
+      BillingModel.perUnit || BillingModel.allowance =>
+        c.unitRate > 0
+            ? l10n.utilitiesGlassPerUnit(money(c.unitRate), meter.unit)
+            : null,
+      BillingModel.flatRate => null,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(title: l10n.utilitiesGlassYourContract),
+        HFacts(
+          facts: [
+            HFact(
+              label: l10n.utilitiesContractProvider,
+              value: c.provider,
+              icon: Icons.apartment_rounded,
+            ),
+            HFact(
+              label: l10n.utilitiesContractUnitRate,
+              value: rate,
+              icon: Icons.sell_outlined,
+            ),
+            HFact(
+              label: l10n.utilitiesContractBasePrice,
+              value: c.basePrice > 0 ? money(c.basePrice) : null,
+              icon: Icons.calendar_month_outlined,
+            ),
+            HFact(
+              label: l10n.utilitiesContractValidUntil,
+              value: c.validUntil == null
+                  ? null
+                  : DateFormat.yMMMd(l10n.localeName).format(c.validUntil!),
+              icon: Icons.event_outlined,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

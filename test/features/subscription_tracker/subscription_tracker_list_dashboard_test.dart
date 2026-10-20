@@ -246,6 +246,7 @@ List<Override> _dashboardOverrides({
 }) => [
   subscriptionTrackerStatsProvider.overrideWith((ref) => stats()),
   subscriptionTrackerUpcomingProvider.overrideWith((ref) => upcoming()),
+  subscriptionTrackerRootListProvider.overrideWith((ref) async => _fixtures()),
   ..._listOverrides(_FakeRepository(_fixtures())),
 ];
 
@@ -322,28 +323,38 @@ void main() {
 
         expect(tester.takeException(), isNull);
         final l10n = _l10n(tester, SubscriptionTrackerDashboardScreen);
+        // Sections below the fold are built lazily: scroll to each first.
+        Future<void> reveal(Finder finder) async {
+          await tester.scrollUntilVisible(
+            finder,
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+        }
+
         _expectReadable(
           tester,
-          find.text(l10n.subTrackerMonthlyTotal, skipOffstage: false),
+          find.text(l10n.subsHeroLead, skipOffstage: false),
         );
+        // Key totals are on the first screen, not pushed below the header.
+        expect(find.text(l10n.subsHeroLead), findsOneWidget);
+        // The module links are icon buttons now (design top-bar links).
+        expect(find.byTooltip(l10n.subTrackerBudgetsTitle), findsOneWidget);
+        await reveal(find.text(l10n.stListRenewingSoon));
         _expectReadable(
           tester,
           find.text(l10n.stListRenewingSoon, skipOffstage: false),
         );
+        await reveal(find.text(l10n.subscriptionsAll));
         _expectReadable(
           tester,
-          find.text(l10n.subTrackerBudgetsTitle, skipOffstage: false),
-        );
-        _expectReadable(
-          tester,
-          find.text(l10n.subscriptionsUpcomingRenewals, skipOffstage: false),
+          find.text(l10n.subscriptionsAll, skipOffstage: false),
         );
         _expectReadable(
           tester,
           find.text(l10n.subscriptionsViewAll, skipOffstage: false),
         );
-        // Key totals are on the first screen, not pushed below the header.
-        expect(find.text(l10n.subTrackerMonthlyTotal), findsOneWidget);
       });
 
       testWidgets('table view keeps column minimum widths at $config', (
@@ -640,7 +651,7 @@ void main() {
 
       await tester.tap(find.text(l10n.subscriptionsRefresh));
       await tester.pumpAndSettle();
-      expect(find.text(l10n.subTrackerMonthlyTotal), findsOneWidget);
+      expect(find.text(l10n.subsHeroLead), findsOneWidget);
     });
 
     testWidgets('stats use the primary currency and every module link works', (
@@ -667,7 +678,7 @@ void main() {
         l10n.subTrackerImportTitle: '/subscription-tracker/import',
       };
       for (final entry in links.entries) {
-        await tester.tap(find.bySemanticsLabel(entry.key));
+        await tester.tap(find.byTooltip(entry.key));
         await tester.pumpAndSettle();
         expect(visited.last, entry.value, reason: entry.key);
         GoRouter.of(tester.element(find.byType(Scaffold).last)).pop();

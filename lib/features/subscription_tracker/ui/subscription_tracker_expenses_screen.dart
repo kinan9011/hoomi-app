@@ -3,16 +3,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/theme/hoomi_typography.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/export_helper.dart';
 import '../data/subscription_tracker_repository.dart';
 import '../data/subscription_tracker_stats_provider.dart';
@@ -22,6 +26,7 @@ import 'widgets/category_badge.dart';
 import 'widgets/monthly_expense_chart.dart';
 import 'widgets/subscription_filter_sheet.dart';
 import 'widgets/subscription_list_enums.dart';
+import 'widgets/subscription_row.dart';
 
 /// Breakdown filter for this screen only. It used to write into the list
 /// controller, which silently filtered the "All subscriptions" screen too.
@@ -91,28 +96,22 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
       subscriptionTrackerMonthlyHistoryProvider(historyQuery),
     );
     final subsAsync = ref.watch(_expensesSubscriptionsProvider);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: colors.bg,
-      appBar: AppBar(
-        title: Text(
-          l10n.subTrackerExpenses,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+      backgroundColor: Colors.transparent,
+      appBar: shellTopBar(
+        context,
+        title: l10n.subTrackerExpenses,
         actions: [
-          IconButton(
-            icon: Badge(
-              isLabelVisible: filter.isActive,
-              child: const Icon(Icons.tune),
-            ),
-            tooltip: l10n.subTrackerFilterTooltip,
+          HIconButton(
+            icon: Icons.tune_rounded,
+            badge: filter.isActive,
+            label: l10n.subTrackerFilterTooltip,
             onPressed: () => _openFilter(context, ref, filter, subsAsync),
           ),
           PopupMenuButton<SubscriptionExportFormat>(
-            icon: const Icon(Icons.file_download_outlined),
+            icon: Icon(Icons.file_download_outlined, color: context.glass.ink),
             tooltip: l10n.subTrackerExportTooltip,
             onSelected: (format) => _export(context, ref, format, filter),
             itemBuilder: (_) => [
@@ -207,19 +206,22 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
-                          MonthlyExpenseChart(
-                            expenses: [
-                              for (final m in monthlyData)
-                                chartCurrency == null || m.byCurrency.isEmpty
-                                    ? m
-                                    : m.copyWith(
-                                        total: m.totalIn(chartCurrency),
-                                      ),
-                            ],
-                            density: ref
-                                .watch(appearanceNotifierProvider)
-                                .density,
-                            currency: chartCurrency,
+                          GlassCard(
+                            padding: const EdgeInsets.all(12),
+                            child: MonthlyExpenseChart(
+                              expenses: [
+                                for (final m in monthlyData)
+                                  chartCurrency == null || m.byCurrency.isEmpty
+                                      ? m
+                                      : m.copyWith(
+                                          total: m.totalIn(chartCurrency),
+                                        ),
+                              ],
+                              density: ref
+                                  .watch(appearanceNotifierProvider)
+                                  .density,
+                              currency: chartCurrency,
+                            ),
                           ),
                           const SizedBox(height: HoomiSpacing.lg),
                           SectionHeader(
@@ -450,13 +452,8 @@ class _StatCard extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final typography = Theme.of(context).extension<HoomiTypography>()!;
     return MergeSemantics(
-      child: Container(
+      child: GlassCard(
         padding: const EdgeInsets.all(HoomiSpacing.md),
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          border: Border.all(color: colors.hairlineSoft),
-        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -569,69 +566,53 @@ class _SubscriptionExpenseCard extends StatelessWidget {
       ],
     );
     final avatar = ExcludeSemantics(
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: subscriptionCategoryColor(
-            sub.category,
-            colors,
-          ).withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          sub.name.isNotEmpty ? sub.name.characters.first.toUpperCase() : '?',
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: subscriptionCategoryColor(sub.category, colors),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+      child: HThumb(
+        icon: subscriptionCategoryIcon(sub.category),
+        hue: HoomiModule.subscriptionTracker.hue,
+        size: 40,
       ),
     );
 
     return MergeSemantics(
-      child: Container(
-        margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          border: Border.all(color: colors.hairlineSoft),
-        ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            // Name and amounts side by side squeezed the name to a sliver at
-            // 320dp / large text; stack the amounts under it instead.
-            if (constraints.maxWidth < 360 || HoomiOneUi.isLargeText(context)) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+        child: GlassCard(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              // Name and amounts side by side squeezed the name to a sliver at
+              // 320dp / large text; stack the amounts under it instead.
+              if (constraints.maxWidth < 360 ||
+                  HoomiOneUi.isLargeText(context)) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        avatar,
+                        const SizedBox(width: HoomiSpacing.md),
+                        Expanded(child: name),
+                      ],
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: amounts,
+                    ),
+                  ],
+                );
+              }
+              return Row(
                 children: [
-                  Row(
-                    children: [
-                      avatar,
-                      const SizedBox(width: HoomiSpacing.md),
-                      Expanded(child: name),
-                    ],
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: amounts,
-                  ),
+                  avatar,
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(child: name),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Flexible(child: amounts),
                 ],
               );
-            }
-            return Row(
-              children: [
-                avatar,
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(child: name),
-                const SizedBox(width: HoomiSpacing.sm),
-                Flexible(child: amounts),
-              ],
-            );
-          },
+            },
+          ),
         ),
       ),
     );

@@ -6,6 +6,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/utilities_models.dart';
@@ -80,20 +81,16 @@ class MeterDetailStatsSection extends ConsumerWidget {
             color: colors.accent,
           ),
         ];
+        // Wrap, not a fixed-extent grid: tiles grow with the text size.
         return LayoutBuilder(
           builder: (ctx, constraints) {
-            final largeText = MediaQuery.textScalerOf(ctx).scale(1) >= 1.5;
-            return GridView.builder(
-              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 180,
-                mainAxisExtent: largeText ? 116 : 96,
-                crossAxisSpacing: HoomiSpacing.sm,
-                mainAxisSpacing: HoomiSpacing.sm,
-              ),
-              itemCount: tiles.length,
-              itemBuilder: (context, index) => tiles[index],
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
+            const gap = HoomiSpacing.sm;
+            final cols = (constraints.maxWidth / 180).floor().clamp(1, 5);
+            final w = (constraints.maxWidth - gap * (cols - 1)) / cols;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [for (final t in tiles) SizedBox(width: w, child: t)],
             );
           },
         );
@@ -137,8 +134,8 @@ class MeterDetailStatTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             label,
@@ -201,32 +198,28 @@ class MeterDetailPriorPeriodStrip extends ConsumerWidget {
           stats.costToDate.total,
           cmp.costToDate.total,
         );
-        return Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
-          ),
-          decoration: BoxDecoration(
-            color: colors.surfaceAlt,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
-          child: Row(
+        return GlassCard(
+          flat: true,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
                 l10n.utilitiesPriorPeriodStripTitle,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
+                style: hText(
+                  context,
+                  13,
+                  weight: FontWeight.w700,
                   color: colors.inkSoft,
                 ),
               ),
-              const Spacer(),
               MeterDetailDeltaChip(
                 label: l10n.utilitiesStatsDeltaConsumption,
                 delta: consDelta,
                 l10n: l10n,
               ),
-              const SizedBox(width: HoomiSpacing.xs),
               MeterDetailDeltaChip(
                 label: l10n.utilitiesStatsDeltaCost,
                 delta: costDelta,
@@ -260,36 +253,19 @@ class MeterDetailDeltaChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final color = switch (delta) {
-      null => colors.inkMuted,
-      < 0 => colors.success,
-      > 0 => colors.danger,
-      _ => colors.inkMuted,
-    };
     final text = delta == null
         ? '—'
         : (delta! > 0
               ? '+${delta!.toStringAsFixed(1)}%'
               : '${delta!.toStringAsFixed(1)}%');
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: 2,
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-      ),
-      child: Text(
-        '$label: $text',
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: color,
-        ),
-      ),
-    );
+    // Less use / cost is good (ok), more is danger, unknown stays neutral.
+    final tone = switch (delta) {
+      null => HTone.info,
+      < 0 => HTone.ok,
+      > 0 => HTone.danger,
+      _ => HTone.info,
+    };
+    return HPill(label: '$label: $text', tone: tone);
   }
 }
 
@@ -333,9 +309,6 @@ class MeterDetailUsageSection extends ConsumerWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (stats.timeSeries.isNotEmpty)
-                MeterDetailUsageChart(series: stats.timeSeries, colors: colors),
-              const SizedBox(height: HoomiSpacing.sm),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: HoomiSpacing.sm,
@@ -363,51 +336,6 @@ class MeterDetailUsageSection extends ConsumerWidget {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-class MeterDetailUsageChart extends StatelessWidget {
-  const MeterDetailUsageChart({
-    super.key,
-    required this.series,
-    required this.colors,
-  });
-
-  final List<TimeSeriesBucket> series;
-  final HoomiColors colors;
-
-  @override
-  Widget build(BuildContext context) {
-    if (series.isEmpty) return const SizedBox.shrink();
-    final maxV = series.fold<double>(
-      0,
-      (a, b) => b.consumption > a ? b.consumption : a,
-    );
-    if (maxV == 0) return const SizedBox.shrink();
-    return SizedBox(
-      height: 80,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: series
-            .take(30)
-            .map((bucket) {
-              final h = (bucket.consumption / maxV).clamp(0.0, 1.0) * 80;
-              return Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 1),
-                  child: Container(
-                    height: h == 0 ? 2 : h,
-                    decoration: BoxDecoration(
-                      color: colors.accent,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
-              );
-            })
-            .toList(growable: false),
       ),
     );
   }

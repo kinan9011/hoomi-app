@@ -21,8 +21,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../expenses/models/expenses_models.dart';
 import '../../data/expenses_templates_page_controller.dart';
@@ -35,7 +36,15 @@ class TemplateFormSheet extends ConsumerStatefulWidget {
     this.template,
     this.isScheduled = false,
     this.showTitle = true,
-  });
+  }) : _framed = false;
+
+  /// Inside [showGlassSheet], which draws the title and scrolls / pads the
+  /// content.
+  const TemplateFormSheet._framed({this.template, this.isScheduled = false})
+    : showTitle = false,
+      _framed = true;
+
+  final bool _framed;
 
   /// Hide the in-sheet title when hosted by a page that has its own AppBar.
   final bool showTitle;
@@ -56,16 +65,17 @@ class TemplateFormSheet extends ConsumerStatefulWidget {
     TemplateOut? template,
     bool isScheduled = false,
   }) {
-    return showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
+    final l10n = AppLocalizations.of(context)!;
+    return showGlassSheet<bool>(
+      context,
+      title: template == null
+          ? l10n.templatesCreateTitle
+          : l10n.templatesEditTitle,
+      tall: true,
+      builder: (_) => TemplateFormSheet._framed(
+        template: template,
+        isScheduled: isScheduled,
       ),
-      builder: (_) =>
-          TemplateFormSheet(template: template, isScheduled: isScheduled),
     );
   }
 
@@ -220,8 +230,7 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final state = ref.watch(templatesPageControllerProvider);
     final errors = _showErrors
         ? (validateTemplateForm(_form, isScheduled: _isScheduled) ?? const {})
@@ -265,6 +274,307 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
         ? l10n.templatesCreateTitle
         : l10n.templatesEditTitle;
 
+    final form = Form(
+      autovalidateMode: hasErrors
+          ? AutovalidateMode.onUserInteraction
+          : AutovalidateMode.disabled,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.showTitle) ...[
+            Text(title, style: hText(context, 21, weight: FontWeight.w800)),
+            const SizedBox(height: HoomiSpacing.md),
+          ],
+          TextFormField(
+            key: const Key('templateForm.name'),
+            initialValue: _form.name,
+            decoration: InputDecoration(labelText: l10n.templatesFieldName),
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.next,
+            maxLength: 64, // backend: validate:"required,max=64"
+            onChanged: (v) => _updateForm(_form.copyWith(name: v)),
+          ),
+          if (errors.contains('name')) ...[
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              _errorFor('name')!,
+              style: hText(context, 12.5, color: g.danger.fg),
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.md),
+          DropdownButtonFormField<TransactionType>(
+            key: const Key('templateForm.transactionType'),
+            initialValue: _form.transactionType,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.templatesFieldTransactionType,
+            ),
+            items: TransactionType.values
+                .map(
+                  (t) => DropdownMenuItem(
+                    value: t,
+                    child: Text(_typeLabel(t, l10n)),
+                  ),
+                )
+                .toList(),
+            onChanged: (v) {
+              if (v == null) return;
+              _updateForm(
+                _form.copyWith(
+                  transactionType: v,
+                  clearCategoryId: true,
+                  clearRelatedAccountId: true,
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            key: const Key('templateForm.amount'),
+            initialValue: _form.amount,
+            decoration: InputDecoration(
+              labelText: l10n.templatesFieldAmount,
+              suffixText: state.accounts
+                  .where((a) => a.id == _form.accountId)
+                  .map((a) => a.currency.toUpperCase())
+                  .firstOrNull,
+            ),
+            textInputAction: TextInputAction.next,
+            keyboardType: const TextInputType.numberWithOptions(
+              decimal: true,
+              signed: false,
+            ),
+            inputFormatters: [
+              // Accept the locale's comma as decimal separator too.
+              _CommaToDotFormatter(),
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+              _MaxOneDotFormatter(),
+            ],
+            onChanged: (v) => _updateForm(_form.copyWith(amount: v)),
+          ),
+          if (errors.contains('amountMissing') ||
+              errors.contains('amountNumeric') ||
+              errors.contains('amountNegative')) ...[
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              _errorFor(
+                errors.contains('amountMissing')
+                    ? 'amountMissing'
+                    : errors.contains('amountNumeric')
+                    ? 'amountNumeric'
+                    : 'amountNegative',
+              )!,
+              style: hText(context, 12.5, color: g.danger.fg),
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.md),
+          DropdownButtonFormField<String>(
+            key: const Key('templateForm.account'),
+            initialValue: accountValue,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.templatesFieldAccount,
+              errorText: errors.contains('scheduleAccount')
+                  ? _errorFor('scheduleAccount')
+                  : null,
+            ),
+            items: [
+              const DropdownMenuItem<String>(value: null, child: Text('—')),
+              ...state.accounts.map(
+                (a) => DropdownMenuItem<String>(
+                  value: a.id,
+                  child: Text(a.name, overflow: TextOverflow.ellipsis),
+                ),
+              ),
+            ],
+            onChanged: (v) => _updateForm(
+              _form.copyWith(accountId: v, clearAccountId: v == null),
+            ),
+          ),
+          if (showCategory) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            // Re-key per type so a cleared category also resets the
+            // field's internal value.
+            KeyedSubtree(
+              key: ValueKey(_form.transactionType),
+              child: DropdownButtonFormField<String>(
+                key: const Key('templateForm.category'),
+                initialValue: categoryValue,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.templatesFieldCategory,
+                ),
+                items: [
+                  const DropdownMenuItem<String>(value: null, child: Text('—')),
+                  ...categoryOptions.map(
+                    (c) => DropdownMenuItem<String>(
+                      value: c.id,
+                      child: Text(c.name, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                ],
+                onChanged: (v) => _updateForm(
+                  _form.copyWith(categoryId: v, clearCategoryId: v == null),
+                ),
+              ),
+            ),
+          ],
+          if (showDestination) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            DropdownButtonFormField<String>(
+              key: const Key('templateForm.relatedAccount'),
+              initialValue: destinationValue,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: l10n.templatesFieldRelatedAccount,
+              ),
+              items: [
+                const DropdownMenuItem<String>(value: null, child: Text('—')),
+                ...destinationOptions.map(
+                  (a) => DropdownMenuItem<String>(
+                    value: a.id,
+                    child: Text(a.name, overflow: TextOverflow.ellipsis),
+                  ),
+                ),
+              ],
+              onChanged: (v) => _updateForm(
+                _form.copyWith(
+                  relatedAccountId: v,
+                  clearRelatedAccountId: v == null,
+                ),
+              ),
+            ),
+            if (errors.contains('transferDest') ||
+                errors.contains('transferSameAccount')) ...[
+              const SizedBox(height: HoomiSpacing.xs),
+              Text(
+                _errorFor(
+                  errors.contains('transferDest')
+                      ? 'transferDest'
+                      : 'transferSameAccount',
+                )!,
+                style: hText(context, 12.5, color: g.danger.fg),
+              ),
+            ],
+          ],
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            key: const Key('templateForm.comment'),
+            initialValue: _form.comment,
+            decoration: InputDecoration(labelText: l10n.templatesFieldComment),
+            maxLines: 2,
+            maxLength: 255, // backend: validate:"omitempty,max=255"
+            onChanged: (v) => _updateForm(_form.copyWith(comment: v)),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          SwitchListTile(
+            key: const Key('templateForm.autoExecute'),
+            title: Text(l10n.templatesFieldAutoExecute),
+            value: _form.autoExecute,
+            contentPadding: EdgeInsets.zero,
+            onChanged: (v) => _updateForm(_form.copyWith(autoExecute: v)),
+          ),
+          SwitchListTile(
+            key: const Key('templateForm.isActive'),
+            title: Text(l10n.templatesFieldIsActive),
+            value: _form.isActive,
+            contentPadding: EdgeInsets.zero,
+            onChanged: (v) => _updateForm(_form.copyWith(isActive: v)),
+          ),
+          SwitchListTile(
+            key: const Key('templateForm.isScheduled'),
+            title: Text(l10n.templatesFieldIsScheduled),
+            // The backend update DTO has no templateType, so the kind
+            // cannot change after creation. Flipping it off on a
+            // scheduled template used to send interval 0 for a row that
+            // stays "scheduled" — which hangs the backend scheduler.
+            subtitle: isEdit
+                ? Text(l10n.expensesTemplateTypeLocked)
+                : Text(l10n.expensesTemplateScheduledHint),
+            value: _isScheduled,
+            contentPadding: EdgeInsets.zero,
+            onChanged: isEdit
+                ? null
+                : (v) {
+                    setState(() {
+                      _isScheduled = v;
+                      if (v && _form.scheduleInterval == 0) {
+                        _form = _form.copyWith(
+                          scheduleInterval: 1,
+                          scheduleType: ScheduleType.monthly,
+                        );
+                      }
+                    });
+                  },
+          ),
+          if (_isScheduled) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            TemplateFrequencyPicker(
+              key: const Key('templateForm.frequency'),
+              form: _form,
+              onChanged: _updateForm,
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            TemplateDateField(
+              fieldKey: const Key('templateForm.nextTime'),
+              label: l10n.expensesTemplateNextRun,
+              valueMs: int.tryParse(_form.scheduleNextTime) ?? 0,
+              errorText: errors.contains('scheduleNext')
+                  ? _errorFor('scheduleNext')
+                  : null,
+              onChanged: (ms) =>
+                  _updateForm(_form.copyWith(scheduleNextTime: ms.toString())),
+            ),
+            for (final code in const [
+              'scheduleInterval',
+              'scheduleDayOfMonth',
+              'scheduleEndBeforeStart',
+              'scheduleOccurrences',
+            ])
+              if (errors.contains(code)) ...[
+                const SizedBox(height: HoomiSpacing.xs),
+                Text(
+                  _errorFor(code)!,
+                  style: hText(context, 12.5, color: g.danger.fg),
+                ),
+              ],
+            const SizedBox(height: HoomiSpacing.md),
+            _PreviewCard(form: _form),
+          ],
+          const SizedBox(height: HoomiSpacing.md),
+          Text(
+            l10n.templatesFieldTagsTitle,
+            style: hText(context, 14.5, weight: FontWeight.w800),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          TemplateTagPicker(
+            form: _form,
+            tags: state.tags,
+            tagGroups: state.tagGroups,
+            onChanged: _updateForm,
+          ),
+          if (_saveError != null) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              _saveError!,
+              key: const Key('templateForm.saveError'),
+              style: hText(context, 13.5, color: g.danger.fg),
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.lg),
+          HButton(
+            key: const Key('templateForm.saveButton'),
+            full: true,
+            loading: _submitting,
+            onPressed: _onSave,
+            icon: Icons.save_outlined,
+            label: l10n.templatesSaveAction,
+          ),
+        ],
+      ),
+    );
+    if (widget._framed) return form;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         HoomiSpacing.md,
@@ -272,333 +582,7 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
         HoomiSpacing.md,
         HoomiSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
       ),
-      child: SingleChildScrollView(
-        child: Form(
-          autovalidateMode: hasErrors
-              ? AutovalidateMode.onUserInteraction
-              : AutovalidateMode.disabled,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (widget.showTitle) ...[
-                Text(title, style: theme.textTheme.titleLarge),
-                const SizedBox(height: HoomiSpacing.md),
-              ],
-              TextFormField(
-                key: const Key('templateForm.name'),
-                initialValue: _form.name,
-                decoration: InputDecoration(
-                  labelText: l10n.templatesFieldName,
-                  border: const OutlineInputBorder(),
-                ),
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.next,
-                maxLength: 64, // backend: validate:"required,max=64"
-                onChanged: (v) => _updateForm(_form.copyWith(name: v)),
-              ),
-              if (errors.contains('name')) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  _errorFor('name')!,
-                  style: TextStyle(color: colors.danger, fontSize: 12),
-                ),
-              ],
-              const SizedBox(height: HoomiSpacing.md),
-              DropdownButtonFormField<TransactionType>(
-                key: const Key('templateForm.transactionType'),
-                initialValue: _form.transactionType,
-                decoration: InputDecoration(
-                  labelText: l10n.templatesFieldTransactionType,
-                  border: const OutlineInputBorder(),
-                ),
-                items: TransactionType.values
-                    .map(
-                      (t) => DropdownMenuItem(
-                        value: t,
-                        child: Text(_typeLabel(t, l10n)),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (v) {
-                  if (v == null) return;
-                  _updateForm(
-                    _form.copyWith(
-                      transactionType: v,
-                      clearCategoryId: true,
-                      clearRelatedAccountId: true,
-                    ),
-                  );
-                },
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              TextFormField(
-                key: const Key('templateForm.amount'),
-                initialValue: _form.amount,
-                decoration: InputDecoration(
-                  labelText: l10n.templatesFieldAmount,
-                  suffixText: state.accounts
-                      .where((a) => a.id == _form.accountId)
-                      .map((a) => a.currency.toUpperCase())
-                      .firstOrNull,
-                  border: const OutlineInputBorder(),
-                ),
-                textInputAction: TextInputAction.next,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                  signed: false,
-                ),
-                inputFormatters: [
-                  // Accept the locale's comma as decimal separator too.
-                  _CommaToDotFormatter(),
-                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-                  _MaxOneDotFormatter(),
-                ],
-                onChanged: (v) => _updateForm(_form.copyWith(amount: v)),
-              ),
-              if (errors.contains('amountMissing') ||
-                  errors.contains('amountNumeric') ||
-                  errors.contains('amountNegative')) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  _errorFor(
-                    errors.contains('amountMissing')
-                        ? 'amountMissing'
-                        : errors.contains('amountNumeric')
-                        ? 'amountNumeric'
-                        : 'amountNegative',
-                  )!,
-                  style: TextStyle(color: colors.danger, fontSize: 12),
-                ),
-              ],
-              const SizedBox(height: HoomiSpacing.md),
-              DropdownButtonFormField<String>(
-                key: const Key('templateForm.account'),
-                initialValue: accountValue,
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: l10n.templatesFieldAccount,
-                  errorText: errors.contains('scheduleAccount')
-                      ? _errorFor('scheduleAccount')
-                      : null,
-                  border: const OutlineInputBorder(),
-                ),
-                items: [
-                  const DropdownMenuItem<String>(value: null, child: Text('—')),
-                  ...state.accounts.map(
-                    (a) => DropdownMenuItem<String>(
-                      value: a.id,
-                      child: Text(a.name, overflow: TextOverflow.ellipsis),
-                    ),
-                  ),
-                ],
-                onChanged: (v) => _updateForm(
-                  _form.copyWith(accountId: v, clearAccountId: v == null),
-                ),
-              ),
-              if (showCategory) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                // Re-key per type so a cleared category also resets the
-                // field's internal value.
-                KeyedSubtree(
-                  key: ValueKey(_form.transactionType),
-                  child: DropdownButtonFormField<String>(
-                    key: const Key('templateForm.category'),
-                    initialValue: categoryValue,
-                    isExpanded: true,
-                    decoration: InputDecoration(
-                      labelText: l10n.templatesFieldCategory,
-                      border: const OutlineInputBorder(),
-                    ),
-                    items: [
-                      const DropdownMenuItem<String>(
-                        value: null,
-                        child: Text('—'),
-                      ),
-                      ...categoryOptions.map(
-                        (c) => DropdownMenuItem<String>(
-                          value: c.id,
-                          child: Text(c.name, overflow: TextOverflow.ellipsis),
-                        ),
-                      ),
-                    ],
-                    onChanged: (v) => _updateForm(
-                      _form.copyWith(categoryId: v, clearCategoryId: v == null),
-                    ),
-                  ),
-                ),
-              ],
-              if (showDestination) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                DropdownButtonFormField<String>(
-                  key: const Key('templateForm.relatedAccount'),
-                  initialValue: destinationValue,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.templatesFieldRelatedAccount,
-                    border: const OutlineInputBorder(),
-                  ),
-                  items: [
-                    const DropdownMenuItem<String>(
-                      value: null,
-                      child: Text('—'),
-                    ),
-                    ...destinationOptions.map(
-                      (a) => DropdownMenuItem<String>(
-                        value: a.id,
-                        child: Text(a.name, overflow: TextOverflow.ellipsis),
-                      ),
-                    ),
-                  ],
-                  onChanged: (v) => _updateForm(
-                    _form.copyWith(
-                      relatedAccountId: v,
-                      clearRelatedAccountId: v == null,
-                    ),
-                  ),
-                ),
-                if (errors.contains('transferDest') ||
-                    errors.contains('transferSameAccount')) ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    _errorFor(
-                      errors.contains('transferDest')
-                          ? 'transferDest'
-                          : 'transferSameAccount',
-                    )!,
-                    style: TextStyle(color: colors.danger, fontSize: 12),
-                  ),
-                ],
-              ],
-              const SizedBox(height: HoomiSpacing.md),
-              TextFormField(
-                key: const Key('templateForm.comment'),
-                initialValue: _form.comment,
-                decoration: InputDecoration(
-                  labelText: l10n.templatesFieldComment,
-                  border: const OutlineInputBorder(),
-                ),
-                maxLines: 2,
-                maxLength: 255, // backend: validate:"omitempty,max=255"
-                onChanged: (v) => _updateForm(_form.copyWith(comment: v)),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              SwitchListTile(
-                key: const Key('templateForm.autoExecute'),
-                title: Text(l10n.templatesFieldAutoExecute),
-                value: _form.autoExecute,
-                contentPadding: EdgeInsets.zero,
-                onChanged: (v) => _updateForm(_form.copyWith(autoExecute: v)),
-              ),
-              SwitchListTile(
-                key: const Key('templateForm.isActive'),
-                title: Text(l10n.templatesFieldIsActive),
-                value: _form.isActive,
-                contentPadding: EdgeInsets.zero,
-                onChanged: (v) => _updateForm(_form.copyWith(isActive: v)),
-              ),
-              SwitchListTile(
-                key: const Key('templateForm.isScheduled'),
-                title: Text(l10n.templatesFieldIsScheduled),
-                // The backend update DTO has no templateType, so the kind
-                // cannot change after creation. Flipping it off on a
-                // scheduled template used to send interval 0 for a row that
-                // stays "scheduled" — which hangs the backend scheduler.
-                subtitle: isEdit
-                    ? Text(l10n.expensesTemplateTypeLocked)
-                    : Text(l10n.expensesTemplateScheduledHint),
-                value: _isScheduled,
-                contentPadding: EdgeInsets.zero,
-                onChanged: isEdit
-                    ? null
-                    : (v) {
-                        setState(() {
-                          _isScheduled = v;
-                          if (v && _form.scheduleInterval == 0) {
-                            _form = _form.copyWith(
-                              scheduleInterval: 1,
-                              scheduleType: ScheduleType.monthly,
-                            );
-                          }
-                        });
-                      },
-              ),
-              if (_isScheduled) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                TemplateFrequencyPicker(
-                  key: const Key('templateForm.frequency'),
-                  form: _form,
-                  onChanged: _updateForm,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TemplateDateField(
-                  fieldKey: const Key('templateForm.nextTime'),
-                  label: l10n.expensesTemplateNextRun,
-                  valueMs: int.tryParse(_form.scheduleNextTime) ?? 0,
-                  errorText: errors.contains('scheduleNext')
-                      ? _errorFor('scheduleNext')
-                      : null,
-                  onChanged: (ms) => _updateForm(
-                    _form.copyWith(scheduleNextTime: ms.toString()),
-                  ),
-                ),
-                for (final code in const [
-                  'scheduleInterval',
-                  'scheduleDayOfMonth',
-                  'scheduleEndBeforeStart',
-                  'scheduleOccurrences',
-                ])
-                  if (errors.contains(code)) ...[
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Text(
-                      _errorFor(code)!,
-                      style: TextStyle(color: colors.danger, fontSize: 12),
-                    ),
-                  ],
-                const SizedBox(height: HoomiSpacing.md),
-                _PreviewCard(form: _form),
-              ],
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.templatesFieldTagsTitle,
-                style: TextStyle(
-                  color: colors.ink,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              TemplateTagPicker(
-                form: _form,
-                tags: state.tags,
-                tagGroups: state.tagGroups,
-                onChanged: _updateForm,
-              ),
-              if (_saveError != null) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                Text(
-                  _saveError!,
-                  key: const Key('templateForm.saveError'),
-                  style: TextStyle(color: colors.danger, fontSize: 13),
-                ),
-              ],
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton.icon(
-                key: const Key('templateForm.saveButton'),
-                onPressed: _submitting ? null : _onSave,
-                icon: _submitting
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.save_outlined),
-                label: Text(l10n.templatesSaveAction),
-              ),
-            ],
-          ),
-        ),
-      ),
+      child: SingleChildScrollView(child: form),
     );
   }
 
@@ -645,7 +629,7 @@ class _PreviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
     final dateFmt = DateFormat.yMMMd(locale);
     String date(int ms) =>
@@ -668,28 +652,24 @@ class _PreviewCard extends StatelessWidget {
       if (form.scheduleTimezone.isNotEmpty)
         '${l10n.templatesFieldTimezone}: ${form.scheduleTimezone}',
     ];
-    return Container(
+    return GlassCard(
       key: const Key('templateForm.preview'),
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             l10n.templatesFormPreview,
-            style: TextStyle(
-              color: colors.inkSoft,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+            style: hText(
+              context,
+              12.5,
+              weight: FontWeight.w800,
+              color: g.inkSoft,
             ),
           ),
           const SizedBox(height: HoomiSpacing.xs),
-          for (final line in lines)
-            Text(line, style: TextStyle(color: colors.ink, fontSize: 13)),
+          for (final line in lines) Text(line, style: hText(context, 14)),
         ],
       ),
     );

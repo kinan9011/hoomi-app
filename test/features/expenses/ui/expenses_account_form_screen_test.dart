@@ -252,6 +252,8 @@ void main() {
       find.byKey(const Key('walletInitialBalanceField')),
       '12.50',
     );
+    await tester.ensureVisible(find.text('Save Wallet'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Save Wallet'));
     await tester.pumpAndSettle();
 

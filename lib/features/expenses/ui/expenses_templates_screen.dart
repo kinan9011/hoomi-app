@@ -1,20 +1,27 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/theme/breakpoints.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../../expenses/models/expenses_models.dart';
 import '../data/expenses_templates_page_controller.dart';
 import 'widgets/expenses_template_card.dart';
 import 'widgets/expenses_template_form_sheet.dart';
 import 'widgets/expenses_template_tools_dialogs.dart';
 
+/// Templates (List pattern): title, stat cards, Normal / Scheduled segments,
+/// search + filter / sort chips, then the template cards.
 class ExpensesTemplatesScreen extends ConsumerStatefulWidget {
   const ExpensesTemplatesScreen({super.key, this.embedded = false});
 
@@ -133,70 +140,92 @@ class _ExpensesTemplatesScreenState
       }
     });
 
+    final actions = _actions(context, state, l10n);
+    final width = MediaQuery.sizeOf(context).width;
+    // Same gutters as [GlassScreen].
+    final side = width >= 900
+        ? math.max(32.0, (width - GlassScreen.maxContentWidth) / 2)
+        : 16.0;
+
     return Scaffold(
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: notifier.refresh,
-          child: CustomScrollView(
-            slivers: [
-              _buildAppBar(context, state, l10n, notifier),
-              _buildStatsRow(context, state, l10n),
-              _buildTabs(context, state, l10n, notifier),
-              _buildToolbar(context, state, l10n, notifier),
-              ..._buildBody(context, state, l10n, notifier),
-            ],
-          ),
+      backgroundColor: Colors.transparent,
+      body: BackdropGroup(
+        child: Column(
+          children: [
+            if (!widget.embedded) shellTopBar(context, actions: actions),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: notifier.refresh,
+                child: CustomScrollView(
+                  slivers: [
+                    SliverPadding(
+                      padding: EdgeInsets.symmetric(horizontal: side),
+                      sliver: SliverList.list(
+                        children: [
+                          if (widget.embedded)
+                            // Embedded in the settings tabs: no second bar,
+                            // the tools sit at the top end instead.
+                            Padding(
+                              padding: const EdgeInsets.only(top: 12),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  for (final (i, a) in actions.indexed) ...[
+                                    if (i > 0) const SizedBox(width: 8),
+                                    a,
+                                  ],
+                                ],
+                              ),
+                            )
+                          else
+                            BigTitle(
+                              title: l10n.templatesModule,
+                              module: HoomiModule.expenses,
+                            ),
+                          _buildStatsRow(context, state, l10n),
+                          _buildTabs(context, state, l10n, notifier),
+                          _buildToolbar(context, state, l10n, notifier),
+                        ],
+                      ),
+                    ),
+                    ..._buildBody(context, state, l10n, notifier, side),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  // ─── App bar ──────────────────────────────────────────────────────────────
+  // ─── Actions (top bar, or the top row when embedded) ─────────────────────
 
-  Widget _buildAppBar(
+  List<Widget> _actions(
     BuildContext context,
     TemplatesPageState state,
     AppLocalizations l10n,
-    TemplatesPageController notifier,
   ) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return SliverAppBar(
-      pinned: !widget.embedded,
-      automaticallyImplyLeading: !widget.embedded,
-      backgroundColor: colors.surface,
-      surfaceTintColor: Colors.transparent,
-      elevation: 0,
-      title: widget.embedded
-          ? null
-          : Text(
-              l10n.templatesModule,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                color: colors.ink,
-              ),
-            ),
-      actions: [
-        IconButton(
-          tooltip: l10n.templatesImportAction,
-          icon: const Icon(Icons.file_upload_outlined),
-          onPressed: () => _showImportDialog(context),
-        ),
-        IconButton(
-          tooltip: l10n.templatesExportAction,
-          icon: const Icon(Icons.file_download_outlined),
-          onPressed: state.templates.isEmpty
-              ? null
-              : () => _showExportDialog(context),
-        ),
-        IconButton(
-          tooltip: l10n.templatesCreateAction,
-          icon: const Icon(Icons.add),
-          onPressed: () => _showCreateSheet(context),
-        ),
-        const SizedBox(width: HoomiSpacing.xs),
-      ],
-    );
+    return [
+      HIconButton(
+        label: l10n.templatesImportAction,
+        icon: Icons.file_upload_outlined,
+        onPressed: () => _showImportDialog(context),
+      ),
+      HIconButton(
+        label: l10n.templatesExportAction,
+        icon: Icons.file_download_outlined,
+        onPressed: state.templates.isEmpty
+            ? null
+            : () => _showExportDialog(context),
+      ),
+      HIconButton(
+        label: l10n.templatesCreateAction,
+        icon: Icons.add_rounded,
+        accent: true,
+        onPressed: () => _showCreateSheet(context),
+      ),
+    ];
   }
 
   // ─── Stats row ────────────────────────────────────────────────────────────
@@ -230,35 +259,37 @@ class _ExpensesTemplatesScreenState
       ),
     ];
 
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          0,
-        ),
-        child: Builder(
-          builder: (context) {
-            final bp = context.breakpoint;
-            final crossAxisCount = switch (bp) {
-              LayoutBreakpoint.compact => 2,
-              LayoutBreakpoint.medium => 4,
-              LayoutBreakpoint.expanded => 4,
-            };
-            return GridView.count(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: crossAxisCount,
-              mainAxisSpacing: HoomiSpacing.sm,
-              crossAxisSpacing: HoomiSpacing.sm,
-              childAspectRatio: 2.2,
-              children: cards
-                  .map((c) => _StatCard(data: c))
-                  .toList(growable: false),
-            );
-          },
-        ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Builder(
+        builder: (context) {
+          final columns = context.breakpoint == LayoutBreakpoint.compact
+              ? 2
+              : 4;
+          // Rows of equal-width cards that grow with the text (2x text).
+          return Column(
+            children: [
+              for (var i = 0; i < cards.length; i += columns) ...[
+                if (i > 0) const SizedBox(height: 10),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var j = i; j < i + columns; j++) ...[
+                        if (j > i) const SizedBox(width: 10),
+                        Expanded(
+                          child: j < cards.length
+                              ? _StatCard(data: cards[j])
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
       ),
     );
   }
@@ -272,32 +303,23 @@ class _ExpensesTemplatesScreenState
     TemplatesPageController notifier,
   ) {
     final stats = state.stats(state.templates);
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          0,
-        ),
-        child: SegmentedButton<TemplatesPageTab>(
-          segments: [
-            ButtonSegment(
-              value: TemplatesPageTab.normal,
-              label: Text('${l10n.templatesTabNormal} · ${stats.normalCount}'),
-              icon: const Icon(Icons.copy_all_outlined),
-            ),
-            ButtonSegment(
-              value: TemplatesPageTab.scheduled,
-              label: Text(
-                '${l10n.templatesTabScheduled} · ${stats.scheduledCount}',
-              ),
-              icon: const Icon(Icons.schedule_outlined),
-            ),
-          ],
-          selected: <TemplatesPageTab>{state.tab},
-          onSelectionChanged: (s) => notifier.setTab(s.first),
-        ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: HSeg<TemplatesPageTab>(
+        options: [
+          HSegOption(
+            value: TemplatesPageTab.normal,
+            label: '${l10n.templatesTabNormal} · ${stats.normalCount}',
+            icon: Icons.copy_all_outlined,
+          ),
+          HSegOption(
+            value: TemplatesPageTab.scheduled,
+            label: '${l10n.templatesTabScheduled} · ${stats.scheduledCount}',
+            icon: Icons.schedule_outlined,
+          ),
+        ],
+        value: state.tab,
+        onChanged: notifier.setTab,
       ),
     );
   }
@@ -310,76 +332,53 @@ class _ExpensesTemplatesScreenState
     AppLocalizations l10n,
     TemplatesPageController notifier,
   ) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final hasFilters =
         state.query.isNotEmpty ||
         state.filter != TemplatesFilter.none ||
         state.sort != TemplatesSort.name ||
         state.sortDir != TemplatesSortDir.asc;
 
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          0,
-        ),
-        child: Column(
-          children: [
-            TextField(
-              controller: _searchController,
-              onChanged: notifier.setQuery,
-              decoration: InputDecoration(
-                hintText: l10n.templatesSearchHint,
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: colors.surfaceAlt,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide: BorderSide.none,
-                ),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                  vertical: HoomiSpacing.sm,
-                ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          HField(
+            controller: _searchController,
+            onChanged: notifier.setQuery,
+            hint: l10n.templatesSearchHint,
+            icon: Icons.search_rounded,
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              HChip(
+                icon: Icons.tune_rounded,
+                label: l10n.templatesFilterLabel,
+                selected: state.filter != TemplatesFilter.none,
+                onTap: () => _showFilterSheet(context, state, l10n, notifier),
               ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: _ToolbarButton(
-                    icon: Icons.tune_outlined,
-                    label: l10n.templatesFilterLabel,
-                    active: state.filter != TemplatesFilter.none,
-                    onTap: () =>
-                        _showFilterSheet(context, state, l10n, notifier),
-                  ),
+              HChip(
+                icon: Icons.swap_vert_rounded,
+                label: l10n.templatesSortLabel,
+                selected:
+                    state.sort != TemplatesSort.name ||
+                    state.sortDir != TemplatesSortDir.asc,
+                onTap: () => _showSortSheet(context, state, l10n, notifier),
+              ),
+              if (hasFilters)
+                HButton.ghost(
+                  small: true,
+                  onPressed: notifier.clearFilters,
+                  icon: Icons.clear_rounded,
+                  label: l10n.templatesClearFilters,
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(
-                  child: _ToolbarButton(
-                    icon: Icons.swap_vert,
-                    label: l10n.templatesSortLabel,
-                    active:
-                        state.sort != TemplatesSort.name ||
-                        state.sortDir != TemplatesSortDir.asc,
-                    onTap: () => _showSortSheet(context, state, l10n, notifier),
-                  ),
-                ),
-                if (hasFilters) ...[
-                  const SizedBox(width: HoomiSpacing.sm),
-                  TextButton.icon(
-                    onPressed: notifier.clearFilters,
-                    icon: const Icon(Icons.clear),
-                    label: Text(l10n.templatesClearFilters),
-                  ),
-                ],
-              ],
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -390,107 +389,76 @@ class _ExpensesTemplatesScreenState
     AppLocalizations l10n,
     TemplatesPageController notifier,
   ) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     var selectedFilter = state.filter;
     var selectedAccountId = state.primaryAccountId;
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
-      ),
+    final options = <(TemplatesFilter, String)>[
+      (TemplatesFilter.none, l10n.templatesFilterAll),
+      (TemplatesFilter.modifyBalance, l10n.templatesFilterModifyBalance),
+      (TemplatesFilter.income, l10n.templatesFilterIncome),
+      (TemplatesFilter.expense, l10n.templatesFilterExpense),
+      (TemplatesFilter.transferOut, l10n.templatesFilterTransferOut),
+      (TemplatesFilter.transferIn, l10n.templatesFilterTransferIn),
+    ];
+    return showGlassSheet<void>(
+      context,
+      title: l10n.templatesFilterLabel,
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setState) {
             final requiresAccount =
                 selectedFilter == TemplatesFilter.transferOut ||
                 selectedFilter == TemplatesFilter.transferIn;
-            return SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-                child: RadioGroup<TemplatesFilter>(
-                  groupValue: selectedFilter,
-                  onChanged: (value) {
-                    if (value == null) return;
-                    setState(() => selectedFilter = value);
-                  },
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        l10n.templatesFilterLabel,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: colors.ink,
-                        ),
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final (filter, label) in options)
+                      HChip(
+                        label: label,
+                        selected: selectedFilter == filter,
+                        onTap: () => setState(() => selectedFilter = filter),
                       ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      RadioListTile<TemplatesFilter>(
-                        value: TemplatesFilter.none,
-                        title: Text(l10n.templatesFilterAll),
-                      ),
-                      RadioListTile<TemplatesFilter>(
-                        value: TemplatesFilter.modifyBalance,
-                        title: Text(l10n.templatesFilterModifyBalance),
-                      ),
-                      RadioListTile<TemplatesFilter>(
-                        value: TemplatesFilter.income,
-                        title: Text(l10n.templatesFilterIncome),
-                      ),
-                      RadioListTile<TemplatesFilter>(
-                        value: TemplatesFilter.expense,
-                        title: Text(l10n.templatesFilterExpense),
-                      ),
-                      RadioListTile<TemplatesFilter>(
-                        value: TemplatesFilter.transferOut,
-                        title: Text(l10n.templatesFilterTransferOut),
-                      ),
-                      RadioListTile<TemplatesFilter>(
-                        value: TemplatesFilter.transferIn,
-                        title: Text(l10n.templatesFilterTransferIn),
-                      ),
-                      if (requiresAccount)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: HoomiSpacing.md,
-                          ),
-                          child: DropdownButtonFormField<String>(
-                            initialValue: selectedAccountId,
-                            decoration: InputDecoration(
-                              labelText: l10n.templatesFieldAccount,
-                              border: const OutlineInputBorder(),
-                            ),
-                            items: state.accounts
-                                .map(
-                                  (account) => DropdownMenuItem<String>(
-                                    value: account.id,
-                                    child: Text(account.name),
-                                  ),
-                                )
-                                .toList(growable: false),
-                            onChanged: (value) =>
-                                setState(() => selectedAccountId = value),
-                          ),
-                        ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      FilledButton(
-                        onPressed: requiresAccount && selectedAccountId == null
-                            ? null
-                            : () {
-                                notifier.setFilter(
-                                  selectedFilter,
-                                  primaryAccountId: selectedAccountId,
-                                );
-                                Navigator.of(ctx).pop();
-                              },
-                        child: Text(l10n.apply),
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
-              ),
+                if (requiresAccount) ...[
+                  const SizedBox(height: HoomiSpacing.md),
+                  DropdownButtonFormField<String>(
+                    initialValue: selectedAccountId,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      labelText: l10n.templatesFieldAccount,
+                    ),
+                    items: state.accounts
+                        .map(
+                          (account) => DropdownMenuItem<String>(
+                            value: account.id,
+                            child: Text(account.name),
+                          ),
+                        )
+                        .toList(growable: false),
+                    onChanged: (value) =>
+                        setState(() => selectedAccountId = value),
+                  ),
+                ],
+                const SizedBox(height: HoomiSpacing.lg),
+                HButton(
+                  full: true,
+                  onPressed: requiresAccount && selectedAccountId == null
+                      ? null
+                      : () {
+                          notifier.setFilter(
+                            selectedFilter,
+                            primaryAccountId: selectedAccountId,
+                          );
+                          Navigator.of(ctx).pop();
+                        },
+                  label: l10n.apply,
+                ),
+              ],
             );
           },
         );
@@ -504,90 +472,65 @@ class _ExpensesTemplatesScreenState
     AppLocalizations l10n,
     TemplatesPageController notifier,
   ) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return showModalBottomSheet<void>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
-        ),
+    final sorts = <(TemplatesSort, String)>[
+      (TemplatesSort.name, l10n.templatesSortName),
+      (TemplatesSort.amount, l10n.templatesSortAmount),
+      (TemplatesSort.transactionType, l10n.templatesSortTransactionType),
+      (TemplatesSort.nextRun, l10n.templatesSortNextRun),
+    ];
+    final dirs = <(TemplatesSortDir, String)>[
+      (TemplatesSortDir.asc, l10n.templatesSortAsc),
+      (TemplatesSortDir.desc, l10n.templatesSortDesc),
+    ];
+    return showGlassSheet<void>(
+      context,
+      title: l10n.templatesSortLabel,
+      // Sorting applies at once, so the chips follow the live state.
+      builder: (ctx) => Consumer(
+        builder: (context, ref, _) {
+          final live = ref.watch(templatesPageControllerProvider);
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (sort, label) in sorts)
+                    HChip(
+                      label: label,
+                      selected: live.sort == sort,
+                      onTap: () => notifier.setSort(sort),
+                    ),
+                ],
+              ),
+              Divider(height: 32, color: context.glass.hair),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (dir, label) in dirs)
+                    HChip(
+                      label: label,
+                      icon: dir == TemplatesSortDir.asc
+                          ? Icons.arrow_upward_rounded
+                          : Icons.arrow_downward_rounded,
+                      selected: live.sortDir == dir,
+                      onTap: () => notifier.setSort(live.sort, dir: dir),
+                    ),
+                ],
+              ),
+              const SizedBox(height: HoomiSpacing.lg),
+              HButton.glass(
+                full: true,
+                onPressed: () => Navigator.of(ctx).pop(),
+                label: l10n.commonClose,
+              ),
+            ],
+          );
+        },
       ),
-      builder: (ctx) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.templatesSortLabel,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: colors.ink,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                RadioGroup<TemplatesSort>(
-                  groupValue: state.sort,
-                  onChanged: (value) {
-                    if (value == null) return;
-                    notifier.setSort(value);
-                  },
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      RadioListTile<TemplatesSort>(
-                        value: TemplatesSort.name,
-                        title: Text(l10n.templatesSortName),
-                      ),
-                      RadioListTile<TemplatesSort>(
-                        value: TemplatesSort.amount,
-                        title: Text(l10n.templatesSortAmount),
-                      ),
-                      RadioListTile<TemplatesSort>(
-                        value: TemplatesSort.transactionType,
-                        title: Text(l10n.templatesSortTransactionType),
-                      ),
-                      RadioListTile<TemplatesSort>(
-                        value: TemplatesSort.nextRun,
-                        title: Text(l10n.templatesSortNextRun),
-                      ),
-                    ],
-                  ),
-                ),
-                const Divider(),
-                RadioGroup<TemplatesSortDir>(
-                  groupValue: state.sortDir,
-                  onChanged: (value) {
-                    if (value == null) return;
-                    notifier.setSort(state.sort, dir: value);
-                  },
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      RadioListTile<TemplatesSortDir>(
-                        value: TemplatesSortDir.asc,
-                        title: Text(l10n.templatesSortAsc),
-                      ),
-                      RadioListTile<TemplatesSortDir>(
-                        value: TemplatesSortDir.desc,
-                        title: Text(l10n.templatesSortDesc),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextButton(
-                  onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text(l10n.templatesDeleteConfirmCancel),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 
@@ -598,6 +541,7 @@ class _ExpensesTemplatesScreenState
     TemplatesPageState state,
     AppLocalizations l10n,
     TemplatesPageController notifier,
+    double side,
   ) {
     // Initial load: LoadingView only when there is no cached data yet.
     if (state.loading && state.templates.isEmpty) {
@@ -631,10 +575,10 @@ class _ExpensesTemplatesScreenState
               icon: Icons.copy_all_outlined,
               title: l10n.templatesEmptyTitle,
               subtitle: l10n.expensesTemplatesEmptyBody,
-              action: FilledButton.icon(
-                icon: const Icon(Icons.add),
+              action: HButton(
+                icon: Icons.add_rounded,
                 onPressed: () => _showCreateSheet(context),
-                label: Text(l10n.templatesCreateAction),
+                label: l10n.templatesCreateAction,
               ),
             ),
           ),
@@ -663,10 +607,10 @@ class _ExpensesTemplatesScreenState
               icon: Icons.search_off,
               title: l10n.templatesNoMatchTitle,
               subtitle: l10n.templatesNoMatchBody,
-              action: FilledButton.icon(
-                icon: const Icon(Icons.clear),
+              action: HButton(
+                icon: Icons.clear_rounded,
                 onPressed: notifier.clearFilters,
-                label: Text(l10n.templatesClearFilters),
+                label: l10n.templatesClearFilters,
               ),
             ),
           ),
@@ -676,12 +620,7 @@ class _ExpensesTemplatesScreenState
 
     return [
       SliverPadding(
-        padding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-          HoomiSpacing.lg,
-        ),
+        padding: EdgeInsets.fromLTRB(side, 16, side, 40),
         sliver: _TemplatesGrid(templates: visible),
       ),
     ];
@@ -705,26 +644,21 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.hairlineSoft),
-      ),
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
+    final g = context.glass;
+    return GlassCard(
+      padding: const EdgeInsets.all(12),
       child: Row(
         children: [
           Container(
-            width: 32,
-            height: 32,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
-              color: colors.accentSoft,
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+              color: g.accentSoft,
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(data.icon, size: 18, color: colors.accent),
+            child: Icon(data.icon, size: 20, color: g.accentText),
           ),
-          const SizedBox(width: HoomiSpacing.sm),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -732,72 +666,18 @@ class _StatCard extends StatelessWidget {
               children: [
                 Text(
                   '${data.value}',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: colors.ink,
-                  ),
+                  style: hText(context, 20, weight: FontWeight.w800),
                 ),
                 Text(
                   data.label,
-                  style: TextStyle(fontSize: 12, color: colors.inkMuted),
-                  maxLines: 1,
+                  style: hText(context, 12.5, color: g.inkSoft),
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ToolbarButton extends StatelessWidget {
-  const _ToolbarButton({
-    required this.icon,
-    required this.label,
-    required this.active,
-    required this.onTap,
-  });
-  final IconData icon;
-  final String label;
-  final bool active;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Material(
-      color: active ? colors.accentSoft : colors.surfaceAlt,
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 18, color: active ? colors.accent : colors.ink),
-              const SizedBox(width: HoomiSpacing.xs),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: active ? colors.accent : colors.ink,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -820,22 +700,35 @@ class _TemplatesGrid extends StatelessWidget {
       // tags, large text scale) instead of overflowing a fixed-ratio tile.
       return SliverList.separated(
         itemCount: templates.length,
-        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, index) =>
             TemplateCard(template: templates[index]),
       );
     }
-    return SliverGrid(
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount,
-        crossAxisSpacing: HoomiSpacing.sm,
-        mainAxisSpacing: HoomiSpacing.sm,
-        mainAxisExtent: 250,
-      ),
-      delegate: SliverChildBuilderDelegate(
-        (context, index) => TemplateCard(template: templates[index]),
-        childCount: templates.length,
-      ),
+    // Rows of equal-width cards, each row as tall as its tallest card
+    // (scheduled cards with pills, comment and tags are much taller).
+    final rows = (templates.length / crossAxisCount).ceil();
+    return SliverList.separated(
+      itemCount: rows,
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      itemBuilder: (context, row) {
+        final start = row * crossAxisCount;
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = start; i < start + crossAxisCount; i++) ...[
+                if (i > start) const SizedBox(width: 12),
+                Expanded(
+                  child: i < templates.length
+                      ? TemplateCard(template: templates[i])
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 }

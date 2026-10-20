@@ -6,6 +6,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
+import 'widgets/expenses_chart_style.dart';
 
 /// Renders a simple line chart of [RateHistoryOut] over time. Pure widget —
 /// no provider, no fetch; the parent screen supplies the data.
@@ -16,7 +17,6 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final l10n = AppLocalizations.of(context)!;
 
@@ -57,6 +57,9 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
       decimalDigits: maxY.abs() >= 100 ? 0 : (maxY.abs() >= 1 ? 2 : 4),
     );
 
+    final line = expensesChartHighlight();
+    final axis = expensesChartAxisStyle(context);
+
     return SizedBox(
       height: 200,
       child: Padding(
@@ -69,8 +72,8 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
               LineChartBarData(
                 spots: spots,
                 isCurved: true,
-                color: theme.colorScheme.primary,
-                barWidth: 2,
+                color: line,
+                barWidth: 2.5,
                 dotData: const FlDotData(show: false),
                 belowBarData: BarAreaData(
                   show: true,
@@ -78,8 +81,8 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      theme.colorScheme.primary.withValues(alpha: 0.3),
-                      theme.colorScheme.primary.withValues(alpha: 0.0),
+                      line.withValues(alpha: 0.3),
+                      line.withValues(alpha: 0.0),
                     ],
                   ),
                 ),
@@ -97,10 +100,7 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
                     );
                     return SideTitleWidget(
                       meta: meta,
-                      child: Text(
-                        xLabel.format(date),
-                        style: theme.textTheme.bodySmall,
-                      ),
+                      child: Text(xLabel.format(date), style: axis),
                     );
                   },
                 ),
@@ -111,10 +111,7 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
                   reservedSize: 48,
                   getTitlesWidget: (value, meta) => SideTitleWidget(
                     meta: meta,
-                    child: Text(
-                      yFormat.format(value),
-                      style: theme.textTheme.bodySmall,
-                    ),
+                    child: Text(yFormat.format(value), style: axis),
                   ),
                 ),
               ),
@@ -129,10 +126,7 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
               show: true,
               drawHorizontalLine: true,
               drawVerticalLine: false,
-              getDrawingHorizontalLine: (_) => FlLine(
-                color: theme.colorScheme.outlineVariant,
-                strokeWidth: 1,
-              ),
+              getDrawingHorizontalLine: (_) => expensesChartGridLine(context),
             ),
             borderData: FlBorderData(show: false),
           ),

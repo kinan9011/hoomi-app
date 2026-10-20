@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/transaction_calendar_controller.dart';
 import '../../models/expenses_models.dart';
 import 'transaction_calendar_day.dart';
 
-/// One UI compliant calendar view for transaction totals by day.
+/// Glass month calendar of transaction totals by day.
 class TransactionCalendarView extends StatelessWidget {
   const TransactionCalendarView({
     super.key,
@@ -34,8 +33,7 @@ class TransactionCalendarView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
     final now = DateTime.now();
@@ -46,17 +44,17 @@ class TransactionCalendarView extends StatelessWidget {
     // Weekday names (Sunday first, matching [leadingBlanks]).
     final weekdays = DateFormat.EEEE(locale).dateSymbols.NARROWWEEKDAYS;
 
-    return HoomiOneUiFocusBlock(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
+    return GlassCard(
+      padding: const EdgeInsets.all(14),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           // Month navigation bar
           Row(
             children: [
-              IconButton(
-                icon: const Icon(Icons.chevron_left),
-                tooltip: l10n.expensesCalendarPreviousMonth,
+              HIconButton(
+                icon: Icons.chevron_left_rounded,
+                label: l10n.expensesCalendarPreviousMonth,
                 onPressed: () {
                   final prev = state.month == 1
                       ? DateTime(state.year - 1, 12, 1)
@@ -70,23 +68,22 @@ class TransactionCalendarView extends StatelessWidget {
                     DateFormat.yMMMM(locale).format(first),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: HoomiOneUi.title(
-                      context,
-                    )?.copyWith(fontWeight: FontWeight.bold, color: colors.ink),
+                    style: hText(context, 17, weight: FontWeight.w800),
                   ),
                 ),
               ),
               if (state.year != now.year || state.month != now.month)
-                TextButton(
-                  onPressed: () => onMonthChange(now.year, now.month),
-                  child: Text(
-                    l10n.expensesTransactionToday,
-                    style: TextStyle(color: colors.accent, fontSize: 13),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 6),
+                  child: HButton.ghost(
+                    small: true,
+                    label: l10n.expensesTransactionToday,
+                    onPressed: () => onMonthChange(now.year, now.month),
                   ),
                 ),
-              IconButton(
-                icon: const Icon(Icons.chevron_right),
-                tooltip: l10n.expensesCalendarNextMonth,
+              HIconButton(
+                icon: Icons.chevron_right_rounded,
+                label: l10n.expensesCalendarNextMonth,
                 onPressed: () {
                   final next = state.month == 12
                       ? DateTime(state.year + 1, 1, 1)
@@ -98,33 +95,37 @@ class TransactionCalendarView extends StatelessWidget {
           ),
           if (state.loading)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+              padding: const EdgeInsets.symmetric(vertical: 4),
               child: LinearProgressIndicator(
-                backgroundColor: colors.surfaceAlt,
-                color: colors.accent,
+                backgroundColor: g.field,
+                color: g.accent,
               ),
             )
           else
-            const SizedBox(height: HoomiSpacing.xs),
+            const SizedBox(height: 4),
           if (!state.loading && state.error != null)
             Padding(
-              padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
+              padding: const EdgeInsets.only(bottom: 4),
               child: Row(
                 children: [
-                  Icon(Icons.error_outline, size: 18, color: colors.danger),
-                  const SizedBox(width: HoomiSpacing.xs),
+                  Icon(Icons.error_rounded, size: 18, color: g.danger.fg),
+                  const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       l10n.expensesTransactionListLoadError,
-                      style: HoomiOneUi.subList(
+                      style: hText(
                         context,
-                      )?.copyWith(color: colors.danger),
+                        14,
+                        weight: FontWeight.w700,
+                        color: g.danger.fg,
+                      ),
                     ),
                   ),
                   if (onRetry != null)
-                    TextButton(
+                    HButton.ghost(
+                      small: true,
+                      label: l10n.commonRetry,
                       onPressed: onRetry,
-                      child: Text(l10n.commonRetry),
                     ),
                 ],
               ),
@@ -132,7 +133,7 @@ class TransactionCalendarView extends StatelessWidget {
 
           // Weekdays header
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+            padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(
               children: weekdays
                   .map(
@@ -140,9 +141,11 @@ class TransactionCalendarView extends StatelessWidget {
                       child: Center(
                         child: Text(
                           w,
-                          style: HoomiOneUi.subList(context)?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: colors.inkMuted,
+                          style: hText(
+                            context,
+                            12,
+                            weight: FontWeight.w700,
+                            color: g.inkMuted,
                           ),
                         ),
                       ),
@@ -151,7 +154,7 @@ class TransactionCalendarView extends StatelessWidget {
                   .toList(),
             ),
           ),
-          const SizedBox(height: HoomiSpacing.xs),
+          const SizedBox(height: 4),
 
           // Calendar days grid
           LayoutBuilder(

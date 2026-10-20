@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/utilities_meters_controller.dart';
 import '../../models/utilities_models.dart';
+import 'utilities_meter_card.dart';
 
 /// Quick-create step 1 for a meter reading: pick which meter, then the
 /// caller opens `UtilitiesReadingFormSheet(meterId:)`. Pops the picked
@@ -50,8 +52,9 @@ class UtilitiesMeterPickerSheet extends ConsumerWidget {
                     itemCount: state.meters.length,
                     itemBuilder: (context, index) {
                       final meter = state.meters[index];
-                      return ListTile(
-                        leading: const Icon(Icons.speed_outlined),
+                      return HRow(
+                        divider: index > 0,
+                        leading: MeterThumb(meter: meter, size: 40),
                         title: Text(meter.name),
                         onTap: () => Navigator.of(context).pop(meter.id),
                       );

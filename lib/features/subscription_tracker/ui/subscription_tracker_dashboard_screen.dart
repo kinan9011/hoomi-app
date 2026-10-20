@@ -3,25 +3,48 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
+import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/appearance_notifier.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
-import '../../../core/widgets/one_ui.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
 import '../data/subscription_tracker_list_controller.dart';
+import '../data/subscription_tracker_repository.dart';
 import '../data/subscription_tracker_stats_provider.dart';
+import '../data/subscription_tracker_sync.dart';
+import '../models/subscription_tracker_models.dart';
 import 'widgets/spend_breakdown_chart.dart';
-import 'widgets/subscription_card.dart';
 import 'widgets/subscription_list_enums.dart';
-import 'widgets/subscription_tracker_stats_grid.dart';
+import 'widgets/subscription_row.dart';
 
-/// Subscription tracker branch root.
+/// Active (not cancelled) subscriptions for the root's "All subscriptions"
+/// rows, soonest payment first. Separate from the list controller, which
+/// keeps the `/all` screen's search and filters.
+final subscriptionTrackerRootListProvider =
+    FutureProvider.autoDispose<List<TrackedSubscriptionOut>>((ref) async {
+      watchSubscriptionTrackerChanges(ref);
+      final all = await ref
+          .watch(subscriptionTrackerRepositoryProvider)
+          .fetchAllSubscriptions(
+            query: const SubscriptionListQuery(active: true),
+          );
+      return [
+        for (final s in all)
+          if (s.cancelledAt == null) s,
+      ]..sort((a, b) => a.nextBilling.compareTo(b.nextBilling));
+    });
+
+/// Subscriptions branch root (`SubscriptionsScreen`,
+/// `hoomi-screens3.jsx:123`): title, "You pay about" hero, renewing soon,
+/// all subscriptions, spend by category and the module's tool links.
 ///
-/// The shell draws the AppBar with the menu button (manifest `show_drawer:
-/// true`), so this screen deliberately has no AppBar of its own.
+/// The shell draws the top bar with the menu button (manifest `show_drawer:
+/// true`), so the links sit under the title (Pantry precedent).
 class SubscriptionTrackerDashboardScreen extends ConsumerStatefulWidget {
   const SubscriptionTrackerDashboardScreen({super.key});
 
@@ -34,9 +57,6 @@ class _SubscriptionTrackerDashboardScreenState
     extends ConsumerState<SubscriptionTrackerDashboardScreen> {
   Future<void>? _refreshInFlight;
 
-  /// Upcoming renewals shown inline before "View all".
-  static const int _upcomingPreviewCount = 5;
-
   Future<void> _handleRefresh() {
     return _refreshInFlight ??= _performRefresh().whenComplete(() {
       _refreshInFlight = null;
@@ -46,11 +66,13 @@ class _SubscriptionTrackerDashboardScreenState
   Future<void> _performRefresh() async {
     ref.invalidate(subscriptionTrackerStatsProvider);
     ref.invalidate(subscriptionTrackerUpcomingProvider);
+    ref.invalidate(subscriptionTrackerRootListProvider);
     ref.invalidate(subscriptionTrackerListControllerProvider);
 
     await Future.wait<void>([
       _settle(ref.read(subscriptionTrackerStatsProvider.future)),
       _settle(ref.read(subscriptionTrackerUpcomingProvider.future)),
+      _settle(ref.read(subscriptionTrackerRootListProvider.future)),
     ]);
   }
 
@@ -67,13 +89,19 @@ class _SubscriptionTrackerDashboardScreenState
   void _openBudgets() => context.push(Routes.subscriptionTrackerBudgets_);
   void _openImport() => context.push(Routes.subscriptionTrackerImport_);
 
+  /// `/subscription-tracker/calendar` only redirects back to this root (the
+  /// module's own calendar is shelved); renewals live in the core calendar.
+  void _openCalendar() => openModuleRoute(context, Routes.calendar_);
+
+  void _openDetail(String id) =>
+      context.push(Routes.subscriptionTrackerDetail_(id: id));
+
   @override
   Widget build(BuildContext context) {
     final statsAsync = ref.watch(subscriptionTrackerStatsProvider);
     final upcomingAsync = ref.watch(subscriptionTrackerUpcomingProvider);
-    final density = ref.watch(appearanceNotifierProvider).density;
+    final listAsync = ref.watch(subscriptionTrackerRootListProvider);
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
 
     final stats = statsAsync.asData?.value;
     final upcoming = upcomingAsync.asData?.value;
@@ -96,609 +124,431 @@ class _SubscriptionTrackerDashboardScreenState
         stats.cancelledCount == 0 &&
         upcoming.isEmpty;
 
-    final width = MediaQuery.sizeOf(context).width;
-    final largeText = HoomiOneUi.isLargeText(context);
-
-    Widget buildUpcomingSection() {
-      if (upcoming == null) {
-        if (upcomingAsync.isLoading) return const _SkeletonBlock(height: 160);
-        return _DashboardSectionCard(
-          semanticsLabel: l10n.subscriptionsUpcomingSemantics,
-          title: l10n.subscriptionsUpcomingRenewals,
+    final List<Widget> body;
+    if (isInitialLoading) {
+      body = [
+        Semantics(
+          label: l10n.subscriptionsLoading,
+          liveRegion: true,
+          child: const _Skeleton(),
+        ),
+      ];
+    } else if (hasCompleteFailure) {
+      body = [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 32),
           child: ErrorView(
             message: l10n.subscriptionsErrorRefresh,
+            retryLabel: l10n.subscriptionsRefresh,
             onRetry: _handleRefresh,
           ),
-        );
-      }
+        ),
+      ];
+    } else if (isFirstRun) {
+      body = [
+        EmptyStateView(
+          icon: Icons.receipt_long_rounded,
+          title: l10n.subscriptionsEmptyTitle,
+          subtitle: l10n.stListDashboardEmptyBody,
+          action: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              HButton(
+                icon: Icons.add_rounded,
+                label: l10n.subscriptionsAdd,
+                onPressed: _openCreate,
+              ),
+              HButton.tonal(
+                icon: Icons.file_upload_outlined,
+                label: l10n.subTrackerImportTitle,
+                onPressed: _openImport,
+              ),
+            ],
+          ),
+        ),
+      ];
+    } else {
+      body = _content(
+        context,
+        l10n,
+        stats: stats,
+        statsLoading: statsAsync.isLoading,
+        upcomingAsync: upcomingAsync,
+        listAsync: listAsync,
+        partialFailure: hasPartialFailure,
+      );
+    }
 
-      final preview = upcoming.take(_upcomingPreviewCount).toList();
-      return _DashboardSectionCard(
-        semanticsLabel: l10n.subscriptionsUpcomingSemantics,
-        title: l10n.subscriptionsUpcomingRenewals,
-        subtitle: l10n.subTrackerDue7d,
-        trailing: upcoming.isNotEmpty
-            ? TextButton.icon(
-                onPressed: _openAll,
-                icon: const Icon(Icons.view_list_rounded, size: 18),
-                label: Text(l10n.subscriptionsViewAll),
-              )
-            : null,
-        child: upcoming.isEmpty
-            ? _CompactEmptyState(
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      floatingActionButton: isFirstRun || isInitialLoading
+          ? null
+          : HFab(label: l10n.subscriptionsAdd, onPressed: _openCreate),
+      body: GlassScreen(
+        onRefresh: _handleRefresh,
+        children: [
+          _header(context, l10n, stats),
+          // Room for the FAB under the last section.
+          ...body,
+          const SizedBox(height: 72),
+        ],
+      ),
+    );
+  }
+
+  Widget _header(
+    BuildContext context,
+    AppLocalizations l10n,
+    SubscriptionTrackerStats? stats,
+  ) {
+    final narrowLarge =
+        MediaQuery.sizeOf(context).width < 400 &&
+        MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    // Renewals live in the core calendar: no link when it isn't usable.
+    final calendarUsable = ref
+        .watch(usableModulesProvider)
+        .contains(HoomiModule.calendar.id);
+    final links = [
+      (Icons.view_list_rounded, l10n.subscriptionsAll, _openAll),
+      if (calendarUsable)
+        (
+          Icons.calendar_month_rounded,
+          l10n.subTrackerCalendarTitle,
+          _openCalendar,
+        ),
+      (Icons.savings_rounded, l10n.subTrackerBudgetsTitle, _openBudgets),
+      (Icons.file_upload_outlined, l10n.subTrackerImportTitle, _openImport),
+      (Icons.query_stats_rounded, l10n.subscriptionsExpenses, _openExpenses),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // The 30 px title breaks long words at 320 px / 2x text: cap its
+        // scale and drop the icon on narrow phones (Pantry precedent).
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.4,
+          child: BigTitle(
+            title: l10n.subscriptionsTitle,
+            subtitle: stats == null
+                ? l10n.subscriptionsDashboardSubtitle
+                : l10n.subsRegularPayments(stats.activeCount),
+            module: narrowLarge ? null : HoomiModule.subscriptionTracker,
+          ),
+        ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (icon, label, onTap) in links)
+              // 48: the module's a11y matrix checks Android's 48 dp targets.
+              HIconButton(icon: icon, label: label, size: 48, onPressed: onTap),
+          ],
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _content(
+    BuildContext context,
+    AppLocalizations l10n, {
+    required SubscriptionTrackerStats? stats,
+    required bool statsLoading,
+    required AsyncValue<List<TrackedSubscriptionOut>> upcomingAsync,
+    required AsyncValue<List<TrackedSubscriptionOut>> listAsync,
+    required bool partialFailure,
+  }) {
+    // The server sends the next 7 days; the cut-off is re-checked here so
+    // the section never shows a later payment.
+    final soon = [
+      for (final s in upcomingAsync.asData?.value ?? const [])
+        if (subscriptionDaysUntil(s.nextBilling) <= 7) s,
+    ]..sort((a, b) => a.nextBilling.compareTo(b.nextBilling));
+    final soonIds = {for (final s in soon) s.id};
+
+    final renewing = <Widget>[
+      SecTitle(title: l10n.stListRenewingSoon),
+      if (upcomingAsync.hasValue)
+        soon.isEmpty
+            ? _quietCard(
+                context,
                 icon: Icons.event_available_rounded,
                 title: l10n.subscriptionsNoUpcomingTitle,
                 subtitle: l10n.subscriptionsNoUpcomingSubtitle,
               )
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final subscription in preview) ...[
-                    if (subscription != preview.first)
-                      SizedBox(height: density.gap),
-                    SubscriptionCard(
-                      key: ValueKey(subscription.id),
-                      subscription: subscription,
-                      density: density,
-                      onTap: () => context.push(
-                        Routes.subscriptionTrackerDetail_(id: subscription.id),
+            : Semantics(
+                container: true,
+                label: l10n.subscriptionsUpcomingSemantics,
+                child: GlassList(
+                  children: [
+                    for (final (i, s) in soon.indexed)
+                      SubscriptionRow(
+                        key: ValueKey('soon-${s.id}'),
+                        subscription: s,
+                        soon: true,
+                        divider: i > 0,
+                        onTap: () => _openDetail(s.id),
                       ),
-                    ),
                   ],
-                ],
-              ),
-      );
-    }
-
-    Widget buildContentArea(bool wide) {
-      final Widget? categorySection;
-      if (stats != null && stats.byCategory.isNotEmpty) {
-        categorySection = _DashboardSectionCard(
-          semanticsLabel: l10n.subscriptionsSpendChartSemantics,
-          title: l10n.subscriptionsSpendByCategory,
-          subtitle: l10n.subTrackerPerMonthFull,
-          child: SpendBreakdownChart(breakdown: stats.byCategory),
-        );
-      } else if (statsAsync.isLoading) {
-        categorySection = const _SkeletonBlock(height: 160);
-      } else {
-        categorySection = null;
-      }
-      final upcomingSection = buildUpcomingSection();
-
-      if (!wide || categorySection == null) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            upcomingSection,
-            if (categorySection != null) ...[
-              SizedBox(height: density.gap * 1.5),
-              categorySection,
-            ],
-          ],
-        );
-      }
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(flex: 6, child: upcomingSection),
-          SizedBox(width: density.gap * 1.5),
-          Expanded(flex: 5, child: categorySection),
-        ],
-      );
-    }
-
-    final navItems = [
-      _NavItem(Icons.view_list_rounded, l10n.subscriptionsAll, _openAll),
-      _NavItem(
-        Icons.query_stats_rounded,
-        l10n.subscriptionsExpenses,
-        _openExpenses,
-      ),
-      _NavItem(
-        Icons.savings_rounded,
-        l10n.subTrackerBudgetsTitle,
-        _openBudgets,
-      ),
-      _NavItem(
-        Icons.file_upload_outlined,
-        l10n.subTrackerImportTitle,
-        _openImport,
-      ),
+                ),
+              )
+      else if (upcomingAsync.isLoading)
+        const _SkeletonBlock(height: 120)
+      else
+        GlassCard(
+          child: ErrorView(
+            message: l10n.subscriptionsErrorRefresh,
+            onRetry: _handleRefresh,
+          ),
+        ),
     ];
 
-    final Widget body;
-    if (isInitialLoading) {
-      body = Semantics(
-        label: l10n.subscriptionsLoading,
-        liveRegion: true,
-        child: const _DashboardSkeleton(),
-      );
-    } else if (hasCompleteFailure) {
-      body = Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
-        child: ErrorView(
-          message: l10n.subscriptionsErrorRefresh,
-          retryLabel: l10n.subscriptionsRefresh,
-          onRetry: _handleRefresh,
+    final rest = [
+      for (final s in listAsync.asData?.value ?? const [])
+        if (!soonIds.contains(s.id)) s,
+    ];
+    final all = <Widget>[
+      if (listAsync.hasValue && rest.isNotEmpty) ...[
+        SecTitle(
+          title: l10n.subscriptionsAll,
+          actionLabel: l10n.subscriptionsViewAll,
+          onAction: _openAll,
         ),
-      );
-    } else if (isFirstRun) {
-      body = EmptyStateView(
-        icon: Icons.receipt_long_rounded,
-        title: l10n.subscriptionsEmptyTitle,
-        subtitle: l10n.stListDashboardEmptyBody,
-        action: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: HoomiSpacing.sm,
-          runSpacing: HoomiSpacing.sm,
+        GlassList(
           children: [
-            FilledButton.icon(
-              onPressed: _openCreate,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l10n.subscriptionsAdd),
-            ),
-            OutlinedButton.icon(
-              onPressed: _openImport,
-              icon: const Icon(Icons.file_upload_outlined),
-              label: Text(l10n.subTrackerImportTitle),
-            ),
+            for (final (i, s) in rest.indexed)
+              SubscriptionRow(
+                key: ValueKey(s.id),
+                subscription: s,
+                divider: i > 0,
+                onTap: () => _openDetail(s.id),
+              ),
           ],
         ),
-      );
-    } else {
-      body = LayoutBuilder(
-        builder: (context, constraints) {
-          final wide = constraints.maxWidth >= 900 && !largeText;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (hasPartialFailure) ...[
-                HoomiInlineErrorBanner(
-                  message: l10n.subscriptionsErrorRefresh,
-                  retryLabel: l10n.subscriptionsRefresh,
-                  onRetry: _handleRefresh,
-                ),
-                SizedBox(height: density.gap),
-              ],
-              if (stats != null)
-                Semantics(
-                  container: true,
-                  label: l10n.subscriptionsOverviewSemantics,
-                  child: SubscriptionTrackerStatsGrid(
-                    stats: stats,
-                    density: density,
-                    upcomingCount: upcoming?.length,
-                  ),
-                )
-              else if (statsAsync.isLoading)
-                const _SkeletonBlock(height: 120),
-              if (stats != null && stats.hasMultipleCurrencies) ...[
-                SizedBox(height: density.gap),
-                _CurrencySummaryWrap(
-                  title: l10n.subscriptionsMonthlyTotalsByCurrency,
-                  labels: [
-                    for (final total in stats.byCurrency)
-                      formatSubscriptionMoney(
-                        context,
-                        total.monthlyTotal,
-                        total.currency,
-                      ),
-                  ],
-                ),
-              ],
-              SizedBox(height: density.gap * 1.5),
-              _SectionHeading(title: l10n.subscriptionsQuickActions),
-              SizedBox(height: density.gap * 0.75),
-              _NavGrid(items: navItems, gap: HoomiSpacing.sm),
-              SizedBox(height: density.gap * 1.5),
-              buildContentArea(wide),
-            ],
-          );
-        },
-      );
-    }
-
-    final showExtendedFab = width >= 600 && !largeText;
-
-    return Scaffold(
-      backgroundColor: colorScheme.surface,
-      floatingActionButton: isFirstRun
-          ? null
-          : showExtendedFab
-          ? FloatingActionButton.extended(
-              heroTag: null,
-              tooltip: l10n.subscriptionsAdd,
-              onPressed: _openCreate,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l10n.subscriptionsAdd),
-            )
-          : FloatingActionButton(
-              heroTag: null,
-              tooltip: l10n.subscriptionsAdd,
-              onPressed: _openCreate,
-              child: const Icon(Icons.add_rounded),
-            ),
-      body: HoomiFoldAwarePane(
-        child: RefreshIndicator.adaptive(
-          onRefresh: _handleRefresh,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverToBoxAdapter(
-                child: HoomiOneUiResponsiveContent(
-                  // At large text the One UI viewing header alone fills a
-                  // phone screen; the shell AppBar already shows the title,
-                  // so keep just a short intro line there.
-                  child: largeText
-                      ? Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: HoomiSpacing.md,
-                          ),
-                          child: Text(
-                            l10n.subscriptionsDashboardSubtitle,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(color: colorScheme.onSurfaceVariant),
-                          ),
-                        )
-                      : HoomiOneUiViewingHeader(
-                          title: l10n.subscriptionsTitle,
-                          subtitle: l10n.subscriptionsDashboardSubtitle,
-                        ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: HoomiOneUiResponsiveContent(
-                  // Bottom room so the FAB never covers the last section.
-                  padding: const EdgeInsets.only(bottom: HoomiSpacing.xl2 * 2),
-                  child: body,
-                ),
-              ),
-            ],
+      ] else if (listAsync.isLoading) ...[
+        SecTitle(title: l10n.subscriptionsAll),
+        const _SkeletonBlock(height: 160),
+      ] else if (listAsync.hasError) ...[
+        SecTitle(
+          title: l10n.subscriptionsAll,
+          actionLabel: l10n.subscriptionsViewAll,
+          onAction: _openAll,
+        ),
+        GlassCard(
+          child: ErrorView(
+            message: l10n.subscriptionsErrorRefresh,
+            onRetry: _handleRefresh,
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _NavItem {
-  const _NavItem(this.icon, this.label, this.onTap);
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-}
-
-/// Equal-height navigation tiles. The column count follows the width and the
-/// text scale so labels get at least ~150dp (more at large text) and never
-/// break letter by letter.
-class _NavGrid extends StatelessWidget {
-  const _NavGrid({required this.items, required this.gap});
-
-  final List<_NavItem> items;
-  final double gap;
-
-  @override
-  Widget build(BuildContext context) {
-    final textScale = MediaQuery.textScalerOf(context).scale(10) / 10;
-    final minTile = 150 * (1 + (textScale - 1).clamp(0.0, 2.0) * 0.8);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = ((constraints.maxWidth + gap) / (minTile + gap))
-            .floor()
-            .clamp(1, items.length);
-        final rows = <Widget>[];
-        for (var i = 0; i < items.length; i += columns) {
-          final rowItems = items.skip(i).take(columns).toList();
-          if (rows.isNotEmpty) rows.add(SizedBox(height: gap));
-          rows.add(
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var j = 0; j < columns; j++) ...[
-                    if (j > 0) SizedBox(width: gap),
-                    Expanded(
-                      child: j < rowItems.length
-                          ? _NavTile(item: rowItems[j])
-                          : const SizedBox.shrink(),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          );
-        }
-        return Column(children: rows);
-      },
-    );
-  }
-}
-
-class _NavTile extends StatelessWidget {
-  const _NavTile({required this.item});
-
-  final _NavItem item;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Semantics(
-      button: true,
-      label: item.label,
-      excludeSemantics: true,
-      child: Material(
-        color: colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
-          side: BorderSide(color: colorScheme.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: item.onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: HoomiOneUi.minimumTouchTarget + HoomiSpacing.sm,
-            ),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
-              ),
-              child: Row(
-                children: [
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: colorScheme.secondaryContainer,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(HoomiSpacing.sm),
-                      child: Icon(
-                        item.icon,
-                        size: 20,
-                        color: colorScheme.onSecondaryContainer,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      item.label,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: colorScheme.onSurface,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Icon(
-                    Icons.chevron_right,
-                    size: 20,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DashboardSectionCard extends StatelessWidget {
-  const _DashboardSectionCard({
-    required this.title,
-    required this.child,
-    this.subtitle,
-    this.semanticsLabel,
-    this.trailing,
-  });
-
-  final String title;
-  final String? subtitle;
-  final String? semanticsLabel;
-  final Widget? trailing;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      label: semanticsLabel,
-      child: HoomiOneUiFocusBlock(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _SectionHeading(
-              title: title,
-              subtitle: subtitle,
-              trailing: trailing,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            child,
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Title (+ optional subtitle) with an optional trailing action. The action
-/// drops below the title on narrow widths / large text instead of squeezing
-/// the title into a letter-per-line column.
-class _SectionHeading extends StatelessWidget {
-  const _SectionHeading({required this.title, this.subtitle, this.trailing});
-
-  final String title;
-  final String? subtitle;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    final heading = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            title,
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurface,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        if (subtitle != null)
-          Text(
-            subtitle!,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
       ],
-    );
-    if (trailing == null) return heading;
+    ];
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth < 400 || HoomiOneUi.isLargeText(context)) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [heading, trailing!],
-          );
-        }
-        return Row(
+    final category = <Widget>[
+      if (stats != null && stats.byCategory.any((c) => c.monthlyTotal > 0)) ...[
+        SecTitle(title: l10n.subscriptionsSpendByCategory),
+        Semantics(
+          container: true,
+          label: l10n.subscriptionsSpendChartSemantics,
+          child: GlassCard(
+            child: SpendBreakdownChart(breakdown: stats.byCategory),
+          ),
+        ),
+      ] else if (statsLoading) ...[
+        const SizedBox(height: 16),
+        const _SkeletonBlock(height: 120),
+      ],
+    ];
+
+    final wide =
+        context.isExpanded && MediaQuery.textScalerOf(context).scale(1) <= 1.3;
+    return [
+      if (partialFailure)
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: HoomiInlineErrorBanner(
+            message: l10n.subscriptionsErrorRefresh,
+            retryLabel: l10n.subscriptionsRefresh,
+            onRetry: _handleRefresh,
+          ),
+        ),
+      if (stats != null && stats.primaryCurrency != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 18),
+          child: _MonthlyHero(stats: stats),
+        )
+      else if (statsLoading)
+        const Padding(
+          padding: EdgeInsets.only(top: 18),
+          child: _SkeletonBlock(height: 120),
+        ),
+      if (wide && category.isNotEmpty)
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: heading),
-            const SizedBox(width: HoomiSpacing.sm),
-            trailing!,
+            Expanded(
+              flex: 3,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [...renewing, ...all],
+              ),
+            ),
+            const SizedBox(width: 24),
+            Expanded(
+              flex: 2,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: category,
+              ),
+            ),
           ],
-        );
-      },
+        )
+      else ...[
+        ...renewing,
+        ...all,
+        ...category,
+      ],
+    ];
+  }
+
+  Widget _quietCard(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+  }) {
+    final g = context.glass;
+    return GlassCard(
+      child: Row(
+        children: [
+          Icon(icon, color: g.inkSoft),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: hText(context, 15.5, weight: FontWeight.w800),
+                ),
+                Text(subtitle, style: hText(context, 13.5, color: g.inkSoft)),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-class _CurrencySummaryWrap extends StatelessWidget {
-  const _CurrencySummaryWrap({required this.title, required this.labels});
+/// "You pay about €x a month / That's about €y a year." Totals are the
+/// server's, normalised to a month per cycle (weekly, quarterly, yearly and
+/// custom), in the primary currency; other currencies are listed below,
+/// never converted.
+class _MonthlyHero extends StatelessWidget {
+  const _MonthlyHero({required this.stats});
 
-  final String title;
-  final List<String> labels;
+  final SubscriptionTrackerStats stats;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final currency = stats.primaryCurrency!;
+    final monthly = formatSubscriptionMoney(
+      context,
+      stats.monthlyTotal,
+      currency,
+    );
+    final yearly = formatSubscriptionMoney(
+      context,
+      stats.yearlyTotal,
+      currency,
+    );
+    final others = [
+      for (final total in stats.byCurrency)
+        if (total.currency.toUpperCase() != currency.toUpperCase())
+          formatSubscriptionMoney(context, total.monthlyTotal, total.currency),
+    ];
+    final lead = l10n.subsHeroLead;
+    final perMonth = l10n.subsPerMonth;
+    final year = l10n.subsHeroYearly(yearly);
 
     return Semantics(
       container: true,
-      label: '$title: ${labels.join(', ')}',
+      label: [
+        l10n.subscriptionsOverviewSemantics,
+        '$lead $monthly $perMonth',
+        year,
+        if (others.isNotEmpty)
+          '${l10n.subscriptionsMonthlyTotalsByCurrency}: ${others.join(', ')}',
+      ].join('. '),
       excludeSemantics: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          Wrap(
-            spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.sm,
-            children: [
-              for (final label in labels)
-                Chip(
-                  avatar: Icon(
-                    Icons.payments_outlined,
-                    size: 18,
-                    color: colorScheme.primary,
-                  ),
-                  label: Text(label),
-                  labelStyle: theme.textTheme.labelLarge?.copyWith(
-                    color: colorScheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  backgroundColor: colorScheme.surfaceContainerHigh,
-                  side: BorderSide(color: colorScheme.outlineVariant),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CompactEmptyState extends StatelessWidget {
-  const _CompactEmptyState({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.lg,
-      ),
-      child: Column(
-        children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: colorScheme.secondaryContainer,
-              shape: BoxShape.circle,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Icon(
-                icon,
-                size: 30,
-                color: colorScheme.onSecondaryContainer,
+      child: GlassCard(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              lead,
+              style: hText(
+                context,
+                14.5,
+                weight: FontWeight.w700,
+                color: g.inkSoft,
               ),
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurface,
-              fontWeight: FontWeight.w700,
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: monthly),
+                  TextSpan(
+                    text: ' $perMonth',
+                    style: hText(
+                      context,
+                      17,
+                      weight: FontWeight.w700,
+                      color: g.inkSoft,
+                    ),
+                  ),
+                ],
+              ),
+              style: hText(
+                context,
+                38,
+                weight: FontWeight.w800,
+                letterSpacing: -1,
+              ),
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
+            const SizedBox(height: 4),
+            Text(year, style: hText(context, 14.5, color: g.inkSoft)),
+            if (others.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                l10n.subscriptionsMonthlyTotalsByCurrency,
+                style: hText(
+                  context,
+                  13,
+                  weight: FontWeight.w700,
+                  color: g.inkSoft,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final label in others)
+                    HPill(
+                      tone: HTone.info,
+                      icon: Icons.payments_outlined,
+                      label: label,
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -712,43 +562,28 @@ class _SkeletonBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: Container(
-        height: height,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
-        ),
+      child: GlassCard(
+        flat: true,
+        padding: EdgeInsets.zero,
+        child: SizedBox(height: height),
       ),
     );
   }
 }
 
-class _DashboardSkeleton extends StatelessWidget {
-  const _DashboardSkeleton();
+class _Skeleton extends StatelessWidget {
+  const _Skeleton();
 
   @override
   Widget build(BuildContext context) {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(child: _SkeletonBlock(height: 96)),
-            SizedBox(width: HoomiSpacing.sm),
-            Expanded(child: _SkeletonBlock(height: 96)),
-          ],
-        ),
-        SizedBox(height: HoomiSpacing.sm),
-        Row(
-          children: [
-            Expanded(child: _SkeletonBlock(height: 96)),
-            SizedBox(width: HoomiSpacing.sm),
-            Expanded(child: _SkeletonBlock(height: 96)),
-          ],
-        ),
-        SizedBox(height: HoomiSpacing.lg),
+        SizedBox(height: 18),
         _SkeletonBlock(height: 120),
-        SizedBox(height: HoomiSpacing.lg),
+        SizedBox(height: 26),
+        _SkeletonBlock(height: 140),
+        SizedBox(height: 26),
         _SkeletonBlock(height: 200),
       ],
     );

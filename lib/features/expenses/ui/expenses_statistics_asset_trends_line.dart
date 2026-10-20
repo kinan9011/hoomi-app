@@ -6,6 +6,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
+import 'widgets/expenses_chart_style.dart';
 
 /// Line chart: one line per account over a shared date axis. Empty when no
 /// points. [accountNames] (id → name) feeds the legend; unknown ids fall back
@@ -22,7 +23,6 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
 
@@ -68,7 +68,7 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
           spots: spots,
           isCurved: false,
           color: palette[entry.key]!,
-          barWidth: 2,
+          barWidth: 2.5,
           // A lone point has no line segment — draw its dot so it's visible.
           dotData: FlDotData(show: spots.length == 1),
         ),
@@ -84,6 +84,7 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
         ? 1.0
         : (dates.length / 5).ceilToDouble();
     final dateFmt = DateFormat.Md(locale);
+    final axis = expensesChartAxisStyle(context);
     final amountFmt = NumberFormat.compact(locale: locale);
 
     return Column(
@@ -117,7 +118,7 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
                           meta: meta,
                           child: Text(
                             dateFmt.format(_parseDate(dates[i])!),
-                            style: theme.textTheme.bodySmall,
+                            style: axis,
                           ),
                         );
                       },
@@ -129,10 +130,7 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
                       reservedSize: 48,
                       getTitlesWidget: (value, meta) => SideTitleWidget(
                         meta: meta,
-                        child: Text(
-                          amountFmt.format(value),
-                          style: theme.textTheme.bodySmall,
-                        ),
+                        child: Text(amountFmt.format(value), style: axis),
                       ),
                     ),
                   ),
@@ -147,10 +145,8 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
                   show: true,
                   drawHorizontalLine: true,
                   drawVerticalLine: false,
-                  getDrawingHorizontalLine: (_) => FlLine(
-                    color: theme.colorScheme.outlineVariant,
-                    strokeWidth: 1,
-                  ),
+                  getDrawingHorizontalLine: (_) =>
+                      expensesChartGridLine(context),
                 ),
                 borderData: FlBorderData(show: false),
               ),
@@ -164,27 +160,11 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
           runSpacing: HoomiSpacing.xs,
           children: [
             for (final id in byAccount.keys)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 10,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: palette[id],
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Flexible(
-                    child: Text(
-                      accountNames[id] ??
-                          (id.length > 8 ? id.substring(0, 8) : id),
-                      style: theme.textTheme.bodySmall,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
+              ExpensesChartLegendItem(
+                color: palette[id]!,
+                label:
+                    accountNames[id] ??
+                    (id.length > 8 ? id.substring(0, 8) : id),
               ),
           ],
         ),
@@ -203,18 +183,11 @@ DateTime? _parseDate(String s) {
   return DateTime(y, m, d);
 }
 
+/// Wallet id → series colour of the module chart palette, stable by id.
 Map<String, Color> _accountPalette(Set<String> accountIds) {
-  const base = <Color>[
-    Color(0xFF1976D2),
-    Color(0xFFD32F2F),
-    Color(0xFF388E3C),
-    Color(0xFFF57C00),
-    Color(0xFF7B1FA2),
-    Color(0xFF0288D1),
-    Color(0xFFC2185B),
-  ];
   final sorted = accountIds.toList()..sort();
   return <String, Color>{
-    for (var i = 0; i < sorted.length; i++) sorted[i]: base[i % base.length],
+    for (var i = 0; i < sorted.length; i++)
+      sorted[i]: expensesChartSeriesColor(i),
   };
 }

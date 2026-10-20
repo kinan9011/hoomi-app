@@ -9,7 +9,9 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/utilities_meter_form_controller.dart';
 import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
@@ -571,7 +573,7 @@ class _UtilitiesMeterFormScreenState
     final createdMeterId = _createdMeterId;
 
     return Scaffold(
-      backgroundColor: colors.surface,
+      backgroundColor: Colors.transparent,
       bottomNavigationBar: _showOnboarding
           ? null
           : HoomiOneUiSubmitBar(
@@ -583,16 +585,16 @@ class _UtilitiesMeterFormScreenState
               onCancel: () => Navigator.of(context).pop(),
               onSubmit: submitting ? null : () => _submit(),
             ),
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(
-        title: Text(
-          _isEdit ? l10n.utilitiesEditMeterTitle : l10n.utilitiesAddMeterTitle,
-        ),
+      appBar: shellTopBar(
+        context,
+        title: _isEdit
+            ? l10n.utilitiesEditMeterTitle
+            : l10n.utilitiesAddMeterTitle,
         actions: [
           if (_isEdit)
-            IconButton(
-              icon: Icon(Icons.delete_outline, color: colors.danger),
-              tooltip: l10n.utilitiesDeleteMeterTooltip,
+            HIconButton(
+              icon: Icons.delete_outline,
+              label: l10n.utilitiesDeleteMeterTooltip,
               onPressed: () => _showDeleteSheet(_nameController.text.trim()),
             ),
         ],

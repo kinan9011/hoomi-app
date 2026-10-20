@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/format_preferences_controller.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
@@ -79,7 +80,7 @@ void main() {
     // Unset negative format previews as the backend default (minus).
     expect(find.text('-123 456,79'), findsOneWidget);
     // Only the two real negative styles are offered.
-    expect(find.widgetWithText(ChoiceChip, '10'), findsNothing);
+    expect(find.widgetWithText(HChip, '10'), findsNothing);
   });
 
   testWidgets('renders loading state when no preferences yet', (tester) async {

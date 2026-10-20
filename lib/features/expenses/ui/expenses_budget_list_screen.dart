@@ -4,14 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../data/budget_list_controller.dart';
 import '../data/budget_progress_controller.dart';
 import '../models/expenses_models.dart';
@@ -52,21 +52,22 @@ String? storedBudgetPeriod(BuildContext context, BudgetOut budget) {
   return formatBudgetPeriod(context, start.toUtc(), end.toUtc());
 }
 
-/// Progress colour: green < 75 % ≤ amber < 100 % ≤ red.
-Color budgetProgressColor(double ratio, HoomiColors colors) {
-  if (ratio >= 1.0) return colors.danger;
-  if (ratio >= 0.75) return colors.warning;
-  return colors.success;
+/// Progress hue: module green < 75 % ≤ warn amber < 100 % ≤ danger red
+/// (the glass warn / danger tone hues).
+double budgetProgressHue(double ratio) {
+  if (ratio >= 1.0) return 25;
+  if (ratio >= 0.75) return 70;
+  return HoomiModule.expenses.hue;
 }
 
-/// Spent / limit / remaining block shared by list tiles and the detail
-/// screen. [progress] values are minor units on the wire (see model).
+/// Spent / limit / remaining block shared by list tiles. [progress] values
+/// are minor units on the wire (see model).
 class BudgetProgressSummary extends StatelessWidget {
   const BudgetProgressSummary({
     super.key,
     required this.progress,
     required this.currency,
-    this.barHeight = 6,
+    this.barHeight = 8,
   });
 
   final BudgetProgressOut progress;
@@ -76,9 +77,8 @@ class BudgetProgressSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final ratio = progress.percent / 100;
-    final color = budgetProgressColor(ratio, colors);
     final spent = formatExpensesMoney(
       context,
       progress.spentMajor,
@@ -101,7 +101,7 @@ class BudgetProgressSummary extends StatelessWidget {
         : l10n.expensesBudgetRemaining(
             formatExpensesMoney(context, remaining, currency: currency),
           );
-    final small = Theme.of(context).textTheme.bodySmall;
+    final over = ratio >= 1.0;
 
     return Semantics(
       label:
@@ -111,14 +111,12 @@ class BudgetProgressSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          LinearProgressIndicator(
-            value: ratio.clamp(0.0, 1.0),
-            color: color,
-            backgroundColor: colors.hairlineSoft,
-            minHeight: barHeight,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          HBar(
+            value: ratio < 0 ? 0 : ratio,
+            hue: budgetProgressHue(ratio),
+            height: barHeight,
           ),
-          const SizedBox(height: HoomiSpacing.xs),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
@@ -126,15 +124,17 @@ class BudgetProgressSummary extends StatelessWidget {
                   l10n.expensesBudgetProgressOf(spent, limit),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: small?.copyWith(color: colors.ink),
+                  style: hText(context, 14, weight: FontWeight.w700),
                 ),
               ),
-              const SizedBox(width: HoomiSpacing.sm),
+              const SizedBox(width: 8),
               Text(
                 l10n.expensesBudgetProgressLabel(percentText),
-                style: small?.copyWith(
-                  color: ratio >= 1.0 ? colors.danger : colors.inkMuted,
-                  fontWeight: FontWeight.w600,
+                style: hText(
+                  context,
+                  13,
+                  weight: FontWeight.w700,
+                  color: over ? g.danger.fg : g.inkSoft,
                 ),
               ),
             ],
@@ -144,9 +144,11 @@ class BudgetProgressSummary extends StatelessWidget {
             remainingText,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: small?.copyWith(
-              color: remaining < 0 ? colors.danger : colors.inkMuted,
-              fontWeight: remaining < 0 ? FontWeight.w600 : null,
+            style: hText(
+              context,
+              13,
+              weight: remaining < 0 ? FontWeight.w700 : FontWeight.w500,
+              color: remaining < 0 ? g.danger.fg : g.inkSoft,
             ),
           ),
         ],
@@ -162,22 +164,13 @@ Future<bool> confirmDeleteBudget(
   BudgetOut budget,
 ) async {
   final l10n = AppLocalizations.of(context)!;
-  var confirmed = false;
-  await showModalBottomSheet<void>(
-    context: context,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(HoomiSpacing.radiusXl),
-      ),
-    ),
-    builder: (_) => ConfirmDeleteSheet(
-      icon: Icons.delete_outline_rounded,
-      title: l10n.expensesBudgetDeleteTitle,
-      description: l10n.expensesBudgetDeleteBody,
-      destructiveLabel: l10n.expensesBudgetDeleteConfirm,
-      keepLabel: l10n.expensesBudgetDeleteCancel,
-      onConfirm: () => confirmed = true,
-    ),
+  final confirmed = await ConfirmDeleteSheet.show(
+    context,
+    icon: Icons.delete_outline_rounded,
+    title: l10n.expensesBudgetDeleteTitle,
+    description: l10n.expensesBudgetDeleteBody,
+    destructiveLabel: l10n.expensesBudgetDeleteConfirm,
+    keepLabel: l10n.expensesBudgetDeleteCancel,
   );
   if (!confirmed || !context.mounted) return false;
   final messenger = ScaffoldMessenger.of(context);
@@ -197,39 +190,10 @@ Future<bool> confirmDeleteBudget(
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
-/// Budget list screen — shows all budgets with per-tile progress indicator.
+/// Budget list (List pattern): title with count, one glass card per budget
+/// with its live progress, "New Budget" FAB. The shell draws the back bar.
 class ExpensesBudgetListScreen extends ConsumerWidget {
-  const ExpensesBudgetListScreen({super.key, this.showAppBar = false});
-
-  final bool showAppBar;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final state = ref.watch(budgetListControllerProvider);
-
-    return Scaffold(
-      appBar: showAppBar ? AppBar(title: Text(l10n.expensesBudgetTitle)) : null,
-      floatingActionButton: FloatingActionButton.extended(
-        tooltip: l10n.expensesBudgetAddTitle,
-        backgroundColor: colors.accent,
-        foregroundColor: colors.accentInk,
-        onPressed: () => context.push(Routes.expensesBudgetCreate_),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.expensesBudgetAddTitle),
-      ),
-      body: SafeArea(child: _BudgetListBody(state: state)),
-    );
-  }
-}
-
-// ─── Body ──────────────────────────────────────────────────────────────────────
-
-class _BudgetListBody extends ConsumerWidget {
-  const _BudgetListBody({required this.state});
-
-  final BudgetListState state;
+  const ExpensesBudgetListScreen({super.key});
 
   Future<void> _refresh(WidgetRef ref) async {
     ref.invalidate(budgetProgressControllerProvider);
@@ -239,61 +203,58 @@ class _BudgetListBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(budgetListControllerProvider);
+    final loaded = state.status == BudgetListStatus.loaded;
 
-    switch (state.status) {
-      case BudgetListStatus.initial:
-      case BudgetListStatus.loading:
-        return const LoadingView();
-      case BudgetListStatus.error:
-        return ErrorView(
-          message: l10n.expensesBudgetListLoadError,
-          retryLabel: l10n.commonRetry,
-          onRetry: () => ref.read(budgetListControllerProvider.notifier).load(),
-        );
-      case BudgetListStatus.loaded:
-        if (state.budgets.isEmpty) {
-          return EmptyStateView(
-            icon: Icons.account_balance_wallet_outlined,
-            title: l10n.expensesBudgetListEmpty,
-            subtitle: l10n.expensesBudgetListEmptyBody,
-            action: FilledButton.icon(
-              icon: const Icon(Icons.add),
-              onPressed: () => context.push(Routes.expensesBudgetCreate_),
-              label: Text(l10n.expensesBudgetAddTitle),
-            ),
-          );
-        }
-        return HoomiOneUiResponsiveContent(
-          child: RefreshIndicator(
-            onRefresh: () => _refresh(ref),
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                    child: HoomiOneUiViewingHeader(
-                      title: l10n.expensesBudgetTitle,
-                      subtitle: '',
-                    ),
-                  ),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.only(
-                    bottom: HoomiSpacing.xl2 + HoomiSpacing.xl2, // FAB room
-                  ),
-                  sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (ctx, i) => _BudgetTile(budget: state.budgets[i]),
-                      childCount: state.budgets.length,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+    final Widget body;
+    if (state.status == BudgetListStatus.error) {
+      body = ErrorView(
+        message: l10n.expensesBudgetListLoadError,
+        retryLabel: l10n.commonRetry,
+        onRetry: () => ref.read(budgetListControllerProvider.notifier).load(),
+      );
+    } else if (!loaded) {
+      body = const LoadingView();
+    } else if (state.budgets.isEmpty) {
+      body = EmptyStateView(
+        icon: Icons.account_balance_wallet_outlined,
+        title: l10n.expensesBudgetListEmpty,
+        subtitle: l10n.expensesBudgetListEmptyBody,
+        action: HButton(
+          icon: Icons.add_rounded,
+          label: l10n.expensesBudgetAddTitle,
+          onPressed: () => context.push(Routes.expensesBudgetCreate_),
+        ),
+      );
+    } else {
+      body = GlassScreen(
+        bottomBar: false,
+        onRefresh: () => _refresh(ref),
+        children: [
+          BigTitle(
+            title: l10n.expensesBudgetTitle,
+            subtitle: l10n.budgetListCount(state.budgets.length),
+            module: HoomiModule.expenses,
           ),
-        );
+          for (final budget in state.budgets)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _BudgetTile(budget: budget),
+            ),
+          // FAB room.
+          const SizedBox(height: 72),
+        ],
+      );
     }
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      floatingActionButton: HFab(
+        label: l10n.expensesBudgetAddTitle,
+        onPressed: () => context.push(Routes.expensesBudgetCreate_),
+      ),
+      body: body,
+    );
   }
 }
 
@@ -307,7 +268,7 @@ class _BudgetTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final progressState = ref.watch(
       budgetProgressControllerProvider(budget.id),
     );
@@ -322,87 +283,81 @@ class _BudgetTile extends ConsumerWidget {
     final period = start != null && end != null
         ? formatBudgetPeriod(context, start, end)
         : storedBudgetPeriod(context, budget);
+    final over = progress != null && progress.percent >= 100;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiOneUi.minimumSideMargin,
-        vertical: HoomiSpacing.xs,
-      ),
-      child: HoomiOneUiFocusBlock(
-        onTap: () =>
-            context.push(Routes.expensesBudgetDetail_(budgetId: budget.id)),
-        child: InkWell(
-          onLongPress: () => confirmDeleteBudget(context, ref, budget),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return GlassCard(
+      onTap: () =>
+          context.push(Routes.expensesBudgetDetail_(budgetId: budget.id)),
+      onLongPress: () => confirmDeleteBudget(context, ref, budget),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      budget.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: colors.ink,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Chip(
-                    label: Text(
-                      budgetCycleLabel(l10n, budget.repeatCycle),
-                      style: TextStyle(fontSize: 12, color: colors.inkMuted),
-                    ),
-                    padding: EdgeInsets.zero,
-                    visualDensity: VisualDensity.compact,
-                    backgroundColor: colors.surfaceAlt,
-                    side: BorderSide.none,
-                  ),
-                ],
+              HThumb(
+                icon: over
+                    ? Icons.warning_amber_rounded
+                    : Icons.savings_outlined,
+                hue: over ? 25 : HoomiModule.expenses.hue,
+                size: 42,
               ),
-              if (period != null) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  period,
-                  style: TextStyle(fontSize: 12, color: colors.inkMuted),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      budget.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: hText(context, 16, weight: FontWeight.w700),
+                    ),
+                    if (period != null)
+                      Text(period, style: hText(context, 13, color: g.inkSoft)),
+                    const SizedBox(height: 6),
+                    HPill(label: budgetCycleLabel(l10n, budget.repeatCycle)),
+                  ],
                 ),
-              ],
-              const SizedBox(height: HoomiSpacing.md),
-              switch (progressState.status) {
-                BudgetProgressStatus.loaded when progress != null =>
-                  BudgetProgressSummary(
-                    progress: progress,
-                    currency: progress.currency.isEmpty
-                        ? budget.currency
-                        : progress.currency,
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          switch (progressState.status) {
+            BudgetProgressStatus.loaded when progress != null =>
+              BudgetProgressSummary(
+                progress: progress,
+                currency: progress.currency.isEmpty
+                    ? budget.currency
+                    : progress.currency,
+              ),
+            BudgetProgressStatus.error => Text(
+              l10n.expensesBudgetProgressLoadError,
+              style: hText(context, 13, color: g.danger.fg),
+            ),
+            _ => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(99),
+                  child: LinearProgressIndicator(
+                    minHeight: 8,
+                    color: g.accent,
+                    backgroundColor: g.field,
                   ),
-                BudgetProgressStatus.error => Text(
-                  l10n.expensesBudgetProgressLoadError,
-                  style: TextStyle(fontSize: 12, color: colors.danger),
                 ),
-                _ => LinearProgressIndicator(
-                  minHeight: 6,
-                  backgroundColor: colors.hairlineSoft,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                ),
-              },
-              if (progress == null) ...[
-                const SizedBox(height: HoomiSpacing.xs),
+                const SizedBox(height: 8),
                 Text(
                   formatExpensesMoney(
                     context,
                     budget.amount,
                     currency: budget.currency,
                   ),
-                  style: TextStyle(fontSize: 12, color: colors.inkMuted),
+                  style: hText(context, 13, color: g.inkSoft),
                 ),
               ],
-            ],
-          ),
-        ),
+            ),
+          },
+        ],
       ),
     );
   }

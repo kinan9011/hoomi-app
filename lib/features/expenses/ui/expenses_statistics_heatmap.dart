@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
+import 'widgets/expenses_chart_style.dart';
 
 /// 7×N heatmap (weekday rows × week columns, weeks start on Monday).
-/// Intensity = `amount / maxAmount`. 0 values render as the surface color.
+/// Intensity = `amount / maxAmount`, from hair (0) to the module highlight.
 /// Empty when no rows.
 class ExpensesHeatmapChart extends StatelessWidget {
   const ExpensesHeatmapChart({super.key, required this.rows});
@@ -19,7 +21,6 @@ class ExpensesHeatmapChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
 
@@ -56,9 +57,9 @@ class ExpensesHeatmapChart extends StatelessWidget {
     final amountFmt = NumberFormat.compact(locale: locale);
     // 2024-01-01 is a Monday: rows 0..6 map to Mon..Sun.
     final monday = DateTime.utc(2024, 1, 1);
-    final labelStyle = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
+    final labelStyle = expensesChartAxisStyle(context);
+    final empty = expensesChartHair(context.glass);
+    final full = expensesChartHighlight();
 
     return SizedBox(
       height: 7 * (_kCell + _kGap) + HoomiSpacing.sm,
@@ -100,7 +101,8 @@ class ExpensesHeatmapChart extends StatelessWidget {
                         children: [
                           for (var d = 0; d < 7; d++)
                             _cell(
-                              theme: theme,
+                              empty: empty,
+                              full: full,
                               l10n: l10n,
                               date: gridStart.add(Duration(days: w * 7 + d)),
                               firstDay: firstDay,
@@ -123,7 +125,8 @@ class ExpensesHeatmapChart extends StatelessWidget {
   }
 
   Widget _cell({
-    required ThemeData theme,
+    required Color empty,
+    required Color full,
     required AppLocalizations l10n,
     required DateTime date,
     required DateTime firstDay,
@@ -139,7 +142,6 @@ class ExpensesHeatmapChart extends StatelessWidget {
     final intensity = (maxAmount <= 0 || row == null)
         ? 0.0
         : row.displayAmount.abs() / maxAmount;
-    final empty = theme.colorScheme.surfaceContainerHighest;
     final cell = Padding(
       padding: const EdgeInsets.all(_kGap / 2),
       child: Container(
@@ -148,12 +150,8 @@ class ExpensesHeatmapChart extends StatelessWidget {
         decoration: BoxDecoration(
           color: intensity == 0
               ? empty
-              : Color.lerp(
-                  empty,
-                  theme.colorScheme.primary,
-                  intensity.clamp(0.15, 1.0),
-                ),
-          borderRadius: BorderRadius.circular(2),
+              : Color.lerp(empty, full, intensity.clamp(0.15, 1.0)),
+          borderRadius: BorderRadius.circular(4),
         ),
       ),
     );

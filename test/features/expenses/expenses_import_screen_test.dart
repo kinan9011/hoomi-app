@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/expenses/data/account_list_controller.dart';
 import 'package:hoomi_app/features/expenses/data/category_list_controller.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
@@ -189,7 +190,7 @@ void main() {
       );
       await tester.pump();
       await tester.pump();
-      final button = tester.widget<FilledButton>(
+      final button = tester.widget<HButton>(
         find.byKey(const Key('importConfirmButton')),
       );
       expect(button.onPressed, isNull);

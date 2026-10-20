@@ -12,6 +12,9 @@ import 'package:hoomi_app/features/_shared/module_definitions.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
+import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
+import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
+import 'package:hoomi_app/features/expenses/ui/widgets/expense_quick_sheet.dart';
 import 'package:hoomi_app/features/shell/widgets/quick_add_sheet.dart';
 import 'package:hoomi_app/features/utilities/data/utilities_meters_controller.dart';
 import 'package:hoomi_app/features/utilities/data/utilities_repository.dart';
@@ -32,6 +35,23 @@ class _StubAuthController extends AuthController {
 }
 
 class _MockUtilitiesRepository extends Mock implements UtilitiesRepository {}
+
+/// Expense quick sheet data: one wallet, no categories; never hits Dio.
+class _StubExpensesRepository extends Fake implements ExpensesRepository {
+  @override
+  Future<List<AccountOut>> fetchAccounts({CancelToken? cancelToken}) async =>
+      const [AccountOut(id: 'w1', name: 'Joint account')];
+
+  @override
+  Future<AccountBalanceOut> fetchAccountBalance(
+    String id, {
+    CancelToken? cancelToken,
+  }) async => const AccountBalanceOut();
+
+  @override
+  Future<List<CategoryOut>> fetchCategories({CancelToken? cancelToken}) async =>
+      const [];
+}
 
 /// Meters controller frozen on one meter; never hits the network.
 class _StubMetersController extends UtilitiesMetersController {
@@ -140,6 +160,7 @@ Future<GoRouter> _pump(
         utilitiesMetersControllerProvider.overrideWith(
           (ref) => _StubMetersController(),
         ),
+        expensesRepositoryProvider.overrideWithValue(_StubExpensesRepository()),
       ],
       child: MaterialApp.router(
         routerConfig: router,
@@ -341,11 +362,6 @@ void main() {
       ((AppLocalizations l) => l.quickAddFoodTitle, '/pantry/food/new', true),
       ((AppLocalizations l) => l.quickAddShoppingTitle, '/shopping/new', true),
       (
-        (AppLocalizations l) => l.quickAddExpenseTitle,
-        '/expenses/transactions/create',
-        true,
-      ),
-      (
         (AppLocalizations l) => l.quickAddLocationTitle,
         '/locations?create=1',
         false,
@@ -389,6 +405,17 @@ void main() {
       });
     }
 
+    // Wave 9: the expense entry opens the expense quick sheet (was a push
+    // of /expenses/transactions/create, now its "More options").
+    testWidgets('expense entry opens the expense quick sheet', (tester) async {
+      await _pump(tester);
+      await _tapVisible(tester, find.text(l10n.quickAddExpenseTitle));
+
+      expect(find.text(l10n.quickAddTitle), findsNothing);
+      expect(find.byType(ExpenseQuickSheet), findsOneWidget);
+      expect(find.text(l10n.expenseSheetHowMuch), findsOneWidget);
+    });
+
     testWidgets('scan button pushes /scan', (tester) async {
       final router = await _pump(tester);
       await _tapVisible(tester, find.text(l10n.quickAddScanInstead));
@@ -409,6 +436,8 @@ void main() {
       // A sheet context reused here was unmounted, so this form never
       // appeared.
       expect(find.byType(UtilitiesReadingFormSheet), findsOneWidget);
+      // S7's glass reading sheet (titled), not a plain bottom sheet.
+      expect(find.text(l10n.utilitiesGlassReadingSheetTitle), findsOneWidget);
     });
   });
 

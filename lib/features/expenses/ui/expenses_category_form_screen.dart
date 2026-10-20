@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/theme/hoomi_glass.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
-import 'package:hoomi_app/core/widgets/hoomi_card.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/widgets/hoomi_color_picker_field.dart';
 import 'package:hoomi_app/core/widgets/one_ui.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 
 import '../data/category_form_controller.dart';
 import '../data/category_list_controller.dart';
@@ -126,8 +129,8 @@ String _iconGroupLabel(AppLocalizations l10n, _IconGroup group) =>
       _IconGroup.general => l10n.expensesCategoryIconGroupGeneral,
     };
 
-/// S5 — Category create/edit form redesigned with live preview, clean One UI form sections,
-/// category type selector, and structured icon/color customization.
+/// Category create / edit (Form pattern): close + title bar, live preview,
+/// glass form sections, type segments, parent, colour and icon pickers.
 class ExpensesCategoryFormScreen extends ConsumerStatefulWidget {
   const ExpensesCategoryFormScreen({
     super.key,
@@ -274,7 +277,7 @@ class _ExpensesCategoryFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final listState = ref.watch(categoryListControllerProvider);
     final all = listState.categories;
     _maybePrefill(all);
@@ -301,7 +304,15 @@ class _ExpensesCategoryFormScreenState
         : l10n.expensesAddCategoryTitle;
 
     return Scaffold(
-      appBar: widget.showAppBar ? _buildAppBar(context, titleText) : null,
+      backgroundColor: Colors.transparent,
+      appBar: widget.showAppBar
+          ? shellTopBar(
+              context,
+              title: titleText,
+              leading: TopBarLeading.close,
+              actions: const [],
+            )
+          : null,
       bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: _submitting,
         submitLabel: _isEdit
@@ -323,10 +334,10 @@ class _ExpensesCategoryFormScreenState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!widget.showAppBar)
-                  HoomiOneUiViewingHeader(title: titleText, subtitle: ''),
+                  BigTitle(title: titleText, module: HoomiModule.expenses),
 
                 // Live Category Preview Focus Block
-                _buildLivePreviewCard(colors: colors, l10n: l10n),
+                _buildLivePreviewCard(g: g, l10n: l10n),
                 const SizedBox(height: HoomiSpacing.lg),
 
                 // Section 1: Basic Information
@@ -355,28 +366,28 @@ class _ExpensesCategoryFormScreenState
                 HoomiOneUiFormSection(
                   title: l10n.expensesCategoryTypeLabel,
                   description: '',
-                  child: SegmentedButton<String>(
-                    segments: [
-                      ButtonSegment<String>(
+                  child: HSeg<String>(
+                    options: [
+                      HSegOption(
                         value: 'expense',
-                        label: Text(l10n.expensesCategoryTypeExpense),
-                        icon: const Icon(Icons.arrow_upward_rounded),
+                        label: l10n.expensesCategoryTypeExpense,
+                        icon: Icons.arrow_upward_rounded,
                       ),
-                      ButtonSegment<String>(
+                      HSegOption(
                         value: 'income',
-                        label: Text(l10n.expensesCategoryTypeIncome),
-                        icon: const Icon(Icons.arrow_downward_rounded),
+                        label: l10n.expensesCategoryTypeIncome,
+                        icon: Icons.arrow_downward_rounded,
                       ),
-                      ButtonSegment<String>(
+                      HSegOption(
                         value: 'transfer',
-                        label: Text(l10n.expensesTransactionTypeTransfer),
-                        icon: const Icon(Icons.swap_horiz_rounded),
+                        label: l10n.expensesTransactionTypeTransfer,
+                        icon: Icons.swap_horiz_rounded,
                       ),
                     ],
-                    selected: {_categoryType},
-                    onSelectionChanged: (selection) {
+                    value: _categoryType,
+                    onChanged: (type) {
                       setState(() {
-                        _categoryType = selection.first;
+                        _categoryType = type;
                         // A child must share its parent's type.
                         final parent = all
                             .where((c) => c.id == _parentId)
@@ -446,7 +457,7 @@ class _ExpensesCategoryFormScreenState
                   description: '',
                   child: _CategorizedIconPicker(
                     selected: _icon,
-                    accentColor: categoryColorFromHex(_color, colors.inkMuted),
+                    accentColor: categoryColorFromHex(_color, g.inkMuted),
                     onSelected: (name) => setState(() => _icon = name),
                   ),
                 ),
@@ -458,37 +469,24 @@ class _ExpensesCategoryFormScreenState
     );
   }
 
-  PreferredSizeWidget _buildAppBar(BuildContext context, String title) {
-    return AppBar(title: Text(title), leading: const BackButton());
-  }
-
   Widget _buildLivePreviewCard({
-    required HoomiColors colors,
+    required HoomiGlass g,
     required AppLocalizations l10n,
   }) {
-    final previewColor = categoryColorFromHex(_color, colors.inkMuted);
-    final previewIcon = categoryIconFromName(_icon);
+    final previewColor = categoryColorFromHex(_color, g.inkMuted);
     final nameText = _nameController.text.trim().isEmpty
         ? l10n.expensesCategoryNameHint
         : _nameController.text.trim();
 
-    return HoomiCard(
+    return GlassCard(
       child: Row(
         children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: previewColor.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-              border: Border.all(
-                color: previewColor.withValues(alpha: 0.4),
-                width: 2,
-              ),
-            ),
-            child: Icon(previewIcon, size: 26, color: previewColor),
+          CategoryIconTile(
+            color: previewColor,
+            icon: categoryIconFromName(_icon),
+            size: 52,
           ),
-          const SizedBox(width: HoomiSpacing.md),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -496,12 +494,8 @@ class _ExpensesCategoryFormScreenState
               children: [
                 Text(
                   nameText,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                  maxLines: 1,
+                  style: hText(context, 18, weight: FontWeight.w800),
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
@@ -530,8 +524,11 @@ class _CategorizedIconPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 150);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -543,10 +540,11 @@ class _CategorizedIconPicker extends StatelessWidget {
             children: [
               Text(
                 _iconGroupLabel(l10n, cat.group),
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: colors.inkMuted,
+                style: hText(
+                  context,
+                  13,
+                  weight: FontWeight.w700,
+                  color: g.inkMuted,
                 ),
               ),
               const SizedBox(height: HoomiSpacing.xs),
@@ -565,13 +563,13 @@ class _CategorizedIconPicker extends StatelessWidget {
                         HoomiSpacing.radiusMd,
                       ),
                       child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
+                        duration: duration,
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
                           color: isSelected
                               ? accentColor.withValues(alpha: 0.15)
-                              : colors.surfaceAlt,
+                              : g.field,
                           borderRadius: BorderRadius.circular(
                             HoomiSpacing.radiusMd,
                           ),
@@ -584,7 +582,7 @@ class _CategorizedIconPicker extends StatelessWidget {
                         ),
                         child: Icon(
                           categoryIconFromName(iconName),
-                          color: isSelected ? accentColor : colors.inkSoft,
+                          color: isSelected ? accentColor : g.inkSoft,
                           size: 24,
                         ),
                       ),
