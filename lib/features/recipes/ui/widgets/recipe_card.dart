@@ -1,36 +1,46 @@
 import 'package:flutter/material.dart';
+import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
-import 'package:hoomi_app/core/widgets/hoomi_card.dart';
+import 'package:hoomi_app/core/theme/hoomi_glass.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/widgets/hoomi_network_image.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/recipes/ui/widgets/recipe_readiness_badge.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
-/// Height of the text block under the cover image in grid layout at 1.0x
-/// text scale. The list screen uses it to size grid tiles.
-const double kRecipeGridCardDetailsExtent = 112;
+/// Grid tile height for [RecipeCard] at the effective text scale (system
+/// scale × the app's text size): 10 padding, 104 photo, two name lines, the
+/// status pill and the 44 px "Add to list" button.
+double recipeGridCardExtent(double textScale) => 216 + 60 * textScale;
 
-/// Extra height per unit of text scale above 1.0 for the grid details block.
-const double kRecipeGridCardDetailsScaleExtent = 88;
-
+/// Recipe tile (`hoomi-screens3.jsx:98-104`): photo, name, then what the
+/// pantry says — "Missing N" with "Add to list", or "Ready to cook".
+///
+/// [showPantry] is false when no pantry module is usable; the readiness
+/// pill and the add action are hidden then. [onAddToList] null hides the
+/// button (e.g. shopping is off).
 class RecipeCard extends StatelessWidget {
   const RecipeCard({
     super.key,
     required this.recipe,
     required this.onTap,
     this.isListLayout = false,
+    this.showPantry = true,
+    this.onAddToList,
   });
 
   final RecipeOutSummary recipe;
   final VoidCallback onTap;
   final bool isListLayout;
+  final bool showPantry;
+  final VoidCallback? onAddToList;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final readiness = recipe.readiness;
+    final g = context.glass;
+    final readiness = showPantry ? recipe.readiness : null;
     final presentation = RecipeReadinessPresentation.of(
       readiness?.status,
       colors,
@@ -47,298 +57,148 @@ class RecipeCard extends StatelessWidget {
             l10n.recipeMissingLabel(missing),
           );
 
-    return Semantics(
-      button: true,
+    final name = Text(
+      recipe.name,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: hText(context, 15.5, weight: FontWeight.w800, height: 1.25),
+    );
+    final Widget? pill = readiness == null
+        ? null
+        : missing > 0
+        ? HPill(
+            tone: HTone.warn,
+            icon: Icons.shopping_basket_rounded,
+            label: l10n.recipeListMissingCount(missing),
+          )
+        : HPill(
+            tone: switch (readiness.status) {
+              RecipeReadinessStatus.ready => HTone.ok,
+              RecipeReadinessStatus.missing => HTone.danger,
+              RecipeReadinessStatus.partial => HTone.warn,
+              RecipeReadinessStatus.needsLinking => HTone.info,
+            },
+            icon: readiness.status == RecipeReadinessStatus.ready
+                ? Icons.check_circle_rounded
+                : presentation.icon,
+            label: presentation.label,
+          );
+    // The card's tap node takes this label; the add button below stays its
+    // own node so screen readers can reach it.
+    final labelled = Semantics(
       label: semanticsLabel,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: HoomiCard(
-        onTap: onTap,
-        padding: EdgeInsets.zero,
-        child: isListLayout
-            ? _buildListCard(context, presentation, coverage, missing)
-            : _buildGridCard(context, presentation, coverage, missing),
-      ),
+      child: ExcludeSemantics(child: name),
     );
-  }
-
-  Widget _buildGridCard(
-    BuildContext context,
-    RecipeReadinessPresentation presentation,
-    int coverage,
-    int missing,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _RecipeImage(
-          recipe: recipe,
-          badge: recipe.readiness == null
-              ? null
-              : _ReadinessPill(
-                  presentation: presentation,
-                  compact: MediaQuery.textScalerOf(context).scale(1) > 1.4,
-                ),
-          borderRadius: const BorderRadiusDirectional.only(
-            topStart: Radius.circular(HoomiSpacing.radiusMd),
-            topEnd: Radius.circular(HoomiSpacing.radiusMd),
-          ),
-          aspectRatio: 16 / 9,
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.sm),
-            child: _RecipeDetails(
-              recipe: recipe,
-              coverage: coverage,
-              missing: missing,
-              presentation: presentation,
-              showReadinessLabel: false,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildListCard(
-    BuildContext context,
-    RecipeReadinessPresentation presentation,
-    int coverage,
-    int missing,
-  ) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final imageWidth = (constraints.maxWidth * 0.32)
-            .clamp(96.0, 168.0)
-            .toDouble();
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: imageWidth,
-              height: 128,
-              child: _RecipeImage(
-                recipe: recipe,
-                borderRadius: const BorderRadiusDirectional.only(
-                  topStart: Radius.circular(HoomiSpacing.radiusMd),
-                  bottomStart: Radius.circular(HoomiSpacing.radiusMd),
-                ),
+    final add = missing > 0 && onAddToList != null
+        ? Semantics(
+            container: true,
+            child: SizedBox(
+              height: 44,
+              child: HButton.tonal(
+                small: true,
+                full: true,
+                label: l10n.recipeListAddToList,
+                onPressed: onAddToList,
               ),
             ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: _RecipeDetails(
-                  recipe: recipe,
-                  coverage: coverage,
-                  missing: missing,
-                  presentation: presentation,
-                  showReadinessLabel: true,
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
+          )
+        : null;
+    final radius = (g.radius - 8).clamp(6.0, 999.0);
 
-class _ReadinessPill extends StatelessWidget {
-  const _ReadinessPill({required this.presentation, this.compact = false});
-
-  final RecipeReadinessPresentation presentation;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 28),
-      padding: EdgeInsetsDirectional.symmetric(
-        horizontal: compact ? HoomiSpacing.xs : HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        // Opaque surface under the tint keeps the pill legible on photos.
-        color: Color.alphaBlend(presentation.background, colors.surface),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+    final Widget body;
+    if (isListLayout) {
+      body = Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(presentation.icon, size: 16, color: presentation.foreground),
-          if (!compact) ...[
-            const SizedBox(width: HoomiSpacing.xs),
-            Flexible(
-              child: Text(
-                presentation.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: presentation.foreground,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _RecipeImage extends StatelessWidget {
-  const _RecipeImage({
-    required this.recipe,
-    required this.borderRadius,
-    this.badge,
-    this.aspectRatio,
-  });
-
-  final RecipeOutSummary recipe;
-  final BorderRadiusGeometry borderRadius;
-  final Widget? badge;
-  final double? aspectRatio;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final coverUrl = recipe.coverUrl;
-    final image = ClipRRect(
-      borderRadius: borderRadius,
-      child: coverUrl != null && coverUrl.isNotEmpty
-          ? HoomiNetworkImage(url: coverUrl, thumbWidth: 600, thumbQuality: 85)
-          : ColoredBox(
-              color: colors.surfaceAlt,
-              child: Center(
-                child: Icon(
-                  Icons.restaurant_menu_rounded,
-                  size: 36,
-                  color: colors.inkMuted,
-                ),
-              ),
-            ),
-    );
-
-    final stack = Stack(
-      fit: StackFit.expand,
-      children: [
-        image,
-        if (badge != null)
-          PositionedDirectional(
-            top: HoomiSpacing.xs,
-            end: HoomiSpacing.xs,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 180),
-              child: badge!,
+          ExcludeSemantics(
+            child: SizedBox.square(
+              dimension: 84,
+              child: _Photo(recipe: recipe, height: 84, radius: radius),
             ),
           ),
-      ],
-    );
-
-    if (aspectRatio == null) return stack;
-    return AspectRatio(aspectRatio: aspectRatio!, child: stack);
-  }
-}
-
-class _RecipeDetails extends StatelessWidget {
-  const _RecipeDetails({
-    required this.recipe,
-    required this.coverage,
-    required this.missing,
-    required this.presentation,
-    required this.showReadinessLabel,
-  });
-
-  final RecipeOutSummary recipe;
-  final int coverage;
-  final int missing;
-  final RecipeReadinessPresentation presentation;
-  final bool showReadinessLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-    final l10n = AppLocalizations.of(context)!;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          recipe.name,
-          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        if (recipe.readiness != null) ...[
-          const SizedBox(height: HoomiSpacing.sm),
-          if (showReadinessLabel) ...[
-            Row(
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  presentation.icon,
-                  size: 18,
-                  color: presentation.foreground,
-                ),
-                const SizedBox(width: HoomiSpacing.xs),
-                Expanded(
-                  child: Text(
-                    presentation.label,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: textTheme.labelLarge?.copyWith(
-                      color: presentation.foreground,
-                      fontWeight: FontWeight.w700,
-                    ),
+                labelled,
+                if (pill != null) ...[
+                  const SizedBox(height: 8),
+                  ExcludeSemantics(child: pill),
+                ],
+                if (add != null) ...[
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: add,
                   ),
-                ),
+                ],
               ],
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-          ],
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.recipeCoverageLabel(coverage),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.labelMedium?.copyWith(
-                    color: colors.ink,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Flexible(
-                child: Text(
-                  l10n.recipeMissingLabel(missing),
-                  textAlign: TextAlign.end,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.labelMedium?.copyWith(color: colors.inkSoft),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-            child: LinearProgressIndicator(
-              value: coverage / 100,
-              minHeight: 6,
-              backgroundColor: colors.surfaceAlt,
-              valueColor: AlwaysStoppedAnimation<Color>(
-                presentation.foreground,
-              ),
-            ),
           ),
         ],
-      ],
+      );
+    } else {
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ExcludeSemantics(
+            child: _Photo(recipe: recipe, height: 104, radius: radius),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(2, 10, 2, 8),
+            child: labelled,
+          ),
+          const Spacer(),
+          if (pill != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ExcludeSemantics(child: pill),
+            ),
+          if (add != null) ...[const SizedBox(height: 8), add],
+        ],
+      );
+    }
+
+    return GlassCard(
+      padding: const EdgeInsets.all(10),
+      onTap: onTap,
+      child: body,
+    );
+  }
+}
+
+class _Photo extends StatelessWidget {
+  const _Photo({
+    required this.recipe,
+    required this.height,
+    required this.radius,
+  });
+
+  final RecipeOutSummary recipe;
+  final double height;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final coverUrl = recipe.coverUrl;
+    if (coverUrl == null || coverUrl.isEmpty) {
+      return HPlaceholder(
+        label: AppLocalizations.of(context)!.recipeListFoodPhoto,
+        height: height,
+        radius: radius,
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: SizedBox(
+        height: height,
+        child: HoomiNetworkImage(
+          url: coverUrl,
+          thumbWidth: 600,
+          thumbQuality: 85,
+        ),
+      ),
     );
   }
 }

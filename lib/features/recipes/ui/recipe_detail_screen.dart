@@ -9,22 +9,27 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/image_viewer/image_viewer_entry.dart';
 import '../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/quill_delta_codec.dart';
 import '../../../core/widgets/quill_editor.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/recipe_detail_controller.dart';
 import '../data/recipe_list_controller.dart';
 import '../models/recipe_models.dart';
@@ -60,16 +65,13 @@ class RecipeDetailScreen extends ConsumerStatefulWidget {
   ConsumerState<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
 }
 
-enum _RecipeWindowClass { compact, medium, expanded }
-
-enum _RecipeMenuAction { share, duplicate, delete }
+enum _RecipeMenuAction { tickOff, share, duplicate, delete }
 
 enum _RowAction { edit, delete }
 
 class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
-  static const double _mediumBreakpoint = 600;
-  static const double _expandedBreakpoint = 840;
-  static const double _maxContentWidth = 1180;
+  /// Body width from which ingredients and steps sit side by side.
+  static const double _twoColumnWidth = 640;
 
   /// Scroll offset after which the AppBar shows the recipe name.
   static const double _titleRevealOffset = 160;
@@ -112,7 +114,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     _cook
       ..removeListener(_syncWakelock)
       ..dispose();
-    if (_wakelockOn) unawaited(_setWakelock(false));
+    if (_wakelockOn) RecipeWakelock.release();
     super.dispose();
   }
 
@@ -121,14 +123,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
   void _syncWakelock() {
     if (_cook.active == _wakelockOn) return;
     _wakelockOn = _cook.active;
-    unawaited(_setWakelock(_wakelockOn));
-  }
-
-  /// Best effort: the plugin is missing on some platforms and in tests.
-  static Future<void> _setWakelock(bool enable) async {
-    try {
-      await WakelockPlus.toggle(enable: enable);
-    } catch (_) {}
+    _wakelockOn ? RecipeWakelock.acquire() : RecipeWakelock.release();
   }
 
   void _onTimerFinished(String stepId) {
@@ -219,17 +214,32 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
 
     ref.listen(_provider.select((s) => s.deleteStatus), _onDeleteStatus);
 
+    final recipe = _leaving || state.status == RecipeDetailStatus.notFound
+        ? null
+        : state.detail;
+    final top = widget.showAppBar ? _buildTopBar(context, state, l10n) : null;
+
+    final Widget body;
+    if (recipe == null) {
+      body = Column(
+        children: [
+          ?top,
+          Expanded(child: _buildStateBody(context, state, l10n)),
+        ],
+      );
+    } else {
+      body = _buildLoaded(context, state, recipe, l10n, top);
+    }
+
     return Scaffold(
-      appBar: widget.showAppBar ? _buildAppBar(context, state, l10n) : null,
-      body: SafeArea(
-        child: RecipeDetailDisplayFeaturePane(
-          child: _buildBody(context, state, l10n),
-        ),
-      ),
+      backgroundColor: Colors.transparent,
+      body: RecipeDetailDisplayFeaturePane(child: body),
     );
   }
 
-  PreferredSizeWidget _buildAppBar(
+  /// Back, favourite, plan, edit and the overflow menu; the recipe name
+  /// fades in once the hero scrolled away.
+  PreferredSizeWidget _buildTopBar(
     BuildContext context,
     RecipeDetailState state,
     AppLocalizations l10n,
@@ -237,114 +247,128 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     final recipe = _leaving || state.status == RecipeDetailStatus.notFound
         ? null
         : state.detail;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final favoriteBusy =
         state.favoriteStatus == RecipeMutationStatus.submitting;
     final deleting = state.deleteStatus == RecipeMutationStatus.submitting;
+    final animate = !MediaQuery.disableAnimationsOf(context);
 
-    return AppBar(
-      leading: _canPop
-          ? null
-          : IconButton(
-              icon: const BackButtonIcon(),
-              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-              onPressed: _leave,
-            ),
+    return GlassTopBar(
+      leading: TopBarLeading.back,
+      onLeading: _leave,
       title: recipe == null
           ? null
           : ValueListenableBuilder<bool>(
               valueListenable: _showAppBarTitle,
               builder: (context, show, _) => AnimatedOpacity(
                 opacity: show ? 1 : 0,
-                duration: const Duration(milliseconds: 150),
-                child: Text(
-                  recipe.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                duration: animate
+                    ? const Duration(milliseconds: 150)
+                    : Duration.zero,
+                child: Text(recipe.name),
               ),
             ),
-      bottom: deleting
-          ? const PreferredSize(
-              preferredSize: Size.fromHeight(2),
-              child: LinearProgressIndicator(minHeight: 2),
-            )
-          : null,
       actions: recipe == null
-          ? null
+          ? const []
           : [
-              IconButton(
-                tooltip: recipe.isFavorite
+              HIconButton(
+                icon: recipe.isFavorite
+                    ? Icons.favorite_rounded
+                    : Icons.favorite_border_rounded,
+                label: recipe.isFavorite
                     ? l10n.recipeDetailFavoriteRemove
                     : l10n.recipeDetailFavoriteAdd,
-                isSelected: recipe.isFavorite,
+                accent: recipe.isFavorite,
                 onPressed: favoriteBusy || deleting
                     ? null
                     : () => _mutate(
                         _controller.toggleFavorite,
                         (s) => s.favoriteStatus,
                       ),
-                icon: const Icon(Icons.favorite_border_rounded),
-                selectedIcon: Icon(
-                  Icons.favorite_rounded,
-                  color: colors.danger,
-                ),
               ),
-              IconButton(
-                tooltip: l10n.recipeDetailEdit,
+              HIconButton(
+                icon: Icons.edit_calendar_rounded,
+                label: l10n.recipeDetailAddToPlan,
+                onPressed: deleting ? null : () => _addToPlan(recipe),
+              ),
+              HIconButton(
+                icon: Icons.edit_rounded,
+                label: l10n.recipeDetailEdit,
                 onPressed: deleting
                     ? null
                     : () => context.push(
                         Routes.recipesDetailEdit_(id: widget.recipeId),
                       ),
-                icon: const Icon(Icons.edit_outlined),
               ),
-              PopupMenuButton<_RecipeMenuAction>(
-                tooltip: l10n.commonMore,
-                enabled: !deleting,
-                onSelected: (action) => switch (action) {
-                  _RecipeMenuAction.share => _shareRecipe(recipe),
-                  _RecipeMenuAction.duplicate => _duplicateRecipe(recipe),
-                  _RecipeMenuAction.delete => _confirmDeleteRecipe(l10n),
-                },
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: _RecipeMenuAction.share,
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.share_outlined),
-                      title: Text(l10n.recipeDetailShare),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: _RecipeMenuAction.duplicate,
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.copy_all_outlined),
-                      title: Text(l10n.recipesDuplicateAction),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: _RecipeMenuAction.delete,
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(
-                        Icons.delete_outline_rounded,
-                        color: colors.danger,
-                      ),
-                      title: Text(
-                        l10n.recipeDetailDelete,
-                        style: TextStyle(color: colors.danger),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              _overflowMenu(recipe, l10n, enabled: !deleting),
             ],
     );
   }
 
-  Widget _buildBody(
+  Widget _overflowMenu(
+    RecipeOut recipe,
+    AppLocalizations l10n, {
+    required bool enabled,
+  }) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    PopupMenuItem<_RecipeMenuAction> item(
+      _RecipeMenuAction value,
+      IconData icon,
+      String label, {
+      Color? color,
+    }) => PopupMenuItem(
+      value: value,
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(label, style: TextStyle(color: color)),
+          ),
+        ],
+      ),
+    );
+
+    return PopupMenuButton<_RecipeMenuAction>(
+      tooltip: l10n.commonMore,
+      enabled: enabled,
+      icon: Icon(Icons.more_horiz_rounded, color: context.glass.ink),
+      onSelected: (action) => switch (action) {
+        _RecipeMenuAction.tickOff =>
+          _cook.active ? _cook.stop() : _cook.start(),
+        _RecipeMenuAction.share => _shareRecipe(recipe),
+        _RecipeMenuAction.duplicate => _duplicateRecipe(recipe),
+        _RecipeMenuAction.delete => _confirmDeleteRecipe(l10n),
+      },
+      itemBuilder: (_) => [
+        item(
+          _RecipeMenuAction.tickOff,
+          _cook.active
+              ? Icons.check_circle_outline_rounded
+              : Icons.checklist_rounded,
+          _cook.active ? l10n.recipeDetailCookStop : l10n.recipeDetailTickOff,
+        ),
+        item(
+          _RecipeMenuAction.share,
+          Icons.share_outlined,
+          l10n.recipeDetailShare,
+        ),
+        item(
+          _RecipeMenuAction.duplicate,
+          Icons.copy_all_outlined,
+          l10n.recipesDuplicateAction,
+        ),
+        item(
+          _RecipeMenuAction.delete,
+          Icons.delete_outline_rounded,
+          l10n.recipeDetailDelete,
+          color: colors.danger,
+        ),
+      ],
+    );
+  }
+
+  /// Loading, load error and not-found, under the top bar.
+  Widget _buildStateBody(
     BuildContext context,
     RecipeDetailState state,
     AppLocalizations l10n,
@@ -358,118 +382,70 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
             icon: Icons.no_food_outlined,
             title: l10n.recipeDetailNotFoundTitle,
             subtitle: l10n.recipeDetailNotFoundBody,
-            action: FilledButton.icon(
+            action: HButton(
               onPressed: _leave,
-              icon: const Icon(Icons.menu_book_outlined),
-              label: Text(l10n.recipeDetailBackToRecipes),
+              icon: Icons.menu_book_rounded,
+              label: l10n.recipeDetailBackToRecipes,
             ),
           ),
         ),
       );
     }
 
-    final recipe = state.detail;
-    if (recipe == null) {
-      if (state.status == RecipeDetailStatus.failure) {
-        return RefreshIndicator(
-          onRefresh: _controller.retry,
-          child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: Center(
-                  child: ErrorView(
-                    message: l10n.recipeDetailError,
-                    retryLabel: l10n.recipeDetailRetry,
-                    onRetry: _controller.retry,
-                  ),
+    if (state.status == RecipeDetailStatus.failure) {
+      return RefreshIndicator(
+        onRefresh: _controller.retry,
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Center(
+                child: ErrorView(
+                  message: l10n.recipeDetailError,
+                  retryLabel: l10n.recipeDetailRetry,
+                  onRetry: _controller.retry,
                 ),
               ),
             ),
           ),
-        );
-      }
-      return LoadingView(
-        message: l10n.recipeDetailLoading,
-        semanticsLabel: l10n.recipeDetailLoading,
+        ),
       );
     }
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final windowClass = width >= _expandedBreakpoint
-            ? _RecipeWindowClass.expanded
-            : width >= _mediumBreakpoint
-            ? _RecipeWindowClass.medium
-            : _RecipeWindowClass.compact;
-        final horizontalPadding = windowClass == _RecipeWindowClass.compact
-            ? HoomiSpacing.md
-            : HoomiSpacing.lg;
-
-        return RefreshIndicator(
-          onRefresh: _controller.refresh,
-          child: CustomScrollView(
-            key: PageStorageKey<String>('recipe-detail-${widget.recipeId}'),
-            controller: _scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            slivers: [
-              if (state.status == RecipeDetailStatus.loading)
-                const SliverToBoxAdapter(child: LinearProgressIndicator()),
-              SliverPadding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  horizontalPadding,
-                  HoomiSpacing.md,
-                  horizontalPadding,
-                  HoomiSpacing.xl2,
-                ),
-                sliver: SliverToBoxAdapter(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: _maxContentWidth,
-                      ),
-                      child: _buildLoadedContent(
-                        context,
-                        recipe: recipe,
-                        l10n: l10n,
-                        windowClass: windowClass,
-                        showRefreshError:
-                            state.status == RecipeDetailStatus.failure,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
+    return LoadingView(
+      message: l10n.recipeDetailLoading,
+      semanticsLabel: l10n.recipeDetailLoading,
     );
   }
 
-  Widget _buildLoadedContent(
-    BuildContext context, {
-    required RecipeOut recipe,
-    required AppLocalizations l10n,
-    required _RecipeWindowClass windowClass,
-    required bool showRefreshError,
-  }) {
+  Widget _buildLoaded(
+    BuildContext context,
+    RecipeDetailState state,
+    RecipeOut recipe,
+    AppLocalizations l10n,
+    PreferredSizeWidget? top,
+  ) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final compact = windowClass == _RecipeWindowClass.compact;
-    final expanded = windowClass == _RecipeWindowClass.expanded;
+    final usable = ref.watch(usableModulesProvider);
+    final pantry =
+        usable.contains(HoomiModule.food.id) ||
+        usable.contains(HoomiModule.supplies.id);
+    final canShop = usable.contains(HoomiModule.shopping.id);
     final instructions = decodeQuillDelta(recipe.instructions);
-    const gap = RecipeDetailSectionGap();
 
-    final ingredients = _ingredientsSection(recipe, l10n);
+    final ingredients = _ingredientsSection(recipe, l10n, pantry: pantry);
     final steps = _stepsSection(recipe, l10n);
     final instructionsSection = instructions.isEmpty
         ? null
         : RecipeDetailSection(
             title: l10n.recipeDetailInstructions,
-            child: HoomiQuillEditor(initialDelta: instructions, readOnly: true),
+            child: GlassCard(
+              flat: true,
+              child: HoomiQuillEditor(
+                initialDelta: instructions,
+                readOnly: true,
+              ),
+            ),
           );
     final notes = _notesSection(recipe, l10n);
     final nutrition = recipe.nutrition == null
@@ -481,22 +457,13 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     );
     final related = _relatedSection(recipe, l10n);
 
-    return Column(
+    final hero = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showRefreshError) ...[
-          RecipeDetailBanner(
-            icon: Icons.cloud_off_rounded,
-            message: l10n.recipeDetailRefreshError,
-            color: colors.danger,
-            actionLabel: l10n.recipeDetailRetry,
-            onAction: _controller.retry,
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-        ],
         RecipeDetailHeader(
           recipe: recipe,
-          compact: compact,
+          servings: _servings ?? recipe.servings,
+          showReadiness: pantry,
           onOpenCover: () => _openCoverViewer(recipe),
           onOpenSource: _openSource,
           onTagTap: (tag) {
@@ -508,127 +475,139 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
             context.go(Routes.recipesRoot_);
           },
         ),
-        const SizedBox(height: HoomiSpacing.lg),
-        _actionBar(recipe, l10n, compact: compact),
-        gap,
-        if (expanded) ...[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        _actionBar(recipe, l10n, pantry: pantry, canShop: canShop),
+      ],
+    );
+
+    final body = LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < _twoColumnWidth) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                flex: 2,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ingredients,
-                    if (nutrition != null) ...[gap, nutrition],
-                  ],
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.xl),
-              Expanded(
-                flex: 3,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    steps,
-                    if (instructionsSection != null) ...[
-                      gap,
-                      instructionsSection,
-                    ],
-                    gap,
-                    notes,
-                  ],
-                ),
-              ),
+              ingredients,
+              steps,
+              ?instructionsSection,
+              notes,
+              ?nutrition,
+              gallery,
+              related,
             ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [ingredients, ?nutrition],
+                  ),
+                ),
+                const SizedBox(width: 24),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [steps, ?instructionsSection, notes],
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: gallery),
+                const SizedBox(width: 24),
+                Expanded(child: related),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+
+    return GlassScreen(
+      // Restores the scroll offset when the branch rebuilds.
+      key: PageStorageKey<String>('recipe-detail-${widget.recipeId}'),
+      bottomBar: false,
+      top: top,
+      controller: _scrollController,
+      onRefresh: _controller.refresh,
+      children: [
+        if (state.status == RecipeDetailStatus.loading ||
+            state.deleteStatus == RecipeMutationStatus.submitting)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: LinearProgressIndicator(minHeight: 2),
           ),
-          gap,
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: gallery),
-              const SizedBox(width: HoomiSpacing.xl),
-              Expanded(child: related),
-            ],
+        if (state.status == RecipeDetailStatus.failure)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: RecipeDetailBanner(
+              icon: Icons.cloud_off_rounded,
+              message: l10n.recipeDetailRefreshError,
+              color: colors.danger,
+              actionLabel: l10n.recipeDetailRetry,
+              onAction: _controller.retry,
+            ),
           ),
-        ] else ...[
-          ingredients,
-          gap,
-          steps,
-          if (instructionsSection != null) ...[gap, instructionsSection],
-          gap,
-          notes,
-          if (nutrition != null) ...[gap, nutrition],
-          gap,
-          gallery,
-          gap,
-          related,
-        ],
+        DetailLayout(hero: hero, body: [body]),
       ],
     );
   }
 
   // ─── Actions ───────────────────────────────────────────────────────────────
 
+  /// Missing / have-everything banner, "Start cooking" and the shopping
+  /// action (`hoomi-details1.jsx:220-222`), plus the tick-off banner.
   Widget _actionBar(
     RecipeOut recipe,
     AppLocalizations l10n, {
-    required bool compact,
+    required bool pantry,
+    required bool canShop,
   }) {
     return ListenableBuilder(
       listenable: _cook,
       builder: (context, _) {
-        final colors = Theme.of(context).extension<HoomiColors>()!;
-        final cooking = _cook.active;
-        final addToList = FilledButton.icon(
-          onPressed: recipe.ingredients.isEmpty
-              ? null
-              : () => showRecipeAddToListSheet(
-                  context,
-                  recipeId: recipe.id,
-                  initialServings: _servings,
-                ),
-          icon: const Icon(Icons.add_shopping_cart_outlined),
-          label: Text(l10n.recipeAddToShoppingList),
+        final readiness = recipe.readiness;
+        final missing = [
+          for (final i in recipe.ingredients)
+            if (i.availabilityStatus == 'missing') i.name,
+        ];
+        final hasIngredients = recipe.ingredients.isNotEmpty;
+        void addToList() => showRecipeAddToListSheet(
+          context,
+          recipeId: recipe.id,
+          initialServings: _servings,
         );
-        final addToPlan = OutlinedButton.icon(
-          onPressed: () => _addToPlan(recipe),
-          icon: const Icon(Icons.calendar_month_outlined),
-          label: Text(l10n.recipeDetailAddToPlan),
-        );
-        final cook = cooking
-            ? FilledButton.tonalIcon(
-                onPressed: _cook.stop,
-                icon: const Icon(Icons.check_circle_outline_rounded),
-                label: Text(l10n.recipeDetailCookStop),
-              )
-            : OutlinedButton.icon(
-                onPressed: _cook.start,
-                icon: const Icon(Icons.soup_kitchen_outlined),
-                label: Text(l10n.recipeDetailCookStart),
-              );
 
-        final buttons = compact
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  addToList,
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Row(
-                    children: [
-                      Expanded(child: addToPlan),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(child: cook),
-                    ],
-                  ),
-                ],
-              )
-            : Wrap(
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.sm,
-                children: [addToList, addToPlan, cook],
-              );
+        final Widget? banner;
+        if (!pantry || !hasIngredients) {
+          banner = null;
+        } else if (readiness.missingCount > 0) {
+          banner = HBanner(
+            tone: HTone.warn,
+            icon: Icons.shopping_basket_rounded,
+            title: l10n.recipeDetailMissingTitle(readiness.missingCount),
+            subtitle: missing.isEmpty ? null : missing.join(', '),
+            actionLabel: canShop ? l10n.recipeListAddToList : null,
+            onAction: canShop ? addToList : null,
+          );
+        } else if (readiness.status == RecipeReadinessStatus.ready) {
+          banner = HBanner(
+            tone: HTone.ok,
+            icon: Icons.check_circle_rounded,
+            title: l10n.recipeDetailHaveEverything,
+            subtitle: l10n.recipeDetailHaveEverythingSub,
+          );
+        } else {
+          banner = null;
+        }
+        final bannerAdds =
+            canShop && banner != null && readiness.missingCount > 0;
 
         return Semantics(
           container: true,
@@ -636,15 +615,32 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              buttons,
-              if (cooking) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                RecipeDetailBanner(
-                  icon: Icons.light_mode_outlined,
-                  message: l10n.recipeDetailCookModeBanner,
-                  color: colors.accent,
+              ?banner,
+              const SizedBox(height: 16),
+              HButton(
+                full: true,
+                icon: Icons.soup_kitchen_rounded,
+                label: l10n.recipeDetailCookStart,
+                onPressed: () =>
+                    context.push(Routes.recipesCook_(id: recipe.id)),
+              ),
+              if (canShop && !bannerAdds) ...[
+                const SizedBox(height: 10),
+                HButton.tonal(
+                  full: true,
+                  icon: Icons.add_shopping_cart_rounded,
+                  label: l10n.recipeAddToShoppingList,
+                  onPressed: hasIngredients ? addToList : null,
                 ),
               ],
+              // HBanner's default 16 px top margin spaces it from the buttons.
+              if (_cook.active)
+                HBanner(
+                  icon: Icons.light_mode_rounded,
+                  title: l10n.recipeDetailCookModeBanner,
+                  actionLabel: l10n.recipeDetailCookStop,
+                  onAction: _cook.stop,
+                ),
             ],
           ),
         );
@@ -770,11 +766,14 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
 
   // ─── Ingredients ───────────────────────────────────────────────────────────
 
-  Widget _ingredientsSection(RecipeOut recipe, AppLocalizations l10n) {
+  Widget _ingredientsSection(
+    RecipeOut recipe,
+    AppLocalizations l10n, {
+    required bool pantry,
+  }) {
     return ListenableBuilder(
       listenable: _cook,
       builder: (context, _) {
-        final colors = Theme.of(context).extension<HoomiColors>()!;
         final cooking = _cook.active;
         final base = recipe.servings;
         final servings = _servings ?? base;
@@ -807,54 +806,51 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (base > 0) ...[
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: RecipeDetailServingsScaler(
-                          servings: servings,
-                          baseServings: base,
-                          onChanged: (value) => setState(
-                            () => _servings = value == base ? null : value,
-                          ),
+                      RecipeDetailServingsScaler(
+                        servings: servings,
+                        baseServings: base,
+                        onChanged: (value) => setState(
+                          () => _servings = value == base ? null : value,
                         ),
                       ),
-                      const SizedBox(height: HoomiSpacing.sm),
+                      const SizedBox(height: 10),
                     ],
-                    for (final (index, ingredient)
-                        in recipe.ingredients.indexed) ...[
-                      if (index > 0)
-                        Divider(color: colors.hairlineSoft, height: 1),
-                      RecipeIngredientRow(
-                        key: ValueKey('ingredient-${ingredient.id}'),
-                        ingredient: ingredient,
-                        scale: scale,
-                        checked: cooking
-                            ? _cook.isIngredientChecked(ingredient.id)
-                            : null,
-                        onTap: cooking
-                            ? () => _cook.toggleIngredient(ingredient.id)
-                            : () => _editIngredient(ingredient),
-                        tapHint: cooking
-                            ? null
-                            : l10n.recipeDetailEditIngredientTooltip(
-                                ingredient.name,
-                              ),
-                        trailing: cooking
-                            ? null
-                            : _RowMenu(
-                                tooltip: l10n.recipeDetailItemActions(
-                                  ingredient.name,
-                                ),
-                                onSelected: (action) => switch (action) {
-                                  _RowAction.edit => _editIngredient(
-                                    ingredient,
+                    GlassList(
+                      children: [
+                        for (final ingredient in recipe.ingredients)
+                          RecipeIngredientRow(
+                            key: ValueKey('ingredient-${ingredient.id}'),
+                            ingredient: ingredient,
+                            scale: scale,
+                            showPantryStatus: pantry,
+                            checked: cooking
+                                ? _cook.isIngredientChecked(ingredient.id)
+                                : null,
+                            onTap: cooking
+                                ? () => _cook.toggleIngredient(ingredient.id)
+                                : () => _editIngredient(ingredient),
+                            tapHint: cooking
+                                ? null
+                                : l10n.recipeDetailEditIngredientTooltip(
+                                    ingredient.name,
                                   ),
-                                  _RowAction.delete => _confirmDeleteIngredient(
-                                    ingredient,
+                            trailing: cooking
+                                ? null
+                                : _RowMenu(
+                                    tooltip: l10n.recipeDetailItemActions(
+                                      ingredient.name,
+                                    ),
+                                    onSelected: (action) => switch (action) {
+                                      _RowAction.edit => _editIngredient(
+                                        ingredient,
+                                      ),
+                                      _RowAction.delete =>
+                                        _confirmDeleteIngredient(ingredient),
+                                    },
                                   ),
-                                },
-                              ),
-                      ),
-                    ],
+                          ),
+                      ],
+                    ),
                   ],
                 ),
         );
@@ -1042,7 +1038,13 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   icon: Icons.add_rounded,
                   onPressed: _addStep,
                 ),
-          child: child,
+          child: steps.isEmpty
+              ? child
+              : GlassCard(
+                  flat: true,
+                  padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
+                  child: child,
+                ),
         );
       },
     );

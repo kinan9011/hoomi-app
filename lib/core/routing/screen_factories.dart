@@ -69,6 +69,7 @@ import '../../features/profile/ui/edit_profile_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/profile/ui/security_screen.dart';
 import '../../features/scanner/ui/printing_qr_scan_screen.dart';
+import '../../features/recipes/ui/cook_mode_screen.dart';
 import '../../features/recipes/ui/meal_plan_calendar_screen.dart';
 import '../../features/recipes/ui/recipe_create_screen.dart';
 import '../../features/recipes/ui/recipe_detail_screen.dart';
@@ -113,7 +114,6 @@ import '../../features/shopping/ui/shopping_stores_screen.dart';
 import '../../features/shopping/ui/shopping_templates_screen.dart';
 import '../../features/shopping/ui/shopping_trip_screen.dart';
 import '../../features/supplies/ui/supplies_categories_screen.dart';
-import '../../features/supplies/ui/supplies_list_screen.dart';
 import '../../features/supplies/ui/supply_item_create_screen.dart';
 import '../../features/supplies/ui/supply_item_detail_screen.dart';
 import '../../features/supplies/models/supplies_models.dart';
@@ -209,7 +209,9 @@ final Map<String, ScreenFactory> screenFactories = {
       FoodItemCreateScreen(itemId: s.pathParameters['id']!),
   'pantryFoodItemAudit': (c, s) =>
       FoodAuditScreen(itemId: s.pathParameters['id'], showAppBar: true),
-  'pantrySupplies': (c, s) => const SuppliesListScreen(showAppBar: false),
+  // Design: the Pantry screen with the Supplies segment selected.
+  'pantrySupplies': (c, s) =>
+      const FoodDashboardScreen(initialTab: PantryTab.supplies),
   'pantrySuppliesNew': (c, s) => const SupplyItemCreateScreen(),
   'pantrySuppliesCategories': (c, s) =>
       const SuppliesCategoriesScreen(showAppBar: true),
@@ -265,6 +267,7 @@ final Map<String, ScreenFactory> screenFactories = {
       RecipeDetailScreen(recipeId: s.pathParameters['id']!, showAppBar: true),
   'recipesDetailEdit': (c, s) =>
       RecipeCreateScreen(recipeId: s.pathParameters['id']!, showAppBar: true),
+  'recipesCook': (c, s) => CookModeScreen(recipeId: s.pathParameters['id']!),
   'printingRoot': (c, s) => const PrintingDashboardScreen(),
   'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
   'printingSpoolEdit': (c, s) =>

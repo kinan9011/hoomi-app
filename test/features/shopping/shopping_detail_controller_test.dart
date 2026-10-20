@@ -15,6 +15,7 @@ import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_sse_service.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:hoomi_app/features/shopping/ui/shopping_list_detail_screen.dart';
+import 'package:hoomi_app/features/shopping/ui/widgets/shopping_detail_item_tile.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -318,8 +319,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final titles = tester
-        .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
-        .map((tile) => (tile.title as Text).data)
+        .widgetList<ShoppingDetailItemTile>(find.byType(ShoppingDetailItemTile))
+        .map((tile) => tile.item.name)
         .toList();
     expect(titles, ['Bananas', 'Apples']);
   });

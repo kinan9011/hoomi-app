@@ -91,7 +91,7 @@ void main() {
 
     await pumpScreen(tester);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Restock'));
+    await tester.tap(find.text('Restock'));
     await tester.pumpAndSettle();
 
     final form = find.byType(PantryBatchFormSheet);
@@ -106,7 +106,7 @@ void main() {
 
     await pumpScreen(tester);
 
-    final scrollView = find.byType(CustomScrollView);
+    final scrollView = find.byType(ListView);
     expect(scrollView, findsOneWidget);
     expect(tester.getSize(scrollView).height, greaterThan(100));
     expect(find.text('Olive oil'), findsWidgets);

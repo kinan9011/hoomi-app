@@ -1,27 +1,79 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/pantry/pantry_enums.dart';
-import '../../../core/routing/adaptive_shell.dart' show shellLeading;
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/appearance_notifier.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/shimmer_box.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../food/data/food_repository.dart';
+import '../../food/data/food_sync.dart';
+import '../../food/models/food_models.dart';
+import '../../food/ui/expiry_format.dart';
+import '../../shell/widgets/glass_top_bar.dart';
+import '../data/shopping_analytics_controller.dart';
 import '../data/shopping_lists_controller.dart';
 import '../models/shopping_models.dart';
+import 'widgets/add_to_shopping_list_sheet.dart';
 import 'widgets/shopping_create_list_sheet.dart';
 import 'widgets/shopping_list_card.dart';
 
+/// How many "You often buy" chips and "Running out" rows the home shows.
+const _homeQuickCount = 6;
+const _runningOutCount = 4;
+
+/// Pantry food that is expired, expires by tomorrow or is low on stock —
+/// the design's "Running out at home" (`hoomi-details1.jsx:200`). Read-only;
+/// only watched while the food module is usable.
+final shoppingRunningOutProvider =
+    FutureProvider.autoDispose<List<FoodItemOut>>((ref) async {
+      watchFoodDataChanges(ref);
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final repo = ref.watch(foodRepositoryProvider);
+      Future<FoodItemPaginatedResult> fetch(FoodItemQuery query) =>
+          repo.fetchFoodItems(query, cancelToken: cancelToken);
+      final pages = await Future.wait([
+        fetch(
+          const FoodItemQuery(
+            expired: true,
+            sort: FoodItemQuery.sortByExpiryDate,
+            limit: _runningOutCount,
+          ),
+        ),
+        fetch(
+          const FoodItemQuery(
+            expiresWithinDays: 1,
+            sort: FoodItemQuery.sortByExpiryDate,
+            limit: _runningOutCount,
+          ),
+        ),
+        fetch(const FoodItemQuery(lowStock: true, limit: _runningOutCount)),
+      ]);
+      final seen = <String>{};
+      return [
+        for (final page in pages)
+          for (final item in page.items)
+            if (seen.add(item.id)) item,
+      ].take(_runningOutCount).toList(growable: false);
+    });
+
+/// Shopping home (`ShoppingHome`, `hoomi-details1.jsx:175`): list cards with
+/// progress, frequent buys and pantry items running out. Completed and
+/// archived lists stay one segment away.
 class ShoppingListsScreen extends ConsumerStatefulWidget {
   const ShoppingListsScreen({
     super.key,
@@ -40,17 +92,15 @@ class ShoppingListsScreen extends ConsumerStatefulWidget {
       _ShoppingListsScreenState();
 }
 
-class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
+class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _search = '';
+  ShoppingListStatus _tab = ShoppingListStatus.active;
   bool _createSheetOpen = false;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
     if (widget.showCreateSheet) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -61,7 +111,6 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
 
   @override
   void dispose() {
-    _tabController.dispose();
     _searchController.dispose();
     super.dispose();
   }
@@ -79,13 +128,34 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
     _createSheetOpen = false;
     if (!mounted || created == null) return;
     // New lists are active; land the user in the list so they can add items.
-    _tabController.animateTo(0);
+    setState(() => _tab = ShoppingListStatus.active);
     context.push(Routes.shoppingListDetail_(id: created.id));
+  }
+
+  /// Picks the target list in the shared sheet: never a silent write.
+  void _addToList(String name, {PantryUnit? unit, String? foodItemId}) {
+    showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => AddToShoppingListSheet(
+        name: name,
+        unit: (unit ?? PantryUnit.piece).toJson(),
+        foodItemId: foodItemId,
+      ),
+    );
   }
 
   void _clearSearch() {
     _searchController.clear();
     setState(() => _search = '');
+  }
+
+  Future<void> _refresh() async {
+    ref.invalidate(frequencyProvider(_homeQuickCount));
+    ref.invalidate(shoppingRunningOutProvider);
+    await ref.read(shoppingListsControllerProvider.notifier).refresh();
   }
 
   void _onCardAction(ShoppingListOut list, ShoppingListCardAction action) {
@@ -234,293 +304,369 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
         .where((list) => !list.isTemplate)
         .toList(growable: false);
     final hasTemplates = state.items.any((list) => list.isTemplate);
-    final active = _listsFor(lists, ShoppingListStatus.active);
-    final completed = _listsFor(lists, ShoppingListStatus.completed);
-    final archived = _listsFor(lists, ShoppingListStatus.archived);
+    final shown = _listsFor(lists, _tab);
     final activeCount = lists
         .where((list) => list.status == ShoppingListStatus.active)
         .length;
-
-    final tabArgs = _ListsTabArgs(
-      state: state,
-      search: _search,
-      onRetry: controller.retry,
-      onRefresh: controller.refresh,
-      onClearSearch: _clearSearch,
-      onAction: _onCardAction,
+    final foodUsable = ref.watch(
+      usableModulesProvider.select((m) => m.contains(HoomiModule.food.id)),
     );
+    final frequent =
+        ref
+            .watch(frequencyProvider(_homeQuickCount))
+            .valueOrNull
+            ?.items
+            .take(_homeQuickCount)
+            .toList() ??
+        const <FrequencyItem>[];
+    final runningOut = foodUsable
+        ? ref.watch(shoppingRunningOutProvider).valueOrNull ??
+              const <FoodItemOut>[]
+        : const <FoodItemOut>[];
 
-    return Scaffold(
-      appBar: widget.showAppBar
-          ? AppBar(
-              leading: shellLeading(context),
-              title: Text(l10n.shoppingListsTitle),
-            )
-          : null,
-      body: SafeArea(
-        child: HoomiFoldAwarePane(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final widthClass = _ShoppingWindowClass.fromWidth(
-                constraints.maxWidth,
-              );
-              final isCompact = widthClass == _ShoppingWindowClass.compact;
+    final hasData = state.items.isNotEmpty;
+    final loading =
+        !hasData &&
+        (state.status == ShoppingListsStatus.initial ||
+            state.status == ShoppingListsStatus.loading);
+    final failed = !hasData && state.status == ShoppingListsStatus.failure;
+    // The controller keeps the previous status when a reload fails with data
+    // on screen, so the error itself is the stale-data signal.
+    final stale = hasData && state.error != null;
 
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _ListsHeader(activeCount: activeCount, isCompact: isCompact),
-                  if (lists.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        HoomiOneUi.minimumSideMargin,
-                        HoomiSpacing.xs,
-                        HoomiOneUi.minimumSideMargin,
-                        HoomiSpacing.xs,
-                      ),
-                      child: _SearchField(
-                        controller: _searchController,
-                        onChanged: (value) =>
-                            setState(() => _search = value.trim()),
-                        onClear: _clearSearch,
-                      ),
-                    ),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      HoomiOneUi.minimumSideMargin,
-                      HoomiSpacing.xs,
-                      HoomiOneUi.minimumSideMargin,
-                      HoomiSpacing.sm,
-                    ),
-                    child: Material(
-                      color: Theme.of(context).colorScheme.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusFull,
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: TabBar(
-                        controller: _tabController,
-                        isScrollable: isCompact,
-                        tabAlignment: isCompact
-                            ? TabAlignment.start
-                            : TabAlignment.fill,
-                        dividerColor: Colors.transparent,
-                        tabs: [
-                          Tab(text: l10n.shoppingListTabActive),
-                          Tab(text: l10n.shoppingListTabCompleted),
-                          Tab(text: l10n.shoppingListTabArchived),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: TabBarView(
-                      controller: _tabController,
-                      children: [
-                        _ListsTab(
-                          args: tabArgs,
-                          items: active,
-                          widthClass: widthClass,
-                          emptyIcon: Icons.shopping_cart_outlined,
-                          emptyHeading: l10n.shoppingNoActiveListsTitle,
-                          emptyBody: l10n.shoppingNoActiveListsSubtitle,
-                          emptyAction: _ActiveEmptyActions(
-                            onCreate: _showCreateSheet,
-                            onBrowseTemplates: hasTemplates
-                                ? () => context.push(Routes.shoppingTemplates_)
-                                : null,
-                          ),
-                        ),
-                        _ListsTab(
-                          args: tabArgs,
-                          items: completed,
-                          widthClass: widthClass,
-                          emptyIcon: Icons.task_alt_outlined,
-                          emptyHeading: l10n.shoppingNoCompletedListsTitle,
-                          emptyBody: l10n.shoppingNoCompletedListsSubtitle,
-                        ),
-                        _ListsTab(
-                          args: tabArgs,
-                          items: archived,
-                          widthClass: widthClass,
-                          emptyIcon: Icons.inventory_2_outlined,
-                          emptyHeading: l10n.shoppingNoArchivedListsTitle,
-                          emptyBody: l10n.shoppingNoArchivedListsSubtitle,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        tooltip: l10n.shoppingCreateListTooltip,
-        onPressed: _showCreateSheet,
-        icon: const Icon(Icons.add),
-        label: Text(l10n.shoppingListNew),
-      ),
-    );
-  }
-}
-
-class _ListsHeader extends StatelessWidget {
-  const _ListsHeader({required this.activeCount, required this.isCompact});
-
-  final int activeCount;
-  final bool isCompact;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
-
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiOneUi.minimumSideMargin,
-        HoomiSpacing.lg,
-        HoomiSpacing.sm,
-        HoomiSpacing.sm,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.shoppingListsTitle,
-                  style: theme.textTheme.headlineLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  l10n.shoppingActiveListsSummary(activeCount),
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          _ShoppingDestinationsMenu(isCompact: isCompact),
-        ],
-      ),
-    );
-  }
-}
-
-class _SearchField extends StatelessWidget {
-  const _SearchField({
-    required this.controller,
-    required this.onChanged,
-    required this.onClear,
-  });
-
-  final TextEditingController controller;
-  final ValueChanged<String> onChanged;
-  final VoidCallback onClear;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return TextField(
-      controller: controller,
-      onChanged: onChanged,
-      textInputAction: TextInputAction.search,
-      decoration: InputDecoration(
-        hintText: l10n.shoppingSearchListsHint,
-        prefixIcon: const Icon(Icons.search),
-        suffixIcon: ValueListenableBuilder<TextEditingValue>(
-          valueListenable: controller,
-          builder: (context, value, _) => value.text.isEmpty
-              ? const SizedBox.shrink()
-              : IconButton(
-                  tooltip: l10n.shoppingClearSearch,
-                  icon: const Icon(Icons.close),
-                  onPressed: onClear,
-                ),
-        ),
-        isDense: true,
-      ),
-    );
-  }
-}
-
-class _ShoppingDestinationsMenu extends StatelessWidget {
-  const _ShoppingDestinationsMenu({required this.isCompact});
-
-  final bool isCompact;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final destinations = [
-      (
-        _ShoppingDestination.stores,
-        Icons.store_outlined,
-        l10n.shoppingStoresTitle,
-      ),
-      (
-        _ShoppingDestination.templates,
-        Icons.dashboard_customize_outlined,
-        l10n.shoppingTemplatesTitle,
-      ),
-      (
-        _ShoppingDestination.analytics,
-        Icons.analytics_outlined,
-        l10n.shoppingAnalyticsTitle,
-      ),
-    ];
-
-    if (isCompact) {
-      return PopupMenuButton<_ShoppingDestination>(
-        tooltip: l10n.shoppingMoreActions,
-        icon: const Icon(Icons.more_vert),
-        onSelected: (destination) => _open(context, destination),
-        itemBuilder: (_) => [
-          for (final (destination, icon, label) in destinations)
-            PopupMenuItem(
-              value: destination,
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(icon),
-                title: Text(label),
+    final Widget listsBody;
+    if (loading) {
+      listsBody = _ListsSkeleton(label: l10n.shoppingListsLoading);
+    } else if (failed) {
+      listsBody = ErrorView(
+        message: l10n.shoppingListsLoadFailure,
+        retryLabel: l10n.shoppingRetry,
+        onRetry: controller.retry,
+      );
+    } else if (shown.isEmpty) {
+      listsBody = _search.isNotEmpty
+          ? EmptyStateView(
+              icon: Icons.search_off_outlined,
+              title: l10n.shoppingNoMatchingLists,
+              action: TextButton.icon(
+                onPressed: _clearSearch,
+                icon: const Icon(Icons.close),
+                label: Text(l10n.shoppingClearSearch),
               ),
+            )
+          : switch (_tab) {
+              ShoppingListStatus.active => EmptyStateView(
+                icon: Icons.shopping_cart_outlined,
+                title: l10n.shoppingNoActiveListsTitle,
+                subtitle: l10n.shoppingNoActiveListsSubtitle,
+                action: _ActiveEmptyActions(
+                  onCreate: _showCreateSheet,
+                  onBrowseTemplates: hasTemplates
+                      ? () => context.push(Routes.shoppingTemplates_)
+                      : null,
+                ),
+              ),
+              ShoppingListStatus.completed => EmptyStateView(
+                icon: Icons.task_alt_outlined,
+                title: l10n.shoppingNoCompletedListsTitle,
+                subtitle: l10n.shoppingNoCompletedListsSubtitle,
+              ),
+              ShoppingListStatus.archived => EmptyStateView(
+                icon: Icons.inventory_2_outlined,
+                title: l10n.shoppingNoArchivedListsTitle,
+                subtitle: l10n.shoppingNoArchivedListsSubtitle,
+              ),
+            };
+    } else {
+      listsBody = _CardGrid(
+        children: [
+          for (final list in shown)
+            ShoppingListCard(
+              key: ValueKey(list.id),
+              list: list,
+              onTap: () =>
+                  context.push(Routes.shoppingListDetail_(id: list.id)),
+              onAction: (action) => _onCardAction(list, action),
             ),
         ],
       );
     }
 
-    return Row(
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: widget.showAppBar
+          // BigTitle names the page and carries the actions: no bar title
+          // and no default search button.
+          ? shellTopBar(context, actions: const [])
+          : null,
+      floatingActionButton: HFab(
+        label: l10n.shoppingListNew,
+        onPressed: _showCreateSheet,
+      ),
+      body: SafeArea(
+        child: HoomiFoldAwarePane(
+          child: RefreshIndicator(
+            onRefresh: _refresh,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final width = constraints.maxWidth;
+                // GlassScreen gutters: 16 on phones; 32+ and centred at 1120.
+                final side = width >= 900
+                    ? math.max(32.0, (width - GlassScreen.maxContentWidth) / 2)
+                    : 16.0;
+                return ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  // Bottom inset keeps the last row clear of the FAB.
+                  padding: EdgeInsetsDirectional.fromSTEB(side, 4, side, 120),
+                  children: [
+                    _HomeHeader(activeCount: activeCount, stacked: width < 600),
+                    if (stale)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: HoomiInlineErrorBanner(
+                          message: l10n.shoppingListsShowingCachedData,
+                          retryLabel: l10n.shoppingRetry,
+                          onRetry: controller.retry,
+                          icon: Icons.cloud_off_outlined,
+                        ),
+                      ),
+                    if (lists.isNotEmpty) ...[
+                      HField(
+                        controller: _searchController,
+                        icon: Icons.search_rounded,
+                        hint: l10n.shoppingSearchListsHint,
+                        onChanged: (value) =>
+                            setState(() => _search = value.trim()),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: HoomiViewToggle<ShoppingListStatus>(
+                          showLabels: true,
+                          selected: _tab,
+                          onChanged: (tab) => setState(() => _tab = tab),
+                          options: [
+                            HoomiViewOption(
+                              value: ShoppingListStatus.active,
+                              icon: Icons.shopping_cart_outlined,
+                              label: l10n.shoppingListTabActive,
+                            ),
+                            HoomiViewOption(
+                              value: ShoppingListStatus.completed,
+                              icon: Icons.task_alt_outlined,
+                              label: l10n.shoppingListTabCompleted,
+                            ),
+                            HoomiViewOption(
+                              value: ShoppingListStatus.archived,
+                              icon: Icons.inventory_2_outlined,
+                              label: l10n.shoppingListTabArchived,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    listsBody,
+                    if (frequent.isNotEmpty) ...[
+                      SecTitle(title: l10n.shopHomeOftenBuy),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final item in frequent)
+                            HChip(
+                              label: item.name,
+                              icon: Icons.add_rounded,
+                              onTap: () => _addToList(item.name),
+                            ),
+                        ],
+                      ),
+                    ],
+                    if (runningOut.isNotEmpty) ...[
+                      SecTitle(title: l10n.shopHomeRunningOut),
+                      _RunningOutList(
+                        items: runningOut,
+                        onAdd: (food) => _addToList(
+                          food.name,
+                          unit: food.unit,
+                          foodItemId: food.id,
+                        ),
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// `BigTitle` plus the Stores / Templates / Analytics buttons (the design's
+/// top-bar icons; the shell owns the bar here). On phones the buttons sit
+/// above the title so it keeps its width.
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader({required this.activeCount, required this.stacked});
+
+  final int activeCount;
+  final bool stacked;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final title = BigTitle(
+      title: l10n.moduleShortShopping,
+      subtitle: l10n.shoppingActiveListsSummary(activeCount),
+      module: HoomiModule.shopping,
+    );
+    final buttons = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (final (destination, icon, label) in destinations)
-          IconButton(
-            icon: Icon(icon),
-            tooltip: label,
-            onPressed: () => _open(context, destination),
+        for (final (icon, label, route) in [
+          (
+            Icons.store_outlined,
+            l10n.shoppingStoresTitle,
+            Routes.shoppingStores_,
+          ),
+          (
+            Icons.dashboard_customize_outlined,
+            l10n.shoppingTemplatesTitle,
+            Routes.shoppingTemplates_,
+          ),
+          (
+            Icons.analytics_outlined,
+            l10n.shoppingAnalyticsTitle,
+            Routes.shoppingAnalytics_,
+          ),
+        ])
+          HIconButton(
+            icon: icon,
+            label: label,
+            size: 48,
+            onPressed: () => context.push(route),
           ),
       ],
     );
+    if (stacked) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(alignment: AlignmentDirectional.centerEnd, child: buttons),
+          title,
+        ],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: title),
+        buttons,
+      ],
+    );
   }
+}
 
-  void _open(BuildContext context, _ShoppingDestination destination) {
-    context.push(switch (destination) {
-      _ShoppingDestination.stores => Routes.shoppingStores_,
-      _ShoppingDestination.templates => Routes.shoppingTemplates_,
-      _ShoppingDestination.analytics => Routes.shoppingAnalytics_,
-    });
+/// 1 column on phones, 2 from 600, 3 from 900 (design `useCols(1, 3)`).
+class _CardGrid extends StatelessWidget {
+  const _CardGrid({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final cols = width >= 860
+            ? 3
+            : width >= 568
+            ? 2
+            : 1;
+        const gap = 12.0;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < children.length; i += cols) ...[
+              if (i > 0) const SizedBox(height: gap),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var c = 0; c < cols; c++) ...[
+                    if (c > 0) const SizedBox(width: gap),
+                    Expanded(
+                      child: i + c < children.length
+                          ? children[i + c]
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _RunningOutList extends StatelessWidget {
+  const _RunningOutList({required this.items, required this.onAdd});
+
+  final List<FoodItemOut> items;
+  final ValueChanged<FoodItemOut> onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final today = DateUtils.dateOnly(DateTime.now());
+    String reason(FoodItemOut food) {
+      final expiry = food.expiryDate;
+      if (expiry != null) {
+        final days = DateTime(
+          expiry.year,
+          expiry.month,
+          expiry.day,
+        ).difference(today).inDays;
+        if (days < 0) return l10n.foodExpiredWarning;
+        if (days <= 1) return l10n.shopHomeExpires(expiryLabel(days, l10n));
+      }
+      return l10n.foodLowStockWarning;
+    }
+
+    return GlassList(
+      children: [
+        for (final food in items)
+          HRow(
+            leading: HThumb(
+              icon: HoomiModule.food.glyph,
+              hue: HoomiModule.food.hue,
+              size: 42,
+            ),
+            title: Text(
+              food.name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Text(
+              reason(food),
+              style: hText(context, 13.5, color: g.inkSoft),
+            ),
+            trailing: HButton.tonal(
+              icon: Icons.add_rounded,
+              label: l10n.shoppingAdd,
+              onPressed: () => onAdd(food),
+            ),
+          ),
+      ],
+    );
   }
 }
 
@@ -535,199 +681,21 @@ class _ActiveEmptyActions extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return Wrap(
       alignment: WrapAlignment.center,
-      spacing: HoomiSpacing.sm,
-      runSpacing: HoomiSpacing.sm,
+      spacing: 8,
+      runSpacing: 8,
       children: [
-        FilledButton.icon(
+        HButton(
           onPressed: onCreate,
-          icon: const Icon(Icons.add),
-          label: Text(l10n.shoppingCreateListTooltip),
+          icon: Icons.add_rounded,
+          label: l10n.shoppingCreateListTooltip,
         ),
         if (onBrowseTemplates != null)
-          OutlinedButton.icon(
+          HButton.glass(
             onPressed: onBrowseTemplates,
-            icon: const Icon(Icons.dashboard_customize_outlined),
-            label: Text(l10n.shoppingStartFromTemplate),
+            icon: Icons.dashboard_customize_outlined,
+            label: l10n.shoppingStartFromTemplate,
           ),
       ],
-    );
-  }
-}
-
-/// Inputs shared by the three tabs.
-class _ListsTabArgs {
-  const _ListsTabArgs({
-    required this.state,
-    required this.search,
-    required this.onRetry,
-    required this.onRefresh,
-    required this.onClearSearch,
-    required this.onAction,
-  });
-
-  final ShoppingListsState state;
-  final String search;
-  final VoidCallback onRetry;
-  final Future<void> Function() onRefresh;
-  final VoidCallback onClearSearch;
-  final void Function(ShoppingListOut list, ShoppingListCardAction action)
-  onAction;
-}
-
-class _ListsTab extends ConsumerWidget {
-  const _ListsTab({
-    required this.args,
-    required this.items,
-    required this.widthClass,
-    required this.emptyIcon,
-    required this.emptyHeading,
-    required this.emptyBody,
-    this.emptyAction,
-  });
-
-  final _ListsTabArgs args;
-  final List<ShoppingListOut> items;
-  final _ShoppingWindowClass widthClass;
-  final IconData emptyIcon;
-  final String emptyHeading;
-  final String emptyBody;
-  final Widget? emptyAction;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final state = args.state;
-    final hasData = state.items.isNotEmpty;
-
-    if (!hasData &&
-        (state.status == ShoppingListsStatus.initial ||
-            state.status == ShoppingListsStatus.loading)) {
-      return _ListsSkeleton(label: l10n.shoppingListsLoading);
-    }
-
-    if (!hasData && state.status == ShoppingListsStatus.failure) {
-      return ErrorView(
-        message: l10n.shoppingListsLoadFailure,
-        retryLabel: l10n.shoppingRetry,
-        onRetry: args.onRetry,
-      );
-    }
-
-    // The controller keeps the previous status when a reload fails with data
-    // on screen, so the error itself is the stale-data signal.
-    final showStaleBanner = hasData && state.error != null;
-
-    if (items.isEmpty) {
-      final searching = args.search.isNotEmpty;
-      return RefreshIndicator(
-        onRefresh: args.onRefresh,
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            if (showStaleBanner) _staleBanner(l10n),
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(
-                child: searching
-                    ? EmptyStateView(
-                        icon: Icons.search_off_outlined,
-                        title: l10n.shoppingNoMatchingLists,
-                        action: TextButton.icon(
-                          onPressed: args.onClearSearch,
-                          icon: const Icon(Icons.close),
-                          label: Text(l10n.shoppingClearSearch),
-                        ),
-                      )
-                    : EmptyStateView(
-                        icon: emptyIcon,
-                        title: emptyHeading,
-                        subtitle: emptyBody,
-                        action: emptyAction,
-                      ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    final density = ref.watch(appearanceNotifierProvider).density;
-    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
-    final horizontalPadding = math.max(
-      HoomiOneUi.minimumSideMargin,
-      density.cardPad,
-    );
-    final gridCardHeight = math.max(192.0, 184.0 * scale);
-
-    return RefreshIndicator(
-      onRefresh: args.onRefresh,
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        slivers: [
-          if (showStaleBanner) _staleBanner(l10n),
-          SliverPadding(
-            // Bottom inset keeps the last card clear of the extended FAB.
-            padding: EdgeInsetsDirectional.fromSTEB(
-              horizontalPadding,
-              HoomiSpacing.sm,
-              horizontalPadding,
-              104,
-            ),
-            sliver: widthClass == _ShoppingWindowClass.compact
-                ? SliverList.separated(
-                    itemCount: items.length,
-                    itemBuilder: (context, index) =>
-                        _buildCard(context, items[index], fillHeight: false),
-                    separatorBuilder: (_, _) => SizedBox(height: density.gap),
-                  )
-                : SliverGrid.builder(
-                    itemCount: items.length,
-                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 440,
-                      mainAxisExtent: gridCardHeight,
-                      mainAxisSpacing: density.gap,
-                      crossAxisSpacing: density.gap,
-                    ),
-                    itemBuilder: (context, index) =>
-                        _buildCard(context, items[index], fillHeight: true),
-                  ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _staleBanner(AppLocalizations l10n) {
-    return SliverPadding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiOneUi.minimumSideMargin,
-        HoomiSpacing.xs,
-        HoomiOneUi.minimumSideMargin,
-        HoomiSpacing.xs,
-      ),
-      sliver: SliverToBoxAdapter(
-        child: HoomiInlineErrorBanner(
-          message: l10n.shoppingListsShowingCachedData,
-          retryLabel: l10n.shoppingRetry,
-          onRetry: args.onRetry,
-          icon: Icons.cloud_off_outlined,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCard(
-    BuildContext context,
-    ShoppingListOut list, {
-    required bool fillHeight,
-  }) {
-    return ShoppingListCard(
-      key: ValueKey(list.id),
-      list: list,
-      fillHeight: fillHeight,
-      onTap: () => context.push(Routes.shoppingListDetail_(id: list.id)),
-      onAction: (action) => args.onAction(list, action),
     );
   }
 }
@@ -739,48 +707,30 @@ class _ListsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
     return Semantics(
       label: label,
       liveRegion: true,
       child: ExcludeSemantics(
-        child: ListView.separated(
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiOneUi.minimumSideMargin,
-            HoomiSpacing.sm,
-            HoomiOneUi.minimumSideMargin,
-            HoomiSpacing.sm,
-          ),
-          itemCount: 3,
-          separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.md),
-          itemBuilder: (_, _) => ShimmerBox(
-            baseColor: colorScheme.surfaceContainerHighest,
-            highlightColor: colorScheme.surfaceContainerLow,
-            child: Container(
-              height: 132,
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        child: Column(
+          children: [
+            for (var i = 0; i < 3; i++) ...[
+              if (i > 0) const SizedBox(height: 12),
+              ShimmerBox(
+                baseColor: g.field,
+                highlightColor: g.hair,
+                child: Container(
+                  height: 132,
+                  decoration: BoxDecoration(
+                    color: g.field,
+                    borderRadius: BorderRadius.circular(g.radius),
+                  ),
+                ),
               ),
-            ),
-          ),
+            ],
+          ],
         ),
       ),
     );
-  }
-}
-
-enum _ShoppingDestination { stores, templates, analytics }
-
-enum _ShoppingWindowClass {
-  compact,
-  medium,
-  expanded;
-
-  static _ShoppingWindowClass fromWidth(double width) {
-    if (width < 600) return _ShoppingWindowClass.compact;
-    if (width < 840) return _ShoppingWindowClass.medium;
-    return _ShoppingWindowClass.expanded;
   }
 }

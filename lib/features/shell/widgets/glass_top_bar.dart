@@ -62,7 +62,15 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
     return Material(
       type: MaterialType.transparency,
       child: desk
-          ? _desk(context, mq, titleText)
+          // The desktop bar also holds the 280 px search pill, bell and Add:
+          // at 2x text with long labels (German) they squeeze the pill's
+          // label to a few pixels, so its text scale is capped at 1.25x.
+          ? MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.25,
+              child: Builder(
+                builder: (context) => _desk(context, mq, titleText),
+              ),
+            )
           : _phone(context, mq, titleText),
     );
   }
@@ -120,6 +128,8 @@ class GlassTopBar extends StatelessWidget implements PreferredSizeWidget {
       child: Row(
         children: [
           if (back != null) ...[back, const SizedBox(width: 10)],
+          // The empty Expanded keeps Back at the start and the trailing
+          // group at the end when there is no title.
           Expanded(child: titleText ?? const SizedBox(height: 44)),
           if (actions != null && actions!.isNotEmpty) ...[
             _gap(actions!),

@@ -332,6 +332,7 @@ List<Override> foodEditOverrides({
   FakeFoodRepository? repository,
   StubFoodController? foodController,
   StubFoodDetailController? detailController,
+  Set<String> usableModules = const {'shopping'},
 }) {
   final detail = item ?? foodFixtureItem;
   return [
@@ -367,7 +368,7 @@ List<Override> foodEditOverrides({
           if (itemId == null || entry.foodItemId == itemId) entry,
       ]),
     ),
-    usableModulesProvider.overrideWithValue(const {'shopping'}),
+    usableModulesProvider.overrideWithValue(usableModules),
   ];
 }
 

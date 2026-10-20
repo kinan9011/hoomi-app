@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'shopping_detail_item_tile.dart' show ShoppingCheckBox;
 
+/// Trip-mode `Check` row (`hoomi-screens2.jsx:80`): a 64 px one-handed tap
+/// target with the 30 px rounded check, the name (struck through when
+/// checked) and the quantity.
 class ShoppingTripItemRow extends StatelessWidget {
   const ShoppingTripItemRow({
     super.key,
@@ -27,8 +31,7 @@ class ShoppingTripItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final localizedQuantity = NumberFormat.decimalPattern(
@@ -56,74 +59,58 @@ class ShoppingTripItemRow extends StatelessWidget {
         child: AnimatedOpacity(
           duration: animationDuration,
           opacity: isEnabled || isUpdating ? 1 : 0.55,
-          child: Material(
-            color: checked
-                ? theme.colorScheme.surfaceContainerLow
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: isEnabled ? onToggle : null,
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 64),
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    HoomiSpacing.sm,
-                    HoomiSpacing.xs,
-                    HoomiSpacing.md,
-                    HoomiSpacing.xs,
-                  ),
-                  child: Row(
-                    children: [
-                      SizedBox.square(
-                        dimension: 48,
-                        child: Center(
-                          child: isUpdating
-                              ? const SizedBox.square(
-                                  dimension: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : Checkbox(
-                                  value: checked,
-                                  onChanged: isEnabled
-                                      ? (_) => onToggle()
-                                      : null,
+          child: InkWell(
+            onTap: isEnabled ? onToggle : null,
+            borderRadius: BorderRadius.circular(14),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 64),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 8),
+                child: Row(
+                  children: [
+                    SizedBox.square(
+                      dimension: 30,
+                      child: isUpdating
+                          ? const Center(
+                              child: SizedBox.square(
+                                dimension: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
                                 ),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              name,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                decoration: checked
-                                    ? TextDecoration.lineThrough
-                                    : null,
-                                color: checked ? colors.inkMuted : colors.ink,
                               ),
+                            )
+                          : ShoppingCheckBox(checked: checked),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        name,
+                        style:
+                            hText(
+                              context,
+                              16.5,
+                              weight: FontWeight.w700,
+                              color: checked ? g.inkMuted : g.ink,
+                            ).copyWith(
+                              decoration: checked
+                                  ? TextDecoration.lineThrough
+                                  : null,
                             ),
-                            if (quantity > 0) ...[
-                              const SizedBox(height: 2),
-                              Text(
-                                quantityLabel,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ],
+                      ),
+                    ),
+                    if (quantity > 0) ...[
+                      const SizedBox(width: 8),
+                      Text(
+                        quantityLabel,
+                        style: hText(
+                          context,
+                          14,
+                          weight: FontWeight.w600,
+                          color: g.inkSoft,
                         ),
                       ),
                     ],
-                  ),
+                  ],
                 ),
               ),
             ),

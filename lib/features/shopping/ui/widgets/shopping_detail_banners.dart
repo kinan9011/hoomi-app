@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_analytics_controller.dart';
 import '../../models/shopping_models.dart';
@@ -21,10 +22,7 @@ class ShoppingDetailSeasonalBanner extends ConsumerWidget {
 
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xs,
-      ),
+      padding: const EdgeInsetsDirectional.symmetric(vertical: HoomiSpacing.xs),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: theme.colorScheme.secondaryContainer,
@@ -76,22 +74,15 @@ class ShoppingDetailShopAtStoreButtons extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xs,
-      ),
+      padding: const EdgeInsetsDirectional.symmetric(vertical: HoomiSpacing.xs),
       child: Wrap(
         spacing: HoomiSpacing.xs,
         runSpacing: HoomiSpacing.xs,
         children: [
           for (final store in stores)
-            OutlinedButton.icon(
-              icon: const Icon(Icons.storefront_outlined, size: 18),
-              label: Text(
-                l10n.shoppingShopAtStore(store.name),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+            HButton.tonal(
+              icon: Icons.storefront_outlined,
+              label: l10n.shoppingShopAtStore(store.name),
               onPressed: () => context.push(
                 '${Routes.shoppingListTrip_(id: listId)}?storeId='
                 '${Uri.encodeComponent(store.id)}',
@@ -114,12 +105,7 @@ class ShoppingDetailStaleDataBanner extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-      ),
+      padding: const EdgeInsetsDirectional.symmetric(vertical: HoomiSpacing.xs),
       child: Material(
         color: theme.colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),

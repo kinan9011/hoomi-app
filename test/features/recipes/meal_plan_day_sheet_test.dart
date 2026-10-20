@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/recipes/ui/widgets/meal_plan_day_sheet.dart';
 
+import '../../helpers/screen_matrix.dart';
 import 'meal_plan_fakes.dart';
 
 const _rangeKey = '2026-03-01,2026-03-31';
@@ -45,7 +47,7 @@ void main() {
 
     expect(find.text('No meals are planned for this day.'), findsOneWidget);
     await _pickRecipe(tester, 'Lentil soup');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Dinner'));
+    await tester.tap(find.widgetWithText(HChip, 'Dinner'));
     await tester.enterText(find.byType(TextFormField), '  Use leftovers ');
     await tester.tap(find.text('Assign'));
     await tester.pumpAndSettle();
@@ -82,9 +84,7 @@ void main() {
     );
     await _pumpSheet(tester, repo);
 
-    final lunch = tester.widget<ChoiceChip>(
-      find.widgetWithText(ChoiceChip, 'Lunch'),
-    );
+    final lunch = tester.widget<HChip>(find.widgetWithText(HChip, 'Lunch'));
     expect(lunch.selected, isTrue);
   });
 
@@ -95,7 +95,7 @@ void main() {
     await _pumpSheet(tester, repo);
 
     await _pickRecipe(tester, 'Pancakes');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Breakfast'));
+    await tester.tap(find.widgetWithText(HChip, 'Breakfast'));
     await tester.tap(find.text('Assign'));
     await tester.pumpAndSettle();
 
@@ -174,7 +174,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: dialog,
-        matching: find.widgetWithText(ChoiceChip, 'Snack'),
+        matching: find.widgetWithText(HChip, 'Snack'),
       ),
     );
     await tester.tap(find.descendant(of: dialog, matching: find.text('Save')));
@@ -202,12 +202,12 @@ void main() {
     expect(opened, 'r1');
   });
 
-  testWidgets('entry actions meet the 48dp tap target', (tester) async {
+  testWidgets('entry actions meet the tap target', (tester) async {
     final repo = FakeMealPlanRepository(
       entries: [mealPlanEntry(id: 'a', date: '2026-03-14')],
     );
     await _pumpSheet(tester, repo);
-    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
   });
 }

@@ -1,13 +1,15 @@
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/fold_aware_pane.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_stores_controller.dart';
@@ -241,20 +243,7 @@ class _ShoppingStoreFormSheetState
 
   @override
   Widget build(BuildContext context) {
-    final mediaQuery = MediaQuery.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final availableHeight = math.max(
-      0.0,
-      math.min(
-        mediaQuery.size.height * 0.92,
-        mediaQuery.size.height -
-            mediaQuery.viewInsets.bottom -
-            mediaQuery.padding.top -
-            HoomiSpacing.md,
-      ),
-    );
 
     // Text edits don't rebuild the sheet, so re-check dirtiness on each one.
     return ListenableBuilder(
@@ -284,86 +273,153 @@ class _ShoppingStoreFormSheetState
           ),
         );
       },
-      child: HoomiFoldAwarePane(
-        child: Padding(
-          padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
-          child: SafeArea(
-            top: false,
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: 680,
-                  maxHeight: availableHeight,
-                ),
-                child: Material(
-                  color: theme.scaffoldBackgroundColor,
-                  clipBehavior: Clip.antiAlias,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(HoomiSpacing.lg),
+      child: ShoppingSheetFrame(
+        maxWidth: 680,
+        title: widget.isEditing
+            ? l10n.shoppingEditStoreTitle
+            : l10n.shoppingStoreNew,
+        closeLabel: l10n.shoppingDismiss,
+        onClose: _submitting ? null : () => Navigator.of(context).maybePop(),
+        busy: _submitting,
+        footer: _SheetActions(
+          cancelLabel: l10n.shoppingStoreDismiss,
+          saveLabel: l10n.shoppingStoreSave,
+          isSubmitting: _submitting,
+          onCancel: () => Navigator.of(context).maybePop(),
+          onSave: _submit,
+        ),
+        body: Form(
+          key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: ReorderableListView.builder(
+            buildDefaultDragHandles: false,
+            padding: const EdgeInsets.fromLTRB(
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+              HoomiSpacing.lg,
+            ),
+            header: _StoreFields(
+              nameController: _nameController,
+              addressController: _addressController,
+              notesController: _notesController,
+              color: _color,
+              onColorChanged: (value) {
+                setState(() => _color = value);
+              },
+              onAddAisle: _submitting ? null : _addAisle,
+              hasAisles: _aisles.isNotEmpty,
+            ),
+            itemCount: _aisles.length,
+            onReorder: _submitting ? (_, _) {} : _reorderAisle,
+            itemBuilder: (context, index) {
+              final aisle = _aisles[index];
+              return _EditableAisleRow(
+                key: ValueKey(aisle.id),
+                aisle: aisle,
+                index: index,
+                enabled: !_submitting,
+                onChanged: (value) => _renameAisle(index, value),
+                onDelete: () => _removeAisle(index),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Glass bottom-sheet frame shared by the store form and the category map:
+/// blurred glass surface, handle, title row with a close button, a scrolling
+/// [body] and a pinned [footer]. Hosted in a transparent modal sheet.
+class ShoppingSheetFrame extends StatelessWidget {
+  const ShoppingSheetFrame({
+    super.key,
+    required this.title,
+    required this.closeLabel,
+    required this.onClose,
+    required this.body,
+    required this.footer,
+    this.subtitle,
+    this.busy = false,
+    this.maxWidth = 680,
+  });
+
+  final String title;
+  final String? subtitle;
+  final String closeLabel;
+  final VoidCallback? onClose;
+  final Widget body;
+  final Widget footer;
+  final bool busy;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final mediaQuery = MediaQuery.of(context);
+    final g = context.glass;
+    final radius = BorderRadius.vertical(top: Radius.circular(g.radius + 8));
+    final availableHeight = math.max(
+      0.0,
+      math.min(
+        mediaQuery.size.height * 0.92,
+        mediaQuery.size.height -
+            mediaQuery.viewInsets.bottom -
+            mediaQuery.padding.top -
+            HoomiSpacing.md,
+      ),
+    );
+
+    return HoomiFoldAwarePane(
+      child: Padding(
+        padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
+        child: SafeArea(
+          top: false,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: maxWidth,
+                maxHeight: availableHeight,
+              ),
+              child: Semantics(
+                scopesRoute: true,
+                namesRoute: true,
+                explicitChildNodes: true,
+                label: title,
+                child: ClipRRect(
+                  borderRadius: radius,
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(
+                      sigmaX: g.sheetBlur,
+                      sigmaY: g.sheetBlur,
                     ),
-                  ),
-                  child: Form(
-                    key: _formKey,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    child: Column(
-                      children: [
-                        _SheetHeader(
-                          title: widget.isEditing
-                              ? l10n.shoppingEditStoreTitle
-                              : l10n.shoppingStoreNew,
-                          closeLabel: l10n.shoppingDismiss,
-                          onClose: _submitting
-                              ? null
-                              : () => Navigator.of(context).maybePop(),
-                        ),
-                        Divider(height: 1, color: colors.hairlineSoft),
-                        Expanded(
-                          child: ReorderableListView.builder(
-                            buildDefaultDragHandles: false,
-                            padding: const EdgeInsets.fromLTRB(
-                              HoomiSpacing.md,
-                              HoomiSpacing.md,
-                              HoomiSpacing.md,
-                              HoomiSpacing.lg,
+                    child: DecoratedBox(
+                      decoration: g.sheet.copyWith(
+                        borderRadius: radius,
+                        boxShadow: const [],
+                      ),
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: Column(
+                          children: [
+                            _SheetHeader(
+                              title: title,
+                              subtitle: subtitle,
+                              closeLabel: closeLabel,
+                              onClose: onClose,
                             ),
-                            header: _StoreFields(
-                              nameController: _nameController,
-                              addressController: _addressController,
-                              notesController: _notesController,
-                              color: _color,
-                              onColorChanged: (value) {
-                                setState(() => _color = value);
-                              },
-                              onAddAisle: _submitting ? null : _addAisle,
-                              hasAisles: _aisles.isNotEmpty,
-                            ),
-                            itemCount: _aisles.length,
-                            onReorder: _submitting ? (_, _) {} : _reorderAisle,
-                            itemBuilder: (context, index) {
-                              final aisle = _aisles[index];
-                              return _EditableAisleRow(
-                                key: ValueKey(aisle.id),
-                                aisle: aisle,
-                                index: index,
-                                enabled: !_submitting,
-                                onChanged: (value) =>
-                                    _renameAisle(index, value),
-                                onDelete: () => _removeAisle(index),
-                              );
-                            },
-                          ),
+                            if (busy)
+                              const LinearProgressIndicator(minHeight: 2)
+                            else
+                              Divider(height: 1, color: g.hair),
+                            Expanded(child: body),
+                            Divider(height: 1, color: g.hair),
+                            footer,
+                          ],
                         ),
-                        Divider(height: 1, color: colors.hairlineSoft),
-                        _SheetActions(
-                          cancelLabel: l10n.shoppingStoreDismiss,
-                          saveLabel: l10n.shoppingStoreSave,
-                          isSubmitting: _submitting,
-                          onCancel: () => Navigator.of(context).maybePop(),
-                          onSave: _submit,
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -379,51 +435,65 @@ class _ShoppingStoreFormSheetState
 class _SheetHeader extends StatelessWidget {
   const _SheetHeader({
     required this.title,
+    required this.subtitle,
     required this.closeLabel,
     required this.onClose,
   });
 
   final String title;
+  final String? subtitle;
   final String closeLabel;
   final VoidCallback? onClose;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
 
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
-        HoomiSpacing.sm,
-        HoomiSpacing.sm,
-      ),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 10, 14, 12),
       child: Column(
         children: [
           Container(
             width: 40,
-            height: 4,
+            height: 5,
             decoration: BoxDecoration(
-              color: colors.hairline,
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+              color: g.hair,
+              borderRadius: BorderRadius.circular(9),
             ),
           ),
-          const SizedBox(height: HoomiSpacing.sm),
+          const SizedBox(height: 10),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text(
-                  title,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: hText(context, 21, weight: FontWeight.w800),
+                      ),
+                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        subtitle!,
+                        style: hText(context, 14, color: g.inkSoft),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              IconButton(
+              const SizedBox(width: 10),
+              HIconButton(
+                icon: Icons.close_rounded,
+                label: closeLabel,
+                size: 44,
                 onPressed: onClose,
-                tooltip: closeLabel,
-                icon: const Icon(Icons.close),
               ),
             ],
           ),
@@ -455,8 +525,7 @@ class _StoreFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -512,7 +581,11 @@ class _StoreFields extends StatelessWidget {
             Expanded(child: SectionHeader(label: l10n.shoppingStoreAisles)),
             TextButton.icon(
               onPressed: onAddAisle,
-              icon: const Icon(Icons.add),
+              style: TextButton.styleFrom(
+                foregroundColor: g.accentText,
+                minimumSize: const Size(44, 44),
+              ),
+              icon: const Icon(Icons.add_rounded),
               label: Text(l10n.shoppingStoreAddAisle),
             ),
           ],
@@ -525,9 +598,7 @@ class _StoreFields extends StatelessWidget {
             ),
             child: Text(
               l10n.shoppingStoreNoAisles,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.inkMuted,
-              ),
+              style: hText(context, 14, color: g.inkSoft),
             ),
           )
         else
@@ -556,15 +627,15 @@ class _EditableAisleRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     return Padding(
       padding: const EdgeInsetsDirectional.only(bottom: HoomiSpacing.sm),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          border: Border.all(color: colors.hairlineSoft),
+          color: g.field,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: g.hair),
         ),
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -581,7 +652,7 @@ class _EditableAisleRow extends StatelessWidget {
                 child: SizedBox(
                   width: 48,
                   height: 48,
-                  child: Icon(Icons.drag_handle, color: colors.inkMuted),
+                  child: Icon(Icons.drag_handle_rounded, color: g.inkMuted),
                 ),
               ),
               Expanded(
@@ -602,7 +673,7 @@ class _EditableAisleRow extends StatelessWidget {
               IconButton(
                 onPressed: enabled ? onDelete : null,
                 tooltip: l10n.shoppingStoreAisleDelete,
-                icon: Icon(Icons.delete_outline, color: colors.danger),
+                icon: Icon(Icons.delete_outline_rounded, color: g.danger.fg),
               ),
             ],
           ),
@@ -634,18 +705,15 @@ class _SheetActions extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final compact = constraints.maxWidth < 420;
-          final cancelButton = OutlinedButton(
+          final cancelButton = HButton.glass(
+            full: true,
+            label: cancelLabel,
             onPressed: isSubmitting ? null : onCancel,
-            child: Text(cancelLabel),
           );
-          final saveButton = FilledButton(
+          final saveButton = HButton(
+            full: true,
+            label: saveLabel,
             onPressed: isSubmitting ? null : onSave,
-            child: isSubmitting
-                ? const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(saveLabel),
           );
 
           if (compact) {

@@ -10,8 +10,10 @@ import 'package:intl/intl.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_unit_dropdown.dart';
+import 'package:hoomi_app/core/theme/hoomi_glass.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/error_view.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
 import 'package:hoomi_app/core/widgets/loading_view.dart';
 import 'package:hoomi_app/core/widgets/one_ui.dart';
@@ -227,7 +229,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final appBar = widget.showAppBar ? _buildAppBar(l10n) : null;
+    final title = widget.isEditMode ? l10n.foodEditTitle : l10n.foodCreateTitle;
 
     if (widget.isEditMode) {
       final provider = foodDetailControllerProvider(widget.itemId!);
@@ -242,7 +244,13 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
             detailState.status == FoodDetailStatus.failure ||
             detailState.status == FoodDetailStatus.notFound;
         return Scaffold(
-          appBar: appBar,
+          backgroundColor: Colors.transparent,
+          appBar: widget.showAppBar
+              ? _FormTopBar(
+                  title: title,
+                  desk: MediaQuery.sizeOf(context).width >= 900,
+                )
+              : null,
           body: SafeArea(
             top: !widget.showAppBar,
             child: failed
@@ -268,7 +276,17 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         if (!didPop) unawaited(_confirmDiscard());
       },
       child: Scaffold(
-        appBar: appBar,
+        backgroundColor: Colors.transparent,
+        appBar: widget.showAppBar
+            ? _FormTopBar(
+                title: title,
+                desk: MediaQuery.sizeOf(context).width >= 900,
+                action: _TopSave(
+                  label: l10n.commonSave,
+                  onPressed: _submitting ? null : _doSubmit,
+                ),
+              )
+            : null,
         body: SafeArea(
           top: !widget.showAppBar,
           child: Form(
@@ -350,21 +368,10 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     );
   }
 
-  PreferredSizeWidget _buildAppBar(AppLocalizations l10n) {
-    return AppBar(
-      leading: const BackButton(),
-      title: Text(
-        widget.isEditMode ? l10n.foodEditTitle : l10n.foodCreateTitle,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-    );
-  }
-
   Widget _buildProductSection(AppLocalizations l10n) {
     return HoomiOneUiFormSection(
       focus: true,
-      title: l10n.foodCreateProductSectionTitle,
+      title: l10n.foodFormWhatIsIt,
       description: l10n.foodCreateProductSectionBody,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -464,7 +471,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
 
     return HoomiOneUiFormSection(
       focus: true,
-      title: l10n.foodCreateStorageSectionTitle,
+      title: l10n.foodFormWhereKept,
       description: l10n.foodCreateStorageSectionBody,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -516,7 +523,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
 
   Widget _buildNotesSection(AppLocalizations l10n) {
     return HoomiOneUiFormSection(
-      title: l10n.foodCreateNotesSectionTitle,
+      title: l10n.foodFormAnythingElse,
       description: l10n.foodCreateNotesSectionBody,
       child: TextFormField(
         controller: _notesCtrl,
@@ -536,18 +543,10 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   /// collapsed so they still validate — an invalid quantity hidden in a
   /// collapsed tile used to drop the whole batch silently.
   Widget _buildBatchSection(AppLocalizations l10n) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
 
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      color: colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(color: colorScheme.outlineVariant),
-      ),
+    return GlassCard(
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -566,16 +565,16 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                         children: [
                           Text(
                             l10n.foodCreateBatchSection,
-                            style: textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
+                            style: hText(
+                              context,
+                              14.5,
+                              weight: FontWeight.w800,
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             l10n.foodCreateBatchSectionBody,
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                            ),
+                            style: hText(context, 14, color: g.inkSoft),
                           ),
                         ],
                       ),
@@ -587,7 +586,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                         context,
                         const Duration(milliseconds: 200),
                       ),
-                      child: const Icon(Icons.expand_more),
+                      child: Icon(Icons.expand_more_rounded, color: g.inkSoft),
                     ),
                   ],
                 ),
@@ -1132,20 +1131,14 @@ class _ImagePreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colorScheme.outlineVariant),
-      ),
+    return GlassCard(
       padding: const EdgeInsets.all(HoomiSpacing.sm),
       child: Row(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
             child: ColoredBox(
-              color: colorScheme.surface,
+              color: Colors.white,
               child: Image.network(
                 imageURL,
                 width: 72,
@@ -1165,15 +1158,16 @@ class _ImagePreviewCard extends StatelessWidget {
               valueListenable: nameListenable,
               builder: (context, value, _) => Text(
                 value.text.trim().isEmpty ? fallbackName : value.text.trim(),
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: hText(context, 15, weight: FontWeight.w700),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
-          IconButton(
-            tooltip: removeTooltip,
-            icon: const Icon(Icons.close),
+          const SizedBox(width: HoomiSpacing.sm),
+          HIconButton(
+            icon: Icons.close_rounded,
+            label: removeTooltip,
             onPressed: onClear,
           ),
         ],
@@ -1196,6 +1190,8 @@ class _LocationSelector extends ConsumerStatefulWidget {
 }
 
 class _LocationSelectorState extends ConsumerState<_LocationSelector> {
+  static const _maxStorageChips = 8;
+
   late Future<List<LocationSummary>> _future;
 
   @override
@@ -1244,10 +1240,40 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
           );
         }
 
-        return FoodLocationPicker(
-          locations: snapshot.data ?? const <LocationSummary>[],
+        final locations = snapshot.data ?? const <LocationSummary>[];
+        final picker = FoodLocationPicker(
+          locations: locations,
           selectedLocationId: widget.selectedLocationId,
           onSelected: widget.onChanged,
+        );
+        // Design "storage chips": quick picks when the household has only a
+        // few places; the searchable picker stays for everything else.
+        if (locations.isEmpty || locations.length > _maxStorageChips) {
+          return picker;
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final location in locations)
+                  HChip(
+                    label: location.name,
+                    icon: Icons.kitchen_rounded,
+                    selected: location.id == widget.selectedLocationId,
+                    onTap: () => widget.onChanged(
+                      location.id == widget.selectedLocationId
+                          ? null
+                          : location.id,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            picker,
+          ],
         );
       },
     );
@@ -1274,29 +1300,19 @@ class _FoodFormSubmitBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
 
-    final submit = FilledButton(
-      onPressed: isSubmitting ? null : onSubmit,
-      style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-      child: isSubmitting
-          ? Semantics(
-              label: submitLabel,
-              child: SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: colorScheme.onSurface.withValues(alpha: 0.38),
-                ),
-              ),
-            )
-          : Text(submitLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
+    // Form pattern: full-width primary Save; a glass Cancel beside it.
+    final submit = HButton(
+      full: true,
+      icon: Icons.check_rounded,
+      label: submitLabel,
+      loading: isSubmitting,
+      onPressed: onSubmit,
     );
-    final cancel = TextButton(
+    final cancel = HButton.glass(
+      label: cancelLabel,
       onPressed: isSubmitting ? null : onCancel,
-      style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
-      child: Text(cancelLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
 
     return HoomiOneUiBottomActionBar(
@@ -1324,6 +1340,95 @@ class _FoodFormSubmitBar extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// Form top bar (`TopBar left="close"`, `hoomi-screens1.jsx:134`): close,
+/// centred title, small primary Save. Close pops through the form's
+/// [PopScope], so unsaved changes still ask first.
+///
+/// Not [GlassTopBar]: on desktop that one adds the shell's search, bell and
+/// Add, which don't belong on a form.
+class _FormTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const _FormTopBar({required this.title, required this.desk, this.action});
+
+  final String title;
+  final Widget? action;
+
+  /// ≥ 900 px: the desktop paddings (22 + 44 + 14 = 80; phone 10 + 44 + 10).
+  final bool desk;
+
+  @override
+  Size get preferredSize => Size.fromHeight(desk ? 80 : 64);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final mq = MediaQuery.of(context);
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        desk ? 32 : 16,
+        mq.padding.top + (desk ? 22 : 10),
+        desk ? 32 : 16,
+        desk ? 14 : 10,
+      ),
+      child: Row(
+        children: [
+          HIconButton(
+            icon: Icons.close_rounded,
+            label: l10n.commonClose,
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: desk ? TextAlign.start : TextAlign.center,
+                style: hText(
+                  context,
+                  desk ? 22 : 16,
+                  weight: desk ? FontWeight.w800 : FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          // Keeps the title centred when there is no action.
+          action ?? const SizedBox(width: 44),
+        ],
+      ),
+    );
+  }
+}
+
+/// Small primary Save; an accent check icon on narrow / large-text bars so
+/// the title keeps its room.
+class _TopSave extends StatelessWidget {
+  const _TopSave({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    if (MediaQuery.sizeOf(context).width / scale < 400) {
+      return HIconButton(
+        icon: Icons.check_rounded,
+        label: label,
+        accent: true,
+        onPressed: onPressed,
+      );
+    }
+    // The small pill is 40; stretch it to the 44 px tap-target floor.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 44),
+      child: HButton(small: true, label: label, onPressed: onPressed),
     );
   }
 }

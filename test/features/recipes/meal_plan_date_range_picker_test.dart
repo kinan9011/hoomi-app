@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/recipes/ui/widgets/meal_plan_date_range_picker.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
@@ -173,10 +174,10 @@ void main() {
     );
 
     expect(find.text('Create a shopping list first.'), findsOneWidget);
-    final button = tester.widget<ButtonStyleButton>(
+    final button = tester.widget<HButton>(
       find.ancestor(
         of: find.text('Add 1 recipe to shopping list'),
-        matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+        matching: find.byType(HButton),
       ),
     );
     expect(button.onPressed, isNull);

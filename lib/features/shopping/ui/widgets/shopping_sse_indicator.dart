@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// "Live" chip while the list's SSE stream is connected; the server
@@ -20,7 +21,6 @@ class ShoppingSSEIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!isSseConnected) return const SizedBox.shrink();
 
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final others = connectedUsers > 1;
     final label = others
@@ -34,20 +34,10 @@ class ShoppingSSEIndicator extends StatelessWidget {
       container: true,
       label: semantics,
       child: ExcludeSemantics(
-        child: Chip(
-          avatar: Icon(
-            others ? Icons.group_outlined : Icons.sensors,
-            size: 16,
-            color: theme.colorScheme.onPrimaryContainer,
-          ),
-          label: Text(label),
-          backgroundColor: theme.colorScheme.primaryContainer,
-          side: BorderSide.none,
-          labelStyle: theme.textTheme.labelMedium?.copyWith(
-            color: theme.colorScheme.onPrimaryContainer,
-            fontWeight: FontWeight.w700,
-          ),
-          visualDensity: VisualDensity.compact,
+        child: HPill(
+          icon: others ? Icons.group_outlined : Icons.sensors,
+          label: label,
+          tone: HTone.ok,
         ),
       ),
     );

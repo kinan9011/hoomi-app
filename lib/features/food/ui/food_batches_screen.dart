@@ -3,17 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
+import '../../../core/pantry/widgets/pantry_glass.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/utils/calendar_days.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/meta_chip.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import 'expiry_format.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/food_batches_controller.dart';
 import '../models/food_models.dart';
 
@@ -58,23 +64,47 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
     final isWide = MediaQuery.sizeOf(context).width >= 760;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l10n.pantryBatchesTitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        scrolledUnderElevation: 1,
-        actions: [
-          if (!isWide)
-            IconButton(
-              icon: const Icon(Icons.add_rounded),
-              tooltip: l10n.pantryBatchesEmptyCta,
-              onPressed: () => _openAddSheet(context, controller),
+      backgroundColor: Colors.transparent,
+      body: BackdropGroup(
+        child: Column(
+          children: [
+            shellTopBar(
+              context,
+              actions: [
+                if (!isWide)
+                  HIconButton(
+                    icon: Icons.add_rounded,
+                    label: l10n.pantryBatchesEmptyCta,
+                    size: 48,
+                    onPressed: () => _openAddSheet(context, controller),
+                  ),
+              ],
             ),
-        ],
+            Expanded(child: _buildBody(context, state, controller)),
+          ],
+        ),
       ),
-      body: SafeArea(top: false, child: _buildBody(context, state, controller)),
+    );
+  }
+
+  Widget _title() => BigTitle(
+    title: AppLocalizations.of(context)!.pantryBatchesTitle,
+    module: HoomiModule.food,
+  );
+
+  /// Loading / error / empty keep the title (and the top bar above).
+  Widget _stateBody(Widget child) {
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(side, 4, side, 40),
+      children: [
+        _title(),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 320),
+          child: child,
+        ),
+      ],
     );
   }
 
@@ -86,27 +116,33 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     if (state.status == FoodBatchesStatus.loading && state.batches.isEmpty) {
-      return LoadingView(
-        message: l10n.pantryBatchesLoading,
-        semanticsLabel: l10n.pantryBatchesLoading,
+      return _stateBody(
+        LoadingView(
+          message: l10n.pantryBatchesLoading,
+          semanticsLabel: l10n.pantryBatchesLoading,
+        ),
       );
     }
 
     if (state.status == FoodBatchesStatus.failure && state.batches.isEmpty) {
-      return ErrorView(
-        message: l10n.pantryBatchesError,
-        retryLabel: l10n.retry,
-        onRetry: controller.load,
+      return _stateBody(
+        ErrorView(
+          message: l10n.pantryBatchesError,
+          retryLabel: l10n.retry,
+          onRetry: controller.load,
+        ),
       );
     }
 
     if (state.status == FoodBatchesStatus.empty || state.batches.isEmpty) {
-      return _EmptyBatchesState(
-        onAdd: () => _openAddSheet(context, controller),
+      return _stateBody(
+        _EmptyBatchesState(onAdd: () => _openAddSheet(context, controller)),
       );
     }
 
     final filteredBatches = _filterAndSort(state.batches);
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
+    final gutter = EdgeInsets.symmetric(horizontal: side);
 
     return RefreshIndicator(
       onRefresh: controller.refresh,
@@ -114,62 +150,42 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
         key: PageStorageKey<String>('food-batches-${widget.itemId}'),
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
+          SliverPadding(
+            padding: gutter.copyWith(top: 4),
+            sliver: SliverToBoxAdapter(child: _title()),
+          ),
           if (state.status == FoodBatchesStatus.loading)
             const SliverToBoxAdapter(child: LinearProgressIndicator()),
-          SliverToBoxAdapter(
-            child: HoomiOneUiResponsiveContent(
-              maxWidth: 1440,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  0,
-                ),
-                child: _BatchSummary(
-                  batches: state.batches,
-                  onFilterSelected: (filter) {
-                    setState(() => _statusFilter = filter);
-                  },
-                ),
+          SliverPadding(
+            padding: gutter,
+            sliver: SliverToBoxAdapter(
+              child: _BatchSummary(
+                batches: state.batches,
+                onFilterSelected: (filter) {
+                  setState(() => _statusFilter = filter);
+                },
               ),
             ),
           ),
-          SliverToBoxAdapter(
-            child: HoomiOneUiResponsiveContent(
-              maxWidth: 1440,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  0,
-                ),
-                child: _buildToolbar(
-                  context,
-                  totalCount: state.batches.length,
-                  shownCount: filteredBatches.length,
-                  controller: controller,
-                ),
+          SliverPadding(
+            padding: gutter.copyWith(top: 16),
+            sliver: SliverToBoxAdapter(
+              child: _buildToolbar(
+                context,
+                totalCount: state.batches.length,
+                shownCount: filteredBatches.length,
+                controller: controller,
               ),
             ),
           ),
           if (state.status == FoodBatchesStatus.failure)
-            SliverToBoxAdapter(
-              child: HoomiOneUiResponsiveContent(
-                maxWidth: 1440,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    HoomiSpacing.md,
-                    HoomiSpacing.md,
-                    HoomiSpacing.md,
-                    0,
-                  ),
-                  child: HoomiInlineErrorBanner(
-                    message: l10n.pantryBatchesError,
-                    retryLabel: l10n.retry,
-                    onRetry: controller.load,
-                  ),
+            SliverPadding(
+              padding: gutter.copyWith(top: 12),
+              sliver: SliverToBoxAdapter(
+                child: HoomiInlineErrorBanner(
+                  message: l10n.pantryBatchesError,
+                  retryLabel: l10n.retry,
+                  onRetry: controller.load,
                 ),
               ),
             ),
@@ -180,7 +196,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
             )
           else
             ..._buildResultsSlivers(context, filteredBatches, controller),
-          const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl)),
+          const SliverToBoxAdapter(child: SizedBox(height: 40)),
         ],
       ),
     );
@@ -193,6 +209,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
     required FoodBatchesController controller,
   }) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -200,33 +217,27 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
         // One row only when search keeps a usable width next to the
         // labelled sort/view/add controls.
         final isWide = constraints.maxWidth >= 1000 * scale;
-        final search = SearchBar(
+        final search = PantrySearchField(
           controller: _searchController,
-          hintText: l10n.pantryBatchesSearchHint,
-          leading: const Icon(Icons.search_rounded),
-          trailing: [
-            if (_searchController.text.isNotEmpty)
-              IconButton(
-                icon: const Icon(Icons.close_rounded),
-                tooltip: l10n.pantryBatchesClearFilters,
-                onPressed: () {
-                  _searchController.clear();
-                  setState(() {});
-                },
-              ),
-          ],
+          hint: l10n.pantryBatchesSearchHint,
+          label: l10n.pantryBatchesSearchHint,
+          clearTooltip: l10n.pantryBatchesClearFilters,
           onChanged: (_) => setState(() {}),
+          onClear: () {
+            _searchController.clear();
+            setState(() {});
+          },
         );
 
         final utilityControls = Wrap(
-          spacing: HoomiSpacing.sm,
-          runSpacing: HoomiSpacing.sm,
+          spacing: 8,
+          runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            OutlinedButton.icon(
+            HButton.glass(
               onPressed: () => _openSortSheet(context),
-              icon: const Icon(Icons.sort_rounded),
-              label: Text(l10n.pantryBatchesSortButton),
+              icon: Icons.sort_rounded,
+              label: l10n.pantryBatchesSortButton,
             ),
             _ViewModeSelector(
               selected: _viewMode,
@@ -235,56 +246,58 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
               onSelected: (mode) => setState(() => _viewMode = mode),
             ),
             if (MediaQuery.sizeOf(context).width >= 760)
-              FilledButton.icon(
+              HButton(
                 onPressed: () => _openAddSheet(context, controller),
-                icon: const Icon(Icons.add_rounded),
-                label: Text(l10n.pantryBatchesEmptyCta),
+                icon: Icons.add_rounded,
+                label: l10n.pantryBatchesEmptyCta,
               ),
           ],
         );
 
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (isWide)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(child: search),
-                  const SizedBox(width: HoomiSpacing.md),
+                  const SizedBox(width: 12),
                   utilityControls,
                 ],
               )
             else ...[
               search,
-              const SizedBox(height: HoomiSpacing.sm),
+              const SizedBox(height: 10),
               utilityControls,
             ],
-            const SizedBox(height: HoomiSpacing.md),
+            const SizedBox(height: 12),
             _StatusFilterBar(
               selected: _statusFilter,
               onSelected: (filter) {
                 setState(() => _statusFilter = filter);
               },
             ),
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(
                   child: Text(
                     l10n.pantryBatchesShowingCount(shownCount, totalCount),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).extension<HoomiColors>()!.inkSoft,
+                    style: hText(
+                      context,
+                      13.5,
+                      weight: FontWeight.w600,
+                      color: g.inkSoft,
                     ),
                   ),
                 ),
                 if (_hasActiveFilters)
-                  TextButton.icon(
+                  HButton.ghost(
+                    small: true,
                     onPressed: _clearFilters,
-                    icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
-                    label: Text(l10n.pantryBatchesClearFilters),
+                    icon: Icons.filter_alt_off_rounded,
+                    label: l10n.pantryBatchesClearFilters,
                   ),
               ],
             ),
@@ -304,20 +317,15 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
     final viewMode = largeText && _viewMode == _BatchViewMode.grid
         ? _BatchViewMode.list
         : _viewMode;
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
     switch (viewMode) {
       case _BatchViewMode.list:
         return [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              0,
-            ),
+            padding: EdgeInsets.fromLTRB(side, 12, side, 0),
             sliver: SliverList.separated(
               itemCount: batches.length,
-              separatorBuilder: (_, _) =>
-                  const SizedBox(height: HoomiSpacing.sm),
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
               itemBuilder: (context, index) {
                 final batch = batches[index];
                 return _AnimatedBatchEntry(
@@ -337,18 +345,13 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
       case _BatchViewMode.grid:
         return [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              0,
-            ),
+            padding: EdgeInsets.fromLTRB(side, 12, side, 0),
             sliver: SliverGrid.builder(
               gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 390,
                 mainAxisExtent: 276,
-                crossAxisSpacing: HoomiSpacing.md,
-                mainAxisSpacing: HoomiSpacing.md,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
               ),
               itemCount: batches.length,
               itemBuilder: (context, index) {
@@ -369,23 +372,14 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
         ];
       case _BatchViewMode.table:
         return [
-          SliverToBoxAdapter(
-            child: HoomiOneUiResponsiveContent(
-              maxWidth: 1440,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  0,
-                ),
-                child: _BatchTable(
-                  batches: batches,
-                  onOpen: (batch) => _openEditSheet(context, controller, batch),
-                  onEdit: (batch) => _openEditSheet(context, controller, batch),
-                  onDelete: (batch) =>
-                      _confirmDelete(context, controller, batch),
-                ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(side, 12, side, 0),
+            sliver: SliverToBoxAdapter(
+              child: _BatchTable(
+                batches: batches,
+                onOpen: (batch) => _openEditSheet(context, controller, batch),
+                onEdit: (batch) => _openEditSheet(context, controller, batch),
+                onDelete: (batch) => _confirmDelete(context, controller, batch),
               ),
             ),
           ),
@@ -458,16 +452,13 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
   }
 
   Future<void> _openSortSheet(BuildContext context) async {
-    final result =
-        await showModalBottomSheet<({_BatchSortKey key, bool ascending})>(
-          context: context,
-          showDragHandle: true,
-          useSafeArea: true,
-          builder: (context) => _BatchSortSheet(
-            initialKey: _sortKey,
-            initialAscending: _ascending,
-          ),
-        );
+    final l10n = AppLocalizations.of(context)!;
+    final result = await showGlassSheet<({_BatchSortKey key, bool ascending})>(
+      context,
+      title: l10n.pantryBatchesSortBy,
+      builder: (context) =>
+          _BatchSortSheet(initialKey: _sortKey, initialAscending: _ascending),
+    );
     if (result == null || !mounted) return;
     setState(() {
       _sortKey = result.key;
@@ -500,11 +491,6 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
       useSafeArea: true,
       showDragHandle: true,
       constraints: const BoxConstraints(maxWidth: 600),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       builder: (sheetContext) => PantryBatchFormSheet(
         mode: batch == null
             ? PantryBatchFormMode.addBatch
@@ -669,12 +655,11 @@ class _BatchSummary extends StatelessWidget {
             : constraints.maxWidth >= 360
             ? 2
             : 1;
-        final itemWidth =
-            (constraints.maxWidth - (columns - 1) * HoomiSpacing.sm) / columns;
+        final itemWidth = (constraints.maxWidth - (columns - 1) * 10) / columns;
 
         return Wrap(
-          spacing: HoomiSpacing.sm,
-          runSpacing: HoomiSpacing.sm,
+          spacing: 10,
+          runSpacing: 10,
           children: [
             for (final entry in entries)
               SizedBox(
@@ -708,48 +693,41 @@ class _SummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
 
-    return HoomiCard(
+    return Semantics(
+      button: true,
+      label: '$label: $value',
+      excludeSemantics: true,
       onTap: onTap,
-      child: Row(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            ),
-            child: Icon(icon, color: theme.colorScheme.onPrimaryContainer),
-          ),
-          const SizedBox(width: HoomiSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  NumberFormat.decimalPattern(
-                    Localizations.localeOf(context).toString(),
-                  ).format(value),
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+      child: GlassCard(
+        onTap: onTap,
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            HThumb(icon: icon, hue: HoomiModule.food.hue, size: 40),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    NumberFormat.decimalPattern(
+                      Localizations.localeOf(context).toString(),
+                    ).format(value),
+                    style: hText(context, 22, weight: FontWeight.w800),
                   ),
-                ),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.inkSoft,
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: hText(context, 12.5, color: g.inkSoft),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -787,19 +765,18 @@ class _ViewModeSelector extends StatelessWidget {
       ),
     ];
 
-    return SegmentedButton<_BatchViewMode>(
-      segments: [
+    return HoomiViewToggle<_BatchViewMode>(
+      options: [
         for (final (mode, icon, label) in entries)
-          ButtonSegment(
+          HoomiViewOption<_BatchViewMode>(
             value: mode,
-            icon: Icon(icon),
-            label: iconsOnly ? null : Text(label),
-            tooltip: iconsOnly ? label : null,
+            icon: icon,
+            label: label,
           ),
       ],
-      selected: {selected},
-      showSelectedIcon: false,
-      onSelectionChanged: (selection) => onSelected(selection.first),
+      selected: selected,
+      showLabels: !iconsOnly,
+      onChanged: onSelected,
     );
   }
 }
@@ -821,21 +798,15 @@ class _StatusFilterBar extends StatelessWidget {
       (_BatchStatusFilter.consumed, l10n.pantryBatchesFilterConsumed),
     ];
 
-    return SizedBox(
-      height: 42,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: entries.length,
-        separatorBuilder: (_, _) => const SizedBox(width: HoomiSpacing.sm),
-        itemBuilder: (context, index) {
-          final entry = entries[index];
-          return FilterChip(
-            label: Text(entry.$2),
+    return PantryChipRow(
+      children: [
+        for (final entry in entries)
+          HChip(
+            label: entry.$2,
             selected: selected == entry.$1,
-            onSelected: (_) => onSelected(entry.$1),
-          );
-        },
-      ),
+            onTap: () => onSelected(entry.$1),
+          ),
+      ],
     );
   }
 }
@@ -934,19 +905,16 @@ class _BatchLeadingIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final days = _daysUntilExpiry(batch.expiryDate);
     final isExpired = days != null && days < 0;
-    final isExpiring = days != null && days >= 0 && days <= 7;
-    final tone = batch.consumedAt != null
-        ? colors.inkMuted
-        : isExpired
-        ? colors.danger
-        : isExpiring
-        ? colors.warning
-        : colors.success;
-    final icon = batch.consumedAt != null
+    final consumed = batch.consumedAt != null;
+    final tone = consumed
+        ? HoomiTone(g.inkMuted, g.field)
+        : days == null
+        ? g.ok
+        : g.tone(expiryTone(days));
+    final icon = consumed
         ? Icons.check_circle_outline_rounded
         : isExpired
         ? Icons.event_busy_outlined
@@ -957,10 +925,10 @@ class _BatchLeadingIcon extends StatelessWidget {
       height: 48,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: tone.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        color: tone.bg,
+        borderRadius: BorderRadius.circular(14),
       ),
-      child: Icon(icon, color: _semanticForeground(context, tone)),
+      child: Icon(icon, color: tone.fg),
     );
   }
 }
@@ -1110,7 +1078,6 @@ class _ExpiryChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toString();
     final days = _daysUntilExpiry(expiryDate)!;
     final label = switch (days) {
@@ -1120,16 +1087,10 @@ class _ExpiryChip extends StatelessWidget {
       <= 7 => l10n.foodBatchExpiresInDays(days),
       _ => l10n.foodBatchExpiresOn(DateFormat.yMMMd(locale).format(expiryDate)),
     };
-    final color = days < 0
-        ? colors.danger
-        : days <= 7
-        ? colors.warning
-        : colors.success;
-
-    return HoomiMetaChip(
-      icon: days < 0 ? Icons.event_busy_outlined : Icons.event_outlined,
+    return HPill(
+      icon: days < 0 ? Icons.event_busy_rounded : Icons.event_rounded,
       label: label,
-      color: color,
+      tone: expiryTone(days),
     );
   }
 }
@@ -1150,23 +1111,25 @@ class _BatchTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toString();
 
-    return Card(
-      margin: EdgeInsets.zero,
-      elevation: 0,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(color: colors.hairlineSoft),
-      ),
+    final g = context.glass;
+
+    return GlassCard(
+      padding: EdgeInsets.zero,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: DataTable(
           showCheckboxColumn: false,
-          headingRowColor: WidgetStatePropertyAll(colors.surfaceAlt),
+          headingRowColor: WidgetStatePropertyAll(g.field),
+          headingTextStyle: hText(
+            context,
+            13.5,
+            weight: FontWeight.w700,
+            color: g.inkSoft,
+          ),
+          dataTextStyle: hText(context, 14, color: g.ink),
           columns: [
             DataColumn(label: Text(l10n.pantryBatchNumberLabel)),
             DataColumn(label: Text(l10n.quantity), numeric: true),
@@ -1189,7 +1152,7 @@ class _BatchTable extends StatelessWidget {
                             : batch.batchNumber.trim(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
+                        style: hText(context, 14, weight: FontWeight.w700),
                       ),
                     ),
                   ),
@@ -1285,67 +1248,51 @@ class _BatchSortSheetState extends State<_BatchSortSheet> {
       _BatchSortKey.price: l10n.price,
     };
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        0,
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.pantryBatchesSortBy,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          RadioGroup<_BatchSortKey>(
-            groupValue: _selectedKey,
-            onChanged: (value) {
-              if (value != null) setState(() => _selectedKey = value);
-            },
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final key in _BatchSortKey.values)
-                  RadioListTile<_BatchSortKey>(
-                    value: key,
-                    title: Text(labels[key]!),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-              ],
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final key in _BatchSortKey.values)
+              HChip(
+                label: labels[key]!,
+                selected: _selectedKey == key,
+                onTap: () => setState(() => _selectedKey = key),
+              ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            HChip(
+              icon: Icons.arrow_upward_rounded,
+              label: l10n.pantryBatchesSortAscending,
+              selected: _ascending,
+              onTap: () => setState(() => _ascending = true),
             ),
-          ),
-          const Divider(),
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment(
-                value: true,
-                icon: const Icon(Icons.arrow_upward_rounded),
-                label: Text(l10n.pantryBatchesSortAscending),
-              ),
-              ButtonSegment(
-                value: false,
-                icon: const Icon(Icons.arrow_downward_rounded),
-                label: Text(l10n.pantryBatchesSortDescending),
-              ),
-            ],
-            selected: {_ascending},
-            onSelectionChanged: (selection) {
-              setState(() => _ascending = selection.first);
-            },
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-          FilledButton(
-            onPressed: () => Navigator.of(
-              context,
-            ).pop((key: _selectedKey, ascending: _ascending)),
-            child: Text(l10n.pantryBatchesSortApply),
-          ),
-        ],
-      ),
+            HChip(
+              icon: Icons.arrow_downward_rounded,
+              label: l10n.pantryBatchesSortDescending,
+              selected: !_ascending,
+              onTap: () => setState(() => _ascending = false),
+            ),
+          ],
+        ),
+        const SizedBox(height: 22),
+        HButton(
+          full: true,
+          icon: Icons.check_rounded,
+          label: l10n.pantryBatchesSortApply,
+          onPressed: () => Navigator.of(
+            context,
+          ).pop((key: _selectedKey, ascending: _ascending)),
+        ),
+      ],
     );
   }
 }
@@ -1358,6 +1305,7 @@ class _AnimatedBatchEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
     return TweenAnimationBuilder<double>(
       key: ValueKey(index),
       tween: Tween(begin: 0, end: 1),
@@ -1384,17 +1332,14 @@ class _EmptyBatchesState extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
-      child: EmptyStateView(
-        icon: Icons.inventory_2_outlined,
-        title: l10n.pantryBatchesEmptyTitle,
-        subtitle: l10n.pantryBatchesEmptyBody,
-        action: FilledButton.icon(
-          onPressed: onAdd,
-          icon: const Icon(Icons.add_rounded),
-          label: Text(l10n.pantryBatchesEmptyCta),
-        ),
+    return EmptyStateView(
+      icon: Icons.inventory_2_rounded,
+      title: l10n.pantryBatchesEmptyTitle,
+      subtitle: l10n.pantryBatchesEmptyBody,
+      action: HButton(
+        onPressed: onAdd,
+        icon: Icons.add_rounded,
+        label: l10n.pantryBatchesEmptyCta,
       ),
     );
   }
@@ -1413,10 +1358,10 @@ class _NoResultsState extends StatelessWidget {
       icon: Icons.search_off_rounded,
       title: l10n.pantryBatchesNoResultsTitle,
       subtitle: l10n.pantryBatchesNoResultsBody,
-      action: OutlinedButton.icon(
+      action: HButton(
         onPressed: onClear,
-        icon: const Icon(Icons.filter_alt_off_outlined),
-        label: Text(l10n.pantryBatchesClearFilters),
+        icon: Icons.filter_alt_off_rounded,
+        label: l10n.pantryBatchesClearFilters,
       ),
     );
   }

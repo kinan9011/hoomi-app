@@ -34,38 +34,15 @@ class _LocationToolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
 
-    final searchField = TextField(
+    final searchField = PantrySearchField(
       controller: searchController,
       onChanged: onQueryChanged,
-      textInputAction: TextInputAction.search,
-      decoration: InputDecoration(
-        labelText: l10n.foodByLocationSearchHint,
-        prefixIcon: const Icon(Icons.search_outlined),
-        suffixIcon: query.isEmpty
-            ? null
-            : IconButton(
-                onPressed: onClearSearch,
-                tooltip: l10n.foodByLocationClearSearch,
-                icon: const Icon(Icons.close),
-              ),
-        filled: true,
-        fillColor: colors.surfaceAlt,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          borderSide: BorderSide(color: colors.hairlineSoft),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          borderSide: BorderSide(color: colors.accent, width: 1.5),
-        ),
-      ),
+      hint: l10n.foodByLocationSearchHint,
+      label: l10n.foodByLocationSearchHint,
+      clearTooltip: l10n.foodByLocationClearSearch,
+      onClear: onClearSearch,
     );
 
     String sortLabel(_LocationSortKey key) => switch (key) {
@@ -80,8 +57,8 @@ class _LocationToolbar extends StatelessWidget {
         onSelected: onSortChanged,
         itemBuilder: (context) => [
           for (final (key, icon) in [
-            (_LocationSortKey.name, Icons.sort_by_alpha_outlined),
-            (_LocationSortKey.itemCount, Icons.numbers_outlined),
+            (_LocationSortKey.name, Icons.sort_by_alpha_rounded),
+            (_LocationSortKey.itemCount, Icons.numbers_rounded),
           ])
             PopupMenuItem(
               value: key,
@@ -93,18 +70,19 @@ class _LocationToolbar extends StatelessWidget {
             ),
         ],
         child: _ToolbarButton(
-          icon: Icons.sort_outlined,
+          icon: Icons.sort_rounded,
           label: sortLabel(sortKey),
         ),
       ),
-      IconButton.filledTonal(
+      HIconButton(
         onPressed: onDirectionChanged,
-        tooltip: ascending
+        label: ascending
             ? l10n.foodByLocationSortAscending
             : l10n.foodByLocationSortDescending,
-        icon: Icon(
-          ascending ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
-        ),
+        size: 48,
+        icon: ascending
+            ? Icons.arrow_upward_rounded
+            : Icons.arrow_downward_rounded,
       ),
       HoomiViewToggle<_LocationViewMode>(
         options: [
@@ -137,50 +115,45 @@ class _LocationToolbar extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.foodByLocationSubtitle,
-              style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
             // Natural-width metrics that wrap, instead of two Expanded halves
             // that cut "3 Standorte" to "3 S…" at 320dp / 2x text.
             Wrap(
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.sm,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 _Metric(
-                  icon: Icons.place_outlined,
+                  icon: Icons.place_rounded,
                   value: l10n.foodByLocationLocationCount(totalLocations),
                 ),
                 _Metric(
-                  icon: Icons.inventory_2_outlined,
+                  icon: Icons.inventory_2_rounded,
                   value: l10n.foodByLocationItemCount(totalItems),
                 ),
               ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
+            const SizedBox(height: 14),
             if (wide)
               Row(
                 children: [
                   Expanded(child: searchField),
                   for (final control in controls) ...[
-                    const SizedBox(width: HoomiSpacing.sm),
+                    const SizedBox(width: 8),
                     control,
                   ],
                 ],
               )
             else ...[
               searchField,
-              const SizedBox(height: HoomiSpacing.sm),
+              const SizedBox(height: 10),
               Wrap(
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.sm,
+                spacing: 8,
+                runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: controls,
               ),
             ],
             if (query.isNotEmpty) ...[
-              const SizedBox(height: HoomiSpacing.sm),
+              const SizedBox(height: 10),
               Semantics(
                 liveRegion: true,
                 child: Text(
@@ -188,7 +161,12 @@ class _LocationToolbar extends StatelessWidget {
                     visibleLocations,
                     totalLocations,
                   ),
-                  style: textTheme.labelMedium?.copyWith(color: colors.inkSoft),
+                  style: hText(
+                    context,
+                    13,
+                    weight: FontWeight.w600,
+                    color: g.inkSoft,
+                  ),
                 ),
               ),
             ],
@@ -207,37 +185,7 @@ class _Metric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 44),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.hairlineSoft),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 18, color: colors.accent),
-          const SizedBox(width: HoomiSpacing.sm),
-          Flexible(
-            child: Text(
-              value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: colors.ink,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    return HPill(label: value, icon: icon);
   }
 }
 
@@ -249,26 +197,31 @@ class _ToolbarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 48),
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-        border: Border.all(color: colors.hairlineSoft),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 20),
-          const SizedBox(width: HoomiSpacing.sm),
-          Flexible(
-            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-          const Icon(Icons.arrow_drop_down, size: 20),
-        ],
+    final g = context.glass;
+    final pill = BorderRadius.circular(999);
+    return GlassSurface(
+      decoration: g.bar.copyWith(borderRadius: pill),
+      blur: g.barBlur,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 10, 0),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 20, color: g.ink),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: hText(context, 14, weight: FontWeight.w700),
+              ),
+            ),
+            const SizedBox(width: 4),
+            Icon(Icons.arrow_drop_down_rounded, size: 22, color: g.inkSoft),
+          ],
+        ),
       ),
     );
   }
@@ -290,15 +243,11 @@ class _MenuOption extends StatelessWidget {
     return Row(
       children: [
         Icon(icon, size: 20),
-        const SizedBox(width: HoomiSpacing.sm),
+        const SizedBox(width: 8),
         Expanded(child: Text(label)),
         if (selected) ...[
-          const SizedBox(width: HoomiSpacing.md),
-          Icon(
-            Icons.check_rounded,
-            size: 20,
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          const SizedBox(width: 16),
+          Icon(Icons.check_rounded, size: 20, color: context.glass.accentText),
         ],
       ],
     );

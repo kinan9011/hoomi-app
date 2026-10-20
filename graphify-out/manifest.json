@@ -680,8 +680,8 @@
     "semantic_hash": ""
   },
   "lib/core/pantry/widgets/pantry_batch_card.dart": {
-    "mtime": 1791914975.2136772,
-    "ast_hash": "a50ca8295e59efccac26422351ee1f23",
+    "mtime": 1792490289.6629074,
+    "ast_hash": "a2aabcf662b0a26351f8f1576ba2bea4",
     "semantic_hash": ""
   },
   "lib/core/pantry/widgets/pantry_batch_form_sheet.dart": {
@@ -720,8 +720,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/generated/manifest.dart": {
-    "mtime": 1792447144.3182695,
-    "ast_hash": "714357339ada7569e2c043c37e38c94c",
+    "mtime": 1792487029.9260828,
+    "ast_hash": "e27e2ca80144fefaa67cdd6c38424dcd",
     "semantic_hash": ""
   },
   "lib/core/routing/module_drawer.dart": {
@@ -730,8 +730,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/screen_factories.dart": {
-    "mtime": 1792478503.4769704,
-    "ast_hash": "e914f5c929e60672239a980b607a72c9",
+    "mtime": 1792488179.6469955,
+    "ast_hash": "8ad3b35c487f426ed1df0b19fb93aa15",
     "semantic_hash": ""
   },
   "lib/core/routing/shell_factory.dart": {
@@ -2240,8 +2240,8 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_audit_screen.dart": {
-    "mtime": 1791914975.2111313,
-    "ast_hash": "43532809cc81f71b85674591d0fd4674",
+    "mtime": 1792491903.5167823,
+    "ast_hash": "8afec56783efd487d1cc1a800f12ac6e",
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_barcode_scan_screen.dart": {
@@ -2250,38 +2250,38 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_batches_screen.dart": {
-    "mtime": 1791883810.1318073,
-    "ast_hash": "619dff242412334f40ba119c48b5f224",
+    "mtime": 1792491867.2484756,
+    "ast_hash": "2f3764b07797194289f82d54c7eda16d",
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_by_location_screen.dart": {
-    "mtime": 1791883920.6454847,
-    "ast_hash": "de70f30048b06ba0a907fc1be2f9ea11",
+    "mtime": 1792491821.4930823,
+    "ast_hash": "713a85fe2dd5308d7ae5843647cc78d2",
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_categories_screen.dart": {
-    "mtime": 1791914897.090101,
-    "ast_hash": "0966ba35a3064161d0bf2f1be0c6eb40",
+    "mtime": 1792489736.8065794,
+    "ast_hash": "f707beb49cfd323544ce283df84a39f5",
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_dashboard_screen.dart": {
-    "mtime": 1791903100.7541459,
-    "ast_hash": "2631d4f770dc42d8d0b8b82b17584b5f",
+    "mtime": 1792490729.4461558,
+    "ast_hash": "161a6b77172e606d4d7ba1bd58e10a1b",
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_item_create_screen.dart": {
-    "mtime": 1792426533.83081,
-    "ast_hash": "ffd3d8dee485eebd31d705581f9d3402",
+    "mtime": 1792491030.6366787,
+    "ast_hash": "d84bfa03b03da43b986539532fc7c5c3",
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_item_detail_screen.dart": {
-    "mtime": 1792449901.3448877,
-    "ast_hash": "d36506ea6412eca31d1f3149cf7c1d6a",
+    "mtime": 1792490810.052201,
+    "ast_hash": "98f2b2815ff227ff2952e3d4986a2e9c",
     "semantic_hash": ""
   },
   "lib/features/food/ui/food_items_list_screen.dart": {
-    "mtime": 1791883904.0278206,
-    "ast_hash": "0d3e29e985c195ef9f2dfb29a0ec6d9d",
+    "mtime": 1792494377.0124283,
+    "ast_hash": "d0a83dba344048c676a01f5d14275c4b",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_barcode_field.dart": {
@@ -2290,18 +2290,18 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_batch_row.dart": {
-    "mtime": 1791914975.2119145,
-    "ast_hash": "d99e10949fb8e898ce3ca63cfb23d7f5",
+    "mtime": 1792491849.1507618,
+    "ast_hash": "8c9bcf46bc69c8b7a2a91202162b4529",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_by_location_toolbar.dart": {
-    "mtime": 1791824068.796007,
-    "ast_hash": "0d0b1a402582e7ffbf8295c2ecb6aa17",
+    "mtime": 1792489325.3243353,
+    "ast_hash": "a79e4b7c308658929dd374a875c3a288",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_by_location_views.dart": {
-    "mtime": 1791824171.1001663,
-    "ast_hash": "315875b09fc70562b6851e95288e2114",
+    "mtime": 1792489324.8032174,
+    "ast_hash": "b64a13cb79547b7e26996582c905e437",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_category_picker_sheet.dart": {
@@ -2310,13 +2310,13 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_category_row.dart": {
-    "mtime": 1791823998.8279755,
-    "ast_hash": "cb3c3d4276753e1271fedd04465822cd",
+    "mtime": 1792491151.8826776,
+    "ast_hash": "d792770d76391306ac3037308e700bec",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_columns_sheet.dart": {
-    "mtime": 1791824498.6639087,
-    "ast_hash": "8717f53621214ef40cff166828e7dfeb",
+    "mtime": 1792488976.436112,
+    "ast_hash": "db09d12176f593a8b83735e1283bcb49",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_expiry_alert_row.dart": {
@@ -2325,13 +2325,13 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_expiry_stats_chip.dart": {
-    "mtime": 1791823718.7148497,
-    "ast_hash": "0bcb0e099fc1556d0c8dfafa3347bd38",
+    "mtime": 1792488210.4478855,
+    "ast_hash": "0ae4dcd0dea3760b533c92d5a22d6475",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_filter_sheet.dart": {
-    "mtime": 1791883908.7395139,
-    "ast_hash": "1739190660cc29c794b65118a24d0d9a",
+    "mtime": 1792491915.9120877,
+    "ast_hash": "58354251f779b9e9fefdae4b289e14c7",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_icon_picker.dart": {
@@ -2340,13 +2340,13 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_item_card.dart": {
-    "mtime": 1791824235.2318103,
-    "ast_hash": "699b888bbbd97a03db2f59e8c473ffa1",
+    "mtime": 1792488160.5496159,
+    "ast_hash": "30967fc5a4297a0c2c293a3bb343ee90",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_item_grid_card.dart": {
-    "mtime": 1791823586.1417902,
-    "ast_hash": "4e12a43de1897556fa23bc1d349a954d",
+    "mtime": 1792488160.552616,
+    "ast_hash": "5780cb4fe13ff836f565beacdc4540f3",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_list_enums.dart": {
@@ -2355,18 +2355,18 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_location_picker.dart": {
-    "mtime": 1791823683.552664,
-    "ast_hash": "84e35745bb72dc949a45c681d0aa8640",
+    "mtime": 1792488125.9225383,
+    "ast_hash": "a221bd17d04ec7b7841221daec032f1a",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_price_history_section.dart": {
-    "mtime": 1791903275.9632797,
-    "ast_hash": "becc81748e85093008909f2a52a1ac8f",
+    "mtime": 1792488283.7835064,
+    "ast_hash": "9a27b768838795576a644cdbc62e9a59",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_quick_filter_chips.dart": {
-    "mtime": 1791720968.2836363,
-    "ast_hash": "1a7f254e0a3c458dd3c23444033bbe74",
+    "mtime": 1792488976.436664,
+    "ast_hash": "5444f38d747e31bcbc3ac4e86422661d",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_recent_items_section.dart": {
@@ -2375,8 +2375,8 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_sort_sheet.dart": {
-    "mtime": 1791824498.6637573,
-    "ast_hash": "93289e8ef5c7e8381c27d2f4895b2594",
+    "mtime": 1792488456.4007788,
+    "ast_hash": "7255e1719b8cd7da30cee5ef9e66fdb4",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_stats_grid.dart": {
@@ -2385,13 +2385,13 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_table_view.dart": {
-    "mtime": 1791824267.4497898,
-    "ast_hash": "15d502f2a2af514bfa74ad2be3716b3f",
+    "mtime": 1792488160.542616,
+    "ast_hash": "abc201ee9a66e11e8560bdf02a49a476",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_warning_banner.dart": {
-    "mtime": 1791825006.2794113,
-    "ast_hash": "9a137c7e88a329a966c9082b0cd145a7",
+    "mtime": 1792488210.4466367,
+    "ast_hash": "de6f7981e10b26743134846862c37fb6",
     "semantic_hash": ""
   },
   "lib/features/items/data/activity_tab_controller.dart": {
@@ -3625,38 +3625,38 @@
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/meal_plan_calendar_screen.dart": {
-    "mtime": 1792451229.5091655,
-    "ast_hash": "03de8c52dce5e9bedb6a0b9ac1424845",
+    "mtime": 1792488873.0310457,
+    "ast_hash": "3258eb745a8734b21c328e34c5b6bd8b",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/recipe_create_screen.dart": {
-    "mtime": 1791915250.8174446,
-    "ast_hash": "2ddb76311b502b81e3d0b5d5b1abca8d",
+    "mtime": 1792490984.832782,
+    "ast_hash": "9055a74aaea4caf007d366b0861714f9",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/recipe_detail_screen.dart": {
-    "mtime": 1791884084.2342553,
-    "ast_hash": "97be9abc62b99cbddd7618b4cca5cd07",
+    "mtime": 1792490116.777966,
+    "ast_hash": "9e4ee2b99f01fc03f940701759aff877",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/recipe_tags_screen.dart": {
-    "mtime": 1792448251.920139,
-    "ast_hash": "d44cc1aa6cc6ea77b330c7ab7941988c",
+    "mtime": 1792494377.0119402,
+    "ast_hash": "f41f19a2147bf7f975f61eaca21ed5d0",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/recipes_screen.dart": {
-    "mtime": 1792448251.947139,
-    "ast_hash": "63c59302829fdd86b7a7e14f4e60a265",
+    "mtime": 1792488544.230835,
+    "ast_hash": "0a5f7dc05193e475254b6ca16452ae0d",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/meal_plan_date_range_picker.dart": {
-    "mtime": 1792448251.9621391,
-    "ast_hash": "76137ca797b524357132401aff4b2894",
+    "mtime": 1792491406.8245344,
+    "ast_hash": "c0dfbe508991c8714a241081bf4132d4",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/meal_plan_day_sheet.dart": {
-    "mtime": 1792448252.006139,
-    "ast_hash": "7ccc73265b1f999e1414fafc6bac6e54",
+    "mtime": 1792490054.7113202,
+    "ast_hash": "d0455e16a430e92fef49eb16454ac16a",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/meal_plan_shared.dart": {
@@ -3670,18 +3670,18 @@
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_card.dart": {
-    "mtime": 1791759922.1870117,
-    "ast_hash": "18add51b8bd661f87aaadbe926b559a9",
+    "mtime": 1792488998.341126,
+    "ast_hash": "5bb0f89f2f4c1b699e12e3894b34e9fc",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_cook_session.dart": {
-    "mtime": 1791760055.3278553,
-    "ast_hash": "772294f0eebffaa081575e708cb97afe",
+    "mtime": 1792490101.3420265,
+    "ast_hash": "0ca163c721d28db18d12afb8103d0a7e",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_create_form.dart": {
-    "mtime": 1791761388.7982717,
-    "ast_hash": "a94c21c22d8f55d0bd973cf22ff6a626",
+    "mtime": 1792488192.813454,
+    "ast_hash": "9648e419ec7ccc6dfaedcb47fe334975",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_detail_add_to_plan_sheet.dart": {
@@ -3690,13 +3690,13 @@
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_detail_header.dart": {
-    "mtime": 1791761425.7108655,
-    "ast_hash": "33983afb02438c9c20f2313e7c1929ca",
+    "mtime": 1792488262.3596585,
+    "ast_hash": "3d18591a94e6a5a526905182ece83376",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_detail_sections.dart": {
-    "mtime": 1791761318.6983569,
-    "ast_hash": "8ae7296e32a8d417e73afd2e0734ff80",
+    "mtime": 1792488361.9763849,
+    "ast_hash": "88d6cd47d22dfab47e3ee8bb5435d827",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_filter_sheet.dart": {
@@ -3705,28 +3705,28 @@
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_form_kit.dart": {
-    "mtime": 1791760195.870957,
-    "ast_hash": "83fbf5e60af0949b2998c97828a0b632",
+    "mtime": 1792490984.8331904,
+    "ast_hash": "3a2a30703d8ec5685c2238efc2f9928e",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_gallery_manager.dart": {
-    "mtime": 1791761049.2429113,
-    "ast_hash": "200caa3a875221fc9597dfc1791f24d2",
+    "mtime": 1792490054.7105174,
+    "ast_hash": "97f70c5039e2b12fe6a38a31a9dd2457",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_ingredient_edit_dialog.dart": {
-    "mtime": 1791761397.842906,
-    "ast_hash": "02f26e9db0ae30abd3ed8ba8309893e9",
+    "mtime": 1792490054.7097363,
+    "ast_hash": "10e19d68b85bf00b814168a90fa1f4d0",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_ingredient_row.dart": {
-    "mtime": 1791761049.2169113,
-    "ast_hash": "c76353693ffe6e801fa0565176dc6640",
+    "mtime": 1792490116.7771273,
+    "ast_hash": "c0e8472e0b1a0a58ab65b8e0e5d425ef",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_link_picker_sheet.dart": {
-    "mtime": 1791760289.458473,
-    "ast_hash": "3b2e14a6caccbc2a8f7801bc29070191",
+    "mtime": 1792488390.0460145,
+    "ast_hash": "7f823a243c8bbbe9a09c2f01b4d22b30",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_readiness_badge.dart": {
@@ -3735,13 +3735,13 @@
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_scrape_preview.dart": {
-    "mtime": 1791761397.858906,
-    "ast_hash": "5cb876d23c01fbe447991f9710b2e2c1",
+    "mtime": 1792490063.6107733,
+    "ast_hash": "38fad76c3f34d2b81249fe0f7e73873b",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_step_edit_dialog.dart": {
-    "mtime": 1791761397.848906,
-    "ast_hash": "9b6b35469189c2cf2c7a197e85adbbbc",
+    "mtime": 1792490054.7069767,
+    "ast_hash": "3ff19a22fb0a6fd4c2e5001daf2130d2",
     "semantic_hash": ""
   },
   "lib/features/recipes/ui/widgets/recipe_step_row.dart": {
@@ -4235,43 +4235,43 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/shopping_analytics_screen.dart": {
-    "mtime": 1791754437.5964186,
-    "ast_hash": "37c7460e9546188fe75c539eeab6f8ef",
+    "mtime": 1792488228.8925567,
+    "ast_hash": "61e4770a750cd99208fec45e4cea6927",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/shopping_list_detail_screen.dart": {
-    "mtime": 1791883835.232488,
-    "ast_hash": "eb19da5d18d6a27e3f908c139eca5042",
+    "mtime": 1792489806.611621,
+    "ast_hash": "1154dae3700c0024636ce3f05dcd394a",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/shopping_lists_screen.dart": {
-    "mtime": 1792448253.061141,
-    "ast_hash": "8226c677481c651fc17b1efde3dea9dc",
+    "mtime": 1792489686.0205493,
+    "ast_hash": "042e37f6a56ee56c0bcb4210554797d6",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/shopping_store_detail_screen.dart": {
-    "mtime": 1791883877.2996998,
-    "ast_hash": "1081e131e2ed718a66b9f4cc202dde9f",
+    "mtime": 1792488932.5740838,
+    "ast_hash": "450d5bad13f076cf04a936fc8fc9354d",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/shopping_stores_screen.dart": {
-    "mtime": 1791755238.7916412,
-    "ast_hash": "189b9eca3712150da7defe1fe09e8a41",
+    "mtime": 1792487556.1675014,
+    "ast_hash": "a741b60be8f3e128eea0ffd8c49756be",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/shopping_templates_screen.dart": {
-    "mtime": 1791754787.771518,
-    "ast_hash": "08ed23cefb7c3507f9a4f76cdb8304dc",
+    "mtime": 1792494351.1301067,
+    "ast_hash": "2e4e46dda5836238cf3a06666ec7d90d",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/shopping_trip_screen.dart": {
-    "mtime": 1791756822.6240792,
-    "ast_hash": "2e950982eea1b5c721f0c2fcbfe1f8e4",
+    "mtime": 1792488334.6498973,
+    "ast_hash": "f30fb5e312b5dfbf2b25ce3d33d9bd11",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/add_to_shopping_list_sheet.dart": {
-    "mtime": 1791754796.4858098,
-    "ast_hash": "2de7da3e8cad8a0359b50a3c50941a87",
+    "mtime": 1792487962.8945334,
+    "ast_hash": "88f5ff4206cf55cc3a17500e0412b4de",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_add_item_sheet.dart": {
@@ -4285,28 +4285,28 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_analytics_common.dart": {
-    "mtime": 1791756704.659578,
-    "ast_hash": "405ae5350784d478e9a85214a62813f5",
+    "mtime": 1792490100.4577951,
+    "ast_hash": "7b1c004b9b00a6e56425088169baa0db",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_analytics_frequency.dart": {
-    "mtime": 1791754141.107729,
-    "ast_hash": "951a0c5953cc4be75b0471f6d5d5fa8d",
+    "mtime": 1792488051.1438487,
+    "ast_hash": "13af80e2433efda4e5329cc8f779b988",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_analytics_seasonal.dart": {
-    "mtime": 1791754162.2133408,
-    "ast_hash": "23c2d3067e7e1f7d4d8e929228db6ad8",
+    "mtime": 1792489422.2944562,
+    "ast_hash": "6069ce3d877fca08779670533355deb8",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_analytics_spending.dart": {
-    "mtime": 1791756704.6594799,
-    "ast_hash": "a48506467e08182219d3439f06f0ab3b",
+    "mtime": 1792489422.2952278,
+    "ast_hash": "a7b5cbbc9b1dfaa494fa4d10065b52d8",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_budget_bar.dart": {
-    "mtime": 1791756713.5366445,
-    "ast_hash": "4ff7a460cf21611b16c8183457f0a72a",
+    "mtime": 1792488119.9792902,
+    "ast_hash": "87a34b2beb6d4a21cccf4a0e2831ad61",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_color_picker.dart": {
@@ -4330,13 +4330,13 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_detail_actions.dart": {
-    "mtime": 1791883835.2324495,
-    "ast_hash": "c563e574966b48fec240d2550d8f311b",
+    "mtime": 1792488253.783783,
+    "ast_hash": "755d06c8283d4e5029a7fbc39c0a5804",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_detail_banners.dart": {
-    "mtime": 1791754477.3869898,
-    "ast_hash": "42e9a6cad7434129739cac04c3f1ea12",
+    "mtime": 1792488120.271599,
+    "ast_hash": "9c49dc46b2a07b5f0991cf883066d417",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_detail_edit_list_sheet.dart": {
@@ -4345,23 +4345,23 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_detail_filter_strip.dart": {
-    "mtime": 1791754148.632323,
-    "ast_hash": "55cb9fa8c782d0d033acc216e5e8a3cf",
+    "mtime": 1792488180.5150447,
+    "ast_hash": "2e36060a29b0f020e9a0a8280f76a797",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_detail_header.dart": {
-    "mtime": 1791754125.3258295,
-    "ast_hash": "149ef3504e8e318d92170e63f0145f71",
+    "mtime": 1792487987.1475434,
+    "ast_hash": "c5d77141be4c64916b6d2856461ebfa0",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_detail_inline_add.dart": {
-    "mtime": 1791754167.186342,
-    "ast_hash": "d132fd8950035469762888f0576c468f",
+    "mtime": 1792488091.7183545,
+    "ast_hash": "c68410c7af9efe38558295218e90124c",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_detail_item_tile.dart": {
-    "mtime": 1791756822.5930793,
-    "ast_hash": "62020eedee81835a0e92babe539364be",
+    "mtime": 1792494251.3868458,
+    "ast_hash": "30b274124301966e6b9b500306d37a66",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_detail_share.dart": {
@@ -4380,8 +4380,8 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_list_card.dart": {
-    "mtime": 1791883789.963472,
-    "ast_hash": "2a137a41f0b13e083162979d434ba7a1",
+    "mtime": 1792489686.0225494,
+    "ast_hash": "262bd0934e625d979cd01f4b5501973f",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_move_item_sheet.dart": {
@@ -4395,23 +4395,23 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_sse_indicator.dart": {
-    "mtime": 1791883585.8313997,
-    "ast_hash": "a8244e849527f438eb0eac7c70e47bc9",
+    "mtime": 1792487976.0216458,
+    "ast_hash": "ed663322169b64d1600b8fd83d2928d5",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_store_card.dart": {
-    "mtime": 1791754875.2377715,
-    "ast_hash": "53389aa4c42feca73198b25a5d47f518",
+    "mtime": 1792487506.8276815,
+    "ast_hash": "7b01c44ef664fa8703007b450233c2bd",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_store_form_sheet.dart": {
-    "mtime": 1792450557.6207998,
-    "ast_hash": "641a919a29c03907b580bca25dda187e",
+    "mtime": 1792489422.450393,
+    "ast_hash": "1f9442e3ffa985bc29b8e13febe411de",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_store_header_card.dart": {
-    "mtime": 1791754207.333528,
-    "ast_hash": "3529b9a8d235c48f3c99f526395d0b73",
+    "mtime": 1792487667.59341,
+    "ast_hash": "69ae699f0d91701ddcfe667f16b564be",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_store_picker.dart": {
@@ -4425,8 +4425,8 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_trip_item_row.dart": {
-    "mtime": 1791720968.3829582,
-    "ast_hash": "37b59aeaffa85855aa7e25e7da60fe11",
+    "mtime": 1792488977.233646,
+    "ast_hash": "3631409a582577806125edf137515c51",
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/shopping_ui_helpers.dart": {
@@ -4445,8 +4445,8 @@
     "semantic_hash": ""
   },
   "lib/features/shopping/ui/widgets/store_aisle_category_map_sheet.dart": {
-    "mtime": 1791754292.518501,
-    "ast_hash": "3e0e59672ce2cda0664917397cfec67c",
+    "mtime": 1792487625.8633926,
+    "ast_hash": "24ebd54050dca4a8846f82d96c22c19a",
     "semantic_hash": ""
   },
   "lib/features/subscription_tracker/data/export_helper.dart": {
@@ -4655,28 +4655,28 @@
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/supplies_categories_screen.dart": {
-    "mtime": 1791915012.2381523,
-    "ast_hash": "199a2ea4fabe9eabbbc956eb8dfa6731",
+    "mtime": 1792489736.8079228,
+    "ast_hash": "a5b1c416334afa465cbb8571792caa1e",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/supplies_list_screen.dart": {
-    "mtime": 1791915793.019654,
-    "ast_hash": "1402b44d02efa633d6025a9da77ff609",
+    "mtime": 1792490498.7936554,
+    "ast_hash": "dece89510fbf207788ab38989dce70af",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/supply_item_create_screen.dart": {
-    "mtime": 1791915641.564206,
-    "ast_hash": "0472f9e961f5a789076041b1ef07c1f5",
+    "mtime": 1792487883.424011,
+    "ast_hash": "769857efb934d67c13ab0fb6b16f75df",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/supply_item_detail_screen.dart": {
-    "mtime": 1791915641.5635617,
-    "ast_hash": "123deb5dbc2e254b8c1e7178207f9be3",
+    "mtime": 1792493988.1898966,
+    "ast_hash": "cea13861521574e01c2ac78b98e6287d",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supplies_category_picker_sheet.dart": {
-    "mtime": 1791720767.4135425,
-    "ast_hash": "916143e907466abc9e5c1044cd9740be",
+    "mtime": 1792487898.7730603,
+    "ast_hash": "ea69fd9035c83f9833991ccad6e14255",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supplies_columns_sheet.dart": {
@@ -4690,8 +4690,8 @@
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supplies_formatters.dart": {
-    "mtime": 1791720767.4185426,
-    "ast_hash": "2cc5b105102164a5ba3dec7b81470762",
+    "mtime": 1792493976.440271,
+    "ast_hash": "85e4cf66d704699d85ba9ebdfeedf78b",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supplies_list_enums.dart": {
@@ -4705,23 +4705,23 @@
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supply_category_row.dart": {
-    "mtime": 1785153331.6803508,
-    "ast_hash": "a0fad1f556c298f3ef375af5675f2ac7",
+    "mtime": 1792491903.5162783,
+    "ast_hash": "862e2a1da70b327e40476ba745e46bcd",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supply_icon_picker.dart": {
-    "mtime": 1791720767.4195426,
-    "ast_hash": "650d2afa3a926a8018b915ef3420ec7f",
+    "mtime": 1792487899.148001,
+    "ast_hash": "6afdf22da93f5e43fc6562837f3632df",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supply_item_card.dart": {
-    "mtime": 1791915012.5035949,
-    "ast_hash": "b9d3d1678c38ca1e7f2b16c0491ea948",
+    "mtime": 1792493976.4404182,
+    "ast_hash": "03688f8efaf819be458dfd742bbd1409",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supply_item_grid_card.dart": {
-    "mtime": 1791914994.6008995,
-    "ast_hash": "d78c0d9152f9ff4bed9d1c85fb56db27",
+    "mtime": 1792490456.807003,
+    "ast_hash": "037f07769be3cd192c827291aabd83df",
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supply_restock_dialog.dart": {
@@ -4730,8 +4730,8 @@
     "semantic_hash": ""
   },
   "lib/features/supplies/ui/widgets/supply_table_view.dart": {
-    "mtime": 1791914994.6016645,
-    "ast_hash": "ea7ff6937872bcd84155fbbe20457e3d",
+    "mtime": 1792490456.820874,
+    "ast_hash": "24189b0ff618fa90fe2a168ea0eca568",
     "semantic_hash": ""
   },
   "lib/features/tags/data/cached_tags_repository.dart": {
@@ -5590,23 +5590,23 @@
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations.dart": {
-    "mtime": 1792484772.1684697,
-    "ast_hash": "4c8b2337f3b8a66cadfa149be786738c",
+    "mtime": 1792495431.0386035,
+    "ast_hash": "dc47f2813284d04b1137d7ab8d35b8fb",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_ar.dart": {
-    "mtime": 1792484771.337469,
-    "ast_hash": "7d0dbd91f3cfd74d74c5650ec2f18d67",
+    "mtime": 1792495430.483603,
+    "ast_hash": "84066175964afd9bc8854e7d030f613e",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_de.dart": {
-    "mtime": 1792484771.6374693,
-    "ast_hash": "40b3702a892ade54a03723486c2aa25c",
+    "mtime": 1792495430.6896033,
+    "ast_hash": "ed64d8a4f9090bc5713c4fba4431e675",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_en.dart": {
-    "mtime": 1792484771.9074695,
-    "ast_hash": "9f1299340d8593b75d912e0efa1fd461",
+    "mtime": 1792495430.8586032,
+    "ast_hash": "412bb20ad9dd62aad505aa9363b6fadf",
     "semantic_hash": ""
   },
   "lib/main.dart": {
@@ -5850,8 +5850,8 @@
     "semantic_hash": ""
   },
   "test/a11y/food_dashboard_root_matrix_test.dart": {
-    "mtime": 1791903100.7542963,
-    "ast_hash": "7bcd00add8fee8741b38d0daad51ca49",
+    "mtime": 1792488314.2356348,
+    "ast_hash": "d33b8dde2aebb185c54e74b8d974dcdd",
     "semantic_hash": ""
   },
   "test/a11y/items_list_root_matrix_test.dart": {
@@ -5900,8 +5900,8 @@
     "semantic_hash": ""
   },
   "test/a11y/shopping_lists_root_matrix_test.dart": {
-    "mtime": 1791720968.4731581,
-    "ast_hash": "01b85dbfc1c8e550fa97650ee94654d0",
+    "mtime": 1792488703.6159372,
+    "ast_hash": "c69f86514a491fa4b840f4761346a59c",
     "semantic_hash": ""
   },
   "test/a11y/subscription_tracker_dashboard_root_matrix_test.dart": {
@@ -7110,8 +7110,8 @@
     "semantic_hash": ""
   },
   "test/features/food/food_item_detail_screen_test.dart": {
-    "mtime": 1792450034.73218,
-    "ast_hash": "e3ad1a1049487857b0bac725948e77f0",
+    "mtime": 1792489093.0915685,
+    "ast_hash": "9e1f21e7a77e4005acd8178d987536f7",
     "semantic_hash": ""
   },
   "test/features/food/food_search_test.dart": {
@@ -7775,18 +7775,18 @@
     "semantic_hash": ""
   },
   "test/features/recipes/meal_plan_calendar_screen_test.dart": {
-    "mtime": 1791761048.9679112,
-    "ast_hash": "b2230b84bc9a37c89e2dd01e59cbafc2",
+    "mtime": 1792489199.2420518,
+    "ast_hash": "cdb77d61510d2db92045fa9957f435c8",
     "semantic_hash": ""
   },
   "test/features/recipes/meal_plan_date_range_picker_test.dart": {
-    "mtime": 1791760573.0458033,
-    "ast_hash": "cab2b0ee9043d2f006e9a44bcac7285f",
+    "mtime": 1792488995.0646987,
+    "ast_hash": "a24528ed7d8a3362386cf8ff1fbd68be",
     "semantic_hash": ""
   },
   "test/features/recipes/meal_plan_day_sheet_test.dart": {
-    "mtime": 1791902612.391297,
-    "ast_hash": "05e62e6d480c600da41900246ba7e0f6",
+    "mtime": 1792488995.273124,
+    "ast_hash": "ce975f0c21bdf6fd1cac3ccf024274e9",
     "semantic_hash": ""
   },
   "test/features/recipes/meal_plan_fakes.dart": {
@@ -7810,8 +7810,8 @@
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_create_screen_test.dart": {
-    "mtime": 1791915369.0073714,
-    "ast_hash": "36c9d22fdb6b0929ab0a20d3d1f7a2c5",
+    "mtime": 1792489266.324135,
+    "ast_hash": "40006b92483a9581e279a65f99587431",
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_detail_controller_test.dart": {
@@ -7820,13 +7820,13 @@
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_detail_fixtures.dart": {
-    "mtime": 1791761277.1325758,
-    "ast_hash": "43afafda16dadb66d3855f6fd8e9a93d",
+    "mtime": 1792488402.8134415,
+    "ast_hash": "a84d89b51ca70e5b268615c0e84fe84b",
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_detail_screen_test.dart": {
-    "mtime": 1791761277.1328342,
-    "ast_hash": "d50bbb498b2727e99f6d24b5fab6d626",
+    "mtime": 1792488415.4920263,
+    "ast_hash": "203a36afd145355978d6cc59c149cc1e",
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_filter_sheet_test.dart": {
@@ -7840,18 +7840,18 @@
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_form_test_harness.dart": {
-    "mtime": 1791760899.4954956,
-    "ast_hash": "382afea04b2069b32a4e118d3ba2cf30",
+    "mtime": 1792489266.3132977,
+    "ast_hash": "d8bb99c20d5704c48e29a3f60b806366",
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_gallery_manager_test.dart": {
-    "mtime": 1791761049.0949113,
-    "ast_hash": "e4fb2b65a10c5aa0b7a538c6b542b1d0",
+    "mtime": 1792490217.6081793,
+    "ast_hash": "83b70be57fb1946e3ee714bf013c11b4",
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_ingredient_edit_dialog_test.dart": {
-    "mtime": 1791760917.837935,
-    "ast_hash": "cdfe883d6e64615625b2ead790a9c2f7",
+    "mtime": 1792489266.3182979,
+    "ast_hash": "073eee03f6d47b35afb80668e9e35b47",
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_list_controller_test.dart": {
@@ -7865,13 +7865,13 @@
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_step_edit_dialog_test.dart": {
-    "mtime": 1791761049.1099112,
-    "ast_hash": "0d2345a6dd57b64e19365180edbaf630",
+    "mtime": 1792489266.3142219,
+    "ast_hash": "0675432290bba1bc67741fbef888dbdb",
     "semantic_hash": ""
   },
   "test/features/recipes/recipe_tags_screen_test.dart": {
-    "mtime": 1791902753.9491735,
-    "ast_hash": "247cece9b969cb73a8ceaaea564f9ec8",
+    "mtime": 1792494419.4172802,
+    "ast_hash": "94acf23036968ec6a402d9e21f93864c",
     "semantic_hash": ""
   },
   "test/features/recipes/recipes_repository_test.dart": {
@@ -8105,8 +8105,8 @@
     "semantic_hash": ""
   },
   "test/features/shopping/detail_screen_states_test.dart": {
-    "mtime": 1791755372.3124535,
-    "ast_hash": "373a03023286d7de1a808ed1fa0824e4",
+    "mtime": 1792489691.2285197,
+    "ast_hash": "b536fe9b526b66ad8217a42cc6503382",
     "semantic_hash": ""
   },
   "test/features/shopping/lists_create_sheet_test.dart": {
@@ -8115,8 +8115,8 @@
     "semantic_hash": ""
   },
   "test/features/shopping/lists_screen_test.dart": {
-    "mtime": 1791902696.2500544,
-    "ast_hash": "752c89068f9ddea36a0ac8c5be511cbb",
+    "mtime": 1792488703.6117487,
+    "ast_hash": "3d13f4e7bff2f664c0beed670b3d4886",
     "semantic_hash": ""
   },
   "test/features/shopping/models_round_trip_test.dart": {
@@ -8130,8 +8130,8 @@
     "semantic_hash": ""
   },
   "test/features/shopping/shopping_analytics_screen_test.dart": {
-    "mtime": 1792455276.0188415,
-    "ast_hash": "2b64e3ff8596eb6930a2aece180fd851",
+    "mtime": 1792488156.6835523,
+    "ast_hash": "b1a6ed42a25d5650f788fb22a90b4428",
     "semantic_hash": ""
   },
   "test/features/shopping/shopping_complete_flow_test.dart": {
@@ -8145,8 +8145,8 @@
     "semantic_hash": ""
   },
   "test/features/shopping/shopping_detail_controller_test.dart": {
-    "mtime": 1791754988.5109284,
-    "ast_hash": "1663293c2c480feb1f2645663b8971d5",
+    "mtime": 1792488690.3989286,
+    "ast_hash": "d609d48b0815088f4f722f2d9f12c68d",
     "semantic_hash": ""
   },
   "test/features/shopping/shopping_item_photo_test.dart": {
@@ -8195,18 +8195,18 @@
     "semantic_hash": ""
   },
   "test/features/shopping/stores_detail_screen_test.dart": {
-    "mtime": 1791755108.2236066,
-    "ast_hash": "ff3a54008adedfb2ec9041f4240722f1",
+    "mtime": 1792487802.264522,
+    "ast_hash": "c11032a95fa0cde85b06495a97db46c6",
     "semantic_hash": ""
   },
   "test/features/shopping/stores_screen_test.dart": {
-    "mtime": 1791755268.203649,
-    "ast_hash": "2c4f5b99c045f97f83f489948b8d0fc0",
+    "mtime": 1792487808.0416658,
+    "ast_hash": "caf57d2a501ce9e8617dfa4337ae8cfa",
     "semantic_hash": ""
   },
   "test/features/shopping/templates_screen_test.dart": {
-    "mtime": 1791754909.7502854,
-    "ast_hash": "904a7e2f65b6ddcf591b996395696e5f",
+    "mtime": 1792487802.264858,
+    "ast_hash": "d7eb0a45ad12a7becb263a8208c424c3",
     "semantic_hash": ""
   },
   "test/features/shopping/trip_screen_behaviour_test.dart": {
@@ -8240,8 +8240,8 @@
     "semantic_hash": ""
   },
   "test/features/supplies/supply_item_detail_screen_test.dart": {
-    "mtime": 1791720968.5155475,
-    "ast_hash": "157df1129af42413f59a87943b01857f",
+    "mtime": 1792488537.5846534,
+    "ast_hash": "6f803a00da4ab97bca84173ca48f1d53",
     "semantic_hash": ""
   },
   "test/features/tags/cached_tags_repository_test.dart": {
@@ -9955,8 +9955,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/generated/manifest.yaml": {
-    "mtime": 1791912427.9960783,
-    "ast_hash": "2dd7a3b8e4d41b57d3cec55e9006fb03",
+    "mtime": 1792486874.0491998,
+    "ast_hash": "2a7a06c8e4134e5c179794265abfc895",
     "semantic_hash": ""
   },
   "linux/CMakeLists.txt": {
@@ -10675,8 +10675,8 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_item_visuals.dart": {
-    "mtime": 1792412648.0346756,
-    "ast_hash": "8ede6ebcc472341a745e7d00d88d33e9",
+    "mtime": 1792491840.5330646,
+    "ast_hash": "5c9bbabb0e340253ac4a68d51bd1d2e4",
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_number_input.dart": {
@@ -10685,8 +10685,8 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_picker_surface.dart": {
-    "mtime": 1791823659.9193616,
-    "ast_hash": "9e95a035f9fef7b97daf35cfde4e294e",
+    "mtime": 1792490843.2645419,
+    "ast_hash": "070703857ec5fea36c2b038040d00849",
     "semantic_hash": ""
   },
   "test/features/food/food_browse_layout_test.dart": {
@@ -10695,8 +10695,8 @@
     "semantic_hash": ""
   },
   "test/features/food/food_browse_list_test.dart": {
-    "mtime": 1791903622.8774018,
-    "ast_hash": "47cfb2256002c0542bd3fc42132ebb8b",
+    "mtime": 1792494419.4989533,
+    "ast_hash": "9746b6e49775df46bd18e150a30bcbc2",
     "semantic_hash": ""
   },
   "test/features/food/food_browse_test_utils.dart": {
@@ -10705,13 +10705,13 @@
     "semantic_hash": ""
   },
   "test/features/food/food_edit_fixtures.dart": {
-    "mtime": 1791903578.2951634,
-    "ast_hash": "ac99de0ad4d4c2f0b5d6a6fb8e13bba0",
+    "mtime": 1792487704.1882389,
+    "ast_hash": "8b6299f06e2adb8945d62127c9c05d13",
     "semantic_hash": ""
   },
   "test/features/food/food_edit_flows_test.dart": {
-    "mtime": 1792455153.0419948,
-    "ast_hash": "fb33645d5f259da7bff1991ce6fb4fe4",
+    "mtime": 1792490821.5972075,
+    "ast_hash": "cb249aa12a7b0f678f00dc67f423dd4b",
     "semantic_hash": ""
   },
   "test/features/food/food_edit_responsive_test.dart": {
@@ -10720,13 +10720,13 @@
     "semantic_hash": ""
   },
   "test/features/food/food_wire_contract_test.dart": {
-    "mtime": 1792421875.5657568,
-    "ast_hash": "f630369511fc50afd768672516e6d882",
+    "mtime": 1792487750.3244445,
+    "ast_hash": "aaf3d04a369cc9590036b67175861806",
     "semantic_hash": ""
   },
   "lib/features/food/data/food_overview_data.dart": {
-    "mtime": 1791903447.9223049,
-    "ast_hash": "40601ad0ead9b879d03e58e20c8d08be",
+    "mtime": 1792489843.3666427,
+    "ast_hash": "f55c7650a91142d1c0705363b7a0b0b5",
     "semantic_hash": ""
   },
   "lib/features/items/ui/widgets/item_date_field.dart": {
@@ -10980,8 +10980,8 @@
     "semantic_hash": ""
   },
   "test/features/supplies/supplies_ui_test.dart": {
-    "mtime": 1792450035.815181,
-    "ast_hash": "68a25f27b665ededc9091c533da9941a",
+    "mtime": 1792489783.0496068,
+    "ast_hash": "dbefe289d8c40d4c19fdaa9670af9610",
     "semantic_hash": ""
   },
   "docs/queue-reports/04-reports.md": {
@@ -11310,13 +11310,13 @@
     "semantic_hash": ""
   },
   "lib/core/pantry/widgets/pantry_categories_config.dart": {
-    "mtime": 1791914746.999044,
-    "ast_hash": "2266da2ad9456e202ee663d1a92449bd",
+    "mtime": 1792489605.195586,
+    "ast_hash": "08f905c0350261a524c95603fefbde71",
     "semantic_hash": ""
   },
   "lib/core/pantry/widgets/pantry_categories_view.dart": {
-    "mtime": 1791915012.1745434,
-    "ast_hash": "bd4e8ae4cda1c357c2a68fe8f694cbc2",
+    "mtime": 1792491953.2768152,
+    "ast_hash": "36d1fd4fd86e05d443f0c66bd999dcd9",
     "semantic_hash": ""
   },
   "lib/core/pantry/widgets/pantry_category_form.dart": {
@@ -11375,8 +11375,8 @@
     "semantic_hash": ""
   },
   "lib/features/food/ui/widgets/food_product_facts_card.dart": {
-    "mtime": 1792421816.0559726,
-    "ast_hash": "414651a79fff584a072f695f4dd25feb",
+    "mtime": 1792489206.9172597,
+    "ast_hash": "8b9e9ec21aa64c017d9ce2d5913f93c6",
     "semantic_hash": ""
   },
   "test/features/utilities/utilities_contract_form_screen_test.dart": {
@@ -11485,8 +11485,8 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/execution-progress.md": {
-    "mtime": 1792486641.4727762,
-    "ast_hash": "afe373577b856e67b19a0841a820e4da",
+    "mtime": 1792486756.7025836,
+    "ast_hash": "87bf4cec5d56111d9a676679b55092cd",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/wave-00-baseline.md": {
@@ -11600,8 +11600,8 @@
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_buttons.dart": {
-    "mtime": 1792478669.6262155,
-    "ast_hash": "bfecb743b5f889cb89eed209f65562d9",
+    "mtime": 1792490746.1326642,
+    "ast_hash": "c67a629c5b3e2cb7eec2f458a91f423c",
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_card.dart": {
@@ -11640,13 +11640,13 @@
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_sheet.dart": {
-    "mtime": 1792455717.5130405,
-    "ast_hash": "733212996aa88002066bf7a00133f58e",
+    "mtime": 1792491790.2481325,
+    "ast_hash": "137a590c0766c2e933559c824bbc4894",
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_text.dart": {
-    "mtime": 1792458579.9420607,
-    "ast_hash": "2795103fb72267e4b5e2d3605fdd2a63",
+    "mtime": 1792494227.7995546,
+    "ast_hash": "ccd643098c1c29589182d0a324ba124e",
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_toast.dart": {
@@ -11675,13 +11675,13 @@
     "semantic_hash": ""
   },
   "test/core/widgets/glass/overlays_test.dart": {
-    "mtime": 1792454673.9696896,
-    "ast_hash": "377a4bece3607c8aaab614be7398325b",
+    "mtime": 1792490811.1365495,
+    "ast_hash": "21820265243eee2040985e8e179cc753",
     "semantic_hash": ""
   },
   "test/core/widgets/glass/primitives_test.dart": {
-    "mtime": 1792458186.300295,
-    "ast_hash": "7835df19abd286e0a76b4e52a118f700",
+    "mtime": 1792490746.2751653,
+    "ast_hash": "575b88e6c863f50ca0bca3523db7e598",
     "semantic_hash": ""
   },
   "test/helpers/still_background.dart": {
@@ -11715,12 +11715,12 @@
     "semantic_hash": ""
   },
   "lib/features/shell/models/shell_layout.freezed.dart": {
-    "mtime": 1792458987.8584955,
+    "mtime": 1792487029.4870825,
     "ast_hash": "f5a3e59c93e05cfa84b83c4cc5ce24eb",
     "semantic_hash": ""
   },
   "lib/features/shell/models/shell_layout.g.dart": {
-    "mtime": 1792458987.9714954,
+    "mtime": 1792487029.5810826,
     "ast_hash": "f5ba3b48d9f112d2cb1ac031f476af5e",
     "semantic_hash": ""
   },
@@ -11765,8 +11765,8 @@
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/glass_top_bar.dart": {
-    "mtime": 1792463145.8066294,
-    "ast_hash": "45b8fd035ca7afba2e059e01fcbdf315",
+    "mtime": 1792493024.2252402,
+    "ast_hash": "00fee4c512f024dd21a6c780202a813c",
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/household_header.dart": {
@@ -11800,8 +11800,8 @@
     "semantic_hash": ""
   },
   "test/features/shell/glass_top_bar_test.dart": {
-    "mtime": 1792462166.3780603,
-    "ast_hash": "fd3a57f9b5a2b32b2430ff7cdd5876aa",
+    "mtime": 1792493030.2970636,
+    "ast_hash": "922af06b682cd956696715e96a4f8d80",
     "semantic_hash": ""
   },
   "test/features/shell/keyboard_shortcuts_dialog_test.dart": {
@@ -12072,6 +12072,326 @@
   ".superpowers/sdd/wave-07-inventory-core/task-7.5-report.md": {
     "mtime": 1792479463.8822777,
     "ast_hash": "1d7705c123d5d80063d92655b4e457f2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/pkg.sh": {
+    "mtime": 1792487102.4605317,
+    "ast_hash": "63c9d3981a813e2851e559298961a910",
+    "semantic_hash": ""
+  },
+  "lib/core/pantry/widgets/pantry_glass.dart": {
+    "mtime": 1792491815.15843,
+    "ast_hash": "c356360433668cc45045241e313ece64",
+    "semantic_hash": ""
+  },
+  "lib/features/food/data/food_recipe_matches_provider.dart": {
+    "mtime": 1792490810.8362014,
+    "ast_hash": "c9d962fcef2381eae1c0a4a7f43bf1fb",
+    "semantic_hash": ""
+  },
+  "lib/features/food/ui/expiry_format.dart": {
+    "mtime": 1792486856.2479615,
+    "ast_hash": "7238012b280835258ad5300645373c08",
+    "semantic_hash": ""
+  },
+  "lib/features/recipes/ui/cook_mode_screen.dart": {
+    "mtime": 1792494295.6047628,
+    "ast_hash": "3c3629c3aeb7e8f90c575d8769c660cf",
+    "semantic_hash": ""
+  },
+  "test/core/widgets/glass/fit_long_words_test.dart": {
+    "mtime": 1792492287.8364987,
+    "ast_hash": "f05ad7a01c3efaff8ade4565bfb1a3bc",
+    "semantic_hash": ""
+  },
+  "test/features/food/expiry_format_test.dart": {
+    "mtime": 1792486856.2509615,
+    "ast_hash": "58acdb265eba721fed4ec3e9d17cb2f4",
+    "semantic_hash": ""
+  },
+  "test/features/food/food_detail_redesign_test.dart": {
+    "mtime": 1792491030.63727,
+    "ast_hash": "9bfe8b22b946ca9a6157fa3585ab69ed",
+    "semantic_hash": ""
+  },
+  "test/features/food/pantry_lists_redesign_test.dart": {
+    "mtime": 1792492486.7027135,
+    "ast_hash": "4cbc7e587aaed23ee53614cbe8da2016",
+    "semantic_hash": ""
+  },
+  "test/features/food/pantry_redesign_test.dart": {
+    "mtime": 1792490850.8602238,
+    "ast_hash": "317428906fc84c49175dd590db07784d",
+    "semantic_hash": ""
+  },
+  "test/features/recipes/cook_mode_test.dart": {
+    "mtime": 1792494295.604885,
+    "ast_hash": "935186f925b3e1783d60c5eabd62e269",
+    "semantic_hash": ""
+  },
+  "test/features/recipes/recipes_redesign_test.dart": {
+    "mtime": 1792490161.4571466,
+    "ast_hash": "5ec32562848eab6cb3c3bd06b43ae06f",
+    "semantic_hash": ""
+  },
+  "test/features/recipes/recipes_secondary_redesign_test.dart": {
+    "mtime": 1792490991.7492363,
+    "ast_hash": "a0406bec7dda205131d16cfe45a2a0ec",
+    "semantic_hash": ""
+  },
+  "test/features/shopping/shopping_redesign_test.dart": {
+    "mtime": 1792489806.6126208,
+    "ast_hash": "113cb3475f3fba056ed54e7d071d472a",
+    "semantic_hash": ""
+  },
+  "test/features/shopping/shopping_secondary_redesign_test.dart": {
+    "mtime": 1792494327.6762946,
+    "ast_hash": "2dce8356609b5ea081a6c5f13faedbf4",
+    "semantic_hash": ""
+  },
+  "test/features/supplies/supply_detail_redesign_test.dart": {
+    "mtime": 1792494032.7942247,
+    "ast_hash": "c55fc4e9f45a0793715578e838238214",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/common-context.md": {
+    "mtime": 1792487132.9377174,
+    "ast_hash": "6d506a542fc078a4a5f9c832bf42d082",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/final-fix-brief.md": {
+    "mtime": 1792493922.5516353,
+    "ast_hash": "2250184ee4ed5701a073e99aa7061ad7",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/final-fix-report.md": {
+    "mtime": 1792494597.51626,
+    "ast_hash": "ff4e2450b894d566a3487d394b1f7c86",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/final-fix-rereview.md": {
+    "mtime": 1792494684.3332994,
+    "ast_hash": "169c740d98070394eace34675b4aa752",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/final-review.md": {
+    "mtime": 1792493892.5456283,
+    "ast_hash": "d53fd5825df9e2868e8e58712c196f3b",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/progress.md": {
+    "mtime": 1792494692.275128,
+    "ast_hash": "2000eeb4805653ef443b99b0e0c00626",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/rereview-instructions.md": {
+    "mtime": 1792487102.4617832,
+    "ast_hash": "b9ee489659dca24c8b13e5cfd44eadf5",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/reviewer-instructions.md": {
+    "mtime": 1792487242.8949747,
+    "ast_hash": "3acf579fcf798721f60bc2a03c646da0",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1-brief.md": {
+    "mtime": 1792487066.9811087,
+    "ast_hash": "b7a3968eb06fd76cb2d5aaae4192f9fd",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1a-brief.md": {
+    "mtime": 1792487189.6161945,
+    "ast_hash": "c3291cbc67205136122f9deb927722dc",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1a-report.md": {
+    "mtime": 1792491067.8813455,
+    "ast_hash": "a7c42f71fbaab9ff46e6e7e243c27eaa",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1a-rereview-r1.md": {
+    "mtime": 1792491146.8663898,
+    "ast_hash": "f2150276f13842954dc89e625cea4739",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1a-review.md": {
+    "mtime": 1792490348.6800456,
+    "ast_hash": "6951398ec797b68d0638bf22bc0b32a1",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1b-brief.md": {
+    "mtime": 1792487189.6221945,
+    "ast_hash": "ed2faea3f0bd32a0ba8b23350a4d5bf3",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1b-report.md": {
+    "mtime": 1792493194.5561216,
+    "ast_hash": "1b5dbc8e3f1801577dd6bccabbfb17ac",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1b-rereview-r1.md": {
+    "mtime": 1792493002.0825713,
+    "ast_hash": "9538fe61787b2b614f423e983221b074",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1b-rereview-r2.md": {
+    "mtime": 1792493248.7141595,
+    "ast_hash": "12f985b8a667def356de51b9dcc41252",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.1b-review.md": {
+    "mtime": 1792491697.9996512,
+    "ast_hash": "a108315f18f28e7878ae380552e9db46",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2-brief.md": {
+    "mtime": 1792487067.0061088,
+    "ast_hash": "57fdd06887662938ab3c5823bac18956",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2a-brief.md": {
+    "mtime": 1792487189.6271944,
+    "ast_hash": "790c4f63232bb88505af156ad0f377a2",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2a-report.md": {
+    "mtime": 1792491100.3263636,
+    "ast_hash": "e4edc9bcffbf9b439d4257ecaa4a1d66",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2a-rereview-r1.md": {
+    "mtime": 1792491013.0103147,
+    "ast_hash": "d8ba790dfffe2ddd4acab02ca2f7d7a3",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2a-rereview-r2.md": {
+    "mtime": 1792491135.9763837,
+    "ast_hash": "41fb6f163b189827570940ae4ae9d4d5",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2a-review.md": {
+    "mtime": 1792490720.870583,
+    "ast_hash": "c8b77fce9b79e932d6d5cb81f606a1d4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2b-brief.md": {
+    "mtime": 1792487189.6321945,
+    "ast_hash": "764a4ef3e9d73cac8b26b3698eaebc26",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2b-report.md": {
+    "mtime": 1792489118.2912028,
+    "ast_hash": "aad1d0e1824752f245208c2d3991836a",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2b-rereview-r1.md": {
+    "mtime": 1792489184.125245,
+    "ast_hash": "994e1f105949e137d2631b0bff8d66ab",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.2b-review.md": {
+    "mtime": 1792488983.2482815,
+    "ast_hash": "b5d3941da097eddf55351e7739566918",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3-brief.md": {
+    "mtime": 1792487067.0311089,
+    "ast_hash": "2e699ef053bd49ff21570a4f0a049edf",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3a-brief.md": {
+    "mtime": 1792487189.6361945,
+    "ast_hash": "ff2dac34114b0a2c1fccc98e0f4cf27f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3a-report.md": {
+    "mtime": 1792490012.3707428,
+    "ast_hash": "31ba9c90f79333a91f710c7f7129ecf4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3a-rereview-r1.md": {
+    "mtime": 1792490082.6654866,
+    "ast_hash": "2ab8590238ad633b24bcc942f5b9be59",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3a-review.md": {
+    "mtime": 1792489551.6084697,
+    "ast_hash": "b92e2e3c89374cfaf9cccea8025d6884",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3b-brief.md": {
+    "mtime": 1792487189.6411946,
+    "ast_hash": "e0dd1a3e751b102c33287938cfc86c0d",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3b-report.md": {
+    "mtime": 1792490331.9849324,
+    "ast_hash": "f61e7a14d169efc5ea749cef86b08493",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3b-rereview-r1.md": {
+    "mtime": 1792490048.7507644,
+    "ast_hash": "1c4d10af3ee827deccb7a61db104c4e1",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3b-rereview-r2.md": {
+    "mtime": 1792490453.9168174,
+    "ast_hash": "eb11fc083499a997c7974065fea9a298",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.3b-review.md": {
+    "mtime": 1792489383.6152344,
+    "ast_hash": "2e4e525a362b8c1750ec07bcbbfd95bc",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4-brief.md": {
+    "mtime": 1792487067.0571089,
+    "ast_hash": "6eb638396b90a747f85074a4918eda98",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4a-brief.md": {
+    "mtime": 1792487189.6451945,
+    "ast_hash": "e0f0212130c90a8a5ec2d25fd4c1e68b",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4a-report.md": {
+    "mtime": 1792490226.1008697,
+    "ast_hash": "d61b3718f27ad78d20ca43aef0b109c5",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4a-rereview-r1.md": {
+    "mtime": 1792490305.8871818,
+    "ast_hash": "0b8c96a5006cf1f873736a5f640edd8f",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4a-review.md": {
+    "mtime": 1792490037.2012587,
+    "ast_hash": "f2c371a82684518189179f9fb0c124d0",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4b-brief.md": {
+    "mtime": 1792487189.6491945,
+    "ast_hash": "26681934fc94a93190568d6a1f1d8c26",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4b-report.md": {
+    "mtime": 1792491110.4673693,
+    "ast_hash": "0cbc393483e5f108740429961c41c468",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4b-rereview-r1.md": {
+    "mtime": 1792490710.9859152,
+    "ast_hash": "b8907b1eb6d0fadabc828837fb9d901c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4b-rereview-r2.md": {
+    "mtime": 1792491184.3774107,
+    "ast_hash": "0835edd3b0a70f31aa7c636c4e1e9b26",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-08-food-and-shopping/task-8.4b-review.md": {
+    "mtime": 1792489739.141596,
+    "ast_hash": "530f6f018c65290369c24f732ba6e3d0",
     "semantic_hash": ""
   }
 }

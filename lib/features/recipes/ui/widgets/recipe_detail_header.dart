@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/recipe_models.dart';
@@ -10,23 +12,27 @@ import 'recipe_detail_sections.dart';
 import 'recipe_readiness_badge.dart';
 import 'recipe_tag_row.dart';
 
-/// Hero of the recipe detail screen: cover photo, title, meta chips (readiness,
-/// category, source), tags, description and the time/servings stats.
-///
-/// Compact widths stack the cover above the text; wider ones put them side
-/// by side.
+/// Top of the recipe detail hero (`hoomi-details1.jsx:217-220`): photo,
+/// [HeroTitle] with time / people / cuisine / kcal pills, then the
+/// readiness, category and source chips and the tags.
 class RecipeDetailHeader extends StatelessWidget {
   const RecipeDetailHeader({
     super.key,
     required this.recipe,
-    required this.compact,
+    required this.servings,
+    required this.showReadiness,
     required this.onOpenCover,
     required this.onOpenSource,
     this.onTagTap,
   });
 
   final RecipeOut recipe;
-  final bool compact;
+
+  /// Servings the ingredients are scaled to (the "people" pill).
+  final int servings;
+
+  /// False when no pantry module is usable.
+  final bool showReadiness;
   final VoidCallback onOpenCover;
 
   /// Opens the recipe's source website; only used when it has a URL.
@@ -39,88 +45,76 @@ class RecipeDetailHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final textTheme = theme.textTheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final hasCover = recipe.coverUrl != null;
-
-    final textBlock = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            recipe.name,
-            style: (compact ? textTheme.headlineMedium : textTheme.displaySmall)
-                ?.copyWith(
-                  color: colors.ink,
-                  fontWeight: FontWeight.w700,
-                  height: 1.1,
-                ),
-          ),
+    final numberFormat = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    final totalTime = recipe.prepTime + recipe.cookTime;
+    final cuisine = recipe.cuisine?.trim() ?? '';
+    final description = recipe.description.trim();
+    final source = _sourceChip(colors, l10n);
+    final chips = [
+      if (showReadiness) RecipeReadinessBadge(readiness: recipe.readiness),
+      if (recipe.category != null)
+        RecipeDetailMetaChip(
+          label: recipe.category!.name,
+          icon: Icons.bookmark_outline_rounded,
+          background: colors.surfaceAlt,
+          foreground: colors.inkSoft,
         ),
-        const SizedBox(height: HoomiSpacing.sm),
-        Wrap(
-          spacing: HoomiSpacing.xs,
-          runSpacing: HoomiSpacing.xs,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            RecipeReadinessBadge(readiness: recipe.readiness),
-            if (recipe.category != null)
-              RecipeDetailMetaChip(
-                label: recipe.category!.name,
-                icon: Icons.bookmark_outline_rounded,
-                background: colors.surfaceAlt,
-                foreground: colors.inkSoft,
+      ?source,
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (recipe.coverUrl != null)
+          _Cover(
+            recipe: recipe,
+            label: l10n.recipeDetailOpenCoverPhoto,
+            onTap: onOpenCover,
+          )
+        else
+          HPlaceholder(label: l10n.recipeListFoodPhoto, height: 210),
+        HeroTitle(
+          title: recipe.name,
+          subtitle: description.isEmpty ? null : description,
+          chips: [
+            if (totalTime > 0)
+              HPill(
+                icon: Icons.schedule_rounded,
+                label: l10n.recipeMinutesShort(totalTime),
               ),
-            ?_sourceChip(colors, l10n),
+            if (servings > 0)
+              HPill(
+                icon: Icons.group_rounded,
+                label: l10n.recipeDetailPeopleCount(servings),
+              ),
+            if (cuisine.isNotEmpty)
+              HPill(icon: Icons.public_rounded, label: cuisine),
+            if (recipe.calories != null)
+              HPill(
+                icon: Icons.bolt_rounded,
+                label:
+                    '${numberFormat.format(recipe.calories)} '
+                    '${l10n.recipeDetailStatCalories}',
+              ),
           ],
         ),
+        if (chips.isNotEmpty) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: chips,
+          ),
+        ],
         if (recipe.tags.isNotEmpty) ...[
           const SizedBox(height: HoomiSpacing.sm),
           RecipeTagRow(tags: recipe.tags, onTagTap: onTagTap),
         ],
-        if (recipe.description.trim().isNotEmpty) ...[
-          const SizedBox(height: HoomiSpacing.md),
-          Text(
-            recipe.description.trim(),
-            style: textTheme.bodyLarge?.copyWith(
-              color: colors.inkSoft,
-              height: 1.5,
-            ),
-          ),
-        ],
-        const SizedBox(height: HoomiSpacing.md),
-        RecipeDetailStatsGrid(stats: _stats(context, l10n)),
-      ],
-    );
-
-    if (!hasCover) return textBlock;
-
-    final cover = _Cover(
-      recipe: recipe,
-      label: l10n.recipeDetailOpenCoverPhoto,
-      onTap: onOpenCover,
-    );
-
-    if (compact) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          cover,
-          const SizedBox(height: HoomiSpacing.lg),
-          textBlock,
-        ],
-      );
-    }
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(flex: 5, child: cover),
-        const SizedBox(width: HoomiSpacing.xl),
-        Expanded(flex: 4, child: textBlock),
       ],
     );
   }
@@ -161,51 +155,6 @@ class RecipeDetailHeader extends StatelessWidget {
       foreground: colors.accentDeep,
     );
   }
-
-  List<RecipeDetailStat> _stats(BuildContext context, AppLocalizations l10n) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final numberFormat = NumberFormat.decimalPattern(locale);
-    final totalTime = recipe.prepTime + recipe.cookTime;
-    final cuisine = recipe.cuisine?.trim() ?? '';
-    return [
-      if (recipe.servings > 0)
-        RecipeDetailStat(
-          icon: Icons.people_outline_rounded,
-          label: l10n.recipeDetailServings,
-          value: numberFormat.format(recipe.servings),
-        ),
-      if (recipe.prepTime > 0)
-        RecipeDetailStat(
-          icon: Icons.content_cut_rounded,
-          label: l10n.recipeDetailPrep,
-          value: l10n.recipeMinutesShort(recipe.prepTime),
-        ),
-      if (recipe.cookTime > 0)
-        RecipeDetailStat(
-          icon: Icons.local_fire_department_outlined,
-          label: l10n.recipeDetailCook,
-          value: l10n.recipeMinutesShort(recipe.cookTime),
-        ),
-      if (recipe.prepTime > 0 && recipe.cookTime > 0)
-        RecipeDetailStat(
-          icon: Icons.schedule_rounded,
-          label: l10n.recipeDetailStatTotalTime,
-          value: l10n.recipeMinutesShort(totalTime),
-        ),
-      if (cuisine.isNotEmpty)
-        RecipeDetailStat(
-          icon: Icons.public_outlined,
-          label: l10n.recipeDetailStatCuisine,
-          value: cuisine,
-        ),
-      if (recipe.calories != null)
-        RecipeDetailStat(
-          icon: Icons.bolt_outlined,
-          label: l10n.recipeDetailStatCalories,
-          value: numberFormat.format(recipe.calories),
-        ),
-    ];
-  }
 }
 
 class _Cover extends StatelessWidget {
@@ -228,7 +177,7 @@ class _Cover extends StatelessWidget {
       onTap: onTap,
       child: ExcludeSemantics(
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+          borderRadius: BorderRadius.circular(context.glass.radius),
           child: ColoredBox(
             color: colors.surfaceAlt,
             child: AspectRatio(

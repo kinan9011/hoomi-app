@@ -1,6 +1,35 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+
+/// Turns the platform wakelock on or off. Best effort: the plugin is
+/// missing on some platforms and in tests. Replaceable in tests.
+@visibleForTesting
+Future<void> Function(bool enable) recipeWakelockToggle = (enable) async {
+  try {
+    await WakelockPlus.toggle(enable: enable);
+  } catch (_) {}
+};
+
+/// Keeps the screen awake while at least one holder (the detail's
+/// tick-off session, cook mode) wants it; only the last release turns the
+/// wakelock off, so leaving cook mode doesn't drop the detail's lock.
+abstract final class RecipeWakelock {
+  static int _holders = 0;
+
+  static void acquire() {
+    if (_holders++ == 0) unawaited(recipeWakelockToggle(true));
+  }
+
+  static void release() {
+    if (_holders == 0) return;
+    if (--_holders == 0) unawaited(recipeWakelockToggle(false));
+  }
+
+  @visibleForTesting
+  static void reset() => _holders = 0;
+}
 
 /// UI-only cooking progress for one open recipe: ticked-off ingredients,
 /// completed steps and running step timers.

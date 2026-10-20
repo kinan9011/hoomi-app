@@ -2,27 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/routing/adaptive_shell.dart';
+import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
-import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../core/pantry/pantry_enums.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/shopping_repository.dart';
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_aisle_row.dart';
 import 'widgets/shopping_store_form_sheet.dart';
 import 'widgets/shopping_store_header_card.dart';
+import 'widgets/shopping_ui_helpers.dart';
 import 'widgets/store_aisle_category_map_sheet.dart';
 
+/// Store detail (Detail pattern): colour-washed hero with Edit / Delete, then
+/// aisles, the category-to-aisle mapping and the lists using the store.
 class ShoppingStoreDetailScreen extends ConsumerStatefulWidget {
+  /// [showAppBar] is kept for the route factory; the glass top bar is always
+  /// drawn (the shell leaves it to the screen).
   const ShoppingStoreDetailScreen({
     super.key,
     required this.storeId,
@@ -91,27 +95,18 @@ class _ShoppingStoreDetailScreenState
         .where((candidate) => candidate.id == widget.storeId)
         .firstOrNull;
 
+    // The top bar stays in every state so Back is always there.
     return Scaffold(
-      appBar: widget.showAppBar ? AppBar(leading: shellLeading(context)) : null,
-      body: HoomiFoldAwarePane(
-        child: SafeArea(
-          top: !widget.showAppBar,
-          child: HoomiOneUiResponsiveContent(
-            maxWidth: 1200,
-            child: RefreshIndicator(
-              onRefresh: _loadStore,
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: _buildSlivers(context, state.status, store),
-              ),
-            ),
-          ),
-        ),
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: _loadStore,
+        children: _buildChildren(context, state.status, store),
       ),
     );
   }
 
-  List<Widget> _buildSlivers(
+  List<Widget> _buildChildren(
     BuildContext context,
     ShoppingStoresStatus status,
     StoreOut? store,
@@ -125,40 +120,20 @@ class _ShoppingStoreDetailScreenState
     final failed = detailFailed || status == ShoppingStoresStatus.failure;
 
     if (store == null && !notFound && (_isLoadingDetail || !failed)) {
-      return <Widget>[
-        SliverPadding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.xl,
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-          ),
-          sliver: SliverToBoxAdapter(
-            child: _FallbackPageHeader(title: l10n.shoppingStoreTitle),
-          ),
-        ),
-        SliverFillRemaining(
-          hasScrollBody: false,
+      return [
+        BigTitle(title: l10n.shoppingStoreTitle, module: HoomiModule.shopping),
+        SizedBox(
+          height: 320,
           child: LoadingView(message: l10n.shoppingLoadingStore),
         ),
       ];
     }
 
     if (store == null) {
-      return <Widget>[
-        SliverPadding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.xl,
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-          ),
-          sliver: SliverToBoxAdapter(
-            child: _FallbackPageHeader(title: l10n.shoppingStoreTitle),
-          ),
-        ),
-        SliverFillRemaining(
-          hasScrollBody: false,
+      return [
+        BigTitle(title: l10n.shoppingStoreTitle, module: HoomiModule.shopping),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 320),
           child: ErrorView(
             message: notFound
                 ? l10n.shoppingStoreNotFound
@@ -177,71 +152,59 @@ class _ShoppingStoreDetailScreenState
     final actionsDisabled =
         _isAisleMutationInProgress || _isStoreMutationInProgress;
 
-    return <Widget>[
-      SliverPadding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          HoomiSpacing.xl,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-        ),
-        sliver: SliverToBoxAdapter(
-          child: ShoppingStoreHeaderCard(store: store),
-        ),
-      ),
-      SliverPadding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          0,
-          HoomiSpacing.md,
-          HoomiSpacing.md,
-        ),
-        sliver: SliverToBoxAdapter(
-          child: _StoreActionBar(
-            disabled: actionsDisabled,
-            onEdit: () => _showEditSheet(context, store),
-            onDelete: () => _deleteStore(store),
-          ),
-        ),
-      ),
-      if (status == ShoppingStoresStatus.loading || _isLoadingDetail)
-        const SliverToBoxAdapter(child: LinearProgressIndicator(minHeight: 2)),
-      // Only the detail fetch matters once the store is on screen; a failed
-      // list refresh elsewhere must not flag this page.
-      if (detailFailed)
-        SliverPadding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            0,
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-          ),
-          sliver: SliverToBoxAdapter(
-            child: HoomiInlineErrorBanner(
-              message: l10n.shoppingStoresLoadFailure,
-              retryLabel: l10n.shoppingRetry,
-              onRetry: _loadStore,
+    return [
+      DetailLayout(
+        hero: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ShoppingStoreHeaderCard(store: store),
+            const SizedBox(height: 14),
+            _StoreActionBar(
+              disabled: actionsDisabled,
+              onEdit: () => _showEditSheet(context, store),
+              onDelete: () => _deleteStore(store),
             ),
-          ),
+            if (status == ShoppingStoresStatus.loading || _isLoadingDetail)
+              const Padding(
+                padding: EdgeInsets.only(top: 14),
+                child: LinearProgressIndicator(
+                  minHeight: 2,
+                  borderRadius: BorderRadius.all(Radius.circular(4)),
+                ),
+              ),
+            // Only the detail fetch matters once the store is on screen; a
+            // failed list refresh elsewhere must not flag this page.
+            if (detailFailed)
+              Padding(
+                padding: const EdgeInsets.only(top: 14),
+                child: HoomiInlineErrorBanner(
+                  message: l10n.shoppingStoresLoadFailure,
+                  retryLabel: l10n.shoppingRetry,
+                  onRetry: _loadStore,
+                ),
+              ),
+          ],
         ),
-      SliverPadding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: HoomiSpacing.md,
-        ),
-        sliver: SliverToBoxAdapter(
-          child: _StoreDetailContent(
+        body: [
+          SecTitle(title: l10n.shoppingAislesTitle),
+          _AislesPanel(
             store: store,
-            mappedCategoryCount: mappedCategoryCount,
-            aisleMutationInProgress: _isAisleMutationInProgress,
+            mutationInProgress: _isAisleMutationInProgress,
             onReorder: (oldIndex, newIndex) =>
                 _reorderAisles(store, oldIndex, newIndex),
             onDeleteAisle: (index) => _deleteAisle(store, index),
             onAddAisle: actionsDisabled ? null : () => _addAisle(store),
-            onEditMapping: () => _openMappingEditor(context, store),
           ),
-        ),
+          SecTitle(title: l10n.shoppingAisleMappingTitle),
+          _MappingPanel(
+            mappedCategoryCount: mappedCategoryCount,
+            hasAisles: store.aisles.isNotEmpty,
+            onEdit: () => _openMappingEditor(context, store),
+          ),
+          SecTitle(title: l10n.shoppingStoreListsTitle),
+          _StoreListsPanel(storeId: store.id),
+        ],
       ),
-      const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
     ];
   }
 
@@ -467,25 +430,6 @@ class _ShoppingStoreDetailScreenState
   }
 }
 
-class _FallbackPageHeader extends StatelessWidget {
-  const _FallbackPageHeader({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      header: true,
-      child: Text(
-        title,
-        style: Theme.of(
-          context,
-        ).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w700),
-      ),
-    );
-  }
-}
-
 class _StoreActionBar extends StatelessWidget {
   const _StoreActionBar({
     required this.disabled,
@@ -500,95 +444,22 @@ class _StoreActionBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Wrap(
-      spacing: HoomiSpacing.sm,
-      runSpacing: HoomiSpacing.sm,
+      spacing: 10,
+      runSpacing: 10,
       children: [
-        FilledButton.tonalIcon(
+        HButton.tonal(
+          icon: Icons.edit_outlined,
+          label: l10n.shoppingEditStore,
           onPressed: disabled ? null : onEdit,
-          icon: const Icon(Icons.edit_outlined),
-          label: Text(l10n.shoppingEditStore),
         ),
-        OutlinedButton.icon(
+        HButton.danger(
+          icon: Icons.delete_outline_rounded,
+          label: l10n.shoppingDeleteStore,
           onPressed: disabled ? null : onDelete,
-          style: OutlinedButton.styleFrom(foregroundColor: colors.danger),
-          icon: const Icon(Icons.delete_outline),
-          label: Text(l10n.shoppingDeleteStore),
         ),
       ],
-    );
-  }
-}
-
-class _StoreDetailContent extends StatelessWidget {
-  const _StoreDetailContent({
-    required this.store,
-    required this.mappedCategoryCount,
-    required this.aisleMutationInProgress,
-    required this.onReorder,
-    required this.onDeleteAisle,
-    required this.onAddAisle,
-    required this.onEditMapping,
-  });
-
-  final StoreOut store;
-  final int mappedCategoryCount;
-  final bool aisleMutationInProgress;
-  final void Function(int oldIndex, int newIndex) onReorder;
-  final ValueChanged<int> onDeleteAisle;
-  final VoidCallback? onAddAisle;
-  final VoidCallback onEditMapping;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final aisles = _AislesPanel(
-          store: store,
-          mutationInProgress: aisleMutationInProgress,
-          onReorder: onReorder,
-          onDeleteAisle: onDeleteAisle,
-          onAddAisle: onAddAisle,
-        );
-        final mapping = _MappingPanel(
-          mappedCategoryCount: mappedCategoryCount,
-          hasAisles: store.aisles.isNotEmpty,
-          onEdit: onEditMapping,
-        );
-
-        if (constraints.maxWidth < 840) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              aisles,
-              const SizedBox(height: HoomiSpacing.md),
-              mapping,
-              const SizedBox(height: HoomiSpacing.md),
-              _StoreListsPanel(storeId: store.id),
-            ],
-          );
-        }
-
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(flex: 2, child: aisles),
-            const SizedBox(width: HoomiSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  mapping,
-                  const SizedBox(height: HoomiSpacing.md),
-                  _StoreListsPanel(storeId: store.id),
-                ],
-              ),
-            ),
-          ],
-        );
-      },
     );
   }
 }
@@ -610,104 +481,69 @@ class _AislesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: colors.hairlineSoft),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SectionHeader(label: l10n.shoppingAislesTitle),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        l10n.shoppingStoreManageDescription,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.sm),
-                IconButton(
-                  onPressed: onAddAisle,
-                  tooltip: l10n.shoppingStoreAddAisleTitle,
-                  icon: const Icon(Icons.add),
-                ),
-              ],
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.shoppingStoreManageDescription,
+            style: hText(context, 14, color: g.inkSoft),
+          ),
+          const SizedBox(height: 12),
+          if (mutationInProgress)
+            const Padding(
+              padding: EdgeInsetsDirectional.only(bottom: 8),
+              child: LinearProgressIndicator(minHeight: 2),
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            if (mutationInProgress)
-              const Padding(
-                padding: EdgeInsetsDirectional.only(bottom: HoomiSpacing.sm),
-                child: LinearProgressIndicator(minHeight: 2),
+          if (store.aisles.isEmpty)
+            Padding(
+              padding: const EdgeInsetsDirectional.symmetric(vertical: 16),
+              child: Column(
+                children: [
+                  Icon(Icons.view_agenda_outlined, size: 40, color: g.inkMuted),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.shoppingNoAislesMessage,
+                    textAlign: TextAlign.center,
+                    style: hText(context, 14, color: g.inkSoft),
+                  ),
+                ],
               ),
-            if (store.aisles.isEmpty)
-              Padding(
-                padding: const EdgeInsetsDirectional.symmetric(
-                  vertical: HoomiSpacing.lg,
-                ),
-                child: Column(
-                  children: [
-                    Icon(
-                      Icons.view_agenda_outlined,
-                      size: 40,
-                      color: colors.inkMuted,
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Text(
-                      l10n.shoppingNoAislesMessage,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.inkMuted,
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    FilledButton.tonalIcon(
-                      onPressed: onAddAisle,
-                      icon: const Icon(Icons.add),
-                      label: Text(l10n.shoppingStoreAddAisleTitle),
-                    ),
-                  ],
-                ),
-              )
-            else
-              ReorderableListView.builder(
-                buildDefaultDragHandles: false,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: store.aisles.length,
-                onReorder: mutationInProgress ? (_, _) {} : onReorder,
-                itemBuilder: (context, index) {
-                  final aisle = store.aisles[index];
-                  return ShoppingAisleRow(
-                    // Index-qualified: legacy aisles may share an empty id.
-                    key: ValueKey('${aisle.id}-$index'),
-                    aisle: aisle,
-                    reorderIndex: index,
-                    reorderEnabled: !mutationInProgress,
-                    deleteEnabled: !mutationInProgress,
-                    onDelete: () => onDeleteAisle(index),
-                  );
-                },
-              ),
-          ],
-        ),
+            )
+          else
+            ReorderableListView.builder(
+              buildDefaultDragHandles: false,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: store.aisles.length,
+              onReorder: mutationInProgress ? (_, _) {} : onReorder,
+              itemBuilder: (context, index) {
+                final aisle = store.aisles[index];
+                return ShoppingAisleRow(
+                  // Index-qualified: legacy aisles may share an empty id.
+                  key: ValueKey('${aisle.id}-$index'),
+                  aisle: aisle,
+                  reorderIndex: index,
+                  reorderEnabled: !mutationInProgress,
+                  deleteEnabled: !mutationInProgress,
+                  onDelete: () => onDeleteAisle(index),
+                );
+              },
+            ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: HButton.tonal(
+              icon: Icons.add_rounded,
+              label: l10n.shoppingStoreAddAisleTitle,
+              tooltip: l10n.shoppingStoreAddAisleTitle,
+              onPressed: onAddAisle,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -737,65 +573,53 @@ class _StoreListsPanel extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final lists = ref.watch(_storeListsProvider(storeId));
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: colors.hairlineSoft),
+    return lists.when(
+      loading: () => const LinearProgressIndicator(),
+      error: (_, _) => HoomiInlineErrorBanner(
+        message: l10n.shoppingListsLoadFailure,
+        retryLabel: l10n.shoppingRetry,
+        onRetry: () => ref.invalidate(_storeListsProvider(storeId)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SectionHeader(label: l10n.shoppingStoreListsTitle),
-            const SizedBox(height: HoomiSpacing.xs),
-            lists.when(
-              loading: () => const LinearProgressIndicator(),
-              error: (_, _) => HoomiInlineErrorBanner(
-                message: l10n.shoppingListsLoadFailure,
-                retryLabel: l10n.shoppingRetry,
-                onRetry: () => ref.invalidate(_storeListsProvider(storeId)),
+      data: (items) => items.isEmpty
+          ? GlassCard(
+              child: Text(
+                l10n.shoppingStoreListsEmpty,
+                style: hText(context, 14, color: g.inkSoft),
               ),
-              data: (items) => items.isEmpty
-                  ? Text(
-                      l10n.shoppingStoreListsEmpty,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.inkMuted,
-                      ),
-                    )
-                  : Column(
-                      children: [
-                        for (final list in items)
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: const Icon(Icons.checklist_outlined),
-                            title: Text(
-                              list.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: Text(
-                              l10n.shoppingHeaderCheckedCount(
-                                list.checkedCount,
-                                list.itemCount,
-                              ),
-                            ),
-                            onTap: () => context.push(
-                              Routes.shoppingListDetail_(id: list.id),
-                            ),
-                          ),
-                      ],
+            )
+          : GlassList(
+              children: [
+                for (final list in items)
+                  HRow(
+                    leading: HThumb(
+                      icon: Icons.checklist_rounded,
+                      hue: HoomiModule.shopping.hue,
+                      size: 44,
                     ),
+                    title: Text(
+                      list.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      l10n.shoppingHeaderCheckedCount(
+                        list.checkedCount,
+                        list.itemCount,
+                      ),
+                    ),
+                    trailing: Icon(
+                      shoppingForwardIcon(context),
+                      color: g.inkMuted,
+                    ),
+                    onTap: () =>
+                        context.push(Routes.shoppingListDetail_(id: list.id)),
+                  ),
+              ],
             ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -813,48 +637,54 @@ class _MappingPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: colors.hairlineSoft),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Icon(Icons.account_tree_outlined, size: 32, color: colors.accent),
-            const SizedBox(height: HoomiSpacing.md),
-            SectionHeader(label: l10n.shoppingAisleMappingTitle),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              l10n.shoppingAisleMappingDescription,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.inkMuted,
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              HThumb(
+                icon: Icons.account_tree_outlined,
+                hue: HoomiModule.shopping.hue,
+                size: 44,
               ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              hasAisles
-                  ? l10n.shoppingMappedCategoriesCount(mappedCategoryCount)
-                  : l10n.shoppingNoAislesToMap,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: colors.inkMuted,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.shoppingAisleMappingDescription,
+                      style: hText(context, 14, color: g.inkSoft),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      hasAisles
+                          ? l10n.shoppingMappedCategoriesCount(
+                              mappedCategoryCount,
+                            )
+                          : l10n.shoppingNoAislesToMap,
+                      style: hText(context, 14, weight: FontWeight.w700),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            FilledButton.tonalIcon(
+            ],
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: HButton.tonal(
+              icon: Icons.tune_rounded,
+              label: l10n.shoppingEdit,
               onPressed: hasAisles ? onEdit : null,
-              icon: const Icon(Icons.tune),
-              label: Text(l10n.shoppingEdit),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

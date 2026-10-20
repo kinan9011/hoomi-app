@@ -10,7 +10,10 @@ import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/generated/manifest.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/meal_plan_calendar_controller.dart';
 import '../models/recipe_models.dart';
 import 'widgets/meal_plan_date_range_picker.dart';
@@ -21,7 +24,7 @@ import 'widgets/meal_plan_shared.dart';
 /// a day sheet to add/edit/remove meals, and bulk "add to shopping list".
 ///
 /// Deeper page (manifest: show_drawer/show_back_button false), so it draws
-/// its own AppBar and GoRouter supplies Back.
+/// its own glass top bar and GoRouter supplies Back.
 class MealPlanCalendarScreen extends ConsumerStatefulWidget {
   const MealPlanCalendarScreen({super.key, required this.showAppBar});
 
@@ -36,7 +39,7 @@ class _MealPlanCalendarScreenState
     extends ConsumerState<MealPlanCalendarScreen> {
   static final DateTime _firstAvailableDay = DateTime(2020, 1, 1);
   static final DateTime _lastAvailableDay = DateTime(2030, 12, 31);
-  static const double _wideBreakpoint = 840;
+  static const double _wideBreakpoint = 800;
 
   late DateTime _focusedDay;
   DateTime? _selectedDay;
@@ -123,11 +126,6 @@ class _MealPlanCalendarScreenState
       useSafeArea: true,
       showDragHandle: false,
       constraints: const BoxConstraints(maxWidth: 720),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       routeSettings: RouteSettings(name: l10n.mealPlanDaySheetRouteName),
       builder: (sheetContext) => MealPlanDaySheet(
         selectedDate: date,
@@ -188,108 +186,110 @@ class _MealPlanCalendarScreenState
     final l10n = AppLocalizations.of(context)!;
     final mediaQuery = MediaQuery.of(context);
 
+    final top = widget.showAppBar
+        ? shellTopBar(
+            context,
+            actions: [
+              HIconButton(
+                label: _format == CalendarFormat.month
+                    ? l10n.mealPlanShowWeek
+                    : l10n.mealPlanShowMonth,
+                icon: _format == CalendarFormat.month
+                    ? Icons.view_week_outlined
+                    : Icons.calendar_view_month_outlined,
+                onPressed: _toggleFormat,
+              ),
+              HIconButton(
+                label: l10n.mealPlanToday,
+                icon: Icons.today_outlined,
+                onPressed: _showToday,
+              ),
+            ],
+          )
+        : null;
+
     return Scaffold(
-      appBar: widget.showAppBar
-          ? AppBar(
-              title: Text(l10n.mealPlanTitle),
-              actions: [
-                IconButton(
-                  tooltip: _format == CalendarFormat.month
-                      ? l10n.mealPlanShowWeek
-                      : l10n.mealPlanShowMonth,
-                  icon: Icon(
-                    _format == CalendarFormat.month
-                        ? Icons.view_week_outlined
-                        : Icons.calendar_view_month_outlined,
-                  ),
-                  onPressed: _toggleFormat,
-                ),
-                IconButton(
-                  tooltip: l10n.mealPlanToday,
-                  icon: const Icon(Icons.today_outlined),
-                  onPressed: _showToday,
-                ),
-                const SizedBox(width: HoomiSpacing.xs),
-              ],
-            )
-          : null,
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'meal-plan-add',
+      backgroundColor: Colors.transparent,
+      floatingActionButton: HFab(
+        label: l10n.mealPlanAddMeal,
         onPressed: _openSelectedOrToday,
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l10n.mealPlanAddMeal),
       ),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = constraints.maxWidth;
-            final useWideLayout =
-                width >= _wideBreakpoint &&
-                !_hasVerticalObstruction(mediaQuery);
-            final horizontalPadding = width < 600
-                ? HoomiSpacing.md
-                : HoomiSpacing.xl;
+      body: GlassScreen(
+        top: top,
+        onRefresh: () => ref
+            .read(mealPlanCalendarControllerProvider(_rangeKey).notifier)
+            .refresh(),
+        children: [
+          BigTitle(
+            title: l10n.mealPlanTitle,
+            subtitle: l10n.mealPlanSubtitle,
+            module: HoomiModule.recipes,
+          ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final useWideLayout =
+                  constraints.maxWidth >= _wideBreakpoint &&
+                  !_hasVerticalObstruction(mediaQuery);
 
-            final calendar = _buildCalendarCard(
-              state,
-              range,
-              startingDay,
-              colors,
-              l10n,
-            );
-            final legend = _Legend(colors: colors);
-            final status = _buildStatusPanel(state, colors, l10n);
-            final agenda = state.entries.isEmpty
-                ? null
-                : _Agenda(
-                    entries: state.entries,
-                    onOpenDay: _openDay,
-                    onOpenRecipe: _openRecipe,
-                  );
-            final bulk = state.entries.isEmpty
-                ? null
-                : MealPlanDateRangePicker(
-                    key: ValueKey('meal-plan-bulk-$_rangeKey'),
-                    initialRange: _bulkInitialRange(range),
-                    visibleEntries: state.entries,
-                  );
-
-            final Widget content;
-            if (useWideLayout) {
-              content = Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 3,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        calendar,
-                        const SizedBox(height: HoomiSpacing.md),
-                        legend,
-                        if (bulk != null) ...[
-                          const SizedBox(height: HoomiSpacing.xl),
-                          bulk,
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.xl),
-                  Expanded(
-                    flex: 2,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [?status, ?agenda],
-                    ),
-                  ),
-                ],
+              final calendar = _buildCalendarCard(
+                state,
+                range,
+                startingDay,
+                colors,
+                l10n,
               );
-            } else {
+              final legend = _Legend(colors: colors);
+              final status = _buildStatusPanel(state, colors, l10n);
+              final agenda = state.entries.isEmpty
+                  ? null
+                  : _Agenda(
+                      entries: state.entries,
+                      onOpenDay: _openDay,
+                      onOpenRecipe: _openRecipe,
+                    );
+              final bulk = state.entries.isEmpty
+                  ? null
+                  : MealPlanDateRangePicker(
+                      key: ValueKey('meal-plan-bulk-$_rangeKey'),
+                      initialRange: _bulkInitialRange(range),
+                      visibleEntries: state.entries,
+                    );
+
+              if (useWideLayout) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          calendar,
+                          const SizedBox(height: HoomiSpacing.md),
+                          legend,
+                          if (bulk != null) ...[
+                            const SizedBox(height: HoomiSpacing.xl),
+                            bulk,
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: HoomiSpacing.xl),
+                    Expanded(
+                      flex: 2,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [?status, ?agenda],
+                      ),
+                    ),
+                  ],
+                );
+              }
               // A load failure leads the column: below a month grid it sits
               // under the fold, so the empty calendar reads as "no meals"
               // and Retry is out of reach.
               final failed = state.status == MealPlanCalendarStatus.failure;
-              content = Column(
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (failed && status != null) ...[
@@ -313,51 +313,11 @@ class _MealPlanCalendarScreenState
                   ],
                 ],
               );
-            }
-
-            return RefreshIndicator(
-              onRefresh: () => ref
-                  .read(mealPlanCalendarControllerProvider(_rangeKey).notifier)
-                  .refresh(),
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                slivers: [
-                  SliverPadding(
-                    // Bottom inset keeps the last card clear of the FAB.
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      horizontalPadding,
-                      HoomiSpacing.md,
-                      horizontalPadding,
-                      HoomiSpacing.xl3 + HoomiSpacing.lg,
-                    ),
-                    sliver: SliverToBoxAdapter(
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 1180),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Text(
-                                l10n.mealPlanSubtitle,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: colors.inkSoft,
-                                ),
-                              ),
-                              const SizedBox(height: HoomiSpacing.md),
-                              content,
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
-        ),
+            },
+          ),
+          // Keeps the last card clear of the FAB.
+          const SizedBox(height: 72),
+        ],
       ),
     );
   }
@@ -427,150 +387,142 @@ class _MealPlanCalendarScreenState
     final isLoading =
         state.status == MealPlanCalendarStatus.loading || state.isRefreshing;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.sm),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                // Directional icon: flips automatically in RTL.
-                IconButton(
-                  icon: const Icon(Icons.chevron_left_rounded),
-                  tooltip: isWeek
-                      ? l10n.mealPlanPreviousWeek
-                      : l10n.mealPlanPreviousMonth,
-                  onPressed: canGoBack ? () => _goToPage(-1) : null,
-                ),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    liveRegion: true,
-                    child: Text(
-                      _rangeTitle(range, locale),
-                      textAlign: TextAlign.center,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: colors.ink,
-                      ),
+    return GlassCard(
+      padding: const EdgeInsets.all(HoomiSpacing.sm),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              // Directional icon: flips automatically in RTL.
+              HIconButton(
+                icon: Icons.chevron_left_rounded,
+                label: isWeek
+                    ? l10n.mealPlanPreviousWeek
+                    : l10n.mealPlanPreviousMonth,
+                onPressed: canGoBack ? () => _goToPage(-1) : null,
+              ),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  liveRegion: true,
+                  child: Text(
+                    _rangeTitle(range, locale),
+                    textAlign: TextAlign.center,
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colors.ink,
                     ),
                   ),
                 ),
-                IconButton(
-                  icon: const Icon(Icons.chevron_right_rounded),
-                  tooltip: isWeek
-                      ? l10n.mealPlanNextWeek
-                      : l10n.mealPlanNextMonth,
-                  onPressed: canGoForward ? () => _goToPage(1) : null,
-                ),
-              ],
-            ),
-            SizedBox(
-              height: 2,
-              child: isLoading
-                  ? Semantics(
-                      label: l10n.mealPlanLoading,
-                      child: const LinearProgressIndicator(minHeight: 2),
-                    )
-                  : null,
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            TableCalendar<MealPlanOut>(
-              locale: locale,
-              firstDay: _firstAvailableDay,
-              lastDay: _lastAvailableDay,
-              focusedDay: _clamp(_focusedDay),
-              currentDay: today,
-              headerVisible: false,
-              calendarFormat: _format,
-              availableCalendarFormats: const {
-                CalendarFormat.month: '',
-                CalendarFormat.week: '',
-              },
-              // Vertical swipes must scroll the page, not toggle the format
-              // (the AppBar button does that).
-              availableGestures: AvailableGestures.horizontalSwipe,
-              startingDayOfWeek: startingDay,
-              rowHeight: math.max(52, textScaler.scale(16) + 36),
-              daysOfWeekHeight: math.max(28, textScaler.scale(14) + 14),
-              selectedDayPredicate: (day) =>
-                  _selectedDay != null && isSameDay(_selectedDay, day),
-              onDaySelected: (selected, focused) {
-                final day = mealPlanDay(selected);
-                setState(() {
-                  _selectedDay = day;
-                  _focusedDay = mealPlanDay(focused);
-                });
-                _openDay(day);
-              },
-              onPageChanged: (focused) =>
-                  setState(() => _focusedDay = mealPlanDay(focused)),
-              eventLoader: (day) =>
-                  state.byDate[mealPlanDateKey(day)] ?? const [],
-              calendarBuilders: CalendarBuilders<MealPlanOut>(
-                dowBuilder: (context, day) {
-                  final label = MaterialLocalizations.of(
-                    context,
-                  ).narrowWeekdays[day.weekday % 7];
-                  return Semantics(
-                    label: DateFormat.EEEE(locale).format(day),
-                    excludeSemantics: true,
-                    child: Center(
-                      child: Text(
-                        label,
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colors.inkSoft,
-                          fontWeight: FontWeight.w600,
-                        ),
+              ),
+              HIconButton(
+                icon: Icons.chevron_right_rounded,
+                label: isWeek ? l10n.mealPlanNextWeek : l10n.mealPlanNextMonth,
+                onPressed: canGoForward ? () => _goToPage(1) : null,
+              ),
+            ],
+          ),
+          SizedBox(
+            height: 2,
+            child: isLoading
+                ? Semantics(
+                    label: l10n.mealPlanLoading,
+                    child: const LinearProgressIndicator(minHeight: 2),
+                  )
+                : null,
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          TableCalendar<MealPlanOut>(
+            locale: locale,
+            firstDay: _firstAvailableDay,
+            lastDay: _lastAvailableDay,
+            focusedDay: _clamp(_focusedDay),
+            currentDay: today,
+            headerVisible: false,
+            calendarFormat: _format,
+            availableCalendarFormats: const {
+              CalendarFormat.month: '',
+              CalendarFormat.week: '',
+            },
+            // Vertical swipes must scroll the page, not toggle the format
+            // (the AppBar button does that).
+            availableGestures: AvailableGestures.horizontalSwipe,
+            startingDayOfWeek: startingDay,
+            rowHeight: math.max(52, textScaler.scale(16) + 36),
+            daysOfWeekHeight: math.max(28, textScaler.scale(14) + 14),
+            selectedDayPredicate: (day) =>
+                _selectedDay != null && isSameDay(_selectedDay, day),
+            onDaySelected: (selected, focused) {
+              final day = mealPlanDay(selected);
+              setState(() {
+                _selectedDay = day;
+                _focusedDay = mealPlanDay(focused);
+              });
+              _openDay(day);
+            },
+            onPageChanged: (focused) =>
+                setState(() => _focusedDay = mealPlanDay(focused)),
+            eventLoader: (day) =>
+                state.byDate[mealPlanDateKey(day)] ?? const [],
+            calendarBuilders: CalendarBuilders<MealPlanOut>(
+              dowBuilder: (context, day) {
+                final label = MaterialLocalizations.of(
+                  context,
+                ).narrowWeekdays[day.weekday % 7];
+                return Semantics(
+                  label: DateFormat.EEEE(locale).format(day),
+                  excludeSemantics: true,
+                  child: Center(
+                    child: Text(
+                      label,
+                      style: textTheme.labelMedium?.copyWith(
+                        color: colors.inkSoft,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  );
-                },
-                markerBuilder: (context, day, events) =>
-                    _buildMarkers(day, events, today, colors, l10n, textTheme),
+                  ),
+                );
+              },
+              markerBuilder: (context, day, events) =>
+                  _buildMarkers(day, events, today, colors, l10n, textTheme),
+            ),
+            calendarStyle: CalendarStyle(
+              outsideDaysVisible: false,
+              cellMargin: const EdgeInsets.all(4),
+              defaultTextStyle:
+                  textTheme.bodyMedium?.copyWith(color: colors.ink) ??
+                  const TextStyle(),
+              weekendTextStyle:
+                  textTheme.bodyMedium?.copyWith(color: colors.ink) ??
+                  const TextStyle(),
+              disabledTextStyle:
+                  textTheme.bodyMedium?.copyWith(color: colors.inkMuted) ??
+                  const TextStyle(),
+              // Today = ring, selected = filled; both stay distinguishable
+              // when another day is selected.
+              todayTextStyle:
+                  textTheme.bodyMedium?.copyWith(
+                    color: colors.ink,
+                    fontWeight: FontWeight.w800,
+                  ) ??
+                  const TextStyle(),
+              todayDecoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: colors.accent, width: 2),
               ),
-              calendarStyle: CalendarStyle(
-                outsideDaysVisible: false,
-                cellMargin: const EdgeInsets.all(4),
-                defaultTextStyle:
-                    textTheme.bodyMedium?.copyWith(color: colors.ink) ??
-                    const TextStyle(),
-                weekendTextStyle:
-                    textTheme.bodyMedium?.copyWith(color: colors.ink) ??
-                    const TextStyle(),
-                disabledTextStyle:
-                    textTheme.bodyMedium?.copyWith(color: colors.inkMuted) ??
-                    const TextStyle(),
-                // Today = ring, selected = filled; both stay distinguishable
-                // when another day is selected.
-                todayTextStyle:
-                    textTheme.bodyMedium?.copyWith(
-                      color: colors.ink,
-                      fontWeight: FontWeight.w800,
-                    ) ??
-                    const TextStyle(),
-                todayDecoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: colors.accent, width: 2),
-                ),
-                selectedTextStyle:
-                    textTheme.bodyMedium?.copyWith(
-                      color: colors.accentInk,
-                      fontWeight: FontWeight.w800,
-                    ) ??
-                    const TextStyle(),
-                selectedDecoration: BoxDecoration(
-                  color: colors.accent,
-                  shape: BoxShape.circle,
-                ),
+              selectedTextStyle:
+                  textTheme.bodyMedium?.copyWith(
+                    color: colors.accentInk,
+                    fontWeight: FontWeight.w800,
+                  ) ??
+                  const TextStyle(),
+              selectedDecoration: BoxDecoration(
+                color: colors.accent,
+                shape: BoxShape.circle,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -652,9 +604,13 @@ class _Legend extends StatelessWidget {
               children: [
                 MealSlotDot(slot: slot),
                 const SizedBox(width: HoomiSpacing.xs),
-                Text(
-                  mealSlotLabel(slot, l10n),
-                  style: textTheme.labelMedium?.copyWith(color: colors.inkSoft),
+                Flexible(
+                  child: Text(
+                    mealSlotLabel(slot, l10n),
+                    style: textTheme.labelMedium?.copyWith(
+                      color: colors.inkSoft,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -728,25 +684,7 @@ class _Agenda extends StatelessWidget {
                           ),
                         ),
                         if (isToday)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: HoomiSpacing.sm,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colors.accentSoft,
-                              borderRadius: BorderRadius.circular(
-                                HoomiSpacing.radiusFull,
-                              ),
-                            ),
-                            child: Text(
-                              l10n.mealPlanToday,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: colors.ink,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
+                          HPill(label: l10n.mealPlanToday, tone: HTone.info),
                         if (date != null)
                           IconButton(
                             tooltip: l10n.mealPlanAddMeal,
@@ -798,12 +736,8 @@ class _InlineStatusPanel extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
 
-    return Container(
+    return GlassCard(
       padding: const EdgeInsets.all(HoomiSpacing.lg),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -823,10 +757,10 @@ class _InlineStatusPanel extends StatelessWidget {
           ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: HoomiSpacing.md),
-            OutlinedButton.icon(
+            HButton.tonal(
+              icon: actionIcon ?? Icons.refresh_rounded,
+              label: actionLabel,
               onPressed: onAction,
-              icon: Icon(actionIcon ?? Icons.refresh_rounded),
-              label: Text(actionLabel!),
             ),
           ],
         ],

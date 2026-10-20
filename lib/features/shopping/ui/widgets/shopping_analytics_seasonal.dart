@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_analytics_common.dart';
 
@@ -58,8 +60,7 @@ class _SeasonalItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final formatters = ShoppingAnalyticsFormatters.of(context);
     final lastBought = item.lastBought == null
@@ -69,17 +70,21 @@ class _SeasonalItemTile extends StatelessWidget {
 
     return MergeSemantics(
       child: Container(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: colors.accentSoft,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          border: Border.all(color: colors.accent.withValues(alpha: 0.24)),
+          color: g.field,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: g.hair),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.eco_outlined, color: colors.accent),
-            const SizedBox(width: HoomiSpacing.sm),
+            HThumb(
+              icon: Icons.eco_outlined,
+              hue: HoomiModule.shopping.hue,
+              size: 40,
+            ),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,20 +93,15 @@ class _SeasonalItemTile extends StatelessWidget {
                     item.name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: textTheme.titleSmall?.copyWith(
-                      color: colors.ink,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: hText(context, 15.5, weight: FontWeight.w800),
                   ),
-                  const SizedBox(height: HoomiSpacing.xs),
+                  const SizedBox(height: 2),
                   Text(
                     l10n.shoppingAnalyticsSeasonalHistory(
                       lastBought,
                       yearsBought,
                     ),
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                    style: hText(context, 13.5, color: g.inkSoft),
                   ),
                 ],
               ),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
 import 'food_item_visuals.dart';
@@ -84,8 +86,6 @@ class _MobileTableCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
     return Semantics(
@@ -93,104 +93,85 @@ class _MobileTableCard extends StatelessWidget {
       label: foodItemSemanticsLabel(context, item),
       child: AnimatedOpacity(
         opacity: isBusy ? 0.62 : 1,
-        duration: const Duration(milliseconds: 180),
-        child: Card(
-          elevation: 0,
-          margin: EdgeInsets.zero,
-          color: colorScheme.surfaceContainerLow,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-            side: BorderSide(color: colorScheme.outlineVariant),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: isBusy ? null : onTap,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-                HoomiSpacing.xs,
-                HoomiSpacing.md,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final hasIcon = item.icon.trim().isNotEmpty;
-                      final icon = ExcludeSemantics(
-                        child: MediaQuery.withNoTextScaling(
-                          child: Text(
-                            item.icon,
-                            style: const TextStyle(fontSize: 24),
-                          ),
-                        ),
-                      );
-                      final name = Text(
-                        item.name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      );
-                      final menu = FoodItemActionsMenu(
-                        isBusy: isBusy,
-                        onMarkConsumed: onMarkConsumed,
-                        onDelete: onDelete,
-                      );
-                      if (foodCardShouldStack(
-                        context,
-                        constraints.maxWidth - 48 - (hasIcon ? 40 : 0),
-                      )) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Row(
-                              children: <Widget>[
-                                if (hasIcon) icon,
-                                const Spacer(),
-                                menu,
-                              ],
-                            ),
-                            name,
-                          ],
-                        );
-                      }
-                      return Row(
-                        children: <Widget>[
-                          if (hasIcon) ...<Widget>[
-                            icon,
-                            const SizedBox(width: HoomiSpacing.sm),
-                          ],
-                          Expanded(child: name),
-                          menu,
-                        ],
-                      );
-                    },
-                  ),
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      end: HoomiSpacing.sm,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 180),
+        child: GlassCard(
+          onTap: isBusy ? null : onTap,
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 4, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final hasIcon = item.icon.trim().isNotEmpty;
+                  final icon = ExcludeSemantics(
+                    child: MediaQuery.withNoTextScaling(
+                      child: Text(
+                        item.icon,
+                        style: const TextStyle(fontSize: 24),
+                      ),
                     ),
-                    child: Wrap(
-                      spacing: HoomiSpacing.md,
-                      runSpacing: HoomiSpacing.sm,
+                  );
+                  final name = Text(
+                    item.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: hText(context, 16, weight: FontWeight.w700),
+                  );
+                  final menu = FoodItemActionsMenu(
+                    isBusy: isBusy,
+                    onMarkConsumed: onMarkConsumed,
+                    onDelete: onDelete,
+                  );
+                  if (foodCardShouldStack(
+                    context,
+                    constraints.maxWidth - 48 - (hasIcon ? 40 : 0),
+                  )) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        for (final column in visibleColumns)
-                          if (column != FoodTableColumn.name)
-                            _MobileField(
-                              label: column.label(l10n),
-                              value: _cellText(context, item, column),
-                              color: _cellColor(context, item, column),
-                            ),
+                        Row(
+                          children: <Widget>[
+                            if (hasIcon) icon,
+                            const Spacer(),
+                            menu,
+                          ],
+                        ),
+                        name,
                       ],
-                    ),
-                  ),
-                ],
+                    );
+                  }
+                  return Row(
+                    children: <Widget>[
+                      if (hasIcon) ...<Widget>[
+                        icon,
+                        const SizedBox(width: HoomiSpacing.sm),
+                      ],
+                      Expanded(child: name),
+                      menu,
+                    ],
+                  );
+                },
               ),
-            ),
+              const SizedBox(height: HoomiSpacing.xs),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.sm),
+                child: Wrap(
+                  spacing: HoomiSpacing.md,
+                  runSpacing: HoomiSpacing.sm,
+                  children: <Widget>[
+                    for (final column in visibleColumns)
+                      if (column != FoodTableColumn.name)
+                        _MobileField(
+                          label: column.label(l10n),
+                          value: _cellText(context, item, column),
+                          color: _cellColor(context, item, column),
+                        ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -207,8 +188,7 @@ class _MobileField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final g = context.glass;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 120, maxWidth: 220),
@@ -220,8 +200,11 @@ class _MobileField extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+            style: hText(
+              context,
+              12,
+              weight: FontWeight.w700,
+              color: g.inkMuted,
             ),
           ),
           const SizedBox(height: 2),
@@ -229,9 +212,11 @@ class _MobileField extends StatelessWidget {
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: color ?? colorScheme.onSurface,
-              fontWeight: color == null ? FontWeight.w500 : FontWeight.w700,
+            style: hText(
+              context,
+              14,
+              weight: color == null ? FontWeight.w500 : FontWeight.w700,
+              color: color ?? g.ink,
             ),
           ),
         ],
@@ -261,33 +246,26 @@ class _DesktopTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
 
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(color: colorScheme.outlineVariant),
-      ),
-      clipBehavior: Clip.antiAlias,
+    return GlassCard(
+      padding: EdgeInsets.zero,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: ConstrainedBox(
           constraints: BoxConstraints(minWidth: minimumWidth),
           child: DataTable(
             showCheckboxColumn: false,
-            headingRowColor: WidgetStatePropertyAll<Color>(
-              colorScheme.surfaceContainerHighest,
+            headingRowColor: WidgetStatePropertyAll<Color>(g.field),
+            headingTextStyle: hText(
+              context,
+              13.5,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
             ),
-            headingTextStyle: theme.textTheme.labelLarge?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-              fontWeight: FontWeight.w700,
-            ),
-            dataTextStyle: theme.textTheme.bodyMedium,
+            dataTextStyle: hText(context, 14, color: g.ink),
+            dividerThickness: 1,
             horizontalMargin: HoomiSpacing.md,
             columnSpacing: HoomiSpacing.lg,
             columns: <DataColumn>[
@@ -320,7 +298,7 @@ class _DesktopTable extends StatelessWidget {
                                 ),
                                 IconButton(
                                   tooltip: l10n.delete,
-                                  color: colorScheme.error,
+                                  color: g.danger.fg,
                                   onPressed: () => onDelete(item.id),
                                   icon: const Icon(Icons.delete_outline),
                                 ),
@@ -358,7 +336,7 @@ class _DesktopCell extends StatelessWidget {
                 item.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w700),
+                style: hText(context, 14, weight: FontWeight.w700),
               ),
             ),
           ],
@@ -373,9 +351,11 @@ class _DesktopCell extends StatelessWidget {
         _cellText(context, item, column),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: color ?? Theme.of(context).colorScheme.onSurfaceVariant,
-          fontWeight: color == null ? null : FontWeight.w700,
+        style: hText(
+          context,
+          14,
+          weight: color == null ? FontWeight.w500 : FontWeight.w700,
+          color: color ?? context.glass.inkSoft,
         ),
       ),
     );

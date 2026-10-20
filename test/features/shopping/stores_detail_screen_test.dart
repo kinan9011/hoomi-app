@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:hoomi_app/features/shopping/ui/shopping_store_detail_screen.dart';
@@ -59,7 +60,7 @@ void main() {
 
     expect(find.text('Store not found.'), findsOneWidget);
     expect(find.text('Go back'), findsOneWidget);
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
   });
 
   testWidgets('a network failure offers retry and recovers', (tester) async {

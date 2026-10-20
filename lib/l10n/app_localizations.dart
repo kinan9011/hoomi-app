@@ -8695,6 +8695,180 @@ abstract class AppLocalizations {
   /// **'View history'**
   String get foodDetailViewHistory;
 
+  /// No description provided for @foodDetailUsedIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Used it'**
+  String get foodDetailUsedIt;
+
+  /// No description provided for @foodDetailBuyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy more'**
+  String get foodDetailBuyMore;
+
+  /// No description provided for @foodDetailMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get foodDetailMove;
+
+  /// No description provided for @foodDetailThrowAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw away'**
+  String get foodDetailThrowAway;
+
+  /// No description provided for @foodDetailHowMuchLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'How much is left'**
+  String get foodDetailHowMuchLeft;
+
+  /// No description provided for @foodDetailDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get foodDetailDetailsSection;
+
+  /// No description provided for @foodDetailBestBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Best before'**
+  String get foodDetailBestBefore;
+
+  /// No description provided for @foodDetailKeptIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in'**
+  String get foodDetailKeptIn;
+
+  /// No description provided for @foodDetailBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought'**
+  String get foodDetailBought;
+
+  /// No description provided for @foodDetailRunningLowAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low at'**
+  String get foodDetailRunningLowAt;
+
+  /// No description provided for @foodDetailPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Packs'**
+  String get foodDetailPacks;
+
+  /// No description provided for @foodDetailCookIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook it'**
+  String get foodDetailCookIt;
+
+  /// No description provided for @foodDetailExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This has expired'**
+  String get foodDetailExpiredTitle;
+
+  /// No description provided for @foodDetailExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it before eating'**
+  String get foodDetailExpiredBody;
+
+  /// No description provided for @foodDetailUseItToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it today'**
+  String get foodDetailUseItToday;
+
+  /// No description provided for @foodDetailUseItTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it tomorrow'**
+  String get foodDetailUseItTomorrow;
+
+  /// Expiry banner title on the food detail when it expires in 2-3 days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Use it in 1 day} other{Use it in {count} days}}'**
+  String foodDetailUseItInDays(int count);
+
+  /// No description provided for @foodDetailInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In 1 day} other{In {count} days}}'**
+  String foodDetailInDays(int count);
+
+  /// No description provided for @foodDetailInWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In 1 week} other{In {count} weeks}}'**
+  String foodDetailInWeeks(int count);
+
+  /// No description provided for @foodDetailInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In 1 month} other{In {count} months}}'**
+  String foodDetailInMonths(int count);
+
+  /// No description provided for @foodDetailUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} used up'**
+  String foodDetailUsedUp(String name);
+
+  /// No description provided for @foodDetailThrownAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} thrown away'**
+  String foodDetailThrownAway(String name);
+
+  /// No description provided for @foodDetailAddToShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to shopping'**
+  String get foodDetailAddToShopping;
+
+  /// No description provided for @foodDetailThrowAwayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw away what\'s left?'**
+  String get foodDetailThrowAwayTitle;
+
+  /// No description provided for @foodDetailThrowAwayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This takes the remaining {quantity} out of stock. The item stays, so you can restock it later.'**
+  String foodDetailThrowAwayBody(String quantity);
+
+  /// No description provided for @foodDetailMovedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {location}'**
+  String foodDetailMovedTo(String location);
+
+  /// No description provided for @foodFormWhatIsIt.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it?'**
+  String get foodFormWhatIsIt;
+
+  /// No description provided for @foodFormWhereKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it kept?'**
+  String get foodFormWhereKept;
+
+  /// No description provided for @foodFormAnythingElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else?'**
+  String get foodFormAnythingElse;
+
   /// No description provided for @foodEditTitle.
   ///
   /// In en, this message translates to:
@@ -8706,6 +8880,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expired'**
   String get foodExpiredWarning;
+
+  /// No description provided for @pantryExpiryToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get pantryExpiryToday;
+
+  /// No description provided for @pantryExpiryTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get pantryExpiryTomorrow;
+
+  /// No description provided for @pantryExpiryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String pantryExpiryDays(int count);
+
+  /// No description provided for @pantryExpiryWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 week} other{{count} weeks}}'**
+  String pantryExpiryWeeks(int count);
+
+  /// No description provided for @pantryExpiryMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String pantryExpiryMonths(int count);
 
   /// No description provided for @foodExpiringSoon.
   ///
@@ -8946,6 +9150,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Food Items'**
   String get foodItemsTitle;
+
+  /// No description provided for @suppliesCatItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String suppliesCatItemCount(int count);
+
+  /// No description provided for @foodListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No foods at home} =1{1 food at home} other{{count} foods at home}}'**
+  String foodListSubtitle(int count);
 
   /// No description provided for @foodItemsVisibleCount.
   ///
@@ -13237,6 +13453,84 @@ abstract class AppLocalizations {
   /// **'Add to a shopping list'**
   String get pantryAddToShoppingListTitle;
 
+  /// No description provided for @pantryFoodCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food at home} other{{count} foods at home}}'**
+  String pantryFoodCount(int count);
+
+  /// No description provided for @pantryUseSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these soon'**
+  String get pantryUseSoon;
+
+  /// No description provided for @pantryGoodFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for {duration}'**
+  String pantryGoodFor(String duration);
+
+  /// No description provided for @pantryGoodForToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for today'**
+  String get pantryGoodForToday;
+
+  /// No description provided for @pantryGoodForTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for tomorrow'**
+  String get pantryGoodForTomorrow;
+
+  /// No description provided for @pantryUseOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Use one {name}'**
+  String pantryUseOne(String name);
+
+  /// No description provided for @pantryAddOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one {name}'**
+  String pantryAddOne(String name);
+
+  /// No description provided for @pantryUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} used up'**
+  String pantryUsedUp(String name);
+
+  /// No description provided for @pantryRunningLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low · {amount} left'**
+  String pantryRunningLow(String amount);
+
+  /// No description provided for @pantryAmountLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String pantryAmountLeft(String amount);
+
+  /// No description provided for @pantryBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get pantryBuy;
+
+  /// No description provided for @pantryAtAGlance.
+  ///
+  /// In en, this message translates to:
+  /// **'At a glance'**
+  String get pantryAtAGlance;
+
+  /// No description provided for @pantryStockLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock level'**
+  String get pantryStockLevel;
+
   /// No description provided for @pantryBatchDeleteAction.
   ///
   /// In en, this message translates to:
@@ -14064,6 +14358,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No location'**
   String get pantrySuppliesDetailNoLocation;
+
+  /// No description provided for @supplyDetailHowMuchLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'How much is left'**
+  String get supplyDetailHowMuchLeft;
+
+  /// No description provided for @supplyDetailDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get supplyDetailDetails;
+
+  /// No description provided for @supplyDetailKeptIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in'**
+  String get supplyDetailKeptIn;
+
+  /// No description provided for @supplyDetailRunningLowAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low at'**
+  String get supplyDetailRunningLowAt;
+
+  /// No description provided for @supplyDetailNextExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Next expiry'**
+  String get supplyDetailNextExpiry;
+
+  /// No description provided for @supplyDetailStockLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock level'**
+  String get supplyDetailStockLevel;
+
+  /// No description provided for @supplyDetailUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is used up'**
+  String supplyDetailUsedUp(String name);
 
   /// No description provided for @pantrySuppliesDetailNoNotes.
   ///
@@ -21416,6 +21752,120 @@ abstract class AppLocalizations {
   /// **'List view'**
   String get recipeListViewList;
 
+  /// No description provided for @recipeListFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get recipeListFilterAll;
+
+  /// No description provided for @recipeListMissingFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing a few things'**
+  String get recipeListMissingFew;
+
+  /// No description provided for @recipeListMissingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing {count}'**
+  String recipeListMissingCount(int count);
+
+  /// No description provided for @recipeListAddToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to list'**
+  String get recipeListAddToList;
+
+  /// No description provided for @recipeListFoodPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Food photo'**
+  String get recipeListFoodPhoto;
+
+  /// No description provided for @recipeDetailTickOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick off while cooking'**
+  String get recipeDetailTickOff;
+
+  /// No description provided for @recipeDetailMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You\'re missing 1 thing} other{You\'re missing {count} things}}'**
+  String recipeDetailMissingTitle(int count);
+
+  /// No description provided for @recipeDetailHaveEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'You have everything'**
+  String get recipeDetailHaveEverything;
+
+  /// No description provided for @recipeDetailHaveEverythingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'All ingredients are in your pantry'**
+  String get recipeDetailHaveEverythingSub;
+
+  /// No description provided for @recipeDetailInPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'In your pantry'**
+  String get recipeDetailInPantry;
+
+  /// No description provided for @recipeDetailNotAtHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at home'**
+  String get recipeDetailNotAtHome;
+
+  /// No description provided for @recipeDetailCookingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking for'**
+  String get recipeDetailCookingFor;
+
+  /// No description provided for @recipeDetailPeopleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String recipeDetailPeopleCount(int count);
+
+  /// No description provided for @cookStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get cookStop;
+
+  /// No description provided for @cookNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get cookNextStep;
+
+  /// No description provided for @cookFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get cookFinished;
+
+  /// No description provided for @cookEnjoyMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your meal'**
+  String get cookEnjoyMeal;
+
+  /// No description provided for @cookStartTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a {minutes} min timer'**
+  String cookStartTimer(int minutes);
+
+  /// No description provided for @cookProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String cookProgress(int current, int total);
+
   /// No description provided for @recipeMinutesShort.
   ///
   /// In en, this message translates to:
@@ -24086,6 +24536,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add'**
   String get shoppingInlineAddTooltip;
+
+  /// No description provided for @shopHomeToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 to buy} other{{count} to buy}}'**
+  String shopHomeToBuy(int count);
+
+  /// No description provided for @shopHomeAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get shopHomeAllDone;
+
+  /// No description provided for @shopHomeInCart.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} in the cart'**
+  String shopHomeInCart(int done, int total);
+
+  /// No description provided for @shopHomeOftenBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'You often buy'**
+  String get shopHomeOftenBuy;
+
+  /// No description provided for @shopHomeRunningOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Running out at home'**
+  String get shopHomeRunningOut;
+
+  /// No description provided for @shopHomeExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {when}'**
+  String shopHomeExpires(String when);
+
+  /// No description provided for @shopListToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to go'**
+  String shopListToGo(int count);
+
+  /// No description provided for @shopListInCart.
+  ///
+  /// In en, this message translates to:
+  /// **'In the cart ({count})'**
+  String shopListInCart(int count);
+
+  /// No description provided for @shopListHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get shopListHide;
+
+  /// No description provided for @shopListShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get shopListShow;
+
+  /// No description provided for @shopListFinishTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish shopping trip'**
+  String get shopListFinishTrip;
+
+  /// No description provided for @shopListAllInCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is in the cart'**
+  String get shopListAllInCart;
+
+  /// No description provided for @shopListOtherGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get shopListOtherGroup;
 
   /// No description provided for @shoppingItemAdded.
   ///

@@ -16,8 +16,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 04 | adaptive-shell | done | `8cb6738a` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5370 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 05 | home | done | `379986f3` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5427 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 06 | search-scanner-notifications | done | `58abd354` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5510 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 07 | inventory-core | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5612 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 08 | food-and-shopping | pending | | |
+| 07 | inventory-core | done | `66ae7a57` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5612 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 08 | food-and-shopping | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5882 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 09 | money | pending | | |
 | 10 | home-and-hobbies | pending | | |
 | 11 | settings-account-onboarding | pending | | |
@@ -289,3 +289,77 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
   - Opening item detail now makes up to 4 extra GETs, because the sections used to load lazily as tabs.
   - A condition change can appear twice in History (as the event and as the entry).
   - Not device-tested: the floor-plan thumbnail, and the camera/OCR paths in the form.
+
+### Wave 08 — food-and-shopping
+
+- **Decisions:**
+  - **Pantry routing:** `HoomiModule.food.rootRoute` stays `/pantry/food` (module definitions are Wave 3/4 territory). `/pantry` (`FoodDashboardScreen`, same class name) is now the design's PantryScreen with a Food | Supplies switch and an `initialTab` param. `/pantry/supplies` opens the same screen on Supplies. The switch shows only the usable modules and is a 48 px `HoomiViewToggle`, not `HSeg`. The cost: the bottom-bar "Pantry" tab still opens the food list (`/pantry/food`), not the Pantry screen. Wave 12 may point `food.rootRoute` at `/pantry`.
+  - **Pantry tabs:**
+    - The Supplies tab embeds the full supplies list (search, filter/sort/columns sheets, list/grid/table, pagination, row menu).
+    - On the Food tab, "−" calls the existing consume (server FEFO). The row stays busy until the reload finishes, and stray taps are swallowed. Reaching 0 shows a SnackBar with "Add to list"; nothing is written to shopping silently.
+    - "+" opens the existing add-batch form with quantity 1.
+    - The overview makes a 4th GET (`limit=200`) to group items by location. Above 200 items a "See all" row appears.
+  - **Supplies stock:** the model has only `lowStockThreshold`, so the bar is full at 2 × threshold. Shared helpers in `supplies/ui/widgets/supplies_formatters.dart`: `supplyStockFraction` (null when threshold ≤ 0, which shows the count only), `supplyStockTone` (danger < 0.3, warn while low) and `supplyStockHue`. The list card and the supply detail both use them.
+  - **Expiry:** a single helper, `food/ui/expiry_format.dart` (`expiryLabel`, `expiryTone`). `FoodExpiryInfo.hTone` and the batch chips use it too, with warn at ≤ 3 days. The list's "Expiring soon" filter window (7 days) is unchanged.
+  - **Food detail:**
+    - "Cook it" uses the new read-only `food/data/food_recipe_matches_provider.dart`. It searches recipes by the food name and checks ingredients (at most 6 requests, only when recipes is usable). Recall is low → **backend handoff FD-R1:** add a `foodItemId=` filter to `GET /recipes`.
+    - "Throw away" consumes all stock after a confirm; the audit log shows it as consumed, because the API has no waste reason.
+    - "Freeze it" is omitted (locations have no freezer type).
+  - **Shopping:**
+    - The home keeps its Active/Completed/Archived toggle.
+    - "Finish shopping trip" runs the existing complete-list wizard.
+    - The "You often buy" chips and the "Running out at home" Add open `AddToShoppingListSheet`. That sheet's pantry-link assert was removed; its constructor and return value are unchanged.
+    - New `shoppingRunningOutProvider` (3 food GETs, only when food is usable).
+    - Custom order is a sliver reorderable list again (drag auto-scrolls).
+    - The design's "shared with · schedule" line and the `person_add` button are omitted (no data).
+    - Analytics segment colours use a fixed hue-offset table (≥ 3:1 on the light and dark cards).
+  - **Recipes:**
+    - "Start cooking" opens the new cook mode at `/recipes/:id/cook` (route `recipesCook`, child of `recipesRoot`). The old in-page tick-off mode moved to More → "Tick off while cooking".
+    - Cook mode keeps its step per recipe and keeps the screen awake through the shared `RecipeWakelock` (released by the last holder).
+    - Its timer regex accepts EN/DE/AR units, is case-insensitive, has a non-letter lookahead and handles Arabic digits and tashkeel.
+    - Timer alerts are in-app only (vibration, system sound, toast): the notification service has no show-now API, and leaving cook mode cancels a running timer.
+    - Servings scaling never shows NaN ("handful ×1.5").
+  - **Shared primitives changed this wave (backward compatible):**
+    - `HButton(loading:)` on all named ctors: no taps, not dimmed, same size, spinner in the icon slot or centred over a hidden label.
+    - `showGlassSheet(dismissible: ValueListenable<bool>?)`: blocks Close, the barrier and back while false; passing it disables drag-to-dismiss for that sheet.
+    - `FitLongWordsText` in `glass_text.dart`, used by `BigTitle` and the sheet header: scales down only when one word cannot fit, e.g. German at 2x.
+    - `GlassTopBar` caps its text scale at 1.25x on desk.
+  - **Process:** 8 parallel slices with disjoint file ownership. Each got a task review and 1–2 fix rounds, then a whole-wave review, a fix wave and a re-review. Data layers are unchanged except the overview `limit=200` query and the two read-only providers above.
+- **For later waves:**
+  - Use `HButton(loading:)` and `showGlassSheet(dismissible:)` instead of local spinners or sheet copies.
+  - `ShoppingSheetFrame` (`shopping_store_form_sheet.dart`) is still a second glass-sheet frame with a pinned footer and no desk dialog. Hoist it to core in Wave 12.
+  - The close + title form bar is copied 4× (items, food, supplies, `RecipeFormTopBar`), because the desk `GlassTopBar` always adds search, bell and Add. Wave 12 should give `GlassTopBar` an opt-out and hoist the bar.
+  - Food and supplies have no permission providers, so nothing on these screens is permission-gated.
+- **Wave 12:**
+  - `HButton.small` and `HChip` are 40 px (several new uses this wave).
+  - `AddToShoppingListSheet` still has the Material look, and its callers pass different options.
+  - The supply stock danger/warn hues (25/70) mirror the glass tones as literals.
+  - Each lazily built supplies row does its own `BackdropFilter`.
+  - Each Pantry −/+ reloads 7 requests.
+  - The food/supply category rows duplicate their stack logic.
+  - At 320 px / 2x text, the first checklist row on a shopping list sits below the fold, and long quantities truncate (semantics keep the full text).
+- **Tests:**
+  - New files:
+
+    | File | Tests |
+    |------|-------|
+    | `food/pantry_redesign_test` | 33 |
+    | `food/expiry_format_test` | 2 |
+    | `food/pantry_lists_redesign_test` | 53 |
+    | `food/food_detail_redesign_test` | 31 |
+    | `supplies/supply_detail_redesign_test` | 28 |
+    | `shopping/shopping_redesign_test` | 31 |
+    | `shopping/shopping_secondary_redesign_test` | 32 |
+    | `recipes/recipes_redesign_test` | 13 |
+    | `recipes/cook_mode_test` | 9 |
+    | `recipes/recipes_secondary_redesign_test` | 23 |
+    | `core/widgets/glass/fit_long_words_test` | 4 |
+
+    Primitive tests were added in `primitives_test`, `overlays_test` and `glass_top_bar_test`.
+  - Existing tests got finder-only updates (type/text changed by the design). `food_wire_contract_test` gained the `limit=200` query.
+  - The a11y food dashboard / day-sheet matrices moved from 48 to 44 px, following the Wave 07 precedent.
+  - Final full run (JSON reporter, `-j 2`): **+5882, 27 skipped, 0 failed**. Route guard 3/3. Analyze: 155 info, identical per rule and file. `flutter build linux --debug` ok.
+  - Some keep-list tests (food categories, audit, batches, supply categories) were written right after the rewrite. Parallel edits blocked compiling the old UI, but the existing suites for those screens were green before.
+- **Limitations:**
+  - No GUI smoke walk (headless); the smoke script is covered only by widget tests.
+  - Not device-tested: cook-mode wakelock, the timer sound and haptics, the barcode → food form path.

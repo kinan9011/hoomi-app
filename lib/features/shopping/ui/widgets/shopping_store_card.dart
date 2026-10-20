@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
@@ -12,6 +13,8 @@ import 'shopping_ui_helpers.dart';
 Color shoppingStoreColor(StoreOut store, Color fallback) =>
     store.color.trim().isEmpty ? fallback : hexStringToColor(store.color);
 
+/// Store tile (List pattern): a glass card washed in the store colour with a
+/// tinted storefront thumb, name, address and aisle count.
 class ShoppingStoreCard extends StatelessWidget {
   const ShoppingStoreCard({super.key, required this.store, this.onTap});
 
@@ -20,99 +23,74 @@ class ShoppingStoreCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-    final baseColor = shoppingStoreColor(store, colors.accent);
+    final hue = HoomiColors.hueOf(
+      shoppingStoreColor(store, HoomiColors.oklch(0.66, 0.16, 25)),
+    );
 
     return Semantics(
       button: onTap != null,
       label: l10n.shoppingStoreCardSemantics(store.name, store.aisles.length),
-      child: Card(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        color: baseColor.withValues(alpha: 0.08),
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          side: BorderSide(color: baseColor.withValues(alpha: 0.22)),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          hoverColor: baseColor.withValues(alpha: 0.14),
-          focusColor: baseColor.withValues(alpha: 0.18),
-          child: ExcludeSemantics(
-            child: Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Row(
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: baseColor.withValues(alpha: 0.16),
-                      shape: BoxShape.circle,
+      child: GlassCard(
+        tintHue: hue,
+        onTap: onTap,
+        padding: const EdgeInsets.all(14),
+        child: ExcludeSemantics(
+          child: Row(
+            children: [
+              HThumb(icon: Icons.storefront_rounded, hue: hue, size: 50),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      store.name,
+                      style: hText(context, 16, weight: FontWeight.w800),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    child: Icon(Icons.storefront_outlined, color: baseColor),
-                  ),
-                  const SizedBox(width: HoomiSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          store.name,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: colors.ink,
+                    if (store.address.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(top: 1),
+                            child: Icon(
+                              Icons.location_on_outlined,
+                              size: 16,
+                              color: g.inkMuted,
+                            ),
                           ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        if (store.address.isNotEmpty) ...[
-                          const SizedBox(height: HoomiSpacing.xs),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Icon(
-                                Icons.location_on_outlined,
-                                size: 16,
-                                color: colors.inkMuted,
-                              ),
-                              const SizedBox(width: HoomiSpacing.xs),
-                              Expanded(
-                                child: Text(
-                                  store.address,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: colors.inkMuted,
-                                  ),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              store.address,
+                              style: hText(context, 14, color: g.inkSoft),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ],
-                        // Below the name, not trailing: a trailing label
-                        // squeezed the name to nothing at large text scales.
-                        const SizedBox(height: HoomiSpacing.xs),
-                        Text(
-                          l10n.shoppingStoreAislesCount(store.aisles.length),
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: colors.inkMuted,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
+                      ),
+                    ],
+                    // Below the name, not trailing: a trailing label
+                    // squeezed the name to nothing at large text scales.
+                    const SizedBox(height: 6),
+                    HPill(
+                      label: l10n.shoppingStoreAislesCount(store.aisles.length),
+                      icon: Icons.view_agenda_outlined,
                     ),
-                  ),
-                  if (onTap != null) ...[
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Icon(shoppingForwardIcon(context), color: colors.inkMuted),
                   ],
-                ],
+                ),
               ),
-            ),
+              if (onTap != null) ...[
+                const SizedBox(width: 6),
+                Icon(shoppingForwardIcon(context), color: g.inkMuted),
+              ],
+            ],
           ),
         ),
       ),

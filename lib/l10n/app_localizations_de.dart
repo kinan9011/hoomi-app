@@ -4764,10 +4764,176 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodDetailViewHistory => 'Verlauf anzeigen';
 
   @override
+  String get foodDetailUsedIt => 'Verbraucht';
+
+  @override
+  String get foodDetailBuyMore => 'Nachkaufen';
+
+  @override
+  String get foodDetailMove => 'Verschieben';
+
+  @override
+  String get foodDetailThrowAway => 'Wegwerfen';
+
+  @override
+  String get foodDetailHowMuchLeft => 'Wie viel ist noch da';
+
+  @override
+  String get foodDetailDetailsSection => 'Details';
+
+  @override
+  String get foodDetailBestBefore => 'Mindestens haltbar';
+
+  @override
+  String get foodDetailKeptIn => 'Aufbewahrt in';
+
+  @override
+  String get foodDetailBought => 'Gekauft';
+
+  @override
+  String get foodDetailRunningLowAt => 'Knapp ab';
+
+  @override
+  String get foodDetailPacks => 'Packungen';
+
+  @override
+  String get foodDetailCookIt => 'Damit kochen';
+
+  @override
+  String get foodDetailExpiredTitle => 'Das ist abgelaufen';
+
+  @override
+  String get foodDetailExpiredBody => 'Vor dem Essen prüfen';
+
+  @override
+  String get foodDetailUseItToday => 'Heute verbrauchen';
+
+  @override
+  String get foodDetailUseItTomorrow => 'Morgen verbrauchen';
+
+  @override
+  String foodDetailUseItInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count Tagen verbrauchen',
+      one: 'In 1 Tag verbrauchen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodDetailInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count Tagen',
+      one: 'In 1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodDetailInWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count Wochen',
+      one: 'In 1 Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodDetailInMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count Monaten',
+      one: 'In 1 Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodDetailUsedUp(String name) {
+    return '$name aufgebraucht';
+  }
+
+  @override
+  String foodDetailThrownAway(String name) {
+    return '$name weggeworfen';
+  }
+
+  @override
+  String get foodDetailAddToShopping => 'Zum Einkauf';
+
+  @override
+  String get foodDetailThrowAwayTitle => 'Den Rest wegwerfen?';
+
+  @override
+  String foodDetailThrowAwayBody(String quantity) {
+    return 'Nimmt die restlichen $quantity aus dem Bestand. Der Artikel bleibt erhalten, damit du ihn später wieder auffüllen kannst.';
+  }
+
+  @override
+  String foodDetailMovedTo(String location) {
+    return 'Verschoben nach $location';
+  }
+
+  @override
+  String get foodFormWhatIsIt => 'Was ist es?';
+
+  @override
+  String get foodFormWhereKept => 'Wo wird es aufbewahrt?';
+
+  @override
+  String get foodFormAnythingElse => 'Sonst noch etwas?';
+
+  @override
   String get foodEditTitle => 'Lebensmittel bearbeiten';
 
   @override
   String get foodExpiredWarning => 'Abgelaufen';
+
+  @override
+  String get pantryExpiryToday => 'Heute';
+
+  @override
+  String get pantryExpiryTomorrow => 'Morgen';
+
+  @override
+  String pantryExpiryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pantryExpiryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wochen',
+      one: '1 Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pantryExpiryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '1 Monat',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get foodExpiringSoon => 'Läuft bald ab';
@@ -4900,6 +5066,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get foodItemsTitle => 'Lebensmittel';
+
+  @override
+  String suppliesCatItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+      zero: 'Keine Artikel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodListSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Lebensmittel zu Hause',
+      one: '1 Lebensmittel zu Hause',
+      zero: 'Keine Lebensmittel zu Hause',
+    );
+    return '$_temp0';
+  }
 
   @override
   String foodItemsVisibleCount(int count) {
@@ -7428,6 +7618,65 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zu einer Einkaufsliste hinzufügen';
 
   @override
+  String pantryFoodCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Lebensmittel zu Hause',
+      one: '1 Lebensmittel zu Hause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryUseSoon => 'Bald verbrauchen';
+
+  @override
+  String pantryGoodFor(String duration) {
+    return 'Noch $duration gut';
+  }
+
+  @override
+  String get pantryGoodForToday => 'Nur noch heute gut';
+
+  @override
+  String get pantryGoodForTomorrow => 'Noch bis morgen gut';
+
+  @override
+  String pantryUseOne(String name) {
+    return '$name: eins verbrauchen';
+  }
+
+  @override
+  String pantryAddOne(String name) {
+    return '$name: eins hinzufügen';
+  }
+
+  @override
+  String pantryUsedUp(String name) {
+    return '$name aufgebraucht';
+  }
+
+  @override
+  String pantryRunningLow(String amount) {
+    return 'Wird knapp · noch $amount';
+  }
+
+  @override
+  String pantryAmountLeft(String amount) {
+    return 'Noch $amount';
+  }
+
+  @override
+  String get pantryBuy => 'Kaufen';
+
+  @override
+  String get pantryAtAGlance => 'Auf einen Blick';
+
+  @override
+  String get pantryStockLevel => 'Bestand';
+
+  @override
   String get pantryBatchDeleteAction => 'Löschen';
 
   @override
@@ -7894,6 +8143,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pantrySuppliesDetailNoLocation => 'Kein Standort';
+
+  @override
+  String get supplyDetailHowMuchLeft => 'Wie viel ist noch da';
+
+  @override
+  String get supplyDetailDetails => 'Details';
+
+  @override
+  String get supplyDetailKeptIn => 'Aufbewahrt in';
+
+  @override
+  String get supplyDetailRunningLowAt => 'Wird knapp bei';
+
+  @override
+  String get supplyDetailNextExpiry => 'Nächstes Ablaufdatum';
+
+  @override
+  String get supplyDetailStockLevel => 'Bestand';
+
+  @override
+  String supplyDetailUsedUp(String name) {
+    return '$name ist aufgebraucht';
+  }
 
   @override
   String get pantrySuppliesDetailNoNotes => 'Keine Notizen';
@@ -12124,6 +12396,85 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeListViewList => 'Listenansicht';
 
   @override
+  String get recipeListFilterAll => 'Alle';
+
+  @override
+  String get recipeListMissingFew => 'Es fehlt etwas';
+
+  @override
+  String recipeListMissingCount(int count) {
+    return '$count fehlen';
+  }
+
+  @override
+  String get recipeListAddToList => 'Auf die Liste';
+
+  @override
+  String get recipeListFoodPhoto => 'Essensfoto';
+
+  @override
+  String get recipeDetailTickOff => 'Beim Kochen abhaken';
+
+  @override
+  String recipeDetailMissingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dir fehlen $count Zutaten',
+      one: 'Dir fehlt 1 Zutat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeDetailHaveEverything => 'Du hast alles da';
+
+  @override
+  String get recipeDetailHaveEverythingSub => 'Alle Zutaten sind im Vorrat';
+
+  @override
+  String get recipeDetailInPantry => 'Im Vorrat';
+
+  @override
+  String get recipeDetailNotAtHome => 'Nicht zu Hause';
+
+  @override
+  String get recipeDetailCookingFor => 'Kochen für';
+
+  @override
+  String recipeDetailPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Personen',
+      one: '1 Person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookStop => 'Beenden';
+
+  @override
+  String get cookNextStep => 'Nächster Schritt';
+
+  @override
+  String get cookFinished => 'Fertig';
+
+  @override
+  String get cookEnjoyMeal => 'Guten Appetit';
+
+  @override
+  String cookStartTimer(int minutes) {
+    return '$minutes-Minuten-Timer starten';
+  }
+
+  @override
+  String cookProgress(int current, int total) {
+    return 'Schritt $current von $total';
+  }
+
+  @override
   String recipeMinutesShort(int n) {
     return '$n Min.';
   }
@@ -13755,6 +14106,61 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingInlineAddTooltip => 'Hinzufügen';
+
+  @override
+  String shopHomeToBuy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zu kaufen',
+      one: '1 zu kaufen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopHomeAllDone => 'Alles erledigt';
+
+  @override
+  String shopHomeInCart(int done, int total) {
+    return '$done von $total im Wagen';
+  }
+
+  @override
+  String get shopHomeOftenBuy => 'Kaufst du oft';
+
+  @override
+  String get shopHomeRunningOut => 'Geht zu Hause zur Neige';
+
+  @override
+  String shopHomeExpires(String when) {
+    return 'Läuft ab: $when';
+  }
+
+  @override
+  String shopListToGo(int count) {
+    return 'Noch $count';
+  }
+
+  @override
+  String shopListInCart(int count) {
+    return 'Im Wagen ($count)';
+  }
+
+  @override
+  String get shopListHide => 'Ausblenden';
+
+  @override
+  String get shopListShow => 'Einblenden';
+
+  @override
+  String get shopListFinishTrip => 'Einkauf abschließen';
+
+  @override
+  String get shopListAllInCart => 'Alles ist im Wagen';
+
+  @override
+  String get shopListOtherGroup => 'Sonstiges';
 
   @override
   String get shoppingItemAdded => 'Artikel hinzugefügt';

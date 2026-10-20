@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_categories_view.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../data/supplies_categories_controller.dart';
 import '../models/supplies_models.dart';
 import 'widgets/supply_category_row.dart';
@@ -27,6 +28,7 @@ class SuppliesCategoriesScreen extends ConsumerWidget {
     ),
     storageKeyPrefix: 'supply-category',
     filteredEmptyKey: const ValueKey('supply-category-filtered-empty'),
+    module: HoomiModule.supplies,
   );
 
   @override

@@ -10,13 +10,19 @@ import '../models/food_models.dart';
 const kFoodOverviewExpiringLimit = 6;
 const kFoodOverviewRecentLimit = 5;
 
+/// Active items the Pantry screen groups by storage location (the server's
+/// page maximum).
+const kFoodOverviewItemsLimit = 200;
+
 /// What the food dashboard shows: newest items, what expires next (expired
-/// first, then within 7 days) and the active recalls.
+/// first, then within 7 days), the active recalls and every active item
+/// (by name) for the per-location sections.
 class FoodOverview {
   const FoodOverview({
     required this.recent,
     required this.expiring,
     required this.warnings,
+    this.items = const <FoodItemOut>[],
   });
 
   /// The same overview computed from a full item list (fixtures/tests).
@@ -31,11 +37,17 @@ class FoodOverview {
       limit: kFoodOverviewExpiringLimit,
     ),
     warnings: foodWarnings(items),
+    items:
+        (items.where((item) => item.consumedAt == null).toList()
+              ..sort((a, b) => a.name.compareTo(b.name)))
+            .take(kFoodOverviewItemsLimit)
+            .toList(growable: false),
   );
 
   final List<FoodItemOut> recent;
   final List<FoodItemOut> expiring;
   final List<FoodWarningOut> warnings;
+  final List<FoodItemOut> items;
 
   /// No active food at all (the newest-items page is empty).
   bool get isEmpty => recent.isEmpty;
@@ -43,7 +55,8 @@ class FoodOverview {
 
 /// The food dashboard's data, filtered and sorted on the server (F8/F10):
 /// newest items (`sort=createdAt desc`), expired items and items expiring in
-/// (today, today+7] (`sort=expiryDate`), and `GET /food/warnings`.
+/// (today, today+7] (`sort=expiryDate`), every active item by name (up to
+/// [kFoodOverviewItemsLimit]), and `GET /food/warnings`.
 ///
 /// Independent of `foodControllerProvider`, whose search/filters/pages
 /// belong to the Food list screen.
@@ -81,6 +94,7 @@ final foodOverviewProvider = FutureProvider.autoDispose<FoodOverview>((
         limit: kFoodOverviewExpiringLimit,
       ),
     ),
+    fetch(const FoodItemQuery(limit: kFoodOverviewItemsLimit)),
   ]);
   final warnings = await repo.fetchSafetyAlerts(cancelToken: cancelToken);
   final byId = {
@@ -94,6 +108,7 @@ final foodOverviewProvider = FutureProvider.autoDispose<FoodOverview>((
       limit: kFoodOverviewExpiringLimit,
     ),
     warnings: warnings,
+    items: pages[3],
   );
 });
 

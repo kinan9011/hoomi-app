@@ -1,5 +1,6 @@
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -14,18 +15,32 @@ import 'glass_text.dart';
 /// [tall]: 90 % max, 70 % min); from 900 px a centred 560 px dialog (max
 /// 82 %). [builder]'s content scrolls inside the frame, so it must not be an
 /// unbounded scrollable itself.
+///
+/// [dismissible] (null = always) can turn dismissing off while the content is
+/// busy, e.g. a save in flight: when it holds false the header close button is
+/// disabled and the barrier / back gesture are ignored. Passing it also turns
+/// off drag-to-dismiss on the phone sheet (that gesture cannot follow a live
+/// value).
 Future<T?> showGlassSheet<T>(
   BuildContext context, {
   required String title,
   required WidgetBuilder builder,
   bool tall = false,
+  ValueListenable<bool>? dismissible,
 }) {
   final g = context.glass;
   if (MediaQuery.sizeOf(context).width >= 900) {
     return showDialog<T>(
       context: context,
       barrierColor: g.scrim,
-      builder: (context) => _GlassDialogFrame(title: title, builder: builder),
+      builder: (context) => _DismissScope(
+        dismissible: dismissible,
+        child: _GlassDialogFrame(
+          title: title,
+          builder: builder,
+          dismissible: dismissible,
+        ),
+      ),
     );
   }
   return showModalBottomSheet<T>(
@@ -35,15 +50,45 @@ Future<T?> showGlassSheet<T>(
     backgroundColor: Colors.transparent,
     barrierColor: g.scrim,
     elevation: 0,
-    builder: (context) =>
-        _GlassSheetFrame(title: title, builder: builder, tall: tall),
+    enableDrag: dismissible == null,
+    builder: (context) => _DismissScope(
+      dismissible: dismissible,
+      child: _GlassSheetFrame(
+        title: title,
+        builder: builder,
+        tall: tall,
+        dismissible: dismissible,
+      ),
+    ),
   );
 }
 
+/// Applies [dismissible] to back / barrier dismissal of the route.
+class _DismissScope extends StatelessWidget {
+  const _DismissScope({required this.dismissible, required this.child});
+
+  final ValueListenable<bool>? dismissible;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = dismissible;
+    if (d == null) return child;
+    return ValueListenableBuilder<bool>(
+      valueListenable: d,
+      builder: (context, ok, child) => PopScope(canPop: ok, child: child!),
+      child: child,
+    );
+  }
+}
+
+final ValueNotifier<bool> _alwaysDismissible = ValueNotifier<bool>(true);
+
 class _SheetHeader extends StatelessWidget {
-  const _SheetHeader({required this.title});
+  const _SheetHeader({required this.title, this.dismissible});
 
   final String title;
+  final ValueListenable<bool>? dismissible;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +97,7 @@ class _SheetHeader extends StatelessWidget {
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(
+            child: FitLongWordsText(
               title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -61,11 +106,14 @@ class _SheetHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        HIconButton(
-          icon: Icons.close_rounded,
-          label: AppLocalizations.of(context)!.commonClose,
-          size: 40,
-          onPressed: () => Navigator.of(context).pop(),
+        ValueListenableBuilder<bool>(
+          valueListenable: dismissible ?? _alwaysDismissible,
+          builder: (context, ok, _) => HIconButton(
+            icon: Icons.close_rounded,
+            label: AppLocalizations.of(context)!.commonClose,
+            size: 40,
+            onPressed: ok ? () => Navigator.of(context).pop() : null,
+          ),
         ),
       ],
     );
@@ -77,11 +125,13 @@ class _GlassSheetFrame extends StatelessWidget {
     required this.title,
     required this.builder,
     required this.tall,
+    this.dismissible,
   });
 
   final String title;
   final WidgetBuilder builder;
   final bool tall;
+  final ValueListenable<bool>? dismissible;
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +185,7 @@ class _GlassSheetFrame extends StatelessWidget {
                           ),
                         ),
                       ),
-                      _SheetHeader(title: title),
+                      _SheetHeader(title: title, dismissible: dismissible),
                       const SizedBox(height: 14),
                       Flexible(
                         fit: tall ? FlexFit.tight : FlexFit.loose,
@@ -154,10 +204,15 @@ class _GlassSheetFrame extends StatelessWidget {
 }
 
 class _GlassDialogFrame extends StatelessWidget {
-  const _GlassDialogFrame({required this.title, required this.builder});
+  const _GlassDialogFrame({
+    required this.title,
+    required this.builder,
+    this.dismissible,
+  });
 
   final String title;
   final WidgetBuilder builder;
+  final ValueListenable<bool>? dismissible;
 
   @override
   Widget build(BuildContext context) {
@@ -193,7 +248,7 @@ class _GlassDialogFrame extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _SheetHeader(title: title),
+                      _SheetHeader(title: title, dismissible: dismissible),
                       const SizedBox(height: 16),
                       Flexible(
                         child: SingleChildScrollView(child: builder(context)),

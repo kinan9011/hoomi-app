@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/section_header.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
 import '../../data/shopping_analytics_controller.dart';
 import 'shopping_ui_helpers.dart';
 
@@ -42,8 +43,7 @@ class ShoppingAnalyticsSection<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final data = value.valueOrNull;
 
     final Widget body;
@@ -56,15 +56,10 @@ class ShoppingAnalyticsSection<T> extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (value.hasError && !value.isLoading)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(
-                bottom: HoomiSpacing.sm,
-              ),
-              child: _SectionStaleError(onRetry: onRetry),
-            )
+            _SectionStaleError(onRetry: onRetry)
           else if (value.isLoading)
             const Padding(
-              padding: EdgeInsetsDirectional.only(bottom: HoomiSpacing.sm),
+              padding: EdgeInsetsDirectional.only(bottom: 8),
               child: _SectionRefreshProgress(),
             ),
           builder(context, data),
@@ -75,21 +70,21 @@ class ShoppingAnalyticsSection<T> extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(header: true, child: SectionHeader(label: title)),
+        SecTitle(title: title),
         if (subtitle != null) ...[
-          Text(
-            subtitle!,
-            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 12),
+            child: Text(subtitle!, style: hText(context, 14, color: g.inkSoft)),
           ),
-          const SizedBox(height: HoomiSpacing.md),
-        ] else
-          const SizedBox(height: HoomiSpacing.xs),
+        ],
         body,
       ],
     );
   }
 }
 
+/// Chart / list card (Charts pattern): a glass card with an optional
+/// 16/800 [title] row.
 class ShoppingAnalyticsCard extends StatelessWidget {
   const ShoppingAnalyticsCard({
     super.key,
@@ -104,47 +99,31 @@ class ShoppingAnalyticsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: colors.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-        side: BorderSide(color: colors.hairlineSoft),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (title != null) ...[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
+    return GlassCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (title != null) ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
                     child: Text(
                       title!,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: colors.ink,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: hText(context, 16, weight: FontWeight.w800),
                     ),
                   ),
-                  if (trailing != null) ...[
-                    const SizedBox(width: HoomiSpacing.sm),
-                    trailing!,
-                  ],
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-            ],
-            child,
+                ),
+                if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+              ],
+            ),
+            const SizedBox(height: 14),
           ],
-        ),
+          child,
+        ],
       ),
     );
   }
@@ -162,23 +141,22 @@ class ShoppingAnalyticsEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 132),
       child: Center(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+          padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 36, color: colors.inkMuted),
-              const SizedBox(height: HoomiSpacing.sm),
+              Icon(icon, size: 36, color: g.inkMuted),
+              const SizedBox(height: 8),
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+                style: hText(context, 14, color: g.inkSoft),
               ),
             ],
           ),
@@ -194,8 +172,7 @@ class _SectionLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     return ShoppingAnalyticsCard(
       child: SizedBox(
@@ -208,11 +185,11 @@ class _SectionLoading extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const CircularProgressIndicator(),
-                const SizedBox(height: HoomiSpacing.md),
+                const SizedBox(height: 14),
                 Text(
                   l10n.shoppingAnalyticsLoading,
                   textAlign: TextAlign.center,
-                  style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+                  style: hText(context, 14, color: g.inkSoft),
                 ),
               ],
             ),
@@ -232,7 +209,10 @@ class _SectionRefreshProgress extends StatelessWidget {
     return Semantics(
       label: l10n.shoppingAnalyticsRefreshing,
       excludeSemantics: true,
-      child: const LinearProgressIndicator(minHeight: 2),
+      child: const LinearProgressIndicator(
+        minHeight: 2,
+        borderRadius: BorderRadius.all(Radius.circular(4)),
+      ),
     );
   }
 }
@@ -244,39 +224,15 @@ class _SectionStaleError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
 
-    return Container(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-        HoomiSpacing.xs,
-        HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: colors.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: colors.warning.withValues(alpha: 0.28)),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.info_outline, color: colors.warning),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              l10n.shoppingAnalyticsStaleDataError,
-              style: textTheme.bodySmall?.copyWith(color: colors.ink),
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-          TextButton(
-            onPressed: onRetry,
-            child: Text(l10n.shoppingAnalyticsRetry),
-          ),
-        ],
-      ),
+    return HBanner(
+      tone: HTone.warn,
+      icon: Icons.info_outline_rounded,
+      title: l10n.shoppingAnalyticsStaleDataError,
+      actionLabel: l10n.shoppingAnalyticsRetry,
+      onAction: onRetry,
+      margin: const EdgeInsetsDirectional.only(bottom: 12),
     );
   }
 }
@@ -288,25 +244,24 @@ class _SectionFailure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
 
     return ShoppingAnalyticsCard(
       child: Column(
         children: [
-          Icon(Icons.cloud_off_outlined, size: 36, color: colors.danger),
-          const SizedBox(height: HoomiSpacing.sm),
+          Icon(Icons.cloud_off_outlined, size: 36, color: g.danger.fg),
+          const SizedBox(height: 8),
           Text(
             l10n.shoppingAnalyticsSectionLoadError,
             textAlign: TextAlign.center,
-            style: textTheme.bodyMedium?.copyWith(color: colors.ink),
+            style: hText(context, 14.5),
           ),
-          const SizedBox(height: HoomiSpacing.md),
-          FilledButton.tonalIcon(
+          const SizedBox(height: 14),
+          HButton.tonal(
+            icon: Icons.refresh_rounded,
+            label: l10n.shoppingAnalyticsRetry,
             onPressed: onRetry,
-            icon: const Icon(Icons.refresh),
-            label: Text(l10n.shoppingAnalyticsRetry),
           ),
         ],
       ),
@@ -375,22 +330,45 @@ class ShoppingAnalyticsFormatters {
   }
 }
 
-const _segmentPalette = <Color Function(HoomiColors)>[
-  _accent,
-  _info,
-  _success,
-  _warning,
-  _inkSoft,
-  _danger,
+/// Chart highlight: the shopping module hue (`oklch(0.66 0.16 hue)`).
+Color shoppingAnalyticsHighlight() =>
+    HoomiColors.oklch(0.66, 0.16, HoomiModule.shopping.hue);
+
+/// Quiet bar fill for everything that is not the highlight (design
+/// `MeterDetail` bars: white 16 % in dark, hue-tinted 20 % in light).
+Color shoppingAnalyticsHair(HoomiGlass g) => g.dark
+    ? HoomiColors.oklch(1, 0, 0, 0.16)
+    : HoomiColors.oklch(0.5, 0.05, HoomiModule.shopping.hue, 0.2);
+
+/// Hue offsets (degrees from the module highlight) of segments 1..: all at
+/// least 60 degrees away from the highlight, widest gaps first.
+const _segmentHueOffsets = <double>[
+  180,
+  60,
+  240,
+  120,
+  300,
+  90,
+  210,
+  150,
+  270,
+  330,
 ];
 
-/// Categorical color for chart segment [index], cycling through theme tokens.
-Color shoppingAnalyticsSegmentColor(int index, HoomiColors colors) =>
-    _segmentPalette[index % _segmentPalette.length](colors);
-
-Color _accent(HoomiColors colors) => colors.accent;
-Color _info(HoomiColors colors) => colors.info;
-Color _success(HoomiColors colors) => colors.success;
-Color _warning(HoomiColors colors) => colors.warning;
-Color _inkSoft(HoomiColors colors) => colors.inkSoft;
-Color _danger(HoomiColors colors) => colors.danger;
+/// Segment colour [index] of a split: the module highlight first, then hues
+/// well away from it at one lightness (0.60) that keeps >= 3:1 against both
+/// light card bases (neutral and accent tint) and the dark cards, so every
+/// store stays distinguishable and readable. Past the table the hues wrap
+/// with a lower chroma.
+Color shoppingAnalyticsSegmentColor(int index) {
+  if (index == 0) return shoppingAnalyticsHighlight();
+  final slot = index - 1;
+  final lap = slot ~/ _segmentHueOffsets.length;
+  return HoomiColors.oklch(
+    0.6,
+    lap.isEven ? 0.14 : 0.09,
+    (HoomiModule.shopping.hue +
+            _segmentHueOffsets[slot % _segmentHueOffsets.length]) %
+        360,
+  );
+}

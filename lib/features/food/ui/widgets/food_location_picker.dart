@@ -50,6 +50,21 @@ class FoodLocationPicker extends StatelessWidget {
   }
 
   Future<void> _show(BuildContext context) async {
+    final result = await pick(
+      context,
+      locations: locations,
+      selectedLocationId: selectedLocationId,
+    );
+    if (result != null) onSelected(result.id);
+  }
+
+  /// Opens the searchable location sheet. Null when dismissed; otherwise
+  /// the picked id (null = "No location").
+  static Future<({String? id})?> pick(
+    BuildContext context, {
+    required List<LocationSummary> locations,
+    String? selectedLocationId,
+  }) async {
     final result = await showFoodPickerSurface<_LocationPickerResult>(
       context: context,
       builder: (_, showDragHandle) => _LocationSheet(
@@ -58,7 +73,7 @@ class FoodLocationPicker extends StatelessWidget {
         showDragHandle: showDragHandle,
       ),
     );
-    if (result != null) onSelected(result.id);
+    return result == null ? null : (id: result.id);
   }
 }
 

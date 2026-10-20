@@ -8,9 +8,11 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
@@ -645,6 +647,9 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
     return [for (final id in override) byId[id]!];
   }
 
+  Widget _dragProxy(Widget child, int index, Animation<double> animation) =>
+      recipeDragProxy(context, child);
+
   Widget _ingredientsSection(
     RecipeOut detail,
     RecipeDetailController controller,
@@ -680,6 +685,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
               physics: const NeverScrollableScrollPhysics(),
               itemCount: ingredients.length,
               buildDefaultDragHandles: false,
+              proxyDecorator: _dragProxy,
               onReorder: (oldIndex, newIndex) => _reorderIngredients(
                 controller,
                 ingredients,
@@ -691,12 +697,9 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
                 return DecoratedBox(
                   key: ValueKey(ingredient.id),
                   decoration: BoxDecoration(
-                    color: colors.surface,
                     border: index == ingredients.length - 1
                         ? null
-                        : Border(
-                            bottom: BorderSide(color: colors.hairlineSoft),
-                          ),
+                        : Border(bottom: BorderSide(color: context.glass.hair)),
                   ),
                   child: Row(
                     children: [
@@ -778,6 +781,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
               physics: const NeverScrollableScrollPhysics(),
               itemCount: steps.length,
               buildDefaultDragHandles: false,
+              proxyDecorator: _dragProxy,
               onReorder: (oldIndex, newIndex) =>
                   _reorderSteps(controller, steps, oldIndex, newIndex),
               itemBuilder: (context, index) {
@@ -808,7 +812,6 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
   Widget _gallerySection(RecipeOut detail) {
     final l10n = AppLocalizations.of(context)!;
     return _ManagementSection(
-      showDivider: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -833,8 +836,6 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
   );
 
   Widget _manualCreateTab() {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     return _AdaptiveScrollFrame(
       maxWidth: 720,
@@ -842,11 +843,14 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.recipeCreateSubtitle,
-            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 0),
+            child: Text(
+              l10n.recipeCreateSubtitle,
+              style: hText(context, 14.5, color: context.glass.inkSoft),
+            ),
           ),
-          const SizedBox(height: HoomiSpacing.lg),
+          const SizedBox(height: HoomiSpacing.sm),
           RecipeCreateForm(
             key: _createFormKey,
             onSave: _onManualSave,
@@ -880,8 +884,6 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
       );
     }
 
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final form = RecipeCreateForm(
       key: _createFormKey,
       initial: detail,
@@ -891,10 +893,10 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
     final management = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        RecipeFormMessage(
+        HBanner(
           icon: Icons.bolt_rounded,
-          message: l10n.recipeFormManageInstantSave,
-          color: colors.info,
+          title: l10n.recipeFormManageInstantSave,
+          margin: EdgeInsets.zero,
         ),
         const SizedBox(height: HoomiSpacing.lg),
         _ingredientsSection(detail, controller),
@@ -938,19 +940,13 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
     final l10n = AppLocalizations.of(context)!;
     final compact = MediaQuery.sizeOf(context).width < 600;
 
-    final previewButton = FilledButton.tonalIcon(
-      icon: _isPreviewLoading
-          ? const SizedBox.square(
-              dimension: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.search_rounded),
-      onPressed: _isPreviewLoading || _isUrlImporting ? null : _onPreview,
-      label: Text(
-        _isPreviewLoading
-            ? l10n.recipeCreatePreviewing
-            : l10n.recipeCreateImportPreview,
-      ),
+    final previewButton = HButton.tonal(
+      icon: Icons.search_rounded,
+      loading: _isPreviewLoading,
+      onPressed: _isUrlImporting ? null : _onPreview,
+      label: _isPreviewLoading
+          ? l10n.recipeCreatePreviewing
+          : l10n.recipeCreateImportPreview,
     );
 
     return _AdaptiveScrollFrame(
@@ -1011,9 +1007,9 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
               icon: Icons.error_outline_rounded,
               message: _scrapeError!,
               color: theme.extension<HoomiColors>()!.danger,
-              action: TextButton(
+              action: HButton.ghost(
                 onPressed: _isPreviewLoading ? null : _onPreview,
-                child: Text(l10n.recipeDetailRetry),
+                label: l10n.recipeDetailRetry,
               ),
             ),
           ],
@@ -1062,7 +1058,6 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
               alignLabelWithHint: true,
               errorText: _jsonError,
               errorMaxLines: 3,
-              border: const OutlineInputBorder(),
             ),
             autocorrect: false,
             enableSuggestions: false,
@@ -1079,46 +1074,52 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
             },
           ),
           const SizedBox(height: HoomiSpacing.md),
-          FilledButton.icon(
-            icon: _isJsonImporting
-                ? const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.upload_rounded),
-            onPressed: _isJsonImporting ? null : _onJsonImport,
-            label: Text(
-              _isJsonImporting
-                  ? l10n.recipeCreateImporting
-                  : l10n.recipeCreateImportJsonAction,
-            ),
+          HButton(
+            full: true,
+            icon: Icons.upload_rounded,
+            loading: _isJsonImporting,
+            onPressed: _onJsonImport,
+            label: _isJsonImporting
+                ? l10n.recipeCreateImporting
+                : l10n.recipeCreateImportJsonAction,
           ),
         ],
       ),
     );
   }
 
-  TabBar _buildTabBar() {
+  /// Manual / Import URL / Import JSON as the design's segmented control.
+  /// The swipeable [TabBarView] stays; the segments drive its controller.
+  Widget _buildTabSeg() {
     final l10n = AppLocalizations.of(context)!;
-    final textScale = MediaQuery.textScalerOf(context).scale(1);
-    return TabBar(
-      controller: _tabController,
-      isScrollable: textScale > 1.3,
-      tabAlignment: textScale > 1.3 ? TabAlignment.start : null,
-      tabs: [
-        Tab(
-          icon: const Icon(Icons.edit_note_rounded),
-          text: l10n.recipeCreateTabManual,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: HSeg<int>(
+            value: _selectedTabIndex,
+            onChanged: (index) => _tabController?.animateTo(index),
+            options: [
+              HSegOption(
+                value: 0,
+                icon: Icons.edit_note_rounded,
+                label: l10n.recipeCreateTabManual,
+              ),
+              HSegOption(
+                value: 1,
+                icon: Icons.link_rounded,
+                label: l10n.recipeCreateTabImportUrl,
+              ),
+              HSegOption(
+                value: 2,
+                icon: Icons.data_object_rounded,
+                label: l10n.recipeCreateTabImportJson,
+              ),
+            ],
+          ),
         ),
-        Tab(
-          icon: const Icon(Icons.link_rounded),
-          text: l10n.recipeCreateTabImportUrl,
-        ),
-        Tab(
-          icon: const Icon(Icons.data_object_rounded),
-          text: l10n.recipeCreateTabImportJson,
-        ),
-      ],
+      ),
     );
   }
 
@@ -1133,37 +1134,24 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
               null) {
         return null;
       }
-      button = FilledButton.icon(
-        icon: _isManualSubmitting
-            ? SizedBox.square(
-                dimension: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  semanticsLabel: l10n.recipeCreateSaving,
-                ),
-              )
-            : const Icon(Icons.check_rounded),
-        onPressed: _isManualSubmitting ? null : _submitManual,
-        label: Text(
-          _isManualSubmitting
-              ? l10n.recipeCreateSaving
-              : (_isEdit ? l10n.recipeFormSaveChanges : l10n.recipeCreateSave),
-        ),
+      button = HButton(
+        full: true,
+        icon: Icons.check_rounded,
+        loading: _isManualSubmitting,
+        onPressed: _submitManual,
+        label: _isManualSubmitting
+            ? l10n.recipeCreateSaving
+            : (_isEdit ? l10n.recipeFormSaveChanges : l10n.recipeCreateSave),
       );
     } else if (_selectedTabIndex == 1 && _scrapeResult != null) {
-      button = FilledButton.icon(
-        icon: _isUrlImporting
-            ? const SizedBox.square(
-                dimension: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : const Icon(Icons.download_rounded),
-        onPressed: _isUrlImporting ? null : _onImport,
-        label: Text(
-          _isUrlImporting
-              ? l10n.recipeCreateImporting
-              : l10n.recipeCreateImportRecipe,
-        ),
+      button = HButton(
+        full: true,
+        icon: Icons.download_rounded,
+        loading: _isUrlImporting,
+        onPressed: _onImport,
+        label: _isUrlImporting
+            ? l10n.recipeCreateImporting
+            : l10n.recipeCreateImportRecipe,
       );
     } else {
       return null;
@@ -1180,7 +1168,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
     if (_isEdit) {
       body = _editBody();
     } else {
-      final tabs = TabBarView(
+      body = TabBarView(
         controller: _tabController,
         children: [
           _KeepAliveTab(child: _manualCreateTab()),
@@ -1188,38 +1176,37 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
           _KeepAliveTab(child: _jsonTab()),
         ],
       );
-      body = widget.showAppBar
-          ? tabs
-          : Column(
-              children: [
-                _buildTabBar(),
-                Expanded(child: tabs),
-              ],
-            );
     }
 
     return PopScope(
       canPop: !_busy && !_hasUnsavedChanges,
       onPopInvokedWithResult: _onPopInvoked,
       child: Scaffold(
-        appBar: widget.showAppBar
-            ? AppBar(
-                leading: IconButton(
-                  icon: const Icon(Icons.close_rounded),
-                  tooltip: l10n.recipeCreateCancel,
-                  onPressed: _busy ? null : _onClosePressed,
-                ),
-                title: Text(title),
-                bottom: _isEdit ? null : _buildTabBar(),
-              )
-            : null,
-        body: SafeArea(top: !widget.showAppBar, bottom: false, child: body),
+        backgroundColor: Colors.transparent,
+        body: BackdropGroup(
+          child: Column(
+            children: [
+              if (widget.showAppBar)
+                RecipeFormTopBar(
+                  title: title,
+                  closeLabel: l10n.recipeCreateCancel,
+                  onClose: _busy ? null : _onClosePressed,
+                )
+              else
+                SizedBox(height: MediaQuery.paddingOf(context).top),
+              if (!_isEdit) _buildTabSeg(),
+              Expanded(child: body),
+            ],
+          ),
+        ),
         bottomNavigationBar: _buildBottomAction(),
       ),
     );
   }
 }
 
+/// Full-width primary action under the form (`ItemNew` Save). The form
+/// scrolls above it, so it stays reachable on long forms.
 class _StickyActionBar extends StatelessWidget {
   const _StickyActionBar({required this.child});
 
@@ -1227,40 +1214,15 @@ class _StickyActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        border: Border(top: BorderSide(color: colors.hairlineSoft)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
-          ),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              if (constraints.maxWidth < 600) {
-                return SizedBox(
-                  width: double.infinity,
-                  height: 48,
-                  child: child,
-                );
-              }
-              return Align(
-                alignment: AlignmentDirectional.centerEnd,
-                heightFactor: 1,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: 240,
-                    minHeight: 48,
-                  ),
-                  child: child,
-                ),
-              );
-            },
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: child,
           ),
         ),
       ),
@@ -1290,8 +1252,7 @@ class _ManagedStepTile extends StatelessWidget {
     final subSteps = step.subSteps.where((s) => s.text.trim().isNotEmpty);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.surface,
-        border: Border(bottom: BorderSide(color: colors.hairlineSoft)),
+        border: Border(bottom: BorderSide(color: context.glass.hair)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1405,51 +1366,34 @@ class _SectionIntro extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            title,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
+    final g = context.glass;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: hText(context, 18, weight: FontWeight.w800),
             ),
           ),
-        ),
-        const SizedBox(height: HoomiSpacing.xs),
-        Text(
-          body,
-          style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-        ),
-      ],
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(body, style: hText(context, 14.5, color: g.inkSoft)),
+        ],
+      ),
     );
   }
 }
 
 class _ManagementSection extends StatelessWidget {
-  const _ManagementSection({required this.child, this.showDivider = true});
+  const _ManagementSection({required this.child});
 
   final Widget child;
-  final bool showDivider;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: showDivider
-            ? Border(bottom: BorderSide(color: colors.hairlineSoft))
-            : null,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: HoomiSpacing.lg),
-        child: child,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => GlassCard(child: child);
 }
 
 class _AdaptiveScrollFrame extends StatelessWidget {

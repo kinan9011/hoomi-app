@@ -91,6 +91,63 @@ class SecTitle extends StatelessWidget {
   }
 }
 
+/// [Text] that wraps normally, but scales down to one line when a single word
+/// is wider than the available width (German "Speisekammer" at 320 px / 2x
+/// text), instead of breaking it letter by letter. Used by [BigTitle] and the
+/// sheet header.
+class FitLongWordsText extends StatelessWidget {
+  const FitLongWordsText(
+    this.text, {
+    super.key,
+    required this.style,
+    this.maxLines,
+    this.overflow,
+  });
+
+  final String text;
+  final TextStyle style;
+  final int? maxLines;
+  final TextOverflow? overflow;
+
+  @override
+  Widget build(BuildContext context) {
+    final normal = Text(
+      text,
+      style: style,
+      maxLines: maxLines,
+      overflow: overflow,
+    );
+    return LayoutBuilder(
+      builder: (context, c) {
+        if (!c.maxWidth.isFinite || _widestWord(context) <= c.maxWidth) {
+          return normal;
+        }
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(text, style: style, maxLines: 1, softWrap: false),
+        );
+      },
+    );
+  }
+
+  double _widestWord(BuildContext context) {
+    var widest = 0.0;
+    for (final word in text.split(RegExp(r'\s+'))) {
+      if (word.isEmpty) continue;
+      final painter = TextPainter(
+        text: TextSpan(text: word, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+      painter.dispose();
+    }
+    return widest;
+  }
+}
+
 /// Screen title (`BigTitle`, `hoomi-core.jsx:273`). [leading] is the 48 px
 /// module icon; Wave 3 adds a typed module parameter.
 class BigTitle extends StatelessWidget {
@@ -130,7 +187,7 @@ class BigTitle extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: Text(
+                  child: FitLongWordsText(
                     title,
                     style: hText(
                       context,

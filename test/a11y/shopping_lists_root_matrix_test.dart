@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
+import 'package:hoomi_app/features/shopping/data/shopping_analytics_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_lists_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
@@ -58,7 +60,14 @@ void main() {
       ],
     );
 
-    return [shoppingListsControllerProvider.overrideWith((ref) => controller)];
+    return [
+      shoppingListsControllerProvider.overrideWith((ref) => controller),
+      // Home extras stay off the network: no frequent buys, food off.
+      frequencyProvider.overrideWith(
+        (ref, limit) async => const FrequencyResult(),
+      ),
+      usableModulesProvider.overrideWithValue(const <String>{}),
+    ];
   }
 
   testWidgets(

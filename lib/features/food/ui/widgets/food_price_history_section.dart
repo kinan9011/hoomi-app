@@ -4,8 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
-import '../../../../core/widgets/section_header.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/food_price_history_provider.dart';
 import '../../models/food_models.dart';
@@ -45,57 +44,67 @@ class FoodPriceHistorySection extends ConsumerWidget {
           ]..sort((a, b) => b.date.compareTo(a.date)));
     final visibleRows = rows.take(5).toList(growable: false);
 
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SectionHeader(label: l10n.foodDetailPriceHistory),
-          const SizedBox(height: HoomiSpacing.sm),
-          if (visibleRows.isEmpty)
-            Text(
-              l10n.foodDetailNoPriceHistory,
-              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-            )
-          else
-            for (var index = 0; index < visibleRows.length; index++) ...[
-              if (index > 0) Divider(height: 1, color: colors.hairlineSoft),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        DateFormat.yMMMd(
-                          locale,
-                        ).format(visibleRows[index].date),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(title: l10n.foodDetailPriceHistory),
+        GlassCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (visibleRows.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Text(
+                    l10n.foodDetailNoPriceHistory,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colors.inkSoft,
                     ),
-                    const SizedBox(width: HoomiSpacing.md),
-                    Flexible(
-                      child: Text(
-                        NumberFormat.simpleCurrency(
-                          locale: locale,
-                        ).format(visibleRows[index].price),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colors.ink,
-                          fontWeight: FontWeight.w700,
+                  ),
+                )
+              else
+                for (var index = 0; index < visibleRows.length; index++) ...[
+                  if (index > 0) Divider(height: 1, color: colors.hairlineSoft),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            DateFormat.yMMMd(
+                              locale,
+                            ).format(visibleRows[index].date),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colors.inkSoft,
+                            ),
+                          ),
                         ),
-                      ),
+                        const SizedBox(width: HoomiSpacing.md),
+                        Flexible(
+                          child: Text(
+                            NumberFormat.simpleCurrency(
+                              locale: locale,
+                            ).format(visibleRows[index].price),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                            style: textTheme.titleSmall?.copyWith(
+                              color: colors.ink,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
+                  ),
+                ],
             ],
-        ],
-      ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -3,15 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/pantry/widgets/pantry_glass.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/food_by_location_provider.dart';
 
 part 'widgets/food_by_location_toolbar.dart';
@@ -33,8 +35,6 @@ class FoodByLocationScreen extends ConsumerStatefulWidget {
 }
 
 class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
-  static const double _maxContentWidth = 1200;
-
   final TextEditingController _searchController = TextEditingController();
 
   String _query = '';
@@ -106,38 +106,49 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
     final l10n = AppLocalizations.of(context)!;
     final asyncGroups = ref.watch(foodByLocationProvider);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.foodByLocationTitle),
-        actions: [
-          IconButton(
-            onPressed: _refresh,
-            tooltip: l10n.foodByLocationRefreshTooltip,
-            icon: const Icon(Icons.refresh_outlined),
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-        ],
-      ),
-      body: asyncGroups.when(
-        skipLoadingOnRefresh: true,
-        loading: () => LoadingView(message: l10n.foodByLocationLoading),
-        error: (_, _) => ErrorView(
-          message: l10n.foodByLocationError,
-          onRetry: _refresh,
-          retryLabel: l10n.foodByLocationRetry,
+    final top = shellTopBar(
+      context,
+      actions: [
+        HIconButton(
+          icon: Icons.refresh_rounded,
+          label: l10n.foodByLocationRefreshTooltip,
+          size: 48,
+          onPressed: _refresh,
         ),
-        data: (groups) {
-          final buckets = [
-            for (final group in groups)
-              _LocationBucket(
-                locationId: group.locationId,
-                locationName: group.locationName,
-                count: group.count,
-                noLocationLabel: l10n.foodByLocationNoLocation,
+      ],
+    );
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: BackdropGroup(
+        child: Column(
+          children: [
+            top,
+            Expanded(
+              child: asyncGroups.when(
+                skipLoadingOnRefresh: true,
+                loading: () => LoadingView(message: l10n.foodByLocationLoading),
+                error: (_, _) => ErrorView(
+                  message: l10n.foodByLocationError,
+                  onRetry: _refresh,
+                  retryLabel: l10n.foodByLocationRetry,
+                ),
+                data: (groups) {
+                  final buckets = [
+                    for (final group in groups)
+                      _LocationBucket(
+                        locationId: group.locationId,
+                        locationName: group.locationName,
+                        count: group.count,
+                        noLocationLabel: l10n.foodByLocationNoLocation,
+                      ),
+                  ];
+                  return _buildLoadedContent(context, buckets);
+                },
               ),
-          ];
-          return _buildLoadedContent(context, buckets);
-        },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -160,17 +171,17 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
         hasScrollBody: false,
         child: EmptyStateView(
           icon: noMatches
-              ? Icons.search_off_outlined
-              : Icons.location_off_outlined,
+              ? Icons.search_off_rounded
+              : Icons.location_off_rounded,
           title: noMatches
               ? l10n.foodByLocationNoResultsTitle
               : l10n.foodByLocationEmpty,
           subtitle: noMatches ? l10n.foodByLocationNoResultsBody : null,
           action: noMatches
-              ? FilledButton.icon(
+              ? HButton(
                   onPressed: _clearSearch,
-                  icon: const Icon(Icons.filter_alt_off_outlined),
-                  label: Text(l10n.foodByLocationClearSearch),
+                  icon: Icons.filter_alt_off_rounded,
+                  label: l10n.foodByLocationClearSearch,
                 )
               : null,
         ),
@@ -195,16 +206,26 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
       };
     }
 
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
     return RefreshIndicator(
       onRefresh: _refresh,
       child: CustomScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          SliverToBoxAdapter(
-            child: HoomiOneUiSliverContent(
-              maxWidth: _maxContentWidth,
-              padding: const EdgeInsets.all(HoomiSpacing.md),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(side, 4, side, 0),
+            sliver: SliverToBoxAdapter(
+              child: BigTitle(
+                title: l10n.foodByLocationTitle,
+                subtitle: l10n.foodByLocationSubtitle,
+                module: HoomiModule.food,
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(side, 0, side, 12),
+            sliver: SliverToBoxAdapter(
               child: _LocationToolbar(
                 searchController: _searchController,
                 query: _query,
@@ -224,12 +245,7 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
             ),
           ),
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(
-              HoomiOneUi.horizontalInset(context, maxWidth: _maxContentWidth),
-              0,
-              HoomiOneUi.horizontalInset(context, maxWidth: _maxContentWidth),
-              HoomiSpacing.xl,
-            ),
+            padding: EdgeInsets.fromLTRB(side, 0, side, 40),
             sliver: results,
           ),
         ],

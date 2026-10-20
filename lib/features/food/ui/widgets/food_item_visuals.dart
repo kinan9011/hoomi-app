@@ -1,12 +1,16 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/pantry/pantry_quantity_format.dart';
 import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/utils/calendar_days.dart';
-import '../../../../core/widgets/meta_chip.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../expiry_format.dart';
 import '../../models/food_models.dart';
 
 /// Building blocks shared by the food list card, grid card, table rows and
@@ -18,7 +22,7 @@ enum FoodExpiryLevel { none, expired, today, tomorrow, soon, later }
 /// How an item's expiry date reads: calendar-day bucket, label and icon.
 @immutable
 class FoodExpiryInfo {
-  const FoodExpiryInfo._(this.level, this.label, this.icon);
+  const FoodExpiryInfo._(this.level, this.label, this.icon, [this.days]);
 
   factory FoodExpiryInfo.of(
     BuildContext context,
@@ -39,6 +43,7 @@ class FoodExpiryInfo {
         FoodExpiryLevel.expired,
         l10n.foodBatchExpired,
         Icons.event_busy_outlined,
+        days,
       );
     }
     if (days == 0) {
@@ -46,6 +51,7 @@ class FoodExpiryInfo {
         FoodExpiryLevel.today,
         l10n.foodBatchExpiresToday,
         Icons.warning_amber_rounded,
+        days,
       );
     }
     if (days == 1) {
@@ -53,6 +59,7 @@ class FoodExpiryInfo {
         FoodExpiryLevel.tomorrow,
         l10n.foodBatchExpiresTomorrow,
         Icons.schedule_outlined,
+        days,
       );
     }
     if (days <= 7) {
@@ -60,6 +67,7 @@ class FoodExpiryInfo {
         FoodExpiryLevel.soon,
         l10n.foodBatchExpiresInDays(days),
         Icons.schedule_outlined,
+        days,
       );
     }
     final locale = Localizations.localeOf(context).toString();
@@ -67,6 +75,7 @@ class FoodExpiryInfo {
       FoodExpiryLevel.later,
       l10n.foodBatchExpiresOn(DateFormat.yMMMd(locale).format(expiryDate)),
       Icons.event_available_outlined,
+      days,
     );
   }
 
@@ -74,7 +83,14 @@ class FoodExpiryInfo {
   final String label;
   final IconData icon;
 
+  /// Calendar days until expiry; null without a date.
+  final int? days;
+
   bool get isExpired => level == FoodExpiryLevel.expired;
+
+  /// Glass pill tone, the module's single expiry tone ([expiryTone]: danger
+  /// when expired, warn within 3 days, ok after); info when no date is set.
+  HTone get hTone => days == null ? HTone.info : expiryTone(days!);
 
   /// Foreground/background pair for filled badges (theme-aware).
   ({Color foreground, Color background}) containerColors(ColorScheme scheme) {
@@ -119,7 +135,7 @@ class FoodExpiryInfo {
   }
 }
 
-/// Filled pill with the item's expiry state.
+/// Glass pill ([HPill]) with the item's expiry state.
 class FoodExpiryBadge extends StatelessWidget {
   const FoodExpiryBadge({super.key, required this.expiryDate});
 
@@ -128,17 +144,12 @@ class FoodExpiryBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final info = FoodExpiryInfo.of(context, expiryDate);
-    final palette = info.containerColors(Theme.of(context).colorScheme);
-    return HoomiStatusPill(
-      icon: info.icon,
-      label: info.label,
-      foreground: palette.foreground,
-      background: palette.background,
-    );
+    return HPill(label: info.label, tone: info.hTone, icon: info.icon);
   }
 }
 
-/// Emoji icon or first-letter monogram in a rounded tile.
+/// Emoji icon or first-letter monogram in a tinted tile (`Thumb`,
+/// `hoomi-core.jsx:300`): the food module hue, danger tone when expired.
 class FoodItemAvatar extends StatelessWidget {
   const FoodItemAvatar({super.key, required this.item, this.size = 52});
 
@@ -147,9 +158,9 @@ class FoodItemAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final g = context.glass;
     final expired = FoodExpiryInfo.of(context, item.expiryDate).isExpired;
+    final tone = expired ? g.danger : g.modTone(HoomiModule.food.hue);
     final icon = item.icon.trim();
     final name = item.name.trim();
     final imageURL = item.imageURL.trim();
@@ -162,11 +173,11 @@ class FoodItemAvatar extends StatelessWidget {
             : (name.isEmpty ? '?' : name.characters.first.toUpperCase()),
         style: icon.isNotEmpty
             ? TextStyle(fontSize: size * 0.5)
-            : theme.textTheme.titleLarge?.copyWith(
-                color: expired
-                    ? scheme.onErrorContainer
-                    : scheme.onPrimaryContainer,
-                fontWeight: FontWeight.w800,
+            : hText(
+                context,
+                size * 0.42,
+                weight: FontWeight.w800,
+                color: tone.fg,
               ),
       ),
     );
@@ -177,8 +188,10 @@ class FoodItemAvatar extends StatelessWidget {
       alignment: Alignment.center,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: expired ? scheme.errorContainer : scheme.primaryContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        color: tone.bg,
+        borderRadius: BorderRadius.circular(
+          math.min(size * 0.3, g.radius * 0.7),
+        ),
       ),
       // Decorative: the name is announced by the card.
       child: ExcludeSemantics(
@@ -232,19 +245,23 @@ class FoodMetaLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final effective = color ?? theme.colorScheme.onSurfaceVariant;
+    final effective = color ?? context.glass.inkSoft;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Icon(icon, size: 16, color: effective),
-        const SizedBox(width: HoomiSpacing.xs),
+        const SizedBox(width: 4),
         Flexible(
           child: Text(
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(color: effective),
+            style: hText(
+              context,
+              13,
+              weight: FontWeight.w600,
+              color: effective,
+            ),
           ),
         ),
       ],
@@ -287,10 +304,11 @@ class FoodItemActionsMenu extends StatelessWidget {
     }
 
     final l10n = AppLocalizations.of(context)!;
-    final error = Theme.of(context).colorScheme.error;
+    final g = context.glass;
+    final error = g.danger.fg;
     return PopupMenuButton<_FoodItemAction>(
       tooltip: l10n.foodItemOptions,
-      icon: Icon(icon),
+      icon: Icon(icon, color: g.inkSoft),
       onSelected: (action) => switch (action) {
         _FoodItemAction.consume => onMarkConsumed?.call(),
         _FoodItemAction.delete => onDelete?.call(),

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -10,19 +11,19 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/pantry/pantry_enums.dart';
-import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
 import '../../expenses/data/expense_quick_log.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/shopping_detail_controller.dart';
 import '../data/shopping_lists_controller.dart';
 import '../data/shopping_stores_controller.dart';
@@ -45,8 +46,8 @@ import 'widgets/shopping_toggle_capture_dialog.dart';
 import 'widgets/shopping_unchecked_items_sheet.dart';
 import 'widgets/shopping_unlinked_items_sheet.dart';
 
-/// Width from which the detail switches to the two-pane layout.
-const double _expandedBreakpoint = 840;
+/// Width of the centred checklist column on wide windows.
+const double _maxContentWidth = 820;
 
 class ShoppingListDetailScreen extends ConsumerStatefulWidget {
   const ShoppingListDetailScreen({
@@ -74,6 +75,7 @@ class _ShoppingListDetailScreenState
   bool _customOrderChanged = false;
   ShoppingDetailAction? _runningAction;
   final Set<String> _pendingItemIds = <String>{};
+  bool _showDone = true;
 
   AutoDisposeStateNotifierProvider<
     ShoppingDetailController,
@@ -690,11 +692,8 @@ class _ShoppingListDetailScreenState
     final state = ref.watch(_provider);
     final stores = ref.watch(shoppingStoresControllerProvider).stores;
     final list = state.list;
-    final compact = MediaQuery.sizeOf(context).width < _expandedBreakpoint;
     final isActive = list?.status == ShoppingListStatus.active;
-    final appBar = widget.showAppBar
-        ? _buildAppBar(context, state, compact: compact)
-        : null;
+    final topBar = widget.showAppBar ? _buildTopBar(context, state) : null;
 
     if (list == null) {
       final Widget body = switch (state.status) {
@@ -709,7 +708,8 @@ class _ShoppingListDetailScreenState
         _ => LoadingView(message: l10n.shoppingLoadingList),
       };
       return Scaffold(
-        appBar: appBar,
+        backgroundColor: Colors.transparent,
+        appBar: topBar,
         body: SafeArea(
           // Pull-to-refresh works from the error states too.
           child: RefreshIndicator(
@@ -736,235 +736,137 @@ class _ShoppingListDetailScreenState
             .toSet()
             .toList()
           ..sort();
+    final checkedCount = state.items.where((item) => item.checked).length;
 
     return Scaffold(
-      appBar: appBar,
-      floatingActionButton: isActive && compact
-          ? FloatingActionButton.extended(
-              tooltip: l10n.shoppingAddItemTooltip,
-              onPressed: _openAddItemSheet,
-              icon: const Icon(Icons.add),
-              label: Text(l10n.shoppingAddItem),
-            )
+      backgroundColor: Colors.transparent,
+      appBar: topBar,
+      floatingActionButton: isActive
+          ? HFab(label: l10n.shoppingAddItem, onPressed: _openAddItemSheet)
           : null,
       body: SafeArea(
         child: HoomiFoldAwarePane(
-          child: compact
-              ? HoomiOneUiResponsiveContent(
-                  maxWidth: 820,
-                  child: _buildCompactLayout(
-                    state: state,
-                    list: list,
-                    visibleItems: visibleItems,
-                    stores: stores,
-                    categories: categories,
-                  ),
-                )
-              : HoomiOneUiResponsiveContent(
-                  maxWidth: 1440,
-                  child: _buildExpandedLayout(
-                    state: state,
-                    list: list,
-                    visibleItems: visibleItems,
-                    stores: stores,
-                    categories: categories,
-                  ),
-                ),
+          child: RefreshIndicator(
+            onRefresh: _refresh,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final width = constraints.maxWidth;
+                // A checklist reads best in one column: phone gutters, then
+                // centred at 820 on wide windows.
+                final side = width >= 900
+                    ? math.max(32.0, (width - _maxContentWidth) / 2)
+                    : 16.0;
+                return CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  slivers: [
+                    if (_runningAction != null)
+                      const SliverToBoxAdapter(
+                        child: LinearProgressIndicator(minHeight: 2),
+                      ),
+                    SliverPadding(
+                      padding: EdgeInsetsDirectional.fromSTEB(side, 4, side, 0),
+                      sliver: SliverList.list(
+                        children: [
+                          BigTitle(
+                            title: list.name,
+                            subtitle: list.description.isEmpty
+                                ? null
+                                : list.description,
+                            module: HoomiModule.shopping,
+                          ),
+                          ShoppingDetailHeader(
+                            list: list,
+                            isSseConnected: state.isSseConnected,
+                            connectedUsers: state.connectedUsers,
+                            checked: checkedCount,
+                            total: state.items.length,
+                          ),
+                          if (state.error != null)
+                            ShoppingDetailStaleDataBanner(onRetry: _refresh),
+                          if (list.budget > 0)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 12),
+                              child: ShoppingBudgetBar(list: list),
+                            ),
+                          if (isActive) ...[
+                            const ShoppingDetailSeasonalBanner(),
+                            if (state.items.isNotEmpty)
+                              ShoppingDetailShopAtStoreButtons(
+                                listId: widget.listId,
+                                stores: stores,
+                              ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 12),
+                              child: ShoppingDetailInlineAdd(
+                                listId: widget.listId,
+                              ),
+                            ),
+                          ],
+                          if (state.items.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: _buildFilterStrip(
+                                stores: stores,
+                                categories: categories,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    ..._buildItemSlivers(
+                      list: list,
+                      visibleItems: visibleItems,
+                      allItems: state.items,
+                      side: side,
+                    ),
+                    // Keeps the last row clear of the FAB.
+                    const SliverToBoxAdapter(child: SizedBox(height: 120)),
+                  ],
+                );
+              },
+            ),
+          ),
         ),
       ),
     );
   }
 
-  PreferredSizeWidget _buildAppBar(
+  /// Back (or menu at a root) + Start trip, Share and the list actions.
+  PreferredSizeWidget _buildTopBar(
     BuildContext context,
-    ShoppingDetailState state, {
-    required bool compact,
-  }) {
+    ShoppingDetailState state,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final list = state.list;
+    final idle = _runningAction == null;
     final canStartTrip =
         list?.status == ShoppingListStatus.active && state.items.isNotEmpty;
-    return AppBar(
-      leading: shellLeading(context),
-      title: Text(
-        list?.name ?? l10n.shoppingListsTitle,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+    return shellTopBar(
+      context,
       actions: [
-        if (compact && canStartTrip)
-          IconButton(
-            icon: const Icon(Icons.directions_walk_outlined),
-            tooltip: l10n.shoppingStartTripTooltip,
-            onPressed: _runningAction == null ? _startTrip : null,
+        if (canStartTrip)
+          HIconButton(
+            icon: Icons.directions_walk_rounded,
+            label: l10n.shoppingStartTripTooltip,
+            onPressed: idle ? _startTrip : null,
           ),
-        if (compact && list != null)
+        if (list != null) ...[
+          HIconButton(
+            icon: Icons.ios_share_rounded,
+            label: l10n.shoppingShareHeading,
+            onPressed: idle
+                ? () => _handleDetailAction(ShoppingDetailAction.share)
+                : null,
+          ),
           ShoppingDetailActionsMenu(
             actions: shoppingDetailActionsFor(list),
-            enabled: _runningAction == null,
+            enabled: idle,
             onSelected: _handleDetailAction,
           ),
+        ],
       ],
-      bottom: _runningAction == null
-          ? null
-          : const PreferredSize(
-              preferredSize: Size.fromHeight(2),
-              child: LinearProgressIndicator(minHeight: 2),
-            ),
-    );
-  }
-
-  Widget _buildCompactLayout({
-    required ShoppingDetailState state,
-    required ShoppingListOut list,
-    required List<ShoppingItemOut> visibleItems,
-    required List<StoreOut> stores,
-    required List<String> categories,
-  }) {
-    final isActive = list.status == ShoppingListStatus.active;
-    return RefreshIndicator(
-      onRefresh: _refresh,
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [
-          SliverToBoxAdapter(
-            child: ShoppingDetailHeader(
-              list: list,
-              isSseConnected: state.isSseConnected,
-              connectedUsers: state.connectedUsers,
-            ),
-          ),
-          if (state.error != null)
-            SliverToBoxAdapter(
-              child: ShoppingDetailStaleDataBanner(onRetry: _refresh),
-            ),
-          SliverToBoxAdapter(child: ShoppingBudgetBar(list: list)),
-          if (isActive) ...[
-            const SliverToBoxAdapter(child: ShoppingDetailSeasonalBanner()),
-            if (state.items.isNotEmpty)
-              SliverToBoxAdapter(
-                child: ShoppingDetailShopAtStoreButtons(
-                  listId: widget.listId,
-                  stores: stores,
-                ),
-              ),
-          ],
-          if (state.items.isNotEmpty)
-            SliverToBoxAdapter(
-              child: _buildFilterStrip(stores: stores, categories: categories),
-            ),
-          if (isActive)
-            SliverToBoxAdapter(
-              child: ShoppingDetailInlineAdd(listId: widget.listId),
-            ),
-          ..._buildItemSlivers(
-            list: list,
-            visibleItems: visibleItems,
-            allItems: state.items,
-          ),
-          // Keeps the last row clear of the extended FAB.
-          const SliverToBoxAdapter(child: SizedBox(height: 104)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildExpandedLayout({
-    required ShoppingDetailState state,
-    required ShoppingListOut list,
-    required List<ShoppingItemOut> visibleItems,
-    required List<StoreOut> stores,
-    required List<String> categories,
-  }) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
-    final isActive = list.status == ShoppingListStatus.active;
-
-    return Padding(
-      padding: const EdgeInsetsDirectional.all(HoomiSpacing.lg),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            width: 340,
-            child: _ShoppingDetailOverviewPane(
-              state: state,
-              list: list,
-              stores: stores,
-              runningAction: _runningAction,
-              onAction: _handleDetailAction,
-              onStartTrip: _startTrip,
-              onRetry: _refresh,
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.lg),
-          Expanded(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surface,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-                border: Border.all(color: theme.colorScheme.outlineVariant),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-                child: RefreshIndicator(
-                  onRefresh: _refresh,
-                  child: CustomScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    slivers: [
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                            HoomiSpacing.md,
-                            HoomiSpacing.md,
-                            HoomiSpacing.md,
-                            HoomiSpacing.xs,
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  l10n.shoppingListItemsTitle,
-                                  style: theme.textTheme.titleLarge?.copyWith(
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                              ),
-                              if (isActive)
-                                FilledButton.icon(
-                                  onPressed: _openAddItemSheet,
-                                  icon: const Icon(Icons.add),
-                                  label: Text(l10n.shoppingAddItem),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      if (state.items.isNotEmpty)
-                        SliverToBoxAdapter(
-                          child: _buildFilterStrip(
-                            stores: stores,
-                            categories: categories,
-                          ),
-                        ),
-                      if (isActive)
-                        SliverToBoxAdapter(
-                          child: ShoppingDetailInlineAdd(listId: widget.listId),
-                        ),
-                      const SliverToBoxAdapter(child: Divider(height: 1)),
-                      ..._buildItemSlivers(
-                        list: list,
-                        visibleItems: visibleItems,
-                        allItems: state.items,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -985,12 +887,17 @@ class _ShoppingListDetailScreenState
     );
   }
 
+  /// Items still to buy grouped by category (the items' own grouping field;
+  /// one reorderable card in Custom Order), then "In the cart" and the
+  /// Finish button (`hoomi-screens2.jsx:98-108`).
   List<Widget> _buildItemSlivers({
     required ShoppingListOut list,
     required List<ShoppingItemOut> visibleItems,
     required List<ShoppingItemOut> allItems,
+    required double side,
   }) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final editable = list.status == ShoppingListStatus.active;
 
     if (visibleItems.isEmpty) {
@@ -1010,16 +917,16 @@ class _ShoppingListDetailScreenState
                   ? l10n.shoppingNoItemsMatchFiltersSubtitle
                   : l10n.shoppingListEmptySubtitle,
               action: filteredOut
-                  ? OutlinedButton.icon(
+                  ? HButton.glass(
                       onPressed: _clearFilters,
-                      icon: const Icon(Icons.filter_alt_off),
-                      label: Text(l10n.shoppingClearFilters),
+                      icon: Icons.filter_alt_off,
+                      label: l10n.shoppingClearFilters,
                     )
                   : editable
-                  ? FilledButton.icon(
+                  ? HButton(
                       onPressed: _openAddItemSheet,
-                      icon: const Icon(Icons.add),
-                      label: Text(l10n.shoppingAddItem),
+                      icon: Icons.add_rounded,
+                      label: l10n.shoppingAddItem,
                     )
                   : null,
             ),
@@ -1028,8 +935,7 @@ class _ShoppingListDetailScreenState
       ];
     }
 
-    Widget tile(int index, {required bool reorderable}) {
-      final item = visibleItems[index];
+    Widget tile(ShoppingItemOut item, int index, {bool reorderable = false}) {
       return ShoppingDetailItemTile(
         key: ValueKey(item.id),
         item: item,
@@ -1042,126 +948,157 @@ class _ShoppingListDetailScreenState
       );
     }
 
-    const padding = EdgeInsetsDirectional.fromSTEB(
-      HoomiSpacing.xs,
-      HoomiSpacing.xs,
-      HoomiSpacing.xs,
-      HoomiSpacing.md,
-    );
-
-    if (_sort == ShoppingItemSort.custom && editable) {
-      return [
+    const rows = EdgeInsetsDirectional.fromSTEB(12, 2, 12, 2);
+    final todo = visibleItems.where((item) => !item.checked).toList();
+    final done = visibleItems.where((item) => item.checked).toList();
+    final slivers = <Widget>[];
+    var children = <Widget>[];
+    // Flushes the plain widgets gathered so far as one padded sliver.
+    void flush() {
+      if (children.isEmpty) return;
+      slivers.add(
         SliverPadding(
-          padding: padding,
-          sliver: SliverReorderableList(
-            itemCount: visibleItems.length,
-            onReorder: (oldIndex, newIndex) => _reorderVisibleItems(
-              oldIndex,
-              newIndex,
-              visibleItems,
-              allItems,
-            ),
-            itemBuilder: (context, index) => tile(index, reorderable: true),
-          ),
+          padding: EdgeInsetsDirectional.symmetric(horizontal: side),
+          sliver: SliverList.list(children: children),
         ),
-      ];
+      );
+      children = <Widget>[];
     }
 
-    return [
-      SliverPadding(
-        padding: padding,
-        sliver: SliverList.separated(
-          itemCount: visibleItems.length,
-          separatorBuilder: (_, _) => const Divider(height: 1),
-          itemBuilder: (context, index) => tile(index, reorderable: false),
-        ),
-      ),
-    ];
-  }
-}
-
-/// Left column of the wide layout: summary, budget, trip shortcuts and the
-/// list actions as full-width buttons.
-class _ShoppingDetailOverviewPane extends StatelessWidget {
-  const _ShoppingDetailOverviewPane({
-    required this.state,
-    required this.list,
-    required this.stores,
-    required this.runningAction,
-    required this.onAction,
-    required this.onStartTrip,
-    required this.onRetry,
-  });
-
-  final ShoppingDetailState state;
-  final ShoppingListOut list;
-  final List<StoreOut> stores;
-  final ShoppingDetailAction? runningAction;
-  final ValueChanged<ShoppingDetailAction> onAction;
-  final VoidCallback onStartTrip;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
-    final isActive = list.status == ShoppingListStatus.active;
-    final canStartTrip = isActive && state.items.isNotEmpty;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-      ),
-      child: ListView(
-        padding: const EdgeInsetsDirectional.symmetric(
-          vertical: HoomiSpacing.sm,
-        ),
-        children: [
-          ShoppingDetailHeader(
-            list: list,
-            isSseConnected: state.isSseConnected,
-            connectedUsers: state.connectedUsers,
-          ),
-          if (state.error != null)
-            ShoppingDetailStaleDataBanner(onRetry: onRetry),
-          ShoppingBudgetBar(list: list),
-          if (isActive) const ShoppingDetailSeasonalBanner(),
-          if (canStartTrip)
-            ShoppingDetailShopAtStoreButtons(listId: list.id, stores: stores),
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              HoomiSpacing.sm,
-            ),
+    if (todo.isEmpty && allItems.every((item) => item.checked)) {
+      children.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: GlassCard(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (canStartTrip) ...[
-                  FilledButton.icon(
-                    onPressed: runningAction == null ? onStartTrip : null,
-                    icon: const Icon(Icons.directions_walk_outlined),
-                    label: Text(l10n.shoppingStartTripTooltip),
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                ],
-                for (final action in shoppingDetailActionsFor(list)) ...[
-                  ShoppingDetailActionButton(
-                    action: action,
-                    busy: runningAction == action,
-                    enabled: runningAction == null,
-                    onPressed: () => onAction(action),
-                  ),
-                  const SizedBox(height: HoomiSpacing.xs),
-                ],
+                Icon(Icons.celebration_rounded, size: 40, color: g.accentText),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.shopListAllInCart,
+                  textAlign: TextAlign.center,
+                  style: hText(context, 17, weight: FontWeight.w800),
+                ),
               ],
             ),
           ),
-        ],
-      ),
-    );
+        ),
+      );
+    } else if (todo.isEmpty) {
+      // Items still to buy exist, but the filters hide them.
+      children.add(
+        EmptyStateView(
+          icon: Icons.filter_alt_off_outlined,
+          title: l10n.shoppingNoItemsMatchFilters,
+          subtitle: l10n.shoppingNoItemsMatchFiltersSubtitle,
+          action: HButton.glass(
+            onPressed: _clearFilters,
+            icon: Icons.filter_alt_off,
+            label: l10n.shoppingClearFilters,
+          ),
+        ),
+      );
+    } else if (_sort == ShoppingItemSort.custom && editable) {
+      // A direct sliver of the page, so dragging to an edge scrolls it.
+      flush();
+      slivers.add(
+        SliverPadding(
+          padding: EdgeInsetsDirectional.fromSTEB(side, 16, side, 0),
+          sliver: DecoratedSliver(
+            decoration: g.card(radius: g.radius),
+            sliver: SliverPadding(
+              padding: rows,
+              sliver: SliverReorderableList(
+                // The dragged row lives in the overlay: give its InkWell a
+                // Material and the row a card surface while it floats.
+                proxyDecorator: (child, index, animation) => Material(
+                  type: MaterialType.transparency,
+                  child: DecoratedBox(
+                    decoration: g.card(radius: 14),
+                    child: child,
+                  ),
+                ),
+                itemCount: todo.length,
+                onReorder: (oldIndex, newIndex) =>
+                    _reorderVisibleItems(oldIndex, newIndex, todo, allItems),
+                itemBuilder: (context, index) =>
+                    tile(todo[index], index, reorderable: true),
+              ),
+            ),
+          ),
+        ),
+      );
+    } else {
+      final groups = <String, List<ShoppingItemOut>>{};
+      for (final item in todo) {
+        groups.putIfAbsent(item.category, () => []).add(item);
+      }
+      // Stable section order: food, supplies, others A–Z, "Other" last.
+      int rank(String key) => switch (key) {
+        'food' => 0,
+        'supplies' => 1,
+        '' => 3,
+        _ => 2,
+      };
+      final keys = groups.keys.toList()
+        ..sort((a, b) {
+          final byRank = rank(a).compareTo(rank(b));
+          return byRank != 0
+              ? byRank
+              : a.toLowerCase().compareTo(b.toLowerCase());
+        });
+      for (final key in keys) {
+        children
+          ..add(
+            SecTitle(
+              title: key.isEmpty
+                  ? l10n.shopListOtherGroup
+                  : ShoppingDetailFilterStrip.categoryLabel(l10n, key),
+            ),
+          )
+          ..add(
+            GlassList(
+              padding: rows,
+              children: [for (final item in groups[key]!) tile(item, 0)],
+            ),
+          );
+      }
+    }
+
+    if (done.isNotEmpty) {
+      children.add(
+        SecTitle(
+          title: l10n.shopListInCart(done.length),
+          actionLabel: _showDone ? l10n.shopListHide : l10n.shopListShow,
+          onAction: () => setState(() => _showDone = !_showDone),
+        ),
+      );
+      if (_showDone) {
+        children.add(
+          GlassList(
+            padding: rows,
+            children: [for (final item in done) tile(item, 0)],
+          ),
+        );
+      }
+      if (editable) {
+        children.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: HButton.glass(
+              full: true,
+              icon: Icons.done_all_rounded,
+              label: l10n.shopListFinishTrip,
+              onPressed: _runningAction == null
+                  ? () => _handleDetailAction(ShoppingDetailAction.complete)
+                  : null,
+            ),
+          ),
+        );
+      }
+    }
+
+    flush();
+    return slivers;
   }
 }

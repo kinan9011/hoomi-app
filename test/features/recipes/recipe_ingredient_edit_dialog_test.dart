@@ -53,7 +53,7 @@ void main() {
     );
 
     expect(find.text('0,5'), findsOneWidget);
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
 
     expect(saved, isNotNull);
@@ -77,7 +77,7 @@ void main() {
 
     await tester.enterText(field('Name'), 'Mehl');
     await tester.enterText(field('Menge'), '1,5');
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
 
     expect(saved, isNotNull);
@@ -97,7 +97,7 @@ void main() {
     );
     await tester.enterText(field('Name'), 'Sugar');
     await tester.enterText(field('Quantity'), '1 1/2');
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
     expect(saved?.quantity, 1.5);
   });
@@ -111,7 +111,7 @@ void main() {
         return true;
       },
     );
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
 
     expect(find.text('Enter an ingredient name.'), findsOneWidget);
@@ -121,7 +121,7 @@ void main() {
   testWidgets('failed save keeps the modal open with an error', (tester) async {
     await open(tester, onCreate: (_) async => false);
     await tester.enterText(field('Name'), 'Eggs');
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
 
     expect(
@@ -196,7 +196,7 @@ void main() {
       initial: testIngredient(quantity: 2, unit: 'cup'),
       onResult: (value) => result = value,
     );
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
     expect(result, isA<RecipeIngredientUpdate>());
     expect((result! as RecipeIngredientUpdate).unit, 'cup');

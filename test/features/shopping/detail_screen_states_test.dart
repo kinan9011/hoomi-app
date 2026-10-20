@@ -10,11 +10,14 @@ import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_analytics_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_sse_service.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:hoomi_app/features/shopping/ui/shopping_list_detail_screen.dart';
+import 'package:hoomi_app/features/shopping/ui/widgets/shopping_detail_item_tile.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -115,7 +118,7 @@ void main() {
     await pump(tester);
     await tester.pump();
 
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
     expect(find.text('Loading list…'), findsOneWidget);
   });
 
@@ -135,7 +138,7 @@ void main() {
     await pump(tester);
     await tester.pumpAndSettle();
 
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
     expect(find.text('Could not load list. Pull to refresh.'), findsOneWidget);
 
     await tester.tap(find.text('Retry'));
@@ -153,7 +156,7 @@ void main() {
     await pump(tester);
     await tester.pumpAndSettle();
 
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
     expect(
       find.text('List not found. It may have been deleted.'),
       findsOneWidget,
@@ -167,7 +170,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('List is empty'), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, 'Add Item'), findsOneWidget);
+    expect(find.widgetWithText(HButton, 'Add Item'), findsOneWidget);
   });
 
   testWidgets('data: name in AppBar, localized units, checked items last', (
@@ -178,16 +181,17 @@ void main() {
     await pump(tester);
     await tester.pumpAndSettle();
 
+    // The list name is the page title (BigTitle) under the glass top bar.
     expect(
       find.descendant(
-        of: find.byType(AppBar),
+        of: find.byType(BigTitle),
         matching: find.text('Weekend groceries'),
       ),
       findsOneWidget,
     );
     final titles = tester
-        .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
-        .map((tile) => (tile.title as Text).data)
+        .widgetList<ShoppingDetailItemTile>(find.byType(ShoppingDetailItemTile))
+        .map((tile) => tile.item.name)
         .toList();
     expect(titles, ['Bananas', 'Apples']);
     expect(find.text('2 kg'), findsOneWidget);
@@ -321,6 +325,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(CheckboxListTile), findsWidgets);
+    // At 2x text the title, progress card and add row fill the first
+    // screen; scroll the rows in.
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(ShoppingDetailItemTile), findsWidgets);
   });
 }

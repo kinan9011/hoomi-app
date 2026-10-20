@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_lists_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
@@ -58,7 +59,7 @@ void main() {
     // Only the empty-state title; the zero count chip is hidden.
     expect(find.text('No templates'), findsOneWidget);
     expect(find.text('Go to shopping lists'), findsOneWidget);
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
   });
 
   testWidgets('stale-data banner shows when a refresh fails with data', (
@@ -86,7 +87,7 @@ void main() {
     );
     await pumpTemplates(tester);
 
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
     expect(find.text('Retry'), findsOneWidget);
   });
 

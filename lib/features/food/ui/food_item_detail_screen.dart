@@ -9,29 +9,40 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/pantry/pantry_quantity_format.dart';
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/utils/calendar_days.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/meta_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
+import '../../locations/data/locations_repository.dart';
+import '../../locations/models/location_models.dart';
+import '../../recipes/models/recipe_models.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../../shopping/ui/widgets/add_to_shopping_list_sheet.dart';
 import '../data/food_detail_controller.dart';
+import '../data/food_recipe_matches_provider.dart';
 import '../models/food_models.dart';
+import 'expiry_format.dart';
 import 'widgets/food_batch_row.dart';
+import 'widgets/food_location_picker.dart';
 import 'widgets/food_number_input.dart';
 import 'widgets/food_price_history_section.dart';
 import 'widgets/food_product_facts_card.dart';
 import 'widgets/food_warning_banner.dart';
 
-class FoodItemDetailScreen extends ConsumerWidget {
+/// Food detail (`FoodDetail`, `hoomi-details1.jsx:134-173`): photo hero,
+/// name with "kept in · quantity", expiry banner, quick actions (Used it /
+/// Buy more / Move / Throw away), "How much is left" (consume + add stock
+/// steppers), Details facts, Packs (batches), product facts, price history
+/// and "Cook it" (recipes using this food).
+class FoodItemDetailScreen extends ConsumerStatefulWidget {
   const FoodItemDetailScreen({
     super.key,
     required this.itemId,
@@ -42,7 +53,18 @@ class FoodItemDetailScreen extends ConsumerWidget {
   final bool showAppBar;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FoodItemDetailScreen> createState() =>
+      _FoodItemDetailScreenState();
+}
+
+class _FoodItemDetailScreenState extends ConsumerState<FoodItemDetailScreen> {
+  /// A quick action (used it, throw away, move) is in flight.
+  bool _busy = false;
+
+  String get itemId => widget.itemId;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final provider = foodDetailControllerProvider(itemId);
     final state = ref.watch(provider);
@@ -96,198 +118,248 @@ class FoodItemDetailScreen extends ConsumerWidget {
         state.status != FoodDetailStatus.failure) {
       // Also covers the frames after a successful delete, which clears the
       // detail before the pop finishes (used to crash on `detail!`).
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          // top: false,
-          child: LoadingView(
-            message: l10n.foodDetailLoading,
-            semanticsLabel: l10n.foodDetailLoading,
-          ),
+      return _stateScaffold(
+        LoadingView(
+          message: l10n.foodDetailLoading,
+          semanticsLabel: l10n.foodDetailLoading,
         ),
       );
     }
 
     if (state.status == FoodDetailStatus.notFound) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          // top: false,
-          child: EmptyStateView(
-            icon: Icons.search_off_outlined,
-            title: l10n.foodDetailNotFound,
-            subtitle: l10n.foodDetailNotFoundBody,
-            action: FilledButton(
-              onPressed: () => Navigator.of(context).maybePop(),
-              child: Text(l10n.foodDetailGoBack),
-            ),
-          ),
+      return _stateScaffold(
+        EmptyStateView(
+          icon: Icons.search_off_outlined,
+          title: l10n.foodDetailNotFound,
+          subtitle: l10n.foodDetailNotFoundBody,
+          actionLabel: l10n.foodDetailGoBack,
+          onAction: () => Navigator.of(context).maybePop(),
         ),
       );
     }
 
     if (item == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          // top: false,
-          child: ErrorView(
-            message: l10n.foodDetailError,
-            retryLabel: l10n.commonRetry,
-            onRetry: controller.retry,
-          ),
+      return _stateScaffold(
+        ErrorView(
+          message: l10n.foodDetailError,
+          retryLabel: l10n.commonRetry,
+          onRetry: controller.retry,
         ),
       );
     }
 
-    final compactActions = MediaQuery.sizeOf(context).width < 600;
     final deleting = state.deleteStatus == FoodMutationStatus.submitting;
-    final canAddToShoppingList = ref
-        .watch(usableModulesProvider)
-        .contains(HoomiModule.shopping.id);
+    final isRefreshing =
+        state.status == FoodDetailStatus.loading && state.detail != null;
+    final usable = ref.watch(usableModulesProvider);
+    final canShop = usable.contains(HoomiModule.shopping.id);
+    final canCook = usable.contains(HoomiModule.recipes.id);
+    final unitName = l10n.foodUnitName(item.unit.name);
+    final amount = formatPantryQuantityWithUnit(
+      context,
+      item.quantity,
+      unitName,
+    );
+    final days = item.expiryDate == null
+        ? null
+        : daysUntilExpiry(item.expiryDate!, DateTime.now());
+    final inStock = item.quantity > 0;
 
-    return Scaffold(
-      appBar: showAppBar
-          ? _buildAppBar(
-              context,
-              compactActions,
-              l10n,
-              item.name,
-              ref,
-              deleting: deleting,
-            )
-          : null,
-      body: SafeArea(
-        // top: false,
-        child: RefreshIndicator(
-          onRefresh: () => _refresh(context, ref),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1180),
-              child: _Body(
-                item: item,
-                state: state,
-                canAddToShoppingList: canAddToShoppingList,
-                onRefreshWarnings: () => _refresh(context, ref),
-                onConsume: (quantity) =>
-                    controller.consumeItem(ConsumeRequest(quantity: quantity)),
-                onAddBatch: (quantity) =>
-                    _showBatchFormSheet(context, initialQuantity: quantity),
-                onEditBatch: (batch) async {
-                  await _showBatchFormSheet(context, batch: batch);
-                },
-                onDeleteBatch: (batch) =>
-                    _showDeleteBatchSheet(context, ref, batch),
-                onAddToShoppingList: () =>
-                    _showAddToShoppingListSheet(context, item),
-                onManageBatches: () =>
-                    context.push(Routes.pantryFoodBatches_(id: itemId)),
-              ),
+    final Widget? banner = days == null || days > 3 || !inStock
+        ? null
+        : HBanner(
+            tone: expiryTone(days),
+            icon: days < 0 ? Icons.error_rounded : Icons.schedule_rounded,
+            title: switch (days) {
+              < 0 => l10n.foodDetailExpiredTitle,
+              0 => l10n.foodDetailUseItToday,
+              1 => l10n.foodDetailUseItTomorrow,
+              _ => l10n.foodDetailUseItInDays(days),
+            },
+            // "Freeze it" (design) needs a freezer storage type, which
+            // locations don't have — omitted (D8).
+            subtitle: days < 0 ? l10n.foodDetailExpiredBody : null,
+            actionLabel: days < 0 ? l10n.foodDetailThrowAway : null,
+            onAction: days < 0 ? () => _throwAway(item, amount) : null,
+          );
+
+    final hero = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: _sections([
+        _FoodHero(item: item),
+        HeroTitle(
+          title: item.name,
+          subtitle:
+              '${item.location?.name ?? l10n.foodDetailNoLocation} · $amount',
+        ),
+        ?banner,
+        if (item.warnings.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: FoodWarningBanner(
+              warnings: item.warnings,
+              onRefresh: () => _refresh(context),
             ),
           ),
+        _ActionRows(
+          busy: _busy,
+          actions: [
+            if (inStock)
+              HAction(
+                label: l10n.foodDetailUsedIt,
+                icon: Icons.restaurant_rounded,
+                onTap: () => _useOne(item),
+              ),
+            if (canShop)
+              HAction(
+                label: l10n.foodDetailBuyMore,
+                icon: Icons.add_shopping_cart_rounded,
+                onTap: () => _showAddToShoppingListSheet(context, item),
+              ),
+            HAction(
+              label: l10n.foodDetailMove,
+              icon: Icons.drive_file_move_rounded,
+              onTap: () => _move(item),
+            ),
+            if (inStock)
+              HAction(
+                label: l10n.foodDetailThrowAway,
+                icon: Icons.delete_rounded,
+                onTap: () => _throwAway(item, amount),
+              ),
+          ],
         ),
+      ]),
+    );
+
+    final body = <Widget>[
+      SecTitle(title: l10n.foodDetailHowMuchLeft),
+      _StockActionsCard(
+        item: item,
+        state: state,
+        amount: amount,
+        unitName: unitName,
+        canAddToShoppingList: canShop,
+        onConsume: (quantity) =>
+            controller.consumeItem(ConsumeRequest(quantity: quantity)),
+        onAddBatch: (quantity) =>
+            _showBatchFormSheet(context, initialQuantity: quantity),
+        onAddToShoppingList: () => _showAddToShoppingListSheet(context, item),
+      ),
+      SecTitle(title: l10n.foodDetailDetailsSection),
+      _DetailsFacts(item: item, unitName: unitName, days: days),
+      SecTitle(title: l10n.foodDetailPacks),
+      _Packs(
+        onManage: () => context.push(Routes.pantryFoodBatches_(id: itemId)),
+        batches: item.batches,
+        unitName: unitName,
+        onAdd: () => _showBatchFormSheet(context, initialQuantity: 1),
+        onEdit: (batch) => _showBatchFormSheet(context, batch: batch),
+        onDelete: (batch) => _showDeleteBatchSheet(context, batch),
+      ),
+      if (FoodProductFactsCard.hasFacts(item)) FoodProductFactsCard(item: item),
+      FoodPriceHistorySection(itemId: item.id, batches: item.batches),
+      if (canCook) _CookIt(item: item),
+    ];
+
+    final overflow = PopupMenuButton<_ItemAction>(
+      tooltip: l10n.commonMore,
+      icon: Icon(Icons.more_horiz_rounded, color: context.glass.ink),
+      onSelected: (action) {
+        switch (action) {
+          case _ItemAction.history:
+            context.push(Routes.pantryFoodItemAudit_(id: itemId));
+          case _ItemAction.delete:
+            _showDeleteItemSheet(context);
+        }
+      },
+      itemBuilder: (context) {
+        final danger = Theme.of(context).colorScheme.error;
+        return [
+          PopupMenuItem(
+            value: _ItemAction.history,
+            child: Row(
+              children: [
+                const Icon(Icons.history_rounded, size: 20),
+                const SizedBox(width: 12),
+                Flexible(child: Text(l10n.foodDetailViewHistory)),
+              ],
+            ),
+          ),
+          PopupMenuItem(
+            value: _ItemAction.delete,
+            child: Row(
+              children: [
+                Icon(Icons.delete_outline_rounded, size: 20, color: danger),
+                const SizedBox(width: 12),
+                Flexible(
+                  child: Text(
+                    l10n.foodDetailDeleteItem,
+                    style: TextStyle(color: danger),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ];
+      },
+    );
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        bottomBar: false,
+        onRefresh: () => _refresh(context),
+        top: widget.showAppBar
+            ? GlassTopBar(
+                leading: TopBarLeading.back,
+                actions: deleting
+                    ? const []
+                    : [
+                        HIconButton(
+                          icon: Icons.edit_rounded,
+                          label: l10n.foodDetailEditItem,
+                          onPressed: () =>
+                              context.push(Routes.pantryFoodEdit_(id: itemId)),
+                        ),
+                        overflow,
+                      ],
+              )
+            : null,
+        children: [
+          if (deleting || isRefreshing)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: LinearProgressIndicator(minHeight: 2),
+            ),
+          DetailLayout(hero: hero, body: _sections(body)),
+        ],
       ),
     );
   }
 
-  PreferredSizeWidget _buildAppBar(
-    BuildContext context,
-    bool compactActions,
-    AppLocalizations l10n,
-    String title,
-    WidgetRef ref, {
-    required bool deleting,
-  }) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return AppBar(
-      leading: const BackButton(),
-      title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-      bottom: deleting
-          ? const PreferredSize(
-              preferredSize: Size.fromHeight(2),
-              child: LinearProgressIndicator(minHeight: 2),
-            )
-          : null,
-      actions: deleting
-          ? const []
-          : compactActions
-          ? [
-              IconButton(
-                icon: const Icon(Icons.edit_outlined),
-                tooltip: l10n.foodDetailEditItem,
-                onPressed: () => _editItem(context, ref),
-              ),
-              PopupMenuButton<_ItemAction>(
-                tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
-                onSelected: (action) {
-                  switch (action) {
-                    case _ItemAction.history:
-                      context.push(Routes.pantryFoodItemAudit_(id: itemId));
-                      break;
-                    case _ItemAction.delete:
-                      _showDeleteItemSheet(context, ref);
-                      break;
-                  }
-                },
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    value: _ItemAction.history,
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.history_outlined),
-                      title: Text(l10n.foodDetailViewHistory),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: _ItemAction.delete,
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(
-                        Icons.delete_outline,
-                        color: _semanticTone(context, colors.danger),
-                      ),
-                      title: Text(
-                        l10n.foodDetailDeleteItem,
-                        style: TextStyle(
-                          color: _semanticTone(context, colors.danger),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ]
-          : [
-              IconButton(
-                icon: const Icon(Icons.history_outlined),
-                tooltip: l10n.foodDetailViewHistory,
-                onPressed: () =>
-                    context.push(Routes.pantryFoodItemAudit_(id: itemId)),
-              ),
-              IconButton(
-                icon: const Icon(Icons.edit_outlined),
-                tooltip: l10n.foodDetailEditItem,
-                onPressed: () => _editItem(context, ref),
-              ),
-              IconButton(
-                icon: Icon(
-                  Icons.delete_outline,
-                  color: _semanticTone(context, colors.danger),
-                ),
-                tooltip: l10n.foodDetailDeleteItem,
-                onPressed: () => _showDeleteItemSheet(context, ref),
-              ),
-            ],
-    );
-  }
+  /// One screen-reader node per section: without a boundary the whole page
+  /// merges into a single label.
+  static List<Widget> _sections(List<Widget> children) => [
+    for (final child in children) Semantics(container: true, child: child),
+  ];
 
-  /// The edit screen refreshes this item's detail after a save itself.
-  void _editItem(BuildContext context, WidgetRef ref) {
-    context.push(Routes.pantryFoodEdit_(id: itemId));
-  }
+  Widget _stateScaffold(Widget child) => Scaffold(
+    backgroundColor: Colors.transparent,
+    body: Column(
+      children: [
+        if (widget.showAppBar)
+          const GlassTopBar(leading: TopBarLeading.back, actions: []),
+        Expanded(
+          child: SafeArea(top: !widget.showAppBar, child: child),
+        ),
+      ],
+    ),
+  );
 
-  Future<void> _refresh(BuildContext context, WidgetRef ref) async {
+  Future<void> _refresh(BuildContext context) async {
     final provider = foodDetailControllerProvider(itemId);
+    ref.invalidate(foodRecipeMatchesProvider);
     await ref.read(provider.notifier).refresh();
     if (!context.mounted) return;
     if (ref.read(provider).error != null) {
@@ -298,28 +370,147 @@ class FoodItemDetailScreen extends ConsumerWidget {
     }
   }
 
-  void _showDeleteItemSheet(BuildContext context, WidgetRef ref) {
+  /// "Used it": consumes one unit (or what is left when less) the way the
+  /// Consume stepper does — the server takes it from the oldest-expiring
+  /// batch.
+  Future<void> _useOne(FoodItemOut item) async {
+    if (_busy) return;
     final l10n = AppLocalizations.of(context)!;
-    showModalBottomSheet<void>(
-      context: context,
-      constraints: const BoxConstraints(maxWidth: 600),
-      useRootNavigator: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
+    setState(() => _busy = true);
+    try {
+      final done = await ref
+          .read(foodDetailControllerProvider(itemId).notifier)
+          .consumeItem(
+            ConsumeRequest(quantity: math.min<num>(1, item.quantity)),
+          );
+      if (done && mounted) {
+        _afterConsume(item, l10n.foodDetailUsedUp(item.name));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// "Throw away": after a confirmation, consumes the whole remaining stock.
+  /// The item itself stays (Delete is in the overflow menu).
+  Future<void> _throwAway(FoodItemOut item, String amount) async {
+    if (_busy) return;
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_rounded,
+      title: l10n.foodDetailThrowAwayTitle,
+      description: l10n.foodDetailThrowAwayBody(amount),
+      destructiveLabel: l10n.foodDetailThrowAway,
+      keepLabel: l10n.commonCancel,
+    );
+    if (!confirmed || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final done = await ref
+          .read(foodDetailControllerProvider(itemId).notifier)
+          .consumeItem(ConsumeRequest(quantity: item.quantity));
+      if (done && mounted) {
+        _afterConsume(item, l10n.foodDetailThrownAway(item.name));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// When the stock reached 0: a snackbar whose action opens the
+  /// add-to-shopping sheet (no silent cross-module write).
+  void _afterConsume(FoodItemOut item, String usedUpMessage) {
+    final left =
+        ref.read(foodDetailControllerProvider(itemId)).detail?.quantity ?? 0;
+    if (left > 0) return;
+    final l10n = AppLocalizations.of(context)!;
+    final canShop = ref
+        .read(usableModulesProvider)
+        .contains(HoomiModule.shopping.id);
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(usedUpMessage),
+          action: canShop
+              ? SnackBarAction(
+                  label: l10n.foodDetailAddToShopping,
+                  onPressed: () {
+                    if (mounted) _showAddToShoppingListSheet(context, item);
+                  },
+                )
+              : null,
         ),
-      ),
-      builder: (_) => ConfirmDeleteSheet(
-        icon: Icons.delete_outline,
-        title: l10n.foodDeleteItemTitle,
-        description: l10n.foodDeleteItemDescription,
-        destructiveLabel: l10n.delete,
-        keepLabel: l10n.commonCancel,
-        onConfirm: () => ref
-            .read(foodDetailControllerProvider(itemId).notifier)
-            .deleteItem(),
-      ),
+      );
+  }
+
+  /// "Move": pick another location, then the same full PUT the edit form
+  /// sends (every field from the loaded item; product facts left out so the
+  /// server keeps them).
+  Future<void> _move(FoodItemOut item) async {
+    if (_busy) return;
+    final l10n = AppLocalizations.of(context)!;
+    setState(() => _busy = true);
+    try {
+      final List<LocationSummary> locations;
+      try {
+        locations = await ref
+            .read(locationsRepositoryProvider)
+            .fetchLocations();
+      } catch (_) {
+        if (mounted) _showSnackBar(context, l10n.locationsLoadError);
+        return;
+      }
+      if (!mounted) return;
+      final picked = await FoodLocationPicker.pick(
+        context,
+        locations: locations,
+        selectedLocationId: item.location?.id,
+      );
+      if (picked == null || picked.id == item.location?.id || !mounted) {
+        return;
+      }
+      await ref
+          .read(foodDetailControllerProvider(itemId).notifier)
+          .updateItem(
+            FoodItemUpdate(
+              name: item.name,
+              description: item.description,
+              categoryId: item.category?.id,
+              locationId: picked.id,
+              unit: item.unit,
+              lowStockThreshold: item.lowStockThreshold,
+              barcode: item.barcode,
+              notes: item.notes,
+              icon: item.icon,
+              imageURL: item.imageURL,
+            ),
+          );
+      if (!mounted) return;
+      final name = locations.where((l) => l.id == picked.id).firstOrNull?.name;
+      showHToast(
+        context,
+        name == null ? l10n.foodUpdateSuccess : l10n.foodDetailMovedTo(name),
+      );
+    } catch (_) {
+      if (mounted) _showSnackBar(context, l10n.foodUpdateError);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _showDeleteItemSheet(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_outline,
+      title: l10n.foodDeleteItemTitle,
+      description: l10n.foodDeleteItemDescription,
+      destructiveLabel: l10n.delete,
+      keepLabel: l10n.commonCancel,
+      onConfirm: () =>
+          ref.read(foodDetailControllerProvider(itemId).notifier).deleteItem(),
     );
   }
 
@@ -348,6 +539,7 @@ class FoodItemDetailScreen extends ConsumerWidget {
     return saved ?? false;
   }
 
+  /// The sheet adds the item to the chosen list and confirms it itself.
   Future<void> _showAddToShoppingListSheet(
     BuildContext context,
     FoodItemOut item,
@@ -371,45 +563,31 @@ class FoodItemDetailScreen extends ConsumerWidget {
     );
   }
 
-  void _showDeleteBatchSheet(
-    BuildContext context,
-    WidgetRef ref,
-    FoodItemBatchOut batch,
-  ) {
+  void _showDeleteBatchSheet(BuildContext context, FoodItemBatchOut batch) {
     final l10n = AppLocalizations.of(context)!;
-    showModalBottomSheet<void>(
-      context: context,
-      constraints: const BoxConstraints(maxWidth: 600),
-      useRootNavigator: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => ConfirmDeleteSheet(
-        icon: Icons.delete_outline,
-        title: l10n.pantryBatchDeleteTitle,
-        description: l10n.pantryBatchDeleteDescription,
-        destructiveLabel: l10n.delete,
-        keepLabel: l10n.commonCancel,
-        onConfirm: () async {
-          final controller = ref.read(
-            foodDetailControllerProvider(itemId).notifier,
-          );
-          await controller.deleteBatch(batch.id);
-          if (!context.mounted) return;
-          final next = ref.read(foodDetailControllerProvider(itemId));
-          final success = next.batchStatus == FoodMutationStatus.success;
-          controller.clearBatchFeedback();
-          _showSnackBar(
-            context,
-            success
-                ? l10n.foodDetailDeleteBatchSuccess
-                : l10n.foodDetailBatchDeleteError,
-          );
-        },
-      ),
+    ConfirmDeleteSheet.show(
+      context,
+      icon: Icons.delete_outline,
+      title: l10n.pantryBatchDeleteTitle,
+      description: l10n.pantryBatchDeleteDescription,
+      destructiveLabel: l10n.delete,
+      keepLabel: l10n.commonCancel,
+      onConfirm: () async {
+        final controller = ref.read(
+          foodDetailControllerProvider(itemId).notifier,
+        );
+        await controller.deleteBatch(batch.id);
+        if (!context.mounted) return;
+        final next = ref.read(foodDetailControllerProvider(itemId));
+        final success = next.batchStatus == FoodMutationStatus.success;
+        controller.clearBatchFeedback();
+        _showSnackBar(
+          context,
+          success
+              ? l10n.foodDetailDeleteBatchSuccess
+              : l10n.foodDetailBatchDeleteError,
+        );
+      },
     );
   }
 
@@ -422,164 +600,248 @@ class FoodItemDetailScreen extends ConsumerWidget {
 
 enum _ItemAction { history, delete }
 
-class _Body extends StatelessWidget {
-  const _Body({
+/// [HActions] in rows that fit: as many per row as the widest single word
+/// of the labels allows (four on a phone; fewer as the text grows), so a
+/// label wraps between words but never inside one. [busy] dims and locks
+/// them while a quick action runs.
+class _ActionRows extends StatelessWidget {
+  const _ActionRows({required this.actions, required this.busy});
+
+  final List<HAction> actions;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = hText(context, 13, weight: FontWeight.w700);
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    var widest = 54.0; // the round icon
+    for (final action in actions) {
+      for (final word in action.label.split(RegExp(r'\s+'))) {
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: style),
+          textDirection: direction,
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        widest = math.max(widest, painter.width);
+        painter.dispose();
+      }
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // HActions puts 6 px between its Expanded slots.
+        final fit = ((constraints.maxWidth + 6) / (widest + 6)).floor();
+        final perRow = math.max(1, math.min(fit, actions.length));
+        return IgnorePointer(
+          ignoring: busy,
+          child: AnimatedOpacity(
+            opacity: busy ? 0.45 : 1,
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 150),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < actions.length; i += perRow)
+                  HActions(
+                    actions: actions.sublist(
+                      i,
+                      math.min(i + perRow, actions.length),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Design `HeroBox(hue 135)`: the product photo, else the item's emoji, else
+/// the pantry glyph.
+class _FoodHero extends StatelessWidget {
+  const _FoodHero({required this.item});
+
+  final FoodItemOut item;
+
+  @override
+  Widget build(BuildContext context) {
+    final image = item.imageURL.trim();
+    final emoji = item.icon.trim();
+    final glyph = emoji.isEmpty
+        ? null
+        : Center(child: Text(emoji, style: const TextStyle(fontSize: 84)));
+    return Semantics(
+      container: true,
+      image: true,
+      label: item.name,
+      excludeSemantics: true,
+      child: HeroBox(
+        hue: HoomiModule.food.hue,
+        icon: HoomiModule.food.glyph,
+        height: 190,
+        child: image.isEmpty
+            ? glyph
+            : Image.network(
+                image,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) =>
+                    glyph ??
+                    Center(
+                      child: Icon(
+                        HoomiModule.food.glyph,
+                        size: 80,
+                        color: context.glass.modTone(HoomiModule.food.hue).fg,
+                      ),
+                    ),
+              ),
+      ),
+    );
+  }
+}
+
+/// Details facts (`Facts`, `hoomi-details1.jsx:157`) plus the category,
+/// price, description and notes the old overview card showed.
+class _DetailsFacts extends StatelessWidget {
+  const _DetailsFacts({
     required this.item,
-    required this.state,
-    required this.canAddToShoppingList,
-    required this.onRefreshWarnings,
-    required this.onConsume,
-    required this.onAddBatch,
-    required this.onEditBatch,
-    required this.onDeleteBatch,
-    required this.onAddToShoppingList,
-    required this.onManageBatches,
+    required this.unitName,
+    required this.days,
   });
 
   final FoodItemOut item;
-  final FoodDetailState state;
-  final bool canAddToShoppingList;
-  final VoidCallback onManageBatches;
-  final VoidCallback onRefreshWarnings;
-  final Future<bool> Function(num quantity) onConsume;
-  final Future<bool> Function(num quantity) onAddBatch;
-  final Future<void> Function(FoodItemBatchOut batch) onEditBatch;
-  final void Function(FoodItemBatchOut batch) onDeleteBatch;
-  final VoidCallback onAddToShoppingList;
+  final String unitName;
+  final int? days;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final unitName = l10n.foodUnitName(item.unit.name);
-    final horizontalPadding = context.isExpanded
-        ? HoomiSpacing.xl
-        : context.isMedium
-        ? HoomiSpacing.lg
-        : HoomiSpacing.md;
-    final isRefreshing =
-        state.status == FoodDetailStatus.loading && state.detail != null;
+    final locale = Localizations.localeOf(context).toString();
+    final g = context.glass;
+    final bought = item.batches
+        .map((batch) => batch.purchaseDate)
+        .whereType<DateTime>()
+        .fold<DateTime?>(
+          null,
+          (latest, date) =>
+              latest == null || date.isAfter(latest) ? date : latest,
+        );
+    final notes = [
+      item.description.trim(),
+      item.notes.trim(),
+    ].where((text) => text.isNotEmpty).toList(growable: false);
 
-    return CustomScrollView(
-      key: PageStorageKey<String>('food-item-detail-${item.id}'),
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        if (isRefreshing)
-          const SliverToBoxAdapter(
-            child: LinearProgressIndicator(minHeight: 2),
-          ),
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(
-            horizontalPadding,
-            HoomiSpacing.md,
-            horizontalPadding,
-            0,
-          ),
-          sliver: SliverList.list(
-            children: [
-              _OverviewLayout(item: item, unitName: unitName),
-              if (item.warnings.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                FoodWarningBanner(
-                  warnings: item.warnings,
-                  onRefresh: onRefreshWarnings,
-                ),
-              ],
-              const SizedBox(height: HoomiSpacing.md),
-              _StockActionsCard(
-                item: item,
-                state: state,
-                canAddToShoppingList: canAddToShoppingList,
-                onConsume: onConsume,
-                onAddBatch: onAddBatch,
-                onAddToShoppingList: onAddToShoppingList,
-              ),
-              const SizedBox(height: HoomiSpacing.xl),
-              _BatchesHeader(
-                count: item.batches.length,
-                onAdd: () => onAddBatch(1),
-                onManage: item.batches.isEmpty ? null : onManageBatches,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-            ],
-          ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _FactsLayout(
+          facts: [
+            HFact(
+              label: l10n.foodDetailBestBefore,
+              value: days == null ? l10n.foodNoExpiry : _whenLabel(l10n, days!),
+              icon: Icons.event_rounded,
+            ),
+            HFact(
+              label: l10n.foodDetailKeptIn,
+              value: item.location?.name ?? l10n.foodDetailNoLocation,
+              icon: Icons.kitchen_rounded,
+            ),
+            HFact(
+              label: l10n.foodDetailBought,
+              value: bought == null
+                  ? null
+                  : DateFormat.yMMMd(locale).format(bought),
+              icon: Icons.shopping_bag_rounded,
+            ),
+            HFact(
+              label: l10n.foodDetailRunningLowAt,
+              value: item.lowStockThreshold > 0
+                  ? formatPantryQuantityWithUnit(
+                      context,
+                      item.lowStockThreshold,
+                      unitName,
+                    )
+                  : null,
+              icon: Icons.notifications_rounded,
+            ),
+            HFact(
+              label: l10n.category,
+              value: item.category?.name ?? l10n.foodCategoryNone,
+              icon: Icons.category_rounded,
+            ),
+            HFact(
+              label: l10n.price,
+              value: item.price == null
+                  ? null
+                  : NumberFormat.simpleCurrency(
+                      locale: locale,
+                    ).format(item.price),
+              icon: Icons.sell_rounded,
+            ),
+          ],
         ),
-        if (item.batches.isEmpty)
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            sliver: SliverToBoxAdapter(
-              child: _EmptyBatchesCard(onAdd: () => onAddBatch(1)),
-            ),
-          )
-        else
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            sliver: _BatchGrid(
-              batches: item.batches,
-              unitName: unitName,
-              onEdit: onEditBatch,
-              onDelete: onDeleteBatch,
-            ),
-          ),
-        if (FoodProductFactsCard.hasFacts(item))
-          SliverPadding(
-            padding: EdgeInsets.fromLTRB(
-              horizontalPadding,
-              HoomiSpacing.xl,
-              horizontalPadding,
-              0,
-            ),
-            sliver: SliverToBoxAdapter(child: FoodProductFactsCard(item: item)),
-          ),
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(
-            horizontalPadding,
-            HoomiSpacing.xl,
-            horizontalPadding,
-            HoomiSpacing.xl2,
-          ),
-          sliver: SliverToBoxAdapter(
-            child: FoodPriceHistorySection(
-              itemId: item.id,
-              batches: item.batches,
+        if (notes.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: GlassCard(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final (i, text) in notes.indexed) ...[
+                    if (i > 0) const SizedBox(height: 8),
+                    Text(
+                      text,
+                      style: hText(
+                        context,
+                        15,
+                        color: i == 0 ? g.ink : g.inkSoft,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
-        ),
       ],
     );
   }
 }
 
-class _OverviewLayout extends StatelessWidget {
-  const _OverviewLayout({required this.item, required this.unitName});
+/// [HFacts] tiles, or one full-width row per fact when two columns would
+/// squeeze the labels (narrow phones, large text).
+class _FactsLayout extends StatelessWidget {
+  const _FactsLayout({required this.facts});
 
-  final FoodItemOut item;
-  final String unitName;
+  final List<HFact> facts;
 
   @override
   Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final useColumns = constraints.maxWidth >= 760 * _textScale(context);
-        final overview = _ItemOverviewCard(item: item);
-        final stock = _StockSnapshotCard(item: item, unitName: unitName);
-
-        if (!useColumns) {
-          return Column(
-            children: [
-              overview,
-              const SizedBox(height: HoomiSpacing.md),
-              stock,
-            ],
-          );
+        if ((constraints.maxWidth - 10) / 2 >= 120 * scale) {
+          return HFacts(facts: facts);
         }
-
-        return IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        final g = context.glass;
+        return GlassCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+          child: Column(
             children: [
-              Expanded(flex: 3, child: overview),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(flex: 2, child: stock),
+              for (final (i, fact) in facts.indexed)
+                HRow(
+                  divider: i > 0,
+                  leading: Icon(fact.icon, color: g.inkSoft),
+                  title: Text(fact.label),
+                  subtitle: Text(
+                    fact.value == null || fact.value!.isEmpty
+                        ? '—'
+                        : fact.value!,
+                  ),
+                ),
             ],
           ),
         );
@@ -588,273 +850,140 @@ class _OverviewLayout extends StatelessWidget {
   }
 }
 
-class _ItemOverviewCard extends StatelessWidget {
-  const _ItemOverviewCard({required this.item});
-
-  final FoodItemOut item;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-    final hasDetails = item.description.isNotEmpty || item.notes.isNotEmpty;
-
-    return HoomiCard(
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _ItemIcon(
-                icon: item.icon,
-                name: item.name,
-                imageURL: item.imageURL,
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: Theme.of(context).colorScheme.onSurface,
-                        height: 1.15,
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Wrap(
-                      spacing: HoomiSpacing.sm,
-                      runSpacing: HoomiSpacing.xs,
-                      children: [
-                        if (item.category != null)
-                          HoomiMetaChip(
-                            icon: Icons.category_outlined,
-                            label: item.category!.name,
-                          ),
-                        HoomiMetaChip(
-                          icon: Icons.place_outlined,
-                          label:
-                              item.location?.name ?? l10n.foodDetailNoLocation,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          if (hasDetails) ...[
-            const SizedBox(height: HoomiSpacing.lg),
-            Divider(height: 1, color: colors.hairlineSoft),
-          ],
-          if (item.description.isNotEmpty) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              item.description,
-              style: textTheme.bodyLarge?.copyWith(
-                color: colors.ink,
-                height: 1.45,
-              ),
-            ),
-          ],
-          if (item.notes.isNotEmpty) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              item.notes,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colors.inkSoft,
-                height: 1.4,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
+/// Best-before wording (`hdays`, `hoomi-details1.jsx:132`): Expired /
+/// Today / Tomorrow / In N days (≤ 14) / In N weeks (< 60) / In N months.
+String _whenLabel(AppLocalizations l10n, int days) {
+  if (days <= 1) return expiryLabel(days, l10n);
+  if (days <= 14) return l10n.foodDetailInDays(days);
+  if (days < 60) return l10n.foodDetailInWeeks((days / 7).round());
+  return l10n.foodDetailInMonths((days / 30).round());
 }
 
-class _ItemIcon extends StatelessWidget {
-  const _ItemIcon({
-    required this.icon,
-    required this.name,
-    required this.imageURL,
+/// Packs = the item's batches, each with Edit / Delete, plus "Add batch".
+class _Packs extends StatelessWidget {
+  const _Packs({
+    required this.batches,
+    required this.unitName,
+    required this.onAdd,
+    required this.onManage,
+    required this.onEdit,
+    required this.onDelete,
   });
 
-  final String icon;
-  final String name;
-  final String imageURL;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-    final hasIcon = icon.isNotEmpty;
-    final hasImage = imageURL.trim().isNotEmpty;
-    final glyph = hasIcon
-        ? Text(icon, style: textTheme.headlineMedium)
-        : Text(
-            name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-            style: textTheme.headlineSmall?.copyWith(
-              color: colors.accentDeep,
-              fontWeight: FontWeight.w800,
-            ),
-          );
-
-    return Semantics(
-      image: hasIcon || hasImage,
-      excludeSemantics: hasIcon || hasImage,
-      label: hasIcon || hasImage ? name : null,
-      child: Container(
-        width: 64,
-        height: 64,
-        alignment: Alignment.center,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: colors.accentSoft,
-          border: Border.all(color: colors.hairlineSoft),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        ),
-        child: hasImage
-            ? Image.network(
-                imageURL.trim(),
-                width: 64,
-                height: 64,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => glyph,
-              )
-            : glyph,
-      ),
-    );
-  }
-}
-
-class _StockSnapshotCard extends StatelessWidget {
-  const _StockSnapshotCard({required this.item, required this.unitName});
-
-  final FoodItemOut item;
+  final List<FoodItemBatchOut> batches;
   final String unitName;
+  final VoidCallback onAdd;
+
+  /// Opens the full batches screen (search, filters, table).
+  final VoidCallback onManage;
+  final void Function(FoodItemBatchOut batch) onEdit;
+  final void Function(FoodItemBatchOut batch) onDelete;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-    final locale = Localizations.localeOf(context).toString();
-    final lowStock =
-        item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
-    final reduceMotion =
-        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-
-    return HoomiCard(
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: lowStock
-                      ? colors.warning.withValues(alpha: 0.12)
-                      : colors.accentSoft,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                ),
-                child: Icon(
-                  lowStock
-                      ? Icons.inventory_2_outlined
-                      : Icons.inventory_outlined,
-                  color: lowStock
-                      ? _semanticTone(context, colors.warning)
-                      : colors.accentDeep,
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  l10n.foodDetailTotalStock,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+    final add = HButton.tonal(
+      full: true,
+      icon: Icons.add_rounded,
+      label: l10n.foodDetailAddBatch,
+      onPressed: onAdd,
+    );
+    if (batches.isEmpty) {
+      final g = context.glass;
+      return GlassCard(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.inventory_2_rounded, color: g.inkSoft),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l10n.foodDetailNoBatches,
+                    style: hText(context, 15, color: g.inkSoft),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-          AnimatedSwitcher(
-            duration: reduceMotion
-                ? Duration.zero
-                : const Duration(milliseconds: 220),
-            transitionBuilder: (child, animation) => FadeTransition(
-              opacity: animation,
-              child: ScaleTransition(
-                scale: Tween<double>(begin: 0.98, end: 1).animate(animation),
-                child: child,
-              ),
+              ],
             ),
-            child: FittedBox(
-              key: ValueKey<num>(item.quantity),
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                formatPantryQuantityWithUnit(context, item.quantity, unitName),
-                style: textTheme.displaySmall?.copyWith(
-                  color: lowStock
-                      ? _semanticTone(context, colors.warning)
-                      : colors.ink,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.8,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Wrap(
-            spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.sm,
-            children: [
-              if (lowStock)
-                _StatusChip(
-                  icon: Icons.warning_amber_rounded,
-                  label: l10n.foodDetailLowStock,
-                  color: colors.warning,
-                ),
-              if (item.expiryDate != null)
-                _ExpiryChip(expiryDate: item.expiryDate!),
-              _NeutralStatusChip(
-                icon: Icons.layers_outlined,
-                label: l10n.foodDetailTotalBatches(item.batches.length),
-              ),
-            ],
-          ),
-          if (item.lowStockThreshold > 0) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              l10n.foodDetailStockThreshold(item.lowStockThreshold, unitName),
-              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-            ),
+            const SizedBox(height: 12),
+            add,
           ],
-          if (item.price != null) ...[
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              NumberFormat.simpleCurrency(locale: locale).format(item.price),
-              style: textTheme.bodyLarge?.copyWith(
-                color: colors.ink,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final batch in batches) ...[
+          FoodBatchRow(
+            batch: batch,
+            unitName: unitName,
+            onEdit: () => onEdit(batch),
+            onDelete: () => onDelete(batch),
+          ),
+          const SizedBox(height: 10),
         ],
-      ),
+        add,
+        const SizedBox(height: 8),
+        HButton.glass(
+          full: true,
+          icon: Icons.tune_rounded,
+          label: l10n.foodDetailManageBatches,
+          onPressed: onManage,
+        ),
+      ],
+    );
+  }
+}
+
+/// "Cook it" (`hoomi-details1.jsx:166`): recipes linking this food; hidden
+/// when there are none.
+class _CookIt extends ConsumerWidget {
+  const _CookIt({required this.item});
+
+  final FoodItemOut item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final recipes =
+        ref
+            .watch(foodRecipeMatchesProvider((id: item.id, name: item.name)))
+            .valueOrNull ??
+        const <RecipeOut>[];
+    if (recipes.isEmpty) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(title: l10n.foodDetailCookIt),
+        GlassCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+          child: Column(
+            children: [
+              for (final (i, recipe) in recipes.indexed)
+                HRow(
+                  divider: i > 0,
+                  onTap: () =>
+                      context.push(Routes.recipesDetail_(id: recipe.id)),
+                  leading: ModIcon.module(HoomiModule.recipes, size: 40),
+                  title: Text(recipe.name),
+                  subtitle: Text(
+                    '${l10n.recipeMinutesShort(recipe.prepTime + recipe.cookTime)}'
+                    ' · '
+                    '${recipe.readiness.missingCount > 0 ? l10n.recipeMissingLabel(recipe.readiness.missingCount) : l10n.recipeReadinessReady}',
+                  ),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: g.inkMuted,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -919,42 +1048,16 @@ class _NeutralStatusChip extends StatelessWidget {
   }
 }
 
-class _ExpiryChip extends StatelessWidget {
-  const _ExpiryChip({required this.expiryDate});
-
-  final DateTime expiryDate;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final days = daysUntilExpiry(expiryDate, DateTime.now());
-    final locale = Localizations.localeOf(context).toString();
-    final label = switch (days) {
-      < 0 => l10n.foodBatchExpired,
-      0 => l10n.foodBatchExpiresToday,
-      1 => l10n.foodBatchExpiresTomorrow,
-      <= 7 => l10n.foodBatchExpiresInDays(days),
-      _ => l10n.foodBatchExpiresOn(DateFormat.yMMMd(locale).format(expiryDate)),
-    };
-    final color = days < 0
-        ? colors.danger
-        : days <= 7
-        ? colors.warning
-        : colors.success;
-
-    return _StatusChip(
-      icon: days < 0 ? Icons.event_busy_outlined : Icons.event_outlined,
-      label: label,
-      color: color,
-    );
-  }
-}
-
+/// "How much is left" (`hoomi-details1.jsx:150`): the stock figure, low
+/// stock / batch chips and the consume + add-stock steppers (consume takes
+/// from the oldest-expiring batch on the server; add stock opens the batch
+/// form with the amount).
 class _StockActionsCard extends StatelessWidget {
   const _StockActionsCard({
     required this.item,
     required this.state,
+    required this.amount,
+    required this.unitName,
     required this.canAddToShoppingList,
     required this.onConsume,
     required this.onAddBatch,
@@ -963,38 +1066,98 @@ class _StockActionsCard extends StatelessWidget {
 
   final FoodItemOut item;
   final FoodDetailState state;
+  final String amount;
+  final String unitName;
   final bool canAddToShoppingList;
   final Future<bool> Function(num quantity) onConsume;
   final Future<bool> Function(num quantity) onAddBatch;
   final VoidCallback onAddToShoppingList;
 
+  bool get _lowStock =>
+      item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
+
   bool get _needsRestock {
-    final lowStock =
-        item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
     // On the expiry day it already needs restocking (calendar days, not
     // instants, so DST and UTC-midnight values cannot shift it).
     final expired =
         item.expiryDate != null &&
         daysUntilExpiry(item.expiryDate!, DateTime.now()) <= 0;
-    return lowStock || expired;
+    return _lowStock || expired;
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
-    return HoomiCard(
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
+    return GlassCard(
+      padding: const EdgeInsets.all(14),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.foodDetailStockActionsSection,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          Semantics(
+            container: true,
+            label: '${l10n.foodDetailTotalStock}: $amount',
+            excludeSemantics: true,
+            child: AnimatedSwitcher(
+              duration: reduceMotion
+                  ? Duration.zero
+                  : const Duration(milliseconds: 220),
+              child: Column(
+                key: ValueKey<num>(item.quantity),
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      formatPantryQuantity(context, item.quantity),
+                      style: hText(
+                        context,
+                        30,
+                        weight: FontWeight.w800,
+                        color: _lowStock
+                            ? _semanticTone(context, colors.warning)
+                            : g.ink,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    unitName,
+                    textAlign: TextAlign.center,
+                    style: hText(context, 14, color: g.inkSoft),
+                  ),
+                ],
+              ),
+            ),
           ),
-          const SizedBox(height: HoomiSpacing.md),
+          const SizedBox(height: 12),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              if (_lowStock)
+                _StatusChip(
+                  icon: Icons.warning_amber_rounded,
+                  label: l10n.foodDetailLowStock,
+                  color: colors.warning,
+                ),
+              _NeutralStatusChip(
+                icon: Icons.layers_outlined,
+                label: l10n.foodDetailTotalBatches(item.batches.length),
+              ),
+            ],
+          ),
+          if (item.lowStockThreshold > 0) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.foodDetailStockThreshold(item.lowStockThreshold, unitName),
+              textAlign: TextAlign.center,
+              style: hText(context, 13, color: g.inkSoft),
+            ),
+          ],
+          const SizedBox(height: 14),
           LayoutBuilder(
             builder: (context, constraints) {
               final useColumns =
@@ -1043,10 +1206,11 @@ class _StockActionsCard extends StatelessWidget {
           ),
           if (canAddToShoppingList && _needsRestock) ...[
             const SizedBox(height: HoomiSpacing.md),
-            OutlinedButton.icon(
+            HButton.tonal(
+              full: true,
+              icon: Icons.add_shopping_cart_rounded,
+              label: l10n.pantryAddToShoppingListAction,
               onPressed: onAddToShoppingList,
-              icon: const Icon(Icons.add_shopping_cart_outlined),
-              label: Text(l10n.pantryAddToShoppingListAction),
             ),
           ],
         ],
@@ -1369,195 +1533,6 @@ class _NoStockMessage extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _BatchesHeader extends StatelessWidget {
-  const _BatchesHeader({
-    required this.count,
-    required this.onAdd,
-    required this.onManage,
-  });
-
-  final int count;
-  final VoidCallback onAdd;
-
-  /// Opens the full batches screen (search, filters, table); null when
-  /// there is nothing to manage.
-  final VoidCallback? onManage;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-
-    final title = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.foodDetailBatchesSection,
-          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          l10n.foodDetailTotalBatches(count),
-          style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-        ),
-      ],
-    );
-    final actions = Wrap(
-      spacing: HoomiSpacing.sm,
-      runSpacing: HoomiSpacing.sm,
-      children: [
-        if (onManage != null)
-          OutlinedButton.icon(
-            onPressed: onManage,
-            icon: const Icon(Icons.tune_outlined),
-            label: Text(l10n.foodDetailManageBatches),
-          ),
-        FilledButton.tonalIcon(
-          onPressed: onAdd,
-          icon: const Icon(Icons.add),
-          label: Text(l10n.foodDetailAddBatch),
-        ),
-      ],
-    );
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth < 600 * _textScale(context)) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              title,
-              const SizedBox(height: HoomiSpacing.md),
-              actions,
-            ],
-          );
-        }
-        return Row(
-          children: [
-            Expanded(child: title),
-            const SizedBox(width: HoomiSpacing.md),
-            actions,
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _BatchGrid extends StatelessWidget {
-  const _BatchGrid({
-    required this.batches,
-    required this.unitName,
-    required this.onEdit,
-    required this.onDelete,
-  });
-
-  final List<FoodItemBatchOut> batches;
-  final String unitName;
-  final Future<void> Function(FoodItemBatchOut batch) onEdit;
-  final void Function(FoodItemBatchOut batch) onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    final largeText = MediaQuery.textScalerOf(context).scale(14) > 17;
-    if (context.isCompact || largeText) {
-      return SliverList.separated(
-        itemCount: batches.length,
-        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-        itemBuilder: (context, index) => _buildRow(batches[index]),
-      );
-    }
-
-    return SliverGrid(
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 410,
-        mainAxisExtent: 286,
-        crossAxisSpacing: HoomiSpacing.sm,
-        mainAxisSpacing: HoomiSpacing.sm,
-      ),
-      delegate: SliverChildBuilderDelegate(
-        (context, index) => _buildRow(batches[index]),
-        childCount: batches.length,
-      ),
-    );
-  }
-
-  Widget _buildRow(FoodItemBatchOut batch) {
-    return FoodBatchRow(
-      batch: batch,
-      unitName: unitName,
-      onEdit: () => onEdit(batch),
-      onDelete: () => onDelete(batch),
-    );
-  }
-}
-
-class _EmptyBatchesCard extends StatelessWidget {
-  const _EmptyBatchesCard({required this.onAdd});
-
-  final VoidCallback onAdd;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return HoomiCard(
-      style: HoomiCardStyle.outline,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final message = Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                ),
-                child: Icon(Icons.inventory_2_outlined, color: colors.inkSoft),
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: Text(
-                  l10n.foodDetailNoBatches,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-                ),
-              ),
-            ],
-          );
-          final button = FilledButton.tonalIcon(
-            onPressed: onAdd,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.foodDetailAddBatch),
-          );
-          if (constraints.maxWidth < 500 * _textScale(context)) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                message,
-                const SizedBox(height: HoomiSpacing.md),
-                button,
-              ],
-            );
-          }
-          return Row(
-            children: [
-              Expanded(child: message),
-              const SizedBox(width: HoomiSpacing.md),
-              button,
-            ],
-          );
-        },
       ),
     );
   }

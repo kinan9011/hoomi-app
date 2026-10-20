@@ -1,19 +1,18 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
-import '../../../../core/widgets/fold_aware_pane.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/loading_view.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../food/data/food_repository.dart';
 import '../../../food/models/food_models.dart';
 import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
+import 'shopping_store_form_sheet.dart' show ShoppingSheetFrame;
 
 class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
   const StoreAisleCategoryMapSheet({super.key, required this.store});
@@ -136,161 +135,60 @@ class _StoreAisleCategoryMapSheetState
 
   @override
   Widget build(BuildContext context) {
-    final mediaQuery = MediaQuery.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final maxHeight = math.max(
-      0.0,
-      math.min(
-        mediaQuery.size.height * 0.92,
-        mediaQuery.size.height -
-            mediaQuery.viewInsets.bottom -
-            mediaQuery.padding.top -
-            HoomiSpacing.md,
-      ),
-    );
+    final canSave =
+        !(_submitting || _loading || _loadFailed || _aisles.isEmpty);
 
-    return HoomiFoldAwarePane(
-      child: Padding(
-        padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
-        child: SafeArea(
-          top: false,
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 760, maxHeight: maxHeight),
-              child: Material(
-                color: theme.scaffoldBackgroundColor,
-                clipBehavior: Clip.antiAlias,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(HoomiSpacing.lg),
-                  ),
-                ),
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        HoomiSpacing.md,
-                        HoomiSpacing.sm,
-                        HoomiSpacing.sm,
-                        HoomiSpacing.sm,
-                      ),
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: colors.hairline,
-                              borderRadius: BorderRadius.circular(
-                                HoomiSpacing.radiusFull,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: HoomiSpacing.sm),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      l10n.shoppingAisleMappingTitle,
-                                      style: theme.textTheme.headlineSmall
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                    ),
-                                    const SizedBox(height: HoomiSpacing.xs),
-                                    Text(
-                                      l10n.shoppingAisleMappingDescription,
-                                      style: theme.textTheme.bodyMedium
-                                          ?.copyWith(color: colors.inkMuted),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              IconButton(
-                                onPressed: _submitting
-                                    ? null
-                                    : () => Navigator.of(context).pop(),
-                                tooltip: l10n.shoppingDismiss,
-                                icon: const Icon(Icons.close),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    Divider(height: 1, color: colors.hairlineSoft),
-                    Expanded(child: _buildContent(context)),
-                    Divider(height: 1, color: colors.hairlineSoft),
-                    Padding(
-                      padding: const EdgeInsets.all(HoomiSpacing.md),
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          final compact = constraints.maxWidth < 420;
-                          final cancel = OutlinedButton(
-                            onPressed: _submitting
-                                ? null
-                                : () => Navigator.of(context).pop(),
-                            child: Text(l10n.shoppingCancel),
-                          );
-                          final save = FilledButton(
-                            onPressed:
-                                _submitting ||
-                                    _loading ||
-                                    _loadFailed ||
-                                    _aisles.isEmpty
-                                ? null
-                                : _save,
-                            child: _submitting
-                                ? const SizedBox.square(
-                                    dimension: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(l10n.shoppingSaveMapping),
-                          );
+    return ShoppingSheetFrame(
+      maxWidth: 760,
+      title: l10n.shoppingAisleMappingTitle,
+      subtitle: l10n.shoppingAisleMappingDescription,
+      closeLabel: l10n.shoppingDismiss,
+      onClose: _submitting ? null : () => Navigator.of(context).pop(),
+      busy: _submitting,
+      body: _buildContent(context),
+      footer: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final compact = constraints.maxWidth < 420;
+            final cancel = HButton.glass(
+              full: true,
+              label: l10n.shoppingCancel,
+              onPressed: _submitting ? null : () => Navigator.of(context).pop(),
+            );
+            final save = HButton(
+              full: true,
+              label: l10n.shoppingSaveMapping,
+              onPressed: canSave ? _save : null,
+            );
 
-                          if (compact) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                save,
-                                const SizedBox(height: HoomiSpacing.sm),
-                                cancel,
-                              ],
-                            );
-                          }
+            if (compact) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  save,
+                  const SizedBox(height: HoomiSpacing.sm),
+                  cancel,
+                ],
+              );
+            }
 
-                          return Row(
-                            children: [
-                              Expanded(child: cancel),
-                              const SizedBox(width: HoomiSpacing.sm),
-                              Expanded(child: save),
-                            ],
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+            return Row(
+              children: [
+                Expanded(child: cancel),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(child: save),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
   Widget _buildContent(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
 
     if (_loading) {
@@ -328,9 +226,9 @@ class _StoreAisleCategoryMapSheetState
         final aisleId = aisle.id!;
         return DecoratedBox(
           decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            border: Border.all(color: colors.hairlineSoft),
+            color: g.field,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: g.hair),
           ),
           child: Padding(
             padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -339,9 +237,7 @@ class _StoreAisleCategoryMapSheetState
               children: [
                 Text(
                   aisle.name,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: hText(context, 16, weight: FontWeight.w800),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 Wrap(
@@ -349,13 +245,13 @@ class _StoreAisleCategoryMapSheetState
                   runSpacing: HoomiSpacing.xs,
                   children: [
                     for (final category in _categories)
-                      FilterChip(
-                        label: Text(category.name),
+                      HChip(
+                        label: category.name,
                         selected: (_selected[aisleId] ?? const <String>{})
                             .contains(category.id),
-                        onSelected: _submitting
+                        onTap: _submitting
                             ? null
-                            : (_) => _toggle(aisleId, category.id),
+                            : () => _toggle(aisleId, category.id),
                       ),
                   ],
                 ),

@@ -10,21 +10,26 @@ import 'package:intl/intl.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../features/items/ui/widgets/items_pagination_footer.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../shopping/ui/widgets/add_to_shopping_list_sheet.dart';
 import '../data/supplies_controller.dart';
 import '../models/supplies_models.dart';
 import 'widgets/supplies_columns_sheet.dart';
 import 'widgets/supplies_filter_sheet.dart';
 import 'widgets/supplies_list_enums.dart';
-import '../../../core/widgets/one_ui.dart';
 import 'widgets/supplies_sort_sheet.dart';
 import 'widgets/supply_item_card.dart';
 import 'widgets/supply_item_grid_card.dart';
@@ -33,11 +38,17 @@ import 'widgets/supply_table_view.dart';
 
 enum _SuppliesQuickFilter { all, lowStock }
 
+/// The full supplies list (search, filter/sort/columns sheets, quick chips,
+/// list/grid/table, pagination, row actions, Ctrl+F). The Pantry screen
+/// embeds it as its Supplies tab with its own [header].
 class SuppliesListScreen extends ConsumerStatefulWidget {
-  const SuppliesListScreen({super.key, this.showAppBar = false});
+  const SuppliesListScreen({super.key, this.showAppBar = false, this.header});
 
   /// Keeps the screen embeddable in shells that already provide navigation.
   final bool showAppBar;
+
+  /// Replaces the "Supplies" title (the Pantry title + Food | Supplies).
+  final Widget? header;
 
   @override
   ConsumerState<SuppliesListScreen> createState() => _SuppliesListScreenState();
@@ -45,8 +56,6 @@ class SuppliesListScreen extends ConsumerStatefulWidget {
 
 class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   static const double _desktopBreakpoint = 900;
-  static const double _headerActionBreakpoint = 700;
-  static const double _maxContentWidth = 1320;
   static const Set<SupplyTableColumn> _defaultColumns = <SupplyTableColumn>{
     SupplyTableColumn.name,
     SupplyTableColumn.category,
@@ -157,16 +166,32 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
     final state = ref.watch(suppliesControllerProvider);
     final viewport = MediaQuery.sizeOf(context);
     final isDesktop = viewport.width >= _desktopBreakpoint;
-    final showHeaderAction =
-        viewport.width >= _headerActionBreakpoint &&
-        !HoomiOneUi.isLargeText(context);
-    final showInlineHeaderAction = !widget.showAppBar && showHeaderAction;
     final activeFilterCount = _activeFilterCount(state);
     final visibleItems = _locallyFilteredItems(state.items);
-    final sidePadding = HoomiOneUi.horizontalInset(
-      context,
-      maxWidth: _maxContentWidth,
+    // GlassScreen gutters: 16 on phones; 32+ and centred at 1120 on desktop.
+    final sidePadding = isDesktop
+        ? math.max(32.0, (viewport.width - GlassScreen.maxContentWidth) / 2)
+        : 16.0;
+    Widget padded(Widget child, {double top = 0, double bottom = 0}) => Padding(
+      padding: EdgeInsets.fromLTRB(sidePadding, top, sidePadding, bottom),
+      child: child,
     );
+    final header =
+        widget.header ??
+        (widget.showAppBar
+            ? null
+            // Large text: a capped, single-line title so the first rows
+            // still show on a phone without scrolling.
+            : HoomiOneUi.isLargeText(context)
+            ? MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.4,
+                child: BigTitle(title: l10n.pantrySuppliesTitle),
+              )
+            : BigTitle(
+                title: l10n.pantrySuppliesTitle,
+                subtitle: l10n.pantrySuppliesSubtitle,
+                module: HoomiModule.supplies,
+              ));
 
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
@@ -176,141 +201,107 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
             _focusSearch,
         const SingleActivator(LogicalKeyboardKey.escape): _clearOrDismissSearch,
       },
-      child: FocusTraversalGroup(
-        child: Scaffold(
-          appBar: widget.showAppBar ? _buildAppBar(l10n) : null,
-          floatingActionButton: showInlineHeaderAction
-              ? null
-              : showHeaderAction
-              ? FloatingActionButton.extended(
-                  tooltip: l10n.addSupplyItemTooltip,
-                  onPressed: _openCreateItem,
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.suppliesAddItem),
-                )
-              : FloatingActionButton(
-                  tooltip: l10n.addSupplyItemTooltip,
-                  onPressed: _openCreateItem,
-                  child: const Icon(Icons.add),
-                ),
-          body: SafeArea(
-            top: !widget.showAppBar,
-            child: RefreshIndicator.adaptive(
-              onRefresh: _refresh,
-              child: CustomScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: <Widget>[
-                  if (!widget.showAppBar)
+      // Autofocus so Ctrl/Cmd+F works without tapping the screen first.
+      child: Focus(
+        autofocus: true,
+        child: FocusTraversalGroup(
+          child: Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: widget.showAppBar ? _buildAppBar(l10n) : null,
+            floatingActionButton: HFab(
+              label: l10n.pantrySuppliesCreateCta,
+              onPressed: _openCreateItem,
+            ),
+            body: SafeArea(
+              top: !widget.showAppBar,
+              child: RefreshIndicator.adaptive(
+                onRefresh: _refresh,
+                child: CustomScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: <Widget>[
+                    if (header != null)
+                      SliverToBoxAdapter(child: padded(header, top: 4)),
                     SliverToBoxAdapter(
-                      child: HoomiOneUiSliverContent(
-                        maxWidth: _maxContentWidth,
-                        padding: const EdgeInsets.fromLTRB(
-                          HoomiOneUi.minimumSideMargin,
-                          0,
-                          HoomiOneUi.minimumSideMargin,
-                          0,
-                        ),
-                        child: _SuppliesPageHeader(
+                      child: padded(
+                        top: header == null ? 16 : 14,
+                        bottom: 12,
+                        _SuppliesToolbar(
                           l10n: l10n,
-                          showAction: showHeaderAction,
-                          onAddPressed: _openCreateItem,
+                          searchController: _searchController,
+                          searchFocusNode: _searchFocusNode,
+                          activeFilterCount: activeFilterCount,
+                          visibleItemCount: visibleItems.length,
+                          viewMode: _viewMode,
+                          quickFilter: _quickFilterFor(state),
+                          sortKey: state.sortKey,
+                          sortAscending: state.sortAsc,
+                          showViewLabels:
+                              isDesktop && !HoomiOneUi.isLargeText(context),
+                          isApplyingQuickFilter: _isApplyingQuickFilter,
+                          onSearchChanged: _onSearchChanged,
+                          onClearSearch: _clearOrDismissSearch,
+                          onFilterPressed: _showFilterSheet,
+                          onSortPressed: _showSortSheet,
+                          onManageCategoriesPressed: () =>
+                              context.push(Routes.pantrySuppliesCategories_),
+                          onQuickFilterChanged: _applyQuickFilter,
+                          onViewModeChanged: _changeViewMode,
+                          onColumnsPressed: _showColumnsSheet,
                         ),
                       ),
                     ),
-                  SliverToBoxAdapter(
-                    child: HoomiOneUiSliverContent(
-                      maxWidth: _maxContentWidth,
-                      padding: EdgeInsets.fromLTRB(
-                        HoomiOneUi.minimumSideMargin,
-                        widget.showAppBar ? HoomiOneUi.sectionSpacing : 0,
-                        HoomiOneUi.minimumSideMargin,
-                        HoomiOneUi.sectionSpacing,
-                      ),
-                      child: _SuppliesToolbar(
-                        l10n: l10n,
-                        searchController: _searchController,
-                        searchFocusNode: _searchFocusNode,
-                        activeFilterCount: activeFilterCount,
-                        visibleItemCount: visibleItems.length,
-                        viewMode: _viewMode,
-                        quickFilter: _quickFilterFor(state),
-                        sortKey: state.sortKey,
-                        sortAscending: state.sortAsc,
-                        showViewLabels: isDesktop,
-                        isApplyingQuickFilter: _isApplyingQuickFilter,
-                        onSearchChanged: _onSearchChanged,
-                        onClearSearch: _clearOrDismissSearch,
-                        onFilterPressed: _showFilterSheet,
-                        onSortPressed: _showSortSheet,
-                        onManageCategoriesPressed: () =>
-                            context.push(Routes.pantrySuppliesCategories_),
-                        onQuickFilterChanged: _applyQuickFilter,
-                        onViewModeChanged: _changeViewMode,
-                        onColumnsPressed: _showColumnsSheet,
-                      ),
-                    ),
-                  ),
-                  if (state.status == SuppliesStatus.loading &&
-                      state.items.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: Semantics(
-                        label: l10n.pantrySuppliesLoading,
-                        child: const LinearProgressIndicator(minHeight: 2),
-                      ),
-                    ),
-                  if (state.status == SuppliesStatus.failure &&
-                      state.items.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: HoomiOneUiSliverContent(
-                        maxWidth: _maxContentWidth,
-                        padding: const EdgeInsets.fromLTRB(
-                          HoomiOneUi.minimumSideMargin,
-                          0,
-                          HoomiOneUi.minimumSideMargin,
-                          HoomiOneUi.sectionSpacing,
-                        ),
-                        child: HoomiInlineErrorBanner(
-                          message: l10n.pantrySuppliesError,
-                          retryLabel: l10n.retry,
-                          onRetry: _refresh,
+                    if (state.status == SuppliesStatus.loading &&
+                        state.items.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: Semantics(
+                          label: l10n.pantrySuppliesLoading,
+                          child: const LinearProgressIndicator(minHeight: 2),
                         ),
                       ),
-                    ),
-                  ..._buildContentSlivers(
-                    l10n: l10n,
-                    state: state,
-                    visibleItems: visibleItems,
-                    activeFilterCount: activeFilterCount,
-                    sidePadding: sidePadding,
-                    viewportHeight: viewport.height,
-                    viewportWidth: viewport.width,
-                  ),
-                  if (state.items.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: HoomiOneUiSliverContent(
-                        maxWidth: _maxContentWidth,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiOneUi.minimumSideMargin,
-                        ),
-                        child: ItemsPaginationFooter(
-                          hasMore: state.hasMore,
-                          isLoadingMore: state.isLoadingMore,
-                          appendError: state.appendError,
-                          onLoadMore: ref
-                              .read(suppliesControllerProvider.notifier)
-                              .loadMore,
-                          onRetryLoadMore: ref
-                              .read(suppliesControllerProvider.notifier)
-                              .loadMore,
+                    if (state.status == SuppliesStatus.failure &&
+                        state.items.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: padded(
+                          bottom: 12,
+                          HoomiInlineErrorBanner(
+                            message: l10n.pantrySuppliesError,
+                            retryLabel: l10n.retry,
+                            onRetry: _refresh,
+                          ),
                         ),
                       ),
+                    ..._buildContentSlivers(
+                      l10n: l10n,
+                      state: state,
+                      visibleItems: visibleItems,
+                      activeFilterCount: activeFilterCount,
+                      sidePadding: sidePadding,
+                      viewportHeight: viewport.height,
+                      viewportWidth: viewport.width,
                     ),
-                  const SliverToBoxAdapter(
-                    child: SizedBox(height: HoomiSpacing.md * 6),
-                  ),
-                ],
+                    if (state.items.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: padded(
+                          top: 12,
+                          ItemsPaginationFooter(
+                            hasMore: state.hasMore,
+                            isLoadingMore: state.isLoadingMore,
+                            appendError: state.appendError,
+                            onLoadMore: ref
+                                .read(suppliesControllerProvider.notifier)
+                                .loadMore,
+                            onRetryLoadMore: ref
+                                .read(suppliesControllerProvider.notifier)
+                                .loadMore,
+                          ),
+                        ),
+                      ),
+                    // Clear the FAB.
+                    const SliverToBoxAdapter(child: SizedBox(height: 120)),
+                  ],
+                ),
               ),
             ),
           ),
@@ -465,39 +456,53 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: sidePadding),
-              child: SupplyTableView(
-                items: visibleItems,
-                visibleColumns: _visibleColumns,
-                busyItemIds: _pendingItemActions,
-                onTap: _openItem,
-                onRestock: (id) => _restockItem(
-                  visibleItems.firstWhere((item) => item.id == id),
-                ),
-                onEdit: (id) =>
-                    _editItem(visibleItems.firstWhere((item) => item.id == id)),
-                onDelete: (id) => _deleteItem(
-                  visibleItems.firstWhere((item) => item.id == id),
+              child: GlassCard(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: SupplyTableView(
+                  items: visibleItems,
+                  visibleColumns: _visibleColumns,
+                  busyItemIds: _pendingItemActions,
+                  onTap: _openItem,
+                  onRestock: (id) => _restockItem(
+                    visibleItems.firstWhere((item) => item.id == id),
+                  ),
+                  onEdit: (id) => _editItem(
+                    visibleItems.firstWhere((item) => item.id == id),
+                  ),
+                  onDelete: (id) => _deleteItem(
+                    visibleItems.firstWhere((item) => item.id == id),
+                  ),
                 ),
               ),
             ),
           ),
         ];
       case SupplyViewMode.list:
+        final canShop = ref
+            .watch(usableModulesProvider)
+            .contains(HoomiModule.shopping.id);
         return <Widget>[
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: sidePadding),
+            // Lazy: the paginated list can grow. Each row draws its slice of
+            // one glass card (rounded first/last, hair line between).
             sliver: SliverList.builder(
               itemCount: visibleItems.length,
               itemBuilder: (context, index) {
                 final item = visibleItems[index];
-                return SupplyItemCard(
-                  key: ValueKey<String>('supply-list-${item.id}'),
-                  item: item,
-                  isBusy: _pendingItemActions.contains(item.id),
-                  onTap: () => _openItem(item.id),
-                  onRestock: () => _restockItem(item),
-                  onEdit: () => _editItem(item),
-                  onDelete: () => _deleteItem(item),
+                return _GlassListSlice(
+                  first: index == 0,
+                  last: index == visibleItems.length - 1,
+                  child: SupplyItemCard(
+                    key: ValueKey<String>('supply-list-${item.id}'),
+                    item: item,
+                    isBusy: _pendingItemActions.contains(item.id),
+                    onTap: () => _openItem(item.id),
+                    onRestock: () => _restockItem(item),
+                    onEdit: () => _editItem(item),
+                    onDelete: () => _deleteItem(item),
+                    onBuy: canShop ? () => _buyItem(item) : null,
+                  ),
                 );
               },
             ),
@@ -646,6 +651,23 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   // The edit screen reports the write; this list reloads itself.
   void _editItem(SupplyItemOut item) =>
       context.push(Routes.pantrySuppliesEdit_(id: item.id), extra: item);
+
+  /// Design "Buy": the existing add-to-shopping sheet (as on the detail
+  /// screen).
+  Future<void> _buyItem(SupplyItemOut item) {
+    return showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 600),
+      useRootNavigator: true,
+      useSafeArea: true,
+      builder: (_) => AddToShoppingListSheet(
+        name: item.name,
+        unit: item.unit.toJson(),
+        suppliesItemId: item.id,
+      ),
+    );
+  }
 
   Future<void> _restockItem(SupplyItemOut item) async {
     if (_pendingItemActions.contains(item.id)) return;
@@ -839,29 +861,52 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   }
 }
 
-class _SuppliesPageHeader extends StatelessWidget {
-  const _SuppliesPageHeader({
-    required this.l10n,
-    required this.showAction,
-    required this.onAddPressed,
+/// One row's part of a [GlassList]-looking card, so the list can stay a lazy
+/// [SliverList]: card fill and rim, outer corners on the first/last row, a
+/// hair line between rows (like GlassList's dividers).
+class _GlassListSlice extends StatelessWidget {
+  const _GlassListSlice({
+    required this.first,
+    required this.last,
+    required this.child,
   });
 
-  final AppLocalizations l10n;
-  final bool showAction;
-  final VoidCallback onAddPressed;
+  final bool first;
+  final bool last;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return HoomiOneUiViewingHeader(
-      title: l10n.pantrySuppliesTitle,
-      subtitle: l10n.pantrySuppliesSubtitle,
-      action: showAction
-          ? FilledButton.icon(
-              onPressed: onAddPressed,
-              icon: const Icon(Icons.add),
-              label: Text(l10n.suppliesAddItem),
-            )
-          : null,
+    final g = context.glass;
+    final r = Radius.circular(g.radius);
+    final card = g.card();
+    // Fill only: a rim with mixed sides can't take rounded corners.
+    return GlassSurface(
+      blur: g.cardBlur,
+      decoration: BoxDecoration(
+        color: card.color,
+        gradient: card.gradient,
+        borderRadius: BorderRadius.vertical(
+          top: first ? r : Radius.zero,
+          bottom: last ? r : Radius.zero,
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsetsDirectional.fromSTEB(
+          14,
+          first ? 2 : 0,
+          6,
+          last ? 2 : 0,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!first) Divider(height: 1, thickness: 1, color: g.hair),
+            child,
+          ],
+        ),
+      ),
     );
   }
 }
@@ -911,214 +956,180 @@ class _SuppliesToolbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final g = context.glass;
+    final sortIcon = sortAscending
+        ? Icons.arrow_upward_rounded
+        : Icons.arrow_downward_rounded;
+    final categoriesButton = HIconButton(
+      icon: Icons.category_rounded,
+      label: l10n.pantrySuppliesCategoriesAction,
+      onPressed: onManageCategoriesPressed,
+    );
 
-    return HoomiOneUiInteractionBlock(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final compactActions =
-              constraints.maxWidth < 680 || HoomiOneUi.isLargeText(context);
-          final narrowActions =
-              constraints.maxWidth < 430 ||
-              MediaQuery.textScalerOf(context).scale(14) > 18;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compactActions =
+            constraints.maxWidth < 680 || HoomiOneUi.isLargeText(context);
+        final narrowActions =
+            constraints.maxWidth < 430 ||
+            MediaQuery.textScalerOf(context).scale(14) > 18;
 
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              if (compactActions) ...<Widget>[
-                _buildSearchField(context),
-                const SizedBox(height: HoomiSpacing.sm),
-                if (narrowActions) ...<Widget>[
-                  // Large text on a phone: icon buttons keep filter, sort
-                  // and categories on one row, so the first items stay on
-                  // screen (labelled buttons stacked into two rows).
-                  Row(
-                    children: <Widget>[
-                      Badge(
-                        isLabelVisible: activeFilterCount > 0,
-                        label: Text('$activeFilterCount'),
-                        child: IconButton.filledTonal(
-                          tooltip: activeFilterCount > 0
-                              ? l10n.pantrySuppliesActiveFilters(
-                                  activeFilterCount,
-                                )
-                              : l10n.pantrySuppliesFilterTitle,
-                          onPressed: onFilterPressed,
-                          icon: const Icon(Icons.filter_list),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      IconButton.filledTonal(
-                        tooltip: '${l10n.sort}: ${_sortLabel(l10n, sortKey)}',
-                        onPressed: onSortPressed,
-                        icon: Icon(
-                          sortAscending
-                              ? Icons.arrow_upward
-                              : Icons.arrow_downward,
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      IconButton.filledTonal(
-                        tooltip: l10n.pantrySuppliesCategoriesAction,
-                        onPressed: onManageCategoriesPressed,
-                        icon: const Icon(Icons.category_outlined),
-                      ),
-                    ],
-                  ),
-                ] else
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: _FilterButton(
-                          l10n: l10n,
-                          activeFilterCount: activeFilterCount,
-                          onPressed: onFilterPressed,
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: FilledButton.tonalIcon(
-                          onPressed: onSortPressed,
-                          icon: Icon(
-                            sortAscending
-                                ? Icons.arrow_upward
-                                : Icons.arrow_downward,
-                          ),
-                          label: Text(_sortLabel(l10n, sortKey)),
-                        ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      IconButton.filledTonal(
-                        tooltip: l10n.pantrySuppliesCategoriesAction,
-                        onPressed: onManageCategoriesPressed,
-                        icon: const Icon(Icons.category_outlined),
-                      ),
-                    ],
-                  ),
-              ] else
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            if (compactActions) ...<Widget>[
+              _buildSearchField(context),
+              const SizedBox(height: HoomiSpacing.sm),
+              if (narrowActions)
+                // Large text on a phone: icon buttons keep filter, sort and
+                // categories on one row, so the first items stay on screen.
                 Row(
                   children: <Widget>[
-                    Expanded(child: _buildSearchField(context)),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    _FilterButton(
-                      l10n: l10n,
-                      activeFilterCount: activeFilterCount,
+                    HIconButton(
+                      icon: Icons.tune_rounded,
+                      label: activeFilterCount > 0
+                          ? l10n.pantrySuppliesActiveFilters(activeFilterCount)
+                          : l10n.pantrySuppliesFilterTitle,
+                      badgeCount: activeFilterCount,
                       onPressed: onFilterPressed,
                     ),
                     const SizedBox(width: HoomiSpacing.sm),
-                    FilledButton.tonalIcon(
+                    HIconButton(
+                      icon: sortIcon,
+                      label: '${l10n.sort}: ${_sortLabel(l10n, sortKey)}',
                       onPressed: onSortPressed,
-                      icon: Icon(
-                        sortAscending
-                            ? Icons.arrow_upward
-                            : Icons.arrow_downward,
-                      ),
-                      label: Text(_sortLabel(l10n, sortKey)),
                     ),
                     const SizedBox(width: HoomiSpacing.sm),
-                    IconButton.filledTonal(
-                      tooltip: l10n.pantrySuppliesCategoriesAction,
-                      onPressed: onManageCategoriesPressed,
-                      icon: const Icon(Icons.category_outlined),
+                    categoriesButton,
+                  ],
+                )
+              else
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: _FilterButton(
+                        l10n: l10n,
+                        activeFilterCount: activeFilterCount,
+                        onPressed: onFilterPressed,
+                      ),
                     ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    Expanded(
+                      child: HButton.tonal(
+                        icon: sortIcon,
+                        label: _sortLabel(l10n, sortKey),
+                        onPressed: onSortPressed,
+                      ),
+                    ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    categoriesButton,
                   ],
                 ),
-              const SizedBox(height: HoomiSpacing.md),
-              Stack(
-                alignment: AlignmentDirectional.centerEnd,
+            ] else
+              Row(
                 children: <Widget>[
-                  _SuppliesQuickFilterChips(
+                  Expanded(child: _buildSearchField(context)),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  _FilterButton(
                     l10n: l10n,
-                    selected: quickFilter,
-                    enabled: !isApplyingQuickFilter,
-                    onSelected: onQuickFilterChanged,
-                    padding: EdgeInsetsDirectional.only(
-                      end: isApplyingQuickFilter ? 38 : 0,
-                    ),
+                    activeFilterCount: activeFilterCount,
+                    onPressed: onFilterPressed,
                   ),
-                  AnimatedSwitcher(
-                    duration: HoomiOneUi.motionDuration(
-                      context,
-                      const Duration(milliseconds: 180),
-                    ),
-                    child: isApplyingQuickFilter
-                        ? const SizedBox.square(
-                            key: ValueKey<String>('quick-filter-loading'),
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const SizedBox.shrink(
-                            key: ValueKey<String>('quick-filter-idle'),
-                          ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  HButton.tonal(
+                    icon: sortIcon,
+                    label: _sortLabel(l10n, sortKey),
+                    onPressed: onSortPressed,
                   ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  categoriesButton,
                 ],
               ),
-              if (narrowActions)
-                const SizedBox(height: HoomiSpacing.sm)
-              else ...<Widget>[
-                const SizedBox(height: HoomiSpacing.md),
-                Divider(height: 1, color: colorScheme.outlineVariant),
-                const SizedBox(height: HoomiSpacing.md),
-              ],
-              Wrap(
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.sm,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                alignment: WrapAlignment.spaceBetween,
-                children: <Widget>[
-                  Text(
-                    l10n.pantrySuppliesVisibleCount(visibleItemCount),
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+            const SizedBox(height: HoomiSpacing.md),
+            Stack(
+              alignment: AlignmentDirectional.centerEnd,
+              children: <Widget>[
+                _SuppliesQuickFilterChips(
+                  l10n: l10n,
+                  selected: quickFilter,
+                  enabled: !isApplyingQuickFilter,
+                  onSelected: onQuickFilterChanged,
+                  padding: EdgeInsetsDirectional.only(
+                    end: isApplyingQuickFilter ? 38 : 0,
                   ),
-                  Wrap(
-                    spacing: HoomiSpacing.sm,
-                    runSpacing: HoomiSpacing.sm,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: <Widget>[
-                      _ViewToggle(
-                        l10n: l10n,
-                        viewMode: viewMode,
-                        showLabels: showViewLabels,
-                        onChanged: onViewModeChanged,
-                      ),
-                      AnimatedSwitcher(
-                        duration: HoomiOneUi.motionDuration(
-                          context,
-                          const Duration(milliseconds: 180),
+                ),
+                AnimatedSwitcher(
+                  duration: HoomiOneUi.motionDuration(
+                    context,
+                    const Duration(milliseconds: 180),
+                  ),
+                  child: isApplyingQuickFilter
+                      ? const SizedBox.square(
+                          key: ValueKey<String>('quick-filter-loading'),
+                          dimension: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const SizedBox.shrink(
+                          key: ValueKey<String>('quick-filter-idle'),
                         ),
-                        child: viewMode == SupplyViewMode.table
-                            ? ActionChip(
-                                key: const ValueKey<String>('columns'),
-                                tooltip: l10n.columns,
-                                avatar: const Icon(
-                                  Icons.view_column_outlined,
-                                  size: 18,
-                                ),
-                                label: Text(l10n.columns),
-                                onPressed: onColumnsPressed,
-                              )
-                            : const SizedBox.shrink(
-                                key: ValueKey<String>('no-columns'),
-                              ),
-                      ),
-                    ],
+                ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Wrap(
+              spacing: HoomiSpacing.sm,
+              runSpacing: HoomiSpacing.sm,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              alignment: WrapAlignment.spaceBetween,
+              children: <Widget>[
+                Text(
+                  l10n.pantrySuppliesVisibleCount(visibleItemCount),
+                  style: hText(
+                    context,
+                    14,
+                    weight: FontWeight.w700,
+                    color: g.inkSoft,
                   ),
-                ],
-              ),
-            ],
-          );
-        },
-      ),
+                ),
+                Wrap(
+                  spacing: HoomiSpacing.sm,
+                  runSpacing: HoomiSpacing.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    _ViewToggle(
+                      l10n: l10n,
+                      viewMode: viewMode,
+                      showLabels: showViewLabels,
+                      onChanged: onViewModeChanged,
+                    ),
+                    if (viewMode == SupplyViewMode.table)
+                      HButton.tonal(
+                        key: const ValueKey<String>('columns'),
+                        icon: Icons.view_column_rounded,
+                        label: l10n.columns,
+                        tooltip: l10n.columns,
+                        onPressed: onColumnsPressed,
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        );
+      },
     );
   }
 
+  /// A [TextField] in the HField look: Ctrl+F needs the focus node and the
+  /// labelled field keeps "Search supplies" for screen readers.
   Widget _buildSearchField(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
     final showClearButton =
         searchFocusNode.hasFocus || searchController.text.isNotEmpty;
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(999),
+      borderSide: BorderSide(color: g.hair),
+    );
 
     return TextField(
       controller: searchController,
@@ -1126,30 +1137,36 @@ class _SuppliesToolbar extends StatelessWidget {
       textInputAction: TextInputAction.search,
       autocorrect: false,
       enableSuggestions: false,
+      style: hText(context, 16),
+      cursorColor: g.accent,
       decoration: InputDecoration(
         labelText: l10n.pantrySuppliesSearchLabel,
         hintText: l10n.pantrySuppliesSearchHint,
-        prefixIcon: const Icon(Icons.search_outlined),
+        prefixIcon: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 6),
+          child: Icon(Icons.search_rounded, color: g.inkMuted),
+        ),
         suffixIcon: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 150),
+          duration: HoomiOneUi.motionDuration(
+            context,
+            const Duration(milliseconds: 150),
+          ),
           child: showClearButton
               ? IconButton(
                   key: const ValueKey<String>('clear-search'),
                   tooltip: l10n.pantrySuppliesClearSearch,
                   onPressed: onClearSearch,
-                  icon: const Icon(Icons.clear),
+                  icon: Icon(Icons.cancel_rounded, color: g.inkMuted),
                 )
               : const SizedBox.shrink(key: ValueKey<String>('search-empty')),
         ),
         filled: true,
-        fillColor: colorScheme.surfaceContainerHighest,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          borderSide: BorderSide(color: colorScheme.outlineVariant),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          borderSide: BorderSide(color: colorScheme.outlineVariant),
+        fillColor: g.field,
+        contentPadding: const EdgeInsetsDirectional.fromSTEB(20, 14, 12, 14),
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border.copyWith(
+          borderSide: BorderSide(color: g.accent, width: 1.5),
         ),
       ),
       onChanged: onSearchChanged,
@@ -1190,20 +1207,18 @@ class _SuppliesQuickFilterChips extends StatelessWidget {
       padding: padding,
       child: Row(
         children: <Widget>[
-          FilterChip(
-            label: Text(l10n.pantrySuppliesQuickFilterAll),
+          HChip(
+            label: l10n.pantrySuppliesQuickFilterAll,
             selected: selected == _SuppliesQuickFilter.all,
-            onSelected: enabled
-                ? (_) => onSelected(_SuppliesQuickFilter.all)
-                : null,
+            onTap: enabled ? () => onSelected(_SuppliesQuickFilter.all) : null,
           ),
           const SizedBox(width: HoomiSpacing.sm),
-          FilterChip(
-            avatar: const Icon(Icons.warning_amber_outlined, size: 18),
-            label: Text(l10n.pantrySuppliesFilterLowStockOnly),
+          HChip(
+            icon: Icons.warning_amber_rounded,
+            label: l10n.pantrySuppliesFilterLowStockOnly,
             selected: selected == _SuppliesQuickFilter.lowStock,
-            onSelected: enabled
-                ? (_) => onSelected(_SuppliesQuickFilter.lowStock)
+            onTap: enabled
+                ? () => onSelected(_SuppliesQuickFilter.lowStock)
                 : null,
           ),
         ],

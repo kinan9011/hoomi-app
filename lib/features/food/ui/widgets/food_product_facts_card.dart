@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
@@ -86,21 +86,23 @@ class FoodProductFactsCard extends StatelessWidget {
         ),
     ];
 
-    return HoomiCard(
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.foodDetailProductFactsSection,
-            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecTitle(title: l10n.foodDetailProductFactsSection),
+        GlassCard(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, section) in sections.indexed) ...[
+                if (i > 0) const SizedBox(height: HoomiSpacing.md),
+                section,
+              ],
+            ],
           ),
-          for (final section in sections) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            section,
-          ],
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -169,6 +171,7 @@ class _NutriScoreBadge extends StatelessWidget {
     final letter = grade.toUpperCase();
 
     return Semantics(
+      container: true,
       label: l10n.foodDetailNutriScoreSemantics(letter),
       excludeSemantics: true,
       child: Row(

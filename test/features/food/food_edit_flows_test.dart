@@ -102,9 +102,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await tester.enterText(_field('Menge'), '2,5');
       await tester.enterText(_field('Preis'), '1,5');
-      await tester.tap(
-        find.widgetWithText(FilledButton, 'Lebensmittel hinzufügen'),
-      );
+      await tester.tap(find.widgetWithText(HButton, 'Lebensmittel hinzufügen'));
       await tester.pump(const Duration(milliseconds: 400));
 
       expect(foodController.created, hasLength(1));
@@ -136,7 +134,7 @@ void main() {
       await _settle(tester);
       expect(find.text('Quantity', skipOffstage: true), findsNothing);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Add Food Item'));
+      await tester.tap(find.widgetWithText(HButton, 'Add Food Item'));
       await tester.pump(const Duration(milliseconds: 600));
 
       expect(foodController.created, isEmpty);
@@ -154,7 +152,7 @@ void main() {
 
       await tester.enterText(_field('Name'), 'Half-typed');
       await tester.pump();
-      await tester.tap(find.byType(BackButton));
+      await tester.tap(find.byTooltip('Close'));
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.text('Discard changes?'), findsOneWidget);
@@ -162,7 +160,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Half-typed'), findsOneWidget);
 
-      await tester.tap(find.byType(BackButton));
+      await tester.tap(find.byTooltip('Close'));
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.text('Discard'));
       await tester.pump(const Duration(milliseconds: 600));
@@ -178,7 +176,7 @@ void main() {
         overrides: foodEditOverrides(),
       );
 
-      await tester.tap(find.byType(BackButton));
+      await tester.tap(find.byTooltip('Close'));
       await tester.pump(const Duration(milliseconds: 600));
 
       expect(find.text('Discard changes?'), findsNothing);
@@ -194,7 +192,7 @@ void main() {
       );
 
       await tester.enterText(_field('Name'), 'Rice');
-      final save = find.widgetWithText(FilledButton, 'Add Food Item');
+      final save = find.widgetWithText(HButton, 'Add Food Item');
       await tester.tap(save);
       await tester.tap(save, warnIfMissed: false);
       await tester.pump(const Duration(milliseconds: 600));
@@ -243,7 +241,7 @@ void main() {
       expect(find.text('400 g'), findsOneWidget);
 
       await tester.enterText(_field('Brand'), 'Ferrero Italia');
-      await tester.tap(find.widgetWithText(FilledButton, 'Add Food Item'));
+      await tester.tap(find.widgetWithText(HButton, 'Add Food Item'));
       await tester.pump(const Duration(milliseconds: 600));
 
       final created = foodController.created.single;
@@ -350,7 +348,7 @@ void main() {
 
       expect(find.text('Could not load item.'), findsOneWidget);
       expect(find.byType(TextFormField), findsNothing);
-      expect(find.byType(BackButton), findsOneWidget);
+      expect(find.byTooltip('Close'), findsOneWidget);
     });
 
     testWidgets('prefills every field and PUTs the full item', (tester) async {
@@ -424,12 +422,7 @@ void main() {
       await tester.scrollUntilVisible(
         manage,
         300,
-        scrollable: find
-            .descendant(
-              of: find.byType(CustomScrollView),
-              matching: find.byType(Scrollable),
-            )
-            .first,
+        scrollable: find.byType(Scrollable).first,
       );
       await _settle(tester);
       await tester.tap(manage);
@@ -498,7 +491,7 @@ void main() {
       );
       await _settle(tester);
 
-      await tester.tap(find.byTooltip('Add category'));
+      await tester.tap(find.byType(HFab));
       await _settle(tester);
       await tester.enterText(find.byType(TextFormField).first, 'grains');
       await tester.tap(find.text('Save'));

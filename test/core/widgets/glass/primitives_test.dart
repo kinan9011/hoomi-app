@@ -70,6 +70,137 @@ void main() {
     expect(taps, 1);
   });
 
+  testWidgets('HButton loading shows a spinner, ignores taps, keeps its size', (
+    tester,
+  ) async {
+    var taps = 0;
+    Widget column({required bool loading}) => Column(
+      children: [
+        HButton(
+          key: const Key('icon'),
+          icon: Icons.check_rounded,
+          label: 'Save',
+          loading: loading,
+          onPressed: () => taps++,
+        ),
+        HButton.ghost(
+          key: const Key('plain'),
+          label: 'Upload',
+          loading: loading,
+          onPressed: () => taps++,
+        ),
+      ],
+    );
+
+    await pumpGlass(tester, column(loading: false));
+    final iconSize = tester.getSize(find.byKey(const Key('icon')));
+    final plainSize = tester.getSize(find.byKey(const Key('plain')));
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+
+    await pumpGlass(tester, column(loading: true));
+    // One spinner per button; the icon one replaces the icon.
+    expect(find.byType(CircularProgressIndicator), findsNWidgets(2));
+    expect(find.byIcon(Icons.check_rounded), findsNothing);
+    expect(find.text('Save'), findsOneWidget);
+    expect(tester.getSize(find.byKey(const Key('icon'))), iconSize);
+    expect(tester.getSize(find.byKey(const Key('plain'))), plainSize);
+    await tester.tap(find.text('Save'));
+    await tester.tap(find.text('Upload'));
+    expect(taps, 0);
+    // Not dimmed like a disabled button.
+    final opacity = tester.widget<Opacity>(
+      find.descendant(
+        of: find.byKey(const Key('icon')),
+        matching: find.byType(Opacity),
+      ),
+    );
+    expect(opacity.opacity, 1);
+    final node = tester.getSemantics(find.byKey(const Key('icon')));
+    expect(node.label, 'Save');
+    expect(node.value, 'Loading...');
+  });
+
+  testWidgets('HButton loading without an icon never overlaps or shifts', (
+    tester,
+  ) async {
+    Widget row({required bool loading}) => Column(
+      children: [
+        HButton(
+          key: const Key('n'),
+          label: 'Create',
+          loading: loading,
+          onPressed: () {},
+        ),
+        HButton.tonal(
+          key: const Key('s'),
+          small: true,
+          label: 'Create',
+          loading: loading,
+          onPressed: () {},
+        ),
+        SizedBox(
+          width: 300,
+          child: Row(
+            children: [
+              Expanded(
+                child: HButton.glass(
+                  key: const Key('e'),
+                  label: 'Create',
+                  loading: loading,
+                  onPressed: () {},
+                ),
+              ),
+              const SizedBox(width: 10),
+              HButton.ghost(label: 'Cancel', onPressed: () {}),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    await pumpGlass(tester, row(loading: false));
+    final before = {
+      for (final k in ['n', 's', 'e'])
+        k: (
+          tester.getRect(find.byKey(Key(k))),
+          tester.getCenter(
+            find.descendant(
+              of: find.byKey(Key(k)),
+              matching: find.text('Create'),
+            ),
+          ),
+        ),
+    };
+
+    await pumpGlass(tester, row(loading: true));
+    for (final k in ['n', 's', 'e']) {
+      final button = find.byKey(Key(k));
+      expect(tester.getRect(button), before[k]!.$1, reason: k);
+      final spinner = find.descendant(
+        of: button,
+        matching: find.byType(CircularProgressIndicator),
+      );
+      expect(spinner, findsOneWidget);
+      // The label stays laid out where it was, but is not painted.
+      final label = find.descendant(of: button, matching: find.text('Create'));
+      expect(tester.getCenter(label), before[k]!.$2, reason: k);
+      final hidden = tester.widget<Opacity>(
+        find.ancestor(of: label, matching: find.byType(Opacity)).first,
+      );
+      expect(hidden.opacity, 0, reason: k);
+      // The spinner is centred on the button, inside its bounds.
+      expect(
+        tester.getCenter(spinner).dx,
+        closeTo(tester.getCenter(button).dx, 0.5),
+        reason: k,
+      );
+      expect(
+        tester.getRect(button).contains(tester.getRect(spinner).center),
+        isTrue,
+      );
+    }
+  });
+
   testWidgets(
     'HIconButton exposes tooltip/semantics label and shows badge dot',
     (tester) async {

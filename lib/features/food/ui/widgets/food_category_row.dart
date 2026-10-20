@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../_shared/module_definitions.dart';
 import '../../models/food_models.dart';
+import 'food_item_visuals.dart' show foodCardShouldStack;
 
 /// One category in the categories list: icon, name, description, item
-/// count and edit/delete actions (inline on wide rows, a menu on phones).
+/// count and edit/delete actions (inline on wide rows, a menu on phones),
+/// on a glass card.
 ///
 /// Built from a plain Row rather than a ListTile so the name always keeps
 /// the remaining width and wraps by word, never letter by letter.
@@ -27,133 +30,123 @@ class FoodCategoryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final colorScheme = theme.colorScheme;
-    final textTheme = theme.textTheme;
+    final g = context.glass;
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
     final hasDescription = category.description.trim().isNotEmpty;
 
-    return Card(
-      elevation: 0,
-      margin: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xs,
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(
-          color: colorScheme.outlineVariant.withValues(alpha: 0.5),
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      color: colorScheme.surface,
-      child: InkWell(
-        onTap: onTap,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final inlineActions = constraints.maxWidth > 600 * scale;
-            return Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-                HoomiSpacing.xs,
-                HoomiSpacing.sm,
+    return GlassCard(
+      onTap: onTap,
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 4, 10),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final inlineActions = constraints.maxWidth > 600 * scale;
+          final thumb = HThumb(
+            icon: Icons.category_rounded,
+            hue: HoomiModule.food.hue,
+            size: 46,
+          );
+          final texts = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                category.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: hText(context, 16, weight: FontWeight.w700),
               ),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    backgroundColor: colorScheme.primaryContainer,
-                    foregroundColor: colorScheme.onPrimaryContainer,
-                    child: const Icon(Icons.category_outlined),
-                  ),
-                  const SizedBox(width: HoomiSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          category.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        if (hasDescription) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            category.description,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: colors.inkSoft,
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 2),
-                        Text(
-                          l10n.foodByLocationItemCount(category.itemCount),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.labelSmall?.copyWith(
-                            color: colors.inkMuted,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (inlineActions) ...[
+              if (hasDescription) ...[
+                const SizedBox(height: 2),
+                Text(
+                  category.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: hText(context, 13.5, color: g.inkSoft),
+                ),
+              ],
+              const SizedBox(height: 2),
+              Text(
+                l10n.foodByLocationItemCount(category.itemCount),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: hText(context, 12.5, color: g.inkMuted),
+              ),
+            ],
+          );
+          final actions = inlineActions
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
                     IconButton(
                       icon: const Icon(Icons.edit_outlined),
                       tooltip: l10n.foodCategoryEdit,
                       onPressed: onEdit,
-                      color: colorScheme.primary,
+                      color: g.accentText,
                     ),
                     IconButton(
                       icon: const Icon(Icons.delete_outline),
                       tooltip: l10n.foodCategoryDelete,
                       onPressed: onDelete,
-                      color: colors.danger,
+                      color: g.danger.fg,
                     ),
-                  ] else
-                    PopupMenuButton<_CategoryAction>(
-                      tooltip: l10n.actions,
-                      icon: const Icon(Icons.more_vert),
-                      onSelected: (action) => switch (action) {
-                        _CategoryAction.edit => onEdit(),
-                        _CategoryAction.delete => onDelete(),
-                      },
-                      itemBuilder: (_) => [
-                        PopupMenuItem(
-                          value: _CategoryAction.edit,
-                          child: ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: const Icon(Icons.edit_outlined),
-                            title: Text(l10n.foodCategoryEdit),
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: _CategoryAction.delete,
-                          child: ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: Icon(
-                              Icons.delete_outline,
-                              color: colors.danger,
-                            ),
-                            title: Text(
-                              l10n.foodCategoryDelete,
-                              style: TextStyle(color: colors.danger),
-                            ),
-                          ),
-                        ),
-                      ],
+                  ],
+                )
+              : PopupMenuButton<_CategoryAction>(
+                  tooltip: l10n.actions,
+                  icon: Icon(Icons.more_horiz_rounded, color: g.inkSoft),
+                  onSelected: (action) => switch (action) {
+                    _CategoryAction.edit => onEdit(),
+                    _CategoryAction.delete => onDelete(),
+                  },
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: _CategoryAction.edit,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.edit_outlined),
+                        title: Text(l10n.foodCategoryEdit),
+                      ),
                     ),
-                ],
-              ),
+                    PopupMenuItem(
+                      value: _CategoryAction.delete,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: Icon(Icons.delete_outline, color: g.danger.fg),
+                        title: Text(
+                          l10n.foodCategoryDelete,
+                          style: TextStyle(color: g.danger.fg),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+
+          // Phone width + large text: thumb and actions on top, the name gets
+          // the full card width instead of breaking letter by letter.
+          if (foodCardShouldStack(
+            context,
+            constraints.maxWidth - (inlineActions ? 160 : 126),
+          )) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [thumb, const Spacer(), actions]),
+                const SizedBox(height: 6),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 10),
+                  child: texts,
+                ),
+              ],
             );
-          },
-        ),
+          }
+          return Row(
+            children: [
+              thumb,
+              const SizedBox(width: 14),
+              Expanded(child: texts),
+              actions,
+            ],
+          );
+        },
       ),
     );
   }

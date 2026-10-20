@@ -5,9 +5,12 @@ import '../../../../core/pantry/pantry_quantity_format.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/utils/calendar_days.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
+import '../expiry_format.dart';
 
 Color _semanticTone(BuildContext context, Color tone) {
   final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -157,7 +160,6 @@ class _BatchExpiryChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final days = daysUntilExpiry(expiryDate, DateTime.now());
     final locale = Localizations.localeOf(context).toString();
     final label = switch (days) {
@@ -167,16 +169,11 @@ class _BatchExpiryChip extends StatelessWidget {
       <= 7 => l10n.foodBatchExpiresInDays(days),
       _ => l10n.foodBatchExpiresOn(DateFormat.yMMMd(locale).format(expiryDate)),
     };
-    final color = days < 0
-        ? colors.danger
-        : days <= 7
-        ? colors.warning
-        : colors.success;
 
-    return _BatchMetaChip(
-      icon: days < 0 ? Icons.event_busy_outlined : Icons.event_outlined,
+    return HPill(
+      icon: days < 0 ? Icons.event_busy_rounded : Icons.event_rounded,
       label: label,
-      color: color,
+      tone: expiryTone(days),
     );
   }
 }
@@ -194,35 +191,6 @@ class _BatchMetaChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foreground = _semanticTone(context, color);
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: foreground),
-          const SizedBox(width: HoomiSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: foreground,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    return HoomiMetaChip(icon: icon, label: label, color: color);
   }
 }

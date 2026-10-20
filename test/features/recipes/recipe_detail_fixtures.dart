@@ -8,6 +8,10 @@ import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
+import 'package:hoomi_app/features/notifications/data/notifications_repository.dart';
+import 'package:hoomi_app/features/payments/data/payment_repository.dart';
+import 'package:hoomi_app/features/payments/data/subscription_status_notifier.dart';
 import 'package:hoomi_app/features/recipes/data/recipe_detail_controller.dart';
 import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
@@ -18,6 +22,14 @@ import 'package:mocktail/mocktail.dart';
 /// Shared fixtures for the recipe detail screen and its sheets.
 
 class MockRecipesRepository extends Mock implements RecipesRepository {}
+
+class _NoNetworkNotificationsRepository extends Fake
+    implements NotificationsRepository {}
+
+class _NoNetworkPaymentRepository extends Fake implements PaymentRepository {}
+
+/// Pantry, shopping and recipes usable (the detail's readiness banner shows).
+const kRecipeUsableModules = {'food', 'supplies', 'shopping', 'recipes'};
 
 const kReadiness = RecipeReadiness(
   status: RecipeReadinessStatus.partial,
@@ -153,6 +165,7 @@ Future<GoRouter> pumpDetail(
   bool deepLink = false,
   Locale locale = const Locale('en'),
   double textScale = 1,
+  Set<String> usableModules = kRecipeUsableModules,
 }) async {
   tester.view.physicalSize = Size(width, height);
   tester.view.devicePixelRatio = 1;
@@ -190,7 +203,20 @@ Future<GoRouter> pumpDetail(
 
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [detailOverride(repo), ...extraOverrides],
+      overrides: [
+        // The >= 900 px glass top bar carries the bell and Quick add; keep
+        // them off the network.
+        notificationsRepositoryProvider.overrideWithValue(
+          _NoNetworkNotificationsRepository(),
+        ),
+        subscriptionStatusNotifierProvider.overrideWith(
+          (ref) =>
+              SubscriptionStatusNotifier(_NoNetworkPaymentRepository())..load(),
+        ),
+        usableModulesProvider.overrideWithValue(usableModules),
+        detailOverride(repo),
+        ...extraOverrides,
+      ],
       child: MaterialApp.router(
         theme: testTheme(),
         locale: locale,

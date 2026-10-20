@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Shared building blocks for the recipe create/edit forms and their
@@ -171,13 +173,13 @@ Future<bool> confirmRecipeDiscard(BuildContext context) async {
       title: Text(l10n.recipeFormDiscardTitle),
       content: Text(l10n.recipeFormDiscardBody),
       actions: [
-        TextButton(
+        HButton.ghost(
           onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: Text(l10n.recipeFormKeepEditing),
+          label: l10n.recipeFormKeepEditing,
         ),
-        FilledButton(
+        HButton.danger(
           onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(l10n.recipeFormDiscard),
+          label: l10n.recipeFormDiscard,
         ),
       ],
     ),
@@ -208,11 +210,6 @@ Future<T?> showRecipeFormModal<T>({
       useSafeArea: true,
       showDragHandle: true,
       constraints: const BoxConstraints(maxWidth: 640),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
       builder: (sheetContext) =>
           _RecipeModalPresentation(asSheet: true, child: builder(sheetContext)),
     );
@@ -359,4 +356,78 @@ class RecipeFormMessage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Close (x) + title bar of the create/edit form (`ItemNew`,
+/// `hoomi-screens1.jsx:118`). The screen draws its own chrome, so this also
+/// keeps the status-bar inset.
+class RecipeFormTopBar extends StatelessWidget {
+  const RecipeFormTopBar({
+    super.key,
+    required this.title,
+    required this.closeLabel,
+    required this.onClose,
+  });
+
+  final String title;
+  final String closeLabel;
+
+  /// Null while a save is in flight.
+  final VoidCallback? onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final desk = mq.size.width >= 900;
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        desk ? 32 : 16,
+        mq.padding.top + (desk ? 22 : 10),
+        desk ? 32 : 16,
+        desk ? 14 : 10,
+      ),
+      child: Row(
+        children: [
+          HIconButton(
+            icon: Icons.close_rounded,
+            label: closeLabel,
+            onPressed: onClose,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: desk ? TextAlign.start : TextAlign.center,
+                style: hText(
+                  context,
+                  desk ? 22 : 16,
+                  weight: desk ? FontWeight.w800 : FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          // Keeps the title centred against the close button.
+          const SizedBox(width: 54),
+        ],
+      ),
+    );
+  }
+}
+
+/// `ReorderableListView.proxyDecorator` body for rows inside a glass card.
+/// The rows are transparent there, so a dragged row gets an opaque backing
+/// (the card tint over the theme surface) and does not show the rows below.
+Widget recipeDragProxy(BuildContext context, Widget child) {
+  final surface = Theme.of(context).colorScheme.surface;
+  return Material(
+    color: Color.alphaBlend(context.glass.field, surface.withAlpha(255)),
+    elevation: 4,
+    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+    clipBehavior: Clip.antiAlias,
+    child: child,
+  );
 }

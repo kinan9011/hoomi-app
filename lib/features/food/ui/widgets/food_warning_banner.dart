@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
 import 'food_item_visuals.dart';
 
-Color _semanticTone(BuildContext context, Color tone) {
-  final colors = Theme.of(context).extension<HoomiColors>()!;
-  return Theme.of(context).brightness == Brightness.light
-      ? Color.lerp(tone, colors.ink, 0.65)!
-      : tone;
-}
-
+/// Recall warnings in the glass danger banner look (`HBanner`), with the
+/// "Re-check warnings" action.
 class FoodWarningBanner extends StatelessWidget {
   const FoodWarningBanner({super.key, required this.warnings, this.onRefresh});
 
@@ -24,18 +20,16 @@ class FoodWarningBanner extends StatelessWidget {
     if (warnings.isEmpty) return const SizedBox.shrink();
 
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-    final foreground = _semanticTone(context, colors.danger);
+    final g = context.glass;
+    final foreground = g.danger.fg;
 
     return Semantics(
       container: true,
       child: Container(
         padding: const EdgeInsets.all(HoomiSpacing.md),
         decoration: BoxDecoration(
-          color: colors.danger.withValues(alpha: 0.08),
-          border: Border.all(color: colors.danger.withValues(alpha: 0.3)),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          color: g.danger.bg,
+          borderRadius: BorderRadius.circular(g.radius),
         ),
         // Header row (icon, title, refresh) above full-width warning lines:
         // nesting the lines beside the icon and refresh button left them and
@@ -45,14 +39,16 @@ class FoodWarningBanner extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.warning_amber_rounded, color: colors.danger),
+                Icon(Icons.warning_rounded, color: foreground),
                 const SizedBox(width: HoomiSpacing.sm),
                 Expanded(
                   child: FoodHeading(
                     l10n.foodWarningSafetyTitle,
-                    style: textTheme.labelLarge?.copyWith(
+                    style: hText(
+                      context,
+                      15,
+                      weight: FontWeight.w800,
                       color: foreground,
-                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -86,7 +82,7 @@ class FoodWarningBanner extends StatelessWidget {
                   Expanded(
                     child: Text(
                       warnings[index].title,
-                      style: textTheme.bodySmall?.copyWith(color: colors.ink),
+                      style: hText(context, 14, color: g.ink),
                     ),
                   ),
                 ],

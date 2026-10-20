@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_analytics_common.dart';
@@ -42,8 +42,7 @@ class _FrequencyList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -51,7 +50,7 @@ class _FrequencyList extends StatelessWidget {
         for (var index = 0; index < items.length; index++) ...[
           MergeSemantics(
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+              padding: const EdgeInsets.symmetric(vertical: 6),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -59,28 +58,22 @@ class _FrequencyList extends StatelessWidget {
                     items[index].name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: textTheme.titleSmall?.copyWith(
-                      color: colors.ink,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: hText(context, 15.5, weight: FontWeight.w800),
                   ),
-                  const SizedBox(height: HoomiSpacing.xs),
+                  const SizedBox(height: 4),
                   Text(
                     '${l10n.shoppingAnalyticsPurchasesCount(items[index].purchaseCount)}'
                     '${l10n.shoppingAnalyticsSemanticSeparator}'
                     '${l10n.shoppingAnalyticsEveryDays(items[index].avgDaysBetween)}',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                    style: hText(context, 13.5, color: g.inkSoft),
                   ),
-                  const SizedBox(height: HoomiSpacing.sm),
+                  const SizedBox(height: 8),
                   _PredictionLabel(predicted: items[index].predictedNext),
                 ],
               ),
             ),
           ),
-          if (index != items.length - 1)
-            Divider(height: HoomiSpacing.md, color: colors.hairlineSoft),
+          if (index != items.length - 1) Divider(height: 12, color: g.hair),
         ],
       ],
     );
@@ -96,6 +89,7 @@ class _FrequencyTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final formatters = ShoppingAnalyticsFormatters.of(context);
+    final g = context.glass;
 
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
@@ -105,6 +99,14 @@ class _FrequencyTable extends StatelessWidget {
           child: DataTable(
             showCheckboxColumn: false,
             horizontalMargin: 0,
+            dividerThickness: 1,
+            headingTextStyle: hText(
+              context,
+              13,
+              weight: FontWeight.w700,
+              color: g.inkMuted,
+            ),
+            dataTextStyle: hText(context, 14.5, weight: FontWeight.w600),
             columns: [
               DataColumn(
                 label: Text(l10n.shoppingAnalyticsFrequencyItemColumn),
@@ -155,8 +157,6 @@ class _PredictionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
     final formatters = ShoppingAnalyticsFormatters.of(context);
     final now = DateTime.now();
@@ -176,11 +176,11 @@ class _PredictionLabel extends StatelessWidget {
       0 => l10n.shoppingAnalyticsPredictionToday,
       final days => l10n.shoppingAnalyticsPredictionInDays(days),
     };
-    final color = switch (daysUntil) {
-      null => colors.inkMuted,
-      < 0 => colors.danger,
-      0 => colors.warning,
-      _ => colors.info,
+    final tone = switch (daysUntil) {
+      null => HTone.info,
+      < 0 => HTone.danger,
+      0 => HTone.warn,
+      _ => HTone.info,
     };
     final visibleLabel = dateOnly == null
         ? label
@@ -189,23 +189,9 @@ class _PredictionLabel extends StatelessWidget {
             formatters.date(dateOnly),
           );
 
-    return Container(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
-      ),
-      child: Text(
-        visibleLabel,
-        style: textTheme.labelMedium?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: HPill(label: visibleLabel, tone: tone),
     );
   }
 }

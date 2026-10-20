@@ -66,7 +66,7 @@ IconData shoppingDetailActionIcon(ShoppingDetailAction action) {
   };
 }
 
-/// Overflow menu ("more actions") used in the compact AppBar.
+/// Overflow menu ("more actions") in the list's top bar.
 class ShoppingDetailActionsMenu extends StatelessWidget {
   const ShoppingDetailActionsMenu({
     super.key,
@@ -85,6 +85,7 @@ class ShoppingDetailActionsMenu extends StatelessWidget {
     final error = Theme.of(context).colorScheme.error;
     return PopupMenuButton<ShoppingDetailAction>(
       tooltip: l10n.shoppingMoreActions,
+      icon: const Icon(Icons.more_horiz_rounded),
       enabled: enabled && actions.isNotEmpty,
       onSelected: onSelected,
       itemBuilder: (_) => [
@@ -112,49 +113,6 @@ class ShoppingDetailActionsMenu extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-/// Full-width action button used by the overview pane on wide layouts.
-class ShoppingDetailActionButton extends StatelessWidget {
-  const ShoppingDetailActionButton({
-    super.key,
-    required this.action,
-    required this.busy,
-    required this.enabled,
-    required this.onPressed,
-  });
-
-  final ShoppingDetailAction action;
-  final bool busy;
-  final bool enabled;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final icon = busy
-        ? const SizedBox.square(
-            dimension: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
-        : Icon(shoppingDetailActionIcon(action));
-    final label = Text(shoppingDetailActionLabel(l10n, action));
-    final onTap = enabled ? onPressed : null;
-
-    if (action == ShoppingDetailAction.complete) {
-      return FilledButton.tonalIcon(onPressed: onTap, icon: icon, label: label);
-    }
-    return OutlinedButton.icon(
-      style: action == ShoppingDetailAction.delete
-          ? OutlinedButton.styleFrom(
-              foregroundColor: Theme.of(context).colorScheme.error,
-            )
-          : null,
-      onPressed: onTap,
-      icon: icon,
-      label: label,
     );
   }
 }

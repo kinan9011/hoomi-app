@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../core/widgets/one_ui.dart';
 
 class SupplyIconPicker extends StatelessWidget {
   const SupplyIconPicker({
@@ -42,8 +42,8 @@ class SupplyIconPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final hasValue = value.isNotEmpty;
-    final colorScheme = Theme.of(context).colorScheme;
 
     return Semantics(
       button: true,
@@ -53,34 +53,18 @@ class SupplyIconPicker extends StatelessWidget {
         message: l10n.pantrySuppliesSelectIcon,
         child: InkWell(
           onTap: () => _show(context),
-          borderRadius: BorderRadius.circular(
-            HoomiOneUi.compactThumbnailRadius,
-          ),
-          child: ConstrainedBox(
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
             constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: hasValue
-                    ? colorScheme.primaryContainer
-                    : colorScheme.surfaceContainerLow,
-                border: Border.all(
-                  color: hasValue
-                      ? colorScheme.primary
-                      : colorScheme.outlineVariant,
-                ),
-                borderRadius: BorderRadius.circular(
-                  HoomiOneUi.compactThumbnailRadius,
-                ),
-              ),
-              child: Center(
-                child: hasValue
-                    ? Text(value, style: const TextStyle(fontSize: 28))
-                    : Icon(
-                        Icons.add_reaction_outlined,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-              ),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: hasValue ? g.accentSoft : g.field,
+              border: Border.all(color: hasValue ? g.accent : g.hair),
+              borderRadius: BorderRadius.circular(16),
             ),
+            child: hasValue
+                ? Text(value, style: const TextStyle(fontSize: 28))
+                : Icon(Icons.add_reaction_outlined, color: g.inkMuted),
           ),
         ),
       ),
@@ -88,17 +72,9 @@ class SupplyIconPicker extends StatelessWidget {
   }
 
   Future<void> _show(BuildContext context) async {
-    final picked = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      constraints: const BoxConstraints(maxWidth: 640),
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiOneUi.focusBlockRadius),
-        ),
-      ),
+    final picked = await showGlassSheet<String>(
+      context,
+      title: AppLocalizations.of(context)!.foodIconPickerTitle,
       builder: (_) => _IconGrid(icons: _icons, selected: value),
     );
     if (picked != null) {
@@ -116,114 +92,61 @@ class _IconGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
 
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.62,
-      minChildSize: 0.36,
-      maxChildSize: 0.92,
-      builder: (context, controller) {
-        return CustomScrollView(
-          controller: controller,
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                HoomiOneUi.minimumSideMargin,
-                4,
-                HoomiOneUi.minimumSideMargin,
-                8,
-              ),
-              sliver: SliverToBoxAdapter(
-                child: Text(
-                  l10n.foodIconPickerTitle,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontFamily: 'Roboto',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: HoomiOneUi.minimumSideMargin,
-              ),
-              sliver: SliverToBoxAdapter(
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    selected.isEmpty
-                        ? Icons.check_circle
-                        : Icons.block_outlined,
-                    color: selected.isEmpty
-                        ? colorScheme.primary
-                        : colorScheme.onSurfaceVariant,
-                  ),
-                  title: Text(l10n.foodClearIcon),
-                  onTap: () => Navigator.of(context).pop(''),
-                ),
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
-              sliver: SliverLayoutBuilder(
-                builder: (context, constraints) {
-                  final crossAxisCount = switch (constraints.crossAxisExtent) {
-                    < 320 => 4,
-                    < 480 => 5,
-                    _ => 7,
-                  };
-                  return SliverGrid(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      mainAxisSpacing: HoomiSpacing.sm,
-                      crossAxisSpacing: HoomiSpacing.sm,
-                    ),
-                    delegate: SliverChildBuilderDelegate((context, index) {
-                      final emoji = icons[index];
-                      final isSelected = emoji == selected;
-                      return Semantics(
-                        button: true,
-                        selected: isSelected,
-                        label: l10n.pantrySuppliesIconOption(index + 1),
-                        child: InkWell(
-                          onTap: () => Navigator.of(context).pop(emoji),
-                          borderRadius: BorderRadius.circular(
-                            HoomiOneUi.mediumGridRadius,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HRow(
+          leading: Icon(
+            selected.isEmpty ? Icons.check_circle_rounded : Icons.block_rounded,
+            color: selected.isEmpty ? g.accent : g.inkMuted,
+          ),
+          title: Text(l10n.foodClearIcon),
+          onTap: () => Navigator.of(context).pop(''),
+        ),
+        const SizedBox(height: 8),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final count = (constraints.maxWidth / 60).floor().clamp(4, 8);
+            return GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: count,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              children: [
+                for (final (i, emoji) in icons.indexed)
+                  Semantics(
+                    button: true,
+                    selected: emoji == selected,
+                    label: l10n.pantrySuppliesIconOption(i + 1),
+                    excludeSemantics: true,
+                    child: InkWell(
+                      onTap: () => Navigator.of(context).pop(emoji),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: emoji == selected ? g.accentSoft : g.field,
+                          border: Border.all(
+                            color: emoji == selected ? g.accent : g.hair,
+                            width: emoji == selected ? 2 : 1,
                           ),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: isSelected
-                                  ? colorScheme.primaryContainer
-                                  : colorScheme.surfaceContainerLow,
-                              border: Border.all(
-                                color: isSelected
-                                    ? colorScheme.primary
-                                    : colorScheme.outlineVariant,
-                                width: isSelected ? 2 : 1,
-                              ),
-                              borderRadius: BorderRadius.circular(
-                                HoomiOneUi.mediumGridRadius,
-                              ),
-                            ),
-                            child: Center(
-                              child: Text(
-                                emoji,
-                                style: const TextStyle(fontSize: 28),
-                              ),
-                            ),
-                          ),
+                          borderRadius: BorderRadius.circular(16),
                         ),
-                      );
-                    }, childCount: icons.length),
-                  );
-                },
-              ),
-            ),
-          ],
-        );
-      },
+                        child: Text(
+                          emoji,
+                          style: const TextStyle(fontSize: 28),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }

@@ -61,6 +61,49 @@ void main() {
     );
   });
 
+  for (final (name, size) in [
+    ('sheet', const Size(390, 844)),
+    ('dialog', const Size(1200, 900)),
+  ]) {
+    testWidgets('showGlassSheet dismissible=false blocks close and barrier '
+        '($name)', (tester) async {
+      final ok = ValueNotifier<bool>(false);
+      addTearDown(ok.dispose);
+      await pumpGlass(
+        tester,
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showGlassSheet<void>(
+              context,
+              title: 'Busy',
+              dismissible: ok,
+              builder: (_) => const Text('sheet body'),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+        size: size,
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      // Close button is disabled, the barrier does nothing.
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('sheet body'), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      expect(find.text('sheet body'), findsOneWidget);
+
+      // Flipping the value re-enables closing without reopening.
+      ok.value = true;
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('sheet body'), findsNothing);
+    });
+  }
+
   testWidgets('tall sheet is at least 70 % high', (tester) async {
     await pumpGlass(tester, _opener(tall: true), size: const Size(390, 844));
     await tester.tap(find.text('open'));

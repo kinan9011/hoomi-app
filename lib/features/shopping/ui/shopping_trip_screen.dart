@@ -7,14 +7,17 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/section_header.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../../food/data/food_repository.dart';
 import '../../food/ui/food_barcode_scan_screen.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/shopping_detail_controller.dart';
 import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../data/shopping_stores_controller.dart';
@@ -41,7 +44,6 @@ class ShoppingTripScreen extends ConsumerStatefulWidget {
 }
 
 class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
-  static const double _compactBreakpoint = 600;
   static const double _expandedBreakpoint = 840;
   static const double _maxContentWidth = 960;
 
@@ -421,61 +423,39 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
       );
     }
 
+    final g = context.glass;
     return RefreshIndicator(
       onRefresh: _refreshTrip,
-      child: CustomScrollView(
+      child: ListView(
         primary: false,
         physics: const AlwaysScrollableScrollPhysics(),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        slivers: [
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 32),
+        children: [
           for (final group in groups) ...[
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.lg,
-                  HoomiSpacing.md,
-                  HoomiSpacing.sm,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: SectionHeader(label: _groupLabel(l10n, group)),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(child: SecTitle(title: _groupLabel(l10n, group))),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 4, 14),
+                  child: Text(
+                    l10n.shoppingTripAisleItems(group.items.length),
+                    style: hText(
+                      context,
+                      13.5,
+                      weight: FontWeight.w700,
+                      color: g.inkSoft,
                     ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Flexible(
-                      child: Text(
-                        l10n.shoppingTripAisleItems(group.items.length),
-                        textAlign: TextAlign.end,
-                        style: Theme.of(context).textTheme.labelMedium
-                            ?.copyWith(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                            ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
-            SliverPadding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: HoomiSpacing.sm,
-              ),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  if (index.isOdd) {
-                    return Divider(
-                      height: 1,
-                      indent: HoomiSpacing.xl,
-                      endIndent: HoomiSpacing.md,
-                      color: Theme.of(context).colorScheme.outlineVariant,
-                    );
-                  }
-
-                  final item = group.items[index ~/ 2];
-                  return ShoppingTripItemRow(
+            GlassList(
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 2, 12, 2),
+              children: [
+                for (final item in group.items)
+                  ShoppingTripItemRow(
                     key: ValueKey(item.id),
                     name: item.name,
                     quantity: item.quantity,
@@ -485,25 +465,17 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
                     isUpdating: _updatingItemIds.contains(item.id),
                     onToggle: () =>
                         _toggleItem(itemId: item.id, checked: item.checked),
-                  );
-                }, childCount: group.items.length * 2 - 1),
-              ),
+                  ),
+              ],
             ),
           ],
-          const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl)),
         ],
       ),
     );
   }
 
-  Widget _buildHeader(
-    ShoppingDetailState detailState,
-    StoreOut? store,
-    double availableWidth,
-  ) {
-    final theme = Theme.of(context);
+  Widget _buildHeader(ShoppingDetailState detailState, StoreOut? store) {
     final l10n = AppLocalizations.of(context)!;
-    final isCompact = availableWidth < _compactBreakpoint;
     final textScale = MediaQuery.textScalerOf(context).scale(1);
     final listName = detailState.list?.name.trim();
     final effectiveListName = listName == null || listName.isEmpty
@@ -515,124 +487,67 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
     final checkedCount = detailState.items.where((item) => item.checked).length;
     final allChecked = itemCount > 0 && checkedCount == itemCount;
     final progress = itemCount == 0 ? 0.0 : checkedCount / itemCount;
-    final progressBar = ClipRRect(
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-      child: LinearProgressIndicator(
-        value: progress,
-        minHeight: 8,
-        backgroundColor: theme.colorScheme.surfaceContainerHighest,
-      ),
-    );
-    final progressLabel = Text(
-      l10n.shoppingHeaderCheckedCount(checkedCount, itemCount),
-      style: theme.textTheme.labelLarge?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
-      ),
-    );
-
-    final titleBlock = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.shoppingTripTitle,
-          style:
-              (isCompact
-                      ? theme.textTheme.headlineMedium
-                      : theme.textTheme.displaySmall)
-                  ?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: HoomiSpacing.xs),
-        Text(
-          effectiveListName,
-          maxLines: textScale >= 1.5 ? null : 2,
-          overflow: textScale >= 1.5
-              ? TextOverflow.visible
-              : TextOverflow.ellipsis,
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ],
-    );
-
-    final actions = Wrap(
-      spacing: HoomiSpacing.sm,
-      runSpacing: HoomiSpacing.xs,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (_activeStoreId != null)
-          OutlinedButton.icon(
-            onPressed: _changeStore,
-            icon: const Icon(Icons.storefront_outlined),
-            label: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 220),
-              child: Text(
-                store != null && textScale < 1.3
-                    ? store.name
-                    : l10n.shoppingTripChangeStore,
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ),
-        if (allChecked)
-          FilledButton.icon(
-            onPressed: _finishTrip,
-            icon: const Icon(Icons.check_rounded),
-            label: Text(l10n.shoppingTripFinish),
-          )
-        else
-          TextButton.icon(
-            onPressed: _finishTrip,
-            icon: const Icon(Icons.check_rounded),
-            label: Text(l10n.shoppingTripDone),
-          ),
-      ],
-    );
 
     return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        isCompact ? HoomiSpacing.lg : HoomiSpacing.xl,
-        isCompact ? HoomiSpacing.lg : HoomiSpacing.xl,
-        isCompact ? HoomiSpacing.lg : HoomiSpacing.xl,
-        HoomiSpacing.md,
-      ),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 8),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (availableWidth < 520 || textScale >= 1.5) ...[
-            titleBlock,
-            const SizedBox(height: HoomiSpacing.md),
-            actions,
-          ] else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: titleBlock),
-                const SizedBox(width: HoomiSpacing.lg),
-                Flexible(child: actions),
-              ],
-            ),
+          BigTitle(
+            title: l10n.shoppingTripTitle,
+            subtitle: effectiveListName,
+            module: HoomiModule.shopping,
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (_activeStoreId != null)
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 260),
+                  child: HButton.glass(
+                    onPressed: _changeStore,
+                    icon: Icons.storefront_outlined,
+                    label: store != null && textScale < 1.3
+                        ? store.name
+                        : l10n.shoppingTripChangeStore,
+                    tooltip: l10n.shoppingTripChangeStore,
+                  ),
+                ),
+              if (allChecked)
+                HButton(
+                  onPressed: _finishTrip,
+                  icon: Icons.check_rounded,
+                  label: l10n.shoppingTripFinish,
+                )
+              else
+                HButton.ghost(
+                  onPressed: _finishTrip,
+                  icon: Icons.check_rounded,
+                  label: l10n.shoppingTripDone,
+                ),
+            ],
+          ),
           if (_activeStoreId != null && itemCount > 0) ...[
-            const SizedBox(height: HoomiSpacing.md),
-            Semantics(
-              excludeSemantics: true,
-              label: l10n.shoppingHeaderCheckedCount(checkedCount, itemCount),
-              child: availableWidth < 420 || textScale >= 1.5
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        progressLabel,
-                        const SizedBox(height: HoomiSpacing.xs),
-                        progressBar,
-                      ],
-                    )
-                  : Row(
-                      children: [
-                        Expanded(child: progressBar),
-                        const SizedBox(width: HoomiSpacing.md),
-                        progressLabel,
-                      ],
+            const SizedBox(height: 12),
+            GlassCard(
+              padding: const EdgeInsets.all(14),
+              child: Semantics(
+                excludeSemantics: true,
+                label: l10n.shoppingHeaderCheckedCount(checkedCount, itemCount),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.shoppingHeaderCheckedCount(checkedCount, itemCount),
+                      style: hText(context, 15, weight: FontWeight.w800),
                     ),
+                    const SizedBox(height: 10),
+                    HBar(value: progress, hue: 25),
+                  ],
+                ),
+              ),
             ),
           ],
         ],
@@ -650,7 +565,7 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
         ? (total / budget).clamp(0.0, 1.0).toDouble()
         : null;
     final isOverBudget = budget > 0 && total > budget;
-    final theme = Theme.of(context);
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final currency = ref.watch(shoppingCurrencyProvider);
     final totalLabel = formatShoppingMinorAmount(
@@ -670,57 +585,50 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
       children: [
         Text(
           l10n.shoppingTripTotalAmount(totalLabel),
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: hText(context, 16, weight: FontWeight.w800),
         ),
         if (progress != null) ...[
           const SizedBox(height: HoomiSpacing.xs),
           Semantics(
             excludeSemantics: true,
             label: l10n.shoppingTripBudgetProgress(totalLabel, budgetLabel),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-              child: LinearProgressIndicator(
-                value: progress,
-                minHeight: 6,
-                color: isOverBudget ? theme.colorScheme.error : null,
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
-              ),
+            // Over budget paints the danger colour (value > 1).
+            child: HBar(
+              value: isOverBudget ? total / budget : progress,
+              hue: 25,
+              height: 6,
             ),
           ),
           const SizedBox(height: HoomiSpacing.xs),
           Text(
             l10n.shoppingTripBudgetProgress(totalLabel, budgetLabel),
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: isOverBudget
-                  ? theme.colorScheme.error
-                  : theme.colorScheme.onSurfaceVariant,
+            style: hText(
+              context,
+              13,
+              weight: FontWeight.w600,
+              color: isOverBudget ? g.danger.fg : g.inkSoft,
             ),
           ),
         ],
       ],
     );
 
-    final scanButton = FilledButton.icon(
+    final scanButton = HButton(
       onPressed: _barcodeActionInProgress ? null : _scanBarcode,
       icon: _barcodeActionInProgress
-          ? const SizedBox.square(
-              dimension: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.qr_code_scanner_rounded),
-      label: Text(
-        _barcodeActionInProgress
-            ? l10n.shoppingTripScanInProgress
-            : l10n.shoppingTripScanBarcode,
-      ),
+          ? Icons.hourglass_top_rounded
+          : Icons.qr_code_scanner_rounded,
+      label: _barcodeActionInProgress
+          ? l10n.shoppingTripScanInProgress
+          : l10n.shoppingTripScanBarcode,
     );
 
-    return Material(
-      color: theme.colorScheme.surface,
-      surfaceTintColor: theme.colorScheme.surfaceTint,
-      elevation: 3,
+    return DecoratedBox(
+      decoration: g
+          .card(radius: 24)
+          .copyWith(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          ),
       child: SafeArea(
         top: false,
         child: ConstrainedBox(
@@ -802,7 +710,8 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
 
     return DisplayFeatureSubScreen(
       child: Scaffold(
-        appBar: widget.showAppBar ? _buildAppBar(context) : null,
+        backgroundColor: Colors.transparent,
+        appBar: widget.showAppBar ? shellTopBar(context) : null,
         body: SafeArea(
           bottom: false,
           child: LayoutBuilder(
@@ -825,16 +734,8 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
                         child: SingleChildScrollView(
                           primary: false,
                           physics: const ClampingScrollPhysics(),
-                          child: _buildHeader(
-                            detailState,
-                            store,
-                            constraints.maxWidth,
-                          ),
+                          child: _buildHeader(detailState, store),
                         ),
-                      ),
-                      Divider(
-                        height: 1,
-                        color: Theme.of(context).colorScheme.outlineVariant,
                       ),
                       Expanded(
                         child: AnimatedSwitcher(
@@ -861,10 +762,6 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
             : null,
       ),
     );
-  }
-
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(leading: const BackButton());
   }
 }
 

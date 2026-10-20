@@ -9,10 +9,11 @@ import '../../data/shopping_lists_controller.dart';
 import '../../data/shopping_repository.dart';
 import '../../models/shopping_models.dart';
 
-/// Bottom sheet to add one pantry item (food or supplies) to an active
-/// shopping list — Wave 4's pantry → shopping link, for low-stock and
-/// expired items. Modeled on `RecipeAddToListSheet`, simplified to a single
-/// item at quantity 1 (the user adjusts quantity on the list afterwards).
+/// Bottom sheet to add one item to an active shopping list — the pantry →
+/// shopping link for low-stock and expired items, and the shopping home's
+/// "You often buy" chips (no pantry link). Modeled on `RecipeAddToListSheet`,
+/// simplified to a single item at quantity 1 (the user adjusts quantity on
+/// the list afterwards).
 class AddToShoppingListSheet extends ConsumerStatefulWidget {
   const AddToShoppingListSheet({
     super.key,
@@ -20,10 +21,7 @@ class AddToShoppingListSheet extends ConsumerStatefulWidget {
     required this.unit,
     this.foodItemId,
     this.suppliesItemId,
-  }) : assert(
-         foodItemId != null || suppliesItemId != null,
-         'must link to a food or supplies item',
-       );
+  });
 
   final String name;
   final String unit;
@@ -54,7 +52,10 @@ class _AddToShoppingListSheetState
               name: widget.name,
               quantity: 1,
               unit: widget.unit,
-              category: widget.foodItemId != null ? 'food' : 'supplies',
+              category:
+                  widget.foodItemId == null && widget.suppliesItemId != null
+                  ? 'supplies'
+                  : 'food',
               foodItemId: widget.foodItemId,
               suppliesItemId: widget.suppliesItemId,
             ),

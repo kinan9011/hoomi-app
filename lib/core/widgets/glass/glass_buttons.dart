@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../theme/hoomi_colors.dart';
 import '../../theme/hoomi_glass.dart';
 import 'glass_card.dart';
@@ -20,6 +21,7 @@ class HButton extends StatelessWidget {
     this.onPressed,
     this.small = false,
     this.full = false,
+    this.loading = false,
     this.tooltip,
   });
 
@@ -30,6 +32,7 @@ class HButton extends StatelessWidget {
     this.onPressed,
     this.small = false,
     this.full = false,
+    this.loading = false,
     this.tooltip,
   }) : kind = HButtonKind.tonal;
 
@@ -40,6 +43,7 @@ class HButton extends StatelessWidget {
     this.onPressed,
     this.small = false,
     this.full = false,
+    this.loading = false,
     this.tooltip,
   }) : kind = HButtonKind.glass;
 
@@ -50,6 +54,7 @@ class HButton extends StatelessWidget {
     this.onPressed,
     this.small = false,
     this.full = false,
+    this.loading = false,
     this.tooltip,
   }) : kind = HButtonKind.ghost;
 
@@ -60,6 +65,7 @@ class HButton extends StatelessWidget {
     this.onPressed,
     this.small = false,
     this.full = false,
+    this.loading = false,
     this.tooltip,
   }) : kind = HButtonKind.danger;
 
@@ -69,6 +75,11 @@ class HButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool small;
   final bool full;
+
+  /// An action is in flight: taps are ignored, the button keeps its normal
+  /// (not dimmed) look and a spinner replaces the icon, or sits in the leading
+  /// padding when there is no icon, so the size does not change.
+  final bool loading;
 
   /// Tooltip + screen-reader label; required in practice for icon-only
   /// buttons.
@@ -89,7 +100,12 @@ class HButton extends StatelessWidget {
         ? g.card(radius: 999)
         : BoxDecoration(color: bg, borderRadius: pill);
     final hasLabel = label != null && label!.isNotEmpty;
-    final content = ConstrainedBox(
+    final iconSize = small ? 18.0 : 20.0;
+    final spinner = SizedBox.square(
+      dimension: iconSize,
+      child: CircularProgressIndicator(strokeWidth: 2, color: fg),
+    );
+    Widget content = ConstrainedBox(
       constraints: BoxConstraints(minHeight: small ? 40 : 50, minWidth: 44),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: small ? 14 : 20),
@@ -97,7 +113,8 @@ class HButton extends StatelessWidget {
           mainAxisSize: full ? MainAxisSize.max : MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (icon != null) Icon(icon, size: small ? 18 : 20, color: fg),
+            if (icon != null)
+              loading ? spinner : Icon(icon, size: iconSize, color: fg),
             if (icon != null && hasLabel) const SizedBox(width: 8),
             if (hasLabel)
               Flexible(
@@ -117,15 +134,35 @@ class HButton extends StatelessWidget {
         ),
       ),
     );
+    if (loading && icon == null) {
+      // No icon to swap: keep the label laid out (hidden, still announced) so
+      // the size and position do not change, and centre the spinner on it.
+      // `passthrough` keeps the parent's tight constraints (Expanded, full).
+      content = Stack(
+        fit: StackFit.passthrough,
+        children: [
+          Opacity(opacity: 0, alwaysIncludeSemantics: true, child: content),
+          Positioned.fill(
+            child: Center(
+              child: SizedBox.square(
+                dimension: iconSize,
+                child: CircularProgressIndicator(strokeWidth: 2, color: fg),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
     final enabled = onPressed != null;
     final Widget button = Semantics(
       button: true,
       enabled: enabled,
       label: hasLabel ? null : tooltip,
+      value: loading ? AppLocalizations.of(context)?.commonLoading : null,
       child: Opacity(
         opacity: enabled ? 1 : 0.45,
         child: Pressable(
-          onTap: onPressed,
+          onTap: loading ? null : onPressed,
           borderRadius: pill,
           child: GlassSurface(decoration: deco, child: content),
         ),

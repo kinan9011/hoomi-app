@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/recipes/ui/recipe_tags_screen.dart';
@@ -42,7 +43,7 @@ void main() {
     ).thenAnswer((_) async => tags);
   }
 
-  testWidgets('AppBar has a title and tags are listed alphabetically', (
+  testWidgets('screen has a title and tags are listed alphabetically', (
     tester,
   ) async {
     stubTags([
@@ -53,16 +54,11 @@ void main() {
 
     await pump(tester);
 
-    expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('Recipe Tags'),
-      ),
-      findsOneWidget,
-    );
+    // Finder-only: the BigTitle replaced the AppBar title, HRow the ListTile.
+    expect(find.text('Recipe Tags'), findsOneWidget);
     final names = tester
-        .widgetList<ListTile>(find.byType(ListTile))
-        .map((tile) => (tile.title! as Text).data)
+        .widgetList<HRow>(find.byType(HRow))
+        .map((row) => (row.title as Text).data)
         .toList();
     expect(names, ['Breakfast', 'dessert', 'weeknight']);
   });
@@ -195,5 +191,39 @@ void main() {
     expect(find.text('No recipe tags'), findsOneWidget);
     // One in the overview pane, one in the empty state.
     expect(find.text('Add tag'), findsNWidgets(2));
+  });
+
+  testWidgets('closing the tag editor disposes its dismissible notifier', (
+    tester,
+  ) async {
+    stubTags([_tag('1', 'Breakfast')]);
+    await pump(tester);
+    await tester.tap(find.text('Add tag').first);
+    await tester.pumpAndSettle();
+
+    // The sheet header listens to the editor's `dismissible` notifier.
+    final dismissible =
+        tester
+                .widget<ValueListenableBuilder<bool>>(
+                  find
+                      .descendant(
+                        of: find.byType(BottomSheet),
+                        matching: find.byType(ValueListenableBuilder<bool>),
+                      )
+                      .first,
+                )
+                .valueListenable
+            as ChangeNotifier;
+    ChangeNotifier.debugAssertNotDisposed(dismissible);
+
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TextFormField), findsNothing);
+    expect(tester.takeException(), isNull);
+    expect(
+      () => ChangeNotifier.debugAssertNotDisposed(dismissible),
+      throwsFlutterError,
+    );
   });
 }

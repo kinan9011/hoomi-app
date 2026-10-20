@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -182,12 +184,12 @@ class _RecipeLinkPickerSheetState
                 Center(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: colors.hairlineSoft,
+                      color: context.glass.hair,
                       borderRadius: BorderRadius.circular(
                         HoomiSpacing.radiusFull,
                       ),
                     ),
-                    child: const SizedBox(width: 36, height: 4),
+                    child: const SizedBox(width: 40, height: 5),
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
@@ -247,9 +249,9 @@ class _RecipeLinkPickerSheetState
                           if (_searchFailed &&
                               _lastQuery.isNotEmpty &&
                               !_linking)
-                            TextButton(
+                            HButton.ghost(
                               onPressed: () => _runSearch(_lastQuery),
-                              child: Text(l10n.recipeDetailRetry),
+                              label: l10n.recipeDetailRetry,
                             ),
                         ],
                       ),
@@ -291,43 +293,36 @@ class _RecipeLinkPickerSheetState
       );
     }
 
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     return ListView.separated(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       itemCount: _results.length,
-      separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
+      separatorBuilder: (_, _) =>
+          Divider(height: 1, thickness: 1, color: context.glass.hair),
       itemBuilder: (context, index) {
         final result = _results[index];
         final cover = result.coverUrl;
-        return ListTile(
-          enabled: !_linking,
-          minVerticalPadding: HoomiSpacing.sm,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            side: BorderSide(color: colors.hairlineSoft),
-          ),
+        return HRow(
           leading: ClipRRect(
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
             child: SizedBox.square(
-              dimension: 48,
+              dimension: 50,
               child: cover == null
                   ? ColoredBox(
-                      color: colors.surfaceAlt,
+                      color: context.glass.field,
                       child: Icon(
                         Icons.menu_book_outlined,
-                        color: colors.inkMuted,
+                        color: context.glass.inkMuted,
                       ),
                     )
                   : HoomiNetworkImage(url: cover, thumbWidth: 160),
             ),
           ),
-          title: Text(
-            result.name,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          title: Text(result.name),
+          trailing: Icon(
+            Icons.add_link_rounded,
+            color: context.glass.accentText,
           ),
-          trailing: Icon(Icons.add_link_rounded, color: colors.accentDeep),
-          onTap: () => _select(result),
+          onTap: _linking ? null : () => _select(result),
         );
       },
     );

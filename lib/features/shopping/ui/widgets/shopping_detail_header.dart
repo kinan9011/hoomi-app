@@ -1,92 +1,90 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/pantry/pantry_enums.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_sse_indicator.dart';
 
-/// Summary block under the AppBar: description, lifecycle status, check
-/// progress and the live-sync indicator. The list name lives in the AppBar.
+/// Progress card under the list title (`hoomi-screens2.jsx:93`): "N of M in
+/// the cart", "N to go", the bar, the lifecycle status (when not active) and
+/// the live-sync pill.
 class ShoppingDetailHeader extends StatelessWidget {
   const ShoppingDetailHeader({
     super.key,
     required this.list,
     required this.isSseConnected,
     required this.connectedUsers,
+    this.checked,
+    this.total,
   });
 
   final ShoppingListOut? list;
   final bool isSseConnected;
   final int connectedUsers;
 
+  /// Counts from the loaded items, so optimistic checks move the bar at
+  /// once; default to the list's server counters.
+  final int? checked;
+  final int? total;
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final list = this.list;
-    final progress = list == null || list.itemCount == 0
-        ? 0.0
-        : (list.checkedCount / list.itemCount).clamp(0.0, 1.0);
+    final total = this.total ?? list?.itemCount ?? 0;
+    final done = (checked ?? list?.checkedCount ?? 0).clamp(0, total);
+    final status = list?.status;
+    final showStatus = status != null && status != ShoppingListStatus.active;
 
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
-      ),
+    return GlassCard(
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (list != null && list.description.isNotEmpty) ...[
-            Text(
-              list.description,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-          ],
           Wrap(
-            spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.xs,
-            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 8,
+            runSpacing: 2,
             children: [
-              if (list != null)
-                Chip(
-                  avatar: Icon(_statusIcon(list.status), size: 18),
-                  label: Text(_statusLabel(l10n, list.status)),
-                  visualDensity: VisualDensity.compact,
+              Text(
+                l10n.shopHomeInCart(done, total),
+                style: hText(context, 15, weight: FontWeight.w800),
+              ),
+              Text(
+                l10n.shopListToGo(total - done),
+                style: hText(
+                  context,
+                  15,
+                  weight: FontWeight.w800,
+                  color: g.inkSoft,
                 ),
-              if (list != null)
-                Chip(
-                  avatar: const Icon(Icons.checklist_outlined, size: 18),
-                  label: Text(
-                    l10n.shoppingHeaderCheckedCount(
-                      list.checkedCount,
-                      list.itemCount,
-                    ),
-                  ),
-                  visualDensity: VisualDensity.compact,
-                ),
-              ShoppingSSEIndicator(
-                isSseConnected: isSseConnected,
-                connectedUsers: connectedUsers,
               ),
             ],
           ),
-          if (list != null && list.itemCount > 0) ...[
-            const SizedBox(height: HoomiSpacing.sm),
-            ExcludeSemantics(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 6,
-                  backgroundColor: theme.colorScheme.surfaceContainerHighest,
+          const SizedBox(height: 10),
+          HBar(value: total == 0 ? 0 : done / total, hue: 25),
+          if (showStatus || isSseConnected) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                if (showStatus)
+                  HPill(
+                    icon: _statusIcon(status),
+                    label: _statusLabel(l10n, status),
+                    tone: status == ShoppingListStatus.completed
+                        ? HTone.ok
+                        : HTone.info,
+                  ),
+                ShoppingSSEIndicator(
+                  isSseConnected: isSseConnected,
+                  connectedUsers: connectedUsers,
                 ),
-              ),
+              ],
             ),
           ],
         ],

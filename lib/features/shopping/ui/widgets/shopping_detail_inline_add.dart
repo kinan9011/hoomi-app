@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/pantry/pantry_enums.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_detail_controller.dart';
 import '../../models/shopping_models.dart';
@@ -95,40 +96,89 @@ class _ShoppingDetailInlineAddState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
+    final g = context.glass;
+    // A TextField styled like HField: HField has no maxLength / error text.
+    final field = Container(
+      constraints: const BoxConstraints(minHeight: 52),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 0),
+      decoration: BoxDecoration(
+        color: g.field,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: _errorText == null ? g.hair : g.danger.fg),
       ),
-      child: TextField(
-        controller: _controller,
-        focusNode: _focusNode,
-        maxLength: 255,
-        textCapitalization: TextCapitalization.sentences,
-        textInputAction: TextInputAction.done,
-        decoration: InputDecoration(
-          hintText: l10n.shoppingInlineAddHint,
-          errorText: _errorText,
-          counterText: '',
-          prefixIcon: const Icon(Icons.add_shopping_cart_outlined),
-          suffixIcon: IconButton(
-            icon: _submitting
-                ? const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.add),
-            onPressed: _submitting ? null : _add,
-            tooltip: l10n.shoppingInlineAddTooltip,
+      child: Row(
+        children: [
+          Icon(Icons.add_rounded, size: 22, color: g.inkMuted),
+          const SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              controller: _controller,
+              focusNode: _focusNode,
+              maxLength: 255,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
+              style: hText(context, 16),
+              cursorColor: g.accent,
+              decoration: InputDecoration(
+                isDense: true,
+                filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                counterText: '',
+                hintText: l10n.shoppingInlineAddHint,
+                hintStyle: hText(
+                  context,
+                  16,
+                  color: g.ink.withValues(alpha: 0.55),
+                ),
+              ),
+              onChanged: (_) {
+                if (_errorText != null) setState(() => _errorText = null);
+              },
+              onSubmitted: (_) => _add(),
+            ),
           ),
-        ),
-        onChanged: (_) {
-          if (_errorText != null) setState(() => _errorText = null);
-        },
-        onSubmitted: (_) => _add(),
+        ],
       ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: field),
+            const SizedBox(width: 8),
+            HButton(
+              label: l10n.shoppingInlineAddTooltip,
+              onPressed: _submitting ? null : _add,
+            ),
+          ],
+        ),
+        if (_errorText != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 16, 0),
+            child: Row(
+              children: [
+                Icon(Icons.error_rounded, size: 18, color: g.danger.fg),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    _errorText!,
+                    style: hText(
+                      context,
+                      13.5,
+                      weight: FontWeight.w600,
+                      color: g.danger.fg,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

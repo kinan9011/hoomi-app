@@ -3234,8 +3234,56 @@
   "foodDetailTotalStock": "Total stock",
   "foodDetailUpdateBatchSuccess": "Batch updated",
   "foodDetailViewHistory": "View history",
+  "foodDetailUsedIt": "Used it",
+  "foodDetailBuyMore": "Buy more",
+  "foodDetailMove": "Move",
+  "foodDetailThrowAway": "Throw away",
+  "foodDetailHowMuchLeft": "How much is left",
+  "foodDetailDetailsSection": "Details",
+  "foodDetailBestBefore": "Best before",
+  "foodDetailKeptIn": "Kept in",
+  "foodDetailBought": "Bought",
+  "foodDetailRunningLowAt": "Running low at",
+  "foodDetailPacks": "Packs",
+  "foodDetailCookIt": "Cook it",
+  "foodDetailExpiredTitle": "This has expired",
+  "foodDetailExpiredBody": "Check it before eating",
+  "foodDetailUseItToday": "Use it today",
+  "foodDetailUseItTomorrow": "Use it tomorrow",
+  "foodDetailUseItInDays": "{count, plural, =1{Use it in 1 day} other{Use it in {count} days}}",
+  "@foodDetailUseItInDays": {
+    "description": "Expiry banner title on the food detail when it expires in 2-3 days.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "foodDetailInDays": "{count, plural, =1{In 1 day} other{In {count} days}}",
+  "@foodDetailInDays": {"placeholders": {"count": {"type": "int"}}},
+  "foodDetailInWeeks": "{count, plural, =1{In 1 week} other{In {count} weeks}}",
+  "@foodDetailInWeeks": {"placeholders": {"count": {"type": "int"}}},
+  "foodDetailInMonths": "{count, plural, =1{In 1 month} other{In {count} months}}",
+  "@foodDetailInMonths": {"placeholders": {"count": {"type": "int"}}},
+  "foodDetailUsedUp": "{name} used up",
+  "@foodDetailUsedUp": {"placeholders": {"name": {"type": "String"}}},
+  "foodDetailThrownAway": "{name} thrown away",
+  "@foodDetailThrownAway": {"placeholders": {"name": {"type": "String"}}},
+  "foodDetailAddToShopping": "Add to shopping",
+  "foodDetailThrowAwayTitle": "Throw away what's left?",
+  "foodDetailThrowAwayBody": "This takes the remaining {quantity} out of stock. The item stays, so you can restock it later.",
+  "@foodDetailThrowAwayBody": {"placeholders": {"quantity": {"type": "String"}}},
+  "foodDetailMovedTo": "Moved to {location}",
+  "@foodDetailMovedTo": {"placeholders": {"location": {"type": "String"}}},
+  "foodFormWhatIsIt": "What is it?",
+  "foodFormWhereKept": "Where is it kept?",
+  "foodFormAnythingElse": "Anything else?",
   "foodEditTitle": "Edit Food Item",
   "foodExpiredWarning": "Expired",
+  "pantryExpiryToday": "Today",
+  "pantryExpiryTomorrow": "Tomorrow",
+  "pantryExpiryDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@pantryExpiryDays": {"placeholders": {"count": {"type": "int"}}},
+  "pantryExpiryWeeks": "{count, plural, =1{1 week} other{{count} weeks}}",
+  "@pantryExpiryWeeks": {"placeholders": {"count": {"type": "int"}}},
+  "pantryExpiryMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@pantryExpiryMonths": {"placeholders": {"count": {"type": "int"}}},
   "foodExpiringSoon": "Expiring Soon",
   "foodExpiringWarning": "Expiring soon",
   "foodExpiryLabel": "Expiry date",
@@ -3304,6 +3352,22 @@
   },
   "foodItemsSubtitle": "Find, filter, and manage your pantry inventory.",
   "foodItemsTitle": "Food Items",
+  "suppliesCatItemCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@suppliesCatItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodListSubtitle": "{count, plural, =0{No foods at home} =1{1 food at home} other{{count} foods at home}}",
+  "@foodListSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "foodItemsVisibleCount": "{count} visible",
   "@foodItemsVisibleCount": {
     "placeholders": {
@@ -4755,6 +4819,26 @@
   "pantryAddToShoppingListAction": "Add to list",
   "pantryAddToShoppingListSuccess": "Added to shopping list",
   "pantryAddToShoppingListTitle": "Add to a shopping list",
+  "pantryFoodCount": "{count, plural, =1{1 food at home} other{{count} foods at home}}",
+  "@pantryFoodCount": {"placeholders": {"count": {"type": "int"}}},
+  "pantryUseSoon": "Use these soon",
+  "pantryGoodFor": "Good for {duration}",
+  "@pantryGoodFor": {"placeholders": {"duration": {"type": "String"}}},
+  "pantryGoodForToday": "Good for today",
+  "pantryGoodForTomorrow": "Good for tomorrow",
+  "pantryUseOne": "Use one {name}",
+  "@pantryUseOne": {"placeholders": {"name": {"type": "String"}}},
+  "pantryAddOne": "Add one {name}",
+  "@pantryAddOne": {"placeholders": {"name": {"type": "String"}}},
+  "pantryUsedUp": "{name} used up",
+  "@pantryUsedUp": {"placeholders": {"name": {"type": "String"}}},
+  "pantryRunningLow": "Running low · {amount} left",
+  "@pantryRunningLow": {"placeholders": {"amount": {"type": "String"}}},
+  "pantryAmountLeft": "{amount} left",
+  "@pantryAmountLeft": {"placeholders": {"amount": {"type": "String"}}},
+  "pantryBuy": "Buy",
+  "pantryAtAGlance": "At a glance",
+  "pantryStockLevel": "Stock level",
   "pantryBatchDeleteAction": "Delete",
   "pantryBatchDeleteDescription": "This stock batch will be removed permanently.",
   "pantryBatchDeleteSuccess": "Batch deleted",
@@ -5001,6 +5085,14 @@
   "pantrySuppliesDetailNever": "Never",
   "pantrySuppliesDetailNoBatches": "No stock batches recorded.",
   "pantrySuppliesDetailNoLocation": "No location",
+  "supplyDetailHowMuchLeft": "How much is left",
+  "supplyDetailDetails": "Details",
+  "supplyDetailKeptIn": "Kept in",
+  "supplyDetailRunningLowAt": "Running low at",
+  "supplyDetailNextExpiry": "Next expiry",
+  "supplyDetailStockLevel": "Stock level",
+  "supplyDetailUsedUp": "{name} is used up",
+  "@supplyDetailUsedUp": {"placeholders": {"name": {"type": "String"}}},
   "pantrySuppliesDetailNoNotes": "No notes",
   "pantrySuppliesDetailNotFound": "Supply not found",
   "pantrySuppliesDetailNotFoundBody": "This item may have been deleted.",
@@ -8436,6 +8528,63 @@
   "recipeListTitle": "Recipes",
   "recipeListViewGrid": "Grid view",
   "recipeListViewList": "List view",
+  "recipeListFilterAll": "All",
+  "recipeListMissingFew": "Missing a few things",
+  "recipeListMissingCount": "Missing {count}",
+  "@recipeListMissingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeListAddToList": "Add to list",
+  "recipeListFoodPhoto": "Food photo",
+  "recipeDetailTickOff": "Tick off while cooking",
+  "recipeDetailMissingTitle": "{count, plural, =1{You're missing 1 thing} other{You're missing {count} things}}",
+  "@recipeDetailMissingTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailHaveEverything": "You have everything",
+  "recipeDetailHaveEverythingSub": "All ingredients are in your pantry",
+  "recipeDetailInPantry": "In your pantry",
+  "recipeDetailNotAtHome": "Not at home",
+  "recipeDetailCookingFor": "Cooking for",
+  "recipeDetailPeopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@recipeDetailPeopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookStop": "Stop",
+  "cookNextStep": "Next step",
+  "cookFinished": "Finished",
+  "cookEnjoyMeal": "Enjoy your meal",
+  "cookStartTimer": "Start a {minutes} min timer",
+  "@cookStartTimer": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "cookProgress": "Step {current} of {total}",
+  "@cookProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "recipeMinutesShort": "{n, plural, =0 {0 min} =1 {1 min} other {{n} min}}",
   "@recipeMinutesShort": {
     "placeholders": {
@@ -9487,6 +9636,57 @@
   },
   "shoppingInlineAddHint": "Add to list…",
   "shoppingInlineAddTooltip": "Add",
+  "shopHomeToBuy": "{count, plural, =1{1 to buy} other{{count} to buy}}",
+  "@shopHomeToBuy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopHomeAllDone": "All done",
+  "shopHomeInCart": "{done} of {total} in the cart",
+  "@shopHomeInCart": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shopHomeOftenBuy": "You often buy",
+  "shopHomeRunningOut": "Running out at home",
+  "shopHomeExpires": "Expires: {when}",
+  "@shopHomeExpires": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "shopListToGo": "{count} to go",
+  "@shopListToGo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopListInCart": "In the cart ({count})",
+  "@shopListInCart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopListHide": "Hide",
+  "shopListShow": "Show",
+  "shopListFinishTrip": "Finish shopping trip",
+  "shopListAllInCart": "Everything is in the cart",
+  "shopListOtherGroup": "Other",
   "shoppingItemAdded": "Item added",
   "shoppingItemAddFailure": "Could not add item. Try again.",
   "shoppingItemCategoryLabel": "Category",

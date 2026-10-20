@@ -56,7 +56,7 @@ void main() {
       find.widgetWithText(TextFormField, 'Sub-step 1'),
       'Knead well',
     );
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
 
     expect(saved, isNotNull);
@@ -74,7 +74,7 @@ void main() {
         return true;
       },
     );
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
 
     expect(find.text('Provide instructions or sub-steps'), findsOneWidget);
@@ -110,7 +110,7 @@ void main() {
       find.widgetWithText(TextFormField, 'Duration (minutes)'),
       '-12a',
     );
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(primaryHButton());
     await tester.pumpAndSettle();
     expect(saved?.durationMinutes, 12);
     expect(saved?.body, 'Boil water');

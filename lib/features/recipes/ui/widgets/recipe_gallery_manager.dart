@@ -5,8 +5,10 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/api/dio_provider.dart';
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../core/widgets/image_viewer/image_viewer_entry.dart';
 import '../../../../core/widgets/image_viewer/viewer_image.dart';
@@ -193,60 +195,45 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
 
   void _showPhotoActions(RecipePhotoOut photo) {
     final l10n = AppLocalizations.of(context)!;
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      constraints: const BoxConstraints(maxWidth: 560),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
+    showGlassSheet<void>(
+      context,
+      title: l10n.recipeGalleryPhotoActions,
       builder: (sheetContext) {
-        final colors = Theme.of(sheetContext).extension<HoomiColors>()!;
+        final g = sheetContext.glass;
         void run(VoidCallback action) {
           Navigator.pop(sheetContext);
           action();
         }
 
-        return SafeArea(
-          top: false,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (!photo.isCover)
-                  ListTile(
-                    leading: const Icon(Icons.star_outline_rounded),
-                    title: Text(l10n.recipeGallerySetCover),
-                    onTap: () => run(() => _setCover(photo)),
-                  ),
-                ListTile(
-                  leading: const Icon(Icons.edit_outlined),
-                  title: Text(l10n.recipeGalleryEditCaption),
-                  onTap: () => run(() => _editCaption(photo)),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.image_outlined),
-                  title: Text(l10n.recipeGalleryReplaceImage),
-                  onTap: () => run(() => _pickAndReplace(photo)),
-                ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: Icon(
-                    Icons.delete_outline_rounded,
-                    color: colors.danger,
-                  ),
-                  title: Text(
-                    l10n.recipeGalleryDelete,
-                    style: TextStyle(color: colors.danger),
-                  ),
-                  onTap: () => run(() => _deletePhoto(photo)),
-                ),
-              ],
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!photo.isCover)
+              HRow(
+                leading: const Icon(Icons.star_outline_rounded),
+                title: Text(l10n.recipeGallerySetCover),
+                onTap: () => run(() => _setCover(photo)),
+              ),
+            HRow(
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(l10n.recipeGalleryEditCaption),
+              onTap: () => run(() => _editCaption(photo)),
             ),
-          ),
+            HRow(
+              leading: const Icon(Icons.image_outlined),
+              title: Text(l10n.recipeGalleryReplaceImage),
+              onTap: () => run(() => _pickAndReplace(photo)),
+            ),
+            HRow(
+              leading: Icon(Icons.delete_outline_rounded, color: g.danger.fg),
+              title: Text(
+                l10n.recipeGalleryDelete,
+                style: TextStyle(color: g.danger.fg),
+              ),
+              onTap: () => run(() => _deletePhoto(photo)),
+            ),
+          ],
         );
       },
     );
@@ -276,15 +263,11 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
           ).select((s) => s.photoStatus == RecipeMutationStatus.submitting),
         );
 
-    final addButton = OutlinedButton.icon(
-      onPressed: _uploading ? null : _pickAndUpload,
-      icon: _uploading
-          ? const SizedBox.square(
-              dimension: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.add_a_photo_outlined),
-      label: Text(l10n.recipeGalleryAdd),
+    final addButton = HButton.glass(
+      loading: _uploading,
+      onPressed: _pickAndUpload,
+      icon: Icons.add_a_photo_outlined,
+      label: l10n.recipeGalleryAdd,
     );
 
     if (widget.photos.isEmpty) {
@@ -380,13 +363,13 @@ class _CaptionDialogState extends State<_CaptionDialog> {
         onSubmitted: (value) => Navigator.pop(context, value.trim()),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
           onPressed: () => Navigator.pop(context),
-          child: Text(l10n.recipeGalleryCancel),
+          label: l10n.recipeGalleryCancel,
         ),
-        FilledButton(
+        HButton(
           onPressed: () => Navigator.pop(context, _controller.text.trim()),
-          child: Text(l10n.recipeGallerySave),
+          label: l10n.recipeGallerySave,
         ),
       ],
     );
@@ -432,7 +415,7 @@ class _GalleryCell extends StatelessWidget {
     ].join(', ');
 
     return Material(
-      color: colors.surfaceAlt,
+      color: context.glass.field,
       borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       clipBehavior: Clip.antiAlias,
       child: Stack(

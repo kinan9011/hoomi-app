@@ -367,12 +367,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Edit'),
       300,
-      scrollable: find
-          .descendant(
-            of: find.byType(CustomScrollView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
+      scrollable: find.byType(Scrollable).first,
     );
 
     expect(find.text('Edit'), findsOneWidget);
@@ -403,11 +398,13 @@ void main() {
     testWidgets('shows brand, package size, allergens, Nutri-Score and the '
         'per-100 g table', (tester) async {
       await pumpScreen(tester, size: const Size(390, 844), item: withFacts);
+      // The card's title is scrolled to the top, so the whole card shows.
       await tester.scrollUntilVisible(
-        find.text('Nutrition per 100 g/ml'),
+        find.text('Product facts'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.pumpAndSettle();
 
       expect(find.text('Product facts'), findsOneWidget);
       expect(find.text('Ferrero'), findsOneWidget);
@@ -424,7 +421,7 @@ void main() {
 
     testWidgets('no card without facts', (tester) async {
       await pumpScreen(tester, size: const Size(390, 844));
-      await tester.drag(find.byType(CustomScrollView), const Offset(0, -2000));
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
       await tester.pumpAndSettle();
 
       expect(find.text('Product facts'), findsNothing);
@@ -440,7 +437,7 @@ void main() {
         textScale: 2,
         item: withFacts,
       );
-      await tester.drag(find.byType(CustomScrollView), const Offset(0, -4000));
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -4000));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
@@ -457,7 +454,7 @@ void main() {
 
     expect(find.textContaining('liter'), findsNothing);
 
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -1200));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -1200));
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
@@ -567,7 +564,7 @@ void main() {
   testWidgets('large text uses overflow-safe batch layout', (tester) async {
     await pumpScreen(tester, size: const Size(800, 1000), textScale: 2);
 
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -1200));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -1200));
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
@@ -576,7 +573,7 @@ void main() {
   testWidgets('medium and expanded layouts have no overflow', (tester) async {
     for (final size in [const Size(800, 1000), const Size(1440, 1000)]) {
       await pumpScreen(tester, size: size);
-      await tester.drag(find.byType(CustomScrollView), const Offset(0, -1200));
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -1200));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     }
@@ -595,12 +592,7 @@ void main() {
         await tester.scrollUntilVisible(
           find.text('Add to list'),
           300,
-          scrollable: find
-              .descendant(
-                of: find.byType(CustomScrollView),
-                matching: find.byType(Scrollable),
-              )
-              .first,
+          scrollable: find.byType(Scrollable).first,
         );
 
         expect(find.text('Add to list'), findsOneWidget);

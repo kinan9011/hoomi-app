@@ -445,6 +445,16 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: false
+  - id: recipesCook
+    path: /recipes/:id/cook
+    module: recipes
+    parent: recipesRoot
+    screen: CookModeScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
   - id: printingRoot
     path: /3d-printing
     module: threeDPrinting

@@ -6,6 +6,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/filter_controls.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_analytics_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_analytics_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
@@ -122,7 +124,7 @@ void main() {
 
       expect(find.byType(ShoppingAnalyticsScreen), findsOneWidget);
       expect(
-        find.byType(SegmentedButton<ShoppingSpendingPeriod>),
+        find.byType(HoomiViewToggle<ShoppingSpendingPeriod>),
         findsOneWidget,
       );
       expect(find.text('Spending'), findsOneWidget);
@@ -213,7 +215,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.widgetWithText(FilledButton, 'Retry'), findsOneWidget);
+    expect(find.widgetWithText(HButton, 'Retry'), findsOneWidget);
     // Healthy Frequency + Seasonal sections still rendered.
     expect(find.byType(DataTable), findsOneWidget);
     expect(find.text('Milk'), findsWidgets);

@@ -3,20 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/appearance_notifier.dart';
-import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../shell/widgets/glass_top_bar.dart';
 import '../data/shopping_lists_controller.dart';
 import '../models/shopping_models.dart';
 
+/// Shopping list templates (List pattern): big title, a count pill and glass
+/// cards with "Use template" and a delete menu.
 class ShoppingTemplatesScreen extends ConsumerStatefulWidget {
+  /// [showAppBar] is kept for the route factory; the glass top bar is always
+  /// drawn (the shell leaves it to the screen).
   const ShoppingTemplatesScreen({super.key, required this.showAppBar});
 
   final bool showAppBar;
@@ -138,89 +142,26 @@ class _ShoppingTemplatesScreenState
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(shoppingListsControllerProvider);
-    final density = ref.watch(appearanceNotifierProvider).density;
     final templates = <ShoppingListOut>[
       for (final item in state.items)
         if (item.isTemplate) item,
     ];
 
     return Scaffold(
-      appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      body: SafeArea(
-        top: !widget.showAppBar,
-        child: HoomiFoldAwarePane(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final availableWidth = constraints.maxWidth;
-              final compactPadding = density.cardPad < HoomiSpacing.md
-                  ? HoomiSpacing.md
-                  : density.cardPad;
-              final horizontalPadding = availableWidth < 600
-                  ? compactPadding
-                  : HoomiSpacing.lg;
-              final maxPageWidth = availableWidth >= 840 ? 1040.0 : 760.0;
-
-              return HoomiOneUiResponsiveContent(
-                maxWidth: maxPageWidth,
-                child: _TemplatesContent(
-                  state: state,
-                  templates: templates,
-                  horizontalPadding: horizontalPadding > HoomiSpacing.md
-                      ? HoomiSpacing.md
-                      : 0,
-                  creatingTemplateIds: _creatingTemplateIds,
-                  deletingTemplateIds: _deletingTemplateIds,
-                  interactionsLocked: _hasActiveMutation,
-                  onRefresh: _refresh,
-                  onRetry: ref
-                      .read(shoppingListsControllerProvider.notifier)
-                      .retry,
-                  onUseTemplate: _useTemplate,
-                  onDeleteTemplate: _requestDelete,
-                  onGoToLists: _goToLists,
-                ),
-              );
-            },
-          ),
-        ),
+      backgroundColor: Colors.transparent,
+      body: GlassScreen(
+        top: shellTopBar(context),
+        onRefresh: _refresh,
+        children: _buildContent(context, state, templates),
       ),
     );
   }
 
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(leading: const BackButton());
-  }
-}
-
-class _TemplatesContent extends StatelessWidget {
-  const _TemplatesContent({
-    required this.state,
-    required this.templates,
-    required this.horizontalPadding,
-    required this.creatingTemplateIds,
-    required this.deletingTemplateIds,
-    required this.interactionsLocked,
-    required this.onRefresh,
-    required this.onRetry,
-    required this.onUseTemplate,
-    required this.onDeleteTemplate,
-    required this.onGoToLists,
-  });
-
-  final ShoppingListsState state;
-  final List<ShoppingListOut> templates;
-  final double horizontalPadding;
-  final Set<String> creatingTemplateIds;
-  final Set<String> deletingTemplateIds;
-  final bool interactionsLocked;
-  final Future<void> Function() onRefresh;
-  final VoidCallback onRetry;
-  final ValueChanged<ShoppingListOut> onUseTemplate;
-  final ValueChanged<ShoppingListOut> onDeleteTemplate;
-  final VoidCallback onGoToLists;
-
-  @override
-  Widget build(BuildContext context) {
+  List<Widget> _buildContent(
+    BuildContext context,
+    ShoppingListsState state,
+    List<ShoppingListOut> templates,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final hasCachedItems = state.items.isNotEmpty;
     final isInitialLoading =
@@ -232,181 +173,99 @@ class _TemplatesContent extends StatelessWidget {
     // A failed reload keeps the previous status, so key off the error.
     final isPartialFailure = state.error != null && hasCachedItems;
 
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        slivers: [
-          SliverPadding(
-            padding: EdgeInsetsDirectional.fromSTEB(
-              horizontalPadding,
-              HoomiSpacing.lg,
-              horizontalPadding,
-              HoomiSpacing.md,
-            ),
-            sliver: SliverToBoxAdapter(
-              child: _TemplatesHeader(templateCount: templates.length),
+    return [
+      BigTitle(
+        title: l10n.shoppingTemplatesTitle,
+        subtitle: l10n.shoppingTemplatesDescription,
+        module: HoomiModule.shopping,
+      ),
+      // The empty state already says there are none.
+      if (templates.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: HPill(
+              label: l10n.shoppingTemplatesCount(templates.length),
+              icon: Icons.dashboard_customize_outlined,
             ),
           ),
-          if (isPartialFailure)
-            SliverPadding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                horizontalPadding,
-                0,
-                horizontalPadding,
-                HoomiSpacing.md,
-              ),
-              sliver: SliverToBoxAdapter(
-                child: HoomiInlineErrorBanner(
-                  message: l10n.shoppingTemplatesRefreshFailed,
-                  retryLabel: l10n.shoppingRetry,
-                  onRetry: onRetry,
-                  icon: Icons.cloud_off_outlined,
-                ),
-              ),
-            ),
-          if (isInitialLoading)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: LoadingView(message: l10n.shoppingTemplatesLoading),
-            )
-          else if (isBlockingFailure)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: ErrorView(
-                message: l10n.templatesLoadError,
-                retryLabel: l10n.shoppingRetry,
-                onRetry: onRetry,
-              ),
-            )
-          else if (templates.isEmpty)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(
-                child: Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(
-                    horizontalPadding,
-                    HoomiSpacing.lg,
-                    horizontalPadding,
-                    HoomiSpacing.lg,
-                  ),
-                  child: EmptyStateView(
-                    icon: Icons.dashboard_customize_outlined,
-                    title: l10n.templatesEmptyTitle,
-                    subtitle: l10n.shoppingTemplatesEmptyBody,
-                    action: FilledButton.tonalIcon(
-                      onPressed: onGoToLists,
-                      icon: const Icon(Icons.list_alt_outlined),
-                      label: Text(l10n.shoppingTemplatesGoToLists),
-                    ),
-                  ),
-                ),
-              ),
-            )
-          else
-            SliverPadding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                horizontalPadding,
-                0,
-                horizontalPadding,
-                HoomiSpacing.lg,
-              ),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  final template = templates[index];
-                  return Align(
-                    alignment: AlignmentDirectional.topCenter,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 760),
-                      child: Padding(
-                        padding: EdgeInsetsDirectional.only(
-                          bottom: index == templates.length - 1
-                              ? 0
-                              : HoomiSpacing.md,
-                        ),
-                        child: _TemplateCard(
-                          template: template,
-                          isCreating: creatingTemplateIds.contains(template.id),
-                          isDeleting: deletingTemplateIds.contains(template.id),
-                          interactionsLocked: interactionsLocked,
-                          onUse: () => onUseTemplate(template),
-                          onDelete: () => onDeleteTemplate(template),
-                        ),
+        ),
+      if (isPartialFailure) ...[
+        HoomiInlineErrorBanner(
+          message: l10n.shoppingTemplatesRefreshFailed,
+          retryLabel: l10n.shoppingRetry,
+          onRetry: ref.read(shoppingListsControllerProvider.notifier).retry,
+          icon: Icons.cloud_off_outlined,
+        ),
+        const SizedBox(height: 14),
+      ],
+      if (isInitialLoading)
+        SizedBox(
+          height: 320,
+          child: LoadingView(message: l10n.shoppingTemplatesLoading),
+        )
+      else if (isBlockingFailure)
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 320),
+          child: ErrorView(
+            message: l10n.templatesLoadError,
+            retryLabel: l10n.shoppingRetry,
+            onRetry: ref.read(shoppingListsControllerProvider.notifier).retry,
+          ),
+        )
+      else if (templates.isEmpty)
+        EmptyStateView(
+          icon: Icons.dashboard_customize_outlined,
+          title: l10n.templatesEmptyTitle,
+          subtitle: l10n.shoppingTemplatesEmptyBody,
+          action: HButton.tonal(
+            icon: Icons.list_alt_outlined,
+            label: l10n.shoppingTemplatesGoToLists,
+            onPressed: _goToLists,
+          ),
+        )
+      else
+        LayoutBuilder(
+          builder: (context, box) {
+            final columns = box.maxWidth >= 640 ? 2 : 1;
+            final rowCount = (templates.length / columns).ceil();
+            Widget cell(int index) {
+              if (index >= templates.length) return const SizedBox.shrink();
+              final template = templates[index];
+              return _TemplateCard(
+                key: ValueKey(template.id),
+                template: template,
+                isCreating: _creatingTemplateIds.contains(template.id),
+                isDeleting: _deletingTemplateIds.contains(template.id),
+                interactionsLocked: _hasActiveMutation,
+                onUse: () => _useTemplate(template),
+                onDelete: () => _requestDelete(template),
+              );
+            }
+
+            return Column(
+              children: [
+                for (var row = 0; row < rowCount; row++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var c = 0; c < columns; c++) ...[
+                            if (c > 0) const SizedBox(width: 12),
+                            Expanded(child: cell(row * columns + c)),
+                          ],
+                        ],
                       ),
                     ),
-                  );
-                }, childCount: templates.length),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TemplatesHeader extends StatelessWidget {
-  const _TemplatesHeader({required this.templateCount});
-
-  final int templateCount;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final useWideHeader =
-            constraints.maxWidth >= 720 &&
-            MediaQuery.textScalerOf(context).scale(16) / 16 <= 1.3;
-        final titleBlock = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.shoppingTemplatesTitle,
-              style: theme.textTheme.headlineLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.shoppingTemplatesDescription,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-        );
-        final countChip = Chip(
-          avatar: const Icon(Icons.dashboard_customize_outlined, size: 18),
-          label: Text(l10n.shoppingTemplatesCount(templateCount)),
-        );
-
-        // The empty state already says there are none.
-        if (templateCount == 0) return titleBlock;
-
-        if (!useWideHeader) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              titleBlock,
-              const SizedBox(height: HoomiSpacing.md),
-              countChip,
-            ],
-          );
-        }
-
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(child: titleBlock),
-            const SizedBox(width: HoomiSpacing.lg),
-            countChip,
-          ],
-        );
-      },
-    );
+                  ),
+              ],
+            );
+          },
+        ),
+    ];
   }
 }
 
@@ -414,6 +273,7 @@ enum _TemplateMenuAction { delete }
 
 class _TemplateCard extends StatelessWidget {
   const _TemplateCard({
+    super.key,
     required this.template,
     required this.isCreating,
     required this.isDeleting,
@@ -431,181 +291,106 @@ class _TemplateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final isBusy = interactionsLocked;
 
-    return Card(
-      margin: EdgeInsets.zero,
-      elevation: 0,
-      color: colors.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(color: colors.hairlineSoft),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ExcludeSemantics(
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: colors.surfaceAlt,
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusMd,
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.dashboard_customize_outlined,
-                      color: colors.accent,
-                    ),
-                  ),
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ExcludeSemantics(
+                child: HThumb(
+                  icon: Icons.dashboard_customize_outlined,
+                  hue: HoomiModule.shopping.hue,
+                  size: 50,
                 ),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      template.name,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: hText(context, 17, weight: FontWeight.w800),
+                    ),
+                    if (template.description.isNotEmpty) ...[
+                      const SizedBox(height: 3),
                       Text(
-                        template.name,
+                        template.description,
+                        style: hText(context, 14, color: g.inkSoft),
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
                       ),
-                      if (template.description.isNotEmpty) ...[
-                        const SizedBox(height: HoomiSpacing.xs),
-                        Text(
-                          template.description,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
                     ],
-                  ),
+                    const SizedBox(height: 8),
+                    HPill(
+                      label: l10n.templatesItemCount(template.itemCount),
+                      icon: Icons.format_list_bulleted_rounded,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
-                if (isDeleting)
-                  const Padding(
-                    padding: EdgeInsets.all(HoomiSpacing.sm),
+              ),
+              const SizedBox(width: 8),
+              if (isDeleting)
+                const SizedBox.square(
+                  dimension: 44,
+                  child: Center(
                     child: SizedBox.square(
                       dimension: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
-                  )
-                else
-                  PopupMenuButton<_TemplateMenuAction>(
-                    enabled: !isBusy,
-                    tooltip: l10n.shoppingTemplatesMoreActionsTooltip,
-                    onSelected: (action) {
-                      if (action == _TemplateMenuAction.delete) {
-                        onDelete();
-                      }
-                    },
-                    itemBuilder: (context) => [
-                      PopupMenuItem<_TemplateMenuAction>(
-                        value: _TemplateMenuAction.delete,
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.delete_outline,
-                              color: theme.colorScheme.error,
+                  ),
+                )
+              else
+                PopupMenuButton<_TemplateMenuAction>(
+                  enabled: !isBusy,
+                  tooltip: l10n.shoppingTemplatesMoreActionsTooltip,
+                  icon: Icon(Icons.more_horiz_rounded, color: g.inkSoft),
+                  onSelected: (action) {
+                    if (action == _TemplateMenuAction.delete) {
+                      onDelete();
+                    }
+                  },
+                  itemBuilder: (context) => [
+                    PopupMenuItem<_TemplateMenuAction>(
+                      value: _TemplateMenuAction.delete,
+                      child: Row(
+                        children: [
+                          Icon(Icons.delete_outline, color: g.danger.fg),
+                          const SizedBox(width: HoomiSpacing.sm),
+                          Flexible(
+                            child: Text(
+                              l10n.templatesDeleteAction,
+                              style: TextStyle(color: g.danger.fg),
                             ),
-                            const SizedBox(width: HoomiSpacing.sm),
-                            Flexible(
-                              child: Text(
-                                l10n.templatesDeleteAction,
-                                style: TextStyle(
-                                  color: theme.colorScheme.error,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            _TemplateMetadata(itemCount: template.itemCount),
-            const SizedBox(height: HoomiSpacing.lg),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final stackAction =
-                    constraints.maxWidth < 360 ||
-                    MediaQuery.textScalerOf(context).scale(16) / 16 > 1.3;
-                final action = FilledButton.icon(
-                  onPressed: isBusy ? null : onUse,
-                  icon: isCreating
-                      ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.playlist_add_rounded),
-                  label: Text(
-                    isCreating
-                        ? l10n.shoppingTemplatesCreatingAction
-                        : l10n.shoppingTemplatesUseAction,
-                  ),
-                );
-
-                if (stackAction) {
-                  return SizedBox(width: double.infinity, child: action);
-                }
-                return Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: action,
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _TemplateMetadata extends StatelessWidget {
-  const _TemplateMetadata({required this.itemCount});
-
-  final int itemCount;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          Icons.format_list_bulleted_rounded,
-          size: 18,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-        const SizedBox(width: HoomiSpacing.xs),
-        Flexible(
-          child: Text(
-            l10n.templatesItemCount(itemCount),
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
+                    ),
+                  ],
+                ),
+            ],
           ),
-        ),
-      ],
+          const SizedBox(height: 14),
+          // `loading` keeps the button's size and blocks further taps.
+          HButton(
+            full: true,
+            icon: Icons.playlist_add_rounded,
+            loading: isCreating,
+            label: isCreating
+                ? l10n.shoppingTemplatesCreatingAction
+                : l10n.shoppingTemplatesUseAction,
+            onPressed: isBusy && !isCreating ? null : onUse,
+          ),
+        ],
+      ),
     );
   }
 }

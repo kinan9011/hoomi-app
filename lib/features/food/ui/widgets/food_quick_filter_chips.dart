@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'food_list_enums.dart';
 
@@ -26,49 +26,46 @@ class FoodQuickFilterChips extends StatelessWidget {
     final entries = <({FoodQuickFilter value, IconData icon, String label})>[
       (
         value: FoodQuickFilter.all,
-        icon: Icons.inventory_2_outlined,
+        icon: Icons.inventory_2_rounded,
         label: l10n.foodQuickAll,
       ),
       (
         value: FoodQuickFilter.expiring,
-        icon: Icons.schedule_outlined,
+        icon: Icons.schedule_rounded,
         label: l10n.foodFilterExpiringSoon,
       ),
       (
         value: FoodQuickFilter.expired,
-        icon: Icons.event_busy_outlined,
+        icon: Icons.event_busy_rounded,
         label: l10n.foodFilterExpired,
       ),
       (
         value: FoodQuickFilter.lowStock,
-        icon: Icons.trending_down_outlined,
+        icon: Icons.trending_down_rounded,
         label: l10n.foodFilterLowStock,
       ),
     ];
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: padding,
-      child: Row(
-        children: <Widget>[
-          for (var index = 0; index < entries.length; index++) ...<Widget>[
-            ChoiceChip(
-              avatar: Icon(entries[index].icon, size: 18),
-              label: Text(entries[index].label),
-              selected: selected == entries[index].value,
-              onSelected: enabled
-                  ? (_) => onSelected(entries[index].value)
-                  : null,
-              showCheckmark: false,
-              labelPadding: const EdgeInsetsDirectional.only(
-                start: HoomiSpacing.xs,
-                end: HoomiSpacing.xs,
+    // 48 high: the chips stretch to it and meet the tap-target guideline.
+    return SizedBox(
+      height: 48,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: padding,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            for (var index = 0; index < entries.length; index++) ...<Widget>[
+              HChip(
+                icon: entries[index].icon,
+                label: entries[index].label,
+                selected: selected == entries[index].value,
+                onTap: enabled ? () => onSelected(entries[index].value) : null,
               ),
-            ),
-            if (index != entries.length - 1)
-              const SizedBox(width: HoomiSpacing.sm),
+              if (index != entries.length - 1) const SizedBox(width: 8),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

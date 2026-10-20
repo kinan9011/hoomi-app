@@ -7,6 +7,7 @@ import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_batch_form_sheet.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart' show HFab;
 import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
@@ -228,9 +229,9 @@ void main() {
       await _pump(tester, const SupplyItemDetailScreen(itemId: 'item-1'));
 
       // The stacked action bar used to take the whole screen height.
-      final body = find.byType(CustomScrollView);
+      final body = find.byType(ListView);
       expect(tester.getSize(body).height, greaterThan(200));
-      expect(find.widgetWithText(FilledButton, 'Restock'), findsOneWidget);
+      expect(find.text('Restock'), findsOneWidget);
       expect(find.text('Consume'), findsWidgets);
     });
 
@@ -249,7 +250,7 @@ void main() {
         expect(tester.takeException(), isNull);
         if (locale.languageCode == 'ar') {
           final dir = Directionality.of(
-            tester.element(find.byType(CustomScrollView)),
+            tester.element(find.byType(ListView).first),
           );
           expect(dir, TextDirection.rtl);
         }
@@ -265,7 +266,7 @@ void main() {
         size: const Size(800, 1000),
       );
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Add batch').first);
+      await tester.tap(find.text('Add batch').first);
       await tester.pumpAndSettle();
 
       final sheet = tester.widget<PantryBatchFormSheet>(
@@ -285,7 +286,7 @@ void main() {
         size: const Size(800, 1000),
       );
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Restock'));
+      await tester.tap(find.text('Restock'));
       await tester.pumpAndSettle();
 
       expect(find.text('Add stock'), findsOneWidget);
@@ -383,6 +384,9 @@ void main() {
       expect(find.text('Edit supply'), findsOneWidget);
       expect(find.text(_category.name), findsOneWidget);
 
+      // Save is the last control of the scrolling page.
+      await tester.ensureVisible(find.text('Save changes'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Save changes'));
       await tester.pumpAndSettle();
 
@@ -412,15 +416,15 @@ void main() {
         tester.element(find.byType(SupplyItemCreateScreen)),
       )!;
 
-      // Pristine: Cancel just leaves.
-      await tester.tap(find.text(l10n.cancel));
+      // Pristine: Close just leaves.
+      await tester.tap(find.byTooltip(l10n.commonClose));
       await tester.pumpAndSettle();
       expect(find.byType(SupplyItemCreateScreen), findsNothing);
 
       await _pump(tester, const SupplyItemCreateScreen());
       await tester.enterText(find.byType(TextFormField).first, 'Batteries');
       await tester.pump();
-      await tester.tap(find.text(l10n.cancel));
+      await tester.tap(find.byTooltip(l10n.commonClose));
       await tester.pumpAndSettle();
       expect(find.text(l10n.pantrySuppliesDiscardChangesTitle), findsOneWidget);
 
@@ -428,7 +432,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(SupplyItemCreateScreen), findsOneWidget);
 
-      await tester.tap(find.text(l10n.cancel));
+      await tester.tap(find.byTooltip(l10n.commonClose));
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.pantrySuppliesDiscardAction));
       await tester.pumpAndSettle();
@@ -454,7 +458,7 @@ void main() {
         ],
       );
 
-      await tester.tap(find.byType(FloatingActionButton));
+      await tester.tap(find.byType(HFab));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField).first, ' cleaning ');
       await tester.tap(find.text('Save'));

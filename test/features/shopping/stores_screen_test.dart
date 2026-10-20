@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_stores_controller.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
@@ -61,7 +63,7 @@ void main() {
     await tester.pumpWidget(_wrap(repo));
     await tester.pump();
 
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
     expect(find.text('Loading stores…'), findsOneWidget);
 
     pending.complete(const []);
@@ -75,7 +77,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('No stores saved'), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, 'Add store'), findsOneWidget);
+    expect(find.widgetWithText(HButton, 'Add store'), findsOneWidget);
     expect(find.byType(FloatingActionButton), findsNothing);
   });
 
@@ -94,7 +96,7 @@ void main() {
       find.text('Could not load stores. Check your connection and try again.'),
       findsOneWidget,
     );
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
 
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
@@ -135,7 +137,7 @@ void main() {
     expect(find.byType(ShoppingStoreCard), findsNothing);
     expect(find.text('No stores match "zzz"'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(TextButton, 'Clear search'));
+    await tester.tap(find.widgetWithText(HButton, 'Clear search'));
     await tester.pumpAndSettle();
     expect(find.byType(ShoppingStoreCard), findsWidgets);
   });

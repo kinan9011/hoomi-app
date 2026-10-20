@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 
@@ -75,9 +77,7 @@ class ShoppingDetailFilterStrip extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: HoomiSpacing.md,
-      ),
+      padding: EdgeInsetsDirectional.zero,
       child: Wrap(
         spacing: HoomiSpacing.xs,
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -95,14 +95,14 @@ class ShoppingDetailFilterStrip extends StatelessWidget {
                 for (final candidate in categories)
                   PopupMenuItem(
                     value: candidate,
-                    child: Text(_categoryLabel(l10n, candidate)),
+                    child: Text(categoryLabel(l10n, candidate)),
                   ),
               ],
               child: _FilterChipSurface(
                 icon: Icons.category_outlined,
                 label: category == null
                     ? l10n.shoppingFilterAllCategories
-                    : _categoryLabel(l10n, category!),
+                    : categoryLabel(l10n, category!),
                 selected: category != null,
               ),
             ),
@@ -153,7 +153,7 @@ class ShoppingDetailFilterStrip extends StatelessWidget {
     );
   }
 
-  static String _categoryLabel(AppLocalizations l10n, String category) {
+  static String categoryLabel(AppLocalizations l10n, String category) {
     return switch (category) {
       'food' => l10n.shoppingCategoryFood,
       'supplies' => l10n.shoppingCategorySupplies,
@@ -177,23 +177,16 @@ class _FilterChipSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final foreground = selected
-        ? theme.colorScheme.onSecondaryContainer
-        : theme.colorScheme.onSurfaceVariant;
+    final g = context.glass;
+    final foreground = selected ? g.accentInk : g.ink;
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(vertical: 6),
       child: DecoratedBox(
+        // HChip look (`hoomi-core.jsx:203`).
         decoration: BoxDecoration(
-          color: selected
-              ? theme.colorScheme.secondaryContainer
-              : theme.colorScheme.surfaceContainerLow,
+          color: selected ? g.accent : g.field,
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-          border: Border.all(
-            color: selected
-                ? theme.colorScheme.secondaryContainer
-                : theme.colorScheme.outlineVariant,
-          ),
+          border: Border.all(color: selected ? g.accent : g.hair),
         ),
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
@@ -208,7 +201,10 @@ class _FilterChipSurface extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelLarge?.copyWith(
+                  style: hText(
+                    context,
+                    14,
+                    weight: FontWeight.w700,
                     color: foreground,
                   ),
                 ),

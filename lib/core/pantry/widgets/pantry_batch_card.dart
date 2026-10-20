@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../pantry_quantity_format.dart';
-import '../../theme/hoomi_colors.dart';
+import '../../theme/hoomi_glass.dart';
 import '../../theme/hoomi_spacing.dart';
+import '../../widgets/glass/glass.dart';
 import '../../widgets/hoomi_card.dart';
 import '../../../features/supplies/models/supplies_models.dart';
 import '../../../l10n/app_localizations.dart';
@@ -27,8 +28,7 @@ class PantryBatchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
     final locale = Localizations.localeOf(context).toString();
 
     return HoomiCard(
@@ -44,7 +44,7 @@ class PantryBatchCard extends StatelessWidget {
                     batch.quantity,
                     unitName,
                   ),
-                  style: textTheme.titleMedium,
+                  style: hText(context, 16, weight: FontWeight.w700),
                 ),
               ),
               if (batch.purchaseDate != null)
@@ -56,19 +56,14 @@ class PantryBatchCard extends StatelessWidget {
                       DateFormat.yMMMd(locale).format(batch.purchaseDate!),
                     ),
                     textAlign: TextAlign.end,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                    style: hText(context, 13, color: g.inkMuted),
                   ),
                 ),
             ],
           ),
           if (batch.notes.isNotEmpty) ...[
             SizedBox(height: HoomiSpacing.xs),
-            Text(
-              batch.notes,
-              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-            ),
+            Text(batch.notes, style: hText(context, 13.5, color: g.inkSoft)),
           ],
           SizedBox(height: HoomiSpacing.sm),
           // OverflowBar wraps instead of overflowing at large text scale;
@@ -84,14 +79,14 @@ class PantryBatchCard extends StatelessWidget {
                   onPressed: onEdit,
                   child: Text(
                     l10n.pantryBatchEditAction,
-                    style: TextStyle(color: colors.accent),
+                    style: TextStyle(color: g.accentText),
                   ),
                 ),
                 TextButton(
                   onPressed: onDelete,
                   child: Text(
                     l10n.pantryBatchDeleteAction,
-                    style: TextStyle(color: colors.danger),
+                    style: TextStyle(color: g.danger.fg),
                   ),
                 ),
               ],

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/food/data/food_overview_data.dart';
 import 'package:hoomi_app/features/food/data/food_by_location_provider.dart';
 import 'package:hoomi_app/features/food/data/food_categories_controller.dart';
@@ -14,6 +15,7 @@ import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/food/ui/food_by_location_screen.dart';
 import 'package:hoomi_app/features/food/ui/food_dashboard_screen.dart';
 import 'package:hoomi_app/features/food/ui/food_items_list_screen.dart';
+import 'package:hoomi_app/features/food/ui/widgets/food_filter_sheet.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 
@@ -123,7 +125,13 @@ void main() {
       // Opened for one location: other filters are cleared.
       expect(applied.categoryId, isNull);
       expect(applied.lowStock, isNull);
-      expect(find.widgetWithText(InputChip, 'Fridge'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byTooltip('Remove filter'),
+          matching: find.text('Fridge'),
+        ),
+        findsOneWidget,
+      );
 
       await tester.tap(find.byTooltip('Remove filter'));
       await tester.pumpAndSettle();
@@ -138,7 +146,13 @@ void main() {
 
       // The server filters the bucket (`locationId=none`, F11).
       expect(controller.appliedQueries.last.locationId, kFoodNoLocationId);
-      expect(find.widgetWithText(InputChip, 'No Location'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byTooltip('Remove filter'),
+          matching: find.text('No Location'),
+        ),
+        findsOneWidget,
+      );
 
       await tester.tap(find.byTooltip('Remove filter'));
       await tester.pumpAndSettle();
@@ -159,11 +173,53 @@ void main() {
       expect(find.text('Vollmilch'), findsNothing);
     });
 
+    testWidgets('closing the filter sheet disposes its busy/dismissible '
+        'notifiers', (tester) async {
+      await _pumpList(tester, FakeFoodController());
+      final button = find.byIcon(Icons.tune_rounded);
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+
+      final busy = tester
+          .widget<FoodFilterSheet>(find.byType(FoodFilterSheet))
+          .busy!;
+      // The sheet header listens to the inverse `dismissible` notifier.
+      final dismissible =
+          tester
+                  .widget<ValueListenableBuilder<bool>>(
+                    find
+                        .descendant(
+                          of: find.byType(BottomSheet),
+                          matching: find.byType(ValueListenableBuilder<bool>),
+                        )
+                        .first,
+                  )
+                  .valueListenable
+              as ChangeNotifier;
+      ChangeNotifier.debugAssertNotDisposed(busy);
+      ChangeNotifier.debugAssertNotDisposed(dismissible);
+
+      Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(FoodFilterSheet), findsNothing);
+      expect(tester.takeException(), isNull);
+      expect(
+        () => ChangeNotifier.debugAssertNotDisposed(busy),
+        throwsFlutterError,
+      );
+      expect(
+        () => ChangeNotifier.debugAssertNotDisposed(dismissible),
+        throwsFlutterError,
+      );
+    });
+
     testWidgets('quick filter chip applies the server filter', (tester) async {
       final controller = FakeFoodController();
       await _pumpList(tester, controller);
 
-      final expiredChip = find.widgetWithText(ChoiceChip, 'Expired');
+      final expiredChip = find.widgetWithText(HChip, 'Expired');
       await tester.ensureVisible(expiredChip);
       await tester.pumpAndSettle();
       await tester.tap(expiredChip);
@@ -179,7 +235,7 @@ void main() {
       );
       await _pumpList(tester, controller);
 
-      final chip = find.widgetWithText(ChoiceChip, 'Expiring Soon');
+      final chip = find.widgetWithText(HChip, 'Expiring Soon');
       await tester.ensureVisible(chip);
       await tester.pumpAndSettle();
       await tester.tap(chip);
@@ -189,7 +245,7 @@ void main() {
       expect(query.expiresWithinDays, 7);
       expect(query.expiringSoon, isNull);
       expect(query.expired, isNull);
-      final selected = tester.widget<ChoiceChip>(chip);
+      final selected = tester.widget<HChip>(chip);
       expect(selected.selected, isTrue);
     });
 
@@ -229,7 +285,7 @@ void main() {
       final controller = FakeFoodController();
       await _pumpList(tester, controller, width: 1024);
 
-      await tester.tap(find.byIcon(Icons.arrow_upward).first);
+      await tester.tap(find.byIcon(Icons.arrow_upward_rounded));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Expiry').last);
       await tester.tap(find.text('Apply'));
@@ -267,8 +323,8 @@ void main() {
           await tester.pumpAndSettle();
         }
 
-        await openAndCheck(find.byIcon(Icons.tune_outlined));
-        await openAndCheck(find.byIcon(Icons.arrow_upward).first);
+        await openAndCheck(find.byIcon(Icons.tune_rounded));
+        await openAndCheck(find.byIcon(Icons.arrow_upward_rounded));
         final tableToggle = find.byIcon(Icons.table_rows_outlined);
         await tester.ensureVisible(tableToggle);
         await tester.tap(tableToggle);
@@ -310,7 +366,8 @@ void main() {
       expect(find.text('Your pantry is empty'), findsNothing);
       // Expired + 2-day item are in the 7-day window; the 180-day one isn't.
       expect(find.textContaining('Rindfleisch'), findsWidgets);
-      expect(find.text('Expires in 2 days'), findsWidgets);
+      // Use-soon pill (design wording).
+      expect(find.text('2 days'), findsWidgets);
     });
 
     testWidgets('empty pantry shows the first-run state with two CTAs', (

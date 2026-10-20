@@ -5,6 +5,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart'
+    show HButton, HIconButton;
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/search/ui/global_search_overlay.dart';
@@ -195,5 +197,115 @@ void main() {
     await tester.tap(find.byTooltip('Add something'));
     await tester.pumpAndSettle();
     expect(find.text('What do you want to add?'), findsOneWidget);
+  });
+
+  testWidgets('desktop bar keeps the search pill label readable at 2x German', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1024, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => _Auth(read: ref.read)),
+          usableModulesProvider.overrideWithValue(const {'inventory'}),
+        ],
+        child: MaterialApp(
+          theme: glassTheme(),
+          locale: const Locale('de'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: Column(
+              children: [
+                GlassTopBar(
+                  leading: TopBarLeading.none,
+                  actions: [
+                    HIconButton(
+                      icon: Icons.refresh_rounded,
+                      label: 'Refresh',
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    // The pill's label used to be squeezed to ~66 px at 2x text.
+    expect(
+      tester.getSize(find.text('Alles durchsuchen')).width,
+      greaterThan(100),
+    );
+    // Still pushed to the trailing edge.
+    expect(
+      tester.getRect(find.byType(ShellSearchPill)).right,
+      greaterThan(500),
+    );
+  });
+
+  for (final title in [null, 'Detail']) {
+    testWidgets('desktop back stays at the start (LTR), '
+        '${title == null ? 'no title' : 'with title'}', (tester) async {
+      await _pump(
+        tester,
+        (context) =>
+            shellTopBar(context, title: title, leading: TopBarLeading.back),
+        width: 1200,
+        pushed: true,
+      );
+      final back = tester.getRect(find.widgetWithText(HButton, 'Back'));
+      final pill = tester.getRect(find.byType(ShellSearchPill));
+      // Back at the left edge, the search pill well after it.
+      expect(back.left, lessThan(100));
+      expect(pill.left, greaterThan(back.right + 100));
+    });
+  }
+
+  testWidgets('desktop back is mirrored to the right edge in RTL', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final title in [null, 'Detail']) {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            authControllerProvider.overrideWith((ref) => _Auth(read: ref.read)),
+            usableModulesProvider.overrideWithValue(const {'inventory'}),
+          ],
+          child: MaterialApp(
+            theme: glassTheme(),
+            locale: const Locale('ar'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: Column(
+                children: [
+                  GlassTopBar(
+                    leading: TopBarLeading.back,
+                    title: title == null ? null : Text(title),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      final back = tester.getRect(find.byType(HButton).first);
+      final pill = tester.getRect(find.byType(ShellSearchPill));
+      expect(back.right, greaterThan(1100));
+      expect(pill.right, lessThan(back.left - 100));
+    }
   });
 }

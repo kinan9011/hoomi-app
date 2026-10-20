@@ -1,7 +1,12 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+// ignore: depend_on_referenced_packages
+import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/recipes/data/recipe_detail_controller.dart';
@@ -13,6 +18,16 @@ import 'package:hoomi_app/l10n/app_localizations_en.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockRecipesRepository extends Mock implements RecipesRepository {}
+
+/// Hands back one in-memory image without opening a native picker.
+class _FakeImagePicker extends ImagePickerPlatform {
+  @override
+  Future<List<XFile>> getMultiImageWithOptions({
+    MultiImagePickerOptions options = const MultiImagePickerOptions(),
+  }) async => [
+    XFile.fromData(Uint8List.fromList([1, 2, 3]), name: 'a.jpg'),
+  ];
+}
 
 RecipePhotoOut _photo({
   String id = 'p1',
@@ -79,6 +94,8 @@ class _NoopCancelToken extends CancelToken {
 void main() {
   late _MockRecipesRepository repo;
 
+  setUpAll(() => registerFallbackValue(FormData()));
+
   setUp(() {
     repo = _MockRecipesRepository();
     when(
@@ -92,6 +109,49 @@ void main() {
     );
     await tester.pump();
     expect(find.byIcon(Icons.add_a_photo_outlined), findsOneWidget);
+  });
+
+  testWidgets('Add photo shows a spinner while the upload is pending', (
+    tester,
+  ) async {
+    final previous = ImagePickerPlatform.instance;
+    ImagePickerPlatform.instance = _FakeImagePicker();
+    addTearDown(() => ImagePickerPlatform.instance = previous);
+    final pending = Completer<RecipePhotoOut>();
+    when(
+      () => repo.uploadPhoto(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) => pending.future);
+
+    await tester.pumpWidget(
+      _wrap(const RecipeGalleryManager(recipeId: 'r1', photos: []), repo),
+    );
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+
+    await tester.tap(find.text('Add photo'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byIcon(Icons.add_a_photo_outlined), findsNothing);
+    // A second tap while uploading does nothing.
+    await tester.tap(find.text('Add photo'));
+    await tester.pump();
+    verify(
+      () => repo.uploadPhoto(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+
+    pending.complete(_photo());
+    await tester.pumpAndSettle();
+    expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
   testWidgets('renders cover badge when photo is cover', (tester) async {

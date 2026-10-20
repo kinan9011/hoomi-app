@@ -6,16 +6,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/theme/hoomi_glass.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/empty_state_view.dart';
 import 'package:hoomi_app/core/widgets/error_view.dart';
+import 'package:hoomi_app/core/widgets/filter_controls.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
 import 'package:hoomi_app/core/widgets/shimmer_box.dart';
+import 'package:hoomi_app/features/_shared/module_definitions.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/recipes/data/recipe_list_controller.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'widgets/recipe_add_to_list_sheet.dart';
 import 'widgets/recipe_card.dart';
 import 'widgets/recipe_filter_sheet.dart';
 
@@ -49,6 +55,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   /// so this drives the inline progress bar.
   int _pendingQueries = 0;
   String? _readinessFilter;
+
+  /// "Missing a few things" chip: recipes with at least one missing
+  /// ingredient (any readiness status).
+  bool _missingOnly = false;
   String _sort = RecipeSort.name;
 
   @override
@@ -132,12 +142,12 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     });
     final mediaQuery = MediaQuery.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final usable = ref.watch(usableModulesProvider);
+    final pantry =
+        usable.contains(HoomiModule.food.id) ||
+        usable.contains(HoomiModule.supplies.id);
+    final canShop = usable.contains(HoomiModule.shopping.id);
     final visibleRecipes = _prepareRecipes(state.recipes);
-    final hasVerticalObstruction =
-        _verticalObstruction(mediaQuery.displayFeatures, mediaQuery.size) !=
-        null;
-    final showCompactFab =
-        mediaQuery.size.width < 600 && !hasVerticalObstruction;
     final hasResults = state.recipes.isNotEmpty;
     final showInlineProgress =
         hasResults && _pendingQueries > 0 && !state.isRefreshing;
@@ -147,10 +157,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         hasResults && state.error != null && _pendingQueries == 0;
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: widget.showAppBar
           ? AppBar(title: Text(l10n.recipeListTitle))
           : null,
-      floatingActionButton: showCompactFab ? _buildFab(context) : null,
+      floatingActionButton: HFab(
+        label: l10n.recipeListEmptyCta,
+        onPressed: _openCreate,
+      ),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -182,7 +196,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                           context,
                           state,
                           visibleRecipes.length,
-                          showInlinePrimaryAction: !showCompactFab,
+                          showPantryChips: pantry,
                         ),
                       ),
                     ),
@@ -231,8 +245,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                         availableWidth: layout.contentWidth,
                         adaptiveWidth:
                             layout.contentWidth + HoomiSpacing.md * 2,
-                        textScale: textScale,
+                        textScale: textScale * context.glass.textScale,
                         l10n: l10n,
+                        showPantry: pantry,
+                        canShop: canShop,
                       ),
                     ),
                     if (state.hasMore && visibleRecipes.isNotEmpty)
@@ -272,79 +288,27 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     BuildContext context,
     RecipeListState state,
     int visibleCount, {
-    required bool showInlinePrimaryAction,
+    required bool showPantryChips,
   }) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-
-    final titleBlock = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.recipeListTitle,
-            style: theme.textTheme.headlineLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-              height: 1.08,
-            ),
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.xs),
-        Text(
-          l10n.recipeListSubtitle,
-          style: theme.textTheme.bodyLarge?.copyWith(color: colors.inkSoft),
-        ),
-      ],
-    );
-    final primaryAction = FilledButton.icon(
-      onPressed: _openCreate,
-      icon: const Icon(Icons.add),
-      label: Text(l10n.recipeListEmptyCta),
-    );
     final initialLoading =
         state.status == RecipeListStatus.loading && state.recipes.isEmpty;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final textScale = MediaQuery.textScalerOf(context).scale(1);
-            final stackPrimaryAction =
-                constraints.maxWidth < 720 || textScale > 1.4;
-            if (!showInlinePrimaryAction) return titleBlock;
-            if (stackPrimaryAction) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  titleBlock,
-                  const SizedBox(height: HoomiSpacing.md),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: primaryAction,
-                  ),
-                ],
-              );
-            }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: titleBlock),
-                const SizedBox(width: HoomiSpacing.md),
-                primaryAction,
-              ],
-            );
-          },
+        BigTitle(
+          title: l10n.recipeListTitle,
+          subtitle: l10n.recipeListSubtitle,
+          module: HoomiModule.recipes,
         ),
-        const SizedBox(height: HoomiSpacing.lg),
         LayoutBuilder(
           builder: (context, constraints) {
             final textScale = MediaQuery.textScalerOf(context).scale(1);
             final useSingleRow =
                 constraints.maxWidth >= 840 && textScale <= 1.3;
-            final search = _buildSearchField(colors, l10n);
+            final search = _buildSearchField(l10n);
             final actions = _buildActionBar(context, state, l10n);
 
             if (useSingleRow) {
@@ -375,9 +339,11 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             );
           },
         ),
+        if (showPantryChips) _buildPantryChips(l10n),
         _ActiveFilters(
           query: state.query,
           readiness: _readinessFilter,
+          missingOnly: _missingOnly,
           onEdit: _showFilterSheet,
           onRemoveFavorites: () =>
               _updateQuery(state.query, clearFavorites: true),
@@ -388,6 +354,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             tags: [...?state.query.tag]..remove(tag),
           ),
           onRemoveReadiness: () => setState(() => _readinessFilter = null),
+          onRemoveMissingOnly: () => setState(() => _missingOnly = false),
           onClearAll: _clearAllFilters,
         ),
         const SizedBox(height: HoomiSpacing.sm),
@@ -398,47 +365,117 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                 ? l10n.recipeListLoading
                 : l10n.recipeListResultsCount(visibleCount),
             key: const ValueKey('recipe-results-count'),
-            style: theme.textTheme.labelLarge?.copyWith(color: colors.inkSoft),
+            style: hText(
+              context,
+              13.5,
+              weight: FontWeight.w600,
+              color: g.inkSoft,
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildSearchField(HoomiColors colors, AppLocalizations l10n) {
+  /// All / Ready to cook / Missing a few things (`hoomi-screens3.jsx:95`),
+  /// wrapping like the design; 48 high so the 40 px chips meet the
+  /// tap-target guideline.
+  Widget _buildPantryChips(AppLocalizations l10n) {
+    final ready = !_missingOnly && _readinessFilter == 'ready';
+    final all = !_missingOnly && _readinessFilter == null;
+    final chips = [
+      HChip(
+        label: l10n.recipeListFilterAll,
+        selected: all,
+        onTap: () => setState(() {
+          _readinessFilter = null;
+          _missingOnly = false;
+        }),
+      ),
+      HChip(
+        label: l10n.recipeReadinessReady,
+        selected: ready,
+        onTap: () => setState(() {
+          _readinessFilter = ready ? null : 'ready';
+          _missingOnly = false;
+        }),
+      ),
+      HChip(
+        label: l10n.recipeListMissingFew,
+        selected: _missingOnly,
+        onTap: () => setState(() {
+          _missingOnly = !_missingOnly;
+          _readinessFilter = null;
+        }),
+      ),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [for (final chip in chips) SizedBox(height: 48, child: chip)],
+      ),
+    );
+  }
+
+  /// Search box in the `HField` look; a plain [TextField] so it keeps its
+  /// focus node, search action and debounced clear.
+  Widget _buildSearchField(AppLocalizations l10n) {
+    final g = context.glass;
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: _searchCtrl,
-      builder: (context, value, _) => TextField(
-        controller: _searchCtrl,
-        focusNode: _searchFocusNode,
-        textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          hintText: l10n.recipeListSearchHint,
-          prefixIcon: const Icon(Icons.search_outlined),
-          suffixIcon: value.text.isEmpty
-              ? null
-              : IconButton(
-                  icon: const Icon(Icons.clear_rounded),
-                  tooltip: l10n.recipeListClearSearch,
-                  onPressed: _clearSearch,
-                ),
-          filled: true,
-          fillColor: colors.surfaceAlt,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-            borderSide: BorderSide.none,
-          ),
+      builder: (context, value, _) => Container(
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 4, 0),
+        decoration: BoxDecoration(
+          color: g.field,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: g.hair),
         ),
-        onTapOutside: (_) => _searchFocusNode.unfocus(),
-        onChanged: _scheduleSearch,
-        onSubmitted: (value) {
-          _searchDebounce?.cancel();
-          unawaited(_queueSearch(value));
-        },
+        child: Row(
+          children: [
+            Icon(Icons.search_rounded, size: 22, color: g.inkMuted),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TextField(
+                controller: _searchCtrl,
+                focusNode: _searchFocusNode,
+                textInputAction: TextInputAction.search,
+                style: hText(context, 16),
+                cursorColor: g.accent,
+                decoration: InputDecoration(
+                  isDense: true,
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                  hintText: l10n.recipeListSearchHint,
+                  hintStyle: hText(
+                    context,
+                    16,
+                    color: g.ink.withValues(alpha: 0.55),
+                  ),
+                ),
+                onTapOutside: (_) => _searchFocusNode.unfocus(),
+                onChanged: _scheduleSearch,
+                onSubmitted: (value) {
+                  _searchDebounce?.cancel();
+                  unawaited(_queueSearch(value));
+                },
+              ),
+            ),
+            if (value.text.isEmpty)
+              const SizedBox(width: 12)
+            else
+              IconButton(
+                icon: Icon(Icons.cancel_rounded, size: 20, color: g.inkMuted),
+                tooltip: l10n.recipeListClearSearch,
+                onPressed: _clearSearch,
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -448,53 +485,50 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     RecipeListState state,
     AppLocalizations l10n,
   ) {
+    final count = _activeFilterCount(state);
     return Wrap(
-      spacing: HoomiSpacing.xs,
-      runSpacing: HoomiSpacing.xs,
+      spacing: HoomiSpacing.sm,
+      runSpacing: HoomiSpacing.sm,
       alignment: WrapAlignment.end,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        IconButton.filledTonal(
-          icon: Icon(
-            _isGridView ? Icons.view_list_outlined : Icons.grid_view_outlined,
-          ),
-          tooltip: _isGridView
-              ? l10n.recipeListViewList
-              : l10n.recipeListViewGrid,
-          onPressed: _toggleViewMode,
+        HoomiViewToggle<bool>(
+          options: [
+            HoomiViewOption(
+              value: true,
+              icon: Icons.grid_view_rounded,
+              label: l10n.recipeListViewGrid,
+            ),
+            HoomiViewOption(
+              value: false,
+              icon: Icons.view_list_rounded,
+              label: l10n.recipeListViewList,
+            ),
+          ],
+          selected: _isGridView,
+          showLabels: false,
+          onChanged: (grid) {
+            if (grid != _isGridView) _toggleViewMode();
+          },
         ),
-        _buildFilterButton(state, l10n),
-        IconButton(
+        HoomiFilterButton(
+          label: l10n.recipeListFilterTooltip,
+          activeFilterCount: count,
+          onPressed: _showFilterSheet,
+        ),
+        HIconButton(
+          icon: Icons.sell_rounded,
+          label: l10n.recipeListTagsTooltip,
+          size: 48,
           onPressed: () => context.push(Routes.recipesTags_),
-          icon: const Icon(Icons.sell_outlined),
-          tooltip: l10n.recipeListTagsTooltip,
         ),
-        IconButton(
+        HIconButton(
+          icon: Icons.calendar_month_rounded,
+          label: l10n.recipeListMealPlanTooltip,
+          size: 48,
           onPressed: () => context.push(Routes.recipesMealPlan_),
-          icon: const Icon(Icons.calendar_month_outlined),
-          tooltip: l10n.recipeListMealPlanTooltip,
         ),
       ],
-    );
-  }
-
-  Widget _buildFilterButton(RecipeListState state, AppLocalizations l10n) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final count = _activeFilterCount(state);
-
-    return Badge(
-      isLabelVisible: count > 0,
-      label: Text('$count'),
-      backgroundColor: colors.accent,
-      textColor: colors.accentInk,
-      alignment: AlignmentDirectional.topEnd,
-      child: IconButton(
-        icon: const Icon(Icons.tune_outlined),
-        tooltip: count > 0
-            ? '${l10n.recipeListFilterTooltip} ($count)'
-            : l10n.recipeListFilterTooltip,
-        onPressed: _showFilterSheet,
-      ),
     );
   }
 
@@ -505,18 +539,25 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     required double adaptiveWidth,
     required double textScale,
     required AppLocalizations l10n,
+    required bool showPantry,
+    required bool canShop,
   }) {
     final hasActiveQuery = _hasActiveQuery(state);
     final crossAxisCount = _isGridView
         ? _gridColumnCount(adaptiveWidth, textScale)
         : 1;
-    final totalSpacing = HoomiSpacing.md * (crossAxisCount - 1);
-    final tileWidth = (availableWidth - totalSpacing) / crossAxisCount;
-    final extraScale = textScale > 1 ? textScale - 1 : 0.0;
-    final tileExtent =
-        tileWidth * 9 / 16 +
-        kRecipeGridCardDetailsExtent +
-        extraScale * kRecipeGridCardDetailsScaleExtent;
+    final tileExtent = recipeGridCardExtent(textScale);
+    Widget card(RecipeOutSummary recipe, {Key? key, bool list = false}) =>
+        RecipeCard(
+          key: key,
+          recipe: recipe,
+          isListLayout: list,
+          showPantry: showPantry,
+          onAddToList: canShop
+              ? () => showRecipeAddToListSheet(context, recipeId: recipe.id)
+              : null,
+          onTap: () => _openDetail(recipe.id),
+        );
 
     if ((state.status == RecipeListStatus.loading ||
             state.status == RecipeListStatus.initial) &&
@@ -580,11 +621,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         delegate: SliverChildBuilderDelegate(
           (context, index) {
             final recipe = recipes[index];
-            return RecipeCard(
-              key: ValueKey(recipe.id),
-              recipe: recipe,
-              onTap: () => _openDetail(recipe.id),
-            );
+            return card(recipe, key: ValueKey(recipe.id));
           },
           childCount: recipes.length,
           findChildIndexCallback: (key) =>
@@ -592,8 +629,8 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         ),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,
-          crossAxisSpacing: HoomiSpacing.md,
-          mainAxisSpacing: HoomiSpacing.md,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
           mainAxisExtent: tileExtent,
         ),
       );
@@ -612,11 +649,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                 padding: const EdgeInsetsDirectional.only(
                   bottom: HoomiSpacing.sm,
                 ),
-                child: RecipeCard(
-                  recipe: recipe,
-                  isListLayout: true,
-                  onTap: () => _openDetail(recipe.id),
-                ),
+                child: card(recipe, list: true),
               ),
             ),
           );
@@ -658,6 +691,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                     recipe.readiness?.status.toJson() == _readinessFilter,
               )
               .toList();
+    if (_missingOnly) {
+      filtered.retainWhere((r) => (r.readiness?.missingCount ?? 0) > 0);
+    }
 
     int byName(RecipeOutSummary a, RecipeOutSummary b) {
       final cmp = a.name.toLowerCase().compareTo(b.name.toLowerCase());
@@ -693,17 +729,17 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     return (query.categoryId != null ? 1 : 0) +
         (query.tag?.length ?? 0) +
         (query.favorites == true ? 1 : 0) +
-        (_readinessFilter != null ? 1 : 0);
+        (_readinessFilter != null ? 1 : 0) +
+        (_missingOnly ? 1 : 0);
   }
 
+  /// Design `useCols(2, 4)`: 2 columns on phones and tablets, 4 from 900;
+  /// one fewer step when large text would cramp the tiles.
   int _gridColumnCount(double width, double textScale) {
     if (textScale > 1.6) {
-      return width < 900 ? 1 : 2;
+      return width < 600 ? 1 : 2;
     }
-    if (width < 600) return 1;
-    if (width < 840) return 2;
-    if (width < 1100) return 3;
-    return 4;
+    return width < 900 ? 2 : 4;
   }
 
   void _toggleViewMode() {
@@ -822,19 +858,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     _searchFocusNode.unfocus();
     setState(() {
       _readinessFilter = null;
+      _missingOnly = false;
       _sort = RecipeSort.name;
     });
     unawaited(_runQuery(const RecipeQuery()));
-  }
-
-  Widget _buildFab(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return FloatingActionButton.extended(
-      heroTag: null,
-      onPressed: _openCreate,
-      icon: const Icon(Icons.add),
-      label: Text(l10n.recipeListEmptyCta),
-    );
   }
 
   Future<void> _showFilterSheet() async {
@@ -871,6 +898,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             _readinessFilter = readiness == RecipeReadinessFilter.all
                 ? null
                 : readiness;
+            if (_readinessFilter != null) _missingOnly = false;
             _sort = sort;
           });
           final latest = ref.read(recipeListControllerProvider);
@@ -971,16 +999,19 @@ class _ActiveFilters extends StatelessWidget {
   const _ActiveFilters({
     required this.query,
     required this.readiness,
+    required this.missingOnly,
     required this.onEdit,
     required this.onRemoveFavorites,
     required this.onRemoveCategory,
     required this.onRemoveTag,
     required this.onRemoveReadiness,
+    required this.onRemoveMissingOnly,
     required this.onClearAll,
   });
 
   final RecipeQuery query;
   final String? readiness;
+  final bool missingOnly;
 
   /// Tapping a chip body opens the filter sheet; its delete icon removes it.
   final VoidCallback onEdit;
@@ -988,6 +1019,7 @@ class _ActiveFilters extends StatelessWidget {
   final VoidCallback onRemoveCategory;
   final ValueChanged<String> onRemoveTag;
   final VoidCallback onRemoveReadiness;
+  final VoidCallback onRemoveMissingOnly;
   final VoidCallback onClearAll;
 
   String _readinessLabel(AppLocalizations l10n, String value) {
@@ -1035,6 +1067,14 @@ class _ActiveFilters extends StatelessWidget {
           icon: Icons.inventory_2_outlined,
           label: _readinessLabel(l10n, readiness!),
           onDeleted: onRemoveReadiness,
+        ),
+      if (missingOnly)
+        _chip(
+          l10n,
+          key: 'missing-only',
+          icon: Icons.shopping_basket_outlined,
+          label: l10n.recipeListMissingFew,
+          onDeleted: onRemoveMissingOnly,
         ),
     ];
 

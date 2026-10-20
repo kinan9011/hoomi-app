@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 
-import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/theme/hoomi_glass.dart';
 import 'package:hoomi_app/core/widgets/confirm_delete_sheet.dart';
 import 'package:hoomi_app/core/widgets/empty_state_view.dart';
 import 'package:hoomi_app/core/widgets/error_view.dart';
+import 'package:hoomi_app/core/widgets/filter_controls.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
 import 'package:hoomi_app/core/widgets/loading_view.dart';
-import 'package:hoomi_app/core/widgets/one_ui.dart';
+import 'package:hoomi_app/features/_shared/module_definitions.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import 'pantry_categories_config.dart';
 import 'pantry_category_form.dart';
+import 'pantry_glass.dart';
 
 export 'pantry_categories_config.dart';
 
@@ -23,6 +26,10 @@ enum _CategoryDescriptionFilter { all, withDescription, withoutDescription }
 /// filter, name sort, list/grid/table views and the create/edit/delete
 /// flows. Each module wraps it and supplies its state, controller actions,
 /// wording and list row ([PantryCategoriesConfig]).
+///
+/// Glass hub layout: top bar (when [showAppBar]), title, toolbar and results
+/// scroll together; the add button is a [HFab] on phones and a header button
+/// from 900 px.
 class PantryCategoriesView<C> extends StatefulWidget {
   const PantryCategoriesView({
     super.key,
@@ -47,7 +54,6 @@ class PantryCategoriesView<C> extends StatefulWidget {
 class _PantryCategoriesViewState<C> extends State<PantryCategoriesView<C>> {
   static const double _desktopBreakpoint = 900;
   static const double _wideLayoutBreakpoint = 1180;
-  static const double _contentMaxWidth = 1440;
 
   late final TextEditingController _searchController;
   _CategoryDescriptionFilter _descriptionFilter =
@@ -96,34 +102,51 @@ class _PantryCategoriesViewState<C> extends State<PantryCategoriesView<C>> {
     );
 
     return Scaffold(
-      appBar: widget.showAppBar
-          ? AppBar(
-              leading: const BackButton(),
-              title: Text(
-                _strings.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            )
-          : null,
+      backgroundColor: Colors.transparent,
       floatingActionButton: showDesktopAddButton
           ? null
-          : FloatingActionButton(
-              tooltip: _strings.addTooltip,
+          : HFab(
+              label: _strings.addTooltip,
               onPressed: () => _showCreateForm(context),
-              child: const Icon(Icons.add),
             ),
-      body: SafeArea(
-        top: !widget.showAppBar,
-        child: HoomiOneUiResponsiveContent(
-          maxWidth: _contentMaxWidth,
-          child: _buildBody(
-            context: context,
-            visibleCategories: visibleCategories,
-            showDesktopAddButton: showDesktopAddButton,
+      body: BackdropGroup(
+        // Without our own top bar the content must clear the status bar.
+        child: SafeArea(
+          top: !widget.showAppBar,
+          bottom: false,
+          child: Column(
+            children: [
+              if (widget.showAppBar) shellTopBar(context),
+              Expanded(
+                child: _buildBody(
+                  context: context,
+                  visibleCategories: visibleCategories,
+                  showDesktopAddButton: showDesktopAddButton,
+                ),
+              ),
+            ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _title() => BigTitle(title: _strings.title, module: _config.module);
+
+  /// Loading / error / empty states keep the title (and the top bar above)
+  /// so the user is never stuck.
+  Widget _stateBody(BuildContext context, Widget child) {
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(side, 4, side, 40),
+      children: [
+        _title(),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 320),
+          child: child,
+        ),
+      ],
     );
   }
 
@@ -136,113 +159,172 @@ class _PantryCategoriesViewState<C> extends State<PantryCategoriesView<C>> {
     final l10n = AppLocalizations.of(context)!;
 
     if (data.isLoading && data.categories.isEmpty) {
-      return LoadingView(
-        message: _strings.loading,
-        semanticsLabel: _strings.loading,
+      return _stateBody(
+        context,
+        LoadingView(
+          message: _strings.loading,
+          semanticsLabel: _strings.loading,
+        ),
       );
     }
 
     if (data.isFailure && data.categories.isEmpty) {
-      return ErrorView(
-        message: _strings.loadError,
-        retryLabel: l10n.retry,
-        onRetry: _actions.load,
+      return _stateBody(
+        context,
+        ErrorView(
+          message: _strings.loadError,
+          retryLabel: l10n.retry,
+          onRetry: _actions.load,
+        ),
       );
     }
 
     if (data.categories.isEmpty) {
-      return EmptyStateView(
-        icon: Icons.category_outlined,
-        title: _strings.empty,
-        subtitle: _strings.emptyBody,
-        action: FilledButton.icon(
-          onPressed: () => _showCreateForm(context),
-          icon: const Icon(Icons.add),
-          label: Text(_strings.addLabel),
+      return _stateBody(
+        context,
+        EmptyStateView(
+          icon: Icons.category_rounded,
+          title: _strings.empty,
+          subtitle: _strings.emptyBody,
+          action: HButton(
+            onPressed: () => _showCreateForm(context),
+            icon: Icons.add_rounded,
+            label: _strings.addLabel,
+          ),
         ),
       );
     }
 
-    return Column(
-      children: [
-        if (data.isLoading) const LinearProgressIndicator(minHeight: 2),
-        if (data.isFailure)
-          HoomiInlineErrorBanner(
-            message: _strings.loadError,
-            retryLabel: l10n.retry,
-            onRetry: _actions.load,
+    final side = pantryGutter(MediaQuery.sizeOf(context).width);
+    final gutter = EdgeInsets.symmetric(horizontal: side);
+
+    return RefreshIndicator(
+      onRefresh: _actions.load,
+      child: CustomScrollView(
+        key: PageStorageKey('${_config.storageKeyPrefix}-scroll'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverPadding(
+            padding: gutter.copyWith(top: 4),
+            sliver: SliverToBoxAdapter(child: _title()),
           ),
-        _CategoriesToolbar(
-          strings: _strings,
-          horizontalInset: _config.horizontalInset,
-          isLoading: data.isLoading,
-          sortAscending: data.sortAscending,
-          searchController: _searchController,
-          resultCount: visibleCategories.length,
-          descriptionFilter: _descriptionFilter,
-          viewMode: _viewMode,
-          showAddButton: showDesktopAddButton,
-          onSearchChanged: _actions.setSearch,
-          onClearSearch: _clearSearch,
-          onDescriptionFilterChanged: (filter) {
-            setState(() => _descriptionFilter = filter);
-          },
-          onViewModeChanged: (mode) {
-            setState(() => _viewMode = mode);
-          },
-          onToggleSort: _actions.toggleSort,
-          onRefresh: _actions.load,
-          onAdd: () => _showCreateForm(context),
-        ),
-        Expanded(
-          child: AnimatedSwitcher(
-            duration: HoomiOneUi.motionDuration(
-              context,
-              const Duration(milliseconds: 220),
+          if (data.isLoading)
+            const SliverToBoxAdapter(
+              child: LinearProgressIndicator(minHeight: 2),
             ),
-            reverseDuration: HoomiOneUi.motionDuration(
-              context,
-              const Duration(milliseconds: 160),
+          if (data.isFailure)
+            SliverPadding(
+              padding: gutter,
+              sliver: SliverToBoxAdapter(
+                child: HoomiInlineErrorBanner(
+                  message: _strings.loadError,
+                  retryLabel: l10n.retry,
+                  onRetry: _actions.load,
+                ),
+              ),
             ),
-            switchInCurve: Curves.easeOutCubic,
-            switchOutCurve: Curves.easeInCubic,
-            transitionBuilder: (child, animation) {
-              final offset = Tween<Offset>(
-                begin: const Offset(0, 0.025),
-                end: Offset.zero,
-              ).animate(animation);
-              return FadeTransition(
-                opacity: animation,
-                child: SlideTransition(position: offset, child: child),
-              );
-            },
-            child: visibleCategories.isEmpty
-                ? _FilteredEmptyState(
-                    key: _config.filteredEmptyKey,
-                    strings: _strings,
-                    query: data.searchQuery,
-                    hasDescriptionFilter:
-                        _descriptionFilter != _CategoryDescriptionFilter.all,
-                    onClear: _clearSearchAndFilters,
-                  )
-                : _CategoryResults<C>(
-                    key: ValueKey(
-                      '${_viewMode.name}-${visibleCategories.length}',
+          SliverPadding(
+            padding: gutter,
+            sliver: SliverToBoxAdapter(
+              child: _CategoriesToolbar(
+                strings: _strings,
+                isLoading: data.isLoading,
+                sortAscending: data.sortAscending,
+                searchController: _searchController,
+                resultCount: visibleCategories.length,
+                descriptionFilter: _descriptionFilter,
+                viewMode: _viewMode,
+                showAddButton: showDesktopAddButton,
+                onSearchChanged: _actions.setSearch,
+                onClearSearch: _clearSearch,
+                onDescriptionFilterChanged: (filter) {
+                  setState(() => _descriptionFilter = filter);
+                },
+                onViewModeChanged: (mode) {
+                  setState(() => _viewMode = mode);
+                },
+                onToggleSort: _actions.toggleSort,
+                onRefresh: _actions.load,
+                onAdd: () => _showCreateForm(context),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: gutter.copyWith(top: 12, bottom: 96),
+            sliver: visibleCategories.isEmpty
+                ? SliverToBoxAdapter(
+                    child: _FilteredEmptyState(
+                      key: _config.filteredEmptyKey,
+                      strings: _strings,
+                      query: data.searchQuery,
+                      hasDescriptionFilter:
+                          _descriptionFilter != _CategoryDescriptionFilter.all,
+                      onClear: _clearSearchAndFilters,
                     ),
-                    config: _config,
-                    strings: _strings,
-                    categories: visibleCategories,
-                    viewMode: _viewMode,
-                    sortAscending: data.sortAscending,
-                    onRefresh: _actions.load,
-                    onEdit: (category) => _showEditForm(context, category),
-                    onDelete: (category) => _showDeleteSheet(context, category),
-                    onToggleSort: _actions.toggleSort,
-                  ),
+                  )
+                : _results(visibleCategories, data.sortAscending),
           ),
-        ),
-      ],
+        ],
+      ),
     );
+  }
+
+  Widget _results(List<C> categories, bool sortAscending) {
+    return switch (_viewMode) {
+      _CategoryViewMode.list => SliverList.separated(
+        key: PageStorageKey('${_config.storageKeyPrefix}-list'),
+        itemCount: categories.length,
+        separatorBuilder: (_, _) => const SizedBox(height: 10),
+        itemBuilder: (context, index) {
+          final category = categories[index];
+          return RepaintBoundary(
+            child: _config.rowBuilder(
+              context,
+              category,
+              () => _showEditForm(context, category),
+              () => _showDeleteSheet(context, category),
+            ),
+          );
+        },
+      ),
+      _CategoryViewMode.grid => SliverGrid.builder(
+        key: PageStorageKey('${_config.storageKeyPrefix}-grid'),
+        // Fixed-height cards must grow with the text or they overflow.
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 360,
+          mainAxisExtent:
+              184 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+        ),
+        itemCount: categories.length,
+        itemBuilder: (context, index) {
+          final category = categories[index];
+          return RepaintBoundary(
+            child: _CategoryGridCard(
+              strings: _strings,
+              module: _config.module,
+              name: _config.nameOf(category),
+              description: _config.descriptionOf(category),
+              onTap: () => _showEditForm(context, category),
+              onEdit: () => _showEditForm(context, category),
+              onDelete: () => _showDeleteSheet(context, category),
+            ),
+          );
+        },
+      ),
+      _CategoryViewMode.table => SliverToBoxAdapter(
+        child: _CategoryTable<C>(
+          config: _config,
+          strings: _strings,
+          categories: categories,
+          sortAscending: sortAscending,
+          onEdit: (category) => _showEditForm(context, category),
+          onDelete: (category) => _showDeleteSheet(context, category),
+          onToggleSort: _actions.toggleSort,
+        ),
+      ),
+    };
   }
 
   List<C> _applyDescriptionFilter(
@@ -342,11 +424,6 @@ class _PantryCategoriesViewState<C> extends State<PantryCategoriesView<C>> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiOneUi.focusBlockRadius),
-        ),
-      ),
       builder: (_) => form,
     );
   }
@@ -357,11 +434,6 @@ class _PantryCategoriesViewState<C> extends State<PantryCategoriesView<C>> {
       context: context,
       useSafeArea: true,
       showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiOneUi.focusBlockRadius),
-        ),
-      ),
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.category_outlined,
         title: _strings.deleteTitle,
@@ -390,7 +462,6 @@ class _PantryCategoriesViewState<C> extends State<PantryCategoriesView<C>> {
 class _CategoriesToolbar extends StatelessWidget {
   const _CategoriesToolbar({
     required this.strings,
-    required this.horizontalInset,
     required this.isLoading,
     required this.sortAscending,
     required this.searchController,
@@ -408,7 +479,6 @@ class _CategoriesToolbar extends StatelessWidget {
   });
 
   final PantryCategoriesStrings strings;
-  final double horizontalInset;
   final bool isLoading;
   final bool sortAscending;
   final TextEditingController searchController;
@@ -426,7 +496,7 @@ class _CategoriesToolbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -435,258 +505,160 @@ class _CategoriesToolbar extends StatelessWidget {
         final isCompact = constraints.maxWidth < 760 * scale;
         final showExpandedControls = constraints.maxWidth >= 1040 * scale;
 
-        return Padding(
-          padding: EdgeInsets.fromLTRB(
-            horizontalInset,
-            HoomiOneUi.sectionSpacing,
-            horizontalInset,
-            8,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Flex(
-                direction: isCompact ? Axis.vertical : Axis.horizontal,
-                crossAxisAlignment: isCompact
-                    ? CrossAxisAlignment.stretch
-                    : CrossAxisAlignment.center,
-                children: [
-                  if (isCompact)
-                    _SearchField(
-                      strings: strings,
-                      controller: searchController,
-                      onChanged: onSearchChanged,
-                      onClear: onClearSearch,
-                    )
-                  else
-                    Expanded(
-                      child: _SearchField(
-                        strings: strings,
-                        controller: searchController,
-                        onChanged: onSearchChanged,
-                        onClear: onClearSearch,
-                      ),
-                    ),
-                  SizedBox(
-                    width: isCompact ? 0 : HoomiSpacing.md,
-                    height: isCompact ? HoomiSpacing.sm : 0,
-                  ),
-                  if (isCompact)
-                    _CompactToolbarActions(
-                      strings: strings,
-                      isLoading: isLoading,
-                      sortAscending: sortAscending,
-                      descriptionFilter: descriptionFilter,
-                      viewMode: viewMode,
-                      onDescriptionFilterChanged: onDescriptionFilterChanged,
-                      onViewModeChanged: onViewModeChanged,
-                      onToggleSort: onToggleSort,
-                      onRefresh: onRefresh,
-                    )
-                  else ...[
-                    _DescriptionFilterMenu(
-                      strings: strings,
-                      value: descriptionFilter,
-                      onChanged: onDescriptionFilterChanged,
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    IconButton(
-                      tooltip: sortAscending
-                          ? strings.sortDescending
-                          : strings.sortAscending,
-                      onPressed: onToggleSort,
-                      icon: Icon(
-                        sortAscending
-                            ? Icons.sort_by_alpha_outlined
-                            : Icons.sort_by_alpha,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: strings.refresh,
-                      onPressed: isLoading ? null : onRefresh,
-                      icon: const Icon(Icons.refresh_outlined),
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    if (showExpandedControls)
-                      _ViewSegmentedButton(
-                        strings: strings,
-                        value: viewMode,
-                        onChanged: onViewModeChanged,
-                      )
-                    else
-                      _ViewModeMenu(
-                        strings: strings,
-                        value: viewMode,
-                        onChanged: onViewModeChanged,
-                      ),
-                    if (showAddButton) ...[
-                      const SizedBox(width: HoomiSpacing.md),
-                      FilledButton.icon(
-                        onPressed: onAdd,
-                        icon: const Icon(Icons.add),
-                        label: Text(strings.addLabel),
-                      ),
-                    ],
-                  ],
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      strings.count(resultCount),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.inkSoft,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  if (descriptionFilter != _CategoryDescriptionFilter.all)
-                    if (isCompact)
-                      IconButton(
-                        tooltip: strings.clearFilters,
-                        onPressed: () => onDescriptionFilterChanged(
-                          _CategoryDescriptionFilter.all,
-                        ),
-                        icon: const Icon(Icons.filter_alt_off_outlined),
-                      )
-                    else
-                      FilledButton.tonalIcon(
-                        onPressed: () => onDescriptionFilterChanged(
-                          _CategoryDescriptionFilter.all,
-                        ),
-                        icon: const Icon(
-                          Icons.filter_alt_off_outlined,
-                          size: 18,
-                        ),
-                        label: Text(strings.clearFilters),
-                      ),
-                ],
-              ),
-            ],
-          ),
+        final search = PantrySearchField(
+          controller: searchController,
+          hint: strings.searchHint,
+          label: strings.searchHint,
+          clearTooltip: strings.clearSearch,
+          onChanged: onSearchChanged,
+          onClear: onClearSearch,
         );
-      },
-    );
-  }
-}
-
-class _SearchField extends StatelessWidget {
-  const _SearchField({
-    required this.strings,
-    required this.controller,
-    required this.onChanged,
-    required this.onClear,
-  });
-
-  final PantryCategoriesStrings strings;
-  final TextEditingController controller;
-  final ValueChanged<String> onChanged;
-  final VoidCallback onClear;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final radius = BorderRadius.circular(HoomiOneUi.mediumGridRadius);
-
-    return ValueListenableBuilder<TextEditingValue>(
-      valueListenable: controller,
-      builder: (context, value, _) {
-        return TextField(
-          controller: controller,
-          textInputAction: TextInputAction.search,
-          onChanged: onChanged,
-          decoration: InputDecoration(
-            hintText: strings.searchHint,
-            hintStyle: TextStyle(color: colors.inkMuted),
-            prefixIcon: const Icon(Icons.search_outlined),
-            suffixIcon: value.text.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: strings.clearSearch,
-                    onPressed: onClear,
-                    icon: const Icon(Icons.close),
-                  ),
-            filled: true,
-            fillColor: colors.surfaceAlt,
-            border: OutlineInputBorder(
-              borderRadius: radius,
-              borderSide: BorderSide(color: colors.hairlineSoft),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: radius,
-              borderSide: BorderSide(color: colors.hairlineSoft),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: radius,
-              borderSide: BorderSide(color: colors.accent, width: 1.5),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _CompactToolbarActions extends StatelessWidget {
-  const _CompactToolbarActions({
-    required this.strings,
-    required this.isLoading,
-    required this.sortAscending,
-    required this.descriptionFilter,
-    required this.viewMode,
-    required this.onDescriptionFilterChanged,
-    required this.onViewModeChanged,
-    required this.onToggleSort,
-    required this.onRefresh,
-  });
-
-  final PantryCategoriesStrings strings;
-  final bool isLoading;
-  final bool sortAscending;
-  final _CategoryDescriptionFilter descriptionFilter;
-  final _CategoryViewMode viewMode;
-  final ValueChanged<_CategoryDescriptionFilter> onDescriptionFilterChanged;
-  final ValueChanged<_CategoryViewMode> onViewModeChanged;
-  final VoidCallback onToggleSort;
-  final VoidCallback onRefresh;
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
+        final controls = <Widget>[
           _DescriptionFilterMenu(
             strings: strings,
             value: descriptionFilter,
             onChanged: onDescriptionFilterChanged,
-            compact: true,
+            compact: isCompact,
           ),
-          const SizedBox(width: HoomiSpacing.xs),
-          IconButton.outlined(
-            tooltip: sortAscending
+          HIconButton(
+            icon: sortAscending
+                ? Icons.arrow_downward_rounded
+                : Icons.arrow_upward_rounded,
+            label: sortAscending
                 ? strings.sortDescending
                 : strings.sortAscending,
+            size: 48,
             onPressed: onToggleSort,
-            icon: Icon(
-              sortAscending ? Icons.arrow_downward : Icons.arrow_upward,
+          ),
+          if (showExpandedControls)
+            HoomiViewToggle<_CategoryViewMode>(
+              options: [
+                for (final mode in _CategoryViewMode.values)
+                  HoomiViewOption<_CategoryViewMode>(
+                    value: mode,
+                    icon: _viewModeIcon(mode),
+                    label: _viewModeLabel(strings, mode),
+                  ),
+              ],
+              selected: viewMode,
+              showLabels: true,
+              onChanged: onViewModeChanged,
+            )
+          else
+            _ViewModeMenu(
+              strings: strings,
+              value: viewMode,
+              onChanged: onViewModeChanged,
             ),
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-          _ViewModeMenu(
-            strings: strings,
-            value: viewMode,
-            onChanged: onViewModeChanged,
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-          IconButton(
-            tooltip: strings.refresh,
+          HIconButton(
+            icon: Icons.refresh_rounded,
+            label: strings.refresh,
+            size: 48,
             onPressed: isLoading ? null : onRefresh,
-            icon: const Icon(Icons.refresh_outlined),
           ),
-        ],
+        ];
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (isCompact) ...[
+              search,
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: controls,
+              ),
+            ] else
+              Row(
+                children: [
+                  Expanded(child: search),
+                  for (final control in controls) ...[
+                    const SizedBox(width: 8),
+                    control,
+                  ],
+                  if (showAddButton) ...[
+                    const SizedBox(width: 12),
+                    HButton(
+                      onPressed: onAdd,
+                      icon: Icons.add_rounded,
+                      label: strings.addLabel,
+                    ),
+                  ],
+                ],
+              ),
+            if (isCompact && showAddButton) ...[
+              const SizedBox(height: 10),
+              HButton(
+                onPressed: onAdd,
+                icon: Icons.add_rounded,
+                label: strings.addLabel,
+              ),
+            ],
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    strings.count(resultCount),
+                    style: hText(
+                      context,
+                      14,
+                      weight: FontWeight.w600,
+                      color: g.inkSoft,
+                    ),
+                  ),
+                ),
+                if (descriptionFilter != _CategoryDescriptionFilter.all)
+                  if (isCompact)
+                    HIconButton(
+                      icon: Icons.filter_alt_off_rounded,
+                      label: strings.clearFilters,
+                      size: 48,
+                      onPressed: () => onDescriptionFilterChanged(
+                        _CategoryDescriptionFilter.all,
+                      ),
+                    )
+                  else
+                    HButton.tonal(
+                      small: true,
+                      onPressed: () => onDescriptionFilterChanged(
+                        _CategoryDescriptionFilter.all,
+                      ),
+                      icon: Icons.filter_alt_off_rounded,
+                      label: strings.clearFilters,
+                    ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Round glass icon for use as the `child` of a [PopupMenuButton] (which
+/// owns the tap), 48 px like [HIconButton].
+class _GlassCircle extends StatelessWidget {
+  const _GlassCircle({required this.icon, this.active = false});
+
+  final IconData icon;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glass;
+    final circle = BorderRadius.circular(999);
+    return GlassSurface(
+      decoration: active
+          ? BoxDecoration(color: g.accentSoft, borderRadius: circle)
+          : g.bar.copyWith(borderRadius: circle),
+      blur: active ? 0 : g.barBlur,
+      child: SizedBox(
+        width: 48,
+        height: 48,
+        child: Icon(icon, size: 22, color: active ? g.accentText : g.ink),
       ),
     );
   }
@@ -707,8 +679,11 @@ class _DescriptionFilterMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final g = context.glass;
     final isActive = value != _CategoryDescriptionFilter.all;
+    final icon = isActive
+        ? Icons.filter_alt_rounded
+        : Icons.filter_alt_outlined;
 
     return PopupMenuButton<_CategoryDescriptionFilter>(
       tooltip: strings.filtersTooltip,
@@ -725,10 +700,15 @@ class _DescriptionFilterMenu extends StatelessWidget {
                       ? Icons.radio_button_checked
                       : Icons.radio_button_unchecked,
                   size: 20,
-                  color: filter == value ? colorScheme.primary : null,
+                  color: filter == value ? g.accentText : null,
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
-                Text(_descriptionFilterLabel(strings, filter)),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    _descriptionFilterLabel(strings, filter),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ),
           ),
@@ -736,37 +716,42 @@ class _DescriptionFilterMenu extends StatelessWidget {
       child: Semantics(
         button: true,
         label: strings.filtersTooltip,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-          decoration: BoxDecoration(
-            color: isActive ? colorScheme.secondaryContainer : null,
-            border: Border.all(
-              color: isActive
-                  ? colorScheme.secondary
-                  : colorScheme.outlineVariant,
-            ),
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-          ),
-          child: compact
-              ? Icon(
-                  isActive ? Icons.filter_alt : Icons.filter_alt_outlined,
-                  size: 20,
-                )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      isActive ? Icons.filter_alt : Icons.filter_alt_outlined,
-                      size: 20,
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Text(_descriptionFilterLabel(strings, value)),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    const Icon(Icons.arrow_drop_down, size: 20),
-                  ],
+        child: compact
+            ? _GlassCircle(icon: icon, active: isActive)
+            : GlassSurface(
+                decoration:
+                    (isActive ? BoxDecoration(color: g.accentSoft) : g.bar)
+                        .copyWith(borderRadius: BorderRadius.circular(999)),
+                blur: isActive ? 0 : g.barBlur,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 10, 0),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        icon,
+                        size: 20,
+                        color: isActive ? g.accentText : g.ink,
+                      ),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          _descriptionFilterLabel(strings, value),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: hText(context, 14, weight: FontWeight.w700),
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_drop_down_rounded,
+                        size: 22,
+                        color: g.inkSoft,
+                      ),
+                    ],
+                  ),
                 ),
-        ),
+              ),
       ),
     );
   }
@@ -789,7 +774,6 @@ class _ViewModeMenu extends StatelessWidget {
       tooltip: strings.viewTooltip,
       initialValue: value,
       onSelected: onChanged,
-      icon: Icon(_viewModeIcon(value)),
       itemBuilder: (_) => [
         for (final mode in _CategoryViewMode.values)
           PopupMenuItem(
@@ -797,201 +781,21 @@ class _ViewModeMenu extends StatelessWidget {
             child: Row(
               children: [
                 Icon(_viewModeIcon(mode), size: 20),
-                const SizedBox(width: HoomiSpacing.sm),
-                Text(_viewModeLabel(strings, mode)),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    _viewModeLabel(strings, mode),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ),
           ),
       ],
-    );
-  }
-}
-
-class _ViewSegmentedButton extends StatelessWidget {
-  const _ViewSegmentedButton({
-    required this.strings,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final PantryCategoriesStrings strings;
-  final _CategoryViewMode value;
-  final ValueChanged<_CategoryViewMode> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: strings.viewTooltip,
-      child: SegmentedButton<_CategoryViewMode>(
-        showSelectedIcon: false,
-        selected: {value},
-        onSelectionChanged: (selection) => onChanged(selection.first),
-        segments: [
-          for (final mode in _CategoryViewMode.values)
-            ButtonSegment(
-              value: mode,
-              icon: Icon(_viewModeIcon(mode), size: 18),
-              label: Text(_viewModeLabel(strings, mode)),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CategoryResults<C> extends StatelessWidget {
-  const _CategoryResults({
-    super.key,
-    required this.config,
-    required this.strings,
-    required this.categories,
-    required this.viewMode,
-    required this.sortAscending,
-    required this.onRefresh,
-    required this.onEdit,
-    required this.onDelete,
-    required this.onToggleSort,
-  });
-
-  final PantryCategoriesConfig<C> config;
-  final PantryCategoriesStrings strings;
-  final List<C> categories;
-  final _CategoryViewMode viewMode;
-  final bool sortAscending;
-  final Future<void> Function() onRefresh;
-  final ValueChanged<C> onEdit;
-  final ValueChanged<C> onDelete;
-  final VoidCallback onToggleSort;
-
-  @override
-  Widget build(BuildContext context) {
-    return switch (viewMode) {
-      _CategoryViewMode.list => _CategoryListView<C>(
-        config: config,
-        categories: categories,
-        onRefresh: onRefresh,
-        onEdit: onEdit,
-        onDelete: onDelete,
-      ),
-      _CategoryViewMode.grid => _CategoryGridView<C>(
-        config: config,
-        strings: strings,
-        categories: categories,
-        onRefresh: onRefresh,
-        onEdit: onEdit,
-        onDelete: onDelete,
-      ),
-      _CategoryViewMode.table => _CategoryTableView<C>(
-        config: config,
-        strings: strings,
-        categories: categories,
-        sortAscending: sortAscending,
-        onRefresh: onRefresh,
-        onEdit: onEdit,
-        onDelete: onDelete,
-        onToggleSort: onToggleSort,
-      ),
-    };
-  }
-}
-
-class _CategoryListView<C> extends StatelessWidget {
-  const _CategoryListView({
-    required this.config,
-    required this.categories,
-    required this.onRefresh,
-    required this.onEdit,
-    required this.onDelete,
-  });
-
-  final PantryCategoriesConfig<C> config;
-  final List<C> categories;
-  final Future<void> Function() onRefresh;
-  final ValueChanged<C> onEdit;
-  final ValueChanged<C> onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: ListView.builder(
-        key: PageStorageKey('${config.storageKeyPrefix}-list'),
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
-          0,
-          HoomiSpacing.xs,
-          0,
-          HoomiOneUi.sectionSpacing,
-        ),
-        itemCount: categories.length,
-        itemBuilder: (context, index) {
-          final category = categories[index];
-          return RepaintBoundary(
-            child: config.rowBuilder(
-              context,
-              category,
-              () => onEdit(category),
-              () => onDelete(category),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _CategoryGridView<C> extends StatelessWidget {
-  const _CategoryGridView({
-    required this.config,
-    required this.strings,
-    required this.categories,
-    required this.onRefresh,
-    required this.onEdit,
-    required this.onDelete,
-  });
-
-  final PantryCategoriesConfig<C> config;
-  final PantryCategoriesStrings strings;
-  final List<C> categories;
-  final Future<void> Function() onRefresh;
-  final ValueChanged<C> onEdit;
-  final ValueChanged<C> onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: GridView.builder(
-        key: PageStorageKey('${config.storageKeyPrefix}-grid'),
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          config.horizontalInset,
-          HoomiSpacing.xs,
-          config.horizontalInset,
-          HoomiOneUi.sectionSpacing,
-        ),
-        // Fixed-height cards must grow with the text or they overflow.
-        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 360,
-          mainAxisExtent:
-              184 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
-          mainAxisSpacing: HoomiSpacing.md,
-          crossAxisSpacing: HoomiSpacing.md,
-        ),
-        itemCount: categories.length,
-        itemBuilder: (context, index) {
-          final category = categories[index];
-          return RepaintBoundary(
-            child: _CategoryGridCard(
-              strings: strings,
-              name: config.nameOf(category),
-              description: config.descriptionOf(category),
-              onTap: () => onEdit(category),
-              onEdit: () => onEdit(category),
-              onDelete: () => onDelete(category),
-            ),
-          );
-        },
+      child: Semantics(
+        button: true,
+        label: strings.viewTooltip,
+        child: _GlassCircle(icon: _viewModeIcon(value)),
       ),
     );
   }
@@ -1000,6 +804,7 @@ class _CategoryGridView<C> extends StatelessWidget {
 class _CategoryGridCard extends StatelessWidget {
   const _CategoryGridCard({
     required this.strings,
+    required this.module,
     required this.name,
     required this.description,
     required this.onTap,
@@ -1008,6 +813,7 @@ class _CategoryGridCard extends StatelessWidget {
   });
 
   final PantryCategoriesStrings strings;
+  final HoomiModule? module;
   final String name;
   final String description;
   final VoidCallback onTap;
@@ -1016,94 +822,66 @@ class _CategoryGridCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final colorScheme = theme.colorScheme;
+    final g = context.glass;
     final hasDescription = description.trim().isNotEmpty;
 
     return Semantics(
       button: true,
       label: name,
-      child: Card(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        clipBehavior: Clip.antiAlias,
-        color: colorScheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
-          side: BorderSide(color: colorScheme.outlineVariant),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: GlassCard(
+        onTap: onTap,
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: colorScheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusMd,
-                        ),
-                      ),
-                      child: Icon(
-                        Icons.category_outlined,
-                        color: colorScheme.onPrimaryContainer,
-                      ),
-                    ),
-                    const Spacer(),
-                    _CategoryActionsMenu(
-                      strings: strings,
-                      onEdit: onEdit,
-                      onDelete: onDelete,
-                    ),
-                  ],
+                HThumb(
+                  icon: Icons.category_rounded,
+                  hue: (module ?? HoomiModule.food).hue,
+                  size: 44,
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: HoomiOneUi.mainList(
-                    context,
-                  )?.copyWith(fontWeight: FontWeight.w500),
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Expanded(
-                  child: Text(
-                    hasDescription ? description : strings.noDescription,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: hasDescription ? colors.inkSoft : colors.inkMuted,
-                      fontStyle: hasDescription
-                          ? FontStyle.normal
-                          : FontStyle.italic,
-                    ),
-                  ),
+                const Spacer(),
+                _CategoryActionsMenu(
+                  strings: strings,
+                  onEdit: onEdit,
+                  onDelete: onDelete,
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 12),
+            Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: hText(context, 16, weight: FontWeight.w700),
+            ),
+            const SizedBox(height: 4),
+            Expanded(
+              child: Text(
+                hasDescription ? description : strings.noDescription,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: hText(
+                  context,
+                  13.5,
+                  color: hasDescription ? g.inkSoft : g.inkMuted,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _CategoryTableView<C> extends StatelessWidget {
-  const _CategoryTableView({
+class _CategoryTable<C> extends StatelessWidget {
+  const _CategoryTable({
     required this.config,
     required this.strings,
     required this.categories,
     required this.sortAscending,
-    required this.onRefresh,
     required this.onEdit,
     required this.onDelete,
     required this.onToggleSort,
@@ -1113,7 +891,6 @@ class _CategoryTableView<C> extends StatelessWidget {
   final PantryCategoriesStrings strings;
   final List<C> categories;
   final bool sortAscending;
-  final Future<void> Function() onRefresh;
   final ValueChanged<C> onEdit;
   final ValueChanged<C> onDelete;
   final VoidCallback onToggleSort;
@@ -1121,75 +898,52 @@ class _CategoryTableView<C> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-    final colorScheme = theme.colorScheme;
-    final headingStyle = theme.textTheme.bodyMedium?.copyWith(
-      color: colorScheme.onSurface,
-      fontWeight: FontWeight.w600,
+    final g = context.glass;
+    final headingStyle = hText(
+      context,
+      13.5,
+      weight: FontWeight.w700,
+      color: g.inkSoft,
     );
-    final inset = config.horizontalInset;
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final minimumWidth = constraints.maxWidth > 760
-            ? constraints.maxWidth - (inset * 2)
+            ? constraints.maxWidth
             : 760.0;
 
-        return RefreshIndicator(
-          onRefresh: onRefresh,
+        return GlassCard(
+          padding: EdgeInsets.zero,
           child: SingleChildScrollView(
-            key: PageStorageKey('${config.storageKeyPrefix}-table-vertical'),
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(
-              inset,
-              HoomiSpacing.xs,
-              inset,
-              HoomiOneUi.sectionSpacing,
-            ),
-            child: SingleChildScrollView(
-              key: PageStorageKey(
-                '${config.storageKeyPrefix}-table-horizontal',
-              ),
-              scrollDirection: Axis.horizontal,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minWidth: minimumWidth),
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  elevation: 0,
-                  clipBehavior: Clip.antiAlias,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiOneUi.mediumGridRadius,
+            key: PageStorageKey('${config.storageKeyPrefix}-table-horizontal'),
+            scrollDirection: Axis.horizontal,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minWidth: minimumWidth),
+              child: DataTable(
+                sortColumnIndex: 0,
+                sortAscending: sortAscending,
+                showCheckboxColumn: false,
+                headingRowColor: WidgetStatePropertyAll(g.field),
+                dataTextStyle: hText(context, 14, color: g.ink),
+                columns: [
+                  DataColumn(
+                    label: Text(l10n.name, style: headingStyle),
+                    onSort: (_, _) => onToggleSort(),
+                  ),
+                  DataColumn(
+                    label: Text(l10n.description, style: headingStyle),
+                  ),
+                  DataColumn(
+                    label: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Text(l10n.actions, style: headingStyle),
                     ),
-                    side: BorderSide(color: colorScheme.outlineVariant),
                   ),
-                  child: DataTable(
-                    sortColumnIndex: 0,
-                    sortAscending: sortAscending,
-                    showCheckboxColumn: false,
-                    headingRowColor: WidgetStateProperty.all(colors.surfaceAlt),
-                    columns: [
-                      DataColumn(
-                        label: Text(l10n.name, style: headingStyle),
-                        onSort: (_, _) => onToggleSort(),
-                      ),
-                      DataColumn(
-                        label: Text(l10n.description, style: headingStyle),
-                      ),
-                      DataColumn(
-                        label: Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: Text(l10n.actions, style: headingStyle),
-                        ),
-                      ),
-                    ],
-                    rows: [
-                      for (final category in categories)
-                        _buildRow(context, category, colors, colorScheme),
-                    ],
-                  ),
-                ),
+                ],
+                rows: [
+                  for (final category in categories)
+                    _buildRow(context, category),
+                ],
               ),
             ),
           ),
@@ -1198,13 +952,8 @@ class _CategoryTableView<C> extends StatelessWidget {
     );
   }
 
-  DataRow _buildRow(
-    BuildContext context,
-    C category,
-    HoomiColors colors,
-    ColorScheme colorScheme,
-  ) {
-    final textTheme = Theme.of(context).textTheme;
+  DataRow _buildRow(BuildContext context, C category) {
+    final g = context.glass;
     final description = config.descriptionOf(category);
     final hasDescription = description.trim().isNotEmpty;
 
@@ -1216,20 +965,14 @@ class _CategoryTableView<C> extends StatelessWidget {
             width: 220,
             child: Row(
               children: [
-                Icon(
-                  Icons.category_outlined,
-                  size: 20,
-                  color: colorScheme.primary,
-                ),
-                const SizedBox(width: HoomiSpacing.sm),
+                Icon(Icons.category_rounded, size: 20, color: g.accentText),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     config.nameOf(category),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: hText(context, 14, weight: FontWeight.w700),
                   ),
                 ),
               ],
@@ -1243,8 +986,10 @@ class _CategoryTableView<C> extends StatelessWidget {
               hasDescription ? description : strings.noDescription,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: textTheme.bodySmall?.copyWith(
-                color: hasDescription ? colors.inkSoft : colors.inkMuted,
+              style: hText(
+                context,
+                13.5,
+                color: hasDescription ? g.inkSoft : g.inkMuted,
               ),
             ),
           ),
@@ -1261,7 +1006,7 @@ class _CategoryTableView<C> extends StatelessWidget {
               IconButton(
                 tooltip: strings.deleteAction,
                 onPressed: () => onDelete(category),
-                color: colors.danger,
+                color: g.danger.fg,
                 icon: const Icon(Icons.delete_outline),
               ),
             ],
@@ -1286,7 +1031,7 @@ class _CategoryActionsMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
 
     return PopupMenuButton<_CategoryAction>(
       tooltip: l10n.actions,
@@ -1300,8 +1045,13 @@ class _CategoryActionsMenu extends StatelessWidget {
           child: Row(
             children: [
               const Icon(Icons.edit_outlined, size: 20),
-              const SizedBox(width: HoomiSpacing.sm),
-              Text(strings.editAction),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  strings.editAction,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
           ),
         ),
@@ -1309,17 +1059,20 @@ class _CategoryActionsMenu extends StatelessWidget {
           value: _CategoryAction.delete,
           child: Row(
             children: [
-              Icon(Icons.delete_outline, size: 20, color: colors.danger),
-              const SizedBox(width: HoomiSpacing.sm),
-              Text(
-                strings.deleteAction,
-                style: TextStyle(color: colors.danger),
+              Icon(Icons.delete_outline, size: 20, color: g.danger.fg),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  strings.deleteAction,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: g.danger.fg),
+                ),
               ),
             ],
           ),
         ),
       ],
-      icon: const Icon(Icons.more_horiz),
+      icon: Icon(Icons.more_horiz_rounded, color: g.inkSoft),
     );
   }
 }
@@ -1346,8 +1099,8 @@ class _FilteredEmptyState extends StatelessWidget {
 
     return EmptyStateView(
       icon: hasDescriptionFilter
-          ? Icons.filter_alt_off_outlined
-          : Icons.search_off_outlined,
+          ? Icons.filter_alt_off_rounded
+          : Icons.search_off_rounded,
       title: hasDescriptionFilter || !hasQuery
           ? strings.filteredEmpty
           : strings.noResults(query),
@@ -1355,10 +1108,10 @@ class _FilteredEmptyState extends StatelessWidget {
           ? strings.filteredEmptyBody
           : null,
       action: hasQuery || hasDescriptionFilter
-          ? FilledButton.icon(
+          ? HButton(
               onPressed: onClear,
-              icon: const Icon(Icons.filter_alt_off_outlined),
-              label: Text(strings.clearFilters),
+              icon: Icons.filter_alt_off_rounded,
+              label: strings.clearFilters,
             )
           : null,
     );

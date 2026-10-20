@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/hoomi_glass.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'food_list_enums.dart';
-import 'food_item_visuals.dart';
 
+/// Table-column choice, shown inside a [showGlassSheet] frame (title and
+/// close come from the frame). Name is always shown.
 class FoodColumnsSheet extends StatefulWidget {
   const FoodColumnsSheet({
     super.key,
@@ -33,107 +35,59 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
-    // Decorative icons cost ~40dp per row; drop them at large text so the
-    // labels keep a full word per line.
+    // Decorative icons cost room; drop them at large text so the labels
+    // keep a full word per line.
     final showIcons = MediaQuery.textScalerOf(context).scale(1) < 1.5;
 
-    return SafeArea(
-      top: false,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * 0.88,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text(
+          l10n.foodColumnsDescription,
+          style: hText(context, 14, color: g.inkSoft),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        const SizedBox(height: 14),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.xs,
-                HoomiSpacing.sm,
-                HoomiSpacing.sm,
+            for (final column in FoodTableColumn.values)
+              HChip(
+                icon: column == FoodTableColumn.name
+                    ? Icons.lock_outline_rounded
+                    : (showIcons ? column.icon : null),
+                label: column.label(l10n),
+                selected: _selectedColumns.contains(column),
+                // The name column is always shown.
+                onTap: column == FoodTableColumn.name
+                    ? null
+                    : () => setState(() {
+                        if (!_selectedColumns.remove(column)) {
+                          _selectedColumns.add(column);
+                        }
+                      }),
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        FoodHeading(
-                          l10n.foodColumnsTitle,
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.xs),
-                        Text(
-                          l10n.foodColumnsDescription,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: l10n.cancel,
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close),
-                  ),
-                ],
-              ),
-            ),
-            Divider(height: 1, color: colorScheme.outlineVariant),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-                children: <Widget>[
-                  for (final column in FoodTableColumn.values)
-                    CheckboxListTile(
-                      secondary: showIcons ? Icon(column.icon) : null,
-                      title: Text(column.label(l10n)),
-                      subtitle: column == FoodTableColumn.name
-                          ? Text(l10n.foodColumnsNameRequired)
-                          : null,
-                      value: _selectedColumns.contains(column),
-                      onChanged: column == FoodTableColumn.name
-                          ? null
-                          : (selected) {
-                              setState(() {
-                                if (selected == true) {
-                                  _selectedColumns.add(column);
-                                } else {
-                                  _selectedColumns.remove(column);
-                                }
-                              });
-                            },
-                    ),
-                ],
-              ),
-            ),
-            Divider(height: 1, color: colorScheme.outlineVariant),
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: FilledButton.icon(
-                onPressed: () {
-                  widget.onApply(
-                    Set<FoodTableColumn>.unmodifiable(_selectedColumns),
-                  );
-                  Navigator.of(context).pop();
-                },
-                icon: const Icon(Icons.check),
-                label: Text(l10n.apply),
-              ),
-            ),
           ],
         ),
-      ),
+        const SizedBox(height: 10),
+        Text(
+          l10n.foodColumnsNameRequired,
+          style: hText(context, 13, color: g.inkMuted),
+        ),
+        const SizedBox(height: 18),
+        HButton(
+          icon: Icons.check_rounded,
+          label: l10n.apply,
+          full: true,
+          onPressed: () {
+            widget.onApply(Set<FoodTableColumn>.unmodifiable(_selectedColumns));
+            Navigator.of(context).pop();
+          },
+        ),
+      ],
     );
   }
 }

@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/pantry/widgets/pantry_unit_dropdown.dart';
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../features/food/data/food_repository.dart';
@@ -426,7 +428,7 @@ class _RecipeIngredientEditDialogState
         else
           DecoratedBox(
             decoration: BoxDecoration(
-              color: colors.surfaceAlt,
+              color: context.glass.field,
               borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
             ),
             child: Padding(
@@ -445,14 +447,12 @@ class _RecipeIngredientEditDialogState
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  TextButton.icon(
+                  HButton.ghost(
                     onPressed: _submitting ? null : () => _pickLink(_linkKind),
-                    icon: const Icon(Icons.search_rounded),
-                    label: Text(
-                      _linkedId == null
-                          ? l10n.recipeIngredientPickLink
-                          : l10n.recipeIngredientChangeLink,
-                    ),
+                    icon: Icons.search_rounded,
+                    label: _linkedId == null
+                        ? l10n.recipeIngredientPickLink
+                        : l10n.recipeIngredientChangeLink,
                   ),
                   if (_linkedId != null)
                     IconButton(
@@ -495,30 +495,23 @@ class _RecipeIngredientEditDialogState
               : l10n.recipeIngredientAddTitle,
           content: content,
           actions: [
-            TextButton(
+            HButton.ghost(
               onPressed: _submitting ? null : () => Navigator.maybePop(context),
-              child: Text(l10n.recipeIngredientEditCancel),
+              label: l10n.recipeIngredientEditCancel,
             ),
             if (_canAddMore)
-              TextButton(
+              HButton.glass(
                 onPressed: _submitting ? null : () => _save(addAnother: true),
-                child: Text(l10n.recipeIngredientEditSaveAndAddAnother),
+                label: l10n.recipeIngredientEditSaveAndAddAnother,
               ),
-            FilledButton(
-              onPressed: _submitting ? null : _save,
-              child: _submitting
-                  ? SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        semanticsLabel: l10n.recipeCreateSaving,
-                      ),
-                    )
-                  : Text(
-                      _isEdit
-                          ? l10n.recipeIngredientSave
-                          : l10n.recipeIngredientAdd,
-                    ),
+            HButton(
+              loading: _submitting,
+              onPressed: _save,
+              label: _submitting
+                  ? l10n.recipeCreateSaving
+                  : (_isEdit
+                        ? l10n.recipeIngredientSave
+                        : l10n.recipeIngredientAdd),
             ),
           ],
         ),
@@ -562,16 +555,11 @@ class _LinkKindChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChoiceChip(
-      avatar: Icon(icon, size: 18),
-      label: Text(label),
+    return HChip(
+      icon: icon,
+      label: label,
       selected: selected,
-      materialTapTargetSize: MaterialTapTargetSize.padded,
-      onSelected: enabled
-          ? (value) {
-              if (value) onSelected(kind);
-            }
-          : null,
+      onTap: enabled ? () => onSelected(kind) : null,
     );
   }
 }

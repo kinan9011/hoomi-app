@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/recipes/ui/recipe_create_screen.dart';
@@ -390,10 +391,10 @@ void main() {
 
       expect(find.text('Could not save changes. Try again.'), findsOneWidget);
       expect(find.text('Renamed'), findsOneWidget);
-      final save = tester.widget<FilledButton>(
+      final save = tester.widget<HButton>(
         find.ancestor(
           of: find.text('Save changes'),
-          matching: find.byWidgetPredicate((w) => w is FilledButton),
+          matching: find.byType(HButton),
         ),
       );
       expect(save.onPressed, isNotNull);

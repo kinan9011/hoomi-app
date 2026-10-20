@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/theme/app_theme.dart';
 import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
@@ -14,6 +15,11 @@ void setRecipeTestSize(WidgetTester tester, Size size) {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 }
+
+/// The primary (filled) glass button, e.g. a modal's Save.
+Finder primaryHButton() => find.byWidgetPredicate(
+  (w) => w is HButton && w.kind == HButtonKind.primary,
+);
 
 /// Wraps [home] in the app theme, localizations and a [ProviderScope].
 Widget recipeTestApp({

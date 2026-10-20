@@ -148,6 +148,8 @@ class Routes {
     'id',
   ]);
   static String recipesDetailEdit_({required String id}) => '/recipes/$id/edit';
+  static const recipesCook = RouteRef('/recipes/:id/cook', <String>['id']);
+  static String recipesCook_({required String id}) => '/recipes/$id/cook';
   static const printingRoot = RouteRef('/3d-printing', []);
   static const String printingRoot_ = '/3d-printing';
   static const printingCreate = RouteRef('/3d-printing/create', []);
@@ -1384,6 +1386,20 @@ final routeManifest = <RouteSpec>[
     primary: false,
     premium: false,
     parent: 'recipesDetail',
+    params: <String>['id'],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'recipesCook',
+    path: '/recipes/:id/cook',
+    module: 'recipes',
+    screenFactory: (c, s) => screenFactories['recipesCook']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: false,
+    primary: false,
+    premium: false,
+    parent: 'recipesRoot',
     params: <String>['id'],
     redirectTo: null,
   ),

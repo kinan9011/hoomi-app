@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../shopping/data/shopping_lists_controller.dart';
 import '../../data/meal_plan_calendar_controller.dart';
@@ -282,11 +283,12 @@ class _MealPlanDateRangePickerState
               style: theme.textTheme.bodySmall,
             ),
           ),
-          TextButton(
+          HButton.ghost(
+            small: true,
             onPressed: () => ref
                 .read(mealPlanCalendarControllerProvider(_rangeKey).notifier)
                 .retry(),
-            child: Text(l10n.mealPlanRetry),
+            label: l10n.mealPlanRetry,
           ),
         ],
       );
@@ -303,12 +305,8 @@ class _MealPlanDateRangePickerState
       );
     }
 
-    return Container(
+    return GlassCard(
       padding: const EdgeInsets.all(HoomiSpacing.lg),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -353,14 +351,6 @@ class _MealPlanDateRangePickerState
                     labelText: l10n.mealPlanRangeLabel,
                     prefixIcon: const Icon(Icons.date_range_outlined),
                     enabled: !_busy,
-                    filled: true,
-                    fillColor: colors.surface,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusMd,
-                      ),
-                      borderSide: BorderSide.none,
-                    ),
                   ),
                   child: Text(rangeLabel),
                 ),
@@ -382,12 +372,6 @@ class _MealPlanDateRangePickerState
               decoration: InputDecoration(
                 labelText: l10n.recipeAddToShoppingList,
                 prefixIcon: const Icon(Icons.shopping_bag_outlined),
-                filled: true,
-                fillColor: colors.surface,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide: BorderSide.none,
-                ),
               ),
               items: [
                 for (final list in activeLists)
@@ -406,25 +390,14 @@ class _MealPlanDateRangePickerState
             child: summary,
           ),
           const SizedBox(height: HoomiSpacing.lg),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(48),
-            ),
-            icon: _busy
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.add_shopping_cart_outlined),
-            onPressed:
-                _busy ||
-                    rangeLoading ||
-                    effectiveListId == null ||
-                    counts.isEmpty
+          HButton(
+            full: true,
+            icon: Icons.add_shopping_cart_outlined,
+            loading: _busy,
+            onPressed: rangeLoading || effectiveListId == null || counts.isEmpty
                 ? null
                 : () => _submit(effectiveListId, counts),
-            label: Text(l10n.mealPlanAddToShoppingButton(counts.length)),
+            label: l10n.mealPlanAddToShoppingButton(counts.length),
           ),
         ],
       ),

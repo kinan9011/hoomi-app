@@ -9,6 +9,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 import 'supplies_formatters.dart';
 import 'supplies_list_enums.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/one_ui.dart';
 
 class SupplyTableView extends StatelessWidget {
@@ -258,102 +259,95 @@ class SupplyTableItemCard extends StatelessWidget {
         .where((column) => column != SupplyTableColumn.name)
         .toList(growable: false);
 
-    return Material(
-      color: theme.colorScheme.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
-        side: BorderSide(color: theme.colorScheme.outlineVariant),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: isBusy ? null : onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (item.icon.isNotEmpty) ...[
-                    Text(item.icon, style: const TextStyle(fontSize: 26)),
-                    const SizedBox(width: HoomiSpacing.sm),
-                  ],
-                  Expanded(
-                    child: Text(
-                      item.name,
-                      style: HoomiOneUi.mainList(
-                        context,
-                      )?.copyWith(fontWeight: FontWeight.w500),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      onTap: isBusy ? null : onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (item.icon.isNotEmpty) ...[
+                  Text(item.icon, style: const TextStyle(fontSize: 26)),
+                  const SizedBox(width: HoomiSpacing.sm),
+                ],
+                Expanded(
+                  child: Text(
+                    item.name,
+                    style: HoomiOneUi.mainList(
+                      context,
+                    )?.copyWith(fontWeight: FontWeight.w500),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  if (isBusy)
-                    const Padding(
-                      padding: EdgeInsets.all(HoomiSpacing.sm),
-                      child: SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    )
-                  else
-                    PopupMenuButton<_TableAction>(
-                      tooltip: l10n.actions,
-                      onSelected: (action) {
-                        switch (action) {
-                          case _TableAction.restock:
-                            onRestock();
-                            break;
-                          case _TableAction.edit:
-                            onEdit();
-                            break;
-                          case _TableAction.delete:
-                            onDelete();
-                            break;
-                        }
-                      },
-                      itemBuilder: (_) => [
-                        PopupMenuItem(
-                          value: _TableAction.restock,
-                          child: _ActionRow(
-                            icon: Icons.add_box_outlined,
-                            label: l10n.suppliesRestockAction,
-                            color: colors.success,
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: _TableAction.edit,
-                          child: _ActionRow(
-                            icon: Icons.edit_outlined,
-                            label: l10n.pantrySuppliesEditItemMenu,
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: _TableAction.delete,
-                          child: _ActionRow(
-                            icon: Icons.delete_outline,
-                            label: l10n.pantrySuppliesDeleteItemMenu,
-                            color: colors.danger,
-                          ),
-                        ),
-                      ],
+                ),
+                if (isBusy)
+                  const Padding(
+                    padding: EdgeInsets.all(HoomiSpacing.sm),
+                    child: SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
                     ),
+                  )
+                else
+                  PopupMenuButton<_TableAction>(
+                    tooltip: l10n.actions,
+                    onSelected: (action) {
+                      switch (action) {
+                        case _TableAction.restock:
+                          onRestock();
+                          break;
+                        case _TableAction.edit:
+                          onEdit();
+                          break;
+                        case _TableAction.delete:
+                          onDelete();
+                          break;
+                      }
+                    },
+                    itemBuilder: (_) => [
+                      PopupMenuItem(
+                        value: _TableAction.restock,
+                        child: _ActionRow(
+                          icon: Icons.add_box_outlined,
+                          label: l10n.suppliesRestockAction,
+                          color: colors.success,
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: _TableAction.edit,
+                        child: _ActionRow(
+                          icon: Icons.edit_outlined,
+                          label: l10n.pantrySuppliesEditItemMenu,
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: _TableAction.delete,
+                        child: _ActionRow(
+                          icon: Icons.delete_outline,
+                          label: l10n.pantrySuppliesDeleteItemMenu,
+                          color: colors.danger,
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+            if (visibleDetails.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              Wrap(
+                spacing: HoomiSpacing.lg,
+                runSpacing: HoomiSpacing.sm,
+                children: [
+                  for (final column in visibleDetails)
+                    _MobileDetail(item: item, column: column),
                 ],
               ),
-              if (visibleDetails.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                Wrap(
-                  spacing: HoomiSpacing.lg,
-                  runSpacing: HoomiSpacing.sm,
-                  children: [
-                    for (final column in visibleDetails)
-                      _MobileDetail(item: item, column: column),
-                  ],
-                ),
-              ],
             ],
-          ),
+          ],
         ),
       ),
     );

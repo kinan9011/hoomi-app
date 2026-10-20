@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/recipes/ui/meal_plan_calendar_screen.dart';
 import 'package:hoomi_app/features/recipes/ui/widgets/meal_plan_day_sheet.dart';
 import 'package:hoomi_app/features/recipes/ui/widgets/meal_plan_shared.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import 'meal_plan_fakes.dart';
@@ -35,17 +37,8 @@ Future<void> _pumpScreen(
   await tester.pumpAndSettle();
 }
 
-Future<void> _scrollTo(WidgetTester tester, Finder finder) =>
-    tester.scrollUntilVisible(
-      finder,
-      200,
-      scrollable: find
-          .descendant(
-            of: find.byType(CustomScrollView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
+Future<void> _scrollTo(WidgetTester tester, Finder finder) => tester
+    .scrollUntilVisible(finder, 200, scrollable: find.byType(Scrollable).first);
 
 void main() {
   group('meal plan date helpers', () {
@@ -123,14 +116,10 @@ void main() {
     expect(monthQuery.from, _monthStart(_today));
     expect(monthQuery.to, _monthEnd(_today));
 
-    // Own AppBar with title (deeper page; manifest chrome flags are false).
-    expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('Meal Plan'),
-      ),
-      findsOneWidget,
-    );
+    // Own glass top bar + BigTitle (deeper page; manifest chrome flags are
+    // false).
+    expect(find.byType(GlassTopBar), findsOneWidget);
+    expect(find.text('Meal Plan'), findsOneWidget);
     // Agenda shows both meals with slot labels and notes.
     await _scrollTo(tester, find.text('Lentil soup'));
     expect(find.text('Pancakes'), findsOneWidget);
@@ -166,13 +155,13 @@ void main() {
     expect(find.byTooltip('Nächste Woche'), findsOneWidget);
   });
 
-  testWidgets('load failure keeps the AppBar and retry reloads', (
+  testWidgets('load failure keeps the top bar and retry reloads', (
     tester,
   ) async {
     final repo = FakeMealPlanRepository()..failFetch = true;
     await _pumpScreen(tester, repo);
 
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(GlassTopBar), findsOneWidget);
     expect(find.text("Couldn't load this month"), findsOneWidget);
 
     repo.failFetch = false;
@@ -192,7 +181,10 @@ void main() {
     await _pumpScreen(tester, repo);
 
     expect(find.text('No meals planned this month'), findsOneWidget);
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Plan a meal'));
+    // Finder-only: the BigTitle pushes the panel below the fold, so scroll.
+    await tester.ensureVisible(find.widgetWithText(HButton, 'Plan a meal'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(HButton, 'Plan a meal'));
     await tester.pumpAndSettle();
 
     expect(find.byType(MealPlanDaySheet), findsOneWidget);
@@ -234,7 +226,7 @@ void main() {
     await _scrollTo(tester, oneRecipe);
     expect(oneRecipe, findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FloatingActionButton, 'Plan a meal'));
+    await tester.tap(find.widgetWithText(HFab, 'Plan a meal'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Recipe'));
     await tester.pumpAndSettle();

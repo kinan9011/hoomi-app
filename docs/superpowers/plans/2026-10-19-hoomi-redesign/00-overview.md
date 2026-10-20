@@ -25,7 +25,7 @@
 | 5 ✅ | `wave-05-home.md` | Home grid (icons / small / wide widgets), edit mode, drag reorder, block & add sheets, Today aggregator, legacy dashboard widgets as options | 4 |
 | 6 ✅ | `wave-06-search-scanner-notifications.md` | Search overlay, phone + desktop scanner, notifications inbox + prefs | 4 |
 | 7 ✅ | `wave-07-inventory-core.md` | Items list/detail/form, Rooms (locations) + room detail, Tags, Templates, Trash, item activity/lending | 5 |
-| 8 | `wave-08-food-and-shopping.md` | Pantry (food + supplies), food detail, shopping home + list + trip, recipes, recipe detail, cook mode | 5 |
+| 8 ✅ | `wave-08-food-and-shopping.md` | Pantry (food + supplies), food detail, shopping home + list + trip, recipes, recipe detail, cook mode | 5 |
 | 9 | `wave-09-money.md` | Money (expenses) hub + all 28 expenses screens, subscriptions, utilities, reports | 5 |
 | 10 | `wave-10-home-and-hobbies.md` | Maintenance + task detail, calendar, wardrobe (24 screens), 3D printing (13 screens) | 5 |
 | 11 | `wave-11-settings-account-onboarding.md` | More, Your apps, Look & feel, onboarding, auth, profile/security, all settings sub-screens, admin, payments, shared viewer | 4 |

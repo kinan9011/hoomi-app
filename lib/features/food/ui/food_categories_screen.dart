@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_categories_view.dart';
-import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
 import '../data/food_categories_controller.dart';
 import '../models/food_models.dart';
 import 'widgets/food_category_row.dart';
@@ -28,8 +28,7 @@ class FoodCategoriesScreen extends ConsumerWidget {
     ),
     storageKeyPrefix: 'food-category',
     filteredEmptyKey: const ValueKey('category-filtered-empty'),
-    // The rows are cards with this side margin; line the rest up with them.
-    horizontalInset: HoomiSpacing.md,
+    module: HoomiModule.food,
   );
 
   @override

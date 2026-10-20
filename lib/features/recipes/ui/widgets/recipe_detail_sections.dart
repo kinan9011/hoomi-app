@@ -4,7 +4,9 @@ import 'dart:ui' show DisplayFeature;
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../core/widgets/quill_editor.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -30,25 +32,30 @@ class RecipeDetailSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final g = context.glass;
     final trailing = action;
     final sub = subtitle;
+    // `SecTitle` spacing: 26 above, a 48 px row so actions keep their
+    // tap target.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const SizedBox(height: 18),
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Row(
             children: [
+              const SizedBox(width: 4),
               Expanded(
                 child: Semantics(
                   header: true,
                   child: Text(
                     title,
-                    style: textTheme.titleLarge?.copyWith(
-                      color: colors.ink,
-                      fontWeight: FontWeight.w700,
+                    style: hText(
+                      context,
+                      18,
+                      weight: FontWeight.w800,
+                      letterSpacing: -0.2,
                     ),
                   ),
                 ),
@@ -66,9 +73,12 @@ class RecipeDetailSection extends StatelessWidget {
           ),
         ),
         if (sub != null) ...[
-          DefaultTextStyle.merge(
-            style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-            child: sub,
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4),
+            child: DefaultTextStyle.merge(
+              style: hText(context, 13.5, color: g.inkSoft),
+              child: sub,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.xs),
         ],
@@ -99,19 +109,6 @@ class RecipeDetailSectionAction extends StatelessWidget {
       style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
       icon: Icon(icon, size: 20),
       label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-    );
-  }
-}
-
-class RecipeDetailSectionGap extends StatelessWidget {
-  const RecipeDetailSectionGap({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-      child: Divider(color: colors.hairlineSoft, height: 1),
     );
   }
 }
@@ -211,104 +208,8 @@ class RecipeDetailMetaChip extends StatelessWidget {
   }
 }
 
-class RecipeDetailStat {
-  const RecipeDetailStat({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-}
-
-/// Responsive grid of [RecipeDetailStat] tiles (2 or 3 per row).
-class RecipeDetailStatsGrid extends StatelessWidget {
-  const RecipeDetailStatsGrid({super.key, required this.stats});
-
-  final List<RecipeDetailStat> stats;
-
-  @override
-  Widget build(BuildContext context) {
-    if (stats.isEmpty) return const SizedBox.shrink();
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final count = constraints.maxWidth >= 520 ? 3 : 2;
-        const gap = HoomiSpacing.sm;
-        final tileWidth = math
-            .max(0.0, (constraints.maxWidth - (gap * (count - 1))) / count)
-            .toDouble();
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final stat in stats)
-              SizedBox(
-                width: tileWidth,
-                child: _StatTile(stat: stat),
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile({required this.stat});
-
-  final RecipeDetailStat stat;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-    return Semantics(
-      container: true,
-      label: '${stat.label}: ${stat.value}',
-      child: ExcludeSemantics(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.surfaceAlt,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.sm),
-            child: Row(
-              children: [
-                Icon(stat.icon, size: 20, color: colors.accentDeep),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        stat.label,
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                      Text(
-                        stat.value,
-                        style: textTheme.titleSmall?.copyWith(
-                          color: colors.ink,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// [-] 4 servings [+] stepper that scales the ingredient list.
+/// "Cooking for  −  4 servings  +" card (`hoomi-details1.jsx:229-234`)
+/// that scales the ingredient list, with a reset once changed.
 class RecipeDetailServingsScaler extends StatelessWidget {
   const RecipeDetailServingsScaler({
     super.key,
@@ -324,25 +225,25 @@ class RecipeDetailServingsScaler extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
     final scaled = servings != baseServings;
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: HoomiSpacing.xs,
-      children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.surfaceAlt,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+    return GlassCard(
+      flat: true,
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 8, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              IconButton(
-                tooltip: l10n.recipeDetailServingsDecrease,
+              Expanded(
+                child: Text(
+                  l10n.recipeDetailCookingFor,
+                  style: hText(context, 15, weight: FontWeight.w700),
+                ),
+              ),
+              HIconButton(
+                icon: Icons.remove_rounded,
+                label: l10n.recipeDetailServingsDecrease,
                 onPressed: servings > 1 ? () => onChanged(servings - 1) : null,
-                icon: const Icon(Icons.remove_rounded),
               ),
               // Flexible: at large text scales the label wraps instead of
               // pushing the + button off screen.
@@ -351,31 +252,34 @@ class RecipeDetailServingsScaler extends StatelessWidget {
                   liveRegion: true,
                   label: l10n.recipeDetailServingsCount(servings),
                   child: ExcludeSemantics(
-                    child: Text(
-                      l10n.recipeDetailServingsCount(servings),
-                      textAlign: TextAlign.center,
-                      style: textTheme.labelLarge?.copyWith(
-                        color: colors.ink,
-                        fontWeight: FontWeight.w700,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Text(
+                        l10n.recipeDetailServingsCount(servings),
+                        textAlign: TextAlign.center,
+                        style: hText(context, 16, weight: FontWeight.w800),
                       ),
                     ),
                   ),
                 ),
               ),
-              IconButton(
-                tooltip: l10n.recipeDetailServingsIncrease,
+              HIconButton(
+                icon: Icons.add_rounded,
+                label: l10n.recipeDetailServingsIncrease,
                 onPressed: servings < 99 ? () => onChanged(servings + 1) : null,
-                icon: const Icon(Icons.add_rounded),
               ),
             ],
           ),
-        ),
-        if (scaled)
-          TextButton(
-            onPressed: () => onChanged(baseServings),
-            child: Text(l10n.recipeDetailServingsReset(baseServings)),
-          ),
-      ],
+          if (scaled)
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                onPressed: () => onChanged(baseServings),
+                child: Text(l10n.recipeDetailServingsReset(baseServings)),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

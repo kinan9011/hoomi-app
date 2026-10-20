@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/recipe_detail_controller.dart';
 import '../../models/recipe_models.dart';
@@ -416,10 +417,10 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
                 ),
               ),
             ),
-            TextButton.icon(
+            HButton.ghost(
               onPressed: _submitting ? null : _addSubStep,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l10n.recipeStepAddSubStep),
+              icon: Icons.add_rounded,
+              label: l10n.recipeStepAddSubStep,
             ),
           ],
         ),
@@ -478,15 +479,11 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
           ],
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              onPressed: _uploading || _submitting ? null : _uploadPhoto,
-              icon: _uploading
-                  ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.add_photo_alternate_outlined),
-              label: Text(l10n.recipeStepUploadPhoto),
+            child: HButton.ghost(
+              loading: _uploading,
+              onPressed: _submitting ? null : _uploadPhoto,
+              icon: Icons.add_photo_alternate_outlined,
+              label: l10n.recipeStepUploadPhoto,
             ),
           ),
         ],
@@ -512,26 +509,21 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
           maxWidth: 680,
           content: content,
           actions: [
-            TextButton(
+            HButton.ghost(
               onPressed: _submitting ? null : () => Navigator.maybePop(context),
-              child: Text(l10n.recipeStepEditCancel),
+              label: l10n.recipeStepEditCancel,
             ),
             if (_canAddMore)
-              TextButton(
+              HButton.glass(
                 onPressed: _submitting ? null : () => _save(addAnother: true),
-                child: Text(l10n.recipeStepEditSaveAndAddAnother),
+                label: l10n.recipeStepEditSaveAndAddAnother,
               ),
-            FilledButton(
-              onPressed: _submitting ? null : _save,
-              child: _submitting
-                  ? SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        semanticsLabel: l10n.recipeCreateSaving,
-                      ),
-                    )
-                  : Text(_isEdit ? l10n.recipeStepSave : l10n.recipeStepAdd),
+            HButton(
+              loading: _submitting,
+              onPressed: _save,
+              label: _submitting
+                  ? l10n.recipeCreateSaving
+                  : (_isEdit ? l10n.recipeStepSave : l10n.recipeStepAdd),
             ),
           ],
         ),

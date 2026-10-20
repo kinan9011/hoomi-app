@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../features/_shared/module_definitions.dart';
+
 /// Builds one category row in the list view. The row's tap opens the edit
 /// form, like its edit action.
 typedef PantryCategoryRowBuilder<C> =
@@ -24,6 +26,7 @@ class PantryCategoriesConfig<C> {
     required this.storageKeyPrefix,
     required this.filteredEmptyKey,
     this.horizontalInset = 0,
+    this.module,
   });
 
   final String Function(C category) idOf;
@@ -41,6 +44,9 @@ class PantryCategoriesConfig<C> {
   /// their own side margin, so food insets the rest to line up with them;
   /// supplies rows run edge to edge.
   final double horizontalInset;
+
+  /// Module whose icon heads the screen title; none shows a plain title.
+  final HoomiModule? module;
 }
 
 /// The module's own wording for every label on the categories screen.

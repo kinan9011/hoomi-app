@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../core/widgets/quill_delta_codec.dart';
 import '../../../../core/widgets/quill_editor.dart';
 import '../../../../features/food/models/food_models.dart';
@@ -659,7 +661,6 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
               title: l10n.recipeCreateFieldNotes,
               subtitle: l10n.recipeCreateSectionNotesBody,
               initiallyExpanded: hasNotes,
-              showDivider: false,
               child: HoomiQuillEditor(
                 initialDelta: _notesDelta,
                 onChanged: (delta) {
@@ -678,6 +679,8 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
   }
 }
 
+/// Question-style label (`ItemNew` `lbl`, `hoomi-screens1.jsx:132`) above a
+/// glass card holding the section's fields.
 class _FormSection extends StatelessWidget {
   const _FormSection({
     required this.title,
@@ -691,39 +694,39 @@ class _FormSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.lg),
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 14, 4, 8),
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                style: hText(context, 14.5, weight: FontWeight.w800),
               ),
             ),
           ),
-          if (description != null) ...[
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              description!,
-              style: theme.textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+          if (description != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 8),
+              child: Text(
+                description!,
+                style: hText(context, 13.5, color: g.inkSoft),
+              ),
             ),
-          ],
-          const SizedBox(height: HoomiSpacing.md),
-          child,
-          const SizedBox(height: HoomiSpacing.lg),
-          Divider(color: colors.hairlineSoft, height: 1),
+          GlassCard(child: child),
         ],
       ),
     );
   }
 }
 
+/// The design's "More details" `ExpansionTile`: collapsed by default unless
+/// the section already has content.
 class _CollapsibleSection extends StatelessWidget {
   const _CollapsibleSection({
     required this.controller,
@@ -731,7 +734,6 @@ class _CollapsibleSection extends StatelessWidget {
     required this.subtitle,
     required this.child,
     required this.initiallyExpanded,
-    this.showDivider = true,
   });
 
   final ExpansibleController controller;
@@ -739,47 +741,42 @@ class _CollapsibleSection extends StatelessWidget {
   final String subtitle;
   final Widget child;
   final bool initiallyExpanded;
-  final bool showDivider;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-      child: Column(
-        children: [
-          Theme(
-            data: theme.copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
-              controller: controller,
-              initiallyExpanded: initiallyExpanded,
-              // Keep the fields alive while collapsed so typed values are
-              // still validated on save.
-              maintainState: true,
-              tilePadding: EdgeInsets.zero,
-              childrenPadding: const EdgeInsets.only(
-                top: HoomiSpacing.xs,
-                bottom: HoomiSpacing.md,
-              ),
-              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-              title: Text(
-                title,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              subtitle: Text(
-                subtitle,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.inkSoft,
-                ),
-              ),
-              children: [child],
+      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+      child: GlassCard(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: Theme(
+          data: theme.copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            controller: controller,
+            initiallyExpanded: initiallyExpanded,
+            // Keep the fields alive while collapsed so typed values are
+            // still validated on save.
+            maintainState: true,
+            tilePadding: const EdgeInsetsDirectional.fromSTEB(10, 0, 10, 0),
+            childrenPadding: const EdgeInsetsDirectional.fromSTEB(
+              10,
+              HoomiSpacing.xs,
+              10,
+              HoomiSpacing.md,
             ),
+            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+            title: Text(
+              title,
+              style: hText(context, 14.5, weight: FontWeight.w800),
+            ),
+            subtitle: Text(
+              subtitle,
+              style: hText(context, 13.5, color: g.inkSoft),
+            ),
+            children: [child],
           ),
-          if (showDivider) Divider(color: colors.hairlineSoft, height: 1),
-        ],
+        ),
       ),
     );
   }

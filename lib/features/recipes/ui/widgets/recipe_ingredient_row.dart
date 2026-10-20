@@ -48,6 +48,24 @@ String formatRecipeAmount(
   return unitLabel.isEmpty ? qty : '$qty $unitLabel';
 }
 
+/// [formatRecipeAmount] for servings scaled by [scale]. An amount that is
+/// not a number ("handful", stored with quantity 0) keeps its text and gets
+/// the factor appended like the design ("handful ×1.5"), never NaN.
+String scaledRecipeAmount(
+  AppLocalizations l10n,
+  String localeTag,
+  num quantity,
+  String unit,
+  double scale,
+) {
+  final amount = formatRecipeAmount(l10n, localeTag, quantity * scale, unit);
+  if (quantity > 0 || amount.isEmpty || (scale - 1).abs() < 0.001) {
+    return amount;
+  }
+  final factor = formatRecipeQuantity((scale * 10).round() / 10, localeTag);
+  return '$amount ×$factor';
+}
+
 /// One ingredient on the recipe detail screen: name, (scaled) amount, pantry
 /// availability and the linked pantry item with its stock.
 ///
@@ -62,6 +80,7 @@ class RecipeIngredientRow extends StatelessWidget {
     this.onTap,
     this.tapHint,
     this.trailing,
+    this.showPantryStatus = true,
   });
 
   final RecipeIngredientOut ingredient;
@@ -75,6 +94,10 @@ class RecipeIngredientRow extends StatelessWidget {
   final String? tapHint;
   final Widget? trailing;
 
+  /// False when no pantry module is usable: the availability and the linked
+  /// stock are hidden, like the readiness badge and banner.
+  final bool showPantryStatus;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -86,13 +109,14 @@ class RecipeIngredientRow extends StatelessWidget {
       colors,
       l10n,
     );
-    final amount = formatRecipeAmount(
+    final amount = scaledRecipeAmount(
       l10n,
       locale,
-      ingredient.quantity * scale,
+      ingredient.quantity,
       ingredient.unit,
+      scale,
     );
-    final stockLabel = _stockLabel(l10n, locale);
+    final stockLabel = showPantryStatus ? _stockLabel(l10n, locale) : null;
     final isChecked = checked ?? false;
     final nameStyle = textTheme.bodyLarge?.copyWith(
       color: isChecked ? colors.inkMuted : colors.ink,
@@ -103,7 +127,7 @@ class RecipeIngredientRow extends StatelessWidget {
     final semanticsLabel = [
       ingredient.name,
       if (amount.isNotEmpty) amount,
-      status.label,
+      if (showPantryStatus) status.label,
       if (ingredient.optional) l10n.recipeDetailIngredientOptional,
       ?stockLabel,
     ].join(', ');
@@ -115,7 +139,13 @@ class RecipeIngredientRow extends StatelessWidget {
               start: HoomiSpacing.sm,
               end: HoomiSpacing.md,
             ),
-            child: Icon(status.icon, size: 22, color: status.color),
+            child: showPantryStatus
+                ? Icon(status.icon, size: 22, color: status.color)
+                : Icon(
+                    Icons.fiber_manual_record_rounded,
+                    size: 10,
+                    color: colors.inkMuted,
+                  ),
           );
 
     final content = Column(
@@ -148,7 +178,8 @@ class RecipeIngredientRow extends StatelessWidget {
             runSpacing: 2,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              _StatusLabel(label: status.label, color: status.color),
+              if (showPantryStatus)
+                _StatusLabel(label: status.label, color: status.color),
               if (ingredient.optional)
                 _StatusLabel(
                   label: l10n.recipeDetailIngredientOptional,
@@ -222,12 +253,12 @@ class RecipeIngredientRow extends StatelessWidget {
     'available' => (
       color: colors.success,
       icon: Icons.check_circle_rounded,
-      label: l10n.recipeDetailIngredientAvailable,
+      label: l10n.recipeDetailInPantry,
     ),
     'missing' => (
-      color: colors.danger,
-      icon: Icons.remove_circle_outline_rounded,
-      label: l10n.recipeDetailIngredientMissing,
+      color: colors.warning,
+      icon: Icons.remove_shopping_cart_rounded,
+      label: l10n.recipeDetailNotAtHome,
     ),
     'unit-mismatch' => (
       color: colors.warning,

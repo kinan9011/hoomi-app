@@ -4,6 +4,7 @@ import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/recipes/data/meal_plan_repository.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/recipes/ui/recipe_detail_screen.dart';
+import 'package:hoomi_app/features/shell/widgets/glass_top_bar.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:hoomi_app/l10n/app_localizations_en.dart';
 import 'package:mocktail/mocktail.dart';
@@ -37,7 +38,7 @@ void main() {
 
       await pumpDetail(tester, repo: repo, deepLink: true);
 
-      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byType(GlassTopBar), findsOneWidget);
       expect(find.text(l10n.recipeDetailNotFoundTitle), findsOneWidget);
       // The generic load error is not shown for a 404.
       expect(find.text(l10n.recipeDetailError), findsNothing);
@@ -56,7 +57,7 @@ void main() {
 
       await pumpDetail(tester, repo: repo);
 
-      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byType(GlassTopBar), findsOneWidget);
       expect(find.text(l10n.recipeDetailError), findsOneWidget);
 
       stubRecipe(recipe());
@@ -125,8 +126,10 @@ void main() {
     stubRecipe(recipe());
     await pumpDetail(tester, repo: repo);
 
-    await tester.tap(find.text(l10n.recipeDetailCookStart));
-    await tester.pump();
+    await tester.tap(find.byTooltip(l10n.commonMore));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.recipeDetailTickOff));
+    await tester.pumpAndSettle();
     expect(find.text(l10n.recipeDetailCookModeBanner), findsOneWidget);
     expect(find.text(l10n.recipeDetailStepsProgress(0, 2)), findsOneWidget);
     // Editing controls step aside while cooking.
@@ -229,7 +232,7 @@ void main() {
       extraOverrides: [mealPlanRepositoryProvider.overrideWithValue(plans)],
     );
 
-    await tester.tap(find.text(l10n.recipeDetailAddToPlan));
+    await tester.tap(find.byTooltip(l10n.recipeDetailAddToPlan));
     await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.recipeDetailAddToPlan).last);
     await tester.pumpAndSettle();
@@ -272,8 +275,10 @@ void main() {
 
       // Cooking mode swaps in other controls; they must fit too.
       final l10n = lookupAppLocalizations(locale);
-      await tester.tap(find.text(l10n.recipeDetailCookStart));
-      await tester.pump();
+      await tester.tap(find.byTooltip(l10n.commonMore));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.recipeDetailTickOff));
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
   }

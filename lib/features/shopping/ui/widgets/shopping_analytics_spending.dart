@@ -2,9 +2,11 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
 import '../../data/shopping_analytics_controller.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_analytics_common.dart';
@@ -82,8 +84,7 @@ class _SpendingTrendCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
     final formatters = ShoppingAnalyticsFormatters.of(
       context,
@@ -107,16 +108,23 @@ class _SpendingTrendCard extends ConsumerWidget {
         children: [
           Text(
             l10n.shoppingAnalyticsRangeLastMonths(months),
-            style: theme.textTheme.labelLarge?.copyWith(color: colors.inkMuted),
+            style: hText(
+              context,
+              14.5,
+              weight: FontWeight.w700,
+              color: g.inkSoft,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.xs),
           Semantics(
             label: l10n.shoppingAnalyticsTotalSpent,
             child: Text(
               formatters.amountFromMinorUnits(total),
-              style: theme.textTheme.headlineMedium?.copyWith(
-                color: colors.ink,
-                fontWeight: FontWeight.w700,
+              style: hText(
+                context,
+                36,
+                weight: FontWeight.w800,
+                letterSpacing: -1,
               ),
             ),
           ),
@@ -152,8 +160,13 @@ class _SpendingBarChart extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final g = context.glass;
+    final axisStyle = hText(
+      context,
+      12,
+      weight: FontWeight.w700,
+      color: g.inkMuted,
+    );
     final formatters = ShoppingAnalyticsFormatters.of(
       context,
       currency: ref.watch(shoppingCurrencyProvider),
@@ -171,6 +184,10 @@ class _SpendingBarChart extends ConsumerWidget {
         : ordered.length <= 14
         ? 14.0
         : 8.0;
+    // Charts pattern: the newest period in the module hue, the rest hair.
+    final newest = isRtl ? 0 : ordered.length - 1;
+    final highlight = shoppingAnalyticsHighlight();
+    final hair = shoppingAnalyticsHair(g);
     final multiYear =
         ordered.map((p) => p.period.split('-').first).toSet().length > 1;
 
@@ -183,12 +200,7 @@ class _SpendingBarChart extends ConsumerWidget {
           if (value == meta.max) return const SizedBox.shrink();
           return SideTitleWidget(
             meta: meta,
-            child: Text(
-              formatters.compactAmount(value),
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: colors.inkMuted,
-              ),
-            ),
+            child: Text(formatters.compactAmount(value), style: axisStyle),
           );
         },
       ),
@@ -202,7 +214,7 @@ class _SpendingBarChart extends ConsumerWidget {
         alignment: BarChartAlignment.spaceAround,
         barTouchData: BarTouchData(
           touchTooltipData: BarTouchTooltipData(
-            getTooltipColor: (_) => colors.ink,
+            getTooltipColor: (_) => g.ink,
             fitInsideHorizontally: true,
             fitInsideVertically: true,
             getTooltipItem: (group, groupIndex, rod, rodIndex) {
@@ -212,9 +224,11 @@ class _SpendingBarChart extends ConsumerWidget {
                   formatters.period(point.period),
                   formatters.amountFromMinorUnits(point.total),
                 ),
-                theme.textTheme.labelMedium!.copyWith(
-                  color: colors.surface,
-                  fontWeight: FontWeight.w700,
+                hText(
+                  context,
+                  13,
+                  weight: FontWeight.w700,
+                  color: g.dark ? Colors.black : Colors.white,
                 ),
               );
             },
@@ -228,9 +242,9 @@ class _SpendingBarChart extends ConsumerWidget {
                 BarChartRodData(
                   toY: values[i],
                   width: barWidth,
-                  color: colors.accent,
+                  color: i == newest ? highlight : hair,
                   borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(HoomiSpacing.xs),
+                    top: Radius.circular(8),
                   ),
                 ),
               ],
@@ -245,7 +259,6 @@ class _SpendingBarChart extends ConsumerWidget {
                 final index = value.toInt();
                 // Anchor label stepping on the newest bar so it is always
                 // labelled, whichever side it is on.
-                final newest = isRtl ? 0 : ordered.length - 1;
                 if (index < 0 ||
                     index >= ordered.length ||
                     (newest - index) % labelStep != 0) {
@@ -257,9 +270,7 @@ class _SpendingBarChart extends ConsumerWidget {
                     formatters.period(ordered[index].period, short: !multiYear),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                    style: axisStyle,
                   ),
                 );
               },
@@ -273,7 +284,7 @@ class _SpendingBarChart extends ConsumerWidget {
           drawVerticalLine: false,
           horizontalInterval: maxY / 4,
           getDrawingHorizontalLine: (_) =>
-              FlLine(color: colors.hairlineSoft, strokeWidth: 1),
+              FlLine(color: g.hair, strokeWidth: 1),
         ),
         borderData: FlBorderData(show: false),
       ),
@@ -289,7 +300,6 @@ class _StoreBreakdownCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final formatters = ShoppingAnalyticsFormatters.of(
       context,
       currency: ref.watch(shoppingCurrencyProvider),
@@ -312,14 +322,14 @@ class _StoreBreakdownCard extends ConsumerWidget {
                     child: Semantics(
                       label: l10n.shoppingAnalyticsDonutChartLabel,
                       excludeSemantics: true,
-                      child: PieChart(_buildDonutData(colors)),
+                      child: PieChart(_buildDonutData()),
                     ),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                 ],
                 for (var index = 0; index < stores.length; index++) ...[
                   _StoreLegendRow(
-                    color: shoppingAnalyticsSegmentColor(index, colors),
+                    color: shoppingAnalyticsSegmentColor(index),
                     // The backend labels purchases without a store "Unknown"
                     // in English; localize by the missing id instead.
                     name: stores[index].storeId == null
@@ -337,14 +347,14 @@ class _StoreBreakdownCard extends ConsumerWidget {
     );
   }
 
-  PieChartData _buildDonutData(HoomiColors colors) {
+  PieChartData _buildDonutData() {
     return PieChartData(
       sections: [
         for (var index = 0; index < stores.length; index++)
           if (stores[index].total > 0)
             PieChartSectionData(
               value: stores[index].total.toDouble(),
-              color: shoppingAnalyticsSegmentColor(index, colors),
+              color: shoppingAnalyticsSegmentColor(index),
               radius: 34,
               showTitle: false,
             ),
@@ -370,9 +380,6 @@ class _StoreLegendRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
     return MergeSemantics(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -388,17 +395,11 @@ class _StoreLegendRow extends StatelessWidget {
               name,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: textTheme.bodyMedium?.copyWith(color: colors.ink),
+              style: hText(context, 14.5),
             ),
           ),
           const SizedBox(width: HoomiSpacing.sm),
-          Text(
-            amount,
-            style: textTheme.labelLarge?.copyWith(
-              color: colors.ink,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          Text(amount, style: hText(context, 14.5, weight: FontWeight.w800)),
         ],
       ),
     );
@@ -413,7 +414,6 @@ class _TopItemsCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final formatters = ShoppingAnalyticsFormatters.of(
       context,
       currency: ref.watch(shoppingCurrencyProvider),
@@ -438,7 +438,6 @@ class _TopItemsCard extends ConsumerWidget {
                     label: items[index].name,
                     amount: formatters.amountFromMinorUnits(items[index].total),
                     progress: maxValue <= 0 ? 0 : items[index].total / maxValue,
-                    color: colors.accent,
                   ),
                   if (index != items.length - 1)
                     const SizedBox(height: HoomiSpacing.md),
@@ -455,19 +454,16 @@ class _RankedAmountRow extends StatelessWidget {
     required this.label,
     required this.amount,
     required this.progress,
-    required this.color,
   });
 
   final String rank;
   final String label;
   final String amount;
   final double progress;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final g = context.glass;
     final l10n = AppLocalizations.of(context)!;
 
     return Semantics(
@@ -483,9 +479,11 @@ class _RankedAmountRow extends StatelessWidget {
                 width: 28,
                 child: Text(
                   rank,
-                  style: textTheme.labelLarge?.copyWith(
-                    color: colors.inkMuted,
-                    fontWeight: FontWeight.w700,
+                  style: hText(
+                    context,
+                    14,
+                    weight: FontWeight.w700,
+                    color: g.inkMuted,
                   ),
                 ),
               ),
@@ -494,32 +492,18 @@ class _RankedAmountRow extends StatelessWidget {
                   label,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colors.ink,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: hText(context, 14.5, weight: FontWeight.w700),
                 ),
               ),
               const SizedBox(width: HoomiSpacing.sm),
               Text(
                 amount,
-                style: textTheme.labelLarge?.copyWith(
-                  color: colors.ink,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: hText(context, 14.5, weight: FontWeight.w800),
               ),
             ],
           ),
           const SizedBox(height: HoomiSpacing.xs),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-            child: LinearProgressIndicator(
-              value: progress.clamp(0.0, 1.0),
-              minHeight: 6,
-              backgroundColor: colors.surfaceAlt,
-              valueColor: AlwaysStoppedAnimation<Color>(color),
-            ),
-          ),
+          HBar(value: progress, hue: HoomiModule.shopping.hue, height: 6),
         ],
       ),
     );

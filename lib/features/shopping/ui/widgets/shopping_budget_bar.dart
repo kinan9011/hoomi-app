@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_ui_helpers.dart';
@@ -43,13 +44,8 @@ class ShoppingBudgetBar extends ConsumerWidget {
     return Semantics(
       label: l10n.shoppingBudgetProgressSemantics(spentLabel, budgetLabel),
       value: '${(progress * 100).round()}%',
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          HoomiSpacing.sm,
-          HoomiSpacing.md,
-          HoomiSpacing.xs,
-        ),
+      child: GlassCard(
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

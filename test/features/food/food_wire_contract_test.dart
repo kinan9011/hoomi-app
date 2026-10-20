@@ -596,6 +596,8 @@ void main() {
           {'sort': 'createdAt', 'order': 'desc', 'limit': 5},
           {'expired': true, 'sort': 'expiryDate', 'limit': 6},
           {'expiresWithinDays': 7, 'sort': 'expiryDate', 'limit': 6},
+          // Pantry per-location sections: every active item, by name.
+          {'limit': 200},
         ]),
       );
     });

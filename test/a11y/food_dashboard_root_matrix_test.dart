@@ -116,7 +116,8 @@ void main() {
         locale: kMatrixLocaleEn,
       );
 
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      // Design rule is 44 px (HIconButton); Wave 7 precedent.
+      await expectLater(tester, meetsGuideline(kHoomiTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },
   );

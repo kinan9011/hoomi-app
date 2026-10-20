@@ -7,7 +7,9 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_glass.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/glass/glass.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/meal_plan_calendar_controller.dart';
 import '../../data/recipe_list_controller.dart';
@@ -315,10 +317,10 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
               children: [
                 Center(
                   child: Container(
-                    width: 36,
-                    height: 4,
+                    width: 40,
+                    height: 5,
                     decoration: BoxDecoration(
-                      color: colors.hairline,
+                      color: context.glass.hair,
                       borderRadius: BorderRadius.circular(
                         HoomiSpacing.radiusFull,
                       ),
@@ -352,12 +354,12 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                         ],
                       ),
                     ),
-                    IconButton(
-                      tooltip: MaterialLocalizations.of(
+                    HIconButton(
+                      icon: Icons.close_rounded,
+                      label: MaterialLocalizations.of(
                         context,
                       ).closeButtonTooltip,
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close_rounded),
                     ),
                   ],
                 ),
@@ -445,19 +447,12 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                  ),
-                  onPressed: canAssign ? _assignMeal : null,
-                  icon: _isSubmitting
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.add_rounded),
-                  label: Text(l10n.mealPlanDaySheetAssign),
+                HButton(
+                  full: true,
+                  loading: _isSubmitting,
+                  onPressed: canAssign || _isSubmitting ? _assignMeal : null,
+                  icon: Icons.add_rounded,
+                  label: l10n.mealPlanDaySheetAssign,
                 ),
               ],
             ),
@@ -473,16 +468,8 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
     AppLocalizations l10n,
   ) {
     final textTheme = Theme.of(context).textTheme;
-    InputDecoration decoration(String label, IconData icon) => InputDecoration(
-      labelText: label,
-      prefixIcon: Icon(icon),
-      filled: true,
-      fillColor: colors.surfaceAlt,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        borderSide: BorderSide.none,
-      ),
-    );
+    InputDecoration decoration(String label, IconData icon) =>
+        InputDecoration(labelText: label, prefixIcon: Icon(icon));
 
     return Form(
       key: _formKey,
@@ -558,22 +545,16 @@ class _MealSlotChoice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     return Wrap(
       spacing: HoomiSpacing.sm,
       runSpacing: HoomiSpacing.xs,
       children: [
         for (final slot in MealSlot.values)
-          ChoiceChip(
-            avatar: Icon(
-              mealSlotIcon(slot),
-              size: 18,
-              color: mealSlotColor(slot, colors),
-            ),
-            showCheckmark: false,
-            label: Text(mealSlotLabel(slot, l10n)),
+          HChip(
+            icon: mealSlotIcon(slot),
+            label: mealSlotLabel(slot, l10n),
             selected: slot == selected,
-            onSelected: onSelected == null ? null : (_) => onSelected!(slot),
+            onTap: onSelected == null ? null : () => onSelected!(slot),
           ),
       ],
     );
@@ -624,7 +605,11 @@ class _FeedbackBanner extends StatelessWidget {
               ),
             ),
             if (feedback.undoEntry != null)
-              TextButton(onPressed: onUndo, child: Text(l10n.mealPlanUndo)),
+              HButton.ghost(
+                small: true,
+                onPressed: onUndo,
+                label: l10n.mealPlanUndo,
+              ),
           ],
         ),
       ),
@@ -660,12 +645,8 @@ class _ExistingMeals extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     if (entries.isEmpty) {
-      return Container(
+      return GlassCard(
         padding: const EdgeInsets.all(HoomiSpacing.lg),
-        decoration: BoxDecoration(
-          color: colors.surfaceAlt,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-        ),
         child: Row(
           children: [
             Icon(Icons.restaurant_outlined, color: colors.inkMuted),
@@ -784,7 +765,7 @@ class MealPlanEntryTile extends StatelessWidget {
     final notes = entry.notes?.trim() ?? '';
 
     return Material(
-      color: colors.surfaceAlt,
+      color: context.glass.field,
       borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       clipBehavior: Clip.antiAlias,
       child: Semantics(
@@ -881,12 +862,8 @@ class _SheetStatus extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(
       padding: const EdgeInsets.all(HoomiSpacing.lg),
-      decoration: BoxDecoration(
-        color: Theme.of(context).extension<HoomiColors>()!.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -903,10 +880,10 @@ class _SheetStatus extends StatelessWidget {
           ],
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: HoomiSpacing.md),
-            OutlinedButton.icon(
+            HButton.tonal(
               onPressed: onAction,
-              icon: const Icon(Icons.refresh_rounded),
-              label: Text(actionLabel!),
+              icon: Icons.refresh_rounded,
+              label: actionLabel,
             ),
           ],
         ],
@@ -1008,12 +985,6 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                 decoration: InputDecoration(
                   labelText: l10n.mealPlanDateLabel,
                   prefixIcon: const Icon(Icons.event_outlined),
-                  filled: true,
-                  fillColor: colors.surfaceAlt,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                    borderSide: BorderSide.none,
-                  ),
                 ),
                 child: Text(DateFormat.yMMMEd(locale).format(_date)),
               ),
@@ -1038,12 +1009,6 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
               decoration: InputDecoration(
                 labelText: l10n.mealPlanNotesLabel,
                 prefixIcon: const Icon(Icons.sticky_note_2_outlined),
-                filled: true,
-                fillColor: colors.surfaceAlt,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide: BorderSide.none,
-                ),
               ),
             ),
             const SizedBox(height: HoomiSpacing.md),
@@ -1062,12 +1027,6 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                     ? '${widget.entry.recipeServings}'
                     : null,
                 prefixIcon: const Icon(Icons.people_outline),
-                filled: true,
-                fillColor: colors.surfaceAlt,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide: BorderSide.none,
-                ),
               ),
               validator: (value) {
                 final text = value?.trim() ?? '';
@@ -1082,11 +1041,11 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
         ),
       ),
       actions: [
-        TextButton(
+        HButton.ghost(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
+          label: l10n.cancel,
         ),
-        FilledButton(
+        HButton(
           onPressed: () {
             if (!(_formKey.currentState?.validate() ?? false)) return;
             Navigator.of(context).pop(
@@ -1098,7 +1057,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
               ),
             );
           },
-          child: Text(l10n.save),
+          label: l10n.save,
         ),
       ],
     );
