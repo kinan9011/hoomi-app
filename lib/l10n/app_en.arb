@@ -18280,5 +18280,311 @@
   "quickAddClothingTitle": "A piece of clothing",
   "quickAddClothingSub": "For your wardrobe",
   "quickAddSpoolTitle": "A filament spool",
-  "quickAddSpoolSub": "For 3D printing"
+  "quickAddSpoolSub": "For 3D printing",
+  "todayAttentionFoodSoon": "{count, plural, =1{1 food expires soon} other{{count} foods expire soon}}",
+  "@todayAttentionFoodSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAttentionFoodExpired": "{count, plural, =1{1 food has expired} other{{count} foods have expired}}",
+  "@todayAttentionFoodExpired": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAttentionDueToday": "Due today",
+  "todayAttentionDueTomorrow": "Due tomorrow",
+  "todayAttentionDueInDays": "{count, plural, =1{Due in 1 day} other{Due in {count} days}}",
+  "@todayAttentionDueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAttentionOverdueDays": "{count, plural, =1{Overdue by 1 day} other{Overdue by {count} days}}",
+  "@todayAttentionOverdueDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAttentionRenewsToday": "{name} renews today",
+  "@todayAttentionRenewsToday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAttentionRenewsTomorrow": "{name} renews tomorrow",
+  "@todayAttentionRenewsTomorrow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAttentionRenewsInDays": "{count, plural, =1{{name} renews in 1 day} other{{name} renews in {count} days}}",
+  "@todayAttentionRenewsInDays": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAttentionAmountFrom": "{amount} from {source}",
+  "@todayAttentionAmountFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAttentionLentTitle": "An item is still with {name}",
+  "@todayAttentionLentTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAttentionLentDaysAgo": "{count, plural, =1{Lent 1 day ago} other{Lent {count} days ago}}",
+  "@todayAttentionLentDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAttentionOverBudget": "{name} is over budget",
+  "@todayAttentionOverBudget": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAttentionBudgetUsed": "{percent}% of the budget used",
+  "@todayAttentionBudgetUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAttentionActionSee": "See",
+  "todayAttentionActionDone": "Done",
+  "todayAttentionActionOk": "OK",
+  "todayAttentionActionOpen": "Open",
+  "todayAttentionMarkedDone": "Marked as done",
+  "todayAttentionGotIt": "Got it",
+  "todayAttentionCompleteFailed": "Couldn't mark it as done",
+  "homeWidgetOpen": "Open",
+  "homeWidgetLoadError": "Couldn't load this",
+  "homeWidgetNothingSoon": "Nothing soon",
+  "homeTodayAllDone": "All done",
+  "homeTodayNothing": "Nothing needs you today",
+  "homeTodayThings": "{count, plural, =1{1 thing} other{{count} things}}",
+  "@homeTodayThings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFoodCount": "{count, plural, =1{1 food} other{{count} foods}}",
+  "@homeFoodCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFoodCaption": "{count, plural, =1{needs to be used soon} other{need to be used soon}}",
+  "@homeFoodCaption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFoodExpired": "expired",
+  "homeFoodToday": "today",
+  "homeFoodTomorrow": "tomorrow",
+  "homeDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@homeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeExpensesSpent": "spent this month",
+  "homeExpensesSpentOf": "spent of {amount} this month",
+  "@homeExpensesSpentOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExpensesLeft": "{amount} left",
+  "@homeExpensesLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExpensesOver": "{amount} over",
+  "@homeExpensesOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeShoppingLeft": "{count, plural, =1{left to buy} other{left to buy}}",
+  "@homeShoppingLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeInventoryCaption": "{count, plural, =1{thing in your home} other{things in your home}}",
+  "@homeInventoryCaption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSubsMonth": "a month",
+  "homeSubsPayments": "{count, plural, =1{1 regular payment a month} other{{count} regular payments a month}}",
+  "@homeSubsPayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeUtilitiesCaption": "{meter} this month",
+  "@homeUtilitiesCaption": {
+    "placeholders": {
+      "meter": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRecipesCaption": "{count, plural, =1{recipe you can cook now} other{recipes you can cook now}}",
+  "@homeRecipesCaption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLowCount": "{count} low",
+  "@homeLowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSuppliesStocked": "Everything is stocked",
+  "homeWardrobeCaption": "{count, plural, =1{piece of clothing} other{pieces of clothing}}",
+  "@homeWardrobeCaption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRoomsCaption": "{count, plural, =1{room} other{rooms}}",
+  "@homeRoomsCaption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePrintingCaption": "{count, plural, =1{filament spool} other{filament spools}}",
+  "@homePrintingCaption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLegacyAnalytics": "Item analytics",
+  "homeLegacyUtilitiesMeters": "Utilities meter summary",
+  "homeLegacyUtilitiesTrend": "Utilities consumption trend",
+  "homeLegacyUtilitiesCost": "Utilities cost breakdown",
+  "homeLegacyUtilitiesHealth": "Utilities data health",
+  "homeLegacyRecentTransactions": "Recent transactions",
+  "homeLegacyLowBalance": "Low balance alerts",
+  "homeLegacyBudgetProgress": "Budget progress",
+  "homeLegacyFoodWarnings": "Food safety warnings",
+  "homeLegacyRecentFood": "Recently added food",
+  "homeBlockSheetPrompt": "How should this look on Home?",
+  "homeBlockAppIcon": "App icon",
+  "homeBlockAppIconDesc": "Small, just opens",
+  "homeBlockSmall": "Small widget",
+  "homeBlockSmallDesc": "Shows one number",
+  "homeBlockWide": "Wide widget",
+  "homeBlockWideDesc": "Shows more detail",
+  "homeMoveEarlier": "Move earlier",
+  "homeMoveLater": "Move later",
+  "homeRemoveFromHome": "Remove from Home",
+  "homeRemovedToast": "{name} removed from Home",
+  "@homeRemovedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAddTitle": "Add to Home",
+  "homeStartFromLayout": "Start from a layout",
+  "homePresetIcons": "Icons",
+  "homePresetIconsDesc": "Like a phone",
+  "homePresetWidgets": "Widgets",
+  "homePresetWidgetsDesc": "Numbers first",
+  "homePresetMix": "Mix",
+  "homePresetMixDesc": "A bit of both",
+  "homeNotOnHomeYet": "Not on Home yet",
+  "homeEverythingOnHome": "Everything is already on Home.",
+  "homeAddedToast": "{name} added to Home",
+  "@homeAddedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAddIcon": "Icon",
+  "homeAddWidget": "Widget",
+  "homeMoreWidgets": "More widgets",
+  "homeAdd": "Add",
+  "homeAllGood": "All good",
+  "homeLowBalanceNone": "No account is below zero",
+  "homeFoodWarningsNone": "No food safety warnings",
+  "homeAnalyticsUnavailable": "Reports aren't available to you",
+  "homeEditHint": "Drag to move. Tap a tile to make it an icon or a widget.",
+  "homeTodayTitle": "Today"
 }

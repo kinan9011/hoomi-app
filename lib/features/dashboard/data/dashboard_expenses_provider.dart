@@ -29,6 +29,7 @@ class ExpensesDashboardData {
     required this.netThisMonth,
     required this.primaryCurrency,
     String? netCurrency,
+    this.spentThisMonth,
   }) : netCurrency = netCurrency ?? primaryCurrency;
 
   final List<AccountOut> accounts;
@@ -48,6 +49,10 @@ class ExpensesDashboardData {
 
   /// ISO code of [netThisMonth].
   final String netCurrency;
+
+  /// Expenses this month in major units, in [netCurrency]; null when there
+  /// were no transactions this month (Home's Money widget).
+  final double? spentThisMonth;
 }
 
 /// Net this month from the server's per-currency `totals` (D5): the
@@ -65,6 +70,19 @@ class ExpensesDashboardData {
     orElse: () => totals.first,
   );
   return (expensesMinorToMajor(row.net), row.currency);
+}
+
+/// Expenses this month in the same currency row [monthNet] picks.
+@visibleForTesting
+double? monthSpent(TransactionListOut month, String primaryCurrency) {
+  if (month.totalCount == 0) return null;
+  final totals = month.totals;
+  if (totals.isEmpty) return expensesMinorToMajor(month.totalExpense).abs();
+  final row = totals.firstWhere(
+    (t) => t.currency.toUpperCase() == primaryCurrency.toUpperCase(),
+    orElse: () => totals.first,
+  );
+  return expensesMinorToMajor(row.expense).abs();
 }
 
 /// `[start, end)` of the calendar month containing [now], local time —
@@ -139,6 +157,7 @@ final expensesDashboardRawProvider =
         netThisMonth: net?.$1,
         primaryCurrency: primaryCurrency,
         netCurrency: net?.$2,
+        spentThisMonth: monthSpent(monthTotals, primaryCurrency),
       );
     });
 

@@ -1,72 +1,80 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/api/app_exception.dart';
-import '../../../core/routing/adaptive_shell.dart' show openModuleRoute;
-import '../../../core/routing/app_router.dart';
-import '../../../core/theme/appearance_notifier.dart';
-import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/routing/adaptive_shell.dart'
+    show isBranchRoot, openModuleRoute;
+import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_glass.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/glass/glass.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/one_ui.dart';
-import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../_shared/module_definitions.dart';
-import '../../_shared/providers.dart';
+import '../../_shared/module_definitions.dart' show kTodayBlockId;
 import '../../auth/auth_controller.dart';
-import '../../payments/models/subscription_models.dart';
-import '../../payments/ui/widgets/subscription_guard.dart';
-import '../../printing/ui/widgets/printing_spools_widget.dart';
 import '../../settings/controllers/collection_controller.dart';
+import '../../shell/data/module_nav_tree.dart';
+import '../../shell/data/shell_layout_controller.dart';
+import '../../shell/models/shell_layout.dart';
+import '../../shell/widgets/all_apps_sheet.dart';
+import '../../printing/data/printing_spools_controller.dart';
+import '../../recipes/data/recipe_list_controller.dart';
 import '../../shopping/data/shopping_list_preview_provider.dart';
 import '../../shopping/data/shopping_lists_controller.dart';
 import '../../subscription_tracker/data/subscription_tracker_stats_provider.dart';
-import '../../subscription_tracker/ui/widgets/subscription_tracker_widget.dart';
-import '../../wardrobe/data/wardrobe_dashboard_summary_provider.dart';
-import '../../wardrobe/ui/widgets/wardrobe_dashboard_card.dart';
+import '../../wardrobe/controllers/wardrobe_picker_providers.dart';
 import '../data/dashboard_controller.dart';
 import '../data/dashboard_expenses_provider.dart'
     show expensesDashboardRawProvider;
-import '../data/dashboard_layout_controller.dart';
+import '../data/dashboard_food_providers.dart';
 import '../data/dashboard_staleness_provider.dart';
 import '../data/dashboard_upcoming_provider.dart';
-import '../data/dashboard_food_providers.dart';
-import '../pantry_registry.dart';
-import '../registry.dart';
+import '../home/home_add_sheet.dart';
+import '../home/home_block_sheet.dart';
+import '../home/home_block_view.dart';
+import '../home/home_grid.dart';
+import '../home/home_widget_registry.dart';
+import '../home/today_attention_provider.dart';
+import '../home/widget_bodies.dart' show homeLowSuppliesProvider;
 import '../utilities/utilities_dashboard_data.dart';
 import 'cached_staleness_pill.dart';
 import 'no_collections_screen.dart';
-import 'widgets/budget_progress_widget.dart';
-import 'widgets/customize_dashboard_sheet.dart';
-import 'widgets/dashboard_stats_grid.dart';
-import 'widgets/discover_modules_card.dart';
-import 'widgets/expenses_dashboard_section.dart';
-import 'widgets/gated_stats_section.dart';
-import 'widgets/home_pulse_card.dart';
-import 'widgets/low_balance_alert_widget.dart';
-import 'widgets/maintenance_alerts_section.dart';
-import 'widgets/recent_items_section.dart';
-import 'widgets/recent_transactions_widget.dart';
-import 'widgets/upcoming_strip.dart';
 
-/// Home tab. The shell draws the AppBar (manifest `show_drawer: true`), so
-/// this screen never builds one — loading and error states included.
-class DashboardScreen extends ConsumerWidget {
+/// Home (`HomeScreen`, `hoomi-home.jsx:65`): greeting, then the grid of
+/// blocks the user arranges (app icons, small and wide widgets) and the All
+/// apps tile; Edit wiggles the blocks for drag, remove and reshape.
+///
+/// The shell draws the top bar (manifest `show_drawer: true`; search, bell
+/// and Add on phones and tablets), so this screen never builds one —
+/// loading and error states included.
+class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends ConsumerState<DashboardScreen> {
+  bool _edit = false;
+
+  void _setEdit(bool on) {
+    if (_edit != on) setState(() => _edit = on);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final groupInfo = ref.watch(
       collectionControllerProvider.select((s) => s.groupInfo),
     );
-    // Only the whole-screen states are decided here; the sections watch
-    // the full dashboard state themselves.
+    // Only the whole-screen states are decided here; the blocks watch the
+    // dashboard state themselves.
     final isInitialLoading = ref.watch(
       dashboardControllerProvider.select((s) => s.isInitialLoading),
     );
@@ -115,111 +123,505 @@ class DashboardScreen extends ConsumerWidget {
       );
     }
 
+    final isRefreshing = ref.watch(
+      dashboardControllerProvider.select((s) => s.isRefreshing),
+    );
+    final desk = MediaQuery.sizeOf(context).width >= 900;
+    // Everything but the grid is inset by the badge outset, so the grid can
+    // reach into the side margin for its first column's remove badges.
+    Widget inset(Widget child) => Padding(
+      padding: const EdgeInsetsDirectional.only(start: kHomeBadgeOutset),
+      child: child,
+    );
+
     return Scaffold(
       body: SafeArea(
-        child: RefreshIndicator(
-          semanticsLabel: l10n.dashboardRefreshing,
-          onRefresh: () => _refreshAll(ref),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final available = constraints.maxWidth;
-              final contentWidth = math.min(
-                kDashboardMaxContentWidth,
-                available - 2 * HoomiOneUi.minimumSideMargin,
-              );
-              final columns = dashboardColumnCount(
-                windowWidth: MediaQuery.sizeOf(context).width,
-                contentWidth: contentWidth,
-                textScale: MediaQuery.textScalerOf(context).scale(14) / 14,
-              );
-              final slivers = <Widget>[
-                // Offline: discloses how old the cached numbers are.
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      top: HoomiOneUi.internalPadding,
+        child: BackdropGroup(
+          child: RefreshIndicator(
+            semanticsLabel: l10n.dashboardRefreshing,
+            onRefresh: () => _refreshAll(ref),
+            child: LayoutBuilder(
+              builder: (context, c) {
+                // Screen padding (`hoomi-core.jsx:342`): 16 on phones, 32+
+                // with content centred at 1120 on desktop.
+                final side = desk
+                    ? math.max(32.0, (c.maxWidth - 1120) / 2)
+                    : 16.0;
+                return ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    side - kHomeBadgeOutset,
+                    0,
+                    side,
+                    desk ? 56 : 40,
+                  ),
+                  children: [
+                    // Offline: discloses how old the cached numbers are.
+                    inset(
+                      CachedStalenessPill(
+                        lastFetchedAtProvider: dashboardLastFetchedAtProvider,
+                      ),
                     ),
-                    child: CachedStalenessPill(
-                      lastFetchedAtProvider: dashboardLastFetchedAtProvider,
+                    inset(
+                      _GreetingHeader(
+                        desk: desk,
+                        editing: _edit,
+                        onEdit: () => _setEdit(true),
+                      ),
                     ),
-                  ),
-                ),
-                const SliverToBoxAdapter(child: _GreetingHeader()),
-                SliverPadding(
-                  // Clears the FAB so the last card stays tappable.
-                  padding: const EdgeInsets.only(bottom: HoomiSpacing.xl3 + 24),
-                  sliver: SliverToBoxAdapter(
-                    child: _DashboardSections(columns: columns),
-                  ),
-                ),
-              ];
-
-              if (columns == 1) {
-                return HoomiOneUiResponsiveContent(
-                  child: CustomScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    slivers: slivers,
-                  ),
+                    // Fixed slots: the grid must keep its element when
+                    // these come and go (a drag in progress lives in it).
+                    inset(
+                      isRefreshing
+                          ? const Padding(
+                              padding: EdgeInsetsDirectional.only(bottom: 12),
+                              child: LinearProgressIndicator(),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                    inset(
+                      _edit
+                          ? _EditBar(onDone: () => _setEdit(false))
+                          : const SizedBox.shrink(),
+                    ),
+                    _HomeGrid(
+                      key: const ValueKey('home-grid'),
+                      editing: _edit,
+                      onEdit: () => _setEdit(true),
+                    ),
+                  ],
                 );
-              }
-              // Wide: the side margins live inside the scroll view, so a
-              // drag (or pull-to-refresh) on them still scrolls the page.
-              final side = math.max(
-                HoomiOneUi.minimumSideMargin,
-                (available - kDashboardMaxContentWidth) / 2,
-              );
-              return CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverPadding(
-                    padding: EdgeInsets.symmetric(horizontal: side),
-                    sliver: SliverMainAxisGroup(slivers: slivers),
-                  ),
-                ],
-              );
-            },
+              },
+            ),
           ),
         ),
       ),
     );
   }
 
-  /// Pull-to-refresh reloads every section, not just the core stats: the
-  /// dashboard-owned FutureProviders are invalidated (their widgets show
+  /// Pull-to-refresh reloads every block, not just the core stats: the
+  /// dashboard-owned FutureProviders are invalidated (their blocks show
   /// their own loading state) while the indicator waits on the core load.
   static Future<void> _refreshAll(WidgetRef ref) {
     ref
       ..invalidate(dashboardUpcomingProvider)
       ..invalidate(expensesDashboardRawProvider)
       ..invalidate(dashboardLastFetchedAtProvider)
-      ..invalidate(wardrobeDashboardSummaryProvider)
+      ..invalidate(wardrobePickableItemsProvider)
       ..invalidate(subscriptionTrackerStatsProvider)
       ..invalidate(dashboardRecentFoodProvider)
       ..invalidate(dashboardExpiringFoodProvider)
       ..invalidate(dashboardFoodWarningsProvider)
       ..invalidate(dashboardMeterRowsProvider)
-      ..invalidate(shoppingListPreviewProvider);
+      ..invalidate(shoppingListPreviewProvider)
+      ..invalidate(attentionFoodProvider)
+      ..invalidate(attentionSubscriptionsProvider)
+      ..invalidate(attentionLendingProvider)
+      ..invalidate(todayAttentionProvider)
+      ..invalidate(homeLowSuppliesProvider);
     unawaited(ref.read(shoppingListsControllerProvider.notifier).refresh());
+    // Only blocks on screen hold these; don't start a load for the others.
+    if (ref.exists(recipePickerControllerProvider)) {
+      unawaited(ref.read(recipePickerControllerProvider.notifier).refresh());
+    }
+    if (ref.exists(printingSpoolsControllerProvider)) {
+      unawaited(ref.read(printingSpoolsControllerProvider.notifier).refresh());
+    }
     return ref.read(dashboardControllerProvider.notifier).refresh();
   }
 }
 
+/// Date line + time-of-day greeting, with the glass Edit button.
 class _GreetingHeader extends ConsumerWidget {
-  const _GreetingHeader();
+  const _GreetingHeader({
+    required this.desk,
+    required this.editing,
+    required this.onEdit,
+  });
+
+  final bool desk;
+  final bool editing;
+  final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
     final firstName = ref.watch(
       authControllerProvider.select((s) => dashboardFirstName(s.user?.name)),
     );
-    return HoomiOneUiViewingHeader(
-      title: dashboardGreeting(l10n, firstName, DateTime.now()),
-      subtitle: l10n.dashboardHomeInventory,
-      action: IconButton(
-        icon: const Icon(Icons.tune),
-        tooltip: l10n.dashboardCustomizeTooltip,
-        onPressed: () => CustomizeDashboardSheet.show(context),
+    final now = DateTime.now();
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final greeting = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          DateFormat.MMMMEEEEd(locale).format(now),
+          style: hText(context, 14, weight: FontWeight.w600, color: g.inkSoft),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          dashboardGreeting(l10n, firstName, now),
+          style: hText(
+            context,
+            desk ? 36 : 28,
+            weight: FontWeight.w800,
+            height: 1.1,
+            letterSpacing: -0.7,
+          ),
+        ),
+      ],
+    );
+    final edit = HButton.glass(
+      small: true,
+      icon: Icons.edit_rounded,
+      label: l10n.edit,
+      onPressed: onEdit,
+    );
+    return Padding(
+      // The grid below starts with the badge outset, so 18 − 15.
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 4, 3),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          if (editing) return greeting;
+          // Large text: Edit goes under the greeting rather than squeezing it.
+          final scale = MediaQuery.textScalerOf(context).scale(1) * g.textScale;
+          if (c.maxWidth < 280 * scale) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                greeting,
+                const SizedBox(height: 10),
+                Align(alignment: AlignmentDirectional.centerEnd, child: edit),
+              ],
+            );
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(child: greeting),
+              const SizedBox(width: 12),
+              edit,
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Edit-mode bar: hint, Add (opens the Add sheet) and Done.
+class _EditBar extends StatelessWidget {
+  const _EditBar({required this.onDone});
+
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = context.glass;
+    final hint = Row(
+      children: [
+        Icon(Icons.touch_app_rounded, color: g.accentText),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            l10n.homeEditHint,
+            style: hText(context, 14, color: g.inkSoft, height: 1.35),
+          ),
+        ),
+      ],
+    );
+    final buttons = [
+      HButton.tonal(
+        small: true,
+        icon: Icons.add_rounded,
+        label: l10n.homeAdd,
+        onPressed: () => showHomeAddSheet(context),
+      ),
+      HButton(small: true, label: l10n.shellDone, onPressed: onDone),
+    ];
+    return Padding(
+      // 18 below, less the grid's badge outset.
+      padding: const EdgeInsetsDirectional.only(bottom: 3),
+      child: GlassCard(
+        padding: const EdgeInsets.all(12),
+        child: LayoutBuilder(
+          builder: (context, c) {
+            // Design `flex-wrap`: the hint keeps ≥ 160 px, else the buttons
+            // drop to a second line.
+            final scale =
+                MediaQuery.textScalerOf(context).scale(1) * g.textScale;
+            if (c.maxWidth < 420 * scale) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  hint,
+                  const SizedBox(height: 10),
+                  Wrap(spacing: 10, runSpacing: 10, children: buttons),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: hint),
+                const SizedBox(width: 10),
+                buttons[0],
+                const SizedBox(width: 10),
+                buttons[1],
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// Id of the All apps tile in the packed grid (never stored).
+const String _kAllAppsId = '_allApps';
+
+/// The Home grid: [packHomeGrid] placements in a [Stack], 4 / 6 / 8
+/// columns, 96 px rows. Each block is a [DragTarget]; dragging one over
+/// another moves it to that block's place (design `onDragOver`), once per
+/// entry so blocks of different sizes don't swap back and forth. Blocks are
+/// drawn [kHomeBadgeOutset] in from the top / start so the remove badge's
+/// hit box stays inside the grid.
+class _HomeGrid extends ConsumerStatefulWidget {
+  const _HomeGrid({super.key, required this.editing, required this.onEdit});
+
+  final bool editing;
+
+  /// A long-press drag outside edit mode switches it on.
+  final VoidCallback onEdit;
+
+  @override
+  ConsumerState<_HomeGrid> createState() => _HomeGridState();
+}
+
+class _HomeGridState extends ConsumerState<_HomeGrid> {
+  static const double _rowHeight = 96;
+  static const double _out = kHomeBadgeOutset;
+
+  /// Id of the block being dragged (drawn at .35).
+  String? _dragging;
+
+  /// Target the drag last swapped with; cleared when the drag leaves it.
+  String? _over;
+
+  /// Edit mode the draggables were built for. Held while a drag runs: the
+  /// long-press drag that turns edit mode on must keep its widget (its
+  /// recognizer, delay included, is fixed at mount), else the drag loses
+  /// its end callback.
+  bool _armedEdit = false;
+
+  List<HomeBlock> _visible(Map<String, HomeWidgetSpec> registry) => [
+    for (final b in visibleHome(
+      ref.read(shellLayoutControllerProvider),
+      ref.read(shellModulesProvider),
+      kHomeRegisteredWidgetIds,
+    ))
+      if (registry.containsKey(b.id)) b,
+  ];
+
+  /// Moves [dragged] to [over]'s place in the order the user sees.
+  void _hover(String dragged, String over, Map<String, HomeWidgetSpec> reg) {
+    final order = [for (final b in _visible(reg)) b.id];
+    final from = order.indexOf(dragged);
+    final to = order.indexOf(over);
+    if (from < 0 || to < 0 || from == to) return;
+    order
+      ..removeAt(from)
+      ..insert(to, dragged);
+    ref.read(shellLayoutControllerProvider.notifier).reorderHome(order);
+  }
+
+  void _setDragging(String? id) {
+    if (id == null) _over = null;
+    if (mounted && _dragging != id) setState(() => _dragging = id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final registry = homeWidgetRegistry(l10n);
+    // Watched so edits and module changes rebuild; read again on hover.
+    ref
+      ..watch(shellLayoutControllerProvider)
+      ..watch(shellModulesProvider);
+    final blocks = _visible(registry);
+    final editing = widget.editing;
+    if (_dragging == null) _armedEdit = editing;
+    final items = [...blocks, if (!editing) HomeBlock.icon(_kAllAppsId)];
+
+    final bp = context.breakpoint;
+    final columns = switch (bp) {
+      LayoutBreakpoint.compact => 4,
+      LayoutBreakpoint.medium => 6,
+      LayoutBreakpoint.expanded => 8,
+    };
+    // Phone gaps up to 900 px (D7); desktop 16 × 16.
+    final desk = bp == LayoutBreakpoint.expanded;
+    final rowGap = desk ? 16.0 : 14.0;
+    final colGap = desk ? 16.0 : 8.0;
+    final cells = packHomeGrid(
+      items,
+      columns,
+      rowsOf: (b) => registry[b.id]?.rows ?? 2,
+    );
+    final rows = homeGridRowCount(cells);
+    double span(int n, double unit, double gap) => n * unit + (n - 1) * gap;
+
+    return LayoutBuilder(
+      builder: (context, c) {
+        final cellWidth =
+            (c.maxWidth - _out - (columns - 1) * colGap) / columns;
+        final children = <Widget>[];
+        for (final (i, b) in items.indexed) {
+          final cell = cells[i];
+          final w = span(cell.colSpan, cellWidth, colGap);
+          final h = span(cell.rowSpan, _rowHeight, rowGap);
+          children.add(
+            PositionedDirectional(
+              // Keyed so a block keeps its state when the order changes.
+              key: ValueKey(b.id),
+              start: cell.col * (cellWidth + colGap),
+              top: cell.row * (_rowHeight + rowGap),
+              width: w + _out,
+              height: h + _out,
+              child: b.id == _kAllAppsId
+                  ? _inset(
+                      HomeIconTile(
+                        icon: const HomeAllAppsIcon(),
+                        label: l10n.shellAllApps,
+                        muted: true,
+                        onTap: () => showAllApps(context),
+                      ),
+                    )
+                  : _block(context, b, registry, i, Size(w, h)),
+            ),
+          );
+        }
+        return SizedBox(
+          height: rows == 0 ? 0 : _out + span(rows, _rowHeight, rowGap),
+          child: Stack(clipBehavior: Clip.none, children: children),
+        );
+      },
+    );
+  }
+
+  Widget _inset(Widget child) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: _out, top: _out),
+    child: child,
+  );
+
+  Widget _block(
+    BuildContext context,
+    HomeBlock b,
+    Map<String, HomeWidgetSpec> registry,
+    int index,
+    Size size,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final spec = registry[b.id]!;
+    final editing = widget.editing;
+    final title = spec.title(l10n);
+    final icon = b.kind == HomeBlockKind.icon;
+    final route = spec.route;
+    final VoidCallback? onTap = editing
+        ? () => showHomeBlockSheet(context, b.id)
+        : route == null
+        ? null
+        // A module root switches branch; a deeper page (a legacy section's
+        // list) is pushed so Back returns Home.
+        : isBranchRoot(route)
+        ? () => openModuleRoute(context, route)
+        : () => context.push(route);
+
+    Widget content({VoidCallback? onTap}) => icon
+        ? HomeIconTile(
+            icon: ModIcon(hue: spec.hue, icon: spec.icon, size: 64),
+            label: title,
+            onTap: onTap,
+          )
+        : HomeWidgetCard(
+            spec: spec,
+            // The design's card says just "Today" (`hoomi-home.jsx:112`).
+            title: b.id == kTodayBlockId ? l10n.homeTodayTitle : title,
+            size: b.size ?? HomeBlockSize.small,
+            editing: editing,
+            onTap: onTap,
+          );
+
+    final feedback = Material(
+      type: MaterialType.transparency,
+      child: SizedBox.fromSize(size: size, child: content()),
+    );
+    final child = Opacity(
+      opacity: _dragging == b.id ? 0.35 : 1,
+      child: content(onTap: onTap),
+    );
+    // One widget type in both modes. A short hold in edit mode, so a quick
+    // swipe still scrolls the page; a long press outside it, which also
+    // turns edit mode on.
+    final Widget draggable = Listener(
+      // Safety net: whatever happens to the drag, the finger lifting ends it.
+      onPointerUp: (_) => _setDragging(null),
+      onPointerCancel: (_) => _setDragging(null),
+      child: LongPressDraggable<String>(
+        key: ValueKey(_armedEdit),
+        data: b.id,
+        delay: _armedEdit
+            ? const Duration(milliseconds: 150)
+            : kLongPressTimeout,
+        feedback: feedback,
+        onDragStarted: () {
+          _setDragging(b.id);
+          widget.onEdit();
+        },
+        onDragEnd: (_) => _setDragging(null),
+        child: child,
+      ),
+    );
+
+    return Wiggle(
+      active: editing,
+      index: index,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: _inset(
+              DragTarget<String>(
+                onWillAcceptWithDetails: (d) => d.data != b.id,
+                onMove: (d) {
+                  if (d.data == b.id || _over == b.id) return;
+                  _over = b.id;
+                  _hover(d.data, b.id, registry);
+                },
+                onLeave: (_) {
+                  if (_over == b.id) _over = null;
+                },
+                builder: (context, _, _) => draggable,
+              ),
+            ),
+          ),
+          if (editing)
+            PositionedDirectional(
+              // Icon: on the centred 64 px tile; widget: on the card corner.
+              start: icon ? math.max(0, (size.width - 64) / 2) : 0,
+              top: 0,
+              child: HomeEditBadge(
+                label: l10n.homeRemoveFromHome,
+                onPressed: () {
+                  ref
+                      .read(shellLayoutControllerProvider.notifier)
+                      .removeHomeBlock(b.id);
+                  showHToast(context, l10n.homeRemovedToast(title));
+                },
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -254,394 +656,4 @@ String? dashboardFirstName(String? name) {
   final trimmed = name?.trim();
   if (trimmed == null || trimmed.isEmpty) return null;
   return trimmed.split(RegExp(r'\s+')).first;
-}
-
-/// Window width from which the dashboard may split into two columns.
-/// (Below it — phones, landscape phones, small tablets — it stays a single
-/// column.)
-const double kDashboardTwoColumnMinWidth = 840;
-
-/// Window width from which a third column is considered.
-const double kDashboardThreeColumnMinWidth = 1400;
-
-/// Widest the dashboard content gets; wider windows centre it.
-const double kDashboardMaxContentWidth = HoomiOneUi.defaultMaxContentWidth;
-
-/// Narrowest a column may get (at 100% text) in the 2- and 3-column layouts.
-const double _kTwoColumnMinColumnWidth = 300;
-const double _kThreeColumnMinColumnWidth = 360;
-
-/// How many section columns the dashboard uses.
-///
-/// The window width gates the multi-column layouts; the content width (the
-/// window minus the shell's rail/sidebar and the side margins) then has to
-/// fit every column at its minimum width, scaled up a little for large text.
-@visibleForTesting
-int dashboardColumnCount({
-  required double windowWidth,
-  required double contentWidth,
-  double textScale = 1.0,
-}) {
-  if (windowWidth < kDashboardTwoColumnMinWidth) return 1;
-  final scale = textScale.clamp(1.0, 1.5);
-  bool fits(int n, double minColumn) =>
-      contentWidth >=
-      n * minColumn * scale + (n - 1) * HoomiOneUi.sectionSpacing;
-  if (windowWidth >= kDashboardThreeColumnMinWidth &&
-      fits(3, _kThreeColumnMinColumnWidth)) {
-    return 3;
-  }
-  return fits(2, _kTwoColumnMinColumnWidth) ? 2 : 1;
-}
-
-/// Masonry assignment: each item, in reading order, goes to the column
-/// with the least estimated height so far (ties → the start-most column).
-/// Every column keeps the items' relative order, and equal weights reduce
-/// to plain alternation.
-@visibleForTesting
-List<List<T>> distributeDashboardColumns<T>(
-  List<T> items,
-  int columns,
-  double Function(T item) weightOf,
-) {
-  final out = [for (var i = 0; i < columns; i++) <T>[]];
-  final heights = List<double>.filled(columns, 0);
-  for (final item in items) {
-    var target = 0;
-    for (var c = 1; c < columns; c++) {
-      if (heights[c] < heights[target]) target = c;
-    }
-    out[target].add(item);
-    heights[target] += weightOf(item);
-  }
-  return out;
-}
-
-/// Rough relative height of a section in a column — enough to keep the
-/// masonry columns roughly even without measuring them.
-double _sectionWeight(DashboardSectionId id) => switch (id) {
-  DashboardSectionId.expenses => 4,
-  DashboardSectionId.inventory => 2, // recent items list
-  DashboardSectionId.pantry => 2,
-  DashboardSectionId.utilities => 2,
-  DashboardSectionId.wardrobe => 2,
-  DashboardSectionId.printing => 1.5,
-  DashboardSectionId.subscriptions => 1.5,
-  DashboardSectionId.maintenance => 1.5,
-  DashboardSectionId.upcoming => 1,
-};
-
-/// One piece of the dashboard in the multi-column layout.
-class _Block {
-  const _Block(this.key, this.child, {this.fullWidth = false, this.weight = 1});
-
-  final Key key;
-  final Widget child;
-
-  /// Spans every column (greeting-level content: upcoming, hero + stats).
-  final bool fullWidth;
-  final double weight;
-}
-
-/// The user-ordered, user-filtered module sections.
-///
-/// [columns] == 1 stacks every section. With more, full-width blocks
-/// (upcoming, the hero card + stats grid) span the page and each run of
-/// other sections between them is split into masonry columns, keeping the
-/// user's order.
-class _DashboardSections extends ConsumerWidget {
-  const _DashboardSections({this.columns = 1});
-
-  final int columns;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(dashboardControllerProvider);
-    final controller = ref.read(dashboardControllerProvider.notifier);
-    final layout = ref.watch(dashboardLayoutControllerProvider);
-    final enabledModules = ref.watch(permittedModulesProvider);
-    final gap = ref.watch(
-      appearanceNotifierProvider.select((s) => s.density.gap),
-    );
-    final currency =
-        ref.watch(
-          collectionControllerProvider.select(
-            (s) => s.groupInfo.valueOrNull?.currency,
-          ),
-        ) ??
-        'USD';
-
-    bool enabled(HoomiModule m) => enabledModules.contains(m.id);
-    void open(String route) => openModuleRoute(context, route);
-    // Reports isn't always on; the hero card then falls back to the item
-    // list rather than a route the disabled-module guard would bounce.
-    final valueRoute = enabled(HoomiModule.reports)
-        ? Routes.reports_
-        : Routes.items_;
-    void reloadExpenses() => ref.invalidate(expensesDashboardRawProvider);
-
-    /// Header + premium-gated body, labelled like the section.
-    Widget gatedSection(DashboardSectionId id, Widget child) {
-      final label = id.label(l10n);
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SectionHeader(label: label),
-          SubscriptionGuard(
-            requiredTier: SubscriptionTier.premium,
-            featureName: label,
-            child: child,
-          ),
-        ],
-      );
-    }
-
-    // The inventory section's top half — hero card and KPI grids — reads
-    // as page-level summary, so it spans the full width when split.
-    Widget inventorySummary() => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        HomePulseCard(
-          stats: state.stats.data,
-          isLoading: !state.stats.hasData && !state.stats.isFailure,
-          currency: currency,
-          onTap: () => open(valueRoute),
-        ),
-        const SizedBox(height: HoomiOneUi.sectionSpacing),
-        SectionHeader(label: l10n.dashboardInventorySnapshot),
-        DashboardStatsGrid(
-          statsSection: state.stats,
-          maintenanceSection: state.maintenanceAlerts,
-          showMaintenance: enabled(HoomiModule.maintenance),
-          onRetry: controller.reloadStats,
-          onItemsTap: () => open(Routes.items_),
-          onLocationsTap: () => open(Routes.locations_),
-          onTagsTap: () => open(Routes.tags_),
-          onMaintenanceTap: () => open(Routes.maintenance_),
-        ),
-        SizedBox(height: gap),
-        const GatedStatsSection(),
-      ],
-    );
-
-    Widget recentItems() => RecentItemsSection(
-      section: state.recentItems,
-      onRetry: controller.reloadRecentItems,
-      onOpenItem: (itemId) => context.push(Routes.itemsDetail_(id: itemId)),
-      onSeeAll: () => open(Routes.items_),
-      onAddItem: () => context.push(Routes.itemsNew_),
-    );
-
-    Widget sectionFor(DashboardSectionId id) => switch (id) {
-      DashboardSectionId.upcoming => const UpcomingStrip(),
-      DashboardSectionId.inventory => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          inventorySummary(),
-          const SizedBox(height: HoomiOneUi.sectionSpacing),
-          recentItems(),
-        ],
-      ),
-      DashboardSectionId.expenses => gatedSection(
-        id,
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const LowBalanceAlertWidget(),
-            ExpensesDashboardSection(
-              onSeeAll: () => open(Routes.expensesRoot_),
-              onRetry: reloadExpenses,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            BudgetProgressWidget(
-              onManage: () => context.push(Routes.expensesBudgets_),
-              onRetry: reloadExpenses,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            RecentTransactionsWidget(
-              onSeeAll: () => context.push(Routes.expensesTransactionsList_),
-              onRetry: reloadExpenses,
-            ),
-          ],
-        ),
-      ),
-      DashboardSectionId.wardrobe => gatedSection(
-        id,
-        const WardrobeDashboardCard(),
-      ),
-      DashboardSectionId.pantry => gatedSection(
-        id,
-        _RegisteredWidgets(pantryDashboardWidgets),
-      ),
-      DashboardSectionId.printing => gatedSection(
-        id,
-        const PrintingSpoolsWidget(),
-      ),
-      DashboardSectionId.subscriptions => gatedSection(
-        id,
-        const SubscriptionTrackerWidget(),
-      ),
-      DashboardSectionId.utilities => gatedSection(
-        id,
-        _RegisteredWidgets(utilitiesDashboardWidgets),
-      ),
-      DashboardSectionId.maintenance => MaintenanceAlertsSection(
-        section: state.maintenanceAlerts,
-        onRetry: controller.reloadMaintenanceAlerts,
-      ),
-    };
-
-    final visibleSections = [
-      for (final id in layout.order)
-        if (!layout.hidden.contains(id) && id.isEnabledFor(enabledModules)) id,
-    ];
-    // `upcoming` renders nothing when it has nothing to say, so it alone
-    // doesn't count as content.
-    final allHidden = visibleSections.every(
-      (id) => id == DashboardSectionId.upcoming,
-    );
-
-    final List<Widget> body;
-    if (columns <= 1) {
-      body = [
-        for (final id in visibleSections) ...[
-          KeyedSubtree(key: ValueKey(id), child: sectionFor(id)),
-          const SizedBox(height: HoomiOneUi.sectionSpacing),
-        ],
-      ];
-    } else {
-      final blocks = <_Block>[
-        for (final id in visibleSections)
-          if (id == DashboardSectionId.upcoming)
-            _Block(ValueKey(id), sectionFor(id), fullWidth: true)
-          else if (id == DashboardSectionId.inventory) ...[
-            _Block(
-              const ValueKey(kDashboardInventorySummaryKey),
-              inventorySummary(),
-              fullWidth: true,
-            ),
-            _Block(ValueKey(id), recentItems(), weight: _sectionWeight(id)),
-          ] else
-            _Block(ValueKey(id), sectionFor(id), weight: _sectionWeight(id)),
-      ];
-      body = [];
-      final run = <_Block>[];
-      void flushRun() {
-        if (run.isEmpty) return;
-        body
-          ..add(
-            _MasonryColumns(
-              // A run shorter than the column count doesn't leave a
-              // permanently empty column beside it.
-              columns: math.min(columns, run.length),
-              blocks: List.of(run),
-            ),
-          )
-          ..add(const SizedBox(height: HoomiOneUi.sectionSpacing));
-        run.clear();
-      }
-
-      for (final block in blocks) {
-        if (!block.fullWidth) {
-          run.add(block);
-          continue;
-        }
-        flushRun();
-        body
-          ..add(KeyedSubtree(key: block.key, child: block.child))
-          ..add(const SizedBox(height: HoomiOneUi.sectionSpacing));
-      }
-      flushRun();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (state.isRefreshing) ...[
-          const LinearProgressIndicator(),
-          const SizedBox(height: HoomiOneUi.internalPadding),
-        ],
-        ...body,
-        if (allHidden) ...[
-          EmptyStateView(
-            icon: Icons.dashboard_customize_outlined,
-            title: l10n.dashboardAllHiddenTitle,
-            subtitle: l10n.dashboardAllHiddenBody,
-            action: FilledButton.icon(
-              onPressed: () => CustomizeDashboardSheet.show(context),
-              icon: const Icon(Icons.tune),
-              label: Text(l10n.dashboardCustomizeTitle),
-            ),
-          ),
-          const SizedBox(height: HoomiOneUi.sectionSpacing),
-        ],
-        const DiscoverModulesCard(),
-      ],
-    );
-  }
-}
-
-/// Key of the full-width hero + stats block in the multi-column layout.
-@visibleForTesting
-const String kDashboardInventorySummaryKey = 'dashboard-inventory-summary';
-
-/// Independent columns (no shared row heights), filled by
-/// [distributeDashboardColumns]. A [Row], so RTL mirrors it.
-class _MasonryColumns extends StatelessWidget {
-  const _MasonryColumns({required this.columns, required this.blocks});
-
-  final int columns;
-  final List<_Block> blocks;
-
-  @override
-  Widget build(BuildContext context) {
-    final split = distributeDashboardColumns(blocks, columns, (b) => b.weight);
-    return Row(
-      key: const ValueKey('dashboard-masonry'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var c = 0; c < split.length; c++) ...[
-          if (c > 0) const SizedBox(width: HoomiOneUi.sectionSpacing),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < split[c].length; i++) ...[
-                  if (i > 0) const SizedBox(height: HoomiOneUi.sectionSpacing),
-                  KeyedSubtree(key: split[c][i].key, child: split[c][i].child),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// Registry-driven widgets of one module group (pantry, utilities), limited
-/// to the modules the user has enabled.
-class _RegisteredWidgets extends ConsumerWidget {
-  const _RegisteredWidgets(this.registrations);
-
-  final List<DashboardWidgetRegistration> registrations;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final enabled = ref.watch(permittedModulesProvider);
-    final visible = registrations
-        .where((w) => enabled.contains(w.module.id))
-        .toList(growable: false);
-    if (visible.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var i = 0; i < visible.length; i++) ...[
-          if (i > 0) const SizedBox(height: HoomiSpacing.md),
-          visible[i].builder(),
-        ],
-      ],
-    );
-  }
 }

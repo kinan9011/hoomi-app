@@ -22,7 +22,6 @@ import 'package:hoomi_app/features/dashboard/data/dashboard_upcoming_provider.da
 import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/dashboard/ui/dashboard_screen.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/dashboard_stats_grid.dart';
-import 'package:hoomi_app/features/dashboard/ui/widgets/maintenance_alerts_section.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/stat_card.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/ui/widgets/subscription_guard.dart';
@@ -34,7 +33,12 @@ import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:hoomi_app/features/dashboard/ui/cached_staleness_pill.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/upcoming_strip.dart';
-import 'package:hoomi_app/features/dashboard/data/dashboard_layout_controller.dart';
+import 'package:hoomi_app/core/widgets/glass/glass.dart' show ModIcon;
+import 'package:hoomi_app/features/shell/data/module_nav_tree.dart';
+import 'package:hoomi_app/features/shell/data/shell_layout_controller.dart';
+import 'package:hoomi_app/features/shell/data/shell_layout_store.dart';
+import 'package:hoomi_app/features/shell/models/shell_layout.dart';
+import 'package:intl/intl.dart';
 
 /// Free tier, never touches the network — every [SubscriptionGuard]'d
 /// section (expenses/wardrobe/pantry/printing/subscriptions/utilities) then
@@ -263,6 +267,33 @@ const _withMaintenance = {
   'maintenance',
 };
 
+class _FakeShellStore implements ShellLayoutStore {
+  _FakeShellStore(this.saved);
+
+  ShellLayout? saved;
+
+  @override
+  Future<ShellLayout?> read() async => saved;
+
+  @override
+  Future<void> write(ShellLayout l) async => saved = l;
+
+  @override
+  Future<({List<String> order, Set<String> hidden})?>
+  readLegacyDashboard() async => null;
+}
+
+/// The old dashboard's inventory + maintenance sections as Home blocks (what
+/// an untouched old layout migrates to).
+final _classicHome = [
+  HomeBlock.widget('inventory.homePulse', HomeBlockSize.wide),
+  HomeBlock.widget('inventory.stats', HomeBlockSize.wide),
+  HomeBlock.widget('inventory.recentItems', HomeBlockSize.wide),
+  HomeBlock.widget('maintenance', HomeBlockSize.wide),
+];
+
+final _en = lookupAppLocalizations(const Locale('en'));
+
 void main() {
   Future<void> pumpDashboard(
     WidgetTester tester, {
@@ -275,9 +306,9 @@ void main() {
       isSaving: false,
     ),
     Set<String>? enabledModules,
+    List<HomeBlock>? home,
     Locale locale = const Locale('en'),
     double textScale = 1.0,
-    Map<String, Object> prefsSeed = const {},
     List<UpcomingEvent> upcoming = const [],
     _FakeCollectionController? collectionController,
   }) async {
@@ -286,7 +317,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    SharedPreferences.setMockInitialValues(prefsSeed);
+    SharedPreferences.setMockInitialValues(const {});
     final prefs = await SharedPreferences.getInstance();
 
     final container = ProviderContainer();
@@ -304,6 +335,12 @@ void main() {
     collectionController ??= _FakeCollectionController(
       initialState: collectionState,
     );
+    final layout = ShellLayoutController(
+      _FakeShellStore(
+        defaultShellLayout().copyWith(home: home ?? _classicHome),
+      ),
+    );
+    await layout.load();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -315,11 +352,12 @@ void main() {
           collectionControllerProvider.overrideWith(
             (ref) => collectionController!,
           ),
+          shellLayoutControllerProvider.overrideWith((ref) => layout),
           sharedPreferencesProvider.overrideWithValue(prefs),
           subscriptionStatusNotifierProvider.overrideWith(
             (ref) => _FreeSubscriptionStatusNotifier(),
           ),
-          // Hermetic: the "upcoming" strip reads only the given events.
+          // Hermetic: the calendar block reads only the given events.
           dashboardUpcomingProvider.overrideWith((ref) async => upcoming),
           if (enabledModules != null)
             enabledModulesProvider.overrideWithValue(enabledModules),
@@ -361,14 +399,12 @@ void main() {
       enabledModules: _withMaintenance,
     );
 
-    // Greeting uses the first name only and follows the time of day.
-    final en = lookupAppLocalizations(const Locale('en'));
-    expect(
-      find.text(dashboardGreeting(en, 'Test', DateTime.now())),
-      findsOneWidget,
-    );
-    expect(find.text('Home inventory'), findsOneWidget);
-    // SectionHeader keeps its label in sentence case (glass SecTitle).
+    // Greeting uses the first name only and follows the time of day; the
+    // date line sits above it.
+    final now = DateTime.now();
+    expect(find.text(dashboardGreeting(_en, 'Test', now)), findsOneWidget);
+    expect(find.text(DateFormat.MMMMEEEEd('en').format(now)), findsOneWidget);
+    // Block titles.
     expect(find.text('Inventory Snapshot'), findsOneWidget);
     expect(find.text('Total Items'), findsOneWidget);
     expect(find.text('Locations'), findsOneWidget);
@@ -377,7 +413,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Maintenance Due'), findsWidgets);
-    expect(find.text('Recent Items'), findsOneWidget);
+    expect(find.text('Recent Items'), findsWidgets);
   });
 
   testWidgets('all failure with no data renders whole-screen error', (
@@ -453,7 +489,7 @@ void main() {
         ),
       ),
       // Maintenance is off by default (core-only); this test is about the
-      // section's own empty copy, so turn it on explicitly.
+      // block's own empty copy, so turn it on explicitly.
       enabledModules: _withMaintenance,
     );
 
@@ -541,29 +577,9 @@ void main() {
   testWidgets('recent items rows navigate to canonical item detail route', (
     tester,
   ) async {
-    // Tall viewport so "Recent Items" (now below the Wave 3 upcoming strip
-    // and discover-modules card) needs no scrolling to become tappable.
-    tester.view.physicalSize = const Size(390, 2000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
-
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-
-    final authController = _ScreenAuthController(
-      read: container.read,
-      tokenStore: _FakeTokenStore(),
-      initialState: const AuthState(
-        status: AuthStatus.authenticated,
-        user: _user,
-      ),
-    );
-    final dashboardController = _ScreenDashboardController(
-      initialState: DashboardState(
+    await pumpDashboard(
+      tester,
+      state: DashboardState(
         stats: DashboardSection<GroupStatistics>.loaded(_stats),
         recentItems: DashboardSection<List<RecentDashboardItem>>.loaded(
           _recentItems,
@@ -572,57 +588,10 @@ void main() {
           _alerts,
         ),
       ),
-    );
-    final collectionController = _FakeCollectionController(
-      initialState: const CollectionState(
-        groupInfo: AsyncData(
-          GroupInfo(id: 'group-1', name: 'Test Group', currency: 'USD'),
-        ),
-        isSaving: false,
-      ),
-    );
-    final router = GoRouter(
-      initialLocation: Routes.dashboard_,
-      routes: [
-        GoRoute(
-          path: Routes.dashboard_,
-          builder: (context, state) => const DashboardScreen(),
-        ),
-        GoRoute(
-          path: '/items/:id',
-          builder: (context, state) =>
-              Text('/items/${state.pathParameters['id']}'),
-        ),
-      ],
+      size: const Size(390, 2000),
+      home: [HomeBlock.widget('inventory.recentItems', HomeBlockSize.wide)],
     );
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          authControllerProvider.overrideWith((ref) => authController),
-          dashboardControllerProvider.overrideWith(
-            (ref) => dashboardController,
-          ),
-          collectionControllerProvider.overrideWith(
-            (ref) => collectionController,
-          ),
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          subscriptionStatusNotifierProvider.overrideWith(
-            (ref) => _FreeSubscriptionStatusNotifier(),
-          ),
-          dashboardUpcomingProvider.overrideWith((ref) async => const []),
-        ],
-        child: MaterialApp.router(
-          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-          routerConfig: router,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    await tester.ensureVisible(find.text('Espresso Machine'));
     await tester.tap(find.text('Espresso Machine'));
     await tester.pumpAndSettle();
 
@@ -637,65 +606,59 @@ void main() {
     maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.loaded(_alerts),
   );
 
-  testWidgets('core-only enabled modules render just inventory + discover', (
+  testWidgets('core-only enabled modules render just inventory blocks', (
     tester,
   ) async {
     await pumpDashboard(
       tester,
       state: loadedState,
       enabledModules: const {'inventory', 'locations', 'tags', 'scanner'},
+      home: [
+        ..._classicHome,
+        HomeBlock.widget('subscriptionTracker'),
+        HomeBlock.icon('printing'),
+      ],
     );
 
     expect(find.text('Inventory Snapshot'), findsOneWidget);
-    expect(find.text('Discover more modules'), findsOneWidget);
-    for (final header in const [
-      'Maintenance Alerts',
-      'Subscriptions',
-      '3D Printing',
+    for (final m in const [
+      HoomiModule.maintenance,
+      HoomiModule.subscriptionTracker,
+      HoomiModule.printing,
     ]) {
-      expect(find.text(header), findsNothing);
+      expect(find.text(m.shortLabel(_en)), findsNothing);
     }
   });
 
-  testWidgets('every enabled module gets a dashboard section header', (
-    tester,
-  ) async {
+  testWidgets('every enabled module on Home gets its block', (tester) async {
     await pumpDashboard(
       tester,
       state: loadedState,
+      size: const Size(390, 2400),
       enabledModules: HoomiModule.values.map((m) => m.id).toSet(),
+      home: [
+        HomeBlock.widget('inventory.stats', HomeBlockSize.wide),
+        HomeBlock.widget('food.foodWarnings', HomeBlockSize.wide),
+        ...homePresetBlocks(HomePreset.icons).skip(1), // all but Today
+      ],
     );
 
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(DashboardScreen)),
+    );
+    final usable = container.read(shellModulesProvider);
     expect(find.text('Inventory Snapshot'), findsOneWidget);
-    expect(find.byType(MaintenanceAlertsSection), findsOneWidget);
-    // Premium-gated sections render their header (+ an upgrade prompt when
-    // payments are enabled; subscription is faked to free tier here).
-    expect(find.text('Pantry Snapshot'), findsOneWidget);
-    expect(find.text('3D Printing'), findsOneWidget);
+    expect(find.text(_en.homeLegacyFoodWarnings), findsOneWidget);
+    for (final b in homePresetBlocks(HomePreset.icons).skip(1)) {
+      final m = HoomiModule.fromId(b.id)!;
+      expect(
+        find.text(m.shortLabel(_en)),
+        usable.contains(m.id) ? findsWidgets : findsNothing,
+        reason: m.id,
+      );
+    }
+    // Premium-gated legacy blocks keep their guard.
     expect(find.byType(SubscriptionGuard), findsWidgets);
-    expect(find.text('Discover more modules'), findsNothing);
-  });
-
-  testWidgets('a hidden section is not rendered even when enabled', (
-    tester,
-  ) async {
-    await pumpDashboard(
-      tester,
-      state: loadedState,
-      enabledModules: const {
-        'inventory',
-        'locations',
-        'tags',
-        'scanner',
-        'maintenance',
-      },
-      prefsSeed: const {
-        'dashboard_hidden_sections': ['maintenance'],
-      },
-    );
-
-    expect(find.text('Inventory Snapshot'), findsOneWidget);
-    expect(find.byType(MaintenanceAlertsSection), findsNothing);
   });
 
   testWidgets('200% text scale + RTL locale renders without exceptions', (
@@ -759,7 +722,7 @@ void main() {
         );
 
         expect(tester.takeException(), isNull, reason: '$locale');
-        // One column: every tile spans (nearly) the full content width.
+        // One column: every tile spans (nearly) the full block width.
         final tiles = find.byType(StatCard);
         expect(tiles, findsNWidgets(4));
         for (var i = 0; i < 4; i++) {
@@ -832,91 +795,40 @@ void main() {
     expect(find.text(r'$0'), findsNothing);
   });
 
-  testWidgets('upcoming chips label today and open their route', (
+  testWidgets('calendar block shows the next event and opens Calendar', (
     tester,
   ) async {
     await pumpDashboard(
       tester,
       state: loadedState,
       enabledModules: {..._withMaintenance, 'calendar'},
+      home: [HomeBlock.widget('calendar', HomeBlockSize.wide)],
       upcoming: upcomingToday,
     );
 
     expect(find.text('Today'), findsOneWidget);
-    expect(find.text('Upcoming'), findsOneWidget);
     await tester.tap(find.text('Boiler check with a deliberately long title'));
     await tester.pumpAndSettle();
-    expect(find.text('MAINTENANCE SCREEN'), findsOneWidget);
+    expect(find.text('CALENDAR SCREEN'), findsOneWidget);
   });
 
-  testWidgets('customize sheet hides, reorders, persists and resets', (
+  testWidgets('empty Home keeps All apps and Edit; Add opens Add to Home', (
     tester,
   ) async {
     await pumpDashboard(
       tester,
       state: loadedState,
       enabledModules: _withMaintenance,
-    );
-    final prefs = await SharedPreferences.getInstance();
-
-    await tester.tap(find.byTooltip('Customize dashboard'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text("Drag to reorder. Switch off the sections you don't need."),
-      findsOneWidget,
+      home: const [],
     );
 
-    // Hide inventory.
-    await tester.tap(find.widgetWithText(ListTile, 'Inventory Snapshot'));
+    expect(find.text(_en.shellAllApps), findsOneWidget);
+    await tester.tap(find.text(_en.edit));
     await tester.pumpAndSettle();
-    expect(prefs.getStringList('dashboard_hidden_sections'), ['inventory']);
-
-    // Move maintenance (3rd listed: upcoming, inventory, maintenance) first.
-    tester
-        .widget<ReorderableListView>(find.byType(ReorderableListView))
-        .onReorder(2, 0);
+    await tester.tap(find.text(_en.homeAdd));
     await tester.pumpAndSettle();
-    expect(
-      prefs.getStringList('dashboard_section_order')!.first,
-      DashboardSectionId.maintenance.name,
-    );
-
-    await tester.tap(find.text('Done'));
-    await tester.pumpAndSettle();
-    expect(find.text('Inventory Snapshot'), findsNothing);
-    expect(find.byType(MaintenanceAlertsSection), findsOneWidget);
-
-    await tester.tap(find.byTooltip('Customize dashboard'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Reset to default'));
-    await tester.pumpAndSettle();
-    expect(prefs.getStringList('dashboard_hidden_sections'), isEmpty);
-    expect(
-      prefs.getStringList('dashboard_section_order')!.first,
-      DashboardSectionId.upcoming.name,
-    );
+    expect(find.text('Add to Home'), findsOneWidget);
   });
-
-  testWidgets(
-    'every section hidden shows an empty state that opens customize',
-    (tester) async {
-      await pumpDashboard(
-        tester,
-        state: loadedState,
-        enabledModules: _withMaintenance,
-        prefsSeed: const {
-          'dashboard_hidden_sections': ['inventory', 'maintenance'],
-        },
-      );
-
-      expect(find.text('Your dashboard is empty'), findsOneWidget);
-      await tester.tap(
-        find.widgetWithText(FilledButton, 'Customize dashboard'),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(ReorderableListView), findsOneWidget);
-    },
-  );
 
   testWidgets('no home (404) offers retry and sign out', (tester) async {
     final collection = _FakeCollectionController(
@@ -963,21 +875,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('discover chips open the modules screen', (tester) async {
-    await pumpDashboard(
-      tester,
-      state: loadedState,
-      size: const Size(390, 2400),
-    );
-
-    final chip = find.byType(ActionChip).first;
-    await tester.ensureVisible(chip);
-    await tester.tap(chip);
-    await tester.pumpAndSettle();
-    expect(find.text('MODULES SCREEN'), findsOneWidget);
-  });
-
-  // ── Hero card + wide-screen layout ─────────────────────────────────────
+  // ── Hero card + grid layout ────────────────────────────────────────────
 
   testWidgets('hero shows the purchase-price total, not an insured value, '
       'and the grid has no duplicate Total Value tile', (tester) async {
@@ -1019,170 +917,62 @@ void main() {
     );
   });
 
-  /// Core + maintenance + three premium-gated sections, so the masonry has
-  /// enough sections to split.
-  const wideModules = {
-    ..._withMaintenance,
-    'wardrobe',
-    'printing',
-    'subscriptionTracker',
-  };
+  /// Nine app icons: enough to fill a row at every column count.
+  final nineIcons = [
+    for (final m in const [
+      HoomiModule.inventory,
+      HoomiModule.locations,
+      HoomiModule.tags,
+      HoomiModule.maintenance,
+      HoomiModule.calendar,
+      HoomiModule.food,
+      HoomiModule.shopping,
+      HoomiModule.expenses,
+      HoomiModule.recipes,
+    ])
+      HomeBlock.icon(m.id),
+  ];
 
-  Finder section(DashboardSectionId id) => find.byKey(ValueKey(id));
-
-  testWidgets('two columns at 1200px, one column at 400px', (tester) async {
-    await pumpDashboard(
-      tester,
-      state: loadedState,
-      size: const Size(1200, 2000),
-      enabledModules: wideModules,
-    );
-    expect(tester.takeException(), isNull);
-    expect(find.byKey(const ValueKey('dashboard-masonry')), findsOneWidget);
-
-    final ids = [
-      DashboardSectionId.inventory,
-      DashboardSectionId.wardrobe,
-      DashboardSectionId.printing,
-      DashboardSectionId.subscriptions,
-      DashboardSectionId.maintenance,
-    ];
-    final wideXs = {for (final id in ids) tester.getTopLeft(section(id)).dx};
-    expect(wideXs, hasLength(2), reason: 'sections sit in two columns');
-    final colWidth = tester.getSize(section(DashboardSectionId.wardrobe)).width;
-    // Hero + stats span the full content width, above the columns.
-    final summary = find.byKey(const ValueKey(kDashboardInventorySummaryKey));
-    expect(tester.getSize(summary).width, greaterThan(colWidth * 2));
-    expect(
-      tester.getBottomLeft(summary).dy,
-      lessThanOrEqualTo(tester.getTopLeft(section(ids.first)).dy),
-    );
-    expect(
-      find.descendant(of: summary, matching: find.byType(DashboardStatsGrid)),
-      findsOneWidget,
-    );
-
-    await pumpDashboard(
-      tester,
-      state: loadedState,
-      size: const Size(400, 2000),
-      enabledModules: wideModules,
-    );
-    expect(tester.takeException(), isNull);
-    expect(find.byKey(const ValueKey('dashboard-masonry')), findsNothing);
-    expect(
-      find.byKey(const ValueKey(kDashboardInventorySummaryKey)),
-      findsNothing,
-    );
-    final narrowXs = {for (final id in ids) tester.getTopLeft(section(id)).dx};
-    expect(narrowXs, hasLength(1), reason: 'one stacked column');
-  });
-
-  testWidgets('wide layout keeps the custom order and drops hidden sections', (
-    tester,
-  ) async {
-    Future<List<DashboardSectionId>> readingOrder(List<String> order) async {
+  testWidgets('grid uses 4 / 6 / 8 columns by window width', (tester) async {
+    for (final (width, columns) in const [
+      (390.0, 4),
+      (700.0, 6),
+      (1200.0, 8),
+    ]) {
       await pumpDashboard(
         tester,
         state: loadedState,
-        size: const Size(1200, 2400),
-        enabledModules: wideModules,
-        prefsSeed: {
-          Env.keyDashboardSectionOrder: order,
-          Env.keyDashboardHiddenSections: const ['printing'],
-        },
+        size: Size(width, 1200),
+        enabledModules: HoomiModule.values.map((m) => m.id).toSet(),
+        home: nineIcons,
       );
       expect(tester.takeException(), isNull);
-      expect(section(DashboardSectionId.printing), findsNothing);
-      final shown = [
-        for (final id in DashboardSectionId.values)
-          if (id != DashboardSectionId.upcoming &&
-              section(id).evaluate().isNotEmpty)
-            id,
+      final icons = find.byType(ModIcon);
+      expect(icons, findsNWidgets(9));
+      final firstRow = tester.getTopLeft(icons.first).dy;
+      final inFirstRow = [
+        for (var i = 0; i < 9; i++)
+          if (tester.getTopLeft(icons.at(i)).dy == firstRow) i,
       ];
-      // Within each column, top-to-bottom follows the user's order.
-      final byColumn = <double, List<DashboardSectionId>>{};
-      for (final id in shown) {
-        byColumn
-            .putIfAbsent(tester.getTopLeft(section(id)).dx, () => [])
-            .add(id);
-      }
-      expect(byColumn, hasLength(2));
-      for (final column in byColumn.values) {
-        column.sort(
-          (a, b) => tester
-              .getTopLeft(section(a))
-              .dy
-              .compareTo(tester.getTopLeft(section(b)).dy),
-        );
-        final userOrder = [
-          for (final name in order)
-            if (column.any((id) => id.name == name)) name,
-        ];
-        expect([for (final id in column) id.name], userOrder);
-      }
-      // Reading order: rows top-to-bottom, then start-to-end.
-      shown.sort((a, b) {
-        final pa = tester.getTopLeft(section(a));
-        final pb = tester.getTopLeft(section(b));
-        final dy = pa.dy.compareTo(pb.dy);
-        return dy != 0 ? dy : pa.dx.compareTo(pb.dx);
-      });
-      return shown;
+      expect(inFirstRow, hasLength(columns), reason: '${width}px');
     }
-
-    final first = await readingOrder(const [
-      'upcoming',
-      'inventory',
-      'maintenance',
-      'wardrobe',
-      'printing',
-      'subscriptions',
-    ]);
-    expect(first.take(2), [
-      DashboardSectionId.inventory,
-      DashboardSectionId.maintenance,
-    ]);
-    expect(first, hasLength(4));
-
-    final reordered = await readingOrder(const [
-      'subscriptions',
-      'wardrobe',
-      'printing',
-      'maintenance',
-      'upcoming',
-      'inventory',
-    ]);
-    expect(reordered.take(2), [
-      DashboardSectionId.subscriptions,
-      DashboardSectionId.wardrobe,
-    ]);
-    // `inventory` comes after the full-width hero, so it starts below the
-    // sections the user put before it.
-    final hero = find.byKey(const ValueKey(kDashboardInventorySummaryKey));
-    expect(
-      tester.getTopLeft(hero).dy,
-      greaterThan(tester.getTopLeft(section(DashboardSectionId.wardrobe)).dy),
-    );
-    expect(
-      tester.getTopLeft(section(DashboardSectionId.inventory)).dy,
-      greaterThan(tester.getBottomLeft(hero).dy - 1),
-    );
   });
 
-  testWidgets('wide layout mirrors in RTL', (tester) async {
+  testWidgets('grid mirrors in RTL', (tester) async {
     await pumpDashboard(
       tester,
       state: loadedState,
       size: const Size(1200, 2000),
       locale: const Locale('ar'),
-      enabledModules: wideModules,
+      enabledModules: HoomiModule.values.map((m) => m.id).toSet(),
+      home: nineIcons,
     );
     expect(tester.takeException(), isNull);
-    // First section (inventory's recent items) sits on the right.
+    final icons = find.byType(ModIcon);
+    // The first block sits on the right.
     expect(
-      tester.getTopLeft(section(DashboardSectionId.inventory)).dx,
-      greaterThan(tester.getTopLeft(section(DashboardSectionId.wardrobe)).dx),
+      tester.getTopLeft(icons.at(0)).dx,
+      greaterThan(tester.getTopLeft(icons.at(1)).dx),
     );
   });
 
@@ -1196,26 +986,22 @@ void main() {
       locale: const Locale('ar'),
       textScale: 2.0,
       enabledModules: HoomiModule.values.map((m) => m.id).toSet(),
+      home: [..._classicHome, ...nineIcons.skip(4)],
       upcoming: upcomingToday,
     );
     expect(tester.takeException(), isNull);
-    expect(find.byKey(const ValueKey('dashboard-masonry')), findsOneWidget);
     expectNoCollapsedText(tester, reason: 'ar@1200 x2');
   });
 
-  testWidgets('pull-to-refresh still works in the wide layout', (tester) async {
+  testWidgets('pull-to-refresh still works on a wide window', (tester) async {
     _refreshCount = 0;
     await pumpDashboard(
       tester,
       state: loadedState,
       size: const Size(1200, 1000),
-      enabledModules: wideModules,
+      enabledModules: _withMaintenance,
     );
-    await tester.fling(
-      find.byType(CustomScrollView),
-      const Offset(0, 400),
-      1000,
-    );
+    await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(tester.takeException(), isNull);
@@ -1227,48 +1013,9 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
   });
 
-  test('dashboardColumnCount gates on window and content width', () {
-    int cols(double window, double content, [double scale = 1]) =>
-        dashboardColumnCount(
-          windowWidth: window,
-          contentWidth: content,
-          textScale: scale,
-        );
-    expect(cols(400, 352), 1);
-    expect(cols(839, 791), 1, reason: 'below the breakpoint');
-    expect(cols(840, 712), 2, reason: '840dp window with a rail');
-    expect(cols(1000, 600), 1, reason: 'sidebar leaves too little room');
-    expect(cols(1200, 1152), 2);
-    expect(cols(1200, 1152, 2), 2, reason: '200% text still fits two');
-    expect(cols(1400, 1048), 2, reason: 'three would be cramped');
-    expect(cols(1700, 1272), 3);
-    expect(cols(1700, 1272, 2), 2);
-  });
-
-  test('distributeDashboardColumns balances height, keeps order', () {
-    expect(distributeDashboardColumns([1, 2, 3, 4, 5], 2, (_) => 1), [
-      [1, 3, 5],
-      [2, 4],
-    ]);
-    final weights = {'a': 4.0, 'b': 1.0, 'c': 1.0, 'd': 1.0};
-    expect(
-      distributeDashboardColumns(['a', 'b', 'c', 'd'], 2, (k) => weights[k]!),
-      [
-        ['a'],
-        ['b', 'c', 'd'],
-      ],
-    );
-    expect(distributeDashboardColumns(<int>[], 3, (_) => 1), [
-      <int>[],
-      <int>[],
-      <int>[],
-    ]);
-  });
-
   test('greeting follows the time of day', () {
-    final en = lookupAppLocalizations(const Locale('en'));
     String at(int hour, [String? name = 'Ana']) =>
-        dashboardGreeting(en, name, DateTime(2026, 1, 1, hour));
+        dashboardGreeting(_en, name, DateTime(2026, 1, 1, hour));
     expect(at(8), 'Good morning, Ana');
     expect(at(14), 'Good afternoon, Ana');
     expect(at(21), 'Good evening, Ana');
@@ -1278,10 +1025,9 @@ void main() {
   });
 
   test('staleness reads as relative time, then a date', () {
-    final en = lookupAppLocalizations(const Locale('en'));
     final now = DateTime.utc(2026, 10, 12, 12);
     String ago(Duration d) =>
-        formatStaleness(now.subtract(d), l10n: en, locale: 'en', now: now);
+        formatStaleness(now.subtract(d), l10n: _en, locale: 'en', now: now);
     expect(ago(const Duration(seconds: 20)), 'just now');
     expect(ago(const Duration(minutes: 5)), '5 minutes ago');
     expect(ago(const Duration(hours: 3)), '3 hours ago');
@@ -1289,18 +1035,17 @@ void main() {
   });
 
   test('upcoming date label uses Today / Tomorrow', () {
-    final en = lookupAppLocalizations(const Locale('en'));
     final now = DateTime(2026, 10, 12, 18);
     expect(
-      upcomingDateLabel(en, 'en', DateTime(2026, 10, 12, 9), now),
+      upcomingDateLabel(_en, 'en', DateTime(2026, 10, 12, 9), now),
       'Today',
     );
     expect(
-      upcomingDateLabel(en, 'en', DateTime(2026, 10, 13), now),
+      upcomingDateLabel(_en, 'en', DateTime(2026, 10, 13), now),
       'Tomorrow',
     );
     expect(
-      upcomingDateLabel(en, 'en', DateTime(2026, 10, 15), now),
+      upcomingDateLabel(_en, 'en', DateTime(2026, 10, 15), now),
       'Thu, Oct 15',
     );
   });

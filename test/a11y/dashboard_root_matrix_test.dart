@@ -264,7 +264,7 @@ void main() {
         screenBuilder: () => const DashboardScreen(),
         overrides: overrides,
         settle: false,
-        // Plus the two-column desktop layout (and the 3-column gate).
+        // Plus the 8-column desktop grid.
         widths: const [...kMatrixWidths, 1200, 1600],
       );
     },
@@ -324,7 +324,7 @@ void main() {
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 
-      // Same checks in the two-column layout.
+      // Same checks on the 8-column desktop grid.
       await pumpScreenAt(
         tester,
         screenBuilder: () => const DashboardScreen(),
@@ -333,7 +333,6 @@ void main() {
         width: 1200,
         locale: kMatrixLocaleEn,
       );
-      expect(find.byKey(const ValueKey('dashboard-masonry')), findsOneWidget);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     },

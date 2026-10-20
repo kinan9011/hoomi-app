@@ -530,8 +530,8 @@
     "semantic_hash": ""
   },
   "lib/core/network/network_banner.dart": {
-    "mtime": 1791737982.7478955,
-    "ast_hash": "344de41641fd60ba820e17f363316a4f",
+    "mtime": 1792461782.5838938,
+    "ast_hash": "a0ea4fa67b98c4bdb54cc8b36a7ea0e1",
     "semantic_hash": ""
   },
   "lib/core/notifications/notification_service.dart": {
@@ -700,8 +700,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/adaptive_shell.dart": {
-    "mtime": 1792459137.494725,
-    "ast_hash": "91bd23e47f12a27ab9e1e529d885455e",
+    "mtime": 1792463140.9806263,
+    "ast_hash": "aa05ae76544a4c5ed80d5ad59d27558a",
     "semantic_hash": ""
   },
   "lib/core/routing/app_router.dart": {
@@ -715,8 +715,8 @@
     "semantic_hash": ""
   },
   "lib/core/routing/bottom_nav_destinations.dart": {
-    "mtime": 1792458645.3368475,
-    "ast_hash": "2124732b3caeb6045d2fdcd3c20baaab",
+    "mtime": 1792461575.277804,
+    "ast_hash": "3774dbd14ff640a454a958faecba313c",
     "semantic_hash": ""
   },
   "lib/core/routing/generated/manifest.dart": {
@@ -725,13 +725,13 @@
     "semantic_hash": ""
   },
   "lib/core/routing/module_drawer.dart": {
-    "mtime": 1792458658.4682617,
-    "ast_hash": "d1d3b3f938ecacbbefb95af55ee46fac",
+    "mtime": 1792461539.1862087,
+    "ast_hash": "d0abc0219ff1daf964a816b1a8f57712",
     "semantic_hash": ""
   },
   "lib/core/routing/screen_factories.dart": {
-    "mtime": 1792421109.3517628,
-    "ast_hash": "4023a559d017dca5d39dbdd01931a6a4",
+    "mtime": 1792461348.545886,
+    "ast_hash": "b0269aab012e6607fe396a3d8b72f670",
     "semantic_hash": ""
   },
   "lib/core/routing/shell_factory.dart": {
@@ -1460,8 +1460,8 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/ui/dashboard_screen.dart": {
-    "mtime": 1791913326.7959323,
-    "ast_hash": "ad38a75da64c744ec93530de172b0585",
+    "mtime": 1792461356.7623868,
+    "ast_hash": "e9d89170018da8ca6d9165c2fc3f9f7a",
     "semantic_hash": ""
   },
   "lib/features/dashboard/ui/no_collections_screen.dart": {
@@ -2510,8 +2510,8 @@
     "semantic_hash": ""
   },
   "lib/features/items/ui/items_list_screen.dart": {
-    "mtime": 1791884047.3604667,
-    "ast_hash": "dc8fc51e3f8d000ba383042ef4295935",
+    "mtime": 1792461362.6420217,
+    "ast_hash": "183ef4e4af007ec88453e644757597b7",
     "semantic_hash": ""
   },
   "lib/features/items/ui/trash_bin_screen.dart": {
@@ -2890,8 +2890,8 @@
     "semantic_hash": ""
   },
   "lib/features/maintenance/ui/maintenance_screen.dart": {
-    "mtime": 1791906893.7671304,
-    "ast_hash": "23d034f33aa49c604fb31e51311ae5e7",
+    "mtime": 1792461348.5457158,
+    "ast_hash": "c570c6d3cfbb9a12697fe9e76a0e2ac7",
     "semantic_hash": ""
   },
   "lib/features/maintenance/ui/widgets/maintenance_entry_card.dart": {
@@ -4180,38 +4180,23 @@
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/collection_switcher.dart": {
-    "mtime": 1791799436.4383407,
-    "ast_hash": "e1c81448c97cb0c7499e724c5daf2ddc",
+    "mtime": 1792461333.3307004,
+    "ast_hash": "c3d69a8f329b4894560725eada90706a",
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/group_switcher_sheet.dart": {
-    "mtime": 1791884565.6892598,
-    "ast_hash": "201f4d0c105fcd7f4f0bb9ddee8602e0",
-    "semantic_hash": ""
-  },
-  "lib/features/shell/widgets/hoomi_bottom_bar.dart": {
-    "mtime": 1792449928.000108,
-    "ast_hash": "254b839dbd6054f7dfb8496d36aae60f",
+    "mtime": 1792461322.5807106,
+    "ast_hash": "9907ca8c3ba770923f56ac06fa805542",
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/keyboard_shortcuts_dialog.dart": {
-    "mtime": 1791737739.184878,
-    "ast_hash": "15fcc52df63723aaca6dcf41e3645168",
+    "mtime": 1792461373.5617163,
+    "ast_hash": "57dde62b8d3b10ff66160ce755ee28bd",
     "semantic_hash": ""
   },
   "lib/features/shell/widgets/notification_bell.dart": {
-    "mtime": 1791799473.0502105,
-    "ast_hash": "45b948a7977e4a75f0de9f247ed53180",
-    "semantic_hash": ""
-  },
-  "lib/features/shell/widgets/quick_create_fab.dart": {
-    "mtime": 1791831847.9478931,
-    "ast_hash": "f4443350667d172d9d1c0ccc1343726a",
-    "semantic_hash": ""
-  },
-  "lib/features/shell/widgets/quick_create_sheet.dart": {
-    "mtime": 1791799992.8681047,
-    "ast_hash": "373f9fc1f188c4a4e169c0f9872f4cbc",
+    "mtime": 1792461575.489804,
+    "ast_hash": "cb056a215fdb722d42cc863f6590ce11",
     "semantic_hash": ""
   },
   "lib/features/shopping/data/cached_shopping_repository.dart": {
@@ -5640,23 +5625,23 @@
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations.dart": {
-    "mtime": 1792460643.3674364,
-    "ast_hash": "5c43666bdf714099cf195340e9dc15b7",
+    "mtime": 1792464521.229593,
+    "ast_hash": "29e7db41bc47b432f06de86f06d9167f",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_ar.dart": {
-    "mtime": 1792460642.6764362,
-    "ast_hash": "cdba589b9686a8de87dfc43308dfb625",
+    "mtime": 1792464520.7285926,
+    "ast_hash": "df075020c74d6b13baf1350fe9ed4910",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_de.dart": {
-    "mtime": 1792460642.8863623,
-    "ast_hash": "09cccbbac53e396af2918cac1eab302c",
+    "mtime": 1792464520.8905928,
+    "ast_hash": "6ca5d39e6c8ac53cebc93ae561f2dd6f",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_en.dart": {
-    "mtime": 1792460643.1284363,
-    "ast_hash": "d2202ee636799927745b8abdb4898da1",
+    "mtime": 1792464521.0345929,
+    "ast_hash": "a3bf11b70bc985ea7cdd58523898b9aa",
     "semantic_hash": ""
   },
   "lib/main.dart": {
@@ -5980,8 +5965,8 @@
     "semantic_hash": ""
   },
   "test/app_smoke_test.dart": {
-    "mtime": 1792454225.0287564,
-    "ast_hash": "166c596cf4c82379242af624cf884015",
+    "mtime": 1792463390.4719725,
+    "ast_hash": "7c8971190fc59463592e61dd5db9f1b7",
     "semantic_hash": ""
   },
   "test/audit/audit_tools_test.dart": {
@@ -6115,8 +6100,8 @@
     "semantic_hash": ""
   },
   "test/core/network/network_banner_widget_test.dart": {
-    "mtime": 1791738003.4052925,
-    "ast_hash": "599110e72832c4876b919d635838fa17",
+    "mtime": 1792461910.3719661,
+    "ast_hash": "3b8c1119e55768e25cc0bfd2a25e6d5f",
     "semantic_hash": ""
   },
   "test/core/notifications/notification_service_test.dart": {
@@ -6265,13 +6250,13 @@
     "semantic_hash": ""
   },
   "test/core/routing/adaptive_shell_shortcuts_test.dart": {
-    "mtime": 1792454128.0720158,
-    "ast_hash": "11ac41096574dc21316e17c80ff7fac0",
+    "mtime": 1792463211.4665904,
+    "ast_hash": "8a52cb35c9b0f92ecae517f3c0e02f29",
     "semantic_hash": ""
   },
   "test/core/routing/adaptive_shell_test.dart": {
-    "mtime": 1792458788.7066667,
-    "ast_hash": "943c328e36a1dc17e1d3add782ed5cbf",
+    "mtime": 1792463211.466198,
+    "ast_hash": "747a53a2455f32d6bc44c8b917c0e596",
     "semantic_hash": ""
   },
   "test/core/routing/api_keys_route_test.dart": {
@@ -6282,11 +6267,6 @@
   "test/core/routing/app_router_test.dart": {
     "mtime": 1792454128.0716047,
     "ast_hash": "805591fa91d71ca1bb97dbb954f42f2c",
-    "semantic_hash": ""
-  },
-  "test/core/routing/module_drawer_test.dart": {
-    "mtime": 1792458788.7045083,
-    "ast_hash": "69a859b474f096d2b7a6097aad16d9a7",
     "semantic_hash": ""
   },
   "test/core/routing/notifications_route_test.dart": {
@@ -6560,8 +6540,8 @@
     "semantic_hash": ""
   },
   "test/features/auth/auth_app_flow_test.dart": {
-    "mtime": 1792454128.0725672,
-    "ast_hash": "409b969dcab59610f95e5a68b43f93fc",
+    "mtime": 1792463532.0736306,
+    "ast_hash": "89d007984989e5792b930278ff440a11",
     "semantic_hash": ""
   },
   "test/features/auth/auth_compliance_test.dart": {
@@ -7400,8 +7380,8 @@
     "semantic_hash": ""
   },
   "test/features/maintenance/maintenance_screen_test.dart": {
-    "mtime": 1791906893.9571304,
-    "ast_hash": "d79192706269dbb3c6b24d08ae8a64d1",
+    "mtime": 1792461406.611544,
+    "ast_hash": "5c07cc4b7ad5243280be32292ea2f994",
     "semantic_hash": ""
   },
   "test/features/notifications/notification_route_test.dart": {
@@ -8130,33 +8110,8 @@
     "semantic_hash": ""
   },
   "test/features/shell/group_switcher_sheet_test.dart": {
-    "mtime": 1791800020.4158633,
-    "ast_hash": "6601bc28f74fa4225e560a622efecfc4",
-    "semantic_hash": ""
-  },
-  "test/features/shell/hoomi_bottom_bar_test.dart": {
-    "mtime": 1792449989.6118808,
-    "ast_hash": "885d4065a732a4d72130e0278480bc06",
-    "semantic_hash": ""
-  },
-  "test/features/shell/quick_create_fab_test.dart": {
-    "mtime": 1791831851.2128077,
-    "ast_hash": "f62e0c5a63215d0513a374ed5ee4d1f8",
-    "semantic_hash": ""
-  },
-  "test/features/shell/quick_create_layout_test.dart": {
-    "mtime": 1791800020.4228632,
-    "ast_hash": "bccacd99fdffe178a470815846094ecd",
-    "semantic_hash": ""
-  },
-  "test/features/shell/quick_create_nav_test.dart": {
-    "mtime": 1791720968.5124161,
-    "ast_hash": "3e9a1711cb06c3cc9a065a49c6002ea3",
-    "semantic_hash": ""
-  },
-  "test/features/shell/quick_create_sheet_test.dart": {
-    "mtime": 1791720968.5124161,
-    "ast_hash": "9939c8a82bd5c61d3b1444019af82b6a",
+    "mtime": 1792462301.383736,
+    "ast_hash": "697dc963ff32024ece719be9cd515529",
     "semantic_hash": ""
   },
   "test/features/shopping/analytics_repository_test.dart": {
@@ -8755,8 +8710,8 @@
     "semantic_hash": ""
   },
   "test/routing/shell_navigation_test.dart": {
-    "mtime": 1791720968.5330176,
-    "ast_hash": "7595a399f285dd0e0f2aaf3f5852e775",
+    "mtime": 1792463211.4664106,
+    "ast_hash": "4fbece74684a52c04d357c0997bf86db",
     "semantic_hash": ""
   },
   "test/routing/templates_route_test.dart": {
@@ -11560,8 +11515,8 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/00-overview.md": {
-    "mtime": 1792458316.8204439,
-    "ast_hash": "bd33ec6a95effa7bad5bb303f8108f6a",
+    "mtime": 1792463584.407104,
+    "ast_hash": "849af0d1f3486df63b2e7a690f190c53",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/BASELINE.md": {
@@ -11570,8 +11525,8 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/execution-progress.md": {
-    "mtime": 1792458356.393014,
-    "ast_hash": "37062b87dd03621ef20504a0eb0693b4",
+    "mtime": 1792463606.579934,
+    "ast_hash": "fdbd96cab882815d4d3e2d73a1e492b5",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/wave-00-baseline.md": {
@@ -11685,13 +11640,13 @@
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_buttons.dart": {
-    "mtime": 1792457391.77285,
-    "ast_hash": "d10292c68bee0e0ddf288a29ff525107",
+    "mtime": 1792461645.789737,
+    "ast_hash": "1f170cdae6b017231f93821ea9e568d5",
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_card.dart": {
-    "mtime": 1792453814.5098557,
-    "ast_hash": "1b47e4249231c225385f816072a35c6b",
+    "mtime": 1792461631.9892976,
+    "ast_hash": "d7d934559992dc29c34c2a9728da085e",
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_chips.dart": {
@@ -11735,8 +11690,8 @@
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_toast.dart": {
-    "mtime": 1792454300.517214,
-    "ast_hash": "4d2e8e6b319a551e168cce1e28bbf23e",
+    "mtime": 1792463122.3966846,
+    "ast_hash": "9fbc82b4f0351e203debe89d3453293c",
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/pressable.dart": {
@@ -11785,8 +11740,8 @@
     "semantic_hash": ""
   },
   "lib/features/shell/data/shell_layout_controller.dart": {
-    "mtime": 1792459756.8440118,
-    "ast_hash": "f23c8839df088ff331531720d75aaaf4",
+    "mtime": 1792463145.7656293,
+    "ast_hash": "8bacafd5b280ac07097239cf6b890ee9",
     "semantic_hash": ""
   },
   "lib/features/shell/data/shell_layout_store.dart": {
@@ -11815,13 +11770,98 @@
     "semantic_hash": ""
   },
   "test/features/shell/shell_layout_controller_test.dart": {
-    "mtime": 1792459798.6960342,
-    "ast_hash": "98c665a3cc34f53f8d728c6cf9e48794",
+    "mtime": 1792464476.8940802,
+    "ast_hash": "bc12fc4b560b6a11f7fa1003020fc498",
     "semantic_hash": ""
   },
   "test/features/shell/shell_layout_test.dart": {
     "mtime": 1792459034.749651,
     "ast_hash": "32fbf23779b2276d4e0e826b5da18055",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/data/module_nav_tree.dart": {
+    "mtime": 1792461600.7394829,
+    "ast_hash": "c98e9f6473e7ee0b01022fdf9d7cd5d6",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/all_apps_sheet.dart": {
+    "mtime": 1792463140.6861324,
+    "ast_hash": "29ea4c4ede2317375671da4abf2d3f78",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/desk_sidebar.dart": {
+    "mtime": 1792463284.9426289,
+    "ast_hash": "923e6dd428a924b7a7b3ac32b057effb",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/glass_bottom_bar.dart": {
+    "mtime": 1792461575.449804,
+    "ast_hash": "b018f2f83d3297a68a2257d729284662",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/glass_drawer.dart": {
+    "mtime": 1792463099.9594886,
+    "ast_hash": "b58faa428a54586cc96709ad375db1d0",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/glass_top_bar.dart": {
+    "mtime": 1792463145.8066294,
+    "ast_hash": "45b8fd035ca7afba2e059e01fcbdf315",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/household_header.dart": {
+    "mtime": 1792461575.476804,
+    "ast_hash": "43af9a3c34bc2dc8a865f77ea9a13ce5",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/nav_rows.dart": {
+    "mtime": 1792463109.7293231,
+    "ast_hash": "a38854b0dd530a59ced1c3db93ddc1c4",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/quick_add_sheet.dart": {
+    "mtime": 1792461338.8997025,
+    "ast_hash": "da6245758449d03b3266cfe5e3f143c9",
+    "semantic_hash": ""
+  },
+  "lib/features/shell/widgets/sidebar_editor_sheet.dart": {
+    "mtime": 1792463140.6861904,
+    "ast_hash": "b4f9535225ad9becc7bf74f239146238",
+    "semantic_hash": ""
+  },
+  "test/features/shell/customize_sheets_test.dart": {
+    "mtime": 1792463329.5010126,
+    "ast_hash": "0933d622289660a8de295f544d0b641f",
+    "semantic_hash": ""
+  },
+  "test/features/shell/glass_bottom_bar_test.dart": {
+    "mtime": 1792462236.053882,
+    "ast_hash": "3bd7014df4697aa86e09d1ad0aac66f8",
+    "semantic_hash": ""
+  },
+  "test/features/shell/glass_top_bar_test.dart": {
+    "mtime": 1792462166.3780603,
+    "ast_hash": "fd3a57f9b5a2b32b2430ff7cdd5876aa",
+    "semantic_hash": ""
+  },
+  "test/features/shell/keyboard_shortcuts_dialog_test.dart": {
+    "mtime": 1792461463.6817555,
+    "ast_hash": "3ab7312e5536544ee63b52c0e1625397",
+    "semantic_hash": ""
+  },
+  "test/features/shell/module_nav_tree_test.dart": {
+    "mtime": 1792462122.0400412,
+    "ast_hash": "aa9cf062cfa2becc6ac829ac574c772d",
+    "semantic_hash": ""
+  },
+  "test/features/shell/navigation_menus_test.dart": {
+    "mtime": 1792463220.2236762,
+    "ast_hash": "d0dc270663817f10e24a08b427ce1031",
+    "semantic_hash": ""
+  },
+  "test/features/shell/quick_add_sheet_test.dart": {
+    "mtime": 1792461466.6377568,
+    "ast_hash": "cc31af1f185d6ea860edac6f835ed900",
     "semantic_hash": ""
   }
 }

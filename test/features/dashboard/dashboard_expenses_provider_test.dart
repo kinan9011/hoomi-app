@@ -85,6 +85,30 @@ void main() {
     expect(monthNet(multi, 'GBP'), (-5.0, 'USD'));
   });
 
+  test('monthSpent reads the expense of the same currency row', () {
+    // No transactions this month.
+    expect(monthSpent(const TransactionListOut(), 'EUR'), isNull);
+    // Empty totals[]: the legacy single total.
+    expect(
+      monthSpent(
+        const TransactionListOut(totalCount: 2, totalExpense: '1250'),
+        'EUR',
+      ),
+      12.5,
+    );
+    const multi = TransactionListOut(
+      totalCount: 3,
+      totals: [
+        TransactionCurrencyTotal(currency: 'USD', expense: '500'),
+        TransactionCurrencyTotal(currency: 'EUR', expense: '-128400'),
+      ],
+    );
+    // Currency match (case-insensitive); the sign is dropped.
+    expect(monthSpent(multi, 'eur'), 1284.0);
+    // No row in the primary currency: the first row, like monthNet.
+    expect(monthSpent(multi, 'GBP'), 5.0);
+  });
+
   test('topBudgetsByProximity orders by percent used, unknown last', () {
     final budgets = [_budget('a'), _budget('b'), _budget('c'), _budget('d')];
     final top = topBudgetsByProximity(budgets, {

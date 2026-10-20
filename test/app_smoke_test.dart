@@ -360,7 +360,10 @@ void main() {
     // Rooms / Pantry / Shopping by default).
     await tester.tap(find.byTooltip('Open menu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Items'));
+    // Home also has an Items app tile; tap the drawer row.
+    await tester.tap(
+      find.descendant(of: find.byType(Drawer), matching: find.text('Items')),
+    );
     await tester.pumpAndSettle();
 
     final router = ProviderScope.containerOf(

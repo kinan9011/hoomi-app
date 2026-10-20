@@ -29071,4 +29071,470 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quickAddSpoolSub => 'للطباعة ثلاثية الأبعاد';
+
+  @override
+  String todayAttentionFoodSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ينتهي $count صنف طعام قريبًا',
+      many: 'ينتهي $count صنف طعام قريبًا',
+      few: 'تنتهي $count أصناف طعام قريبًا',
+      two: 'ينتهي صنفا طعام قريبًا',
+      one: 'ينتهي صنف طعام واحد قريبًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayAttentionFoodExpired(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'انتهت صلاحية $count صنف طعام',
+      many: 'انتهت صلاحية $count صنف طعام',
+      few: 'انتهت صلاحية $count أصناف طعام',
+      two: 'انتهت صلاحية صنفي طعام',
+      one: 'انتهت صلاحية صنف طعام واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayAttentionDueToday => 'مستحق اليوم';
+
+  @override
+  String get todayAttentionDueTomorrow => 'مستحق غدًا';
+
+  @override
+  String todayAttentionDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مستحق خلال $count يوم',
+      many: 'مستحق خلال $count يومًا',
+      few: 'مستحق خلال $count أيام',
+      two: 'مستحق خلال يومين',
+      one: 'مستحق خلال يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayAttentionOverdueDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متأخر $count يوم',
+      many: 'متأخر $count يومًا',
+      few: 'متأخر $count أيام',
+      two: 'متأخر بيومين',
+      one: 'متأخر بيوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayAttentionRenewsToday(String name) {
+    return 'يتجدد $name اليوم';
+  }
+
+  @override
+  String todayAttentionRenewsTomorrow(String name) {
+    return 'يتجدد $name غدًا';
+  }
+
+  @override
+  String todayAttentionRenewsInDays(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يتجدد $name خلال $count يوم',
+      many: 'يتجدد $name خلال $count يومًا',
+      few: 'يتجدد $name خلال $count أيام',
+      two: 'يتجدد $name خلال يومين',
+      one: 'يتجدد $name خلال يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayAttentionAmountFrom(String amount, String source) {
+    return '$amount من $source';
+  }
+
+  @override
+  String todayAttentionLentTitle(String name) {
+    return 'لا يزال غرض لدى $name';
+  }
+
+  @override
+  String todayAttentionLentDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أُعير قبل $count يوم',
+      many: 'أُعير قبل $count يومًا',
+      few: 'أُعير قبل $count أيام',
+      two: 'أُعير قبل يومين',
+      one: 'أُعير قبل يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayAttentionOverBudget(String name) {
+    return '$name: تم تجاوز الميزانية';
+  }
+
+  @override
+  String todayAttentionBudgetUsed(int percent) {
+    return 'استُخدم $percent٪ من الميزانية';
+  }
+
+  @override
+  String get todayAttentionActionSee => 'عرض';
+
+  @override
+  String get todayAttentionActionDone => 'تم';
+
+  @override
+  String get todayAttentionActionOk => 'حسنًا';
+
+  @override
+  String get todayAttentionActionOpen => 'فتح';
+
+  @override
+  String get todayAttentionMarkedDone => 'تم التعليم كمنجز';
+
+  @override
+  String get todayAttentionGotIt => 'فهمت';
+
+  @override
+  String get todayAttentionCompleteFailed => 'تعذّر تعليمه كمنجز';
+
+  @override
+  String get homeWidgetOpen => 'فتح';
+
+  @override
+  String get homeWidgetLoadError => 'تعذّر التحميل';
+
+  @override
+  String get homeWidgetNothingSoon => 'لا شيء قريبًا';
+
+  @override
+  String get homeTodayAllDone => 'تمّ كل شيء';
+
+  @override
+  String get homeTodayNothing => 'لا شيء يحتاجك اليوم';
+
+  @override
+  String homeTodayThings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أمر',
+      many: '$count أمرًا',
+      few: '$count أمور',
+      two: 'أمران',
+      one: 'أمر واحد',
+      zero: 'لا شيء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeFoodCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طعام',
+      many: '$count طعامًا',
+      few: '$count أطعمة',
+      two: 'طعامان',
+      one: 'طعام واحد',
+      zero: 'لا أطعمة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeFoodCaption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يجب استخدامها قريبًا',
+      one: 'يجب استخدامه قريبًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeFoodExpired => 'منتهي الصلاحية';
+
+  @override
+  String get homeFoodToday => 'اليوم';
+
+  @override
+  String get homeFoodTomorrow => 'غدًا';
+
+  @override
+  String homeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeExpensesSpent => 'أُنفقت هذا الشهر';
+
+  @override
+  String homeExpensesSpentOf(String amount) {
+    return 'أُنفقت من $amount هذا الشهر';
+  }
+
+  @override
+  String homeExpensesLeft(String amount) {
+    return 'متبقٍ $amount';
+  }
+
+  @override
+  String homeExpensesOver(String amount) {
+    return 'تجاوز بمقدار $amount';
+  }
+
+  @override
+  String homeShoppingLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متبقية للشراء',
+      one: 'متبقٍ للشراء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeInventoryCaption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أغراض في منزلك',
+      one: 'غرض في منزلك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeSubsMonth => 'شهريًا';
+
+  @override
+  String homeSubsPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة منتظمة شهريًا',
+      many: '$count دفعة منتظمة شهريًا',
+      few: '$count دفعات منتظمة شهريًا',
+      two: 'دفعتان منتظمتان شهريًا',
+      one: 'دفعة منتظمة واحدة شهريًا',
+      zero: 'لا دفعات منتظمة شهريًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeUtilitiesCaption(String meter) {
+    return '$meter هذا الشهر';
+  }
+
+  @override
+  String homeRecipesCaption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وصفات يمكنك طهيها الآن',
+      one: 'وصفة يمكنك طهيها الآن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeLowCount(int count) {
+    return '$count منخفضة';
+  }
+
+  @override
+  String get homeSuppliesStocked => 'كل شيء متوفر';
+
+  @override
+  String homeWardrobeCaption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قطع ملابس',
+      one: 'قطعة ملابس',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeRoomsCaption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'غرف',
+      one: 'غرفة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePrintingCaption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بكرات خيوط',
+      one: 'بكرة خيوط',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeLegacyAnalytics => 'تحليلات الأغراض';
+
+  @override
+  String get homeLegacyUtilitiesMeters => 'ملخص عدادات المرافق';
+
+  @override
+  String get homeLegacyUtilitiesTrend => 'اتجاه استهلاك المرافق';
+
+  @override
+  String get homeLegacyUtilitiesCost => 'تفصيل تكاليف المرافق';
+
+  @override
+  String get homeLegacyUtilitiesHealth => 'سلامة بيانات المرافق';
+
+  @override
+  String get homeLegacyRecentTransactions => 'المعاملات الأخيرة';
+
+  @override
+  String get homeLegacyLowBalance => 'تنبيهات الرصيد المنخفض';
+
+  @override
+  String get homeLegacyBudgetProgress => 'تقدّم الميزانية';
+
+  @override
+  String get homeLegacyFoodWarnings => 'تحذيرات سلامة الغذاء';
+
+  @override
+  String get homeLegacyRecentFood => 'الأطعمة المضافة مؤخرًا';
+
+  @override
+  String get homeBlockSheetPrompt => 'كيف تريد أن يظهر هذا في الرئيسية؟';
+
+  @override
+  String get homeBlockAppIcon => 'أيقونة التطبيق';
+
+  @override
+  String get homeBlockAppIconDesc => 'صغيرة، تفتح التطبيق فقط';
+
+  @override
+  String get homeBlockSmall => 'أداة صغيرة';
+
+  @override
+  String get homeBlockSmallDesc => 'تعرض رقمًا واحدًا';
+
+  @override
+  String get homeBlockWide => 'أداة عريضة';
+
+  @override
+  String get homeBlockWideDesc => 'تعرض تفاصيل أكثر';
+
+  @override
+  String get homeMoveEarlier => 'نقل إلى الأمام';
+
+  @override
+  String get homeMoveLater => 'نقل إلى الخلف';
+
+  @override
+  String get homeRemoveFromHome => 'إزالة من الرئيسية';
+
+  @override
+  String homeRemovedToast(String name) {
+    return 'تمت إزالة $name من الرئيسية';
+  }
+
+  @override
+  String get homeAddTitle => 'إضافة إلى الرئيسية';
+
+  @override
+  String get homeStartFromLayout => 'ابدأ من تخطيط جاهز';
+
+  @override
+  String get homePresetIcons => 'أيقونات';
+
+  @override
+  String get homePresetIconsDesc => 'مثل الهاتف';
+
+  @override
+  String get homePresetWidgets => 'أدوات';
+
+  @override
+  String get homePresetWidgetsDesc => 'الأرقام أولًا';
+
+  @override
+  String get homePresetMix => 'مزيج';
+
+  @override
+  String get homePresetMixDesc => 'قليل من كليهما';
+
+  @override
+  String get homeNotOnHomeYet => 'ليست في الرئيسية بعد';
+
+  @override
+  String get homeEverythingOnHome => 'كل شيء موجود في الرئيسية بالفعل.';
+
+  @override
+  String homeAddedToast(String name) {
+    return 'تمت إضافة $name إلى الرئيسية';
+  }
+
+  @override
+  String get homeAddIcon => 'أيقونة';
+
+  @override
+  String get homeAddWidget => 'أداة';
+
+  @override
+  String get homeMoreWidgets => 'أدوات أخرى';
+
+  @override
+  String get homeAdd => 'إضافة';
+
+  @override
+  String get homeAllGood => 'كل شيء على ما يرام';
+
+  @override
+  String get homeLowBalanceNone => 'لا يوجد حساب برصيد سالب';
+
+  @override
+  String get homeFoodWarningsNone => 'لا توجد تحذيرات لسلامة الغذاء';
+
+  @override
+  String get homeAnalyticsUnavailable => 'التقارير غير متاحة لك';
+
+  @override
+  String get homeEditHint =>
+      'اسحب للنقل. اضغط على مربع لتحويله إلى أيقونة أو أداة.';
+
+  @override
+  String get homeTodayTitle => 'اليوم';
 }

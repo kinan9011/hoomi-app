@@ -1375,8 +1375,8 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/data/dashboard_expenses_provider.dart": {
-    "mtime": 1791884214.0816526,
-    "ast_hash": "3545dcd4713e31c9f0dc2c2415d19e0e",
+    "mtime": 1792466410.0950322,
+    "ast_hash": "25b2adb18330bccabeb26c341ab1b3f9",
     "semantic_hash": ""
   },
   "lib/features/dashboard/data/dashboard_layout_controller.dart": {
@@ -1460,8 +1460,8 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/ui/dashboard_screen.dart": {
-    "mtime": 1792461356.7623868,
-    "ast_hash": "e9d89170018da8ca6d9165c2fc3f9f7a",
+    "mtime": 1792469935.3874393,
+    "ast_hash": "ddf817119ae6b10d9ba9dd7627d43006",
     "semantic_hash": ""
   },
   "lib/features/dashboard/ui/no_collections_screen.dart": {
@@ -1519,11 +1519,6 @@
     "ast_hash": "435bd3f0794b49f4c59e74e2d51b814b",
     "semantic_hash": ""
   },
-  "lib/features/dashboard/ui/widgets/customize_dashboard_sheet.dart": {
-    "mtime": 1791790189.9871686,
-    "ast_hash": "625449493448d0f37ff49a24e9a979c8",
-    "semantic_hash": ""
-  },
   "lib/features/dashboard/ui/widgets/dashboard_expenses_format.dart": {
     "mtime": 1791790137.1201754,
     "ast_hash": "2012003aa1a8680a6debd44297b2e949",
@@ -1542,11 +1537,6 @@
   "lib/features/dashboard/ui/widgets/dashboard_stats_grid.dart": {
     "mtime": 1791791746.1284678,
     "ast_hash": "9ffc755ee2976796c41bdec581ece775",
-    "semantic_hash": ""
-  },
-  "lib/features/dashboard/ui/widgets/discover_modules_card.dart": {
-    "mtime": 1792458645.3430207,
-    "ast_hash": "fd5446ff1456cbbb3c4f3e1efb319635",
     "semantic_hash": ""
   },
   "lib/features/dashboard/ui/widgets/expenses_dashboard_section.dart": {
@@ -5625,23 +5615,23 @@
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations.dart": {
-    "mtime": 1792464521.229593,
-    "ast_hash": "29e7db41bc47b432f06de86f06d9167f",
+    "mtime": 1792471032.4671712,
+    "ast_hash": "5d2a7ec96ffe02317ae10846f4f65ee8",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_ar.dart": {
-    "mtime": 1792464520.7285926,
-    "ast_hash": "df075020c74d6b13baf1350fe9ed4910",
+    "mtime": 1792471031.6301706,
+    "ast_hash": "c9aafd0a498e7656d1024796464e5932",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_de.dart": {
-    "mtime": 1792464520.8905928,
-    "ast_hash": "6ca5d39e6c8ac53cebc93ae561f2dd6f",
+    "mtime": 1792471031.833171,
+    "ast_hash": "919e17fa6e3617500f97f48118992614",
     "semantic_hash": ""
   },
   "lib/l10n/app_localizations_en.dart": {
-    "mtime": 1792464521.0345929,
-    "ast_hash": "a3bf11b70bc985ea7cdd58523898b9aa",
+    "mtime": 1792471032.127171,
+    "ast_hash": "a483d01b38d4a7197d66b03af0e4a193",
     "semantic_hash": ""
   },
   "lib/main.dart": {
@@ -5880,8 +5870,8 @@
     "semantic_hash": ""
   },
   "test/a11y/dashboard_root_matrix_test.dart": {
-    "mtime": 1791792070.2751384,
-    "ast_hash": "66222e49fdfee9f41547d3a7b3033d56",
+    "mtime": 1792467972.8751128,
+    "ast_hash": "aa92f5bbefb231adb6f345859e4a0231",
     "semantic_hash": ""
   },
   "test/a11y/food_dashboard_root_matrix_test.dart": {
@@ -5965,8 +5955,8 @@
     "semantic_hash": ""
   },
   "test/app_smoke_test.dart": {
-    "mtime": 1792463390.4719725,
-    "ast_hash": "7c8971190fc59463592e61dd5db9f1b7",
+    "mtime": 1792468129.1867578,
+    "ast_hash": "4aeb60e4f5766138e66482190a368144",
     "semantic_hash": ""
   },
   "test/audit/audit_tools_test.dart": {
@@ -6640,8 +6630,8 @@
     "semantic_hash": ""
   },
   "test/features/dashboard/dashboard_expenses_provider_test.dart": {
-    "mtime": 1791899772.343312,
-    "ast_hash": "9c3897c3c29ee515f486700e2ec326cd",
+    "mtime": 1792466924.832574,
+    "ast_hash": "40afcb55df18ed5b17e0c68bd7afcf00",
     "semantic_hash": ""
   },
   "test/features/dashboard/dashboard_layout_controller_test.dart": {
@@ -6660,8 +6650,8 @@
     "semantic_hash": ""
   },
   "test/features/dashboard/dashboard_screen_test.dart": {
-    "mtime": 1792458837.753586,
-    "ast_hash": "6e99339e6b334a7e5b59605f9656cb9f",
+    "mtime": 1792467920.0520651,
+    "ast_hash": "7c9a61fd982860c42db66026343ab12f",
     "semantic_hash": ""
   },
   "test/features/dashboard/dashboard_upcoming_provider_test.dart": {
@@ -11525,8 +11515,8 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/execution-progress.md": {
-    "mtime": 1792463606.579934,
-    "ast_hash": "fdbd96cab882815d4d3e2d73a1e492b5",
+    "mtime": 1792465321.6914594,
+    "ast_hash": "637f475600f4b55d46995c09110799ce",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-19-hoomi-redesign/wave-00-baseline.md": {
@@ -11630,8 +11620,8 @@
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass.dart": {
-    "mtime": 1792454343.3192449,
-    "ast_hash": "ee9b22ccd5995b68578a8458343714aa",
+    "mtime": 1792467522.3748844,
+    "ast_hash": "43efc3c424d3c8c24ebf59835cd356d1",
     "semantic_hash": ""
   },
   "lib/core/widgets/glass/glass_background.dart": {
@@ -11862,6 +11852,181 @@
   "test/features/shell/quick_add_sheet_test.dart": {
     "mtime": 1792461466.6377568,
     "ast_hash": "cc31af1f185d6ea860edac6f835ed900",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/sum.py": {
+    "mtime": 1792469271.3599823,
+    "ast_hash": "12e500633d20e8dd843616bde5436d40",
+    "semantic_hash": ""
+  },
+  "lib/core/widgets/glass/option_card.dart": {
+    "mtime": 1792467416.2726173,
+    "ast_hash": "457b79f0c14599e2c79d6159172be03f",
+    "semantic_hash": ""
+  },
+  "lib/core/widgets/glass/wiggle.dart": {
+    "mtime": 1792467520.706799,
+    "ast_hash": "fe3098fe0075b3dc5520948f567379fe",
+    "semantic_hash": ""
+  },
+  "lib/features/dashboard/home/home_add_sheet.dart": {
+    "mtime": 1792467468.67409,
+    "ast_hash": "6c03bd6e3ff55a0b111b7671a3540246",
+    "semantic_hash": ""
+  },
+  "lib/features/dashboard/home/home_block_sheet.dart": {
+    "mtime": 1792467406.5008368,
+    "ast_hash": "e30a3770d09d470cfcd78db17177051e",
+    "semantic_hash": ""
+  },
+  "lib/features/dashboard/home/home_block_view.dart": {
+    "mtime": 1792469869.957469,
+    "ast_hash": "3b4dbecadc5c7dd5177b3f375a10e4fd",
+    "semantic_hash": ""
+  },
+  "lib/features/dashboard/home/home_grid.dart": {
+    "mtime": 1792465470.2333422,
+    "ast_hash": "1335b17159c962c42e8e92faf1c689a9",
+    "semantic_hash": ""
+  },
+  "lib/features/dashboard/home/home_widget_registry.dart": {
+    "mtime": 1792469935.3459914,
+    "ast_hash": "b672145f94ad39e46fceaa9da6adb100",
+    "semantic_hash": ""
+  },
+  "lib/features/dashboard/home/today_attention_provider.dart": {
+    "mtime": 1792466150.6906788,
+    "ast_hash": "aa9f9f83c93cd774ac313d8f6123d91c",
+    "semantic_hash": ""
+  },
+  "lib/features/dashboard/home/widget_bodies.dart": {
+    "mtime": 1792469835.3210375,
+    "ast_hash": "5ec26e8c14bc4a711d5ce8301ab984c3",
+    "semantic_hash": ""
+  },
+  "test/core/widgets/glass/wiggle_test.dart": {
+    "mtime": 1792467793.5549703,
+    "ast_hash": "d326a81972afc6d9bedf2eb7609734f3",
+    "semantic_hash": ""
+  },
+  "test/features/dashboard/home_grid_test.dart": {
+    "mtime": 1792465470.2393422,
+    "ast_hash": "239c0758a0c327197d8d4848661e7276",
+    "semantic_hash": ""
+  },
+  "test/features/dashboard/home_screen_test.dart": {
+    "mtime": 1792469935.4084392,
+    "ast_hash": "61d5b0aa32589b8be34cd72d2410c855",
+    "semantic_hash": ""
+  },
+  "test/features/dashboard/home_sheets_test.dart": {
+    "mtime": 1792467429.354128,
+    "ast_hash": "3b7533057b24ab06c885914bf208d872",
+    "semantic_hash": ""
+  },
+  "test/features/dashboard/home_widget_registry_test.dart": {
+    "mtime": 1792470095.4175482,
+    "ast_hash": "abeb3f265e2273fd3c1f5c3c7b73fd1e",
+    "semantic_hash": ""
+  },
+  "test/features/dashboard/today_attention_test.dart": {
+    "mtime": 1792466187.198869,
+    "ast_hash": "031443479c98a7fce475cf5764255db5",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/base.txt": {
+    "mtime": 1792470257.918659,
+    "ast_hash": "3ed2ee743ac8b913876e11b28a82650e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/common-context.md": {
+    "mtime": 1792470218.2950087,
+    "ast_hash": "95a27442c56a8bc0ab9a923780b8dfed",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/cur.txt": {
+    "mtime": 1792470266.3256648,
+    "ast_hash": "3ed2ee743ac8b913876e11b28a82650e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/final-fix-report.md": {
+    "mtime": 1792470218.296632,
+    "ast_hash": "ed3b69cdb45d0e490a8a54e8673c32ad",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/progress.md": {
+    "mtime": 1792470304.3456907,
+    "ast_hash": "02846e74e78407ce2ec51386278da117",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-1-brief.md": {
+    "mtime": 1792465400.329287,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-2-brief.md": {
+    "mtime": 1792465400.3502872,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-3-brief.md": {
+    "mtime": 1792465400.3702872,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-4-brief.md": {
+    "mtime": 1792465400.3902872,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.1-brief.md": {
+    "mtime": 1792465404.7662907,
+    "ast_hash": "d249e9638b3fdc31dfb51c3d7ad1b67c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.1-report.md": {
+    "mtime": 1792465486.8986852,
+    "ast_hash": "e4ca59dcecd18598d960359c6e7f106c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.2-brief.md": {
+    "mtime": 1792465404.7702906,
+    "ast_hash": "5cbea681c666b53117df569491bbd478",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.2-report.md": {
+    "mtime": 1792466219.2168925,
+    "ast_hash": "4ff3dec1eb3e5edef75c93fee03957ad",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.3-brief.md": {
+    "mtime": 1792465404.7742906,
+    "ast_hash": "aec472bc1bc1590ca9962df1d5d10085",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.3-report.md": {
+    "mtime": 1792467071.6084914,
+    "ast_hash": "646af054a5497067c040fa4cba08f794",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.4-brief.md": {
+    "mtime": 1792465404.7782905,
+    "ast_hash": "f0c3ce30e549961d3065b8a96c9a27e8",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.4-report.md": {
+    "mtime": 1792469301.7180033,
+    "ast_hash": "1d02a0b2be1f02bc02faaae8cec52625",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.5-brief.md": {
+    "mtime": 1792465404.7812905,
+    "ast_hash": "0546984d532c242bb8c7cb6dd666b3a4",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/wave-05-home/task-5.5-report.md": {
+    "mtime": 1792467502.2437859,
+    "ast_hash": "9064bfb0e3d72272e2658358aa2d3e45",
     "semantic_hash": ""
   }
 }

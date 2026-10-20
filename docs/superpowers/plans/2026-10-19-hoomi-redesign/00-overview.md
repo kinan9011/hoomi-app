@@ -22,7 +22,7 @@
 | 2 ✅ | `wave-02-glass-primitives.md` | `lib/core/widgets/glass/` primitive library, glass background, all shared widgets re-skinned (whole app changes look) | 1 |
 | 3 ✅ | `wave-03-module-identity-and-layout-model.md` | Module hue/glyph/group/copy, `ShellLayout` model + controller (bar slots, sidebar, home blocks), persistence + server mirror, migration | 2 |
 | 4 ✅ | `wave-04-adaptive-shell.md` | Top bar, customizable bottom bar, drawer, desktop sidebar, medium rail, sidebar editor, All apps, Quick add, switcher | 3 |
-| 5 | `wave-05-home.md` | Home grid (icons / small / wide widgets), edit mode, drag reorder, block & add sheets, Today aggregator, legacy dashboard widgets as options | 4 |
+| 5 ✅ | `wave-05-home.md` | Home grid (icons / small / wide widgets), edit mode, drag reorder, block & add sheets, Today aggregator, legacy dashboard widgets as options | 4 |
 | 6 | `wave-06-search-scanner-notifications.md` | Search overlay, phone + desktop scanner, notifications inbox + prefs | 4 |
 | 7 | `wave-07-inventory-core.md` | Items list/detail/form, Rooms (locations) + room detail, Tags, Templates, Trash, item activity/lending | 5 |
 | 8 | `wave-08-food-and-shopping.md` | Pantry (food + supplies), food detail, shopping home + list + trip, recipes, recipe detail, cook mode | 5 |

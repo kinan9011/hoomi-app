@@ -49935,6 +49935,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For 3D printing'**
   String get quickAddSpoolSub;
+
+  /// No description provided for @todayAttentionFoodSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food expires soon} other{{count} foods expire soon}}'**
+  String todayAttentionFoodSoon(int count);
+
+  /// No description provided for @todayAttentionFoodExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food has expired} other{{count} foods have expired}}'**
+  String todayAttentionFoodExpired(int count);
+
+  /// No description provided for @todayAttentionDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get todayAttentionDueToday;
+
+  /// No description provided for @todayAttentionDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get todayAttentionDueTomorrow;
+
+  /// No description provided for @todayAttentionDueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Due in 1 day} other{Due in {count} days}}'**
+  String todayAttentionDueInDays(int count);
+
+  /// No description provided for @todayAttentionOverdueDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Overdue by 1 day} other{Overdue by {count} days}}'**
+  String todayAttentionOverdueDays(int count);
+
+  /// No description provided for @todayAttentionRenewsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} renews today'**
+  String todayAttentionRenewsToday(String name);
+
+  /// No description provided for @todayAttentionRenewsTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} renews tomorrow'**
+  String todayAttentionRenewsTomorrow(String name);
+
+  /// No description provided for @todayAttentionRenewsInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{name} renews in 1 day} other{{name} renews in {count} days}}'**
+  String todayAttentionRenewsInDays(String name, int count);
+
+  /// No description provided for @todayAttentionAmountFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} from {source}'**
+  String todayAttentionAmountFrom(String amount, String source);
+
+  /// No description provided for @todayAttentionLentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An item is still with {name}'**
+  String todayAttentionLentTitle(String name);
+
+  /// No description provided for @todayAttentionLentDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Lent 1 day ago} other{Lent {count} days ago}}'**
+  String todayAttentionLentDaysAgo(int count);
+
+  /// No description provided for @todayAttentionOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is over budget'**
+  String todayAttentionOverBudget(String name);
+
+  /// No description provided for @todayAttentionBudgetUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the budget used'**
+  String todayAttentionBudgetUsed(int percent);
+
+  /// No description provided for @todayAttentionActionSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get todayAttentionActionSee;
+
+  /// No description provided for @todayAttentionActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get todayAttentionActionDone;
+
+  /// No description provided for @todayAttentionActionOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get todayAttentionActionOk;
+
+  /// No description provided for @todayAttentionActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get todayAttentionActionOpen;
+
+  /// No description provided for @todayAttentionMarkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as done'**
+  String get todayAttentionMarkedDone;
+
+  /// No description provided for @todayAttentionGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get todayAttentionGotIt;
+
+  /// No description provided for @todayAttentionCompleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t mark it as done'**
+  String get todayAttentionCompleteFailed;
+
+  /// No description provided for @homeWidgetOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get homeWidgetOpen;
+
+  /// No description provided for @homeWidgetLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this'**
+  String get homeWidgetLoadError;
+
+  /// No description provided for @homeWidgetNothingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing soon'**
+  String get homeWidgetNothingSoon;
+
+  /// No description provided for @homeTodayAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get homeTodayAllDone;
+
+  /// No description provided for @homeTodayNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs you today'**
+  String get homeTodayNothing;
+
+  /// No description provided for @homeTodayThings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing} other{{count} things}}'**
+  String homeTodayThings(int count);
+
+  /// No description provided for @homeFoodCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food} other{{count} foods}}'**
+  String homeFoodCount(int count);
+
+  /// No description provided for @homeFoodCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{needs to be used soon} other{need to be used soon}}'**
+  String homeFoodCaption(int count);
+
+  /// No description provided for @homeFoodExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'expired'**
+  String get homeFoodExpired;
+
+  /// No description provided for @homeFoodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get homeFoodToday;
+
+  /// No description provided for @homeFoodTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow'**
+  String get homeFoodTomorrow;
+
+  /// No description provided for @homeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String homeDays(int count);
+
+  /// No description provided for @homeExpensesSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'spent this month'**
+  String get homeExpensesSpent;
+
+  /// No description provided for @homeExpensesSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'spent of {amount} this month'**
+  String homeExpensesSpentOf(String amount);
+
+  /// No description provided for @homeExpensesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String homeExpensesLeft(String amount);
+
+  /// No description provided for @homeExpensesOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over'**
+  String homeExpensesOver(String amount);
+
+  /// No description provided for @homeShoppingLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{left to buy} other{left to buy}}'**
+  String homeShoppingLeft(int count);
+
+  /// No description provided for @homeInventoryCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{thing in your home} other{things in your home}}'**
+  String homeInventoryCaption(int count);
+
+  /// No description provided for @homeSubsMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'a month'**
+  String get homeSubsMonth;
+
+  /// No description provided for @homeSubsPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 regular payment a month} other{{count} regular payments a month}}'**
+  String homeSubsPayments(int count);
+
+  /// No description provided for @homeUtilitiesCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{meter} this month'**
+  String homeUtilitiesCaption(String meter);
+
+  /// No description provided for @homeRecipesCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{recipe you can cook now} other{recipes you can cook now}}'**
+  String homeRecipesCaption(int count);
+
+  /// No description provided for @homeLowCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} low'**
+  String homeLowCount(int count);
+
+  /// No description provided for @homeSuppliesStocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is stocked'**
+  String get homeSuppliesStocked;
+
+  /// No description provided for @homeWardrobeCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{piece of clothing} other{pieces of clothing}}'**
+  String homeWardrobeCaption(int count);
+
+  /// No description provided for @homeRoomsCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{room} other{rooms}}'**
+  String homeRoomsCaption(int count);
+
+  /// No description provided for @homePrintingCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{filament spool} other{filament spools}}'**
+  String homePrintingCaption(int count);
+
+  /// No description provided for @homeLegacyAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Item analytics'**
+  String get homeLegacyAnalytics;
+
+  /// No description provided for @homeLegacyUtilitiesMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities meter summary'**
+  String get homeLegacyUtilitiesMeters;
+
+  /// No description provided for @homeLegacyUtilitiesTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities consumption trend'**
+  String get homeLegacyUtilitiesTrend;
+
+  /// No description provided for @homeLegacyUtilitiesCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities cost breakdown'**
+  String get homeLegacyUtilitiesCost;
+
+  /// No description provided for @homeLegacyUtilitiesHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities data health'**
+  String get homeLegacyUtilitiesHealth;
+
+  /// No description provided for @homeLegacyRecentTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transactions'**
+  String get homeLegacyRecentTransactions;
+
+  /// No description provided for @homeLegacyLowBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Low balance alerts'**
+  String get homeLegacyLowBalance;
+
+  /// No description provided for @homeLegacyBudgetProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget progress'**
+  String get homeLegacyBudgetProgress;
+
+  /// No description provided for @homeLegacyFoodWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Food safety warnings'**
+  String get homeLegacyFoodWarnings;
+
+  /// No description provided for @homeLegacyRecentFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently added food'**
+  String get homeLegacyRecentFood;
+
+  /// No description provided for @homeBlockSheetPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How should this look on Home?'**
+  String get homeBlockSheetPrompt;
+
+  /// No description provided for @homeBlockAppIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get homeBlockAppIcon;
+
+  /// No description provided for @homeBlockAppIconDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Small, just opens'**
+  String get homeBlockAppIconDesc;
+
+  /// No description provided for @homeBlockSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small widget'**
+  String get homeBlockSmall;
+
+  /// No description provided for @homeBlockSmallDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows one number'**
+  String get homeBlockSmallDesc;
+
+  /// No description provided for @homeBlockWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide widget'**
+  String get homeBlockWide;
+
+  /// No description provided for @homeBlockWideDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows more detail'**
+  String get homeBlockWideDesc;
+
+  /// No description provided for @homeMoveEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Move earlier'**
+  String get homeMoveEarlier;
+
+  /// No description provided for @homeMoveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move later'**
+  String get homeMoveLater;
+
+  /// No description provided for @homeRemoveFromHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Home'**
+  String get homeRemoveFromHome;
+
+  /// No description provided for @homeRemovedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed from Home'**
+  String homeRemovedToast(String name);
+
+  /// No description provided for @homeAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Home'**
+  String get homeAddTitle;
+
+  /// No description provided for @homeStartFromLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a layout'**
+  String get homeStartFromLayout;
+
+  /// No description provided for @homePresetIcons.
+  ///
+  /// In en, this message translates to:
+  /// **'Icons'**
+  String get homePresetIcons;
+
+  /// No description provided for @homePresetIconsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Like a phone'**
+  String get homePresetIconsDesc;
+
+  /// No description provided for @homePresetWidgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Widgets'**
+  String get homePresetWidgets;
+
+  /// No description provided for @homePresetWidgetsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers first'**
+  String get homePresetWidgetsDesc;
+
+  /// No description provided for @homePresetMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix'**
+  String get homePresetMix;
+
+  /// No description provided for @homePresetMixDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of both'**
+  String get homePresetMixDesc;
+
+  /// No description provided for @homeNotOnHomeYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on Home yet'**
+  String get homeNotOnHomeYet;
+
+  /// No description provided for @homeEverythingOnHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is already on Home.'**
+  String get homeEverythingOnHome;
+
+  /// No description provided for @homeAddedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added to Home'**
+  String homeAddedToast(String name);
+
+  /// No description provided for @homeAddIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get homeAddIcon;
+
+  /// No description provided for @homeAddWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget'**
+  String get homeAddWidget;
+
+  /// No description provided for @homeMoreWidgets.
+  ///
+  /// In en, this message translates to:
+  /// **'More widgets'**
+  String get homeMoreWidgets;
+
+  /// No description provided for @homeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get homeAdd;
+
+  /// No description provided for @homeAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'All good'**
+  String get homeAllGood;
+
+  /// No description provided for @homeLowBalanceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is below zero'**
+  String get homeLowBalanceNone;
+
+  /// No description provided for @homeFoodWarningsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No food safety warnings'**
+  String get homeFoodWarningsNone;
+
+  /// No description provided for @homeAnalyticsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports aren\'t available to you'**
+  String get homeAnalyticsUnavailable;
+
+  /// No description provided for @homeEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move. Tap a tile to make it an icon or a widget.'**
+  String get homeEditHint;
+
+  /// No description provided for @homeTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get homeTodayTitle;
 }
 
 class _AppLocalizationsDelegate

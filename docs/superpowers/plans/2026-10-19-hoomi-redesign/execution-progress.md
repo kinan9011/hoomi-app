@@ -13,8 +13,8 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 | 01 | theme-engine | done | `177e4017` | analyze 155 info = baseline (per-rule identical); `flutter test -j 2` +5199 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 02 | glass-primitives | done | `4565b74d` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5252 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 03 | module-identity-and-layout-model | done | `83fd8dd8` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5294 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 04 | adaptive-shell | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5370 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
-| 05 | home | pending | | |
+| 04 | adaptive-shell | done | `8cb6738a` | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5370 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
+| 05 | home | done | see git log | analyze 155 info = baseline (per-rule/file identical); `flutter test -j 2` +5427 ~27 0 fail; guard 3/3; `flutter build linux --debug` ok |
 | 06 | search-scanner-notifications | pending | | |
 | 07 | inventory-core | pending | | |
 | 08 | food-and-shopping | pending | | |
@@ -176,3 +176,36 @@ Baseline: commit `b9fcf449` + format-only `d01ad4f3`, see `BASELINE.md` (analyze
 - **Tests:** new `test/features/shell/` `glass_top_bar_test` (9), `glass_bottom_bar_test` (9), `module_nav_tree_test` (6), `navigation_menus_test` (13), `customize_sheets_test` (7), `quick_add_sheet_test` (32), `keyboard_shortcuts_dialog_test` (4); shell tests added to `adaptive_shell_test` (Pantry tab keeps bar, Android back ×3, bar hidden on /notifications and sub-pages, desktop sidebar actions), `adaptive_shell_shortcuts_test` (Ctrl+N, Ctrl+K/F, Ctrl+/), `shell_navigation_test` (dynamic tab set, kept all old cases), controller, maintenance `openCreate`, group switcher, network banner. Deleted (ported): `module_drawer_test`, `hoomi_bottom_bar_test`, 4 `quick_create_*` tests. Finder-only updates: `app_smoke_test` (Items via drawer), `auth_app_flow_test` (More via sidebar "Settings"), adaptive shell tests (tooltips "Open menu" / "Scan a code"). Fixed a Wave 3 test-isolation leak in `shell_layout_controller_test` (undisposed controllers' mirror timers fired into the next test) — it failed 1× in a full run. Final full run (JSON, `-j 2`): **+5370, 27 skipped, 0 failed**; route guard 3/3; analyze 155 info = baseline; `flutter build linux --debug` ok. Tests were written alongside the code (not strictly test-first); a code-review subagent pass found 1 critical + 7 important issues, all fixed with tests (Pantry tab root, All apps entry point, pin capacity across collections, chevron semantics, side safe areas/RTL, desktop search/bell on own-bar screens, narrow desktop top bar, Android back incl. open drawer).
 - **Limitations:** no GUI smoke walk (headless); the smoke script's "switch bar style to Docked in Appearance" is covered only by widget tests. Toast position on phones is 110 from the window bottom regardless of whether the bar is showing. Unpinned-in-other-collection bar slots are evicted when the user pins past 3 in the current one (by design, see above).
 
+
+### Wave 05 — home
+
+- **Decisions:**
+  - New code lives in `lib/features/dashboard/home/`: `home_grid.dart` (`HomeCell`, `packHomeGrid(blocks, columns, {rowsOf})` dense first-fit, `homeGridRowCount`), `today_attention_provider.dart`, `home_widget_registry.dart` + `widget_bodies.dart`, `home_block_view.dart`, `home_block_sheet.dart`, `home_add_sheet.dart`. Glass: `OptionCard` / `OptionCardGrid` (`option_card.dart`, `selected` is nullable = plain button) and `Wiggle` (`wiggle.dart`), both exported from `glass.dart`.
+  - **Legacy widget ids are prefixed with their owning module**, so `visibleHome` hides them when that module is off. The ids: `reports.overview` (the old analytics cards), `utilities.{meterSummary,consumptionTrend,costBreakdown,ingestionHealth}`, `inventory.{recentItems,homePulse,stats}`, `expenses.{recentTransactions,lowBalance,budgetProgress}`, `food.{foodWarnings,recentFood}`. They are wide-only and `HomeWidgetSpec.rows` is 2 or 3. `kHomeLegacyWidgetIds` sets the order of "More widgets", and `kHomeRegisteredWidgetIds` is what gets passed to `visibleHome`.
+  - **Usable modules come from `shellModulesProvider` everywhere**: the grid, both sheets and Today.
+  - **Module widgets are premium-gated** through `homePremiumGate`: `SubscriptionGuard(useOverlay: true)` when `module.isPremium`, which has no effect while payments are off. Legacy blocks keep their own guard.
+  - **Legacy blocks don't scroll.** They are top-aligned and clipped with a bottom fade, controls inside them still work, and tapping the block opens its route. Deep routes are pushed; branch roots use `openModuleRoute`.
+  - **Today.** Sources: food (`attentionFoodProvider`, the server totals for expired items plus those expiring within 3 days), maintenance alerts from `dashboardControllerProvider`, subscriptions via `fetchUpcoming(days: 2)`, open loans more than 7 days old and past their return date (`attentionLendingProvider`), and budgets over limit from `expensesDashboardRawProvider`. A failing source counts as empty. Dismissals are stored in SharedPreferences as `id@yyyy-MM-dd`. Maintenance "Done" sends the same PATCH as `markComplete` and ignores a second tap while the first is in flight.
+  - **Money widget.** The figure is `spentThisMonth` (a new optional field on the expenses dashboard data plus `monthSpent()`). Budget = the overall monthly budget if there is one, otherwise the sum of the monthly category budgets (`homeMonthBudget`). The app has no global privacy mode, so the widget shows month totals only.
+  - **Screen.** Columns are 4 / 6 / 8 at <600 / 600–899 / ≥900. Gaps are 14×8 below 900 and 16×16 at 900 and up. Today's card header reads "Today" (`homeTodayTitle`).
+  - **Dragging uses one `LongPressDraggable` in both modes**: a normal long press outside edit mode (which turns edit mode on), a 150 ms hold inside it. This deviates from the plan's "immediate `Draggable`", which left the page unscrollable and lost the drag when edit mode switched on. Each hover over a new target triggers one swap (the design's `onDragOver` semantics). In edit mode, widget bodies ignore taps, so tapping a card opens the block sheet.
+  - **Accessibility:** the block sheet has Move earlier / Move later buttons, which move the block within the visible order.
+  - **Removed:** `customize_dashboard_sheet.dart` and `discover_modules_card.dart`. Their jobs move to edit mode, the Add sheet and All apps "Not turned on". The screen no longer reads `dashboardLayoutControllerProvider`.
+- **For later waves:**
+  - Wave 12 can delete the dead code: `UpcomingStrip`, `ExpensesDashboardSection`, `WardrobeDashboardCard`, `dashboard_layout_controller.dart`, `registry.dart` and the `dashboardCustomize*` / `dashboardAllHidden*` ARB keys.
+  - Some one-tap shortcuts that the old sections had are now only inside their modules: wardrobe today/lending/item, printing create/spool, maintenance item detail, the upcoming event's own route, and subscription widget actions. Don't lose track of them when the dead widgets go.
+  - Tests that build Today must override `sharedPreferencesProvider`. Food/maintenance/subscription/lending sources can be overridden (`attentionFoodProvider`, `attentionSubscriptionsProvider`, `attentionLendingProvider`, `attentionClockProvider`).
+- **Tests:**
+  - New: `test/features/dashboard/` `home_grid_test` (8), `today_attention_test` (10), `home_widget_registry_test` (15), `home_sheets_test` (12, including 320 px at 2× in de/ar), `home_screen_test` (15); `test/core/widgets/glass/wiggle_test` (2); and `monthSpent` cases in `dashboard_expenses_provider_test`.
+  - Old dashboard tests: `dashboard_screen_test`, the a11y matrix and `app_smoke_test` were ported to Home blocks. Expectations were dropped only for UI this wave removed on purpose: masonry/column helpers, hidden sections, the customize sheet, the discover chips and two section headers. In the smoke test, Items is now tapped inside the drawer, because Home also has an Items tile.
+  - Final full run (JSON reporter, `-j 2`): **+5427, 27 skipped, 0 failed**. Route guard 3/3. Analyze: 155 info, identical per rule and file. `flutter build linux --debug` ok.
+  - Each task got a task review plus one fix round (a subagent each), followed by a final whole-wave review, a fix wave and a re-review.
+- **Limitations:**
+  - No GUI smoke walk (headless): the smoke script is covered only by widget tests.
+  - The lent row reads "An item is still with {name}", because the lending API sends no item name (needs a backend handoff).
+  - Budgets after the first 10 aren't checked for being over limit.
+  - A food item with both an expired batch and a batch expiring soon is counted twice.
+  - Utilities "this month" uses the server's default period.
+  - The wardrobe count can go stale after a collection switch (Wave 10).
+  - Small `HButton`s (Edit/Add/Done, the Icon/Widget buttons in sheet rows) are 40 px, per the Wave 2 primitive (Wave 12).
+  - Once payments are on: legacy blocks use the full upgrade card, which can overflow at large text, and locked module bodies still fetch behind the blur.
